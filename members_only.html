@@ -93,8 +93,10 @@ h1 i{font-style:italic;color:var(--hq)}
 .jumps button:hover,.pill:hover{color:var(--linen);border-color:var(--rope-lit);background:var(--velvet-3)}
 #plq-toggle{position:absolute;right:10px;top:8px;z-index:3;font-size:12px;color:var(--linen-mute);padding:6px;transition:transform .3s}
 #plaque.min{top:auto}
-#plaque.min .plq-in{display:none}
-#plaque.min #plq-toggle{position:static;display:block;margin:4px auto 6px;transform:rotate(180deg)}
+#plaque.min .plq-in{padding:12px 20px 12px}
+#plaque.min .plq-in>:not(h1){display:none}
+#plaque.min h1{margin:0;padding-right:28px;font-size:25px}
+#plaque.min #plq-toggle{transform:rotate(180deg)}
 #bases button{font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:20px;color:var(--linen-dim)}
 #bases button[aria-pressed="true"]{background:var(--rope);border-color:var(--rope);color:var(--linen)}
 
