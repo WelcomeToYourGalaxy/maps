@@ -41,7 +41,8 @@ body.globe #haze{display:none}
 .maplibregl-ctrl-attrib a{color:#B9AAA8!important}
 .maplibregl-ctrl-bottom-right{bottom:44px}
 body.tab-open .maplibregl-ctrl-bottom-right{bottom:calc(var(--tabh) + 4px)}
-#viewctl{position:absolute;z-index:600;top:var(--pad);left:calc(min(352px,100vw - 2*var(--pad)) + var(--pad) + 16px);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#viewctl{position:absolute;z-index:600;top:var(--pad);left:calc(min(352px,100vw - 2*var(--pad)) + var(--pad) + 16px);display:flex;flex-direction:row;gap:8px;align-items:flex-start}
+#viewctl .stack{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #viewctl .grp{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--velvet);box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #viewctl .grp.col{flex-direction:column}
 #viewctl button{min-width:32px;height:32px;padding:0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--linen-dim);border-right:1px solid var(--line)}
@@ -231,8 +232,10 @@ body.tab-open #tab-bar .chev{transform:rotate(180deg)}
 <div id="haze"></div>
 <div id="viewctl">
   <div class="grp col"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button></div>
-  <div class="grp"><button id="z-world" title="Zoom out to the whole world">Whole world</button></div>
-  <div class="grp"><button id="v-flat" aria-pressed="true">Flat</button><button id="v-globe" aria-pressed="false">Globe</button></div>
+  <div class="stack">
+    <div class="grp"><button id="v-flat" aria-pressed="true">Flat</button><button id="v-globe" aria-pressed="false">Globe</button></div>
+    <div class="grp"><button id="z-world" title="Zoom out to the whole world">Whole world</button></div>
+  </div>
 </div>
 
 <section id="plaque">
@@ -295,13 +298,13 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const niceDate=s=>{if(!s)return'';const p=s.split('-');return (p[2]?+p[2]+' ':'')+(p[1]?MON[+p[1]-1]+' ':'')+p[0]};
 
 /* ---------------- map + basemap ---------------- */
-const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:19,zoomControl:false,preferCanvas:true}).setView([34,-42],3);
+const map=L.map('map',{worldCopyJump:false,minZoom:2,maxZoom:19,zoomControl:false,preferCanvas:true,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:1}).setView([34,-42],3);
 
 map.attributionControl.setPrefix(false);
 function pane(n,z,cls){const p=map.createPane(n);p.style.zIndex=z;p.style.pointerEvents='none';if(cls)p.classList.add(cls);return p}
 pane('base',200);pane('lights',205);pane('sat',200,'sat-pane');pane('shade',210,'shade-pane');pane('labels',420);
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-const T=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:19},o));
+const T=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:19,noWrap:true,bounds:[[-85.0511,-180],[85.0511,180]]},o));
 const BASES={
  sat:{name:'Satellite (Esri)',dark:false,layers:[
    T(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'sat',attribution:'Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community'}),
