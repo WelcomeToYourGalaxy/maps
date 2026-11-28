@@ -91,7 +91,10 @@ h1 i{font-style:italic;color:var(--hq)}
 .jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .jumps button,.pill{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);border-radius:20px;color:var(--linen-dim);transition:all .15s}
 .jumps button:hover,.pill:hover{color:var(--linen);border-color:var(--rope-lit);background:var(--velvet-3)}
-#plq-toggle{display:none}
+#plq-toggle{position:absolute;right:10px;top:8px;z-index:3;font-size:12px;color:var(--linen-mute);padding:6px;transition:transform .3s}
+#plaque.min{top:auto}
+#plaque.min .plq-in{display:none}
+#plaque.min #plq-toggle{position:static;display:block;margin:4px auto 6px;transform:rotate(180deg)}
 #bases button{font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:20px;color:var(--linen-dim)}
 #bases button[aria-pressed="true"]{background:var(--rope);border-color:var(--rope);color:var(--linen)}
 
@@ -100,7 +103,7 @@ h1 i{font-style:italic;color:var(--hq)}
   background:rgba(29,18,25,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 #door{bottom:calc(44px + 8px);overflow-y:auto;transition:bottom .3s}
 body.tab-open #door{bottom:calc(var(--tabh) + 2px)}
-#door.shut{bottom:auto}
+#door.shut{top:auto}
 #door h2{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rope-lit);margin:0;padding:12px 14px 9px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 #door h2 span{color:var(--linen-mute);letter-spacing:0;font-size:14px}
 #door.shut .door-in{display:none}
