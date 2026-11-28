@@ -33,7 +33,7 @@ a{color:inherit}
 .leaflet-container{background:var(--night);font-family:var(--sans)}
 .sat-pane img{filter:brightness(.66) saturate(.85) contrast(1.06)}
 .shade-pane{mix-blend-mode:multiply}
-#globe{position:absolute;inset:0;z-index:1;display:none;background:radial-gradient(circle at 50% 45%,#22141d 0%,#0c070b 70%)}
+#globe{position:absolute;inset:0;z-index:1;display:none;background-color:#07060a;background-image:radial-gradient(1px 1px at 17px 29px,#fff,transparent),radial-gradient(1px 1px at 83px 61px,#d8d2e6,transparent),radial-gradient(1.5px 1.5px at 151px 13px,#fff,transparent),radial-gradient(1px 1px at 47px 118px,#bdb6cc,transparent),radial-gradient(1px 1px at 129px 150px,#fff,transparent),radial-gradient(1px 1px at 189px 96px,#cfc8dc,transparent),radial-gradient(1.5px 1.5px at 9px 171px,#fff,transparent),radial-gradient(1px 1px at 101px 3px,#e6e0f0,transparent),radial-gradient(1px 1px at 68px 180px,#fff,transparent),radial-gradient(circle at 50% 45%,#1a1220 0%,#07060a 75%);background-size:200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,100% 100%}
 body.globe #globe{display:block}
 body.globe #map{visibility:hidden}
 body.globe #haze{display:none}
@@ -70,7 +70,7 @@ body.tab-open .leaflet-bottom.leaflet-right{bottom:calc(var(--tabh) + 44px)}
   background:linear-gradient(180deg,rgba(42,24,34,.96),rgba(29,18,25,.96));backdrop-filter:blur(8px);
   border:1px solid var(--line);border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 #plaque{bottom:calc(44px + 8px);display:flex;flex-direction:column;transition:bottom .3s}
-body.tab-open #plaque{bottom:calc(var(--tabh) + 8px)}
+body.tab-open #plaque{bottom:calc(var(--tabh) + 2px)}
 #plaque:before{content:"";position:absolute;inset:5px;border:1px solid var(--line-soft);pointer-events:none}
 .plq-in{position:relative;padding:18px 20px 14px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
 .plq-foot{margin-top:auto;padding-top:14px;font-size:11px;color:var(--linen-mute);line-height:1.5}
@@ -99,7 +99,7 @@ h1 i{font-style:italic;color:var(--hq)}
 #door{position:absolute;right:var(--pad);top:var(--pad);z-index:600;width:286px;
   background:rgba(29,18,25,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 #door{bottom:calc(44px + 8px);overflow-y:auto;transition:bottom .3s}
-body.tab-open #door{bottom:calc(var(--tabh) + 8px)}
+body.tab-open #door{bottom:calc(var(--tabh) + 2px)}
 #door.shut{bottom:auto}
 #door h2{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rope-lit);margin:0;padding:12px 14px 9px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 #door h2 span{color:var(--linen-mute);letter-spacing:0;font-size:14px}
@@ -614,7 +614,7 @@ const tabBar=document.getElementById('tab-bar');
 function setTab(on){document.body.classList.toggle('tab-open',on);tabBar.setAttribute('aria-expanded',String(on))}
 tabBar.onclick=()=>setTab(!document.body.classList.contains('tab-open'));
 tabBar.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tabBar.onclick()}};
-document.documentElement.style.setProperty('--tabh','316px');
+document.documentElement.style.setProperty('--tabh','361px');
 shelf.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.target.closest('.scrolly')){shelf.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 
 /* ---------------- globe view (MapLibre, loaded on first use) ---------------- */
@@ -633,7 +633,7 @@ function glBase(){if(!gl||!gl._ready)return;
 function buildGlobe(){
   const c=map.getCenter();
   gl=new maplibregl.Map({container:'globe',center:[c.lng,c.lat],zoom:Math.max(.8,map.getZoom()-1),minZoom:.6,maxZoom:18,attributionControl:{compact:true},
-    style:{version:8,projection:{type:'globe'},sources:{},layers:[{id:'space',type:'background',paint:{'background-color':'#0c070b'}}],
+    style:{version:8,projection:{type:'globe'},sources:{},layers:[{id:'space',type:'background',paint:{'background-color':'rgba(0,0,0,0)'}}],
       sky:{'atmosphere-blend':['interpolate',['linear'],['zoom'],0,.9,5,.5,7,0]}}});
   gl.on('load',()=>{gl._ready=true;
     const by={};GORDER.forEach(k=>by[k]=[]);
