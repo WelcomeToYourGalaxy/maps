@@ -1,0 +1,44 @@
+name: no war declared wire
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"      # every six hours
+  workflow_dispatch:
+  push:
+    paths:
+      - "us-interventions-src/harvest_wire.py"
+      - "us-interventions-src/wire_feeds.json"
+      - "us-interventions-src/geo.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-interventions-wire
+  cancel-in-progress: false
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            us-interventions-src
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser
+      - run: python us-interventions-src/harvest_wire.py --selftest
+      - run: python us-interventions-src/harvest_wire.py
+      - name: commit us_interventions_wire.json
+        run: |
+          git config user.name  "wire-bot"
+          git config user.email "wire-bot@users.noreply.github.com"
+          git add us_interventions_wire.json
+          git diff --staged --quiet || git commit -m "no war declared wire: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push
