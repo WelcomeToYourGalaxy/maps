@@ -28,6 +28,7 @@
 <div id="rcol">
   <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
   <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><div class="body" id="trBody"></div></div>
+  <div id="feed" class="card scroll"></div>
 </div>
 
 <div id="det" class="card scroll"><button id="detX" type="button" title="Close">&times;</button><div id="detNav"><button id="detBack" type="button" title="Back">&#8249;</button><button id="detFwd" type="button" title="Forward">&#8250;</button></div><div id="detBody"></div></div>
@@ -38,7 +39,8 @@
     <button id="tlPrev" type="button" title="Previous invasion">&#8249;</button>
     <button id="tlPlay" class="big" type="button">&#9654; Play</button>
     <button id="tlNext" type="button" title="Next invasion">&#8250;</button>
-    <select id="tlSpeed" title="Speed"><option value="0.5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">2&times; faster</option><option value="4">4&times; faster</option><option value="8">8&times; faster</option></select>
+    <select id="tlSpeed" title="Speed"><option value="0.25">Quarter speed</option><option value="0.5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">2&times; faster</option><option value="4">4&times; faster</option><option value="8">8&times; faster</option></select>
+    <div class="modes"><button id="mAll" class="on" type="button" title="The years run forward and everything under way is drawn at once">All of history</button><button id="mMajor" type="button" title="The invasions that changed the most, followed one at a time">Major events, one by one</button></div>
     <div id="tlYear"></div>
     <div id="tlEra" title="Open a description of the whole world at this time"></div>
   </div>
@@ -49,10 +51,11 @@
 <div id="veil"></div>
 <div id="intro" class="card scroll">
   <h2>Who Invaded Whom</h2>
-  <p>Most of what is around you, the country you are in, the language you are reading, the holidays on the calendar, the food in the kitchen, is where it is because at some point one people moved in on another.</p>
-  <p>This map plays that history from the first humans to this year. Each invasion grows across the map along its route, with a one-line reason. Click it for the full account: what came before, what was done, and what it led to. The strip along the bottom is the timeline; its top row opens a description of the whole world at any period.</p>
+  <p>This map plays world history as one chain of invasions, from the first humans to this year. Each invasion grows across the map along its route. Click it for the full account: what came before, what was done, and what it led to. The strip along the bottom is the timeline; its top row opens a description of the whole world at any period.</p>
+  <p>There are two ways to watch. <b>All of history</b> runs the years forward on a flat map of the whole world: borders move year by year, every invasion under way is drawn at the same time, and a list on the right says what each one is and why. <b>Major events, one by one</b> takes the invasions that changed the most and follows each in turn, zooming to it.</p>
   <p>The search box on the left answers questions of the form &ldquo;what does this have to do with that?&rdquo; and draws the answer on the map.</p>
-  <div class="go"><button class="btn" id="goFree" type="button">Explore on my own</button><button class="btn" id="go1492" type="button">&#9654; Play from 1492</button><button class="btn on" id="goPlay" type="button">&#9654; Play from the beginning</button></div>
+  <table class="keys"><tr><td><kbd>Space</kbd></td><td>Play or pause</td><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Previous or next invasion</td></tr><tr><td><kbd>+</kbd> <kbd>&minus;</kbd></td><td>Faster or slower</td><td><kbd>Esc</kbd></td><td>Close the open box</td></tr><tr><td>Drag the strip</td><td>Scroll through time</td><td>Click the strip</td><td>Jump to that year</td></tr><tr><td>Click a territory</td><td>Its name and history</td><td>Click a ring</td><td>Land that changed hands</td></tr></table>
+  <div class="go"><button class="btn" id="goFree" type="button">Explore on my own</button><button class="btn" id="goMajor" type="button">&#9654; Major events, one by one</button><button class="btn on" id="goPlay" type="button">&#9654; Play all of history</button></div>
 </div>
 
 <div id="about" class="card scroll full"></div><button id="aboutX" class="btn fullX" type="button">Close</button>
@@ -62,7 +65,7 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
 /*ENGINE*/
 <script>
-window.WI = { P: {}, events: [], eras: [], ents: [], snaps: /*SNAPS*/ };
+window.WI = { P: {}, events: [], eras: [], ents: [], snaps: /*SNAPS*/, B: /*BORDERS*/ };
 /*DATA*/
 </script>
 <script>
