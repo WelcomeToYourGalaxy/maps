@@ -26,3 +26,15 @@
 - `data/now2.js`: the second pass of each account's "Around You Today" note. **Standard from here on:** a new account's `now` text carries about five or six concrete present-day ties (a word, a border, a holiday, a figure, a dispute still running), the combined length of the first and second pass.
 - `plate.webp` (from `make_plate.py`): the Atlas basemap plate with this map's cartouche.
 - Links marked `loc` (a route crossing a country, a battle inside a war, a state holding a capital) join things but are not followed as causes.
+
+## Round seven
+
+- `routes.json` (from `build_routes.py`): each leg of each route bent around coastlines by a least-cost path over a half-degree land and sea grid. Accounts listed in `SEA` travel by ship. It follows coasts, not roads, rivers or passes.
+- `data/now3.js`: Around You Today for every person and thing. `data/events8.js`: eight more accounts.
+- The search no longer explains how two things are connected (the code is kept, switched off in `pairOf`).
+- Country pages now open with a written rundown assembled from the accounts and records.
+
+### Known limits, kept on the list
+- **Undated records.** About 73,000 castles and forts and most bases have no date in Wikidata or OpenStreetMap. They cannot be placed on the timeline. The forts can be switched on as an all-years layer read live from the tiles file; the bases stay on the Wars map only.
+- **Armed clashes 1989 to 2019** are one circle per half-degree square per year, summed from UCDP, not single events. The single events are in a 58 MB tile file the Wars map reads.
+- **Borders** come as dated outlines, so a state's land changes in steps at the dates the border set gives. A newly changed outline is traced in a bright line for a few years; there is no data for the frontier's movement between two dates.

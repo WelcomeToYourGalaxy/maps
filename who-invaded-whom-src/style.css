@@ -253,3 +253,12 @@ p.ans{font-size:14.6px;line-height:1.6;color:#f0ece4;margin:4px 0 12px;padding:9
 p.ans b[data-go],p.tell b[data-go]{font-weight:400;color:#f0ece4;border-bottom:1px solid var(--accent-hi);cursor:pointer}
 p.tell b.lead{border:0;cursor:default;color:var(--accent-hi)}
 details.dd summary .mute{font-size:11.2px}
+.seq>div>p{margin-top:0}
+.seq details.dd{margin:6px 0 10px}
+.unf{margin:2px 0 8px;padding:6px 0 2px;border-top:1px solid var(--line)}
+.unf-h{font-size:10.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+#istat .minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+#istat .minis svg{height:44px}
+#istat .minis div{font-size:11px;line-height:1.35;color:var(--mute)}
+@media (max-width:700px){#istat .minis{grid-template-columns:1fr}}
+.seq>div:not(.sl){margin-bottom:6px;min-width:0}

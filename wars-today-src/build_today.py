@@ -164,6 +164,8 @@ if "/*TODAY2*/" not in s:   # the past moved out: closed bases, disbanded units 
     rep('const list = String(p.list || "").split("\\n").filter(Boolean);', 'const list = String(p.list || "").split("\\n").filter((l) => l && /to now/.test(l));')
     rep("<p>Memberships Wikidata records, with the years:</p>", "<p>Memberships Wikidata records as current, with the year each began:</p>")
     rep('[[BLUE_RAMP[3], "member now"], [BLUE_RAMP[1], "former member"]]', '[[BLUE_RAMP[3], "member now"]]')
+if "/*TODAY3*/" not in s:   # castles and forts are historic sites, not places in military use: they are on who_invaded_whom.html
+    rep('  { id: "k_forts", g: "bases", title: "Castles, forts and other fortifications, mostly historic (Wikidata)", col: "#6d6a8a", kind: "kinds", file: "forts", on: true },', '  /*TODAY3*/ { id: "k_forts_link", g: "bases", title: "Castles, forts and other fortifications of the past: on the Who Invaded Whom map", col: "#6d6a8a", kind: "link", url: "https://welcometoyourgalaxy.github.io/maps/who_invaded_whom.html", sub: "Opens the history map in a new tab. The 84,000 castles, hillforts, city gates and ruins that Wikidata lists were moved there, since almost none is in military use today." },')
 s = re.sub(r"/\*REF\*/.*?/\*REF\*/", lambda m: "/*REF*/" + json.dumps(REF, ensure_ascii=False, separators=(",", ":")) + "/*REF*/", s, count=1, flags=re.S)
 s = re.sub(r"/\*TERR\*/.*?/\*TERR\*/", lambda m: "/*TERR*/" + json.dumps(TERR, ensure_ascii=False, separators=(",", ":")) + "/*TERR*/", s, count=1, flags=re.S)
 open(path, "w", encoding="utf8").write(s); print("wrote", path, round(len(s.encode()) / 1e6, 2), "MB")
