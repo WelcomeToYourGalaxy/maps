@@ -34,7 +34,7 @@ const EV = D.events, ERAS = D.eras, ENTS = D.ents, N = {};
 const place = (k) => { const p = Array.isArray(k) ? k : PL[k]; if (!p) throw new Error("no place " + k); return p; };
 EV.forEach((e) => {
   e.type = "ev"; N[e.id] = e;
-  e.tracks = ["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k]).map((k) => e[k].map((w) => { const p = place(w[0]); return { lng: p[0], lat: p[1], y: w[1], note: w[2] || "", name: p[2] || "" }; }));
+  e.tracks = ["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k]).map((k) => e[k].map((w) => { const p = place(w[0]); return { lng: p[0], lat: p[1], y: w[1], note: w[2] || "", name: p[2] || "" }; })).map((t, i) => { t.via = ((D.RT || {})[e.id] || {})[["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k])[i]]; return t; });
   const all = [].concat.apply([], e.tracks), noted = e.tracks[0].filter((w) => w.note);
   const a = noted.length ? noted[noted.length - 1] : e.tracks[0][e.tracks[0].length - 1];
   e.at = [a.lng, a.lat]; e.year = e.y[0]; e.title = e.t; e.nseg = e.tracks.reduce((s, t) => s + Math.max(1, t.length - 1), 0); e.pts = all;
@@ -132,13 +132,17 @@ function dense(a, b) { const n = Math.max(2, Math.ceil(gcDeg(a, b) / 2)), out = 
 function cut(coords) { const lines = [[]]; coords.forEach((c, i) => { if (i && Math.abs(c[0] - coords[i - 1][0]) > 180) lines.push([]); lines[lines.length - 1].push(c); }); return lines.filter((l) => l.length > 1); }
 function bearing(a, b) { const y = Math.sin((b[0] - a[0]) * RAD) * Math.cos(b[1] * RAD), x = Math.cos(a[1] * RAD) * Math.sin(b[1] * RAD) - Math.sin(a[1] * RAD) * Math.cos(b[1] * RAD) * Math.cos((b[0] - a[0]) * RAD); return Math.atan2(y, x) / RAD; }
 /* a route is one smooth curve through its stops (a Catmull-Rom spline), sampled once per track */
-const SPS = 14;
+const SPS = 30;
+/* a leg bent around the coast (worked out when the map was built) is re-sampled to the same number of points as a plain curve */
+function resamp(pts, n) { const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const L = d[d.length - 1] || 1, out = []; let j = 0; for (let k = 0; k <= n; k++) { const t = (k / n) * L; while (j < d.length - 2 && d[j + 1] < t) j++; const f = (t - d[j]) / ((d[j + 1] - d[j]) || 1), x = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f; let xx = x; while (xx > 180) xx -= 360; while (xx < -180) xx += 360; out.push([xx, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f]); } return out; }
+function soft(p) { for (let it = 0; it < 2; it++) { const q = [p[0]]; for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } q.push(p[p.length - 1]); p = q; } return p; }
 function spline(t) {
   if (t.sp) return t.sp;
   const p = []; let prev = null;
   t.forEach((w) => { let x = w.lng; if (prev != null) { while (x - prev > 180) x -= 360; while (x - prev < -180) x += 360; } prev = x; p.push([x, w.lat]); });
   const segs = [];
   for (let i = 0; i < p.length - 1; i++) {
+    if (t.via && t.via[i]) { segs.push(resamp(soft(t.via[i]), SPS)); continue; }
     const p0 = p[Math.max(0, i - 1)], p1 = p[i], p2 = p[i + 1], p3 = p[Math.min(p.length - 1, i + 2)], seg = [];
     const d = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), k = d < 0.01 ? 0 : 0.5;
     for (let j = 0; j <= SPS; j++) {
@@ -190,6 +194,8 @@ function borders(y) {
   const ids = recsAt(Math.min(y, 2024)), key = ids.join(","); if (key === S.bkey) return; S.bkey = key;
   map.getSource("wi-pol").setData(FC(ids.map(recFeat)));
   map.getSource("wi-pollab").setData(FC(ids.map((i) => ptF([RC[i][3], RC[i][4]], { n: SNAMES[RC[i][0]], k: RC[i][5] }))));
+  /* an outline that has just changed is traced in a bright line that fades over the next few years, so the eye is led to where the border moved */
+  const w = mvWin(y); map.getSource("wi-new").setData(FC(ids.filter((i) => RC[i][1] > STATES_FROM + 1 && y - RC[i][1] <= w).map((i) => { const f = recFeat(i); f.properties.age = (y - RC[i][1]) / w; return f; })));
 }
 /* land that changed hands: a ring where it happened, kept on screen for a while after */
 function mvLo(y) { let a = 0, b = MV.length; while (a < b) { const m = (a + b) >> 1; if (MV[m][0] < y) a = m + 1; else b = m; } return a; }
@@ -237,7 +243,7 @@ function frameOn(pts, dur) {
 }
 
 /* ---------- the map ---------- */
-const MY = ["wi-pol-fill", "wi-pol-line", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-cur-halo", "wi-cur", "wi-dots", "wi-wp", "wi-head", "wi-pol-lab", "wi-mv-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
+const MY = ["wi-pol-fill", "wi-pol-line", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-cur-halo", "wi-cur", "wi-dots", "wi-wp", "wi-head", "wi-new", "wi-pol-lab", "wi-mv-lab", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp",
   initial: "hell", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
@@ -261,7 +267,7 @@ function arrowImg() {
 function addLayers() {
   const src = (id, data) => map.addSource(id, { type: "geojson", data: data || FC([]), tolerance: 0.2 });
   src("wi-pol"); src("wi-pollab"); src("wi-past", PAST); src("wi-dots", DOTS); src("wi-cur"); src("wi-wp"); src("wi-head"); src("wi-conn"); src("wi-connpt"); src("wi-mv"); src("wi-tag");
-  src("wi-co");
+  src("wi-co"); src("wi-new");
   src("wi-rec", FC(REC.map((r, i) => ptF([r[1], r[2]], { i, c: r[0], y0: r[3], y1: r[4] == null ? 9999 : r[4], n: r[5] }))));
   src("wi-cl", FC(CL.map((r, i) => ptF([r[0], r[1]], { i, y: r[2], d: r[5], t: r[4] + (r[4] === 1 ? " armed clash" : " armed clashes") + " here in " + r[2] }))));
   src("wi-bt", FC(BT.map((b) => ptF(b.at, { i: b.bi, y0: b.y[0], y1: b.y[1], n: b.n })))); src("wi-pi", FC(PI.map((r, i) => ptF([r[0], r[1]], { i, y: +r[2].slice(0, 4), t: "Pirate attack, " + r[2] }))));
@@ -271,6 +277,7 @@ function addLayers() {
   map.addLayer({ id: "wi-past", type: "line", source: "wi-past", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": 1.3, "line-opacity": 0.5 } });
   map.addLayer({ id: "wi-conn", type: "line", source: "wi-conn", layout: { "line-cap": "round" }, paint: { "line-width": 2.2, "line-dasharray": [1.5, 1.6] } });
   map.addLayer({ id: "wi-mv", type: "circle", source: "wi-mv", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, ["max", 3, ["min", 9, ["get", "r"]]], 5, ["max", 5, ["min", 22, ["*", 2.4, ["get", "r"]]]]], "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 1.5, "circle-stroke-opacity": ["-", 1, ["*", 0.75, ["get", "age"]]] } });
+  map.addLayer({ id: "wi-new", type: "line", source: "wi-new", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.4, 5, 2.6], "line-opacity": ["-", 0.95, ["*", 0.85, ["get", "age"]]] } });
   map.addLayer({ id: "wi-co", type: "line", source: "wi-co", layout: { "line-join": "round" }, paint: { "line-width": 2, "line-dasharray": [2, 1.2] } });
   map.addLayer({ id: "wi-cl", type: "circle", source: "wi-cl", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["+", 1.2, ["min", 3, ["*", 0.6, ["log10", ["+", 1, ["get", "d"]]]]]], 6, ["+", 3, ["min", 9, ["*", 2, ["log10", ["+", 1, ["get", "d"]]]]]]], "circle-color": "#8aa0b8", "circle-opacity": 0.6 } });
   map.addLayer({ id: "wi-rec", type: "circle", source: "wi-rec", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.5, 5, 3.2, 9, 5], "circle-color": ["match", ["get", "c"], 0, "#b98aa0", 1, "#c8cfd4", 2, "#8f9bb8", 3, "#7f8fa8", 4, "#a59a8e", "#9fb0a8"], "circle-opacity": 0.85, "circle-stroke-width": 0.5, "circle-stroke-color": "rgba(0,0,0,.5)" } });
@@ -284,6 +291,7 @@ function addLayers() {
   map.addLayer({ id: "wi-pol-lab", type: "symbol", source: "wi-pollab", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["get", "k"], 1, 10, 8, 12.5, 30, 16], "symbol-sort-key": ["-", 0, ["get", "k"]], "text-max-width": 7, "text-letter-spacing": 0.04, "text-padding": 3 },
     paint: { "text-halo-width": 1.3, "text-halo-blur": 0.5, "text-opacity": ["interpolate", ["linear"], ["zoom"], 0.6, ["case", [">", ["get", "k"], 9], 0.95, 0], 2.4, ["case", [">", ["get", "k"], 3.5], 0.95, 0], 4, ["case", [">", ["get", "k"], 1.2], 0.95, 0], 5.5, 0.95] } });
   map.addLayer({ id: "wi-mv-lab", type: "symbol", source: "wi-mv", minzoom: 3.2, layout: { "text-field": ["get", "t"], "text-font": ["EBGaramond-Italic"], "text-size": 11.5, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9, "symbol-sort-key": ["get", "age"] }, paint: { "text-halo-width": 1.2, "text-opacity": ["-", 1, ["*", 0.6, ["get", "age"]]] } });
+  map.addLayer({ id: "wi-bt-lab", type: "symbol", source: "wi-bt", minzoom: 4.6, layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-Italic"], "text-size": 11, "text-offset": [0, 0.7], "text-anchor": "top", "text-max-width": 9, "text-optional": true }, paint: { "text-halo-width": 1.2 } });
   map.addLayer({ id: "wi-wp-lab", type: "symbol", source: "wi-wp", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": 13.5, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.7, "text-allow-overlap": false, "text-optional": true, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 1.8 } });
   map.addLayer({ id: "wi-tag", type: "symbol", source: "wi-tag", layout: { "text-field": ["get", "t"], "text-font": F, "text-size": 13, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.9, "text-max-width": 11, "text-allow-overlap": false, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 2 } });
   map.addLayer({ id: "wi-conn-pt", type: "circle", source: "wi-connpt", paint: { "circle-radius": 6, "circle-stroke-width": 2 } });
@@ -296,14 +304,14 @@ function paint() {
   P("wi-pol-fill", "fill-color", m); P("wi-pol-fill", "fill-opacity", C.fo);
   P("wi-pol-line", "line-color", m); P("wi-pol-line", "line-opacity", 0.9);
   P("wi-past", "line-color", C.rtp); P("wi-cur-halo", "line-color", C.halo); P("wi-cur", "line-color", C.rt); P("wi-conn", "line-color", C.ui[1]);
-  P("wi-co", "line-color", C.ui[1]); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
+  P("wi-co", "line-color", C.ui[1]); P("wi-new", "line-color", C.rt); P("wi-bt-lab", "text-color", C.lab); P("wi-bt-lab", "text-halo-color", C.labh); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
   P("wi-wp", "circle-color", C.rt); P("wi-wp", "circle-stroke-color", C.halo); P("wi-mv", "circle-stroke-color", C.rt);
   P("wi-conn-pt", "circle-color", C.ui[1]); P("wi-conn-pt", "circle-stroke-color", C.halo);
   ["wi-pol-lab", "wi-wp-lab", "wi-conn-lab", "wi-mv-lab", "wi-tag"].forEach((l) => { P(l, "text-color", C.lab); P(l, "text-halo-color", C.labh); });
 }
 function vis() {
   const v = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
-  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-bt", S.bt); v("wi-pi", S.pi); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5].some((c) => S["rc" + c])); S.btY = null; if (ready) filters();
+  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5].some((c) => S["rc" + c])); S.btY = null; if (ready) filters();
 }
 /* how far back earlier routes stay on screen: longer in the deep past, where little else is drawn */
 const win = (y) => (y < -3000 ? 1e6 : y < 0 ? 900 : y < 1400 ? 350 : y < 1800 ? 180 : 90);
@@ -315,7 +323,7 @@ function filters() {
   const not = ["!", ["in", ["get", "id"], ["literal", cur]]], tagged = ["!", ["in", ["get", "id"], ["literal", all ? Object.keys(H.act) : cur]]];
   map.setFilter("wi-past", ["all", ["<=", ["get", "y0"], y], [">=", ["get", "y1"], y - win(y)], not]);
   map.setFilter("wi-dots", ["all", ["<=", ["get", "y0"], y], tagged]);
-  const by = Math.floor(y); if (by !== S.btY) { S.btY = by; map.setFilter("wi-bt", ["all", ["<=", ["get", "y0"], by], [">=", ["get", "y1"], by - btWin(by)]]); map.setFilter("wi-pi", ["all", ["<=", ["get", "y"], by], [">=", ["get", "y"], by - 1]]); map.setFilter("wi-cl", ["==", ["get", "y"], Math.min(by, 2019)]); map.setFilter("wi-rec", ["all", ["in", ["get", "c"], ["literal", [0, 1, 2, 3, 4, 5].filter((c) => S["rc" + c])]], ["<=", ["get", "y0"], by], [">=", ["get", "y1"], by - btWin(by)]]); }
+  const by = Math.floor(y); if (by !== S.btY) { S.btY = by; map.setFilter("wi-bt", ["all", ["<=", ["get", "y0"], by], [">=", ["get", "y1"], by - btWin(by)]]); map.setFilter("wi-bt-lab", ["all", ["<=", ["get", "y0"], by], [">=", ["get", "y1"], by - btWin(by)]]); map.setFilter("wi-pi", ["all", ["<=", ["get", "y"], by], [">=", ["get", "y"], by - 1]]); map.setFilter("wi-cl", ["==", ["get", "y"], Math.min(by, 2019)]); map.setFilter("wi-rec", ["all", ["in", ["get", "c"], ["literal", [0, 1, 2, 3, 4, 5].filter((c) => S["rc" + c])]], ["<=", ["get", "y0"], by], [">=", ["get", "y1"], by - btWin(by)]]); }
 }
 
 /* ---------- time ---------- */
@@ -511,7 +519,8 @@ function suggest(q, max) {
 /* a question may name two things with "and", "vs", a comma, or with nothing between them */
 const SEP = /\s+(?:and|vs\.?|versus)\s+|\s*[,&+>]\s*/i;
 const best = (t) => { const m = mentions(t); return m.length ? m[0] : suggest(t, 1)[0] || null; };
-function pairOf(q) {
+function pairOf(q) { return null; }
+function pairOfOld(q) {
   const ps = q.split(SEP).map((x) => x.trim()).filter(Boolean);
   if (ps.length >= 2) { const a = best(ps[0]), b = best(ps[ps.length - 1]); return a && b && a !== b ? [a, b] : null; }
   const m = mentions(q); if (m.length >= 2) return [m[0], m[m.length - 1]];
@@ -526,13 +535,13 @@ function ask(q) {
   h.innerHTML = '<div class="qhelp">Nothing on the map goes by that name yet. Try fewer letters, or a person, state, country, holiday, crop, battle or war.</div>';
 }
 const when = (n) => (n.type === "co" ? "" : n.type === "rc" ? fspan(n.d[3], n.d[4] == null ? n.d[3] : n.d[4]) : n.type === "ev" || n.type === "st" || n.type === "war" || n.type === "bt" ? fspan(n.y[0], n.y[1]) : n.type === "era" ? "" : n.k === "person" ? n.life : fy(n.year));
-const hit = (id) => '<div class="h" data-id="' + id + '"><button class="hc" data-add="' + id + '" title="Connect this to something else">+ connect</button>' + esc(N[id].title) + "<small>" + esc(kindOf(N[id])) + (when(N[id]) ? " &middot; " + esc(when(N[id])) : "") + "</small></div>";
+const hit = (id) => '<div class="h" data-id="' + id + '">' + esc(N[id].title) + "<small>" + esc(kindOf(N[id])) + (when(N[id]) ? " &middot; " + esc(when(N[id])) : "") + "</small></div>";
 function wireHits() {
   $$("#hits .h[data-id]").forEach((el) => { el.onclick = (ev) => { const q = $("#q"); if (ev.target.dataset.add) { q.value = N[ev.target.dataset.add].title + " and "; q.focus(); q.oninput(); return; } if (el.dataset.left) { $("#hits").innerHTML = ""; return openConn(el.dataset.left, el.dataset.id); } $("#hits").innerHTML = ""; openNode(el.dataset.id); }; });
   const c = $("#hits [data-conn]"); if (c) c.onclick = () => { const a = c.dataset.a, b = c.dataset.b; $("#hits").innerHTML = ""; openConn(a, b); };
 }
 function typed() {
-  const q = $("#q").value, ps = q.split(SEP).map((x) => x.trim()), two = ps.length >= 2 && ps[0], cur = two ? ps[ps.length - 1] : q, left = two ? best(ps[0]) : null, p = pairOf(q); let t = "";
+  const q = $("#q").value, ps = [q], two = false, cur = two ? ps[ps.length - 1] : q, left = two ? best(ps[0]) : null, p = pairOf(q); let t = "";
   if (p) t += '<div class="h conn" data-conn="1" data-a="' + p[0] + '" data-b="' + p[1] + '">How are <b>' + esc(N[p[0]].title) + "</b> and <b>" + esc(N[p[1]].title) + "</b> connected? &crarr;</div>";
   if (two && left) t += '<div class="qhelp" style="margin:4px 0">First: <b style="font-weight:400;color:var(--accent-hi)">' + esc(N[left].title) + "</b>. " + (cur ? "Pick the second:" : "Now type the second name.") + "</div>";
   const sg = cur ? suggest(cur, 14).filter((id) => id !== left) : [];
@@ -575,29 +584,29 @@ function closeDet(quiet) { const was = $("#det").classList.contains("open"); $("
 const lk = (id, how) => '<div class="lk" data-go="' + id + '"><b>' + esc(N[id].title) + "</b><i>" + esc(when(N[id])) + "</i>" + (how ? "<span>" + esc(how) + "</span>" : "") + "</div>";
 /* is this linked thing part of the invasion itself (a state on one side, a person active in it) or does it come before or after? */
 function partOf(e, other, incoming) { const o = N[other]; if (o.type === "bt" || ((o.type === "co" || o.c) && !incoming && (e.type === "ev" || e.type === "war"))) return true; if (e.type !== "ev") return false; if (o.type === "st") return true; return o.k === "person" && incoming && o.y >= e.y[0] - 45 && o.y <= e.y[1]; }
-function linksHtml(id) {
+function linksHtml(id) { const L = linkSecs(id); return '<div class="hp-h">Everything on the Map Connected to This</div>' + L.bef + L.mid + L.aft + L.thread; }
+function linkSecs(id) {
   const n = N[id], inn = INN[id] || [], out = OUT[id] || [], bef = [], mid = [], aft = []; let h = "";
   inn.forEach((l) => (partOf(n, l.from, true) ? mid : bef).push(lk(l.from, l.how)));
   out.forEach((l) => (partOf(n, l.to, false) ? mid : aft).push(lk(l.to, l.how)));
   if (n.type === "ev") { const r = eraOf(n.y[0]), r2 = eraOf(Math.min(n.y[1], NOW)); if (r.i > 0) bef.push(lk(ERAS[r.i - 1].id, "The period before: " + ERAS[r.i - 1].t)); mid.push(lk(r.id, "The world while this was happening")); if (r2.i < ERAS.length - 1) aft.push(lk(ERAS[r2.i + 1].id, "The period that followed")); }
-  const what = "Invasions, Moments, People and Things ";
+  const what = "Entries on the Map ";
   const sec = (t, a) => (a.length ? '<details class="dd"><summary>' + t + "<i>" + a.length + "</i></summary>" + a.slice(0, 120).join("") + (a.length > 120 ? '<div class="mute" style="font-size:11.4px;margin:4px 0">The first 120 of ' + a.length + " are listed. The rest are on the map as battle dots.</div>" : "") + "</details>" : "");
-  h += '<div class="hp-h">Everything on the Map Connected to This</div>' + sec(what + "That Led to This", bef) + sec(what + (n.type === "ev" || n.type === "war" ? "That Were Part of It" : "Tied to It"), mid) + sec(what + "That It Led To", aft);
   const dn = tree(id, "out").length, up = tree(id, "in").length;
-  if (dn > out.length || up > inn.length) h += '<div class="acts">' + (dn ? '<button class="btn" data-thread="out">Everything this led to (' + dn + ")</button>" : "") + (up ? '<button class="btn" data-thread="in">Everything behind it (' + up + ")</button>" : "") + "</div>";
-  return h;
+  return { bef: sec(what + "That Led to This", bef), mid: sec(what + (n.type === "ev" || n.type === "war" ? "That Were Part of It" : "Tied to It"), mid), aft: sec(what + "That It Led To", aft),
+    thread: dn > out.length || up > inn.length ? '<div class="acts">' + (dn ? '<button class="btn" data-thread="out">Everything this led to (' + dn + ")</button>" : "") + (up ? '<button class="btn" data-thread="in">Everything behind it (' + up + ")</button>" : "") + "</div>" : "" };
 }
 function wireThread(id) { $$("#detBody [data-thread]").forEach((b) => { b.onclick = () => fromDet(() => openThread(id, b.dataset.thread)); }); }
 function openNode(id) { const n = N[id]; if (!n) return; if (n.type === "ev") openEvent(n); else if (n.type === "era") openEra(n); else if (n.type === "st") openState(n); else if (n.type === "war") openWar(n); else if (n.type === "bt") openBattle(n); else if (n.type === "co" || n.c) openCountry(n); else if (n.type === "rc") { showAt(n, 5); recPopup(n.ri); } else openEnt(n); }
 function openEvent(e, noplay) {
   const era = eraOf(e.y[0]);
   let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(e)) + " &middot; " + esc(fspan(e.y[0], e.y[1])) + "</div><h3>" + esc(e.t) + '</h3><p class="who"><b>' + esc(e.a) + "</b> &rarr; " + esc(e.d) + '</p><p class="why">' + esc(e.why) + '</p><figure id="pic"></figure>';
-  h += '<div class="seq"><div class="sl">Before</div><p>' + esc(e.b) + '</p><div class="sl">' + (e.kind === "consequence" ? "What happened" : "The invasion") + "</div><p>" + esc(e.x) + '</p><div class="sl">After</div><p>' + esc(e.n) + "</p></div>";
-  h += '<div class="acts"><button class="btn on" id="replay">&#9654; Watch it unfold on the map</button><button class="btn" data-go="' + era.id + '">The world at this time</button></div>';
-  h += '<div class="hp-h">How It Unfolded, Place by Place</div>' + e.tracks.map((t, ti) => t.map((w, wi) => '<div class="wp" data-t="' + ti + '" data-w="' + wi + '"><i>' + esc(fy(w.y)) + "</i><span>" + esc(w.name) + (w.note ? ". " + esc(w.note) : "") + "</span></div>").join("")).join('<div style="height:6px"></div>');
-  h += linksHtml(e.id);
+  const L = linkSecs(e.id);
+  const places = '<div class="unf"><div class="unf-h">How it unfolded, place by place</div>' + e.tracks.map((t, ti) => t.map((w, wi) => '<div class="wp" data-t="' + ti + '" data-w="' + wi + '"><i>' + esc(fy(w.y)) + "</i><span>" + esc(w.name) + (w.note ? ". " + esc(w.note) : "") + "</span></div>").join("")).join('<div style="height:6px"></div>') + "</div>";
+  h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + "</p>" + L.bef + '</div><div class="sl">' + (e.kind === "consequence" ? "What happened" : "The invasion") + "</div><div><p>" + esc(e.x) + "</p>" + places + L.mid + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p>" + L.aft + "</div></div>";
   h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(e.now) + "</div>";
-  h += '<div class="src">Reference for this entry and its picture: <a href="' + esc(wikiUrl(e.w)) + '" target="_blank" rel="noopener">' + esc(e.w) + "</a> (Wikipedia), which lists the underlying books and papers. The route is a smooth line through the places named, in date order; it shows direction, not the exact road or sea lane.</div></div>";
+  h += '<div class="acts"><button class="btn on" id="replay">&#9654; Watch it unfold on the map</button><button class="btn" data-go="' + era.id + '">The world at this time</button></div>' + L.thread;
+  h += '<div class="src">Reference for this entry and its picture: <a href="' + esc(wikiUrl(e.w)) + '" target="_blank" rel="noopener">' + esc(e.w) + "</a> (Wikipedia), which lists the underlying books and papers. The route passes through the places named, in date order, and is bent around coastlines; it does not follow the exact road, river or sea lane. Zoom in while it plays: the battles recorded for it appear as dots with their names.</div></div>";
   show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); wireThread(e.id);
   $("#replay").onclick = () => { pause(); startEvent(e); };
   $$("#detBody .wp").forEach((el) => { el.onclick = () => { const w = e.tracks[+el.dataset.t][+el.dataset.w]; S.free = true; map.flyTo({ center: [w.lng, w.lat], zoom: Math.max(4, map.getZoom()), padding: pad(), duration: 1000 }); }; });
@@ -804,10 +813,51 @@ function coToday(n, brief) {
   if (!brief) { const last = (c.held || []).filter((h) => h[2] >= 2020).map((h) => SNAMES[h[0]]); if (last.length) t.push("The border set draws " + (c.cap[0] || "its centre") + " inside " + last.join(" and ") + " today."); }
   return t.join(" ");
 }
+/* a country's history told in order, in sentences: who held it, who came, why, and what it left. Written from the map's accounts and records. */
+function coStory(n) {
+  const c = n.c, d = coData(n), held = c.held || [], cap = c.cap[0] || "the middle of the country", name = n.title, evHow = {}; (INN[n.id] || []).forEach((l) => { evHow[l.from] = l.how; });
+  const firstY = held.length ? held[0][1] : 99999, early = d.ev.filter((id) => N[id].y[0] < firstY && N[id].y[0] < -1000).sort((a, b) => N[a].y[0] - N[b].y[0]);
+  let before = "";
+  if (early.length) before += early.map((id) => nm(id) + " (" + esc(when(N[id])) + "): " + esc(lcf(N[id].why)) + " " + esc(evHow[id] || "")).join(" ");
+  before += (before ? " " : "") + (held.length ? "The first state the border set draws over " + esc(cap) + " is " + '<b data-go="s' + held[0][0] + '">' + esc(SNAMES[held[0][0]]) + "</b>, from " + esc(fy(held[0][1])) + "." : "The border set draws no state over " + esc(cap) + " until the present one.");
+  const paras = [];
+  ERAS.forEach((r) => {
+    const inE = (y0, y1) => y0 <= r.y[1] && y1 >= r.y[0];
+    const hs = held.filter((x) => inE(x[1], x[2])), evs = d.ev.filter((id) => early.indexOf(id) < 0 && N[id].y[0] >= r.y[0] && N[id].y[0] <= r.y[1]).sort((a, b) => N[a].y[0] - N[b].y[0]);
+    const sameAs = {}; evs.forEach((id) => (OUT[id] || []).forEach((l) => { if (N[l.to].type === "war") sameAs[l.to] = 1; }));
+    const ws = d.wars.filter((id) => !sameAs[id] && N[id].y[0] >= r.y[0] && N[id].y[0] <= r.y[1] && !(INN[id] || []).some((l) => N[l.from].type === "ev")), bts = d.bt.filter((i) => BT[i].y[0] >= r.y[0] && BT[i].y[0] <= r.y[1]), mvs = d.mv.filter((i) => MV[i][0] >= r.y[0] && MV[i][0] <= r.y[1]).sort((a, b) => MV[b][5] - MV[a][5]);
+    if (!evs.length && !ws.length && !bts.length && !mvs.length && hs.length < 2) return;
+    let t = "";
+    const names = hs.map((x) => SNAMES[x[0]]).filter((x, i, a) => a.indexOf(x) === i);
+    if (names.length === 1) t += esc(cap) + " was held by " + esc(names[0]) + ". "; else if (names.length > 1) t += esc(cap) + " passed from " + names.slice(0, -1).map(esc).join(", to ") + ", and then to " + esc(names[names.length - 1]) + ". ";
+    evs.forEach((id) => { const e = N[id]; t += nm(id) + " (" + esc(when(e)) + "): " + esc(lcf(e.why)) + " " + esc(evHow[id] || "") + " " + esc(sents(e.n, 1)) + " "; });
+    ws.forEach((id) => { const w = N[id]; t += nm(id) + " (" + esc(when(w)) + ") was fought in part on this ground" + (w.d.comb ? ", between " + esc(w.d.comb.replace(/ vs\.? /g, " and ")) : "") + (w.d.deaths ? "; " + esc(w.d.deaths) + " people died in it in all" : "") + ". "; });
+    if (mvs.length) t += esc(moveText(MV[mvs[0]])) + (mvs.length > 1 ? " " + (mvs.length - 1) + (mvs.length === 2 ? " other change" : " other changes") + " of land inside the country " + (mvs.length === 2 ? "is" : "are") + " recorded in these years. " : " ");
+    if (bts.length) t += (bts.length === 1 ? "One battle is" : num(bts.length) + " battles are") + " recorded here in these years" + (bts.length ? ", " + (bts.length > 3 ? "among them " : "") + bts.slice(0, 3).map((i) => nm(BT[i].id) + " (" + esc(fy(BT[i].y[0])) + ")").join(", ") : "") + ". ";
+    paras.push('<p class="tell"><b class="lead" data-go="' + r.id + '" style="cursor:pointer">' + esc(r.t) + "</b> <span class=\"mute\">" + esc(fspan(r.y[0], Math.min(r.y[1], NOW))) + ".</span> " + t + "</p>");
+  });
+  return '<div class="seq" style="margin-top:10px"><div class="sl">Before</div><div><p>' + before + '</p></div><div class="sl">Its history</div><div>' + (paras.length ? paras.join("") : "<p>Nothing on the map is placed here yet beyond the states that held it.</p>") + "</div></div>";
+}
+/* castles and forts with no date in their record: read from the Wars map's file only when asked for, because the file is 33 MB */
+let fortState = 0;
+function loadForts(on) {
+  if (!on) { if (map.getLayer("wi-fort")) map.setLayoutProperty("wi-fort", "visibility", "none"); return; }
+  if (fortState === 2) { map.setLayoutProperty("wi-fort", "visibility", "visible"); return; } if (fortState === 1) return; fortState = 1;
+  const lab = $("#fortlab"); if (lab) lab.textContent = " reading the file\u2026";
+  fetch("https://welcometoyourgalaxy.github.io/culprits-tiles-more/military/kinds/forts.geojson").then((r) => r.json()).then((gj) => {
+    const fs = gj.features.filter((f) => f.geometry && !f.properties.opened && !f.properties.closed).map((f) => ({ type: "Feature", geometry: f.geometry, properties: { n: f.properties.name || f.properties.kind, k: f.properties.kind, c: f.properties.country, w: f.properties.wikidata } }));
+    map.addSource("wi-fort", { type: "geojson", data: FC(fs) });
+    map.addLayer({ id: "wi-fort", type: "circle", source: "wi-fort", minzoom: 3, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 1.2, 8, 4], "circle-color": "#a59a8e", "circle-opacity": 0.75 } }, "wi-rec");
+    map.on("click", "wi-fort", (ev) => { const p = ev.features[0].properties; pause(); popup(ev.lngLat, '<div class="pp"><h4>' + esc(p.n) + '</h4><div style="font-size:12.2px;margin:4px 0">' + esc([p.k, p.c].filter(Boolean).join("; ")) + '. No date is recorded for it, so it is shown in every year.</div><div class="mute" style="font-size:11px">Record from Wikidata' + (p.w ? ': <a href="' + esc(p.w) + '" target="_blank" rel="noopener" style="color:var(--accent-hi)">open it</a>' : "") + ".</div></div>"); });
+    fortState = 2; if (lab) lab.textContent = " " + num(fs.length) + " shown from zoom 3";
+  }).catch(() => { fortState = 0; if (lab) lab.textContent = " could not be read"; });
+}
 function openCountry(n) {
   const c = n.c, d = coData(n), held = c.held || [], cap = c.cap[0] || "its centre";
   let h = '<div class="hp"><div class="hp-k">Country today' + (c.cap[0] ? " &middot; capital " + esc(c.cap[0]) : "") + (c.pop ? " &middot; about " + esc(c.pop >= 1e6 ? (c.pop / 1e6).toFixed(c.pop >= 1e7 ? 0 : 1) + " million" : num(c.pop)) + " people" : "") + "</div><h3>" + esc(n.title) + '</h3><figure id="pic"></figure>';
   if (n.s) h += '<p class="why">' + esc(n.s) + "</p>";
+  h += coStory(n);
+  h += '<div class="hp-h">The Records Behind This</div>';
   /* the lead: the count of everything the map holds about this ground */
   const first = held[0], uniq = held.map((x) => x[0]).filter((x, i, a) => a.indexOf(x) === i);
   h += '<p class="kv">' + (first ? uniq.length + (uniq.length === 1 ? " state" : " states") + " in the border set held " + esc(cap) + " at one time or another, the first of them " + esc(SNAMES[first[0]]) + " from " + esc(fy(first[1])) + ". " : "The border set draws no state over " + esc(cap) + " before the present. ") + (d.ev.length ? d.ev.length + (d.ev.length === 1 ? " invasion" : " invasions") + " with a written account crossed what is now " + esc(n.title) + ". " : "No invasion with a written account crosses it yet. ") + (d.bt.length ? num(d.bt.length) + " recorded battles were fought on it" : "No recorded battle is placed on it") + (d.mv.length ? ", and land inside it changed hands between states " + num(d.mv.length) + " times." : ".") + "</p>";
@@ -935,7 +985,7 @@ function speedBy(d) { const sel = $("#tlSpeed"); sel.selectedIndex = clamp(sel.s
 /* ---------- left panel ---------- */
 const TABS = [["ev", "Invasions"], ["era", "Moments"], ["pe", "People"], ["en", "Things"], ["st", "States"], ["co", "Countries"], ["war", "Wars"], ["bt", "Battles"]];
 function buildKey() {
-  let h = '<div class="psec" style="margin-top:6px">Ask How Two Things Are Connected</div><input id="q" class="inp" type="search" placeholder="A name, or two: sugar and haiti" autocomplete="off"><div class="qhelp">Start typing and matching names appear; a few letters are enough. Pick one to open it. For two things, type both: the word &ldquo;and&rdquo; is optional when both names are written out (<i>potato ireland</i>), and needed, or a comma, when you type only part of each (<i>pot and irel</i>). The map then explains how they are connected and draws it.</div><div id="hits"></div>';
+  let h = '<div class="psec" style="margin-top:6px">Find Anything on the Map</div><input id="q" class="inp" type="search" placeholder="A name: Haiti, sugar, Hastings" autocomplete="off"><div class="qhelp">Start typing and matching names appear; a few letters are enough. Invasions, countries, states, people, wars, battles, holidays and things can all be found. Pick one to open it.</div><div id="hits"></div>';
   h += '<div class="psec">Everything on the Map</div><div class="tabs">' + TABS.map((t) => '<button class="btn" data-tab="' + t[0] + '">' + t[1] + "</button>").join("") + '</div><div id="ilist" class="scroll"></div>';
   $("#keyBody").innerHTML = h;
   const q = $("#q");
@@ -963,12 +1013,12 @@ function drawIndex() {
 function buildTr() {
   let h = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (BM.current() === b[0] ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>";
   h += '<div class="psec">Globe</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Round</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>';
-  h += '<div class="psec">On the Map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["bt", "Battles (" + num(BT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
+  h += '<div class="psec">On the Map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["bt", "Battles (" + num(BT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000; reads a 33 MB file)<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
   h += '<div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d3"></i>A battle, shown for a few years after it was fought</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div></div>';
   $("#trBody").innerHTML = h;
   $$("#trBody input[name=bm]").forEach((r) => { r.onchange = () => BM.set(r.value); });
   $$("#trBody [data-proj]").forEach((b) => { b.onclick = () => { setProj(b.dataset.proj); setTimeout(() => { if (A.ev && !A.done) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 800); else wholeWorld(map.getCenter().lng); }, 80); }; });
-  $$("#trBody [data-c]").forEach((c) => { c.onchange = () => { S[c.dataset.c] = c.checked; vis(); }; });
+  $$("#trBody [data-c]").forEach((c) => { c.onchange = () => { S[c.dataset.c] = c.checked; if (c.dataset.c === "fortu") loadForts(c.checked); else vis(); }; });
 }
 
 /* ---------- sky ---------- */
@@ -985,7 +1035,7 @@ drawSky(); addEventListener("resize", drawSky);
 function buildMore() {
   $("#about").innerHTML += "<h3>Wars, Battles and Pirate Attacks</h3><p>Three sets of records made by others are on the map beside its own accounts. <b>Battles:</b> " + num(BT.length) + " battles, sieges and other armed clashes that DBpedia and Wikidata give both a place and a year, shown as small dots for a few years after each was fought. <b>Wars:</b> the " + WARS.length + " wars on Wikipedia's list of wars by death toll, each with its toll, its sides and the opening of its Wikipedia article, drawn as the lower row of bars on the timeline. These were moved here from the Wars, Militaries and Weapons map, which now covers the present. <b>Pirate attacks:</b> " + num(PI.length) + " attacks on ships from 1993 to 2020. All three can be searched by name and switched off in the panel on the right.</p>";
   $("#about").innerHTML += "<h3>Countries of Today</h3><p>Each of " + CO.length + " countries and territories has its own page, opened from the Countries tab, the search box, or by clicking the map and choosing &ldquo;Today this is &hellip;&rdquo;. A page lists, in order, every state the border set draws over the present capital, then period by period the invasions that crossed the country, the wars and battles fought on it and the land that changed hands inside it, and ends with the present. These pages are put together from the map's records, not written by hand, so a country is only as well covered as the records are.</p><h3>Older Records From the Wars Map</h3><p>" + num(REC.length) + " dated records from before 2020 are copied from the files of the Wars, Militaries and Weapons map: terrorist attacks, nuclear explosions, military units, bases, and castles and forts. Armed clashes from 1989 to 2019 are shown as one circle per half-degree square per year (" + num(CL.length) + " circles). Units, bases and forts start switched off because there are so many. About 73,000 castles and forts and most bases have no date in their record, so they cannot be placed in time and remain only on that map.</p>";
-  $("#method").innerHTML += "<h3>How the Search Explains a Connection</h3><p>Every account, person and thing carries hand-written links, each a sentence saying how one led to another. Asked about two names, the map looks for the chain of such links with the fewest steps, the smallest jumps in time and distance, and no detour through a state or country where a written account will do. It follows causes forward first; if neither thing led to the other, it looks for what both came from or both fed into. Ties of place (a route crossing a country, a battle inside a war) are used to join things but are never described as causes. The answer is then written from those link sentences. It is only as good as the links: where none has been written, it says so.</p><h3>Countries</h3><p>Outlines and capitals: Natural Earth (public domain). Who held each capital: every outline in the Cliopatria border set that contains the capital's present position. Refugee figures: UNHCR Refugee Data Finder, end of 2024. Alliances: Wikidata.</p><h3>Battles</h3><p>From DBpedia (every military conflict with coordinates) and Wikidata (every item that is a battle, or a kind of battle, with coordinates), joined on the Wikipedia article they share. These are the two sources behind the <a href='https://battles.nodegoat.net/' target='_blank' rel='noopener'>nodegoat map of battles</a>, read directly; nodegoat's own file is not offered for download. " + num(X.battlesNoDate || 0) + " records with a place but no year could not be put on a timeline and are left off. A battle is tied to a war or an account only where its record names that war. Both sources are built from Wikipedia, so they share its gaps: Europe and North America since 1500 are covered far more thickly than anywhere else.</p><h3>Wars by Death Toll</h3><p>Wikipedia, List of wars by death toll (CC BY-SA 4.0), as read " + esc(X.warsRead || "") + ", with the sources the list cites for each toll. Each war's dot is a handle for the war, not a battle site.</p><h3>Pirate Attacks</h3><p>Benden, Feng and Wang, Crime at Sea: A Global Database of Maritime Pirate Attacks (1993&ndash;2020), Journal of Open Humanities Data, 2021 (CC BY 4.0), from International Maritime Bureau reports.</p><h3>Deaths in War</h3><p>The range of 150 million to 1 billion is from Chris Hedges, What Every Person Should Know About War (2003).</p>";
+  $("#method").innerHTML += "<h3>Countries</h3><p>Outlines and capitals: Natural Earth (public domain). Who held each capital: every outline in the Cliopatria border set that contains the capital's present position. Refugee figures: UNHCR Refugee Data Finder, end of 2024. Alliances: Wikidata.</p><h3>Battles</h3><p>From DBpedia (every military conflict with coordinates) and Wikidata (every item that is a battle, or a kind of battle, with coordinates), joined on the Wikipedia article they share. These are the two sources behind the <a href='https://battles.nodegoat.net/' target='_blank' rel='noopener'>nodegoat map of battles</a>, read directly; nodegoat's own file is not offered for download. " + num(X.battlesNoDate || 0) + " records with a place but no year could not be put on a timeline and are left off. A battle is tied to a war or an account only where its record names that war. Both sources are built from Wikipedia, so they share its gaps: Europe and North America since 1500 are covered far more thickly than anywhere else.</p><h3>Wars by Death Toll</h3><p>Wikipedia, List of wars by death toll (CC BY-SA 4.0), as read " + esc(X.warsRead || "") + ", with the sources the list cites for each toll. Each war's dot is a handle for the war, not a battle site.</p><h3>Pirate Attacks</h3><p>Benden, Feng and Wang, Crime at Sea: A Global Database of Maritime Pirate Attacks (1993&ndash;2020), Journal of Open Humanities Data, 2021 (CC BY 4.0), from International Maritime Bureau reports.</p><h3>Deaths in War</h3><p>The range of 150 million to 1 billion is from Chris Hedges, What Every Person Should Know About War (2003).</p>";
 }
 
 /* ---------- the figures in the opening box ---------- */
@@ -999,9 +1049,18 @@ function buildStat() {
   const line = wr.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + (Hh - 12 - (v / mw) * (Hh - 16)).toFixed(1)).join("");
   let ticks = ""; for (let y = 1500; y <= 2000; y += 100) ticks += '<text x="' + x(y - Y0).toFixed(1) + '" y="' + (Hh - 1) + '" font-size="9.5" fill="#a9a3ad">' + y + "</text>";
   const top = bt.map((v, i) => [v, i + Y0]).sort((a, b) => b[0] - a[0]).slice(0, 3);
+  /* the same count set against how many people were alive and how many states there were to fight */
+  const POP = X.pop || [], popAt = (y) => { let a = POP[0], b = POP[POP.length - 1]; for (let i = 1; i < POP.length; i++) if (POP[i][0] >= y) { a = POP[i - 1]; b = POP[i]; break; } return a[1] + (b[1] - a[1]) * clamp((y - a[0]) / ((b[0] - a[0]) || 1), 0, 1); };
+  const st = []; for (let y = Y0; y <= Y1; y++) st.push(recsAt(y).length);
+  const dec = (f) => { const o = []; for (let i = 0; i < n; i += 10) { let v = 0; for (let j = i; j < Math.min(n, i + 10); j++) v += f(j); o.push(v); } return o; };
+  const mini = (vals, col) => { const m = Math.max.apply(null, vals) || 1, w = 200, hh = 44; return '<svg viewBox="0 0 ' + w + " " + hh + '" preserveAspectRatio="none"><path d="' + vals.map((v, i) => (i ? "L" : "M") + ((i / (vals.length - 1)) * w).toFixed(1) + " " + (hh - 3 - (v / m) * (hh - 6)).toFixed(1)).join("") + '" fill="none" stroke="' + col + '" stroke-width="1.3"/></svg>'; };
+  const perPop = dec((i) => bt[i] / (popAt(i + Y0) / 1e8)), perSt = dec((i) => (st[i] ? bt[i] / (st[i] / 100) : 0)), perBoth = dec((i) => (st[i] ? bt[i] / (popAt(i + Y0) / 1e8) / (st[i] / 100) : 0));
+  const pk = (a) => { let m = 0; a.forEach((v, i) => { if (v > a[m]) m = i; }); return Y0 + m * 10 + "s"; };
+  const minis = '<div class="minis"><div>' + mini(perPop, "#d9a39a") + "Battles per decade for every 100 million people alive. Highest in the " + pk(perPop) + ".</div><div>" + mini(perSt, "#b9c3cf") + "Battles per decade for every 100 states on the map that year. Highest in the " + pk(perSt) + ".</div><div>" + mini(perBoth, "#cdb7b0") + "Weighted by both people and states. Highest in the " + pk(perBoth) + ".</div></div>" +
+    '<p class="cap">The three small lines run from 1500 to 2020, left to right. World population: Our World in Data (HYDE, Gapminder and UN figures), about ' + (popAt(1500) / 1e6).toFixed(0) + " million in 1500 and " + (popAt(2020) / 1e9).toFixed(1) + " billion in 2020. States: the count of separate states in the border set each year, from " + st[0] + " in 1500 to " + st[n - 1] + " in 2020. No yearly count of war deaths back to 1500 is on the map, so these weight battles, not deaths.</p>";
   el.innerHTML = '<p class="big">Estimates of the number of people killed in wars through all of human history run from 150 million to 1 billion. <span class="mute" style="font-size:12px">Chris Hedges, <a href="https://www.nytimes.com/2003/07/06/books/chapters/what-every-person-should-know-about-war.html" target="_blank" rel="noopener">What Every Person Should Know About War</a>, 2003.</span></p>' +
     '<svg viewBox="0 0 ' + W + " " + Hh + '" preserveAspectRatio="none" role="img" aria-label="Battles recorded per year and wars under way per year, 1500 to 2020">' + bars + '<path d="' + line + '" fill="none" stroke="#e6e2ea" stroke-width="1.1"/>' + ticks + "</svg>" +
-    '<p class="cap"><b style="font-weight:400;color:#d9a39a">Bars:</b> battles and other armed clashes recorded for each year from 1500 to 2020, out of the ' + num(BT.length) + " on this map (most in " + top.map((t) => t[1] + " with " + t[0]).join(", ") + '). <b style="font-weight:400;color:#e6e2ea">Line:</b> how many of the ' + WARS.length + ' wars on Wikipedia\'s list by death toll were under way (at most ' + mw + ' at once). Both are counts of what has been recorded, and recent centuries are far better recorded. A fuller count of this kind, of every pair of sides at war in each year from 1500 to 2020, is in Bajpai and Singh, <a href="https://www.researchgate.net/publication/353053943_Temporal_Analysis_of_Worldwide_War" target="_blank" rel="noopener">Temporal Analysis of Worldwide War</a> (2021), whose curve peaks in 1914, in 1945 and, highest of all, after 2001.</p>';
+    '<p class="cap"><b style="font-weight:400;color:#d9a39a">Bars:</b> battles and other armed clashes recorded for each year from 1500 to 2020, out of the ' + num(BT.length) + " on this map (most in " + top.map((t) => t[1] + " with " + t[0]).join(", ") + '). <b style="font-weight:400;color:#e6e2ea">Line:</b> how many of the ' + WARS.length + ' wars on Wikipedia\'s list by death toll were under way (at most ' + mw + ' at once). Both are counts of what has been recorded, and recent centuries are far better recorded. A fuller count of this kind, of every pair of sides at war in each year from 1500 to 2020, is in Bajpai and Singh, <a href="https://www.researchgate.net/publication/353053943_Temporal_Analysis_of_Worldwide_War" target="_blank" rel="noopener">Temporal Analysis of Worldwide War</a> (2021), whose curve peaks in 1914, in 1945 and, highest of all, after 2001.</p>' + minis;
 }
 
 /* ---------- about and method ---------- */
@@ -1011,7 +1070,7 @@ function buildInfo() {
     "<p>History is usually handed over in pieces: a war here, a king there, a date to memorise. The pieces are rarely joined, so it is hard to see what any of them has to do with the street you live on. This map joins them. It follows one thread, who invaded whom, from the first humans to this year, and for each invasion it says three things in order: what came before and why it happened, what was done, and what it set up next.</p>" +
     "<p>Invasions are the thread because they are how most of today's borders, languages, religions and populations came to be where they are. Following them brings in the rest of world history along the way: the trade routes that made a place worth taking, the diseases that travelled with armies, the treaties and organisations built afterwards to stop the next war.</p>" +
     "<h3>Two Ways to Watch</h3><ul><li><b>All of history.</b> The years run forward on a flat map of the whole world. Borders move year by year. Every invasion under way is drawn at the same moment, and the list on the right names each one and gives its reason. A ring marks each place where land passed from one state to another; click it to see who gained and who lost.</li><li><b>Major events, one by one.</b> The invasions with a full written account, followed in order, with the map moving to each.</li></ul>" +
-    "<h3>How to Use It</h3><ul><li><b>Scroll the timeline.</b> Drag the strip along the bottom, or click any point on it, to see the states of that year. The top row of the strip names each period; click a name for a description of the whole world at that time.</li><li><b>Click anything.</b> A dot or route opens the full account of that invasion. A coloured territory gives its name, its recent gains and losses, and a page of its whole history. A ring gives a change of border.</li><li><b>Ask.</b> Type two names in the box on the left and the map draws the chain between them and explains each step, ending with what they have to do with the present.</li><li><b>Follow a thread.</b> Inside any account, &ldquo;Everything this led to&rdquo; lays out all the later events that grew from it.</li><li><b>Keys.</b> Space plays and pauses. Left and right arrows go to the previous or next invasion. Plus and minus change the speed. Escape closes the open box.</li></ul>" +
+    "<h3>How to Use It</h3><ul><li><b>Scroll the timeline.</b> Drag the strip along the bottom, or click any point on it, to see the states of that year. The top row of the strip names each period; click a name for a description of the whole world at that time.</li><li><b>Click anything.</b> A dot or route opens the full account of that invasion. A coloured territory gives its name, its recent gains and losses, and a page of its whole history. A ring gives a change of border.</li><li><b>Find.</b> Type a few letters of any name in the box on the left and pick from the list.</li><li><b>Countries.</b> Click the map and choose &ldquo;Today this is &hellip;&rdquo;, or use the Countries tab, for one country's history from its first recorded state to now.</li><li><b>Follow a thread.</b> Inside any account, &ldquo;Everything this led to&rdquo; lays out all the later events that grew from it.</li><li><b>Keys.</b> Space plays and pauses. Left and right arrows go to the previous or next invasion. Plus and minus change the speed. Escape closes the open box.</li></ul>" +
     "<h3>What Is on It So Far</h3><p>" + nE + " invasions with a full account, " + ERAS.length + " descriptions of the world at one moment, " + nP + " people, " + nT + " connected things (goods, diseases, faiths, languages, organisations, holidays, countries and places) and " + nL + " written links between them. From the border set: " + num(ST.length) + " states with " + num(RC.length) + " dated outlines, and " + num(MV.length) + " changes of land from one state to another. The written accounts still cover only a small share of those changes. Most wars inside Africa, Southeast Asia and the Americas before 1500, the wars among India's regional kingdoms, and many civil wars of the twentieth century have no account yet. A change of border with no account near it is often a change of dynasty or of name inside the same country, which the border set records as one state replacing another.</p>";
   $("#method").innerHTML = "<h2>Method and Sources</h2>" +
     "<h3>What Counts as an Invasion</h3><p>An armed or forced move by one people or state into land held by another, with the aim of ruling it, settling it or taking from it. The earliest entries (the spread of modern humans, of farmers, of steppe herders, of Bantu-speaking and Austronesian peoples) were slow movements of families, not armies. They are included because they decided who lived where before states existed. Two entries are marked as consequences, not invasions: the Black Death and the founding of the United Nations. They are included because the events on either side of them cannot be explained without them.</p>" +
