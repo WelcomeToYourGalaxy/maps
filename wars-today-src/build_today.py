@@ -52,6 +52,17 @@ for r in J("t_props.json")["results"]["bindings"]:
     if not any(x[0] == v for x in c["props"][k]): c["props"][k].append([v, pt])
 def yr(s):
     m = re.match(r"^(-?\d+)-", s or ""); return int(m.group(1)) if m else None
+# organisations with no English name in Wikidata: the name it has in another language, said to be so
+LANG = {"fr": "French", "it": "Italian", "ca": "Catalan", "ru": "Russian", "fi": "Finnish", "he": "Hebrew", "id": "Indonesian", "bg": "Bulgarian", "nl": "Dutch", "cs": "Czech", "ro": "Romanian", "es": "Spanish", "de": "German", "ar": "Arabic", "pt": "Portuguese", "tr": "Turkish"}
+other = collections.defaultdict(dict)
+for r in J("t_labels.json")["results"]["bindings"]:
+    o = other[r["o"]["value"]]; lg = r["l"]["xml:lang"]; o.setdefault("l", {}).setdefault(lg, r["l"]["value"])
+    if "d" in r and r["d"].get("xml:lang") == lg: o.setdefault("d", {})[lg] = r["d"]["value"]
+for q, c in core.items():
+    if "l" in c or q not in other: continue
+    L = other[q]["l"]; lg = next((x for x in ("fr", "es", "it", "de", "pt", "ca", "nl") if x in L), sorted(L)[0])
+    c["l"] = L[lg]; c["lang"] = LANG.get(lg, lg)
+    if other[q].get("d", {}).get(lg): c["d"] = other[q]["d"][lg]
 feats = []; unplaced = []; nolabel = 0; seen_at = collections.Counter()
 for c in sorted(core.values(), key=lambda c: c.get("l", "")):
     if "l" not in c: nolabel += 1; continue
@@ -62,6 +73,7 @@ for c in sorted(core.values(), key=lambda c: c.get("l", "")):
         if hit: at, how = hit[1], txt.format(hit[0]); break
     inc, dis = yr(c.get("inc")), yr(c.get("dis"))
     parts = []
+    if c.get("lang"): parts.append("Wikidata has no English name for it; this is its name in %s." % c["lang"])
     if c.get("d"): parts.append(c["d"][0].upper() + c["d"][1:] + ".")
     if inc: parts.append("Founded in %d%s." % (inc, (", dissolved in %d" % dis) if dis else ""))
     elif dis: parts.append("Dissolved in %d." % dis)
@@ -77,7 +89,7 @@ for c in sorted(core.values(), key=lambda c: c.get("l", "")):
         p["position"] += " Moved a little aside so that it does not sit under others placed at the same point."
     feats.append({"type": "Feature", "properties": {k: v for k, v in p.items() if v not in (None, "")}, "geometry": {"type": "Point", "coordinates": [round(at[0], 4), round(at[1], 4)]}})
 TERR = {"type": "FeatureCollection", "source": "Wikidata (CC0)", "made": READ, "unplaced": sorted(unplaced), "features": feats}
-print("organisations", len(core), "no English name", nolabel, "placed", len(feats), "no place", len(unplaced), collections.Counter(f["properties"]["group"] for f in feats))
+print("organisations", len(core), "no name in any language", nolabel, "placed", len(feats), "no place", len(unplaced), collections.Counter(f["properties"]["group"] for f in feats))
 # ---------- patch the page ----------
 path = sys.argv[1]; s = open(path, encoding="utf8").read()
 def rep(a, b):
@@ -139,6 +151,19 @@ async function loadUnhcr(r) {
 async function loadAlliances(r) {''')
     rep('''  if (row.id === "storage") return''', '''  if (row.box === "terror") return `<div class="ch-pop"><h3>${esc(p.name)}</h3>${p.short ? `<div class="meta">${esc(p.short)}</div>` : ""}${tag(p.group)}<p>${esc(p.description)}</p>${p.position ? `<p class="where">${esc(p.position)}</p>` : ""}<div class="src">Sources<ul><li><a href="${esc(p.wikidata)}" target="_blank" rel="noopener">Wikidata</a> (CC0), read ${esc(TERR.made)}</li>${p.wikipedia ? `<li>${linkify(p.wikipedia)}</li>` : ""}</ul></div></div>`;
   if (row.id === "storage") return''')
+if "/*TODAY2*/" not in s:   # the past moved out: closed bases, disbanded units and former alliance memberships are on who_invaded_whom.html
+    rep("async function loadKinds(r) {", "/*TODAY2*/\nasync function loadKinds(r) {")
+    rep("    const c = coordsOf(f); if (!c) continue; const p = f.properties || {};\n    const yr = r.year(p);", "    const c = coordsOf(f); if (!c) continue; const p = f.properties || {};\n    if (/^k_(bases|air|naval)$/.test(r.id) && (p.closed || /closed|no longer in use/i.test(String(p.status || \"\")))) continue;\n    const yr = r.year(p);")
+    for t in ("Army bases, barracks, garrisons, armouries and depots", "Air bases and military airfields", "Naval bases and stations"):
+        rep('title: "%s, in use and closed"' % t, 'title: "%s, in use"' % t)
+    rep("    const c = coordsOf(f); if (!c) continue; const p = f.properties || {};\n    const yr = r.year ? r.year(p) : [null, null];", "    const c = coordsOf(f); if (!c) continue; const p = f.properties || {};\n    if (r.keep && !r.keep(p)) continue;\n    const yr = r.year ? r.year(p) : [null, null];")
+    rep('title: "Military units at their headquarters, active and disbanded (Wikidata)", col: "#7fa0e0",', 'title: "Military units at their headquarters, active or with no end recorded (Wikidata)", col: "#7fa0e0", keep: (p) => p.disbanded == null || p.disbanded === "",')
+    rep("Disbanded units are rings.", "Disbanded units, closed bases and past alliance memberships are on the Who Invaded Whom map.")
+    rep('title: "Military alliances each state belongs to, now and in the past (Wikidata)"', 'title: "Military alliances each state belongs to now (Wikidata)"')
+    rep('if (v == null || v === "never a member" || v === 0 || v === "0") continue;', 'if (v == null || v === "never a member" || v === "former member" || v === 0 || v === "0") continue;')
+    rep('const list = String(p.list || "").split("\\n").filter(Boolean);', 'const list = String(p.list || "").split("\\n").filter((l) => l && /to now/.test(l));')
+    rep("<p>Memberships Wikidata records, with the years:</p>", "<p>Memberships Wikidata records as current, with the year each began:</p>")
+    rep('[[BLUE_RAMP[3], "member now"], [BLUE_RAMP[1], "former member"]]', '[[BLUE_RAMP[3], "member now"]]')
 s = re.sub(r"/\*REF\*/.*?/\*REF\*/", lambda m: "/*REF*/" + json.dumps(REF, ensure_ascii=False, separators=(",", ":")) + "/*REF*/", s, count=1, flags=re.S)
 s = re.sub(r"/\*TERR\*/.*?/\*TERR\*/", lambda m: "/*TERR*/" + json.dumps(TERR, ensure_ascii=False, separators=(",", ":")) + "/*TERR*/", s, count=1, flags=re.S)
 open(path, "w", encoding="utf8").write(s); print("wrote", path, round(len(s.encode()) / 1e6, 2), "MB")
