@@ -143,6 +143,11 @@ VETO = [
 ]
 
 RX_STRONG, RX_US, RX_ACT, RX_VETO = _rx(STRONG), _rx(US), _rx(ACT), _rx(VETO)
+NEED_PLACE = {"en", "es", "pt", "fr", "de", "it", "nl", "sv", "id"}
+RX_COVERT = _rx(["covert action", "covert operation", "covert operations", "regime change", "us-backed coup",
+                 "extraordinary rendition", "operación encubierta", "cambio de régimen", "operação secreta",
+                 "mudança de regime", "opération secrète", "changement de régime", "operazione segreta",
+                 "cambio di regime", "geheimoperation", "regimewechsel"])
 RX_US_CAPS = re.compile(r"(?<![A-Za-z])U\.?S\.?(?![A-Za-z])")     # "US", "U.S." but not "us"
 
 
@@ -221,12 +226,16 @@ def make_item(title, link, source, dt, lang, pub):
     if not sig:
         return None
     iso = geotag(title)
+    # In languages whose place names are matched well, a headline that names no
+    # foreign country is usually about procurement, budgets or home politics.
+    if not iso and lang in NEED_PLACE and not RX_COVERT.search(title.lower()):
+        return None
     cname, region = COUNTRIES.get(iso, ("", ""))
     return {"title": title[:300], "link": link,
             "date": dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
             "source": source or urlparse(link).netloc, "iso": iso, "country": cname,
             "region": region, "lang": lang, "pub": pub,
-            "pubregion": COUNTRIES.get(pub, ("", "Americas" if pub == "USA" else ""))[1], "sig": sig}
+            "pubregion": COUNTRIES.get(pub, ("", "Americas" if pub == "USA" else ""))[1], "sig": sig, "v": 2}
 
 
 def read_source(src):
@@ -318,12 +327,20 @@ def main():
         old = []
     cut = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).isoformat()
     old = [o for o in old if isinstance(o, dict) and o.get("date", "") >= cut[:19]]
+    regated = []
+    for o in old:
+        if o.get("v") == 2:
+            regated.append(o); continue
+        it = make_item(o["title"], o["link"], o.get("source", ""), datetime.fromisoformat(o["date"].replace("Z", "+00:00")), o.get("lang", "en"), o.get("pub", ""))
+        if it:
+            regated.append(it)
+    old = regated
     out = sorted(dedupe(items + old), key=lambda x: x["date"], reverse=True)[:MAX_ITEMS]
     if not items and old:
         print("nothing fetched; keeping the archive of %d items" % len(old))
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
-    for name, n, note in sorted(report, key=lambda r: -r[1])[:30]:
+    for name, n, note in sorted(report, key=lambda r: -r[1]):
         print("  %-18s %s" % (name, note))
     dead = [r for r in report if "unreachable" in r[2]]
     if dead:
