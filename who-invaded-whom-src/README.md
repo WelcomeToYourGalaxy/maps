@@ -19,3 +19,10 @@
 - Pirate attacks: github.com/newzealandpaul/Maritime-Pirate-Attacks (Benden, Feng and Wang 2021, CC BY 4.0).
 
 `build.py` puts `extra.json` in the page at `/*EXTRA*/`.
+
+## Round six
+
+- `places.json` (from `build_places.py`): today's countries (Natural Earth 50m outlines, simplified; who held each capital, read from the border set), and the dated records older than 2020 copied from the culprits-tiles-more files that the Wars, Militaries and Weapons map reads (attacks, nuclear explosions, units, bases, forts), plus UCDP clashes 1989 to 2019 summed by half-degree square and year.
+- `data/now2.js`: the second pass of each account's "Around You Today" note. **Standard from here on:** a new account's `now` text carries about five or six concrete present-day ties (a word, a border, a holiday, a figure, a dispute still running), the combined length of the first and second pass.
+- `plate.webp` (from `make_plate.py`): the Atlas basemap plate with this map's cartouche.
+- Links marked `loc` (a route crossing a country, a battle inside a war, a state holding a capital) join things but are not followed as causes.
