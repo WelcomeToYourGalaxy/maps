@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Invaded Whom — a world history of invasions, each tied to what caused it and what it caused</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Uncial+Antiqua&display=swap">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div id="sky"><canvas id="skyc"></canvas></div>
+<div id="map"></div>
+
+<div id="key" class="card scroll">
+  <button id="toggleKey" class="tog" type="button" title="Fold this panel away">&minus;</button>
+  <h1>Who Invaded Whom</h1>
+  <p class="lede">World history from the first humans to today, told as one chain of invasions: why each happened, what was done, and what it set up next.</p>
+  <div class="body" id="keyBody"></div>
+</div>
+
+<div id="dock" class="card"></div>
+
+<div id="rcol">
+  <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
+  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><div class="body" id="trBody"></div></div>
+</div>
+
+<div id="det" class="card scroll"><button id="detX" type="button" title="Close">&times;</button><div id="detNav"><button id="detBack" type="button" title="Back">&#8249;</button><button id="detFwd" type="button" title="Forward">&#8250;</button></div><div id="detBody"></div></div>
+
+<div id="tl" class="card">
+  <div class="tl-head">
+    <button id="tlStart" type="button" title="Play from the very beginning">&#9198;</button>
+    <button id="tlPrev" type="button" title="Previous invasion">&#8249;</button>
+    <button id="tlPlay" class="big" type="button">&#9654; Play</button>
+    <button id="tlNext" type="button" title="Next invasion">&#8250;</button>
+    <select id="tlSpeed" title="Speed"><option value="0.5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">2&times; faster</option><option value="4">4&times; faster</option><option value="8">8&times; faster</option></select>
+    <div id="tlYear"></div>
+    <div id="tlEra" title="Open a description of the whole world at this time"></div>
+  </div>
+  <div id="tlScroll"><div id="tlTrack"></div></div>
+</div>
+<button id="worldBtn" type="button" title="Zoom back out to the whole world">Whole world</button>
+
+<div id="veil"></div>
+<div id="intro" class="card scroll">
+  <h2>Who Invaded Whom</h2>
+  <p>Most of what is around you, the country you are in, the language you are reading, the holidays on the calendar, the food in the kitchen, is where it is because at some point one people moved in on another.</p>
+  <p>This map plays that history from the first humans to this year. Each invasion grows across the map along its route, with a one-line reason. Click it for the full account: what came before, what was done, and what it led to. The strip along the bottom is the timeline; its top row opens a description of the whole world at any period.</p>
+  <p>The search box on the left answers questions of the form &ldquo;what does this have to do with that?&rdquo; and draws the answer on the map.</p>
+  <div class="go"><button class="btn" id="goFree" type="button">Explore on my own</button><button class="btn" id="go1492" type="button">&#9654; Play from 1492</button><button class="btn on" id="goPlay" type="button">&#9654; Play from the beginning</button></div>
+</div>
+
+<div id="about" class="card scroll full"></div><button id="aboutX" class="btn fullX" type="button">Close</button>
+<div id="method" class="card scroll full"></div><button id="methodX" class="btn fullX" type="button">Close</button>
+<div id="ttip"></div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+/*ENGINE*/
+<script>
+window.WI = { P: {}, events: [], eras: [], ents: [], snaps: /*SNAPS*/ };
+/*DATA*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
