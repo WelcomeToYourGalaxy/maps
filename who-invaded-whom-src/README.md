@@ -9,3 +9,13 @@
 - `snaps_early.json` — five pictures of the world's peoples before 3400 BCE, packed from github.com/aourednik/historical-basemaps (GPL-3.0) with `pack_borders.py`.
 - `engine.html` — the basemap code shared with the other maps (copied from medical_industry.html).
 - `app.js`, `style.css`, `page.html` — the map itself.
+
+## Outside data sets (round five)
+
+`extra.json` is made by `build_extra.py` from query results that are not kept in the repo (about 40 MB):
+
+- Battles: DBpedia (`fetch/dbp.py`, `fetch/dbp2.py`: every `dbo:MilitaryConflict`, with coordinates, date, result, sides and parent war) and Wikidata (`fetch/q.sh` with the query in `build_extra.py`'s header: every instance of battle, Q178561, or a subclass, with coordinates). Joined on the Wikipedia article. Records with no year are left out and counted.
+- Wars: the list that used to sit in `wars_militaries_weapons.html` (Wikipedia, List of wars by death toll, read 19 October 2026). That page now keeps only wars still being fought or ended since 2020.
+- Pirate attacks: github.com/newzealandpaul/Maritime-Pirate-Attacks (Benden, Feng and Wang 2021, CC BY 4.0).
+
+`build.py` puts `extra.json` in the page at `/*EXTRA*/`.
