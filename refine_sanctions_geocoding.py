@@ -30,6 +30,13 @@ Options
     --limit 5000    stop after this many addresses this run
     --rebuild       skip geocoding and just rebuild the data files from
                     whatever progress has already been saved
+    --check         ask the geocoder five addresses whose answers are not in
+                    doubt, print what comes back, and stop. Run this first if
+                    the hit rate looks wrong
+    --tier city     which addresses to work on. city is the default and is where
+                    the gain is; country are the ones nothing could place at all
+    --retry-misses  try again on addresses recorded earlier as no match, for
+                    instance after the geocoder had been refusing requests
 """
 
 import argparse, gzip, json, math, os, queue, random, re, sys, threading, time
@@ -64,9 +71,30 @@ def download_inputs():
     os.makedirs(CACHE, exist_ok=True)
     out = {}
     meta_path = os.path.join(CACHE, "meta.json")
-    if not os.path.exists(meta_path):
-        log("downloading meta.json")
-        open(meta_path, "wb").write(fetch(BASE + "meta.json"))
+    # Always take meta.json fresh. If the map has been rebuilt since this cache
+    # was filled, the cached shards hold superseded coordinates, and rebuilding
+    # from them would push stale positions back onto the map.
+    live = None
+    try:
+        live = json.loads(fetch(BASE + "meta.json").decode("utf-8"))
+    except Exception as e:
+        log("could not check for a newer build (%s) — using what is cached" % e)
+    if live is not None:
+        old = None
+        if os.path.exists(meta_path):
+            try:
+                old = json.load(open(meta_path, encoding="utf-8"))
+            except Exception:
+                old = None
+        def fp(m): return (m or {}).get("stamp") or (m or {}).get("built")
+        if old is not None and fp(old) != fp(live):
+            log("the map has been rebuilt since this cache was filled (%s);"
+                " clearing it so this run works from the current data" % fp(live))
+            for name in SHARDS:
+                f = os.path.join(CACHE, name + ".json.gz")
+                if os.path.exists(f):
+                    os.remove(f)
+        open(meta_path, "w", encoding="utf-8").write(json.dumps(live, ensure_ascii=False))
     out["meta"] = json.load(open(meta_path, encoding="utf-8"))
     for name in SHARDS:
         p = os.path.join(CACHE, name + ".json.gz")
@@ -108,22 +136,25 @@ def tail(a, n=2):
 
 
 def ask(text, rate_lock):
-    """One geocoder call, with backoff. Returns the first feature or None."""
+    """One geocoder call. Returns (status, feature). status is 'ok' when the
+    geocoder answered — feature may still be None, meaning it knows of no such
+    place — or 'err' when the request itself failed, which is not the address's
+    fault and must be tried again rather than written off."""
+    last = ""
     for attempt in range(4):
         with rate_lock:
             pass
         try:
             raw = fetch(PHOTON + urllib.parse.quote(text[:200]), timeout=30)
             feats = json.loads(raw).get("features") or []
-            return feats[0] if feats else None
+            return ("ok", feats[0] if feats else None)
         except Exception as e:
-            if "429" in str(e):
-                time.sleep(2 + attempt * 3 + random.random())
-            elif attempt == 3:
-                return None
+            last = str(e)
+            if "429" in last or "503" in last or "403" in last:
+                time.sleep(4 + attempt * 6 + random.random() * 2)
             else:
                 time.sleep(1 + attempt)
-    return None
+    return ("err", None)
 
 
 class Pacer:
@@ -144,36 +175,51 @@ class Pacer:
         return False
 
 
-def targets_from(data):
-    """Every address whose point is not already street level, with its countries."""
-    want = {}
+def targets_from(data, tier="all"):
+    """Every address whose point is not already street level, with its countries.
+
+    Ordered by what stands to gain most: an address already resolved to a city
+    usually carries a street that a geocoder can find, so those come first. An
+    address sitting on a country centre is there because nothing could resolve
+    it, and most of those are post-office boxes and descriptions, so they come
+    last."""
+    want, best = {}, {}
     for name in SHARDS:
         for r in data.get(name) or []:
             if r[2] == 0 or not r[6]:
                 continue
             ccs = [c.strip().upper() for c in (r[10] or "").split(";") if c.strip()]
             want.setdefault(r[6], set()).update(ccs)
-    # the worst-placed first, so a short run still helps the map most
-    order = {}
-    for name in SHARDS:
-        for r in data.get(name) or []:
-            if r[6] in want:
-                order[r[6]] = min(order.get(r[6], 9), 0 if r[2] == 2 else 1)
-    return sorted(((a, sorted(c)) for a, c in want.items()), key=lambda t: order.get(t[0], 9))
+            best[r[6]] = min(best.get(r[6], 9), r[2])
+    # 1 = city, 2 = state or province, 3 = country only
+    keep = {"city": {1}, "state": {2}, "country": {3}, "all": {1, 2, 3}}[tier]
+    rank = {1: 0, 2: 1, 3: 2}
+    out = [(a, sorted(c)) for a, c in want.items() if best.get(a, 9) in keep]
+    return sorted(out, key=lambda t: rank.get(best.get(t[0], 9), 9))
 
 
-def geocode_all(data, rate, limit):
-    done = set()
+def geocode_all(data, rate, limit, tier="all", retry_misses=False):
+    done, errs, miss = set(), 0, 0
     if os.path.exists(PROGRESS):
         for line in open(PROGRESS, encoding="utf-8"):
             try:
-                done.add(json.loads(line)["a"])
+                r = json.loads(line)
             except Exception:
-                pass
-    todo = [t for t in targets_from(data) if t[0] not in done]
+                continue          # a half-written last line, from a crash
+            st = r.get("s")
+            if st == "err":
+                errs += 1         # a failed request: always worth another go
+                continue
+            if st == "miss":
+                miss += 1
+                if retry_misses:
+                    continue
+            done.add(r["a"])
+    todo = [t for t in targets_from(data, tier) if t[0] not in done]
     if limit:
         todo = todo[:limit]
-    log("%d addresses to look up (%d already done)" % (len(todo), len(done)))
+    log("%d addresses to look up (%d already settled, %d failed requests to retry%s)"
+        % (len(todo), len(done), errs, ", %d earlier misses being retried" % miss if retry_misses else ""))
     if not todo:
         return
     pacer = Pacer(rate)
@@ -182,7 +228,7 @@ def geocode_all(data, rate, limit):
         q.put(t)
     fh = open(PROGRESS, "a", encoding="utf-8")
     lock = threading.Lock()
-    counts = {"street": 0, "city": 0, "miss": 0}
+    counts = {"street": 0, "city": 0, "miss": 0, "failed": 0}
     t0 = time.time()
 
     def accept(f, ccs, qn, want_street):
@@ -210,29 +256,40 @@ def geocode_all(data, rate, limit):
             rec = {"a": addr, "s": "miss"}
             cq = clean(addr)
             qn = norm(cq)
-            f = ask(cq, pacer) if cq else None
+            st, f = ask(cq, pacer) if cq else ("ok", None)
             hit = accept(f, ccs, qn, True) if f else None
             if hit is None and f:
                 hit = accept(f, ccs, qn, False)
             if hit is None:
-                f2 = ask(tail(cq or addr, 2), pacer)
+                st2, f2 = ask(tail(cq or addr, 2), pacer)
+                if st2 == "err":
+                    st = "err"
                 if f2:
                     hit = accept(f2, ccs, qn, False)
             if hit:
                 rec.update(s="ok", lat=hit[0], lon=hit[1], q=hit[2])
+            elif st == "err":
+                rec["s"] = "err"
             with lock:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                fh.flush()        # a pulled cable then costs one line, not two hundred
                 if rec["s"] == "ok":
                     counts["street" if rec["q"] == 0 else "city"] += 1
+                elif rec["s"] == "err":
+                    counts["failed"] += 1
                 else:
                     counts["miss"] += 1
                 n = sum(counts.values())
-                if n % 200 == 0:
-                    fh.flush()
+                if n % 100 == 0:
                     el = time.time() - t0
                     left = (len(todo) - n) * el / max(1, n)
-                    log("  %d/%d  street %d  city %d  no match %d  ~%d min left"
-                        % (n, len(todo), counts["street"], counts["city"], counts["miss"], left / 60))
+                    log("  %d/%d  street %d  city %d  no match %d  request failed %d  ~%d min left"
+                        % (n, len(todo), counts["street"], counts["city"],
+                           counts["miss"], counts["failed"], left / 60))
+                    if n >= 300 and counts["failed"] > n * 0.5:
+                        log("  more than half the requests are failing. The geocoder is"
+                            " probably refusing this volume. Stop with Ctrl-C, wait an"
+                            " hour, and start again with --rate 0.5 — nothing is lost.")
 
     threads = [threading.Thread(target=worker, daemon=True) for _ in range(3)]
     for t in threads:
@@ -244,7 +301,8 @@ def geocode_all(data, rate, limit):
         log("\nstopping — progress is saved, run the script again to carry on")
     fh.flush()
     fh.close()
-    log("this run: street %d, city %d, no match %d" % (counts["street"], counts["city"], counts["miss"]))
+    log("this run: street %d, city %d, no match %d, request failed %d"
+        % (counts["street"], counts["city"], counts["miss"], counts["failed"]))
 
 
 def haversine(a, b, c, d):
@@ -270,7 +328,7 @@ def rebuild(data):
         return
     os.makedirs(OUTDIR, exist_ok=True)
     moved = improved = 0
-    prec = [0, 0, 0]
+    prec = [0] * len(data["meta"]["prec"])
     for name in SHARDS:
         rows = data.get(name)
         if rows is None:
@@ -293,19 +351,68 @@ def rebuild(data):
         json.dumps(meta, separators=(",", ":"), ensure_ascii=False))
     log("wrote meta.json")
     log("\n%d points moved, %d of them to a more precise band" % (moved, improved))
-    log("precision now: %d street, %d city, %d country only" % (prec[0], prec[1], prec[2]))
+    log("precision now: " + ", ".join(
+        "%d %s" % (prec[i], data["meta"]["prec"][i][0].lower()) for i in range(len(prec))))
     log("\nCopy everything in:\n  %s\ninto the maps repo folder global_sanctions_data/ and commit." % OUTDIR)
+
+
+def check():
+    """Ask the geocoder a few addresses whose answers are not in doubt. If these
+    come back empty, the problem is the geocoder refusing us, not the data."""
+    tests = ["10 Downing Street, London",
+             "1600 Pennsylvania Avenue, Washington",
+             "Via Giovanni Lavaggi 152, Augusta, Siracusa",
+             "Praca dos Tres Poderes, Brasilia",
+             "Alexanderplatz 1, Berlin"]
+    pacer = Pacer(1.0)
+    ok = err = empty = 0
+    for t in tests:
+        st, f = ask(t, pacer)
+        if st == "err":
+            err += 1
+            log("  FAILED   %s" % t)
+        elif not f:
+            empty += 1
+            log("  no match %s" % t)
+        else:
+            ok += 1
+            p = f["properties"]
+            c = f["geometry"]["coordinates"]
+            log("  found    %-46s -> %s, %s  (%s)"
+                % (t, round(c[1], 4), round(c[0], 4), p.get("type")))
+    log("")
+    if err:
+        log("%d of %d requests did not get through. The geocoder is refusing us;"
+            " waiting an hour and running with --rate 0.5 is the fix." % (err, len(tests)))
+    elif ok >= 3:
+        log("The geocoder is answering normally. A low hit rate is then the"
+            " addresses, not the connection.")
+    else:
+        log("The geocoder answered but found nothing, which is unexpected for"
+            " these five. Something has changed at its end.")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rate", type=float, default=2.0, help="requests per second")
+    ap.add_argument("--rate", type=float, default=1.0, help="requests per second (default 1)")
     ap.add_argument("--limit", type=int, default=0, help="stop after this many addresses")
+    ap.add_argument("--tier", default="city", choices=["city", "state", "country", "all"],
+                    help="which addresses to work on. city (the default) is where"
+                         " the gain is: those already resolve to a town, so the"
+                         " street often resolves too. country are the ones nothing"
+                         " could place, mostly post-office boxes")
+    ap.add_argument("--retry-misses", action="store_true",
+                    help="try again on addresses recorded earlier as no match")
     ap.add_argument("--rebuild", action="store_true", help="rebuild data files only")
+    ap.add_argument("--check", action="store_true",
+                    help="ask the geocoder five known addresses and stop")
     args = ap.parse_args()
+    if args.check:
+        check()
+        return
     data = download_inputs()
     if not args.rebuild:
-        geocode_all(data, args.rate, args.limit)
+        geocode_all(data, args.rate, args.limit, args.tier, args.retry_misses)
     rebuild(data)
 
 
