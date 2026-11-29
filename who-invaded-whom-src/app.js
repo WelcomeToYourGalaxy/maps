@@ -57,7 +57,7 @@ MV.forEach((m, i) => { ST[m[1]].gain.push(i); ST[m[2]].lose.push(i); });
 /* the links: who led to whom, with the sentence that says how */
 const OUT = {}, INN = {};
 function link(a, b, how) { if (!N[a] || !N[b]) throw new Error("bad link " + a + " > " + b); (OUT[a] = OUT[a] || []).push({ to: b, how }); (INN[b] = INN[b] || []).push({ from: a, how }); }
-EV.forEach((e) => (e.to || []).forEach((t) => link(e.id, t[0], t[1])));
+EV.forEach((e) => { (e.to || []).forEach((t) => link(e.id, t[0], t[1])); (e.from || []).forEach((f) => link(f[0], e.id, f[1])); });
 ENTS.forEach((n) => (n.ln || []).forEach((l) => (l[2] === "out" ? link(n.id, l[0], l[1]) : link(l[0], n.id, l[1]))));
 /* a state is tied to a written account only when the account names it as one of its two sides */
 const SBY = {}; ST.forEach((s) => { SBY[norm(s.n)] = s; });
@@ -486,25 +486,39 @@ function picture(title, el) {
 }
 
 /* ---------- the boxes ---------- */
-const NAV = { st: [], i: -1 };
+/* The back button retraces only what was opened from inside the box. A box opened from the map, the timeline, the index
+   or the search starts a new trail, and going back from its first page returns to where it was opened from. */
+const NAV = { st: [], i: -1, origin: null };
+let inDet = false, navving = false, originNext = null;
+const fromDet = (fn) => { inDet = true; try { fn(); } finally { inDet = false; } };
 function show(html, key, fn) {
-  if (key && !(NAV.st[NAV.i] && NAV.st[NAV.i].key === key)) { NAV.st = NAV.st.slice(0, NAV.i + 1); NAV.st.push({ key, fn }); NAV.i = NAV.st.length - 1; }
+  if (key && !navving && !(NAV.st[NAV.i] && NAV.st[NAV.i].key === key)) {
+    if (!inDet) { NAV.st = []; NAV.i = -1; NAV.origin = originNext; }
+    NAV.st = NAV.st.slice(0, NAV.i + 1); NAV.st.push({ key, fn }); NAV.i = NAV.st.length - 1;
+  }
+  originNext = null;
   const d = $("#det"); $("#detBody").innerHTML = html; d.classList.add("open"); d.scrollTop = 0; document.body.classList.add("det-open");
-  $("#detBack").disabled = NAV.i <= 0; $("#detFwd").disabled = NAV.i >= NAV.st.length - 1;
-  $$("#detBody [data-go]").forEach((el) => { el.onclick = () => openNode(el.dataset.go); });
+  $("#detBack").disabled = false; $("#detBack").title = NAV.i <= 0 ? "Back to the map" : "Back"; $("#detFwd").disabled = NAV.i >= NAV.st.length - 1;
+  $$("#detBody [data-go]").forEach((el) => { el.onclick = () => fromDet(() => openNode(el.dataset.go)); });
   $$("#detBody [data-m]").forEach((el) => { el.onclick = () => { const m = MV[+el.dataset.m]; goYear(m[0]); S.free = true; map.flyTo({ center: [m[3], m[4]], zoom: Math.max(3.4, map.getZoom()), padding: pad(), duration: 1100 }); }; });
 }
 function closeDet(quiet) { const was = $("#det").classList.contains("open"); $("#det").classList.remove("open"); document.body.classList.remove("det-open"); if (was && !quiet && !S.playing) { clearConn(); if (S.mode === "all") { seekAll(S.year); } wholeWorld(map.getCenter().lng); } }
 const lk = (id, how) => '<div class="lk" data-go="' + id + '"><b>' + esc(N[id].title) + "</b><i>" + esc(when(N[id])) + "</i>" + (how ? "<span>" + esc(how) + "</span>" : "") + "</div>";
+/* is this linked thing part of the invasion itself (a state on one side, a person active in it) or does it come before or after? */
+function partOf(e, other, incoming) { const o = N[other]; if (e.type !== "ev") return false; if (o.type === "st") return true; return o.k === "person" && incoming && o.y >= e.y[0] - 45 && o.y <= e.y[1]; }
 function linksHtml(id) {
-  const inn = INN[id] || [], out = OUT[id] || []; let h = "";
-  if (inn.length) h += '<div class="hp-h">What Led to This</div>' + inn.map((l) => lk(l.from, l.how)).join("");
-  if (out.length) h += '<div class="hp-h">What This Led To</div>' + out.map((l) => lk(l.to, l.how)).join("");
+  const n = N[id], inn = INN[id] || [], out = OUT[id] || [], bef = [], mid = [], aft = []; let h = "";
+  inn.forEach((l) => (partOf(n, l.from, true) ? mid : bef).push(lk(l.from, l.how)));
+  out.forEach((l) => (partOf(n, l.to, false) ? mid : aft).push(lk(l.to, l.how)));
+  if (n.type === "ev") { const r = eraOf(n.y[0]), r2 = eraOf(Math.min(n.y[1], NOW)); if (r.i > 0) bef.push(lk(ERAS[r.i - 1].id, "The period before: " + ERAS[r.i - 1].t)); mid.push(lk(r.id, "The world while this was happening")); if (r2.i < ERAS.length - 1) aft.push(lk(ERAS[r2.i + 1].id, "The period that followed")); }
+  const what = "Invasions, Moments, People and Things ";
+  const sec = (t, a) => (a.length ? '<details class="dd"><summary>' + t + "<i>" + a.length + "</i></summary>" + a.join("") + "</details>" : "");
+  h += '<div class="hp-h">Everything on the Map Connected to This</div>' + sec(what + "That Led to This", bef) + sec(what + (n.type === "ev" ? "That Were Part of It" : "Tied to It"), mid) + sec(what + "That It Led To", aft);
   const dn = tree(id, "out").length, up = tree(id, "in").length;
   if (dn > out.length || up > inn.length) h += '<div class="acts">' + (dn ? '<button class="btn" data-thread="out">Everything this led to (' + dn + ")</button>" : "") + (up ? '<button class="btn" data-thread="in">Everything behind it (' + up + ")</button>" : "") + "</div>";
   return h;
 }
-function wireThread(id) { $$("#detBody [data-thread]").forEach((b) => { b.onclick = () => openThread(id, b.dataset.thread); }); }
+function wireThread(id) { $$("#detBody [data-thread]").forEach((b) => { b.onclick = () => fromDet(() => openThread(id, b.dataset.thread)); }); }
 function openNode(id) { const n = N[id]; if (!n) return; if (n.type === "ev") openEvent(n); else if (n.type === "era") openEra(n); else if (n.type === "st") openState(n); else openEnt(n); }
 function openEvent(e, noplay) {
   const era = eraOf(e.y[0]);
@@ -523,7 +537,7 @@ function openEvent(e, noplay) {
 function openEra(r) {
   const evs = EV.filter((e) => e.y[0] <= r.y[1] && e.y[1] >= r.y[0]);
   let h = '<div class="hp"><div class="hp-k">The world at one moment &middot; ' + esc(fspan(r.y[0], r.y[1])) + "</div><h3>" + esc(r.t) + "</h3>";
-  h += '<div class="seq" style="margin-top:12px"><div class="sl">How the world got here</div><p>' + esc(r.b) + '</p><div class="sl">The world at this moment</div><p>' + esc(r.x) + '</p><div class="sl">What it sets up</div><p>' + esc(r.n) + "</p></div>";
+  h += '<div class="seq" style="margin-top:12px"><div class="sl">What set the stage</div><p>' + esc(r.b) + '</p><div class="sl">The world at this moment</div><p>' + esc(r.x) + '</p><div class="sl">What it sets up</div><p>' + esc(r.n) + "</p></div>";
   h += '<div class="acts">' + (r.i ? '<button class="btn" data-go="' + ERAS[r.i - 1].id + '">&lsaquo; ' + esc(ERAS[r.i - 1].t) + "</button>" : "") + (r.i < ERAS.length - 1 ? '<button class="btn" data-go="' + ERAS[r.i + 1].id + '">' + esc(ERAS[r.i + 1].t) + " &rsaquo;</button>" : "") + "</div>";
   h += '<div class="hp-h">Invasions Under Way in These Years</div>' + (evs.length ? evs.map((e) => lk(e.id, e.why)).join("") : '<p class="mute">None on the map yet.</p>');
   h += '<div class="src">The map is showing the borders of ' + esc(fy(clamp(r.at, -123000, 2024))) + ". Click any coloured territory for its name.</div></div>";
@@ -560,22 +574,30 @@ function openThread(id, dir) {
   const go = () => { const s = t.slice().sort((a, b) => a.depth - b.depth || yr(a.id) - yr(b.id)); drawConn([id].concat(s.map((x) => x.id)), s.map((x) => (dir === "out" ? [x.par, x.id] : [x.id, x.par]))); };
   show(h, id + ":" + dir, () => openThread(id, dir)); $("#showln").onclick = go; go();
 }
+/* how two things are connected, written out as one account: each paragraph is one link in the chain, and ends with the sentence that leads to the next */
+const sents = (t, n) => ((t || "").match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t || ""]).slice(0, n).join("").trim();
+function tell(id, bridge) {
+  const n = N[id], w = when(n); let body;
+  if (n.type === "ev") body = esc(n.why) + " " + esc(sents(n.x, 3));
+  else if (n.type === "st") body = "A state drawn on the map from " + esc(fy(n.y[0])) + " to " + esc(fy(n.y[1])) + (n.member ? ", counted as part of " + esc(n.member) : "") + ".";
+  else if (n.type === "era") body = esc(sents(n.x, 2));
+  else body = esc(n.s);
+  return '<p class="tell"><b data-go="' + id + '">' + esc(n.title) + "</b>" + (w ? ", " + esc(w) : "") + ". " + body + (bridge ? " " + bridge : "") + "</p>";
+}
 function openConn(a, b) {
   let steps = bfs(a, b, "out"), kind = "fwd";
   if (!steps) { const back = bfs(b, a, "out"); if (back) { steps = back; kind = "rev"; const t = a; a = b; b = t; } }
   if (!steps) { steps = bfs(a, b, "any"); kind = "any"; }
   const A1 = N[a], B1 = N[b];
-  let h = '<div class="hp"><div class="hp-k">How two things are connected</div><h3>' + esc(A1.title) + " &rarr; " + esc(B1.title) + "</h3>";
+  let h = '<div class="hp"><div class="hp-k">How two things are connected</div><h3>' + esc(A1.title) + " and " + esc(B1.title) + "</h3>";
   if (!steps) { h += '<p class="why">The map has no chain of links between these two yet. Open either one to see what it is tied to.</p>' + lk(a) + lk(b) + "</div>"; show(h, "c:" + a + ":" + b, () => openConn(a, b)); return; }
-  h += '<p class="why">' + (kind === "any" ? "Neither one caused the other, but they share links. The chain below runs from the first to the second in " + steps.length + (steps.length === 1 ? " step" : " steps") + "; some steps go back in time to a shared cause." : (kind === "rev" ? "The second came first. " : "") + esc(B1.title) + " follows from " + esc(A1.title) + " in " + steps.length + (steps.length === 1 ? " step." : " steps.")) + "</p>";
-  const nodeLine = (id, i) => '<div class="step"><div class="nn">' + i + '</div><div class="tt" data-go="' + id + '">' + esc(N[id].title) + "<i>" + esc(when(N[id])) + "</i></div>";
-  h += nodeLine(a, 1) + "</div>";
-  steps.forEach((s, i) => { h += '<div class="step"><div></div><div class="how" style="grid-column:2">' + (s.fwd ? "" : "<span class=\"mute\">Going back to a cause: </span>") + esc(s.how) + "</div></div>" + nodeLine(s.to, i + 2) + "</div>"; });
-  h += '<div class="hp-h">Around You Today</div>';
-  let any = false; [b, a].forEach((id) => { if (N[id].now) { any = true; h += '<div class="now" style="margin-bottom:6px"><b style="font-weight:400;color:var(--accent-hi)">' + esc(N[id].title) + ".</b> " + esc(N[id].now) + "</div>"; } });
-  if (!any) { const last = steps.map((s) => s.to).reverse().concat([a]).find((id) => N[id].now); h += last ? '<div class="now"><b style="font-weight:400;color:var(--accent-hi)">' + esc(N[last].title) + ".</b> " + esc(N[last].now) + "</div>" : '<div class="now mute">No note on the present has been written for these two yet.</div>'; }
-  h += '<div class="acts"><button class="btn on" id="showln">&#9654; Draw it on the map again</button></div><div class="src">Built from the links stored in this map, not from a web search. Each sentence is the link recorded between the two entries on either side of it.</div></div>';
-  const go = () => drawConn([a].concat(steps.map((s) => s.to)), steps.map((s) => [s.from, s.to]));
+  const chain = [a].concat(steps.map((s) => s.to));
+  h += '<p class="why">' + (kind === "any" ? "Neither led to the other. They are joined through things they share: " : kind === "rev" ? esc(A1.title) + " came first and led to the other: " : "The first led to the second: ") + chain.map((id) => esc(N[id].title)).join(" &rarr; ") + ".</p>";
+  chain.forEach((id, i) => { const s = steps[i]; h += tell(id, s ? (s.fwd ? "" : "<span class=\"mute\">The link here runs back to an earlier cause.</span> ") + "<span class=\"br\">" + esc(s.how) + "</span>" : ""); });
+  const nows = [b, a].filter((id) => N[id].now).concat(chain.slice().reverse().filter((id) => N[id].now && id !== a && id !== b)).slice(0, 2);
+  h += '<p class="tell"><b>Today.</b> ' + (nows.length ? nows.map((id) => esc(N[id].now)).join(" ") : "No note on the present has been written for these two yet.") + "</p>";
+  h += '<div class="acts"><button class="btn on" id="showln">&#9654; Draw it on the map again</button></div><div class="src">Put together from the accounts and links stored in this map, not from a web search. Click a name in bold for its full account.</div></div>';
+  const go = () => drawConn(chain, steps.map((s) => [s.from, s.to]));
   show(h, "c:" + a + ":" + b, () => openConn(a, b)); $("#showln").onclick = go; go();
 }
 
@@ -583,7 +605,14 @@ function openConn(a, b) {
 const tt = $("#ttip");
 function tip(html, x, y) { if (!html) { tt.style.display = "none"; return; } tt.innerHTML = html; tt.style.display = "block"; tt.style.left = Math.min(innerWidth - tt.offsetWidth - 8, x + 14) + "px"; tt.style.top = Math.min(innerHeight - tt.offsetHeight - 8, y + 14) + "px"; }
 let pop = null;
-function popup(ll, h) { if (pop) pop.remove(); pop = new maplibregl.Popup({ maxWidth: "310px" }).setLngLat(ll).setHTML(h).addTo(map); $$("[data-go]", pop.getElement()).forEach((el) => { el.onclick = () => { pop.remove(); openNode(el.dataset.go); }; }); }
+function popup(ll, h, again) {
+  if (pop) pop.remove(); pop = new maplibregl.Popup({ maxWidth: "310px" }).setLngLat(ll).setHTML(h).addTo(map);
+  $$("[data-go]", pop.getElement()).forEach((el) => { el.onclick = () => {
+    const year = S.year, cam = { center: map.getCenter(), zoom: map.getZoom() };
+    originNext = () => { pause(); clearConn(); goYear(year); map.jumpTo(cam); if (again) again(); };      // back from the box returns to this popup, this year, this view
+    pop.remove(); openNode(el.dataset.go);
+  }; });
+}
 /* the written accounts that cover a place and year */
 function accountsNear(lng, lat, y, names) {
   const ks = (names || []).map(norm);
@@ -594,7 +623,7 @@ function movePopup(i) {
   let h = '<div class="pp"><h4>Land changes hands, ' + esc(fy(m[0])) + '</h4><div style="margin:4px 0 8px">' + esc(moveText(m)) + (m[6] & 1 ? " " + esc(SNAMES[m[1]]) + " first appears on the map this year." : "") + (m[6] & 2 ? " " + esc(SNAMES[m[2]]) + " is gone from the map after it." : "") + "</div>";
   h += acc.length ? '<div class="mute" style="font-size:11.4px">Accounts covering this place and time:</div>' + acc.map((e) => lk(e.id)).join("") : '<div class="mute" style="font-size:11.4px">No written account covers this change yet. The border set records that it happened, not why.</div>';
   h += lk("s" + m[1]) + lk("s" + m[2]) + "</div>";
-  popup([m[3], m[4]], h);
+  popup([m[3], m[4]], h, () => movePopup(i));
 }
 function polityPopup(f, ll) {
   const name = f.properties.n, si = f.properties.si, era = eraOf(S.year);
@@ -610,7 +639,7 @@ function polityPopup(f, ll) {
     h += '<div class="mute" style="font-size:11.6px;margin-bottom:6px">' + (f.properties.s ? "Under " + esc(f.properties.s) + " &middot; " : "") + "a people or culture of the time, before states</div>" + rel.map((e) => lk(e.id)).join("");
   }
   h += '<div class="lk" data-go="' + era.id + '"><b>The world at this time</b><span>' + esc(era.t) + "</span></div></div>";
-  popup(ll, h);
+  popup(ll, h, () => polityPopup(f, ll));
 }
 function wireMap() {
   const hot = ["wi-dots", "wi-past", "wi-cur", "wi-conn-pt", "wi-tag", "wi-mv"];
@@ -748,8 +777,9 @@ function init() {
   const mini = (box, btn) => { btn.onclick = () => { box.classList.toggle("min"); btn.textContent = box.classList.contains("min") ? "+" : "−"; }; };
   mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr"));
   $("#detX").onclick = () => closeDet();
-  $("#detBack").onclick = () => { if (NAV.i > 0) { NAV.i--; NAV.st[NAV.i].fn(); } };
-  $("#detFwd").onclick = () => { if (NAV.i < NAV.st.length - 1) { NAV.i++; NAV.st[NAV.i].fn(); } };
+  const nav = (fn) => { navving = true; try { fn(); } finally { navving = false; } };
+  $("#detBack").onclick = () => { if (NAV.i > 0) { NAV.i--; nav(NAV.st[NAV.i].fn); } else { const o = NAV.origin; NAV.st = []; NAV.i = -1; NAV.origin = null; if (o) { closeDet(true); o(); } else closeDet(); } };
+  $("#detFwd").onclick = () => { if (NAV.i < NAV.st.length - 1) { NAV.i++; nav(NAV.st[NAV.i].fn); } };
   $("#worldBtn").onclick = () => { S.free = true; wholeWorld(map.getCenter().lng); };
   const full = (btn, box, x) => { $(btn).onclick = () => { $(box).classList.add("open"); $(box).scrollTop = 0; }; $(x).onclick = () => $(box).classList.remove("open"); };
   full("#aboutBtn", "#about", "#aboutX"); full("#methodBtn", "#method", "#methodX");

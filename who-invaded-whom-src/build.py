@@ -3,7 +3,7 @@ import sys, os, io
 here = os.path.dirname(os.path.abspath(__file__))
 rd = lambda p: io.open(os.path.join(here, p), encoding="utf8").read()
 page = rd("page.html")
-data = "\n".join(rd("data/" + f) for f in ["events1.js", "events2.js", "events3.js", "events4.js", "eras.js", "entities.js", "people.js"])
+data = "\n".join(rd("data/" + f) for f in ["events1.js", "events2.js", "events3.js", "events4.js", "events5.js", "eras.js", "entities.js", "people.js"])
 out = (page.replace("/*CSS*/", rd("style.css")).replace("/*ENGINE*/", rd("engine.html"))
        .replace("/*SNAPS*/", rd("snaps_early.json")).replace("/*BORDERS*/", rd("borders.json")).replace("/*DATA*/", data).replace("/*APP*/", rd("app.js")))
 dest = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "who_invaded_whom.html")
