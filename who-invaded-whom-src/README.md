@@ -85,3 +85,8 @@
 - **State playthroughs.** Every state opened from the map has "Play its history on the map" (`stPlay`): the accounts that name it, and one stop per period it lived through, in which the years run, its outline changes on the map, and the note lists its largest gains and losses.
 - 21 more accounts have invading states (`data/inv.js`), so their frontiers are drawn; 22 still have none (mostly migrations and overseas wars where no outline moves).
 - 10 more country histories (`data/hand3.js`: Malaysia, Ghana, Angola, Mozambique, Yemen, Nepal, Venezuela, Sri Lanka, Syria, Chile). 54 of 239.
+
+## Round fourteen
+- 18 more country histories (`data/hand4.js`: Uganda, North Korea, Taiwan, Cambodia, Kazakhstan, Romania, Netherlands, Greece, Portugal, Cuba, Haiti, Rwanda, Zimbabwe, Somalia, Mali, Senegal, Lebanon, Guatemala). 72 of 239.
+- Six of the first 32 rewritten at full length (`data/hand5.js`, loaded after hand.js so it replaces them: United States, China, India, Russia, United Kingdom, France). 26 of the first 32 are still the short versions.
+- The First World War account has two recordings made during the war (`data/sounds.js`); 14 entries now carry one.

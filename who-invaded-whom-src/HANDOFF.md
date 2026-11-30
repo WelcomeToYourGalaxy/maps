@@ -7,7 +7,7 @@ Read this first, then `who-invaded-whom-src/README.md` in the repo for the round
 
 ## Where everything is
 - Source: `who-invaded-whom-src/` in the repo (page.html, style.css, app.js, engine.html, build*.py, *.json, data/*.js, plate.webp, plate_orig.webp). Build: `python3 build.py who_invaded_whom.html`, then copy the html to the repo root.
-- Data files, in build order: events1–8 (150 accounts), now2, eras (25), entities, people, extra_ents, progress (41 turning points), now4 (their Around You Today), notes (one-line notes for route places), now3, links, inv, hand, hand2 and hand3 (hand-drawn routes for 5 events; hand-written histories for 54 countries), sounds (hand-picked recordings), kinds.
+- Data files, in build order: events1–8 (150 accounts), now2, eras (25), entities, people, extra_ents, progress (41 turning points), now4 (their Around You Today), notes (one-line notes for route places), now3, links, inv, hand and hand2 to hand5 (hand-drawn routes for 5 events; hand-written histories for 72 countries; hand5 replaces six of the short ones in hand), sounds (hand-picked recordings), kinds.
 - `forts_undated.json` is read by the live page from `who-invaded-whom-src/` on GitHub Pages, so it must be pushed with the page. It is made by `build_forts.py` from the Wars map's forts.geojson.
 - `tests/`: perf.js (counts map updates while playing), wprof.js (profiles page and worker), t1–t3.js (forts timing, boxes, country playback, every entry opens). They expect the built page at localhost:8765 and headless Chrome via playwright.
 - Other folders: `wars-today-src/` (patcher for the today map), `infiltration-capture-src/`.
@@ -25,16 +25,16 @@ Read this first, then `who-invaded-whom-src/README.md` in the repo for the round
 - Points on the map must only show in the years they existed. Nothing may show on the pre-civilisation slides.
 - Feedback on one story map applies to the others.
 
-## State after round thirteen
+## State after round fourteen
 - Speed: per-frame map updates removed (see README, round twelve). Measured only as counts of work and CPU profiles in a sandbox with no graphics card; how it runs on the user's Mac is still their call to report.
 - Undated forts are shown by type span. Dated records were already timed.
-- 13 entries have a recording. Most have none, by rule.
+- 14 entries have a recording. Most have none, by rule.
 - Turning-point boxes: no connected-entries block. Timeline rows are titled.
-- Country pages: 54 of 239 have a written history; the newest 22 are full-length. Playback covers accounts, wars and battles and leaves the country's page open. Every state page has its own playthrough too.
+- Country pages: 72 of 239 have a written history; 46 are full-length. Playback covers accounts, wars and battles and leaves the country's page open. Every state page has its own playthrough too.
 - While playing, the timeline year only moves when the map has drawn it (README, round thirteen). The mode buttons restart from the beginning on the flat map. The lists inside an account are closed drop-downs.
 
 ## Outstanding, in the user's order of weight
-1. Country histories: 185 still to write, and the first 32 (data/hand.js) are short and mostly about wars and territory; they need rewriting at the length and breadth of data/hand2.js.
+1. Country histories: 167 still to write, and 26 of the first 32 (data/hand.js) are short and mostly about wars and territory; they need rewriting at the length and breadth of data/hand2.js, as hand5.js did for six.
 2. More material and more detail per event: more accounts, more dated steps, hand-drawn routes (5 of about 150 done; WI.hand), step-by-step frontiers (22 events lack an invading state in data/inv.js).
 3. A pass over all accounts for passages too terse to follow (only the Ukraine account done).
 4. Source-checked fact pass (only start years were compared with DBpedia). This now includes the 41 Around You Today texts in now4.js, the fort spans in build_forts.py and the country histories.
