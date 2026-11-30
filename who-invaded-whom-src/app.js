@@ -179,8 +179,10 @@ const DOTS = FC(EV.map((e) => ptF(e.at, { id: e.id, y0: e.y[0], t: e.t })));
   EV.forEach((e) => {
     const have = {}; e.cos.forEach((id) => { have[id] = 1; });
     const cnt = {}, leg = {};
-    e.tracks.forEach((t) => { if (t.length < 2) return; spline(t).forEach((seg, i) => { for (let j = 3; j < seg.length - 2; j += 3) { const c = coAt(seg[j][0], seg[j][1]); if (c && !have[c.id]) { cnt[c.id] = (cnt[c.id] || 0) + 1; if (!leg[c.id]) leg[c.id] = [t[i].name, t[i + 1].name]; } } }); });
+    /* an air war's lines join the places struck; they are not paths over the ground, so the countries under them are not tied to it */
+    if (!e.air) e.tracks.forEach((t) => { if (t.length < 2) return; spline(t).forEach((seg, i) => { for (let j = 3; j < seg.length - 2; j += 3) { const c = coAt(seg[j][0], seg[j][1]); if (c && !have[c.id]) { cnt[c.id] = (cnt[c.id] || 0) + 1; if (!leg[c.id]) leg[c.id] = [t[i].name, t[i + 1].name]; } } }); });
     Object.keys(cnt).forEach((id) => { if (cnt[id] < 2) return; have[id] = 1; e.cos.push(id); const l = leg[id]; link(e.id, id, "Its route passed through what is now " + N[id].title + (l[0] && l[1] && l[0] !== l[1] ? ", between " + l[0] + " and " + l[1] + "." : "."), 1); });
+    (e.co || []).forEach((iso) => { const n = coIso[iso]; if (n && !have[n.id]) { have[n.id] = 1; e.cos.push(n.id); link(e.id, n.id, "The account names " + n.title + " among the places struck or fought over.", 1); } });
     const txt = e.t + " | " + e.a + " | " + e.d;
     CO.forEach((n) => { if (have[n.id]) return; const nm = [n.c.name, n.c.short].filter((x, i, a) => x && x.length > 3 && a.indexOf(x) === i); if (nm.some((x) => named(txt, x))) { have[n.id] = 1; e.cos.push(n.id); link(e.id, n.id, "The account names " + n.title + " in its title or as one of its sides.", 1); } });
   });
