@@ -45,6 +45,64 @@ a round of size N — and give every agent a numeric cap, not just a target. For
 `cabinet` 54, `court` 33 on the body axis. **`inf: corp` is now a barred value for the next round.**
 Re-run `shape.py` before setting any quota; do not trust this paragraph alone.
 
+## THE 'PLANTED, BOUGHT OR CAPTURED' SECTION IS GONE, AND ITS DATA IS STAGED AS LEADS, 29 November 2026
+
+The bolt-on section the owner had added to the top-right panel, moved there from the Wars, Militaries
+and Weapons map, has been removed, and `infiltration-capture-src/` with it. It was never in
+`app_template.html` — `patch.py` injected it into the built file after the fact — so a plain
+`python3 build.py` drops it, and that is how it was removed. It read five GeoJSON files from
+`culprits-tiles-more/capture` totalling **35,469 records** on a layout, tier scheme and popup card of
+its own.
+
+**Owner's ruling: the 3,750 records in that layer's `cases` file become entries in this map's own
+format, written up over rounds; the four registries do not.** `python3 stage_capture.py
+<cases.geojson> data/candidates.json` did the staging — **3,721 leads at `status: discovered`**, 29
+collapsed as identical name-and-tier rows inside the source itself, 13 flagged `duplicate_suspect` on
+name overlap. Nothing was filtered. `inf` and `bk` are derived mechanically from each record's own
+`working for or tied to` and `branch` fields, marked unverified in every note, and left null where
+the record carries nothing to derive from.
+
+**The planning fact that matters: almost none of this material sits in a cell with room.**
+
+| | |
+|---|---:|
+| Staged leads | 3,721 |
+| In a cell with room on both axes | **59** |
+| `inf: state`, which is at target (+0.4) | 2,377 |
+| Needs an owner decision on `inf`, `bk` or both | 2,134 |
+| Names no infiltrated body at all | 1,120 |
+
+The largest cells are `state → cabinet` 767 and `state → legis` 406. So this is not a shape round
+waiting to be collected: **a round aimed at it would push `state` over and repeat round 32's error at
+eighteen times the size.** Work the 59, and treat the rest as a reference bank the owner selects from.
+
+**Two of the five registries were already held elsewhere, in larger and fresher form.**
+`global_sanctions.html` carries the UK FCDO Sanctions List at **9,586** listings against the capture
+layer's 6,994, and all three of its development-bank debarment lists — WorldBank Debarred Providers
+1,897, African Development Bank 1,873, EBRD 1,717 — plus Asian Development Bank 1,947 and
+Inter-American Development Bank 1,741, which the capture layer did not have. Both were built from the
+same OpenSanctions feeds. `fara` (17,795) and `ipn_watched` (2,911) fit neither that map nor
+`us_interventions.html`: a FARA registration is not a designation, and the IPN catalogue holds people
+the secret police watched **and whose records show they did not collaborate**.
+
+**Three faults in the source layer, for whoever reads these leads.**
+
+1. **The Wikidata join is not infiltration and its own text says so.** The 741 records tagged "held
+   office and worked for a spy service" end with the line *it does not say the service was secret or
+   that they acted for another country*. Ludwig Hahn, a Gestapo officer holding a Nazi civil-service
+   rank, was that state — nothing got inside anything. This is the shape the owner already rejected
+   for Mnuchin's Skull and Bones membership. Its one genuinely useful slice is the 150 US-citizenship
+   records (57 CIA, 32 OSS, 11 FBI), which belong in the NameBase section of `us_interventions.html`.
+2. **`branch` is unreliable, so the derived `bk` is too.** A Wikidata record reading "held office as
+   deputy minister" carries `branch: lawmaking`, which derives to `bk: legis` when the office is
+   `cabinet`. Read the office, not the field.
+3. **180 of the 326 SEC-sourced rows name no country** and were all placed at the SEC in Washington.
+   They fail the named-body test the same way as the 22 FCPA actions round 32 discarded. The 146 that
+   do name a country are workable.
+
+The 125 Venona records stay on this map: Soviet intelligence inside the US government is
+infiltration, and the opposite direction from the interventions map.
+
 ## WHAT ROUND 32 MEASURED — SEAMS, WITH THEIR COST
 
 **Taiwan's Central News Agency is the densest free source on this map.** Two agents, 45 records
