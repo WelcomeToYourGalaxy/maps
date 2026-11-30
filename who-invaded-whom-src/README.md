@@ -59,3 +59,11 @@
 - Recordings: the fall-back table is now by region and period (`WI.sounds` in `data/progress.js`), chosen from the account's location; no title serves two periods, and places outside the six regions get none. Each recording is offered as MP3 first (Wikimedia's own transcode), then Ogg.
 - Speed: the 33 MB file of undated forts is read in a worker and only once the map is zoomed to where forts show; battles and armed clashes are handed to the map a few years at a time; year filters are applied at most four times a second while playing.
 - Not measurable in the build sandbox, which draws without a graphics card: playing speed was the same before and after there. Recordings and the forts file were tested against stand-in responses only.
+
+## Round eleven
+- Atlas is the default basemap again; its plate was bent onto the true coastlines (`plate-tools/`, original kept as `plate_orig.webp`).
+- 370 one-line notes for route places that had none (`data/notes.js`), shown as each route reaches them and in the place-by-place list.
+- Recordings: the region tables are gone. A stand-in is used only where one was picked by hand for that account, and its reason is printed under it (`WI.sndPick`).
+- Country pages: "Play its history on the map" plays the linked accounts in order.
+- Territory steps are laid out like the place-by-place list; single-battle entries no longer carry the connected-entries block.
+- See HANDOFF.md.

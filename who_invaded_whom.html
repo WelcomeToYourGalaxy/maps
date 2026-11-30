@@ -306,6 +306,9 @@ details.dd summary .mute{font-size:11.2px}
 .ev.pg{height:6px;background:#b39ab8;opacity:.85}
 .ev.pg.sc{border-radius:50%;width:6px!important;min-width:6px;background:transparent;border:1.5px solid #b39ab8;box-sizing:border-box}
 
+.unf .mvl{display:flex;gap:9px;border-top:0;padding:3px 0;font-size:12.4px;line-height:1.4}
+.unf .mvl i{min-width:58px;text-align:right;flex:none;margin-right:0}
+
 </style>
 </head>
 <body>
@@ -3582,14 +3585,167 @@ WI.progress = [
 { id: "g_ai", n: "Machine learning at scale", k: "science", at: [-122.42, 37.77], y: 2012, y2: 2026, w: "Artificial intelligence", al: ["artificial intelligence", "machine learning", "ai", "large language models"], s: "From about 2012 programs that learn patterns from very large amounts of data began to outdo hand-written ones at recognising images and speech. Systems released from 2022 can write, translate, summarise and write computer code. They need data centres that use as much electricity as cities.", now: "This map's text was drafted with one. Their use in targeting, surveillance and propaganda is already part of current wars.", ln: [] }
 ];
 WI.progress.forEach(function (p) { WI.ents.push(p); });
-/* recordings by region and period, tried only when an account's own Wikipedia article carries none: region -> [last year of the period, article titles]. No title is used for two periods. */
-WI.sounds = {
-  eu: [[-31, ["Seikilos epitaph"]], [631, ["Oxyrhynchus hymn"]], [1094, ["Gregorian chant"]], [1345, ["Palästinalied", "Cantigas de Santa Maria"]], [1599, ["L'homme armé"]], [1755, ["Lillibullero", "Marche pour la cérémonie des Turcs"]], [1815, ["La Marseillaise"]], [1869, ["Radetzky March"]], [1913, ["Die Wacht am Rhein"]], [1918, ["It's a Long Way to Tipperary"]], [1938, ["The Internationale"]], [1945, ["Lili Marleen", "Katyusha (song)"]], [1991, ["State Anthem of the Soviet Union"]], [2026, ["Anthem of Europe"]]],
-  me: [[-1201, ["Hurrian songs"]], [631, ["Lyres of Ur"]], [1452, ["Adhan"]], [1913, ["Ottoman military band"]], [2026, ["Oud"]]],
-  sa: [[1525, ["Veena"]], [1857, ["Sitar"]], [1947, ["Vande Mataram"]], [2026, ["Jana Gana Mana"]]],
-  ea: [[1367, ["Guqin"]], [1643, ["Pipa"]], [1911, ["Mo Li Hua"]], [1949, ["March of the Volunteers"]], [2026, ["Arirang"]]],
-  am: [[1491, ["Quena"]], [1775, ["Baroque guitar"]], [1815, ["Yankee Doodle"]], [1869, ["Battle Hymn of the Republic"]], [1913, ["La Cucaracha"]], [1945, ["Over There"]], [2026, ["We Shall Overcome"]]],
-  af: [[1799, ["Mbira"]], [1913, ["Kora (instrument)"]], [2026, ["Nkosi Sikelel' iAfrika"]]]
+
+/* One line for each dated place on a route that had none, shown as the route reaches it. Keys are track.index (r.3 is the fourth place of the first track). */
+WI.notes = {
+out_of_africa: { "r.2": "People following the coast reach India.", "r.3": "They reach Sunda, the land that then joined Sumatra, Java and Borneo.", "r2.0": "The strait at the mouth of the Red Sea, narrow when the sea was lower.", "r2.1": "Groups move north into the Levant, where Neanderthals already live.", "r3.0": "From India, some groups turn north.", "r3.1": "People are living in the Altai, where Denisovans also lived.", "r3.3": "People are living south of the ice sheets in North America." },
+neolithic_farmers: { "r.3": "Farmers pass through the Danube gorge into central Europe.", "r.4": "Farming villages spread over the Hungarian plain.", "r2.0": "Farmers are settled in Thessaly; from Greece a second stream follows the coasts west." },
+indo_european: { "r.3": "Bell Beaker people arrive; most of Britain's earlier population is replaced within a few centuries.", "r2.0": "Other herders move east and south from the steppe.", "r2.2": "Steppe herders reach the oasis towns of Bactria.", "r3.0": "From Bactria, groups cross the mountains toward Iran and India." },
+bantu_expansion: { "r.2": "Iron-using farmers reach the Zambezi.", "r2.0": "A western stream leaves the homeland and moves south through the rainforest.", "r2.2": "The western stream reaches Angola." },
+austronesian: { "r.1": "Farmers from Taiwan settle the northern Philippines.", "r.2": "They spread through Borneo and the islands around it.", "r.4": "Makers of Lapita pottery reach Fiji.", "r.6": "Voyagers settle the Society Islands.", "r2.0": "Canoes set out again from central Polynesia.", "r3.0": "Canoes set out again from central Polynesia.", "r4.0": "Canoes set out again from central Polynesia.", "r5.0": "Sailors from Borneo set out west across the Indian Ocean." },
+sargon_akkad: { "r.3": "Sargon's armies take Susa, the chief city of Elam.", "r.4": "Mari on the Euphrates is taken on the road to Syria." },
+egypt_new_kingdom: { "r2.0": "Armies leave Thebes for the south.", "r2.2": "Egyptian rule reaches Napata, deep in Nubia." },
+bronze_collapse: { "r.1": "The palace at Mycenae burns.", "r.3": "Cities on Cyprus are destroyed." },
+assyria: { "r2.0": "Babylonians and Medes turn on Assyria." },
+babylon_judah: { "r.0": "Nebuchadnezzar becomes king and marches west." },
+alexander: { "r.6": "Babylon opens its gates to Alexander.", "r.10": "The army reaches the sea and turns for home." },
+maurya: { "r.3": "The empire holds Ujjain and western India." },
+qin_unification: { "r.0": "Qin's armies leave the capital; the state of Han falls first.", "r.2": "The state of Zhao is conquered.", "r.5": "The state of Yan is conquered." },
+han_xiongnu: { "r2.0": "Armies set out from the capital to strike across the Gobi." },
+punic_wars: { "r.0": "Rome sends an army to Sicily, and the first war begins." },
+roman_expansion: { "r.0": "Caesar leaves for Gaul.", "r2.0": "Octavian's fleet sails against Antony and Cleopatra.", "r3.0": "Legions cross the Rhine into Germany; three are destroyed in the Teutoburg Forest.", "r4.0": "Trajan marches against Dacia.", "r5.0": "Trajan sets out from Antioch against Armenia and Parthia." },
+roman_judea: { "r2.0": "After the city falls, survivors are sold as slaves or scattered." },
+huns_goths: { "r2.1": "Vandals, Alans and Suebi cross into Spain." },
+anglo_saxons: { "r.0": "Angles and Jutes leave the Danish peninsula.", "r.1": "Saxons leave the North Sea coast of Germany.", "r.3": "Roman London lies largely abandoned.", "r2.0": "Britons hold the west; some sail to Brittany." },
+arab_conquests: { "r.2": "Jerusalem surrenders to the caliph Umar.", "r.4": "Kairouan is founded as the base for North Africa.", "r.5": "Byzantine Carthage falls.", "r.7": "The Visigothic capital falls.", "r2.0": "Armies leave Medina for Iraq.", "r2.2": "The Persian army is destroyed at Nahavand.", "r2.4": "Bukhara is taken about now.", "r3.0": "A later advance sets out from Iran." },
+charlemagne: { "r.0": "Charlemagne marches against the Saxons.", "r2.0": "He crosses the Alps against the Lombards." },
+vikings: { "r.0": "Raiding ships leave Norway and Denmark.", "r2.0": "More fleets leave Scandinavia.", "r3.0": "Norse settlers sail west into the Atlantic.", "r3.1": "Settlement of Iceland begins.", "r3.2": "Erik the Red founds settlements in Greenland." },
+seljuks: { "r.0": "Seljuk Turks move south from the steppe near the Aral Sea.", "r.1": "Nishapur is taken and Tughril is proclaimed sultan.", "r.2": "Isfahan falls after a siege and becomes a capital.", "r2.0": "From Iraq, armies move on Syria and Anatolia." },
+crusades: { "r.1": "The armies gather at Constantinople.", "r.2": "Nicaea is taken from the Seljuks.", "r.3": "Antioch falls after an eight-month siege." },
+reconquista: { "r.4": "Castile takes Córdoba, the old capital of the caliphs.", "r.5": "Seville falls to Castile." },
+ghurid_delhi: { "r2.0": "Muhammad of Ghor sets out from the Afghan highlands.", "r2.4": "Bakhtiyar Khalji takes Bengal." },
+mongol_china: { "r.1": "The Tangut kingdom of Xi Xia submits.", "r2.0": "The army rides west against Khwarazm.", "r2.2": "Bukhara is taken and burned.", "r2.3": "Samarkand surrenders.", "r2.4": "Urgench is destroyed after a long siege." },
+mongol_west: { "r.0": "Batu's army crosses the Volga and destroys the Bulgar state.", "r.2": "Vladimir is stormed." },
+mongol_baghdad: { "r.0": "Hulegu's army gathers near Samarkand.", "r.3": "Aleppo is stormed.", "r.4": "Damascus surrenders." },
+mongol_song: { "r.0": "The war against the Song is ordered.", "r2.0": "Kublai orders the invasion of Japan." },
+black_death: { "r.2": "Plague reaches Constantinople by ship.", "r.4": "Florence loses perhaps half its people.", "r.5": "Plague reaches Paris.", "r.6": "Plague reaches London in the autumn.", "r.7": "A ship carries it to Norway.", "r.8": "Plague reaches Moscow about now.", "r2.0": "Ships carry it south from Constantinople.", "r2.1": "Plague lands at Alexandria.", "r2.3": "Pilgrims carry it to Mecca." },
+timur: { "r2.0": "Timur marches north against Tokhtamysh of the Golden Horde.", "r3.0": "He marches on India.", "r4.0": "The western campaign begins.", "r4.1": "Baghdad is sacked.", "r4.2": "Damascus is sacked and its craftsmen are deported.", "r5.0": "Timur sets out against China and dies on the way." },
+hundred_years_war: { "r.0": "Edward III claims the French crown." },
+ottoman_conquest: { "r.2": "Edirne becomes the Ottoman capital in Europe about now." },
+aztec_expansion: { "r.1": "Armies push into the Mixtec lands of Oaxaca." },
+inca_expansion: { "r.1": "The kingdoms around Lake Titicaca are conquered.", "r2.0": "Topa Inca leads armies north.", "r2.2": "The north, around Quito, is conquered." },
+portugal_route: { "r.0": "A fleet leaves to seize Ceuta in Morocco.", "r.2": "Gil Eanes sails past Cape Bojador.", "r.5": "Vasco da Gama takes on a pilot for the crossing to India." },
+songhai_fall: { "r.3": "The Moroccans occupy Gao, the Songhai capital." },
+columbus_caribbean: { "r.1": "The ships take on supplies in the Canaries.", "r.3": "Columbus leaves the first Spanish settlement on Hispaniola.", "r.5": "The conquest of Puerto Rico begins.", "r.6": "The conquest of Cuba begins." },
+cortes_aztec: { "r.1": "Cortés lands and founds Veracruz." },
+pizarro_inca: { "r.1": "Pizarro lands at Tumbes." },
+atlantic_slave_trade: { "r.0": "Early cargoes of captives come from Senegambia.", "r.1": "European forts line the Gold Coast.", "r2.0": "Portuguese ships load captives on the Angola coast.", "r3.0": "The Bight of Benin becomes a main loading coast.", "r3.2": "Jamaica's sugar estates take a growing share." },
+ottoman_peak: { "r.0": "Selim I marches against the Mamluks.", "r.3": "Suleiman takes Baghdad from the Safavids.", "r.4": "An Ottoman fleet takes Aden.", "r2.0": "Suleiman marches up the Danube.", "r2.1": "Belgrade falls.", "r3.0": "Ottoman power moves west by sea.", "r3.1": "The corsair Barbarossa puts Algiers under the sultan.", "r3.2": "Tunis is taken from Spain for good." },
+mughal_conquest: { "r.3": "Babur takes Agra.", "r2.0": "Akbar marches on Gujarat.", "r3.0": "Akbar's armies move east.", "r3.1": "Bengal is conquered.", "r4.0": "Armies are sent south.", "r4.1": "Ahmadnagar falls." },
+russia_expansion: { "r.0": "Ivan IV marches on Kazan.", "r.4": "A fort is built at Yakutsk on the Lena." },
+spanish_philippines: { "r.1": "Legazpi's fleet stops at Guam.", "r2.0": "A ship leaves Cebu to find the route back to Mexico." },
+japan_korea_1592: { "r.0": "Hideyoshi orders the invasion.", "r.3": "Pyongyang falls.", "r3.0": "The Ming court sends an army to Korea.", "r4.0": "The Japanese pull back from Seoul to the south coast." },
+dutch_indies: { "r.1": "Company ships round the Cape.", "r2.0": "From Batavia, fleets attack Portuguese ports.", "r2.2": "The last Portuguese forts on Ceylon fall.", "r4.0": "A fleet leaves to found a supply station at the Cape." },
+english_north_america: { "r.0": "Ships leave England for Virginia." },
+manchu_conquest: { "r.4": "Nanjing, seat of the Ming court in the south, falls.", "r2.0": "A Qing army is sent to Tibet." },
+thirty_years_war: { "r2.0": "Gustavus Adolphus sails for Germany.", "r2.2": "The Swedes break the imperial army.", "r3.1": "The peace is signed." },
+seven_years_war: { "r2.0": "Frederick II invades Saxony.", "r3.0": "Company troops sail from Madras for Bengal.", "r3.3": "A British force takes Manila." },
+british_india: { "r.0": "The Nawab of Bengal takes the Company's fort." },
+british_australia: { "r.0": "The First Fleet sails with about 750 convicts.", "r.1": "The fleet takes on plants and animals at the Cape.", "r2.0": "Officials sail for New Zealand to sign a treaty with Māori chiefs." },
+napoleon: { "r2.0": "Bonaparte sails for Egypt.", "r3.0": "The army marches east against Austria and Russia.", "r3.2": "Napoleon enters Berlin after the battle of Jena.", "r4.0": "French armies enter Spain.", "r5.0": "The Grande Armée gathers for Russia." },
+latin_independence: { "r2.0": "Caracas removes its Spanish governor.", "r2.2": "Sucre wins at Pichincha, above Quito.", "r3.0": "Buenos Aires sets up its own government.", "r3.2": "San Martín declares Peru independent." },
+us_westward: { "r.0": "Peace with Britain gives the new state the land as far as the Mississippi." },
+mexican_american_war: { "r.2": "Taylor takes Monterrey.", "r2.0": "Scott's army sails for Veracruz.", "r3.0": "Kearny's column heads for New Mexico.", "r3.1": "Santa Fe is occupied without a fight." },
+french_algeria: { "r.0": "The invasion fleet sails.", "r.2": "Oran is occupied.", "r.3": "Constantine is stormed." },
+opium_wars: { "r.2": "Britain occupies Hong Kong island.", "r.3": "Shanghai is taken.", "r.5": "The forts fall and treaties are forced on the court." },
+russia_caucasus: { "r.0": "Russia annexes eastern Georgia.", "r2.0": "Columns move south from the steppe forts.", "r2.1": "Tashkent is stormed.", "r2.2": "Samarkand is taken, and Bukhara becomes a protectorate.", "r2.3": "Khiva surrenders.", "r3.0": "Russia takes the north bank of the Amur from China." },
+perry_japan: { "r.1": "The squadron rounds Africa.", "r.2": "Perry gathers his ships on the China coast." },
+french_indochina: { "r.0": "A French and Spanish force sails for Vietnam.", "r.5": "Siam is forced to give up Laos." },
+scramble_africa: { "r.2": "Britain declares a protectorate over what becomes Kenya.", "r3.0": "French columns push inland from Senegal.", "r3.2": "France makes Tunisia a protectorate.", "r4.0": "Italy sends an army against Ethiopia." },
+spanish_american_war: { "r.3": "The Spanish fleet is destroyed off Santiago.", "r.4": "US troops land in Puerto Rico.", "r.5": "Guam is taken without a fight." },
+japan_empire: { "r.0": "Japan goes to war with China over Korea.", "r.2": "Port Arthur is taken.", "r.4": "Japanese troops occupy Taiwan.", "r2.0": "Japan attacks Russia.", "r2.2": "The Russian army is beaten at Mukden." },
+ww1: { "r2.4": "The British attack on the Somme costs 57,000 casualties on its first day.", "r4.1": "The Allied advance breaks the German lines." },
+ottoman_partition: { "r.0": "Britain promises the Sharif of Mecca an Arab kingdom.", "r.2": "Arab forces take Aqaba.", "r.4": "Damascus falls to Arab and British forces.", "r2.0": "British Indian troops land at Basra.", "r3.0": "The Ottoman government orders the deportation of Armenians." },
+soviet_formation: { "r.1": "The capital moves to Moscow.", "r2.3": "The emir of Bukhara is overthrown.", "r3.2": "The last White and Japanese forces leave." },
+japan_china: { "r.3": "Shanghai falls after three months of fighting.", "r.5": "Wuhan falls and the government retreats to Chongqing." },
+italy_ethiopia: { "r.0": "Mussolini orders the invasion.", "r.2": "Adwa, where Italy lost in 1896, is taken.", "r2.0": "Haile Selassie leaves for exile." },
+ww2_europe: { "r.0": "Germany invades Poland.", "r.2": "Norway is occupied.", "r2.2": "The German advance is stopped outside Moscow.", "r2.4": "The last large German offensive in the east fails.", "r2.5": "The Warsaw Uprising is crushed while the Red Army waits across the river.", "r3.0": "The invasion force crosses the Channel.", "r3.2": "Paris is freed.", "r3.3": "Germany surrenders." },
+ww2_pacific: { "r.0": "Japan's carriers sail for Hawaii.", "r.2": "Manila falls.", "r.5": "Rangoon falls.", "r2.0": "The US fleet strikes back from Hawaii.", "r2.2": "US Marines land.", "r2.3": "US forces return to the Philippines.", "r2.4": "About 100,000 civilians die in the battle." },
+soviet_eastern_europe: { "r.0": "The Red Army crosses its 1941 border.", "r.1": "Romania changes sides.", "r2.0": "Tanks are sent to crush the Hungarian uprising.", "r3.0": "Warsaw Pact armies invade Czechoslovakia." },
+india_partition: { "r2.0": "Indian troops are flown to Kashmir.", "r3.0": "Tribal fighters set out for Kashmir." },
+israel_1948: { "r.3": "Israeli forces take the Galilee; many villagers flee or are expelled.", "r2.1": "Egyptian forces hold the Gaza strip, now crowded with refugees.", "r3.1": "Jordan's Arab Legion holds the Old City.", "r4.0": "Syrian troops cross the border." },
+korean_war: { "r2.0": "MacArthur's force sails from Japan.", "r2.2": "UN forces take Pyongyang.", "r3.0": "China sends its army across the Yalu.", "r3.2": "Seoul changes hands for the third and fourth time." },
+china_tibet: { "r.0": "The army sets out from Sichuan." },
+vietnam_wars: { "r2.0": "Congress authorises war after the Tonkin Gulf incident." },
+suez_1956: { "r.0": "Israel attacks first, as agreed in secret with Britain and France.", "r.2": "Israeli forces stop short of the canal.", "r2.0": "British and French forces sail from Cyprus and Malta." },
+us_interventions: { "r.0": "The CIA helps overthrow Iran's prime minister.", "r2.0": "The CIA overthrows Guatemala's elected president.", "r2.6": "US troops invade Grenada." },
+six_day_war: { "r.1": "Israel takes Sinai in four days.", "r2.0": "Fighting opens against Jordan.", "r2.2": "The West Bank is occupied.", "r3.0": "Israel attacks the Golan Heights." },
+soviet_afghanistan: { "r2.0": "The United States begins arming the resistance.", "r2.1": "Saudi Arabia matches US funding.", "r2.3": "US Stinger missiles reach the fighters." },
+iran_iraq: { "r.0": "Saddam Hussein orders the attack." },
+gulf_war: { "r.0": "Iraqi armour heads for Kuwait.", "r2.0": "US troops are sent to Saudi Arabia." },
+yugoslav_wars: { "r.0": "The federal army moves against Slovenia and Croatia.", "r2.0": "Serbian forces move against Kosovo's Albanians." },
+congo_wars: { "r.3": "Kisangani falls to the rebels.", "r3.0": "Angola sends troops to back Kabila.", "r4.0": "Zimbabwe sends troops to back Kabila.", "r4.1": "They help hold the capital." },
+us_afghanistan: { "r2.0": "After 11 September, the United States prepares to attack." },
+us_iraq: { "r.1": "British troops take Basra.", "r2.0": "Islamic State, grown out of the war, crosses from Syria." },
+russia_ukraine: { "r.0": "Russian troops without insignia seize Crimea.", "r2.2": "Ukraine retakes the Kharkiv region in September." },
+gaza_2023: { "r.0": "Hamas fighters break through the fence on 7 October.", "r2.0": "Israeli ground forces enter Gaza.", "r2.2": "Israeli forces fight in Khan Younis." },
+chola_srivijaya: { "r.0": "Rajendra's fleet sails from the Chola coast." },
+almoravids: { "r.3": "The Almoravids cross to Spain and defeat Castile at Sagrajas.", "r2.0": "Armies move south across the Sahara." },
+english_ireland: { "r.0": "Norman knights sail from Wales.", "r2.0": "Elizabeth's armies are sent against the Ulster earls.", "r3.0": "Cromwell sails with 12,000 men." },
+adal_ethiopia: { "r.0": "Ahmad Gragn leads Adal's army into the highlands.", "r2.0": "Portugal sends 400 musketeers.", "r2.2": "Ahmad is killed in battle near Lake Tana." },
+nader_shah_india: { "r.0": "Nader marches east.", "r.1": "Kandahar falls after a year's siege.", "r.2": "Kabul is taken.", "r.3": "Lahore surrenders." },
+qing_dzungar: { "r.0": "The Qianlong emperor sends two armies west." },
+burma_ayutthaya: { "r.0": "Two Burmese armies set out." },
+mfecane_zulu: { "r3.0": "British troops invade Zululand from Natal." },
+anglo_afghan: { "r.1": "Kandahar is occupied.", "r2.1": "Kabul is occupied after the British envoy is killed." },
+paraguay_war: { "r.0": "López sends his army into Brazil.", "r2.0": "The allied army moves up the river." },
+franco_prussian: { "r.0": "German armies mobilise by rail." },
+winter_war: { "r.0": "The Red Army attacks across the Karelian Isthmus.", "r2.0": "Ultimatums are sent to the Baltic states.", "r2.2": "Latvia is occupied.", "r2.3": "Lithuania is occupied." },
+turkey_cyprus: { "r.0": "Greece's military government backs a coup in Cyprus.", "r2.0": "Turkey sends its army five days later." },
+indonesia_east_timor: { "r.0": "Suharto orders the invasion.", "r.2": "Paratroops take Baucau." },
+vietnam_cambodia: { "r2.0": "Chinese troops cross Vietnam's northern border." },
+falklands: { "r.0": "The military government sends its fleet.", "r2.1": "The British task force stages through Ascension Island." },
+hephthalites: { "r2.0": "From Bactria they push into India." },
+sui_tang: { "r2.0": "The Sui emperor sends a huge army against Goguryeo.", "r3.0": "Tang sends a fleet against Baekje.", "r4.0": "A Tang army marches west.", "r4.1": "It crosses the desert to take Gaochang, near Turfan." },
+mongol_breakup: { "r2.0": "The Golden Horde goes to war with its cousins in Iran." },
+delhi_deccan: { "r.0": "Alauddin Khalji raids the Deccan for treasure.", "r2.0": "Muhammad bin Tughluq moves his capital south to Daulatabad." },
+ming_yuan: { "r2.0": "A Ming army is sent to take Yunnan." },
+moscow_novgorod: { "r.0": "Ivan III marches on Novgorod.", "r2.0": "Ivan's army faces the Horde across the Ugra river.", "r3.0": "Tver is annexed." },
+uzbek_timurid: { "r.0": "Shaybani Khan leads the Uzbeks south.", "r2.0": "Babur, a prince of Timur's line, tries to win Samarkand back." },
+qing_mongolia: { "r.0": "Galdan's Dzungars invade the Khalkha lands.", "r2.0": "The Kangxi emperor travels north to accept the Khalkha princes' submission." },
+afghan_persia: { "r2.0": "Peter the Great sails down the Caspian to take Iran's coast.", "r3.0": "The Ottomans invade western Iran." },
+egypt_sudan: { "r.0": "Muhammad Ali sends his son south with about 4,000 men.", "r.2": "Shendi submits." },
+peru_bolivia: { "r.0": "Santa Cruz leads Bolivia's army into Peru.", "r2.0": "Chile's first expedition sails.", "r3.0": "A second, larger expedition sails." },
+french_mexico: { "r.0": "French, British and Spanish ships sail to collect Mexico's debts.", "r2.0": "The French take the capital and Juárez retreats north." },
+china_1911: { "r3.1": "The Nationalists' Northern Expedition takes Wuhan." },
+chinese_civil_war: { "r3.0": "The Nationalist capital falls.", "r3.1": "The government flees again, and then to Taiwan." },
+african_independence: { "r3.1": "Uganda becomes independent.", "r3.3": "Zambia becomes independent." },
+portuguese_colonial_war: { "r.0": "Troops are sent to Angola.", "r2.0": "War begins in Guinea-Bissau.", "r3.0": "War begins in Mozambique." },
+south_africa_namibia: { "r.0": "South African troops sail for German South West Africa.", "r.1": "They land at Walvis Bay." },
+xianbei: { "r2.0": "A Han army crosses the Gobi and breaks the Northern Xiongnu." },
+uyghur_khaganate: { "r2.0": "The Kyrgyz ride south from the Yenisei.", "r3.0": "Uyghur survivors flee south and west." },
+kalmar_sweden: { "r.0": "Christian II of Denmark marches on Sweden." },
+great_northern_war: { "r.0": "Peter I attacks Swedish Narva and is beaten.", "r2.0": "Charles XII sails against Denmark first.", "r2.3": "Saxony is forced out of the war.", "r2.4": "Peter destroys the Swedish army." },
+partitions_poland: { "r.0": "Russia takes eastern Belarus.", "r2.0": "Prussia takes the land between its two halves.", "r2.2": "Prussia takes Greater Poland.", "r3.0": "Austria takes Galicia.", "r4.2": "Russian troops storm the suburb of Praga and end Kościuszko's rising." },
+alaska_purchase: { "r.0": "The tsar agrees to sell for 7.2 million dollars." },
+ww2_africa: { "r.0": "Italy invades Egypt from Libya.", "r2.1": "Free French columns strike north from Chad.", "r2.3": "Tripoli falls to the British.", "r3.0": "British and Indian troops enter Eritrea from Sudan.", "r4.1": "US and British troops land in Algeria.", "r4.2": "The last Axis troops in Africa surrender." }
+};
+/* A recording chosen by hand for an account, tried only when the account's own Wikipedia article carries none: [article that carries the recording, why it belongs]. Accounts not listed get no stand-in. */
+WI.sndPick = {
+bronze_collapse: ["Hurrian songs", "the oldest written melody known, found at Ugarit, one of the cities destroyed in this collapse"],
+roman_expansion: ["Seikilos epitaph", "the oldest complete song that survives, cut in Greek on a tombstone in Roman Asia Minor"],
+sui_tang: ["Guqin", "the seven-string zither of Chinese scholars, played at the Tang court; the playing is modern"],
+crusades: ["Palästinalied", "a German crusader's song about reaching the Holy Land, written about 1228"],
+reconquista: ["Cantigas de Santa Maria", "songs collected at the court of Alfonso X of Castile, who ruled the newly conquered south"],
+mongol_china: ["Morin khuur", "the horse-head fiddle of the Mongol steppe; the instrument is old, the playing modern"],
+hundred_years_war: ["Agincourt Carol", "an English song written to celebrate the victory at Agincourt in 1415"],
+inca_expansion: ["Quena", "the Andean flute, played in the Inca empire and still played today"],
+ottoman_peak: ["Ottoman military band", "the marching music of the janissaries, the sultan's standing army"],
+thirty_years_war: ["A Mighty Fortress Is Our God", "Luther's hymn, sung by Protestant armies in this war"],
+american_revolution: ["Yankee Doodle", "sung by both sides during the war"],
+napoleon: ["La Marseillaise", "the marching song of the French Revolution's armies, written in 1792"],
+partitions_poland: ["Poland Is Not Yet Lost", "written in 1797 by Polish soldiers in exile, two years after the last partition; now the national anthem"],
+latin_independence: ["Argentine National Anthem", "written in 1813, during the war, for the government in Buenos Aires"],
+franco_prussian: ["Die Wacht am Rhein", "the song German soldiers sang on the way to France in 1870"],
+ww1: ["It's a Long Way to Tipperary", "a music-hall song British soldiers sang on the march in 1914"],
+soviet_formation: ["The Internationale", "the Bolsheviks' anthem, and the Soviet state's until 1944"],
+japan_china: ["March of the Volunteers", "written in 1935 as a call to resist the Japanese invasion; now China's anthem"],
+winter_war: ["Finlandia", "Sibelius's piece of 1899 against Russian rule, a national symbol in Finland"],
+ww2_europe: ["Lili Marleen", "a German song broadcast to troops from 1941 and taken up by soldiers on both sides"],
+soviet_eastern_europe: ["State Anthem of the Soviet Union", "introduced in 1944, the year the Red Army entered Eastern Europe"],
+chinese_civil_war: ["The East Is Red (song)", "a Communist song from the Yan'an base area in the 1940s"],
+korean_war: ["Arirang", "a folk song sung on both sides of the divided peninsula"],
+african_independence: ["Nkosi Sikelel' iAfrika", "a hymn of 1897 that became the anthem of several liberation movements and new states"]
 };
 
 /* Around You Today for people and things: a first note for each person, and a second pass for everything else. */
@@ -4021,7 +4177,7 @@ const EV = D.events, ERAS = D.eras, ENTS = D.ents, N = {};
 const place = (k) => { const p = Array.isArray(k) ? k : PL[k]; if (!p) throw new Error("no place " + k); return p; };
 EV.forEach((e) => {
   e.type = "ev"; N[e.id] = e;
-  e.tracks = ["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k]).map((k) => e[k].map((w) => { const p = place(w[0]); return { lng: p[0], lat: p[1], y: w[1], note: w[2] || "", name: p[2] || "" }; })).map((t, i) => { const k = ["r", "r2", "r3", "r4", "r5", "r6"].filter((kk) => e[kk])[i]; t.via = (((D.RT || {})[e.id] || {})[k] || []).slice(); const hd = ((D.hand || {})[e.id] || {})[k]; if (hd) { e.handRoute = true; Object.keys(hd).forEach((j) => { j = +j; if (t[j] && t[j + 1]) t.via[j] = [[t[j].lng, t[j].lat]].concat(hd[j], [[t[j + 1].lng, t[j + 1].lat]]); }); } return t; });
+  e.tracks = ["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k]).map((k) => e[k].map((w, wi) => { const p = place(w[0]); return { lng: p[0], lat: p[1], y: w[1], note: w[2] || ((D.notes || {})[e.id] || {})[(k === "r" ? "r" : k) + "." + wi] || "", name: p[2] || "" }; })).map((t, i) => { const k = ["r", "r2", "r3", "r4", "r5", "r6"].filter((kk) => e[kk])[i]; t.via = (((D.RT || {})[e.id] || {})[k] || []).slice(); const hd = ((D.hand || {})[e.id] || {})[k]; if (hd) { e.handRoute = true; Object.keys(hd).forEach((j) => { j = +j; if (t[j] && t[j + 1]) t.via[j] = [[t[j].lng, t[j].lat]].concat(hd[j], [[t[j + 1].lng, t[j + 1].lat]]); }); } return t; });
   const all = [].concat.apply([], e.tracks), noted = e.tracks[0].filter((w) => w.note);
   const a = noted.length ? noted[noted.length - 1] : e.tracks[0][e.tracks[0].length - 1];
   e.at = [a.lng, a.lat]; e.year = e.y[0]; e.title = e.t; e.nseg = e.tracks.reduce((s, t) => s + Math.max(1, t.length - 1), 0); e.pts = all;
@@ -4241,8 +4397,8 @@ function frameOn(pts, dur) {
 
 /* ---------- the map ---------- */
 const MY = ["wi-pol-fill", "wi-pol-line", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-wp", "wi-head", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
-const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp",
-  initial: "satellite", projection: "globe", center: [25, 18], zoom: 1.3,
+const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
+  initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
     C = PAL[k] || PAL.night; curBase = k;
     const rs = document.documentElement.style;
@@ -4375,11 +4531,15 @@ function drawCur(e, p) {
 }
 function showDock(e) {
   const d = $("#dock");
-  d.innerHTML = '<button class="bx" title="Close this note">&times;</button><div class="s-y">' + esc(fspan(e.y[0], e.y[1])) + " &middot; " + esc(e.a) + " &rarr; " + esc(e.d) + '</div><div class="s-h">' + esc(e.t) + '</div><div class="s-w"><b style="font-weight:400;color:var(--accent-hi)">Why:</b> ' + esc(e.why) + '</div><div class="s-n"></div><div class="s-m">Open the full account &rsaquo;</div>';
+  d.innerHTML = '<button class="bx" title="Close this note">&times;</button><div class="s-y">' + esc(fspan(e.y[0], e.y[1])) + " &middot; " + esc(e.a) + " &rarr; " + esc(e.d) + '</div><div class="s-h">' + esc(e.t) + "</div>" + (S.queue && S.queue.indexOf(e) >= 0 ? '<div class="s-y">' + esc(S.qlab) + ": " + (S.queue.indexOf(e) + 1) + " of " + S.queue.length + "</div>" : "") + '<div class="s-w"><b style="font-weight:400;color:var(--accent-hi)">Why:</b> ' + esc(e.why) + '</div><div class="s-n"></div><div class="s-m">Open the full account &rsaquo;</div>';
   d.classList.add("on"); d.onclick = (ev) => { if (ev.target.classList.contains("bx")) { d.classList.remove("on"); return; } pause(); openNode(e.id); };
 }
 /* show one invasion by itself (used by the one-by-one mode, and whenever an account is opened) */
+/* the account that follows the one on screen: the next in time, or the next in the list being played for one country */
+function nextEv() { if (S.queue) { const i = S.queue.indexOf(A.ev); return i >= 0 && i < S.queue.length - 1 ? S.queue[i + 1] : null; } return A.ev && A.ev.i < EV.length - 1 ? EV[A.ev.i + 1] : null; }
+function playList(list, label) { if (!list.length) return; setProj("globe"); setMode("major"); S.queue = list; S.qlab = label; closeDet(true); S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(list[0]); }
 function startEvent(e) {
+  if (S.queue && S.queue.indexOf(e) < 0) S.queue = null;
   clearConn(); clearAll();
   A.ev = e; A.el = 0; A.dur = evDur(e); A.done = false; A.hold = 0; A.wp = -1; S.free = false;
   showDock(e); setYear(e.y[0]);
@@ -4440,7 +4600,7 @@ function frame(now) {
   }
   if (A.ev) {
     if (!A.done) { A.el += dt * S.speed; const p = clamp(A.el / A.dur, 0, 1); drawCur(A.ev, p); if (p >= 1) { A.done = true; A.hold = 0; } }
-    else if (S.playing && S.mode === "major") { A.hold += dt * S.speed; if (A.hold > 3500) { if (A.ev.i < EV.length - 1) startEvent(EV[A.ev.i + 1]); else pause(); } }
+    else if (S.playing && S.mode === "major") { A.hold += dt * S.speed; if (A.hold > 3500) { const nx = nextEv(); if (nx) startEvent(nx); else { pause(); S.queue = null; } } }
   }
   if (A.ev && (!A.done || (S.playing && S.mode === "major"))) A.raf = requestAnimationFrame(frame);
 }
@@ -4448,7 +4608,7 @@ function kick() { A.last = performance.now(); if (!A.raf) A.raf = requestAnimati
 function play() {
   S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; closeDet(true); clearConn(); if (pop) pop.remove();
   if (S.mode === "all") { const y = A.ev ? A.ev.y[0] : S.year >= NOW ? -70000 : S.year; if (A.ev || !Object.keys(H.act).length && !Object.keys(H.fin).length || S.year >= NOW) seekAll(y); H.year = Math.max(H.year, S.year); kick(); return; }
-  if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && A.ev.i < EV.length - 1) startEvent(EV[A.ev.i + 1]); else { showDock(A.ev); kick(); }
+  if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && nextEv()) startEvent(nextEv()); else { showDock(A.ev); kick(); }
 }
 function pause() { S.playing = false; $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
 function step(d) {
@@ -4573,23 +4733,10 @@ const PIC = {};
 const wikiUrl = (t) => "https://en.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"));
 /* a recording to go with the picture: one from the account's own Wikipedia article if it carries any, otherwise one from an article about the music or speech of the same period */
 const SND = {};
-/* which table of period recordings a place falls under; places outside all of them get none */
-function sndRegion(at) {
-  if (!at) return null; const x = at[0], y = at[1];
-  if (x < -30) return "am";
-  if (x > 110 && y < -10 || x > 160) return null;
-  if (x >= -20 && x <= 52 && y < 15) return "af";
-  if (x >= 60 && x < 93 && y >= 5 && y < 36) return "sa";
-  if (x >= 93 && y < 54) return "ea";
-  if (x >= 25 && x < 63 && y >= 12 && y < 42) return "me";
-  if (x >= -18 && x < 25 && y >= 15 && (y < 35.9 || x > 0 && x < 12 && y < 37.4)) return "me";
-  if (x >= 46 && y < 50) return null;
-  return "eu";
-}
-function sound(title, year, fig, at) {
+function sound(title, fig, pick) {
   if (!fig) return; const box = document.createElement("div"); box.className = "snd"; fig.insertAdjacentElement("afterend", box);
-  const tab = (D.sounds || {})[sndRegion(at)] || [], fall = (tab.find((x) => year <= x[0]) || [0, []])[1], tries = [title].concat(fall);
-  const put = (d) => { if (!d || !box.isConnected) return; box.innerHTML = '<audio controls preload="none">' + d.srcs.map((u) => '<source src="' + esc(u[0]) + '"' + (u[1] ? ' type="' + u[1] + '"' : "") + ">").join("") + '</audio><div class="cap">' + esc(d.name) + ', from the Wikipedia article &ldquo;<a href="' + esc(wikiUrl(d.from)) + '" target="_blank" rel="noopener">' + esc(d.from) + "</a>&rdquo;, where its credit and licence are given." + (d.from !== title ? " Chosen for the region and period, not for this event; it may be a later performance." : "") + ' <a href="' + esc(d.page) + '" target="_blank" rel="noopener">Open the recording</a>.</div>'; };
+  const tries = [title].concat(pick ? [pick[0]] : []);
+  const put = (d) => { if (!d || !box.isConnected) return; box.innerHTML = '<audio controls preload="none">' + d.srcs.map((u) => '<source src="' + esc(u[0]) + '"' + (u[1] ? ' type="' + u[1] + '"' : "") + ">").join("") + '</audio><div class="cap">' + esc(d.name) + ', from the Wikipedia article &ldquo;<a href="' + esc(wikiUrl(d.from)) + '" target="_blank" rel="noopener">' + esc(d.from) + "</a>&rdquo;, where its credit and licence are given." + (d.from !== title && pick ? " Why this one: " + esc(pick[1]) + "." : " It is the recording that this entry's own Wikipedia article carries.") + ' <a href="' + esc(d.page) + '" target="_blank" rel="noopener">Open the recording</a>.</div>'; };
   /* Wikimedia keeps an MP3 copy of each recording; it is listed first because Safari does not play the original Ogg files */
   const finish = (t, file) => { const raw = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file.replace(/ /g, "_")), d = SND[t] = { srcs: [[raw, ""]], page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file.replace(/ /g, "_")), name: file.replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " "), from: t };
     return fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=videoinfo&viprop=derivatives&titles=" + encodeURIComponent("File:" + file)).then((r) => (r.ok ? r.json() : null)).then((j) => { const pg = j && j.query && j.query.pages, k = pg && Object.keys(pg)[0], dv = (k && pg[k].videoinfo && pg[k].videoinfo[0].derivatives) || []; const mp3 = dv.find((x) => /mpeg|mp3/i.test(x.type || "")), ogg = dv.find((x) => /ogg/i.test(x.type || "")); d.srcs = [].concat(mp3 ? [[mp3.src, "audio/mpeg"]] : [], ogg ? [[ogg.src, "audio/ogg"]] : [], [[raw, ""]]); }).catch(() => {}).then(() => put(d)); };
@@ -4658,7 +4805,7 @@ function openEvent(e, noplay) {
   h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + '</p></div><div class="sl">' + esc(e.sec) + "</div><div><p>" + esc(e.x) + "</p>" + places + terr + fights + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p></div></div>";
   h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(e.now) + "</div>";
   h += '<div class="src">Reference for this entry and its picture: <a href="' + esc(wikiUrl(e.w)) + '" target="_blank" rel="noopener">' + esc(e.w) + "</a> (Wikipedia), which lists the underlying books and papers. " + (e.handRoute ? "The main route was drawn by hand along the recorded line of march or sailing." : "The route passes through the places named, in date order, and is bent around coastlines; it does not follow the exact road, river or sea lane.") + " Zoom in while it plays: the battles recorded for it appear as dots with their names.</div></div>";
-  show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); sound(e.w, e.y[0], $("#pic"), e.at); wireThread(e.id);
+  show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); sound(e.w, $("#pic"), (D.sndPick || {})[e.id]); wireThread(e.id);
   $("#replay").onclick = () => { pause(); startEvent(e); };
   $$("#detBody .wp[data-t]").forEach((el) => { el.onclick = () => { const w = e.tracks[+el.dataset.t][+el.dataset.w]; S.free = true; map.flyTo({ center: [w.lng, w.lat], zoom: Math.max(4, map.getZoom()), padding: pad(), duration: 1000 }); }; });
   if (!noplay && !(A.ev === e && !A.done)) { pause(); startEvent(e); }
@@ -4676,11 +4823,11 @@ function entLinks(n) { const pairs = (INN[n.id] || []).map((l) => [l.from, n.id]
 function openEnt(n) {
   const person = n.k === "person", pg = isPG(n), wt = pg ? n.w : n.n.replace(/\s*\(.*?\)/, "");
   let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(n)) + " &middot; " + esc(person ? n.life : pg ? (n.y2 ? fspan(n.y, n.y2) : fy(n.y)) : "enters the story " + fy(n.y)) + "</div><h3>" + esc(n.n) + "</h3>" + (person || pg ? '<figure id="pic"></figure>' : "") + '<p class="why">' + esc(n.s) + "</p>";
-  h += linksHtml(n.id);
+  if (n.k !== "event") h += linksHtml(n.id);
   if (n.now) h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(n.now) + "</div>";
   if (n.src) h += '<div class="src">' + n.src + "</div>";
   h += '<div class="acts"><button class="btn on" id="showln">&#9654; Draw these links on the map</button></div>' + (person || pg ? '<div class="src">Reference and picture: <a href="' + esc(wikiUrl(wt)) + '" target="_blank" rel="noopener">' + esc(wt) + "</a> (Wikipedia).</div>" : "") + "</div>";
-  show(h, n.id, () => openEnt(n)); wireThread(n.id); $("#showln").onclick = () => entLinks(n); entLinks(n); if (person || pg) picture(wt, $("#pic")); if (pg) sound(wt, n.y, $("#pic"), n.at);
+  show(h, n.id, () => openEnt(n)); wireThread(n.id); $("#showln").onclick = () => entLinks(n); entLinks(n); if (person || pg) picture(wt, $("#pic")); if (pg) sound(wt, $("#pic"));
 }
 function mvRows(list, max) { const rows = list.slice().sort((a, b) => MV[b][5] - MV[a][5]).slice(0, max).sort((a, b) => MV[a][0] - MV[b][0]); return rows.map((i) => { const m = MV[i]; return '<div class="mvl" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i>" + esc(SNAMES[m[1]]) + " gains about " + num(m[5]) + " km&sup2; from " + esc(SNAMES[m[2]]) + "</div>"; }).join("") + (list.length > max ? '<div class="mute" style="font-size:11.4px;margin-top:4px">The ' + max + " largest of " + list.length + " are listed.</div>" : ""); }
 /* a state's own history in sentences: how it arose, what it took and lost, what named accounts it figures in, how it ended and whose land it is now */
@@ -4958,9 +5105,9 @@ function openCountry(n) {
   if (today) h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(today) + "</div>";
   const others = (OUT[n.id] || []).concat((INN[n.id] || []).filter((l) => N[l.from].type === "en")).map((l) => lk(l.to || l.from, l.how));
   if (others.length) h += '<details class="dd"><summary>Things and People Tied to It<i>' + others.length + "</i></summary>" + others.join("") + "</details>";
-  h += '<div class="acts"><button class="btn on" id="showco">Show it on the map</button></div><div class="src">Put together from what this map holds: the border set (Cliopatria), its written accounts, the battle records (DBpedia, Wikidata), Wikipedia\'s list of wars by death toll, UNHCR figures for the end of 2024 and Wikidata\'s alliance records. The outline is Natural Earth\'s. Picture: <a href="' + esc(wikiUrl(n.title)) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a> (Wikipedia).</div></div>";
+  h += '<div class="acts"><button class="btn on" id="showco">Show it on the map</button>' + (d.ev.length ? '<button class="btn" id="playco">&#9654; Play its history on the map (' + d.ev.length + (d.ev.length === 1 ? " account" : " accounts") + ")</button>" : "") + '</div><div class="src">Put together from what this map holds: the border set (Cliopatria), its written accounts, the battle records (DBpedia, Wikidata), Wikipedia\'s list of wars by death toll, UNHCR figures for the end of 2024 and Wikidata\'s alliance records. The outline is Natural Earth\'s. Picture: <a href="' + esc(wikiUrl(n.title)) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a> (Wikipedia).</div></div>";
   const outline = () => { map.getSource("wi-co").setData(FC([{ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: cpoly(c) } }])); const b = c.bb, wide = b[2] - b[0] > 300; S.free = true; frameOn(wide ? [n.at] : [[b[0], b[1]], [b[2], b[3]], [b[0], b[3]], [b[2], b[1]]], 1000); };
-  show(h, n.id, () => openCountry(n)); wireThread(n.id); $("#showco").onclick = outline; outline(); picture(n.title, $("#pic"));
+  show(h, n.id, () => openCountry(n)); wireThread(n.id); $("#showco").onclick = outline; outline(); if ($("#playco")) $("#playco").onclick = () => playList(d.ev.map((id) => N[id]).sort((x, y) => x.y[0] - y.y[0]), "The history of " + n.title); picture(n.title, $("#pic"));
 }
 function movePopup(i) {
   const m = MV[i], acc = accountsNear(m[3], m[4], m[0], [SNAMES[m[1]], SNAMES[m[2]]]);

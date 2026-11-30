@@ -34,7 +34,7 @@ const EV = D.events, ERAS = D.eras, ENTS = D.ents, N = {};
 const place = (k) => { const p = Array.isArray(k) ? k : PL[k]; if (!p) throw new Error("no place " + k); return p; };
 EV.forEach((e) => {
   e.type = "ev"; N[e.id] = e;
-  e.tracks = ["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k]).map((k) => e[k].map((w) => { const p = place(w[0]); return { lng: p[0], lat: p[1], y: w[1], note: w[2] || "", name: p[2] || "" }; })).map((t, i) => { const k = ["r", "r2", "r3", "r4", "r5", "r6"].filter((kk) => e[kk])[i]; t.via = (((D.RT || {})[e.id] || {})[k] || []).slice(); const hd = ((D.hand || {})[e.id] || {})[k]; if (hd) { e.handRoute = true; Object.keys(hd).forEach((j) => { j = +j; if (t[j] && t[j + 1]) t.via[j] = [[t[j].lng, t[j].lat]].concat(hd[j], [[t[j + 1].lng, t[j + 1].lat]]); }); } return t; });
+  e.tracks = ["r", "r2", "r3", "r4", "r5", "r6"].filter((k) => e[k]).map((k) => e[k].map((w, wi) => { const p = place(w[0]); return { lng: p[0], lat: p[1], y: w[1], note: w[2] || ((D.notes || {})[e.id] || {})[(k === "r" ? "r" : k) + "." + wi] || "", name: p[2] || "" }; })).map((t, i) => { const k = ["r", "r2", "r3", "r4", "r5", "r6"].filter((kk) => e[kk])[i]; t.via = (((D.RT || {})[e.id] || {})[k] || []).slice(); const hd = ((D.hand || {})[e.id] || {})[k]; if (hd) { e.handRoute = true; Object.keys(hd).forEach((j) => { j = +j; if (t[j] && t[j + 1]) t.via[j] = [[t[j].lng, t[j].lat]].concat(hd[j], [[t[j + 1].lng, t[j + 1].lat]]); }); } return t; });
   const all = [].concat.apply([], e.tracks), noted = e.tracks[0].filter((w) => w.note);
   const a = noted.length ? noted[noted.length - 1] : e.tracks[0][e.tracks[0].length - 1];
   e.at = [a.lng, a.lat]; e.year = e.y[0]; e.title = e.t; e.nseg = e.tracks.reduce((s, t) => s + Math.max(1, t.length - 1), 0); e.pts = all;
@@ -254,8 +254,8 @@ function frameOn(pts, dur) {
 
 /* ---------- the map ---------- */
 const MY = ["wi-pol-fill", "wi-pol-line", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-wp", "wi-head", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
-const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp",
-  initial: "satellite", projection: "globe", center: [25, 18], zoom: 1.3,
+const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
+  initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
     C = PAL[k] || PAL.night; curBase = k;
     const rs = document.documentElement.style;
@@ -388,11 +388,15 @@ function drawCur(e, p) {
 }
 function showDock(e) {
   const d = $("#dock");
-  d.innerHTML = '<button class="bx" title="Close this note">&times;</button><div class="s-y">' + esc(fspan(e.y[0], e.y[1])) + " &middot; " + esc(e.a) + " &rarr; " + esc(e.d) + '</div><div class="s-h">' + esc(e.t) + '</div><div class="s-w"><b style="font-weight:400;color:var(--accent-hi)">Why:</b> ' + esc(e.why) + '</div><div class="s-n"></div><div class="s-m">Open the full account &rsaquo;</div>';
+  d.innerHTML = '<button class="bx" title="Close this note">&times;</button><div class="s-y">' + esc(fspan(e.y[0], e.y[1])) + " &middot; " + esc(e.a) + " &rarr; " + esc(e.d) + '</div><div class="s-h">' + esc(e.t) + "</div>" + (S.queue && S.queue.indexOf(e) >= 0 ? '<div class="s-y">' + esc(S.qlab) + ": " + (S.queue.indexOf(e) + 1) + " of " + S.queue.length + "</div>" : "") + '<div class="s-w"><b style="font-weight:400;color:var(--accent-hi)">Why:</b> ' + esc(e.why) + '</div><div class="s-n"></div><div class="s-m">Open the full account &rsaquo;</div>';
   d.classList.add("on"); d.onclick = (ev) => { if (ev.target.classList.contains("bx")) { d.classList.remove("on"); return; } pause(); openNode(e.id); };
 }
 /* show one invasion by itself (used by the one-by-one mode, and whenever an account is opened) */
+/* the account that follows the one on screen: the next in time, or the next in the list being played for one country */
+function nextEv() { if (S.queue) { const i = S.queue.indexOf(A.ev); return i >= 0 && i < S.queue.length - 1 ? S.queue[i + 1] : null; } return A.ev && A.ev.i < EV.length - 1 ? EV[A.ev.i + 1] : null; }
+function playList(list, label) { if (!list.length) return; setProj("globe"); setMode("major"); S.queue = list; S.qlab = label; closeDet(true); S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(list[0]); }
 function startEvent(e) {
+  if (S.queue && S.queue.indexOf(e) < 0) S.queue = null;
   clearConn(); clearAll();
   A.ev = e; A.el = 0; A.dur = evDur(e); A.done = false; A.hold = 0; A.wp = -1; S.free = false;
   showDock(e); setYear(e.y[0]);
@@ -453,7 +457,7 @@ function frame(now) {
   }
   if (A.ev) {
     if (!A.done) { A.el += dt * S.speed; const p = clamp(A.el / A.dur, 0, 1); drawCur(A.ev, p); if (p >= 1) { A.done = true; A.hold = 0; } }
-    else if (S.playing && S.mode === "major") { A.hold += dt * S.speed; if (A.hold > 3500) { if (A.ev.i < EV.length - 1) startEvent(EV[A.ev.i + 1]); else pause(); } }
+    else if (S.playing && S.mode === "major") { A.hold += dt * S.speed; if (A.hold > 3500) { const nx = nextEv(); if (nx) startEvent(nx); else { pause(); S.queue = null; } } }
   }
   if (A.ev && (!A.done || (S.playing && S.mode === "major"))) A.raf = requestAnimationFrame(frame);
 }
@@ -461,7 +465,7 @@ function kick() { A.last = performance.now(); if (!A.raf) A.raf = requestAnimati
 function play() {
   S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; closeDet(true); clearConn(); if (pop) pop.remove();
   if (S.mode === "all") { const y = A.ev ? A.ev.y[0] : S.year >= NOW ? -70000 : S.year; if (A.ev || !Object.keys(H.act).length && !Object.keys(H.fin).length || S.year >= NOW) seekAll(y); H.year = Math.max(H.year, S.year); kick(); return; }
-  if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && A.ev.i < EV.length - 1) startEvent(EV[A.ev.i + 1]); else { showDock(A.ev); kick(); }
+  if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && nextEv()) startEvent(nextEv()); else { showDock(A.ev); kick(); }
 }
 function pause() { S.playing = false; $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
 function step(d) {
@@ -586,23 +590,10 @@ const PIC = {};
 const wikiUrl = (t) => "https://en.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"));
 /* a recording to go with the picture: one from the account's own Wikipedia article if it carries any, otherwise one from an article about the music or speech of the same period */
 const SND = {};
-/* which table of period recordings a place falls under; places outside all of them get none */
-function sndRegion(at) {
-  if (!at) return null; const x = at[0], y = at[1];
-  if (x < -30) return "am";
-  if (x > 110 && y < -10 || x > 160) return null;
-  if (x >= -20 && x <= 52 && y < 15) return "af";
-  if (x >= 60 && x < 93 && y >= 5 && y < 36) return "sa";
-  if (x >= 93 && y < 54) return "ea";
-  if (x >= 25 && x < 63 && y >= 12 && y < 42) return "me";
-  if (x >= -18 && x < 25 && y >= 15 && (y < 35.9 || x > 0 && x < 12 && y < 37.4)) return "me";
-  if (x >= 46 && y < 50) return null;
-  return "eu";
-}
-function sound(title, year, fig, at) {
+function sound(title, fig, pick) {
   if (!fig) return; const box = document.createElement("div"); box.className = "snd"; fig.insertAdjacentElement("afterend", box);
-  const tab = (D.sounds || {})[sndRegion(at)] || [], fall = (tab.find((x) => year <= x[0]) || [0, []])[1], tries = [title].concat(fall);
-  const put = (d) => { if (!d || !box.isConnected) return; box.innerHTML = '<audio controls preload="none">' + d.srcs.map((u) => '<source src="' + esc(u[0]) + '"' + (u[1] ? ' type="' + u[1] + '"' : "") + ">").join("") + '</audio><div class="cap">' + esc(d.name) + ', from the Wikipedia article &ldquo;<a href="' + esc(wikiUrl(d.from)) + '" target="_blank" rel="noopener">' + esc(d.from) + "</a>&rdquo;, where its credit and licence are given." + (d.from !== title ? " Chosen for the region and period, not for this event; it may be a later performance." : "") + ' <a href="' + esc(d.page) + '" target="_blank" rel="noopener">Open the recording</a>.</div>'; };
+  const tries = [title].concat(pick ? [pick[0]] : []);
+  const put = (d) => { if (!d || !box.isConnected) return; box.innerHTML = '<audio controls preload="none">' + d.srcs.map((u) => '<source src="' + esc(u[0]) + '"' + (u[1] ? ' type="' + u[1] + '"' : "") + ">").join("") + '</audio><div class="cap">' + esc(d.name) + ', from the Wikipedia article &ldquo;<a href="' + esc(wikiUrl(d.from)) + '" target="_blank" rel="noopener">' + esc(d.from) + "</a>&rdquo;, where its credit and licence are given." + (d.from !== title && pick ? " Why this one: " + esc(pick[1]) + "." : " It is the recording that this entry's own Wikipedia article carries.") + ' <a href="' + esc(d.page) + '" target="_blank" rel="noopener">Open the recording</a>.</div>'; };
   /* Wikimedia keeps an MP3 copy of each recording; it is listed first because Safari does not play the original Ogg files */
   const finish = (t, file) => { const raw = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file.replace(/ /g, "_")), d = SND[t] = { srcs: [[raw, ""]], page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file.replace(/ /g, "_")), name: file.replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " "), from: t };
     return fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=videoinfo&viprop=derivatives&titles=" + encodeURIComponent("File:" + file)).then((r) => (r.ok ? r.json() : null)).then((j) => { const pg = j && j.query && j.query.pages, k = pg && Object.keys(pg)[0], dv = (k && pg[k].videoinfo && pg[k].videoinfo[0].derivatives) || []; const mp3 = dv.find((x) => /mpeg|mp3/i.test(x.type || "")), ogg = dv.find((x) => /ogg/i.test(x.type || "")); d.srcs = [].concat(mp3 ? [[mp3.src, "audio/mpeg"]] : [], ogg ? [[ogg.src, "audio/ogg"]] : [], [[raw, ""]]); }).catch(() => {}).then(() => put(d)); };
@@ -671,7 +662,7 @@ function openEvent(e, noplay) {
   h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + '</p></div><div class="sl">' + esc(e.sec) + "</div><div><p>" + esc(e.x) + "</p>" + places + terr + fights + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p></div></div>";
   h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(e.now) + "</div>";
   h += '<div class="src">Reference for this entry and its picture: <a href="' + esc(wikiUrl(e.w)) + '" target="_blank" rel="noopener">' + esc(e.w) + "</a> (Wikipedia), which lists the underlying books and papers. " + (e.handRoute ? "The main route was drawn by hand along the recorded line of march or sailing." : "The route passes through the places named, in date order, and is bent around coastlines; it does not follow the exact road, river or sea lane.") + " Zoom in while it plays: the battles recorded for it appear as dots with their names.</div></div>";
-  show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); sound(e.w, e.y[0], $("#pic"), e.at); wireThread(e.id);
+  show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); sound(e.w, $("#pic"), (D.sndPick || {})[e.id]); wireThread(e.id);
   $("#replay").onclick = () => { pause(); startEvent(e); };
   $$("#detBody .wp[data-t]").forEach((el) => { el.onclick = () => { const w = e.tracks[+el.dataset.t][+el.dataset.w]; S.free = true; map.flyTo({ center: [w.lng, w.lat], zoom: Math.max(4, map.getZoom()), padding: pad(), duration: 1000 }); }; });
   if (!noplay && !(A.ev === e && !A.done)) { pause(); startEvent(e); }
@@ -689,11 +680,11 @@ function entLinks(n) { const pairs = (INN[n.id] || []).map((l) => [l.from, n.id]
 function openEnt(n) {
   const person = n.k === "person", pg = isPG(n), wt = pg ? n.w : n.n.replace(/\s*\(.*?\)/, "");
   let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(n)) + " &middot; " + esc(person ? n.life : pg ? (n.y2 ? fspan(n.y, n.y2) : fy(n.y)) : "enters the story " + fy(n.y)) + "</div><h3>" + esc(n.n) + "</h3>" + (person || pg ? '<figure id="pic"></figure>' : "") + '<p class="why">' + esc(n.s) + "</p>";
-  h += linksHtml(n.id);
+  if (n.k !== "event") h += linksHtml(n.id);
   if (n.now) h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(n.now) + "</div>";
   if (n.src) h += '<div class="src">' + n.src + "</div>";
   h += '<div class="acts"><button class="btn on" id="showln">&#9654; Draw these links on the map</button></div>' + (person || pg ? '<div class="src">Reference and picture: <a href="' + esc(wikiUrl(wt)) + '" target="_blank" rel="noopener">' + esc(wt) + "</a> (Wikipedia).</div>" : "") + "</div>";
-  show(h, n.id, () => openEnt(n)); wireThread(n.id); $("#showln").onclick = () => entLinks(n); entLinks(n); if (person || pg) picture(wt, $("#pic")); if (pg) sound(wt, n.y, $("#pic"), n.at);
+  show(h, n.id, () => openEnt(n)); wireThread(n.id); $("#showln").onclick = () => entLinks(n); entLinks(n); if (person || pg) picture(wt, $("#pic")); if (pg) sound(wt, $("#pic"));
 }
 function mvRows(list, max) { const rows = list.slice().sort((a, b) => MV[b][5] - MV[a][5]).slice(0, max).sort((a, b) => MV[a][0] - MV[b][0]); return rows.map((i) => { const m = MV[i]; return '<div class="mvl" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i>" + esc(SNAMES[m[1]]) + " gains about " + num(m[5]) + " km&sup2; from " + esc(SNAMES[m[2]]) + "</div>"; }).join("") + (list.length > max ? '<div class="mute" style="font-size:11.4px;margin-top:4px">The ' + max + " largest of " + list.length + " are listed.</div>" : ""); }
 /* a state's own history in sentences: how it arose, what it took and lost, what named accounts it figures in, how it ended and whose land it is now */
@@ -971,9 +962,9 @@ function openCountry(n) {
   if (today) h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(today) + "</div>";
   const others = (OUT[n.id] || []).concat((INN[n.id] || []).filter((l) => N[l.from].type === "en")).map((l) => lk(l.to || l.from, l.how));
   if (others.length) h += '<details class="dd"><summary>Things and People Tied to It<i>' + others.length + "</i></summary>" + others.join("") + "</details>";
-  h += '<div class="acts"><button class="btn on" id="showco">Show it on the map</button></div><div class="src">Put together from what this map holds: the border set (Cliopatria), its written accounts, the battle records (DBpedia, Wikidata), Wikipedia\'s list of wars by death toll, UNHCR figures for the end of 2024 and Wikidata\'s alliance records. The outline is Natural Earth\'s. Picture: <a href="' + esc(wikiUrl(n.title)) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a> (Wikipedia).</div></div>";
+  h += '<div class="acts"><button class="btn on" id="showco">Show it on the map</button>' + (d.ev.length ? '<button class="btn" id="playco">&#9654; Play its history on the map (' + d.ev.length + (d.ev.length === 1 ? " account" : " accounts") + ")</button>" : "") + '</div><div class="src">Put together from what this map holds: the border set (Cliopatria), its written accounts, the battle records (DBpedia, Wikidata), Wikipedia\'s list of wars by death toll, UNHCR figures for the end of 2024 and Wikidata\'s alliance records. The outline is Natural Earth\'s. Picture: <a href="' + esc(wikiUrl(n.title)) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a> (Wikipedia).</div></div>";
   const outline = () => { map.getSource("wi-co").setData(FC([{ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: cpoly(c) } }])); const b = c.bb, wide = b[2] - b[0] > 300; S.free = true; frameOn(wide ? [n.at] : [[b[0], b[1]], [b[2], b[3]], [b[0], b[3]], [b[2], b[1]]], 1000); };
-  show(h, n.id, () => openCountry(n)); wireThread(n.id); $("#showco").onclick = outline; outline(); picture(n.title, $("#pic"));
+  show(h, n.id, () => openCountry(n)); wireThread(n.id); $("#showco").onclick = outline; outline(); if ($("#playco")) $("#playco").onclick = () => playList(d.ev.map((id) => N[id]).sort((x, y) => x.y[0] - y.y[0]), "The history of " + n.title); picture(n.title, $("#pic"));
 }
 function movePopup(i) {
   const m = MV[i], acc = accountsNear(m[3], m[4], m[0], [SNAMES[m[1]], SNAMES[m[2]]]);
