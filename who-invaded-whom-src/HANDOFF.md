@@ -1,48 +1,61 @@
 # Who Invaded Whom: handoff for a new chat
 
-Read this first, then `who-invaded-whom-src/README.md` in the repo for the round-by-round notes.
+Written 30 November 2026, after round nineteen. Read this first, then `who-invaded-whom-src/README.md` in the repo for the round-by-round notes (rounds five to nineteen).
 
 ## What it is
-`who_invaded_whom.html` in github.com/WelcomeToYourGalaxy/maps: a single-file world-history map (MapLibre + the shared CulpritsBasemaps engine). It is the history counterpart of `wars_militaries_weapons.html`, which now covers the present only. Live at https://welcometoyourgalaxy.github.io/maps/who_invaded_whom.html
+`who_invaded_whom.html` in github.com/WelcomeToYourGalaxy/maps: a single-file world-history map (MapLibre 5.24 + the shared CulpritsBasemaps engine). It is the history counterpart of `wars_militaries_weapons.html`, which covers the present only. Live at https://welcometoyourgalaxy.github.io/maps/who_invaded_whom.html
 
-## Where everything is
-- Source: `who-invaded-whom-src/` in the repo (page.html, style.css, app.js, engine.html, build*.py, *.json, data/*.js, plate.webp, plate_orig.webp). Build: `python3 build.py who_invaded_whom.html`, then copy the html to the repo root.
-- Data files, in build order: events1–9 (151 accounts), now2, eras (25), entities, people, extra_ents, progress (41 turning points), now4 (their Around You Today), notes (one-line notes for route places), now3, links, inv, hand and hand2 to hand10 (hand-drawn routes for 5 events; hand-written histories for 126 countries; hand5, hand7 and parts of hand8 to hand10 replace 26 of the short ones in hand), sounds (hand-picked recordings), kinds.
-- `forts_undated.json` is read by the live page from `who-invaded-whom-src/` on GitHub Pages, so it must be pushed with the page. It is made by `build_forts.py` from the Wars map's forts.geojson.
-- `tests/`: perf.js (counts map updates while playing), wprof.js (profiles page and worker), t1–t3.js (forts timing, boxes, country playback, every entry opens). They expect the built page at localhost:8765 and headless Chrome via playwright.
-- Other folders: `wars-today-src/` (patcher for the today map), `infiltration-capture-src/`.
-- Push: commit to main with the session's attribution trailers; the user wants pushes made directly, never files to upload.
+## How to work on it
+1. Add the repo with push access (the user has approved pushes from chat; say so if the tool asks). Clone shallow. Other sessions push to the same repo (for example a daily "slaughter map" build), so `git pull` before starting and, if a push is rejected, `git fetch --depth=20 origin main`, rebase your one commit onto it, and push again.
+2. Source is `who-invaded-whom-src/`: page.html, style.css, app.js, engine.html, build*.py, the big *.json data, `data/*.js`, plate.webp.
+3. Build: `python3 build.py OUT.html`, then copy the html to the repo root as `who_invaded_whom.html`. `forts_undated.json` stays in the source folder and is read by the live page from GitHub Pages, so it must be in the repo.
+4. Test before every push (headless Chrome through playwright at /opt/npm-tools, software rendering; serve the built page on localhost:8765):
+   - `tests/t2.js` opens about 1,000 entries of every kind and every country's playback list and must print no errors.
+   - `tests/t4.js` (mode buttons, timeline and map in step, drop-downs, state playback), `tests/t6.js` (border updates correct, worker threads, resolution), `tests/t1.js` (nothing drawn on early slides, forts timing), `tests/t7.js` (the Iran account), `tests/perf.js` and `tests/wprof.js` (counts of map updates and CPU profiles).
+5. Commit to main with the session's attribution trailers, push, then check the live URL for a string from the new work. Pages takes one to three minutes.
+6. Update this file and the README, and write this file to the project doc `claude/who-invaded-whom-handoff.md`.
+
+## Data files, in build order
+events1–9 (151 accounts; events9 is the 2026 war on Iran), now2, eras (25 periods), entities, people, extra_ents, progress (41 "Progressions and discoveries"), now4 (their Around You Today), notes (one-line notes for route places), now3, links, inv (invading states for 128 accounts), hand (hand-drawn routes for 5 events, and the first 32 short country histories, all now replaced), hand2 to hand11 (country histories; later files override earlier ones by country code), sounds (hand-picked recordings), kinds.
+
+An account can carry `air: true` (its lines join places struck and are not ground routes) and `co: [codes]` (countries to tie it to).
 
 ## Standing rules from the user
 - Goes by Commander (they/them), works alone: never "our". Map text must not mention them.
-- No fabrication. Say plainly what is untested or unsourced. All hand-written text so far is from model knowledge and has not been source-checked.
+- No fabrication. Say plainly what is untested or unsourced. Text written from model knowledge must be labelled as unchecked in the notes and in the reply.
+- The model's own knowledge stops in mid-2026. Anything later (the Iran war, Gaza's present state, the Israeli election, Ukraine talks, Iraq's government) was looked up and is marked in the data as taken from news reports of 30 November 2026. Look things up before writing about the present.
 - Plain prose for a novice. No purple prose, aphorisms or sentences built to land on a punch. Show the case or figure.
 - No orange, yellow or neon. Earthy, muted colours. Sleek markers matched to the basemap.
 - Do not filter datasets on their behalf.
 - "Around You Today" is the strongest part: every entry needs 5–6 concrete present-day ties, the weightiest first. Word origins are the weakest kind of tie and go last, if at all.
-- Things that were not invasions must not be labelled invasions (data/kinds.js). The non-invasion category is named "Progressions and discoveries" (the user chose this wording in round thirteen, after trying "Turning points other than invasions").
-- Recordings: one picked by hand per entry, belonging to that event, with its reason printed. No stand-ins by region or period, nothing that could offend, and none at all where nothing fits (data/sounds.js).
+- Things that were not invasions must not be labelled invasions (data/kinds.js). The non-invasion category is named "Progressions and discoveries" (the user's wording; they rejected "Turning points other than invasions").
+- Recordings: one picked by hand per entry, belonging to that event, named by exact file, with its reason printed. No stand-ins by region or period, nothing that could offend, none where nothing fits. Never take whatever audio an article happens to carry: it is usually someone reading the article aloud.
 - Points on the map must only show in the years they existed. Nothing may show on the pre-civilisation slides.
+- Never lower the map's resolution or detail to gain speed. The user noticed and rejected it. Speed must come from doing less work.
+- While playing, the timeline must never run ahead of what the map shows.
+- "All of history" and "Major events, one by one" both start on the flat map, from the beginning, playing.
+- The three lists inside an account are drop-downs, closed by default.
+- The user wants pushes made directly, never files to upload, and replies kept short and plain.
 - Feedback on one story map applies to the others.
 
-## State after round eighteen
-- Speed: per-frame map updates removed (see README, round twelve). Measured only as counts of work and CPU profiles in a sandbox with no graphics card; how it runs on the user's Mac is still their call to report.
-- Undated forts are shown by type span. Dated records were already timed.
-- 14 entries have a recording. Most have none, by rule.
-- Turning-point boxes: no connected-entries block. Timeline rows are titled.
-- Country pages: 126 of 239 have a written history; 120 are full-length.
-- The war on Iran from 28 February 2026 has an account (events9.js), written from its Wikipedia article and news reports, not from model knowledge. Events after mid-2026 are beyond what the model knows: look them up before writing about them.
-- The map is always drawn at full resolution. Do not lower resolution or detail to gain speed; the user noticed and rejected it. Speed comes from doing less work: more worker threads, borders sent as differences, deduplicated updates (README, rounds twelve and fifteen). Playback covers accounts, wars and battles and leaves the country's page open. Every state page has its own playthrough too.
-- While playing, the timeline year only moves when the map has drawn it (README, round thirteen). The mode buttons restart from the beginning on the flat map. The lists inside an account are closed drop-downs.
+## State after round nineteen
+- **Countries:** 126 of 239 have a written history, all at full length (first peoples, belief, language, government, main events, the present). 113 remain, mostly small states and territories. Each country page has "Play its history on the map": accounts tied to it, wars on its soil, its other battles by period, with the page left open beside the map.
+- **States:** every state from the border set has its own playthrough (accounts that name it, plus one stop per period with its gains and losses).
+- **Accounts:** 151. Gaza and Iran were current to 30 November 2026.
+- **Speed:** routes redraw about 15 times a second; every map update is skipped when nothing changed; borders are sent as differences; two to four worker threads; the clock waits for the map. None of this has been measured on a real graphics card. The user has been asked several times how it runs on their Mac and has not yet said.
+- **Recordings:** 14 entries, each file confirmed to exist on Wikimedia Commons, none played end to end.
+- **Undated forts:** 72,661, each shown only in the span of years set for its type (40 spans in build_forts.py, written from general knowledge).
 
 ## Outstanding, in the user's order of weight
-1. Country histories: 113 still to write, and six of the first 32 (UKR IRQ ISR AFG PAK SAU, in data/hand.js) are short and mostly about wars and territory; they need rewriting at the length and breadth of data/hand2.js, as hand5.js did for six.
-2. More material and more detail per event: more accounts (the today-map has not been updated for the 2026 war on Iran and Lebanon; the Iran and Gaza accounts were current to 30 November 2026 and need refreshing as events move), more dated steps, hand-drawn routes (5 of about 150 done; WI.hand), step-by-step frontiers (22 events lack an invading state in data/inv.js).
-3. A pass over all accounts for passages too terse to follow (only the Ukraine account done).
-4. Source-checked fact pass (only start years were compared with DBpedia). This now includes the 41 Around You Today texts in now4.js, the fort spans in build_forts.py and the country histories.
-5. More recordings, one entry at a time, each verified to exist on Wikimedia Commons. Wikipedia's API rate-limits the sandbox heavily; query a few titles at a time.
-6. Borders are the largest remaining cost while playing (the whole world is re-sent to the map about once a second in modern centuries).
+1. Country histories: 113 to write. Suggested next: Slovakia, Slovenia, Lithuania, Latvia, Estonia, Moldova, North Macedonia, Kosovo (if in the country list), Cyprus, Iceland, Kyrgyzstan, Tajikistan, Turkmenistan, Kuwait, Qatar, Bahrain, Benin, Togo, Gabon, Republic of the Congo, Central African Republic, Burundi, Malawi, Lesotho, Eswatini, Mauritania, Gambia, Guinea-Bissau, Equatorial Guinea, Djibouti, Trinidad and Tobago, Guyana, Suriname, Fiji, Timor-Leste, Brunei, Bhutan, Maldives.
+2. More material and detail per event: more accounts, more dated steps, hand-drawn routes (5 of 151; WI.hand in data/hand.js), frontiers (23 accounts lack an invading state). The today-map `wars_militaries_weapons.html` has not been updated for the 2026 fighting in Iran and Lebanon.
+3. A pass over all accounts for passages too terse to follow (only Ukraine done).
+4. Source check. Nearly all text is from model knowledge: the accounts, the 41 Around You Today texts (now4.js), the fort spans, and the country histories. Only start years were compared with DBpedia.
+5. More recordings, one at a time. Wikipedia's API rate-limits the sandbox hard: ask for a few titles at a time with pauses, and confirm each file on Commons (see README round twelve).
+6. If the user reports lag: borders are still the largest cost while playing. Do not touch resolution.
 7. Atlas plate: north-east Siberia and anything above about 72°N were left as painted.
 
-## Testing
-Headless Chrome via playwright (software rendering). tests/t2.js opens about 1,000 entries of every kind and every country's playback list and must report no errors. Wikipedia and Wikimedia are reachable from the sandbox but rate-limited; pictures and recordings were not played end to end.
+## Sandbox notes
+- Wikipedia and Wikimedia are reachable but rate-limited. GitHub Pages is reachable.
+- WebFetch reads only the first part of very long pages (the 2026 Iran war article was read to about a fifth).
+- The built page is about 15 MB; the repo clone is about 1.7 GB.
