@@ -39,6 +39,8 @@ EV.forEach((e) => {
   const a = noted.length ? noted[noted.length - 1] : e.tracks[0][e.tracks[0].length - 1];
   e.at = [a.lng, a.lat]; e.year = e.y[0]; e.title = e.t; e.nseg = e.tracks.reduce((s, t) => s + Math.max(1, t.length - 1), 0); e.pts = all;
 });
+/* entries that were not invasions are named for what they were */
+Object.entries({ out_of_africa: "migration", neolithic_farmers: "migration", indo_european: "migration", bantu_expansion: "migration", austronesian: "migration", atlantic_slave_trade: "trade" }).forEach((x) => { if (N[x[0]]) N[x[0]].kind = x[1]; });
 EV.sort((a, b) => a.y[0] - b.y[0] || a.y[1] - b.y[1]);
 EV.forEach((e, i) => { e.i = i; });
 ENTS.forEach((n) => { n.type = "en"; N[n.id] = n; const p = place(n.at); n.at = [p[0], p[1]]; n.year = n.y; n.title = n.n; });
@@ -60,7 +62,7 @@ function inRing(x, y, r) { let ins = false; for (let i = 0, j = r.length - 1; i 
 function coAt(x, y) { for (let i = 0; i < CO.length; i++) { const c = CO[i].c, b = c.bb; if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue; if (cpoly(c).some((pg) => inRing(x, y, pg[0]) && !pg.slice(1).some((h) => inRing(x, y, h)))) return CO[i]; } return null; }
 const KIND = { thing: "Goods, tools and diseases", idea: "Faiths, languages and ideas", org: "Organisations", event: "Other events", holiday: "Holidays", country: "Countries today", place: "Places" };
 const KIND1 = { thing: "Goods, tools, diseases", idea: "Faith, language or idea", org: "Organisation", event: "Event", holiday: "Holiday", country: "Country today", place: "Place", person: "Person" };
-const kindOf = (n) => (n.type === "ev" ? (n.kind === "consequence" ? "A consequence" : "Invasion") : n.type === "era" ? "The world at one moment" : n.type === "st" ? "State" : n.type === "war" ? "War" : n.type === "bt" ? "Battle" : n.type === "co" ? "Country today" : n.type === "rc" ? RCAT[n.d[0]] : KIND1[n.k] || "");
+const kindOf = (n) => (n.type === "ev" ? (n.kind === "consequence" ? "A consequence, not an invasion" : n.kind === "migration" ? "A slow spread of peoples, not an invasion" : n.kind === "trade" ? "A forced trade in people, not an invasion" : "Invasion") : n.type === "era" ? "The world at one moment" : n.type === "st" ? "State" : n.type === "war" ? "War" : n.type === "bt" ? "Battle" : n.type === "co" ? "Country today" : n.type === "rc" ? RCAT[n.d[0]] : KIND1[n.k] || "");
 
 /* states: every polity in the border set becomes something the search can find */
 const RC = B.recs, MV = B.moves, SNAMES = B.names, SMETA = B.meta, ST = [];
@@ -251,7 +253,7 @@ function frameOn(pts, dur) {
 /* ---------- the map ---------- */
 const MY = ["wi-pol-fill", "wi-pol-line", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-cur-halo", "wi-cur", "wi-dots", "wi-wp", "wi-head", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp",
-  initial: "hell", projection: "globe", center: [25, 18], zoom: 1.3,
+  initial: "satellite", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
     C = PAL[k] || PAL.night; curBase = k;
     const rs = document.documentElement.style;
@@ -453,7 +455,15 @@ function step(d) {
   if (S.mode === "all") { const y = S.year; const e = d > 0 ? EV.find((x) => x.y[0] > y) : EV.slice().reverse().find((x) => x.y[0] < y - 1); if (e) { const was = S.playing; seekAll(e.y[0]); setYear(e.y[0]); if (was) kick(); else { H.year = e.y[0] + 0.01; drawAll(0); } } return; }
   const i = A.ev ? A.ev.i + d : Math.max(0, EV.findIndex((e) => e.y[0] >= S.year)); startEvent(EV[clamp(i, 0, EV.length - 1)]);
 }
-function goYear(y, keep) { pause(); clearConn(); y = clamp(Math.round(y), -70000, NOW); if (S.mode === "all") { seekAll(y); if (!keep) setYear(y); } else { clearCur(); setYear(y, keep); } }
+let gyT = 0, gyNext = null;
+function goYearNow(y, keep) { if (S.mode === "all") { seekAll(y); if (!keep) setYear(y); } else { clearCur(); setYear(y, keep); } }
+function goYear(y, keep) {
+  pause(); clearConn(); y = clamp(Math.round(y), -70000, NOW);
+  S.year = y; $("#tlYear").textContent = fy(y); $("#tlCur").style.left = xOf(y) + "px";
+  if (gyT) { gyNext = [y, keep]; return; }
+  goYearNow(y, keep);
+  gyT = setTimeout(function tick() { if (gyNext) { const n = gyNext; gyNext = null; goYearNow(n[0], n[1]); gyT = setTimeout(tick, 90); } else gyT = 0; }, 90);
+}
 function setMode(m, quiet) {
   if (S.mode === m && !quiet) return; const y = S.year; pause(); S.mode = m;
   $("#mAll").classList.toggle("on", m === "all"); $("#mMajor").classList.toggle("on", m === "major");
@@ -602,20 +612,19 @@ function linkSecs(id) {
   const sec = (t, a) => (a.length ? '<details class="dd"><summary>' + t + "<i>" + a.length + "</i></summary>" + a.slice(0, 120).join("") + (a.length > 120 ? '<div class="mute" style="font-size:11.4px;margin:4px 0">The first 120 of ' + a.length + " are listed. The rest are on the map as battle dots.</div>" : "") + "</details>" : "");
   const dn = tree(id, "out").length, up = tree(id, "in").length;
   return { bef: sec(what + "That Led to This", bef), mid: sec(what + (n.type === "ev" || n.type === "war" ? "That Were Part of It" : "Tied to It"), mid), aft: sec(what + "That It Led To", aft),
-    thread: dn > out.length || up > inn.length ? '<div class="acts">' + (dn ? '<button class="btn" data-thread="out">Everything this led to (' + dn + ")</button>" : "") + (up ? '<button class="btn" data-thread="in">Everything behind it (' + up + ")</button>" : "") + "</div>" : "" };
+    thread: "" };
 }
 function wireThread(id) { $$("#detBody [data-thread]").forEach((b) => { b.onclick = () => fromDet(() => openThread(id, b.dataset.thread)); }); }
 function openNode(id) { const n = N[id]; if (!n) return; if (n.type === "ev") openEvent(n); else if (n.type === "era") openEra(n); else if (n.type === "st") openState(n); else if (n.type === "war") openWar(n); else if (n.type === "bt") openBattle(n); else if (n.type === "co" || n.c) openCountry(n); else if (n.type === "rc") { showAt(n, 5); recPopup(n.ri); } else openEnt(n); }
 function openEvent(e, noplay) {
   const era = eraOf(e.y[0]);
-  let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(e)) + " &middot; " + esc(fspan(e.y[0], e.y[1])) + "</div><h3>" + esc(e.t) + '</h3><p class="who"><b>' + esc(e.a) + "</b> &rarr; " + esc(e.d) + '</p><p class="why">' + esc(e.why) + '</p><figure id="pic"></figure>';
+  let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(e)) + " &middot; " + esc(fspan(e.y[0], e.y[1])) + "</div><h3>" + esc(e.t) + '</h3><p class="who"><b>' + esc(e.a) + "</b> &rarr; " + esc(e.d) + '</p><p class="why">' + esc(e.why) + '</p><div class="acts"><button class="btn on" id="replay">&#9654; Watch it unfold on the map</button><button class="btn" data-go="' + era.id + '">The world at this time</button></div><figure id="pic"></figure>';
   S.focus = e; S.bkey = "";
   const L = linkSecs(e.id), steps = e.inv.length ? [].concat.apply([], e.inv.map((si) => ST[si].gain)).filter((i) => MV[i][0] >= e.y[0] - 1 && MV[i][0] <= e.y[1] + 1).sort((a, b) => MV[a][0] - MV[b][0]) : [];
   const terr = steps.length ? '<div class="unf"><div class="unf-h">Territory, step by step (from the border set)</div>' + steps.slice(0, 40).map((i) => { const m = MV[i]; return '<div class="mvl" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i>" + esc(SNAMES[m[1]]) + " gains about " + num(m[5]) + " km&sup2; from " + esc(SNAMES[m[2]]) + "</div>"; }).join("") + (steps.length > 40 ? '<div class="mute" style="font-size:11.4px">The first 40 of ' + steps.length + ".</div>" : "") + '<div class="mute" style="font-size:11.4px;margin-top:3px">Each dashed line on the map is the invader\'s outline at one of these dates.</div></div>' : "";
   const places = '<div class="unf"><div class="unf-h">How it unfolded, place by place</div>' + e.tracks.map((t, ti) => t.map((w, wi) => '<div class="wp" data-t="' + ti + '" data-w="' + wi + '"><i>' + esc(fy(w.y)) + "</i><span>" + esc(w.name) + (w.note ? ". " + esc(w.note) : "") + "</span></div>").join("")).join('<div style="height:6px"></div>') + "</div>";
-  h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + "</p>" + L.bef + '</div><div class="sl">' + (e.kind === "consequence" ? "What happened" : "The invasion") + "</div><div><p>" + esc(e.x) + "</p>" + places + terr + L.mid + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p>" + L.aft + "</div></div>";
+  h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + '</p></div><div class="sl">' + (e.kind ? "What happened" : "The invasion") + "</div><div><p>" + esc(e.x) + "</p>" + places + terr + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p></div></div>";
   h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(e.now) + "</div>";
-  h += '<div class="acts"><button class="btn on" id="replay">&#9654; Watch it unfold on the map</button><button class="btn" data-go="' + era.id + '">The world at this time</button></div>' + L.thread;
   h += '<div class="src">Reference for this entry and its picture: <a href="' + esc(wikiUrl(e.w)) + '" target="_blank" rel="noopener">' + esc(e.w) + "</a> (Wikipedia), which lists the underlying books and papers. " + (e.handRoute ? "The main route was drawn by hand along the recorded line of march or sailing." : "The route passes through the places named, in date order, and is bent around coastlines; it does not follow the exact road, river or sea lane.") + " Zoom in while it plays: the battles recorded for it appear as dots with their names.</div></div>";
   show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); wireThread(e.id);
   $("#replay").onclick = () => { pause(); startEvent(e); };
@@ -990,6 +999,7 @@ function buildTL() {
   $("#tlStart").onclick = () => { pause(); if (S.mode === "all") { seekAll(-70000); play(); } else { S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(EV[0]); } };
   $("#tlSpeed").onchange = (ev) => { S.speed = +ev.target.value; };
   $("#tlEra").onclick = () => openNode(eraOf(S.year).id);
+  $("#tlMin").onclick = () => { const m = $("#tl").classList.toggle("min"); document.body.classList.toggle("tl-min", m); $("#tlMin").innerHTML = m ? "&#9650; Timeline" : "&#9660; Hide"; $("#tlMin").title = m ? "Show the timeline" : "Fold the timeline away"; };
   $("#mAll").onclick = () => setMode("all"); $("#mMajor").onclick = () => { setProj("globe"); setMode("major"); };
 }
 function speedBy(d) { const sel = $("#tlSpeed"); sel.selectedIndex = clamp(sel.selectedIndex + d, 0, sel.options.length - 1); S.speed = +sel.value; }
