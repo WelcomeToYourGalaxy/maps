@@ -111,3 +111,7 @@
 
 ## Round eighteen
 - 12 more country histories and six early ones rewritten (`data/hand10.js`: Croatia, Bosnia and Herzegovina, Albania, Belarus, Azerbaijan, United Arab Emirates, Oman, Jamaica, Costa Rica, Botswana, Namibia, Guinea; rewritten: Canada, Australia, Argentina, South Africa, Nigeria, Ethiopia). 126 of 239 have a history; six of the first 32 are still short (UKR IRQ ISR AFG PAK SAU).
+
+## Round nineteen
+- The last six short country histories rewritten at full length (`data/hand11.js`: Ukraine, Iraq, Israel, Afghanistan, Pakistan, Saudi Arabia). Their sentences on 2026 (Ukraine talks in Abu Dhabi, Iraq's new government, the Israeli election of 27 October, the Pakistan–Afghanistan fighting, strikes on Saudi Arabia) were taken from news reports and reference articles read on 30 November 2026; the rest is from model knowledge. All 126 country histories are now full-length; 113 countries have none.
+- HANDOFF.md rewritten for a new chat: how to work on the map, the standing rules gathered over nineteen rounds, the state of each part, and what is outstanding.
