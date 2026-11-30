@@ -55,7 +55,7 @@ o("fssqld", "Forensic Science Queensland", "lab", AU, "Brisbane", "AU", "https:/
 o("randox", "Randox Testing Services", "lab", UK, "Manchester", "GB", "https://www.randoxtestingservices.com/", "A private drug and alcohol testing laboratory. Police reviewed more than 10,000 cases after two of its staff were arrested in 2017.", sm=1)
 
 # --- accreditors and professional bodies
-o("anab", "ANSI National Accreditation Board", "accr", US, "Milwaukee", "US", "https://anab.ansi.org/", "The body that accredits most forensic laboratories in the United States.")
+o("anab", "ANSI National Accreditation Board", "accr", US, "Milwaukee", "US", "https://anab.ansi.org/", "A national accreditation body that accredits forensic laboratories in the United States.")
 o("ukas", "United Kingdom Accreditation Service", "accr", UK, "Staines-upon-Thames", "GB", "https://www.ukas.com/", "The United Kingdom's national accreditation body, which accredits its forensic science providers.", ll=[51.4340, -0.5110])
 o("nata", "National Association of Testing Authorities", "accr", AU, "Sydney", "AU", "https://nata.com.au/", "Australia's national accreditation body for laboratories, forensic laboratories included.")
 o("aafs", "American Academy of Forensic Sciences", "accr", US, "Colorado Springs", "US", "https://www.aafs.org/", "The largest professional society of forensic scientists. Its standards board publishes standards for forensic methods.")
@@ -112,6 +112,8 @@ o("quinto", "Quinto Elemento Lab", "watch", "Mexico", "Mexico City", "MX", "http
 o("eurofins", "Eurofins Scientific", "lab", "Luxembourg", "Luxembourg", "LU", "https://www.eurofins.com/", "A laboratory testing group. Its British forensic arm provides more than 80 per cent of the forensic work that police forces in England and Wales send to outside providers, a House of Lords committee reported in 2026.")
 o("qiagen", "QIAGEN", "lab", DE, "Hilden", "DE", "https://www.qiagen.com/", "A maker of DNA testing kits and instruments, named by market studies as one of the three leading suppliers to forensic laboratories.")
 o("promega", "Promega", "lab", US, "Madison", "US", "https://www.promega.com/", "A maker of DNA testing kits, named by market studies as one of the three leading suppliers to forensic laboratories.")
+o("illumina", "Illumina", "lab", US, "San Diego", "US", "https://www.illumina.com/", "A maker of DNA sequencing instruments, named by a market study among the five leading suppliers of forensic DNA products.")
+o("danaher", "Danaher", "lab", US, "Washington", "US", "https://www.danaher.com/", "A laboratory equipment group, named by a market study among the five leading suppliers of forensic DNA products.")
 o("mojuk", "Ministry of Justice (United Kingdom)", "court", UK, "London", "GB", "https://www.gov.uk/government/organisations/ministry-of-justice", "The ministry that runs the courts of England and Wales and buys their interpreting under a single national contract.")
 o("capita", "Capita", "court", UK, "London", "GB", "https://www.capita.com/", "The outsourcing company that held the court interpreting contract for England and Wales from 2012.", sm=1)
 o("ncsc", "National Center for State Courts", "court", US, "Williamsburg", "US", "https://www.ncsc.org/", "A body that serves the state courts of the United States, which handle guardianship cases, and works on their data standards.", ll=[37.2707, -76.7075])

@@ -231,10 +231,10 @@ r("crimelabs", "326 public crime laboratory systems, 3.3 million requests, 710,9
   "The United States had 326 publicly funded forensic crime laboratories and multi-laboratory systems in 2020, 423 individual laboratories in all. They received more than 3.3 million requests that year and had a backlog of about 710,900 requests not completed within 30 days. An earlier census found that 88 per cent of the 409 publicly funded crime laboratories were accredited at the end of 2014.",
   "The laboratories carry millions of requests a year, and most are accredited, unlike the offices that certify deaths.",
   "US Bureau of Justice Statistics, Publicly Funded Forensic Crime Laboratories, 2020 (December 2023) and Quality Assurance Practices, 2014", "https://bjs.ojp.gov/library/publications/publicly-funded-forensic-crime-laboratories-2020", "bjs", "US Bureau of Justice Statistics")
-r("dnakits", "Three companies lead a highly consolidated market in forensic DNA kits", US, 42.3760, -71.2360, 2025, "company",
-  "The market research firm MarketsandMarkets describes the global human identification market as highly consolidated and names Thermo Fisher Scientific, QIAGEN and Promega as its leading players. It notes that a Promega kit received approval from the Federal Bureau of Investigation in 2025 for use in the National DNA Index System.",
-  "Nearly every forensic DNA result depends on kits from a few suppliers, approved by one agency.",
-  "MarketsandMarkets, Human identification market", "https://www.marketsandmarkets.com/ResearchInsight/human-identification-market.asp", "thermofisher", "MarketsandMarkets")
+r("dnakits", "Five companies hold more than half the market in forensic DNA products", US, 42.3760, -71.2360, 2025, "company",
+  "The market research firm Global Market Insights states that the top five companies in DNA forensics, Thermo Fisher Scientific, QIAGEN, Promega, Illumina and Danaher, account for more than 50 per cent of the market. Another firm, MarketsandMarkets, calls the market for human identification products highly consolidated and notes that a Promega kit received approval from the Federal Bureau of Investigation in 2025 for use in the National DNA Index System. A third study gives Thermo Fisher alone 17 per cent.",
+  "Nearly every forensic DNA result depends on products from a few suppliers, approved for the United States database by one agency.",
+  "Global Market Insights, DNA forensics market; MarketsandMarkets, Human identification market", "https://www.gminsights.com/industry-analysis/dna-forensics-market", "thermofisher", "Global Market Insights")
 r("eurofins", "One company provides over 80 per cent of outside forensic work in England and Wales", UK, 51.4985, -0.1250, 2026, "official",
   "A February 2026 report of the House of Lords Science and Technology Committee found that over 80 per cent of external forensic services in England and Wales are provided by a single company, Eurofins, and described the market as dysfunctional. The state-owned Forensic Science Service, closed in 2012, had held about 60 per cent of the market.",
   "A whole country's outside forensic testing now rests largely on one provider.",
@@ -247,6 +247,55 @@ r("publishers", "Five publishers put out more than half of scientific papers", "
   "A study of papers indexed from 1973 to 2013 found that the five most prolific publishers, Reed-Elsevier, Springer, Wiley-Blackwell, Taylor and Francis and Sage, accounted for more than 50 per cent of all papers published in 2013, up from 20 per cent in 1973.",
   "The check on published science is run by a small number of companies.",
   "Larivière, Haustein and Mongeon, The oligopoly of academic publishers in the digital era, PLOS ONE, 2015", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4465327", "elsevier", "University of Montreal")
+
+r("whoicd", "Every member state uses the WHO's list of causes of death", "Switzerland", 46.2310, 6.1350, 2024, "official",
+  "The World Health Organization states that the International Classification of Diseases has been translated into 43 languages and is used by all member states, and that 117 countries use it to report mortality data. As of May 2024, 132 member states and areas were at some stage of moving to its eleventh revision.",
+  "One body decides the categories in which every country records why its people died.",
+  "World Health Organization, Importance of ICD", "https://www.who.int/standards/classifications/frequently-asked-questions/importance-of-icd", "who", "World Health Organization")
+r("iapmembers", "One association for prosecutors in 177 countries", "Netherlands", 52.0800, 4.3200, 2025, "company",
+  "The International Association of Prosecutors, established in 1995, says it has more than 183 organisational members from over 177 countries. Its annual reports give the number of prosecutors represented as about 250,000.",
+  "The professional standards for prosecutors are set through one worldwide association.",
+  "International Association of Prosecutors, About the IAP", "https://iap-association.org/About", "iap", "International Association of Prosecutors")
+r("nameaccr", "About 130 death offices accredited, out of more than 2,000", "United States", 38.8930, -77.0190, 2024, "official",
+  "At a 2024 National Academies meeting the National Association of Medical Examiners reported 90 fully accredited offices serving about 180 million people, and the International Association of Coroners and Medical Examiners reported 40 accredited offices. A US Department of Justice paper put the number of death investigation offices in the country at an estimated 2,479, fewer than 100 of them accredited at the time.",
+  "Most offices that certify deaths in the United States have never been inspected by an outside body.",
+  "National Academies, Advancing the Field of Forensic Pathology, session on standards, certification and accreditation, June 2024", "https://nationalacademies.org/event/docs/DCE276B2C91E90C6209620AC9D03416FBBFE700CA93A?noSaveAs=1", "name", "National Association of Medical Examiners")
+r("chinadna", "China's police DNA database: 68 million profiles", "China", 39.9100, 116.3900, 2018, "research",
+  "A study at Griffith University reports that China's national DNA database, begun in 2005 and governed by the Institute of Forensic Science of the Ministry of Public Security, held 68 million profiles by the agency's own figures in September 2018, making it by far the largest in the world, ahead of about 17.5 million in the United States index that year. A 2020 report by the Australian Strategic Policy Institute estimated more than 100 million.",
+  "The largest collection of forensic DNA in the world is run by one police ministry.",
+  "Bernotaite, Building of the World's Largest DNA Database: The China Case, Griffith University", "https://research-repository.griffith.edu.au/items/79f61c43-d00e-4508-b9af-c46b71d62909", "mpsifs", "Griffith University")
+r("indialabs", "India keeps no national count of cases waiting in its state forensic laboratories", "India", 28.6139, 77.2090, 2026, "research",
+  "A 2026 study of answers given in India's parliament found that there is no central tracking of cases pending in the country's 32 state and 97 regional forensic science laboratories, where most routine casework is done. The home ministry told parliament in 2015 that there were seven central laboratories, six of them under the Directorate of Forensic Science Services.",
+  "The backlog that matters most in the world's most populous country is not measured.",
+  "International Journal of Law Management and Humanities, backlogs in forensic laboratories and trial delays in India, 2026", "https://ijlmh.com/article/view/legal-empirical-backlogs-laboratories-trial-delays-india-under-section-176/1566", "dfss", "Answers to the Lok Sabha")
+r("sadna", "More than 140,000 DNA cases waiting at South Africa's police laboratory", "South Africa", -33.9250, 18.4240, 2025, "official",
+  "In March 2025 the chair of the South African parliament's police committee said the DNA backlog at the South African Police Service Forensic Science Laboratory exceeded 140,000 cases and asked the Auditor-General for an audit. The laboratory service has four regional laboratories.",
+  "A whole country's forensic DNA work runs through one police service, and it is far behind.",
+  "Parliament of South Africa, media statement, 11 March 2025", "https://www.parliament.gov.za/press-releases/media-statement-dna-backlog-exceeding-140-000-cases-threatens-criminal-justice-and-requires-urgent-audit-auditor-general", "sapsfsl", "Portfolio Committee on Police")
+r("brazildna", "Brazil's network of police DNA laboratories runs on the FBI's software", "Brazil", -15.7942, -47.8825, 2025, "official",
+  "Brazil's Integrated Network of Genetic Profile Banks links the official forensic laboratories of 22 states and the Federal District. By May 2025 it held about 193,000 profiles of people registered in criminal cases and had recorded 10,661 confirmed matches. Profiles are entered through the CODIS platform, the software developed by the United States Federal Bureau of Investigation.",
+  "The method and the software of one country's police laboratory are used well beyond its borders.",
+  "Government of Paraná, May 2025 figures of the Rede Integrada de Bancos de Perfis Genéticos; Agência Minas; Diário do Nordeste", "https://www.parana.pr.gov.br/Audio/Parana-amplia-banco-de-perfis-geneticos-para-casos-criminais-e-cresce-15-em-12-meses", "pfbr", "Rede Integrada de Bancos de Perfis Genéticos")
+r("isa130", "One board's auditing standards in about 130 jurisdictions", "United States", 40.7570, -73.9800, 2023, "company",
+  "The International Auditing and Assurance Standards Board reports that approximately 130 jurisdictions have adopted or committed to adopting its International Standards on Auditing.",
+  "What an audit has to check is decided in one place for most of the world.",
+  "IAASB, 2022-2023 public report", "https://www.iaasb.org/publications/iaasb-2022-2023-public-report-balancing-effectiveness-and-timeliness-audit-and-assurance-standard", "iaasb", "IAASB")
+r("cope", "The journals' ethics body: 12,500 members, and advisory", "United Kingdom", 51.5200, -0.1200, 2024, "company",
+  "The Committee on Publication Ethics has more than 12,500 members from 103 countries. Springer Nature, a member, describes its mission as primarily educational and says it is an advisory body, not a regulator.",
+  "The body that guides journals on withdrawing false findings cannot require them to.",
+  "Springer Nature, Research integrity", "https://group.springernature.com/de/editors/research-integrity", "cope", "Springer Nature")
+r("duopoly", "Two makers deliver about 93 per cent of new airliners", "United States", 38.8850, -77.0200, 2024, "press",
+  "The aviation analysis site AirInsight states that Airbus and Boeing together deliver about 93 per cent of every new commercial airliner.",
+  "The two authorities that first certify those makers' designs, in Europe and the United States, are in effect certifying for the world.",
+  "AirInsight, A duopoly delivery ratio guide to industry health", "https://airinsight.com/a-duopoly-delivery-ratio-guide-to-industry-health/", "faa", "AirInsight")
+r("tic", "No agreed figure for the inspection firms' share", "Switzerland", 46.2040, 6.1430, 2026, "company",
+  "Commercial market studies name the same firms as the largest in testing, inspection and certification but disagree on their share. Global Market Insights puts the top five at 11.7 per cent of a market of 265.6 billion dollars in 2025. Another study says the top three hold less than 8 per cent. Others give the top five 46 to 47 per cent.",
+  "Unlike auditing or credit rating, the size of the largest safety inspectors' hold on their field cannot be stated from published sources.",
+  "Global Market Insights, Testing, inspection and certification services market; Research and Markets; Industry Research", "https://www.gminsights.com/industry-analysis/testing-inspection-certification-tic-market", "sgs", "Commercial market studies")
+r("notaries", "Notaries of 93 countries in one union", "Italy", 41.9030, 12.4960, 2025, "company",
+  "The International Union of Notaries says it has 93 member notariats, among them those of 22 of the 27 member states of the European Union and 15 of the 19 countries of the G20.",
+  "The officials who certify property transfers in most countries with written civil codes belong to one body.",
+  "International Union of Notaries, About us", "https://uinl.org/mission/about-us/", "uinl", "International Union of Notaries")
 
 GLOSS = {
  "critical node": "A point in a network that everything else has to pass through. If it fails, everything connected to it fails or is distorted.",
