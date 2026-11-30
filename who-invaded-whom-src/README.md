@@ -115,3 +115,8 @@
 ## Round nineteen
 - The last six short country histories rewritten at full length (`data/hand11.js`: Ukraine, Iraq, Israel, Afghanistan, Pakistan, Saudi Arabia). Their sentences on 2026 (Ukraine talks in Abu Dhabi, Iraq's new government, the Israeli election of 27 October, the Pakistan–Afghanistan fighting, strikes on Saudi Arabia) were taken from news reports and reference articles read on 30 November 2026; the rest is from model knowledge. All 126 country histories are now full-length; 113 countries have none.
 - HANDOFF.md rewritten for a new chat: how to work on the map, the standing rules gathered over nineteen rounds, the state of each part, and what is outstanding.
+
+## Round twenty
+- 16 more country histories (`data/hand12.js`: Slovakia, Slovenia, Lithuania, Latvia, Estonia, Moldova, North Macedonia, Kosovo, Cyprus, Iceland, Kyrgyzstan, Tajikistan, Turkmenistan, Kuwait, Qatar, Bahrain). 142 of 239 have a history; 97 have none.
+- Written from model knowledge and not checked against sources, except the sentences on 2026, which were taken from news reports and reference pages read on 30 November 2026: the governments and elections of Slovakia, Slovenia, Lithuania, Latvia, Estonia, Kosovo and Cyprus; Moldova's and North Macedonia's talks with the European Union; Iceland's referendum of 29 August; the Kyrgyz election set for January 2027; and the Iranian strikes on Kuwait, Qatar and Bahrain.
+- Hungary's history (`data/hand6.js`) said Viktor Orbán was still prime minister. It now records his defeat in the election of 12 April 2026. Other histories written before round nineteen have not been re-read for sentences about the present that have since dated.
