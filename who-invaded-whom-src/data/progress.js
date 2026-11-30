@@ -44,12 +44,3 @@ WI.progress = [
 { id: "g_ai", n: "Machine learning at scale", k: "science", at: [-122.42, 37.77], y: 2012, y2: 2026, w: "Artificial intelligence", al: ["artificial intelligence", "machine learning", "ai", "large language models"], s: "From about 2012 programs that learn patterns from very large amounts of data began to outdo hand-written ones at recognising images and speech. Systems released from 2022 can write, translate, summarise and write computer code. They need data centres that use as much electricity as cities.", now: "This map's text was drafted with one. Their use in targeting, surveillance and propaganda is already part of current wars.", ln: [] }
 ];
 WI.progress.forEach(function (p) { WI.ents.push(p); });
-/* recordings by region and period, tried only when an account's own Wikipedia article carries none: region -> [last year of the period, article titles]. No title is used for two periods. */
-WI.sounds = {
-  eu: [[-31, ["Seikilos epitaph"]], [631, ["Oxyrhynchus hymn"]], [1094, ["Gregorian chant"]], [1345, ["Palästinalied", "Cantigas de Santa Maria"]], [1599, ["L'homme armé"]], [1755, ["Lillibullero", "Marche pour la cérémonie des Turcs"]], [1815, ["La Marseillaise"]], [1869, ["Radetzky March"]], [1913, ["Die Wacht am Rhein"]], [1918, ["It's a Long Way to Tipperary"]], [1938, ["The Internationale"]], [1945, ["Lili Marleen", "Katyusha (song)"]], [1991, ["State Anthem of the Soviet Union"]], [2026, ["Anthem of Europe"]]],
-  me: [[-1201, ["Hurrian songs"]], [631, ["Lyres of Ur"]], [1452, ["Adhan"]], [1913, ["Ottoman military band"]], [2026, ["Oud"]]],
-  sa: [[1525, ["Veena"]], [1857, ["Sitar"]], [1947, ["Vande Mataram"]], [2026, ["Jana Gana Mana"]]],
-  ea: [[1367, ["Guqin"]], [1643, ["Pipa"]], [1911, ["Mo Li Hua"]], [1949, ["March of the Volunteers"]], [2026, ["Arirang"]]],
-  am: [[1491, ["Quena"]], [1775, ["Baroque guitar"]], [1815, ["Yankee Doodle"]], [1869, ["Battle Hymn of the Republic"]], [1913, ["La Cucaracha"]], [1945, ["Over There"]], [2026, ["We Shall Overcome"]]],
-  af: [[1799, ["Mbira"]], [1913, ["Kora (instrument)"]], [2026, ["Nkosi Sikelel' iAfrika"]]]
-};
