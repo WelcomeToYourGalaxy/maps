@@ -122,8 +122,10 @@ for f in G("forts"):
     p = f["properties"]; y0, y1 = yo(p.get("opened")), yo(p.get("closed"))
     if y0 is None and y1 is not None: y0 = y1
     add(4, f, y0, y1, p.get("name") or p["kind"], "; ".join(x for x in [p["kind"], p.get("country"), ("built or first recorded %s" % p["opened"]) if p.get("opened") else "", ("closed, ruined or demolished %s" % p["closed"]) if p.get("closed") else ""] if x), p.get("wikidata"))
+for r in J(os.path.join(ext, "terr_old.json")):   # organisations listed as terrorist that were dissolved before 2020, taken off the present-day map
+    if r[2] is not None and r[2] < 2020: REC.append([6, r[0], r[1], r[2], r[3], r[4], r[5].rstrip("."), r[6]])
 REC.sort(key=lambda r: (r[3], r[0]))
-print("records older than 2020:", collections.Counter(["attacks", "nuclear explosions", "units", "bases", "forts", "missile and test sites"][r[0]] for r in REC))
+print("records older than 2020:", collections.Counter(["attacks", "nuclear explosions", "units", "bases", "forts", "missile and test sites", "dissolved organisations"][r[0]] for r in REC))
 # armed clashes 1989-2019, summed by half-degree square and year (UCDP), as the Wars map's data file holds them
 U = J(os.path.join(ext, "wars_data.json"))["ucdp"]
 cl = [[U["cells"][e[0]][0], U["cells"][e[0]][1], e[1], e[2], e[3], e[4]] for e in U["e"] if e[1] < 2020]

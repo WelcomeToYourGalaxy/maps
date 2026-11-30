@@ -63,7 +63,7 @@ for q, c in core.items():
     L = other[q]["l"]; lg = next((x for x in ("fr", "es", "it", "de", "pt", "ca", "nl") if x in L), sorted(L)[0])
     c["l"] = L[lg]; c["lang"] = LANG.get(lg, lg)
     if other[q].get("d", {}).get(lg): c["d"] = other[q]["d"][lg]
-feats = []; unplaced = []; nolabel = 0; seen_at = collections.Counter()
+feats = []; unplaced = []; old = []; oldrec = []; nolabel = 0; seen_at = collections.Counter()
 for c in sorted(core.values(), key=lambda c: c.get("l", "")):
     if "l" not in c: nolabel += 1; continue
     P = c["props"]; names = lambda k: [x[0] for x in P.get(k, [])]
@@ -82,14 +82,19 @@ for c in sorted(core.values(), key=lambda c: c.get("l", "")):
     listed = names("listed")
     parts.append(("Listed as a terrorist organisation by: " + ", ".join(sorted(listed)) + ".") if listed else "Wikidata classes it as a terrorist organisation and records no government that lists it.")
     p = {"name": c["l"], "group": "dissolved" if dis else ("listed by a government" if listed else "classed in Wikidata, no listing recorded"), "what": c.get("d", ""), "description": " ".join(parts), "listed": ", ".join(sorted(listed)), "founded": inc, "dissolved": dis, "short": ", ".join(names("short")[:3]), "wikidata": c["q"].replace("http://", "https://"), "wikipedia": c.get("art", ""), "position": ("Placed " + how + ".") if how else ""}
+    if dis and dis < 2020:
+        old.append(c["l"])
+        if at: oldrec.append([round(at[0], 3), round(at[1], 3), inc or dis, dis, c["l"], " ".join(parts), c["q"].replace("http://", "https://")])
+        continue
     if not at: unplaced.append(c["l"]); continue
     key = (round(at[0], 3), round(at[1], 3)); n = seen_at[key]; seen_at[key] += 1
     if n:  # fan out the ones that share a point (a country's middle, a capital), so each can be clicked
         a = n * 2.39996; rad = 0.18 * math.sqrt(n); at = [at[0] + rad * math.cos(a), at[1] + rad * math.sin(a) * 0.8]
         p["position"] += " Moved a little aside so that it does not sit under others placed at the same point."
     feats.append({"type": "Feature", "properties": {k: v for k, v in p.items() if v not in (None, "")}, "geometry": {"type": "Point", "coordinates": [round(at[0], 4), round(at[1], 4)]}})
+json.dump(oldrec, open(os.path.join(ext, "terr_old.json"), "w"))
 TERR = {"type": "FeatureCollection", "source": "Wikidata (CC0)", "made": READ, "unplaced": sorted(unplaced), "features": feats}
-print("organisations", len(core), "no name in any language", nolabel, "placed", len(feats), "no place", len(unplaced), collections.Counter(f["properties"]["group"] for f in feats))
+print("organisations", len(core), "no name in any language", nolabel, "placed", len(feats), "no place", len(unplaced), "dissolved before 2020 (left off)", len(old), collections.Counter(f["properties"]["group"] for f in feats))
 # ---------- patch the page ----------
 path = sys.argv[1]; s = open(path, encoding="utf8").read()
 def rep(a, b):
@@ -166,6 +171,20 @@ if "/*TODAY2*/" not in s:   # the past moved out: closed bases, disbanded units 
     rep('[[BLUE_RAMP[3], "member now"], [BLUE_RAMP[1], "former member"]]', '[[BLUE_RAMP[3], "member now"]]')
 if "/*TODAY3*/" not in s:   # castles and forts are historic sites, not places in military use: they are on who_invaded_whom.html
     rep('  { id: "k_forts", g: "bases", title: "Castles, forts and other fortifications, mostly historic (Wikidata)", col: "#6d6a8a", kind: "kinds", file: "forts", on: true },', '  /*TODAY3*/ { id: "k_forts_link", g: "bases", title: "Castles, forts and other fortifications of the past: on the Who Invaded Whom map", col: "#6d6a8a", kind: "link", url: "https://welcometoyourgalaxy.github.io/maps/who_invaded_whom.html", sub: "Opens the history map in a new tab. The 84,000 castles, hillforts, city gates and ruins that Wikidata lists were moved there, since almost none is in military use today." },')
+if "/*TODAY4*/" not in s:   # events dated before 2020 are on who_invaded_whom.html; the captured-officials layers are on infiltration.html
+    rep("const ROW = Object.fromEntries(ROWS.map((r) => [r.id, r]));", "/*TODAY4*/ for (let i = ROWS.length - 1; i >= 0; i--) if (ROWS[i].g === \"capture\") ROWS.splice(i, 1);\nfor (let i = GROUPS.length - 1; i >= 0; i--) if (GROUPS[i][0] === \"capture\") GROUPS.splice(i, 1);\nconst ROW = Object.fromEntries(ROWS.map((r) => [r.id, r]));")
+    rep('''  { id: "news7", g: "fight",''', '''  { id: "capmoved", g: "history", title: "Planted, bought or captured officials and companies: on the Infiltration map", col: "#7a1f3d", kind: "link", url: "https://welcometoyourgalaxy.github.io/maps/infiltration.html",
+    sub: "Opens the Infiltration map in a new tab. The case-by-case layers (court convictions, opened secret-police files, bribery settlements, foreign-agent registrations, debarments, the UK sanctions list) were moved there." },
+  { id: "news7", g: "fight",''')
+    rep('title: "Terrorist attacks recorded in Wikidata, by decade", col: "#8fb8cf",', 'title: "Terrorist attacks since 2020 recorded in Wikidata", col: "#8fb8cf", keep: (p) => (yearOf(p.date) || 0) >= 2020,')
+    rep('title: "Armed clashes since 1989 in which at least one person died (UCDP)", col: "#9fb3c8",\n    sub:', 'title: "Armed clashes since 2020 in which at least one person died (UCDP)", col: "#9fb3c8",\n    sub:')
+    rep('const y = +String(p.x_date || "").slice(0, 4); if (y && (y < f.a || y > f.b)) return false;', 'const y = +String(p.x_date || "").slice(0, 4); if (y && (y < 2020 || y < f.a || y > f.b)) return false;')
+    rep("for (const [ci, yr, k, n, d] of U.e) {", "for (const [ci, yr, k, n, d] of U.e) { if (yr < 2020) continue;")
+    rep("    if (/^k_(bases|air|naval)$/.test(r.id)", "    if (r.id === \"k_nuclear\" && p[\"nuclear_explosion:date:utc\"] && (yearOf(p[\"nuclear_explosion:date:utc\"]) || 0) < 2020) continue;\n    if (/^k_(bases|air|naval)$/.test(r.id)")
+    rep('title: "Nuclear explosion and test sites, and missile launch sites (OpenStreetMap, Wikidata)"', 'title: "Nuclear test sites and missile launch sites (OpenStreetMap, Wikidata)"')
+    rep('        <button type="button" data-t="cold">Cold War (1945 to 1991)</button>\n', '')
+    rep('        <button type="button" data-t="before">Before 1945</button>\n', '')
+    rep("where the nuclear weapons are kept and tested, what each state spends on its forces, and the officials and companies found working for someone other than the people they answer to.", "where the nuclear weapons are kept and tested, and what each state spends on its forces.")
 s = re.sub(r"/\*REF\*/.*?/\*REF\*/", lambda m: "/*REF*/" + json.dumps(REF, ensure_ascii=False, separators=(",", ":")) + "/*REF*/", s, count=1, flags=re.S)
 s = re.sub(r"/\*TERR\*/.*?/\*TERR\*/", lambda m: "/*TERR*/" + json.dumps(TERR, ensure_ascii=False, separators=(",", ":")) + "/*TERR*/", s, count=1, flags=re.S)
 open(path, "w", encoding="utf8").write(s); print("wrote", path, round(len(s.encode()) / 1e6, 2), "MB")
