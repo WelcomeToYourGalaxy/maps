@@ -1,0 +1,33 @@
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'] });
+  const p = await b.newPage({ viewport: { width: 1400, height: 850 } });
+  const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + String(e).slice(0, 300)));
+  await p.route('**/forts_undated.json', r => r.fulfill({ path: '/home/claude/welcometoyourgalaxy/maps/who-invaded-whom-src/forts_undated.json', contentType: 'application/json' }));
+  await p.route(/wikipedia\.org|wikimedia\.org/, r => r.abort());
+  await p.goto('http://localhost:8765/who_invaded_whom.html', { waitUntil: 'load' });
+  await p.waitForFunction(() => window.wi && document.querySelector('#tlPlay'), null, { timeout: 120000 });
+  await p.waitForTimeout(3000);
+  await p.evaluate(() => document.querySelector('#goFree').click()); await p.waitForTimeout(1500);
+  const out = {};
+  out.speed = await p.evaluate(() => ({ s: window.wi.S.speed, sel: document.querySelector('#tlSpeed').selectedOptions[0].textContent, wars: document.querySelector('#tlWars').textContent, h: document.querySelector('#tlScroll').offsetHeight, pgRows: new Set([...document.querySelectorAll('.ev.pg')].map(e => e.style.top)).size }));
+  // overlap check among progressions
+  out.pgOverlap = await p.evaluate(() => { const r = [...document.querySelectorAll('.ev.pg')].map(e => e.getBoundingClientRect()); let n = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (r[i].top === r[j].top && r[i].left < r[j].right && r[j].left < r[i].right) n++; return n; });
+  await p.evaluate(() => { window.wi.goYear(1810); document.querySelector('#tlScroll').scrollLeft = 1e6; }); await p.waitForTimeout(2500);
+  await p.screenshot({ path: 'r24_all.png' });
+  out.mvLab = await p.evaluate(() => { const m = window.wiMap; return { src: (m.querySourceFeatures('wi-mv') || []).slice(0, 4).map(f => f.properties.t), lab0: m.queryRenderedFeatures({ layers: ['wi-mv-lab0'] }).length }; });
+  await p.evaluate(() => document.querySelector('#tlWars').click()); await p.waitForTimeout(600); await p.screenshot({ path: 'r24_wars.png' }); await p.evaluate(() => document.querySelector('#tlWars').click());
+  await p.evaluate(() => document.querySelector('#mMajor').click()); await p.waitForTimeout(3500);
+  out.maj = await p.evaluate(() => ({ cls: document.querySelector('#tl').className, h: document.querySelector('#tlScroll').offsetHeight, bars: document.querySelectorAll('.ev.mj').length, vis: getComputedStyle(document.querySelector('.ev.pg')).display, cur: (document.querySelector('.ev.mj.cur') || {}).textContent }));
+  await p.screenshot({ path: 'r24_maj.png' });
+  await p.evaluate(() => { document.querySelector('#tlScroll').scrollLeft = 1e6; }); await p.waitForTimeout(500); await p.screenshot({ path: 'r24_maj2.png' });
+  await p.evaluate(() => document.querySelector('#mAll').click()); await p.waitForTimeout(2500);
+  out.back = await p.evaluate(() => ({ cls: document.querySelector('#tl').className, h: document.querySelector('#tlScroll').offsetHeight }));
+  out.pace = await p.evaluate(() => { const w = window.wi; w.pause(); document.querySelector('#tlEven').click(); const ys = [-3000, -2000, -1000, -300, 100, 600, 1000, 1260, 1500, 1700, 1810, 1870, 1916, 1942, 1975, 2010, 2024]; return { btn: document.querySelector('#tlEven').textContent, r: ys.map(y => y + ':' + w.pace(y).toFixed(1) + '/' + w.pace0(y)) }; });
+  await p.evaluate(() => window.wi.openNode(window.wi.WARS[3].id)); await p.waitForTimeout(800);
+  out.war = await p.evaluate(() => { const d = document.querySelector('#detBody'); const k = [...d.querySelector('.hp').children].map(c => c.tagName + (c.className ? '.' + c.className : '')); return k.slice(0, 5); });
+  await p.evaluate(() => window.wi.movePopup(3000)); await p.waitForTimeout(500);
+  out.pop = await p.evaluate(() => (document.querySelector('.pp') || {}).innerText);
+  console.log(JSON.stringify(out, null, 1)); console.log('errors', errs);
+  await b.close();
+})();
