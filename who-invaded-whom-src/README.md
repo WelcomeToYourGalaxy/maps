@@ -104,3 +104,7 @@
 - **New account: the war on Iran from 28 February 2026** (`data/events9.js`, id `iran_war_2026`). It postdates what the drafting model knew, so it was written from a reading of Wikipedia's "2026 Iran war" on 30 November 2026 and news reports, and says so in its text. Figures are that article's. It was unfinished business when written and will date. The latest period text in eras.js mentions it. The Gaza account and the today-map have not been updated for it.
 - An account can now be marked `air: true` (its lines join places struck and are not ground routes, so countries under them are not tied to it) and can list countries by code in `co`.
 - 12 more country histories and four early ones rewritten (`data/hand8.js`: Austria, Switzerland, Czechia, Denmark, Norway, Finland, Bulgaria, Jordan, Singapore, Zambia, Papua New Guinea, Dominican Republic; rewritten: Turkey, Spain, Italy, Poland). 100 of 239 have a history; 16 of the first 32 are still short.
+
+## Round seventeen
+- The Gaza account's closing section was brought up to 30 November 2026 from that week's news reports (Board of Peace, the international force, the health ministry's count), and says so.
+- 14 more country histories and four early ones rewritten (`data/hand9.js`: Burkina Faso, Niger, Chad, South Sudan, Eritrea, Liberia, Sierra Leone, El Salvador, Honduras, Nicaragua, Panama, Paraguay, Uruguay, Laos; rewritten: South Korea, Vietnam, Indonesia, Philippines). 114 of 239 have a history; 12 of the first 32 are still short (UKR IRQ ISR AFG PAK ETH SAU NGA ZAF CAN AUS ARG).
