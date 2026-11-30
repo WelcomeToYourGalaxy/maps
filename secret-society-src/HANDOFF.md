@@ -74,7 +74,50 @@ the record carries nothing to derive from.
 
 The largest cells are `state → cabinet` 767 and `state → legis` 406. So this is not a shape round
 waiting to be collected: **a round aimed at it would push `state` over and repeat round 32's error at
-eighteen times the size.** Work the 59, and treat the rest as a reference bank the owner selects from.
+eighteen times the size.** Work the 60, and treat the rest as a reference bank the owner selects from.
+
+**A second pass on 29 November resolved most of the nulls and rejected what fails on the face of the
+record.** `python3 resolve_capture.py <cases.geojson> data/candidates.json`, three mechanical jobs,
+each written into the lead's own note:
+
+- **`bk` re-derived from the office text**, not the `branch` field — `offices held`, `offices held
+  (Wikidata)`, `offices held (IPN)`, `who they are`. **198 filled.** Do the same when reading any of
+  these: `branch` is wrong often enough that "held office as deputy minister" arrives as `lawmaking`.
+- **`inf` derived from the record's own `part` and source line** where `working for or tied to` was
+  empty. A Venona or Stasi-file record names a state service whether or not that field was filled.
+  **582 filled.**
+- **995 rejected mechanically, with the reason recorded and the lead kept in the file.** They are
+  Wikipedia category memberships in secret-police collaborator lists — `Inoffizieller Mitarbeiter des
+  MfS`, `Tajni współpracownicy SB`, `Spolupracovníci StB`, `Сътрудници на Държавна сигурност` and
+  their equivalents — naming no office and no body reached. **They fail both limbs: a person informing
+  TO a state's own secret police is not an outside party reaching into a body.** Ivan Andreadis, the
+  table tennis player, is the shape of the whole group.
+
+**The rejection was scoped to `branch: no office recorded` deliberately, and a blanket rule on that
+field would have been wrong.** Some Venona records carry no office in the data while the person plainly
+held one — Harry Dexter White at the Treasury is the type. So the rule required a collaborator category
+*and* no office text, and the 122 records with no category, Venona among them, stayed at `discovered`.
+
+| after the second pass | |
+|---|---:|
+| Live leads (`discovered` or `duplicate_suspect`) | 2,726 |
+| Of those, carrying both `inf` and `bk` | 2,026 |
+| In a cell with room on both axes | 60 |
+| Still needs an owner decision on a field | 700 |
+| Rejected, reason recorded, kept in the file | 995 |
+
+**The 152 Wikidata records naming a US intelligence service were handed to No War Declared as a lead
+file, not merged into its NameBase list.** They are at
+`us-interventions-src/wikidata_office_and_us_service_leads.json`. **Merging them would have made that
+map's own caveat untrue:** `NB_CAVEAT` says a name in NameBase *is not a statement that the person or
+group worked for the CIA*, and these records assert precisely that. If they are used they need their
+own labelled source toggle. 57 CIA, 32 OSS, 11 FBI, 7 NSA, the rest combinations.
+
+**`fara` and `ipn_watched` were left where they are, on the Wars, Militaries and Weapons map.** Neither
+has a home on an existing map and neither is worth a new one on its own: FARA is a register of lawful
+paid lobbying, which fails this map's test and is not a designation the sanctions map could carry, and
+the IPN catalogue is 2,911 people the secret police watched and who did not collaborate. If a
+foreign-lobbying map is ever wanted, FARA is the dataset for it.
 
 **Two of the five registries were already held elsewhere, in larger and fresher form.**
 `global_sanctions.html` carries the UK FCDO Sanctions List at **9,586** listings against the capture
