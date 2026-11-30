@@ -1,6 +1,6 @@
 # Who Invaded Whom: handoff for a new chat
 
-Written 30 November 2026, after round nineteen. Read this first, then `who-invaded-whom-src/README.md` in the repo for the round-by-round notes (rounds five to nineteen).
+Written 30 November 2026, after round twenty. Read this first, then `who-invaded-whom-src/README.md` in the repo for the round-by-round notes (rounds five to twenty).
 
 ## What it is
 `who_invaded_whom.html` in github.com/WelcomeToYourGalaxy/maps: a single-file world-history map (MapLibre 5.24 + the shared CulpritsBasemaps engine). It is the history counterpart of `wars_militaries_weapons.html`, which covers the present only. Live at https://welcometoyourgalaxy.github.io/maps/who_invaded_whom.html
@@ -16,7 +16,7 @@ Written 30 November 2026, after round nineteen. Read this first, then `who-invad
 6. Update this file and the README, and write this file to the project doc `claude/who-invaded-whom-handoff.md`.
 
 ## Data files, in build order
-events1–9 (151 accounts; events9 is the 2026 war on Iran), now2, eras (25 periods), entities, people, extra_ents, progress (41 "Progressions and discoveries"), now4 (their Around You Today), notes (one-line notes for route places), now3, links, inv (invading states for 128 accounts), hand (hand-drawn routes for 5 events, and the first 32 short country histories, all now replaced), hand2 to hand11 (country histories; later files override earlier ones by country code), sounds (hand-picked recordings), kinds.
+events1–9 (151 accounts; events9 is the 2026 war on Iran), now2, eras (25 periods), entities, people, extra_ents, progress (41 "Progressions and discoveries"), now4 (their Around You Today), notes (one-line notes for route places), now3, links, inv (invading states for 128 accounts), hand (hand-drawn routes for 5 events, and the first 32 short country histories, all now replaced), hand2 to hand12 (country histories; later files override earlier ones by country code), sounds (hand-picked recordings), kinds.
 
 An account can carry `air: true` (its lines join places struck and are not ground routes) and `co: [codes]` (countries to tie it to).
 
@@ -38,8 +38,8 @@ An account can carry `air: true` (its lines join places struck and are not groun
 - The user wants pushes made directly, never files to upload, and replies kept short and plain.
 - Feedback on one story map applies to the others.
 
-## State after round nineteen
-- **Countries:** 126 of 239 have a written history, all at full length (first peoples, belief, language, government, main events, the present). 113 remain, mostly small states and territories. Each country page has "Play its history on the map": accounts tied to it, wars on its soil, its other battles by period, with the page left open beside the map.
+## State after round twenty
+- **Countries:** 142 of 239 have a written history, all at full length (first peoples, belief, language, government, main events, the present). 97 remain, mostly small states and territories. Each country page has "Play its history on the map": accounts tied to it, wars on its soil, its other battles by period, with the page left open beside the map.
 - **States:** every state from the border set has its own playthrough (accounts that name it, plus one stop per period with its gains and losses).
 - **Accounts:** 151. Gaza and Iran were current to 30 November 2026.
 - **Speed:** routes redraw about 15 times a second; every map update is skipped when nothing changed; borders are sent as differences; two to four worker threads; the clock waits for the map. None of this has been measured on a real graphics card. The user has been asked several times how it runs on their Mac and has not yet said.
@@ -47,7 +47,7 @@ An account can carry `air: true` (its lines join places struck and are not groun
 - **Undated forts:** 72,661, each shown only in the span of years set for its type (40 spans in build_forts.py, written from general knowledge).
 
 ## Outstanding, in the user's order of weight
-1. Country histories: 113 to write. Suggested next: Slovakia, Slovenia, Lithuania, Latvia, Estonia, Moldova, North Macedonia, Kosovo (if in the country list), Cyprus, Iceland, Kyrgyzstan, Tajikistan, Turkmenistan, Kuwait, Qatar, Bahrain, Benin, Togo, Gabon, Republic of the Congo, Central African Republic, Burundi, Malawi, Lesotho, Eswatini, Mauritania, Gambia, Guinea-Bissau, Equatorial Guinea, Djibouti, Trinidad and Tobago, Guyana, Suriname, Fiji, Timor-Leste, Brunei, Bhutan, Maldives.
+1. Country histories: 97 to write. Suggested next: Benin, Togo, Gabon, Republic of the Congo, Central African Republic, Burundi, Malawi, Lesotho, Eswatini, Mauritania, Gambia, Guinea-Bissau, Equatorial Guinea, Djibouti, Trinidad and Tobago, Guyana, Suriname, Fiji, Timor-Leste, Brunei, Bhutan, Maldives, Montenegro, Luxembourg, Malta, Mauritius, Palestine, Hong Kong, Puerto Rico, Somaliland, Western Sahara. Also re-read the histories written before round nineteen for sentences about the present that have dated (Hungary's was found and fixed in round twenty; the rest were not looked up).
 2. More material and detail per event: more accounts, more dated steps, hand-drawn routes (5 of 151; WI.hand in data/hand.js), frontiers (23 accounts lack an invading state). The today-map `wars_militaries_weapons.html` has not been updated for the 2026 fighting in Iran and Lebanon.
 3. A pass over all accounts for passages too terse to follow (only Ukraine done).
 4. Source check. Nearly all text is from model knowledge: the accounts, the 41 Around You Today texts (now4.js), the fort spans, and the country histories. Only start years were compared with DBpedia.
@@ -56,6 +56,7 @@ An account can carry `air: true` (its lines join places struck and are not groun
 7. Atlas plate: north-east Siberia and anything above about 72°N were left as painted.
 
 ## Sandbox notes
+- The tests name the folder `/home/claude/welcometoyourgalaxy/maps`; clone there, or link that path to the clone.
 - Wikipedia and Wikimedia are reachable but rate-limited. GitHub Pages is reachable.
 - WebFetch reads only the first part of very long pages (the 2026 Iran war article was read to about a fifth).
 - The built page is about 15 MB; the repo clone is about 1.7 GB.
