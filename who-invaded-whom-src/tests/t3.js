@@ -1,0 +1,23 @@
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'] });
+  const p = await b.newPage({ viewport: { width: 1400, height: 850 } });
+  const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + String(e).slice(0, 300)));
+  await p.route('**/forts_undated.json', r => r.fulfill({ path: '/home/claude/welcometoyourgalaxy/maps/who-invaded-whom-src/forts_undated.json', contentType: 'application/json' }));
+  await p.goto('http://localhost:8765/who_invaded_whom.html', { waitUntil: 'load' });
+  await p.waitForFunction(() => window.wi && document.querySelector('#tlPlay'), null, { timeout: 120000 });
+  await p.waitForTimeout(3000);
+  await p.evaluate(() => { document.querySelector('#goFree').click(); });
+  await p.waitForTimeout(1000);
+  await p.evaluate(() => window.wi.openNode('japan_china')); await p.waitForTimeout(9000);
+  const snd = await p.evaluate(() => [...document.querySelectorAll('#detBody .snd')].map(e => ({ cap: e.innerText.slice(0, 200), srcs: [...e.querySelectorAll('source')].map(s => s.src.slice(0, 110)) })));
+  console.log(JSON.stringify(snd, null, 1));
+  await p.screenshot({ path: 'shot_ev.png' });
+  await p.evaluate(() => { window.wi.pause(); window.wi.openNode('g_haber'); }); await p.waitForTimeout(6000);
+  await p.screenshot({ path: 'shot_pg.png' });
+  await p.evaluate(() => { const co = Object.values(window.wi.N).find(n => n.c && n.c.iso === 'DZA'); window.wi.openNode(co.id); }); await p.waitForTimeout(2500);
+  await p.evaluate(() => document.querySelector('#playco').click()); await p.waitForTimeout(9000);
+  await p.screenshot({ path: 'shot_co.png' });
+  console.log(await p.evaluate(() => document.querySelector('#playco') ? document.querySelector('#playco').textContent : 'no btn'), errs);
+  await b.close();
+})();
