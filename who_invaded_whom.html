@@ -288,8 +288,19 @@ details.dd summary .mute{font-size:11.2px}
 #wtl .wb:hover{outline:1px solid #fff;z-index:3}
 #tr{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
 #tl.min #wtl,#tl.min #tlScroll{display:none}
-body.tl-min #rcol{bottom:70px}
-body.tl-min #key{max-height:calc(100% - 90px)}
+#rcol{bottom:var(--tlh,206px)!important}
+#key{max-height:calc(100% - var(--tlh,206px) - 12px)!important}
+#tr .trT{display:none;font-size:12.4px;color:#e6e2ea;margin-right:30px}
+#tr.min .trT{display:inline}
+.wlanes{position:absolute;left:0;right:0;top:114px;display:none}
+#tl.wars .wlanes{display:block}
+#tl.wars .ev.wr{display:none}
+.ev.wb2{height:12px;opacity:.95;overflow:visible;white-space:nowrap}
+.ev.wb2 span{font-size:9.6px;line-height:12px;color:#fff;padding:0 3px;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none}
+.ev.wb2:hover{background:#fff!important}
+.snd{margin:4px 0 10px}.snd audio{width:100%;height:34px}.snd .cap{font-size:11px;line-height:1.4;color:var(--mute);margin-top:3px}.snd a{color:var(--accent-hi)}
+.ev.wb2{line-height:12px;font-size:0}
+.ev.wb2 span{display:block;font-size:9.6px;line-height:12px}
 
 </style>
 </head>
@@ -308,7 +319,7 @@ body.tl-min #key{max-height:calc(100% - 90px)}
 
 <div id="rcol">
   <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
-  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><div class="body" id="trBody"></div></div>
+  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><span class="trT">Basemap and what is on the map</span><div class="body" id="trBody"></div></div>
   <div id="feed" class="card scroll"></div>
 </div>
 
@@ -322,11 +333,11 @@ body.tl-min #key{max-height:calc(100% - 90px)}
     <button id="tlNext" type="button" title="Next invasion">&#8250;</button>
     <select id="tlSpeed" title="Speed"><option value="0.25">Quarter speed</option><option value="0.5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">2&times; faster</option><option value="4">4&times; faster</option><option value="8">8&times; faster</option></select>
     <div class="modes"><button id="mAll" class="on" type="button" title="The years run forward and everything under way is drawn at once">All of history</button><button id="mMajor" type="button" title="The invasions that changed the most, followed one at a time">Major events, one by one</button></div>
-    <button id="tlMin" type="button" title="Fold the timeline away">&#9660; Hide</button>
+    <button id="tlWars" type="button" title="Show the wars by death toll as labelled bars on this timeline">&#9650; The deadliest wars, on this timeline</button>
+    <button id="tlMin" type="button" title="Fold the timeline away or bring it back">&#9660; Hide the timeline</button>
     <div id="tlYear"></div>
     <div id="tlEra" title="Open a description of the whole world at this time"></div>
   </div>
-  <div id="wtl"></div>
   <div id="tlScroll"><div id="tlTrack"></div></div>
 </div>
 <button id="worldBtn" type="button" title="Zoom back out to the whole world">Whole world</button>
@@ -3856,6 +3867,66 @@ ETH: { b: "Some of the oldest human fossils come from Ethiopia. The kingdom of A
   x: "The spread of Islam along the Red Sea cut Aksum off from the Mediterranean, and Christian kingdoms survived in the highlands, cutting the rock churches of Lalibela about 1200. In 1529 the Muslim sultanate of Adal, armed with Ottoman guns, overran most of the country until Portuguese musketeers helped defeat it in 1543. Oromo herders then moved into the centre and south. In the late 1800s Menelik II doubled the kingdom by conquering the south, and in 1896 destroyed an Italian army at Adwa. Italy invaded again in 1935 with aircraft and poison gas and held the country until 1941.",
   n: "Ethiopia is the only African country that was never colonised, apart from those five years. The emperor was overthrown in 1974; a military government and famine followed. Eritrea broke away in 1993. A war in Tigray from 2020 to 2022 killed several hundred thousand people." }
 });
+WI.hand.crusades = { r: {
+  0: [[4.83, 45.76], [7.6, 47.56], [12.1, 49.02], [16.37, 48.21], [19.04, 47.5], [20.46, 44.82], [21.9, 43.32], [23.32, 42.7], [24.75, 42.14], [26.56, 41.67]],
+  1: [[29.4, 40.76], [29.92, 40.77]],
+  2: [[30.52, 39.78], [31.2, 38.3], [32.49, 37.87], [34.05, 37.5], [35.49, 38.72], [36.92, 37.58]],
+  3: [[36.67, 35.64], [35.84, 34.43], [35.5, 33.89], [35.2, 33.27], [35.07, 32.93], [34.9, 32.5], [34.87, 31.93]]
+} };
+WI.hand.cortes_aztec = { r: { 1: [[-96.4, 19.45], [-96.92, 19.53], [-97.25, 19.56], [-97.6, 19.4]], 3: [[-98.4, 19.1], [-98.64, 19.09], [-98.76, 19.13], [-99.06, 19.36]] } };
+Object.assign(WI.coText, {
+SAU: { b: "Caravan towns and nomadic tribes shared the peninsula, with kingdoms in Yemen and along the incense road. Mecca was a trading and pilgrimage town when Muhammad was born there about 570.",
+  x: "Muhammad united the tribes under Islam by 632, and within a century armies from Arabia ruled from Spain to the Indus. The capital moved to Damascus and Baghdad, and Arabia itself became a backwater held by local dynasties, with the holy cities under Egyptian and then, from 1517, Ottoman protection. In 1744 the Saud family of central Arabia allied with a strict religious reformer, Ibn Abd al-Wahhab. Their state took Mecca in 1803 and was destroyed by an Egyptian army in 1818. Abdulaziz ibn Saud retook Riyadh in 1902, conquered the Hejaz in 1925 and declared the kingdom in 1932. Oil was found in 1938.",
+  n: "American companies and, from 1945, American protection developed the oil. The kingdom holds about a sixth of the world's proven reserves, has funded mosques and schools of its own school of Islam worldwide, and has fought in Yemen since 2015." },
+NGA: { b: "The Nok culture made iron and terracotta sculpture on the central plateau from about 1000 BCE. By 1400 there were Hausa city-states in the north, the Yoruba kingdoms of Ife and Oyo and the kingdom of Benin in the south-west, and Igbo village republics in the south-east.",
+  x: "Portuguese ships reached Benin in 1485. Over the next three centuries about 3.5 million people were shipped from this coast into slavery. In the north a religious war begun in 1804 by Usman dan Fodio joined the Hausa states into the Sokoto Caliphate. Britain annexed Lagos in 1861, chartered a company to take the Niger trade, burned Benin City in 1897 and conquered Sokoto in 1903. In 1914 it joined the Muslim north and the mostly Christian south into one colony named Nigeria, a name suggested by a British journalist.",
+  n: "Independence came in 1960. The south-east tried to secede as Biafra in 1967; the war and blockade killed one to two million people. The army ruled for most of the years to 1999. Nigeria is Africa's most populous country and largest oil producer, and has fought the Boko Haram insurgency in the north-east since 2009." },
+ZAF: { b: "San hunters and Khoikhoi herders were the first peoples of the south. Bantu-speaking farmers with iron and cattle settled the wetter eastern half from about 300 CE.",
+  x: "The Dutch East India Company set up a supply station at the Cape in 1652; its settlers took Khoikhoi land and imported enslaved people from Asia and Africa. Britain seized the Cape in 1806. Settlers of Dutch descent trekked inland from 1835 and founded two republics. In the east the Zulu kingdom, built by Shaka after 1816, was broken by Britain in 1879. Diamonds found in 1867 and gold in 1886 brought mining companies and a war in which Britain conquered the Boer republics by 1902, holding their families in camps where 28,000 died. The Union of 1910 gave the vote almost only to whites, and a law of 1913 reserved most of the land for them.",
+  n: "From 1948 the system was hardened into apartheid. It ended by negotiation, and Nelson Mandela was elected president in 1994. Most farmland and wealth remain in white hands." },
+IDN: { b: "Speakers of Austronesian languages sailed into the islands from Taiwan and the Philippines about 4,000 years ago. Indian traders brought Hinduism and Buddhism; the sea kingdom of Srivijaya on Sumatra controlled the straits from the 600s, and Majapahit on Java dominated in the 1300s.",
+  x: "Islam spread through the ports from the 1200s. The Portuguese took Malacca in 1511 looking for cloves and nutmeg. The Dutch East India Company followed in 1602, founded Batavia, now Jakarta, in 1619, and killed or enslaved almost the whole population of the Banda islands in 1621 to hold the nutmeg trade. The Dutch state took over in 1800 and forced Javanese farmers to grow export crops. It conquered Aceh, Bali and the outer islands only between 1873 and 1910. Japan occupied the islands from 1942 to 1945. Sukarno declared independence two days after Japan's surrender, and the Dutch fought four years to return.",
+  n: "An army takeover in 1965 was followed by the killing of at least half a million people accused of communism. Indonesia invaded East Timor in 1975 and holds West Papua. It is the world's fourth most populous country." },
+PHL: { b: "Austronesian seafarers settled the islands about 4,000 years ago. By 1500 there were hundreds of coastal chiefdoms trading with China and Borneo, and Muslim sultanates in the south.",
+  x: "Magellan reached Cebu in 1521 and was killed there. Spain conquered Luzon and the Visayas from 1565, founded Manila in 1571 and named the islands for its king. Friars converted most of the lowland population; galleons carried Chinese silk to Mexico and American silver back for 250 years. The Muslim south was never subdued. A revolution in 1896 had nearly driven Spain out when the United States defeated Spain in 1898 and bought the islands for 20 million dollars. The war to impose American rule killed at least 200,000 Filipinos. Japan invaded in 1941; the battle for Manila in 1945 destroyed the city.",
+  n: "Independence came in 1946, with American bases that stayed until 1992. Ferdinand Marcos ruled by martial law from 1972 until a popular uprising in 1986. The country disputes reefs in the South China Sea with China." },
+CAN: { b: "People have lived here for at least 14,000 years. By 1500 there were farming confederacies such as the Haudenosaunee and Wendat around the Great Lakes, hunting peoples across the forests and plains, and the Inuit in the Arctic.",
+  x: "Norse sailors built a short-lived camp in Newfoundland about 1000. France founded Quebec in 1608 and traded furs through Native allies along the St Lawrence and the Great Lakes. Britain chartered the Hudson's Bay Company in 1670, deported the French-speaking Acadians in 1755, and took New France in 1763. Loyalists fleeing the American Revolution settled Ontario. Four colonies joined as a self-governing dominion in 1867 to keep the United States from absorbing them, and a railway reached the Pacific in 1885. The government signed treaties for the prairies, put down Métis risings in 1870 and 1885, and took Native children into residential schools from the 1880s to the 1990s.",
+  n: "Canada became fully independent in law in 1982. Quebec voted narrowly to stay in 1995. Land claims covering much of the country are still being negotiated, and Nunavut was created in 1999." },
+AUS: { b: "People reached Australia at least 50,000 years ago. By 1788 there were perhaps 750,000 people in more than 250 language groups, managing the land with fire.",
+  x: "Dutch ships charted the west coast from 1606. James Cook claimed the east coast for Britain in 1770. Having lost its American colonies, Britain sent a fleet of convicts to Sydney in 1788; about 160,000 were transported by 1868. Britain treated the land as belonging to no one and signed no treaty. Settlers and their sheep spread inland, and frontier killings, disease and the loss of land reduced the Aboriginal population to about 60,000 by the 1920s; in Tasmania almost none survived. Gold found in 1851 tripled the settler population in a decade. Six colonies federated in 1901 and restricted immigration to Europeans until the 1970s.",
+  n: "Aboriginal people were counted as citizens for the census only from 1967. The High Court recognised native title in 1992. A proposal for an Indigenous advisory body in the constitution was voted down in 2023." },
+ARG: { b: "Hunters reached the far south more than 12,000 years ago. By 1500 the Inca empire held the north-west, farming peoples lived along the rivers, and hunters such as the Tehuelche and, later, the Mapuche on horseback held the plains and Patagonia.",
+  x: "Spain founded Buenos Aires in 1536, abandoned it and refounded it in 1580; for two centuries it was a minor port supplied overland from Peru. It became a viceregal capital in 1776, beat off two British invasions in 1806 and 1807, and broke with Spain in 1810. Decades of civil war between the port and the provinces followed. Argentina joined Brazil and Uruguay in the war that destroyed Paraguay from 1864 to 1870. From 1878 its army conquered the plains and Patagonia from their Native peoples, and the land went to large ranches. About six million Europeans, mostly Italians and Spaniards, arrived between 1870 and 1930.",
+  n: "It was among the ten richest countries in 1913. The army took power six times in the twentieth century; the last junta killed up to 30,000 people and fell after losing the Falklands war in 1982." }
+});
+
+/* What each account is. Only an armed move by one state or people into another's land is called an invasion; the rest are named for what they were.
+   [label shown at the top of the box, title of the middle section] */
+WI.kindDefs = {
+  migration: ["Their spread", "What happened"], trade: ["The forced trade", "What happened"], consequence: ["The consequence", "What happened"],
+  conquest: ["Conquest", "The conquests"], war: ["War", "The war"], civil: ["Civil war or break-up", "What happened"], collapse: ["Collapse", "What happened"],
+  revolt: ["Revolt or war of independence", "The revolt"], colony: ["Colonisation", "The colonisation"], partition: ["Partition", "The partition"], raid: ["Raid", "The raid"],
+  covert: ["Covert interventions", "The interventions"], force: ["Show of force", "What happened"], occupation: ["Occupation", "The occupation"]
+};
+WI.kindOf = {
+  migration: "out_of_africa neolithic_farmers indo_european bantu_expansion austronesian",
+  trade: "atlantic_slave_trade",
+  conquest: "sargon_akkad egypt_new_kingdom assyria persia_cyrus alexander maurya qin_unification roman_expansion arab_conquests charlemagne seljuks ghurid_delhi mongol_china timur ottoman_conquest ottoman_peak aztec_expansion inca_expansion mughal_conquest russia_expansion manchu_conquest british_india us_westward russia_caucasus french_indochina japan_empire almoravids english_ireland qing_dzungar qing_mongolia sokoto_jihad mfecane_zulu parthia_rise sasanian_rise gokturks sui_tang tibetan_empire jurchen_jin delhi_deccan moscow_novgorod uzbek_timurid egypt_sudan xianbei uyghur_khaganate cortes_aztec pizarro_inca french_algeria",
+  war: "punic_wars hundred_years_war thirty_years_war seven_years_war napoleon ww1 ww2_europe ww2_pacific ww2_africa iran_iraq franco_prussian great_northern_war paraguay_war korean_war six_day_war falklands han_xiongnu opium_wars anglo_afghan vietnam_wars israel_1948 peru_bolivia adal_ethiopia burma_ayutthaya yugoslav_wars congo_wars crusades reconquista oirat_tumu",
+  civil: "diadochi three_kingdoms abbasid_breakup five_dynasties_song mongol_breakup china_1911 chinese_civil_war soviet_formation",
+  collapse: "bronze_collapse",
+  revolt: "american_revolution haiti latin_independence algerian_war kalmar_sweden ming_yuan portuguese_colonial_war afghan_persia",
+  colony: "columbus_caribbean english_north_america british_australia scramble_africa spanish_philippines dutch_indies portugal_route south_africa_namibia",
+  partition: "partitions_poland ottoman_partition india_partition",
+  raid: "chola_srivijaya nader_shah_india",
+  covert: "us_interventions", force: "perry_japan", occupation: "soviet_eastern_europe"
+};
+/* a recording from each period, tried in order when the account's own Wikipedia article carries none: [last year of the period, article titles] */
+WI.sounds = [[-1201, ["Hurrian songs"]], [-31, ["Seikilos epitaph", "Delphic Hymns", "Hurrian songs"]], [631, ["Seikilos epitaph", "Oxyrhynchus hymn"]], [1094, ["Gregorian chant", "Adhan"]], [1345, ["Sumer is icumen in", "Cantigas de Santa Maria", "Gregorian chant"]],
+  [1599, ["L'homme armé", "Greensleeves", "Pavane"]], [1755, ["Lillibullero", "Canon in D (Pachelbel)", "Greensleeves"]], [1815, ["La Marseillaise", "Yankee Doodle"]], [1869, ["Battle Hymn of the Republic", "La Marseillaise"]],
+  [1913, ["The Internationale", "Rule, Britannia!"]], [1918, ["It's a Long Way to Tipperary", "Over There"]], [1938, ["The Internationale", "Brother, Can You Spare a Dime?"]], [1945, ["Lili Marleen", "Katyusha (song)", "We'll Meet Again"]],
+  [1989, ["We Shall Overcome", "I Have a Dream", "Sputnik 1"]], [2026, ["We Shall Overcome", "Ode to Joy"]]];
 
 </script>
 <script>
@@ -3900,8 +3971,9 @@ EV.forEach((e) => {
   const a = noted.length ? noted[noted.length - 1] : e.tracks[0][e.tracks[0].length - 1];
   e.at = [a.lng, a.lat]; e.year = e.y[0]; e.title = e.t; e.nseg = e.tracks.reduce((s, t) => s + Math.max(1, t.length - 1), 0); e.pts = all;
 });
-/* entries that were not invasions are named for what they were */
-Object.entries({ out_of_africa: "migration", neolithic_farmers: "migration", indo_european: "migration", bantu_expansion: "migration", austronesian: "migration", atlantic_slave_trade: "trade" }).forEach((x) => { if (N[x[0]]) N[x[0]].kind = x[1]; });
+/* each account is named for what it was; only some were invasions */
+Object.keys(D.kindOf || {}).forEach((k) => D.kindOf[k].split(" ").forEach((id) => { const e = N[id]; if (!e) return; e.lab = D.kindDefs[k][0]; e.sec = D.kindDefs[k][1]; if (k === "migration" || k === "trade") e.kind = k; }));
+EV.forEach((e) => { if (e.kind === "consequence") { e.lab = D.kindDefs.consequence[0]; e.sec = D.kindDefs.consequence[1]; } if (!e.lab) { e.lab = "Invasion"; e.sec = "The invasion"; } });
 EV.sort((a, b) => a.y[0] - b.y[0] || a.y[1] - b.y[1]);
 EV.forEach((e, i) => { e.i = i; });
 ENTS.forEach((n) => { n.type = "en"; N[n.id] = n; const p = place(n.at); n.at = [p[0], p[1]]; n.year = n.y; n.title = n.n; });
@@ -3923,7 +3995,7 @@ function inRing(x, y, r) { let ins = false; for (let i = 0, j = r.length - 1; i 
 function coAt(x, y) { for (let i = 0; i < CO.length; i++) { const c = CO[i].c, b = c.bb; if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue; if (cpoly(c).some((pg) => inRing(x, y, pg[0]) && !pg.slice(1).some((h) => inRing(x, y, h)))) return CO[i]; } return null; }
 const KIND = { thing: "Goods, tools and diseases", idea: "Faiths, languages and ideas", org: "Organisations", event: "Other events", holiday: "Holidays", country: "Countries today", place: "Places" };
 const KIND1 = { thing: "Goods, tools, diseases", idea: "Faith, language or idea", org: "Organisation", event: "Event", holiday: "Holiday", country: "Country today", place: "Place", person: "Person" };
-const kindOf = (n) => (n.type === "ev" ? (n.kind === "consequence" ? "A consequence, not an invasion" : n.kind === "migration" ? "A slow spread of peoples, not an invasion" : n.kind === "trade" ? "A forced trade in people, not an invasion" : "Invasion") : n.type === "era" ? "The world at one moment" : n.type === "st" ? "State" : n.type === "war" ? "War" : n.type === "bt" ? "Battle" : n.type === "co" ? "Country today" : n.type === "rc" ? RCAT[n.d[0]] : KIND1[n.k] || "");
+const kindOf = (n) => (n.type === "ev" ? (n.lab || "Invasion") : n.type === "era" ? "The world at one moment" : n.type === "st" ? "State" : n.type === "war" ? "War" : n.type === "bt" ? "Battle" : n.type === "co" ? "Country today" : n.type === "rc" ? RCAT[n.d[0]] : KIND1[n.k] || "");
 
 /* states: every polity in the border set becomes something the search can find */
 const RC = B.recs, MV = B.moves, SNAMES = B.names, SMETA = B.meta, ST = [];
@@ -3976,7 +4048,7 @@ PAL.none = PAL.night;
 let C = PAL.hell, curBase = "hell";
 
 /* ---------- state ---------- */
-const S = { year: -70000, mode: "all", playing: false, speed: 1, pol: true, names: true, past: true, mv: true, bt: true, pi: true, cl: true, rc0: true, rc1: true, rc2: false, rc3: false, rc4: false, rc5: true, rc6: true, tab: "ev", free: false, bkey: "" };
+const S = { year: -70000, mode: "all", playing: false, speed: 1, pol: true, names: true, past: true, mv: true, bt: true, pi: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, tab: "ev", free: false, bkey: "" };
 const A = { ev: null, el: 0, dur: 1, done: false, hold: 0, wp: -1, follow: false, last: 0 };
 const H = { year: -70000, act: {}, fin: {}, lastB: 0 };
 let map = null, proj = "globe", ready = false;
@@ -4432,6 +4504,20 @@ function typed() {
 /* ---------- pictures: the lead image of the reference article, fetched when a box is opened ---------- */
 const PIC = {};
 const wikiUrl = (t) => "https://en.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"));
+/* a recording to go with the picture: one from the account's own Wikipedia article if it carries any, otherwise one from an article about the music or speech of the same period */
+const SND = {};
+function sound(title, year, fig) {
+  if (!fig) return; const box = document.createElement("div"); box.className = "snd"; fig.insertAdjacentElement("afterend", box);
+  const fall = ((D.sounds || []).find((x) => year <= x[0]) || [0, []])[1], tries = [title].concat(fall);
+  const put = (d) => { if (!d || !box.isConnected) return; box.innerHTML = '<audio controls preload="none" src="' + esc(d.src) + '"></audio><div class="cap">' + esc(d.name) + ', from the Wikipedia article &ldquo;<a href="' + esc(wikiUrl(d.from)) + '" target="_blank" rel="noopener">' + esc(d.from) + "</a>&rdquo;, where its credit and licence are given." + (d.from !== title ? " Chosen for the period, not for this event; it may be a later performance." : "") + ' <a href="' + esc(d.src) + '" target="_blank" rel="noopener">Open the recording</a>.</div>'; };
+  const go = (i) => { if (i >= tries.length) return; const t = tries[i]; if (t in SND) return SND[t] ? put(SND[t]) : go(i + 1);
+    fetch("https://en.wikipedia.org/api/rest_v1/page/media-list/" + encodeURIComponent(t.replace(/ /g, "_"))).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      const a = j && (j.items || []).find((x) => x.type === "audio" || /\.(ogg|oga|opus|mp3|wav|flac)$/i.test(x.title || ""));
+      SND[t] = a ? { src: "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(a.title.replace(/^File:/, "").replace(/ /g, "_")), name: a.title.replace(/^File:/, "").replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " "), from: t } : null;
+      SND[t] ? put(SND[t]) : go(i + 1);
+    }).catch(() => go(i + 1)); };
+  go(0);
+}
 function picture(title, el) {
   if (!title || !el) return;
   const show = (d) => { if (!d || !d.src || !el.isConnected) return; el.innerHTML = '<img src="' + esc(d.src) + '" alt="" data-small="' + esc(d.small) + '" onerror="if(this.src!==this.dataset.small){this.src=this.dataset.small}else{this.parentNode.innerHTML=\'\'}"><figcaption>Picture from the Wikipedia article &ldquo;<a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.title) + "</a>&rdquo;, where its credit and licence are given.</figcaption>"; };
@@ -4483,13 +4569,15 @@ function openEvent(e, noplay) {
   S.focus = e; S.bkey = "";
   const L = linkSecs(e.id), steps = e.inv.length ? [].concat.apply([], e.inv.map((si) => ST[si].gain)).filter((i) => MV[i][0] >= e.y[0] - 1 && MV[i][0] <= e.y[1] + 1).sort((a, b) => MV[a][0] - MV[b][0]) : [];
   const terr = steps.length ? '<div class="unf"><div class="unf-h">Territory, step by step (from the border set)</div>' + steps.slice(0, 40).map((i) => { const m = MV[i]; return '<div class="mvl" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i>" + esc(SNAMES[m[1]]) + " gains about " + num(m[5]) + " km&sup2; from " + esc(SNAMES[m[2]]) + "</div>"; }).join("") + (steps.length > 40 ? '<div class="mute" style="font-size:11.4px">The first 40 of ' + steps.length + ".</div>" : "") + '<div class="mute" style="font-size:11.4px;margin-top:3px">Each dashed line on the map is the invader\'s outline at one of these dates.</div></div>' : "";
+  const bl = (OUT[e.id] || []).filter((l) => N[l.to].type === "bt").map((l) => N[l.to]).sort((a, b) => a.y[0] - b.y[0]);
+  const fights = bl.length ? '<div class="unf"><div class="unf-h">Battles recorded for it, in order (' + num(bl.length) + ')</div>' + bl.slice(0, 80).map((b) => '<div class="wp" data-go="' + b.id + '"><i>' + esc(fy(b.y[0])) + "</i><span>" + esc(b.n) + (b.d[6] ? ". " + esc(b.d[6]) : "") + "</span></div>").join("") + (bl.length > 80 ? '<div class="mute" style="font-size:11.4px">The first 80. The rest appear on the map as it plays.</div>' : "") + "</div>" : "";
   const places = '<div class="unf"><div class="unf-h">How it unfolded, place by place</div>' + e.tracks.map((t, ti) => t.map((w, wi) => '<div class="wp" data-t="' + ti + '" data-w="' + wi + '"><i>' + esc(fy(w.y)) + "</i><span>" + esc(w.name) + (w.note ? ". " + esc(w.note) : "") + "</span></div>").join("")).join('<div style="height:6px"></div>') + "</div>";
-  h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + '</p></div><div class="sl">' + (e.kind ? "What happened" : "The invasion") + "</div><div><p>" + esc(e.x) + "</p>" + places + terr + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p></div></div>";
+  h += '<div class="seq"><div class="sl">Before</div><div><p>' + esc(e.b) + '</p></div><div class="sl">' + esc(e.sec) + "</div><div><p>" + esc(e.x) + "</p>" + places + terr + fights + '</div><div class="sl">After</div><div><p>' + esc(e.n) + "</p></div></div>";
   h += '<div class="hp-h">Around You Today</div><div class="now">' + esc(e.now) + "</div>";
   h += '<div class="src">Reference for this entry and its picture: <a href="' + esc(wikiUrl(e.w)) + '" target="_blank" rel="noopener">' + esc(e.w) + "</a> (Wikipedia), which lists the underlying books and papers. " + (e.handRoute ? "The main route was drawn by hand along the recorded line of march or sailing." : "The route passes through the places named, in date order, and is bent around coastlines; it does not follow the exact road, river or sea lane.") + " Zoom in while it plays: the battles recorded for it appear as dots with their names.</div></div>";
-  show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); wireThread(e.id);
+  show(h, e.id, () => openEvent(e, true)); picture(e.w, $("#pic")); sound(e.w, e.y[0], $("#pic")); wireThread(e.id);
   $("#replay").onclick = () => { pause(); startEvent(e); };
-  $$("#detBody .wp").forEach((el) => { el.onclick = () => { const w = e.tracks[+el.dataset.t][+el.dataset.w]; S.free = true; map.flyTo({ center: [w.lng, w.lat], zoom: Math.max(4, map.getZoom()), padding: pad(), duration: 1000 }); }; });
+  $$("#detBody .wp[data-t]").forEach((el) => { el.onclick = () => { const w = e.tracks[+el.dataset.t][+el.dataset.w]; S.free = true; map.flyTo({ center: [w.lng, w.lat], zoom: Math.max(4, map.getZoom()), padding: pad(), duration: 1000 }); }; });
   if (!noplay && !(A.ev === e && !A.done)) { pause(); startEvent(e); }
 }
 function openEra(r) {
@@ -4512,9 +4600,24 @@ function openEnt(n) {
   show(h, n.id, () => openEnt(n)); wireThread(n.id); $("#showln").onclick = () => entLinks(n); entLinks(n); if (person) picture(wt, $("#pic"));
 }
 function mvRows(list, max) { const rows = list.slice().sort((a, b) => MV[b][5] - MV[a][5]).slice(0, max).sort((a, b) => MV[a][0] - MV[b][0]); return rows.map((i) => { const m = MV[i]; return '<div class="mvl" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i>" + esc(SNAMES[m[1]]) + " gains about " + num(m[5]) + " km&sup2; from " + esc(SNAMES[m[2]]) + "</div>"; }).join("") + (list.length > max ? '<div class="mute" style="font-size:11.4px;margin-top:4px">The ' + max + " largest of " + list.length + " are listed.</div>" : ""); }
+/* a state's own history in sentences: how it arose, what it took and lost, what named accounts it figures in, how it ended and whose land it is now */
+function stStory(s, named) {
+  const g = s.gain.slice().sort((a, b) => MV[a][0] - MV[b][0]), l = s.lose.slice().sort((a, b) => MV[a][0] - MV[b][0]);
+  const born = g.filter((i) => MV[i][0] <= s.y[0] + 1), first = born.sort((a, b) => MV[b][5] - MV[a][5]).slice(0, 3);
+  let b = esc(s.n) + " first appears in the border set in " + esc(fy(s.y[0])) + (first.length ? ", on land that had belonged to " + first.map((i) => '<b data-go="s' + MV[i][2] + '">' + esc(SNAMES[MV[i][2]]) + "</b>").join(", ") + "." : ", on land the set shows under no earlier state.");
+  if (s.member) b += " The set counts it as part of " + esc(s.member) + ".";
+  const all = g.filter((i) => born.indexOf(i) < 0).map((i) => [i, 1]).concat(l.filter((i) => !(MV[i][6] & 2)).map((i) => [i, 0])).sort((a, c) => MV[c[0]][5] - MV[a[0]][5]).slice(0, 12).sort((a, c) => MV[a[0]][0] - MV[c[0]][0]);
+  let x = all.length ? all.map((p) => { const m = MV[p[0]]; return "In " + esc(fy(m[0])) + " it " + (p[1] ? "took about " + num(m[5]) + " km&sup2; from " + '<b data-go="s' + m[2] + '">' + esc(SNAMES[m[2]]) + "</b>" : "lost about " + num(m[5]) + " km&sup2; to " + '<b data-go="s' + m[1] + '">' + esc(SNAMES[m[1]]) + "</b>") + "."; }).join(" ") : "The border set records no change of land between it and a neighbour during its life.";
+  if (g.length + l.length > all.length + born.length) x += " These are the largest of " + (g.length + l.length) + " changes; all are listed below.";
+  if (named.length) x += " " + named.sort((a, c) => N[a].y[0] - N[c].y[0]).map((id) => nm(id) + " (" + esc(when(N[id])) + "): " + esc(lcf(N[id].why))).join(" ");
+  const end = l.filter((i) => MV[i][6] & 2).sort((a, c) => MV[c][5] - MV[a][5]).slice(0, 3), here = coAt(s.at[0], s.at[1]);
+  let n = s.y[1] >= 2024 ? "It is on the map today." : "It is last drawn in " + esc(fy(s.y[1])) + (end.length ? "; its land passed to " + end.map((i) => '<b data-go="s' + MV[i][1] + '">' + esc(SNAMES[MV[i][1]]) + "</b>").join(", ") + "." : ".");
+  if (here) n += " The middle of its land at its largest, around " + esc(fy(s.peak)) + ", is in what is now " + nm(here.id) + ".";
+  return '<div class="seq" style="margin-top:10px"><div class="sl">Before</div><div><p>' + b + '</p></div><div class="sl">Its history</div><div><p>' + x + '</p></div><div class="sl">After</div><div><p>' + n + "</p></div></div>";
+}
 function openState(s) {
   const named = (INN[s.id] || []).concat(OUT[s.id] || []).map((l) => l.from || l.to).filter((id, i, a) => N[id].type === "ev" && a.indexOf(id) === i);
-  let h = '<div class="hp"><div class="hp-k">State &middot; on the map ' + esc(fspan(s.y[0], s.y[1])) + "</div><h3>" + esc(s.n) + '</h3><figure id="pic"></figure>';
+  let h = '<div class="hp"><div class="hp-k">State &middot; on the map ' + esc(fspan(s.y[0], s.y[1])) + "</div><h3>" + esc(s.n) + '</h3><figure id="pic"></figure>' + stStory(s, named);
   h += '<p class="kv">' + (s.member ? "Counted as part of " + esc(s.member) + ". " : "") + "Its outline changes " + (s.recs.length - 1) + (s.recs.length === 2 ? " time" : " times") + " in the border set. It was largest around " + esc(fy(s.peak)) + ".</p>";
   h += '<div class="acts"><button class="btn on" id="showst">Show it at its largest</button></div>';
   if (named.length) h += '<div class="hp-h">Accounts That Name It</div>' + named.map((id) => lk(id, N[id].why)).join("");
@@ -4814,7 +4917,7 @@ function wireMap() {
     f = S.mv && map.queryRenderedFeatures(b, { layers: ["wi-mv"] })[0];
     if (f) { pause(); return movePopup(f.properties.i); }
     f = S.pol && map.queryRenderedFeatures(ev.point, { layers: ["wi-pol-fill"] })[0];
-    if (f) { pause(); return polityPopup(f, ev.lngLat); }
+    if (f) { pause(); if (f.properties.si >= 0) return openState(ST[f.properties.si]); return polityPopup(f, ev.lngLat); }
     const c = coAt(ev.lngLat.lng, ev.lngLat.lat); if (c) { pause(); popup(ev.lngLat, '<div class="pp"><h4>' + esc(c.title) + '</h4><div class="mute" style="font-size:11.6px;margin-bottom:6px">One of today\'s countries</div>' + coRow(c) + "</div>"); }
   });
   map.on("mousemove", (ev) => {
@@ -4839,6 +4942,11 @@ function buildTL() {
   EV.forEach((e) => { const a = xOf(e.y[0]), w = Math.max(6, xOf(Math.min(e.y[1], NOW)) - a); let l = lanes.findIndex((end) => end <= a); if (l < 0) l = lanes.indexOf(Math.min.apply(null, lanes)); lanes[l] = a + w + 3; h += '<div class="ev' + (e.kind ? " cq" : "") + '" data-id="' + e.id + '" style="left:' + a + "px;width:" + w + "px;top:" + (26 + l * 10) + 'px"></div>'; });
   const wl = [0, 0, 0];
   WARS.slice().sort((a, b) => a.y[0] - b.y[0]).forEach((w) => { const a = xOf(w.y[0]), wd = Math.max(5, xOf(Math.min(w.y[1], NOW)) - a); let l = wl.findIndex((end) => end <= a); if (l < 0) l = wl.indexOf(Math.min.apply(null, wl)); wl[l] = a + wd + 2; h += '<div class="ev wr" data-id="' + w.id + '" style="left:' + a + "px;width:" + wd + "px;top:" + (86 + l * 8) + 'px"></div>'; });
+  /* the same wars as labelled bars, on the same scale as everything above them; shown when the wars button is pressed */
+  const wl2 = []; let wb = "";
+  WARS.slice().sort((a, b) => a.y[0] - b.y[0]).forEach((w) => { const a = xOf(w.y[0]), wd = Math.max(8, xOf(Math.min(w.y[1] + 1, NOW)) - a), need = Math.max(wd, Math.min(150, w.n.length * 5 + 8)); let l = wl2.findIndex((end) => end <= a); if (l < 0) { l = wl2.length; wl2.push(0); } wl2[l] = a + need + 6; wb += '<div class="ev wb2" data-id="' + w.id + '" style="left:' + a + "px;width:" + wd + "px;top:" + l * 14 + "px;background:" + WCOL(w.d.dhi) + '"><span>' + esc(w.n) + "</span></div>"; });
+  S.warH = wl2.length * 14 + 6;
+  h += '<div class="wlanes" style="height:' + S.warH + 'px">' + wb + "</div>";
   h += '<div id="tlCur"></div>';
   const tr = $("#tlTrack"); tr.style.width = TW + "px"; tr.innerHTML = h;
   const sc = $("#tlScroll"); let drag = null, moved = false;
@@ -4860,7 +4968,10 @@ function buildTL() {
   $("#tlStart").onclick = () => { pause(); if (S.mode === "all") { seekAll(-70000); play(); } else { S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(EV[0]); } };
   $("#tlSpeed").onchange = (ev) => { S.speed = +ev.target.value; };
   $("#tlEra").onclick = () => openNode(eraOf(S.year).id);
-  $("#tlMin").onclick = () => { const m = $("#tl").classList.toggle("min"); document.body.classList.toggle("tl-min", m); $("#tlMin").innerHTML = m ? "&#9650; Timeline" : "&#9660; Hide"; $("#tlMin").title = m ? "Show the timeline" : "Fold the timeline away"; };
+  $("#tlMin").onclick = () => { const m = $("#tl").classList.toggle("min"); $("#tlMin").innerHTML = m ? "&#9650; Show the timeline" : "&#9660; Hide the timeline"; $("#tlMin").classList.toggle("big", m); };
+  $("#tlWars").onclick = () => { const on = $("#tl").classList.toggle("wars"); $("#tlWars").classList.toggle("on", on); $("#tlScroll").style.height = on ? 118 + S.warH + "px" : ""; $("#tlWars").innerHTML = on ? "&#9660; Hide the wars" : "&#9650; The deadliest wars, on this timeline"; };
+  /* the side boxes end where the timeline box begins, whatever its height */
+  const fit = () => document.documentElement.style.setProperty("--tlh", $("#tl").offsetHeight + 22 + "px"); fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#tl")); addEventListener("resize", fit);
   $("#mAll").onclick = () => setMode("all"); $("#mMajor").onclick = () => { setProj("globe"); setMode("major"); };
 }
 function speedBy(d) { const sel = $("#tlSpeed"); sel.selectedIndex = clamp(sel.selectedIndex + d, 0, sel.options.length - 1); S.speed = +sel.value; }
@@ -4879,9 +4990,9 @@ function buildWarTL() {
 }
 
 /* ---------- left panel ---------- */
-const TABS = [["ev", "Invasions"], ["era", "Moments"], ["pe", "People"], ["en", "Things"], ["st", "States"], ["co", "Countries"], ["war", "Wars"], ["bt", "Battles"]];
+const TABS = [["ev", "Events"], ["era", "Moments"], ["pe", "People"], ["en", "Things"], ["st", "States"], ["co", "Countries"], ["war", "Wars"], ["bt", "Battles"]];
 function buildKey() {
-  let h = '<div class="psec" style="margin-top:6px">Find Anything on the Map</div><input id="q" class="inp" type="search" placeholder="A name: Haiti, sugar, Hastings" autocomplete="off"><div class="qhelp">Start typing and matching names appear; a few letters are enough. Invasions, countries, states, people, wars, battles, holidays and things can all be found. Pick one to open it.</div><div id="hits"></div>';
+  let h = '<div class="psec" style="margin-top:6px">Find Anything on the Map</div><input id="q" class="inp" type="search" placeholder="A name: Haiti, sugar, Hastings" autocomplete="off"><div id="hits"></div>';
   h += '<div class="psec">Everything on the Map</div><div class="tabs">' + TABS.map((t) => '<button class="btn" data-tab="' + t[0] + '">' + t[1] + "</button>").join("") + '</div><div id="ilist" class="scroll"></div>';
   $("#keyBody").innerHTML = h;
   const q = $("#q");
@@ -4984,7 +5095,7 @@ function buildInfo() {
 
 /* ---------- go ---------- */
 function init() {
-  addLayers(); paint(); vis(); buildTL(); buildKey(); buildTr(); buildInfo(); buildStat(); buildMore(); buildWarTL(); wireMap(); freeFlat(); ready = true;
+  addLayers(); paint(); vis(); buildTL(); buildKey(); buildTr(); buildInfo(); buildStat(); buildMore(); wireMap(); freeFlat(); ready = true; setTimeout(() => { if (S.fortu) loadForts(true); }, 6000);
   setYear(-70000, true); $("#tlScroll").scrollLeft = 0;
   const mini = (box, btn) => { btn.onclick = () => { box.classList.toggle("min"); btn.textContent = box.classList.contains("min") ? "+" : "−"; }; };
   mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr"));

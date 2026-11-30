@@ -45,3 +45,11 @@
 - `data/inv.js` names the invading states of each account; the map keeps each of their outlines during the invasion as a dashed, dated line (the advancing frontier, at the border set's dates).
 - `data/hand.js`: `WI.hand` holds routes drawn by hand leg by leg (Alexander, Columbus's first voyage, Hannibal so far); `WI.coText` holds country histories written by hand (twelve so far). Both are to be extended batch by batch.
 - Organisations listed as terrorist and dissolved before 2020 are a record layer here (category 6), taken off the present-day map.
+
+## Round nine
+
+- `data/kinds.js`: what each account is (conquest, war, revolt, colonisation, partition, their spread, the forced trade, the consequence…); only 30 of 150 are labelled Invasion. Also the list of period recordings tried when an account's own Wikipedia article has no audio.
+- Clicking a territory opens the state's full page, which now starts with a written Before / Its history / After built from the border set.
+- The wars-by-death-toll bars sit on the main timeline's own scale and are shown with a button.
+- Every record layer is on by default, including the undated forts (read from the 33 MB tiles file six seconds after load).
+- Hand-drawn routes: Alexander, Columbus, Hannibal, the First Crusade, Cortés. Hand-written country histories: 32.

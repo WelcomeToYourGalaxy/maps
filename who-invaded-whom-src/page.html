@@ -27,7 +27,7 @@
 
 <div id="rcol">
   <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
-  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><div class="body" id="trBody"></div></div>
+  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><span class="trT">Basemap and what is on the map</span><div class="body" id="trBody"></div></div>
   <div id="feed" class="card scroll"></div>
 </div>
 
@@ -41,11 +41,11 @@
     <button id="tlNext" type="button" title="Next invasion">&#8250;</button>
     <select id="tlSpeed" title="Speed"><option value="0.25">Quarter speed</option><option value="0.5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">2&times; faster</option><option value="4">4&times; faster</option><option value="8">8&times; faster</option></select>
     <div class="modes"><button id="mAll" class="on" type="button" title="The years run forward and everything under way is drawn at once">All of history</button><button id="mMajor" type="button" title="The invasions that changed the most, followed one at a time">Major events, one by one</button></div>
-    <button id="tlMin" type="button" title="Fold the timeline away">&#9660; Hide</button>
+    <button id="tlWars" type="button" title="Show the wars by death toll as labelled bars on this timeline">&#9650; The deadliest wars, on this timeline</button>
+    <button id="tlMin" type="button" title="Fold the timeline away or bring it back">&#9660; Hide the timeline</button>
     <div id="tlYear"></div>
     <div id="tlEra" title="Open a description of the whole world at this time"></div>
   </div>
-  <div id="wtl"></div>
   <div id="tlScroll"><div id="tlTrack"></div></div>
 </div>
 <button id="worldBtn" type="button" title="Zoom back out to the whole world">Whole world</button>

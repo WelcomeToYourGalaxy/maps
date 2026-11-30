@@ -277,5 +277,16 @@ details.dd summary .mute{font-size:11.2px}
 #wtl .wb:hover{outline:1px solid #fff;z-index:3}
 #tr{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
 #tl.min #wtl,#tl.min #tlScroll{display:none}
-body.tl-min #rcol{bottom:70px}
-body.tl-min #key{max-height:calc(100% - 90px)}
+#rcol{bottom:var(--tlh,206px)!important}
+#key{max-height:calc(100% - var(--tlh,206px) - 12px)!important}
+#tr .trT{display:none;font-size:12.4px;color:#e6e2ea;margin-right:30px}
+#tr.min .trT{display:inline}
+.wlanes{position:absolute;left:0;right:0;top:114px;display:none}
+#tl.wars .wlanes{display:block}
+#tl.wars .ev.wr{display:none}
+.ev.wb2{height:12px;opacity:.95;overflow:visible;white-space:nowrap}
+.ev.wb2 span{font-size:9.6px;line-height:12px;color:#fff;padding:0 3px;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none}
+.ev.wb2:hover{background:#fff!important}
+.snd{margin:4px 0 10px}.snd audio{width:100%;height:34px}.snd .cap{font-size:11px;line-height:1.4;color:var(--mute);margin-top:3px}.snd a{color:var(--accent-hi)}
+.ev.wb2{line-height:12px;font-size:0}
+.ev.wb2 span{display:block;font-size:9.6px;line-height:12px}
