@@ -30,7 +30,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
       out.kenPlay = { dock: document.querySelector('#dock').innerText.slice(0, 260), detOpen: document.querySelector('#det').classList.contains('open'), q: w.S.queue && w.S.queue.length, types: w.S.queue && w.S.queue.map(x => x.type === 'stop' ? 'S' : 'E').join('') };
       w.step(1); await sl(1500); out.kenStep = document.querySelector('#dock').innerText.slice(0, 200);
       w.pause();
-      out.tl = [...document.querySelectorAll('.pgl')].map(e => e.textContent + '@' + Math.round(e.getBoundingClientRect().top - document.querySelector('#tlTrack').getBoundingClientRect().top));
+      out.tl = [...document.querySelectorAll('.pgl span')].map(e => e.textContent + '@' + Math.round(e.getBoundingClientRect().top - document.querySelector('#tlTrack').getBoundingClientRect().top));
       out.tabs = [...document.querySelectorAll('#keyBody [data-tab]')].map(b => b.textContent).join('|');
       out.cos = w.EV.map(e => e.cos.length).reduce((a, b) => a + b, 0);
       return out;
