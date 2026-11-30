@@ -38,3 +38,10 @@
 - **Undated records.** About 73,000 castles and forts and most bases have no date in Wikidata or OpenStreetMap. They cannot be placed on the timeline. The forts can be switched on as an all-years layer read live from the tiles file; the bases stay on the Wars map only.
 - **Armed clashes 1989 to 2019** are one circle per half-degree square per year, summed from UCDP, not single events. The single events are in a 58 MB tile file the Wars map reads.
 - **Borders** come as dated outlines, so a state's land changes in steps at the dates the border set gives. A newly changed outline is traced in a bright line for a few years; there is no data for the frontier's movement between two dates.
+
+## Round eight
+
+- The wars-by-death-toll timeline from the Wars map is a panel above the main timeline (`buildWarTL`).
+- `data/inv.js` names the invading states of each account; the map keeps each of their outlines during the invasion as a dashed, dated line (the advancing frontier, at the border set's dates).
+- `data/hand.js`: `WI.hand` holds routes drawn by hand leg by leg (Alexander, Columbus's first voyage, Hannibal so far); `WI.coText` holds country histories written by hand (twelve so far). Both are to be extended batch by batch.
+- Organisations listed as terrorist and dissolved before 2020 are a record layer here (category 6), taken off the present-day map.
