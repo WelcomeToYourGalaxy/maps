@@ -53,3 +53,9 @@
 - The wars-by-death-toll bars sit on the main timeline's own scale and are shown with a button.
 - Every record layer is on by default, including the undated forts (read from the 33 MB tiles file six seconds after load).
 - Hand-drawn routes: Alexander, Columbus, Hannibal, the First Crusade, Cortés. Hand-written country histories: 32.
+
+## Round ten
+- New category: 41 entries for changes that were not invasions (`data/progress.js`, kinds `progress` and `science`), with a row of their own on the timeline, a Progress tab, a map layer and an About section.
+- Recordings: the fall-back table is now by region and period (`WI.sounds` in `data/progress.js`), chosen from the account's location; no title serves two periods, and places outside the six regions get none. Each recording is offered as MP3 first (Wikimedia's own transcode), then Ogg.
+- Speed: the 33 MB file of undated forts is read in a worker and only once the map is zoomed to where forts show; battles and armed clashes are handed to the map a few years at a time; year filters are applied at most four times a second while playing.
+- Not measurable in the build sandbox, which draws without a graphics card: playing speed was the same before and after there. Recordings and the forts file were tested against stand-in responses only.

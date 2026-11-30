@@ -19,8 +19,3 @@ WI.kindOf = {
   raid: "chola_srivijaya nader_shah_india",
   covert: "us_interventions", force: "perry_japan", occupation: "soviet_eastern_europe"
 };
-/* a recording from each period, tried in order when the account's own Wikipedia article carries none: [last year of the period, article titles] */
-WI.sounds = [[-1201, ["Hurrian songs"]], [-31, ["Seikilos epitaph", "Delphic Hymns", "Hurrian songs"]], [631, ["Seikilos epitaph", "Oxyrhynchus hymn"]], [1094, ["Gregorian chant", "Adhan"]], [1345, ["Sumer is icumen in", "Cantigas de Santa Maria", "Gregorian chant"]],
-  [1599, ["L'homme armé", "Greensleeves", "Pavane"]], [1755, ["Lillibullero", "Canon in D (Pachelbel)", "Greensleeves"]], [1815, ["La Marseillaise", "Yankee Doodle"]], [1869, ["Battle Hymn of the Republic", "La Marseillaise"]],
-  [1913, ["The Internationale", "Rule, Britannia!"]], [1918, ["It's a Long Way to Tipperary", "Over There"]], [1938, ["The Internationale", "Brother, Can You Spare a Dime?"]], [1945, ["Lili Marleen", "Katyusha (song)", "We'll Meet Again"]],
-  [1989, ["We Shall Overcome", "I Have a Dream", "Sputnik 1"]], [2026, ["We Shall Overcome", "Ode to Joy"]]];
