@@ -29,3 +29,15 @@ peru_bolivia: ["Peru-Bolivian Confederation"], xianbei: ["Xianbei"], uyghur_khag
 great_northern_war: ["Tsardom of Russia", "Russian Empire"], partitions_poland: ["Russian Empire", "Kingdom of Prussia", "Habsburg Monarchy"], alaska_purchase: ["United States of America"],
 thirty_years_war: ["Swedish Empire", "Kingdom of Sweden"], seven_years_war: ["Kingdom of Great Britain", "Kingdom of Prussia"], vikings: ["Viking settlements"], anglo_saxons: ["Anglo-Saxon England"]
 };
+
+/* round thirteen: 21 more accounts given the states whose outlines move with them (names as the border set spells them) */
+Object.assign(WI.inv, {
+  songhai_fall: ["Saadi Sultanate"], ww1: ["German Empire", "Austria-Hungary"], ottoman_partition: ["Kingdom of Greece"], yugoslav_wars: ["Serbia-Montenegro", "Republic of Croatia"],
+  chola_srivijaya: ["Chola Empire"], adal_ethiopia: ["Adal Sultanate"], anglo_afghan: ["British East India Company", "British Raj"], paraguay_war: ["Paraguay", "Empire of Brazil", "Argentine Republic"],
+  ww2_africa: ["Italian Africa"], crusades: ["Kingdom of Jerusalem", "County of Edessa", "Principality of Antioch", "County of Tripoli"],
+  reconquista: ["Kingdom of Castile", "Crown of Castile", "Kingdom of Portugal", "Crown of Aragon"],
+  huns_goths: ["Hunnic Empire", "Visigoths", "Visigothic Kingdom", "Vandals", "Vandal Kingdom", "Ostrogoths", "Kingdom of the Franks"],
+  india_partition: ["Islamic Republic of Pakistan", "Republic of India"], suez_1956: ["State of Israel"], american_revolution: ["United States of America"],
+  south_africa_namibia: ["South Africa"], vietnam_wars: ["Democratic Republic of Vietnam"], gaza_2023: ["State of Israel"], falklands: ["Argentine Republic"],
+  congo_wars: ["Republic of Rwanda", "Republic of Uganda"], soviet_afghanistan: ["Union of Soviet Socialist Republics"]
+});

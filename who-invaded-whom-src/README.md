@@ -76,3 +76,12 @@
 - **Around You Today** for the 41 turning points rewritten at full length (`data/now4.js`).
 - **Countries.** 12 more written histories (`data/hand2.js`: Bangladesh, DR Congo, Thailand, Tanzania, Myanmar, Kenya, Colombia, Algeria, Sudan, Morocco, Peru, Uzbekistan), longer than the first 32 and covering belief, language, government and daily life as well as wars. An account is now tied to a country when its drawn route passes through it or its title or sides name it, not only when a named stop lies inside. "Play its history on the map" plays those accounts, then the listed wars fought on its soil that no account covers, then its remaining battles grouped by period, in date order, with the country's page left open beside the map.
 - `tests/` holds the scripts used this round (they expect the built page served on localhost:8765).
+
+## Round thirteen
+- **Timeline and map in step.** `setYear(y, keep, soft)`: while playing, a new year is taken up only when the map has finished drawing the last one (`isSourceLoaded` on the borders and records), and the clock in `frame()` waits rather than running ahead. The year label, the cursor and every layer now change together, so at 4× and 8× the timeline cannot outrun the map; a slow machine plays slower instead of showing the wrong year.
+- The three lists inside an account (place by place, territory step by step, battles) are drop-downs, closed until clicked.
+- "All of history" and "Major events, one by one" both switch to the flat map, go back to the start and begin playing. Country and state playback also use the flat map.
+- The category is named **Progressions and discoveries** (the user's wording; replaces "Turning points other than invasions").
+- **State playthroughs.** Every state opened from the map has "Play its history on the map" (`stPlay`): the accounts that name it, and one stop per period it lived through, in which the years run, its outline changes on the map, and the note lists its largest gains and losses.
+- 21 more accounts have invading states (`data/inv.js`), so their frontiers are drawn; 22 still have none (mostly migrations and overseas wars where no outline moves).
+- 10 more country histories (`data/hand3.js`: Malaysia, Ghana, Angola, Mozambique, Yemen, Nepal, Venezuela, Sri Lanka, Syria, Chile). 54 of 239.
