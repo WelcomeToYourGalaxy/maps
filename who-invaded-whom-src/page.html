@@ -66,6 +66,8 @@
 <div id="ttip"></div>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>/* The map library does its heavy work (cutting borders and points into tiles) on background threads, and in Chrome it starts only one. More threads let the borders, the records and the routes be prepared side by side. */
+try { maplibregl.setWorkerCount(Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1))); } catch (e) {}</script>
 /*ENGINE*/
 <script>
 window.WI = { P: {}, events: [], eras: [], ents: [], snaps: /*SNAPS*/, B: /*BORDERS*/, X: /*EXTRA*/, PL: /*PLACES*/, RT: /*ROUTES*/ };
