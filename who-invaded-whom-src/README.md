@@ -90,3 +90,12 @@
 - 18 more country histories (`data/hand4.js`: Uganda, North Korea, Taiwan, Cambodia, Kazakhstan, Romania, Netherlands, Greece, Portugal, Cuba, Haiti, Rwanda, Zimbabwe, Somalia, Mali, Senegal, Lebanon, Guatemala). 72 of 239.
 - Six of the first 32 rewritten at full length (`data/hand5.js`, loaded after hand.js so it replaces them: United States, China, India, Russia, United Kingdom, France). 26 of the first 32 are still the short versions.
 - The First World War account has two recordings made during the war (`data/sounds.js`); 14 entries now carry one.
+
+## Round fifteen
+- **Full resolution always.** The drop in drawing resolution while playing (`pacer()`, round twelve) is removed; it made the map look worse. Lag is reduced in three other ways that leave the picture alone:
+  - `maplibregl.setWorkerCount` in page.html: Chrome starts the map library with one background thread, so borders, records and routes queued behind each other. It now gets two to four, by processor count.
+  - Borders are sent as differences (`updateData`, add and remove by id) when only some outlines change between ticks; the whole set is sent only after a jump or a basemap change. Checked: after playing, the outlines the map holds equal the full set for that year.
+  - The timeline cursor moves by CSS transform, so the browser no longer lays out the 2,000-item timeline at every tick.
+- 16 more country histories (`data/hand6.js`: Ireland, Sweden, Hungary, Serbia, Belgium, Libya, Tunisia, Cameroon, Côte d'Ivoire, Madagascar, Bolivia, Ecuador, New Zealand, Mongolia, Armenia, Georgia). 88 of 239.
+- Six more of the first 32 rewritten at full length (`data/hand7.js`: Germany, Japan, Brazil, Mexico, Egypt, Iran). 20 of the first 32 are still short.
+- Gap found: the map has no account of the war the United States and Israel began against Iran on 28 February 2026; the Gaza and Lebanon material also stops before it.

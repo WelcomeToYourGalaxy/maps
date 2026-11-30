@@ -196,7 +196,7 @@ let RINGS = {}, nRing = 0;
 const ringOf = (i) => { if (!RINGS[i]) { if (nRing > 7000) { RINGS = {}; nRing = 0; } RINGS[i] = unring(B.rings[i], true); nRing++; } return RINGS[i]; };
 function recFeat(i) {
   const r = RC[i], name = SNAMES[r[0]], mem = SMETA[r[0]][0];
-  return { type: "Feature", properties: { n: name, s: mem, c: hash(mem || name) % 8, si: r[0] }, geometry: { type: "MultiPolygon", coordinates: r[6].map((p) => p.map(ringOf)) } };
+  return { type: "Feature", id: i + 1, properties: { n: name, s: mem, c: hash(mem || name) % 8, si: r[0] }, geometry: { type: "MultiPolygon", coordinates: r[6].map((p) => p.map(ringOf)) } };
 }
 function ringArea(r) { let a = 0, cx = 0, cy = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const f = r[j][0] * r[i][1] - r[i][0] * r[j][1]; a += f; cx += (r[j][0] + r[i][0]) * f; cy += (r[j][1] + r[i][1]) * f; } a /= 2; return a ? { a: Math.abs(a), c: [cx / (6 * a), cy / (6 * a)] } : { a: 0, c: r[0] }; }
 const SN = D.snaps, SNC = {};
@@ -211,11 +211,17 @@ function snap(i) {
   });
   return (SNC[i] = { polys: FC(polys), labs: FC(labs) });
 }
+const POL = { ok: false, ids: {} };
 function recsAt(y) { const out = []; for (let i = 0; i < RC.length; i++) { const r = RC[i]; if (r[1] > y) break; if (r[2] >= y) out.push(i); } return out; }
 function borders(y) {
-  if (y < STATES_FROM) { let k = 0; for (let i = 0; i < SN.length; i++) if (SN[i][0] <= y) k = i; const key = "e" + k; if (key === S.bkey) return; S.bkey = key; const sn = snap(k); map.getSource("wi-pol").setData(sn.polys); map.getSource("wi-pollab").setData(sn.labs); return; }
+  if (y < STATES_FROM) { let k = 0; for (let i = 0; i < SN.length; i++) if (SN[i][0] <= y) k = i; const key = "e" + k; if (key === S.bkey) return; S.bkey = key; POL.ok = false; POL.ids = {}; const sn = snap(k); map.getSource("wi-pol").setData(sn.polys); map.getSource("wi-pollab").setData(sn.labs); return; }
   const ids = recsAt(Math.min(y, 2024)), key = ids.join(","); if (key === S.bkey) return; S.bkey = key;
-  map.getSource("wi-pol").setData(FC(ids.map(recFeat)));
+  /* when a few outlines change from one year to the next, only those are sent (added or removed by id); the whole set is sent only after a jump */
+  const so = map.getSource("wi-pol"), nowIds = {}; ids.forEach((i) => { nowIds[i] = 1; });
+  const add = ids.filter((i) => !POL.ids[i]), rem = Object.keys(POL.ids).filter((i) => !nowIds[i]).map((i) => +i + 1);
+  if (POL.ok && so.updateData && add.length + rem.length < ids.length * 0.6) { if (add.length || rem.length) so.updateData({ remove: rem, add: add.map(recFeat) }); }
+  else so.setData(FC(ids.map(recFeat)));
+  POL.ok = true; POL.ids = nowIds;
   map.getSource("wi-pollab").setData(FC(ids.map((i) => ptF([RC[i][3], RC[i][4]], { n: SNAMES[RC[i][0]], k: RC[i][5] }))));
   /* the invasion being followed: every outline its invading state has had since the invasion began is kept on the map as a dashed line with its year, so the advance can be read step by step */
   const fe = A.ev || S.focus, fr = [], fl = [];
@@ -280,7 +286,7 @@ const MY = ["wi-pol-fill", "wi-pol-line", "wi-past", "wi-conn", "wi-co", "wi-mv"
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
   initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
-    C = PAL[k] || PAL.night; curBase = k;
+    C = PAL[k] || PAL.night; curBase = k; POL.ok = false; S.bkey = "";
     const rs = document.documentElement.style;
     rs.setProperty("--accent", C.ui[0]); rs.setProperty("--accent-hi", C.ui[1]); rs.setProperty("--bg", C.ui[2]); rs.setProperty("--card", C.card); rs.setProperty("--line", C.edge);
     rs.setProperty("--rt", C.rt); rs.setProperty("--rtp", C.rtp); rs.setProperty("--halo", C.halo);
@@ -407,7 +413,7 @@ function setYear(y, keep, soft) {
   H.lastP = H.lastF = H.lastR = 0; filters();
   $("#tlYear").textContent = fy(S.year);
   const r = eraOf(S.year); if (S.era !== r) { S.era = r; $("#tlEra").innerHTML = "The world at this time: <b>" + esc(r.t) + "</b>"; $$(".era").forEach((el) => el.classList.toggle("cur", el.dataset.id === r.id)); }
-  const x = xOf(S.year), sc = $("#tlScroll"); $("#tlCur").style.left = x + "px";
+  const x = xOf(S.year), sc = $("#tlScroll"); $("#tlCur").style.transform = "translateX(" + x + "px)";
   if (!keep && (x < sc.scrollLeft + 60 || x > sc.scrollLeft + sc.clientWidth - 60)) sc.scrollLeft = x - sc.clientWidth * 0.4;
 }
 
@@ -508,7 +514,7 @@ function feed() {
 
 /* ---------- the clock ---------- */
 function frame(now) {
-  A.raf = 0; const raw = now - A.last, dt = Math.min(300, raw); A.last = now; if (S.playing) pacer(raw);
+  A.raf = 0; const raw = now - A.last, dt = Math.min(300, raw); A.last = now;
   if (A.stop) {
     if (S.playing) { A.sEl += dt * S.speed; const sp = A.stop, yy = Math.round(sp.y[0] + (sp.y[1] - sp.y[0]) * clamp(A.sEl / A.sDur, 0, 1)); if (yy !== S.year) setYear(yy, false, true); if (A.sEl > A.sDur + 2200) { const nx = nextEv(); if (nx) startItem(nx); else { pause(); S.queue = null; } } }
     if (A.stop && S.playing) A.raf = requestAnimationFrame(frame);
@@ -526,14 +532,6 @@ function frame(now) {
   }
   if (A.ev && (!A.done || (S.playing && S.mode === "major"))) A.raf = requestAnimationFrame(frame);
 }
-/* if frames are coming slowly while it plays, the map is drawn at a lower resolution until it is paused */
-const PX = { base: 0, ema: 16, n: 0, low: 0 };
-function pacer(raw) {
-  if (!PX.base) PX.base = map.getPixelRatio ? map.getPixelRatio() : 1;
-  if (raw > 1000) return; PX.ema += (raw - PX.ema) * 0.08; PX.n++;
-  if (PX.n > 45 && PX.ema > 30 && PX.low < 2 && map.setPixelRatio) { PX.low++; PX.n = 0; PX.ema = 20; try { map.setPixelRatio(PX.low === 1 ? Math.min(PX.base, 1) : 0.75); } catch (e) {} }
-}
-function sharp() { if (PX.low && map.setPixelRatio) { try { map.setPixelRatio(PX.base); } catch (e) {} } PX.low = 0; PX.n = 0; PX.ema = 16; }
 function kick() { A.last = performance.now(); if (!A.raf) A.raf = requestAnimationFrame(frame); }
 function play() {
   S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; closeDet(true); clearConn(); if (pop) pop.remove();
@@ -541,7 +539,7 @@ function play() {
   if (A.stop) { kick(); return; }
   if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && nextEv()) startItem(nextEv()); else { showDock(A.ev); kick(); }
 }
-function pause() { if (S.playing) sharp(); S.playing = false; $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
+function pause() { S.playing = false; $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
 function step(d) {
   if (S.mode === "all") { const y = S.year; const e = d > 0 ? EV.find((x) => x.y[0] > y) : EV.slice().reverse().find((x) => x.y[0] < y - 1); if (e) { const was = S.playing; seekAll(e.y[0]); setYear(e.y[0]); if (was) kick(); else { H.year = e.y[0] + 0.01; drawAll(0, true); } } return; }
   if (S.queue && (A.ev || A.stop)) { const qi = S.queue.indexOf(A.ev || A.stop) + d; if (qi >= 0 && qi < S.queue.length) startItem(S.queue[qi]); return; }
@@ -551,7 +549,7 @@ let gyT = 0, gyNext = null;
 function goYearNow(y, keep) { if (S.mode === "all") { seekAll(y); if (!keep) setYear(y); } else { clearCur(); setYear(y, keep); } }
 function goYear(y, keep) {
   pause(); clearConn(); y = clamp(Math.round(y), -70000, NOW);
-  S.year = y; $("#tlYear").textContent = fy(y); $("#tlCur").style.left = xOf(y) + "px";
+  S.year = y; $("#tlYear").textContent = fy(y); $("#tlCur").style.transform = "translateX(" + xOf(y) + "px)";
   if (gyT) { gyNext = [y, keep]; return; }
   goYearNow(y, keep);
   gyT = setTimeout(function tick() { if (gyNext) { const n = gyNext; gyNext = null; goYearNow(n[0], n[1]); gyT = setTimeout(tick, 90); } else gyT = 0; }, 90);
