@@ -14,7 +14,7 @@ ABOUT = """
 
 <h3>One Story in %(parts)s Parts</h3>
 
-<p>The story has %(chapters)s chapters and %(slides)s slides. Part 1 is the blueprint: what a critical node is and the chain a killing passes through. Part 2 is the body: deaths that are never recorded, the person who names the cause, and the evidence that is buried or burned. Part 3 is the evidence: the laboratory analyst, the evidence store and the expert witness. Part 4 is the case: the detective, the prosecutor, the judge and the court interpreter. Part 5 is the same weak point elsewhere: the registrar, the judge who appoints a guardian, the land register and the statistician, then the safety certifier, and the auditor, rating agency and journal. Part 6 is the look-back: what a review finds, what it costs the signer, and the nodes in order of exposure. The last chapter puts the whole chain in one view and ends on three slides of the bodies that set the rules for these desks, with the published figure for each one's share of its field where one exists.</p>
+<p>The story has %(chapters)s chapters and %(slides)s slides. Part 1 is the blueprint: what a critical node is and the chain a killing passes through. Part 2 is the body: deaths that are never recorded, the person who names the cause, and the evidence that is buried or burned. Part 3 is the evidence: the laboratory analyst, the evidence store and the expert witness. Part 4 is the case: the detective, the prosecutor, the judge and the court interpreter. Part 5 is the same weak point elsewhere: the registrar, the judge who appoints a guardian, the land register and the statistician, then the safety certifier, and the auditor, rating agency and journal. Part 6 is the look-back: what a review finds, what it costs the signer, and the nodes in order of exposure. The last chapter puts the whole chain in one view and ends on four slides of the bodies that set the rules for these desks, with the published figure for each one's share of its field where one exists.</p>
 
 <p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left. Each chapter opens with a box holding a one-line recap of the chapter before, the new chapter's introduction and a passage headed <i>What the Slides Show</i>. The box fades as the slides begin, and each slide's text appears in the panel on the right.</p>
 
@@ -36,7 +36,7 @@ ABOUT = """
 
 <p><b>The dots</b> are %(pts_total)s courts, courthouses, police stations, law enforcement agencies, morgues, prosecutors' offices, forensic institutes and coroners' courts, election commissions, judicial councils and anti-corruption agencies recorded in Wikidata, the open database behind Wikipedia. These are the buildings where the desks in the story sit. Zoom in to separate them and hover for the name, kind and country.</p>
 
-<p>The legend can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(small)s smaller bodies. <i>Show only the bodies that set the rules</i> leaves the %(n_top)s bodies named on the story's last three slides.</p>
+<p>The legend can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(small)s smaller bodies. <i>Show only the bodies that set the rules</i> leaves the %(n_top)s bodies named on the story's last four slides.</p>
 
 
 <h3>The Index and the Two Chapter Lists</h3>
@@ -103,11 +103,35 @@ METHOD = """
 <p>The %(orgs)s organisations were chosen by the test given in About. Their descriptions, founding roles and headquarters cities are from my own knowledge of each body and its website, not from a source checked on the build date, and each is placed at the centre of its headquarters city. Three placements are approximate because the body has no single public headquarters: the Committee on Publication Ethics (shown in London), the International Committee of Medical Journal Editors (shown in Philadelphia) and Springer Nature (shown in Berlin). Private laboratories other than those named, police unions, prosecutors' offices of individual cities and most national forensic services are not listed.</p>
 
 
-<h2>The Bodies on the Last Three Slides</h2>
+<h2>The Bodies on the Last Four Slides</h2>
 
-<p>No published ranking of the bodies most responsible for these desks exists, so the %(n_top)s on the closing slides are my selection. I looked for a published figure showing how much of a field each body covers, and the slides quote the ones found: INTERPOL's membership and DNA database; ILAC's 121 accreditation bodies and the laboratories they have accredited; the share of United States crime laboratories and death offices that are accredited; the three companies market studies name as leading the supply of forensic DNA kits; Eurofins' share of outside forensic work in England and Wales; the four audit networks' share of large-company audit fees in the United Kingdom; the three rating agencies' share of ratings; and the five publishers' share of scientific papers. The market studies of DNA kits and of inspection firms are commercial reports that name the leading companies without giving shares I could read, so no share is quoted for them.</p>
+<p>No published ranking of the bodies most responsible for these desks exists, so the %(n_top)s on the closing slides are my selection. For each I looked for a published figure showing how much of its field it covers. The slides quote the ones found:</p>
+<table class="cov">
+<tr><th>Body or group</th><th>Figure quoted</th><th>Source</th></tr>
+<tr><td>World Health Organization</td><td>Its list of causes used by all member states; 117 report deaths in its codes</td><td>WHO</td></tr>
+<tr><td>INTERPOL</td><td>195 members; DNA database of 280,000 profiles from 87 countries</td><td>INTERPOL</td></tr>
+<tr><td>International Association of Prosecutors</td><td>183 member organisations in 177 countries</td><td>Its own website</td></tr>
+<tr><td>ILAC and its accreditors</td><td>121 bodies in 122 economies; 93,000 laboratories accredited</td><td>ILAC</td></tr>
+<tr><td>US crime laboratories</td><td>88 per cent accredited (2014); 3.3 million requests (2020)</td><td>US Bureau of Justice Statistics</td></tr>
+<tr><td>Accreditors of US death offices</td><td>About 90 and 40 offices, of more than 2,000</td><td>National Academies meeting, 2024</td></tr>
+<tr><td>China's police forensic institute</td><td>DNA database of 68 million profiles (2018)</td><td>Griffith University study</td></tr>
+<tr><td>India's forensic laboratories</td><td>7 central, 32 state, 97 regional; backlog not counted nationally</td><td>Study of parliamentary answers</td></tr>
+<tr><td>South Africa's police laboratory</td><td>More than 140,000 DNA cases waiting (2025)</td><td>Parliament of South Africa</td></tr>
+<tr><td>Brazil's DNA network</td><td>22 states and the Federal District, on FBI software</td><td>Brazilian state governments</td></tr>
+<tr><td>Eurofins</td><td>Over 80 per cent of outside forensic work in England and Wales</td><td>House of Lords committee, 2026</td></tr>
+<tr><td>Suppliers of forensic DNA products</td><td>Top five hold over half the market</td><td>Commercial market study</td></tr>
+<tr><td>Four audit networks</td><td>98 per cent of FTSE 350 audit fees (2024)</td><td>UK Financial Reporting Council</td></tr>
+<tr><td>Auditing standards board</td><td>About 130 jurisdictions</td><td>IAASB</td></tr>
+<tr><td>Three rating agencies</td><td>About 97 per cent of ratings</td><td>Wikipedia summary of US regulator</td></tr>
+<tr><td>Five publishers</td><td>Over half of papers published in 2013</td><td>PLOS ONE study</td></tr>
+<tr><td>Committee on Publication Ethics</td><td>12,500 members in 103 countries; advisory</td><td>Springer Nature</td></tr>
+<tr><td>Aviation authorities of the US and EU</td><td>The two makers they certify deliver about 93 per cent of new airliners</td><td>AirInsight</td></tr>
+<tr><td>International Union of Notaries</td><td>93 member notariats</td><td>Its own website</td></tr>
+</table>
 
-<p>The remaining bodies are included on their stated role, without a figure for their reach: the United Nations offices, the associations of prosecutors, judges, notaries, coroners and forensic scientists, the national accreditors, the national forensic institutes outside the United States and England, the medicine and aviation regulators, the standard-setters for auditing and statistics, and the two bodies that guide journals. The list is strongest for the United States, the United Kingdom and international bodies. It has no figure for who dominates forensic work in China, India, Russia, Latin America or Africa.</p>
+<p>Two of these figures are weak. The share of the DNA product suppliers comes from one commercial market report; a second report gives the largest supplier 17 per cent and a third gives no shares. For the inspection firms the market reports disagree so widely, from under 12 per cent for the top five to nearly half, that the slide quotes the range and no single figure. The South African, Brazilian and Chinese figures describe the size or backlog of a national service, not its share of the country's forensic work.</p>
+
+<p>The remaining bodies are included on their stated role, with no figure for their reach: the United Nations Statistics Division, Office on Drugs and Crime, human rights office and UNICEF; the World Bank; the Red Cross and the Commission on Missing Persons; the judges' association, the American prosecutors' association and the justice ministries; the standards organisation ISO and the national accreditors; the European network of forensic institutes, the forensic science academy, the identification association and the United States standards institute; the national forensic services of Germany, the Netherlands, Japan, Colombia, Mexico and Russia; the medicine regulators of the United States and European Union; the statistics bodies; the medical journal editors' committee; and the United States court body named on the guardianship slide. I found no published figure for who does most forensic work in Russia, the Middle East or most of Africa and Latin America.</p>
 
 
 <h2>What Is Not Covered</h2>
