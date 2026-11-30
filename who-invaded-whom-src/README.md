@@ -108,3 +108,6 @@
 ## Round seventeen
 - The Gaza account's closing section was brought up to 30 November 2026 from that week's news reports (Board of Peace, the international force, the health ministry's count), and says so.
 - 14 more country histories and four early ones rewritten (`data/hand9.js`: Burkina Faso, Niger, Chad, South Sudan, Eritrea, Liberia, Sierra Leone, El Salvador, Honduras, Nicaragua, Panama, Paraguay, Uruguay, Laos; rewritten: South Korea, Vietnam, Indonesia, Philippines). 114 of 239 have a history; 12 of the first 32 are still short (UKR IRQ ISR AFG PAK ETH SAU NGA ZAF CAN AUS ARG).
+
+## Round eighteen
+- 12 more country histories and six early ones rewritten (`data/hand10.js`: Croatia, Bosnia and Herzegovina, Albania, Belarus, Azerbaijan, United Arab Emirates, Oman, Jamaica, Costa Rica, Botswana, Namibia, Guinea; rewritten: Canada, Australia, Argentina, South Africa, Nigeria, Ethiopia). 126 of 239 have a history; six of the first 32 are still short (UKR IRQ ISR AFG PAK SAU).
