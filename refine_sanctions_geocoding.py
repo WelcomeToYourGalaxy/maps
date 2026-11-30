@@ -198,10 +198,21 @@ def targets_from(data, tier="all"):
     return sorted(out, key=lambda t: rank.get(best.get(t[0], 9), 9))
 
 
+def progress_lines():
+    """Every line of the progress record, whether it is plain or gzipped. The
+    gzipped copy is what gets committed; the plain one is what a run appends to."""
+    for path, opener in ((PROGRESS + ".gz", lambda f: gzip.open(f, "rt", encoding="utf-8")),
+                         (PROGRESS, lambda f: open(f, encoding="utf-8"))):
+        if os.path.exists(path):
+            with opener(path) as fh:
+                for line in fh:
+                    yield line
+
+
 def geocode_all(data, rate, limit, tier="all", retry_misses=False):
     done, errs, miss = set(), 0, 0
-    if os.path.exists(PROGRESS):
-        for line in open(PROGRESS, encoding="utf-8"):
+    if True:
+        for line in progress_lines():
             try:
                 r = json.loads(line)
             except Exception:
@@ -315,19 +326,19 @@ def haversine(a, b, c, d):
 
 def rebuild(data):
     better = {}
-    if os.path.exists(PROGRESS):
-        for line in open(PROGRESS, encoding="utf-8"):
-            try:
-                r = json.loads(line)
-                if r.get("s") == "ok":
-                    better[r["a"]] = (r["lat"], r["lon"], r["q"])
-            except Exception:
-                pass
+    for line in progress_lines():
+        try:
+            r = json.loads(line)
+            if r.get("s") == "ok":
+                better[r["a"]] = (r["lat"], r["lon"], r["q"])
+        except Exception:
+            pass
     if not better:
         log("nothing geocoded yet — nothing to rebuild")
         return
     os.makedirs(OUTDIR, exist_ok=True)
     moved = improved = 0
+    gain = {}
     prec = [0] * len(data["meta"]["prec"])
     for name in SHARDS:
         rows = data.get(name)
@@ -335,11 +346,15 @@ def rebuild(data):
             continue
         for r in rows:
             b = better.get(r[6])
-            if b and b[2] <= r[2]:
+            # Only take a result that lands in a finer band. A town-level answer
+            # for a point already at its town is not an improvement: it swaps one
+            # gazetteer's idea of the centre for another's, and a same-name town
+            # elsewhere in the country would pass unnoticed.
+            if b and b[2] < r[2]:
                 if haversine(r[0], r[1], b[0], b[1]) > 0.05:
                     moved += 1
-                if b[2] < r[2]:
-                    improved += 1
+                improved += 1
+                gain[(r[2], b[2])] = gain.get((r[2], b[2]), 0) + 1
                 r[0], r[1], r[2] = round(b[0], 5), round(b[1], 5), b[2]
             prec[r[2]] += 1
         blob = json.dumps(rows, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -350,7 +365,11 @@ def rebuild(data):
     open(os.path.join(OUTDIR, "meta.json"), "w", encoding="utf-8").write(
         json.dumps(meta, separators=(",", ":"), ensure_ascii=False))
     log("wrote meta.json")
-    log("\n%d points moved, %d of them to a more precise band" % (moved, improved))
+    labels = [x[0] for x in data["meta"]["prec"]]
+    log("\n%d listings moved to a finer band" % improved)
+    for (a, b2) in sorted(gain):
+        log("   %-18s -> %-18s %6d" % (labels[a].lower(), labels[b2].lower(), gain[(a, b2)]))
+    log("%d of them moved more than 50 m" % moved)
     log("precision now: " + ", ".join(
         "%d %s" % (prec[i], data["meta"]["prec"][i][0].lower()) for i in range(len(prec))))
     log("\nCopy everything in:\n  %s\ninto the maps repo folder global_sanctions_data/ and commit." % OUTDIR)
