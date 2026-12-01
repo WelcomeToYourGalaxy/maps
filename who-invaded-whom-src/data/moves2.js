@@ -1,6 +1,6 @@
 /* Round thirty-three: how and why a border change happened, second batch: the next 110 largest changes by area. Same form as moves1.js.
    Written from model knowledge; not yet checked against sources. Where a "change" is a renaming, a relabelling or an error in the border set, the text says so.
-   Four entries (Qajar Dynasty and Dutch East Indies, 1895 and 1898) are an error in the border data: Iran and the Dutch East Indies carry each other's names for three years. */
+   The four entries first written here for Qajar Dynasty and Dutch East Indies, 1895 and 1898, were removed in round thirty-four when the error in the border data behind them was fixed (fix_qajar_dei.py). */
 Object.assign(WI.mvwhy, {
 "-650|Assyrian Egypt|Neo-Assyrian Empire": "A relabelling in the border set. Assyria conquered Egypt in 671 BCE, and the set draws Assyria's western lands under this name from 650. Egypt itself broke free under its own king about 655 BCE.",
 "-318|Maurya Empire|Nanda Empire": "Chandragupta Maurya, a young adventurer guided by the minister Chanakya, raised an army in the north-west after Alexander's withdrawal and overthrew the unpopular Nanda king at his capital on the Ganges about 321 BCE.",
@@ -78,10 +78,6 @@ Object.assign(WI.mvwhy, {
 "1868|Mexico|Second Mexican Empire": "When the American civil war ended, the United States demanded that France leave. French troops withdrew in 1866 and 1867, the republic's army took the last imperial towns, and Maximilian was shot in June 1867.",
 "1866|Khedivate of Egypt|Muhammad Ali Dynasty": "A change of title. The Ottoman sultan granted Egypt's hereditary governor the higher title of khedive in 1867, in return for a larger yearly payment.",
 "1868|United States of America|Russian Empire": "Russia sold Alaska in 1867 for 7.2 million dollars. It had lost the Crimean War, needed money, and expected that Britain would take the territory from Canada in any future war without paying.",
-"1895|Qajar Dynasty|Dutch East Indies": "An error in the border data, not a real change. For 1895 to 1898 Iran and the Dutch East Indies carry each other's names. The two never exchanged land.",
-"1895|Dutch East Indies|Qajar Dynasty": "An error in the border data, not a real change. For 1895 to 1898 Iran and the Dutch East Indies carry each other's names. The two never exchanged land.",
-"1898|Qajar Dynasty|Dutch East Indies": "An error in the border data, not a real change. For 1895 to 1898 Iran and the Dutch East Indies carry each other's names. The two never exchanged land.",
-"1898|Dutch East Indies|Qajar Dynasty": "An error in the border data, not a real change. For 1895 to 1898 Iran and the Dutch East Indies carry each other's names. The two never exchanged land.",
 "1911|Portuguese Republic|Kingdom of Portugal": "The king and his heir were shot dead in Lisbon in 1908. In October 1910 navy and army units in the capital rose, the young king fled to Britain, and a republic was declared.",
 "1912|Great Mongol State|Qing Dynasty": "When the Qing dynasty collapsed in 1911, the Mongol nobles held that their allegiance had been to the Manchu emperor and not to China. They declared independence that December under their chief Buddhist lama.",
 "1920|Republics of the Soviet Union|Russian Republic": "A relabelling. The land the Bolsheviks held after taking power in November 1917 is drawn from 1920 under the name of the soviet republics.",
