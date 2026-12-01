@@ -252,3 +252,10 @@ Seven things the user asked for.
 - **How and why per border change:** `data/moves8.js` adds 112 notes (675 BCE to 1991), bringing the hand-written total to 853 of 6,350, which is 81 per cent of all land that changes hands. Every key was checked against the border set; none is duplicated. Also from model knowledge, unchecked.
 - Both files were added to the list in `build.py` (revise11 after revise10, moves8 after moves7).
 - Tests t2, t4, t6, t9 and t10 pass in headless Chromium. Not tested on a real browser or a touch screen.
+
+## Round forty
+
+- **How and why per border change:** `data/moves9.js` adds 112 notes (326 BCE to 1992). 965 of 6,350 changes are now hand-written, 83 per cent of all land that changes hands. Keys checked against the border set, no duplicates. From model knowledge, unchecked. Where the set's date differs from the usual date (Shun 1636, Algiers 1706, Senegal 1961, Uganda 1963, Guyana 1967 and others) or the record is thin (Minyue, the Wusun, Khiva's Kazakh frontier, the Brazil and New Granada line, Lower Burgundy), the note says so. One note (Armenia, 154) says plainly that no event is known to explain the set's date.
+- **State histories:** `data/states4.js` adds 15 (Duchy of Bavaria, Brythons, Principality of Moldavia, Gurjara-Pratihara Dynasty, Indo-Scythians, Himyarite Kingdom, Sultanate of Johor, Kimek-Kipchak confederation, Assyria, Kingdom of Wessex, Kingdom of Castile, Chámpa, Kingdom of Pontus, Satavahana Dynasty, Durrani Empire), about 300 to 345 words each. 115 of 1,551 states now have one. From model knowledge, unchecked. Present-day figures (speakers of Welsh, Breton and Spanish, Cham population, Bavaria's population) are from memory up to mid-2026. Kingdom of Mercia and Pala Empire were left unwritten because tests/t9.js uses them as its examples of unwritten states.
+- Both files added to `build.py` (states4 after states3, moves9 after moves8).
+- Tests t2, t4, t9 and t10 pass in headless Chromium. Not tested on a real browser or a touch screen.
