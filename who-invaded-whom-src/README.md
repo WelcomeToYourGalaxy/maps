@@ -273,3 +273,10 @@ Seven things the user asked for.
 - **State histories:** `data/states6.js` adds 15 (Despotate of Epirus, Kingdom of Sardinia, Kingdom of Northumbria, Vijayanagara Empire, Qin, Duchy of Benevento, Kingdom of Italy, Kamarupa Kingdom, Sultanate of Brunei, Khanate of Khiva, Zengid Dynasty, Yuezhi, New Kingdom of Egypt, Khazaria, Caliphate of Córdoba), about 290 to 355 words each. 145 of 1,551 states now have one. From model knowledge, unchecked. Present-day figures (Brunei's and Assam's population, Brunei's sultan) are from memory up to mid-2026.
 - Both files added to `build.py`.
 - Tests t2, t4, t9 and t10 pass in headless Chromium. Not tested on a real browser or a touch screen.
+
+## Round forty-three
+
+- **How and why per border change:** `data/moves12.js` adds 112 notes (1500 BCE to 1992). 1,301 of 6,350 changes are now hand-written, 88 per cent of all land that changes hands. Keys checked against the border set, no duplicates. From model knowledge, unchecked. Notes that say the set's drawing, not an event, is the cause: Fujian drawn as Japanese 1920 to 1924 (a sphere of interest, never governed), Czechoslovakia drawn as Soviet to 1947 and from 1969, the Hun raid of 395 in Armenia, Majapahit's claimed dependencies on the Malay peninsula, the Frankish sub-kingdom shuffles of 666, 724 and 732, Silesia drawn under "Kingdom of Spain" in 1529, the Nanda Empire named as holder of the lower Indus in 323 BCE. Thin records flagged: the Kalabhras, the Yemeni coast 1066 to 1072, Srivijaya's end.
+- **State histories:** `data/states7.js` adds 15 (English Colonial Empire, Hunnic Empire, Sabaeans, French Indochina, Western Satraps, Avar Khaganate, Antigonid Macedonia, Sumerian City-States, Qi, Rashtrakuta Dynasty, Ethiopian Empire, New France, Novgorod Republic, Khanate of Bukhara, Majapahit), about 315 to 355 words each. 160 of 1,551 states now have one. From model knowledge, unchecked. Present-day figures (Ethiopia's population, French speakers in Quebec) are from memory up to mid-2026.
+- Both files added to `build.py`.
+- Tests t2, t4, t9 and t10 pass in headless Chromium. Not tested on a real browser or a touch screen.
