@@ -115,6 +115,9 @@ def main():
          r'(\d+) records covering \d+ of the 206 places'),
         ('swap lines', len(load('swaps.json')),
          r'(\d+) lines, \d+ of them recorded as in force'),
+        # added r78: the in-force figure went unchecked and drifted (said 106 when the data held 105)
+        ('swap lines in force', sum(1 for r in load('swaps.json') if r.get('status') == 'active'),
+         r'\d+ lines, (\d+) of them recorded as in force'),
         ('reserve-manager ties', rel('manages its reserves or programmes'),
          r'(\d+) ties at \d+ banks'),
     ]
