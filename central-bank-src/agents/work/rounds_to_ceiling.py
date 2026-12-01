@@ -36,6 +36,8 @@ WORKED = {
     "Outside reserve managers": [
         ("r67", 76, 79, 1, "HANDOFF: 'Round 67 added Morocco, Kazakhstan and South Korea'"),
         ("r77", 79, 81, 1, "round-77 section: 79 places to 81, like-for-like across the Norway split"),
+        ("r78", 81, 82, 1, "round-78: Philippines converted to a BIS tie off BSP Note 8; most of the round "
+                           "went on gold hosts and on a third-state proposal that was not adopted"),
     ],
 }
 CEILING_TARGET = {"Gold custodians": 70, "Outside reserve managers": 99}
