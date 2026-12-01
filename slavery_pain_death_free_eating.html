@@ -217,13 +217,128 @@ h2,.why h3,.tile .n{font-weight:400}
 .mapb{font:inherit;font-size:12px;cursor:pointer;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-top:4px}
 .mapb:hover{border-color:var(--accent)}
 @media (max-width:820px){.mapbox{height:auto;display:flex;flex-direction:column}#map{position:relative;height:380px;order:2}.mcard{position:static;width:auto!important;max-height:none!important;border-radius:0;border-width:0 0 1px}#mtr{order:3}#worldBtn{bottom:auto;top:auto;position:static;order:4;border-radius:0}}
+
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1622;--panel:#0e1b29;--ink:#e8e6e1;--muted:#a3a1b4;--line:#1d3147;--go:#8fc0a0;--go-bg:#1d3327;--when:#93b5d3;--when-bg:#1c2c3d;--open:#c9a6c6;--open-bg:#33273a;--no:#d89a9a;--no-bg:#3d2727;--accent:#8fc0dd}
+html,body{margin:0;height:100%;overflow:hidden;background:#06101c;font:14px/1.5 'Marcellus','Georgia',serif}
+#map{position:absolute;inset:0;height:auto;background:#06101c}
+.card{position:absolute;z-index:800;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px);box-sizing:border-box;display:flex;flex-direction:column;min-height:0}
+.scroll{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.khead{display:flex;align-items:center;gap:10px;padding:11px 14px 9px;flex:none}
+.khead h1{flex:1;font:400 14.2px/1.2 'Uncial Antiqua','Marcellus','Georgia',serif;letter-spacing:0;color:#f0ece4;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khead .psec{margin:0;flex:none}
+.khead .status{flex:1;position:static;background:none;padding:0;color:#a3a1b4;font-size:12.5px;text-align:right}
+.tog{flex:none;cursor:pointer;font:inherit;font-size:12px;background:none;border:1px solid #1d3147;color:#e8e6e1;border-radius:4px;padding:1px 8px}
+.tog:hover{border-color:#8fc0dd}
+.kbody{padding:0 14px 14px;overflow:auto;min-height:0}
+.card.min .kbody{display:none}
+.card.min .khead{padding-bottom:11px}
+#key{top:12px;left:12px;width:400px;max-height:calc(100% - 24px)}
+#key .lede{color:#a3a1b4;font-size:12.6px;margin:0 0 8px;max-width:none}
+#rcol{position:absolute;z-index:800;top:12px;right:12px;bottom:12px;width:540px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+#rcol .card{position:static;pointer-events:auto}
+#tr{flex:none} #lst{flex:1 1 auto} #lst.min{flex:none}
+#info{left:424px;right:564px;top:12px;max-height:calc(100% - 24px);overflow:auto;z-index:900;padding:12px 14px;display:block}
+#infoClose{float:right;margin:0 0 6px 10px}
+#info .hpanel{border:0;background:none}
+#info .hpanel>h2{padding:2px 0 10px;font:400 19px/1.2 'Uncial Antiqua','Marcellus',serif;color:#f0ece4}
+#info .hpanel .inner{padding:0;columns:1}
+.side{position:static;max-height:none;display:block;padding-right:14px}
+.side .controls,.side .sorts{display:flex;flex-direction:column;gap:7px}
+.side .status{position:static}
+.hbtns{flex-wrap:wrap!important;gap:5px;margin-bottom:2px}
+.hbtn{background:rgba(8,16,26,.94);border-color:#1d3147;font-size:12.3px;padding:4px 8px}
+.hbtn[aria-expanded="true"]{background:#2f5f86;border-color:#8fc0dd;color:#fff}
+.tiles{grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tile{display:flex;flex-direction:column;gap:1px;padding:7px 9px;border-left-width:4px;background:var(--panel)}
+.tile .n{font-size:19px;grid-row:auto} .tile .t{font-size:12.5px;font-weight:400} .tile .d{display:none}
+.controls input[type=search],.controls select,.sorts select,.msb,.btn{padding:6px 9px;font-size:13px;background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn[aria-pressed="true"]{background:#2f5f86;color:#fff;border-color:#8fc0dd}
+#foodbox h2{font:400 18px/1.2 'Uncial Antiqua','Marcellus',serif;color:#f0ece4;margin:0 0 3px}
+#foodbox h2 i{display:block;font:italic 13px 'Marcellus',serif;color:#a3a1b4;margin-top:3px}
+#foodbox p{color:#a3a1b4;font-size:12.6px;margin:0}
+#mapback{margin-top:9px;width:100%}
+#worldBtn{position:absolute;z-index:800;right:604px;bottom:62px}
+.maplibregl-ctrl-bottom-right{right:556px!important;bottom:26px!important}
+.maplibregl-ctrl-attrib{background:rgba(6,7,16,.8)!important;color:#8f8d9e;font-family:'Marcellus','Georgia',serif}
+.maplibregl-ctrl-attrib a{color:#b0aec0!important}
+.maplibregl-ctrl-attrib-button{filter:invert(1)}
+.maplibregl-ctrl-group{background:rgba(8,16,26,.94)!important;border:1px solid #1d3147;box-shadow:none!important}
+.maplibregl-ctrl-group button+button{border-top:1px solid #1d3147!important}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
+#list{display:flex;flex-direction:column;gap:8px}
+.cat{background:var(--panel)}
+.cat>summary{padding:9px 38px 9px 11px}
+.cat>summary::after{right:14px;top:14px}
+.cat[open]>summary::after{top:18px}
+.cat>summary h2{font-size:15.5px}
+.cat>summary p,.mix,.avg{font-size:12.3px}
+.spec{width:110px}
+details.grp>summary{padding:7px 10px;gap:3px 9px;font-size:13.5px}
+.cat>.row{margin-left:28px} .cat>details.grp{margin-left:14px} .gb .row{margin-left:14px}
+.row{grid-template-columns:minmax(0,1fr) 148px;gap:3px 10px;padding:8px 10px}
+.row .c1{grid-column:1} .row .pill{grid-column:2;grid-row:1;justify-self:end;white-space:normal;text-align:center}
+.row .c2,.row .c3{grid-column:1 / -1}
+.gb .row{padding-left:10px}
+.rate{gap:2px 12px}
+#tip{z-index:5000}
+.empty{color:#a3a1b4}
+@media (max-width:1100px){
+  html,body{overflow:auto;height:auto}
+  #map{position:relative;height:62vh}
+  .card,#rcol{position:static;width:auto!important;max-height:none!important;margin:8px}
+  #rcol{pointer-events:auto;margin:0} #lst .kbody{max-height:80vh}
+  #info{position:fixed;left:8px;right:8px;top:8px;max-height:calc(100% - 16px)!important}
+  #worldBtn{position:absolute;right:52px;top:calc(62vh - 46px);bottom:auto}
+  .maplibregl-ctrl-bottom-right{right:4px!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="hrow"><h1>Slavery, Pain, and Death-Free Eating</h1><div class="hbtns"><button class="hbtn" data-p="0" aria-expanded="false" title="What passes, what fails, and why">What passes, what fails, and why</button><button class="hbtn" data-p="1" aria-expanded="false" title="How the three labels were decided">How the labels were decided</button><button class="hbtn" data-p="2" aria-expanded="false" title="How the ratings were worked out">How the ratings work</button><button class="hbtn" data-p="3" aria-expanded="false" title="Microbes, and how far the rule can go">Microbes</button><button class="hbtn" data-p="4" aria-expanded="false" title="How complete this list is, and its limits">Completeness and limits</button></div></div>
-    <section class="hpanel why" id="hp0" hidden><h2>What passes, what fails, and why</h2><div class="inner">
+<div id="map"></div>
+<div id="key" class="card">
+  <div class="khead"><h1>Slavery, Pain, and Death-Free Eating</h1><button class="tog" type="button" data-fold="key" title="Fold this box away">&minus;</button></div>
+  <div class="kbody scroll side">
+    <p class="lede" id="mapsub"></p>
+    <div class="hbtns"><button class="hbtn" data-p="0" aria-expanded="false" title="What passes, what fails, and why">What passes, what fails, and why</button><button class="hbtn" data-p="1" aria-expanded="false" title="How the three labels were decided">How the labels were decided</button><button class="hbtn" data-p="2" aria-expanded="false" title="How the ratings were worked out">How the ratings work</button><button class="hbtn" data-p="3" aria-expanded="false" title="Microbes, and how far the rule can go">Microbes</button><button class="hbtn" data-p="4" aria-expanded="false" title="How complete this list is, and its limits">Completeness and limits</button></div>
+    <div class="psec">Map</div>
+    <div id="mmwrap"><div class="seg" id="mmode"><button class="mbtn on" data-mm="c" type="button">By country</button><button class="mbtn" data-mm="h" type="button">Hotspots</button></div></div>
+    <div id="foodbox" hidden><h2 id="maptitle"></h2><p id="foodsub"></p><div class="psec">Records from</div><div class="msrc" id="mapsrc"><label><input type="checkbox" value="50c9509d-22c7-4a22-a47d-8c48425ef4a7" checked> iNaturalist</label><label><input type="checkbox" value="14d5676a-2c54-4f94-9023-1e8dcd822aa0,7a3679ef-5582-4aaa-81f0-8c2545cafc81" checked> Pl@ntNet</label><label><input type="checkbox" value="6ac3f774-d9fb-4796-b3e9-92bf6c81c084" checked> naturgucker</label><label><input type="checkbox" value="8a863029-f435-446a-821e-275f4f641165" checked> Observation.org</label></div><button class="mbtn" id="mapback" type="button">Back to all foods</button></div>
+    <div id="legwrap"><div class="psec" id="legtitle">Foods recorded</div><div id="maplegend"></div></div>
+    <p class="lede" id="mapnote"></p>
+    <div class="psec">Labels</div>
+    <div class="tiles" id="tiles"></div>
+    <div class="psec">Filters</div>
+    <div class="controls">
+        <input type="search" id="q" placeholder="Search a food, a Latin name or a note" aria-label="Search" data-tip="Search|Type any part of a food's name, its Latin name, or a word from its notes. Several words narrow the list.">
+        <div class="ms" id="catms" data-tip="Categories|Tick one or more categories to show only those. Leave them all unticked to show every category."><button type="button" class="msb" id="catbtn" aria-expanded="false" aria-haspopup="true">All categories</button><div class="msp" id="catpanel" hidden></div></div>
+        <select id="cc" aria-label="Country where it is recorded" data-tip="Recorded in|Shows only foods that have been recorded growing in one country. Clicking a country on the map does the same."></select>
+        <select id="region" aria-label="Region" data-tip="Region|Shows only foods from one part of the world: where the food comes from or is traditionally eaten."></select>
+        <select id="seed" aria-label="Seed handling" data-tip="Seed handling|How hard it is to keep seeds out of the food: none to deal with, seeds that lift out easily, or small seeds that are normally swallowed."></select>
+        <select id="dg" aria-label="Swallowed seeds and digestion" data-tip="Swallowed seeds|What is known about whether small swallowed seeds come out alive. Evidence from people and from animals both count. Fruits with no evidence are under Your call."></select>
+        <select id="prep" aria-label="How it is eaten" data-tip="How it is eaten|Shows only foods eaten a certain way: raw, cooked, dried, as juice and so on."></select>
+        <select id="avmin" aria-label="Availability" data-tip="Availability|How widely the plant grows, wild or planted. Shops are not counted. Pick a level to hide the foods below it."></select>
+        <select id="grmin" aria-label="Ease and speed of growing" data-tip="Growing|How easy and quick the food is to grow yourself. Pick a level to hide the slower ones."></select>
+        <select id="feeds" aria-label="Who it can feed" data-tip="Who it can feed|Whether one person, a family, a community or more than a community could rely on the food by gathering or growing it."></select>
+        <select id="micmin" aria-label="Microbe cost" data-tip="Microbe cost|How many microbes are kept or killed to get the food onto the plate. Pick a level to hide foods with a higher cost."></select>
+        <button class="btn" id="hazhide" aria-pressed="false" data-tip="Safety warnings|Takes out every food that carries a warning, such as a known hazard, a toxic seed or a need to cook it first. Click again to bring them back.">Filter out foods with a safety warning</button>
+        <button class="btn" id="reset" data-tip="Clear filters|Puts every filter back to its starting setting.">Clear filters</button>
+        <button class="btn" id="call" data-tip="Categories|Opens or closes all the categories at once.">Open every category</button>
+        <button class="btn" id="gall" data-tip="Food types|Opens or closes the food types inside the categories. A food type is a set of related foods, such as the honeys.">Open every food type</button>
+      </div>
+    <div class="psec">Order</div>
+    <div class="sorts">
+        <label data-tip="Order of categories|Sorts the categories by name, by how many foods they hold, by their share of green light, or by an average rating.">Order the categories by <select id="csort"></select></label>
+        <label data-tip="Order of foods|Sorts the foods and food types inside every category by name or by one of the ratings.">Order the foods inside each category by <select id="rsort"></select></label>
+      </div>
+  </div>
+</div>
+<div id="rcol">
+  <div id="tr" class="card"><div class="khead"><span class="psec">Basemap and globe</span><button class="tog" type="button" data-fold="tr" title="Fold this box away">&minus;</button></div>
+    <div class="kbody"><div class="bases" id="mbases"></div><div class="psec">Globe</div><div class="seg" id="mproj"><button class="mbtn" data-proj="globe" type="button">Round</button><button class="mbtn on" data-proj="mercator" type="button">Flat</button></div></div></div>
+  <div id="lst" class="card"><div class="khead"><span class="psec">The foods</span><span class="status" id="status" aria-live="polite"></span><button class="tog" type="button" data-fold="lst" title="Fold this box away">&minus;</button></div>
+    <div class="kbody scroll"><div id="list"></div></div></div>
+</div>
+<div id="info" class="card scroll" hidden><button class="mbtn" id="infoClose" type="button">Close</button><section class="hpanel why" id="hp0" hidden><h2>What passes, what fails, and why</h2><div class="inner">
         <p>A food passes if it was taken without hurting, killing or keeping anything. In practice that is ripe fruit, which the plant grows to be taken and lets go of at a break line it forms itself; flowers and catkins after the plant has dropped them; pollen shaken loose; mushrooms, which are the fruit of a fungus that stays alive in the soil or the wood; seaweed found washed up; water and salt; and parts of an animal that was already dead when it was found. Everything on the list below passes, or passes in one situation, or is left for you to rule on. 11,002 foods have been analysed in all. 6,700 of them are on this page: 3,881 green light, 1,281 green light in one situation and 1,538 left as your call. The other 4,302 were checked and failed. They are not listed, and the reasons they failed sort into seven kinds.</p>
 
         <h3>Nothing is taken from an animal that is alive, and no animal is kept</h3>
@@ -247,8 +362,7 @@ h2,.why h3,.tile .n{font-weight:400}
 
         <h3>A food made from something that fails, fails</h3>
         <p>Seventy-four are preparations rather than ingredients. A fermented food built on grain, seeds or dairy carries the failure of what it was built from, however it is transformed. Koji is a mould deliberately grown on rice, barley or soybeans, which are seeds, so the miso, soy sauce and sake that start there fail at the first step. The test is always what went in, not what the finished jar looks like. Cordyceps farmed on grain fails the same way. Corn smut and its relatives grow inside the seed head of a living plant, so the food is infected seed tissue. Thirty-nine are fungi that grow out of an insect they have killed, wild cordyceps among them, which fails the animal test however the fungus is harvested. And nearly all seaweed sold in shops is farmed on ropes or cut live from rocks; only seaweed found loose passes, which is why the seaweed rows are green light in one situation rather than outright.</p>
-    </div></section>
-    <section class="hpanel why" id="hp1" hidden><h2>How the three labels were decided</h2><div class="inner">
+    </div></section><section class="hpanel why" id="hp1" hidden><h2>How the three labels were decided</h2><div class="inner">
       <ul>
         <li><b>Green light</b> passes every test as normally eaten, once any seeds are out.</li>
         <li><b>Green light only when</b> passes in one situation and fails in others. Seaweed is the model: washed up, yes; cut from the rock, no. The condition is written on each row.</li>
@@ -260,8 +374,7 @@ h2,.why h3,.tile .n{font-weight:400}
       <p>Every fruit with small swallowed seeds also says what is known about those seeds surviving digestion. Evidence from animals counts. For most, nothing has been tested.</p>
       <p>A food is listed if it can be eaten and passes the tests, however rarely anyone eats it. Being on the list does not mean it is nourishing or commonly used.</p>
       <p>Region is where the food comes from or is traditionally eaten.</p>
-    </div></section>
-    <section class="hpanel why" id="hp2" hidden><h2>How the ratings were worked out</h2><div class="inner">
+    </div></section><section class="hpanel why" id="hp2" hidden><h2>How the ratings were worked out</h2><div class="inner">
       <p>Every row carries seven ratings, each out of three. Hover over any rating on a row to see what it means. They are estimates worked out by a fixed rule from what this page records about each food. They are not measured yields. Use them to sort and shortlist, then check.</p>
       <ul>
         <li><b>Availability.</b> How easy the food is to get without buying it. Shops and markets are not counted. Three: the plant grows on several continents, planted in gardens and orchards or running wild. Two: it grows across one broad region, planted or wild. One: it grows in a narrow range, or its range is not known here. Any food that is green light only in one situation is set to one, because it depends on a find: seaweed has to wash up, a blossom has to drop, an animal has to be found dead.</li>
@@ -270,8 +383,7 @@ h2,.why h3,.tile .n{font-weight:400}
         <li><b>Feeds one person, a family, a community, more than a community.</b> Whether that many people could rely on the food by gathering or growing it, worked out from the two ratings above. A food that grows on several continents is strong at every scale. A food that grows across a region is strong for one person and possible beyond that, and weak beyond a community if it is a slow tree crop. A food with a narrow range is possible for one person, possible for a family if the plant bears within a few years, and weak beyond that. A food that depends on a find is possible for one person and weak for everyone else.</li>
       </ul>
       <p>Which plants count as growing on several continents is my own judgement. The page holds no range maps, so availability is the roughest of the seven. A category's bar shows the mix of labels among its rows, and its averages cover only the rows that carry a rating.</p>
-    </div></section>
-    <section class="hpanel why" id="hp3" hidden><h2>Microbes, and how far the rule can go</h2><div class="inner">
+    </div></section><section class="hpanel why" id="hp3" hidden><h2>Microbes, and how far the rule can go</h2><div class="inner">
       <p>Three facts set the limit. With microbes the question is death and keeping. A virus has no working body of its own, so it can be switched off but not killed in the usual sense. And the body kills microbes whatever you eat: stomach acid destroys most of what is swallowed, and the bacteria living in the gut die and are shed every day. The aim can only be fewer, never none.</p>
       <p>Two rules follow, and both are applied on this page:</p>
       <ul>
@@ -288,8 +400,7 @@ h2,.why h3,.tile .n{font-weight:400}
         <li>Fruit that dried on the plant or on the ground, such as dates, raisins and fallen figs, is already dead tissue. Fresh flesh is still living cells.</li>
       </ul>
       <p>Raw and cooked are not yet separated on the rows. That comes next.</p>
-    </div></section>
-    <section class="hpanel why" id="hp4" hidden><h2>How complete this list is, and its limits</h2><div class="inner">
+    </div></section><section class="hpanel why" id="hp4" hidden><h2>How complete this list is, and its limits</h2><div class="inner">
       <p>By what people actually eat, the list covers nearly all of it. By species, it is a share. What is here now:</p>
       <ul>
         <li><b>Mushrooms:</b> 2,657 rows.</li>
@@ -302,60 +413,8 @@ h2,.why h3,.tile .n{font-weight:400}
       <p>How a food is eaten (raw, cooked, dried and so on) was picked out by keyword, so a few will be wrong. Seed handling is not known for every fruit.</p>
       <p>The map shows where each food has been recorded by people using iNaturalist, Pl@ntNet, naturgucker and Observation.org, as gathered by GBIF. Country and hotspot counts were taken on 30 November 2026; the dots on a single food are drawn live. A blank area means nobody has recorded the plant there, not that it cannot grow there.</p>
       <p>This is not foraging or medical advice. Many wild foods here have deadly look-alikes. Do not eat a wild mushroom, berry, flower or seaweed without an identification you would stake your life on.</p>
-    </div></section>
-
-  </header>
-
-  <div class="main">
-    <aside class="side">
-      <div class="tiles" id="tiles"></div>
-      <div class="controls">
-        <input type="search" id="q" placeholder="Search a food, a Latin name or a note" aria-label="Search" data-tip="Search|Type any part of a food's name, its Latin name, or a word from its notes. Several words narrow the list.">
-        <div class="ms" id="catms" data-tip="Categories|Tick one or more categories to show only those. Leave them all unticked to show every category."><button type="button" class="msb" id="catbtn" aria-expanded="false" aria-haspopup="true">All categories</button><div class="msp" id="catpanel" hidden></div></div>
-        <select id="cc" aria-label="Country where it is recorded" data-tip="Recorded in|Shows only foods that have been recorded growing in one country. Clicking a country on the map does the same."></select>
-        <select id="region" aria-label="Region" data-tip="Region|Shows only foods from one part of the world: where the food comes from or is traditionally eaten."></select>
-        <select id="seed" aria-label="Seed handling" data-tip="Seed handling|How hard it is to keep seeds out of the food: none to deal with, seeds that lift out easily, or small seeds that are normally swallowed."></select>
-        <select id="dg" aria-label="Swallowed seeds and digestion" data-tip="Swallowed seeds|What is known about whether small swallowed seeds come out alive. Evidence from people and from animals both count. Fruits with no evidence are under Your call."></select>
-        <select id="prep" aria-label="How it is eaten" data-tip="How it is eaten|Shows only foods eaten a certain way: raw, cooked, dried, as juice and so on."></select>
-        <select id="avmin" aria-label="Availability" data-tip="Availability|How widely the plant grows, wild or planted. Shops are not counted. Pick a level to hide the foods below it."></select>
-        <select id="grmin" aria-label="Ease and speed of growing" data-tip="Growing|How easy and quick the food is to grow yourself. Pick a level to hide the slower ones."></select>
-        <select id="feeds" aria-label="Who it can feed" data-tip="Who it can feed|Whether one person, a family, a community or more than a community could rely on the food by gathering or growing it."></select>
-        <select id="micmin" aria-label="Microbe cost" data-tip="Microbe cost|How many microbes are kept or killed to get the food onto the plate. Pick a level to hide foods with a higher cost."></select>
-        <button class="btn" id="hazhide" aria-pressed="false" data-tip="Safety warnings|Takes out every food that carries a warning, such as a known hazard, a toxic seed or a need to cook it first. Click again to bring them back.">Filter out foods with a safety warning</button>
-        <button class="btn" id="reset" data-tip="Clear filters|Puts every filter back to its starting setting.">Clear filters</button>
-        <button class="btn" id="call" data-tip="Categories|Opens or closes all the categories at once.">Open every category</button>
-        <button class="btn" id="gall" data-tip="Food types|Opens or closes the food types inside the categories. A food type is a set of related foods, such as the honeys.">Open every food type</button>
-      </div>
-      <div class="sorts">
-        <label data-tip="Order of categories|Sorts the categories by name, by how many foods they hold, by their share of green light, or by an average rating.">Order the categories by <select id="csort"></select></label>
-        <label data-tip="Order of foods|Sorts the foods and food types inside every category by name or by one of the ratings.">Order the foods inside each category by <select id="rsort"></select></label>
-      </div>
-      <div class="status" id="status" aria-live="polite"></div>
-    </aside>
-
-    <div class="col">
-      <section class="mapbox" id="mapbox">
-        <div id="map"></div>
-        <div id="mkey" class="mcard">
-          <h2 id="maptitle">Where these foods grow</h2>
-          <p id="mapsub"></p>
-          <div id="mmwrap"><div class="psec">Show</div><div class="seg" id="mmode"><button class="mbtn on" data-mm="c" type="button">By country</button><button class="mbtn" data-mm="h" type="button">Hotspots</button></div></div>
-          <div id="mapsrc" hidden><div class="psec">Records from</div><div class="msrc"><label><input type="checkbox" value="50c9509d-22c7-4a22-a47d-8c48425ef4a7" checked> iNaturalist</label><label><input type="checkbox" value="14d5676a-2c54-4f94-9023-1e8dcd822aa0,7a3679ef-5582-4aaa-81f0-8c2545cafc81" checked> Pl@ntNet</label><label><input type="checkbox" value="6ac3f774-d9fb-4796-b3e9-92bf6c81c084" checked> naturgucker</label><label><input type="checkbox" value="8a863029-f435-446a-821e-275f4f641165" checked> Observation.org</label></div></div>
-          <button class="mbtn" id="mapback" type="button" hidden>Back to all foods</button>
-          <div id="legwrap"><div class="psec" id="legtitle">Foods recorded</div><div id="maplegend"></div></div>
-          <p id="mapnote" style="margin-top:10px"></p>
-        </div>
-        <div id="mtr" class="mcard"><div class="psec" style="margin-top:0">Basemap</div><div class="bases" id="mbases"></div><div class="psec">Globe</div><div class="seg" id="mproj"><button class="mbtn" data-proj="globe" type="button">Round</button><button class="mbtn on" data-proj="mercator" type="button">Flat</button></div></div>
-        <button id="worldBtn" type="button" title="Zoom back out to the whole world">Whole world</button>
-      </section>
-
-      <div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
-
-
-
-    </div>
-  </div>
-</div>
+    </div></section></div>
+<button id="worldBtn" type="button" title="Zoom back out to the whole world">Whole world</button>
 <div id="tip" role="tooltip"></div>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
@@ -1279,11 +1338,12 @@ function dcells(s){ const out=[]; let prev=-1,d=0,sh=0; for(let i=0;i<s.length;i
 const items = DATA.map((r,i)=>({i,keys:r[16]||"",cl:(r[17]||"").match(/../g)||[],gn:r[18]||0,ce:dcells(r[19]||""),n:r[0],s:r[1],c:r[2],r:r[3],p:r[4],st:r[5],sd:r[6],note:r[7],haz:r[8],src:r[9]||"",chk:r[10]||"",un:r[11]==="u",prep:r[12]||"",g:r[13]||"",rt:r[14]||"",dg:(r[15]||"")[0]||"",dgt:(r[15]||"").slice(2)}));
 const gcount={};
 items.forEach(it=>{ if(it.g) return; const m=/^([A-Z][a-z]+) (?:[a-z×]|x )/.exec(it.s); if(m){ it.ge=m[1]; const k=it.c+"|"+m[1]; gcount[k]=(gcount[k]||0)+1; } });
-items.forEach(it=>{ if(!it.g && it.ge) it.g=it.ge; });
+items.forEach(it=>{ if(!it.g && it.ge) it.g=it.ge;
+  if(!it.g){ const m=/^([A-Z][a-z]{2,})\b/.exec(it.s); it.g=m?m[1]:"Mixed or no genus"; } });
 const RT=[["Availability",{3:"grows on several continents",2:"grows across a region",1:"narrow range, or by chance"}],["Growing",{3:"fast",2:"medium",1:"slow, or gathered wild",0:"does not apply"}],["One person",null],["Family",null],["Community",null],["Beyond a community",null],["Microbe cost",{3:"low",2:"medium",1:"high"}]];
 const VW={3:"strong",2:"possible",1:"weak",0:"not rated"};
 const dots=n=>`<span class="dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
-const rateHtml=it=>it.rt?`<div class="rate">${RT.map((r,i)=>{const v=+it.rt[i]; return `<span data-i="${i}" data-v="${v}"><b>${r[0]}</b>${v?dots(v):""}${(r[1]||VW)[v]}</span>`;}).join("")}</div>`:"";
+const rateHtml=it=>it.rt?`<div class="rate">${RT.map((r,i)=>{const v=+it.rt[i]; return `<span data-i="${i}" data-v="${v}"><b>${r[0]}</b>${v?dots(i===6?4-v:v):""}${(r[1]||VW)[v]}</span>`;}).join("")}</div>`:"";
 const avg=(g,i)=>{let s=0,n=0; for(const it of g){ if(it.rt && it.rt[i]!=="0"){ s+=+it.rt[i]; n++; } } return n?s/n:0;};
 const agg=g=>{const c={E:0,S:0,Q:0,X:0}; for(const it of g) c[it.st]++; return c;};
 function spec(g){
@@ -1364,7 +1424,7 @@ function render(){
     if(!full){ ee=[]; let cnt=0; for(const e of ent){ const n=e.it?1:e.rows.length; if(cnt>=150){ rest+=n; continue; } ee.push(e); cnt+=n; } }
     const av=[0,1,5,6].map(i=>avg(g,i));
     const copen=state.cop.has(k)||!!state.q;
-    out += `<details class="cat" data-c="${k}"${copen?" open":""}><summary><h2>${CATS[k][0]}<span>${g.length}</span></h2><p>${CATS[k][1]}</p><div class="sr">${spec(g)}${av[0]?`<span class="avg">Average out of 3: availability ${av[0].toFixed(1)}${av[1]?", growing "+av[1].toFixed(1):""}, beyond a community ${av[2].toFixed(1)}${av[3]?", microbe cost "+av[3].toFixed(1):""}</span>`:""}</div></summary>` + (copen?
+    out += `<details class="cat" data-c="${k}"${copen?" open":""}><summary><h2>${CATS[k][0]}<span>${g.length}</span></h2><p>${CATS[k][1]}</p><div class="sr">${spec(g)}${av[0]?`<span class="avg">Average out of 3: availability ${av[0].toFixed(1)}${av[1]?", growing "+av[1].toFixed(1):""}, beyond a community ${av[2].toFixed(1)}${av[3]?", microbe cost "+(4-av[3]).toFixed(1):""}</span>`:""}</div></summary>` + (copen?
       ee.map(e=>{
         if(e.it) return rowHtml(e.it);
         const key=k+"|"+e.g, open=state.gall||state.gopen.has(key)||!!state.q, id=GR.push({key,rows:e.rows})-1;
@@ -1449,11 +1509,13 @@ $("list").addEventListener("mouseover",e=>{const s=e.target.closest&&e.target.cl
 $("list").addEventListener("mouseleave",hideTip);
 $("list").addEventListener("click",e=>{const s=e.target.closest(".rate span[data-i]"); if(s){ s===tipEl&&tip.style.display==="block"&&e.detail===0?hideTip():showTip(s); }});
 window.addEventListener("scroll",()=>{ if(tipEl) hideTip(); },true);
-// ---------- header panels ----------
-document.querySelector(".hbtns").addEventListener("click",e=>{ const b=e.target.closest(".hbtn"); if(!b) return;
-  const p=$("hp"+b.dataset.p), open=p.hidden;
+// ---------- header panels, folding boxes ----------
+function showInfo(i){ const open=i!==null && ($("info").hidden || $("hp"+i).hidden);
   document.querySelectorAll(".hpanel").forEach(x=>x.hidden=true); document.querySelectorAll(".hbtn").forEach(x=>x.setAttribute("aria-expanded","false"));
-  if(open){ p.hidden=false; b.setAttribute("aria-expanded","true"); } });
+  $("info").hidden=!open; if(open){ $("hp"+i).hidden=false; document.querySelector('.hbtn[data-p="'+i+'"]').setAttribute("aria-expanded","true"); $("info").scrollTop=0; } }
+document.querySelector(".hbtns").addEventListener("click",e=>{ const b=e.target.closest(".hbtn"); if(b) showInfo(b.dataset.p); });
+$("infoClose").addEventListener("click",()=>showInfo(null));
+document.addEventListener("click",e=>{ const t=e.target.closest(".tog"); if(!t) return; const c=$(t.dataset.fold), on=c.classList.toggle("min"); t.innerHTML=on?"+":"&minus;"; t.title=on?"Open this box":"Fold this box away"; });
 // ---------- map ----------
 const ccAll={}; items.forEach(it=>it.cl.forEach(c=>ccAll[c]=1));
 $("cc").innerHTML=`<option value="">Recorded in any country</option>`+Object.keys(ccAll).filter(c=>CNAME[c]).sort((a,b)=>CNAME[a].localeCompare(CNAME[b])).map(c=>`<option value="${c}">Recorded in ${CNAME[c]}</option>`).join("");
@@ -1470,14 +1532,17 @@ for(const ft of WF.features){ ft.properties.n=0;
 const mlat=j=>Math.atan(Math.sinh(Math.PI*(1-2*j/256)))*180/Math.PI;
 const cbox=k=>{ const i=k&255, j=k>>8, w=-180+i*360/256; return [w,mlat(j+1),w+360/256,mlat(j)]; };
 let mready=false, proj="mercator", counts={}, hc=new Uint16Array(65536);
-const BM=CulpritsBasemaps.create("map",{initial:"outlines",projection:"mercator",center:[10,24],zoom:.9,onReady:()=>{ addLayers(); mready=true; drawMap(); const at=document.querySelector("#map .maplibregl-ctrl-attrib"); if(at){ at.classList.remove("maplibregl-compact-show"); at.removeAttribute("open"); } }});
+const BM=CulpritsBasemaps.create("map",{initial:"outlines",projection:"mercator",center:[10,24],zoom:.6,plate:"https://welcometoyourgalaxy.github.io/maps/eating_plate.webp?v=1",onReady:()=>{ addLayers(); mready=true; freeFlat(); drawMap(); setTimeout(wholeWorld,80); const at=document.querySelector("#map .maplibregl-ctrl-attrib"); if(at){ at.classList.remove("maplibregl-compact-show"); at.removeAttribute("open"); } }});
 const map=BM.maplibre;
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
-map.scrollZoom.disable(); map.on("click",()=>map.scrollZoom.enable());
+
 $("mbases").innerHTML=CulpritsBasemaps.list.map(b=>`<label><input type="radio" name="bm" value="${b[0]}"${b[0]==="outlines"?" checked":""}> ${esc(b[1])}</label>`).join("");
 $("mbases").addEventListener("change",e=>{ BM.set(e.target.value); });
-const wholeWorld=()=>map.flyTo({center:[10,24],zoom:proj==="globe"?1.4:.9,duration:1000});
-$("mproj").addEventListener("click",e=>{ const b=e.target.closest("[data-proj]"); if(!b) return; proj=b.dataset.proj; try{ map.setProjection({type:proj}); }catch(err){}
+const mpad=()=>window.innerWidth>1100?{left:$("key").classList.contains("min")?0:412,right:$("lst").classList.contains("min")?0:552,top:0,bottom:0}:{left:0,right:0,top:0,bottom:0};
+const wholeWorld=()=>{ const p=mpad(), gap=Math.max(320,window.innerWidth-p.left-p.right); map.flyTo({center:[10,24],zoom:Math.max(.3,Math.log2(gap/512)+(proj==="globe"?.75:.4)),padding:p,duration:1000}); };
+// On the flat map, let it be dragged and zoomed out past its own edges.
+function freeFlat(){ try{ if(proj==="mercator"){ map.setTransformConstrain((ll,z)=>({center:new maplibregl.LngLat(Math.max(-540,Math.min(540,ll.lng)),Math.max(-89.9,Math.min(89.9,ll.lat))),zoom:Math.max(-3,z)})); try{ map.setMinZoom(-3); }catch(e){} } else { map.setTransformConstrain(null); try{ map.setMinZoom(0); }catch(e){} } }catch(e){} }
+$("mproj").addEventListener("click",e=>{ const b=e.target.closest("[data-proj]"); if(!b) return; proj=b.dataset.proj; try{ map.setProjection({type:proj}); }catch(err){} freeFlat();
   document.querySelectorAll("#mproj .mbtn").forEach(x=>x.classList.toggle("on",x===b)); setTimeout(wholeWorld,60); });
 $("worldBtn").addEventListener("click",wholeWorld);
 $("mmode").addEventListener("click",e=>{ const b=e.target.closest("[data-mm]"); if(!b) return; state.mm=b.dataset.mm; state.cc=""; $("cc").value=""; state.cell=-1;
@@ -1507,20 +1572,19 @@ function occUrl(){
 const vis=(id,on)=>{ if(map.getLayer(id)) map.setLayoutProperty(id,"visibility",on?"visible":"none"); };
 function drawMap(){
   const detail=state.food!==null, mm=state.mm;
-  $("mmwrap").hidden=detail; $("mapsrc").hidden=!detail; $("mapback").hidden=!detail; $("legwrap").hidden=detail;
+  $("mmwrap").hidden=detail; $("foodbox").hidden=!detail; $("legwrap").hidden=detail;
   if(!detail){
     counts={}; hc.fill(0); let any=0, recs=0, shown=0;
     for(const it of items){ if(!match(it,"cc")) continue; shown++; if(it.gn){ any++; recs+=it.gn; } for(const c of it.cl) counts[c]=(counts[c]||0)+1; if(mm==="h"){ const a=it.ce; for(let q=0;q<a.length;q++) hc[a[q]]++; } }
-    $("maptitle").textContent="Where these foods grow";
-    $("mapsub").textContent=`${any.toLocaleString()} of the ${shown.toLocaleString()} foods shown have records, ${recs.toLocaleString()} in all. Foods with no Latin name, such as water and salt, have none.`;
+    $("mapsub").textContent=`Every food found so far that can be eaten without keeping, hurting or killing anything, mapped where it has been recorded growing. ${any.toLocaleString()} of the ${shown.toLocaleString()} foods shown have records, ${recs.toLocaleString()} in all. Foods with no Latin name, such as water and salt, have none.`;
     const sel=state.cc?` Showing only foods recorded in ${CNAME[state.cc]||state.cc}; click it again to clear.`:state.cell>=0?" Showing only foods recorded in the outlined square; click it again to clear.":"";
-    $("mapnote").textContent=(mm==="c"?`Each country is shaded by how many of the foods shown are recorded there. Click a country, or choose one under "Recorded in" on the left, to list only its foods.`:`Each square is about 150 km across at the equator and is shaded by how many of the foods shown are recorded inside it. Click a square to list only its foods.`)+sel+" Use the Map button on any food to see its own records.";
+    $("mapnote").textContent=(mm==="c"?`Each country is shaded by how many of the foods shown are recorded there. Click a country, or choose one under "Recorded in" below, to list only its foods on the right.`:`Each square is about 150 km across at the equator and is shaded by how many of the foods shown are recorded inside it. Click a square to list only its foods on the right.`)+sel+" Use the Map button on any food to see its own records.";
     $("legtitle").textContent=mm==="c"?"Foods recorded per country":"Foods recorded per square";
     const b=BR[mm]; $("maplegend").innerHTML=b.map((v,j)=>`<span><b style="background:${RAMP[j]}"></b>${v.toLocaleString()}${j<b.length-1?" to "+(b[j+1]-1).toLocaleString():" or more"}</span>`).join("");
   } else {
     const it=items[state.food];
     $("maptitle").innerHTML=`${esc(it.n)}${it.s&&it.s!==it.n?`<i>${esc(it.s)}</i>`:""}`;
-    $("mapsub").textContent=`${it.gn.toLocaleString()} records in ${it.cl.length} ${it.cl.length===1?"country":"countries"}.`;
+    $("foodsub").textContent=`${it.gn.toLocaleString()} records in ${it.cl.length} ${it.cl.length===1?"country":"countries"}.`;
     $("mapnote").textContent="Each dot is a place where it was recorded, drawn live. Zoom in for detail. A plant can grow where nobody has recorded it yet.";
   }
   if(!mready) return;
@@ -1540,8 +1604,8 @@ function showFood(i){
   state.food=i; drawMap();
   const a=items[i].ce; let w=180,s=90,e=-180,n=-90;
   for(let q=0;q<a.length;q++){ const b=cbox(a[q]); if(b[0]<w) w=b[0]; if(b[2]>e) e=b[2]; if(b[1]<s) s=b[1]; if(b[3]>n) n=b[3]; }
-  if(a.length && e-w<200) map.fitBounds([[w,Math.max(s,-70)],[e,Math.min(n,78)]],{padding:{top:40,bottom:40,left:350,right:40},maxZoom:6,duration:900}); else wholeWorld();
-  $("mapbox").scrollIntoView({behavior:"smooth",block:"start"});
+  if(a.length && e-w<200) map.fitBounds([[w,Math.max(s,-70)],[e,Math.min(n,78)]],{padding:{top:60,bottom:60,left:mpad().left+20,right:mpad().right+20},maxZoom:6,duration:900}); else wholeWorld();
+  $("key").classList.remove("min"); document.querySelector("#key .kbody").scrollTop=0;
 }
 $("list").addEventListener("click",e=>{ const b=e.target.closest(".mapb"); if(b){ e.preventDefault(); showFood(+b.dataset.n); } });
 $("mapback").addEventListener("click",()=>{ state.food=null; wholeWorld(); drawMap(); });
