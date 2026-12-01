@@ -232,3 +232,9 @@ Seven things the user asked for.
 - Present-day sentences in the new accounts rest on memory up to mid-2026 and were not looked up: settlers in the West Bank and East Jerusalem, the Dalai Lama's succession, Namibia's president (2025) and Germany's 2021 offer, Australia's 2023 referendum.
 - Tests t2, t4, t10 pass.
 - Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
+
+## Round thirty-seven
+- **How or why each border change happened, sixth batch** (`data/moves6.js`): 112 more hand-written notes. 629 of 6,350 changes now have one, which is 75 per cent of all land that changes hands. Every change in this batch was located by its coordinates before writing (for example, "British Colonial Empire from British Africa, 1920" is Iraq becoming a mandate). From model knowledge, not checked; thin records (the Karakhanids about 850, the Western Satraps about 270, the Mongols north-east of Beijing about 1516) are flagged in the notes.
+- **Terse passages, ninth batch** (`data/revise9.js`, loaded after revise8): fourteen more accounts rewritten at 600 to 800 words each: the Second World War in Africa, the Thirty Years' War, the Crusades, the Zulu kingdom and the Mfecane, Japan in Manchuria and China, England's North American colonies, the United States in Iraq, the Algerian War, the fall of the Qing, China's civil war, England in Ireland, the division of the Mongol empire, the Gulf War, the wars of the French Revolution and Napoleon. 125 of 151 accounts have had the pass. From model knowledge, not checked. Each reference to another account was checked against the list of accounts on the map.
+- Tests t2, t4, t10 pass.
+- Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
