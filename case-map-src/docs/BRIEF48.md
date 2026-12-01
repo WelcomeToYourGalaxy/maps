@@ -255,11 +255,17 @@ attachment instead of a case:
 ```json
  "complaint_links": [ {"k": "ncp:<slug>", "cs": "<the existing case id>"} ],
  "extend":          [ {"id": "<the existing case id>", "cp_add": ["ncp"],
+                       "lenders_add": [], "companies_add": [], "lk_add": [],
                        "sources_add": [{"title": "...", "publisher": "OECD Watch", "year": 2024, "url": "..."}],
                        "fields_add": {}} ]
 ```
 
-`merge.py` supports both. `extend.id` must name a case that exists — the merge does `ids.get(x['id'])`
+`merge.py` supports all of these. `companies_add` and `lenders_add` append a record where no entry of
+that name is already on the case, so a shareholding or a respondent's own denial is not lost just
+because the case already exists. What an extend **cannot** carry is a scalar already set on the card:
+`place`, `point`, `lat`, `lng`, `start`, `end`, `killed`. Where your research says one of those is
+wrong on an existing card, put it in your `events` entry as a note rather than in the extend, and say
+which document says so. `extend.id` must name a case that exists — the merge does `ids.get(x['id'])`
 unguarded. Keep `fields_add` to at most one sentence that the documents carry in full, and leave it
 `{}` where a rejected complaint produced no finding.
 
