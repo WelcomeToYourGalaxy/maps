@@ -122,6 +122,33 @@ def main(argv):
                     empty.append("%s/%s/%s" % (rnd, os.path.basename(f), iso))
                 store[iso][row].append({"round": rnd, "read": note})
 
+    # The blanks that rounds 66-70 and several later ones wrote STRAIGHT into gaps.json, as the
+    # per-row *_unavailable maps, never reached this file, because it read only round
+    # directories. So to80.py classified places as "never worked" or "document not obtained"
+    # whose documents had been read end to end -- Cyprus, Saudi Arabia and Libya on the gold row,
+    # most of the managers row's "never worked" list. gaps.json is the record the map itself
+    # renders from, so it is read too, under round "gaps". The classifier joins every entry for a
+    # place and tests CLOSED before BLOCKED, so a confirmed blank still wins over an older
+    # "needs a hand check" note for the same place.
+    GAPS_ROWS = {"gold_unavailable": "gold_custodians", "managers_unavailable": "reserve_managers",
+                 "auditors_unavailable": "external_auditors", "cases_unavailable": "corruption_cases",
+                 "revolving_door_unavailable": "revolving_door",
+                 "events_unavailable": "governor_removals"}
+    _gp = os.path.join(CB, "agents", "gaps.json")
+    ngaps = 0
+    if os.path.exists(_gp):
+        _g = json.load(open(_gp, encoding="utf-8"))
+        for key, row in GAPS_ROWS.items():
+            for iso, v in (_g.get(key) or {}).items():
+                iso = (iso or "").strip().upper()
+                if not re.fullmatch(r"[A-Z]{3}", iso):
+                    continue
+                text = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+                if text.strip():
+                    store[iso][row].append({"round": "gaps", "read": text.strip()})
+                    ngaps += 1
+    print(f"{ngaps} further entries read from gaps.json's *_unavailable maps")
+
     out = {k: dict(v) for k, v in sorted(store.items())}
     if "--print" in argv:
         want = argv[argv.index("--print") + 1].upper()

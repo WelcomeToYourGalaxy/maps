@@ -44,6 +44,21 @@
    "iso3": "MKD",
    "read": "nbrm.mk serves a Cloudflare challenge to the real browser driven by the extension ('Stuck?'); not worked around. The 2024 audited statements (Grant Thornton) are at /content/Извештај-на-независниот-ревизор-и-Финансиски-извештаи-на-НБ_2024.pdf. WebFetch returns a client error. Not reached. Needs a hand check by a person.",
    "source_url": "https://www.nbrm.mk/content/"
+  },
+  {
+   "iso3": "URY",
+   "read": "Confirmed blank. Banco Central del Uruguay, Estados Financieros al 31 de diciembre de 2025 (KPMG), read in full from the Ministry of Economy and Finance's copy on gub.uy, which serves where bcu.gub.uy fails TLS. Note 2.2 is valuation only; note 31.2.1 gives 3,203 troy oz; names no holder or location for the gold. Note 31.4 says Bank of New York Mellon is contracted for custody and accounting valuation of the PORTFOLIOS, not stated to include gold, so not filed as a gold custodian. LEAD: the note 31.2.3 geographic-concentration table may place 'Oro Monetario' under a USA column; a page reader could not read the column header, so nothing is filed on it.",
+   "source_url": "https://www.gub.uy/ministerio-economia-finanzas/sites/ministerio-economia-finanzas/files/documentos/publicaciones/Informe%20BCU-KPMG-2025.pdf"
+  },
+  {
+   "iso3": "PRY",
+   "read": "Confirmed blank for this source. Contraloria General de la Republica, final financial audit of the BCP for fiscal 2011 (Resolucion CGR 988/2011): the reserve table carries a line '1) ORO EN EL EXTERIOR', 21,220 troy oz bought on 28 March 2008 for US$20,063,510, and names no institution and no country. This is the state auditor's report, not the BCP's own accounts, and it is 2011, so it is not filed as the abroad-undisclosed state; the BCP's own statements were not found, and BullionStar records the BCP refusing the question as classified.",
+   "source_url": "https://www.contraloria.gov.py/index.php/categorias-de-archivos/category/2504-banco-central-del-paraguay?download=5776%3Ainforme-final-resolucion-cgr-nr-988%2F2011--bcp"
+  },
+  {
+   "iso3": "KWT",
+   "read": "Not reached. The Central Bank of Kuwait annual-reports page lists English reports for 2023/2024 (download?compId=169504) and 2022/2023 (compId=163342), but the link is a direct file download: WebFetch returned a server error and the browser treated it as a download, not a page. Needs a hand check.",
+   "source_url": "https://www.cbk.gov.kw/en/statistics-and-publication/annual-publications/annual-reports"
   }
  ]
 }
