@@ -52,6 +52,10 @@ for f in sys.argv[1:]:
         c = ids.get(x['id'])
         if not c: print('extend: no case', x['id']); continue
         c['lenders'] = c['lenders'] + [l for l in x.get('lenders_add', []) if l.get('name') not in {m['name'] for m in c['lenders']}]
+        # companies_add mirrors lenders_add. Round 48's reconciliation had to park three bodies of
+        # company detail - shareholdings, who built what, a respondent's own denial - because an
+        # extend had no way to carry a company record onto a case that already exists.
+        c['companies'] = c.get('companies', []) + [o for o in x.get('companies_add', []) if o.get('name') not in {m.get('name') for m in c.get('companies', [])}]
         c['lk'] = [k for k in c['lk'] if k not in x.get('lk_remove', [])] + [k for k in x.get('lk_add', []) if k not in c['lk']]
         c['cp'] = c['cp'] + [k for k in x.get('cp_add', []) if k not in c['cp']]
         have = {s_.get('url') for s_ in c['sources']}

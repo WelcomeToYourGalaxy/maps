@@ -1,0 +1,246 @@
+{
+ "parts": [
+  {
+   "part": "A",
+   "verdict": "same_event",
+   "proposed_id": "dominion-farms-yala-swamp-kenya",
+   "existing_id": "dominion-farms-yala-swamp",
+   "why": "Same event. The OECD Watch record of the complaint, which I opened, says the respondent's Kenyan subsidiary \"began leasing 17,050 acres of land in the ecologically sensitive Yala Swamp wetlands in western Kenya\" in 2003, and lists its activities as rice cultivation, a paper mill, an irrigation and hydropower project and tilapia aquaculture; it also says plainly that \"the Company has been anonymized.\" That is the operation already on the map as dominion-farms-yala-swamp: the same wetland in Siaya County, the same 2003 start, the same rice-and-tilapia farm on drained swamp, the same American parent (Dominion Group, Calvin Burgess), and the same harms - drainage, aerial spraying, flooded plots, blocked access to the water. The Pulitzer Center piece cited by the proposed card, which I also opened, settles the one apparent difference between the two cards: the existing card has a 2005 lease from Siaya County Council and the proposed card a 25-year lease from the Lake Basin Development Authority, and the Pulitzer Center reports both parts of the same arrangement - land \"held in trust by the county council\", a memorandum of understanding signed with the Bondo and Siaya county councils without community input, on swamp the Lake Basin Development Authority had planned to reclaim. The acreage figures are the same holding counted differently (17,050 acres is about 6,900 hectares; the Pulitzer Center's Land Matrix figure is 6,000 hectares; the existing card's 11,500 hectares comes from EJAtlas). The two cards also end in the same place: the existing card's \"Burgess later left\" and the proposed card's suspension of operations in November 2017 and sale to Lake Agro. Round 46 reached the same conclusion on this lead and recorded it as an extend. Nothing in the documents describes a second, separate operation at the swamp.",
+   "documents_read": [
+    "https://oecdwatch.org/complaint/jamaa-resource-initiatives-et-al-vs-us-company/ (OECD Watch record of the US NCP complaint - 17,050 acres, Yala Swamp, 2003, company anonymised)",
+    "https://pulitzercenter.org/node/17132 (Pulitzer Center, Yala Swamp Saga - lessor, 25-year lease, 6,000 ha Land Matrix figure, 6,000 people displaced, 2018 exit)"
+   ],
+   "extend": [
+    {
+     "id": "dominion-farms-yala-swamp",
+     "lenders_add": [
+      {
+       "name": "Africa Enterprise Challenge Fund",
+       "role": "Co-funded the farm's aquaculture programme; its 2011 case study on the farm records matching funds from Dominion of US$1.7 million and says the programme complemented “nearly $2 million of existing operational investment and $38 million of infrastructure investment”."
+      }
+     ],
+     "lk_add": [
+      "reg"
+     ],
+     "cp_add": [
+      "ncp"
+     ],
+     "sources_add": [
+      {
+       "title": "Jamaa Resource Initiatives et. al vs US Company",
+       "publisher": "OECD Watch",
+       "year": 2017,
+       "url": "https://oecdwatch.org/complaint/jamaa-resource-initiatives-et-al-vs-us-company/"
+      },
+      {
+       "title": "Jamaa Resources Initiatives & a U.S. company for conduct in Kenya",
+       "publisher": "OECD, National Contact Points database",
+       "year": 2017,
+       "url": "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0048.html"
+      },
+      {
+       "title": "Residents slow down expansion of rice farm",
+       "publisher": "The Standard (Kenya)",
+       "year": 2011,
+       "url": "https://www.standardmedia.co.ke/amp/busia/article/2000041830/residents-slow-down-expansion-of-rice-farm"
+      },
+      {
+       "title": "NLC steps in to end Yala Swamp, Dominion Farms row",
+       "publisher": "Daily Nation",
+       "year": 2018,
+       "url": "https://nation.africa/kenya/counties/siaya/nlc-steps-in-to-end-yala-swamp-dominion-farms-row-145496"
+      },
+      {
+       "title": "Rai billionaires snap up distressed Dominion Farms after vicious fight",
+       "publisher": "Daily Nation",
+       "year": 2020,
+       "url": "https://nation.africa/kenya/news/rai-billionaires-snap-up-distressed-dominion-farms-after-vicious-fight-244616"
+      },
+      {
+       "title": "Yala Swamp Saga: Broken Promises, Idle Land",
+       "publisher": "Pulitzer Center",
+       "year": 2020,
+       "url": "https://pulitzercenter.org/node/17132"
+      },
+      {
+       "title": "Life out of the swamp: Dominion Farm case study",
+       "publisher": "Africa Enterprise Challenge Fund",
+       "year": 2011,
+       "url": "https://assets.publishing.service.gov.uk/media/57a08ac6e5274a31e000078e/Life-Out-of-the-Swamp.pdf"
+      },
+      {
+       "title": "Siaya based Dominion transfers business to Lake Agro",
+       "publisher": "The Standard (Kenya)",
+       "year": 2020,
+       "url": "https://www.standardmedia.co.ke/business/news/article/2001357236/siaya-based-dominion-transfers-business-to-lake-agro"
+      }
+     ],
+     "fields_add": {
+      "conditions": "The lease ran 25 years over 17,050 acres for rice, bananas, sugarcane, cotton and aquaculture under a memorandum of understanding with the Bondo and Siaya county councils that was signed without the community taking part, on swamp the Lake Basin Development Authority had planned to reclaim, with the Kenyan government putting 120 million shillings into a weir for the scheme, Dominion Farms paying Siaya County 29,731,219 shillings between 2009 and 2015, and a 2015 county joint committee finding a further 7,098,600 shillings owed, which it treated as a breach of the memorandum (Pulitzer Center; Daily Nation).",
+      "community": "The area chief, Jacob Ouma, told the Pulitzer Center that about 6,000 people were displaced after community members returned to clear land and were driven out and that fish were found dead in a feeder canal after aerial spraying; residents petitioned the National Land Commission, which allowed their claim that the firm had taken their farms and directed the Ministry of Lands and Siaya County to re-survey the swamp and return any excess land, and by 2020 the Daily Nation reported about 40 per cent of the swamp drained and the rice silos, sugarcane plant and workshop idle.",
+      "suppression": "In August 2011 anti-riot police evicted more than 1,000 villagers who had gone into the swamp to farm land the company held, and the Siaya deputy police commander, Lanet Sili, confirmed that the Boro West councillor Leonard Oriaro was arrested for interrogation over alleged incitement after a protest against the eviction, in the same week that Calvin Burgess was confronted at the swamp by protesters carrying weapons, gave police a statement about threats to his life and alerted the US embassy in Nairobi (The Standard, 30 August 2011).",
+      "outcome": "Jamaa Resource Initiatives and three community representatives filed with the US National Contact Point in October 2016 under the disclosure, human rights, employment and environment chapters of the Guidelines; the contact point accepted the case for mediation on 10 February 2017, the company declined on 28 February 2017 citing legal proceedings already running, and the final statement of 24 November 2017 anonymised the company for the safety and security of the parties, recorded that it never answered the allegations in writing but said in a call that there was no truth in the complaint, found no facts, and recommended only that all companies implement the Guidelines.",
+      "confidence_note": "The contact point's record names only a “US Company” and its Kenyan subsidiary, so the identification rests on the match with the Kenyan reporting - the same wetland, the same 17,050-acre lease from 2003 and the same mix of rice, a paper mill, irrigation and tilapia - which nothing in the statement contradicts but which the contact point itself does not confirm.",
+      "whole": "Dominion suspended operations in November 2017, twelve years before the lease was due to end, and transferred the business to Lake Agro Limited, owned by Jaswant Singh, Tejveer Singh and Onkar Singh Rai, under a gazette notice that left the debts up to the transfer date with Dominion - about 350 million shillings owed to employees and about 1 billion to suppliers (The Standard; Daily Nation)."
+     }
+    }
+   ],
+   "complaint_links": [
+    {
+     "k": "ncp:jamaa-resource-initiatives-et-al-vs-us-company",
+     "cs": "dominion-farms-yala-swamp"
+    }
+   ],
+   "residue": [
+    "The proposed card's point text (OpenStreetMap coordinate for Yala swamp, Usonga ward, and the farm's base at Kadenge village about 13 km east) is better sited than the existing card's EJAtlas approximation; a point/lat-lng change is not something an extend record can carry and would need its own fix.",
+    "Company-level detail the extend fields cannot carry: Dominion Farms Limited's acting director Chris Abir telling the Standard in 2011 that the company had been allocated 17,000 acres and reclaimed about 3,500; Calvin Burgess saying he had put over 2.3 billion shillings plus 400 million in equipment into the venture; the transfer to Lake Agro Limited and its owners. merge.py has no companies_add.",
+    "The proposed card sets end: 2018; the existing card has end: null. A later round should decide whether to close it at the November 2017 suspension or the 2018 exit.",
+    "Burgess's counter-account (that Raila Odinga's family, associates and politicians tried to extort money from him, which the Odingas denied while threatening a libel suit) is in the proposed confidence_note and is not carried here, to keep the extend to findings about the harm."
+   ]
+  },
+  {
+   "part": "B",
+   "verdict": "same_event",
+   "proposed_id": "sendou-coal-plant-bargny-senegal",
+   "existing_id": "sendou-bargny-coal",
+   "why": "Same event, and the two cards cite the same document for it. Both rest on the FMO Independent Complaints Mechanism's compliance review report of 12 October 2017 at the identical URL, and I read it: it is headed “Bargny, Senegal”, states that “this complaint relates to FMO's co-financing of a 125 MW coal power plant near the town of Bargny, to the south-east of Dakar, Senegal”, places the plant “in a coastal area on 29 hectares of land near the villages of Minam and Bargny, 32 km from Dakar”, and lists the same parties as the existing card's lenders and project company - FMO, the African Development Bank, BOAD and CBAO as lenders, Compagnie d'Electricite de Senegal as client, with Nykomb Synergetics Development AB at 35 per cent, Quantum Power at 50 per cent plus one vote, SBEC Systems at 14.98 per cent and Nordic Power AB as sponsor. There is one plant, one project company, one 29-hectare site, one set of lenders and one period. What the proposed card adds is a third grievance mechanism on the same project: the Swedish National Contact Point complaint by Takkom Jerry and Lumiere Synergie pour le Developpement against Nykomb, filed 7 May 2015 and closed with no agreement on 14 May 2020. The existing card already carries the FMO ICM complaints 16-001 and 16-002 and the AfDB IRM request RQ2016/2 for the same plant; a second mechanism complaining about the same harm at the same site is another route taken by the same communities, not a second event. The proposed card's 2009 start is the AfDB Board approval date (25 November 2009) and the existing card's 2013 start is FMO's first disbursement, so even the dates are two points in one financing timeline.",
+   "documents_read": [
+    "https://www.fmo.nl/l/library/download/urn:uuid:90559906-40f1-4178-83a5-75e4d1a5e8b3/compliance+review+report+sendou_english.pdf (FMO ICM compliance review, 12 October 2017 - cited by both cards; party list, 125 MW plant, 29 ha site near Minam and Bargny)",
+    "Existing card's other sources checked for the same project: ICM 2nd monitoring report (2023) and ICM monitoring report (January 2020), both FMO complaints 16-001 and 16-002, Sendou I, Bargny"
+   ],
+   "extend": [
+    {
+     "id": "sendou-bargny-coal",
+     "lenders_add": [],
+     "lk_add": [
+      "fdi"
+     ],
+     "cp_add": [
+      "ncp"
+     ],
+     "sources_add": [
+      {
+       "title": "Takkom Jerry & LSD vs. Nykomb Synergetics Development AB",
+       "publisher": "OECD Watch",
+       "year": 2020,
+       "url": "https://oecdwatch.org/complaint/takkom-jerry-lsd-vs-nykomb-synergetics-development-ab/"
+      },
+      {
+       "title": "Swedish National Contact Point final statement – Takkom Jerry and Lumiere Synergie Developpement's complaint against Nykomb Synergetics Development AB",
+       "publisher": "Government Offices of Sweden",
+       "year": 2020,
+       "url": "https://www.regeringen.se/contentassets/24305bc0b5634340a4eb5234063be05a/swedish-national-contact-point-final-statement--takkom-jerry-and-lumiere-synergie-developements-complaint-against-nykomb-synergetics-development-ab.pdf"
+      },
+      {
+       "title": "125 MW Coal-Fired Power Plant in Sendou (AfDB IRM request RQ2016/2)",
+       "publisher": "Accountability Console",
+       "year": 2019,
+       "url": "https://www.accountabilityconsole.com/complaints/125-mw-coal-fired-power-plant-in-sendou"
+      },
+      {
+       "title": "Sendou power station",
+       "publisher": "Global Energy Monitor",
+       "year": 2021,
+       "url": "https://gem.wiki/Sendou_power_station"
+      }
+     ],
+     "fields_add": {
+      "conditions": "The African Development Bank's Board approved the project on 25 November 2009 with a senior loan of EUR 49,392,473 against a total project cost of EUR 164,610,732, the lenders putting in about 70 per cent of the capital; FMO's 2010 environmental and social action plan required the project to set up a grievance mechanism and FMO's own policy allowed open issues to sit in such a plan only if dealt with inside three years, and the FMO panel found that at the second disbursement FMO knew the project was non-compliant and waived the requirements on the basis that the open issues would be solved later, with the lenders' technical adviser having warned FMO repeatedly and the new shareholder pressing for full disbursement and asking for a temporary waiver of the environmental and social commitments.",
+      "community": "The 29-hectare site takes in 1,433 parcels handed to families hit by coastal erosion under the Minam I and Minam II relocation projects, with no baseline study or adequate consultation on those claims in eight years, and the Khelkom fish-drying ground, where the complainants put more than 1,000 people at risk of losing their livelihood, sits inside the plant's 500-metre safety zone with no baseline at all on the numbers, the local economy or the cultural weight of the work, both of which the panel recorded as non-compliance with the lenders' land standard; its January 2020 monitoring report records two severe spills of water into the area where the fish-drying women work, which stopped the work until the water was cleared and which CES accepted came from an overflow in the seawater cooling basin.",
+      "ecosystem": "The panel recorded that the plant's first unit alone would exceed a quarter of the short-term ambient air standard, that no baseline ambient air data existed and that monitoring had not been done for lack of budget, and that against the complainants' account of the plant competing for drinking water in a town already short of it FMO answered that the plant draws about 1,500 cubic metres a day from other sources.",
+      "outcome": "Takkom Jerry and Lumiere Synergie pour le Developpement also filed with the Swedish National Contact Point on 7 May 2015, which accepted the complaint in an initial assessment in December 2015; Nykomb largely declined to take part, pointing to consultations happening in Senegal, the complainants turned to the two development banks' mechanisms in 2018 and rejected the African Development Bank's action plan in March 2019, and on 14 May 2020 the contact point closed the case with no agreement between the parties, the complainants saying it had told them it had little power to influence Nykomb because the company is small with no oversight board of investors.",
+      "confidence_note": "The FMO panel found against the complainants in part - the land acquisition was carried out under Senegalese law, people with physical assets on the site were compensated and the plant did not cause the coastal erosion pushing the town back, though it is encroaching on where the town could have moved - the land titles issued by the former mayor of Bargny remain disputed, with CES and Senelec holding them to have been issued without full authorisation, and the panel's 2020 monitoring report says it could not determine the drinking water compliance status.",
+      "whole": "Global Energy Monitor records Senegal's president calling the coal project off in December 2019, the plant recommissioned in 2021 and a conversion to gas announced since."
+     }
+    }
+   ],
+   "complaint_links": [
+    {
+     "k": "ncp:takkom-jerry-lsd-vs-nykomb-synergetics-development-ab",
+     "cs": "sendou-bargny-coal"
+    }
+   ],
+   "residue": [
+    "No lenders_add: all four lenders are already on the existing card, under slightly different names (FMO (Dutch development bank), African Development Bank, West African Development Bank (BOAD), Banking Company of West Africa (CBAO)). Adding the proposed card's versions would duplicate them. The new lender-level facts have been folded into the conditions sentence instead, except that CBAO is a subsidiary of Attijariwafa Bank of Morocco, and that the AfDB IRM compliance review ran from 3 April 2017 to 31 January 2019 - a later round may want these in the lender roles.",
+    "Company-level detail the extend fields cannot carry (merge.py has no companies_add): Nykomb Synergetics Development AB as a Stockholm investment company, winner in 2007 of the Senelec tender for two 125 MW plants and holder of 35 per cent; CES buying the 29-hectare site from the government in April 2010; Quantum Power as majority shareholder from 1 October 2015 with 50 per cent plus one vote, credited by the panel with producing missing studies, a closed cooling system and better community dialogue from 2017; Nordic Power AB as sponsor; SBEC Systems at 14.98 per cent.",
+    "The proposed card sets end: 2020 and start: 2009; the existing card has start: 2013 and end: null, and its own sources carry the plant into 2026 monitoring. A later round should keep the existing card's open end: the ICM's third monitoring report of May 2026 found the project still only partly compliant.",
+    "The existing card's confidence_note already flags possible overlap with the AfDB IRM record; this reconciliation confirms the FMO ICM, AfDB IRM and Swedish NCP records are three mechanisms on one project."
+   ]
+  },
+  {
+   "part": "C",
+   "verdict": "same_event",
+   "proposed_id": "standard-chartered-philippine-coal",
+   "existing_id": "rcbc-coal-plants",
+   "why": "Same event. The two cards rest on the same document for the harm - the CAO compliance investigation into IFC's investments in RCBC, November 2021 - and I read it. Its eligible sub-projects are “11 relating to 11 coal-fired power plants”, and its per-plant annex numbers them: 1 Masinloc Power Partners Ltd power plant expansion (unit 3&4) at Barangay Bani, Masinloc, Zambales; 2 GN Power Dinginin Ltd.; 10 San Miguel Corporation Global Power Limay at Lamao, Limay, Bataan; 11 San Miguel Consolidated Power Corporation Malita at Malita, Davao Occidental. Those are exactly the four plants in the proposed card, and the harm it attributes to them is the same CAO finding the existing card carries: “the plants financed by RCBC are likely to have significant adverse impacts”. The UK National Contact Point's initial assessment of 19 September 2025, which I also read, makes the identity explicit from the other side: it links the complaint to the 2017 CAO complaint about IFC's investment in RCBC and says RCBC funded the plants at issue, including these four. So the place is the same, the plants are the same, the period overlaps (RCBC financing from 2011, Standard Chartered loans and bonds in 2015, 2017 and 2018, harms from 2016 onwards), and the harm is the same harm, found once, by one mechanism. What differs is only the lender: Standard Chartered part-financed four of the eleven plants alongside RCBC. On this map a case is an event - harm at a place - not a lender, so Standard Chartered belongs on rcbc-coal-plants as a lender, with the UK contact point complaint attached to that case. The contact point's own reasoning cuts the same way: it held that “the provision of finance alone is not sufficient to establish a direct contribution to relevant harms”, which is a statement about a financier's connection to one set of harms, not about a separate harm. A second card would put the same stop orders, the same 649 health complaints and the same CAO likelihood gradings on the map twice, 12 km apart.",
+   "documents_read": [
+    "https://www.cao-ombudsman.org/sites/default/files/downloads/CAO%20Compliance%20Investigation_RCBC-01_Philippines_Nov%202021.pdf (cited by both cards; 120 pp. - eligibility decision on 11 sub-projects, per-plant annex covering Masinloc expansion, GN Power Dinginin, SMC Limay and SMC Malita, and the likelihood table)",
+    "https://www.gov.uk/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-standard-chartered-bank/initial-assessment-group-of-ngos-complaint-to-the-uk-ncp-about-standard-chartered-bank (UK NCP initial assessment, 19 September 2025 - the four plants, the complainants' loan percentages, the finance-alone holding, the link to the RCBC CAO case, and that the bank is no longer part-funding and has not been formally invited to the IFC remedial process)"
+   ],
+   "extend": [
+    {
+     "id": "rcbc-coal-plants",
+     "lenders_add": [
+      {
+       "name": "Standard Chartered plc (United Kingdom)",
+       "role": "Co-financier of four of the plants. The UK National Contact Point records that the bank part-financed them through loans and bonds to subsidiaries of San Miguel Corporation and Aboitiz Power, citing financing periods of 2015, 2017 and 2018, and sets out the complainants' own figures: 41 per cent of a loan to San Miguel attributed to the Masinloc expansion, 11 per cent to SMC Limay, 12.3 per cent of a loan to Aboitiz Power to the GN Power Dinginin expansion, and 3.8 billion pesos of San Miguel Global Power bonds to the Davao (SMC Malita) plant. The complainants call it the “private sector bank with the largest exposure to these coal plants”. The bank's joint issue manager role on the bonds ended on 22 December 2017 and the loan agreements have expired; the contact point records that it is no longer part-funding the plants and has not been formally invited to the IFC's remedial process."
+      }
+     ],
+     "lk_add": [
+      "priv"
+     ],
+     "cp_add": [
+      "ncp"
+     ],
+     "sources_add": [
+      {
+       "title": "The Philippine Movement for Climate Justice et al. vs. Standard Chartered",
+       "publisher": "OECD Watch",
+       "year": 2024,
+       "url": "https://oecdwatch.org/complaint/the-philippine-movement-for-climate-justice-et-al-vs-standard-chartered/"
+      },
+      {
+       "title": "Initial assessment: group of NGOs complaint to the UK NCP about Standard Chartered Bank",
+       "publisher": "UK National Contact Point for the OECD Guidelines",
+       "year": 2025,
+       "url": "https://www.gov.uk/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-standard-chartered-bank/initial-assessment-group-of-ngos-complaint-to-the-uk-ncp-about-standard-chartered-bank"
+      },
+      {
+       "title": "Complaint to the UK National Contact Point concerning Standard Chartered plc",
+       "publisher": "Philippine Movement for Climate Justice, Inclusive Development International, Recourse and BankTrack",
+       "year": 2024,
+       "url": "https://www.inclusivedevelopment.net/wp-content/uploads/2024/03/complaint_to_uk_ncp_standard_chartered.pdf"
+      },
+      {
+       "title": "Anti-coal activist murdered in the Philippines",
+       "publisher": "Mongabay (Shreya Dasgupta)",
+       "year": 2016,
+       "url": "https://news.mongabay.com/2016/07/anti-coal-activist-murdered-in-the-philippines/"
+      }
+     ],
+     "fields_add": {
+      "community": "CAO's per-plant assessment graded health impacts from coal pollution very likely at SMC Limay in Lamao, Limay, Bataan, with loss of livelihood from coal ash on crops rather likely, absence of consultation very likely and displacement very likely though the compensation and rehousing could not be assessed; contamination of crops by coal ash, loss of livelihoods from that and from the effect on fisheries, and lack of consultation all rather likely at the Masinloc expansion; health impacts rather likely at GN Power Dinginin; and lack of consultation and the health and livelihood impacts raised after the plant started running all rather likely at SMC Malita in Davao Occidental; at Limay the environment department ordered the plant to stop work in December 2016 and January 2017 after an ash spill reported to have made residents ill, authorities issued San Miguel violation notices over ash reaching a waterway and fly ash causing respiratory problems, and the Coal Free Bataan Movement filed 649 documented health complaints with the department in February 2017.",
+      "suppression": "CAO found threats against and intimidation of community activists rather likely or very likely in relation to four of the eleven plants, among them GN Power Dinginin, and a 2016 third-party review of the Limay plant that it cites noted community allegations of intimidation by security guards and complaints that there had been no consultation before construction began.",
+      "conditions": "No condition was found on Standard Chartered's own money: the UK contact point records the bank pointing instead to its own Environmental and Social Risk Management Framework and Human Rights Position Statement, policies it set for itself rather than terms it attached to the loans and bonds.",
+      "killed_note": "Mongabay reports that Capitan, 57, president of a community organisation in Lucanin, was shot by two gunmen on motorcycles in her karaoke bar on 1 July 2016 and that her eight-year-old grandson was grazed by a stray bullet, and that what she had been campaigning against was an open coal storage facility run by Sea Front Shipyard Services, a subsidiary of Limay Bulk and Handling Terminal, and the expansion of coal plants in Bataan generally.",
+      "outcome": "The Philippine Movement for Climate Justice, Inclusive Development International, Recourse and BankTrack took Standard Chartered to the UK National Contact Point on 26 February 2024 over four of the plants, and after OECD Watch recorded on 2 May 2025 that the initial assessment was long past the contact point's own indicative three months, it came on 19 September 2025: it accepted every paragraph the complaint relied on, said that acceptance does not mean it considers the bank to have acted inconsistently with the Guidelines, held that the provision of finance alone is not sufficient to establish a direct contribution to the harms but that there is a link between the bank and the projects in its use of due diligence and leverage, and recorded that the bank is no longer part-funding the plants and has not been formally invited to the IFC's remedial process; no final statement has been published.",
+      "confidence_note": "CAO's per-plant assessment is expressly a judgement of likelihood, graded very likely, rather likely or inconclusive, and was made without visiting any plant because of pandemic travel restrictions; Standard Chartered denies the allegations, arguing that “the mere provision of finance, is not sufficient to establish a contribution”, that the harms reach plants it did not fund, that it is no longer involved and that it carried out appropriate human rights due diligence, and the shares of each loan attributed to each plant are the complainants' own figures as recorded by the contact point, whose text names the fourth plant inconsistently, as the Mariveles plant in one paragraph and the Davao greenfield plant in another."
+     }
+    }
+   ],
+   "complaint_links": [
+    {
+     "k": "ncp:the-philippine-movement-for-climate-justice-et-al-vs-standard-chartered",
+     "cs": "rcbc-coal-plants"
+    }
+   ],
+   "residue": [
+    "lk_add is priv (Banks, bondholders and funds), which is where a UK commercial bank lending and arranging bonds sits in the legend; the writer's proposed card used fdi (Foreign companies investing). The existing card keeps ifc.",
+    "The existing card's place reads “Mariveles, Bataan, and nine other plant sites, Philippines” and its point is the GNPower Dinginin plant. Now that four plants are named in the record, a later round may want the place text to name SMC Limay (Lamao, Limay, Bataan), the Masinloc expansion (Barangay Bani, Masinloc, Zambales) and SMC Malita (Davao Occidental) as well; a place/point change cannot be carried by an extend record.",
+    "Company-level detail the extend fields cannot carry (no companies_add in merge.py): Standard Chartered plc as a company record (London, denies the allegations); SMC Global Power as developer of the 600 MW Limay plant at Lamao and the Malita plant and acquirer of Masinloc in 2018, saying the late-2016 Limay spill was limestone powder and not coal ash; Aboitiz Power's stakes in GNPower Mariveles and the 1.3 GW Dinginin extension; RCBC declining to give CAO its loan agreements with the plants, citing those agreements and the Data Privacy Act; Masinloc Power Partners with the nearest community 140 to 160 metres from the plant's eastern edge, and IFC's own direct commitment of up to USD 275 million to the original Masinloc plant in 2008, rated excellent before IFC left in 2016.",
+    "Two figures in the writer's card do not survive the documents and are not carried: that the remediation the complainants want is for the bank to join the IFC management action plan (the initial assessment does not say that, and records that the bank has not been formally invited to the IFC process), and the proposed killed: 0 (the existing card counts Gloria Capitan as 1 and should keep that count; only Mongabay's detail is added).",
+    "The existing card's start is 2011 (IFC's first investment in RCBC); the Standard Chartered financing of 2015 to 2018 falls inside the existing card's period, so no date change is needed."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "round": 48,
+ "batch": 5,
+ "note_to_merger": "Nine events, two new cases, one attachment to an existing card, six drops. All fourteen complaint records in this batch already exist in window.CMP, every one with an empty cs, so the complaints array is empty and the linkage is carried by cx on the two new cases plus the complaint_links array, which also names the three SOSUCAM records and the Teghut record against the new case ids. If merge.py sets cs from cx for new cases, those four complaint_links entries are redundant rather than wrong. The h flag on all five linked records is currently false and harm is recorded on both new cases and on soco-virunga-block-v, so extend carries complaint_h entries in the same form writer 1 used this round; drop them if that key is not supported. extend for soco-virunga-block-v adds only cp 'ncp' and the register source, with fields_add empty.",
+ "cases": [
+  {
+   "id": "sosucam-nkoteng-mbandjock-sugar",
+   "title": "SOSUCAM's sugar estates at Nkoteng and Mbandjock",
+   "place": "Nkoteng and Mbandjock, Haute-Sanaga, Centre Region, Cameroon",
+   "iso3": "CMR",
+   "lat": 4.5047,
+   "lng": 12.1187,
+   "point": "Nkoteng, one of SOSUCAM's two sugar sites and the one where the fatal burn accident and the workers' bus crash happened. Coordinates from OpenStreetMap's Nominatim. Placed approximately: the French contact point records 24,604 hectares of cane in Haute-Sanaga worked from two factories, at M'Bandjock and N'Koteng, with 14 neighbouring villages represented in the complaint, so the point stands for the sugar zone rather than a single site. The three complaint records already on the map are pinned at Mbandjock.",
+   "ap": true,
+   "start": 2010,
+   "end": null,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "COPAGEF Group, France, later D.F. Holding S.A., Luxembourg (foreign owner)",
+     "role": "Parent holding. The French contact point records that COPAGEF, founded as the wine trader Castel Frères in 1949, extended into agri-food in 2010 by taking a majority stake in SOMDIAA, and that COPAGEF's non-financial performance declaration covers SOMDIAA and its subsidiaries. Its follow-up statement records that COPAGEF was absorbed by the Luxembourg company D.F. Holding S.A. on 5 December 2022, when all its assets and liabilities passed to DF Holding and COPAGEF ceased to exist."
+    },
+    {
+     "name": "SOMDIAA, France, renamed Somdia (foreign owner)",
+     "role": "French multinational domiciled in France, the agri-food arm of the group, which holds 72.72% of SOSUCAM; the rest of the capital is split between the Cameroonian state and private shareholders including SOSUCAM staff (French contact point, final statement, 17 May 2022). It has communicated under the name Somdia since January 2024."
+    }
+   ],
+   "conditions": "No lender and no loan condition. This is a foreign owner's own money in a subsidiary it has held since founding it: SOSUCAM was created in 1964 by SOMDIAA, which holds 72.72% of it, and it grew in 1998 by buying CAMSUCO. The only conditions in the file are the ones the Cameroonian state set on the operation - environmental compliance certificates issued by the environment ministry in 2009 and 2012, impact assessments in 2007, 2012 and 2016, and a plan to bring the Nkoteng factory's effluent into compliance over 2021-2026 - and the ones the French contact point recommended afterwards. SOMDIAA also told the contact point that the loss of wildlife and of multi-use trees was partly \"une conséquence d'un choix politique au Cameroun\" of moving towards self-sufficiency in sugar.",
+   "companies": [
+    {
+     "name": "Société Sucrière du Cameroun (SOSUCAM)",
+     "role": "Operator of the plantations and the two sugar factories; the subsidiary whose activities the complaint is about",
+     "hq": "Nkoteng and Mbandjock, Cameroon",
+     "hq_lat": 4.5047,
+     "hq_lng": 12.1187,
+     "desc": "A Cameroonian company created in 1964 by SOMDIAA and 72.72% owned by it, which grows 24,604 hectares of sugar cane in the Haute-Sanaga department of the Centre region and runs two sugar factories, at M'Bandjock and N'Koteng. The French contact point found no SOSUCAM website in February 2022. It structured a corporate responsibility approach from 2012, issued a first sustainable development policy in June 2014 with commitments to 2018 and renewed it in 2019 for 2019-2023, and has a responsibility and compliance team."
+    },
+    {
+     "name": "SOMDIAA (Société d'Organisation, de Management et de Développement des Industries Alimentaires et Agricoles), now Somdia",
+     "role": "French parent of SOSUCAM and co-respondent; it answered the complaint and then withdrew from the contact point's good offices in October 2021",
+     "hq": "France",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "The agri-food arm of the Castel group, producing and selling sugar, flour, eggs and animal feed in seven African countries and on Réunion. It has its own vigilance plan; the contact point noted that the 2020 plan says nothing about subsidiaries' engagement with external stakeholders. It told the contact point in March 2021 that it belongs to the Bonsucro sugar certification initiative, that SOSUCAM had aimed at verification in 2020 without achieving it, and that in Africa only the Mauritius plantations are Bonsucro certified."
+    },
+    {
+     "name": "COPAGEF Group, absorbed by D.F. Holding S.A. (Luxembourg) on 5 December 2022",
+     "role": "Group holding named first in the complaint; a United Nations Global Compact signatory",
+     "hq": "France, then Luxembourg",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "The holding company of the Castel businesses - wine, beer, soft drinks and water, and agri-food. Founded as Castel Frères in 1949 for the wine trade in France and then Africa, it bought the Nicolas wine-shop chain in 1988 and Brasseries et Glacières Internationales in 1990, whose subsidiaries now sit in ten countries, and took a majority stake in SOMDIAA in 2010."
+    }
+   ],
+   "community": "Mongabay reported in January 2024, from a union report and from interviews in the sugar zone, that about 100 work accidents happened on the plantations between November 2022 and June 2023 - machete and daba cuts, transport accidents, cane fragments in the eyes, fainting in the heat - and that in April 2023 a speeding vehicle carrying workers overturned on the Nkoteng plantation and injured 35 people, two of them seriously. One of them, Christine Maïsali, a cane planter in her sixties, was still showing signs of post-traumatic stress eight months later, had been dropped from the seasonal workforce after eight years and said her care was no longer covered. The union report found that only 10% of accident victims were fully covered in 2023 and that \"90% of the work accident victims we met with were not adequately compensated\". Seasonal workers, about 80% of the staff and mostly Tupuri migrants from the Far North, were reported to earn 52,000 to 65,000 CFA francs a month against an agricultural minimum wage of 45,000, for about five months of the year. On the villages' side, the complaint to the French contact point, brought by the Centre d'Actions pour la Vie et la Terre and watch committees from 9 villages and 5 hamlets, set out noise and smell, destroyed crops, corroded roofing sheets, falling wildlife numbers and air and water pollution; the contact point recorded that the substantive argument between the parties on those allegations never took place, because the company would not meet the complainants at the French Embassy and withdrew.",
+   "ecosystem": "The water and the surrounding forest. SOMDIAA's own classification of the allegations, set out in the contact point's final statement, treats most of the claimed impacts as not significant but accepts that the impact on surface water and on groundwater is significant against the 1965 baseline, as is the fall in wildlife and the destruction of multi-use trees and non-timber forest products; it says more than 10,000 hectares of gallery forest are protected and left to traditional use, and that it is carrying out a pollution prevention plan. The contact point quotes the company's own 2012 impact assessment on the 99-year project: river water, groundwater and soil \"échapperont difficilement à la pollution / dégradation\". A town hall official told Mongabay that bagasse from the factory reaches the Sanaga river through the Essomboutou sand quarry, where workers report skin infections.",
+   "suppression": "The complainants told the French contact point of \"menaces verbales\" and \"risques de représailles\" against members of the watch committees, which they linked to the filing of the complaint and to the creation, during the mediation, of a rival association of residents of the sugar perimeter that they said came from the group. SOSUCAM rejected that strongly as calumny, said it had never received any such report and asked for evidence, which the contact point records had not been supplied by the date of its final statement. The follow-up statement of 27 February 2024 records that the contact point \"took note of allegations of pressure exerted against certain Complainants in the context of this procedure\".",
+   "killed": 1,
+   "killed_note": "Mballa Olomo, 43, a seasonal worker of about ten years, died in December 2023 of burns suffered in a work accident at a plant in Nkoteng (Mongabay, January 2024). SOSUCAM's director general Jean-Pierre Champeaux acknowledged that death and the April 2023 bus crash in a letter to the Business and Human Rights Resource Centre, and said victims received free treatment, medicines and meals. No other death is recorded in the documents opened; neither the French contact point's final statement nor its follow-up statement records a death.",
+   "outcome": "The Centre d'Actions pour la Vie et la Terre and 14 watch committees filed with the French contact point on 23 November 2020. The contact point accepted the case on 11 February 2021, published its initial assessment on 12 March 2021 and opened good offices on 9 March 2021; SOMDIAA sent a detailed answer on 4 February 2021 but refused to pass it to the complainants. Mediation ran from June to October 2021 over the terms of a future dialogue. The parties agreed on topics and a timetable but not on a venue: the company wanted the technical meetings in the town halls of the sugar zone, the complainants wanted the format of the mediation and the French Embassy, and the contact point's compromise of holding them at the Embassy was refused. SOMDIAA withdrew from the good offices in October 2021 - the first time a French multinational had done so, and the first time since the contact point was set up in 2000 that one had refused to meet a complainant on Embassy premises, which the contact point called unacceptable. The final statement of 17 May 2022 found that SOSUCAM does not comply with the Guidelines on due diligence, on engagement with the stakeholders its activities affect, and on disclosure, and made five recommendations; SOMDIAA refuted that analysis and said it had been forced to withdraw \"faute d'être comprise et entendue\". The follow-up statement, adopted on 27 February 2024 and published on 27 March 2024, records 12 actions reported against the five recommendations: the group's human and environmental risk mapping updated on 31 December 2022, and a new social and environmental impact assessment by an independent audit firm, with terms of reference approved by the Cameroonian environment ministry on 21 March 2023, data collection from 16 March 2023, public consultation from April to July 2023, a final 210-page version adopted on 21 November 2023 and submitted to the ministry on 13 December 2023. The contact point notes progress, says it had not itself received the resulting management plan, and continues the follow-up.",
+   "sources": [
+    {
+     "title": "Circonstance spécifique: 14 Comités Riverains de Veille, Centre d'Action pour la Vie et la Terre v. COPAGEF, SOMDIAA et SOSUCAM au Cameroun - Communiqué final",
+     "publisher": "Point de contact national français de l'OCDE",
+     "year": 2022,
+     "url": "https://www.tresor.economie.gouv.fr/Articles/de4a9c2b-20b5-4b9c-a6f1-b688e2742c9e/files/f7c8ee6a-caa9-42d8-97ab-ad05cf1426b4"
+    },
+    {
+     "title": "14 Local Watch Committees and Centre of Actions for Life and Earth v. DF Holding, SOMDIA and SOSUCAM in Cameroon - Follow-up Statement (non-official translation)",
+     "publisher": "French NCP for Responsible Business Conduct",
+     "year": 2024,
+     "url": "https://www.tresor.economie.gouv.fr/Articles/a7743a90-1002-48ce-a62c-76f4b37b80ac/files/1711c0a2-2e6a-4b37-bd41-75c8a14f78f9"
+    },
+    {
+     "title": "Labor abuse and work accidents on plantations of Cameroon's largest sugar producer",
+     "publisher": "Mongabay",
+     "year": 2024,
+     "url": "https://news.mongabay.com/2024/01/labor-abuse-and-work-accidents-on-plantations-of-cameroons-largest-sugar-producer/"
+    },
+    {
+     "title": "Centre d'Actions pour la Vie et la Terre et al. vs. COPAGEF, SOMDIAA and SOSUCAM",
+     "publisher": "OECD Watch",
+     "year": 2022,
+     "url": "https://oecdwatch.org/complaint/centre-dactions-pour-la-vie-et-la-terre-et-al-vs-copagef-somdiaa-and-sosucam/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The company disputes most of the record and the contact point never got the two sides to argue it out. SOMDIAA told the contact point it had counted 189 statements and allegations in the complaint and considered 150 of them, 76%, not established; of 76 claimed impacts it considered 49 not established. It treats noise, smells, air pollution, disturbed water flows, threats to residents' health, soiled and destroyed crops and corroded roofing sheets as not significant. It accepts as significant the pollution of surface water and groundwater against the 1965 baseline, and the loss of wildlife and of multi-use trees. The contact point's own finding is about due diligence, stakeholder engagement and disclosure, which is not a finding that the harm occurred; it recorded instead that the substantive discussion could not happen, and SOMDIAA refutes even that finding. The work accidents, the April 2023 crash and the December 2023 death rest on Mongabay's reporting of a union count and on interviews, and SOSUCAM, which did not answer Mongabay's interview requests, afterwards acknowledged the accidents in a letter to the Business and Human Rights Resource Centre while saying victims were treated free of charge. Mongabay reports the activists' claim that aerial spraying destroyed village plantations as an allegation and does not document land seizures.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "Africa south of the Sahara",
+   "cx": [
+    [
+     "ncp",
+     "centre-dactions-pour-la-vie-et-la-terre-et-al-vs-copagef-somdiaa-and-sosucam",
+     "COPAGEF, SOMDIAA, and SOSUCAM’s due diligence regarding SOSUCAM’s agro-industrial activities",
+     null,
+     null
+    ],
+    [
+     "ncp",
+     "centre-dactions-pour-la-vie-et-la-terre-et-al-vs-somdiaa-copagef-and-sosucam",
+     "COPAGEF, SOMDIAA, and SOSUCAM’s due diligence regarding SOSUCAM’s agro-industrial activities",
+     null,
+     null
+    ],
+    [
+     "ncp",
+     "centre-dactions-pour-la-vie-et-la-terre-et-al-vs-sosucam-copagef-and-somdiaa",
+     "COPAGEF, SOMDIAA, and SOSUCAM’s due diligence regarding SOSUCAM’s agro-industrial activities",
+     null,
+     null
+    ]
+   ],
+   "ct": [
+    "none"
+   ],
+   "levers": [
+    "project",
+    "land"
+   ],
+   "lvwhy": {
+    "project": "A French group's own capital in two sugar factories and the cane that feeds them, held since SOMDIAA founded the company in 1964 and extended by buying CAMSUCO in 1998.",
+    "land": "24,604 hectares of cane in one department, with 14 riparian villages around it and the company itself accepting that wildlife and multi-use trees have gone."
+   }
+  },
+  {
+   "id": "teghut-mine-ekf-guarantee",
+   "title": "The Teghut copper-molybdenum mine and the Danish guarantee behind its equipment",
+   "place": "Teghut and Shnogh, Lori Province, Armenia",
+   "iso3": "ARM",
+   "lat": 41.1118,
+   "lng": 44.8495,
+   "point": "Teghut village. Coordinates from OpenStreetMap's Nominatim, and the same point the complaint record already on the map uses. Placed approximately: the European Court of Human Rights records that the deposit sits about 4 km from Teghut and about 6 km from Shnogh, and the expropriation zones, the open pit, the tailings dam and the felled forest are spread between the two villages, so the point stands for the area rather than the pit.",
+   "ap": true,
+   "start": 2013,
+   "end": 2019,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "EKF, Denmark's export credit agency (foreign guarantor)",
+     "role": "Guarantor of the loan: it would have covered PensionDanmark's loss had VTB not repaid. Hetq, reporting EKF's statement of 16 October 2017, records that EKF and PensionDanmark then withdrew the credit, that EKF cited Vallex's failure to improve the environmental and social situation despite repeated warnings and an ultimatum, and that the loan would be repaid by VTB without loss to either. The Danish contact point found in 2018 that EKF had set contractual environmental and health requirements on the client, monitored it, met local communities, tried without success to use leverage and finally withdrew after two years of mine operation (OECD Watch register of the complaint)."
+    },
+    {
+     "name": "PensionDanmark (lender) through VTB Bank, Russia",
+     "role": "Hetq reports the credit, worth US$62 million, was provided to the Vallex group through VTB in 2013, and that the pension fund provided it on condition that it be spent on mining equipment from the Danish company FLSmidth. openDemocracy puts the same loan at DKK 350 million for equipment and services."
+    },
+    {
+     "name": "European Bank for Reconstruction and Development (withdrew before lending)",
+     "role": "Mongabay reported in January 2008 that the EBRD dropped a planned US$250 million loan to the project over environmental concerns, and that a Russian bank later agreed to provide the money."
+    }
+   ],
+   "conditions": "The condition on the money was a buy-Danish condition. Hetq reports that PensionDanmark lent on condition the credit be used to buy mining equipment from FLSmidth, with EKF standing behind it as guarantor; the pension fund justified the decision as an investment more profitable than bonds. EKF's own conditions were environmental and health requirements written into the contract with the client, a subsidiary of Vallex, which it monitored and then enforced by exit: the Danish contact point treated that sequence as evidence that EKF's due diligence had been effective, while the complainants argued the risks were so well known beforehand that effective due diligence would have stopped the investment (OECD Watch register). The mining licence itself was granted by the Armenian state to Armenian Copper Programme CJSC in 2001 for twenty-five years, and the land was taken by government decree.",
+   "companies": [
+    {
+     "name": "Teghut CJSC",
+     "role": "Project company founded by Armenian Copper Programme to work the deposit; the acquirer of the expropriated land and the operator of the open pit and tailings dam",
+     "hq": "Lori Province, Armenia",
+     "hq_lat": 41.1118,
+     "hq_lng": 44.8495,
+     "desc": "The company set up by Armenian Copper Programme CJSC for the Teghut copper-molybdenum project, named in Armenian government decree no. 1279-N of 1 November 2007 as one of the two companies to acquire the land in the expropriation zones of Shnogh and Teghut. It hired the valuer Oliver Group LLC and brought the court claim that forced the applicants in Osmanyan and Amiraghyan v. Armenia to sign over their land. It later told the Transparency International Anti-Corruption Centre that the tailings dam's stability indicators did not meet the highest Armenian or international criteria and that it would not restart the ore processing plant until they did."
+    },
+    {
+     "name": "Armenian Copper Programme CJSC (ACP), Vallex group",
+     "role": "Licence holder from 2001 and parent of Teghut CJSC; also runs the Alaverdi copper smelter",
+     "hq": "Armenia; group registered in Liechtenstein",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Mongabay reported in January 2008 that ACP is part of the Valex group, based in Liechtenstein and co-owned by the Russian citizen Valeri Medzhloumyan, that the government had given it 1,570 hectares, and that the company said 357 hectares would be clear-cut for the open pit. Its executive director then, Gagik Arzumanyan, said of the forest loss: \"I personally do regret that this shall happen.\" EKF's 2017 withdrawal statement cited poor working conditions at the group's Alaverdi smelter among its reasons."
+    },
+    {
+     "name": "FLSmidth, Denmark",
+     "role": "Supplier of the mining equipment the Danish credit was tied to",
+     "hq": "Denmark",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "The Danish engineering company whose equipment the PensionDanmark credit was required to buy. Hetq reports that in 2016 the president of Armenia, Serzh Sargsyan, gave FLSmidth's executive director Thomas Schultz a medal of gratitude for his contribution to the development of mining in Armenia."
+    }
+   ],
+   "community": "The mine took farmland from two villages and the forest around them. In Osmanyan and Amiraghyan v. Armenia the European Court of Human Rights records a family of five in Teghut living from agriculture who jointly owned 0.383 hectares of arable land; a valuer hired by Teghut CJSC put its market value at AMD 188,000, about EUR 409, the company offered AMD 216,200 including the statutory 15%, and after two rounds in the Lori Regional Court the family was awarded AMD 223,100, about EUR 485. The Court held the expropriation breached Article 1 of Protocol No. 1 and awarded EUR 10,000 for pecuniary and non-pecuniary damage and EUR 2,000 in costs, not because the valuation was too low - it found no elements showing the market value was grossly underestimated - but because the compensation took no account of the loss of what the Court accepted was the family's main source of income. EcoLur records that 357 hectares of forest were allocated to the project, that Shnogh and Teghut villagers lost their rights to forest produce and free fallen deadwood, and that three years after mining began the company halted it for an unfixed period and 1,032 of 1,190 employees were told their contracts were ending.",
+   "ecosystem": "The last forest of its kind in the country and the rivers below it. Mongabay reported in January 2008 that the company said 357 hectares of forest would be clear-cut and that environmentalists expected up to 600 hectares including roads, and quoted a figure from the company's own assessment of 21 fish, 86 bird, 55 mammal, 10 reptile and 3 amphibian species in the area. EcoLur records pollution of the Debed and Shnogh rivers, and the complete loss of the Duqanadzor and Kharatanots tributaries. Hetq reports that Jens Malling's photographs for Ekstra Bladet show the Shnogh river polluted by waste water from the tailings dump, and that the assessments finding the dam seismically unstable rest on the work of a Swedish geological firm contracted by the World Bank.",
+   "suppression": "",
+   "killed": 0,
+   "killed_note": "No deaths are recorded in the documents opened. The harm in them is expropriation, forest clearance, river pollution and a tailings dam that the operator itself says does not meet the stability criteria; openDemocracy reports that the dam still threatens to collapse and bury a nearby village, which is a danger rather than an event.",
+   "outcome": "EKF and PensionDanmark pulled out on 16 October 2017, the day Ekstra Bladet published Jens Malling's investigation of the mine and the Danish money behind it; EKF's chief executive Anette Eberhard said the decision followed a written warning and then an ultimatum, and told the paper that the mine \"was already a reality, with or without our participation\". Save Teghut Civic Initiative and the Armenian Environmental Front then complained to the Danish contact point on 19 September 2017 about EKF's due diligence. The contact point concluded on 19 June 2018, from its initial assessment, that EKF had carried out effective due diligence, pointing to the contractual environmental and health requirements it had set, its monitoring and meetings, its unsuccessful attempt to use leverage and its eventual withdrawal, and it refused the complainants' request to critique the gap analysis an independent consultant had given EKF on the project's risks; when the complainants raised the conduct of other entities it told them to file separate complaints. The complainants were left dissatisfied and did not file the similar complaint they had planned to the Swedish contact point (OECD Watch register of the complaint). On 11 October 2018 the European Court of Human Rights gave judgment against Armenia over the expropriation of land at Teghut; it became final on 11 January 2019. The operating company has not restarted the processing plant: it told the Transparency International Anti-Corruption Centre that this was the only responsible decision until the tailings dam met the highest Armenian and international stability criteria.",
+   "sources": [
+    {
+     "title": "Case of Osmanyan and Amiraghyan v. Armenia (application no. 71306/11), judgment of 11 October 2018",
+     "publisher": "European Court of Human Rights (text via lagen.nu mirror of HUDOC)",
+     "year": 2018,
+     "url": "https://ferenda.lagen.nu/dom/echr/001-186669"
+    },
+    {
+     "title": "The Environmental Disaster in Teghut No Longer Possible to Cover Up: Denmark Pulls Out From the mine",
+     "publisher": "Hetq (Association of Investigative Journalists of Armenia)",
+     "year": 2017,
+     "url": "https://hetq.am/en/article/82763"
+    },
+    {
+     "title": "After environmental destruction in Armenia, the fight for transparency continues - in Denmark",
+     "publisher": "openDemocracy",
+     "year": 2020,
+     "url": "https://www.opendemocracy.net/en/environmental-destruction-armenia-fight-transparency-denmark/"
+    },
+    {
+     "title": "Forest copper mine triggers controversy in Armenia",
+     "publisher": "Mongabay",
+     "year": 2008,
+     "url": "https://news.mongabay.com/2008/01/copper-mine-triggers-controversy-in-armenia/"
+    },
+    {
+     "title": "Shnogh and Teghout Villagers Fighting for Restitution of Their “Green” Rights",
+     "publisher": "EcoLur",
+     "year": 2018,
+     "url": "https://www.ecolur.org/en/news/teghout/9974/"
+    },
+    {
+     "title": "“Teghout” CJSC Confessed: Teghout Tailing Dump Sustainability Indicators Don't Comply with Armenian Legislative and International Highest Criteria",
+     "publisher": "EcoLur",
+     "year": 2018,
+     "url": "https://www.ecolur.org/en/news/mining/10254/"
+    },
+    {
+     "title": "Save Teghut Civic Initiative et al vs. EKF",
+     "publisher": "OECD Watch",
+     "year": 2018,
+     "url": "https://oecdwatch.org/complaint/save-teghut-civic-initiative-et-al-vs-ekf/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The operator denies the river pollution and the sources disagree about the Danish side of the money. Vallex's public relations officer Davit Tadevosyan told Ekstra Bladet that water from the tailings dump had been discharged a few times \"but which did not cause pollution of the river in any way\", and said of the finding that the dam is seismically unstable that he did not know what the World Bank's report was based on. On the lender, Hetq calls PensionDanmark a private pension fund and openDemocracy calls it the Danish state pension fund; both put the credit at about US$62 million and openDemocracy at DKK 350 million. The expropriation is not contested: it is established by a final judgment of the European Court of Human Rights, which found a violation of the right to property but expressly declined to find the valuation grossly underestimated. The Danish contact point's conclusion runs the other way from this card's reading: it found EKF's due diligence effective, and rejected the complaint. The forest figure of 357 hectares is the company's own, reported by Mongabay in 2008 and repeated by EcoLur; environmentalists put the total with roads at up to 600 hectares. The timing is also partly against the funder: the expropriation decree is of 2007 and the land cases were decided in Armenian courts from 2008, before the 2013 credit, while the mining, the tailings dam and the river pollution fall inside EKF's involvement.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "Europe and Central Asia",
+   "cx": [
+    [
+     "ncp",
+     "save-teghut-civic-initiative-et-al-vs-ekf",
+     "EKF harms from Teghut mine in Armenia",
+     null,
+     null
+    ]
+   ],
+   "ct": [
+    "tied",
+    "safeguard"
+   ],
+   "levers": [
+    "project",
+    "finance",
+    "land"
+   ],
+   "lvwhy": {
+    "project": "A Danish guarantee and a Danish pension fund's credit paid for the equipment of an open-pit copper mine in the last stretch of forest of its kind in Armenia.",
+    "finance": "The money reached the mine through a pension fund and a Russian bank, with the state export credit agency carrying the risk and setting the environmental conditions.",
+    "land": "Farmland in Shnogh and Teghut was taken by government decree for a private project, and 357 hectares of forest were allocated to the pit."
+   }
+  }
+ ],
+ "complaints": [],
+ "complaint_links": [
+  {
+   "k": "ncp:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-copagef-somdiaa-and-sosucam",
+   "cs": "sosucam-nkoteng-mbandjock-sugar"
+  },
+  {
+   "k": "ncp:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-somdiaa-copagef-and-sosucam",
+   "cs": "sosucam-nkoteng-mbandjock-sugar"
+  },
+  {
+   "k": "ncp:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-sosucam-copagef-and-somdiaa",
+   "cs": "sosucam-nkoteng-mbandjock-sugar"
+  },
+  {
+   "k": "ncp:save-teghut-civic-initiative-et-al-vs-ekf",
+   "cs": "teghut-mine-ekf-guarantee"
+  },
+  {
+   "k": "ncp:wwf-vs-soco",
+   "cs": "soco-virunga-block-v"
+  }
+ ],
+ "extend": [
+  {
+   "id": "sosucam-nkoteng-mbandjock-sugar",
+   "complaint_h": [
+    {
+     "k": "ncp:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-copagef-somdiaa-and-sosucam",
+     "h": true
+    },
+    {
+     "k": "ncp:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-somdiaa-copagef-and-sosucam",
+     "h": true
+    },
+    {
+     "k": "ncp:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-sosucam-copagef-and-somdiaa",
+     "h": true
+    }
+   ]
+  },
+  {
+   "id": "teghut-mine-ekf-guarantee",
+   "complaint_h": [
+    {
+     "k": "ncp:save-teghut-civic-initiative-et-al-vs-ekf",
+     "h": true
+    }
+   ]
+  },
+  {
+   "id": "soco-virunga-block-v",
+   "cp_add": [
+    "ncp"
+   ],
+   "fields_add": {},
+   "complaint_h": [
+    {
+     "k": "ncp:wwf-vs-soco",
+     "h": true
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "WWF vs SOCO",
+     "publisher": "OECD Watch",
+     "year": 2014,
+     "url": "https://oecdwatch.org/complaint/wwf-vs-soco/"
+    }
+   ]
+  }
+ ],
+ "whole": {
+  "sosucam-nkoteng-mbandjock-sugar": {
+   "whole": "The clearest thing in this file is what the company itself concedes. SOMDIAA went through the villagers' complaint and counted it: 189 statements and allegations, 150 of them not established, most of the claimed impacts not significant. Then it marked two as significant - the pollution of surface water and of groundwater, measured against how things stood in 1965 - and a third, the loss of wildlife and of the trees people use, which it says is partly the consequence of a Cameroonian policy choice to become self-sufficient in sugar. Its own 2012 impact assessment, quoted by the contact point in a footnote, said that over a 99-year project the river water, the groundwater and the soil would hardly escape pollution. What the complaint asked for was a room in which to put those findings to the company. The company offered the town halls, the villagers wanted the French Embassy, and in October 2021 SOMDIAA walked out of the mediation rather than sit in the Embassy - the first French multinational to leave the contact point's good offices in twenty-one years. The contact point's five recommendations followed, and two years later it recorded twelve actions in reply: a risk map updated, a 210-page impact study commissioned, consultations held, a report sent to the ministry it had not itself seen. Over the same two years a union counted a hundred accidents on the plantations in eight months, thirty-five workers went off the road in one bus, and a cutter of ten years died of his burns.",
+   "sources_add": []
+  },
+  "teghut-mine-ekf-guarantee": {
+   "whole": "The Danish money arrived in 2013 and left in 2017, and the question the complaint put was whether it should ever have come. EKF's answer, accepted by the Danish contact point, is that its presence improved the mine: it wrote environmental and health requirements into the contract, monitored them, warned, then issued an ultimatum and pulled the guarantee, and its chief executive told Ekstra Bladet the mine existed either way. The complainants' answer is that they had told EKF the risks in 2012 and sent an urgent appeal to divest in October 2013, that the tailings design the World Bank's own consultants had warned against was known in advance, and that a funder which has to leave after two years of operation was never doing the diligence that would have stopped it. What the credit bought was equipment, from FLSmidth, in Denmark - the loan was conditioned on it - so the money went out as goods and came back as debt serviced by a Russian bank, and when EKF left, nobody carried a loss. The forest, the two tributaries, the expropriated plots and a dam its own operator says does not meet the stability criteria stayed. The only authority that awarded anyone anything was the European Court of Human Rights, and it ordered the Armenian state to pay, not the mine or its funders.",
+   "sources_add": []
+  }
+ },
+ "ct": {
+  "sosucam-nkoteng-mbandjock-sugar": {
+   "ct": [
+    "none"
+   ],
+   "why": "No lender and no condition on the money. SOSUCAM is 72.72% owned by SOMDIAA, which founded it in 1964; the rest sits with the Cameroonian state, private shareholders and staff. No loan, covenant or policy condition appears in the French contact point's final statement or its follow-up, and the only requirements in the file come from the Cameroonian state - environmental compliance certificates in 2009 and 2012, impact assessments in 2007, 2012 and 2016, and an effluent compliance plan for the Nkoteng factory over 2021-2026 - or from the contact point's own recommendations after the event."
+  },
+  "teghut-mine-ekf-guarantee": {
+   "ct": [
+    "tied",
+    "safeguard"
+   ],
+   "why": "Two conditions, both documented. Tied: Hetq reports that PensionDanmark lent the US$62 million on condition that it be spent on mining equipment from the Danish manufacturer FLSmidth, with EKF guaranteeing the credit, so the money was spendable only on Danish goods. Safeguard: the Danish contact point's reason for finding EKF's due diligence effective was that EKF had set contractual environmental and health requirements on the client, a Vallex subsidiary, monitored the client, met stakeholders and local communities, tried to use leverage and then withdrew after two years of operation (OECD Watch register). No condition on prices, wages or public spending is in any document opened."
+  }
+ },
+ "events": [
+  {
+   "event_key": "cedha-vs-xstrata-copper",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "cedha-vs-xstrata-copper"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 holds - Xstrata, then GlencoreXstrata, is the foreign owner of El Pachón in San Juan and Filo Colorado in Catamarca - but no document outside the complainant's own work records harm to the rock glaciers or permafrost. The complaint is built on two reports by CEDHA, which is the complainant, and the Argentine contact point made no determination of any kind: it closed the case in October 2014 for want of the company's participation. I opened the official national glacier inventory report for the Andalgalá sub-basin, where Filo Colorado sits (IANIGLA-CONICET for the Ministry of Environment, May 2018), and it inventories the glaciers and rock glaciers of the basin without recording any mining impact or naming the project. El Pachón, where the complaint says the pit and the waste piles would destroy rock glaciers if the project went ahead in 2013, was still at advanced exploration thirteen years later: Reporte Minero records Glencore's 2025-2026 campaign as 21,246 metres of drilling in 53 holes, geophysical, geotechnical and hydrogeological studies and two access bridges, for the deposit's eventual development. A pit that was never dug cannot have destroyed a glacier, and for Filo Colorado the only description of the damage is the complainant's.",
+   "fetched": [
+    "https://www.glaciaresargentinos.gob.ar/wp-content/uploads/provincias/Catamarca/docs/informes/informe_final_andalgala_APN_25-04-2018.pdf",
+    "https://www.reporteminero.cl/noticia/exploraciones/2026/07/el-pachon-21246-metros-perforacion-campana-2025-2026"
+   ],
+   "refused": [
+    "https://www.mining.com/web/argentinas-official-glacier-inventory-reveals-extensive-mining-impacts-controversial-projects/ - WebFetch failed at the site with client_error and returned nothing; plain curl returned 403 from the CloudFront edge. This is the one article that might record official findings of mining impact on inventoried glaciers; it was not read, and the drop does not rest on it."
+   ]
+  },
+  {
+   "event_key": "cluster:centre-dactions-pour-la-vie-et-la-terre-et-al-vs-copagef-somdiaa-and-sosucam",
+   "verdict": "case",
+   "case_id": "sosucam-nkoteng-mbandjock-sugar",
+   "leads": [
+    "centre-dactions-pour-la-vie-et-la-terre-et-al-vs-copagef-somdiaa-and-sosucam",
+    "centre-dactions-pour-la-vie-et-la-terre-et-al-vs-somdiaa-copagef-and-sosucam",
+    "centre-dactions-pour-la-vie-et-la-terre-et-al-vs-sosucam-copagef-and-somdiaa"
+   ],
+   "fails": null,
+   "why": "One event, three complaint records for the three respondents in the same chain of ownership. Test 1 is an owner, not a buyer: the French contact point's final statement of 17 May 2022 records that SOSUCAM, which grows 24,604 hectares of cane in Haute-Sanaga and runs the sugar factories at M'Bandjock and N'Koteng, is 72.72% held by the French company SOMDIAA, which COPAGEF took a majority stake in in 2010. Test 2 is met outside the complaint twice over: Mongabay reported in January 2024 that a union count found about 100 work accidents on the plantations between November 2022 and June 2023, that an overturning workers' vehicle at Nkoteng injured 35 people in April 2023, and that Mballa Olomo, 43, died in December 2023 of burns from a work accident at a Nkoteng plant, which the company's director general then acknowledged in a letter to the Business and Human Rights Resource Centre; and SOMDIAA's own answer, reproduced in the contact point's statement, accepts that the impact on surface water and groundwater is significant against the 1965 baseline, as is the loss of wildlife and of multi-use trees, while its own 2012 impact assessment said river water, groundwater and soil would hardly escape pollution over a 99-year project. Test 3 holds: the ownership is continuous and the documented harm falls in 2022-2023.",
+   "fetched": [
+    "https://www.tresor.economie.gouv.fr/Articles/de4a9c2b-20b5-4b9c-a6f1-b688e2742c9e/files/f7c8ee6a-caa9-42d8-97ab-ad05cf1426b4",
+    "https://www.tresor.economie.gouv.fr/Articles/2024/03/27/communique-de-suivi-du-pcn-francais-de-somdia",
+    "https://www.tresor.economie.gouv.fr/Articles/a7743a90-1002-48ce-a62c-76f4b37b80ac/files/1711c0a2-2e6a-4b37-bd41-75c8a14f78f9",
+    "https://news.mongabay.com/2024/01/labor-abuse-and-work-accidents-on-plantations-of-cameroons-largest-sugar-producer/",
+    "https://nominatim.openstreetmap.org/search?q=Nkoteng%2C+Cameroon&format=json&limit=3"
+   ],
+   "refused": [
+    "https://nominatim.openstreetmap.org/search?q=Mbandjock%2C+Cameroon&format=json&limit=2 - returned a Varnish 'Error 629 Unknown Error' page instead of JSON; the Nkoteng query on the same host answered normally and the case is pinned at Nkoteng, so this was not retried"
+   ]
+  },
+  {
+   "event_key": "cluster:uwe-kekeritz-et-al-vs-ca",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "uwe-kekeritz-et-al-vs-ca",
+    "uwe-kekeritz-et-al-vs-karl-rieker",
+    "uwe-kekeritz-et-al-vs-kik"
+   ],
+   "fails": "precedent: buyer",
+   "why": "Test 2 is met beyond argument - the Tazreen Fashions fire at Ashulia on 24 November 2012 killed 112 workers by the official count and injured at least 125, with about 1,137 people in a building that had too few fire escapes (Clean Clothes Campaign factsheet, 20 November 2013) - and test 1 is what fails. The same factsheet records that Tazreen was part of the Tuba Group, a Bangladeshi exporter, and lists C&A, Karl Rieker and KiK among the six brands that confirmed a relationship with the factory in 2012, that is, as buyers of its output. No foreign equity, loan or insurance in the factory appears in anything I read; the complaint itself puts the three companies' responsibility on them 'as customers of the textiles produced in the Tazreen factory'. On the chain as written a buyer fails test 1, and the German contact point's acceptance of the KiK and Karl Rieker complaints was expressly about due diligence to ensure the safety of workers at a supplier, which the brief says is no evidence on test 1. I checked for the Nikomas pattern of a buyer that had in fact put capital into the plant and found none for any of the three.",
+   "fetched": [
+    "https://cleanclothes.org/file-repository/img-pdf-tazreen-one-year-on-factsheet",
+    "https://cleanclothes.org/file-repository/img-pdf-tazreen-one-year-on-factsheet/@@download/file"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:workers-of-pharmakina-vs-schweppes-holdings-ireland",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "workers-of-pharmakina-vs-schweppes-holdings-ireland",
+    "workers-of-pharmakina-vs-coca-cola-company"
+   ],
+   "fails": "precedent: buyer",
+   "why": "Both complaints in this event are against buyers of Pharmakina's quinine - Schweppes Holdings Ireland at the Irish contact point and the Coca-Cola side at the United States contact point - and the Irish contact point rejected its one on 24 August 2021 for want of evidence linking the company to Pharmakina and to the alleged impacts. A buyer fails test 1. The owner route is closed by the only authority that examined it: the Luxembourg contact point's initial assessment of 21 November 2019, which I read in full, holds that the Luxembourg holding company Pharmeg S.A. 'has no - and cannot have - operational activity in Luxembourg, has no decision-making activity there - not even a strategic one', that its main shareholders are the managers active in Congo at Pharmakina, who bought the company from its institutional owners after the civil war, and that Pharmakina is 'an autonomous Congolese multinational company in its own right'; it also notes that the dismissals seem to comply with local law, on which it has no influence. Writer 1 of this round reached the same verdict on the ADIMED complaint over the same operation. So the harm at Bukavu, whatever its merits, has no outside money tied to it.",
+   "fetched": [
+    "https://cdc.gouvernement.lu/dam-assets/PHARMEG-initial-assessment-final-website.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "fenceline-community-and-foe-nl-vs-royal-dutch-shell",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "fenceline-community-and-foe-nl-vs-royal-dutch-shell"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 holds - Shell Nederland B.V. stands behind Pilipinas Shell, which ran its share of the Pandacan depot in the middle of Manila - but what the complaint alleges is withholding information, insufficient hazard plans and improper involvement in local politics, and the harm never materialised in the documents. The Dutch contact point brought in a local expert, visited Manila in November 2008 with two independent Dutch health, safety and environment experts, and in August 2009 upheld only the disclosure claim, dismissing the others; the trade paper F&L Asia reported on 1 November 2009 that the contact point had ruled the Pandacan operations 'safe' and that Shell in Manila had not violated any environmental or health regulation. The Philippine Supreme Court's own grounds in Social Justice Society v. Atienza, which I read, are prospective risk, not injury: the city committee findings it relies on are that the depot held 313.5 million litres of highly flammable product, was open to attack by land, water or air, sat in a densely populated place, and that fire could spread to neighbouring communities in case of explosion. The Inquirer's 2014 report on decontamination gives no test results and no illnesses, only officials saying petroleum 'may have already leached into the soil' and fumes that caused evacuations and cancelled classes at a campus across the Pasig in 2001 and 2002. A danger, a nuisance and a disclosure failure are not test 2.",
+   "fetched": [
+    "https://lawphil.net/judjuris/juri2008/feb2008/gr_156052_2008.html",
+    "https://www.fuelsandlubes.com/?p=16681",
+    "https://newsinfo.inquirer.net/658372/pandacan-oil-depot-decontamination-pushed-after-big-3-exit"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "lawyers-for-palestinian-human-rights-vs-g4s",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "lawyers-for-palestinian-human-rights-vs-g4s"
+   ],
+   "fails": "precedent: supplier",
+   "why": "G4S's role is the sale of equipment and maintenance services to a state, which is the class the brief's flagged Bahrain leads belong to, and a supplier fails test 1. The UK contact point's final statement of March 2015, which I read, records that G4S holds contracts to service and maintain baggage scanning equipment and metal detectors used at checkpoints and prisons, that it does not own the scanning equipment, and that the equipment serviced at the West Bank checkpoints was installed in 2008-2009. Its conclusion at paragraph 41 is the one the card would have to cite and it runs the other way: the information reviewed establishes that there are adverse human rights impacts associated with those facilities, but 'None of the information reviewed by the UK NCP suggested that G4S staff or equipment play a direct part in these impacts.' The finding against G4S is confined to Chapter IV paragraph 3, the duty to seek to address impacts linked by a business relationship, and the statement says in terms that it makes no finding of any broad failure by G4S to respect the human rights of the people the complaint was brought for, and that taking on the contracts was not inconsistent with the pre-2011 Guidelines. That is the Guidelines' wider business-relationship reach doing exactly what the brief warns it does, and it is not test 1.",
+   "fetched": [
+    "https://assets.publishing.service.gov.uk/media/5dd2777540f0b606e40e8197/bis-15-306-lawyers-for-palestinian-human-rights-final-statement-after-examination-of-complaint-uk-national-contact-point.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "project-sepik-inc-and-jubilee-australia-research-centre-vs-panaust-limited",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "project-sepik-inc-and-jubilee-australia-research-centre-vs-panaust-limited"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 holds - PanAust Limited, Chinese-owned and Australian-based, and its subsidiary Frieda River Limited - but the mine does not exist. The Australian contact point's final statement of 3 October 2023, which I read, records the company's own words to it that 'no on-the-ground exploration, mining or development activities are currently being undertaken, nor will be undertaken for a number of years', and describes the Sepik Development Project throughout as proposed, with its environmental impact statement still being assessed by the PNG Conservation and Environment Protection Authority. The complaint's harm is a tailings dam that would cause significant destruction downriver if it were built and then breached, together with a failure to obtain free, prior and informed consent and to disclose the dam break analysis - and the brief is explicit that a failure to disclose or to consult is not harm. The contact point determined most of PanAust's actions consistent with the Guidelines, said it had not been possible to determine the extent of impact on the parties or whether their consent was required, and left the factual matters to PNG processes. Nothing has happened on the ground for test 2 to attach to; the 22 December 2025 follow-up statement records recommendations implemented, including publication of the dam break analysis.",
+   "fetched": [
+    "https://ausncp.gov.au/sites/default/files/2023-09/29-ausncp-final-statement.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "save-teghut-civic-initiative-et-al-vs-ekf",
+   "verdict": "case",
+   "case_id": "teghut-mine-ekf-guarantee",
+   "leads": [
+    "save-teghut-civic-initiative-et-al-vs-ekf"
+   ],
+   "fails": null,
+   "why": "Test 1 is a funder, not a supplier: Hetq, reporting EKF's statement of 16 October 2017, records that Denmark's export credit agency guaranteed a US$62 million credit provided to the Vallex group through VTB Bank in 2013 by the pension fund PensionDanmark, on condition that it be spent on FLSmidth mining equipment, and that EKF carried PensionDanmark's loss if VTB did not repay - a guarantee is the insurer's position the brief puts above the line. Test 2 is met from primary record outside the complaint: in Osmanyan and Amiraghyan v. Armenia, judgment of 11 October 2018, final on 11 January 2019, the European Court of Human Rights found a violation of Article 1 of Protocol No. 1 in the expropriation of 0.383 hectares from a family of five in Teghut for the mine and awarded EUR 10,000, because the compensation took no account of the loss of their main source of income; EKF's own withdrawal cited water pollution, the tailings dam and working conditions at the group's Alaverdi smelter, and the operator later told the Transparency International Anti-Corruption Centre that the dam's stability indicators did not meet the highest Armenian or international criteria. Test 3 overlaps in part: the expropriation decree is of 2007, before the credit, but the mining, the dam and the river pollution fall inside EKF's 2013-2017 involvement, which is why the card is contested and says so.",
+   "fetched": [
+    "https://ferenda.lagen.nu/dom/echr/001-186669",
+    "https://hetq.am/en/article/82763",
+    "https://www.opendemocracy.net/en/environmental-destruction-armenia-fight-transparency-denmark/",
+    "https://news.mongabay.com/2008/01/copper-mine-triggers-controversy-in-armenia/",
+    "https://www.ecolur.org/en/news/teghout/9974/",
+    "https://www.ecolur.org/en/news/mining/10254/",
+    "https://nominatim.openstreetmap.org/search?q=Teghut%2C+Lori%2C+Armenia&format=json&limit=2",
+    "https://nominatim.openstreetmap.org/search?q=Shnogh%2C+Lori%2C+Armenia&format=json&limit=2"
+   ],
+   "refused": [
+    "https://www.bailii.org/eu/cases/ECHR/2019/148.html - curl returned 403 and WebFetch returned an Anubis bot-filter 'Access Denied' page with no case text. The judgment was read instead from the lagen.nu mirror of the HUDOC text, which gives the full judgment, the application number and the operative part",
+    "https://www.ecolur.org/en/news/teghout/9858/ - curl received a 'Please wait while your request is being verified' interstitial instead of the article; other EcoLur pages on the same host served normally and were used instead",
+    "https://transparency.am/en/news/view/2400 - returned an empty body to curl; the same material was read in EcoLur's report of the company's letter to the Transparency International Anti-Corruption Centre",
+    "https://mneguidelines.oecd.org/database/instances/dk0016.htm - not opened: the brief records this host as PROVENANCE_REQUIRED to WebFetch and 403 to curl. The Danish contact point's own statement was therefore not read, and its conclusion is given on this card as the OECD Watch register reports it"
+   ]
+  },
+  {
+   "event_key": "wwf-vs-soco",
+   "verdict": "already_on_map",
+   "case_id": "soco-virunga-block-v",
+   "leads": [
+    "wwf-vs-soco"
+   ],
+   "fails": null,
+   "why": "This event is already the card soco-virunga-block-v, 'SOCO's Oil Exploration in Virunga National Park and Attacks on Its Critics', pinned in Block V south of Lake Edward, which already records the October 2013 complaint to the UK contact point and the agreement of 11 June 2014 by which SOCO undertook to halt exploration in Virunga and in any other World Heritage site. The complaint record ncp:wwf-vs-soco exists with an empty cs, so the work here is the link, not a card. The register adds one thing the card does not carry - that the UK contact point accepted the majority of the complaint in February 2014 and rejected only the allegation about the stabilisation clause, having accepted the company's claim that it did not intend it to reach beyond the fiscal regime - and fields_add is left empty rather than rewriting an outcome the card already states in full.",
+   "fetched": [],
+   "refused": []
+  }
+ ]
+}
