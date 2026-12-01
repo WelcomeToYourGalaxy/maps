@@ -225,3 +225,10 @@ Seven things the user asked for.
 - Present-day sentences in the new accounts rest on memory up to mid-2026 and were not looked up: Finland in NATO (2023), Hun Sen handing over to his son (2023), Guantánamo.
 - Tests t2, t4, t10 pass.
 - Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
+
+## Round thirty-six
+- **How or why each border change happened, fifth batch** (`data/moves5.js`): 112 more hand-written notes. 517 of 6,350 changes now have one, which is 72 per cent of all land that changes hands. From model knowledge, not checked. Notes on the peoples who held Bactria between 350 and 470 and on the steppe in the eleventh and fifteenth centuries say that the record is thin. Twelve changes whose meaning was unclear from the names were located by their coordinates first (the 1930 change is the Kufra oases in Libya; the 1700 change is Kokonor, now Qinghai; the 882 change is the three-year reunion of the Frankish kingdoms).
+- **Terse passages, eighth batch** (`data/revise8.js`, loaded after revise7): fourteen more accounts rewritten at 620 to 700 words each: the Manchu conquest, the Opium Wars, Spanish American independence, the Six-Day War, Cortés and the Aztecs, the Iran-Iraq war, the Mexican-American War, African independence, China in Tibet, South Africa in Namibia, Britain in Australia and New Zealand, Suez, the Franco-Prussian War, the East India Company in India. 111 of 151 accounts have had the pass. From model knowledge, not checked. Each reference to another account was checked against the list of accounts on the map.
+- Present-day sentences in the new accounts rest on memory up to mid-2026 and were not looked up: settlers in the West Bank and East Jerusalem, the Dalai Lama's succession, Namibia's president (2025) and Germany's 2021 offer, Australia's 2023 referendum.
+- Tests t2, t4, t10 pass.
+- Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
