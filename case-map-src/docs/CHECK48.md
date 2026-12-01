@@ -117,6 +117,11 @@ with the corrections applied and the cuts removed, plus one key of your own:
 A cut is recorded with the test it fails and the document you read it in — the lead stays in the
 queue with the reason, and is never deleted.
 
+**`fails` is `test 1`, `test 2` or `test 3`, and nothing else**, with any precedent named after it in
+the same string. Check that the test named is the one the reasoning establishes: a drop whose reason
+is that the harm is well documented but the respondent's tie to it is not has failed **test 1**, not
+test 2, however the writer filed it.
+
 ## Report back
 
 How many corrections, across how many cases, and the family each belonged to. How many cases you
