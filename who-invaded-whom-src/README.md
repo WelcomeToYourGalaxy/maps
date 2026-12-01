@@ -365,3 +365,10 @@ Asked for by the user: figures (actual characters) in place of symbols, conquest
 - **Border notes:** data/moves19.js, 112 more (2,085 written; about 94.3 per cent of land that changes hands). Several say the set's labels are wrong (central Java labelled Johor in 1677, Saigon labelled New Caledonia in 1859, Cameroon labelled Gold Coast in 1916, the Pamirs labelled Lohara in 1152).
 - **State histories:** data/states14.js, 15 more (264 written): the Maurya Empire, the Rouran Khaganate, Southern Qi, Liang, the Uyghur Khaganate, Southern Song, the Chagatai Khanate, Joseon, the Duchy of Brittany, the Iberian Union, the Pahlavi dynasty, the Khedivate of Egypt, the Free French, the Estado Novo and Zaire.
 - All from model knowledge, not checked against sources. Tests t2, t4, t6, t9 to t15 pass in headless Chromium (t11 and t12 log Wikipedia refusing the sandbox).
+
+## Round fifty-four
+
+- The user asked to finish the border notes and state histories before anything else. Left before this round: 4,265 border changes without a note and 1,287 states without a written history.
+- **Border notes:** data/moves20.js, 150 (2,235 written; 95 per cent of land that changes hands). Several say the set's labels are wrong (Ladakh labelled Afghan in 1834, Santo Domingo labelled Portuguese in 1809 and French Louisiana in 1803, central Java labelled Johor in 1683).
+- **State histories:** data/states15.js, 20 (284 written): Qin, Former Qin, Northern Zhou, Later Tang, the Buyids, the Türgesh, the Jurchen Jin (the set's Great Jin), the Tughlaqs, the Blue Horde, the Aq Qoyunlu, Moghulistan, the Shaybanids, the Hotaki and Zand dynasties, the Later Jin of Nurhaci, the United Provinces of the Río de la Plata, the First and Second Mexican Empires, the Confederate States and German Africa.
+- All from model knowledge, not checked against sources. Tests t2, t4, t9, t10 and t15 pass.
