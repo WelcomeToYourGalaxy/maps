@@ -245,3 +245,10 @@ Seven things the user asked for.
 - Present-day sentences rest on memory up to mid-2026 and were not looked up: the India-Pakistan strikes of 2025, Goma and the Washington agreement of 2025, the count of recognised Native nations.
 - Tests t2, t4, t10 pass.
 - Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
+
+## Round thirty-nine
+
+- **Accounts:** the pass for passages too terse to follow is finished. `data/revise11.js` rewrites the last thirteen (out_of_africa, ww1, ottoman_partition, ww2_europe, israel_1948, korean_war, vietnam_wars, us_interventions, soviet_afghanistan, us_afghanistan, yugoslav_wars, chola_srivijaya, inca_expansion) at about 650 to 760 words each. All 151 accounts have now had it. Written from model knowledge and not checked against sources; death tolls are the usual estimates. The sentences about the present (the Taliban government and Russia's recognition of it in 2025, Kosovo's recognition, Bosnia under Dayton) rest on memory up to mid-2026 and were not looked up.
+- **How and why per border change:** `data/moves8.js` adds 112 notes (675 BCE to 1991), bringing the hand-written total to 853 of 6,350, which is 81 per cent of all land that changes hands. Every key was checked against the border set; none is duplicated. Also from model knowledge, unchecked.
+- Both files were added to the list in `build.py` (revise11 after revise10, moves8 after moves7).
+- Tests t2, t4, t6, t9 and t10 pass in headless Chromium. Not tested on a real browser or a touch screen.
