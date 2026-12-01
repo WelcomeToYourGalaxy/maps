@@ -118,7 +118,7 @@ ignores" below.
 | Banknote printers | 187 | 169 | 82% | 88% |
 | Outside reserve managers | 108 | 82 | 40% | 43% |
 | Gold custodians | 106 | 65 | 32% | 34% |
-| Swap lines | 283 | 93 | 45% | 48% |
+| Swap lines | 286 | 95 | 46% | 49% |
 | Named shareholders | 228 | 9 | 4% | 5% |
 | Sovereign wealth fund managers | 103 | 1 | — | — |
 
@@ -451,6 +451,8 @@ Netherlands through the Fed's 1962-1998 network, Estonia and Latvia through the 
 through the ECB's 2020 line. For the other eleven none was found, and the Cleveland Fed and NBER
 record the FOMC REFUSING Ireland's request as too small in trade and financial dealings, and
 Venezuela's as not compliant with IMF Article VIII. The figures follow the map's own convention.
+
+**Round 78 added three places: Oman, Iran, and Paraguay and Uruguay through FLAR.** Oman came from the PBoC's new five-year line of 2 November 2026. Iran had no record of any kind: the Bank of Russia line of July 2024 rests on Iranian statements alone, since the Bank of Russia's own release on the meeting does not mention a swap, and the Turkish line of October 2017 (TRY 5 billion through Bank Melli and Ziraat) is filed with status unknown, because the only claim that it was cancelled is a news report. Paraguay and Uruguay had been held off FLAR only because the Costa Rica page used as the source does not name them; the Central Bank of Chile's February 2022 release on its own entry names both, and Chile is filed from the same release. FLAR passes the test the Arab Monetary Fund failed, because its credits go to member central banks, not to governments. **check_about.py now also checks the in-force figure**, which had drifted by one without being caught.
 
 ### A new merge script, because this row had none
 
