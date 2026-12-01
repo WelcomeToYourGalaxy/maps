@@ -91,6 +91,16 @@ def main():
         # Measuring it against 192 overstated the shortfall by a third.
         if key == "reserve_managers":
             den_override = 144
+            # Round 78: the third state. The chart and about.html report the combined figure, so
+            # the shortfall is measured against it. coverage.py's "to go" list is places with no
+            # TIE, so it still holds every third-state place that the combined figure counts --
+            # the double-count gold hit at r77. Subtract them before classifying.
+            _mc = re.search(r"counting those, (\d+) of about \d+ either name a manager", out)
+            if _mc:
+                places = int(_mc.group(1))
+            _mthird = json.load(open(os.path.join(CB, "agents", "gaps.json"), encoding="utf-8")) \
+                .get("managers_external_undisclosed") or {}
+            _mdrop = {k for k, v in _mthird.items() if not v.get("weak_source")}
         if pat is None:
             absent = swap_absent
         else:
@@ -100,6 +110,8 @@ def main():
                          "the parser rather than letting it report an empty list, which reads as "
                          "'nothing left to do'." % label)
             absent = t.group(1).split()
+        if key == "reserve_managers":
+            absent = [i for i in absent if i not in locals().get("_mdrop", set())]
         rows.append((label, places, locals().get("den_override") or 192, key, absent))
 
     print("CAN THESE ROWS REACH 80%, AND WHAT IS ACTUALLY LEFT\n")
