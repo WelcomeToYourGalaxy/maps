@@ -118,7 +118,7 @@ ignores" below.
 | Banknote printers | 187 | 169 | 82% | 88% |
 | Outside reserve managers | 108 | 82 | 40% | 43% |
 | Gold custodians | 106 | 65 | 32% | 34% |
-| Swap lines | 279 | 91 | 44% | 47% |
+| Swap lines | 283 | 93 | 45% | 48% |
 | Named shareholders | 228 | 9 | 4% | 5% |
 | Sovereign wealth fund managers | 103 | 1 | — | — |
 

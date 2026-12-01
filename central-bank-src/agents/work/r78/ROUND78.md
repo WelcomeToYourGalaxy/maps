@@ -134,3 +134,12 @@ and nbrm.mk serve a Cloudflare challenge to the Chrome extension, not only to sc
 check does not clear on its own. It was not worked around. These two need a person to open the
 page. North Macedonia's 2024 audited statements (auditor Grant Thornton) are at
 nbrm.mk/content/Извештај-на-независниот-ревизор-и-Финансиски-извештаи-на-НБ_2024.pdf.
+
+## Swap lines: Iran (two records, 92 → 93 places)
+
+Iran had no swap record of any kind. Filed from agents/work/r78/swaps_iran.json:
+
+- **Bank of Russia → CBI, 4 July 2024, active, weak_source.** Iranian statements only (Farzin via Trend; Vice Governor Karimi via TASS). The Bank of Russia's own release on the meeting (cbr.ru/eng/press/pr/?id=39867) does not mention a swap. No amount or term was published.
+- **CBRT → CBI, October 2017, status unknown, weak_source.** TRY 5bn (about USD 1.4bn) and the rial equivalent, run through agent banks Bank Melli Iran and Ziraat Bank for one-year letters of credit. The fetch tools refused Eghtesad Online and Tasnim, so the text of both came through search results and the merge used `--url-ok`. Tasnim (20 Oct 2017) names the signing governors, Seif and Çetinkaya, and the 5bn-lira line; Eghtesad (23 Oct 2017) adds the dollar figure and the agent banks. Al-Monitor (24 Apr 2018) confirms the October signing and the first local-currency letters of credit. bne IntelliNews calls the deal "seemingly cancelled" after 2018, which is a report rather than a statement by either bank, so the status stays unknown and the record is not marked lapsed.
+
+**Checker gap closed.** about.html said 106 swap lines in force when the data held 105. check_about.py read the total but never the in-force figure. It now checks both; the correct figure is 107: 105, plus Oman, plus Iran, with the Korea–Japan renewal replacing its old record.
