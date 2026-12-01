@@ -297,6 +297,39 @@ r("notaries", "Notaries of 93 countries in one union", "Italy", 41.9030, 12.4960
   "The officials who certify property transfers in most countries with written civil codes belong to one body.",
   "International Union of Notaries, About us", "https://uinl.org/mission/about-us/", "uinl", "International Union of Notaries")
 
+r("custody", "A broken chain of custody can keep evidence out of court", US, 38.9000, -77.0300, 2024, "reference",
+  "Chain of custody is the chronological record of the custody, control, transfer, analysis and disposal of a piece of evidence. If the chain is broken, meaning it cannot be shown who had the evidence at a given time, the defendant can ask for the evidence to be declared inadmissible.",
+  "A case can fail, or a wrong one succeed, on the paperwork of a store room.",
+  "Wikipedia, Chain of custody", "https://en.wikipedia.org/wiki/Chain_of_custody", "", "Rules of evidence summarised by Wikipedia")
+r("gao2010", "Courts failed to screen or oversee guardians who stole", US, 38.8980, -77.0170, 2010, "official",
+  "In 2010 the US Government Accountability Office reviewed 20 closed cases in which guardians had stolen or improperly obtained assets from the people in their care. Courts had failed to screen the guardian adequately in 6 cases and failed to oversee the guardian in 12. About 1.3 million people in the United States were under conservatorship in 2021.",
+  "The court that appoints a guardian is the only check on the guardian, and it was often absent.",
+  "Wikipedia, Legal guardian (summarising the US Government Accountability Office, 2010)", "https://en.wikipedia.org/wiki/Legal_guardian", "", "US Government Accountability Office")
+r("torrens", "Title belongs to whoever is entered on the register", "New Zealand", -41.2866, 174.7756, 1967, "court",
+  "Under the Torrens system of land registration the register records the title itself, and a registered owner's title is conclusive and can be challenged only in limited cases. In Frazer v Walker (1967) the Privy Council confirmed that title vests once a person is registered as owner. Torrens systems operate in Australia, New Zealand, Ireland, Malaysia, Singapore, Turkey, the Philippines, Israel and other countries.",
+  "Where the register is guaranteed, the entry itself makes the owner, so the registrar's desk is where ownership is decided.",
+  "Wikipedia, Torrens title", "https://en.wikipedia.org/wiki/Torrens_title", "", "Judicial Committee of the Privy Council")
+r("noid", "About 800 million people have no official proof of identity", US, 38.8995, -77.0425, 2025, "official",
+  "The 2025 edition of the World Bank's Identification for Development dataset indicates that approximately 800 million people around the world do not have an official identity document, down from about 850 million in 2021.",
+  "A person with no identity record cannot be traced through any of the other records in this map.",
+  "World Bank, ID4D Global Dataset", "https://id4d.worldbank.org/global-dataset", "worldbank", "World Bank")
+r("coroners2024", "174,900 deaths reported to coroners in England and Wales", "United Kingdom", 51.5135, -0.1120, 2025, "official",
+  "In 2024, 174,900 deaths were reported to coroners in England and Wales, out of about 568,600 deaths. Coroners ordered 81,200 post-mortem examinations, 46 per cent of the deaths reported, and opened 36,700 inquests.",
+  "It shows how much of one country's dead pass through the coroner's desk, and that fewer than half of those are examined.",
+  "Ministry of Justice, Coroners statistics 2024: England and Wales, 8 May 2025", "https://www.gov.uk/government/statistics/coroners-statistics-2024/coroners-statistics-2024-england-and-wales", "chiefcoroner", "Ministry of Justice")
+r("enfsi", "Europe's national forensic laboratories in one network", "Germany", 50.0900, 8.2500, 2020, "reference",
+  "The European Network of Forensic Science Institutes, founded in 1995, had 71 member laboratories from 39 countries. Its secretariat is hosted by Germany's Federal Criminal Police Office in Wiesbaden, and the European Commission recognised it in 2009.",
+  "The shared methods of Europe's police laboratories are agreed inside one association.",
+  "Wikipedia, European Network of Forensic Science Institutes", "https://en.wikipedia.org/wiki/European_Network_of_Forensic_Science_Institutes", "enfsi", "ENFSI")
+r("icmje", "5,570 journals say they follow one committee's rules", US, 39.9480, -75.1500, 2020, "reference",
+  "As of January 2020, 5,570 journals worldwide stated that they follow the recommendations of the International Committee of Medical Journal Editors. The committee itself has 16 members, most of them journals.",
+  "What a medical journal asks of its authors and reviewers is largely set by a small committee.",
+  "Wikipedia, ICMJE recommendations", "https://en.wikipedia.org/wiki/ICMJE_recommendations", "icmje", "ICMJE")
+r("fdafees", "Industry fees fund 46 per cent of the US medicines regulator", US, 39.0360, -76.9820, 2021, "reference",
+  "The US Food and Drug Administration oversees about 2.7 trillion dollars of food, medical and tobacco products. Fees paid by the industries it regulates cover 46 per cent of its budget, and Forbes has reported that pharmaceutical firms provide 75 per cent of its drug review budget.",
+  "The reviewer who signs that a medicine is safe is paid in large part by the companies whose medicines are under review.",
+  "Wikipedia, Food and Drug Administration", "https://en.wikipedia.org/wiki/Food_and_Drug_Administration", "fda", "US Food and Drug Administration")
+
 GLOSS = {
  "critical node": "A point in a network that everything else has to pass through. If it fails, everything connected to it fails or is distorted.",
  "single point of failure": "One part of a system with no spare and no backup, so that its failure stops the whole system.",

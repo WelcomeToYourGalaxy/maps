@@ -127,11 +127,22 @@ METHOD = """
 <tr><td>Committee on Publication Ethics</td><td>12,500 members in 103 countries; advisory</td><td>Springer Nature</td></tr>
 <tr><td>Aviation authorities of the US and EU</td><td>The two makers they certify deliver about 93 per cent of new airliners</td><td>AirInsight</td></tr>
 <tr><td>International Union of Notaries</td><td>93 member notariats</td><td>Its own website</td></tr>
+<tr><td>World Bank</td><td>About 800 million people without official identification</td><td>World Bank</td></tr>
+<tr><td>International Association of Judges</td><td>93 national associations</td><td>Wikipedia</td></tr>
+<tr><td>US Department of Justice</td><td>94 federal prosecutors' offices, heads appointed by the president</td><td>Wikipedia</td></tr>
+<tr><td>Coroners of England and Wales</td><td>174,900 deaths reported in 2024; post-mortem in 46 per cent</td><td>UK Ministry of Justice</td></tr>
+<tr><td>ISO</td><td>About 175 national member bodies</td><td>Wikipedia</td></tr>
+<tr><td>European Network of Forensic Science Institutes</td><td>71 laboratories in 39 countries</td><td>Wikipedia</td></tr>
+<tr><td>Investigative Committee of Russia</td><td>About 19,000 staff; answers to the president</td><td>Wikipedia</td></tr>
+<tr><td>Medical journal editors' committee</td><td>5,570 journals say they follow it</td><td>Wikipedia</td></tr>
+<tr><td>US Food and Drug Administration</td><td>46 per cent of budget from industry fees</td><td>Wikipedia</td></tr>
 </table>
 
 <p>Two of these figures are weak. The share of the DNA product suppliers comes from one commercial market report; a second report gives the largest supplier 17 per cent and a third gives no shares. For the inspection firms the market reports disagree so widely, from under 12 per cent for the top five to nearly half, that the slide quotes the range and no single figure. The South African, Brazilian and Chinese figures describe the size or backlog of a national service, not its share of the country's forensic work.</p>
 
-<p>The remaining bodies are included on their stated role, with no figure for their reach: the United Nations Statistics Division, Office on Drugs and Crime, human rights office and UNICEF; the World Bank; the Red Cross and the Commission on Missing Persons; the judges' association, the American prosecutors' association and the justice ministries; the standards organisation ISO and the national accreditors; the European network of forensic institutes, the forensic science academy, the identification association and the United States standards institute; the national forensic services of Germany, the Netherlands, Japan, Colombia, Mexico and Russia; the medicine regulators of the United States and European Union; the statistics bodies; the medical journal editors' committee; and the United States court body named on the guardianship slide. I found no published figure for who does most forensic work in Russia, the Middle East or most of Africa and Latin America.</p>
+<p>For some bodies I found a figure for their size but left it off the slides because it does not measure their hold on a field: the identification association (over 6,000 members), the forensic science academy (members in over 70 countries), Germany's federal criminal police (about 7,100 staff), the Commission on Missing Persons (20,473 people identified by DNA by 2018), the International Monetary Fund's data standard (65 subscribing countries), the European Medicines Agency (approvals valid in 30 countries) and Eurostat (27 member states and 4 others). The United Kingdom's and Australia's accreditors are each their government's one recognised national accreditation body. These come from Wikipedia.</p>
+
+<p>The bodies still included on their stated role alone, with no figure found, are: the United Nations Statistics Division, Office on Drugs and Crime and human rights office; the Red Cross; the American prosecutors' association; the British Home Office; the American laboratory accreditor and the United States standards institute; the national forensic services of the Netherlands, Japan, Colombia and Mexico; the United Kingdom's audit regulator; and the United States court body named on the guardianship slide. I found no published figure for who does most forensic work in the Middle East or most of Africa and Latin America.</p>
 
 
 <h2>What Is Not Covered</h2>
