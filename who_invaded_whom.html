@@ -10507,13 +10507,15 @@ function lx(text, ctx) {
 const WK = {};
 async function wkGet(q, c) {
   if (WK[q + "|" + c]) return WK[q + "|" + c];
-  const sum = async (t) => { const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t.replace(/ /g, "_")) + "?redirect=true"); if (!r.ok) return null; return r.json(); };
+  let busy = false;
+  const sum = async (t) => { const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t.replace(/ /g, "_")) + "?redirect=true"); if (r.status === 429 || r.status >= 500) busy = true; if (!r.ok) return null; return r.json(); };
   let d = null, searched = false; const bare = q.split(" ").filter((w, k) => !(k === 0 && LXTITLE.test(w))).join(" ");
   if (bare === q) { try { d = await sum(q); } catch (er) { d = null; } }
   if (!d || d.type === "disambiguation" || !d.extract) {
     searched = true;
-    try { const r = await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=" + encodeURIComponent(q + (c ? " " + c : ""))); const j = await r.json(); const h = j.query && j.query.search && j.query.search[0]; d = h ? await sum(h.title) : null; } catch (er) { d = null; }
+    try { const r = await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=" + encodeURIComponent(q + (c ? " " + c : ""))); if (!r.ok) { busy = true; throw new Error("busy"); } const j = await r.json(); const h = j.query && j.query.search && j.query.search[0]; d = h ? await sum(h.title) : null; } catch (er) { d = null; if (!busy) busy = !navigator.onLine || er.message === "busy"; }
   }
+  if (!(d && d.extract) && busy) return { err: 2 };
   const v = d && d.extract ? { title: d.title, desc: d.description || "", text: d.extract, page: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || "https://en.wikipedia.org/wiki/" + encodeURIComponent(d.title.replace(/ /g, "_")), at: d.coordinates ? [d.coordinates.lon, d.coordinates.lat] : null, searched } : { err: 1 };
   return (WK[q + "|" + c] = v);
 }
@@ -10523,6 +10525,7 @@ function openWiki(q, c, at) {
   const draw = (d) => {
     let h = '<div class="hp"><div class="hp-k">' + (d && !d.err ? "From Wikipedia" : "Looking it up") + "</div><h3>" + esc(d && d.title ? d.title : q) + "</h3>";
     if (!d) h += '<p class="mute">Fetching the Wikipedia article for this name&hellip;</p>';
+    else if (d.err === 2) h += "<p>Wikipedia did not answer just now (it limits how often it can be asked). Click the name again in a moment.</p>";
     else if (d.err) h += "<p>No Wikipedia article could be found for &ldquo;" + esc(q) + '&rdquo; from here.</p><p><a href="https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search Wikipedia for it</a></p>';
     else h += (d.desc ? '<p class="mute">' + esc(d.desc) + "</p>" : "") + '<p class="why">' + esc(d.text) + "</p>" + (d.at || at ? '<div class="acts"><button class="btn on" id="wkMap">Show it on the map</button></div>' : "") + '<div class="src">The paragraph above is the opening of the Wikipedia article &ldquo;<a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.title) + "</a>&rdquo;, fetched live and quoted as it stands. It was found " + (d.searched ? "by searching Wikipedia for &ldquo;" + esc(q) + "&rdquo;, so it may not be the person or place the text means." : "by the name &ldquo;" + esc(q) + "&rdquo;.") + " It has not been checked for this map.</div>";
     show(h + "</div>", key, () => openWiki(q, c, at));
