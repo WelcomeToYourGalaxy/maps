@@ -25,6 +25,28 @@ contact point's own finding, a date, the respondent's stated role, whether the c
 accepted. The full text sits beside it. **Read the full text.** The inventory is a way in, not a
 substitute, and a sentence it did not pick may still be the one that settles the case.
 
+## Before you research an event: check whether it is already on the map
+
+**Do this first, for every event, without exception.** Measured across round 48: roughly one event in
+three is already a case here, and most of the complaint records already exist with an empty `cs`. In
+batch 6, three of the four events that passed all three tests were already on the map and ten of the
+thirteen complaint records already existed — so the work was linking, not writing. In batch 3 the
+check was skipped and the Yala Swamp event was written as a second case under an id one word away
+from the existing `dominion-farms-yala-swamp`, which `merge.py` would not have caught.
+
+```
+grep -o 'window.CASES = .\{0,200\}' case-map-src/base.html   # confirm the shape, then search properly
+```
+
+Search `window.CASES` for the site, the operation, the company and the country, and `window.CMP` for
+the slug and the title. Use a short Python script that parses the two with `json.JSONDecoder().raw_decode`
+rather than grepping a 15 MB file by eye. Only once both come back empty are you on new ground.
+
+If the event is already there, go to *When the event is already a case on the map* under **What to
+return**. It is a cheaper and more valuable outcome than a new card, not a lesser one: the row these
+five rounds exist to move is complaints *named in a case*, and a link moves it exactly as far as a
+new case does.
+
 ## The thing that will trip this round, and it is not the tests
 
 **A complaint is an allegation by the complainant. The complaint is not the source.**
@@ -71,7 +93,8 @@ Deciding the chain first is the largest gain in conversion available to you.
 **The ordering: owner, then lender or insurer, then buyer, then licensor. The line sits above buyer.**
 
 - A **contractor, supplier or buyer** fails test 1.
-- A **paid auditor, certifier, consultant, ratings agency or law firm** fails test 1. An insurer
+- A **paid auditor, certifier, consultant, ratings agency, ESG index or benchmark provider, or law
+  firm** fails test 1. An insurer
   counts as a funding tie because it carries the loss when the risk lands; a certifier monetises a
   representation about risk and carries none of the loss. The analogy fails on the one element that
   matters, and it fails even where reliance on the certificate was real.
@@ -218,6 +241,30 @@ eight years of litigation nobody had found.
 is you reading the evidence and recording a reason; it is never a row deleted. An unresolved event is
 one where the fetch you needed was refused — say what would settle it. **It is requeued, never
 guessed.**
+
+### When the event is already a case on the map
+
+About one event in five is. **Do not record it as a drop.** A bare drop leaves the existing card
+without the complaint attached — round 46 dropped the Yala Swamp lead as "already on the map" and the
+card still has no link to it, and round 48 then wrote the same event again as a second case under a
+near-identical id, which `merge.py` would not have caught because it only skips an exact id match.
+
+Set `verdict` to `"already_on_map"`, put the existing case's id in `case_id`, and return the
+attachment instead of a case:
+
+```json
+ "complaint_links": [ {"k": "ncp:<slug>", "cs": "<the existing case id>"} ],
+ "extend":          [ {"id": "<the existing case id>", "cp_add": ["ncp"],
+                       "sources_add": [{"title": "...", "publisher": "OECD Watch", "year": 2024, "url": "..."}],
+                       "fields_add": {}} ]
+```
+
+`merge.py` supports both. `extend.id` must name a case that exists — the merge does `ids.get(x['id'])`
+unguarded. Keep `fields_add` to at most one sentence that the documents carry in full, and leave it
+`{}` where a rejected complaint produced no finding.
+
+**Report conversion both ways:** on genuinely new ground, and counting already-mapped events as
+attaching. Round 46 reported 29% per lead without separating the two, so nobody knows which it was.
 
 ## Report back
 
