@@ -784,20 +784,42 @@ function openEnt(n) {
   if (person || pg) picture(wt, $("#pic")); if (pg) sound(n.id, $("#pic"));
 }
 function mvRows(list, max) { const rows = list.slice().sort((a, b) => MV[b][5] - MV[a][5]).slice(0, max).sort((a, b) => MV[a][0] - MV[b][0]); return rows.map((i) => { const m = MV[i]; return '<div class="mvl" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i>" + esc(mvShort(m)) + " <span class=\"mute\">(about " + num(r2(m[5])) + " km&sup2;)</span>" + "</div>"; }).join("") + (list.length > max ? '<div class="mute" style="font-size:11.4px;margin-top:4px">The ' + max + " largest of " + list.length + " are listed.</div>" : ""); }
-/* a state's own history in sentences: how it arose, what it took and lost, what named accounts it figures in, how it ended and whose land it is now */
+/* a state's changes of land between two years, told as who it grew against and who it shrank before, without the figures (those are in the lists below) */
+function stArc(s, y0, y1, h) {
+  const inY = (i) => MV[i][0] >= y0 && MV[i][0] <= y1, g = s.gain.filter((i) => inY(i) && MV[i][0] > s.y[0] + 1), l = s.lose.filter((i) => inY(i) && !(MV[i][6] & 2));
+  if (!g.length && !l.length) return "";
+  const tot = (list, k) => { const o = {}; list.forEach((i) => { o[MV[i][k]] = (o[MV[i][k]] || 0) + MV[i][5]; }); return Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0, 3); };
+  const the = (n) => (/^(Kingdom|Empire|Republic|Duchy|Principality|Sultanate|Khanate|Emirate|County|Grand|Union|United|Crown|House|Tsardom|Caliphate)\b|(Empire|Dynasty|Caliphate|Kingdom|Khanate|Sultanate|Republic|Confederation|Horde|Commonwealth|States|Monarchy|Union|Company|Raj|Emirate|Confederacy|Shogunate)$/.test(n) ? "the " : ""), nmS = (i) => the(SNAMES[i]) + (h ? '<b data-go="s' + i + '">' + esc(SNAMES[i]) + "</b>" : SNAMES[i]), andL = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]);
+  const yrs = (list, who, k) => { const ys = list.filter((i) => MV[i][k] == who).map((i) => MV[i][0]), a = Math.min.apply(0, ys), b = Math.max.apply(0, ys); return a === b ? "in " + fy(a) : "between " + fy(a) + " and " + fy(b); };
+  const gs = tot(g, 2), ls = tot(l, 1); let t = "";
+  if (gs.length) t += "It grew mostly at the cost of " + andL(gs.map((i) => nmS(i) + " (" + yrs(g, i, 2) + ")")) + ".";
+  if (ls.length) t += (t ? " " : "") + "It lost land mostly to " + andL(ls.map((i) => nmS(i) + " (" + yrs(l, i, 1) + ")")) + ".";
+  return t;
+}
+/* a state's own history: the written one where there is one (WI.sthist, by the state's name); otherwise the opening of its Wikipedia article and a short summary of its border changes */
 function stStory(s, named) {
-  const g = s.gain.slice().sort((a, b) => MV[a][0] - MV[b][0]), l = s.lose.slice().sort((a, b) => MV[a][0] - MV[b][0]);
-  const born = g.filter((i) => MV[i][0] <= s.y[0] + 1), first = born.sort((a, b) => MV[b][5] - MV[a][5]).slice(0, 3);
+  const w = WI.sthist && WI.sthist[s.n];
+  if (w) return '<div class="seq" style="margin-top:10px"><div class="sl">Before</div><div><p>' + esc(w.b) + '</p></div><div class="sl">Its history</div><div><p>' + esc(w.x) + '</p></div><div class="sl">After</div><div><p>' + esc(w.n) + "</p></div></div>";
+  const g = s.gain, l = s.lose, born = g.filter((i) => MV[i][0] <= s.y[0] + 1), first = born.slice().sort((a, b) => MV[b][5] - MV[a][5]).slice(0, 3);
   let b = esc(s.n) + " first appears in the border set in " + esc(fy(s.y[0])) + (first.length ? ", on land that had belonged to " + first.map((i) => '<b data-go="s' + MV[i][2] + '">' + esc(SNAMES[MV[i][2]]) + "</b>").join(", ") + "." : ", on land the set shows under no earlier state.");
   if (s.member) b += " The set counts it as part of " + esc(s.member) + ".";
-  const all = g.filter((i) => born.indexOf(i) < 0).map((i) => [i, 1]).concat(l.filter((i) => !(MV[i][6] & 2)).map((i) => [i, 0])).sort((a, c) => MV[c[0]][5] - MV[a[0]][5]).slice(0, 12).sort((a, c) => MV[a[0]][0] - MV[c[0]][0]);
-  let x = all.length ? all.map((p) => { const m = MV[p[0]]; return "In " + esc(fy(m[0])) + " it " + (p[1] ? "took about " + num(m[5]) + " km&sup2; from " + '<b data-go="s' + m[2] + '">' + esc(SNAMES[m[2]]) + "</b>" : "lost about " + num(m[5]) + " km&sup2; to " + '<b data-go="s' + m[1] + '">' + esc(SNAMES[m[1]]) + "</b>") + "."; }).join(" ") : "The border set records no change of land between it and a neighbour during its life.";
-  if (g.length + l.length > all.length + born.length) x += " These are the largest of " + (g.length + l.length) + " changes; all are listed below.";
-  if (named.length) x += " " + named.sort((a, c) => N[a].y[0] - N[c].y[0]).map((id) => nm(id) + " (" + esc(when(N[id])) + "): " + esc(lcf(N[id].why))).join(" ");
+  let x = stArc(s, s.y[0], s.y[1], 1) || "The border set records no change of land between it and a neighbour during its life.";
+  if (g.length + l.length > born.length) x += " Every change, with its year and size, is in the lists below.";
+  if (named.length) x += " " + named.sort((a, c) => N[a].y[0] - N[c].y[0]).map((id) => "The account " + nm(id) + " (" + esc(when(N[id])) + ") tells part of this: " + esc(lcf(N[id].why))).join(" ");
   const end = l.filter((i) => MV[i][6] & 2).sort((a, c) => MV[c][5] - MV[a][5]).slice(0, 3), here = coAt(s.at[0], s.at[1]);
   let n = s.y[1] >= 2024 ? "It is on the map today." : "It is last drawn in " + esc(fy(s.y[1])) + (end.length ? "; its land passed to " + end.map((i) => '<b data-go="s' + MV[i][1] + '">' + esc(SNAMES[MV[i][1]]) + "</b>").join(", ") + "." : ".");
   if (here) n += " The middle of its land at its largest, around " + esc(fy(s.peak)) + ", is in what is now " + nm(here.id) + ".";
-  return '<div class="seq" style="margin-top:10px"><div class="sl">Before</div><div><p>' + b + '</p></div><div class="sl">Its history</div><div><p>' + x + '</p></div><div class="sl">After</div><div><p>' + n + "</p></div></div>";
+  return (s.wiki ? '<div id="wlead"></div>' : "") + '<div class="seq" style="margin-top:10px"><div class="sl">Before</div><div><p>' + b + '</p></div><div class="sl">Its borders</div><div><p>' + x + '</p></div><div class="sl">After</div><div><p>' + n + "</p></div></div>";
+}
+/* the opening paragraph of a Wikipedia article, shown with its credit, for states that have no written history here yet */
+const LEAD = {};
+function wikiLead(title, el) {
+  if (!title || !el) return;
+  const show = (d) => { if (!d || !el.isConnected) return; el.innerHTML = '<p class="why" style="margin-top:10px">' + esc(d.text) + '</p><div class="src" style="margin-top:-4px">The paragraph above is the opening of the Wikipedia article &ldquo;<a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.title) + "</a>&rdquo;, quoted as it stands. A history written for this map has not been done for this state yet.</div>"; };
+  if (title in LEAD) return show(LEAD[title]);
+  fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_"))).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    LEAD[title] = j && j.extract && j.type !== "disambiguation" && j.extract.length > 80 ? { text: j.extract, page: (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || wikiUrl(title), title: j.title || title } : null; show(LEAD[title]);
+  }).catch(() => { LEAD[title] = null; });
 }
 /* a state's own playthrough: the accounts that name it, and for each period it lived through a stop in which the years run and its outline changes */
 function stPlay(s, named) {
@@ -809,7 +831,7 @@ function stPlay(s, named) {
     const big = recs.reduce((a, b) => (RC[b][5] > RC[a][5] ? b : a)); let w = 999, e = -999, so = 90, no = -90;
     RC[big][6].forEach((pg) => ringOf(pg[0]).forEach((c) => { w = Math.min(w, c[0]); e = Math.max(e, c[0]); so = Math.min(so, c[1]); no = Math.max(no, c[1]); }));
     const top = g.map((i) => [i, 1]).concat(l.map((i) => [i, 0])).sort((a, b) => MV[b[0]][5] - MV[a[0]][5]).slice(0, 3).sort((a, b) => MV[a[0]][0] - MV[b[0]][0]);
-    const txt = top.length ? top.map((q) => { const m = MV[q[0]]; return "In " + fy(m[0]) + " it " + (q[1] ? "took about " + num(m[5]) + " km² from " + SNAMES[m[2]] : "lost about " + num(m[5]) + " km² to " + SNAMES[m[1]]) + "."; }).join(" ") + (g.length + l.length > top.length ? " These are the largest of " + (g.length + l.length) + " changes of land in these years." : "") : "The border set records no change of land between it and a neighbour in these years.";
+    const arc = stArc(s, y0, y1, 0), txt = arc ? arc + (g.length + l.length > 1 ? " The border set shows " + (g.length + l.length) + " changes of land in these years." : "") : "The border set records no change of land between it and a neighbour in these years.";
     np++; items.push({ type: "stop", id: "xs" + s.id + r.id, t: s.n + ": " + r.t, y: [y0, y1], nb: g.length + l.length, go: null, at: [RC[big][3], RC[big][4]], box: [[w, so], [e, no], [w, no], [e, so]], s: txt + " Watch its outline as the years run." });
   });
   items.sort((a, b) => a.y[0] - b.y[0]);
@@ -823,9 +845,9 @@ function openState(s) {
   if (named.length) h += '<div class="hp-h">Accounts That Name It</div>' + named.map((id) => lk(id, N[id].why)).join("");
   if (s.gain.length) h += '<div class="hp-h">Land It Gained</div>' + mvRows(s.gain, 14);
   if (s.lose.length) h += '<div class="hp-h">Land It Lost</div>' + mvRows(s.lose, 14);
-  h += '<div class="src">Outline and dates from the Cliopatria border set. Gains and losses are worked out by comparing each outline with the outlines of the year before; they say which state the land was drawn under, not how or why it changed. ' + (s.wiki ? 'Reference: <a href="' + esc(wikiUrl(s.wiki)) + '" target="_blank" rel="noopener">' + esc(s.wiki.replace(/_/g, " ")) + "</a> (Wikipedia)." : "") + "</div></div>";
+  h += '<div class="src">' + (WI.sthist && WI.sthist[s.n] ? "The history above was written for this map from general knowledge and has not yet been checked against sources. " : "") + 'Outline and dates from the Cliopatria border set. Gains and losses are worked out by comparing each outline with the outlines of the year before; they say which state the land was drawn under, not how or why it changed. ' + (s.wiki ? 'Reference: <a href="' + esc(wikiUrl(s.wiki)) + '" target="_blank" rel="noopener">' + esc(s.wiki.replace(/_/g, " ")) + "</a> (Wikipedia)." : "") + "</div></div>";
   const go = () => { goYear(s.peak); S.free = true; map.flyTo({ center: s.at, zoom: clamp(5.4 - Math.log2(Math.max(1, s.size)), 1.6, 6), padding: pad(), duration: 1300 }); };
-  show(h, s.id, () => openState(s)); $("#showst").onclick = go; go(); if ($("#playst")) $("#playst").onclick = () => { $("#det").scrollTop = 0; playList(stPlay(s, named).items, "The history of " + s.n, true); }; if (s.wiki) picture(s.wiki, $("#pic"));
+  show(h, s.id, () => openState(s)); $("#showst").onclick = go; go(); if ($("#playst")) $("#playst").onclick = () => { $("#det").scrollTop = 0; playList(stPlay(s, named).items, "The history of " + s.n, true); }; if (s.wiki) picture(s.wiki, $("#pic")); if ($("#wlead")) wikiLead(s.wiki, $("#wlead"));
 }
 function openThread(id, dir) {
   const t = tree(id, dir), n = N[id];
