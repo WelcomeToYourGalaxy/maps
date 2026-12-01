@@ -15,6 +15,34 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## TWO OWNER-DELEGATED RULINGS, 1 December 2026 — deviation 14.5 -> 13.8 with no new research
+
+The owner delegated both open questions ("whatever's best"). Applied as follows.
+
+**1. `bk: exec` means the head of state or head of government personally.** Their chiefs of staff,
+aides, advisers, czars, secretariat staff and presidential-office appointees are `bk: cabinet`.
+This is BRIEF5's own definition ("exec (heads of state/government)") applied as written. An audit
+found **115 of the 149 `exec` records name a head of state or government in their `rank`**, so the
+earlier suggestion in this file that most `exec` records might not be heads of state was wrong, and
+the recode is far smaller than the ~2 points once estimated. **17 records were recoded `exec` ->
+`cabinet`** (staff and appointees: Karzai's chief of staff, Taiwan Presidential Office aides, Malta's
+PM's chief of staff, an Élysée deputy secretary-general, White House staff and a czar, a Ukrainian
+cabinet-secretariat department head, and similar). **Two candidates were deliberately left at
+`exec`:** the 1981 Tehran bombing, which killed the president and prime minister themselves, and the
+Airbus/Ghana record, which is ambiguous about who the official was. Closed ~0.9 points on its own.
+
+**2. Influence peddling where nothing reaches an official fails limb 2.** A person who claims
+influence over officials of an institution and takes money on that claim, with **no official of the
+institution shown reached and no decision of the institution shown serving the payer**, is defrauding
+the payer. Nothing of the payer's got inside the body. **Seven held records of that shape were
+removed** (former indices 3442, 3448, 3451, 3453, 3457, 3515, 3519 — a hospital and border-police job
+seller, an anticorruption commissioner claiming influence over an ambulance service, a mayor whose
+promised nursing post "never came", a lawyer selling a porter-to-nurse move, and others), each with
+the ruling as its `drop_reason`. **The round-32 reviewer's three failures on this ground stand.**
+**What passes is the inverse:** an official *of the body itself* selling its decisions — held
+"Candidates paid for jobs at a Romanian child protection complex", where the seller was the head of
+the complex, stays.
+
 ## READ THIS BEFORE PLANNING A ROUND, 24 November 2026 (round 32)
 
 **ROUND 32 CLOSED ONLY 0.6 POINTS WITH 131 MERGED RECORDS, AGAINST ROUND 31'S 1.5 WITH 114. The
