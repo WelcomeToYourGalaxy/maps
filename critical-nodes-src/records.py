@@ -330,6 +330,35 @@ r("fdafees", "Industry fees fund 46 per cent of the US medicines regulator", US,
   "The reviewer who signs that a medicine is safe is paid in large part by the companies whose medicines are under review.",
   "Wikipedia, Food and Drug Administration", "https://en.wikipedia.org/wiki/Food_and_Drug_Administration", "fda", "US Food and Drug Administration")
 
+r("interpus", "A guilty plea overturned because of the interpreter", "United States", 39.7684, -86.1581, 2017, "court",
+  "The Illinois courts' office reports that in the case of Victor Ponce the Indiana Supreme Court overturned a felony drug conviction because of an ineffective interpreter, finding that his guilty plea was not knowingly and voluntarily given. It notes that nobody else in the courtroom can challenge whether the interpreter is doing the job, and that court reporters capture only the interpreter's English. The Innocence Project notes that United States courts have ruled a defendant is entitled to a competent interpreter, not necessarily a certified one.",
+  "The record of a trial holds only the interpreter's version, so an error can rarely be shown afterwards.",
+  "Illinois Courts, The silent injustice of ineffective interpreting and how courts can prevent it, 23 June 2017; Innocence Project, 2026", "https://www.illinoiscourts.gov/News/879/The-Silent-Injustice-of-Ineffective-Interpreting-and-How-Courts-Can-Prevent-It/news-detail/", "", "Supreme Court of Indiana")
+r("unodc202", "One office compiles homicide figures for 202 countries and territories", "Austria", 48.2360, 16.4170, 2019, "official",
+  "The UN Office on Drugs and Crime's homicide statistics dataset of 2019 presents data for 202 countries and territories, drawn from criminal justice or public health systems. For its 2013 study, figures for 70 countries where neither source was available were derived from World Health Organization statistical models.",
+  "The world's count of killings is assembled in one place, partly from estimates where no national count exists.",
+  "UNODC, Global Study on Homicide 2019, methodological annex", "https://unodc.org/documents/data-and-analysis/statistics/Homicide/homicide2018/Methodology.pdf", "unodc", "UN Office on Drugs and Crime")
+r("unsd68", "Only 68 per cent of countries register at least 90 per cent of deaths", "United States", 40.7500, -73.9680, 2021, "official",
+  "The United Nations Statistics Division, which tracks the coverage of civil registration for more than 230 countries and areas, reports that 73 per cent of them register at least 90 per cent of births and 68 per cent register at least 90 per cent of deaths.",
+  "By the standard-setter's own count, a third of countries miss more than one death in ten.",
+  "United Nations Statistics Division, Civil registration and vital statistics", "https://unstats.un.org/unsd/demographic-social/crvs/", "unsd", "UN Statistics Division")
+r("osac", "217 forensic standards on a voluntary register", "United States", 39.1400, -77.2150, 2025, "official",
+  "The Organization of Scientific Area Committees for Forensic Science, run by the US National Institute of Standards and Technology, keeps a register of forensic standards. In late 2024 it held 217 standards covering more than 20 disciplines. By September 2025 about 280 forensic service providers had declared that they had implemented standards on it.",
+  "The standards exist, and each laboratory decides for itself whether to follow them.",
+  "NIST, OSAC Registry implementers; OSAC Standards Bulletin", "https://www.nist.gov/organization-scientific-area-committees-forensic-science/osac-registry-implementers", "nist", "National Institute of Standards and Technology")
+r("nfi", "One institute does most forensic work in Dutch criminal cases", "Netherlands", 52.0440, 4.3580, 2024, "company",
+  "The Netherlands Forensic Institute, an agency of the justice ministry, states that most forensic work in criminal cases in the Netherlands is performed by it, on request of the police or the public prosecution service only. It has more than eight hundred employees, handles tens of thousands of cases a year and manages the national DNA database, which held profiles of more than 400,000 people in 2024.",
+  "Dutch police and prosecutors send nearly all their forensic questions to one government body.",
+  "Netherlands Forensic Institute, Organisation profile", "https://forensicinstitute.nl/about-nfi/organisation/profile", "nfi", "Netherlands Forensic Institute")
+r("inmlco", "One institute controls forensic medicine across Colombia", "Colombia", 4.6000, -74.0800, 2026, "official",
+  "Under Colombian law the National Institute of Legal Medicine and Forensic Sciences organises and controls the system of legal medicine and forensic science throughout the country. Its director said it expected to carry out about 35,000 autopsies in 2026, more than 15,500 of them related to homicides.",
+  "Every violent death in the country that is examined is examined by one body.",
+  "Blu Radio, Medicina Legal projects 35,000 autopsies in 2026; Colombian Law 938 of 2004", "https://www.bluradio.com/nacion/medicina-legal-alerta-deficit-de-300-000-millones-y-registra-35-000-necropsias-en-2026-rg10", "inml", "Instituto Nacional de Medicina Legal y Ciencias Forenses")
+r("japanautopsy", "An autopsy for 11.7 per cent of unusual deaths in Japan", "Japan", 35.6760, 139.7520, 2014, "official",
+  "National Police Agency figures show that in 2014 only 11.7 per cent of deaths classed as unusual in Japan resulted in an autopsy, against about 40 per cent in England and Wales. Twenty of the country's 47 prefectures had only one professor performing autopsies, according to the Japanese Society of Forensic Medicine.",
+  "Where the police decide which deaths are examined and few are, a killing can pass as a natural death.",
+  "South China Morning Post, Getting away with murder: is Japan's low autopsy rate hiding killers?, 2016", "https://www.scmp.com/news/asia/east-asia/article/1912448/getting-away-murder-japans-low-autopsy-rate-hiding-killers", "nrips", "National Police Agency of Japan")
+
 GLOSS = {
  "critical node": "A point in a network that everything else has to pass through. If it fails, everything connected to it fails or is distorted.",
  "single point of failure": "One part of a system with no spare and no backup, so that its failure stops the whole system.",
