@@ -117,6 +117,12 @@
     "round": "r75",
     "read": "Central Bank of the UAE Annual Report 2024 (centralbank.ae/media/ymgnwy3x/2024-en-annualreport.pdf, 8,109,017 bytes, downloaded and extracted in full, 203,840 characters). The report carries a 'Financial Highlights' summary balance sheet only, with an asset line 'Gold bullion' at AED 22,982 million (2023: AED 18,147 million) and no notes to the financial statements. Every one of the seven occurrences of the word gold was read: the others are commemorative gold coin issues and commodity-market commentary. No location, institution or country is given for the bullion. Route for a later round: the CBUAE's separate audited financial statements with notes, which this annual report does not contain. The 2025 annual report URL returned by search, centralbank.ae/media/pjimtxfq/annual-report-2025-en.pdf, 404s both with and without the www host. | vein closed"
    }
+  ],
+  "reserve_managers": [
+   {
+    "round": "r77",
+    "read": "Mechanism confirmed in the bank's own words, no firm named. CBUAE 'Reserve Management' page (centralbank.ae/en/our-operations/reserve-management/) read through WebFetch; the host answers 403 to curl even with a browser user-agent, so this is a fetch-tool reading and not raw text. The page describes an External Management & Analytics team that selects and oversees external fund managers, says 'We award mandates to highly reputable asset managers who have proven experience and expertise in the area of our interest', has the Monetary and Reserve Management Committee oversee selection by RFP and due diligence, and says reserves are invested under an Investment Policy and an External Fund Manager Policy approved by the Board. No manager, bullion bank or custodian is named. The one firm named, Mercer, supplies the database the CBUAE uses to evaluate the universe of external fund managers - a data vendor, not a manager, so nothing was filed. | confirmed blank"
+   }
   ]
  },
  "ARG": {
@@ -449,6 +455,12 @@
     "round": "r75",
     "read": "Vein for next round: the BCB gold note has carried no location field for at least the 2016-2023 statements in this series. A different route would be the BCB's Relatorio de Gestao das Reservas Internacionais or an Acesso a Informacao (LAI) request response, not the financial statements. | PDF downloaded (3.2 MB) and the full extracted text (332,746 characters) grepped for 'ouro', 'custodi', 'depositad', 'exterior', 'Bank of England', 'Reserve Bank', 'BIS'. Note 11 is three sentences long: it gives cost, fair-value adjustment and balance (R$41,674m at 31.12.2023), says the BCB holds part of the country's international reserves in monetary gold, and attributes the year's change to the international gold price and the real/dollar rate. It names no custodian, no institution and no location, domestic or foreign. Note 2.6 is accounting policy only and states that fair value is taken from the London exchange quotation ('cotacao obtida junto a Bolsa de Londres') - that is a price source, not a storage location, and must not be read as one. The BIS appears throughout the document (Note 6.1 BISIP investment pools, Note 12 BIS shareholding, Note 23 counterparty limits) but never in connection with gold storage. | Banco Central do Brasil, Demonstracoes Financeiras 2023 (audited annual financial statements), Note 11 'Ouro Monetario' (fl. 33) and accounting-policy Note 2.6 'Ouro Monetario' (fl. 13) | confirmed blank | https://www.bcb.gov.br/content/acessoinformacao/balanceteslai/Demonstra%C3%A7%C3%B5es%20Financeiras%20BCB%202023.pdf"
    }
+  ],
+  "reserve_managers": [
+   {
+    "round": "r77",
+    "read": "This is the blank that sits beside the BIS record above, and it matters because the two are different programmes. Brazil's own external asset management programme is confirmed and unnamed in three documents read in full this round: the IMF 2005 case study (Brazil, paragraph 266 and footnote 18) says 'Six external asset managers manage a small part of the reserves, about 3 percent' and that 'The External Asset Management Program was implemented in October of 2000', naming none of the six; and the BCB's own Relatorio de Gestao das Reservas Internacionais for 2011 (53,852 characters), 2019 (69,959) and March 2026 (79,702), all downloaded and grepped for 'gestor', 'administrador externo', 'BlackRock', 'PIMCO', 'Amundi', 'UBS', 'Goldman', 'Western Asset', 'Wellington', 'State Street', 'JPMorgan', 'Banco Mundial', name no manager either; the 2011 report refers only to a 'programa de gerenciamento externo' used as a data source for returns, and the 2026 report adds ETF holdings with no fund or manager named. So Brazil has a named BIS mandate and an unnamed multi-manager programme, and the firms in the second are not published. | confirmed blank"
+   }
   ]
  },
  "BRB": {
@@ -550,6 +562,10 @@
    {
     "round": "r69",
     "read": "Department of Finance Canada, 'Report on the Management of Canada's Official International Reserves, April 1, 2024 - March 31, 2025' (https://www.canada.ca/en/department-finance/services/publications/official-international-reserves/2025.html), opened through WebFetch; canada.ca refused curl three times with 'Empty reply from server' and an HTTP/2 INTERNAL_ERROR, so the PDF at /content/dam/fin/publications/oir-roli/oir-roli-2025-eng.pdf could not be greped and the reading covers characters 0 to 100,000 of the page's 147,694 (the funding and investment policy, the EFA portfolio composition and the governance sections; the last third, mostly statistical tables, was not read). Canada's reserves sit in the Exchange Fund Account rather than on the Bank of Canada's balance sheet, and this is the report that would name any outside manager. It names only state bodies: 'The Department of Finance Canada and the Bank of Canada jointly develop and implement the funding and investment policy' of the EFA; the Bank of Canada, as fiscal agent, 'executes funding and investment transactions and manages EFA cash flows'; and the Funds Management Committee of senior officials from both bodies 'oversees the management of the EFA'. The Bank for International Settlements appears only as a place cash is deposited ('Cash deposits with central banks and the Bank for International Settlements'), not as a manager. No mention of an external manager, externally managed assets, an investment manager, outsourcing, the World Bank, or any named private asset-management firm. | confirmed blank"
+   },
+   {
+    "round": "r77",
+    "read": "Historic confirmation, still unnamed. The IMF's 'Guidelines for Foreign Exchange Reserve Management: Accompanying Document and Case Studies' (2005), Part II country case studies, Canada section paragraph 317, states that the government uses external securities lending managers, that formal agreements are signed between Canada and the external managers, that the managers must follow government policies and guidelines and report monthly, and that 'Currently, there are two external managers'. The case study names neither manager, and the arrangement is from 2003-05 and may have ended. Taken together with round 69's reading of the Department of Finance 'Report on the Management of Canada's Official International Reserves' and the Exchange Fund Account route, the published Canadian documents confirm external managers in the securities lending programme and name none. | vein closed"
    }
   ],
   "corruption_cases": [
@@ -1129,6 +1145,12 @@
     "round": "r77",
     "read": "FJI: Reserve Bank of Fiji Annual Report August 2023–July 2024, tabled and served as a parliamentary paper (parliament.gov.fj/wp-content/uploads/2024/12/Reserve-Bank-of-Fiji-Annual-Report-August-2023–July-2024.pdf, 6,241,558 bytes, 342,184 characters of text, grepped in full), including the audited financial statements with notes. Every gold reference was read: accounting-policy Note 2 'Gold' gives only market valuation and the revaluation-reserve treatment; Note 5 'External reserves' carries the gold line inside the reserves table with no custody wording; the asset-revaluation-reserve note and the currency-risk and credit-risk tables carry the gold line without naming a counterparty for it. The whole document was then grepped for custodian, depository, held with, held at, Bank of England, Reserve Bank of Australia, Reserve Bank of New Zealand and BIS: the only custody hits are the Bank's own Central Securities Depository for domestic securities and term deposits held with financial institutions, neither tied to gold. No location and no holder is disclosed."
    }
+  ],
+  "reserve_managers": [
+   {
+    "round": "r77",
+    "read": "Reserve Bank of Fiji Annual Report August 2023 - July 2024, the copy tabled in Parliament (parliament.gov.fj, 6.2 MB, 342,184 characters of extracted text including the audited financial statements), downloaded and grepped end to end for 'external manag', 'externally manag', 'fund manager', 'investment manager', 'portfolio manager', 'custodian', 'outsourc', 'entrust', 'managed on behalf', 'RAMP', 'World Bank Treasury', 'BISIP', 'BlackRock', 'Amundi', 'UBS', 'Crown Agents'. Not one hit relates to reserve management: the only outsourcing stated is internal audit ('The Bank has outsourced the function to handle internal audits'), with no firm named, and 'entrusted' appears only in the statutory description of the monetary-policy mandate. The report names no outside manager of Fiji's reserves and no custodian. | confirmed blank"
+   }
   ]
  },
  "FRA": {
@@ -1232,6 +1254,12 @@
    {
     "round": "r74",
     "read": "GMB: not opened, and deprioritised for duplicate risk - the Janneh Commission material on moj.gm is already the map's source for Gambian findings on the cases row, so a removals record drawn from the same commission would be the same episode. | not reached"
+   }
+  ],
+  "reserve_managers": [
+   {
+    "round": "r77",
+    "read": "Central Bank of The Gambia: a search for the annual report returned nineteen cbg.gm/downloads-file/<uuid> links whose titles are the UUIDs themselves, so there is no way to tell an annual report from a monetary-policy release without spending a fetch per file. Nothing was opened, so the Gambia is untested. Next step for a later round: fetch the cbg.gm publications index page itself to map UUIDs to titles before downloading anything. | not reached"
    }
   ]
  },
@@ -1450,6 +1478,14 @@
    {
     "round": "r69",
     "read": "The document was never read, because the host defeated both tools. The two RBI 'Half Yearly Report on Management of Foreign Exchange Reserves' PDFs returned by search (website.rbi.org.in/documents/87730/30842423/HYRMFER7e93d0418db64573937dcfac838d0837.pdf and .../HYR041120222fefa5a5260d4723be7334cac004c3b2.pdf) both serve curl a 152 KB HTML page instead of the PDF, and WebFetch on the first is 302-redirected to https://www.rbi.org.in/ — the file itself is not served to automation by either route. Per the task instruction, the governor's on-record statement that a very small part of the reserves is run by an external manager, with no firm named, is already recorded as a confirmed-unnamed case and re-finding it would be a blank, so nothing is filed. NEXT: the same Half Yearly Report on Management of Foreign Exchange Reserves, reached through the rbidocs.rbi.org.in/rdocs/ mirror path or the RBI Annual Report chapter 'Management of Foreign Exchange Reserves', fetched in a browser-capable tool rather than curl or WebFetch; the test remains whether any year names a firm. | not reached"
+   },
+   {
+    "round": "r77",
+    "read": "Confirmed and unnamed, with figures, on a route that works where the PDFs do not. website.rbi.org.in serves a 152 KB HTML page in place of the half-yearly report PDFs, but www.rbi.org.in/Scripts/PublicationsView.aspx?id=13157 serves the full HTML text of the Half Yearly Report on Management of Foreign Exchange Reserves (position as on 30 September 2010) to curl with a browser user-agent, 30,951 characters, read in full. It states that of US$265.2 billion of foreign currency assets, US$146.4 billion was in securities, US$113.6 billion deposited with other central banks, the BIS and the IMF, and US$5.2 billion 'placed with the External Asset Managers (EAMs)', and that 'A small portion of the reserves has been assigned to the EAMs with the main objective of gaining access to and deriving benefits from their expertise and market research'. No EAM is named anywhere in the report; the BIS and IMF appear as deposit-taking counterparties, which is a deposit and not a management mandate. Also read: the RBI Department of External Investments and Operations functions note (rbidocs.rbi.org.in/rdocs/Publications/PDFs/norms%20deio.pdf, 2 pages, downloaded and read in full), which lists the permitted investment categories and names no manager. The IMF 2005 case study for India adds the sentence 'BIS provides both custodial and investment services' in its custodial-risk paragraph, which would be a record for the BIS if raw text could be had, but it is only available here as a fetch-tool excerpt - see leads_not_opened. | confirmed blank"
+   },
+   {
+    "round": "r78",
+    "read": "Reserve Bank of India, Half Yearly Report on Management of Foreign Exchange Reserves (end-March 2026): a small portion of the reserves is managed by external asset managers, governed by the RBI Act 1934; names no firm in any edition. Confirmed but unnamed. | https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/HALFYEARLY300420260FB3546E8FF743D3B71B05EA53C499F6.PDF"
    }
   ]
  },
@@ -1546,6 +1582,10 @@
    {
     "round": "r76",
     "read": "Central Bank of Iceland: cb.is/markets-and-market-operations/international-reserves/ returns HTTP 200 at 3,853 bytes, which is a JavaScript shell with no reserve text in the HTML; cb.is/about-the-bank/international-reserves returns 404 at 3,955 bytes. The website route is closed for this country. The annual reports are mirrored as PDFs on rafhladan.is (Annual Report 2011, 2012 and a combined AR_Heildarskjal file came back in search) and are the route to try; none was opened this round, so the country is untested on the document side. | vein closed"
+   },
+   {
+    "round": "r77",
+    "read": "The rafhladan.is mirror reset the connection, but the route round 76 did not try worked: www.cb.is/library serves PDFs to curl with a browser user-agent. Central Bank of Iceland Annual Report 2022 (Annual%20Report%202022_03.01.24_vefur.pdf, 3.4 MB, 235,931 characters of extracted text) downloaded and grepped end to end for 'external manag', 'externally manag', 'outsourc', 'mandate', 'custodian', 'RAMP', 'World Bank Treasury', 'asset manager', 'BlackRock', 'Amundi', 'UBS', 'Goldman', 'Pictet', 'Schroder'. Note 35 'International reserves' says the reserves are managed under rules of procedure on reserve maintenance updated in October 2021 and that 'The investment mandate, which is set on the basis of the rules, stipulates how reserve management shall be carried out' - an internal mandate, no outside manager. Note 36 itemises the reserves by issuer and counterparty only. Note 13 'Service expenses' carries a line 'Expense due to custodial fees' of ISK 33,243 thousand with no custodian named, which is the custody row and not this one. The only outsourcing named in the document is the audit: 'The Icelandic National Audit Office outsources the audit of the Central Bank of Iceland's annual accounts to KPMG ehf.' (Note 12), with KPMG ehf. and Deloitte ehf. fees given - that is the auditor row. | confirmed blank"
    }
   ]
  },
@@ -2034,6 +2074,10 @@
    {
     "round": "r77",
     "read": "MKD: the host refusal recorded at round 70 is confirmed and the user-agent does not lift it. https://www.nbrm.mk/content/Independent-Auditor's-Report-and-Financial-Statement-of-the-National-Bank_2023.pdf, which web search returned, answers HTTP 403 with a 3,323-byte block page to curl with --compressed and a full browser user-agent. The NBRNM does publish the right document; this environment cannot reach it on either tool, now across four rounds. The monetary-gold note has never been read. Recommend either a browser tool or dropping North Macedonia from this row."
+   },
+   {
+    "round": "r78",
+    "read": "nbrm.mk serves a Cloudflare challenge to the real browser driven by the extension ('Stuck?'); not worked around. The 2024 audited statements (Grant Thornton) are at /content/Извештај-на-независниот-ревизор-и-Финансиски-извештаи-на-НБ_2024.pdf. WebFetch returns a client error. Not reached. Needs a hand check by a person. | https://www.nbrm.mk/content/"
    }
   ],
   "corruption_cases": [
@@ -2076,6 +2120,10 @@
    {
     "round": "r77",
     "read": "MLT: Malta is now blocked in a way that costs a call every round and yields nothing. www.centralbankmalta.org answered HTTP 403 with a 3,229-byte Cloudflare 'Just a moment...' interstitial to curl on the annual-reports index even with a browser user-agent, and a WebFetch of the same index again rendered the page but returned only link labels — 'Full Report and Statement of Accounts', 'Part III - Financial Statements' (twice), 'Part I', 'Part II', 'Foreword', 'AR 2025 Presentation' — with no href values, exactly as round 75 found. So the PDF path for Part III is still unknown and 'Gold and gold receivables' has never been read. The only remaining route is a tool that can read the page's HTML source or follow the link, i.e. a browser; two rounds of WebFetch on this index have now produced the same unusable answer, so a third should not be spent."
+   },
+   {
+    "round": "r78",
+    "read": "centralbankmalta.org/ar-2025 serves a Cloudflare challenge to the real browser driven by the extension, not only to scripts; the check did not clear and was not worked around. Part III Financial Statements not reached. Needs a hand check by a person. | https://www.centralbankmalta.org/ar-2025"
    }
   ],
   "banknote_printers": [
@@ -2194,6 +2242,10 @@
    {
     "round": "r76",
     "read": "Bank of Mauritius Annual Report 2024 (bom_ar_2024_final.pdf, 480,843 characters) could not be downloaded for grepping: www.bom.mu and bom.mu both fail TLS verification here ('unable to get local issuer certificate'), under a bare curl, with --cacert /root/.ccr/ca-bundle.crt, and with --proxy-cacert as well, so this is the host's own certificate chain and not the agent proxy, whose status reports bundleCoversEveryHost true. The 2025 report (bom_ar_2025_web.pdf) fails the same way. A WebFetch of the 2024 report returned only the first 100,000 characters, covering up to Chapter 4, and found no firm named; the reserve management discussion and the financial statement notes were NOT reached. The country has not been tested. The 2018 annual report (annual_report_june_2018.pdf) was returned by search for the phrase 'external fund managers' and is the better document to try next, through WebFetch with offsets. | not reached"
+   },
+   {
+    "round": "r77",
+    "read": "Round 76's strongest named lead was opened and it names no firm. Bank of Mauritius Annual Report for the year ended 30 June 2018 (annual_report_june_2018.pdf, 500,000 characters as served) read through WebFetch at offsets 0, 200000, 300000 and 400000, which covers the overview and the financial-statement notes. The mechanism is confirmed twice and no manager is named: the overview says 'the Bank externalized a portion of the foreign exchange reserves to top-tier external fund managers'; Note 7 says 'Foreign Investments include funds entrusted to Fund Managers and comprise long term deposits'; Note 22 attributes a change to 'onboarding of new external fund managers with effect from August 2017'. The only firm named anywhere near the subject is The State Insurance Company of Mauritius Ltd, which is the actuary and administrator of the staff pension plan (Notes 3(f) and 17(a)) and not a reserve manager. Host note, now diagnosed rather than guessed: www.bom.mu and bom.mu serve only the leaf certificate, with no Sectigo intermediate ('Sectigo Public Server Authentication CA EV R36'), so every curl fails with 'unable to get local issuer certificate'; crt.sectigo.com and crt.sh both refused to serve the intermediate here and web.archive.org resets the connection, so WebFetch is the only route to this host and raw text cannot be grepped. Quotes above are therefore WebFetch-reported excerpts, not copy-paste from raw text, which is why no record was filed off them. | confirmed blank"
    }
   ],
   "revolving_door": [
@@ -2359,6 +2411,12 @@
     "round": "r73",
     "read": "Two further Norwegian candidates logged from the same Executive Board page, both held for want of dates. THOMAS EKELI, external board member 'for the period to 15 May 2028', whose experience includes 'chief economist at the Government Pension Fund Norway and Pareto Securities' - Pareto Securities is a private investment firm but no years are given for it and the page makes no ownership statement. RAGNHILD JANBU FRESVIK, board member to 15 May 2028, with 'work experience from Sparebanken Vest, Borea and Boston Consulting Group' - again no years and no ownership statement. HANS AASNÆS mixes private finance (Storebrand, Nordic Trustee, Vertus Capital) with a state investment company (Investinor) in one undated sentence. All three would need a second dated source."
    }
+  ],
+  "reserve_managers": [
+   {
+    "round": "r78",
+    "read": "Confirmed blank for the reserves. NBIM GIPS report 2025, Reserves Fund equity composite, sub-advisors paragraph: currently does not use external investment managers in the equity portfolio of the Reserves Fund; external managers were used from inception until March 2005. The 103 managers in the same report belong to the Government Pension Fund Global. | https://www.nbim.no/contentassets/6db259ec684645ebbf171cacbe7cc7de/gpfg_gips-report-2025.pdf"
+   }
   ]
  },
  "NPL": {
@@ -2402,12 +2460,20 @@
    {
     "round": "r69",
     "read": "The document was located but could not be downloaded. The Central Bank of Oman annual report page (cbo.gov.om/Pages/AnnualReport.aspx) gives direct PDF links for 2023, 2024 and 2025 on the host publishing.bnet.om, and curl on the 2025 file (publishing.bnet.om/sites/assets/Documents/English/Publications/AnnualReports/Annual%20Report%202025%20ENG.pdf) failed with the agent proxy reporting connect_unreachable for publishing.bnet.om:443 — the host is allowed but the egress proxy could not connect to it. cbo.gov.om itself also returned HTTP 000 to curl on a directory page, so only the WebFetch route worked on this site. NEXT: the same three PDFs (Annual Report 2025 / 2024 / 2023 ENG) fetched through WebFetch rather than curl, grepped for 'external fund manager' and the firm list; CBO publishes full English audited statements, so this remains the best untested Gulf candidate on the slice. | not reached"
+   },
+   {
+    "round": "r77",
+    "read": "IMF 'Guidelines for Foreign Exchange Reserve Management: Accompanying Document and Case Studies' (2005), Part II, Oman section paragraph 919: 'The Central Bank has a policy of engaging external managers for discretionary management of a small segment' and 'External managers can hold debt securities with remaining maturity up to and including 30 years.' No manager is named, and the statement is a 2003-05 one that may no longer hold. The Central Bank of Oman's own annual report was not opened this round. | vein closed"
    }
   ],
   "gold_custodians": [
    {
     "round": "r77",
     "read": "OMN: the document was located precisely and then the host carrying it would not connect. A WebFetch of the CBO's own annual-report index (https://cbo.gov.om/Pages/AnnualReport.aspx, which curl could not open — SSL local-issuer failure) gave the exact PDF paths for 2023, 2024 and 2025, all on publishing.bnet.om. A curl of the 2024 file failed with 'CONNECT tunnel failed, response 502' and the agent proxy reported publishing.bnet.om:443 as connect_unreachable, i.e. the host could not be reached from this session at all; a WebFetch of the same URL was refused with PROVENANCE_REQUIRED. Nothing of Oman was read, and the row has no earlier gold note for Oman in searched.json either. Named next document, with the path now in hand: https://publishing.bnet.om/sites/assets/Documents/English/Publications/AnnualReports/Annual%20Report%202024%20ENG.pdf, notes to the financial statements, gold note."
+   },
+   {
+    "round": "r78",
+    "read": "The CBO publishes no full annual audited financial statements with notes, per the IMF 2025 Central Bank Transparency Code review, which records quarterly position and income statements only. No gold note to obtain. | https://www.imf.org/-/media/files/publications/cr/2025/english/1omnea2025003-print-pdf.pdf.md"
    }
   ]
  },
@@ -2476,6 +2542,10 @@
    {
     "round": "r77",
     "read": "PER: still the highest-value unreached place on this row and still blocked, now on three transports. bcrp.gob.pe answers the Incapsula bot wall rather than the file: curl with --compressed and a browser user-agent returned an identical 5,996-byte 'Pardon Our Interruption' challenge page for both memoria-bcrp-2024-7.pdf and memoria-bcrp-2025-7.pdf, and WebFetch on the older, search-returned memoria-bcrp-2017-7.pdf came back with nothing but the Incapsula meta tags. So the user-agent trick that opened other hosts this round does not open this one, and round 75's reading of the host stands. Searching surfaces the whole series on the same host (2002, 2004, 2008, 2012, 2017, 2018, 2020, 2024, 2025 chapter-7 files), so the problem is purely the wall. Next route: a transport that is neither curl nor WebFetch — a browser tool — or an off-host mirror of the memoria's chapter 7, since every path on bcrp.gob.pe will behave identically. The gold note has still never been read."
+   },
+   {
+    "round": "r78",
+    "read": "Read in a real browser past the Incapsula wall. Memoria 2025 Estados Financieros, Nota 6 ORO, printed page 215: coins in the Bank's own vault; good-delivery bars abroad on term deposit with first-rank foreign banks, unnamed. Pending a curator decision on whether interest-bearing term-deposit gold abroad is custody, lending or an account holding. | https://www.bcrp.gob.pe/docs/Publicaciones/Memoria/2025/memoria-bcrp-2025-8.pdf"
    }
   ],
   "named_shareholders": [
@@ -2508,6 +2578,10 @@
    {
     "round": "r75",
     "read": "No Bank of Papua New Guinea financial statements were opened. A locally available copy of the Auditor-General of Papua New Guinea's 'Part IV Report of the Auditor-General 2024 on the Accounts of Public Authorities and Statutory Bodies' (4,260,612 bytes, extracted in full) was grepped: its Bank of Papua New Guinea section is an audit-opinion summary and its only reference to gold is the statutory statement that the Bank is to 'manage the gold, foreign exchange and other international reserves of PNG'. That is a mechanism, not a location, and the common brief rules it out as a record. Route for a later round: BPNG's own annual report financial statements at bankpng.gov.pg. | not reached"
+   },
+   {
+    "round": "r78",
+    "read": "Confirmed blank. Bank of Papua New Guinea Annual Report and Financial Statements 2024, Note 1(k): gold reserves placed on deposit with a financial institution; names no institution and no location. Read past the first 100,000 characters through a page reader. | https://www.bankpng.gov.pg/sites/default/files/2025-06/BPNG%20Annual%20Report%202024.pdf"
    }
   ]
  },
@@ -2528,6 +2602,10 @@
    {
     "round": "r69",
     "read": "Banco de Portugal, 'Relatorio do Conselho de Administracao - Atividade e Contas 2024' (https://www.bportugal.pt/sites/default/files/documents/2025-05/relatorio_ca_2024_pt.pdf). bportugal.pt again refused curl, returning 1,002,031 bytes of HTML with a 403 status where the PDF was expected, so the other tool was used as r68 advised: WebFetch rendered the document and three windows were read, characters 0 to 300,000 of 442,081 (the management report and the annual accounts with their notes); the final 142,000 characters were not reached. The document names no external manager - no 'gestores externos', no 'gestao externa', no 'mandatos', no named asset manager, no World Bank or RAMP, and the BIS appears only as a shareholding that paid a EUR 4 million dividend in 2024. What it does carry is a holding of units in outside-managed funds, which the brief says is not mine to decide, so it is reported here and not filed: the Bank says it began investing in exchange-traded fund units - 'O Banco iniciou o investimento em unidades de participacao de exchange-traded funds (ETF)' - to diversify its asset management, and held EUR 60,632 thousand (about EUR 60.6 million) of ETF units at 31 December 2024. The note names neither the funds nor their managers, and gives the figure above. Two further facts that run the other way and are not records on this row: the Bank manages, jointly with the Bank of Lithuania, two ECB reserve portfolios denominated in US dollars and renminbi, worth EUR 1,134 million and EUR 626 million at year-end (the Bank managing the ECB's reserves, not the reverse); and the Bank's pension liabilities are calculated by the Sociedade Gestora dos Fundos de Pensoes do Banco de Portugal, its own in-house pension-fund management company, while public sector deposits held at the Bank are managed by the state treasury agency IGCP - neither is the Bank's own reserves. | refused"
+   },
+   {
+    "round": "r78",
+    "read": "Confirmed blank, internal. Banco de Portugal Annual Report 2025: manages its own assets and, with Lietuvos bankas, two ECB reserve portfolios in USD and CNY, plus two Cabo Verde sovereign funds. A manager for others, not a client; names no outside manager of its own reserves. | https://www.bportugal.pt/en/publicacao/annual-report-2025"
    }
   ],
   "revolving_door": [
@@ -3530,6 +3608,12 @@
    {
     "round": "r75",
     "read": "confirmed blank"
+   }
+  ],
+  "reserve_managers": [
+   {
+    "round": "r78",
+    "read": "SARB Deputy Governor Mminele, BIS Review r180723i (keynote, Pretoria, 15 June 2018): the landing page was served, not the 13-page PDF, so the reported 'five private sector fund managers' wording is unverified. Already confirmed-but-unnamed from the SARB Annual Report 2025/26. | https://www.bis.org/review/r180723i.pdf"
    }
   ]
  },

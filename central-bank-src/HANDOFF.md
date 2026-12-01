@@ -95,7 +95,7 @@ same commit as the work it did.
 
 ## Where it stands (78 rounds in, 1 December 2026)
 
-1,726 outside parties and 2,538 ties. One writeup for every box, 1,944 of them. 20 patterns
+1,727 outside parties and 2,539 ties. One writeup for every box, 1,944 of them. 20 patterns
 and 14 suspected patterns.
 
 The party count is lower than the tie count implies, and deliberately: round 60 folded 28 duplicate
@@ -117,7 +117,7 @@ ignores" below.
 | External auditors | 216 | 178 | 86% | 93% |
 | Banknote printers | 187 | 169 | 82% | 88% |
 | Outside reserve managers | 108 | 82 | 40% | 43% |
-| Gold custodians | 105 | 64 | 31% | 33% |
+| Gold custodians | 106 | 65 | 32% | 34% |
 | Swap lines | 279 | 91 | 44% | 47% |
 | Named shareholders | 228 | 9 | 4% | 5% |
 | Sovereign wealth fund managers | 103 | 1 | — | — |
