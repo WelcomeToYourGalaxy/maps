@@ -183,3 +183,10 @@ Asked for by the user on 30 November 2026.
 - Written from model knowledge, not checked against sources. One present-day figure was looked up: twelve states recognised the Republic of China in reports of May and August 2026. The sentences about the present in Tibet (the Dalai Lama's succession), Sweden (NATO, March 2024), Spain and Taiwan rest on memory up to mid-2026 and were not looked up.
 - `tests/t9.js` now checks the Wikipedia opening on two states that have no written history (Kingdom of Georgia, Swiss Confederation).
 - Not done this round: terse-passage batch six, hand-drawn routes, recordings, the source check. The dated endings for The Gambia, Guinea-Bissau and Fiji wait on votes of 5, 6 and 9 December.
+
+## Round thirty-one
+- **Written state histories, third batch** (`data/states3.js`, loaded after states2): 30 states: Holy Roman Empire Minor States, British Africa, French Africa, Crown of Aragon, Crown of Castile, West Franks, Toungoo, Old Kingdom of Norway, Bohemia, Almoravids, Viking settlements, Northern Yuan, Visigoths, Denmark-Norway, Genoa, Elam, Second Bulgarian Empire, Georgia, Lithuania, Xiongnu, Goguryeo, Austrian Empire, Zhou, Chu, Western Jin, Swiss Confederation, Ilkhanate, Dzungar Khanate, Ghaznavids, Gupta. About 300 words each. 100 of 1,551 state names now have a written history.
+- Written from model knowledge, not checked against sources; nothing was looked up this round. Sentences about the present (the CFA franc and the expulsion of French troops from the Sahel in 2022 and 2023, Switzerland, Greenland and the Faeroes) rest on memory up to mid-2026.
+- Four of the names are the border set's own groupings, and each text says what the name covers.
+- `tests/t9.js`: the wait after opening a box was 0.7 s and once missed the Wikipedia opening on a loaded machine; now 1.8 s. The unwritten states it checks are Kingdom of Mercia and Pala Empire.
+- Not done this round: terse-passage batch six, hand-drawn routes, recordings, the source check. The dated endings for The Gambia, Guinea-Bissau and Fiji wait on votes of 5, 6 and 9 December.
