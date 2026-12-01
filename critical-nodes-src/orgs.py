@@ -64,7 +64,7 @@ o("iai", "International Association for Identification", "accr", US, "Hollywood"
 # --- prosecutors, judges and justice ministries
 o("usdoj", "United States Department of Justice", "court", US, "Washington", "US", "https://www.justice.gov/", "The federal justice ministry of the United States. It employs the federal prosecutors, houses the FBI and funds much of the country's forensic work.")
 o("iap", "International Association of Prosecutors", "court", NL, "The Hague", "NL", "https://www.iap-association.org/", "The worldwide association of prosecutors. It publishes professional standards for the conduct of prosecutors.")
-o("ndaa", "National District Attorneys Association", "court", US, "Arlington", "US", "https://ndaa.org/", "The association of local prosecutors in the United States.", ll=[38.8816, -77.0910])
+o("ndaa", "National District Attorneys Association", "court", US, "Arlington", "US", "https://ndaa.org/", "The association of local prosecutors in the United States. It says it has over 5,500 members among the country's roughly 2,700 prosecutors' offices.", ll=[38.8816, -77.0910])
 o("iaj", "International Association of Judges", "court", "Italy", "Rome", "IT", "https://www.iaj-uim.org/", "The worldwide association of national judges' associations.")
 o("mdag", "Maryland Office of the Attorney General", "court", US, "Baltimore", "US", "https://oag.maryland.gov/", "The state law office that ran the 2025 audit of Maryland's medical examiner and is reviewing the deaths it identified.", sm=1)
 
