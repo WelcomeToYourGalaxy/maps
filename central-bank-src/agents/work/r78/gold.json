@@ -1,0 +1,22 @@
+{
+ "records": [
+  {
+   "cb_iso3": "PAK",
+   "entity": "Reserve Bank of India",
+   "name_as_stated": "Reserve Bank of India",
+   "entity_type": "state body",
+   "entity_hq_city": "Mumbai",
+   "entity_hq_iso3": "IND",
+   "relation": "holds its gold reserves in custody",
+   "source_url": "https://www.sbp.org.pk/assets/document/publications/AFS-2025-26.pdf",
+   "summary": "The State Bank of Pakistan's own audited accounts record gold reserves held with the Reserve Bank of India, awaiting transfer under a settlement between the two governments that has not been made.",
+   "detail": "The State Bank of Pakistan's audited unconsolidated financial statements for the year ended 30 June 2026 state, in accounting policy note 4.4 on gold reserves, that unrealised appreciation or diminution on gold reserves held with the Reserve Bank of India is not recognised in the statement of changes in equity, pending transfer of these assets to the Bank subject to final settlement between the Governments of Pakistan and India. The same wording appears in the statements for the year ended 30 June 2022, so the arrangement has stood unchanged across at least five sets of accounts. This is not an operating custody mandate: it is gold the State Bank counts as its own and the Reserve Bank of India still holds, pending a settlement between the two states that has not taken place. The statements give no quantity or value for the part held with the Reserve Bank of India. Note 6 'Gold reserves held by the Bank' gives the whole holding only, 2,084,131 troy ounces valued at Rs 2,334,001,810 thousand at 30 June 2026 (2,081,886 troy ounces, Rs 1,942,111,796 thousand, at 30 June 2025), all of it shown under the issue department, and names no other holder or location for the rest. The statements are audited by KPMG Taseer Hadi & Co. and BDO Ebrahim & Co.",
+   "quote": "Unrealised appreciation / diminution on gold reserves held with the Reserve Bank of India is not recognised in the unconsolidated statement of changes in equity, pending transfer of these assets to the Bank subject to final settlement between the Governments of Pakistan and India.",
+   "verbatim_unverified": true,
+   "year": 2026,
+   "as_of": "2026-06-30",
+   "source_title": "State Bank of Pakistan, Annual Financial Statements 2025-26, unconsolidated statements, accounting policy note 4.4 and note 6 'Gold reserves held by the Bank'",
+   "evidence_note": "Read through WebFetch, which returned the policy wording in three fragments; the joined sentence above is reassembled from those fragments and has NOT been checked against raw extracted text, so it is marked verbatim_unverified. sbp.org.pk returns 403 to curl. The same policy wording was also returned for the 2022 statements (AFS-2022-eng_1.pdf)."
+  }
+ ]
+}

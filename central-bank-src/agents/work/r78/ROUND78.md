@@ -1,7 +1,13 @@
 # Round 78 — gold custodians and outside reserve managers
 
-Worked 20 November 2026, filed 1 December 2026. A first version of this round (PR #2) was closed
+Worked 20 November and 1 December 2026. A first version of this round (PR #2) was closed
 unmerged; this version carries only the parts that do not change how a row is counted.
+
+```
+                       start of round      end of round
+Gold custodians        60 of 108 = 56%     61 of 108 = 56%    ceiling 70% -> 69%
+Outside res. managers  81 of 144 = 56%     82 of 144 = 57%    reachable without a blocked host: 74%
+```
 
 ## Environment notes for the next round
 
@@ -14,12 +20,25 @@ The scripts hardcode `/root/cb`. In a fresh container: `ln -sfn <repo>/central-b
 - `mk_targets.py` knows only corruption_cases, revolving_door and governor_removals. Neither of
   this round's rows can be sliced with it, so the tool that enforces derived target lists does
   not cover them.
-- `mk_searched.py` does not read `gaps.json`. On the managers row, most of the 29 places `to80.py`
-  calls "never worked" — MNE, MDV, SMR, BMU, KGZ, UZB, ALB, DNK, TUR, MAC, WSM, FJI, NPL, BHR,
-  SDN, POL, SRB, UKR, GMB and others — have a `managers_unavailable` record and were worked and
-  found internal. Fix that before planning a round against those 29.
+- **`mk_searched.py` was silently dropping blanks, fixed this round.** Round 77's blanks key the
+  place as `cb_iso3`, which the script never read, so all nine of its managers blanks (MUS ISL ARE
+  IND FJI CAN OMN BRA GMB) were discarded without a word; and a file named `managers.json` matched
+  no row fragment, so its blanks went to "unknown". Both fixed. The managers row's "never worked"
+  count fell from 29 to 24 and its silent column rose from 48 to 53. One one-off name is still
+  unmapped: `r69/svk_bis.json` (a managers file) sends a Slovenia blank to "unknown".
+- `mk_searched.py` still does not read `gaps.json`. Most of the 24 remaining "never worked" places
+  on the managers row (MNE, MDV, SMR, BMU, KGZ, UZB, ALB, DNK, TUR, MAC, WSM, NPL, BHR, SDN, POL,
+  SRB, UKR and others) have a `managers_unavailable` record from rounds 66-67 and were found
+  internal. Those rounds wrote their findings straight into `gaps.json` rather than into a round
+  file with `blanks`, so the accumulator cannot see them.
 
 ## Outside reserve managers: 81 to 82 of about 144, 56% to 57%
+
+**76 per cent is not reachable on the named-firm rule without beating blocked hosts.** With the
+lost blanks restored, `rounds_to_ceiling.py` puts the most this row reaches from places that are
+merely unworked at 107 of 144 = 74%, 13 rounds at the observed 2.0 a round with no decay, and it
+never gets there with decay. The 76 per cent target needs either blocked hosts or the third state
+below.
 
 **Philippines, filed as a Bank for International Settlements tie.** BSP Note 8 "Investment
 Securities - Foreign", 31 December 2024, splits foreign investment securities into internally
@@ -55,10 +74,21 @@ the Reserves Fund equity portfolio since March 2005; the 103 managers belong to 
 TED is a dead end for this row: structured winner fields are empty before 2023, and none of
 Denmark, Finland, Poland or Croatia appears under CPV 66140000 or 66150000.
 
-## Gold custodians: 60 of 108 = 56%, no change, ceiling lower than recorded
+## Gold custodians: 60 to 61 of 108, 56%; ceiling 70% to 69%
 
-Three of the fifteen blocked-column places were misclassified. None is filed here because none
-converts; details in `gold_findings.json`.
+**Pakistan, filed: gold held with the Reserve Bank of India.** The State Bank of Pakistan's
+audited statements for the year to 30 June 2026, accounting policy note 4.4: unrealised
+appreciation or diminution on gold reserves held with the Reserve Bank of India is not
+recognised, pending transfer of these assets to the Bank subject to final settlement between the
+Governments of Pakistan and India. The same wording is in the 2022 statements. It is a
+Partition-era holding awaiting a settlement between the two states, not an operating custody
+mandate, and the record says so. No quantity is given for that part; note 6 gives only the whole
+holding, 2,084,131 troy oz, Rs 2,334,001,810 thousand at 30 June 2026. Read through WebFetch
+(sbp.org.pk returns 403 to curl), filed with `--url-ok`, quote marked `verbatim_unverified`. The
+stale blocked-host note in `gold_unavailable` was retired.
+
+Three of the fifteen blocked-column places were misclassified, and are now recorded as blanks in
+`gold.norm.json` so `to80.py` sees them:
 
 - **PNG** served its 2024 annual report to an ordinary fetch. Note 1(k): "Gold reserves placed on
   deposit with a financial institution" — no institution, no location. Silent, not blocked.
@@ -76,5 +106,8 @@ On that rate the browser job is ten or eleven hosts and the 70 per cent ceiling 
 `browser_method.md` records how the Peru read was done and what was refused (injecting pdf.js
 into a bank's page — the same line the brief draws on user-agent spoofing).
 
-Located, not yet read: Malta (Annual Report 2025, Part III Financial Statements) and North
-Macedonia (audited IFRS statements at nbrm.mk/content/, e.g. Finansiski_izvestai_2018_NBRSM.pdf).
+**Malta and North Macedonia: Cloudflare stops the real browser too.** Both centralbankmalta.org
+and nbrm.mk serve a Cloudflare challenge to the Chrome extension, not only to scripts, and the
+check does not clear on its own. It was not worked around. These two need a person to open the
+page. North Macedonia's 2024 audited statements (auditor Grant Thornton) are at
+nbrm.mk/content/Извештај-на-независниот-ревизор-и-Финансиски-извештаи-на-НБ_2024.pdf.

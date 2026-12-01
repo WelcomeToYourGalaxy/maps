@@ -39,6 +39,10 @@ ROW = [
     ("shareholder", "named_shareholders"), ("owner", "named_shareholders"),
     ("swap", "swap_lines"), ("reserve_manager", "reserve_managers"),
     ("mgr", "reserve_managers"), ("print", "banknote_printers"),
+    # Rounds 77 and 78 named their managers files managers.json, which matches none of the
+    # fragments above, so their blanks went to "unknown" and the row looked unworked. Matched
+    # last so that "reserve_manager" and "mgr" keep their precedence.
+    ("manager", "reserve_managers"),
 ]
 
 def row_of(fname):
@@ -89,7 +93,12 @@ def main(argv):
                 # Two shapes in the wild: {"iso3":..,"note":..} and a bare string that
                 # starts with the iso3. Both are the agent's own words; keep them whole.
                 if isinstance(b, dict):
-                    iso = (b.get("iso3") or "").strip().upper()
+                    # Round 77's blanks carry the place as "cb_iso3", the key the records
+                    # themselves use, and this line read only "iso3", so every one of them was
+                    # dropped here without a word -- nine managers blanks, MUS ISL ARE IND FJI CAN
+                    # OMN BRA GMB, the accumulator losing exactly what it exists to keep. Take
+                    # either key.
+                    iso = (b.get("iso3") or b.get("cb_iso3") or "").strip().upper()
                     # Agents do not agree on which key carries the prose, and this script used to
                     # read only "note". Round 75's gold slices used "read", "document" and "kind"
                     # instead, so their blanks were accumulated as place names with EMPTY text --
