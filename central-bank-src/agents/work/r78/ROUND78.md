@@ -5,9 +5,17 @@ unmerged; this version carries only the parts that do not change how a row is co
 
 ```
                        start of round      end of round
-Gold custodians        60 of 108 = 56%     61 of 108 = 56%    ceiling 70% -> 69%
-Outside res. managers  81 of 144 = 56%     82 of 144 = 57%    reachable without a blocked host: 74%
+Gold custodians        60 of 108 = 56%     61 of 108 = 56%    ceiling 70% -> 61%
+Outside res. managers  81 of 144 = 56%     82 of 144 = 57%    ceiling 92% -> 81%;
+                                                              without a blocked host: 60%
 ```
+
+**Most of the drop in both ceilings is not new evidence. It is old evidence the classifier could
+not see.** `mk_searched.py` now reads `gaps.json`'s `*_unavailable` maps (427 entries), and
+`to80.py` recognises the negation phrasings rounds 66-67 used ("no firm is named", "no external
+manager named", "without naming"). Cyprus, Saudi Arabia, Libya and Paraguay on gold, and about
+fifteen manager places, had been read and found silent rounds ago and were still being counted as
+open. The ceilings were overstated; they are now what the recorded evidence supports.
 
 ## Environment notes for the next round
 
@@ -105,6 +113,18 @@ Three of the fifteen blocked-column places were misclassified, and are now recor
 On that rate the browser job is ten or eleven hosts and the 70 per cent ceiling is itself too high.
 `browser_method.md` records how the Peru read was done and what was refused (injecting pdf.js
 into a bank's page — the same line the brief draws on user-agent spoofing).
+
+**Uruguay, Paraguay, Kuwait.** Uruguay's 2025 statements (KPMG) are on the Finance Ministry's host,
+which serves where bcu.gub.uy does not: confirmed blank on gold. The only custodian named is Bank
+of New York Mellon for the bond portfolios, not stated to cover gold, so not filed. A note
+31.2.3 concentration table may put gold under a USA column; unread, not filed. Paraguay's state
+auditor (fiscal 2011) records '1) ORO EN EL EXTERIOR', 21,220 troy oz, no institution named: an
+auditor's report, not the bank's accounts, and 2011, so not filed as the abroad-undisclosed state.
+Kuwait's English 2022/23 and 2023/24 reports are listed but served as direct file downloads, which
+neither tool reads; the browser attempt may have saved a PDF to the owner's Downloads folder.
+
+**Gold, what is left:** Burundi, Algeria, Kuwait, Laos, Jordan. All five are host problems, not
+research problems.
 
 **Malta and North Macedonia: Cloudflare stops the real browser too.** Both centralbankmalta.org
 and nbrm.mk serve a Cloudflare challenge to the Chrome extension, not only to scripts, and the

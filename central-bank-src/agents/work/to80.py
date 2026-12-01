@@ -27,7 +27,14 @@ BLOCKED = re.compile(r"(?i)not reached|never (?:reached|opened|searched)|unreach
 CLOSED = re.compile(r"(?i)confirmed blank|no location|says nothing|gives no location|"
                     r"no counterparty|vein closed|read end to end|read in full|"
                     r"carries no location|valuation only|no gold note|contains no financial|"
-                    r"publishes no|names no")
+                    r"publishes no|names no|"
+                    # Round 78: the blanks rounds 66-67 wrote into gaps.json say it the other way
+                    # round -- "no firm is named", "No fund manager is named", "no external manager
+                    # named", "without naming any firm" -- so once mk_searched.py began reading
+                    # gaps.json, 15 read-and-silent manager places sorted as "unclear". These are
+                    # plain negations of a name. Anything looser is left unclear on purpose.
+                    r"\bno (?:[\w-]+ ){0,3}(?:is |was |are |were )?named\b|\bnone (?:is |was )?named\b|"
+                    r"\bwithout naming\b|\bno outside manager\b|\bno external (?:fund )?manager\b")
 
 def main():
     out = subprocess.run([sys.executable, os.path.join(HERE, "coverage.py")],
