@@ -123,7 +123,7 @@ PAL.none = PAL.night;
 let C = PAL.hell, curBase = "hell";
 
 /* ---------- state ---------- */
-const S = { year: -70000, mode: "all", playing: false, speed: 4, even: false, pol: true, names: true, past: true, mv: true, bt: true, pi: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, pg: true, tab: "ev", free: false, bkey: "" };
+const S = { year: -70000, mode: "all", playing: false, speed: 2, even: false, pol: true, names: true, past: true, mv: true, bt: true, pi: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, pg: true, tab: "ev", free: false, bkey: "" };
 const A = { ev: null, el: 0, dur: 1, done: false, hold: 0, wp: -1, follow: false, last: 0 };
 const H = { year: -70000, act: {}, fin: {}, lastB: 0 };
 let map = null, proj = "globe", ready = false;
@@ -173,7 +173,8 @@ function trackCoords(t, q) {           // the track drawn up to q segments (q ma
 const lineF = (coords, p) => { const ls = cut(coords); return ls.length ? { type: "Feature", properties: p || {}, geometry: ls.length === 1 ? { type: "LineString", coordinates: ls[0] } : { type: "MultiLineString", coordinates: ls } } : null; };
 const ptF = (c, p) => ({ type: "Feature", properties: p || {}, geometry: { type: "Point", coordinates: c } });
 
-const PAST = FC(EV.map((e) => { const ls = [].concat.apply([], e.tracks.map((t) => cut(trackCoords(t, 99)))); return { type: "Feature", properties: { id: e.id, y0: e.y[0], y1: e.y[1], t: e.t }, geometry: { type: "MultiLineString", coordinates: ls } }; }));
+/* earlier routes, one feature per stretch between two stops, so each stretch can carry the right figure (a ship where it crosses sea) */
+const PAST = FC([].concat.apply([], EV.map((e) => [].concat.apply([], e.tracks.map((t, ti) => spline(t).map((seg, li) => { const ls = cut(seg); return ls.length ? { type: "Feature", properties: { id: e.id, y0: e.y[0], y1: e.y[1], t: e.t, ti, li }, geometry: { type: "MultiLineString", coordinates: ls } } : null; }).filter(Boolean))))));
 const DOTS = FC(EV.map((e) => ptF(e.at, { id: e.id, y0: e.y[0], t: e.t })));   // each gets its icon further down, once the icon tables exist
 
 /* An account is tied to a country not only when one of its named stops lies inside it, but also when the drawn route passes through it
@@ -245,32 +246,38 @@ function growSpan(i) {
 }
 const ringsOf = (ri) => RC[ri][6].map((pg) => pg.map(ringOf));
 function nVerts(mp) { let n = 0; mp.forEach((pg) => pg.forEach((r) => { n += r.length; })); return n; }
-function growCompute(sp) {
-  const PC = window.polygonClipping; if (!PC) return [];
-  const nw = ringsOf(sp.nr), od = sp.or != null ? ringsOf(sp.or) : null;
-  if (nVerts(nw) + (od ? nVerts(od) : 0) > 24000) return [];
+/* the work itself, written so it can run on a background thread: given the new and old outlines, the gain in six growing steps */
+function growCore(d, PC) {
+  const nw = d.nw, od = d.od, nv = (mp) => { let n = 0; mp.forEach((pg) => pg.forEach((r) => { n += r.length; })); return n; };
+  if (nv(nw) + (od ? nv(od) : 0) > 400000) return [];
   const diff = od ? PC.difference(nw, od) : nw; if (!diff.length) return [];
   let cx = 0, cy = 0, n = 0; diff.forEach((pg) => pg[0].forEach((c) => { cx += c[0]; cy += c[1]; n++; })); cx /= n; cy /= n;
   let o = [cx, cy];
-  if (od) { let bd = 1e18; od.forEach((pg) => pg[0].forEach((c) => { const d = (c[0] - cx) * (c[0] - cx) + (c[1] - cy) * (c[1] - cy); if (d < bd) { bd = d; o = c; } })); }
-  else if (sp.acc && sp.acc.tracks && sp.acc.tracks[0][0]) o = [sp.acc.tracks[0][0].lng, sp.acc.tracks[0][0].lat];
+  if (od) { let bd = 1e18; od.forEach((pg) => pg[0].forEach((c) => { const q = (c[0] - cx) * (c[0] - cx) + (c[1] - cy) * (c[1] - cy); if (q < bd) { bd = q; o = c; } })); }
+  else if (d.acc) o = d.acc;
   const cs = Math.max(0.15, Math.cos(o[1] * Math.PI / 180)); let md = 0;
   diff.forEach((pg) => pg[0].forEach((c) => { const dx = (c[0] - o[0]) * cs, dy = c[1] - o[1]; md = Math.max(md, Math.sqrt(dx * dx + dy * dy)); }));
-  if (md > 70) return [];
+  if (md > 120) return [];
   const out = [];
-  for (let k = 1; k < NST; k++) {
-    const r = md * k / NST * 1.02, circ = []; for (let a = 0; a < 72; a++) { const t = a / 72 * 2 * Math.PI; circ.push([o[0] + r * Math.cos(t) / cs, o[1] + r * Math.sin(t)]); } circ.push(circ[0]);
-    const x = PC.intersection(diff, [[circ]]); out.push(x);
+  for (let k = 1; k < 6; k++) {
+    const r = md * k / 6 * 1.02, circ = []; for (let a = 0; a < 72; a++) { const t = a / 72 * 2 * Math.PI; circ.push([o[0] + r * Math.cos(t) / cs, o[1] + r * Math.sin(t)]); } circ.push(circ[0]);
+    out.push(PC.intersection(diff, [[circ]]));
   }
   return out;
 }
+/* the work goes to a background thread so the map never waits for it; if a thread cannot be started it is done here, one at a time */
+const GW = (() => { try { const lib = document.getElementById("pclib"); if (!lib || !window.Worker) return null;
+  const src = lib.textContent + "\nvar PC = self.polygonClipping;\n" + growCore.toString() + "\nonmessage = function (ev) { var d = ev.data, st; try { st = growCore(d, PC); } catch (e) { st = []; } postMessage({ g: d.g, st: st }); };";
+  const w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+  w.onmessage = (ev) => { GC[ev.data.g] = ev.data.st; GBUSY = false; if (GQ.length) growPump(); else grow(S.year, true); };
+  w.onerror = () => { GBUSY = false; }; return w; } catch (er) { return null; } })();
+function growJob(sp) { return { g: sp.g, nw: ringsOf(sp.nr), od: sp.or != null ? ringsOf(sp.or) : null, acc: sp.acc && sp.acc.tracks && sp.acc.tracks[0][0] ? [sp.acc.tracks[0][0].lng, sp.acc.tracks[0][0].lat] : null }; }
 function growPump() {
   if (GBUSY || !GQ.length) return; GBUSY = true;
-  setTimeout(() => {
-    const y = S.year; GQ.sort((a, b) => Math.abs(a.y0 - y) - Math.abs(b.y0 - y));
-    const sp = GQ.shift(); if (sp && !GC[sp.g]) { try { GC[sp.g] = growCompute(sp); } catch (er) { GC[sp.g] = []; } }
-    GBUSY = false; if (GQ.length) growPump(); else grow(S.year, true);
-  }, 30);
+  const y = S.year; GQ.sort((a, b) => Math.abs(a.y0 - y) - Math.abs(b.y0 - y));
+  const sp = GQ.shift(); if (!sp || GC[sp.g]) { GBUSY = false; return growPump(); }
+  if (GW) { GW.postMessage(growJob(sp)); return; }
+  setTimeout(() => { try { GC[sp.g] = window.polygonClipping ? growCore(growJob(sp), window.polygonClipping) : []; } catch (er) { GC[sp.g] = []; } GBUSY = false; if (GQ.length) growPump(); else grow(S.year, true); }, 30);
 }
 function grow(y, force) {
   if (!ready || !map.getSource("wi-grow")) return;
@@ -367,11 +374,11 @@ function frameOn(pts, dur) {
    when something is different, and the moving routes are redrawn about fifteen times a second instead of on every frame. */
 const SIG = {}, FSIG = {};
 function put(src, feats, sig) { if (sig == null) sig = feats.length ? null : ""; if (sig != null && SIG[src] === sig) return; SIG[src] = sig; const so = map.getSource(src); if (so) so.setData(FC(feats)); }
-function filt(layer, f) { const k = JSON.stringify(f); if (FSIG[layer] === k) return; FSIG[layer] = k; map.setFilter(layer, f); if (layer === "wi-dots" && map.getLayer("wi-dots-ic")) map.setFilter("wi-dots-ic", f); }
+function filt(layer, f) { const k = JSON.stringify(f); if (FSIG[layer] === k) return; FSIG[layer] = k; map.setFilter(layer, f); if (layer === "wi-dots" && map.getLayer("wi-dots-ic")) map.setFilter("wi-dots-ic", f); if (layer === "wi-past" && map.getLayer("wi-past-fig")) map.setFilter("wi-past-fig", f); }
 const ROUTE_MS = 66, TAG_MS = 240, ICLAYERS = ["wi-mv-ic", "wi-head-ic", "wi-dots-ic"];
 const MVIC_OP = ["-", 1, ["*", 0.45, ["get", "age"]]], MVLAB_OP = ["-", 1, ["*", 0.35, ["get", "age"]]], MVRING_OP = ["-", 1, ["*", 0.75, ["get", "age"]]], NEW_OP = ["-", 0.95, ["*", 0.85, ["get", "age"]]];
 const polLabOp = (mult) => { const o = (k) => ["case", [">", ["get", "k"], k], mult, 0]; return ["interpolate", ["linear"], ["zoom"], 0.6, o(9), 2.4, o(3.5), 4, o(1.2), 5.5, mult]; };
-const MY = ["wi-pol-fill", "wi-pol-line", "wi-grow", "wi-grow-line", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-dots-ic", "wi-wp", "wi-head", "wi-head-ic", "wi-mv-ic", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-mv-lab0", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
+const MY = ["wi-pol-fill", "wi-pol-line", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line", "wi-band", "wi-band-edge", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-past-fig", "wi-row", "wi-dots-ic", "wi-wp", "wi-head", "wi-head-ic", "wi-mv-ic", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-mv-lab0", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
   initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
@@ -415,11 +422,17 @@ function badge(fig, sq) {
   const k = sq ? 27 / 512 : 25 / 512, o = (40 - 512 * k) / 2; g.save(); g.translate(o, o); g.scale(k, k); g.fillStyle = C.rt; figPaths(fig).forEach((pth) => g.fill(pth)); g.restore();
   ICON[id] = c.toDataURL(); const d = g.getImageData(0, 0, S2, S2); if (map.hasImage(id)) map.removeImage(id); map.addImage(id, { width: S2, height: S2, data: d.data }, { pixelRatio: 2 }); return id;
 }
+/* a figure with no badge, for the files of figures along a route: drawn in the route colour with a dark edge so it reads on any map */
+function plainFig(fig) {
+  const id = "wi-g-" + fig, S2 = 64, c = document.createElement("canvas"); c.width = c.height = S2; const g = c.getContext("2d"), k = 26 / 512, o = (32 - 512 * k) / 2;
+  g.scale(2, 2); g.translate(o, o); g.scale(k, k); g.lineJoin = "round"; g.strokeStyle = C.halo; g.lineWidth = 64; figPaths(fig).forEach((pth) => g.stroke(pth)); g.fillStyle = C.rt; figPaths(fig).forEach((pth) => g.fill(pth));
+  const d = c.getContext("2d").getImageData(0, 0, S2, S2); if (map.hasImage(id)) map.removeImage(id); map.addImage(id, { width: S2, height: S2, data: d.data }, { pixelRatio: 2 });
+}
 function iconImgs() {
   Object.keys(ICON).forEach((k) => { delete ICON[k]; });
-  Object.keys(FIG).forEach((n) => { badge(n, false); badge(n, true); });
+  Object.keys(FIG).forEach((n) => { badge(n, false); badge(n, true); plainFig(n); });
   const el = $("#iclist"); if (!el) return;
-  el.innerHTML = '<div class="ich">On a route, and where an account took place</div>' + ROUTE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + r[0] + "-r"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="ich">On a change of border</div>' + MOVE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + catFig(r[0], 1000) + "-s"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="mute" style="font-size:11px;margin-top:5px">The kind of a border change is sorted automatically from the wording of the note written for it, so a few will be wrong. Click any figure for the full note.</div><div class="mute" style="font-size:11px;margin-top:4px">Figures from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by ' + esc(Array.from(new Set(Object.keys(FIG).map((n) => FIG[n].a))).map((a) => a.replace(/(^|-)(\w)/g, (x, p, c) => (p ? " " : "") + c.toUpperCase())).join(", ")) + ', under the Creative Commons Attribution 3.0 licence.</div>';
+  el.innerHTML = '<div class="ich">The band of a route</div><div class="mute" style="font-size:11.4px;line-height:1.45;margin-bottom:4px">A route is drawn as a band whose width is how wide the movement was: where the border data shows the invading side taking land near a stretch in those years, the width comes from the area taken; elsewhere it is a set width for that kind of movement. Figures of that kind march along it, in more files the wider it is, with ships on the stretches at sea. Its colour is the kind of movement:</div>' + KLAB.map((k) => '<div class="icr"><i class="sw" style="background:' + KCOL[k[0]] + '"></i>' + esc(k[1]) + "</div>").join("") + '<div class="ich">At the head of a route, and where an account took place</div>' + ROUTE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + r[0] + "-r"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="ich">On a change of border</div>' + MOVE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + catFig(r[0], 1000) + "-s"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="mute" style="font-size:11px;margin-top:5px">The kind of a border change is sorted automatically from the wording of the note written for it, so a few will be wrong. Click any figure for the full note.</div><div class="mute" style="font-size:11px;margin-top:4px">Figures from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by ' + esc(Array.from(new Set(Object.keys(FIG).map((n) => FIG[n].a))).map((a) => a.replace(/(^|-)(\w)/g, (x, p, c) => (p ? " " : "") + c.toUpperCase())).join(", ")) + ', under the Creative Commons Attribution 3.0 licence.</div>';
 }
 /* what kind of movement an account is, and so which figure it carries on land and on sea */
 const KKEY = {}; Object.keys(D.kindOf || {}).forEach((k) => D.kindOf[k].split(" ").forEach((id) => { KKEY[id] = k; }));
@@ -439,6 +452,51 @@ function seaLeg(t, i) { if (!t._sea) t._sea = {}; if (t._sea[i] != null) return 
 const LANDONLY = { "plague-doctor-profile": 1, "shaking-hands": 1, "pay-money": 1, "plane-pilot": 1, spy: 1, canoe: 1, drakkar: 1, "iron-hulled-warship": 1 };
 function legIcon(e, t, i) { const f = evFig(e), j = clamp(i, 0, Math.max(0, t.length - 2)); if (!LANDONLY[f] && t.length > 1 && seaLeg(t, j)) return "wi-f-" + SHIP(t[j].y) + "-r"; return "wi-f-" + f + "-r"; }
 DOTS.features.forEach((f) => { f.properties.ic = "wi-f-" + evFig(N[f.properties.id]) + "-r"; });
+/* ---------- the shape of a movement ----------
+   A route is drawn as a band, not a line. Its width is how wide the movement was: where the border set shows the invading side taking
+   land near a stretch in the years of that stretch, the width comes from the area taken (the square root of the area, so a sweep that
+   took a million km² is drawn about 550 km wide); elsewhere it is a set width for the kind of movement (a migration wide, a raid or a
+   fleet narrow). Along the band march the figures of that kind of movement, in one, two or three files depending on its width, with
+   ships on the stretches at sea. The band's colour is the kind of movement. Earlier routes keep a thin line with figures spaced along it. */
+const KW = { migration: 600, colony: 170, conquest: 140, war: 140, raid: 60, trade: 90, revolt: 110, civil: 120, collapse: 160, partition: 120, covert: 50, force: 50, occupation: 120, consequence: 140 };
+const KCOL = { conquest: "#a0564d", war: "#a0564d", migration: "#6f9066", colony: "#8a724f", raid: "#8d5872", trade: "#6c5c8a", revolt: "#55789b", civil: "#7d6a8c", collapse: "#7b7569", partition: "#7b7569", covert: "#626874", force: "#55789b", occupation: "#8c6b5a", consequence: "#6f8090", sea: "#4f7792" };
+const KLAB = [["conquest", "Conquest or war"], ["migration", "Migration"], ["colony", "Colonisation"], ["raid", "Raid"], ["trade", "Forced trade in people"], ["revolt", "Revolt, independence, show of force"], ["civil", "Civil war"], ["collapse", "Collapse or partition"], ["occupation", "Occupation"], ["covert", "Covert intervention"], ["consequence", "Consequence of an earlier event"]];
+const evKind = (e) => KKEY[e.id] || (e.kind === "consequence" ? "consequence" : "conquest");
+const SHIPFIG = { drakkar: 1, canoe: 1, "iron-hulled-warship": 1 };
+function legFig(e, t, i) { const f = evFig(e); if (SHIPFIG[f] || LANDONLY[f]) return f; return t.length > 1 && seaLeg(t, clamp(i, 0, t.length - 2)) ? SHIP(t[clamp(i, 0, t.length - 1)].y) : f; }
+function segKm(px, py, a, b) { const cs = Math.cos(a.lat * RAD), ax = a.lng * cs, ay = a.lat, bx = b.lng * cs, by = b.lat, x = px * cs, y = py; let dx = bx - ax, dy = by - ay; const L = dx * dx + dy * dy; let u = L ? ((x - ax) * dx + (y - ay) * dy) / L : 0; u = clamp(u, 0, 1); return Math.hypot(x - (ax + u * dx), y - (ay + u * dy)) * 111; }
+function legW(e, t, i) {
+  if (!t._w) t._w = []; if (t._w[i] != null) return t._w[i];
+  const a = t[Math.min(i, t.length - 1)], b = t[Math.min(i + 1, t.length - 1)]; let w = KW[evKind(e)] || 140, src = "kind";
+  if (t.length > 1 && seaLeg(t, clamp(i, 0, t.length - 2)) && !(SHIPFIG[evFig(e)] && evKind(e) === "migration")) w = 70;
+  else if (e.inv && e.inv.length) {
+    const y0 = Math.min(a.y, b.y) - 3, y1 = Math.max(a.y, b.y) + 3; let A = 0;
+    for (let k = mvLo(y0); k < MV.length && MV[k][0] <= y1; k++) { const m = MV[k]; if (e.inv.indexOf(m[1]) >= 0 && segKm(m[3], m[4], a, b) < 700) A += m[5]; }
+    if (A > 0) { w = clamp(Math.sqrt(A) * 0.55, 50, 950); src = "land"; }
+  }
+  t._wsrc = t._wsrc || []; t._wsrc[i] = src; return (t._w[i] = w);
+}
+/* one track drawn up to q stretches: the band as polygons, and the files of figures as lines */
+function routeGeo(e, t, q, ti, bands, rows) {
+  const sp = spline(t), L = sp.length; if (!L) return;
+  const W = []; for (let i = 0; i < L; i++) W.push(legW(e, t, i));
+  const P = [], H = [], G = [];
+  for (let i = 0; i < L && i < q; i++) {
+    const f = Math.min(1, q - i), n = f * SPS, full = Math.floor(n + 1e-9), wa = i ? (W[i - 1] + W[i]) / 2 : W[i] * 0.55, wb = i < L - 1 ? (W[i] + W[i + 1]) / 2 : W[i];
+    for (let j = i ? 1 : 0; j <= full; j++) { P.push(sp[i][j]); H.push((wa + (wb - wa) * j / SPS) / 2); G.push(i); }
+    if (full < SPS && n - full > 0.02) { const a = sp[i][full], b = sp[i][full + 1], r = n - full; if (Math.abs(b[0] - a[0]) < 180) { P.push([a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]); H.push((wa + (wb - wa) * n / SPS) / 2); G.push(i); } }
+  }
+  if (P.length < 2) return;
+  const off = (k, f) => { const a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)], cs = Math.max(0.2, Math.cos(P[k][1] * RAD)); let dx = b[0] - a[0]; if (dx > 180) dx -= 360; if (dx < -180) dx += 360; dx *= cs; const dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, h = H[k] * f / 111; return [P[k][0] + (-dy / l) * h / cs, clamp(P[k][1] + (dx / l) * h, -85, 85)]; };
+  /* split where the track crosses the date line */
+  const pieces = [[0]]; for (let k = 1; k < P.length; k++) { if (Math.abs(P[k][0] - P[k - 1][0]) > 180) pieces.push([]); pieces[pieces.length - 1].push(k); }
+  const col = KCOL[evKind(e)] || KCOL.conquest, wmax = Math.max.apply(null, H) * 2;
+  pieces.forEach((ks) => { if (ks.length < 2) return; const lft = ks.map((k) => off(k, 1)), rgt = ks.map((k) => off(k, -1)).reverse(); const ring = lft.concat(rgt); ring.push(ring[0]); bands.push({ type: "Feature", properties: { id: e.id, col }, geometry: { type: "Polygon", coordinates: [ring] } }); });
+  const files = wmax > 420 ? [-0.62, 0, 0.62] : wmax > 200 ? [-0.42, 0.42] : [0];
+  files.forEach((fr) => pieces.forEach((ks) => { let cur = null, li = -1; ks.forEach((k) => { if (G[k] !== li) { if (cur && cur.c.length > 1) rows.push(cur.f); li = G[k]; const prev = cur && cur.c.length ? cur.c[cur.c.length - 1] : null; cur = { c: prev ? [prev] : [], f: null }; cur.f = { type: "Feature", properties: { id: e.id, ic: "wi-g-" + legFig(e, t, li) }, geometry: { type: "LineString", coordinates: cur.c } }; } cur.c.push(off(k, fr)); }); if (cur && cur.c.length > 1) rows.push(cur.f); }));
+}
+function putRoutes(bands, rows) { put("wi-band", bands); put("wi-row", rows); }
+PAST.features.forEach((f) => { const e = N[f.properties.id]; f.properties.ic = "wi-g-" + legFig(e, e.tracks[f.properties.ti], f.properties.li); f.properties.col = KCOL[evKind(e)] || KCOL.conquest; });
 /* what kind of change a border change was. With a written note: counted from its wording. Without one: only what the border set itself shows. */
 const MVC = {}, CATRX = [
   ["coin", 3, /\b(sold|bought|purchase[ds]?|sale)\b/g], ["rings", 2.6, /\b(inherit\w*|heir(ess)?|married|marriage|dowry|bequeath\w*|by (his|her|the) will|left (it|his kingdom|the kingdom|his throne) to|in (his|her) will)\b/g],
@@ -459,6 +517,12 @@ function mvCat(i) {
   if (best === "bchain" && m[0] >= 1900 && /independen/.test(t) && /(british|britain|french|france|dutch|netherlands|portug|soviet|colon|mandate|protectorate|belgi|spain|spanish|denmark)/.test(t)) best = "flag";
   return (MVC[i] = top ? best : "disc");
 }
+function hatchImg() {
+  const n = 24, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d");
+  g.strokeStyle = C.halo; g.globalAlpha = 0.55; g.lineWidth = 5; [[-n, n], [0, 2 * n]].forEach((o) => { g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(o[0] + 2 * n, o[1] - 2 * n); g.stroke(); });
+  g.strokeStyle = C.rt; g.globalAlpha = 0.95; g.lineWidth = 2.2; [[-n, n], [0, 2 * n]].forEach((o) => { g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(o[0] + 2 * n, o[1] - 2 * n); g.stroke(); });
+  const d = g.getImageData(0, 0, n, n); if (map.hasImage("wi-hatch")) map.removeImage("wi-hatch"); map.addImage("wi-hatch", { width: n, height: n, data: d.data }, { pixelRatio: 2 });
+}
 function arrowImg() {
   const s = 44, c = document.createElement("canvas"); c.width = c.height = s; const g = c.getContext("2d");
   g.beginPath(); g.moveTo(s / 2, 5); g.lineTo(s - 9, s - 8); g.lineTo(s / 2, s - 15); g.lineTo(9, s - 8); g.closePath();
@@ -468,7 +532,7 @@ function arrowImg() {
 function addLayers() {
   const src = (id, data) => map.addSource(id, { type: "geojson", data: data || FC([]), tolerance: 0.2 });
   src("wi-pol"); src("wi-pollab"); src("wi-past", PAST); src("wi-dots", DOTS); src("wi-cur"); src("wi-wp"); src("wi-head"); src("wi-conn"); src("wi-connpt"); src("wi-mv"); src("wi-tag");
-  src("wi-co"); src("wi-new"); src("wi-grow"); src("wi-front"); src("wi-frontlab");
+  src("wi-co"); src("wi-new"); src("wi-grow"); src("wi-band"); src("wi-row"); src("wi-front"); src("wi-frontlab");
   src("wi-rec", FC(REC.map((r, i) => ptF([r[1], r[2]], { i, c: r[0], y0: r[3], y1: r[4] == null ? 9999 : r[4], n: r[5] }))));
   src("wi-cl", FC([]));
   src("wi-bt", FC([])); src("wi-pg", FC(ENTS.filter(isPG).map((n) => ptF(n.at, { id: n.id, n: n.n, y0: n.y, y1: (n.y2 || n.y) + pgWin(n.y) })))); src("wi-pi", FC(PI.map((r, i) => ptF([r[0], r[1]], { i, y: +r[2].slice(0, 4), t: "Pirate attack, " + r[2] }))));
@@ -476,7 +540,11 @@ function addLayers() {
   map.addLayer({ id: "wi-pol-fill", type: "fill", source: "wi-pol", paint: {} });
   map.addLayer({ id: "wi-pol-line", type: "line", source: "wi-pol", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 1.2] } });
   map.addLayer({ id: "wi-grow", type: "fill", source: "wi-grow", paint: {} });
-  map.addLayer({ id: "wi-grow-line", type: "line", source: "wi-grow", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.8, 5, 1.6], "line-opacity": 0.85, "line-dasharray": [2, 1.2] } });
+  map.addLayer({ id: "wi-grow-hatch", type: "fill", source: "wi-grow", paint: { "fill-pattern": "wi-hatch", "fill-opacity": 0.75 } });
+  map.addLayer({ id: "wi-grow-halo", type: "line", source: "wi-grow", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.6, 5, 4.2], "line-opacity": 0.7 } });
+  map.addLayer({ id: "wi-grow-line", type: "line", source: "wi-grow", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1, 5, 1.9], "line-opacity": 0.95, "line-dasharray": [2.2, 1.1] } });
+  map.addLayer({ id: "wi-band", type: "fill", source: "wi-band", paint: { "fill-color": ["get", "col"], "fill-opacity": 0.34 } });
+  map.addLayer({ id: "wi-band-edge", type: "line", source: "wi-band", layout: { "line-join": "round" }, paint: { "line-color": ["get", "col"], "line-width": 1.2, "line-opacity": 0.85 } });
   map.addLayer({ id: "wi-past", type: "line", source: "wi-past", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": 1.3, "line-opacity": 0.5 } });
   map.addLayer({ id: "wi-conn", type: "line", source: "wi-conn", layout: { "line-cap": "round" }, paint: { "line-width": 2.2, "line-dasharray": [1.5, 1.6] } });
   map.addLayer({ id: "wi-mv", type: "circle", source: "wi-mv", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, ["max", 3, ["min", 9, ["get", "r"]]], 5, ["max", 5, ["min", 22, ["*", 2.4, ["get", "r"]]]]], "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 1.5, "circle-stroke-opacity": ["-", 1, ["*", 0.75, ["get", "age"]]] } });
@@ -488,12 +556,14 @@ function addLayers() {
   map.addLayer({ id: "wi-rec", type: "circle", source: "wi-rec", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.5, 5, 3.2, 9, 5], "circle-color": ["match", ["get", "c"], 0, "#b98aa0", 1, "#c8cfd4", 2, "#8f9bb8", 3, "#7f8fa8", 4, "#a59a8e", "#9fb0a8"], "circle-opacity": 0.85, "circle-stroke-width": 0.5, "circle-stroke-color": "rgba(0,0,0,.5)" } });
   map.addLayer({ id: "wi-pi", type: "circle", source: "wi-pi", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.5, 5, 3.4], "circle-color": "#7fa3b5", "circle-opacity": 0.8, "circle-stroke-width": 0.5, "circle-stroke-color": "rgba(0,0,0,.55)" } });
   map.addLayer({ id: "wi-bt", type: "circle", source: "wi-bt", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.7, 5, 3.6, 8, 5.5], "circle-opacity": 0.9, "circle-stroke-width": 0.8 } });
-  map.addLayer({ id: "wi-cur-halo", type: "line", source: "wi-cur", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": 6.5, "line-opacity": 0.6 } });
-  map.addLayer({ id: "wi-cur", type: "line", source: "wi-cur", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": 2.8 } });
+  map.addLayer({ id: "wi-cur-halo", type: "line", source: "wi-cur", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": 4, "line-opacity": 0.5 } });
+  map.addLayer({ id: "wi-cur", type: "line", source: "wi-cur", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": 1.6, "line-dasharray": [3, 2] } });
   map.addLayer({ id: "wi-dots", type: "circle", source: "wi-dots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.6, 5, 4.5], "circle-stroke-width": 1.4, "circle-opacity": 0.95 } });
+  map.addLayer({ id: "wi-past-fig", type: "symbol", source: "wi-past", layout: { "symbol-placement": "line", "symbol-spacing": 230, "icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 0.7], "icon-rotation-alignment": "viewport", "icon-padding": 4 }, paint: { "icon-opacity": 0.55 } });
+  map.addLayer({ id: "wi-row", type: "symbol", source: "wi-row", layout: { "symbol-placement": "line", "symbol-spacing": ["interpolate", ["linear"], ["zoom"], 1, 46, 5, 70], "icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.62, 5, 0.9], "icon-rotation-alignment": "viewport", "icon-padding": 1, "icon-allow-overlap": false } });
   map.addLayer({ id: "wi-dots-ic", type: "symbol", source: "wi-dots", layout: { "icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.58, 5, 0.85], "icon-allow-overlap": true, "icon-ignore-placement": true } });
   map.addLayer({ id: "wi-wp", type: "circle", source: "wi-wp", paint: { "circle-radius": 4.2, "circle-stroke-width": 2 } });
-  map.addLayer({ id: "wi-head", type: "symbol", source: "wi-head", layout: { "icon-image": "wi-arrow", "icon-rotate": ["get", "b"], "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 0.9 } });
+  map.addLayer({ id: "wi-head", type: "symbol", source: "wi-head", layout: { visibility: "none", "icon-image": "wi-arrow", "icon-rotate": ["get", "b"], "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 0.9 } });
   map.addLayer({ id: "wi-head-ic", type: "symbol", source: "wi-head", filter: ["has", "ic"], layout: { "icon-image": ["get", "ic"], "icon-anchor": "bottom", "icon-offset": [0, -9], "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 1.05 } });
   map.addLayer({ id: "wi-mv-ic", type: "symbol", source: "wi-mv", layout: { "icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.62, 4, 0.86, 6, 1.05], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "age"]] }, paint: { "icon-opacity": MVIC_OP } });
   map.addLayer({ id: "wi-pol-lab", type: "symbol", source: "wi-pollab", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": ["interpolate", ["linear"], ["get", "k"], 1, 10, 8, 12.5, 30, 16], "symbol-sort-key": ["-", 0, ["get", "k"]], "text-max-width": 7, "text-letter-spacing": 0.04, "text-padding": 3 },
@@ -509,10 +579,10 @@ function addLayers() {
   map.addLayer({ id: "wi-conn-lab", type: "symbol", source: "wi-connpt", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": 13.5, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": 0.8, "text-allow-overlap": true, "text-max-width": 9 }, paint: { "text-halo-width": 2 } });
 }
 function paint() {
-  arrowImg(); iconImgs();
+  arrowImg(); hatchImg(); iconImgs();
   const m = ["match", ["get", "c"]]; C.pol.forEach((c, i) => { if (i < 7) m.push(i, c); }); m.push(C.pol[7]);
   const P = (l, k, v) => map.setPaintProperty(l, k, v);
-  P("wi-pol-fill", "fill-color", m); P("wi-pol-fill", "fill-opacity", C.fo); P("wi-grow", "fill-color", m); P("wi-grow", "fill-opacity", Math.min(0.85, C.fo * 1.35)); P("wi-grow-line", "line-color", C.rt); SPOT.key = null; setTimeout(spot, 0);
+  P("wi-pol-fill", "fill-color", m); P("wi-pol-fill", "fill-opacity", C.fo); P("wi-grow", "fill-color", m); P("wi-grow", "fill-opacity", Math.min(0.85, C.fo * 1.5)); P("wi-grow-line", "line-color", C.rt); P("wi-grow-halo", "line-color", C.halo); SPOT.key = null; setTimeout(spot, 0);
   P("wi-pol-line", "line-color", m); P("wi-pol-line", "line-opacity", 0.9);
   P("wi-past", "line-color", C.rtp); P("wi-cur-halo", "line-color", C.halo); P("wi-cur", "line-color", C.rt); P("wi-conn", "line-color", C.ui[1]);
   P("wi-co", "line-color", C.ui[1]); P("wi-new", "line-color", C.rt); P("wi-front", "line-color", C.ui[1]); P("wi-front-lab", "text-color", C.ui[1]); P("wi-front-lab", "text-halo-color", C.labh); P("wi-bt-lab", "text-color", C.lab); P("wi-bt-lab", "text-halo-color", C.labh); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
@@ -533,7 +603,7 @@ function spot() {
   const inS = ["in", ["coalesce", ["get", "si"], -1], lit], inM = ["any", ["in", ["get", "g"], lit], ["in", ["get", "l"], lit]], has = sis.length > 0;
   P("wi-pol-fill", "fill-opacity", !on ? C.fo : has ? ["case", inS, Math.min(0.8, C.fo * 1.7), C.fo * 0.3] : C.fo * 0.5);
   P("wi-pol-line", "line-opacity", !on ? 0.9 : has ? ["case", inS, 1, 0.3] : 0.45);
-  P("wi-grow", "fill-opacity", !on ? Math.min(0.85, C.fo * 1.35) : has ? ["case", inS, Math.min(0.85, C.fo * 1.9), C.fo * 0.35] : C.fo * 0.6); P("wi-grow-line", "line-opacity", !on ? 0.85 : has ? ["case", inS, 1, 0.25] : 0.4);
+  P("wi-grow-hatch", "fill-opacity", !on ? 0.75 : has ? ["case", inS, 0.9, 0.2] : 0.35); P("wi-grow", "fill-opacity", !on ? Math.min(0.85, C.fo * 1.5) : has ? ["case", inS, Math.min(0.85, C.fo * 1.9), C.fo * 0.35] : C.fo * 0.6); P("wi-grow-line", "line-opacity", !on ? 0.85 : has ? ["case", inS, 1, 0.25] : 0.4);
   P("wi-pol-line", "line-width", on && has ? ["interpolate", ["linear"], ["zoom"], 1, ["case", inS, 1.7, 0.5], 5, ["case", inS, 3.2, 1.2]] : ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 1.2]);
   P("wi-pol-lab", "text-opacity", polLabOp(!on ? 0.95 : has ? ["case", inS, 1, 0.38] : 0.45));
   P("wi-new", "line-opacity", on && has ? ["*", ["case", inS, 1, 0.2], NEW_OP] : NEW_OP);
@@ -547,11 +617,11 @@ function spot() {
   P("wi-rec", "circle-opacity", on ? 0.2 : 0.85); P("wi-rec", "circle-stroke-opacity", on ? 0.2 : 1);
   P("wi-pi", "circle-opacity", on ? 0.2 : 0.8); P("wi-pi", "circle-stroke-opacity", on ? 0.2 : 1); P("wi-cl", "circle-opacity", on ? 0.15 : 0.6);
   P("wi-pg", "circle-opacity", on ? 0.3 : 1); P("wi-pg", "circle-stroke-opacity", on ? 0.3 : 1); P("wi-pg-lab", "text-opacity", on ? 0.3 : 1);
-  P("wi-cur", "line-width", on ? 3.8 : 2.8); P("wi-cur-halo", "line-width", on ? 9.5 : 6.5); P("wi-cur-halo", "line-opacity", on ? 0.75 : 0.6);
+  P("wi-cur", "line-width", on ? 2 : 1.6); P("wi-cur-halo", "line-width", on ? 5 : 4); P("wi-band", "fill-opacity", on ? 0.45 : 0.34); P("wi-past-fig", "icon-opacity", on ? 0.12 : 0.55);
 }
 function vis() {
   const v = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
-  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-grow", S.pol); v("wi-grow-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-mv-lab0", S.mv); v("wi-mv-ic", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); v("wi-pg", S.pg); v("wi-pg-lab", S.pg); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5, 6].some((c) => S["rc" + c])); S.btY = null; if (ready) filters();
+  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-grow", S.pol); v("wi-grow-hatch", S.pol); v("wi-grow-halo", S.pol); v("wi-grow-line", S.pol); v("wi-past-fig", S.past); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-mv-lab0", S.mv); v("wi-mv-ic", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); v("wi-pg", S.pg); v("wi-pg-lab", S.pg); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5, 6].some((c) => S["rc" + c])); S.btY = null; if (ready) filters();
 }
 /* how far back earlier routes stay on screen: longer in the deep past, where little else is drawn */
 const win = (y) => (y < -3000 ? 1e6 : y < 0 ? 900 : y < 1400 ? 350 : y < 1800 ? 180 : 90);
@@ -617,11 +687,11 @@ function setYear(y, keep, soft) {
 /* ---------- one invasion at a time: the route grows stop by stop ---------- */
 const evDur = (e) => clamp(4200 + 1900 * e.nseg, 9000, 30000);
 function drawCur(e, p) {
-  const g = p * e.nseg; let acc = 0; const lines = [], wps = [], heads = []; let year = e.y[0], lastNote = null, reached = 0; const seen = {};
+  const g = p * e.nseg; let acc = 0; const lines = [], wps = [], heads = [], bands = [], rows = []; let year = e.y[0], lastNote = null, reached = 0; const seen = {};
   e.tracks.forEach((t) => {
     const n = Math.max(1, t.length - 1), q = clamp(g - acc, 0, n); acc += n;
     if (g < acc - n) return;
-    const co = trackCoords(t, q); const f = lineF(co, {}); if (f) lines.push(f);
+    const co = trackCoords(t, q); const f = lineF(co, {}); if (f) lines.push(f); routeGeo(e, t, q, 0, bands, rows);
     for (let i = 0; i < t.length && i <= q + 1e-6; i++) { const key = t[i].lng + "," + t[i].lat; if (!seen[key]) { seen[key] = 1; wps.push(ptF([t[i].lng, t[i].lat], { n: t[i].name, o: reached })); } reached++; lastNote = t[i]; }
     if (g < acc && g >= acc - n) { const i = Math.min(t.length - 2, Math.floor(q)), fr = q - i; if (t.length > 1) year = t[i].y + (t[i + 1].y - t[i].y) * fr; else year = t[0].y; }
     if (co.length > 1 && q > 0.02) heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(q - 1e-6)), id: e.id }));
@@ -629,7 +699,7 @@ function drawCur(e, p) {
   if (p >= 1) year = Math.max(year, Math.min(e.y[1], NOW));
   if (A.cap != null && e === A.ev) year = Math.min(year, A.cap);
   const tn = performance.now();
-  if (p >= 1 || reached !== A.wp || tn - (A.lastD || 0) >= ROUTE_MS) { A.lastD = tn; put("wi-cur", lines); put("wi-head", heads); put("wi-wp", wps, e.id + ":" + wps.length); }
+  if (p >= 1 || reached !== A.wp || tn - (A.lastD || 0) >= ROUTE_MS) { A.lastD = tn; put("wi-cur", lines); put("wi-head", heads); putRoutes(bands, rows); put("wi-wp", wps, e.id + ":" + wps.length); }
   if (reached !== A.wp) {
     A.wp = reached;
     $("#dock .s-n").innerHTML = lastNote ? "<b>" + esc(fy(lastNote.y)) + " &middot; " + esc(lastNote.name) + (lastNote.note ? ".</b> " + esc(lastNote.note) : "</b>") : "";
@@ -672,7 +742,7 @@ function startEvent(e) {
   const cur = $("#ilist .li.cur"), il = $("#ilist"); if (cur && S.playing) il.scrollTop = cur.offsetTop - il.offsetTop - il.clientHeight / 2 + 20;
   spot(); kick();
 }
-function clearCur() { A.ev = null; A.stop = null; spot(); ["wi-cur", "wi-wp", "wi-head"].forEach((s) => put(s, [])); $("#dock").classList.remove("on"); $$(".ev.cur").forEach((el) => el.classList.remove("cur")); }
+function clearCur() { A.ev = null; A.stop = null; spot(); ["wi-cur", "wi-wp", "wi-head", "wi-band", "wi-row"].forEach((s) => put(s, [])); $("#dock").classList.remove("on"); $$(".ev.cur").forEach((el) => el.classList.remove("cur")); }
 
 /* ---------- all of history: the years run forward and every invasion under way is drawn together ---------- */
 const PACE = [[-10000, 6000], [STATES_FROM, 660], [-800, 40], [500, 14], [1400, 10], [1800, 4], [1900, 2], [1e9, 1.2]];   // years per second at normal speed
@@ -701,18 +771,18 @@ function seekAll(y) {       // put the all-at-once view at a year: whatever bega
   setYear(Math.floor(y), true); drawAll(0); feed();
 }
 function drawAll(dt, force) {
-  const y = H.year, lines = [], heads = [], tags = []; let changed = false;
+  const y = H.year, lines = [], heads = [], tags = [], bands = [], rows = []; let changed = false;
   EV.forEach((e) => { if (e.y[0] <= y && !H.act[e.id] && !H.fin[e.id]) { H.act[e.id] = { el: 0, dur: allDur(e) }; changed = true; } });
   Object.keys(H.act).forEach((id) => {
     const e = N[id], a = H.act[id]; const was = a.el < a.dur; a.el += dt * S.speed; const p = clamp(a.el / a.dur, 0, 1); if (was && p >= 1) changed = true;
     if (p >= 1 && y > e.y[1] + linger(y)) { delete H.act[id]; H.fin[id] = 1; changed = true; return; }
     let head = null;
     if (p >= 1) { tags.push(ptF(e.at, { t: e.t, o: e.y[0], id })); return; }     // once drawn, a route settles into the thin line of earlier invasions; its name stays while it lasts
-    e.tracks.forEach((t) => { const co = trackCoords(t, p * Math.max(1, t.length - 1)); const f = lineF(co, {}); if (f) lines.push(f); if (co.length > 1) { heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(p * Math.max(1, t.length - 1) - 1e-6)), id: e.id })); if (!head) head = co[co.length - 1]; } else if (!head) head = co[0]; });
+    e.tracks.forEach((t) => { const co = trackCoords(t, p * Math.max(1, t.length - 1)); const f = lineF(co, {}); if (f) lines.push(f); routeGeo(e, t, p * Math.max(1, t.length - 1), 0, bands, rows); if (co.length > 1) { heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(p * Math.max(1, t.length - 1) - 1e-6)), id: e.id })); if (!head) head = co[co.length - 1]; } else if (!head) head = co[0]; });
     tags.push(ptF(head || e.at, { t: e.t, o: e.y[0], id }));
   });
   const tn = performance.now();
-  if (force || changed || !S.playing || tn - (H.lastD || 0) >= ROUTE_MS) { H.lastD = tn; put("wi-cur", lines); put("wi-head", heads); }
+  if (force || changed || !S.playing || tn - (H.lastD || 0) >= ROUTE_MS) { H.lastD = tn; put("wi-cur", lines); put("wi-head", heads); putRoutes(bands, rows); }
   if (force || changed || !S.playing || tn - (H.lastT || 0) >= TAG_MS) { H.lastT = tn; put("wi-tag", tags, tags.map((f) => f.properties.id + "@" + f.geometry.coordinates[0].toFixed(1) + "," + f.geometry.coordinates[1].toFixed(1)).join("|")); }
   if (changed) { filters(); feed(); }
 }
@@ -1489,6 +1559,7 @@ function wireMap() {
     f = map.queryRenderedFeatures(b, { layers: ["wi-conn-pt", "wi-tag"] })[0];
     if (f && f.properties.id) { pause(); return f.layer.id === "wi-tag" ? openEvent(N[f.properties.id], true) : openNode(f.properties.id); }
     if (map.queryRenderedFeatures(b, { layers: ["wi-cur"] })[0] && A.ev) { pause(); return openEvent(A.ev, true); }
+    f = map.queryRenderedFeatures(b, { layers: ["wi-row", "wi-band"] })[0]; if (f && f.properties.id && N[f.properties.id]) { pause(); return openEvent(N[f.properties.id], true); }
     f = S.mv && map.queryRenderedFeatures(b, { layers: ["wi-mv-ic", "wi-mv-lab", "wi-mv-lab0"] })[0];
     if (f) { pause(); return movePopup(f.properties.i); }
     f = map.queryRenderedFeatures(b, { layers: ["wi-dots-ic", "wi-dots", "wi-past"] })[0];
