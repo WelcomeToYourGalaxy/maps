@@ -359,3 +359,17 @@ body.det-open #worldBtn{right:504px}
 .xl.xw{text-decoration-style:dotted;text-decoration-color:rgba(232,228,236,.55)}
 .xl:hover{color:#fff;text-decoration-color:#fff}
 .icr .sw{width:22px;height:12px;flex:none;border-radius:2px;opacity:.85;display:inline-block}
+
+/* round fifty-one: widen the box on the right; pull the running note up to its title */
+#detWide{position:sticky;float:right;top:0;margin:-6px 4px 0 6px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:13px;line-height:1;z-index:3;padding:0}
+#detWide.on{border-color:var(--accent-hi);color:var(--accent-hi)}
+body.det-wide #det{width:min(880px,calc(100vw - 360px))}
+body.det-wide.det-open #dock{right:calc(min(880px,100vw - 360px) + 24px)}
+body.det-wide.det-open .maplibregl-ctrl-bottom-right{right:calc(min(880px,100vw - 360px) + 16px)!important}
+body.det-wide.det-open #worldBtn{right:calc(min(880px,100vw - 360px) + 64px)}
+#dock .bu{position:absolute;top:6px;right:38px;width:24px;height:24px;line-height:20px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;cursor:pointer;padding:0}
+#dock.min{padding-bottom:8px;padding-right:70px}
+#dock.min>:not(.s-h):not(.bx):not(.bu){display:none}
+#dock.min .s-h{margin:0;font-size:15px}
+@media (max-width:900px){#detWide{display:none}body.det-wide #det{width:auto}}
+#dock{padding-right:72px}
