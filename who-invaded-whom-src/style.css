@@ -352,3 +352,9 @@ body.det-open #worldBtn{right:504px}
 .icr img{width:22px;height:22px;flex:none}
 .pp-cat{display:flex;align-items:center;gap:7px;font-size:12.4px;color:#ece8f0;margin:6px 0 2px}
 .pp-cat img{width:22px;height:22px;flex:none}
+
+/* round forty-nine: names in the text are links */
+.xl{cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.xl.xi,.xl.xp{text-decoration-color:var(--accent-hi)}
+.xl.xw{text-decoration-style:dotted;text-decoration-color:rgba(232,228,236,.55)}
+.xl:hover{color:#fff;text-decoration-color:#fff}

@@ -9,7 +9,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.waitForTimeout(3000); const out = {};
   out.intro = await p.evaluate(() => /Why a border moved/.test(document.querySelector('#intro').innerText));
   await p.evaluate(() => document.querySelector('#goFree').click()); await p.waitForTimeout(900);
-  out.imgs = await p.evaluate(() => ['wi-r-swords', 'wi-r-ship', 'wi-r-bow', 'wi-m-scroll', 'wi-m-coin', 'wi-m-dot'].map((k) => wi.map.hasImage(k)));
+  out.imgs = await p.evaluate(() => ['wi-f-swordman-r', 'wi-f-galleon-r', 'wi-f-cavalry-r', 'wi-f-shaking-hands-s', 'wi-f-pay-money-s', 'wi-f-person-s'].map((k) => wi.map.hasImage(k)));
   out.cats = await p.evaluate(() => { const c = {}; let hand = 0; for (let i = 0; i < wi.MV.length; i++) { const k = wi.mvCat(i); c[k] = (c[k] || 0) + 1; } return c; });
   out.sample = await p.evaluate(() => { const want = ['1867|United States of America|Russian Empire', '1803|United States of America|French Republic', '1846|Kashmir and Jammu|Sikh Empire', '1516|Kingdom of Spain|Crown of Aragon', '1640|Kingdom of Portugal|Iberian Union', '1763|British Colonial Empire|Spanish Empire', '396|Hunnic Empire|Eastern Roman Empire', '1552|Tsardom of Russia|Khanate of Kazan']; const r = {}; wi.MV.forEach((m, i) => { const k = m[0] + '|' + wi.ST[m[1]].n + '|' + wi.ST[m[2]].n; if (want.indexOf(k) >= 0) r[k] = wi.mvCat(i); }); return r; });
   out.evic = await p.evaluate(() => ['mongol_west', 'vikings', 'austronesian', 'black_death', 'atlantic_slave_trade', 'iran_war_2026', 'haiti', 'perry_japan', 'bantu_expansion', 'norman_conquest'].map((id) => id + ':' + wi.evIcon(wi.N[id])));
