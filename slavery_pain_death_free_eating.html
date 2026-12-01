@@ -333,6 +333,20 @@ details.grp>summary .pill{font-size:11px;padding:0 6px;white-space:nowrap}
 .row .usda{display:block;margin-top:3px;font-size:13px;color:var(--muted)} .row .usda b{font-weight:400;color:var(--ink)}
 .row .inv{display:block;margin-top:3px;font-size:13px;color:var(--open)}
 @media (max-width:1100px){#whyBtn{position:static;transform:none;margin:8px;display:block}}
+
+:root{--rw:540px}
+#rcol{width:var(--rw)}
+#rgrip{position:absolute;left:-9px;top:0;bottom:0;width:10px;cursor:ew-resize;pointer-events:auto;z-index:2}
+#rgrip::after{content:"";position:absolute;left:3px;top:50%;height:44px;margin-top:-22px;width:3px;border-radius:2px;background:#2f5f86;opacity:.55}
+#rgrip:hover::after,body.dragging #rgrip::after{opacity:1;background:#8fc0dd}
+body.dragging{cursor:ew-resize;user-select:none}
+#info{right:calc(var(--rw) + 24px)}
+#worldBtn{right:calc(var(--rw) + 64px)}
+.maplibregl-ctrl-bottom-right{right:calc(var(--rw) + 16px)!important}
+#whyBtn{left:calc(412px + (100% - 436px - var(--rw))/2)}
+.mtext{padding:6px 10px 8px;font-size:13px;color:#d9d6cf;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.mtext p{margin:0 0 8px} .mtext ul{margin:0 0 8px;padding-left:18px} .mtext li{margin-bottom:4px}
+@media (max-width:1100px){#rgrip{display:none}.maplibregl-ctrl-bottom-right{right:4px!important}#worldBtn{right:52px}}
 </style>
 </head>
 <body>
@@ -342,7 +356,7 @@ details.grp>summary .pill{font-size:11px;padding:0 6px;white-space:nowrap}
   <div class="khead"><h1>Slavery, Pain, and Death-Free Eating</h1><button class="tog" type="button" data-fold="key" title="Fold this box away">&minus;</button></div>
   <div class="kbody scroll side">
     <p class="lede" id="mapsub"></p>
-    <div class="hbtns"><button class="hbtn" data-p="1" aria-expanded="false" title="How the three labels were decided">How the labels were decided</button><button class="hbtn" data-p="2" aria-expanded="false" title="How the ratings were worked out">How the ratings work</button><button class="hbtn" data-p="3" aria-expanded="false" title="Microbes, and how far the rule can go">Microbes</button><button class="hbtn" data-p="4" aria-expanded="false" title="How complete this list is, and its limits">Completeness and limits</button></div>
+    <div class="hbtns"><button class="hbtn" data-p="1" aria-expanded="false" title="How the three labels were decided">How the labels were decided</button><button class="hbtn" data-p="2" aria-expanded="false" title="How the ratings were worked out">How the ratings work</button><button class="hbtn" data-p="4" aria-expanded="false" title="How complete this list is, and its limits">Completeness and limits</button></div>
     <div id="foodbox" hidden><h2 id="maptitle"></h2><p id="foodsub"></p><div class="psec">Records from</div><div class="msrc" id="mapsrc"><label><input type="checkbox" value="50c9509d-22c7-4a22-a47d-8c48425ef4a7" checked> iNaturalist</label><label><input type="checkbox" value="14d5676a-2c54-4f94-9023-1e8dcd822aa0,7a3679ef-5582-4aaa-81f0-8c2545cafc81" checked> Pl@ntNet</label><label><input type="checkbox" value="6ac3f774-d9fb-4796-b3e9-92bf6c81c084" checked> naturgucker</label><label><input type="checkbox" value="8a863029-f435-446a-821e-275f4f641165" checked> Observation.org</label></div><button class="mbtn" id="mapback" type="button">Back to all foods</button></div>
     <div id="legwrap"><div class="psec psrow">Foods recorded per square <button class="ibtn" type="button" id="hotinfo" data-tip="Hotspots|Each square is about 150 km across at the equator and is shaded by how many of the foods shown are recorded inside it. Click a square to list only its foods on the right. Use the Map button on any food to see its own records.">i</button></div><div id="maplegend"></div></div>
     <p class="lede" id="mapnote"></p>
@@ -366,7 +380,7 @@ details.grp>summary .pill{font-size:11px;padding:0 6px;white-space:nowrap}
       </div>
   </div>
 </div>
-<div id="rcol">
+<div id="rcol"><div id="rgrip" title="Drag to make the foods box wider or narrower"></div>
   <div id="tr" class="card min"><div class="khead"><span class="psec">Basemap and globe</span><button class="tog" type="button" data-fold="tr" title="Open this box">+</button></div>
     <div class="kbody"><div class="bases" id="mbases"></div><div class="psec">Globe</div><div class="seg" id="mproj"><button class="mbtn on" data-proj="globe" type="button">Round</button><button class="mbtn" data-proj="mercator" type="button">Flat</button></div></div></div>
   <div id="lst" class="card"><div class="khead"><span class="psec">The foods</span><span class="status" id="status" aria-live="polite"></span><button class="tog" type="button" data-fold="lst" title="Fold this box away">&minus;</button>
@@ -418,23 +432,6 @@ details.grp>summary .pill{font-size:11px;padding:0 6px;white-space:nowrap}
         <li><b>Feeds one person, a family, a community, more than a community.</b> Whether that many people could rely on the food by gathering or growing it, worked out from the two ratings above. A food that grows on several continents is strong at every scale. A food that grows across a region is strong for one person and possible beyond that, and weak beyond a community if it is a slow tree crop. A food with a narrow range is possible for one person, possible for a family if the plant bears within a few years, and weak beyond that. A food that depends on a find is possible for one person and weak for everyone else.</li>
       </ul>
       <p>Which plants count as growing on several continents is my own judgement. The page holds no range maps, so availability is the roughest of the seven. A category's bar shows the mix of labels among its rows, and its averages cover only the rows that carry a rating.</p>
-    </div></section><section class="hpanel why" id="hp3" hidden><h2>Microbes, and how far the rule can go</h2><div class="inner">
-      <p>Three facts set the limit. With microbes the question is death and keeping. A virus has no working body of its own, so it can be switched off but not killed in the usual sense. And the body kills microbes whatever you eat: stomach acid destroys most of what is swallowed, and the bacteria living in the gut die and are shed every day. The aim can only be fewer, never none.</p>
-      <p>Two rules follow, and both are applied on this page:</p>
-      <ul>
-        <li><b>Foods that are microbes fail.</b> Yeast, spirulina, chlorella, mycoprotein, bacterial and fungal biomass, yeast extract and kefir grains are living things kept and bred to work for people, the same objection as a kept hive.</li>
-        <li><b>Every other food carries a microbe cost</b>, from low to high, in its ratings. Raw fruit from a wild tree is the low end. Anything pickled, canned or cured is the high end, because the method works by keeping some microbes and killing the rest. Fermented foods are past the high end and fail outright.</li>
-      </ul>
-      <p>These things lower the cost further, and are not yet built into the labels:</p>
-      <ul>
-        <li>Eat it fresh. Cold storage slows microbes; canning, pasteurising, salting and preservatives kill them.</li>
-        <li>Wash in plain water, which moves microbes off the food. Chlorine, vinegar and produce washes kill them.</li>
-        <li>Leave out live ferments. Sauerkraut, kombucha and live yeast put billions of cells into stomach acid, and their starter cultures are kept and bred.</li>
-        <li>Gather wild mushrooms rather than farmed ones. Farms heat-treat the growing material first to kill everything else in it.</li>
-        <li>Grow without digging. Fungicides, soil fumigation, tilling and hot composting each kill soil life in large numbers; no-dig beds and cold compost kill far less.</li>
-        <li>Fruit that dried on the plant or on the ground, such as dates, raisins and fallen figs, is already dead tissue. Fresh flesh is still living cells.</li>
-      </ul>
-      <p>Raw and cooked are not yet separated on the rows. That comes next.</p>
     </div></section><section class="hpanel why" id="hp4" hidden><h2>How complete this list is, and its limits</h2><div class="inner">
       <p>By what people actually eat, the list covers nearly all of it. By species, it is a share. What is here now:</p>
       <ul>
@@ -1394,8 +1391,9 @@ const rowHtml=it=>`<div class="row">
       </div>`;
 let GR=[];
 const DG={Y:"Seeds survive in people",L:"Seeds likely to survive in people",A:"Seeds survive in animals",Z:"Seeds are empty shells",I:"Seeds pass whole, sprouting untested",N:"No study found"};
-const META=[["P","Plants","ABCDEFGHIJN"],["F","Fungi, lichens and mosses","KL"],["W","Seaweeds","M"],["A","Animals and people","RVU"],["N","Never alive","O"]];
-const state = {mcl:new Set(),usda:"",st:new Set(["E","S","Q"]),cats:new Set(),q:"",region:"",seed:"",dg:"",cc:"",cell:-1,food:null,mm:"c",prep:"",haz:false,open:new Set(),avmin:0,grmin:0,feeds:"",csort:"",rsort:"",gopen:new Set(),gall:false,micmin:0,cop:new Set()};
+const META=[["A","Animals and people","RVU"],["P","Plants","ABCDEFGHIJMN"],["F","Fungi, lichens and mosses","KL"],["X","Microbes",""],["N","Never alive","O"]];
+const MICROBES=`<p>Microbes cannot be spared altogether, though. Stomach acid destroys most of what is swallowed, and the bacteria in the gut die and are replaced every day, so no diet gets the number to zero. (And, the body itself is made up of them, so not eating to avoid killing them only commits the very act.) Rather than pretend otherwise, every passing food carries a microbe cost in its ratings: lowest for raw fruit from a wild tree, highest for anything fermented, pickled, cured or canned, since those methods work by keeping some microbes and killing the rest.</p> <p>Two rules follow, and both are applied on this page:</p> <ul> <li><b>Foods that are microbes fail.</b> Yeast, spirulina, chlorella, mycoprotein, bacterial and fungal biomass, yeast extract and kefir grains are living things kept and bred to work for people, the same objection as a kept hive.</li> <li><b>Every other food carries a microbe cost</b>, from low to high, in its ratings. Raw fruit from a wild tree is the low end. Anything pickled, canned or cured is the high end, because the method works by keeping some microbes and killing the rest. Fermented foods are past the high end and fail outright.</li> </ul> <p>These things lower the cost further, and are not yet built into the labels:</p> <ul> <li>Eat it fresh. Cold storage slows microbes; canning, pasteurising, salting and preservatives kill them.</li> <li>Wash in plain water, which moves microbes off the food. Chlorine, vinegar and produce washes kill them.</li> <li>Leave out live ferments. Sauerkraut, kombucha and live yeast put billions of cells into stomach acid, and their starter cultures are kept and bred.</li> <li>Gather wild mushrooms rather than farmed ones. Farms heat-treat the growing material first to kill everything else in it.</li> <li>Grow without digging. Fungicides, soil fumigation, tilling and hot composting each kill soil life in large numbers; no-dig beds and cold compost kill far less.</li> <li>Fruit that dried on the plant or on the ground, such as dates, raisins and fallen figs, is already dead tissue. Fresh flesh is still living cells.</li> </ul> <p>Raw and cooked are not yet separated on the rows. That comes next.</p>`;
+const state = {mcl:new Set(["A","P","F","X","N"]),usda:"",st:new Set(["E","S","Q"]),cats:new Set(),q:"",region:"",seed:"",dg:"",cc:"",cell:-1,food:null,mm:"c",prep:"",haz:false,open:new Set(),avmin:0,grmin:0,feeds:"",csort:"",rsort:"",gopen:new Set(),gall:false,micmin:0,cop:new Set()};
 const $ = id=>document.getElementById(id);
 const esc = t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -1469,9 +1467,10 @@ function render(){
         return `<details class="grp" data-g="${id}"${open?" open":""}><summary><span class="gn">${esc(e.g)}</span><span class="gc">${e.rows.length} ${e.rows.length===1?"food":"foods"}</span><span class="ge" title="${esc(names.join(", "))}">${names.length?"such as "+esc(names.join(", ")):""}</span>${spec(e.rows)}</summary><div class="gb">${open?e.rows.map(rowHtml).join(""):""}</div></details>`;
       }).join("") + (rest?`<div class="row"><button class="btn more" data-k="${k}">Show the other ${rest} in this category</button></div>`:""):"") + `</details>`;
   }
-  for(const [mk,mn,mc] of META){ const ks=keys.filter(k=>mc.includes(k)); if(!ks.length) continue;
+  for(const [mk,mn,mc] of META){ if(mk==="X"){ out+=`<details class="meta" data-m="X"${state.mcl.has("X")?"":" open"}><summary>Microbes<span>how far the rule can go</span></summary><div class="mtext">${MICROBES}</div></details>`; continue; }
+    const ks=keys.filter(k=>mc.includes(k)); if(!ks.length) continue;
     const n=ks.reduce((s,k)=>s+by[k].length,0);
-    out+=`<details class="meta" data-m="${mk}"${state.mcl.has(mk)?"":" open"}><summary>${mn}<span>${n.toLocaleString()} foods in ${ks.length} ${ks.length===1?"category":"categories"}</span></summary><div class="metab">${ks.map(k=>outs[k]).join("")}</div></details>`; }
+    out+=`<details class="meta" data-m="${mk}"${state.mcl.has(mk)&&!state.q?"":" open"}><summary>${mn}<span>${n.toLocaleString()} foods in ${ks.length} ${ks.length===1?"category":"categories"}</span></summary><div class="metab">${ks.map(k=>outs[k]).join("")}</div></details>`; }
   $("list").innerHTML = out;
   drawMap();
   for(const d of $("list").querySelectorAll("details.cat")) d.open = state.cop.has(d.dataset.c)||!!state.q;
@@ -1567,7 +1566,7 @@ $("usda").addEventListener("change",e=>{state.usda=e.target.value; render();});
 $("lst").addEventListener("mouseover",e=>{ const d=e.target.closest(".khead [data-tip]"); if(d){ if(d!==tipEl){ const p=d.dataset.tip.split("|"); putTip(d,`<b>${p[0]}</b>${p[1]}`); } } else if(tipEl && tipEl.closest && tipEl.closest("#lst .khead")) hideTip(); });
 $("whyBtn").addEventListener("click",()=>showInfo("0"));
 // Square colours follow the basemap: cool greens on the dark maps, plum to rose on the painted ones.
-const BRK=[1,10,30,75,150,300], RAMPS={dark:["#26464f","#2f6468","#44847d","#69a391","#a2c7a8","#e1eed6"],paint:["#2e2440","#4a3158","#6b4169","#8f5878","#b98290","#ecc9c0"]};
+const BRK=[1,10,30,75,150,300], RAMPS={dark:["#d6e7cf","#a6cbae","#78ab8f","#528c74","#376e5c","#235346"],paint:["#efd2c9","#d0a2a6","#ab7887","#82536d","#5c3756","#38213f"]};
 let RAMP=RAMPS.paint;
 const rampFor=k=>(k==="atlas"||k==="satellite")?RAMPS.paint:RAMPS.dark;
 const stepExpr=()=>{ const x=["step",["get","n"],RAMP[0]]; for(let j=1;j<BRK.length;j++) x.push(BRK[j],RAMP[j]); return x; };
@@ -1582,7 +1581,13 @@ const map=BM.maplibre;
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
 $("mbases").innerHTML=CulpritsBasemaps.list.map(b=>`<label><input type="radio" name="bm" value="${b[0]}"${b[0]==="atlas"?" checked":""}> ${esc(b[1])}</label>`).join("");
 $("mbases").addEventListener("change",e=>{ BM.set(e.target.value); });
-const mpad=()=>window.innerWidth>1100?{left:$("key").classList.contains("min")?0:412,right:$("lst").classList.contains("min")?0:552,top:0,bottom:0}:{left:0,right:0,top:0,bottom:0};
+let RW=540;
+function setRW(w){ RW=Math.round(Math.max(340,Math.min(w,window.innerWidth-440))); document.documentElement.style.setProperty("--rw",RW+"px"); }
+try{ const s=+localStorage.getItem("eatRW"); if(s) setRW(s); }catch(e){}
+$("rgrip").addEventListener("pointerdown",e=>{ e.preventDefault(); const g=e.currentTarget; g.setPointerCapture(e.pointerId); document.body.classList.add("dragging");
+  const mv=ev=>setRW(window.innerWidth-12-ev.clientX), up=()=>{ document.body.classList.remove("dragging"); g.removeEventListener("pointermove",mv); g.removeEventListener("pointerup",up); try{ localStorage.setItem("eatRW",RW); }catch(e){} };
+  g.addEventListener("pointermove",mv); g.addEventListener("pointerup",up); });
+const mpad=()=>window.innerWidth>1100?{left:$("key").classList.contains("min")?0:412,right:$("lst").classList.contains("min")?0:RW+12,top:0,bottom:0}:{left:0,right:0,top:0,bottom:0};
 const wholeWorld=()=>{ const p=mpad(), gap=Math.max(320,window.innerWidth-p.left-p.right); map.flyTo({center:[10,24],zoom:Math.max(.3,Math.log2(gap/512)+(proj==="globe"?.75:.4)),padding:p,duration:1000}); };
 // On the flat map, let it be dragged and zoomed out past its own edges.
 function freeFlat(){ try{ if(proj==="mercator"){ map.setTransformConstrain((ll,z)=>({center:new maplibregl.LngLat(Math.max(-540,Math.min(540,ll.lng)),Math.max(-89.9,Math.min(89.9,ll.lat))),zoom:Math.max(-3,z)})); try{ map.setMinZoom(-3); }catch(e){} } else { map.setTransformConstrain(null); try{ map.setMinZoom(0); }catch(e){} } }catch(e){} }
@@ -1591,7 +1596,7 @@ $("mproj").addEventListener("click",e=>{ const b=e.target.closest("[data-proj]")
 $("worldBtn").addEventListener("click",wholeWorld);
 function addLayers(){
   map.addSource("hot",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-  map.addLayer({id:"hot-fill",type:"fill",source:"hot",paint:{"fill-color":stepExpr(),"fill-opacity":.86,"fill-antialias":false}});
+  map.addLayer({id:"hot-fill",type:"fill",source:"hot",paint:{"fill-color":stepExpr(),"fill-opacity":.9,"fill-antialias":false}});
   map.addLayer({id:"hot-sel",type:"line",source:"hot",filter:["==",["get","k"],-1],paint:{"line-color":"#f4f1ea","line-width":2.2}});
   const tipAt=(e,h)=>{ tip.innerHTML=h; tip.style.display="block"; const x=e.originalEvent.clientX, y=e.originalEvent.clientY; tip.style.left=Math.min(x+14,window.innerWidth-tip.offsetWidth-8)+"px"; tip.style.top=(y+16)+"px"; tipEl=map; map.getCanvas().style.cursor="pointer"; };
   const tipOff=()=>{ hideTip(); map.getCanvas().style.cursor=""; };
