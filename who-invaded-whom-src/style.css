@@ -313,3 +313,13 @@ details.dd summary .mute{font-size:11.2px}
 .ev.mj:hover span,.ev.mj.cur span{color:#111;text-shadow:none}
 .pgl.mjl{position:sticky}.pgl.mjl span{top:-12px!important;color:#ddd}
 .ev.mj.cq{background:#6f6a78}
+
+/* round thirty-two: one list of a state's gains and losses in order of time, each with how or why */
+.mvall{max-height:460px;overflow-y:auto;padding-right:6px;border-bottom:1px solid var(--line2)}
+.mvall .mvl{display:flex;gap:9px}
+.mvall .mvl i{min-width:62px;text-align:right;flex:none;margin-right:0}
+.mvall .mvl em{font-style:normal}
+.mvall .mvl.gn em{color:#b9cdb0}
+.mvall .mvl.ls em{color:#d3b1a8}
+.mvall .mvl u{display:block;text-decoration:none;color:#aaa6b3;font-size:11.6px;line-height:1.45;margin-top:1px}
+.mvall .mvl b{font-weight:400;cursor:pointer;border-bottom:1px dotted currentColor}
