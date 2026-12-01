@@ -203,3 +203,11 @@ Seven things the user asked for.
 - New test `tests/t10.js` covers all seven. t1, t2, t4, t6, t7, t8, t9 pass.
 - Not tested on a real browser or a touch screen: the hover box (touch has no hover; focus shows it). 
 - Not done this round: more state histories (100 of 1,551), terse-passage batch six, routes, recordings, the source check.
+
+## Round thirty-three
+- **How or why each border change happened, second batch** (`data/moves2.js`, loaded after moves1): 110 more hand-written notes, for the next largest changes by area. 185 of 6,354 changes now have one. Those 185 are 53 per cent of all the land that changes hands in the border set, because the changes are very uneven in size: the largest 806 make up 80 per cent and the largest 1,494 make up 90 per cent.
+- Written from model knowledge, not checked against sources.
+- **An error found in the border data:** for 1895 to 1898 Iran (Qajar Dynasty) and the Dutch East Indies carry each other's names, which produces four false changes of over a million km² each. The notes on those four say so. The map still draws the wrong names on those two territories in those years; not fixed in borders.json this round.
+- Other things the notes had to explain as labelling and not events: Xinjiang drawn as Communist (1938), Soviet (1940) and Republic of China (1943); the Tümed and Blue Horde labels; "Assyrian Egypt"; the Colombian renamings, one of which the set dates to 1866 where the event was 1886.
+- Counts after this round (tests/t10.js): hand 185, account names a state 2,783, war 287, account route nearby 1,398, battles nearby 595, nothing 1,106.
+- Not done this round: more state histories (100 of 1,551), terse-passage batch six, routes, recordings, the source check.
