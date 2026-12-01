@@ -69,6 +69,22 @@ filing. Test 2 has to be met from outside it. Where the only source is the compl
 - `mechanism` is one of `privatization`, `austerity`, `project`, `land`, `trade`, `debt`. `ct` is at
   least one settled key that is not `research`.
 
+## Removing something already on a card
+
+CHECK48 makes "Wikipedia where a primary or press source exists" a correction, but an `extend` only
+appends — `merge.py` does `c[k] = old + ' ' + new`, and `sources_add` only adds. So an extend that
+replaces a card's sourcing leaves the old text and the new side by side, and the Wikipedia citation
+still on the page.
+
+**The mechanism is `merge_textfix.py`**, which the earlier briefs never mentioned. Return removals
+under a `textfix` key, as BRIEF48's **What to return** now specifies: `edits` with `field`, `old` and
+`new` (an empty `new` deletes), plus `sources_remove_urls`. `old` must occur exactly once in that
+field, character for character.
+
+A removal is a rewrite of a published card, so name the document that authorises each one. Where the
+removal needs judgement rather than a document — which of two conflicting dates is right, whether a
+funder belongs in `lenders` — that is `reshaped`, not a correction.
+
 ## Where you find yourself rewriting rather than correcting
 
 **Stop.** A checker that writes a card has written a card nobody checked. Where the fix is a

@@ -202,6 +202,13 @@ Several hosts in this register return `PROVENANCE_REQUIRED`. That is an unanswer
 not a host refusal, and a message does not answer it. **Never work around a refusal by altering a URL
 or spoofing an agent.** Record it and move on.
 
+**The trap that will cost a round: `oecdwatch.org` served through WebFetch returns every metadata
+field blank** — Countries of harm, Complainants, the companies named — while serving the prose. A
+checker working only from WebFetch concludes those pages name no companies, which is a client-side
+render recorded as an absence, the error this file says has been made twelve times. The batch file's
+harvested lead already holds those fields, taken from the page's own markup by `parse_oecdw.py`: use
+it. Plain curl to `oecdwatch.org` 403s behind Cloudflare, so there is no route that gives you both.
+
 Known behaviour: `oas.org` 403s behind a Cloudflare challenge. `reuters.com` 401s — cite a mirror.
 `mining.com`, Zee Business and Mongabay 403 to plain curl but serve through WebFetch. `thewire.in`
 and `tuv.com` serve their bodies by script, so curl returns the headline only. `geonames.nga.mil`
@@ -265,7 +272,32 @@ that name is already on the case, so a shareholding or a respondent's own denial
 because the case already exists. What an extend **cannot** carry is a scalar already set on the card:
 `place`, `point`, `lat`, `lng`, `start`, `end`, `killed`. Where your research says one of those is
 wrong on an existing card, put it in your `events` entry as a note rather than in the extend, and say
-which document says so. `extend.id` must name a case that exists — the merge does `ids.get(x['id'])`
+which document says so.
+
+**`fields_add` is not limited to one sentence.** Round 47's briefs capped it at one, because that
+round was a desk pass adding a line of procedural history. A research round that replaces a published
+card's sourcing needs as many sentences as the documents carry — four to six is normal. The rule is
+that every sentence must be carried in full by a document you opened, not that there is one of them.
+
+**An extend only ever appends.** `merge.py` does `c[k] = old + ' ' + new` and `sources_add` only
+adds, so an extend cannot remove a superseded sentence or a source. If your research replaces
+something already on a card — a Wikipedia citation where a primary source exists, a figure the
+document does not support — the extend alone leaves both the old text and the new one on the card,
+side by side. **The mechanism for removal is `merge_textfix.py`**, which the earlier briefs never
+mentioned. Return those as a separate `textfix` key:
+
+```json
+ "textfix": { "<case id>": {
+     "edits": [ {"field": "community", "old": "<the exact superseded text>", "new": "<the replacement, or \"\" to delete>"},
+                {"field": "lenders[0].role", "old": "...", "new": "..."} ],
+     "sources_remove_urls": ["https://en.wikipedia.org/..."],
+     "sources_add": [ {"title": "...", "publisher": "...", "year": 2018, "url": "..."} ] } }
+```
+
+`old` must occur exactly once in that field, character for character, or the edit is reported and
+skipped. A `field` may be a top-level key or a path like `lenders[0].role` or `companies[0].desc`.
+This is a rewrite of a published card, so say in your `events` entry which document authorises each
+removal. `extend.id` must name a case that exists — the merge does `ids.get(x['id'])`
 unguarded. Keep `fields_add` to at most one sentence that the documents carry in full, and leave it
 `{}` where a rejected complaint produced no finding.
 

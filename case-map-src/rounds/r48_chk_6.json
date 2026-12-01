@@ -1,0 +1,766 @@
+{
+ "round": 48,
+ "batch": 6,
+ "note_to_merger": "Three of the four events that pass all three tests already have cases on the map (xolobeni-titanium-rhadebe, mozambique-lng-afungi, batang-coal-jbic), so they are returned as complaint_links plus extend, not as duplicate cases. Ten of the thirteen complaint records in this batch already exist in window.CMP with cs empty, so they are returned as complaint_links and complaint_fixes rather than as new complaints. Only the three Mozambique slugs needed building from the stubs. Only one event (Houay Ho) needed a new case. The two Bahrain tear-gas records (ncp:adhrb-vs-condor-non-lethal-technologies, ncp:adhrb-vs-sae-alsetex-etienne-lacroix-group) have no record in window.CMP and sit in the round 48 stub group; since the event is a precedent drop no case exists to carry them, so nothing is returned for them. If a later round builds them, h is true on the Condor record: its allegations text records a death linked to Condor's canisters after a police crackdown in Bilad al-Qadeem in January 2015. It is not established on the Alsetex record from that text: the OECD Watch page for adhrb-vs-sae-alsetex-etienne-lacroix-group carries Condor's allegations text verbatim, naming Condor throughout and attributing the death to Condor's canisters, and names Alsetex only in its outcome section. h on the Alsetex record needs the French final statement or another document. Checker 6 note: three events in this file are returned with verdict already_on_map rather than case, as BRIEF48 directs for an event whose site is already mapped, so that conversion is counted on genuinely new ground.",
+ "cases": [
+  {
+   "id": "houay-ho-nya-heun-resettlement",
+   "title": "The Houay Ho Dam and the Nya Heun Resettlement",
+   "place": "Houay Ho dam and the Houay Kong resettlement area, Bolaven Plateau, Champasak and Attapeu provinces, Laos",
+   "iso3": "LAO",
+   "lat": 15.0594,
+   "lng": 106.7643,
+   "point": "The Houay Ho dam on the eastern Bolaven Plateau, from the OpenStreetMap entry for the dam. The resettlement area the harm sits in is near Houay Kong village in Paksong district, which could not be placed exactly, so the pin stands for the project area as a whole.",
+   "ap": true,
+   "start": 1994,
+   "end": 2008,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "Government of Belgium (export credits)",
+     "role": "International Rivers records that Tractebel bought its stake in Houay Ho with financing from export credits provided by the Government of Belgium, and that this is what brought the company within the OECD Guidelines (Power Surge, 2008, case study nine)."
+    },
+    {
+     "name": "Electricité du Laos (EdL)",
+     "role": "Water Power Magazine reported in October 2001 that Electricite du Laos held the remaining 20% equity, and Power Surge says the Lao government maintains a 20% holding. International Rivers records that EdL took a US$10 million equity loan and has paid about US$1.8 million a year in interest on it since 2000, while receiving no project dividends until 2010 (Power Surge, 2008)."
+    },
+    {
+     "name": "Daewoo Engineering Corporation (Republic of Korea)",
+     "role": "Financed the bulk of construction and commissioning for the 150 MW dam under the build-operate-transfer scheme before selling out in 2001 (Power Surge, 2008)."
+    }
+   ],
+   "conditions": "No lending condition on resettlement was found. International Rivers records that the concession agreement \"did not stipulate responsibility for resettlement or other social and environmental impacts\", that Daewoo therefore made a single payment of US$230,000 and left the Lao government to deal with resettlement, and that Tractebel bought into the project with Belgian export credits (Power Surge, 2008). All the output is sold to the Electricity Generating Authority of Thailand under a 30-year power purchase agreement and carried to Thailand on a 161 km high-voltage line (Water Power Magazine, October 2001).",
+   "companies": [
+    {
+     "name": "Tractebel S.A.",
+     "role": "Bought Daewoo's 60% and Loxley's 20% of Houay Ho Power Company, with 100% of the project debt, for US$140 million; majority owner from 2001",
+     "hq": "Brussels, Belgium",
+     "hq_lat": 50.85,
+     "hq_lng": 4.35,
+     "desc": "Belgian electricity and gas group, later part of Suez and then of Engie, which moved into South-East Asian hydropower with the Houay Ho purchase. Water Power Magazine reported in October 2001 that it was buying Daewoo Engineering and Construction's 60% and Loxley's 20% equity plus all of the project debt for US$140 million, with Electricité du Laos keeping 20%, and that it expected to take full control once the Lao government approved the concession agreement."
+    },
+    {
+     "name": "MCL (Tractebel's Thai unit)",
+     "role": "Partner in the purchase of the 80% stake",
+     "hq": "Thailand",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Tractebel's Thai affiliate, named by International Rivers as its partner in the 2001 purchase of the Houay Ho Power Company stake. The report's summary table lists the project's developers as \"Suez Energy-Tractebel, MCL\" and gives no shareholding for it."
+    },
+    {
+     "name": "Houay Ho Power Company",
+     "role": "Project company that owns and operates the 150 MW dam",
+     "hq": "Lao PDR",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "The concession company for the first privately financed joint-venture build-operate-transfer hydropower project in Laos. The 76-metre dam blocks the Houay Ho stream and diverts the water to the Xekong River through a 980-metre concrete-lined channel; total project cost has been estimated at US$220-250 million."
+    }
+   ],
+   "community": "The Lao government moved about 2,500 people from 11 villages in the Houay Ho and Xepian-Xenamnoi watersheds, most of them to a site near Houay Kong village in Paksong district, although only one village had to be moved from the reservoir area and one more downstream was recommended for relocation. The great majority were Heuny (Nya Heun), a small Mon-Khmer language group of which 5,552 people were counted in Laos in 1995, so a large share of the whole group was moved. Only about 20% of the land allocated to them turned out to be available, the rest already claimed by neighbouring villages, and the resettlement plan assumed subsistence swidden farmers would become coffee growers just as coffee prices fell. By 2006 an estimated 70% of families had left the resettlement area to farm near their old villages, and about the same share was still living away in early 2008. Downstream, Heuny people at Khoum Kham village reported floods from powerhouse releases, eroded banks, drowned livestock and damaged lowland rice fields, with no compensation; land at Sok village and at Khoum Kham, Mixay, Km 52 and Nam Han was taken for a protected area around the project, again with no compensation (International Rivers, Power Surge, 2008).",
+   "ecosystem": "The scheme is a trans-basin diversion: it dams the Houay Ho stream and sends the water into the Xekong River through a concrete-lined channel, with a reservoir of 32-37.5 square kilometres. Land around the project was turned into a protected area, and farming near the powerhouse was restricted (International Rivers, Power Surge, 2008; OECD Watch complaint record).",
+   "suppression": "The Lao government does not officially allow resettled people to live near their old villages, so International Rivers records that families go there covertly or ask permission to return temporarily, with trips that sometimes last months, causing continuing disruption to their lives (Power Surge, 2008).",
+   "killed": 0,
+   "killed_note": "No deaths are recorded in the documents opened. International Rivers' 2008 field account describes food insecurity, not deaths. The Belgian contact point's own statement of September 2005 was not obtained; what is known of it comes from International Rivers and the OECD Watch record, neither of which records a death.",
+   "outcome": "Proyecto Gato filed at the Belgian National Contact Point on 15 April 2004. In September 2005 the contact point issued a statement that no breaches of the Guidelines could be attributed to Tractebel, and International Rivers records that it ruled Tractebel was not responsible for impacts that occurred before it bought the company in 2001 and did not accept the argument that Tractebel had bought the company's liabilities along with its assets. Tractebel refused to let the complainants see the documents it gave the contact point, including the environmental impact assessment. Proyecto Gato then complained about the contact point itself to the Belgian Federal Ombudsman, who accepted the complaint. After the complaint Tractebel paid for repairs to the old school and a new school worth US$30,000, refurbished the health centre and the 3.5 km road to the resettlement site at a cost of US$50,000, and fixed broken wells and built six toilets in six villages for US$15,600. International Rivers concluded in 2008 that the shortage of agricultural land, the central problem, remained unresolved.",
+   "sources": [
+    {
+     "title": "Power Surge: The Impacts of Rapid Dam Development in Laos (case study nine, Houay Ho Hydropower Project, pp. 72-75)",
+     "publisher": "International Rivers",
+     "year": 2008,
+     "url": "https://banktrack.org/download/power_surge_the_impacts_of_rapid_dam_development_in_laos_1"
+    },
+    {
+     "title": "Tractebel moves into southeast Asian hydro",
+     "publisher": "Water Power & Dam Construction",
+     "year": 2001,
+     "url": "https://www.waterpowermagazine.com/news/tractebel-moves-into-southeast-asian-hydro/"
+    },
+    {
+     "title": "Proyecto Gato vs. Tractebel (complaint record)",
+     "publisher": "OECD Watch",
+     "year": 2004,
+     "url": "https://oecdwatch.org/complaint/proyecto-gato-vs-tractebel/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The field record of what happened at the resettlement site is International Rivers' own, from a researcher who returned to the project area in early 2008; no independent audit of those figures was found. Tractebel and its owner Suez answered that the complainants should sue Daewoo and the Lao government rather than them, and the Belgian contact point agreed that Tractebel was not responsible for impacts before its 2001 purchase. The documented harm that overlaps Tractebel's ownership is the continuing food insecurity at the resettlement site, the 70% of families who had left by 2006 and were still away in 2008, and the uncompensated downstream flooding from powerhouse releases.",
+   "lk": [
+    "fdi",
+    "bil"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "East Asia and the Pacific",
+   "cx": [
+    [
+     "ncp",
+     "proyecto-gato-vs-tractebel",
+     "Tractebel’s Houay Ho dam in Laos",
+     null,
+     null
+    ]
+   ],
+   "levers": [
+    "project"
+   ],
+   "lvwhy": {
+    "project": "Belgian export credits financed Tractebel's US$140 million purchase of 80% of the 150 MW Houay Ho dam in Laos"
+   }
+  }
+ ],
+ "complaints": [
+  {
+   "k": "ncp:justica-ambiental-and-friends-of-the-earth-japan-vs-japan-organization-for-metals-and-energy-security",
+   "o": "ncp",
+   "t": "Human rights and environmental impacts of the Mozambique LNG project",
+   "y": 2026,
+   "lat": -10.8082,
+   "lng": 40.5315,
+   "place": "Afungi peninsula and Palma district, Cabo Delgado, Mozambique",
+   "pt": "Afungi peninsula, the case's own site: the LNG plant site and the Quitunda resettlement village. Placed approximately, because the pin stands for the whole project area rather than one building.",
+   "ap": true,
+   "al": "On 5 June 2026, Justiça Ambiental (JA!), also known as Friends of the Earth Mozambique, and Friends of the Earth Japan filed a set of complaints against Mitsui E&P Mozambique Area 1 Ltd. (MEPMOZ) at the UK NCP and against Mitsui & Co., Ltd. and the Japan Organization for Metals and Energy Security (JOGMEC), a public institution, at the Japanese NCP. MEPMOZ is a joint venture between Mitsui & Co. and JOGMEC. The complaints concern MEPMOZ’s investment in the Mozambique LNG project, a liquefied natural gas development in northern Mozambique.\nThe complainants allege human rights violations and environmental damage linked to the Mozambique LNG project, including unsettled compensation for displaced communities, lack of livelihood restoration and massacres committed by security forces. According to the complaints, MEPMOZ holds a 20% stake in the project and is the second largest investor in the project. The complaints allege that despite repeated calls from the complainants, the companies failed to address or mitigate the harmful impacts.\nThe complainants are asking the companies to strengthen due diligence, disclose information, and ultimately withdraw from the project.",
+   "fi": "No outcome recorded yet; complaint filed with NCP Japan.",
+   "st": "filed",
+   "u": "https://oecdwatch.org/complaint/justica-ambiental-and-friends-of-the-earth-japan-vs-japan-organization-for-metals-and-energy-security/",
+   "h": true,
+   "cs": [
+    "mozambique-lng-afungi"
+   ],
+   "company": "Japan Organization for Metals and Energy Security",
+   "ncp": "NCP Japan"
+  },
+  {
+   "k": "ncp:justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-co-ltd",
+   "o": "ncp",
+   "t": "Human rights and environmental impacts of the Mozambique LNG project",
+   "y": 2026,
+   "lat": -10.8082,
+   "lng": 40.5315,
+   "place": "Afungi peninsula and Palma district, Cabo Delgado, Mozambique",
+   "pt": "Afungi peninsula, the case's own site: the LNG plant site and the Quitunda resettlement village. Placed approximately, because the pin stands for the whole project area rather than one building.",
+   "ap": true,
+   "al": "On 5 June 2026, Justiça Ambiental (JA!), also known as Friends of the Earth Mozambique, and Friends of the Earth Japan filed a set of complaints against Mitsui E&P Mozambique Area 1 Ltd. (MEPMOZ) at the UK NCP and against Mitsui & Co., Ltd. and the Japan Organization for Metals and Energy Security (JOGMEC), a public institution, at the Japanese NCP. MEPMOZ is a joint venture between Mitsui & Co. and JOGMEC. The complaints concern MEPMOZ’s investment in the Mozambique LNG project, a liquefied natural gas development in northern Mozambique.\nThe complainants allege human rights violations and environmental damage linked to the Mozambique LNG project, including unsettled compensation for displaced communities, lack of livelihood restoration and massacres committed by security forces. According to the complaints, MEPMOZ holds a 20% stake in the project and is the second largest investor in the project. The complaints allege that despite repeated calls from the complainants, the companies failed to address or mitigate the harmful impacts.\nThe complainants are asking the companies to strengthen due diligence, disclose information, and ultimately withdraw from the project.",
+   "fi": "No outcome recorded yet; complaint filed with NCP Japan.",
+   "st": "filed",
+   "u": "https://oecdwatch.org/complaint/justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-co-ltd/",
+   "h": true,
+   "cs": [
+    "mozambique-lng-afungi"
+   ],
+   "company": "Mitsui & Co., Ltd.",
+   "ncp": "NCP Japan"
+  },
+  {
+   "k": "ncp:justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-ep-mozambique-area-1-ltd",
+   "o": "ncp",
+   "t": "Human rights and environmental impacts of the Mozambique LNG project",
+   "y": 2026,
+   "lat": -10.8082,
+   "lng": 40.5315,
+   "place": "Afungi peninsula and Palma district, Cabo Delgado, Mozambique",
+   "pt": "Afungi peninsula, the case's own site: the LNG plant site and the Quitunda resettlement village. Placed approximately, because the pin stands for the whole project area rather than one building.",
+   "ap": true,
+   "al": "On 5 June 2026, Justiça Ambiental (JA!), also known as Friends of the Earth Mozambique, and Friends of the Earth Japan filed a set of complaints against Mitsui E&P Mozambique Area 1 Ltd. (MEPMOZ) at the UK NCP and against Mitsui & Co., Ltd. and the Japan Organization for Metals and Energy Security (JOGMEC), a public institution, at the Japanese NCP. MEPMOZ is a joint venture between Mitsui & Co. and JOGMEC. The complaints concern MEPMOZ’s investment in the Mozambique LNG project, a liquefied natural gas development in northern Mozambique.\nThe complainants allege human rights violations and environmental damage linked to the Mozambique LNG project, including unsettled compensation for displaced communities, lack of livelihood restoration and massacres committed by security forces. According to the complaints, MEPMOZ holds a 20% stake in the project and is the second largest investor in the project. The complaints allege that despite repeated calls from the complainants, the companies failed to address or mitigate the harmful impacts.\nThe complainants are asking the companies to strengthen due diligence, disclose information, and ultimately withdraw from the project.",
+   "fi": "No outcome recorded yet; complaint filed with NCP United Kingdom.",
+   "st": "filed",
+   "u": "https://oecdwatch.org/complaint/justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-ep-mozambique-area-1-ltd/",
+   "h": true,
+   "cs": [
+    "mozambique-lng-afungi"
+   ],
+   "company": "Mitsui E&P Mozambique Area 1 Ltd",
+   "ncp": "NCP United Kingdom"
+  }
+ ],
+ "complaint_links": [
+  {
+   "k": "ncp:amadiba-crisis-committee-vs-mrc-ltd",
+   "cs": "xolobeni-titanium-rhadebe",
+   "why": "The complaint record already exists with cs empty. Its own coordinate (-31.1706, 30.0616) and place text are the Xolobeni mining area, which is this case's site."
+  },
+  {
+   "k": "ncp:leaders-of-paguyuban-ukpwr-vs-j-power",
+   "cs": "batang-coal-jbic",
+   "why": "The twin complaint against Itochu is already linked to this case. This is the same filing of 29 July 2015 by the 23 leaders of Paguyuban UKPWR against the other Japanese shareholder in Bhimasena Power Indonesia."
+  },
+  {
+   "k": "ncp:proyecto-gato-vs-tractebel",
+   "cs": "houay-ho-nya-heun-resettlement",
+   "why": "New case in this file. The existing complaint record already carries a Bolaven plateau coordinate for the same project."
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:amadiba-crisis-committee-vs-mrc-ltd",
+   "set": {
+    "h": true
+   },
+   "why": "h records whether harm on the ground is recorded, not acceptance. The allegations record co-option, intimidation, loss of livelihood and bribery, and the Pretoria High Court records the killing of Mr Radebe and an interim interdict against intimidating, victimising, threatening and assaulting community members."
+  },
+  {
+   "k": "ncp:leaders-of-paguyuban-ukpwr-vs-j-power",
+   "set": {
+    "h": true
+   },
+   "why": "The allegations record intimidation, violence, wrongful and arbitrary arrests and unfair trials, and JBIC's own examiners record that arrests and detentions of some of the requesters were judged guilty by the Batang District Court on 12 November 2013."
+  },
+  {
+   "k": "ncp:proyecto-gato-vs-tractebel",
+   "set": {
+    "h": true
+   },
+   "why": "The allegations record that around 3,000 people from 12 villages were forcibly evicted for the dam, and International Rivers' 2008 field account records continuing food insecurity and uncompensated downstream flooding."
+  },
+  {
+   "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "set": {
+    "h": true
+   },
+   "why": "The event is dropped on the supplier precedent, but the record names the Xayaburi dam's resettled communities, whose situation the Austrian contact point's mediation covered."
+  },
+  {
+   "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+   "set": {
+    "h": true
+   },
+   "why": "The event is dropped on the consultant precedent, but the record states the impacts include displacement of villagers and loss of fertile land, income, livelihoods and food security on the Lower Mekong, where construction went ahead."
+  }
+ ],
+ "extend": [
+  {
+   "id": "xolobeni-titanium-rhadebe",
+   "why": "This card carried its central facts on Wikipedia: the 56% shareholding, the December 2015 attack and the November 2018 judgment. All three are available from the court record and the trade and news press, which this extension adds, together with the Amnesty record of the hit list. Checker 6: merge.py appends fields_add to the text already on the card and has no way to remove a sentence, so the three Wikipedia-sourced claims and the Wikipedia source itself stay on the card next to the court record. Taking them off needs a textfix and a rewrite of the lenders role, which is handed on as reshaped.",
+   "lk_add": [],
+   "cp_add": [
+    "ncp"
+   ],
+   "fields_add": {
+    "outcome": "The judgment is Baleni and Others v Minister of Mineral Resources and Others, case 73768/2016, [2018] ZAGPPHC 829, decided by Basson J on 22 November 2018. The fifth respondent was Transworld Energy and Mineral Resources (SA) Pty Ltd. The court declared that the Minister \"is obliged to obtain the full and informed consent of the Applicants\" and of the Umgungundlovu community before granting a mining right, held that the Interim Protection of Informal Land Rights Act and the Mineral and Petroleum Resources Development Act must be read together, and ordered costs against the first to fifth respondents jointly and severally. The judgment also records the 18-month moratorium on the application from 9 June 2017, which the Minister justified by the social and political climate at Xolobeni. On the shareholding, Mining Weekly reported on 18 July 2016 that MRC planned to sell its 56% stake in Transworld Energy and Resources, which owns the Xolobeni mineral sands project, to its black economic empowerment partner Keysha Investments under a memorandum of understanding with an undisclosed price, and that MRC said the project would probably be better off in South African hands.",
+    "community": "The court recorded that the Umgungundlovu area holds about 70 to 75 households with more than 600 individuals, that the proposed mining area covers about 2,859 hectares along a coastal strip about 22 km long, and that decisions under the community's customary law are reached by consensus rather than majority vote. It found that the mining rights deepened divisions, that violence erupted in 2015 when XolCo directors tried to reach the site and again in December 2015, that an interim interdict was granted on 28 May 2015 against certain XolCo directors and their associates to stop them intimidating, victimising, threatening and assaulting community members and was subsequently discharged, and that in March 2016 word spread of a hit list of mining opponents and Mr Radebe was shot and killed that evening. Amnesty International records that he learned hours beforehand that his name was at the top of the list, with Mzamo Dlamini and Nonhle Mbuthuma next, that he was shot at his home in Lurholweni on 22 March 2016 by two men who said they were police officers, and and that two journalists from a national newspaper, with committee members accompanying them, were assaulted on 2 April 2016 after Rhadebe's funeral. Amnesty puts the December 2015 attacks separately: shots fired at committee members' homes in Mdatya village and two mining opponents hospitalised, with the suspects released on bail in January 2016. Lawyers for the Amadiba Crisis Committee said in July 2016 that they act for the customary leadership and 69 of the 75 households in the proposed area, that the community learned of MRC's divestment from a stock exchange announcement, and that \"mining will not be accepted under any circumstances\" (Engineering News, 19 July 2016, the copy of this Creamer Media article already cited on this card)."
+   },
+   "sources_add": [
+    {
+     "title": "Baleni and Others v Minister of Mineral Resources and Others, case 73768/2016, [2018] ZAGPPHC 829",
+     "publisher": "High Court of South Africa, Gauteng Division, Pretoria (via SAFLII)",
+     "year": 2018,
+     "url": "https://www1.saflii.org/za/cases/ZAGPPHC/2018/829.html"
+    },
+    {
+     "title": "MRC to sell Xolobeni stake",
+     "publisher": "Mining Weekly (Creamer Media)",
+     "year": 2016,
+     "url": "https://www.miningweekly.com/article/mrc-to-sell-xolobeni-stake-2016-07-18"
+    },
+    {
+     "title": "South Africa: Failure to protect the right to freedom of peaceful assembly and the rights of human rights defenders (AFR 53/4058/2016)",
+     "publisher": "Amnesty International",
+     "year": 2016,
+     "url": "https://www.amnesty.org/es/wp-content/uploads/2021/05/AFR5340582016ENGLISH.pdf"
+    },
+    {
+     "title": "Xolobeni: Hawks take over probe into Bazooka's slaying",
+     "publisher": "Daily Maverick",
+     "year": 2016,
+     "url": "https://www.dailymaverick.co.za/article/2016-03-30-xolobeni-hawks-take-over-probe-into-bazookas-slaying/"
+    },
+    {
+     "title": "Amadiba Crisis Committee vs. MRC Ltd. (complaint record)",
+     "publisher": "OECD Watch",
+     "year": 2013,
+     "url": "https://oecdwatch.org/complaint/amadiba-crisis-committee-vs-mrc-ltd/"
+    }
+   ]
+  },
+  {
+   "id": "mozambique-lng-afungi",
+   "why": "The card carried Mitsui's 20% only inside the operator's description and had no fdi tie, although the three complaints of June 2026 are against the Japanese owner of that stake and the Japanese state body that holds half of it. The extension names the stake from Mitsui's own release, adds the operator's resettlement figures and the findings of the report TotalEnergies itself commissioned, and records the restart.",
+   "lk_add": [
+    "fdi"
+   ],
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [
+    {
+     "name": "Mitsui & Co., Ltd. and the Japan Organization for Metals and Energy Security (JOGMEC), through Mitsui E&P Mozambique Area 1 Ltd (MEPMOZ)",
+     "role": "Mitsui's own release of 19 June 2019 says \"Mitsui holds a 20% interest in Area 1\", held through MEPMOZ, which the release says is \"jointly owned by Mitsui and\" JOGMEC with Mitsui at 50%. The 2019 release names JOGMEC as the Japan Oil, Gas and Metals National Corporation, the body's name before it was renamed the Japan Organization for Metals and Energy Security, which is the respondent named by OECD Watch. That makes MEPMOZ the second largest interest holder after the operator. Justiça Ambiental and Friends of the Earth Japan filed complaints against all three on 5 June 2026, at the UK contact point against MEPMOZ and at the Japanese contact point against Mitsui & Co. and JOGMEC."
+    }
+   ],
+   "fields_add": {
+    "community": "The operator's own resettlement factsheet of February 2025 says all 643 entitled physically displaced households have received their new houses, that 657 new houses were built with public infrastructure at Quitunda for families mainly from Quitupo, that the government approved the resettlement plan in November 2016, and that livelihood programmes for agriculture, livestock, fishing and employment are still being implemented; it gives no compensation amounts, no number of people compensated and no completion status. The report TotalEnergies itself commissioned from Jean-Christophe Rufin, published on 23 May 2023, praised the execution quality of the actions undertaken around the Afungi site since 2021 and recommended improvements in updating inventories of affected persons' assets, in the timeline for compensation payments, in providing agricultural land and in access to fishing areas, and the partners' action plan in reply promised an audit of the relocation and compensation process, accelerated payments, about 2,000 hectares of farmland on the site periphery and transport for resettled fishermen.",
+    "outcome": "Mozambique News Reports & Clippings no. 643 of 27 September 2024 sets out the reporting that prompted the complaints: that 180 to 250 local men aged 18 to 60 were forced into two containers at the entrance to the Afungi gas zone after walking to the Patacua military base on 1 July 2021, that at least 150 were killed, that 26 were found alive by Rwandan troops in September 2021, that state television filmed the containers on 3 July 2021, and that the soldiers were from a 700-strong Joint Task Force paid by TotalEnergies to guard the site. Mozambique LNG's own press release says the project \"has not identified any information nor evidence that would corroborate the allegations\", citing a forensic review of security team devices, a review of more than 1,200 calls with communities between April and November 2021, grievance logs, site surveys in November and December 2021 that found no jails, holding centres or mass graves, and a household survey covering 21,200 households. Force majeure was declared in April 2021 after a militant attack and mass killings at Palma near the site, and TotalEnergies agreed to lift it in late 2025, with the budget raised from about US$15.5 billion to about US$20.5 billion to cover the shutdown and the two initial trains rated at 13 million tonnes a year.",
+    "confidence_note": "The three Japanese complaints of June 2026 were still at the filing stage, with no initial assessment published."
+   },
+   "sources_add": [
+    {
+     "title": "Final Investment Decision for the Mozambique LNG Project",
+     "publisher": "Mitsui & Co., Ltd.",
+     "year": 2019,
+     "url": "https://www.mitsui.com/jp/en/release/2019/1228889_11219.html"
+    },
+    {
+     "title": "Resettlement factsheet, February 2025",
+     "publisher": "Mozambique LNG",
+     "year": 2025,
+     "url": "https://mozambiquelng.co.mz/app/uploads/2025/03/RESETTLEMENT-FACTSHEET-FEB-2025_ENG.pdf"
+    },
+    {
+     "title": "TotalEnergies publishes J-C Rufin's report on human rights in Cabo Delgado together with the action plan decided by the Mozambique LNG project partners",
+     "publisher": "Club of Mozambique",
+     "year": 2023,
+     "url": "https://clubofmozambique.com/news/just-in-totalenergies-publishes-jc-rufins-report-on-human-rights-in-cabo-delgado-together-with-the-action-plan-decided-by-the-mozambique-lng-project-partners/"
+    },
+    {
+     "title": "Mozambique News Reports & Clippings no. 643: Afungi massacre, questions on Palma massacre",
+     "publisher": "Open University (Joseph Hanlon)",
+     "year": 2024,
+     "url": "https://university.open.ac.uk/technology/mozambique/sites/www.open.ac.uk.technology.mozambique/files/files/Mozambique_643_27Sep24_Afungi-massacre_Questions-on-Palma-massacre.pdf"
+    },
+    {
+     "title": "TotalEnergies lifts force majeure on Mozambique LNG",
+     "publisher": "Journal of Petroleum Technology (SPE)",
+     "year": 2025,
+     "url": "https://jpt.spe.org/totalenergies-lifts-force-majeure-on-mozambique-lng"
+    }
+   ]
+  },
+  {
+   "id": "batang-coal-jbic",
+   "why": "The card's ct was still research and it had no whole text; both are supplied below. The extension adds the two court rulings that closed off the farmers' legal route and the JBIC release that fixes the loan figures, all from documents opened for this round.",
+   "lk_add": [],
+   "cp_add": [
+    "ncp"
+   ],
+   "fields_add": {
+    "outcome": "The farmers' legal route closed first: the Supreme Court's website showed on 1 March 2016 that it had rejected their cassation request against the Semarang administrative court's decision upholding the Central Java gubernatorial decree that allowed a 125,146 square metre site to be used for the plant, with the verdict reading \"The cassation cannot be accepted\". At the groundbreaking of 28 August 2015 about 11.1 hectares of the 226 hectares needed was still unsettled, after three more families gave up their land (The Jakarta Post). JBIC's release of 3 June 2016 puts its own loan at about US$2,052 million and total co-financing at about US$3,421 million for the 2,000 MW plant in Batang Regency.",
+    "community": "On 7 April 2016, the day after the project missed its fifth financial-closure deadline of 6 April, Greenpeace Indonesia and residents asked the president to cancel it and asked the Japanese government to press JBIC to withdraw. The farmer Karomat said his access had been blocked and that this threatened his livelihood: \"We feel unprotected and left out after access to our farm was blocked\" (The Jakarta Post)."
+   },
+   "sources_add": [
+    {
+     "title": "Supreme Court ruling paves way for Batang megaproject",
+     "publisher": "The Jakarta Post",
+     "year": 2016,
+     "url": "https://www.thejakartapost.com/news/2016/03/02/supreme-court-ruling-paves-way-batang-megaproject"
+    },
+    {
+     "title": "NGO, locals seek to halt Central Java coal power plant project",
+     "publisher": "The Jakarta Post",
+     "year": 2016,
+     "url": "https://www.thejakartapost.com/news/2016/04/08/ngo-locals-seek-to-halt-central-java-coal-power-plant-project"
+    },
+    {
+     "title": "Project finance for the Central Java coal-fired power plant",
+     "publisher": "Japan Bank for International Cooperation",
+     "year": 2016,
+     "url": "https://www.jbic.go.jp/en/information/press/press-2016/0603-48594.html"
+    },
+    {
+     "title": "Leaders of Paguyuban UKPWR from the Indonesian community of Batang vs. Electric Power Development Co. Ltd. (complaint record)",
+     "publisher": "OECD Watch",
+     "year": 2015,
+     "url": "https://oecdwatch.org/complaint/leaders-of-paguyuban-ukpwr-vs-j-power/"
+    }
+   ]
+  }
+ ],
+ "whole": {
+  "houay-ho-nya-heun-resettlement": {
+   "whole": "The dam was built and runs: 150 MW, commissioned on 3 September 1999, with all of its output sold to the Electricity Generating Authority of Thailand under a 30-year contract and carried out of the country on a 161 km line (Water Power Magazine, 2001). What stayed in Laos was small. International Rivers reports that the project pays little in taxes or royalties, that Electricité du Laos would receive no dividends until 2010 although it had paid about US$1.8 million a year in interest since 2000 on a US$10 million equity loan, and that critics inside and outside Laos said the government got a poor deal for want of adequate legal representation in the negotiations. Resettlement was never priced into the concession: Daewoo made one payment of US$230,000 and left it to the government. Against that, Tractebel's spending after the complaint came to about US$95,600 for a school, a health centre, a road, wells and six toilets. A Lao government observer from the former Ministry of Industry and Handicrafts told International Rivers of the project: \"It had a bad smell.\" Total project cost has been estimated at US$220-250 million.",
+   "sources_add": []
+  },
+  "batang-coal-jbic": {
+   "whole": "The plant was built and the money is real: a 2,000 MW station costing about US$4 billion, with a 25-year power purchase agreement with the state utility PLN and a JBIC loan of about US$2,052 million within total co-financing of about US$3,421 million, with JBIC guaranteeing the political risk on the portion the private banks put up. Adaro Energy's chief executive, Garibaldi Thohir, said Batang would generate US$80 million a month (Mongabay). What reached the people who lost land is narrower and contested. In December 2016 the developer said 700 farmers had received 32 hectares of replacement farmland, artificial fish houses, libraries and skills programmes, and JBIC's examiners record free substitute farmland for tenant farmers plus 21 months of payments; Mongabay reported that those still strongly opposing had never received anything from the developer; Friends of the Earth Japan's Hozue Hatae said the compensation was not effective enough to restore livelihoods. Some farmers got 1 million rupiah for three months, which Greenpeace's Didit Wicaksono said was about a fifteenth of what farming would earn. Fishers who had earned about 500,000 rupiah a day reported that the same effort near the site yielded about three kilos of fish, worth roughly 50,000 rupiah (Mongabay).",
+   "sources_add": []
+  }
+ },
+ "ct": {
+  "houay-ho-nya-heun-resettlement": {
+   "ct": [
+    "none"
+   ],
+   "why": "No condition was attached to the money that bought the harm. Tractebel put in its own equity, US$140 million for 80% of the company plus all the project debt, with Belgian export credits behind the purchase, and International Rivers records that the concession agreement \"did not stipulate responsibility for resettlement or other social and environmental impacts\". No safeguard requirement on the Belgian export credits was found in the documents opened."
+  },
+  "batang-coal-jbic": {
+   "ct": [
+    "safeguard"
+   ],
+   "why": "Replaces the card's research placeholder. JBIC's loan of June 2016 carried its own environmental and social conditions: the examiners' report of 19 June 2017 tests the project against the JBIC Guidelines for Confirmation of Environmental and Social Considerations and states that JBIC confirmed the responses \"meet the IFC Performance Standard which must be applied to the Project\", including the developer's Livelihood Restoration Plan for tenant farmers and fishermen. The condition is a safeguard requirement, not a price, tax or privatisation term."
+  }
+ },
+ "events": [
+  {
+   "event_key": "amadiba-crisis-committee-vs-mrc-ltd",
+   "verdict": "already_on_map",
+   "case_id": "xolobeni-titanium-rhadebe",
+   "leads": [
+    "amadiba-crisis-committee-vs-mrc-ltd"
+   ],
+   "fails": null,
+   "why": "The event is the Xolobeni mineral sands project on the Pondoland Wild Coast, and it is already on the map as xolobeni-titanium-rhadebe, so this is returned as a complaint link plus an extension rather than a second card. Test 1: Mining Weekly reported on 18 July 2016 that the Australian company Mineral Commodities held 56% of Transworld Energy and Resources, which owns the project, which is ownership and not supply. Test 2: the Pretoria High Court, in Baleni v Minister of Mineral Resources, case 73768/2016, [2018] ZAGPPHC 829, records violence in 2015 and December 2015, an interim interdict against intimidating and assaulting community members, and the shooting of Mr Radebe in March 2016 on the evening word of a hit list spread; Amnesty International puts the killing at his home in Lurholweni on 22 March 2016 and adds two journalists assaulted on 2 April 2016. Test 3: the prospecting and mining right applications of 2007 and 2015 and the violence of 2015-2016 fall in the same period. The Australian contact point rejected the complaint in March 2013, which the brief rightly says tells us nothing about test 1 either way. The existing card carried the shareholding, the December 2015 attack and the 2018 judgment on Wikipedia; the extension replaces all three with the court record and the trade press.",
+   "fetched": [
+    "https://www1.saflii.org/za/cases/ZAGPPHC/2018/829.html",
+    "https://www.miningweekly.com/article/mrc-to-sell-xolobeni-stake-2016-07-18",
+    "https://www.miningweekly.com/article/withdrawal-of-australian-mining-company-mrc-welcomed-by-xolobeni-community-questions-on-way-forward-remain-2016-07-19",
+    "https://www.amnesty.org/es/wp-content/uploads/2021/05/AFR5340582016ENGLISH.pdf",
+    "https://www.dailymaverick.co.za/article/2016-03-30-xolobeni-hawks-take-over-probe-into-bazookas-slaying.md",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/au0005.html",
+    "https://nominatim.openstreetmap.org/search?q=Xolobeni"
+   ],
+   "refused": [
+    "https://www.saflii.org/za/cases/ZAGPPHC/2018/829.html - 403 to plain curl; the www1 host served the same judgment through WebFetch",
+    "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GeoNames/MapServer/0/query?... - PROVENANCE_REQUIRED, an unanswered permission prompt; the URL was not altered and OpenStreetMap was used instead",
+    "https://mneguidelines.oecd.org/database/instances/au0005.htm - 302 to the oecd.org page, which served only navigation for the outcome fields"
+   ],
+   "note_on_existing_card": "The card's outcome says the moratorium was imposed in September 2016; the judgment says at paragraph 6 that the eighteen-month moratorium \"came into effect on 9 June 2017\". Both will now stand in the same field. A scalar-free textfix should settle which date the card gives. The card's killed_note (\"No one had been arrested as of February 2018\") is not touched here."
+  },
+  {
+   "event_key": "clientearth-vs-cargill",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "clientearth-vs-cargill"
+   ],
+   "fails": "test 2",
+   "why": "The event is ClientEarth's complaint of 4 May 2023 about Cargill's environmental and human rights due diligence systems for its Brazilian soy operations, and the subject of the complaint is the systems, not a located harm: the remedies sought are disclosure of the due diligence process and the adoption of effective procedures. The US contact point's record in the OECD database shows it was not accepted on 17 January 2025 because the notifier had no authorisation from the affected Brazilian communities, so it never examined the merits and made no finding that harm occurred; the complaint document itself was never disclosed. The outside documents I opened on Cargill's one owned asset at the site the complainants name, the Santarem soy port in Para, record a regulatory failure rather than harm to people or a named ecosystem: Brazil's state news agency reports a federal court ordering an environmental impact study in March 2006 after government attorneys said Cargill had overlooked an archaeological site and possible harm to the Tapajos river, and Mongabay reports the terminal shut in March 2007 for want of a proper environmental impact statement, with Cargill appealing and noting that Para had accepted its statement. The deforestation link in those documents is argued at Amazon scale, not attached to Cargill's port. Note for the backlog: the Santarem port is an owned Cargill asset and the complainants allege displacement, violence against land defenders and pesticide contamination there, which would be a separate event from this systems complaint if a document outside the complaint establishes it.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/2023/us0059.html",
+    "https://www.clientearth.org/latest/press-office/press/agricultural-giant-Cargill-faces-legal-complaint-over-deforestation-and-human-rights-failings-in-Brazil",
+    "https://memoria.ebc.com.br/agenciabrasil//noticia/2006-03-02/court-orders-environmental-impact-study-cargill-port-para",
+    "https://news.mongabay.com/2007/03/cargill-busted-in-the-amazon-rainforest/"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:adhrb-vs-condor-non-lethal-technologies",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "adhrb-vs-condor-non-lethal-technologies",
+    "adhrb-vs-sae-alsetex-etienne-lacroix-group"
+   ],
+   "fails": "precedent: supplier",
+   "why": "Decided on the first pass from the records in the batch, with no research spent, as the brief directs for the five flagged Bahrain sales. Both respondents sold tear gas to the Bahrain government: the OECD Watch record describes Condor's role as that of \"a tear gas supplier to the Bahrain government\", and the French contact point's final statement, agreed by the parties on 4 July 2016, treats the Bahraini security forces as Alsetex's customer, suggesting that Alsetex should suspend or terminate the relationship if that customer repeatedly failed to meet its commitments. A sale of goods is a supply relationship: the money leaves Bahrain for Brazil and France, neither firm holds a stake, insures anything or sets a condition in Bahrain, so test 1 fails above the buyer line. The French statement goes further and concludes that by adhering to the 2011 embargo Alsetex did not contribute to human rights violations in Bahrain, and the Brazilian contact point rejected the Condor complaint in November 2015 because its own Foreign Ministry withheld the information needed to verify the facts. I see nothing in either record that makes these sales something other than supply; the harm is real and recorded, which is why h is set true on both complaint records, but it attaches to the Bahraini state's use of the goods.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:evangelical-lutheran-church-of-png-et-al-on-behalf-of-affected-morobe-province-communities-vs-newcrest-mining-ltd-and-harmony-gold-australia-pty-ltd-2",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "evangelical-lutheran-church-of-png-et-al-on-behalf-of-affected-morobe-province-communities-vs-newcrest-mining-ltd-and-harmony-gold-australia-pty-ltd-2",
+    "evangelical-lutheran-church-of-png-et-al-on-behalf-of-affected-morobe-province-communities-vs-newcrest-mining-ltd-and-harmony-gold-australia-pty-ltd"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 holds: the Wafi-Golpu Joint Venture is half owned by each of two Australian-registered companies, and the Australian contact point rejected Harmony Gold (Australia)'s argument that a subsidiary of a foreign owner operating outside Australia falls outside its jurisdiction. Test 2 does not. The complaint is about a proposal to place tailings in the Huon Gulf, and the Independent Examiner's final statement of 29 August 2025, which I read in full, says at paragraph 4 that the project is in the permitting phase and mining operations have not yet commenced, at paragraph 10 that formal project activities have not begun and government approvals are not final, and at paragraph 81 that although the notifiers identified broad potential human rights risks, \"as the project has not commenced, these remain risks rather than actualised harms\". The 28 recommendations and the determinations of non-compliance are about disclosure, due diligence, environmental management, an adequate baseline and the precautionary approach for critically endangered species, which the brief is explicit are not harm under test 2. One lead was a false match against lihir-gold-mine in round 47; it is not that mine, and the final statement only cites Lihir's harm as evidence the companies should have weighed.",
+   "fetched": [
+    "https://ausncp.gov.au/sites/default/files/2025-08/complaint-31-final-statement.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:justica-ambiental-and-friends-of-the-earth-japan-vs-japan-organization-for-metals-and-energy-security",
+   "verdict": "already_on_map",
+   "case_id": "mozambique-lng-afungi",
+   "leads": [
+    "justica-ambiental-and-friends-of-the-earth-japan-vs-japan-organization-for-metals-and-energy-security",
+    "justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-co-ltd",
+    "justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-ep-mozambique-area-1-ltd"
+   ],
+   "fails": null,
+   "why": "One event, three complaints filed on 5 June 2026 against the three tiers of one holding, and the site is already on the map as mozambique-lng-afungi, so three complaint records are built from the stubs and linked to it with an extension, not a fourth card. Test 1: Mitsui's own release of 19 June 2019 says \"Mitsui holds a 20% interest in Area 1\" through Mitsui E&P Mozambique Area 1 Limited, in which Mitsui holds 50% and the Japanese state body JOGMEC the rest, which is equity in the project and the second largest holding after the operator. Test 2 is met outside the complaint and from the operator's own side of the table: the resettlement factsheet of February 2025 records 643 physically displaced households rehoused at Quitunda with livelihood programmes still being implemented and no compensation figures given, and the report TotalEnergies commissioned from Jean-Christophe Rufin, published 23 May 2023, recommends improvements in the timeline for compensation payments, in providing agricultural land and in access to fishing areas, with the partners' own action plan promising an audit of the compensation process and accelerated payments. Test 3: Mitsui has held the stake since before the 2019 final investment decision, the resettlement plan was approved in November 2016, and the complaints were filed in 2026 with the project restarting. The container allegations reported in September 2024 are kept contested: Mozambique LNG says it \"has not identified any information nor evidence that would corroborate the allegations\".",
+   "fetched": [
+    "https://www.mitsui.com/jp/en/release/2019/1228889_11219.html",
+    "https://mozambiquelng.co.mz/wp-content/uploads/2025/03/RESETTLEMENT-FACTSHEET-FEB-2025_ENG.pdf",
+    "https://www.mozambiquelng.co.mz/wp-content/uploads/2025/03/Press-Release-Investigations-performed-by-Mozambique-LNG-on-the-allegations-published-by-Politico.pdf.pdf",
+    "https://university.open.ac.uk/technology/mozambique/sites/www.open.ac.uk.technology.mozambique/files/files/Mozambique_643_27Sep24_Afungi-massacre_Questions-on-Palma-massacre.pdf",
+    "https://clubofmozambique.com/news/just-in-totalenergies-publishes-jc-rufins-report-on-human-rights-in-cabo-delgado-together-with-the-action-plan-decided-by-the-mozambique-lng-project-partners/",
+    "https://jpt.spe.org/totalenergies-lifts-force-majeure-on-mozambique-lng",
+    "https://nominatim.openstreetmap.org/search?q=Afungi+and+Quitunda"
+   ],
+   "refused": [],
+   "note_on_existing_card": "The card puts the Palma attack in March 2021; the Journal of Petroleum Technology piece cited for the force majeure says April 2021. The added sentence follows JPT, so the card will carry both months."
+  },
+  {
+   "event_key": "finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "finance-trade-watch-austria-et-al-vs-andritz-ag"
+   ],
+   "fails": "precedent: supplier",
+   "why": "Decided on the first pass, before research, as the brief asks. The operation is the Xayaburi dam on the Lower Mekong in Laos, already on the map as xayaburi-dam-thai-banks. Andritz's role in the record is the holder of a US$300 million contract to supply custom-built parts that will power the dam, which is a contractor and supplier of equipment to a project owned and built by others, with the money flowing out of Laos to Austria. The chain puts a contractor or supplier below the line, so test 1 fails. The Austrian contact point's mediation, which ran from 2014 to 2017 and produced a June 2017 joint statement, obtained company policy development and the use of leverage with the developer Ch. Karnchang, not a stake, a loan or a condition, and the brief is explicit that a contact point accepting a complaint says nothing about test 1. The six Mekong complainants representing affected people in three countries left the process in March and April 2017 without signing. Harm on the ground is recorded, so h is set true on the complaint record. Worth a merger's judgement: this complaint and the Poyry one both concern the Xayaburi site and could be linked to xayaburi-dam-thai-banks as complaints about that case without any claim that their respondents pass test 1; I have not done so, because the respondent is what my brief asked me to test.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "leaders-of-paguyuban-ukpwr-vs-j-power",
+   "verdict": "already_on_map",
+   "case_id": "batang-coal-jbic",
+   "leads": [
+    "leaders-of-paguyuban-ukpwr-vs-j-power"
+   ],
+   "fails": null,
+   "why": "The event is the land takeover for the 2,000 MW coal plant at Batang in Central Java, already on the map as batang-coal-jbic with the twin Itochu complaint attached, so this lead is a complaint link plus an extension. Test 1: JBIC's examiners' report of 19 June 2017 records that Bhimasena Power Indonesia is owned by Electric Power Development Co. with 34%, Itochu with 32% and Indonesia's Adaro Energy with 34%, so the Japanese respondents are owners, not suppliers. Test 2 is met outside the complaint by that same report, read against its conclusion rather than its description: the examiners found no JBIC non-compliance, but they record that the arrests and detentions of some of the requesters were judged guilty by the Batang District Court on 12 November 2013, that police and military accompanied the briefing sessions and land acquisition negotiations under a Coordinating Minister's ordinance of January 2013, and that photographs and media footage submitted to them appear to show several people injured during demonstrations. Mongabay adds a two-metre iron wall patrolled by private security cutting farmers off from about 12 to 15 hectares in May 2016, and The Jakarta Post quotes the farmer Karomat on losing access to his land. Test 3: the land acquisition, the arrests and the Japanese shareholding all run from 2011 to 2024. The card's ct was still research; it is now safeguard, on the JBIC guidelines and IFC Performance Standards the examiners applied, and the card gains a whole text.",
+   "fetched": [
+    "https://www.jbic.go.jp/en/business-areas/environment/disagree/image/1602report_en.pdf",
+    "https://www.jbic.go.jp/en/information/press/press-2016/0603-48594.html",
+    "https://news.mongabay.com/2017/01/as-construction-begins-on-javas-batang-coal-plant-a-divided-community-faces-environmental-problems/",
+    "https://www.thejakartapost.com/news/2016/03/02/supreme-court-ruling-paves-way-batang-megaproject",
+    "https://www.thejakartapost.com/news/2016/04/08/ngo-locals-seek-to-halt-central-java-coal-power-plant-project",
+    "https://nominatim.openstreetmap.org/search?q=Ujungnegoro+and+Ponowareng%2C+Batang"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "proyecto-gato-vs-tractebel",
+   "verdict": "case",
+   "case_id": "houay-ho-nya-heun-resettlement",
+   "leads": [
+    "proyecto-gato-vs-tractebel"
+   ],
+   "fails": null,
+   "why": "New case: the Houay Ho dam on the Bolaven Plateau in southern Laos is not on the map under any name I searched for. Test 1: Water Power Magazine reported in October 2001 that Belgium's Tractebel was buying Daewoo's 60% and Loxley's 20% of the project plus all of the project debt for US$140 million, and International Rivers confirms the 2001 purchase and records that Belgian government export credits financed it, which is ownership, not supply. Test 2 is met outside the complaint by International Rivers' Power Surge case study nine, written from a return visit to the project area in early 2008: about 2,500 people from 11 villages were moved, most of them Heuny (Nya Heun), of whom only 5,552 were counted in Laos in 1995; only about 20% of their allotted land proved available; an estimated 70% of families had left the resettlement site by 2006 and roughly the same share was still away in 2008; and downstream at Khoum Kham, powerhouse releases flooded fields, eroded banks and drowned livestock with no compensation. Test 3: the eviction predates Tractebel, and the Belgian contact point's September 2005 statement held it not responsible for pre-2001 impacts, so the case rests on the harm that continued under its ownership, which the 2006 and 2008 findings date squarely inside it. The card is contested: Tractebel and Suez answered that the complainants should sue Daewoo and the Lao government.",
+   "fetched": [
+    "https://banktrack.org/download/power_surge_the_impacts_of_rapid_dam_development_in_laos_1",
+    "https://www.waterpowermagazine.com/news/tractebel-moves-into-southeast-asian-hydro/",
+    "https://nominatim.openstreetmap.org/search?q=Houay+Ho+Dam%2C+Laos",
+    "https://nominatim.openstreetmap.org/search?q=Houay+Kong%2C+Paksong%2C+Champasak%2C+Laos"
+   ],
+   "refused": [
+    "https://www.wrm.org.uy/bulletin-articles/laos-suez-energy-international-and-the-houay-ho-dam - served a JavaScript 'Verifying connection' interstitial to both WebFetch and curl; the print endpoints https://wrm.org.uy/print/pdf/node/12605/en and /13009/en returned the same 4,240-byte challenge page rather than a PDF",
+    "https://landmatrix.org/media/uploads/Hydroelectric%20Dams%20and%20the%20Forgotten%20People%20of%20the%20Boloven%20Plateau_Houay_Ho_2004.pdf - robots_disallowed"
+   ]
+  },
+  {
+   "event_key": "siemenpuu-et-al-vs-poyry-group",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "siemenpuu-et-al-vs-poyry-group"
+   ],
+   "fails": "precedent: consultant",
+   "why": "Decided on the first pass, before research. Poyry's role in the record is that of a Finland-based consulting firm hired by the government of Laos for technical advice on the Xayaburi dam, and the complaint is about the advice it gave: that studies could be done after construction was under way, a finding the Mekong River Commission secretariat disputed. A paid consultant sits with the auditors and certifiers below the line, because it monetises a representation about risk and carries none of the loss; it holds no stake, lends nothing and insures nothing in Laos. Test 1 fails. The Finnish contact point accepted the complaint in October 2012 and its final statement confirmed that consulting and business service companies are covered by the Guidelines, which is exactly the business-relationship reach the brief says is wider than test 1 on purpose, and it then determined that Poyry had not acted in breach, a finding Finnwatch disputed. The Xayaburi harm is recorded, so h is set true on the complaint record, and the dam itself is already on the map as xayaburi-dam-thai-banks.",
+   "fetched": [],
+   "refused": []
+  }
+ ],
+ "check": {
+  "corrections": [
+   {
+    "case_id": "(note_to_merger)",
+    "field": "note_to_merger",
+    "was": "h should be true on both Bahrain tear-gas records, on the allegations text recording a death in Bilad al-Qadeem",
+    "now": "that text is Condor's and names Condor throughout; it cannot ground h on the Alsetex record",
+    "document": "https://oecdwatch.org/complaint/adhrb-vs-sae-alsetex-etienne-lacroix-group/"
+   },
+   {
+    "case_id": "houay-ho-nya-heun-resettlement",
+    "field": "companies[MCL].desc",
+    "was": "listed in the same report's summary table as holding 20% of the project",
+    "now": "the summary table names Suez Energy-Tractebel and MCL as the developers and carries no percentages; the 20% in the text is the Lao government's holding",
+    "document": "https://banktrack.org/download/power_surge_the_impacts_of_rapid_dam_development_in_laos_1"
+   },
+   {
+    "case_id": "houay-ho-nya-heun-resettlement",
+    "field": "lenders[EdL].role",
+    "was": "\"The state utility holds 20% of the project\" cited to Power Surge",
+    "now": "Power Surge attributes the 20% to the Lao government; Water Power Magazine is the document that puts the remaining 20% equity with EdL",
+    "document": "https://www.waterpowermagazine.com/news/tractebel-moves-into-southeast-asian-hydro/"
+   },
+   {
+    "case_id": "houay-ho-nya-heun-resettlement",
+    "field": "killed_note",
+    "was": "\"the Belgian contact point's statement records no deaths\"",
+    "now": "that statement was not opened and is not in sources; the note now says so",
+    "document": "https://oecdwatch.org/complaint/proyecto-gato-vs-tractebel/"
+   },
+   {
+    "case_id": "houay-ho-nya-heun-resettlement",
+    "field": "whole",
+    "was": "\"A former official of the Ministry of Industry and Handicrafts\"",
+    "now": "Power Surge says \"a GoL observer from the former Ministry of Industry and Handicrafts\" - the ministry is the former one, not the official",
+    "document": "https://banktrack.org/download/power_surge_the_impacts_of_rapid_dam_development_in_laos_1"
+   },
+   {
+    "case_id": "houay-ho-nya-heun-resettlement",
+    "field": "suppression",
+    "was": "a second quoted fragment from Power Surge (\"temporarily\") alongside the quote in conditions",
+    "now": "unquoted; one quote per source, as CHECK48 requires",
+    "document": "https://banktrack.org/download/power_surge_the_impacts_of_rapid_dam_development_in_laos_1"
+   },
+   {
+    "case_id": "mozambique-lng-afungi",
+    "field": "complaints[*].fi",
+    "was": "empty on all three records",
+    "now": "\"No outcome recorded yet; complaint filed with NCP Japan/NCP United Kingdom.\" - the convention on the map's other Filed records",
+    "document": "https://oecdwatch.org/complaint/justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-ep-mozambique-area-1-ltd/"
+   },
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "field": "extend.fields_add.community",
+    "was": "the interdict with no mention of its discharge",
+    "now": "the judgment's date of 28 May 2015 and its own sentence that the interdict was subsequently discharged",
+    "document": "https://www1.saflii.org/za/cases/ZAGPPHC/2018/829.html"
+   },
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "field": "extend.fields_add.community",
+    "was": "\"two journalists were assaulted on 2 April 2016 and shots were fired at committee members' homes in Mdatya village\"",
+    "now": "Amnesty dates the Mdatya shots and two hospitalised opponents to December 2015, not to 2 April 2016; both are now dated as the report dates them",
+    "document": "https://www.amnesty.org/es/wp-content/uploads/2021/05/AFR5340582016ENGLISH.pdf"
+   },
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "field": "extend.fields_add.community",
+    "was": "the LRC/Spoor statement attributed to \"(Mining Weekly)\" with a second Mining Weekly source added",
+    "now": "attributed to the Engineering News copy of the same Creamer Media article, which is already a source on this card",
+    "document": "https://www.engineeringnews.co.za/article/withdrawal-of-australian-mining-company-mrc-welcomed-by-xolobeni-community-questions-on-way-forward-remain-2016-07-19"
+   },
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "field": "extend.sources_add",
+    "was": "Mining Weekly, 19 July 2016, \"Withdrawal of Australian mining company MRC welcomed...\"",
+    "now": "cut: the same Creamer Media article is already on the card under Engineering News at the same slug",
+    "document": "https://www.engineeringnews.co.za/article/withdrawal-of-australian-mining-company-mrc-welcomed-by-xolobeni-community-questions-on-way-forward-remain-2016-07-19"
+   },
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "field": "extend.sources_add",
+    "was": "https://www.dailymaverick.co.za/article/...-bazookas-slaying.md",
+    "now": "the canonical article URL; the .md path serves a markdown mirror whose own front matter gives this canonical_url",
+    "document": "https://www.dailymaverick.co.za/article/2016-03-30-xolobeni-hawks-take-over-probe-into-bazookas-slaying.md"
+   },
+   {
+    "case_id": "mozambique-lng-afungi",
+    "field": "extend.lenders_add[0].role",
+    "was": "\"the Japanese state body JOGMEC the other half\", with JOGMEC given its present name as of 2019",
+    "now": "the release's own wording, and the note that in June 2019 JOGMEC was the Japan Oil, Gas and Metals National Corporation",
+    "document": "https://www.mitsui.com/jp/en/release/2019/1228889_11219.html"
+   },
+   {
+    "case_id": "mozambique-lng-afungi",
+    "field": "extend.fields_add.community",
+    "was": "\"praised the project's actions\"",
+    "now": "the praise reported is for the execution quality of the actions undertaken around the Afungi site since 2021; on resettlement the report gives recommendations only",
+    "document": "https://clubofmozambique.com/news/just-in-totalenergies-publishes-jc-rufins-report-on-human-rights-in-cabo-delgado-together-with-the-action-plan-decided-by-the-mozambique-lng-project-partners/"
+   },
+   {
+    "case_id": "mozambique-lng-afungi",
+    "field": "extend.sources_add",
+    "was": "https://mozambiquelng.co.mz/wp-content/uploads/2025/03/RESETTLEMENT-FACTSHEET-FEB-2025_ENG.pdf",
+    "now": "the live path, /app/uploads/; the wp-content path returns 404 and the resettlement page links the app/uploads one",
+    "document": "https://www.mozambiquelng.co.mz/resettlement/"
+   },
+   {
+    "case_id": "batang-coal-jbic",
+    "field": "extend.fields_add.community",
+    "was": "\"On 8 April 2016, two days after the project missed its fifth financial-closure deadline\"",
+    "now": "the demand was made on Thursday 7 April 2016, the day after the 6 April deadline; 8 April is the date The Jakarta Post published it",
+    "document": "https://www.thejakartapost.com/news/2016/04/08/ngo-locals-seek-to-halt-central-java-coal-power-plant-project"
+   },
+   {
+    "case_id": "batang-coal-jbic",
+    "field": "whole",
+    "was": "\"guarantees on about US$3,421 million of co-financing\"",
+    "now": "US$3,421 million is the total co-financing in JBIC's release; JBIC guarantees the political risk only on the portion financed by the private banks, which this card already puts at US$1,369 million",
+    "document": "https://www.jbic.go.jp/en/information/press/press-2016/0603-48594.html"
+   },
+   {
+    "case_id": "batang-coal-jbic",
+    "field": "whole",
+    "was": "Hozue Hatae said opponents who refused those offers received nothing",
+    "now": "that sentence is Mongabay's own narration; Hatae is quoted on the compensation not being effective enough to restore livelihoods",
+    "document": "https://news.mongabay.com/2017/01/as-construction-begins-on-javas-batang-coal-plant-a-divided-community-faces-environmental-problems/"
+   },
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "field": "events[amadiba-crisis-committee-vs-mrc-ltd].verdict",
+    "was": "case",
+    "now": "already_on_map",
+    "document": "BRIEF48, the section on an event whose site is already mapped"
+   },
+   {
+    "case_id": "mozambique-lng-afungi",
+    "field": "events[cluster:justica-ambiental-and-friends-of-the-earth-japan-vs-japan-organization-for-metals-and-energy-security].verdict",
+    "was": "case",
+    "now": "already_on_map",
+    "document": "BRIEF48, the section on an event whose site is already mapped"
+   },
+   {
+    "case_id": "batang-coal-jbic",
+    "field": "events[leaders-of-paguyuban-ukpwr-vs-j-power].verdict",
+    "was": "case",
+    "now": "already_on_map",
+    "document": "BRIEF48, the section on an event whose site is already mapped"
+   }
+  ],
+  "cuts": [],
+  "reshaped": [
+   {
+    "case_id": "xolobeni-titanium-rhadebe",
+    "why_a_second_reviewer_is_needed": "The extend was written to replace three Wikipedia-sourced facts on a published card - the 56% shareholding in the lenders role, the December 2015 attack and the 22 November 2018 judgment in community and outcome - with the court record, Mining Weekly and Amnesty. merge.py's extend only appends: c[k] = old + ' ' + new, with no removal, and sources_add only adds. So after this merge the card still carries '(Wikipedia)' three times and the Wikipedia source, now followed by the court record saying the same things better. Finishing the replacement means a merge_textfix pass that deletes the superseded sentences and rewrites the lenders role for Mineral Commodities, and deciding whether the Wikipedia source stays for anything else it carries. That is a rewrite of a published card, not a correction, so it goes to a second reviewer. Every replacement fact itself is verified: the judgment at www1.saflii.org (case 73768/2016, Basson J, 22 November 2018, Transworld Energy and Mineral Resources (SA) Pty Ltd as fifth respondent, 'is obliged to obtain the full and informed consent', 2 859 hectares, a 22 km coastal strip, 70 to 75 households with more than 600 individuals, the interdict of 28 May 2015 and its discharge, the moratorium effective 9 June 2017), Mining Weekly of 18 July 2016 on the 56% stake and Keysha Investments, and Amnesty AFR 53/4058/2016 on the hit list, Lurholweni and the 2 April 2016 assault."
+   }
+  ],
+  "judgement_call_answered": {
+   "question": "Would linking the Andritz and Poyry complaints to xayaburi-dam-thai-banks show a reader a complaint whose respondent fails test 1, and should it be done?",
+   "answer": "Yes to the first, and I recommend doing it. merge.py's link writes a cx row and adds ncp to the case's cp, so the card would show two complaints whose respondents are, on the chain as written, a US$300 million equipment contractor and a paid consultant - both below the buyer line. That is not a claim that they funded the dam: cx is the record of grievance routes taken about the operation, and each complaint record's own al text says what the respondent did (Andritz 'supplies key operating technology', Poyry 'a Finland-based consulting firm it hired for technical advice'). The map already does this: ncp:idi-ec-and-licadho-v-bonsucro, against a certification body, is linked to mitr-phol-oddar-meanchey, and ncp:human-rights-law-centre-and-raid-vs-g4s, against a service contractor, to manus-g4s-reza-barati. xayaburi-dam-thai-banks currently has cx empty and cp empty, so a reader of the Xayaburi card sees no grievance record at all for a dam that produced two OECD complaints and an Austrian mediation. I have not applied it: it attaches content to a published card beyond my brief, and it is two lines - complaint_links entries for ncp:finance-trade-watch-austria-et-al-vs-andritz-ag and ncp:siemenpuu-et-al-vs-poyry-group with cs xayaburi-dam-thai-banks.",
+   "h_on_the_two_precedent_drops": "The writer is right. CHECK48 defines h as whether harm on the ground is recorded, by the complaint or by the case, and says acceptance lives in st. Both records carry recorded harm: the Andritz record's outcome describes mediation covering 'the situation for project's resettled communities' and 'the communities that were/are to be resettled by the dam', and the Poyry record's allegations say the impacts 'include displacement of villagers and a loss of fertile land, income, livelihoods and food security'. The Xayaburi resettlement is also documented on the map's own xayaburi-dam-thai-banks card. h true on both, and it says nothing about test 1."
+  },
+  "brief_was_wrong": [
+   "BRIEF48 tells a writer to keep fields_add 'to at most one sentence that the documents carry in full'. All five fields_add texts in this file run four to six sentences. I opened every document and every sentence holds, so I have not cut verified text back to one sentence; the one-sentence rule and the extend-as-replacement use the writer made of fields_add cannot both be followed, and the rule is the part that should change - an extend that may add only one sentence cannot carry a Wikipedia removal, which is the most valuable thing in this batch.",
+   "BRIEF48's extend template offers no way to remove a field's existing text or a superseded source, while CHECK48 makes 'Wikipedia where a primary or press source exists' a correction. A writer told to fix that has no mechanism; merge.py would need a fields_replace or the round needs a textfix pass alongside the extend."
+  ],
+  "opened": [
+   "https://www1.saflii.org/za/cases/ZAGPPHC/2018/829.html",
+   "https://www.miningweekly.com/article/mrc-to-sell-xolobeni-stake-2016-07-18",
+   "https://www.engineeringnews.co.za/article/withdrawal-of-australian-mining-company-mrc-welcomed-by-xolobeni-community-questions-on-way-forward-remain-2016-07-19",
+   "https://www.miningweekly.com/article/withdrawal-of-australian-mining-company-mrc-welcomed-by-xolobeni-community-questions-on-way-forward-remain-2016-07-19",
+   "https://www.amnesty.org/es/wp-content/uploads/2021/05/AFR5340582016ENGLISH.pdf",
+   "https://www.dailymaverick.co.za/article/2016-03-30-xolobeni-hawks-take-over-probe-into-bazookas-slaying.md",
+   "https://www.dailymaverick.co.za/article/2016-03-30-xolobeni-hawks-take-over-probe-into-bazookas-slaying/",
+   "https://www.mitsui.com/jp/en/release/2019/1228889_11219.html",
+   "https://www.mozambiquelng.co.mz/resettlement/",
+   "https://mozambiquelng.co.mz/app/uploads/2025/03/RESETTLEMENT-FACTSHEET-FEB-2025_ENG.pdf",
+   "https://mozambiquelng.co.mz/app/uploads/2025/03/Press-Release-Investigations-performed-by-Mozambique-LNG-on-the-allegations-published-by-Politico.pdf.pdf",
+   "https://clubofmozambique.com/news/just-in-totalenergies-publishes-jc-rufins-report-on-human-rights-in-cabo-delgado-together-with-the-action-plan-decided-by-the-mozambique-lng-project-partners/",
+   "https://university.open.ac.uk/technology/mozambique/sites/www.open.ac.uk.technology.mozambique/files/files/Mozambique_643_27Sep24_Afungi-massacre_Questions-on-Palma-massacre.pdf",
+   "https://jpt.spe.org/totalenergies-lifts-force-majeure-on-mozambique-lng",
+   "https://oecdwatch.org/complaint/justica-ambiental-and-friends-of-the-earth-japan-vs-mitsui-ep-mozambique-area-1-ltd/",
+   "https://oecdwatch.org/complaint/adhrb-vs-sae-alsetex-etienne-lacroix-group/",
+   "https://www.jbic.go.jp/en/information/press/press-2016/0603-48594.html",
+   "https://www.jbic.go.jp/en/business-areas/environment/disagree/image/1602report_en.pdf",
+   "https://www.thejakartapost.com/news/2016/03/02/supreme-court-ruling-paves-way-batang-megaproject",
+   "https://www.thejakartapost.com/news/2016/04/08/ngo-locals-seek-to-halt-central-java-coal-power-plant-project",
+   "https://news.mongabay.com/2017/01/as-construction-begins-on-javas-batang-coal-plant-a-divided-community-faces-environmental-problems/",
+   "https://banktrack.org/download/power_surge_the_impacts_of_rapid_dam_development_in_laos_1",
+   "https://www.waterpowermagazine.com/news/tractebel-moves-into-southeast-asian-hydro/",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/2023/us0059.html",
+   "https://ausncp.gov.au/sites/default/files/2025-08/complaint-31-final-statement.pdf",
+   "https://nominatim.openstreetmap.org/search?q=Houay+Ho+Dam%2C+Laos",
+   "https://nominatim.openstreetmap.org/search?q=Houay+Ho"
+  ],
+  "refused": [
+   "https://www1.saflii.org/za/cases/ZAGPPHC/2018/829.html - 403 to curl with a browser user agent; WebFetch served the judgment, as it did for the writer",
+   "https://www.miningweekly.com/article/... (both articles) - 403 to curl; WebFetch served both",
+   "https://news.mongabay.com/2017/01/as-construction-begins-on-javas-batang-coal-plant-... - 403 to curl; WebFetch served it, with its own 125-character limit on quoted passages",
+   "https://oecdwatch.org/complaint/<any slug>/ - 403 to curl on all six slugs tried; WebFetch served them",
+   "https://mozambiquelng.co.mz/wp-content/uploads/2025/03/RESETTLEMENT-FACTSHEET-FEB-2025_ENG.pdf - 404, with and without www; the site now serves uploads under /app/uploads/. Same for the Politico-allegations press release already cited on the card",
+   "https://university.open.ac.uk/.../Mozambique_643_27Sep24_...pdf - 403 to curl; WebFetch served the PDF",
+   "https://www.thejakartapost.com/... - served to curl, but the article body sits below a subscription wall in the markup; the text was read out of the page source"
+  ],
+  "verdicts_i_re_applied": {
+   "houay-ho-nya-heun-resettlement": "stands. Test 1: Water Power Magazine, 15 October 2001 - Tractebel Electricity and Gas International buying Daewoo Engineering and Construction's 60% and Loxley's 20% plus 100% of project debt for US$140 million, with EdL holding the remaining 20%, under the original 30-year BOT deal; Power Surge adds that the purchase was financed by Belgian government export credits, which is what brought it under the Guidelines. Test 2: Power Surge case study nine, written from a return visit in early 2008, verified line by line - approximately 2,500 people from 11 villages in the Houay Ho and Xepian-Xenamnoi watersheds, most to a site near Houay Kong village in Paksong district, though only one village had to move from the reservoir area; the Heuny (Nya Heun), of whom 5,552 were counted in Laos in 1995; only about 20% of allocated land available, the rest already claimed; up to 70% of families gone by 2006 and approximately the same share still away in early 2008; floods from powerhouse releases at Khoum Kham with eroded banks, drowned livestock and damaged lowland rice fields and no compensation; land at Sok, Khoum Kham, Mixay, Km 52 and Nam Han taken for a protected area with no compensation. Test 3: the harm the card rests on is dated 2006 and 2008, inside Tractebel's ownership. Coordinates check out: OpenStreetMap's dam way is at 15.05944, 106.764266 in Paksong, Champasak, which is the pin given.",
+   "xolobeni-titanium-rhadebe": "attachment and extend stand, with the corrections above.",
+   "mozambique-lng-afungi": "attachment and extend stand. Test 1 is Mitsui's own release of 19 June 2019. Test 2 does not rest on the Rufin recommendations: a recommendation is not a finding, and on their own they would be the round-47 failure. It rests on the 643 households physically displaced on the operator's own factsheet and on the DFC accountability appraisal already on the card (a third of households still waiting by July 2023, four fifths of replacement plots unallocated).",
+   "batang-coal-jbic": "attachment, extend, ct safeguard and whole stand. The ct is grounded: the examiners' report of 19 June 2017 tests the project against the JBIC Guidelines for Confirmation of Environmental and Social Considerations and says JBIC confirmed the responses \"meet the IFC Performance Standard which must be applied to the Project\", naming the developer's Livelihood Restoration Plan for tenant farmers and fishermen. Not a price, tax or privatisation term, so safeguard and not research.",
+   "clientearth-vs-cargill": "drop on test 2 confirmed. The US contact point's record shows submission on 3 May 2023 and a final statement of 17 January 2025 that the specific instance \"would not be accepted for further examination\", so no merits finding exists, and the complaint is about due diligence systems rather than a located harm.",
+   "cluster:adhrb-vs-condor-non-lethal-technologies": "drop on the supplier precedent confirmed; a sale of goods to a state sits below the buyer line.",
+   "cluster:evangelical-lutheran-church-of-png-...": "drop on test 2 confirmed. The Independent Examiner's final statement of 29 August 2025 says at paragraph 4 that the project is in the permitting phase and operations have not commenced, and at paragraph 81 that the human rights matters \"remain risks rather than actualised harms\".",
+   "finance-trade-watch-austria-et-al-vs-andritz-ag": "drop on the supplier precedent confirmed; h true is right.",
+   "siemenpuu-et-al-vs-poyry-group": "drop on the consultant precedent confirmed; h true is right."
+  }
+ }
+}

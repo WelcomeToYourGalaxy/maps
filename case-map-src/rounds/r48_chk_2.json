@@ -1,0 +1,812 @@
+{
+ "round": 48,
+ "batch": 2,
+ "cases": [
+  {
+   "id": "telenor-myanmar-user-data",
+   "title": "Telenor Myanmar: customer data to the junta, then the network sold to M1 Group",
+   "place": "Yangon and nationwide, Myanmar",
+   "iso3": "MMR",
+   "lat": 16.7967,
+   "lng": 96.161,
+   "point": "Yangon, where Telenor Myanmar Ltd had its office. The people harmed were the network's customers across the country, so the pin stands for the operation rather than a single site and is approximate.",
+   "start": 2021,
+   "end": 2022,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "Telenor ASA (Norway), owner of Telenor Myanmar Ltd (foreign investor)",
+     "role": "Telenor ASA built and owned the Myanmar mobile network outright. The Norwegian contact point records that the network 'enabled connectivity and positive benefits for an estimated 18 million users' and that Telenor 'initially ran a very successful and profitable business in Myanmar'. After the coup of 1 February 2021 Telenor decided it could not continue and sold the Myanmar business to the Lebanese investment company M1 Group for USD 105 million; the sale was announced on 8 July 2021 and completed on 25 March 2022 (Norwegian NCP final statement, paragraph 56)."
+    }
+   ],
+   "conditions": "No lender stood above the network: the capital was Telenor's own. The one condition recorded on the record is the host state's. The contact point records that the Myanmar authorities' final authorisation of the sale was given on condition that there be 'a joint ownership between M1 Group and a local partner' which was also the majority owner, and notes that, as the parties had agreed in their memorandum of understanding, the human rights risks became more salient once it was clear that regulatory approval was 'contingent on local, majority ownership' (Norwegian NCP final statement, paragraphs 56 and 71). The contact point concluded that a fresh risk assessment should have been made at that point and that Telenor's contract with M1 Group should have gone 'beyond simply ensuring that the company expressed an ambition' to respect human rights.",
+   "companies": [
+    {
+     "name": "Telenor ASA",
+     "role": "Parent and sole owner of Telenor Myanmar Ltd until 25 March 2022; respondent at the Norwegian contact point and defendant in the Norwegian civil proceedings",
+     "hq": "Fornebu, Norway",
+     "hq_lat": 59.8939,
+     "hq_lng": 10.6286,
+     "desc": "Norwegian telecommunications group, described by the contact point at paragraph 11 as majority state-owned; Myanmar Now puts the Norwegian state's holding at 54 per cent. It was declared a successful applicant for a nationwide Myanmar telecommunications licence on 28 June 2013, planning nationwide coverage within five years and a commercial launch of voice and data services in 2014 (Light Reading). The contact point records that requests from the Myanmar authorities for interception of communications and for historical user data were known to Telenor from the start of its operations, that the interception equipment was installed, tested and made 'ready for use' but never activated, and that Telenor processed all authority requests under its own Authority Requests Manual."
+    },
+    {
+     "name": "Telenor Myanmar Ltd",
+     "role": "Network operator; the subsidiary that handed customer data to the military",
+     "hq": "Yangon, Myanmar",
+     "hq_lat": 16.7967,
+     "hq_lng": 96.161,
+     "desc": "Telenor's Myanmar mobile operator, with an estimated 18 million users. Telenor's own Authority Request Disclosure Report, reproduced by the contact point, records historical customer data requests rising from 9 in 2014 to 64 in 2018, 70 in 2019, 97 in 2020 and 153 in 2021, with 86 per cent of requests complied with in 2019, 94 per cent in 2020 and 96 per cent in 2021. The contact point found that after the coup Telenor 'in fact, complied with all requests for historical customer data from the military junta', and that each request could cover several users and phone numbers."
+    },
+    {
+     "name": "M1 Group",
+     "role": "Buyer of the Myanmar business in 2021-22",
+     "hq": "Beirut, Lebanon",
+     "hq_lat": 33.8886,
+     "hq_lng": 35.4955,
+     "desc": "Lebanese investment company. It bought Telenor Myanmar for USD 105 million; the Myanmar authorities approved the sale only on condition that a local partner held the majority (Norwegian NCP final statement, paragraph 56). Al Jazeera names that majority owner as Shwe Byain Phyu, a local conglomerate whose chairman it reports as having a history of military ties."
+    }
+   ],
+   "community": "The people affected were the network's customers. The contact point records, from the Norwegian Broadcasting Corporation's reporting, that 'user data related to 1 300 customers were delivered' to the military junta after the coup and that nearly 500 customers risked being arrested if the data were delivered; that Telenor was given the chance to comment on that reporting and did not say the numbers were wrong; and that arrests and persecution of opposition leaders who were Telenor customers are reported to be documented, including leaders arrested and executed. It also records that the media reporting indicates Telenor's top management knew of the specific risks in individual cases 'without this being decisive for any decision to comply with the requests'. The claimants in the Norwegian civil action say they know of at least 1,253 phone numbers whose data was shared (Myanmar Now). Al Jazeera reports that several anti-coup activists were tortured in detention and one was executed; Myanmar Now names the executed lawmaker as Phyo Zayar Thaw, and the jailed civil society activist Aung Thu. On 14 February 2021 Telenor abandoned its policy of publishing authority requests.",
+   "suppression": "The harm was carried out by the state using the company's data. The contact point found that, in general, the provision of user data to a military junta that uses it for surveillance of political opponents 'may be regarded as contribution to adverse human rights risks and impacts'. It recorded that the plaintiffs in the Norwegian proceedings claim compensation and allege that Telenor shared user data with the junta after the coup and that 'arbitrary detention, torture and that in one case, execution followed' as a consequence. It could not itself investigate whether the data sharing is linked to impacts in particular cases, finding it probable only that the data 'could have been a \"part of a puzzle\"' enabling the authorities to identify and persecute individuals. At paragraph 132 it adds that the data was 'not necessarily decisive, nor even necessary' for the persecution in individual cases, and that whether and to what extent Telenor's activities increased the risk of negative impacts in individual cases remains undecided by it.",
+   "killed": 0,
+   "killed_note": "No death is attributed to Telenor by any finding. The contact point records reporting that opposition leaders who were Telenor customers were arrested and executed, but says at paragraph 77 that it was not possible for it to investigate whether Telenor's sharing of user data can be linked to negative impacts in specific cases. Myanmar Now names the lawmaker Phyo Zayar Thaw, executed in 2022, among those whose data the claimants say was shared; that allegation is before a Norwegian court and is not settled.",
+   "outcome": "The Norwegian contact point accepted the complaint on 27 September 2021, mediation ran from June 2022 and a memorandum of understanding between the parties was published on 28 October 2022; a final mediation session planned for spring 2024 was cancelled and the case was formally transferred back to the contact point on 11 September 2024 (paragraphs 44 and 45). Its final statement of 11 December 2025 found that Telenor 'did not, however, undertake ongoing human rights due diligence commensurate' to the severity and likelihood of the adverse impacts, and that it was not in line with the Guidelines to 'systematically give priority to one set of rightsholders, i.e. Telenor's own employees'. It found at paragraph 139 that Telenor's ability to mitigate risks was most likely narrower than it would have been had its due diligence prior to the coup covered a forced exit, and it recommended that Telenor take an active role in remediation, including financial support for a Myanmar digital security relief mechanism. Telenor replied the same day that the contact point 'rightly places the main responsibility' for the grave human rights violations in Myanmar with the military junta, disagreed with the finding on its protection of employees, and said confidential information withheld for safety reasons meant critical facts were overlooked. Two criminal complaints over Myanmar sanctions rules, one from the Ministry of Foreign Affairs and one from ICJ Norway and Justice for Myanmar, were closed by the Police Security Service for want of a reasonable basis for investigation and sent back to it by the National Prosecuting Authority. On 8 April 2026 the Swedish non-profit Justice and Accountability Initiative, with a Norwegian law firm, filed a civil class action against Telenor ASA at the Asker and Baerum District Court on behalf of Myanmar customers whose data was shared (Myanmar Now).",
+   "sources": [
+    {
+     "title": "Final Statement: Centre for Research on Multinational Corporations (SOMO) on behalf of 474 Myanmar-based civil society organisations vs. Telenor ASA",
+     "publisher": "Norwegian National Contact Point for Responsible Business Conduct",
+     "year": 2025,
+     "url": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+    },
+    {
+     "title": "Telenor's forced exit from Myanmar - in response to the NCP's final statement",
+     "publisher": "Telenor Group",
+     "year": 2025,
+     "url": "https://www.telenor.com/media/newsroom/press-releases/telenors-forced-exit-from-myanmar-in-response-to-the-ncps-final-statement/"
+    },
+    {
+     "title": "Myanmar activists to sue Norway's Telenor for handing data to military",
+     "publisher": "Al Jazeera",
+     "year": 2025,
+     "url": "https://www.aljazeera.com/news/2025/10/7/myanmar-activists-to-sue-norways-telenor-for-handing-data-to-military"
+    },
+    {
+     "title": "Myanmar clients sue Norway's Telenor for giving data to junta",
+     "publisher": "Myanmar Now",
+     "year": 2026,
+     "url": "https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/"
+    },
+    {
+     "title": "Telenor Wins Myanmar License",
+     "publisher": "Light Reading",
+     "year": 2013,
+     "url": "https://www.lightreading.com/2g-3g-4g/telenor-wins-myanmar-license"
+    },
+    {
+     "title": "SOMO representing 474 Myanmar CSOs vs. Telenor ASA",
+     "publisher": "OECD Watch",
+     "year": 2021,
+     "url": "https://oecdwatch.org/complaint/somo-representing-474-myanmar-csos-vs-telenor-asa/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The company's conduct is established by the Norwegian contact point's own final statement and by Telenor's own published disclosure report, both outside the complaint; the figures for data handed over come from the Norwegian Broadcasting Corporation's investigation, which Telenor was invited to correct and did not. What is disputed is the consequence. The contact point says at paragraph 77 that it could not investigate whether the data sharing is linked to impacts in specific cases, finds only that the data could have been 'part of a puzzle', and says at paragraph 132 that it was not necessarily decisive or even necessary and that the question remains undecided by it. Telenor disagrees with the finding that its protection of employees fell short of the Guidelines, says critical facts were withheld from the review for safety reasons, told Al Jazeera that it was 'legally required to provide traffic data to the authorities', and told Myanmar Now that 'Telenor Myanmar had no real options' and that only the military authorities are responsible for how they treat their own population. On the court: the final statement refers at paragraph 7 to proceedings 'initiated against Telenor in the Oslo City Court', while OECD Watch and Myanmar Now place the class action of 8 April 2026 at the Asker and Baerum District Court. These are one action, not two. The statement's own paragraphs 50 to 52 record that what it had before it was a notice of claims ('Prosessvarsel') dated 6 October 2025 and speak of 'the upcoming court proceedings' and of a statement issued 'before legal proceedings are commenced'; Al Jazeera of 7 October 2025 likewise reports a notice of intent to sue sent the previous day, not a filed suit. The suit was filed four months after the final statement, on 8 April 2026, and the only court named for the action as filed is the Asker and Baerum District Court. No document records a separate Oslo action, so paragraph 7's court is taken as unconfirmed. Numbers also differ: the contact point reports the broadcaster's figure of about 1,300 customers, the claimants say at least 1,253 phone numbers, and Al Jazeera reports the broader claim that data from 'millions of customers' was disclosed.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "East Asia and the Pacific",
+   "levers": [
+    "project"
+   ],
+   "lvwhy": {
+    "project": "Telenor ASA's own capital built and ran a nationwide mobile network with an estimated 18 million users; the harm ran through the operation of that network and through the terms on which it was sold."
+   },
+   "cx": [
+    [
+     "ncp",
+     "somo-representing-474-myanmar-csos-vs-telenor-asa",
+     "Telenor’s irresponsible disengagement from service in Myanmar",
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "complaints": [],
+ "complaint_links": [
+  {
+   "k": "ncp:somo-representing-474-myanmar-csos-vs-telenor-asa",
+   "cs": "telenor-myanmar-user-data",
+   "why": "The complaint is this case's own complaint."
+  },
+  {
+   "k": "ncp:ktnc-watch-et-al-vs-kexim-2",
+   "cs": "posco-daewoo-bio-inti-agrindo-merauke",
+   "why": "The event is already on the map. This is the same December 2019 complaint about PT Bio Inti Agrindo in Merauke, filed against the lender KEXIM; the complaint against POSCO International is already linked to that case."
+  },
+  {
+   "k": "ncp:ktnc-watch-et-al-vs-national-pension-service",
+   "cs": "posco-daewoo-bio-inti-agrindo-merauke",
+   "why": "The same event again, filed against the shareholder, the National Pension Service."
+  },
+  {
+   "k": "ncp:foco-friends-of-the-earth-argentina-vs-shell-capsa",
+   "cs": "shell-dock-sud-villa-inflamable",
+   "why": "The event is already on the map as the Dock Sud refinery and Villa Inflamable; that card carried no complaint link."
+  }
+ ],
+ "extend": [
+  {
+   "id": "shell-dock-sud-villa-inflamable",
+   "cp_add": [
+    "ncp"
+   ],
+   "fields_add": {
+    "outcome": "Outside the complaint, the Argentine environment secretariat ordered the Shell refinery at Dock Sud shut as a precaution after thirteen days of inspections, over water drawn from the River Plate estuary without permits, deficient handling of residues, missing environmental impact studies and pollution found in soil samples; Shell said all its Argentine operations were conducted according to local legislation (Oil & Gas Journal, 13 September 2007). Infobae, reporting on 11 September 2007, names the secretariat as the area under Romina Picolotti, dates the closure order to the preceding Wednesday, which was 5 September 2007, and reports the closure lifted that day after Shell undertook to spend US$60 million on environmental improvements, clean up the closed sector and produce the documents it had lacked. The complaint's own account, that the refinery was closed for seven days in August 2007, is a month out. The Supreme Court's final judgment in the case brought by Beatriz Mendoza, a social worker from Villa Inflamable, was handed down on 8 July 2008; it held the sued states - the national state, the province and the city of Buenos Aires - responsible for preventing and repairing the environmental damage, and put the basin authority ACUMAR in charge of carrying out the programme, while the forty-four companies sued alongside them were not what that judgment decided (Universidad de Buenos Aires, Centro de Derecho Ambiental). In April 2018 Shell agreed to sell its Argentine downstream business, including the refinery, to Raizen Combustiveis for US$950 million; Raizen is itself a joint venture between Brazil's Cosan and Shell, so Shell retained an interest in the buyer (MercoPress). The complaint was accepted in September 2008 by both the Argentine and Dutch contact points, the Argentine taking the lead; three of its members visited Villa Inflamable in April 2009; Shell Capsa refused to take part; and the Argentine contact point closed the case in February 2021 on the ground that the twelve-month time frame had been far exceeded (OECD Watch).",
+    "community": "An academic account outside the complaint puts about 3,000 families on roughly 77 hectares in Villa Inflamable in 2020 and names Shell, Petrobras and Petro Rio among the 44 companies in the complex; it records a 1996 Brown and Caldwell study for the provincial government finding pollution far above international standards, the 2003 JICA study of 300 children aged 7 to 11 of whom more than half had triple the blood lead of children in neighbouring barrios, an ACUMAR study in 2012 finding more than half of children above the World Health Organization lead level, and a 2012 ACIJ survey in which someone in about half of the 55 households surveyed had asthma, bronchospasm, skin conditions or headaches (El Salto). Pagina/12 reported in December 2003 that the JICA study found more than 50 per cent of children aged 7 to 11 in Villa Inflamable with lead in their blood and 10 per cent with chromium in their urine.",
+    "confidence_note": "The accounts of the 2003 JICA study disagree and are not reconciled: El Pais, already cited on this card, gives 57 of 144 children tested with high blood lead; Pagina/12 of 5 December 2003 gives more than 50 per cent of children aged 7 to 11 with lead in their blood and 10 per cent with chromium in their urine; El Salto gives a sample of 300 children aged 7 to 11 of whom more than half had triple the blood lead of children in neighbouring barrios. The three figures are left side by side because no source reconciles them."
+   },
+   "sources_add": [
+    {
+     "title": "Argentina closes Shell refinery, alleges violations",
+     "publisher": "Oil & Gas Journal",
+     "year": 2007,
+     "url": "https://www.ogj.com/refining-processing/article/17286382/argentina-closes-shell-refinery-alleges-violations"
+    },
+    {
+     "title": "El Gobierno levanto el cierre de la refineria de Shell por un plan de saneamiento",
+     "publisher": "Infobae",
+     "year": 2007,
+     "url": "https://www.infobae.com/2007/09/11/336820-el-gobierno-levanto-el-cierre-la-refineria-shell-un-plan-saneamiento/"
+    },
+    {
+     "title": "Causa Mendoza",
+     "publisher": "Gobierno de la Ciudad de Buenos Aires",
+     "year": 2024,
+     "url": "https://www.buenosaires.gob.ar/node/ministerio-de-gobierno/cuenca-matanza-riachuelo/causa-mendoza"
+    },
+    {
+     "title": "Brazilian company buys Shell downstream assets in Argentina",
+     "publisher": "MercoPress",
+     "year": 2018,
+     "url": "https://en.mercopress.com/2018/04/25/brazilian-company-buys-shell-downstream-assets-in-argentina"
+    },
+    {
+     "title": "Mas de la mitad de los chicos de Villa Inflamable tiene plomo en la sangre",
+     "publisher": "Pagina/12",
+     "year": 2003,
+     "url": "https://www.pagina12.com.ar/diario/sociedad/3-28937-2003-12-05.html"
+    },
+    {
+     "title": "FOCO & Friends of the Earth Argentina vs. Shell Capsa",
+     "publisher": "OECD Watch",
+     "year": 2008,
+     "url": "https://oecdwatch.org/complaint/foco-friends-of-the-earth-argentina-vs-shell-capsa/"
+    },
+    {
+     "title": "Ficha tecnica: Mendoza, Beatriz Silvia y otros c/ Estado Nacional y otros",
+     "publisher": "Centro de Derecho Ambiental, Facultad de Derecho, Universidad de Buenos Aires",
+     "year": 2022,
+     "url": "https://www.derecho.uba.ar/institucional/centro-derecho-ambiental/documentos/2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf"
+    }
+   ],
+   "why": "The card is on the map without a complaint link and without the September 2007 regulatory closure, the date of the Supreme Court's final judgment, who it held responsible, the April 2018 sale to Raizen or the Argentine contact point's handling. One of its sources is Spanish Wikipedia, cited at three places in the card text (point, lenders[0].role and conditions); the press and government sources added here do not carry all of what those three places cite it for, and an extend cannot remove a source or rewrite existing text, so that replacement is handed on as reshaped rather than done here."
+  },
+  {
+   "id": "posco-daewoo-bio-inti-agrindo-merauke",
+   "fields_add": {
+    "outcome": "The Korean contact point's final statement of 13 January 2022, published by POSCO International itself, records the respondents' own positions: POSCO International said it had assessed the project's environmental impact and taken the necessary measures, that the project does not harm the water quality of the Bian river, that its subsidiary PT BIA had consulted all stakeholders in good faith, and that the complainants' claims were not sufficiently substantiated; the National Pension Service replied on 13 July 2021 that its environmental, social and governance screening and stewardship activity already met the complainants' two requests. On the complainants' request that soldiers and police be kept out of public hearings, POSCO International replied on 9 July 2021 that central and local government decide whether security forces attend, so neither it nor PT BIA can be involved. The statement also records that the contact point excluded the Export-Import Bank of Korea from the mediation at the initial assessment of 18 September 2020, on three grounds: that it is a public institution regulated by special law and the lending fell under the government's overseas agricultural development plan; that on Korean precedent taking interest under the OECD export credit arrangement is not by itself commercial activity; and that the Finnish and Dutch export credit agency cases point the same way. OECD Watch's record of the earlier initial assessment of 17 March 2020 shows the reasoning that was reversed: the bank had then been treated as covered because it has overseas branches in the United Kingdom, Indonesia and Vietnam, because its funding of POSCO was not official development assistance, and because the loans and interest were commercial in nature.",
+    "ecosystem": "The 26,500 hectares already recorded on this card from EJAtlas can now be traced to its source: Mighty Earth, in a report whose sustainability assessment of PT BIA was carried out by the research consultancy Aidenvironment, puts clearing since 2012 at about 26,500 hectares, mostly primary rainforest, where Aidenvironment's own earlier analysis had found more than 19,000 hectares. The same report puts about 9,900 hectares between September 2015 and April 2017 and 2,400 hectares in the first four months of 2017, against Indonesian Ministry of Forestry maps showing about 15,800 hectares of primary forest in the 34,195-hectare concession; it records 158 fire hotspots in September and October 2015 concentrated on land cleared earlier that year, and that the HCV Resource Network's quality review panel rated PT BIA's biodiversity assessment unsatisfactory. Mongabay reported in March 2020 that operators working for PT BIA had bulldozed the Yawontop forest in Merauke the previous December, ancestral land of the Malind and Wambon Tekamerop peoples that ecologists had recognised as a high conservation value area; its account of the Bian river being polluted and no longer usable for daily needs or drinking water is the complainants' and residents' own, reported as such."
+   },
+   "sources_add": [
+    {
+     "title": "Final statement on the OECD Guidelines specific instance concerning the Indonesian palm oil plantation (Korean)",
+     "publisher": "Korean National Contact Point, published by POSCO International",
+     "year": 2022,
+     "url": "https://poscointl.com/upload/esg/%EA%B8%B0%EC%97%85%EC%8B%9C%EB%AF%BC%C2%B7ESG_04_%EC%BB%A8%ED%8A%B8%EB%A1%9C%EB%B2%84%EC%8B%9C_(1)%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%ED%8C%9C%EC%98%A4%EC%9D%BC%20%EC%82%AC%EC%97%85_%E2%91%A0KNCP%20%EC%B5%9C%EC%A2%85%EC%84%B1%EB%AA%85%EC%84%9C.pdf"
+    },
+    {
+     "title": "Buyers beware: POSCO Daewoo's deforestation palm oil is ready for international markets",
+     "publisher": "Mighty Earth (assessment by Aidenvironment)",
+     "year": 2017,
+     "url": "https://www.mightyearth.org/buyers-beware-posco-daewoos-deforestation-palm-oil-is-ready-for-international-markets/"
+    },
+    {
+     "title": "After years of criticism, South Korea's POSCO adopts zero-deforestation policy",
+     "publisher": "Mongabay",
+     "year": 2020,
+     "url": "https://news.mongabay.com/2020/03/south-korea-posco-indonesia-zero-deforestation-papua-ndpe/"
+    },
+    {
+     "title": "Govt agency recommends POSCO International use corporate responsibility in Indonesian palm oil biz",
+     "publisher": "The Korea Times",
+     "year": 2022,
+     "url": "https://www.koreatimes.co.kr/business/companies/20220118/govt-agency-recommends-posco-international-use-corporate-responsibility-in-indonesian-palm-oil-biz"
+    },
+    {
+     "title": "KTNC Watch et al vs. National Pension Service, POSCO International and KEXIM",
+     "publisher": "OECD Watch",
+     "year": 2019,
+     "url": "https://oecdwatch.org/complaint/ktnc-watch-et-al-vs-national-pension-service/"
+    }
+   ],
+   "why": "The card records the contact point's recommendations but not the respondents' own positions, which the published final statement carries in full, nor the reversal on the Export-Import Bank of Korea that produced the two sibling complaints in this batch. The 26,500-hectare figure is not new to the card - it is already there from EJAtlas - so what the Mighty Earth report adds is its provenance and the intermediate measurements."
+  },
+  {
+   "id": "telenor-myanmar-user-data",
+   "complaint_h": [
+    {
+     "k": "ncp:ktnc-watch-et-al-vs-kexim-2",
+     "h": true
+    },
+    {
+     "k": "ncp:ktnc-watch-et-al-vs-national-pension-service",
+     "h": true
+    },
+    {
+     "k": "ncp:foco-friends-of-the-earth-argentina-vs-shell-capsa",
+     "h": true
+    },
+    {
+     "k": "ncp:somo-representing-474-myanmar-csos-vs-telenor-asa",
+     "h": true
+    }
+   ],
+   "why": "Each of these complaints is now attached to a case that records harm on the ground: forest clearing and Bian river pollution in Merauke, lead in the children of Villa Inflamable, and the detention and persecution of Telenor Myanmar customers whose data was handed to the military. The sibling POSCO complaint already carries h true. The id on this record carries no field changes of its own - merge.py requires every extend record to name a case, and complaint_h is applied by complaint key, not by case."
+  }
+ ],
+ "whole": {
+  "telenor-myanmar-user-data": {
+   "whole": "The contact point's own account of what the network delivered is the only measured one: it 'enabled connectivity and positive benefits for an estimated 18 million users', facilitating access to healthcare and other public services, and Telenor 'initially ran a very successful and profitable business in Myanmar'. Against that, the business was sold for USD 105 million, eight years after the licence was declared won in June 2013. The complainants proposed that Telenor's share of a digital security relief fund be USD 180 million, which they put at 'USD 10 per former Telenor Myanmar customer', similar on their account to what the 18 million customers had paid for SIM cards and credit packages; Telenor says that proposal departed from the agreed process, and no figure was agreed. Telenor's own transparency reporting, which the contact point reproduces, is the measure of the other side of the ledger: historical customer data requests rose from 9 in 2014 to 153 in 2021, compliance from 86 per cent in 2019 to 96 per cent in 2021, and after the coup every request from the junta was met. The policy of publishing those figures was abandoned on 14 February 2021, so there is no comparable count for the final year.",
+   "searched": "Norwegian contact point final statement of 11 December 2025 and the Telenor disclosure figures it reproduces; Telenor's own response of the same day; Al Jazeera and Myanmar Now on the civil proceedings; Light Reading on the 2013 licence award. No independent audit of the network's benefits to users was found, and no independently verified count of the customers whose data reached the military: the broadcaster's figure of about 1,300 and the claimants' 1,253 phone numbers are the only counts on the record.",
+   "sources_add": []
+  }
+ },
+ "ct": {
+  "telenor-myanmar-user-data": {
+   "ct": [
+    "none"
+   ],
+   "why": "The money was Telenor ASA's own equity in its own subsidiary; no lender stood above it and no funder attached a condition. The only condition on the record was imposed by the host state on the way out: the contact point records that the Myanmar authorities' final authorisation of the sale required joint ownership between M1 Group and a local partner holding the majority. That is a regulatory condition on a disposal by the host government, not a condition attached to incoming finance, so it is not coded as one."
+  }
+ },
+ "events": [
+  {
+   "event_key": "bahrain-watch-et-al-vs-dae-kwang",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "bahrain-watch-et-al-vs-dae-kwang"
+   ],
+   "fails": "precedent: supplier",
+   "why": "Dae Kwang Chemical Corporation sold tear gas to the Bahraini government. On the precedent chain a contractor, supplier or buyer fails test 1: the money left Bahrain to pay for the goods rather than entering it, and Dae Kwang put in no capital, held no stake, insured nothing and set no condition. OECD Watch's record describes the role in the complainants' own words - the complaint 'alleges that Dae Kwang has been a significant supplier of tear gas to Bahrain since 2011' - and that is an allegation, not a source. The Korean contact point's initial assessment rejecting the complaint was received on 22 May 2014 for a different reason, that Dae Kwang is not a multinational enterprise, while concluding that the security forces had not used the gas properly, with deaths and serious injuries resulting - but that harm was done by the state, not by the seller. Read in the batch's own lead record; recorded on the first pass, with nothing spent on research, as BRIEF48 directs for the five flagged Bahrain supply leads.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:aminigboko-community-vs-daewoo-nigeria-limited",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "aminigboko-community-vs-daewoo-nigeria-limited",
+    "aminigboko-community-vs-daewoo-nigeria-ltd"
+   ],
+   "fails": "precedent: contractor, and test 2",
+   "why": "Two grounds, either sufficient. First the precedent: Daewoo Engineering & Construction built a fabrication yard and related works in the Aminigboko community of Abua/Odual, Rivers State, through its Nigerian subsidiary Daewoo Nigeria Limited under a 2018 contract with Shell Nigeria. That is a contractor, and on the chain as BRIEF48 writes it a contractor fails test 1: the capital and the project were Shell Nigeria's, and the Korean contact point itself found Daewoo 'does not seem to be in a position to exert its influence on the relevant matters'. Second, test 2 fails. The harm alleged - forceful occupation of indigenous land, waste discharged onto community land and operations run with heavily armed security - rests on the complaint alone. The Korean contact point closed both complaints with the English initial assessment of 18 September 2021, saying it was 'unable to judge whether the respondent has consulted with those in authority'; OECD Watch's own concluded field gives 28 September 2021 for the same decision. The Dutch contact point, in the parallel complaint by the same community against Shell Nigeria over the same Enwhe Field Development Project in OML 22, could not conclude whether forced entry occurred or whether the 2010 pollution had been remediated, and could not establish compliance because Shell did not answer its requests. The only outside reporting found on this site, Sweet Crude Reports of 21 and 23 June 2020, names Aminigboko, Egunughan and Owerewere as the host communities and records that they shut the site over alleged marginalisation by Shell and the Abua/Odual Cluster Development Board; it reports no land seizure, no waste and no violence, and a shutdown by the communities is not harm to them. Nigerian national press searches for the community, the local government area and the project turned up nothing on the occupation, the waste or the armed security.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/aminigboko-community-of-abua-odual-l-g-a-vs-shell-and-spdc",
+    "https://sweetcrudereports.com/oml22-spdc-confirms-progress-in-enwhe-field-development-project/",
+    "https://sweetcrudereports.com/oml-22-rivers-cautions-host-communities-against-project-disruption/",
+    "https://sweetcrudereports.com/rivers-community-wants-govt-to-call-oil-firm-to-order",
+    "https://businessday.ng/?p=1033090"
+   ],
+   "refused": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/nl0040.html - PROVENANCE_REQUIRED (unanswered permission prompt); not retried",
+    "https://oesorichtlijnen.nl/binaries/oeso-richtlijnen/documenten/publicatie/2025/1/23/follow-up-van-de-eindverklaring-aminigboko-community-vs-spdc-shell/250123_Aminigboko+SPDC_Follow+up.pdf - returned an HTML shell instead of the PDF to curl, so the Dutch contact point's follow-up statement was read only through the OECD Watch summary of it"
+   ]
+  },
+  {
+   "event_key": "cluster:inclusive-development-international-et-al-vs-msci",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "inclusive-development-international-et-al-vs-msci",
+    "inclusive-development-international-et-al-vs-sp-dji-netherlands",
+    "inclusive-development-international-et-al-vs-sp-dow-jones-indices",
+    "inclusive-development-international-et-al-vs-ftse-russell"
+   ],
+   "fails": "precedent: ratings agency",
+   "why": "MSCI, S&P Dow Jones Indices, S&P DJI Netherlands and FTSE Russell build the environmental, social and governance indexes on which other people's funds are modelled. OECD Watch's own summary of the role is that 'The companies construct indexes (lists) of companies they consider to be rated highly on ESG factors'. On the precedent chain a ratings agency fails test 1: the index provider monetises a representation about risk and carries none of the loss when the risk lands, which is the one element that makes an owner, lender or insurer qualify. None of the four put capital into Myanmar, held a stake there or set a condition on money entering it. Test 2 fails too: the harm in the complaint is the Myanmar military's massacres and ethnic cleansing of the Rohingya from 2016 and its post-coup repression, and what is asked of the respondents is human rights due diligence, the exercise of leverage over listed companies and the building of grievance mechanisms - process rather than harm they did. Recorded on the first pass from the batch's own lead records; the US contact point's confidentiality rules leave nothing published beyond a summary of the MSCI complaint.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:ktnc-watch-et-al-vs-kexim-2",
+   "verdict": "already_on_map",
+   "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+   "leads": [
+    "ktnc-watch-et-al-vs-kexim-2",
+    "ktnc-watch-et-al-vs-national-pension-service"
+   ],
+   "fails": null,
+   "why": "Not a drop: the event is already a case on the map. Both leads are the same December 2019 complaint about POSCO International's subsidiary PT Bio Inti Agrindo in Ulilin district, Merauke, filed against the lender KEXIM and the shareholder National Pension Service; the third sibling, filed against POSCO International, is already named in the existing case's cx. A lender and a pension-fund shareholder both sit above the buyer line, so test 1 holds on their own. Test 2 is met outside the complaint by the clearing: Mighty Earth puts it at about 26,500 hectares since 2012, mostly primary rainforest, against Ministry of Forestry maps showing about 15,800 hectares of primary forest in the 34,195-hectare concession, and Norway's Council on Ethics, already cited on the card, measured about 3,000 hectares cleared in 2014 and about 260 fire hotspots. The Bian river pollution is not independent of the complaint - Mongabay reports it as the NGOs' complaint claim and residents' account - so it is not relied on here. Returned as complaint_links onto the existing case, with an extend carrying the respondents' own positions from the Korean contact point's final statement of 13 January 2022 and the reversal that excluded KEXIM. Two dates disagree on the record and are not resolved: OECD Watch gives the filing as 12 December 2019 where the Korean final statement gives 19 December 2019, and OECD Watch gives the KEXIM complaint as concluded 9 September 2020 where the final statement dates the initial assessment that excluded the bank to 18 September 2020.",
+   "fetched": [
+    "https://news.mongabay.com/2018/04/south-korean-company-under-fire-for-alleged-deforestation-in-papua-oil-palm-concession/",
+    "https://news.mongabay.com/2020/03/south-korea-posco-indonesia-zero-deforestation-papua-ndpe/",
+    "https://oecdwatch.org/complaint/ktnc-watch-et-al-vs-national-pension-service/",
+    "https://poscointl.com/upload/esg/%EA%B8%B0%EC%97%85%EC%8B%9C%EB%AF%BC%C2%B7ESG_04_%EC%BB%A8%ED%8A%B8%EB%A1%9C%EB%B2%84%EC%8B%9C_(1)%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%ED%8C%9C%EC%98%A4%EC%9D%BC%20%EC%82%AC%EC%97%85_%E2%91%A0KNCP%20%EC%B5%9C%EC%A2%85%EC%84%B1%EB%AA%85%EC%84%9C.pdf",
+    "https://www.koreatimes.co.kr/business/companies/20220118/govt-agency-recommends-posco-international-use-corporate-responsibility-in-indonesian-palm-oil-biz",
+    "https://www.mightyearth.org/buyers-beware-posco-daewoos-deforestation-palm-oil-is-ready-for-international-markets/",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/ke0020.html"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry"
+   ],
+   "fails": "test 2",
+   "why": "The respondent, Shapir Engineering & Industry, is an Israeli company holding half of the consortium that won the 2019 tender to extend Jerusalem's Red Line and build the Green Line, with the Spanish company CAF holding the other half; Israel is the occupying power in the territory the lines reach, so test 1 is weak to begin with and the money is Israeli public money paid out, not foreign money coming in. Test 2 fails outright. No document outside the complaint records harm done to people by the companies' work. The Spanish contact point's final statement of 25 May 2022 on the sibling complaint, which does not name the respondent because the company asked that it not be published and which OECD Watch identifies as CAF, concluded that settlements contravene international law and that the company's participation 'podria contribuir a provocar consecuencias negativas sobre los derechos humanos' - could contribute, a potential risk, and it did not find proven harm; its recommendations are about due diligence, disclosure and commissioning a social impact report. Who Profits' November 2022 update sets out the route, the consortium and the payments - 17 of the Green Line's 41 stops in settlement neighbourhoods, NIS 11 billion estimated cost, work on the Red Line extension from August 2021 - and says the project is contingent on expropriation of Palestinian land, but documents no specific expropriation and no direct harm to residents. The Israeli contact point rejected the complaint on 8 December 2021 for want of a link between the planned activities and the alleged consequences; that rejection is not used here as evidence of the link's absence, which rests instead on the Spanish statement and the Who Profits research.",
+   "fetched": [
+    "https://comercio.gob.es/es-es/inversiones_exteriores/PNCLD/Casos_tratados_PNCs/Documents/Caso-E-00009.pdf",
+    "https://www.whoprofits.org/publications/report/161"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "foco-friends-of-the-earth-argentina-vs-shell-capsa",
+   "verdict": "already_on_map",
+   "case_id": "shell-dock-sud-villa-inflamable",
+   "leads": [
+    "foco-friends-of-the-earth-argentina-vs-shell-capsa"
+   ],
+   "fails": null,
+   "why": "Not a drop: the event is already a case on the map, covering Shell's refinery in the Dock Sud petrochemical complex and the lead in the children of Villa Inflamable, and that card carried no complaint link at all, so this attachment is the only thing that would give it one. All three tests hold - Shell owned the refinery through Shell Capsa; the harm is documented by the 2003 JICA study, the 2012 ACUMAR study and the 1996 Brown and Caldwell survey; the periods coincide. The research also corrects the complaint's own text: it dates the shutdown to seven days in August 2007, while Oil & Gas Journal of 13 September 2007 reports a precautionary closure order after thirteen days of inspections and Infobae of 11 September 2007 dates that order to the preceding Wednesday, 5 September, and reports it lifted that day against Shell's undertaking of US$60 million - a month out, and six days rather than seven on those dates. Returned as a complaint_link plus an extend carrying that closure, the Supreme Court's final judgment of 8 July 2008 and who it held responsible, the April 2018 sale to Raizen, and the Argentine contact point's closure of the case in February 2021. The card's Spanish Wikipedia citations cannot be removed by this extend and are handed on as reshaped.",
+   "fetched": [
+    "https://www.ogj.com/refining-processing/article/17286382/argentina-closes-shell-refinery-alleges-violations",
+    "https://www.infobae.com/2007/09/11/336820-el-gobierno-levanto-el-cierre-la-refineria-shell-un-plan-saneamiento/",
+    "https://www.pagina12.com.ar/diario/sociedad/3-28937-2003-12-05.html",
+    "https://www.buenosaires.gob.ar/node/ministerio-de-gobierno/cuenca-matanza-riachuelo/causa-mendoza",
+    "https://wtest.derecho.uba.ar/institucional/centro-derecho-ambiental/documentos/2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf",
+    "https://en.mercopress.com/2018/04/25/brazilian-company-buys-shell-downstream-assets-in-argentina",
+    "https://www.elsaltodiario.com/argentina/villa-inflamable-un-territorio-sacrificio-donde-respirar-es-un-riesgo",
+    "https://www.sap.org.ar/docs/publicaciones/archivosarg/2016/v114n6a11.pdf",
+    "https://www.geograficando.fahce.unlp.edu.ar/article/download/GEOe094/13807"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "miningwatch-canada-et-al-vs-centerra-gold",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "miningwatch-canada-et-al-vs-centerra-gold"
+   ],
+   "fails": "test 1 (the tie between the foreign owner and the measured harm)",
+   "why": "Centerra Gold Inc. of Toronto owns the Boroo mine and the Gatsuurt deposit in Selenge province through Centerra Gold Mongolia and Boroo Gold, and arsenic above the national standard is measured in the licence area, so what fails is not that nothing happened but that no document ties the company to it. The one measurement study found - Azzaya, Burmaa, Alen, Narangarav and Nyamdelger, Mongolian Journal of Chemistry 18(44), 2017, on a hundred water samples in the Kharaa river basin - records a mean of 24.90 micrograms of arsenic per litre in surface water in the Gatsuurt licensed area, about two and a half times the 10-microgram national standard, with 23.30 and 26.50 measured at stations 32 and 33 downstream on the Gatsuurt river, in the area it says is 'Centerra gold Mongolia' territory. But the study attributes it to natural geogenic processes, to accumulation in river sediment, or to illegal gold mining 'before 2000', and concludes that the high and low arsenic 'may resulted by natural geological or chemical processes'. On groundwater its conclusion is that the Boroo average was slightly above the basin average but within the standard, while its results report one borehole at Boroo Gold, station 83, at 12.60 micrograms per litre, above the limit - so the groundwater is not clean, and is still not attributed to the company. Trade reporting records Gatsuurt exploration and development as suspended from 2010, with citizens illegally entering the restricted area and mining it during the suspension, until Parliament gave the deposit strategic status on 23 January 2015 and the state set its stake at 34 per cent on 4 February 2016. An October 2014 third-party audit found the Boroo operation in full compliance with the International Cyanide Management Code. The Canadian contact point's November 2012 rejection for want of a substantiated link is not relied on as the evidence here; the documents above are. The herders' accounts of changed drinking water, livestock lesions and skin disorders reported by The Diplomat in 2015 are testimony without medical or veterinary verification, and Centerra's own published response could not be read.",
+   "fetched": [
+    "https://news.mn/en/?p=100372",
+    "https://thediplomat.com/2015/05/mongolians-protest-centerra-gold-mine",
+    "https://doaj.org/article/7056ba6a7b794d2c91ae4cf3706e9aa5",
+    "https://mongoliajol.info/index.php/MJC/article/view/932/1109",
+    "https://www.transrivers.org/2015/1483/",
+    "https://www.mining.com/web/mongolias-gatsuurt-project-faces-uncertainty/",
+    "https://cyanidecode.org/wp-content/uploads/2025/03/CenterraBorooMineSAROct2014.pdf"
+   ],
+   "refused": [
+    "https://www.business-humanrights.org/en/latest-news/centerra-gold-full-response/ - PROVENANCE_REQUIRED (unanswered permission prompt); not retried, so Centerra's own answer to the Mongolia allegations was not read"
+   ]
+  },
+  {
+   "event_key": "pwt-groups-role-in-the-rana-plaza-collapse",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "pwt-groups-role-in-the-rana-plaza-collapse"
+   ],
+   "fails": "precedent: buyer",
+   "why": "The harm is beyond dispute - Rana Plaza collapsed on 24 April 2013, killing 1,138 people and injuring more than 2,000 - but the respondent is a buyer. PWT Group A/S of Denmark bought garments from New Wave Style Ltd, a unit of the New Wave group that occupied an upper floor of the building; the Danish contact point's final statement of October 2016 found PWT had 'violated the OECD Guidelines ... by failing to carry out due diligence', while stating that it could not determine that inspection of suppliers' building structures was established buyer practice at the time and that 'it has not been documented that an inspection would have identified the risks'. On the precedent chain a buyer fails test 1, and the finding against PWT is a due diligence shortfall rather than harm it caused. The contact point's follow-up statement of 17 January 2018 said the final statement could be removed from its website after PWT revised its policies, and the record says it has since been removed, without giving the date; that follow-up refers to a final statement of 16 October 2016 where the same record elsewhere gives 17 October 2016. The buyer-versus-owner check was run and is not closed: The Daily Star's list of the five factories in Rana Plaza gives New Wave Style and New Wave Bottoms as units of New Wave but says nothing about who owns New Wave, so no foreign owner is ruled out - the drop rests on the respondent being a buyer, not on New Wave's ownership. One finding for the precedent chain did come out of that check: a different floor, Phantom-Tac on the fourth, is described on its own website as a fifty-fifty joint venture with Spain's Textile Audit Company SL, which is an owner-side tie to Rana Plaza that no complaint in this register reaches.",
+   "fetched": [
+    "https://www.thedailystar.net/news/rmg-units-at-rana-plaza-listed-global-brands-as-buyers"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "somo-representing-474-myanmar-csos-vs-telenor-asa",
+   "verdict": "case",
+   "case_id": "telenor-myanmar-user-data",
+   "leads": [
+    "somo-representing-474-myanmar-csos-vs-telenor-asa"
+   ],
+   "fails": null,
+   "why": "Telenor ASA of Norway owned Telenor Myanmar Ltd outright and ran a network of an estimated 18 million users, so test 1 is met on ownership rather than on anything softer. Test 2 is met outside the complaint, from the Norwegian contact point's final statement of 11 December 2025 and from Telenor's own Authority Request Disclosure Report that the statement reproduces: requests for historical customer data rose from 9 in 2014 to 153 in 2021, and after the coup Telenor 'in fact, complied with all requests for historical customer data from the military junta'; the Norwegian Broadcasting Corporation's investigation, which Telenor was invited to correct and did not, puts the data of about 1,300 customers in the junta's hands after the coup with nearly 500 customers at risk of arrest, and Al Jazeera and Myanmar Now record activists tortured in detention and the lawmaker Phyo Zeya Thaw executed. Test 3 is met: the requests, the data sharing, the sale announced on 8 July 2021 and completed on 25 March 2022, and the arrests all fall in the same period. The case is contested, not documented: the contact point says at paragraph 77 that it could not investigate whether the data sharing is linked to impacts in specific cases, finding only that the data could have been 'part of a puzzle', and Telenor denies responsibility and says it was legally required to hand over traffic data.",
+   "fetched": [
+    "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf",
+    "https://www.telenor.com/media/newsroom/press-releases/telenors-forced-exit-from-myanmar-in-response-to-the-ncps-final-statement/",
+    "https://www.aljazeera.com/news/2025/10/7/myanmar-activists-to-sue-norways-telenor-for-handing-data-to-military",
+    "https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/",
+    "https://www.lightreading.com/2g-3g-4g/telenor-wins-myanmar-license"
+   ],
+   "refused": []
+  }
+ ],
+ "check": {
+  "corrections": [
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "conditions (quote 1)",
+    "was": "was given under the condition that it was established a joint ownership between M1 Group and a local partner which also was the majority owner (25 words, quoted)",
+    "now": "quote trimmed to 'a joint ownership between M1 Group and a local partner'; the rest reported",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "conditions (quote 2)",
+    "was": "became more salient when it was made clear that the regulatory approval was contingent on local, majority ownership (18 words, quoted)",
+    "now": "quote trimmed to 'contingent on local, majority ownership'",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "conditions (quote 3)",
+    "was": "should have gone beyond simply ensuring that the company expressed an ambition to respect human rights (16 words, quoted)",
+    "now": "quote trimmed to 'beyond simply ensuring that the company expressed an ambition'",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "conditions (attribution)",
+    "was": "the contact point found that ... the human rights risks 'became more salient'",
+    "now": "paragraph 71 attributes that to what the parties agreed in the MoU ('As agreed in the MoU'), not to the contact point's own finding; now written as the parties' agreement that the statement records",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "companies[0].desc",
+    "was": "Norwegian telecommunications group. (no ownership given)",
+    "now": "adds that Telenor ASA is majority state-owned (final statement paragraph 11) and that Myanmar Now puts the Norwegian state's stake at 54 per cent - omitted, and material on a map about whose money it is",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf ; https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "companies[2].desc",
+    "was": "the Myanmar authorities approved the sale only on condition that a local partner held the majority (local partner unnamed)",
+    "now": "names the local majority owner, Shwe Byain Phyu, which Al Jazeera gives and the card omitted",
+    "document": "https://www.aljazeera.com/news/2025/10/7/myanmar-activists-to-sue-norways-telenor-for-handing-data-to-military"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "community (quote)",
+    "was": "a 34-word quotation of paragraph 75 beginning 'According to NRK, user data related to 1 300 customers...'",
+    "now": "quote trimmed to 'user data related to 1 300 customers were delivered'; the rest reported",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "community (name)",
+    "was": "the executed lawmaker Phyo Zeya Thaw",
+    "now": "Phyo Zayar Thaw - the spelling 'Phyo Zeya Thaw' is in neither source cited for him; Myanmar Now has 'Phyo Zayar Thaw' and Al Jazeera 'Phoe Zeya Thaw'",
+    "document": "https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "suppression (quote 1)",
+    "was": "'provision of user data to a military junta that uses the data for surveillance of political opponents may be regarded as contribution to adverse human rights risks and impacts' (29 words)",
+    "now": "quote trimmed to 'may be regarded as contribution to adverse human rights risks and impacts'",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "suppression (quote 2)",
+    "was": "a 30-word quotation of paragraph 7 beginning 'claim compensation and allege that Telenor shared user data...'",
+    "now": "quote trimmed to 'arbitrary detention, torture and that in one case, execution followed'",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "suppression (omission)",
+    "was": "the card gave paragraph 77 alone ('part of a puzzle')",
+    "now": "adds paragraph 132: the data was 'not necessarily decisive, nor even necessary', and whether Telenor's activities increased the risk in individual cases remains undecided - an omission that cut in the card's favour",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "killed_note (name)",
+    "was": "the lawmaker Phyo Zeya Thaw",
+    "now": "Phyo Zayar Thaw, as Myanmar Now spells it",
+    "document": "https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "outcome (quote 1)",
+    "was": "'did not, however, undertake ongoing human rights due diligence commensurate to the severity and likelihood of the adverse impacts' (19 words)",
+    "now": "quote trimmed to 'did not, however, undertake ongoing human rights due diligence commensurate'",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "outcome (quote 2)",
+    "was": "Telenor 'rightly places the main responsibility for the grave human rights violations in Myanmar with the military junta' (17 words)",
+    "now": "quote trimmed to 'rightly places the main responsibility'",
+    "document": "https://www.telenor.com/media/newsroom/press-releases/telenors-forced-exit-from-myanmar-in-response-to-the-ncps-final-statement/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "outcome (paragraph 139)",
+    "was": "had its due diligence from the time of entry covered exit scenarios",
+    "now": "paragraph 139 says 'prior to the coup', not from the time of entry, and says 'most likely' - now written as the paragraph has it",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "outcome (mediation)",
+    "was": "mediation ran from June 2022 under a published memorandum of understanding",
+    "now": "the memorandum was published on 28 October 2022, after mediation began in June 2022; the card had mediation running under an already-published memorandum",
+    "document": "https://oecdwatch.org/complaint/somo-representing-474-myanmar-csos-vs-telenor-asa/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "outcome (who filed)",
+    "was": "the Swedish non-profit Justice and Accountability Initiative filed a civil class action",
+    "now": "Myanmar Now says the Justice and Accountability Initiative and a Norwegian law firm filed it",
+    "document": "https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "confidence_note (the two courts)",
+    "was": "whether these are the same action was not settled here",
+    "now": "resolved: one action. Paragraphs 50-52 of the final statement show that on 11 December 2025 it had only a notice of claims dated 6 October 2025 before it and spoke of 'the upcoming court proceedings'; Al Jazeera of 7 October 2025 reports a notice of intent, not a filing; the suit was filed on 8 April 2026 at Asker and Baerum. Paragraph 7's 'Oslo City Court' is corroborated nowhere and describes a suit not yet commenced",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf ; https://www.aljazeera.com/news/2025/10/7/myanmar-activists-to-sue-norways-telenor-for-handing-data-to-military ; https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "whole (invented figure)",
+    "was": "about USD 6 per user",
+    "now": "removed: no document carries it. It is the writer's own division of USD 105 million by 18 million users",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "whole (date arithmetic)",
+    "was": "nine years after the licence was won",
+    "now": "eight years: the licence was declared won on 28 June 2013 (Light Reading) and the sale was announced on 8 July 2021 and completed 25 March 2022. No document says nine",
+    "document": "https://www.lightreading.com/2g-3g-4g/telenor-wins-myanmar-license ; https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "whole (quote 1)",
+    "was": "'enabled connectivity and positive benefits for an estimated 18 million users, facilitating access to healthcare and other public services' (19 words)",
+    "now": "quote trimmed to 'enabled connectivity and positive benefits for an estimated 18 million users'",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "telenor-myanmar-user-data",
+    "field": "whole (quote 2)",
+    "was": "a 31-word quotation beginning 'equivalent to USD 10 per former Telenor Myanmar customer...'",
+    "now": "quote trimmed to 'USD 10 per former Telenor Myanmar customer'; the rest reported",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.fields_add.outcome (attribution)",
+    "was": "'ordered ... shut as a precaution on Wednesday 5 September 2007, after thirteen days of inspections ... (Oil & Gas Journal)'",
+    "now": "Oil & Gas Journal gives neither the date of the order nor Romina Picolotti; its article is dated 13 September 2007. The date and the name are Infobae's, and the date is derived from Infobae's 'el miercoles pasado' in an article of 11 September 2007. Now attributed and the derivation stated",
+    "document": "https://www.ogj.com/refining-processing/article/17286382/argentina-closes-shell-refinery-alleges-violations ; https://www.infobae.com/2007/09/11/336820-el-gobierno-levanto-el-cierre-la-refineria-shell-un-plan-saneamiento/"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.fields_add.outcome (Supreme Court)",
+    "was": "'held the national state, the province and the city of Buenos Aires responsible ... (Buenos Aires city government)'",
+    "now": "the Buenos Aires city government page refused (403 to curl, client error to WebFetch). The 8 July 2008 date, the holding against the sued states and ACUMAR's role were read in the Universidad de Buenos Aires fact sheet, which is now the source cited; it also shows the forty-four companies were sued but not what that judgment decided, which the existing card's outcome could otherwise be read against",
+    "document": "https://www.derecho.uba.ar/institucional/centro-derecho-ambiental/documentos/2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.fields_add.outcome (Mendoza)",
+    "was": "Beatriz Mendoza, a social worker from Barrio Inflamable",
+    "now": "Villa Inflamable - no source says Barrio Inflamable; 'social worker' is El Salto's 'asistente social'",
+    "document": "https://www.elsaltodiario.com/argentina/villa-inflamable-un-territorio-sacrificio-donde-respirar-es-un-riesgo"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.fields_add.outcome (acceptance)",
+    "was": "the Argentine contact point, which had accepted the 2008 complaint",
+    "now": "OECD Watch says the Argentine and Dutch contact points both accepted the case in September 2008, the Argentine taking the lead, and that three members made the April 2009 visit",
+    "document": "https://oecdwatch.org/complaint/foco-friends-of-the-earth-argentina-vs-shell-capsa/"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.fields_add.confidence_note (added)",
+    "was": "nothing - the extend appended three incompatible counts of the 2003 JICA study to a card that already carries a fourth",
+    "now": "a confidence_note addition naming who says what: 57 of 144 (El Pais, already on the card), more than 50 per cent of 7-to-11-year-olds (Pagina/12), 300 children of whom more than half had triple the neighbouring level (El Salto)",
+    "document": "https://www.elsaltodiario.com/argentina/villa-inflamable-un-territorio-sacrificio-donde-respirar-es-un-riesgo ; https://www.pagina12.com.ar/diario/sociedad/3-28937-2003-12-05.html"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.why (Wikipedia count)",
+    "was": "Two of its existing sources are Spanish Wikipedia; the press and government sources added here cover the same ground",
+    "now": "one source entry is Spanish Wikipedia, cited at three places in the card text; and the added sources do not cover the 1993 coke plant, YPF and DAPSA as co-occupants of the complex, or the Dock Sud coordinates in point",
+    "document": "case-map-src/base.html (window.CASES, shell-dock-sud-villa-inflamable)"
+   },
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "field": "extend.sources_add[3].url",
+    "was": "https://wtest.derecho.uba.ar/.../2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf",
+    "now": "https://www.derecho.uba.ar/... - the wtest host fails TLS (certificate does not match the host name); the same document serves at the faculty's own host, where I read it",
+    "document": "https://www.derecho.uba.ar/institucional/centro-derecho-ambiental/documentos/2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf"
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "field": "extend.fields_add.outcome (17 March 2020 reasoning)",
+    "was": "'...reversing the reasoning of the earlier assessment of 17 March 2020, which had treated the bank as covered because it has overseas branches...' cited to the Korean NCP final statement",
+    "now": "the final statement contains no 17 March 2020 assessment and none of that reasoning - I read the whole eleven-page PDF. The reasoning is in OECD Watch's record of the complaint against the National Pension Service, which is now cited and added to sources_add",
+    "document": "https://poscointl.com/upload/esg/%EA%B8%B0%EC%97%85%EC%8B%9C%EB%AF%BC%C2%B7ESG_04_%EC%BB%A8%ED%8A%B8%EB%A1%9C%EB%B2%84%EC%8B%9C_(1)%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%ED%8C%9C%EC%98%A4%EC%9D%BC%20%EC%82%AC%EC%97%85_%E2%91%A0KNCP%20%EC%B5%9C%EC%A2%85%EC%84%B1%EB%AA%85%EC%84%9C.pdf ; https://oecdwatch.org/complaint/ktnc-watch-et-al-vs-national-pension-service/"
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "field": "extend.fields_add.outcome (third ground)",
+    "was": "two grounds given for excluding KEXIM",
+    "now": "the final statement gives three; the omitted third is the Finnish and Dutch export credit agency cases",
+    "document": "https://poscointl.com/upload/esg/%EA%B8%B0%EC%97%85%EC%8B%9C%EB%AF%BC%C2%B7ESG_04_%EC%BB%A8%ED%8A%B8%EB%A1%9C%EB%B2%84%EC%8B%9C_(1)%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%ED%8C%9C%EC%98%A4%EC%9D%BC%20%EC%82%AC%EC%97%85_%E2%91%A0KNCP%20%EC%B5%9C%EC%A2%85%EC%84%B1%EB%AA%85%EC%84%9C.pdf"
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "field": "extend.fields_add.ecosystem (attribution)",
+    "was": "'Mighty Earth, using a sustainability assessment by the research consultancy Aidenvironment, puts clearing at about 26,500 hectares since 2012'",
+    "now": "26,500 hectares is Mighty Earth's figure; Aidenvironment's own analysis found more than 19,000 hectares since 2012. Both now given",
+    "document": "https://www.mightyearth.org/buyers-beware-posco-daewoos-deforestation-palm-oil-is-ready-for-international-markets/"
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "field": "extend.fields_add.ecosystem (Bian river)",
+    "was": "'and that residents say the Bian river is polluted and no longer usable' presented beside the measured clearing",
+    "now": "Mongabay reports the Bian river pollution as the NGOs' OECD complaint claim and residents' account, not as a verified finding; now marked as such, so the card does not read it as documentation outside the complaint",
+    "document": "https://news.mongabay.com/2020/03/south-korea-posco-indonesia-zero-deforestation-papua-ndpe/"
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "field": "extend.fields_add.ecosystem (duplication)",
+    "was": "the 26,500-hectare figure appended as fresh corroboration",
+    "now": "the card already carries 26,500 hectares from EJAtlas; written as provenance for the figure already there, not a second measurement",
+    "document": "case-map-src/base.html (window.CASES, posco-daewoo-bio-inti-agrindo-merauke)"
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "field": "extend.fields_add.outcome (NPS reply)",
+    "was": "'the National Pension Service said its ... activity already met what the complainants asked' placed in the respondents' section 3-2 positions",
+    "now": "that statement is the Fund's reply of 13 July 2021, not its February 2020 answer; dated now",
+    "document": "https://poscointl.com/upload/esg/%EA%B8%B0%EC%97%85%EC%8B%9C%EB%AF%BC%C2%B7ESG_04_%EC%BB%A8%ED%8A%B8%EB%A1%9C%EB%B2%84%EC%8B%9C_(1)%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%ED%8C%9C%EC%98%A4%EC%9D%BC%20%EC%82%AC%EC%97%85_%E2%91%A0KNCP%20%EC%B5%9C%EC%A2%85%EC%84%B1%EB%AA%85%EC%84%9C.pdf"
+   },
+   {
+    "case_id": null,
+    "field": "events[bahrain-watch-et-al-vs-dae-kwang].why",
+    "was": "OECD Watch's own summary describes it as 'a significant supplier of tear gas to Bahrain since 2011'",
+    "now": "that sentence is in the lead's allegations - the complainants' own filing, which BRIEF48 says is never the source; now attributed as an allegation",
+    "document": "case-map-src/rounds/r48_batch_2.json (lead record, OECD Watch text)"
+   },
+   {
+    "case_id": null,
+    "field": "events[bahrain-watch-et-al-vs-dae-kwang].why (date)",
+    "was": "The Korean contact point rejected the complaint on 22 May 2014",
+    "now": "OECD Watch says the initial assessment rejecting the case was received on 22 May 2014; the issue date is not given",
+    "document": "case-map-src/rounds/r48_batch_2.json (lead record, OECD Watch text)"
+   },
+   {
+    "case_id": null,
+    "field": "events[cluster:aminigboko-community-vs-daewoo-nigeria-limited].fails",
+    "was": "test 2, with 'Test 1 holds' argued in the why",
+    "now": "precedent: contractor, and test 2. Daewoo built the yard under a 2018 contract with Shell Nigeria, and BRIEF48's chain says a contractor fails test 1. The drop stands either way, but the ground was wrong",
+    "document": "case-map-src/rounds/r48_batch_2.json (lead record, OECD Watch text) ; docs/BRIEF48.md"
+   },
+   {
+    "case_id": null,
+    "field": "events[comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry].why",
+    "was": "The Spanish contact point's final statement of 25 May 2022 on the sibling complaint against CAF",
+    "now": "the statement does not name the respondent - the company asked that its name not be published; CAF is identified from OECD Watch. Both quotes and the 25 May 2022 date verified in the statement itself",
+    "document": "https://comercio.gob.es/es-es/inversiones_exteriores/PNCLD/Casos_tratados_PNCs/Documents/Caso-E-00009.pdf"
+   },
+   {
+    "case_id": null,
+    "field": "events[miningwatch-canada-et-al-vs-centerra-gold].why (year)",
+    "was": "Azzaya and others in the Mongolian Journal of Chemistry, 2018",
+    "now": "2017 - Mongolian Journal of Chemistry 18(44), 12-19",
+    "document": "https://mongoliajol.info/index.php/MJC/article/view/932/1109"
+   },
+   {
+    "case_id": null,
+    "field": "events[miningwatch-canada-et-al-vs-centerra-gold].why (groundwater)",
+    "was": "finds the groundwater in the Boroo area uncontaminated and within the standard",
+    "now": "the conclusion says the Boroo average met the standard, but the results report one borehole at Boroo Gold, station 83, at 12.60 micrograms per litre, above the 10-microgram limit. The omission cut in favour of the drop",
+    "document": "https://mongoliajol.info/index.php/MJC/article/view/932/1109"
+   },
+   {
+    "case_id": null,
+    "field": "events[miningwatch-canada-et-al-vs-centerra-gold].why (figure)",
+    "was": "a mean of 24.90 micrograms per litre in surface water, twice the 10-microgram limit",
+    "now": "about two and a half times the limit; and the study's results section gives 25.00 where its abstract and conclusion give 24.90",
+    "document": "https://mongoliajol.info/index.php/MJC/article/view/932/1109"
+   },
+   {
+    "case_id": null,
+    "field": "events[miningwatch-canada-et-al-vs-centerra-gold].fails",
+    "was": "test 2",
+    "now": "test 1 (the tie). The arsenic above the national standard is measured harm to a named river; what no document establishes is that Centerra caused it. The drop stands, on the correct ground",
+    "document": "https://mongoliajol.info/index.php/MJC/article/view/932/1109"
+   },
+   {
+    "case_id": null,
+    "field": "events[pwt-groups-role-in-the-rana-plaza-collapse].why (ownership)",
+    "was": "units of the Bangladeshi New Wave group, with no foreign owner",
+    "now": "The Daily Star says they are units of New Wave and says nothing of its nationality or ownership; 'Bangladeshi' and 'with no foreign owner' are in no document. The owner-side check is unresolved, not negative",
+    "document": "https://www.thedailystar.net/news/rmg-units-at-rana-plaza-listed-global-brands-as-buyers"
+   },
+   {
+    "case_id": null,
+    "field": "events[pwt-groups-role-in-the-rana-plaza-collapse].why (removal date)",
+    "was": "the contact point removed the final statement from its website on 17 January 2018",
+    "now": "the follow-up statement of 17 January 2018 said the final statement could be removed; the record says it has since been removed but gives no date, and that follow-up calls the final statement one of 16 October 2016 against 17 October 2016 elsewhere in the same record",
+    "document": "case-map-src/rounds/r48_batch_2.json (lead record, OECD Watch text)"
+   },
+   {
+    "case_id": null,
+    "field": "events[pwt-groups-role-in-the-rana-plaza-collapse].why (quote length)",
+    "was": "'violated the OECD Guidelines for Multinational Enterprises by failing to carry out due diligence in relation to its supplier' (19 words)",
+    "now": "trimmed to 'violated the OECD Guidelines ... by failing to carry out due diligence'",
+    "document": "case-map-src/rounds/r48_batch_2.json (lead record, OECD Watch text)"
+   }
+  ],
+  "cuts": [],
+  "reshaped": [
+   {
+    "case_id": "shell-dock-sud-villa-inflamable",
+    "why_a_second_reviewer_is_needed": "Removing the Spanish Wikipedia citations from this card is a reshaping of an existing card and cannot be done by an extend. There is one Wikipedia source entry, cited at three places in the card text: point ('Dock Sud (Spanish Wikipedia coordinates)'), lenders[0].role (the 1931 refinery, the 1993 coke plant, and Shell as one of the main firms among about 44 in the complex) and conditions (the refinery and coke plant operating alongside YPF, Petrobras, DAPSA and others). The sources added here do not carry all of that: the 1931 refinery is already covered by the card's own Petrotecnia source and the 44 companies by El Salto, which is already on the card, but nothing found carries the 1993 coke plant, YPF or DAPSA as co-occupants, or the Dock Sud coordinates. merge.py also has no mechanism to remove a source or to rewrite existing text - fields_add only appends, and only lk has a _remove - so point, lenders[0].role, conditions and sources[1] all need editing by hand against sources a reviewer finds first. I did not rewrite them."
+   },
+   {
+    "case_id": "posco-daewoo-bio-inti-agrindo-merauke",
+    "why_a_second_reviewer_is_needed": "A scalar conflict an extend cannot carry, flagged here rather than changed, as BRIEF48 directs. The card's conditions say the concession covers 32,500 ha and companies[1].desc gives both 32,500 ha (2011) and 34,195 ha of land use rights; Mighty Earth and the RSPO audit already cited both work from 34,195 ha. Nothing is wrong, but the card carries two concession sizes without saying which year each belongs to, and reconciling that touches conditions, which the extend already appends to elsewhere. A reviewer should settle it rather than a checker."
+   }
+  ],
+  "opened": [
+   "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2025/12/Final-Statement_SOMO-on-behalf-of-474-CSOs-vs.-Telenor-ASA.pdf",
+   "https://www.telenor.com/media/newsroom/press-releases/telenors-forced-exit-from-myanmar-in-response-to-the-ncps-final-statement/",
+   "https://www.aljazeera.com/news/2025/10/7/myanmar-activists-to-sue-norways-telenor-for-handing-data-to-military",
+   "https://myanmar-now.org/en/news/myanmar-clients-sue-norways-telenor-for-giving-data-to-junta/",
+   "https://www.lightreading.com/2g-3g-4g/telenor-wins-myanmar-license",
+   "https://oecdwatch.org/complaint/somo-representing-474-myanmar-csos-vs-telenor-asa/",
+   "https://www.ogj.com/refining-processing/article/17286382/argentina-closes-shell-refinery-alleges-violations",
+   "https://www.infobae.com/2007/09/11/336820-el-gobierno-levanto-el-cierre-la-refineria-shell-un-plan-saneamiento/",
+   "https://www.derecho.uba.ar/institucional/centro-derecho-ambiental/documentos/2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf",
+   "https://www.elsaltodiario.com/argentina/villa-inflamable-un-territorio-sacrificio-donde-respirar-es-un-riesgo",
+   "https://oecdwatch.org/complaint/foco-friends-of-the-earth-argentina-vs-shell-capsa/",
+   "https://en.mercopress.com/2018/04/25/brazilian-company-buys-shell-downstream-assets-in-argentina",
+   "https://www.pagina12.com.ar/diario/sociedad/3-28937-2003-12-05.html",
+   "https://poscointl.com/upload/esg/%EA%B8%B0%EC%97%85%EC%8B%9C%EB%AF%BC%C2%B7ESG_04_%EC%BB%A8%ED%8A%B8%EB%A1%9C%EB%B2%84%EC%8B%9C_(1)%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%ED%8C%9C%EC%98%A4%EC%9D%BC%20%EC%82%AC%EC%97%85_%E2%91%A0KNCP%20%EC%B5%9C%EC%A2%85%EC%84%B1%EB%AA%85%EC%84%9C.pdf",
+   "https://www.mightyearth.org/buyers-beware-posco-daewoos-deforestation-palm-oil-is-ready-for-international-markets/",
+   "https://news.mongabay.com/2020/03/south-korea-posco-indonesia-zero-deforestation-papua-ndpe/",
+   "https://oecdwatch.org/complaint/ktnc-watch-et-al-vs-national-pension-service/",
+   "https://www.thedailystar.net/news/rmg-units-at-rana-plaza-listed-global-brands-as-buyers",
+   "https://mongoliajol.info/index.php/MJC/article/view/932/1109",
+   "https://comercio.gob.es/es-es/inversiones_exteriores/PNCLD/Casos_tratados_PNCs/Documents/Caso-E-00009.pdf",
+   "case-map-src/base.html (window.CASES and window.CMP, parsed with raw_decode)",
+   "case-map-src/merge.py",
+   "case-map-src/docs/BRIEF48.md",
+   "case-map-src/docs/CHECK48.md",
+   "case-map-src/rounds/r48_batch_2.json",
+   "case-map-src/rounds/r48_out_2.json",
+   "case-map-src/rounds/r48_reconcile.json"
+  ],
+  "refused": [
+   "https://wtest.derecho.uba.ar/institucional/centro-derecho-ambiental/documentos/2022_ficha-tecnica-mendoza-beatriz-y-otros.pdf - TLS failure, 'no alternative certificate subject name matches target host name'; the wtest host serves a certificate that does not cover it. Not worked around by changing the path: the same document is published at the faculty's own host, www.derecho.uba.ar, and I read it there.",
+   "https://www.buenosaires.gob.ar/node/ministerio-de-gobierno/cuenca-matanza-riachuelo/causa-mendoza - 403 to curl and client_error to WebFetch, nothing of the page retrieved. The writer cited it for the Supreme Court order; I read that in the Universidad de Buenos Aires fact sheet instead and recited it.",
+   "https://en.mercopress.com/2018/04/25/brazilian-company-buys-shell-downstream-assets-in-argentina - 403 to curl (199 bytes); served through WebFetch, where I read it.",
+   "https://oecdwatch.org/complaint/foco-friends-of-the-earth-argentina-vs-shell-capsa/ - 403 to curl; served through WebFetch, where I read it.",
+   "https://comercio.gob.es/es-es/inversiones_exteriores/PNCLD/Casos_tratados_PNCs/Documents/Caso-E-00009.pdf - curl TLS failure, 'unable to get local issuer certificate', also with --cacert /root/.ccr/ca-bundle.crt; served through WebFetch, where I read it."
+  ]
+ }
+}
