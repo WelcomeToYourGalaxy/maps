@@ -202,6 +202,14 @@ Several hosts in this register return `PROVENANCE_REQUIRED`. That is an unanswer
 not a host refusal, and a message does not answer it. **Never work around a refusal by altering a URL
 or spoofing an agent.** Record it and move on.
 
+**`oecdwatch.org` is inconsistent, not closed.** Round 48 saw plain curl return 200 where WebFetch
+gave PROVENANCE_REQUIRED, and WebFetch serve the page where curl got a Cloudflare interstitial — on
+the same host, the same day. **Try both before you record a refusal.**
+
+**WebFetch caps quoted material at about 125 characters per passage**, so a long finding cannot be
+reproduced verbatim through it. Where exact wording decides a call — a contact point's conclusion, a
+court's order — download the PDF with `curl` and read it from disk with `pdftotext -layout`.
+
 **The trap that will cost a round: `oecdwatch.org` served through WebFetch returns every metadata
 field blank** — Countries of harm, Complainants, the companies named — while serving the prose. A
 checker working only from WebFetch concludes those pages name no companies, which is a client-side
@@ -243,6 +251,17 @@ eight years of litigation nobody had found.
               } ]
 }
 ```
+
+**`fails` takes one of three values and nothing else: `test 1`, `test 2` or `test 3`** — the test your
+own reasoning actually establishes. Name any precedent after it, in the same string: `test 1;
+precedent: supplier`. This was unstated in the first version of this brief and it cost round 48 two
+corrections: one drop carried a precedent sentence where a test belongs, and the UBS drop was filed
+under test 2 when its own reasoning — that the harm in Xinjiang is documented far outside the
+complaint while the bank's tie to it is not — is a test 1 failure.
+
+**`cx` rows are five elements**, as `merge.py` writes them: `[o, slug, subtitle, null, null]`.
+Positions 4 and 5 are a year and a URL where you have them, null otherwise. A shorter row merges
+wrongly.
 
 **Every event in your batch gets an entry in `events`**, including drops and unresolved ones. A drop
 is you reading the evidence and recording a reason; it is never a row deleted. An unresolved event is
