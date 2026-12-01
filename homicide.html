@@ -1294,7 +1294,7 @@ function init() {
     RESTYLE.push(() => { map.setPaintProperty(id + "-dot", "circle-color", TH.pts[colKey]); map.setPaintProperty(id + "-dot", "circle-stroke-color", ["case", ["get", "ring"], TH.pts[colKey], TH.edge]); });
   };
   dots("cult", D.cult, "cult", D.cultLabel || "Cult-related homicides", (f) => ({ html: D.cult[f.properties.i].popup }), (f) => esc(D.cult[f.properties.i].name));
-  if (D.cultOther) { dots("cultOther", D.cultOther, "cult", "Other cult-related deaths: mass suicides, and killings whose cult link is only alleged", (f) => ({ html: D.cultOther[f.properties.i].popup }), (f) => esc(D.cultOther[f.properties.i].name)); setPart("cultOther", false); parts.cultOther.count = D.cultOther.length + " entries, kept apart from the homicides"; }
+  if (D.cultOther) { dots("cultOther", D.cultOther, "cult", "Other cult-related deaths: mass suicides, and killings whose cult link is only alleged", (f) => ({ html: D.cultOther[f.properties.i].popup }), (f) => esc(D.cultOther[f.properties.i].name)); setPart("cultOther", true); parts.cultOther.count = D.cultOther.length + " entries, kept apart from the homicides"; }
   dots("groups", D.groups, "groups", "Organized crime groups, gangs and syndicates (Wikipedia's list and the Drug Underworld Map)",
     (f) => { const r = D.groups[f.properties.i]; return { html: r.popup + (r.spread ? '<div class="hp-src" style="margin-top:0;border:0">Spread a little around that point so each mark can be clicked.</div>' : "") }; },
     (f) => esc(D.groups[f.properties.i].name));
