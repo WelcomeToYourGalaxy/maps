@@ -180,6 +180,11 @@ group and add the fields that can only come from your case:
 `lat`, `lng` — **the case's own coordinates**, because the complaint is about the case's own site.
 Do not invent a coordinate. And `pt`, saying what the point is and that it is the case's site.
 
+**`ap` belongs on a complaint record and nowhere else.** `(placed approximately)` is rendered only
+inside `detailComplaint`, for `window.CMP`. On a *case* the key is inert — 711 of the 1,189 cases
+carry it and it displays nothing, and 106 cases whose `point` says "approximate" do not carry it at
+all. Do not add it to a card.
+
 **`ap` is not what BRIEF47 and CHECK47 say it is.** They define it as whether the contact point
 accepted the complaint. It is not. `base.html` renders `ap` as `(placed approximately)` — **it flags
 an approximate map pin.** Of the 1,584 records across all offices whose `pt` text says "approximate",
@@ -192,8 +197,17 @@ acceptance either. A disclosure or due-diligence shortfall with no harm recorded
 
 ## Quotes and sourcing
 
-Every figure, date, name and quote comes from a document you opened. **Quotes under fifteen words,
-one per source.** Where sources disagree, say who says what in `confidence_note`. British spelling,
+Every figure, date, name and quote comes from a document you opened.
+
+**Quotes under fifteen words, and at most one quote per source document.** One *per source*, not one
+per card: a card citing thirteen documents may carry thirteen quotations. Round 48 read this as one
+per card and reported it as unworkable against existing practice — it is not the rule. Where a single
+document carries two things you want in its own words, quote the one whose exact wording changes the
+meaning and report the other.
+
+**Never compute a figure a document does not state.** Round 48 produced two by arithmetic — a
+per-user figure from dividing one number by another, and a span of years that was out by one. Both
+read as sourced and neither was. If no document gives the figure, it does not go on the card. Where sources disagree, say who says what in `confidence_note`. British spelling,
 plain language, no rhetorical flourish.
 
 ## Fetch refusals
@@ -275,7 +289,8 @@ without the complaint attached — round 46 dropped the Yala Swamp lead as "alre
 card still has no link to it, and round 48 then wrote the same event again as a second case under a
 near-identical id, which `merge.py` would not have caught because it only skips an exact id match.
 
-Set `verdict` to `"already_on_map"`, put the existing case's id in `case_id`, and return the
+Set `verdict` to `"already_on_map"` — that exact string, not `same_event`, which the reconciliation
+file used and which nothing downstream reads. Put the existing case's id in `case_id`, and return the
 attachment instead of a case:
 
 ```json

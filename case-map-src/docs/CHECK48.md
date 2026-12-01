@@ -65,7 +65,14 @@ filing. Test 2 has to be met from outside it. Where the only source is the compl
 - **`lat`/`lng` on a complaint record are the case's own coordinates**, with `pt` saying so. A
   coordinate that appears in no document is an invention.
 - **`lk` includes `fdi`; `cp` includes `ncp`; `cp` holds office codes only** — no entity records.
-- **Quotes under fifteen words, one per source.** Count them.
+- **Quotes under fifteen words, at most one per source document.** One per *source*, not one per
+  card — a card citing thirteen documents may carry thirteen quotations. Count the length on every
+  one, and count the quotations per source, not per card.
+- **A figure no document states.** Round 48 carried two that were arithmetic: a per-user cost from
+  dividing one figure by another, and a span of years out by one. Both looked sourced. Recompute any
+  figure that is a ratio, a difference or a span, and cut it if no document gives it.
+- **`ap` on a case is inert** — it renders only on a complaint record. A card carrying it is not an
+  error to fix, but do not add it.
 - `mechanism` is one of `privatization`, `austerity`, `project`, `land`, `trade`, `debt`. `ct` is at
   least one settled key that is not `research`.
 
