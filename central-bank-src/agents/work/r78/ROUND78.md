@@ -1,13 +1,13 @@
 # Round 78 — gold custodians and outside reserve managers
 
 Worked 20 November and 1 December 2026. A first version of this round (PR #2) was closed
-unmerged; this version carries only the parts that do not change how a row is counted.
+unmerged. The owner then approved the managers third state on 1 December, and it is included.
 
 ```
                        start of round      end of round
 Gold custodians        60 of 108 = 56%     61 of 108 = 56%    ceiling 70% -> 61%
-Outside res. managers  81 of 144 = 56%     82 of 144 = 57%    ceiling 92% -> 81%;
-                                                              without a blocked host: 60%
+Outside res. managers  81 of 144 = 56%    100 of 144 = 69%    third state adopted (+18);
+                                                              without a blocked host: 73%
 ```
 
 **Most of the drop in both ceilings is not new evidence. It is old evidence the classifier could
@@ -62,13 +62,16 @@ commercial share is still unnamed.
 hide every commercial manager. The same test run over notes already read for other questions may
 convert several places at once.
 
-**Not adopted: a third state for this row.** `PROPOSAL_managers_external_undisclosed.json` lists 19
-places whose own published source says outside parties run part of the reserves and names none
-of them: AZE BHS BRN CHE CHN CYM FIN HKG HRV HTI IND MOZ MUS NAM NLD PAK THA ZAF, plus ARE on trade
-press only. Counted the way gold counts `gold_abroad_undisclosed`, the row would read 101 of about
-144 = 70%. It is not in `gaps.json` and not counted. If it is ever adopted, `to80.py` must
-subtract those places from its absent list before classifying — the same double-count gold hit
-at r77 — and `rounds_to_ceiling.py` must not fold the jump into its research rate.
+**Adopted on the owner's instruction, 1 December 2026: a third state for this row.**
+`gaps.json['managers_external_undisclosed']` holds 19 places whose own published source says
+outside parties run part of the reserves and names none of them: AZE BHS BRN CHE CHN CYM FIN HKG
+HRV HTI IND MOZ MUS NAM NLD PAK THA ZAF, plus ARE on trade press only, carried with `weak_source`
+and not counted. The row now reads 100 of about 144 = 69%: 82 name a manager, 18 state the fact
+and withhold the firm. `coverage.py` reports the two apart and then together, as gold does;
+`mk_completeness.py` takes the combined figure into the chart; `to80.py` subtracts the counted
+places from its absent list (the r77 double-count, avoided); `rounds_to_ceiling.py` lists the jump
+as r78b and keeps it out of the research rate. To the 76% target: 10 places, 5 rounds at the
+observed 2.0 a round, about 9 with decay; 73% is reachable without beating a blocked host.
 
 The same reading of `managers_unavailable` sorts its other records: most are banks read and found
 managing **internally** (ARG, AUS, AUT, BEL, BLZ, BRB, BTN, CAN, COD, COM, DEU, DJI, ESP, ETH, FJI,
