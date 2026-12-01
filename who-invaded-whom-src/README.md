@@ -218,3 +218,10 @@ Seven things the user asked for.
 - **Border data fixed** (`fix_qajar_dei.py`, run once): for 1895 to 1897 Iran (Qajar Dynasty) and the Dutch East Indies carried each other's names. The two records are swapped back in borders.json, the four false changes of land are removed (6,354 changes became 6,350), places.json's per-change country list is kept in step, and the lists of who held Tehran and Jakarta in those years are corrected. The four notes written for the false changes in moves2.js were removed.
 - Tests t2, t4, t6, t10 pass after the data fix.
 - Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
+
+## Round thirty-five
+- **How or why each border change happened, fourth batch** (`data/moves4.js`): 112 more hand-written notes. 405 of 6,350 changes now have one, which is 67 per cent of all land that changes hands. From model knowledge, not checked. Notes on the Deccan in the second century BCE and on the Tarim oasis states say where the record is thin.
+- **Terse passages, seventh batch** (`data/revise7.js`, loaded after revise6): fourteen more accounts rewritten at about three times the length (545 to 690 words each): Russia in Kazan and Siberia, Moscow and Novgorod, the Huns and Goths, the Winter War and the Baltic states, the Almoravids, the Spanish-American War, Portugal's route round Africa, the Mongols at Baghdad, the American Revolution, Columbus and the Caribbean, Vietnam in Cambodia, the first farmers, the Bantu expansion, the Arab conquests. 97 of 151 accounts have had the pass. From model knowledge, not checked. Each reference to another account was checked against the list of accounts on the map.
+- Present-day sentences in the new accounts rest on memory up to mid-2026 and were not looked up: Finland in NATO (2023), Hun Sen handing over to his son (2023), Guantánamo.
+- Tests t2, t4, t10 pass.
+- Not done this round: more state histories (100 of 1,551), routes, recordings, the source check.
