@@ -413,6 +413,15 @@ COFID_COLS = {"1.3 Proximates": {"Water (g)": "water", "Protein (g)": "prot", "F
                                "Pantothenate (mg)": "b5", "Biotin (µg)": "biot", "Vitamin C (mg)": "vitc"}}
 
 
+def checked_entries():
+    """Hand-checked passages (checked_passages.json)."""
+    p = os.path.join(HERE, "checked_passages.json")
+    if not os.path.exists(p):
+        return []
+    return [{"id": "chk:" + e["latin"], "src": "Passages checked by hand", "name": e["latin"], "cls": e["cls"], "raw": True,
+             "desc": e["desc"], "n": e["n"]} for e in json.load(open(p, encoding="utf8"))["entries"]]
+
+
 def cofid_entries():
     """UK Composition of Foods. It gives no Latin names, so only the foods hand-linked in cofid_names.csv are read."""
     import openpyxl
@@ -925,7 +934,7 @@ def gbif_keys(entries):
 
 
 def main():
-    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + kalac_entries() + duke_entries()
+    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + checked_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
     entries += tafi_entries()
     ufish_animals()

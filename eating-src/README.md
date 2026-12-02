@@ -114,3 +114,12 @@ over 100 times off their column are left blank and named in the note). The page 
 `panel.js` uses it for the "Animal found" chooser (swaps a part row's figures for one animal's or one group's) and for
 the spread table under each animal food. `nutrition/sheet.js` is the "All Nutrition Figures" table: every food, every
 nutrient, sortable, with the per-animal lines optional.
+
+## Line-read figures: what the check found
+
+The other chat's export holds 6,304 figures read from running text (not tables). 1,432 concern a species on the page;
+338 of those (87 passages) are for a fruit, pulp, flower or pod with a per-100-g basis. All 87 passages were read
+against the source text. Most fail: the figure belongs to a neighbouring species or to the leaves or seeds, the
+weight basis is missing, or the scan is garbled. One source only repeats the Kuhnlein and Turner tables already in
+use. Six passages pass and are in `nutrition/checked_passages.json`. Not yet read: rows whose basis is given only
+as "fresh", "dry" or a percentage without "per 100 g".
