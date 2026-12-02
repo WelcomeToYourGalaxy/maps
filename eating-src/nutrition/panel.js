@@ -349,14 +349,22 @@ function anRows(ri, sel) {
 function kinds(rs, c) { var by = {}; rs.forEach(function (a) { if (a[7][c] !== undefined) (by[a[2] || a[1]] = by[a[2] || a[1]] || []).push(a[7][c]); }); return Object.keys(by).map(function (k) { return med(by[k]); }); }
 function setAnimal(sel) {
   opt.animal = sel;
+  // Where the chosen animal has no figure for a nutrient, take its narrower group, then its broad group, then all animals.
+  var one = sel && sel[0] === "N" ? D.A.filter(function (a) { return a[5] && a[1] === sel.slice(2); })[0] : null;
+  var grp = sel && sel[0] === "S" ? D.A.filter(function (a) { return a[5] && D.subs[a[4]] === sel.slice(2); })[0] : null;
+  var steps = !sel ? [] : [[sel, sel.slice(2)]];
+  if (one) steps.push(["S:" + D.subs[one[4]], D.subs[one[4]]], ["G:" + D.groups[one[3]], D.groups[one[3]]]);
+  if (grp) steps.push(["G:" + D.groups[grp[3]], D.groups[grp[3]]]);
   Object.keys(partPi).forEach(function (ri) {
     ri = +ri; var p = N.P[partPi[ri]]; p.v = p.v0; p.d = p.d0; if (!sel) return;
-    var rs = anRows(ri, sel), what = sel.slice(2).toLowerCase();
-    if (!rs.length) { p.d = "no raw sample of this part is on record for " + what + ", so these stay as: " + p.d0; return; }
-    var v = {}, k = 0; Object.keys(p.v0).forEach(function (c) { v[c] = p.v0[c]; });
-    N.codes.forEach(function (c) { var xs = kinds(rs, c); if (xs.length) { v[c] = med(xs); k++; } });
-    p.v = v;
-    p.d = (rs.length === 1 ? "raw, measured in " + rs[0][1] : "raw, the middle figure among " + kinds(rs, "prot").length + " kinds of " + what) + " for " + k + " of the nutrients; every other nutrient is " + p.d0;
+    var v = {}, said = [], left = N.codes.slice(); Object.keys(p.v0).forEach(function (c) { v[c] = p.v0[c]; });
+    steps.forEach(function (s, si) {
+      var rs = anRows(ri, s[0]), k = 0; if (!rs.length) return;
+      left = left.filter(function (c) { var xs = kinds(rs, c); if (!xs.length) return true; v[c] = med(xs); k++; return false; });
+      if (k) said.push(k + " from " + (si === 0 && one ? s[1] + " itself" : "the middle of " + kinds(rs, "prot").length + " kinds of " + s[1].toLowerCase()));
+    });
+    if (!said.length) { p.d = "no raw sample of this part is on record for " + sel.slice(2).toLowerCase() + ", so these stay as: " + p.d0; return; }
+    p.v = v; p.d = "raw; nutrients: " + said.join(", ") + "; every other nutrient is " + p.d0;
   });
 }
 function spread(p) {
@@ -510,6 +518,20 @@ document.addEventListener("mouseout", function (e) {
   if (!e.relatedTarget || !d.contains(e.relatedTarget)) hideTip();
 });
 
+// The verdict box beside each food: hovering shows the reason written for that food.
+document.addEventListener("mouseover", function (e) {
+  var pl = e.target.closest && e.target.closest(".row > .pill"); if (!pl || pl.dataset.tip) return;
+  var row = pl.parentNode, note = row.querySelector(".note"), dg = row.querySelector(".dg"), k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
+  var why = ((note && note.textContent.trim()) || "") + (dg ? " " + dg.textContent.trim() : "");
+  if (!why && typeof TILETIP !== "undefined" && TILETIP[k]) why = TILETIP[k];
+  pl.dataset.tip = pl.textContent.trim() + "|" + esc_(why || "No reason is written for this food.");
+}, true);
+// "+ Add" only makes sense once one food is being shown on the map by itself.
+(function () {
+  var st = document.createElement("style"); st.textContent = ".row .addb{display:none}body.selon .row .addb{display:inline-block}"; document.head.appendChild(st);
+  var upd = function () { document.body.classList.toggle("selon", state.sel.length > 0); };
+  document.addEventListener("click", function () { setTimeout(upd, 0); setTimeout(upd, 400); }); upd();
+})();
 // ---------- page furniture ----------
 var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.guide);
 (function () {
