@@ -389,3 +389,13 @@ Asked for by the user: figures (actual characters) in place of symbols, conquest
 - **Clearing.** Closing a box, closing the note at the top, or pressing Escape takes off the map what the box put there: the route being watched and its spotlight, drawn links, markers and popups (`clearShown`).
 - **Notes and histories:** data/moves22.js (150; 2,535 written; 3,815 left; 96.3 per cent of land), data/states17.js (25; 334 written; 1,217 left), from model knowledge, not checked.
 - `tests/t16.js` checks the corner buttons, the strip height, clearing on close, spreading from the route, and timing. Tests t2, t4, t6, t9 to t16 pass.
+
+## Round fifty-seven
+
+- **Movement widths.** Bands were far too wide (a fleet in the Caribbean drawn hundreds of kilometres across). Widths now follow a kind table (`KW` in app.js, in km across: migration 300, conquest, war and collapse 60, civil 50, partition and occupation 50, revolt and colony 40, raid 25, trade and force 20, covert 15); sea legs are 12 km; land invasions take the square root of the land taken times 0.12, between 40 and 220 km. A thin centre line in the movement's colour (`wi-cur`) is shown again, so narrow bands stay readable. These widths are a drawing convention, not measured army or fleet widths.
+- **Grey shapes while watching.** While an account is watched, the rest of the world is drawn pale. Border-change marks and labels for unrelated changes are now hidden (not just pale), and the note at the top carries a line saying the grey shapes are other states and their own changes at the same time, not part of the account (`.s-x`).
+- **Stopping.** Closing the account's box, the × on the note, or Escape stops playback and clears the map (`closeDet`, `clearShown`).
+- **Matches by name.** A border change's automatic "Part of what the account ... tells" line now needs the account's route to pass within 1,200 km of the change (`mvWhy`, `nearR`). Before, a Sasanian change north of the Black Sea or anywhere else could be tied to the Sasanian account by the state's name alone.
+- **State playback.** On wide screens, Play no longer closes the state's box. The case where "Play its history on the map" did not start by itself could not be reproduced in headless Chromium.
+- **Notes and histories:** data/moves23.js (150; 2,685 written; 3,665 left; 96.8 per cent of land), data/states18.js (28; 362 written; 1,156 left), from model knowledge, not checked. Pointers to accounts were checked against the account titles.
+- Tests t2, t4, t9, t10, t14, t15, t16 pass.
