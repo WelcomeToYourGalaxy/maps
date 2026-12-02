@@ -497,30 +497,38 @@ def kalac_entries():
     return out
 
 
+# Groups of foods outside the page's rules, by the kind of harm. They are listed, not ranked.
+# (name, what it is, test on food group and description, whether any form counts or only raw)
 TIERS = [
+    ("Microscopic slavery", "Yeast and fermented foods. Microbes are kept and bred to make them.",
+     lambda g, d: re.search(r"\b(yeast|tempeh|miso|natto|sauerkraut|kimchi|kefir)\b|^yogurt, plain, whole", d), True),
+    ("A plant kept", "Fruit and other passing parts from plants that live in a place only because people plant and tend them. Tick the box above the Build button to count them.",
+     lambda g, d: False, False),
+    ("An animal kept", "Milk and eggs. Nothing is killed for them, but the animal is kept.",
+     lambda g, d: g == "0100" and re.match(r"^(milk, (whole|sheep|goat)|egg, whole, raw)", d), True),
     ("A cut the plant survives", "Leaves and shoots picked from a living plant. The plant is wounded and lives.",
-     lambda g, d: g == "1100" and re.search(r"\b(leaves|leaf|greens|lettuce|spinach|kale|chard|cress|parsley|shoots|tips)\b", d)),
-    ("Seeds, nuts, grains and pulses", "A seed is a plant that has not started growing. Eating it ends it; the parent plant is not harmed.",
-     lambda g, d: g in ("1200", "1600", "2000")),
-    ("The whole plant is killed", "Roots, bulbs and tubers. Lifting them ends the plant.",
-     lambda g, d: g == "1100" and "seed" not in d and re.search(r"\b(roots?|carrots?|beets?|potato(es)?|yam|onions?|garlic|radish(es)?|turnips?|parsnips?|cassava|taro|leeks?)\b", d)),
-    ("Taken from a kept animal", "Milk and eggs. Nothing is killed for them, but the animal is kept.",
-     lambda g, d: g == "0100" and re.match(r"^(milk, (whole|sheep|goat)|egg, whole, raw)", d)),
-    ("An animal is killed", "Fish, shellfish and meat.",
-     lambda g, d: g in ("1500", "0500", "1000", "1300", "1700")),
+     lambda g, d: g == "1100" and re.search(r"\b(leaves|leaf|greens|lettuce|spinach|kale|chard|cress|parsley|shoots|tips)\b", d), False),
+    ("Seeds", "Seeds, nuts, grains and pulses. A seed is a plant that has not started growing; eating it ends it.",
+     lambda g, d: g in ("1200", "1600", "2000"), False),
+    ("A whole plant killed", "Roots, bulbs and tubers. Lifting them ends the plant.",
+     lambda g, d: g == "1100" and "seed" not in d and re.search(r"\b(roots?|carrots?|beets?|potato(es)?|yam|onions?|garlic|radish(es)?|turnips?|parsnips?|cassava|taro|leeks?)\b", d), False),
+    ("An animal killed", "Fish, shellfish and meat.",
+     lambda g, d: g in ("1500", "0500", "1000", "1300", "1700"), False),
 ]
 
 
 def fallback(codes):
     """For each nutrient, the richest raw foods in each group of foods that fail the page's rules, least harm first."""
     out = []
-    for name, why, test in TIERS:
+    for name, why, test, anyform in TIERS:
         top = {}
         pool = []
         for ndb, (r, v) in USDA_RAW.items():
             d = r[2].lower()
-            if NOT_RAW.search(d) or re.search(r"toasted|sprouted|oil|butter|flour|meal|paste", d) \
-                    or not re.search(r"\braw\b|^(nuts|seeds|milk),", d) or not test(r[1], d):
+            if not test(r[1], d):
+                continue
+            if not anyform and (NOT_RAW.search(d) or re.search(r"toasted|sprouted|oil|butter|flour|meal|paste", d)
+                                or not re.search(r"\braw\b|^(nuts|seeds),", d)):
                 continue
             n = {}
             for unum, code in USDA_NUTR.items():

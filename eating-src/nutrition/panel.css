@@ -17,9 +17,8 @@
 .nbar.full i{background:var(--go)}
 .nbar.lim i{background:var(--muted)}
 .nbar.over i{background:var(--no)}
-.nbar.clip i{border-radius:4px 0 0 4px;border-right:3px dotted var(--panel)}
 .nbar b{position:absolute;top:-3px;bottom:-3px;width:2px}
-.nbar .t100{left:30%;background:var(--ink)}
+.nbar .t100{background:var(--ink)}
 .nbar .tlim{background:var(--no)}
 .nover{color:var(--no);font-weight:600}
 .nkey .nbar{margin-right:6px}
@@ -45,3 +44,14 @@
 .nutp .nok{background:var(--go-bg);color:var(--ink)}
 .nutp .nwarn{background:var(--no-bg);color:var(--ink)}
 .nutp h3{margin:18px 0 6px}
+#topbtns{left:calc((412px + 100% - 12px - var(--rw,340px))/2)!important;max-width:calc(100% - 448px - var(--rw,340px));flex-wrap:wrap;justify-content:center;white-space:normal}
+.capH{font-family:'Marcellus','Georgia',serif;font-size:1.05em}
+#nutGuide .lede{margin:6px 0 0}
+#lmenu .lmbody{max-height:calc(100vh - 330px)!important;overflow:auto!important}
+@media (min-width:1101px){
+  body.lstmin .maplibregl-ctrl-bottom-right{right:4px!important}
+  body.lstmin #worldBtn{right:52px!important}
+  body.lstmin #rgrip{display:none}
+}
+.ngrp>summary{cursor:pointer;color:var(--accent);font-size:13px}
+.nutp .nform>label .nnote{margin:0}
