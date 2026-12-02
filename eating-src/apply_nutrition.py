@@ -16,8 +16,19 @@ import csv, json, os, re, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 ND = os.path.join(HERE, "nutrition")
 START, END = "<!-- NUTRITION:START -->", "<!-- NUTRITION:END -->"
-SRC_ORDER = ["USDA SR Legacy", "FAO/INFOODS West African Food Composition Table 2019", "FAO/INFOODS BioFoodComp 4.0",
+SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "FAO/INFOODS West African Food Composition Table 2019",
+             "FAO/INFOODS BioFoodComp 4.0", "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
+             "Kalač 2016, Edible Mushrooms: Chemical Composition and Nutritional Value",
              "Dr. Duke's Phytochemical and Ethnobotanical Databases"]
+
+
+def energy(p):
+    """Where a food has protein, fat and carbohydrate on record but no energy figure, work the energy out
+    with the standard factors: 4 kcal per gram of protein and carbohydrate, 9 per gram of fat."""
+    v = p["v"]
+    if "kcal" not in v and all(k in v for k in ("prot", "fat", "carb")):
+        v["kcal"] = float(f"{4 * v['prot'] + 9 * v['fat'] + 4 * v['carb']:.4g}")
+        p["e"] = 1
 PLAIN = {"fruit": "the fruit as analysed", "flower": "the flower as analysed", "pollen": "the pollen as analysed",
          "exudate": "the gum, resin or sap as analysed", "thallus": "the whole body as analysed",
          "plant": "the whole plant or body as analysed", "mush": "the mushroom as analysed", "seaweed": "the seaweed as analysed"}
@@ -55,6 +66,11 @@ def profiles(ref):
             groups[find(("e", n))].append(e)
     out, prov = [], []
     for g in groups.values():
+        # Fresh-weight and dry-weight figures are never mixed. Dry-weight entries are used only when a
+        # species has nothing else, and the profile is then marked as dried.
+        dry = not any(not e.get("dry") for e in g)
+        g = [e for e in g if bool(e.get("dry")) == dry]
+
         def rank(e):
             d = clean_desc(e["desc"]).lower()
             general = re.search(r"year round average|all commercial varieties|all varieties|all areas|all types|mixed species", d)
@@ -84,6 +100,9 @@ def profiles(ref):
             rr = {k: x for k, x in r.items() if k not in v}
             if rr:
                 p["r"] = rr
+            if dry:
+                p["b"] = "dry"
+            energy(p)
             out.append(p)
             prov.append({"ids": ids, "part": g[0]["cls"], "figures_for": desc, "figures_from": src, "entries": [e0["id"]] + [e["id"] for e in rest]})
             if first is None:
@@ -108,12 +127,20 @@ def main():
     M = []
     for r in csv.DictReader(open(os.path.join(ND, "manual_map.csv"), encoding="utf8")):
         e = byid[r["reference_id"]]
-        P.append({"i": [], "c": "manual", "d": r["figures_are_for"], "v": e["n"]})
+        v = dict(e["n"])
+        if e["id"] == "usda:02047" and "na" in v and "cl" not in v:
+            # Table salt is sodium chloride: chloride follows from sodium by the weights of the two atoms.
+            v["cl"] = float(f"{v['na'] * 35.45 / 22.99:.4g}")
+        P.append({"i": [], "c": "manual", "d": r["figures_are_for"], "v": v})
+        energy(P[-1])
         prov.append({"ids": [], "part": "hand link: " + r["text"], "figures_from": {k: e["id"] for k in e["n"]}, "entries": [e["id"]]})
         M.append([r["category"], "n" if r["match_on"] == "name" else "p", r["text"].lower(), len(P) - 1])
     data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
             "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
-            "reg": regions, "P": P, "M": M, "static": open(os.path.join(ND, "static.html"), encoding="utf8").read()}
+            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []),
+            "static": open(os.path.join(ND, "static.html"), encoding="utf8").read(),
+            "helpers": open(os.path.join(ND, "helpers.html"), encoding="utf8").read()}
+    data["T"]["ref"] = targets.get("reference", {})
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     block = (START + "\n<style id=\"nutrition-style\">\n" + open(os.path.join(ND, "panel.css"), encoding="utf8").read() + "</style>\n"
              "<script id=\"nutrition-data\" type=\"application/json\">" + blob + "</script>\n"

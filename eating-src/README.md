@@ -40,6 +40,10 @@ figure on the page came from. The page itself names no sources.
    - `usda/srleg/`: SR-Leg_ASC.zip, unzipped (https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR-Legacy/SR-Leg_ASC.zip)
    - `other/biofoodcomp4.xlsx` (https://www.fao.org/fileadmin/templates/food_composition/documents/BioFoodComp4.0.xlsx)
    - `other/wafct2019.xlsx` (https://www.fao.org/fileadmin/user_upload/faoweb/2020/WAFCT_2019.xlsx)
+   - `other/iodine/`: IODINE_RELEASE_4.zip, unzipped (https://www.ars.usda.gov/ARSUserFiles/80400535/Data/Iodine/IODINE_RELEASE_4.zip)
+   - `other/cnf/`: Canadian Nutrient File, all files, unzipped (open.canada.ca, dataset 1b6139bd-ed7e-4043-bc28-ff00e10f3109)
+   - `other/cofid.xlsx`: McCance and Widdowson's Composition of Foods Integrated Dataset 2021 (gov.uk)
+   - `kalac/k16.txt`: Kalač (2016) Edible Mushrooms, turned to text with `pdftotext -layout book.pdf k16.txt`
 2. `python3 eating-src/nutrition/make_reference.py /path/to/that/folder`
 3. `python3 eating-src/apply_nutrition.py slavery_pain_death_free_eating.html`
 
@@ -50,8 +54,16 @@ the others (`id`, `src`, `name`, `cls`, `raw`, `desc`, `n`) and add it to `main(
 
 - Per 100 g fresh weight of the food as analysed. Nothing is estimated.
 - A nutrient with no figure is left blank and counts as nothing in a combo.
-- Where two tables cover one species and part, the order is USDA, West African table,
-  BioFoodComp, Duke; a later table only fills nutrients the earlier ones lack.
+- Where two tables cover one species and part, the order is USDA, Canadian, West African table,
+  BioFoodComp, the UK table, Kalač, Duke; a later table only fills nutrients the earlier ones lack.
+- The UK table gives no Latin names; only the foods hand-linked in `nutrition/cofid_names.csv` are read.
+- Mushroom figures from Kalač are per 100 g dry matter. A row that also gives the dry matter share is
+  turned into fresh weight; a species with no such row stays on a dry-weight basis and is marked dried.
+- Energy is worked out from protein, fat and carbohydrate (4, 9, 4 kcal per gram) where a food has those
+  three on record and no energy figure. The food is marked.
+- `reference.json` also holds `fallback`: for each nutrient, the richest raw foods in each group of foods
+  that fail the page's rules, ordered from least harm to most. The order is set in `TIERS` in
+  `make_reference.py`.
 - Duke gives amounts in parts per million, often as a low-high pair. The low figure is taken
   as fresh weight only when the pair differs by the water share Duke records for that part.
   Every other Duke figure is shown on the food as recorded and is not counted.

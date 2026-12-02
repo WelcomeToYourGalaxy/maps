@@ -1,35 +1,47 @@
-#topbtns{position:absolute;z-index:810;top:12px;left:calc(412px + (100% - 964px)/2);transform:translateX(-50%);display:flex;gap:8px}
-#topbtns .hbtn{position:static!important;transform:none!important;margin:0!important;font-size:13.5px;padding:6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-@media (max-width:1100px){#topbtns{position:static;transform:none;margin:8px;flex-wrap:wrap}}
+#topbtns{position:absolute;z-index:810;top:12px;left:calc(412px + (100% - 964px)/2);transform:translateX(-50%);display:flex;gap:6px;white-space:nowrap}
+#topbtns .hbtn{position:static!important;transform:none!important;margin:0!important;font-size:12.6px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+@media (max-width:1100px){#topbtns{position:static;transform:none;margin:8px;flex-wrap:wrap;white-space:normal}}
+#nutPick{position:absolute;z-index:820;top:52px;left:calc(412px + (100% - 964px)/2);transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(8,16,26,.94);border:1px solid #8fc0dd;border-radius:6px;padding:7px 10px;font-size:13px;color:#e8e6e1;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+@media (max-width:1100px){#nutPick{position:fixed;left:8px;right:8px;top:8px;transform:none;flex-wrap:wrap}}
 .row .nud{grid-column:1 / -1;font-size:13px;color:var(--muted)}
 .row .nud>summary{cursor:pointer;color:var(--accent)}
 .row .nud .nub{padding:6px 0 2px}
 .ntab{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 10px}
 .ntab th{text-align:left;font-weight:500;color:var(--muted);border-bottom:1px solid var(--line);padding:3px 8px 3px 0}
 .ntab td{padding:3px 8px 3px 0;border-bottom:1px solid rgba(128,128,128,.14);vertical-align:top;color:var(--ink)}
-.ntab td:nth-child(2),.ntab td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+.ntab td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 .ncombo td:first-child i{color:var(--muted)}
-.nbar{display:inline-block;width:110px;max-width:22vw;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden;vertical-align:middle}
-.nbar i{display:block;height:100%;background:var(--when)}
+.ncombo .mapb{white-space:nowrap;margin:0}
+.nbar{position:relative;display:inline-block;width:150px;max-width:30vw;height:9px;border-radius:4px;background:rgba(128,128,128,.22);vertical-align:middle}
+.nbar i{display:block;height:100%;border-radius:4px;background:var(--when)}
 .nbar.full i{background:var(--go)}
+.nbar.lim i{background:var(--muted)}
+.nbar.over i{background:var(--no)}
+.nbar.clip i{border-radius:4px 0 0 4px;border-right:3px dotted var(--panel)}
+.nbar b{position:absolute;top:-3px;bottom:-3px;width:2px}
+.nbar .t100{left:30%;background:var(--ink)}
+.nbar .tlim{background:var(--no)}
+.nover{color:var(--no);font-weight:600}
+.nkey .nbar{margin-right:6px}
 .nnote{font-size:12.5px;color:var(--muted);margin:4px 0}
 .nnote b{color:var(--ink);font-weight:500}
 .npart{color:var(--muted);font-size:12px}
 .ncond{display:block;font-size:12px;color:var(--muted)}
 .ncond.haz{color:var(--no)}
+.nlist{margin:2px 0 8px;padding-left:22px;font-size:13px}
+.nlist li{margin:1px 0}
+.nutp h4{margin:10px 0 2px;font-size:13.5px;font-weight:600}
 .nutp .nform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;margin:10px 0 12px;font-size:13px}
-.nutp .nform>label{display:flex;flex-direction:column;gap:3px;color:var(--muted)}
-.nutp .nform select,.nutp .nform input[type=number]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 7px;max-width:100%}
+.nutp .nform>label{display:flex;flex-direction:column;gap:3px;color:var(--muted);align-items:flex-start}
+.nutp .nform select,.nutp .nform input[type=number]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 7px;max-width:100%;width:100%}
 .nutp .nchk,.nutp .ntg,.nutp .nbtns{grid-column:1 / -1}
 .nutp .nchk{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}
-.nutp .nchk label,.nutp #nuTargets label{color:var(--ink);white-space:nowrap}
+.nutp .nchk label,.nutp #nuTargets label{color:var(--ink)}
 .nutp #nuTargets{display:flex;flex-wrap:wrap;gap:3px 14px;padding:6px 0}
+.nutp #nuTargets label{white-space:nowrap}
 .nutp .ntg>summary{cursor:pointer;color:var(--accent)}
 .nutp .nbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .nutp .nok,.nutp .nwarn{padding:8px 10px;border-radius:6px;margin:8px 0}
 .nutp .nok{background:var(--go-bg);color:var(--ink)}
 .nutp .nwarn{background:var(--no-bg);color:var(--ink)}
 .nutp h3{margin:18px 0 6px}
-.ncombo .mapb{white-space:nowrap;margin:0}
-.ntab.nreg td{white-space:normal!important}
-.ntab.nreg{table-layout:fixed}.ntab.nreg th:first-child{width:22%}
