@@ -373,3 +373,11 @@ body.det-wide.det-open #worldBtn{right:calc(min(880px,100vw - 360px) + 64px)}
 #dock.min .s-h{margin:0;font-size:15px}
 @media (max-width:900px){#detWide{display:none}body.det-wide #det{width:auto}}
 #dock{padding-right:72px}
+
+/* round fifty-six: controls into the corner when the right-hand boxes are folded; the major-events strip scrolls up and down */
+body.rcol-min:not(.det-open) .maplibregl-ctrl-bottom-right{right:16px!important}
+body.rcol-min:not(.det-open) #worldBtn{right:64px}
+.mlanes{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.mjl2{display:none}
+#tl.maj #tlTrack>.pgl.mjl2{display:block}
+.pgl.mjl2 span{top:26px!important;color:#ddd}

@@ -1,14 +1,14 @@
-/* Round fifty-five: written histories for states of the border set, sixteenth batch (24 states). Same form as states15.js.
-   These are mostly the border set's names for a country under one regime or constitution; each history covers those years and points to
+/* Round fifty-five: written histories for states of the border data, sixteenth batch (24 states). Same form as states15.js.
+   These are mostly the border data's names for a country under one regime or constitution; each history covers those years and points to
    the country's own page for the rest. Written from model knowledge, which stops in mid-2026; not yet checked against sources. */
 Object.assign(WI.sthist, {
 "Russian State": {
-b: "This is the set's name for the White government in Siberia during the Russian civil war. After the Bolsheviks took power in November 1917 and closed the elected constituent assembly in January 1918, opponents formed governments across the old empire. In Siberia a Czechoslovak legion of former prisoners of war, on its way east to leave Russia, rose against the Bolsheviks in May 1918 and helped anti-Bolshevik governments take the Trans-Siberian railway.",
+b: "This is the border data's name for the White government in Siberia during the Russian civil war. After the Bolsheviks took power in November 1917 and closed the elected constituent assembly in January 1918, opponents formed governments across the old empire. In Siberia a Czechoslovak legion of former prisoners of war, on its way east to leave Russia, rose against the Bolsheviks in May 1918 and helped anti-Bolshevik governments take the Trans-Siberian railway.",
 x: "In September 1918 these governments formed a Provisional All-Russian Government at Omsk, called the Russian State. In November officers overthrew its socialist members and made Admiral Alexander Kolchak Supreme Ruler. He was recognised by the other White generals and supplied by Britain, France and the United States. His armies advanced to the Volga in spring 1919 and were then driven back. His government was run by officers, and its troops and the Cossack chiefs of the Far East carried out mass floggings and executions in the villages, which turned peasants against it.",
 n: "The Red Army took Omsk in November 1919. Kolchak retreated east along the railway, was handed over by the Czechoslovaks to a local revolutionary government in Irkutsk, and was shot in February 1920. The Bolsheviks took Siberia, and set up a buffer state, the Far Eastern Republic, until 1922. The country page for Russia tells the longer story."
 },
 "Republics of the Soviet Union": {
-b: "This is the set's name for the Soviet republics between the end of the Russian civil war and the founding of the Soviet Union. The Bolsheviks set up the Russian Soviet Federative Socialist Republic in 1918, and as the Red Army retook the borderlands it set up Soviet republics in Ukraine, Belarus, Azerbaijan, Armenia and Georgia, each formally separate but run by the one Communist party.",
+b: "This is the border data's name for the Soviet republics between the end of the Russian civil war and the founding of the Soviet Union. The Bolsheviks set up the Russian Soviet Federative Socialist Republic in 1918, and as the Red Army retook the borderlands it set up Soviet republics in Ukraine, Belarus, Azerbaijan, Armenia and Georgia, each formally separate but run by the one Communist party.",
 x: "The Red Army took Baku in April 1920, Armenia in December 1920 and Georgia in February 1921, overthrowing their independent governments. The war with Poland ended in 1921 with Poland keeping western Ukraine and Belarus. The civil war, the Red and White terror and the famine of 1921 and 1922, made worse by grain seizures, killed millions. Lenin's New Economic Policy of 1921 let peasants sell their grain again.",
 n: "On 30 December 1922 the Russian, Ukrainian, Belarusian and Transcaucasian republics signed the treaty that founded the Union of Soviet Socialist Republics, which lasted until 1991."
 },
@@ -28,7 +28,7 @@ x: "After the Bogd Khan died in 1924, Mongolia was declared a people's republic,
 n: "Peaceful protests in Ulaanbaatar in 1990 led to multi-party elections, and a new constitution in 1992 ended the people's republic. The country page for Mongolia tells what followed."
 },
 "Great Mongol State": {
-b: "This is the set's name for the Bogd Khanate of Mongolia. Outer Mongolia was ruled by the Qing dynasty, whose reforms after 1900 sent Chinese settlers and officials north. When the Qing collapsed in late 1911, Mongol princes declared independence and made the eighth Jebtsundamba Khutughtu, the head of Mongolian Buddhism, their Bogd Khan, holy ruler.",
+b: "This is the border data's name for the Bogd Khanate of Mongolia. Outer Mongolia was ruled by the Qing dynasty, whose reforms after 1900 sent Chinese settlers and officials north. When the Qing collapsed in late 1911, Mongol princes declared independence and made the eighth Jebtsundamba Khutughtu, the head of Mongolian Buddhism, their Bogd Khan, holy ruler.",
 x: "Russia backed the new state but did not want it to include Inner Mongolia, and the treaty of Kyakhta in 1915 between Russia, China and Mongolia made Outer Mongolia autonomous under Chinese sovereignty. When Russia fell into revolution, Chinese troops reoccupied Urga in 1919 and ended the autonomy. In 1921 the White Russian general Ungern-Sternberg drove the Chinese out and restored the Bogd Khan, then was beaten by the Red Army and Mongolian revolutionaries.",
 n: "The revolutionaries kept the Bogd Khan as a figurehead until he died in 1924, then declared the Mongolian People's Republic."
 },
@@ -59,7 +59,7 @@ n: "Protests over the price of bread brought down Bashir in April 2019. A shared
 },
 "Republic of India": {
 b: "Britain ruled India until August 1947, when it was partitioned into India and Pakistan. The partition killed perhaps a million people or more and moved some fifteen million. The account of the partition tells it.",
-x: "India's constitution, written under the chairmanship of B. R. Ambedkar, a Dalit lawyer, came into force on 26 January 1950 and made India a republic. Jawaharlal Nehru, prime minister until 1964, set up planned industry and large dams, and India stayed outside the Cold War blocs. The government made the 560 or so princely states join, by force in Hyderabad in 1948, and fought Pakistan over Kashmir. It took Goa from Portugal in 1961, in a two-day invasion, and lost a border war with China in 1962. The set's name covers these early years.",
+x: "India's constitution, written under the chairmanship of B. R. Ambedkar, a Dalit lawyer, came into force on 26 January 1950 and made India a republic. Jawaharlal Nehru, prime minister until 1964, set up planned industry and large dams, and India stayed outside the Cold War blocs. The government made the 560 or so princely states join, by force in Hyderabad in 1948, and fought Pakistan over Kashmir. It took Goa from Portugal in 1961, in a two-day invasion, and lost a border war with China in 1962. The border data's name covers these early years.",
 n: "India is the world's largest democracy and, from 2023, its most populous country. The country page for India tells the rest."
 },
 "Portuguese Republic": {
@@ -69,12 +69,12 @@ n: "On 28 May 1926 the army overthrew the republic. The generals later brought i
 },
 "Brazilian Republic": {
 b: "Army officers overthrew Brazil's emperor, Pedro II, on 15 November 1889, a year after the end of slavery had cost the monarchy the planters' support.",
-x: "The First Republic, until 1930, was run by the coffee planters of São Paulo and the cattle and dairy farmers of Minas Gerais, who traded the presidency between them, with elections controlled by local bosses. The army destroyed the religious settlement of Canudos in the backcountry of Bahia in 1897, killing most of its people. Rubber from the Amazon made fortunes until about 1912. Getúlio Vargas took power in a revolution in 1930, and the set's label covers the republic through his rule and the democratic years after 1945.",
+x: "The First Republic, until 1930, was run by the coffee planters of São Paulo and the cattle and dairy farmers of Minas Gerais, who traded the presidency between them, with elections controlled by local bosses. The army destroyed the religious settlement of Canudos in the backcountry of Bahia in 1897, killing most of its people. Rubber from the Amazon made fortunes until about 1912. Getúlio Vargas took power in a revolution in 1930, and the border data's label covers the republic through his rule and the democratic years after 1945.",
 n: "Army officers overthrew President João Goulart in 1964 with American support, and the military ruled until 1985. The country page for Brazil tells the rest."
 },
 "Unitary State of Brazil": {
 b: "Getúlio Vargas, a politician from Rio Grande do Sul, took power after a revolt in 1930 ended the rule of the coffee oligarchy. São Paulo rose against him in 1932 and was beaten.",
-x: "In November 1937, citing a communist plot that his own officers had forged, Vargas closed congress and declared the Estado Novo, the New State, a dictatorship modelled partly on Salazar's Portugal and on Italian fascism. He abolished the state flags, burned them in a ceremony, and ruled the states through appointed governors, which is why the set calls it unitary. He gave workers a minimum wage and labour laws, built a state steel mill with American loans, and censored the press. Brazil joined the Allies in 1942 and sent troops to Italy in 1944.",
+x: "In November 1937, citing a communist plot that his own officers had forged, Vargas closed congress and declared the Estado Novo, the New State, a dictatorship modelled partly on Salazar's Portugal and on Italian fascism. He abolished the state flags, burned them in a ceremony, and ruled the states through appointed governors, which is why the border data calls it unitary. He gave workers a minimum wage and labour laws, built a state steel mill with American loans, and censored the press. Brazil joined the Allies in 1942 and sent troops to Italy in 1944.",
 n: "Generals removed Vargas in October 1945 and elections followed. He returned as elected president in 1951 and shot himself in the presidential palace in 1954 rather than resign."
 },
 "Federated Republic of Brazil": {
@@ -83,7 +83,7 @@ x: "The generals ruled through a succession of army presidents. A constitution o
 n: "Congress chose a civilian president in 1985, and a new constitution in 1988 restored democracy. The country page for Brazil tells the rest."
 },
 "Republic of Brazil": {
-b: "This is the set's name for Brazil after its return to civilian rule. The military regime handed power to a civilian president chosen by congress in 1985.",
+b: "This is the border data's name for Brazil after its return to civilian rule. The military regime handed power to a civilian president chosen by congress in 1985.",
 x: "A constituent assembly wrote the constitution of 1988, which guaranteed the land rights of Indigenous peoples and the descendants of escaped slaves, universal public health care, and direct elections. The first direct presidential election in 29 years was held in 1989.",
 n: "The country page for Brazil tells the rest."
 },
@@ -113,7 +113,7 @@ x: "Most of Bolivia's people were Indigenous Aymara and Quechua farmers, who pai
 n: "A revolution in 1952 nationalised the tin mines, gave land to Indigenous farmers and the vote to all adults. In 2006 Evo Morales became the first Indigenous president. The country page for Bolivia tells the rest."
 },
 "Canada": {
-b: "Britain's colonies of Canada, Nova Scotia and New Brunswick joined in 1867 as the Dominion of Canada, a self-governing part of the British Empire. It bought Rupert's Land from the Hudson's Bay Company in 1870 and spread west, putting down the Métis rebellions of 1870 and 1885 and making treaties with First Nations that took most of their land. The set's name covers Canada from the 1930s.",
+b: "Britain's colonies of Canada, Nova Scotia and New Brunswick joined in 1867 as the Dominion of Canada, a self-governing part of the British Empire. It bought Rupert's Land from the Hudson's Bay Company in 1870 and spread west, putting down the Métis rebellions of 1870 and 1885 and making treaties with First Nations that took most of their land. The border data's name covers Canada from the 1930s.",
 x: "The Statute of Westminster of 1931 gave Canada full control of its own laws. It joined the Second World War in 1939; about 45,000 Canadians died. Canada had sent Indigenous children to residential schools, run by churches, since the 1880s, where thousands died; the last closed in 1996. Newfoundland voted narrowly to join Canada in 1949.",
 n: "Canada brought its constitution home from Britain in 1982 with a charter of rights. The country page for Canada tells the rest."
 },

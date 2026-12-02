@@ -1,5 +1,5 @@
-/* which states in the border set are the invading side of each account, where the account's own wording does not match a state's name.
-   The map draws each of these states' successive outlines during the invasion as the advancing frontier. Names not in the border set are ignored. */
+/* which states in the border data are the invading side of each account, where the account's own wording does not match a state's name.
+   The map draws each of these states' successive outlines during the invasion as the advancing frontier. Names not in the border data are ignored. */
 WI.inv = {
 sargon_akkad: ["Akkadian Empire"], egypt_new_kingdom: ["New Kingdom of Egypt"], assyria: ["Neo-Assyrian Empire"], babylon_judah: ["Neo-Babylonian Empire"],
 persia_cyrus: ["Achaemenid Empire"], persian_greece: ["Achaemenid Empire"], alexander: ["Macedonian Empire"], maurya: ["Maurya Empire"], qin_unification: ["Qin", "Qin Dynasty", "State of Qin"],
@@ -30,7 +30,7 @@ great_northern_war: ["Tsardom of Russia", "Russian Empire"], partitions_poland: 
 thirty_years_war: ["Swedish Empire", "Kingdom of Sweden"], seven_years_war: ["Kingdom of Great Britain", "Kingdom of Prussia"], vikings: ["Viking settlements"], anglo_saxons: ["Anglo-Saxon England"]
 };
 
-/* round thirteen: 21 more accounts given the states whose outlines move with them (names as the border set spells them) */
+/* round thirteen: 21 more accounts given the states whose outlines move with them (names as the border data spells them) */
 Object.assign(WI.inv, {
   songhai_fall: ["Saadi Sultanate"], ww1: ["German Empire", "Austria-Hungary"], ottoman_partition: ["Kingdom of Greece"], yugoslav_wars: ["Serbia-Montenegro", "Republic of Croatia"],
   chola_srivijaya: ["Chola Empire"], adal_ethiopia: ["Adal Sultanate"], anglo_afghan: ["British East India Company", "British Raj"], paraguay_war: ["Paraguay", "Empire of Brazil", "Argentine Republic"],
