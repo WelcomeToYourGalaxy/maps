@@ -137,7 +137,7 @@ def main():
             # Table salt is sodium chloride: chloride follows from sodium by the weights of the two atoms.
             v["cl"] = float(f"{v['na'] * 35.45 / 22.99:.4g}")
         d = r["figures_are_for"]
-        if e["id"].startswith(("tafi:", "bfcm:")):
+        if e["id"].startswith("part:"):
             d = e["desc"] + ("; nutrients not measured in those are from " + d if len(es) > 1 else "")
         P.append({"i": [], "c": "manual", "d": d, "v": v})
         energy(P[-1])

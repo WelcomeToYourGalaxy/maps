@@ -345,6 +345,8 @@ function med(a) { a = a.slice().sort(function (x, y) { return x - y; }); var m =
 function anRows(ri, sel) {
   return D.A.filter(function (a) { return a[0] === ri && a[5] && (!sel || (sel[0] === "G" ? D.groups[a[3]] === sel.slice(2) : sel[0] === "S" ? D.subs[a[4]] === sel.slice(2) : a[1] === sel.slice(2))); });
 }
+// one figure per kind of animal: lines sharing a Latin name (several samples, two sources) are reduced to their middle first
+function kinds(rs, c) { var by = {}; rs.forEach(function (a) { if (a[7][c] !== undefined) (by[a[2] || a[1]] = by[a[2] || a[1]] || []).push(a[7][c]); }); return Object.keys(by).map(function (k) { return med(by[k]); }); }
 function setAnimal(sel) {
   opt.animal = sel;
   Object.keys(partPi).forEach(function (ri) {
@@ -352,17 +354,17 @@ function setAnimal(sel) {
     var rs = anRows(ri, sel), what = sel.slice(2).toLowerCase();
     if (!rs.length) { p.d = "no raw sample of this part is on record for " + what + ", so these stay as: " + p.d0; return; }
     var v = {}, k = 0; Object.keys(p.v0).forEach(function (c) { v[c] = p.v0[c]; });
-    N.codes.forEach(function (c) { var xs = rs.filter(function (a) { return a[7][c] !== undefined; }).map(function (a) { return a[7][c]; }); if (xs.length) { v[c] = med(xs); k++; } });
+    N.codes.forEach(function (c) { var xs = kinds(rs, c); if (xs.length) { v[c] = med(xs); k++; } });
     p.v = v;
-    p.d = (rs.length === 1 ? "raw, measured in " + rs[0][1] : "raw, the middle figure among " + rs.length + " kinds of " + what) + " for " + k + " of the nutrients; every other nutrient is " + p.d0;
+    p.d = (rs.length === 1 ? "raw, measured in " + rs[0][1] : "raw, the middle figure among " + kinds(rs, "prot").length + " kinds of " + what) + " for " + k + " of the nutrients; every other nutrient is " + p.d0;
   });
 }
 function spread(p) {
   if (p.an === undefined) return "";
   var rs = anRows(p.an, opt.animal); if (rs.length < 2) return "";
-  var h = '<details class="nsp"><summary>How far the ' + rs.length + ' animals measured differ</summary><table class="ntab"><thead><tr><th>Per 100 g</th><th>Lowest</th><th>Middle</th><th>Highest</th><th>Animals with a figure</th></tr></thead><tbody>';
+  var h = '<details class="nsp"><summary>How far the animals measured differ</summary><table class="ntab"><thead><tr><th>Per 100 g</th><th>Lowest</th><th>Middle</th><th>Highest</th><th>Animals with a figure</th></tr></thead><tbody>';
   N.codes.forEach(function (c) {
-    var xs = rs.filter(function (a) { return a[7][c] !== undefined; }).map(function (a) { return a[7][c]; }); if (!xs.length) return;
+    var xs = kinds(rs, c); if (!xs.length) return;
     h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(Math.min.apply(null, xs)) + " " + LAB[c][1] + "</td><td>" + fmt(med(xs)) + "</td><td>" + fmt(Math.max.apply(null, xs)) + "</td><td>" + xs.length + "</td></tr>";
   });
   return h + '</tbody></table><p class="nnote">The middle figure is the one with as many animals above it as below. It is used because one unusual animal (polar bear liver for vitamin A, for instance) would pull an average far from what most animals hold. Choose the animal in the Nutrition panel to use its own figures instead.</p></details>';
