@@ -233,12 +233,12 @@ const GROWK = { swords: 1, tower: 1 };
 const colOf = (si) => hash(SMETA[si][0] || SNAMES[si]) % 8;
 function recAt(si, y) { const rs = ST[si].recs; for (let k = 0; k < rs.length; k++) { const r = RC[rs[k]]; if (r[1] <= y && r[2] >= y) return rs[k]; } return null; }
 function growSpan(i) {
-  /* while an account is being watched, every gain of its invading side in its years spreads in steps, and from the route */
-  const m = MV[i], y0 = m[0], wev = A.ev && A.ev.inv && A.ev.inv.indexOf(m[1]) >= 0 && y0 >= A.ev.y[0] - 2 && y0 <= A.ev.y[1] + 3 ? A.ev : null, key = wev ? i + "@" + wev.id : i;
+  /* while an account is being watched, each change chosen by hand as part of it (data/evmv.js) spreads in steps from its route */
+  const m = MV[i], y0 = m[0], wev = mvIn(i, A.ev) ? A.ev : null, key = wev ? i + "@" + wev.id : i;
   if (GS[key] !== undefined) return GS[key];
   let ok = !!wev || !!GROWK[mvCat(i)], acc = wev;
-  const w = mvWhy(i); if (!acc && w.go && N[w.go] && N[w.go].type === "ev") acc = N[w.go];
-  if (!ok && !mvHand(i) && acc && (w.k === "acc") && /^(conquest|war|colony|occupation|raid)$/.test(KKEY[acc.id] || "conquest")) ok = true;
+  if (!acc) acc = mvAcc(i);
+  if (!ok && !mvHand(i) && acc && /^(conquest|war|colony|occupation|raid)$/.test(KKEY[acc.id] || "conquest")) ok = true;
   if (!ok || y0 <= STATES_FROM + 1) return (GS[key] = null);
   const nr = recAt(m[1], y0), or = recAt(m[1], y0 - 1); if (nr == null || nr === or) return (GS[key] = null);
   const prev = or != null ? RC[or][1] : y0 - 12;
@@ -324,6 +324,16 @@ function borders(y) {
    opens on a click. Changes with no written note have no short reason here; their box says what the map could match automatically. */
 const MVS = {};
 function mvHand(i) { const m = MV[i]; return (WI.mvwhy && WI.mvwhy[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]]) || ""; }
+/* the border changes each account covers, chosen by hand (data/evmv.js): the only ties between an account and a change of border. Nothing
+   is tied by a state's name or by distance any more (round fifty-eight), since those guesses tied changes on one frontier to an account
+   about another. */
+const EVMV = {}, MVEV = {};
+Object.keys(WI.evmv || {}).forEach((id) => { const set = new Set(WI.evmv[id]); EVMV[id] = set; set.forEach((k) => { (MVEV[k] = MVEV[k] || []).push(id); }); });
+const mvKey = (i) => { const m = MV[i]; return m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]; };
+const mvIn = (i, e) => !!(e && EVMV[e.id] && EVMV[e.id].has(mvKey(i)));
+const EVIDX = {};
+function evMvIdx(e) { if (EVIDX[e.id]) return EVIDX[e.id]; const set = EVMV[e.id], out = []; if (set) for (let i = 0; i < MV.length; i++) if (MV[i][0] >= e.y[0] - 3 && MV[i][0] <= e.y[1] + 4 && set.has(mvKey(i))) out.push(i); return (EVIDX[e.id] = out); }
+const mvAcc = (i) => { const ids = MVEV[mvKey(i)] || []; for (const id of ids) if (N[id]) return N[id]; return null; };
 function mvBrief(i, max) {
   const k = i + ":" + (max || 170); if (MVS[k] != null) return MVS[k];
   const t = mvHand(i); if (!t) return (MVS[k] = "");
@@ -360,7 +370,7 @@ function freeFlat() {
     else { map.setTransformConstrain(null); try { map.setMinZoom(0); } catch (e) {} }
   } catch (e) {}
 }
-function wholeWorld(lng) { map.flyTo({ center: [proj === "mercator" ? 0 : lng == null ? 15 : lng, proj === "mercator" ? 18 : 22], zoom: startZoom(), padding: pad(), duration: 1200 }); }
+function wholeWorld(lng) { map.flyTo({ center: [proj === "mercator" ? 0 : lng == null ? 15 : lng, proj === "mercator" ? 18 : 22], zoom: startZoom(), pitch: 0, bearing: 0, padding: pad(), duration: 1200 }); }
 function setProj(p) { if (proj === p) return; proj = p; try { map.setProjection({ type: p }); } catch (e) {} freeFlat(); buildTr(); }
 /* bring a set of points into view; a set wider than one face of the globe is followed instead */
 function frameOn(pts, dur) {
@@ -663,9 +673,11 @@ const SPOT = { key: null };
 function spot() {
   if (!ready) return;
   const e = A.ev, sp = A.stop, on = !!(e || sp), sis = e ? (e.inv || []) : sp && sp.si != null ? [sp.si] : [];
-  const key = (on ? 1 : 0) + "|" + sis.join(",") + "|" + (e ? "e" : sp ? "s" : "") + "|" + S.base; if (key === SPOT.key) return; SPOT.key = key;
+  const key = (on ? 1 : 0) + "|" + sis.join(",") + "|" + (e ? "e" + e.id : sp ? "s" : "") + "|" + S.base; if (key === SPOT.key) return; SPOT.key = key;
   const P = (l, k, v) => { if (map.getLayer(l)) map.setPaintProperty(l, k, v); }, lit = ["literal", sis.length ? sis : [-9]];
-  const inS = ["in", ["coalesce", ["get", "si"], -1], lit], inM = ["any", ["in", ["get", "g"], lit], ["in", ["get", "l"], lit]], has = sis.length > 0;
+  /* while an account is watched, only the changes chosen by hand as part of it (data/evmv.js) keep their marks; for a state's stop, its own */
+  const lk = e ? evMvIdx(e) : null;
+  const inS = ["in", ["coalesce", ["get", "si"], -1], lit], inM = lk ? ["in", ["get", "i"], ["literal", lk.length ? lk : [-9]]] : ["any", ["in", ["get", "g"], lit], ["in", ["get", "l"], lit]], has = sis.length > 0 || !!(lk && lk.length);
   P("wi-pol-fill", "fill-opacity", !on ? C.fo : has ? ["case", inS, Math.min(0.8, C.fo * 1.7), C.fo * 0.3] : C.fo * 0.5);
   P("wi-pol-line", "line-opacity", !on ? 0.9 : has ? ["case", inS, 1, 0.3] : 0.45);
   P("wi-grow-hatch", "fill-opacity", !on ? 0.75 : has ? ["case", inS, 0.9, 0.2] : 0.35); P("wi-grow", "fill-opacity", !on ? Math.min(0.85, C.fo * 1.5) : has ? ["case", inS, Math.min(0.85, C.fo * 1.9), C.fo * 0.35] : C.fo * 0.6); P("wi-grow-line", "line-opacity", !on ? 0.85 : has ? ["case", inS, 1, 0.25] : 0.4);
@@ -783,7 +795,7 @@ function dockOn(d, open) {
 function showDock(e) {
   const d = $("#dock");
   d.innerHTML = DOCKB + '<div class="s-y">' + esc(fspan(e.y[0], e.y[1])) + " &middot; " + esc(e.a) + " &rarr; " + esc(e.d) + '</div><div class="s-h">' + esc(e.t) + "</div>" + (S.queue && S.queue.indexOf(e) >= 0 ? '<div class="s-y">' + esc(S.qlab) + ": " + (S.queue.indexOf(e) + 1) + " of " + S.queue.length + "</div>" : "") + '<div class="s-w"><b style="font-weight:400;color:var(--accent-hi)">Why:</b> ' + esc(e.why) + "</div>" + (A.cap != null && e === A.ev ? '<div class="s-y" style="margin-top:4px">This went on until ' + esc(fy(Math.min(e.y[1], NOW))) + ". The timeline holds at " + esc(fy(A.cap)) + " so that what happened in between is not skipped.</div>" : "") + '<div class="s-n"></div><div class="s-m">Open the full account &rsaquo;</div>';
-  d.insertAdjacentHTML("beforeend", '<div class="s-x">Only this account and the land of its invading side are in full colour. The rest of the world in these years is shown pale for context: other states, their own changes of border and other accounts are not part of this one. The &times; stops it and clears the map.</div>');
+  d.insertAdjacentHTML("beforeend", '<div class="s-x">Only this account and the land of its invading side are in full colour, and only the changes of border chosen as part of this account keep their marks; land those changes gave spreads out from the route. The rest of the world in these years is shown pale for context: other states, their own changes of border and other accounts are not part of this one. The &times; stops it and clears the map.</div>');
   dockOn(d, () => { pause(); openNode(e.id); });
 }
 /* show one invasion by itself (used by the one-by-one mode, and whenever an account is opened) */
@@ -875,8 +887,16 @@ function feed() {
 }
 
 /* ---------- the clock ---------- */
+/* The clock holds while the basemap's own pictures are still loading (round fifty-eight: in recent years, zoomed in on one account, the
+   events ran ahead of the ground under them). It waits at most 8 seconds at a time, so a slow or failed tile never stops the run; a line
+   at the bottom of the map says it is waiting. The map's own layers (wi-*) are not counted: they change every frame. */
+const BASESRC = ["base", "plate-base", "hillshade", "labels", "osm", "outline-dem", "sea-dem", "boundaries", "outline-night-lights", "outline-wood-paint", "outline-wood-photo", "terrain-dem"];
+function baseBusy() { for (const id of BASESRC) { try { if (map.getSource(id) && !map.isSourceLoaded(id)) return true; } catch (e) {} } return false; }
+let ldgOn = false;
+function loadNote(on) { if (on === ldgOn) return; ldgOn = on; let el = $("#ldg"); if (!el) { el = document.createElement("div"); el.id = "ldg"; el.textContent = "Waiting for the map to load\u2026"; document.body.appendChild(el); } el.classList.toggle("on", on); }
 function frame(now) {
-  A.raf = 0; const raw = now - A.last, dt = Math.min(300, raw); A.last = now;
+  A.raf = 0; const raw = now - A.last; let dt = Math.min(300, raw); A.last = now;
+  if (S.playing || (A.ev && !A.done && A.run)) { if (baseBusy()) { if (!A.w0) A.w0 = now; if (now - A.w0 < 8000) { dt = 0; loadNote(true); } else loadNote(false); } else { A.w0 = 0; loadNote(false); } } else loadNote(false);
   if (A.stop) {
     if (S.playing) { A.sEl += dt * S.speed; const sp = A.stop, yy = Math.round(sp.y[0] + (sp.y[1] - sp.y[0]) * clamp(A.sEl / A.sDur, 0, 1)); if (yy !== S.year) setYear(yy, false, true); if (A.sEl > A.sDur + 2200) { const nx = nextEv(); if (nx) startItem(nx); else { pause(); S.queue = null; } } }
     if (A.stop && S.playing) A.raf = requestAnimationFrame(frame);
@@ -901,7 +921,7 @@ function play() {
   if (A.stop) { kick(); return; }
   if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && nextEv()) startItem(nextEv()); else { A.run = true; showDock(A.ev); kick(); }
 }
-function pause() { S.playing = false; $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); grow(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
+function pause() { S.playing = false; loadNote(false); $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); grow(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
 function step(d) {
   if (S.mode === "all") { const y = S.year; const e = d > 0 ? EV.find((x) => x.y[0] > y) : EV.slice().reverse().find((x) => x.y[0] < y - 1); if (e) { const was = S.playing; seekAll(e.y[0]); setYear(e.y[0]); if (was) kick(); else { H.year = e.y[0] + 0.01; drawAll(0, true); } } return; }
   if (S.queue && (A.ev || A.stop)) { const qi = S.queue.indexOf(A.ev || A.stop) + d; if (qi >= 0 && qi < S.queue.length) startItem(S.queue[qi]); return; }
@@ -1595,25 +1615,13 @@ function openCountry(n) {
 const MVW = {}, coreName = (n) => norm(n).replace(/\b(kingdom|empire|dynasty|republic|sultanate|khanate|khaganate|caliphate|duchy|principality|grand|of|the|emirate|tsardom|crown|union|state|states|confederation|first|second|third|minor|colonial|people s|democratic|federal|federated|united)\b/g, " ").replace(/\s+/g, " ").trim();
 function mvWhy(i) {
   if (MVW[i]) return MVW[i];
-  const m = MV[i], y = m[0], g = SNAMES[m[1]], l = SNAMES[m[2]], hand = WI.mvwhy && WI.mvwhy[y + "|" + g + "|" + l];
+  const hand = mvHand(i);
   if (hand) return (MVW[i] = { k: "hand", t: hand });
-  const cores = [coreName(g), coreName(l)].filter((c) => c.length >= 4), has = (txt) => { const t = " " + norm(txt) + " "; return cores.some((c) => t.indexOf(" " + c + " ") >= 0); };
-  const live = EV.filter((e) => e.y[0] - 15 <= y && e.y[1] + 15 >= y);
-  /* an account is matched only if it names one of the two states and its route passes within about 1,200 km of the change, so an account
-     about one frontier of an empire is not given as the reason for changes on another */
-  const cs0 = Math.cos(m[4] * Math.PI / 180), nearR = (x) => x.pts.some((p) => { const dx = (p.lng - m[3]) * cs0 * 111, dy = (p.lat - m[4]) * 111; return dx * dx + dy * dy < 1200 * 1200; });
-  let e = live.find((x) => ((x.inv || []).some((si) => si === m[1] || si === m[2]) || has(x.a + " " + x.d)) && nearR(x));
-  if (e) return (MVW[i] = { k: "acc", go: e.id, s: "Told in the account \u201c" + e.t + "\u201d.", t: "Part of what the account \u201c" + e.t + "\u201d (" + when(e) + ") tells: " + lcf(e.why) });
-  const win = mvWin(y), w = WARS.find((x) => x.y[0] <= y && x.y[1] >= y - win && has(x.n + " " + (x.d.comb || "")));
-  if (w) return (MVW[i] = { k: "war", go: w.id, s: "During " + w.n + " (" + fspan(w.y[0], w.y[1]) + ").", t: "It falls in the years of " + w.n + " (" + fspan(w.y[0], w.y[1]) + ")" + (w.d.comb ? ", fought between " + w.d.comb.replace(/\s+vs\.?\s+/g, " and ") : "") + "." });
-  e = live.find((x) => x.pts.some((p) => Math.abs(p.lng - m[3]) < 6 && Math.abs(p.lat - m[4]) < 5));
-  if (e) return (MVW[i] = { k: "near", go: e.id, s: "In the region and years of the account \u201c" + e.t + "\u201d.", t: "The account \u201c" + e.t + "\u201d (" + when(e) + ") passes through this region in these years: " + lcf(e.why) });
-  const bs = [], cs = Math.cos(m[4] * Math.PI / 180);
-  for (let j = btLo(y - win); j < BT.length && BT[j].y[0] <= y; j++) { const b = BT[j], dx = (b.at[0] - m[3]) * cs * 111, dy = (b.at[1] - m[4]) * 111, d = Math.sqrt(dx * dx + dy * dy); if (d < 450) bs.push([has(b.d[7] + " " + b.d[5]) ? 0 : 1, d, b]); }
-  if (bs.length) { bs.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const top = bs.slice(0, 3).map((x) => x[2]); return (MVW[i] = { k: "bt", go: top[0].id, t: (bs.length === 1 ? "One battle is" : bs.length + " battles are") + " recorded within 450 km in the " + win + " years before" + (bs.length > 3 ? ", among them " : ": ") + top.map((b) => b.n + " (" + fy(b.y[0]) + (b.d[6] ? "; " + String(b.d[6]).split(/[.;]/)[0].trim().toLowerCase() : "") + ")").join(", ") + "." }); }
-  return (MVW[i] = { k: "none", s: "No explanation on this map yet.", t: "Nothing on this map explains this change yet: no account, war or battle here matches it." });
+  const e = mvAcc(i);
+  if (e) return (MVW[i] = { k: "link", go: e.id, s: "Part of the account \u201c" + e.t + "\u201d.", t: "Part of what the account \u201c" + e.t + "\u201d (" + when(e) + ") tells: " + lcf(e.why) });
+  return (MVW[i] = { k: "none", s: "No note yet on how or why.", t: "No note has been written yet on how or why this change happened. The border data records only who held the land before and after." });
 }
-const WHY_NOTE = { hand: "Written for this map from general knowledge; not yet checked against sources.", acc: "Matched automatically: an account on this map names one of these states in these years, and its route passes within about 1,200 km. It may not be the cause.", war: "Matched automatically by year and by the names of the sides; the war may not be the cause.", near: "Matched automatically by year and place only; it may not be the cause.", bt: "Matched automatically by year and distance only; these battles may not be the cause.", none: "" };
+const WHY_NOTE = { hand: "Written for this map from general knowledge; not yet checked against sources.", link: "This change was chosen by hand as part of this account: the account's own side gains this land, in its years and on its ground. Chosen from general knowledge; not checked against sources.", none: "" };
 function movePopup(i) {
   const m = MV[i], acc = accountsNear(m[3], m[4], m[0], [SNAMES[m[1]], SNAMES[m[2]]]), wy = mvWhy(i);
   let h = '<div class="pp"><h4>' + esc(mvShort(m)) + '</h4><div class="mute" style="font-size:11.4px">Border change, ' + esc(fy(m[0])) + '</div><div class="pp-cat"><img alt="" src="' + (ICON["wi-f-" + catFig(mvCat(i), m[0]) + "-s"] || "") + '">' + esc(MVLAB[mvCat(i)]) + '</div><div class="pp-k">How and why</div><div class="pp-why">' + (wy.k === "hand" ? lx(wy.t, { y: m[0], c: SNAMES[m[1]] }) : esc(wy.t)) + "</div>" + (WHY_NOTE[wy.k] ? '<div class="mute" style="font-size:10.8px;margin:2px 0 7px">' + WHY_NOTE[wy.k] + "</div>" : '<div style="height:6px"></div>') + '<div class="pp-k">What the border data shows</div><div class="mute" style="font-size:11.8px;margin:1px 0 8px">' + esc(moveText(m)) + "</div>";
@@ -1795,12 +1803,14 @@ function drawIndex() {
 function buildTr() {
   let h = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (BM.current() === b[0] ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>";
   h += '<div class="psec">Globe</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Round</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>';
+  h += '<div class="psec">3D</div><label class="chk"><input type="checkbox" id="t3d"' + (BM.terrainOn && BM.terrainOn() ? " checked" : "") + '> Ground in 3D: mountains and valleys stand up</label><div class="mute" style="font-size:11.6px;margin:2px 0 6px 22px">To tilt and turn the map: hold the right mouse button and drag; on a trackpad, hold Ctrl and drag; or hold Shift and use the arrow keys. Heights are raised more when zoomed out so ranges show at world scale. It asks more of the computer while history plays.</div>';
   h += '<div class="psec">On the Map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["pg", "Progressions and discoveries (" + ENTS.filter(isPG).length + ")"], ["bt", "Battles (" + num(BT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc6", "Organisations listed as terrorist, dissolved before 2020"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000), each shown in the years its type was built and used<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
   h += '<div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d4" style="background:rgba(179,154,184,.28);border:1.5px solid #b39ab8;width:8px;height:8px"></i>A progression or discovery</div><div><i class="d3"></i>A battle, shown for a few years after it was fought</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div></div>';
   h += '<details class="dd icl"><summary>What the icons mean<i>' + (ROUTE_IC.length + MOVE_IC.length) + '</i></summary><div id="iclist"></div></details>';
   $("#trBody").innerHTML = h; if (ready) iconImgs();
   $$("#trBody input[name=bm]").forEach((r) => { r.onchange = () => BM.set(r.value); });
   $$("#trBody [data-proj]").forEach((b) => { b.onclick = () => { setProj(b.dataset.proj); setTimeout(() => { if (A.ev && !A.done) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 800); else wholeWorld(map.getCenter().lng); }, 80); }; });
+  const t3 = $("#t3d"); if (t3) t3.onchange = () => { if (BM.terrain) BM.terrain(t3.checked); };
   $$("#trBody [data-c]").forEach((c) => { c.onchange = () => { S[c.dataset.c] = c.checked; if (c.dataset.c === "fortu") loadForts(c.checked); else vis(); }; });
 }
 

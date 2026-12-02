@@ -4,7 +4,7 @@
  * Needs, loaded before this script: Leaflet 1.9.4, maplibre-gl@5.24.0 (JS + CSS)
  * and @maplibre/maplibre-gl-leaflet@0.1.4.
  * Use: var bm = CulpritsBasemaps.attach(leafletMap, { initial: "night" }); bm.set("atlas"); bm.current();
- * Left out from Culprits: its data layers, 3D terrain, globe, sky/atmosphere
+ * Left out from Culprits: its data layers, globe, sky/atmosphere (3D terrain was added back for Who Invaded Whom in its round 58)
  * and UI (the hologram, menus, notes, the click ring). */
 (function () {
 "use strict";
@@ -622,6 +622,16 @@ function outlineLayers() {      // Standard (Culprits "outlines")
     T("outline-line", { type: "line", source: "boundaries", paint: { "line-color": "rgba(214,211,200,.17)", "line-width": zs(3, .6, 4, .9) } }),
   ];
 }
+/* Who Invaded Whom, round fifty-eight: relief over both halves of the Atlas, the painted plate far out and the photographs close in,
+   from the same Mapterhorn heights the Jurassic basemap uses; earthy browns to match the plate. It eases off from zoom 10, where
+   Esri's finer shaded relief takes over. */
+const ATLAS_RELIEF = { "hillshade-method": "multidirectional",
+  "hillshade-illumination-direction": [315, 270, 0, 225], "hillshade-illumination-altitude": [40, 35, 35, 50],
+  "hillshade-highlight-color": ["rgba(252,246,230,0.16)", "rgba(252,246,230,0.06)", "rgba(252,246,230,0.06)", "rgba(252,246,230,0.03)"],
+  "hillshade-shadow-color": ["rgba(52,40,24,0.55)", "rgba(52,40,24,0.3)", "rgba(52,40,24,0.3)", "rgba(52,40,24,0.15)"],
+  "hillshade-accent-color": "rgba(52,40,24,0.22)", "hillshade-illumination-anchor": "map",
+  "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 6, 0.5, 10, 0.3, 12, 0] };
+function atlasLayers() { return [T("atlas-relief", { type: "hillshade", source: "outline-dem", paint: ATLAS_RELIEF })]; }
 function satLayers() {          // Jurassic (Culprits "satellite") relief over the imagery
   return [
     T("sat-relief-colour", { type: "color-relief", source: "outline-dem", paint: { "color-relief-color": SAT_RELIEF.colour, "color-relief-opacity": 1 } }),
@@ -786,7 +796,7 @@ function create(container, opts) {
   const state = { kind: null, want: opts.initial || "night", ready: false, stacks: {}, attribution: "" };
   const map = new maplibregl.Map({
     container: container, center: opts.center || [10, 18], zoom: opts.zoom == null ? 1.6 : opts.zoom, minZoom: 0, maxZoom: 16,
-    attributionControl: false, renderWorldCopies: false, fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+    attributionControl: false, renderWorldCopies: false, fadeDuration: 0, dragRotate: false, pitchWithRotate: true, touchPitch: false, maxPitch: 85,
     pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
     style: {
       version: 8, glyphs: ROOT + "glyphs/{fontstack}/{range}.pbf", projection: { type: opts.projection || "globe" },
@@ -806,7 +816,7 @@ function create(container, opts) {
         { id: "world-fill", type: "fill", source: "world", paint: { "fill-color": "#0B1017" } },
         { id: "base", type: "raster", source: "base", layout: { visibility: "none" }, paint: Object.assign({ "raster-opacity": 1 }, BASE_GRADE.atlas) },
         { id: "hillshade", type: "raster", source: "hillshade", layout: { visibility: "none" },
-          paint: { "raster-opacity": zs(4, .18, 9, .34, 13, .46) } },
+          paint: { "raster-opacity": zs(8, 0, 10, .34, 13, .46) } },
       ],
     },
   });
@@ -833,7 +843,7 @@ function create(container, opts) {
     night() { share("boundaries", BOUNDARIES); share("osm", OSM_SOURCE); share("outline-dem", RELIEF_SOURCE); share("sea-dem", TERRAIN_SOURCE);
       share("outline-night-lights", { type: "raster", tiles: ["nightlights://{z}/{y}/{x}"], tileSize: 256, maxzoom: 8, attribution: NIGHT.attribution });
       add(nightLayers(), afterPlate()); return nightLayers(); },
-    atlas() { return []; },
+    atlas() { share("outline-dem", RELIEF_SOURCE); add(atlasLayers(), afterPlate()); return atlasLayers(); },
     none() { return []; },      // no ground at all: the data over open space
   };
   const ids = (k) => (state.stacks[k] || (state.stacks[k] = build[k]())).map((l) => l.id);
@@ -859,6 +869,11 @@ function create(container, opts) {
     if (opts.onApply) opts.onApply(k);
   }
   function attribution() {}
+  const LIFT = [[3, 4.5], [6, 3], [9, 2], [12, 1.4]];
+  function lift3d() { const z = map.getZoom(); if (z <= LIFT[0][0]) return LIFT[0][1];
+    for (let i = 1; i < LIFT.length; i++) if (z <= LIFT[i][0]) { const t = (z - LIFT[i - 1][0]) / (LIFT[i][0] - LIFT[i - 1][0]); return Math.round((LIFT[i - 1][1] + t * (LIFT[i][1] - LIFT[i - 1][1])) * 2) / 2; }
+    return LIFT[LIFT.length - 1][1]; }
+  map.on("zoomend", () => { if (!state.t3d) return; const v = lift3d(); if (v !== state.lift) { state.lift = v; map.setTerrain({ source: "terrain-dem", exaggeration: v }); } });
   map.on("load", () => {
     map.addLayer(washLayer(state));
     map.addLayer({ id: "plate-base", type: "raster", source: "plate-base", layout: { visibility: "none" },
@@ -874,6 +889,22 @@ function create(container, opts) {
   });
   return {
     set(k) { if (!build[k]) throw new Error("unknown basemap " + k); state.want = k; if (state.ready) apply(k); },
+    /* Who Invaded Whom, round fifty-eight: the ground in 3D, as on the Culprits map. Heights from the AWS terrain tiles, raised more
+       the further out the view (4.5 times at zoom 3, 1.4 times at zoom 12) so ranges still stand up from a whole continent. Turning it
+       on lets the map tilt and turn; turning it off lays the map flat again. */
+    terrain(on) {
+      state.t3d = !!on;
+      if (on) {
+        share("terrain-dem", TERRAIN_SOURCE); state.lift = lift3d(); map.setTerrain({ source: "terrain-dem", exaggeration: state.lift });
+        map.dragRotate.enable(); map.touchPitch.enable(); map.touchZoomRotate.enableRotation();
+        if (map.getZoom() >= 5 && map.getPitch() < 25) map.easeTo({ pitch: 55, duration: 700 });
+      } else {
+        map.setTerrain(null); state.lift = null;
+        map.dragRotate.disable(); map.touchPitch.disable(); map.touchZoomRotate.disableRotation();
+        if (map.getPitch() > 0 || map.getBearing() !== 0) map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
+      }
+    },
+    terrainOn() { return !!state.t3d; },
     current() { return state.ready ? state.kind : state.want; },
     maplibre: map,
   };

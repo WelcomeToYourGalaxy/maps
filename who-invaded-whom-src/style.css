@@ -382,3 +382,6 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 #tl.maj #tlTrack>.pgl.mjl2{display:block}
 .pgl.mjl2 span{top:26px!important;color:#ddd}
 #dock .s-x{font-size:11.2px;line-height:1.4;color:var(--mute);margin-top:5px}
+/* round fifty-eight: the note shown while the clock waits for the basemap */
+#ldg{position:absolute;z-index:790;left:50%;transform:translateX(-50%);bottom:calc(var(--tlh,206px) + 10px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 11px;font:12.5px 'Marcellus','Georgia',serif;opacity:0;pointer-events:none;transition:opacity .25s}
+#ldg.on{opacity:.92}
