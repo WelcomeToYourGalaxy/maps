@@ -91,3 +91,15 @@ each food's roles from its category, how it is eaten, and its figures, so new fo
 figures are used (Kuhnlein and Turner's per-100-g-fresh tables). Fruit, flower, mushroom and seaweed rows become
 food figures; leaf, shoot, root and seed rows feed the outside-the-rules lists. The export's line-read rows are
 not used: they have not been checked page by page.
+
+## Wild animal parts (added)
+
+`make_reference.py` reads the McGill "Traditional Animal Foods of Indigenous Peoples of Northern North America"
+nutrient tables (put the `nutrients-*.xls` files in `<raw>/tafi/`). Raw samples only. For each animal-part row on the
+page it takes the median across species (each species first reduced to the median of its own samples). Vitamin A, D
+and E cells carry their own unit and are converted; selenium is printed in mg and turned to micrograms; "trace",
+"<x" and "below detection limit" stay blank. In `manual_map.csv` a link can now name two sources joined with `+`
+(`tafi:Liver+usda:13325`): the first supplies every nutrient it has, the second fills only what the first lacks.
+`provenance.json` records which source each figure came from.
+
+AnFooD 2.0 (`<raw>/other/anfood2.xlsx`) is read by the same function as BioFoodComp.
