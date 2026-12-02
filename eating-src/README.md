@@ -123,3 +123,11 @@ against the source text. Most fail: the figure belongs to a neighbouring species
 weight basis is missing, or the scan is garbled. One source only repeats the Kuhnlein and Turner tables already in
 use. Six passages pass and are in `nutrition/checked_passages.json`. Not yet read: rows whose basis is given only
 as "fresh", "dry" or a percentage without "per 100 g".
+
+## Wild meat sheet: now counted (changed)
+
+Its rows are counted like any other animal, with minerals read as g per 100 g wet weight. The earlier rule that
+blanked figures 100 times off their column's median is gone: it wrongly flagged four deer livers whose phosphorus
+(about 400 mg) was right. `WM_FIX` in `make_reference.py` now lists each changed cell by hand, with the reason, and
+every change is written into the row's note with the printed figure. Each animal-part profile is now the median over
+all counted animals from all sources (`part_entries()`), same-Latin lines reduced to one first.

@@ -1,24 +1,24 @@
 category,match_on,text,reference_id,figures_are_for
-R,name,Muscle meat,tafi:Muscle meat+usda:17164,raw deer meat
-R,name,Heart,tafi:Heart+usda:13321,raw beef heart
-R,name,Liver,tafi:Liver+usda:13325,raw beef liver
-R,name,Kidneys,tafi:Kidneys+usda:13323,raw beef kidney
-R,name,Tongue,tafi:Tongue+usda:13339,raw beef tongue
-R,name,Brain and spinal cord,tafi:Brain and spinal cord+usda:13318,raw beef brain
+R,name,Muscle meat,part:Muscle meat+usda:17164,raw deer meat
+R,name,Heart,part:Heart+usda:13321,raw beef heart
+R,name,Liver,part:Liver+usda:13325,raw beef liver
+R,name,Kidneys,part:Kidneys+usda:13323,raw beef kidney
+R,name,Tongue,part:Tongue+usda:13339,raw beef tongue
+R,name,Brain and spinal cord,part:Brain and spinal cord+usda:13318,raw beef brain
 R,name,Sweetbreads,usda:13337,raw beef thymus
-R,name,Stomach and intestines,tafi:Stomach and intestines+usda:13341,raw beef tripe
-R,name,Lungs and spleen,tafi:Lungs and spleen+usda:13328,raw beef lungs
-R,name,Bone marrow,tafi:Bone marrow+usda:35021,raw caribou bone marrow
-R,name,Fat,tafi:Fat+usda:04001,beef tallow
-R,name,Roe and eggs found inside the body,tafi:Roe and eggs found inside the body+usda:15072,raw mixed fish roe
-R,name,Whole soft body,tafi:Whole soft body+usda:15164,raw blue mussel
-R,name,Blood,tafi:Blood,
-R,name,Skin,tafi:Skin,
-R,name,Eyes,tafi:Eyes,
-R,name,"Whole insect or other small land animal, adult","bfcm:Whole insect or other small land animal, adult",
-R,name,"Insect larvae, pupae and eggs","bfcm:Insect larvae, pupae and eggs",
+R,name,Stomach and intestines,part:Stomach and intestines+usda:13341,raw beef tripe
+R,name,Lungs and spleen,part:Lungs and spleen+usda:13328,raw beef lungs
+R,name,Bone marrow,part:Bone marrow+usda:35021,raw caribou bone marrow
+R,name,Fat,part:Fat+usda:04001,beef tallow
+R,name,Roe and eggs found inside the body,part:Roe and eggs found inside the body+usda:15072,raw mixed fish roe
+R,name,Whole soft body,part:Whole soft body+usda:15164,raw blue mussel
+R,name,Blood,part:Blood,
+R,name,Skin,part:Skin,
+R,name,Eyes,part:Eyes,
+R,name,"Whole insect or other small land animal, adult","part:Whole insect or other small land animal, adult",
+R,name,"Insect larvae, pupae and eggs","part:Insect larvae, pupae and eggs",
 V,part,honey,usda:19296,honey
-V,name,Unfertilised wild eggs,tafi:Unfertilised wild eggs+usda:01138,raw whole duck egg
+V,name,Unfertilised wild eggs,part:Unfertilised wild eggs+usda:01138,raw whole duck egg
 U,name,Human breast milk,usda:01107,mature human milk
 O,name,Water,usda:14411,tap water
 O,part,salt,usda:02047,table salt

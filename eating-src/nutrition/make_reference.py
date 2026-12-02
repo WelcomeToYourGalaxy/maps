@@ -848,42 +848,79 @@ WM_CLASS = {"mamifero": "Mammals", "ave": "Birds", "reptil": "Reptiles"}
 
 def wildmeat_animals():
     """A compiled sheet of published wild meat measurements (wet weight). The sheet prints no units. Protein and fat
-    read as g per 100 g; the minerals only make sense as g per 100 g too (iron 0.0034 = 3.4 mg), so they are converted
-    on that reading. Because the unit is a reading and not a statement, these rows are shown but never counted.
-    A figure more than 100 times above or below the middle of its column is marked as likely misprinted."""
+    read as g per 100 g, and the minerals are taken as g per 100 g too (iron 0.0034 = 3.4 mg), which fits nearly every
+    row. Rows are counted like any other animal. WM_FIX lists the cells where the printed number cannot be right even
+    on that reading, each checked by eye against the other rows of the same sheet and against what muscle and liver
+    hold: a factor means the printed figure is multiplied by it, None means the cell is left empty. Every change is
+    written into the row's note, with the printed figure."""
     p = os.path.join(RAW, "wildmeat", "input_data.csv")
     if not os.path.exists(p):
         return
     R = list(csv.DictReader(open(p, encoding="utf8", errors="replace")))
-    fl = lambda x: float(x.strip().replace(",", ".")) if re.match(r"^[\d.,]+$", x.strip()) else None
-    med = {}
-    for h in WM_COLS:
-        v = [fl(r[h]) for r in R if fl(r[h])]
-        med[h] = statistics.median(v) if v else None
-    for r in R:
-        n, odd = {}, []
+    fl = lambda x: float(x.strip().replace(",", ".")) if re.match(r"^[\d.,eE-]+$", x.strip()) else None
+    lab = dict((c, l) for c, l, u in NUTRIENTS)
+    for i, r in enumerate(R):
+        n, notes = {}, []
         for h, (code, fac) in WM_COLS.items():
             v = fl(r[h])
             if v is None:
                 continue
-            if med[h] and v and not (med[h] / 100 <= v <= med[h] * 100):
-                odd.append(dict((c, l) for c, l, u in NUTRIENTS)[code].lower())
+            fix = WM_FIX.get((r["cod_fonte"].strip(), code), WM_FIX.get((i, code), 1))
+            if isinstance(fix, tuple):
+                fix, why = fix
+            else:
+                why = ""
+            if fix is None:
+                notes.append(f"{lab[code].lower()} left empty ({why})")
                 continue
-            n[code] = sig(v * fac)
-        if not n and not odd:
+            n[code] = sig(v * fac * fix)
+            if fix != 1:
+                notes.append(f"{lab[code].lower()} printed as {sig(v * fac)}, shown as {n[code]} ({why})")
+        if not n:
             continue
         part = r["parte"].strip().lower()
         row, plain = next((b, c) for a, b, c in WM_PART if re.search(a, part))
-        note = "unit not printed in the source sheet, read as grams per 100 g wet weight; shown for reference and not counted"
-        if odd:
-            note += "; left blank because the printed figure is over 100 times off the rest of its column: " + ", ".join(odd)
         land = {"brasil": "Brazil", "espanha": "Spain", "peru": "Peru", "itália": "Italy", "italia": "Italy", "polônia": "Poland",
                 "áfrica do sul": "South Africa", "africa do sul": "South Africa", "estados unidos da américa": "United States",
                 "eua": "United States", "letónia": "Latvia", "canadá": "Canada", "alemanha": "Germany", "nova zelândia": "New Zealand"}
         c0 = r["pais_coleta"].strip()
         nm = r["nom_art"].strip().capitalize() + ", " + plain + " (" + land.get(c0.lower(), c0) + ")"
-        ANIMALS.append({"row": row, "name": nm, "latin": r["taxon"].strip(), "group": WM_CLASS.get(r["classificação"].strip(), ""),
-                        "sub": "Wild meat sheet", "n": n, "use": 0, "note": note})
+        g = WM_CLASS.get(r["classificação"].strip(), "Mammals")
+        ANIMALS.append({"row": row, "name": nm, "latin": r["taxon"].strip(), "group": g, "sub": g + ", world table", "n": n, "use": 1,
+                        "note": "; ".join(["minerals read as grams per 100 g wet weight (the source sheet prints no unit)"] + notes)})
+
+
+# (source number in the sheet, nutrient) or (row number, nutrient) -> factor, or (factor or None, reason)
+_T10 = (10, "ten times below every other muscle sample in the sheet")
+_BAD = (None, "the printed figure does not fit muscle on any reading of the unit")
+WM_FIX = {(8, "p"): (100, "100 times below the four deer livers in the same sheet, which hold about 400 mg"),
+          (9, "p"): (100, "100 times below the four deer livers in the same sheet, which hold about 400 mg"),
+          (8, "k"): (None, "the study behind this row measured no potassium"), (9, "k"): (None, "the study behind this row measured no potassium"),
+          (43, "p"): (100, "100 times below the two other samples of the same study, 220 and 235 mg"),
+          ("14", "fe"): _T10, ("14", "zn"): _T10, ("14", "cu"): _T10, ("14", "mg"): _T10,
+          ("15", "ca"): _BAD, ("15", "p"): _BAD,
+          ("19", "ca"): _BAD, ("19", "p"): _BAD, ("19", "k"): _BAD, ("19", "na"): _BAD, ("19", "zn"): _BAD}
+
+
+def part_entries():
+    """One profile per animal-part row: the median across every counted animal in ANIMALS. Lines for the same Latin
+    name (several samples, or the same animal in two sources) are first reduced to their own median."""
+    out = []
+    for row in sorted({a["row"] for a in ANIMALS}):
+        by = collections.defaultdict(list)
+        for a in ANIMALS:
+            if a["row"] == row and a["use"]:
+                by[a["latin"] or a["name"]].append(a)
+        n = {}
+        for code in CODES:
+            vals = [statistics.median(x["n"][code] for x in g if code in x["n"]) for g in by.values() if any(code in x["n"] for x in g)]
+            if vals:
+                n[code] = sig(statistics.median(vals))
+        names = sorted({g[0]["name"].split(",")[0] for g in by.values()})
+        what = "insect" if row in INSECT_ROWS else "wild animal"
+        out.append({"id": "part:" + row, "src": "Animal measurements", "name": "", "cls": None, "bin": None, "raw": True,
+                    "desc": f"raw, the middle figure among {len(by)} kinds of {what} ({', '.join(names[:4])} and others)", "n": n})
+    return out
 
 
 def gbif_keys(entries):
@@ -936,10 +973,11 @@ def gbif_keys(entries):
 def main():
     entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + checked_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
-    entries += tafi_entries()
+    tafi_entries()
     ufish_animals()
-    entries += bfc_meat()
+    bfc_meat()
     wildmeat_animals()
+    entries += part_entries()
     manual = {i for r in csv.DictReader(open(os.path.join(HERE, "manual_map.csv"), encoding="utf8")) for i in r["reference_id"].split("+")}
     entries = [e for e in entries if (e["n"] or e.get("ppm")) and (e["cls"] or e["id"] in manual)]
     gbif_keys(entries)
