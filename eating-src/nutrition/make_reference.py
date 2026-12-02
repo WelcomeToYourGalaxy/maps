@@ -560,7 +560,7 @@ def kuhnlein_entries():
 TIERS = [
     ("Microscopic slavery", "Yeast and fermented foods. Microbes are kept and bred to make them.",
      lambda g, d: re.match(r"^(yeast|leavening agents, yeast|tempeh|miso|natto|sauerkraut|kimchi|kefir|yogurt, plain, whole|vinegar)", d), True),
-    ("A plant kept", "Fruit and other passing parts from plants that live in a place only because people plant and tend them. Tick the box above the Build button to count them.",
+    ("Plants slavery", "Fruit and other passing parts from plants that live in a place only because people plant and tend them. Tick the box above the Build button to count them.",
      lambda g, d: False, False),
     ("An animal kept", "Milk and eggs. Nothing is killed for them, but the animal is kept.",
      lambda g, d: g == "0100" and re.match(r"^(milk, (whole|sheep|goat)|egg, whole, raw)", d), True),
