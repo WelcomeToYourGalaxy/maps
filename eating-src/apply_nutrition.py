@@ -16,7 +16,7 @@ import csv, json, os, re, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 ND = os.path.join(HERE, "nutrition")
 START, END = "<!-- NUTRITION:START -->", "<!-- NUTRITION:END -->"
-SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "FAO/INFOODS West African Food Composition Table 2019",
+SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "Kuhnlein and Turner, Traditional Plant Foods of Canadian Indigenous Peoples", "FAO/INFOODS West African Food Composition Table 2019",
              "FAO/INFOODS BioFoodComp 4.0", "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
              "Kalač 2016, Edible Mushrooms: Chemical Composition and Nutritional Value",
              "Dr. Duke's Phytochemical and Ethnobotanical Databases"]

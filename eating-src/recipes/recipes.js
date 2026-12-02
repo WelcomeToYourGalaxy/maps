@@ -69,7 +69,7 @@ function card(d) {
   h += '<p class="nnote"><b>' + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal.</b> Across all daily targets it covers " + Math.round(nu.avg) + "% on average." +
     (top.length ? " Most covered: " + top.map(function (x) { return LAB[x.c][0] + " " + Math.round(x.pct) + "%"; }).join(", ") + "." : "") +
     (nu.blank.length ? " No figures on record for: " + esc_(nu.blank.join(", ")) + ", so the real totals are higher." : "") +
-    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost. Frying, roasting and grilling at high heat also form compounds, in browned starchy foods and in charred meat, that cause cancer in animal tests; studies of what people eat have not settled how much risk they add. Boiling and steaming do not form them." : "") + "</p></div>";
+    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost." : "") + "</p></div>";
   d.avg = nu.avg; d.html = h; return d;
 }
 

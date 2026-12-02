@@ -84,3 +84,10 @@ page looks each ingredient up among its own foods when it loads, so a dish appea
 with the foods on the page and the place chosen. To add a dish, add an entry and run `apply_nutrition.py`.
 The templates name roles (sweet fruit, mushroom, sour, oil and so on); `recipes/recipes.js` works out
 each food's roles from its category, how it is eaten, and its figures, so new foods join the mixes on their own.
+
+## The other chat's export
+
+`raw/export/nutrient_figures.csv` is read by `kuhnlein_entries()` in `make_reference.py`. Only its "table row"
+figures are used (Kuhnlein and Turner's per-100-g-fresh tables). Fruit, flower, mushroom and seaweed rows become
+food figures; leaf, shoot, root and seed rows feed the outside-the-rules lists. The export's line-read rows are
+not used: they have not been checked page by page.
