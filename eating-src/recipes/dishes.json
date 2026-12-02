@@ -1,0 +1,1303 @@
+{
+"about": "Dishes are built only from foods on the page. An ingredient is a Latin name, or =Name for a food with no Latin name; a|b means the first one found where the viewer is. A third value of 1 marks an ingredient that can be left out. Templates name roles; the page fills them from its own foods.",
+"dishes": [
+{
+"n": "Guacamole",
+"k": "raw",
+"i": [
+[
+"Persea americana",
+200
+],
+[
+"Solanum lycopersicum",
+80
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"Capsicum frutescens",
+5,
+1
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Take the stone out of the avocado and the seeds out of the tomato and chilli.",
+"Mash the avocado with the juice and salt.",
+"Chop the tomato and chilli small and stir them in."
+]
+},
+{
+"n": "Tomato salsa",
+"k": "raw",
+"i": [
+[
+"Solanum lycopersicum",
+250
+],
+[
+"Capsicum frutescens",
+10,
+1
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+20
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Take the seeds out of the tomato and chilli.",
+"Chop both small.",
+"Stir in the juice and salt and leave ten minutes."
+]
+},
+{
+"n": "Mango salsa",
+"k": "raw",
+"i": [
+[
+"Mangifera indica",
+200
+],
+[
+"Solanum lycopersicum",
+100
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"Capsicum frutescens",
+5,
+1
+],
+[
+"=Sea salt|=Rock salt",
+1
+]
+],
+"s": [
+"Cut the mango flesh off the stone. Take the seeds out of the tomato and chilli.",
+"Dice everything.",
+"Stir in the juice and salt."
+]
+},
+{
+"n": "Orchard fruit bowl",
+"k": "raw",
+"i": [
+[
+"Malus domestica",
+150
+],
+[
+"Pyrus communis",
+150
+],
+[
+"Vitis vinifera",
+100
+],
+[
+"Citrus sinensis",
+50
+]
+],
+"s": [
+"Core the apple and pear and cut them up.",
+"Add the grapes, with any seeds taken out.",
+"Squeeze the orange over the bowl."
+]
+},
+{
+"n": "Tropical fruit plate",
+"k": "raw",
+"i": [
+[
+"Mangifera indica",
+150
+],
+[
+"Ananas comosus",
+150
+],
+[
+"Carica papaya",
+150
+],
+[
+"Musa acuminata",
+100
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+10,
+1
+]
+],
+"s": [
+"Peel and slice each fruit. Scoop the seeds out of the papaya.",
+"Lay the slices out and squeeze the juice over them."
+]
+},
+{
+"n": "Melon and cucumber salad",
+"k": "raw",
+"i": [
+[
+"Cucumis melo",
+250
+],
+[
+"Cucumis sativus",
+150
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"=Sea salt|=Rock salt",
+1
+]
+],
+"s": [
+"Scoop the seeds out of the melon and the cucumber.",
+"Cube both.",
+"Dress with the juice and salt."
+]
+},
+{
+"n": "Watermelon cooler",
+"k": "raw",
+"i": [
+[
+"Citrullus lanatus",
+500
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+20
+]
+],
+"s": [
+"Cut the flesh from the rind and take out any seeds.",
+"Crush or blend the flesh with the juice.",
+"Drink it straight away."
+]
+},
+{
+"n": "Banana and date mash",
+"k": "raw",
+"i": [
+[
+"Musa acuminata",
+200
+],
+[
+"Phoenix dactylifera",
+60
+]
+],
+"s": [
+"Take the stones out of the dates and chop them.",
+"Mash the banana with a fork and stir in the dates."
+]
+},
+{
+"n": "Avocado and tomato plate",
+"k": "raw",
+"i": [
+[
+"Persea americana",
+150
+],
+[
+"Solanum lycopersicum",
+200
+],
+[
+"=Avocado oil|=Olive oil",
+10,
+1
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+10
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Slice the avocado. Slice the tomato and take out its seeds.",
+"Lay them out and dress with oil, juice and salt."
+]
+},
+{
+"n": "Orange and date salad",
+"k": "raw",
+"i": [
+[
+"Citrus sinensis",
+250
+],
+[
+"Phoenix dactylifera",
+50
+]
+],
+"s": [
+"Peel the orange, slice it and take out the pips.",
+"Stone and chop the dates and scatter them over."
+]
+},
+{
+"n": "Citrus salad with honey",
+"k": "raw",
+"i": [
+[
+"Citrus sinensis",
+200
+],
+[
+"Citrus paradisi",
+200
+],
+[
+"=Raw honey|=Honey",
+10,
+1
+]
+],
+"s": [
+"Peel both fruits, cut out the segments and take out the pips.",
+"Trickle the honey over."
+]
+},
+{
+"n": "Banana and mango drink",
+"k": "raw",
+"i": [
+[
+"Musa acuminata",
+150
+],
+[
+"Mangifera indica",
+150
+],
+[
+"=Water",
+150
+]
+],
+"s": [
+"Cut the mango flesh off the stone.",
+"Blend or mash both fruits with the water."
+]
+},
+{
+"n": "Cold cucumber and avocado soup",
+"k": "raw",
+"i": [
+[
+"Cucumis sativus",
+300
+],
+[
+"Persea americana",
+100
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+20
+],
+[
+"=Sea salt|=Rock salt",
+2
+],
+[
+"=Water",
+100
+]
+],
+"s": [
+"Scoop the seeds out of the cucumber.",
+"Blend or pound everything until smooth.",
+"Serve cold."
+]
+},
+{
+"n": "Gazpacho",
+"k": "raw",
+"i": [
+[
+"Solanum lycopersicum",
+400
+],
+[
+"Cucumis sativus",
+100
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Take the seeds out of the tomato and cucumber.",
+"Blend or pound them with the oil, juice and salt.",
+"Chill before serving."
+]
+},
+{
+"n": "Dulse and cucumber salad",
+"k": "raw",
+"i": [
+[
+"Palmaria palmata|Porphyra umbilicalis|Chondrus crispus",
+20
+],
+[
+"Cucumis sativus",
+200
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"=Avocado oil|=Olive oil",
+10,
+1
+]
+],
+"s": [
+"Rinse the washed-up seaweed in fresh water and tear it up.",
+"Seed and slice the cucumber.",
+"Toss with the juice and oil."
+]
+},
+{
+"n": "Raw mushroom salad",
+"k": "raw",
+"i": [
+[
+"Agaricus bisporus",
+200
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+20
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Slice the mushrooms thin.",
+"Dress with the juice, oil and salt and leave fifteen minutes."
+]
+},
+{
+"n": "Apple, date and grape bowl",
+"k": "raw",
+"i": [
+[
+"Malus domestica",
+200
+],
+[
+"Phoenix dactylifera",
+60
+],
+[
+"Vitis vinifera",
+100
+]
+],
+"s": [
+"Core and dice the apple.",
+"Stone and chop the dates.",
+"Mix with the grapes, seeds taken out."
+]
+},
+{
+"n": "Sun-dried fruit leather",
+"k": "raw",
+"i": [
+[
+"Malus domestica|Mangifera indica|Prunus armeniaca|Prunus domestica",
+500
+]
+],
+"s": [
+"Take out the core or stone and mash the flesh to a smooth pulp.",
+"Spread it thin on a clean flat surface.",
+"Dry it in the sun until it peels off in one sheet."
+]
+},
+{
+"n": "Tamarind drink",
+"k": "raw",
+"i": [
+[
+"Tamarindus indica",
+50
+],
+[
+"=Water",
+400
+],
+[
+"=Raw honey|=Honey",
+20,
+1
+]
+],
+"s": [
+"Soak the pod pulp in the water for an hour.",
+"Rub the pulp off the seeds and take the seeds out.",
+"Stir in the honey."
+]
+},
+{
+"n": "Pan-cooked mushrooms",
+"k": "cooked",
+"i": [
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+10,
+1
+]
+],
+"s": [
+"Cut the mushrooms into even pieces.",
+"Cook them in the oil over a high heat until browned.",
+"Salt them and squeeze the juice over."
+]
+},
+{
+"n": "Mushroom soup",
+"k": "cooked",
+"i": [
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+300
+],
+[
+"=Water",
+400
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Slice the mushrooms and soften them in the oil.",
+"Add the water and salt and simmer twenty minutes.",
+"Mash or blend part of it to thicken."
+]
+},
+{
+"n": "Mushroom and tomato stew",
+"k": "cooked",
+"i": [
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+250
+],
+[
+"Solanum lycopersicum",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+3
+],
+[
+"Capsicum frutescens",
+5,
+1
+]
+],
+"s": [
+"Seed and chop the tomato.",
+"Brown the mushrooms in the oil.",
+"Add the tomato, salt and chilli and simmer until thick."
+]
+},
+{
+"n": "Ratatouille",
+"k": "cooked",
+"i": [
+[
+"Solanum melongena",
+200
+],
+[
+"Cucurbita pepo",
+200
+],
+[
+"Solanum lycopersicum",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+20
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Take the seeds out of all three and cut them into chunks.",
+"Cook the eggplant and squash in the oil until soft.",
+"Add the tomato and salt and simmer thirty minutes."
+]
+},
+{
+"n": "Roast squash",
+"k": "cooked",
+"i": [
+[
+"Cucurbita moschata|Cucurbita maxima|Cucurbita pepo",
+400
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Halve the squash and scoop out the seeds.",
+"Cut into wedges, coat with oil and salt.",
+"Roast until soft and browned at the edges."
+]
+},
+{
+"n": "Squash soup",
+"k": "cooked",
+"i": [
+[
+"Cucurbita moschata|Cucurbita maxima|Cucurbita pepo",
+400
+],
+[
+"=Water",
+400
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Seed and cube the squash.",
+"Simmer it in the water with the salt until soft.",
+"Mash or blend smooth and stir in the oil."
+]
+},
+{
+"n": "Tomatoes stuffed with mushrooms",
+"k": "cooked",
+"i": [
+[
+"Solanum lycopersicum",
+300
+],
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+150
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Cut the tops off the tomatoes and scoop out the seeds.",
+"Chop the mushrooms, cook them in the oil with the salt.",
+"Fill the tomatoes and bake until soft."
+]
+},
+{
+"n": "Fried plantain",
+"k": "cooked",
+"i": [
+[
+"Musa balbisiana|Musa paradisiaca|Musa acuminata",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+20
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Peel and slice the plantain.",
+"Fry the slices in the oil until golden on both sides.",
+"Salt them."
+]
+},
+{
+"n": "Roast breadfruit",
+"k": "cooked",
+"i": [
+[
+"Artocarpus altilis",
+400
+],
+[
+"=Avocado oil|=Olive oil",
+10,
+1
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Roast the whole fruit in embers or an oven until the skin chars and the flesh is soft.",
+"Cut it open, take out the core, and salt the flesh."
+]
+},
+{
+"n": "Okra and tomato stew",
+"k": "cooked",
+"i": [
+[
+"Abelmoschus esculentus",
+250
+],
+[
+"Solanum lycopersicum",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+3
+],
+[
+"Capsicum frutescens",
+5,
+1
+]
+],
+"s": [
+"Slit the okra pods and take out the seeds. Seed and chop the tomato.",
+"Soften the okra in the oil.",
+"Add the tomato, salt and chilli and simmer twenty minutes."
+]
+},
+{
+"n": "Baked apples with dates",
+"k": "cooked",
+"i": [
+[
+"Malus domestica",
+300
+],
+[
+"Phoenix dactylifera",
+50
+]
+],
+"s": [
+"Core the apples.",
+"Stone and chop the dates and press them into the hollows.",
+"Bake until the apples are soft."
+]
+},
+{
+"n": "Stewed fruit",
+"k": "cooked",
+"i": [
+[
+"Malus domestica",
+200
+],
+[
+"Pyrus communis",
+200
+],
+[
+"Prunus domestica",
+100
+],
+[
+"=Water",
+100
+]
+],
+"s": [
+"Core or stone the fruit and cut it up.",
+"Simmer in the water until soft."
+]
+},
+{
+"n": "Roast peaches with honey",
+"k": "cooked",
+"i": [
+[
+"Prunus persica",
+300
+],
+[
+"=Raw honey|=Honey",
+15,
+1
+]
+],
+"s": [
+"Halve the peaches and take out the stones.",
+"Roast cut side up until soft.",
+"Trickle the honey over."
+]
+},
+{
+"n": "Eggplant with tomato sauce",
+"k": "cooked",
+"i": [
+[
+"Solanum melongena",
+300
+],
+[
+"Solanum lycopersicum",
+200
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Slice the eggplant, take out the seeds, and cook the slices in the oil.",
+"Seed and chop the tomato, simmer it with the salt to a sauce.",
+"Spoon the sauce over the eggplant."
+]
+},
+{
+"n": "Chayote with lemon",
+"k": "cooked",
+"i": [
+[
+"Sechium edule",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+2
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+10
+]
+],
+"s": [
+"Peel the chayote, take out the seed, and slice it.",
+"Cook in the oil until just soft.",
+"Finish with salt and juice."
+]
+},
+{
+"n": "Bitter melon with tomato",
+"k": "cooked",
+"i": [
+[
+"Momordica charantia",
+250
+],
+[
+"Solanum lycopersicum",
+150
+],
+[
+"=Avocado oil|=Olive oil",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Halve the bitter melon, scrape out the seeds and pith, and slice it.",
+"Cook it in the oil until soft.",
+"Add the seeded, chopped tomato and the salt and cook five minutes more."
+]
+},
+{
+"n": "Tomato sauce",
+"k": "cooked",
+"i": [
+[
+"Solanum lycopersicum",
+500
+],
+[
+"=Avocado oil|=Olive oil",
+20
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Seed and chop the tomatoes.",
+"Simmer them in the oil with the salt until thick."
+]
+},
+{
+"n": "Baked banana",
+"k": "cooked",
+"i": [
+[
+"Musa acuminata",
+250
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+10,
+1
+]
+],
+"s": [
+"Bake the bananas in their skins until the skins blacken.",
+"Split them open and squeeze the juice over."
+]
+},
+{
+"n": "Seaweed and fruit jelly",
+"k": "cooked",
+"i": [
+[
+"Chondrus crispus",
+15
+],
+[
+"=Water",
+300
+],
+[
+"Mangifera indica|Prunus persica|Malus domestica",
+200
+]
+],
+"s": [
+"Rinse the washed-up seaweed and simmer it in the water for twenty minutes.",
+"Strain the liquid.",
+"Stir in the mashed fruit flesh and leave to set."
+]
+},
+{
+"n": "Bone broth",
+"k": "cooked",
+"i": [
+[
+"=Bones",
+500
+],
+[
+"=Water",
+1500
+],
+[
+"=Sea salt|=Rock salt",
+4
+]
+],
+"s": [
+"Use bones only from an animal found dead, and heed the warning on that row.",
+"Simmer the bones in the water for several hours.",
+"Strain and salt."
+]
+},
+{
+"n": "Liver with mushrooms",
+"k": "cooked",
+"i": [
+[
+"=Liver",
+100
+],
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+200
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Use liver only from an animal found dead, and heed the warning on that row.",
+"Brown the mushrooms in the oil.",
+"Add the sliced liver and cook it through. Salt."
+]
+},
+{
+"n": "Meat and squash stew",
+"k": "cooked",
+"i": [
+[
+"=Muscle meat",
+150
+],
+[
+"Cucurbita moschata|Cucurbita maxima|Cucurbita pepo",
+300
+],
+[
+"Solanum lycopersicum",
+200
+],
+[
+"=Water",
+300
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Use meat only from an animal found dead, and heed the warning on that row.",
+"Brown the meat, add the seeded, cubed squash and tomato.",
+"Add the water and salt and simmer until everything is soft and the meat is cooked through."
+]
+},
+{
+"n": "Wild eggs with mushrooms",
+"k": "cooked",
+"i": [
+[
+"=Unfertilised wild eggs",
+100
+],
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+150
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+1
+]
+],
+"s": [
+"Use only eggs that would never hatch, as the row for them sets out.",
+"Cook the mushrooms in the oil.",
+"Stir in the beaten eggs and cook until set."
+]
+}
+],
+"templates": [
+{
+"n": "Raw fruit bowl",
+"k": "raw",
+"r": [
+[
+"sweet",
+150
+],
+[
+"sweet",
+150
+],
+[
+"sweet",
+150
+],
+[
+"sour",
+15
+]
+],
+"s": [
+"Take out every stone, pip and seed.",
+"Cut the fruit up and mix it.",
+"Squeeze the sour fruit over the bowl."
+]
+},
+{
+"n": "Raw salad",
+"k": "raw",
+"r": [
+[
+"salad",
+150
+],
+[
+"salad",
+150
+],
+[
+"fat",
+60
+],
+[
+"sour",
+15
+],
+[
+"salt",
+1
+]
+],
+"s": [
+"Take the seeds out of everything.",
+"Slice or cube it.",
+"Dress with the sour juice and salt."
+]
+},
+{
+"n": "Blended fruit drink",
+"k": "raw",
+"r": [
+[
+"sweet",
+150
+],
+[
+"sweet",
+150
+],
+[
+"water",
+150
+]
+],
+"s": [
+"Take out every stone, pip and seed.",
+"Blend, mash or pound the fruit with the water."
+]
+},
+{
+"n": "Pan-cooked mushrooms",
+"k": "cooked",
+"r": [
+[
+"mush",
+150
+],
+[
+"mush",
+150
+],
+[
+"oil",
+15
+],
+[
+"salt",
+2
+]
+],
+"s": [
+"Cut the mushrooms into even pieces.",
+"Cook them in the oil over a high heat until browned.",
+"Salt them."
+]
+},
+{
+"n": "Stew",
+"k": "cooked",
+"r": [
+[
+"cook",
+200
+],
+[
+"cook",
+200
+],
+[
+"mush",
+150
+],
+[
+"oil",
+10
+],
+[
+"salt",
+3
+],
+[
+"water",
+200
+]
+],
+"s": [
+"Take the seeds out of the fruits and cut everything up.",
+"Soften it all in the oil.",
+"Add the water and salt and simmer until tender."
+]
+},
+{
+"n": "Soup",
+"k": "cooked",
+"r": [
+[
+"cook",
+300
+],
+[
+"water",
+400
+],
+[
+"oil",
+10
+],
+[
+"salt",
+3
+]
+],
+"s": [
+"Seed and cut up the fruit.",
+"Simmer it in the water with the salt until soft.",
+"Mash or blend, then stir in the oil."
+]
+},
+{
+"n": "Baked fruit",
+"k": "cooked",
+"r": [
+[
+"bake",
+200
+],
+[
+"bake",
+200
+],
+[
+"sweetener",
+15
+]
+],
+"s": [
+"Take out the cores and stones.",
+"Bake until soft.",
+"Trickle the sweetener over."
+]
+},
+{
+"n": "Seaweed salad",
+"k": "raw",
+"r": [
+[
+"seaweed",
+20
+],
+[
+"salad",
+200
+],
+[
+"sour",
+15
+],
+[
+"oil",
+10
+]
+],
+"s": [
+"Rinse the washed-up seaweed in fresh water and tear it up.",
+"Seed and slice the fruit.",
+"Toss with the sour juice and oil."
+]
+}
+]
+}

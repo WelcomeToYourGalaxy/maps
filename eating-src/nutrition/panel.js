@@ -208,6 +208,7 @@ function solve(o, weights) {
   return { foods: chosen, tot: tot, cover: cover, short: short, complete: !short.length, n: n, pool: foods.map(function (f) { return f.pi; }), weight: chosen.reduce(function (s, ch) { return s + ch.g; }, 0) };
 }
 window.nutSolve = solve; window.nutOpt = opt; window.nutData = N; window.nutCells = cells;
+window.nutApi = { N: N, LAB: LAB, esc: esc_, binom: binom, opt: opt, inScope: inScope, TCODES: TCODES, target: target, weight: weight, solve: solve, fmt: fmt };
 
 // ---------- the panels ----------
 var REGN = typeof REG !== "undefined" ? REG : {};

@@ -75,3 +75,12 @@ the others (`id`, `src`, `name`, `cls`, `raw`, `desc`, `n`) and add it to `main(
 `wild_dist.tsv.gz` and `areas.json`. They cover every plant species in the checklist, so a plant added
 to the page later is picked up the next time `apply_nutrition.py` runs (the workflow runs it on every
 push). Run `make_wild.py` again only to take in a newer checklist.
+
+## Recipes
+
+`recipes/dishes.json` holds the known dishes and the fill-in templates. An ingredient is a Latin name
+(or `=Name` for a food with no Latin name; `a|b` takes the first one found where the viewer is). The
+page looks each ingredient up among its own foods when it loads, so a dish appears, drops out or changes
+with the foods on the page and the place chosen. To add a dish, add an entry and run `apply_nutrition.py`.
+The templates name roles (sweet fruit, mushroom, sour, oil and so on); `recipes/recipes.js` works out
+each food's roles from its category, how it is eaten, and its figures, so new foods join the mixes on their own.

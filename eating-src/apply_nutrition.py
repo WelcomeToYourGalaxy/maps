@@ -170,7 +170,9 @@ def main():
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     block = (START + "\n<style id=\"nutrition-style\">\n" + open(os.path.join(ND, "panel.css"), encoding="utf8").read() + "</style>\n"
              "<script id=\"nutrition-data\" type=\"application/json\">" + blob + "</script>\n"
-             "<script id=\"nutrition-code\">\n" + open(os.path.join(ND, "panel.js"), encoding="utf8").read() + "</script>\n" + END)
+             "<script id=\"nutrition-code\">\n" + open(os.path.join(ND, "panel.js"), encoding="utf8").read() + "</script>\n"
+             "<script id=\"recipes-data\" type=\"application/json\">" + json.dumps(json.load(open(os.path.join(HERE, "recipes", "dishes.json"), encoding="utf8")), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+             "<script id=\"recipes-code\">\n" + open(os.path.join(HERE, "recipes", "recipes.js"), encoding="utf8").read() + "</script>\n" + END)
     if START in html:
         html = html[:html.index(START)] + block + html[html.index(END) + len(END):]
     else:
