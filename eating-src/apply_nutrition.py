@@ -137,15 +137,20 @@ def main():
             # Table salt is sodium chloride: chloride follows from sodium by the weights of the two atoms.
             v["cl"] = float(f"{v['na'] * 35.45 / 22.99:.4g}")
         d = r["figures_are_for"]
-        if e["id"].startswith("tafi:"):
+        if e["id"].startswith(("tafi:", "bfcm:")):
             d = e["desc"] + ("; nutrients not measured in those are from " + d if len(es) > 1 else "")
         P.append({"i": [], "c": "manual", "d": d, "v": v})
         energy(P[-1])
         prov.append({"ids": [], "part": "hand link: " + r["text"], "figures_from": frm, "entries": [x["id"] for x in es]})
         M.append([r["category"], "n" if r["match_on"] == "name" else "p", r["text"].lower(), len(P) - 1])
+    # Per-animal figures behind the animal-part rows: [part row, name, Latin, group, subgroup, counted?, note, figures]
+    an = ref.get("animals", [])
+    rows_, groups_, subs_ = sorted({a["row"] for a in an}), sorted({a["group"] for a in an}), sorted({a["sub"] for a in an})
+    D = {"rows": rows_, "groups": groups_, "subs": subs_,
+         "A": [[rows_.index(a["row"]), a["name"], a["latin"], groups_.index(a["group"]), subs_.index(a["sub"]), a["use"], a["note"], a["n"]] for a in an]}
     data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
             "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
-            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []),
+            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D,
             "static": open(os.path.join(ND, "static.html"), encoding="utf8").read(),
             "helpers": open(os.path.join(ND, "helpers.html"), encoding="utf8").read()}
     data["T"]["ref"] = targets.get("reference", {})
@@ -180,7 +185,8 @@ def main():
              "<script id=\"nutrition-data\" type=\"application/json\">" + blob + "</script>\n"
              "<script id=\"nutrition-code\">\n" + open(os.path.join(ND, "panel.js"), encoding="utf8").read() + "</script>\n"
              "<script id=\"recipes-data\" type=\"application/json\">" + json.dumps(json.load(open(os.path.join(HERE, "recipes", "dishes.json"), encoding="utf8")), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
-             "<script id=\"recipes-code\">\n" + open(os.path.join(HERE, "recipes", "recipes.js"), encoding="utf8").read() + "</script>\n" + END)
+             "<script id=\"recipes-code\">\n" + open(os.path.join(HERE, "recipes", "recipes.js"), encoding="utf8").read() + "</script>\n" +
+             "<script id=\"sheet-code\">\n" + open(os.path.join(ND, "sheet.js"), encoding="utf8").read() + "</script>\n" + END)
     if START in html:
         html = html[:html.index(START)] + block + html[html.index(END) + len(END):]
     else:

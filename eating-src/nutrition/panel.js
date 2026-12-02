@@ -96,6 +96,7 @@ function foodTable(p) {
     if (miss.length) h += '<p class="nnote"><b>No figure on record for:</b> ' + miss.join(", ") + ". A blank is not a zero.</p>";
   }
   if (p.d) h += '<p class="nnote"><b>Figures are for:</b> ' + esc_(p.d) + ".</p>";
+  h += spread(p);
   if (p.e) h += '<p class="nnote">The energy figure is worked out from the protein, fat and carbohydrate on record (4, 9 and 4 kcal per gram).</p>';
   var rr = p.r ? N.codes.filter(function (c) { return p.r[c] && p.v[c] === undefined; }) : [];
   if (rr.length) h += '<p class="nnote"><b>Also on record, in parts per million, without saying whether the sample was weighed fresh or dried:</b> ' +
@@ -221,12 +222,10 @@ sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">'
   '<p id="nutLede"></p>' +
   '<div class="nform">' +
   '<label>Place the foods come from<select id="nuScope"><option value="?">Choose your local area</option>' + areaOpts + '<optgroup label="Wider"><option value="">Whole world</option><option value="S">Squares picked on the map</option><option value="F">Only the foods showing in the foods box (follows its filters)</option></optgroup><optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Country">' + ccOpts + "</optgroup></select></label>" +
-  '<label>Squares<button class="btn mini" id="nuPick" type="button">Pick squares on the map</button></label>' +
-  '<label>Energy for the day (kcal)<input id="nuKcal" type="number" min="1200" max="4000" step="50" value="' + opt.kcal + '"></label>' +
-  '<label>Weights in<select id="nuUnits"><option value="m">kilograms and grams</option><option value="u">pounds and ounces</option></select></label>' +
   '<label>Or mark the place on the map<button class="btn mini" id="nuPick" type="button">Pick squares on the map</button></label>' +
   '<label>Daily Calorie Goal (kcal)<input id="nuKcal" type="number" min="1200" max="4000" step="50" value="' + opt.kcal + '"></label>' +
   '<label><span id="nuKgLab">Body weight (kg)</span><input id="nuKg" type="number" min="30" max="400" step="1" value="' + opt.kg + '"></label>' +
+  '<label>Animal found (sets the figures used for meat, organs, fat, roe and eggs)<select id="nuAnimal"><option value="">Not known: use the middle figure of every wild animal measured</option></select></label>' +
   '<div class="nchk"><span>Use foods marked</span><label><input type="checkbox" id="nuE" checked> Green light</label><label><input type="checkbox" id="nuS" checked> Situational green light</label><label><input type="checkbox" id="nuQ"> Your call</label></div>' +
   '<div class="nchk"><label><input type="checkbox" id="nuKept"> Plants slavery: also count plants that are there only because people plant and tend them</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
   '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show the next least unethical foods that hold it</label></div>' +
@@ -334,6 +333,55 @@ function show(r) {
   o.innerHTML = h; lastR = r; $n("nuBack").hidden = !Object.keys(opt.out).length;
 }
 $n("nuGo").addEventListener("click", function () { build(false); });
+// ---------- animal foods: which animal the figures are for ----------
+// N.D lists every animal measured for each animal-part row. With no animal chosen a row shows the middle figure
+// across all of them. Choosing a group or one animal swaps in that group's or that animal's own figures.
+var D = N.D || { rows: [], A: [], groups: [], subs: [] }, partPi = {};
+D.rows.forEach(function (rn, ri) {
+  var it = items.find(function (x) { return "RV".indexOf(x.c) >= 0 && x.n === rn && x.nu >= 0; });
+  if (it) { partPi[ri] = it.nu; var p = N.P[it.nu]; p.v0 = p.v; p.d0 = p.d; p.an = ri; }
+});
+function med(a) { a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+function anRows(ri, sel) {
+  return D.A.filter(function (a) { return a[0] === ri && a[5] && (!sel || (sel[0] === "G" ? D.groups[a[3]] === sel.slice(2) : sel[0] === "S" ? D.subs[a[4]] === sel.slice(2) : a[1] === sel.slice(2))); });
+}
+function setAnimal(sel) {
+  opt.animal = sel;
+  Object.keys(partPi).forEach(function (ri) {
+    ri = +ri; var p = N.P[partPi[ri]]; p.v = p.v0; p.d = p.d0; if (!sel) return;
+    var rs = anRows(ri, sel), what = sel.slice(2).toLowerCase();
+    if (!rs.length) { p.d = "no raw sample of this part is on record for " + what + ", so these stay as: " + p.d0; return; }
+    var v = {}, k = 0; Object.keys(p.v0).forEach(function (c) { v[c] = p.v0[c]; });
+    N.codes.forEach(function (c) { var xs = rs.filter(function (a) { return a[7][c] !== undefined; }).map(function (a) { return a[7][c]; }); if (xs.length) { v[c] = med(xs); k++; } });
+    p.v = v;
+    p.d = (rs.length === 1 ? "raw, measured in " + rs[0][1] : "raw, the middle figure among " + rs.length + " kinds of " + what) + " for " + k + " of the nutrients; every other nutrient is " + p.d0;
+  });
+}
+function spread(p) {
+  if (p.an === undefined) return "";
+  var rs = anRows(p.an, opt.animal); if (rs.length < 2) return "";
+  var h = '<details class="nsp"><summary>How far the ' + rs.length + ' animals measured differ</summary><table class="ntab"><thead><tr><th>Per 100 g</th><th>Lowest</th><th>Middle</th><th>Highest</th><th>Animals with a figure</th></tr></thead><tbody>';
+  N.codes.forEach(function (c) {
+    var xs = rs.filter(function (a) { return a[7][c] !== undefined; }).map(function (a) { return a[7][c]; }); if (!xs.length) return;
+    h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(Math.min.apply(null, xs)) + " " + LAB[c][1] + "</td><td>" + fmt(med(xs)) + "</td><td>" + fmt(Math.max.apply(null, xs)) + "</td><td>" + xs.length + "</td></tr>";
+  });
+  return h + '</tbody></table><p class="nnote">The middle figure is the one with as many animals above it as below. It is used because one unusual animal (polar bear liver for vitamin A, for instance) would pull an average far from what most animals hold. Choose the animal in the Nutrition panel to use its own figures instead.</p></details>';
+}
+(function () {
+  var sel = $n("nuAnimal"), use = D.A.filter(function (a) { return a[5]; }), h = "";
+  var cnt = function (f) { var s = {}; use.forEach(function (a) { var k = f(a); s[k] = (s[k] || 0) + 1; }); return s; };
+  var g = cnt(function (a) { return D.groups[a[3]]; }), sb = cnt(function (a) { return D.subs[a[4]]; }), nm = cnt(function (a) { return a[1]; });
+  h += '<optgroup label="A broad group">' + Object.keys(g).sort().map(function (k) { return '<option value="G:' + esc_(k) + '">' + esc_(k) + "</option>"; }).join("") + "</optgroup>";
+  h += '<optgroup label="A narrower group">' + Object.keys(sb).sort().map(function (k) { return '<option value="S:' + esc_(k) + '">' + esc_(k) + "</option>"; }).join("") + "</optgroup>";
+  h += '<optgroup label="One animal">' + Object.keys(nm).sort().map(function (k) { return '<option value="N:' + esc_(k) + '">' + esc_(k) + "</option>"; }).join("") + "</optgroup>";
+  sel.insertAdjacentHTML("beforeend", h);
+  sel.addEventListener("change", function () {
+    setAnimal(sel.value);
+    document.querySelectorAll(".nud").forEach(function (d) { delete d.dataset.done; if (d.open) d.querySelector(".nub").innerHTML = foodTable(N.P[items[+d.dataset.nu].nu]); });
+    if (typeof render === "function") render();
+  });
+})();
+window.nutApi.D = D; window.nutApi.basis = basis;
 $n("nuAgain").addEventListener("click", function () { build(true); });
 $n("nuBack").addEventListener("click", function () { opt.out = {}; build(false); });
 $n("nuOut").addEventListener("click", function (e) {
@@ -431,6 +479,7 @@ window.nutTips = function () {
     "#nuSugar": "Sugar ceiling|An optional top limit on sugar for the day. Leave blank for none.",
     "#nuCapOn": "Use this cap|Untick to ignore it.", "#nuDayOn": "Use this cap|Untick to ignore it.", "#nuSugarOn": "Use a sugar ceiling|Tick to keep the day's sugar under the figure in the box.", "#nuBlockOn": "Count a sugar-slowing food|Tick to take the share in the box off the sugar the body absorbs.", ".nmore > summary": "More settings|Opens the optional settings: units, amount caps and the two sugar settings.",
     "#nuHaz": "Safety warnings|Leaves out every food that carries a warning.",
+    "#nuAnimal": "Animal found|The page's animal foods are parts of any animal found dead. Pick the animal, or its group, and its own measured figures are used in place of the middle figure across all animals.",
     "#nuKept": "Plants slavery|Adds plants that are in the place only because people plant and tend them.",
     "#nuLim": "Upper limits|Keeps each nutrient under the amount held to be safe every day. Untick to see combos without that guard.",
     "#nuNext": "Foods outside the rules|When a target cannot be met, lists foods that are not on this page and hold the missing nutrient, grouped by the kind of harm involved.",
