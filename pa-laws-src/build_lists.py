@@ -44,6 +44,23 @@ def main(atlas, out):
             if keep: by_country[iso3]["nat"] = keep
             yrs = [int(r[1][:4]) for r in keep if r[1][:4].isdigit()]
             meta["nat"][iso3] = [len(keep), min(yrs) if yrs else None, max(yrs) if yrs else None, info.get("name") or iso2, jid, len(rows)]
+    # How often: laws on record by region, and those dated in the last ten full years.
+    regions = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "un_regions.json")))
+    import datetime
+    y1 = datetime.date.today().year - 1
+    y0 = y1 - 9
+    pace = {"years": [y0, y1], "world": [0, 0], "regions": {}}
+    for iso3, d in by_country.items():
+        if iso3 == "_GLOBAL":
+            continue
+        reg = regions.get(iso3, "Other")
+        rows = d["nat"] + [r for v in d["sub"].values() for r in v]
+        recent = sum(1 for r in rows if r[1][:4].isdigit() and y0 <= int(r[1][:4]) <= y1)
+        g = pace["regions"].setdefault(reg, [0, 0, 0])
+        g[0] += len(rows); g[1] += recent; g[2] += 1
+        pace["world"][0] += len(rows); pace["world"][1] += recent
+    meta["pace"] = pace
+    meta["regionOf"] = {k: regions.get(k, "Other") for k in meta["nat"]}
     os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, "*.json")):
         os.remove(old)
