@@ -427,3 +427,10 @@ Asked for by the user: figures (actual characters) in place of symbols, conquest
 - **Right-hand boxes.** The Basemap box now holds only the basemaps, the Round and Flat buttons and, on the same row, the 3D switch with an information mark whose note opens on hover or focus (`.info`, shown in the map's hover box so the panel does not clip it). A new box under it, "Key and what is on the map" (`#tr2`), holds the key, then the switches for what is on the map, then "Parts of what plays" and "What the icons mean". It folds like the others; the corner buttons move when all three boxes are folded.
 - **No modern names.** With `noModern` (engine.html), today's country, state, city, town, village and road names, points of interest, CARTO's names and today's borders are never shown on any basemap; seas, lakes, rivers and peaks keep their names. The Bioluminescent and Standard basemaps showed them before. The painted Atlas plate keeps whatever is painted into it.
 - `tests/t19.js` checks the boxes, the 3D row and its note, that no modern names or borders show on any basemap, and the height layers.
+
+## Round sixty-one
+
+- The title "Who Invaded Whom" fits on one line (23 px, no wrapping).
+- In the "Key and what is on the map" box, "What the icons mean" is no longer a drop-down inside the box: it follows the key directly. The switches for what is on the map come next, then the switches for each part of what plays, renamed "Toggle any part playing" and also shown in full rather than in a drop-down.
+- The height tint on the Atlas is stronger, most of all zoomed out over the painted plate (alpha about half again higher, layer opacity 1 at world view easing to 0.7 close in), and the shaded relief is stronger far out (exaggeration 1 at zoom 0 easing to 0.3 at zoom 10).
+- **Notes and histories:** data/moves26.js (150; 3,135 written; 3,215 left; 97.9 per cent of land), data/states21.js (44; 496 written; 1,022 left; Duchy of Sandomierz left unwritten for tests/t9.js), from model knowledge, not checked.
