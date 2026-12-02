@@ -245,7 +245,7 @@ function growSpan(i) {
   let t0 = Math.max(prev, y0 - 25); if (acc && acc.y[0] < y0 && acc.y[0] > t0) t0 = acc.y[0];
   /* the stop on the account's route nearest the land taken: the land starts filling from there, when the route reaches it */
   let rp = null;
-  if (acc && acc.tracks) { let bd = 1e9; acc.tracks.forEach((t) => t.forEach((p) => { const dx = (p.lng - m[3]) * Math.cos(m[4] * RAD), dy = p.lat - m[4], d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; rp = p; } })); if (bd > 400) rp = null; }
+  if (acc && acc.tracks) { let bd = 1e9; acc.tracks.forEach((t) => t.forEach((p) => { const dx = (p.lng - m[3]) * Math.cos(m[4] * RAD), dy = p.lat - m[4], d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; rp = p; } })); if (bd > 100) rp = null; }
   if (rp && rp.y < y0 && rp.y >= prev) t0 = Math.max(t0, Math.min(rp.y, y0 - 1));
   if (y0 - t0 < 1) return (GS[key] = null);
   return (GS[key] = { t0, y0, g: m[1] + ":" + y0 + (wev ? ":" + wev.id : ""), nr, or, si: m[1], acc, rp: rp ? [rp.lng, rp.lat] : null });
@@ -447,7 +447,7 @@ function iconImgs() {
   Object.keys(ICON).forEach((k) => { delete ICON[k]; });
   Object.keys(FIG).forEach((n) => { badge(n, false); badge(n, true); plainFig(n); });
   const el = $("#iclist"); if (!el) return;
-  el.innerHTML = '<div class="ich">The shape of a movement</div><div class="mute" style="font-size:11.4px;line-height:1.45;margin-bottom:4px">A movement is drawn as the ground it covers: one even colour, narrow where it set out and widening towards where it has reached, with smooth turns and a rounded front. Where its strands cross or share a start they merge into one shape. Its width at the front is how wide the movement was: where the border data shows the invading side taking land near a stretch in those years, the width comes from the area taken; elsewhere it is a set width for that kind of movement. Its colour is the kind of movement:</div>' + KLAB.map((k) => '<div class="icr"><i class="sw" style="background:' + KCOL[k[0]] + '"></i>' + esc(k[1]) + "</div>").join("") + '<div class="ich">At the head of a route, and where an account took place</div>' + ROUTE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + r[0] + "-r"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="ich">On a change of border</div>' + MOVE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + catFig(r[0], 1000) + "-s"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="mute" style="font-size:11px;margin-top:5px">The kind of a border change is sorted automatically from the wording of the note written for it, so a few will be wrong. Click any figure for the full note.</div><div class="mute" style="font-size:11px;margin-top:4px">Figures from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by ' + esc(Array.from(new Set(Object.keys(FIG).map((n) => FIG[n].a))).map((a) => a.replace(/(^|-)(\w)/g, (x, p, c) => (p ? " " : "") + c.toUpperCase())).join(", ")) + ', under the Creative Commons Attribution 3.0 licence.</div>';
+  el.innerHTML = '<div class="ich">The shape of a movement</div><div class="mute" style="font-size:11.4px;line-height:1.45;margin-bottom:4px">A movement is drawn as the ground it covers: one even colour, narrow where it set out and widening towards where it has reached, with smooth turns and a rounded front. Where its strands cross or share a start they merge into one shape. Its width is a rough guide to how wide the movement was: about 300 km for farmers or herders spreading on a broad front, about 60 km for an army on the march (up to 220 km where the invading side took much land near the route), 25 km for a raid and 12 km for ships at sea. Zoomed out, a narrow movement shows as a line in its colour; zoom in to see its width. Its colour is the kind of movement:</div>' + KLAB.map((k) => '<div class="icr"><i class="sw" style="background:' + KCOL[k[0]] + '"></i>' + esc(k[1]) + "</div>").join("") + '<div class="ich">At the head of a route, and where an account took place</div>' + ROUTE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + r[0] + "-r"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="ich">On a change of border</div>' + MOVE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + catFig(r[0], 1000) + "-s"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="mute" style="font-size:11px;margin-top:5px">The kind of a border change is sorted automatically from the wording of the note written for it, so a few will be wrong. Click any figure for the full note.</div><div class="mute" style="font-size:11px;margin-top:4px">Figures from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by ' + esc(Array.from(new Set(Object.keys(FIG).map((n) => FIG[n].a))).map((a) => a.replace(/(^|-)(\w)/g, (x, p, c) => (p ? " " : "") + c.toUpperCase())).join(", ")) + ', under the Creative Commons Attribution 3.0 licence.</div>';
 }
 /* what kind of movement an account is, and so which figure it carries on land and on sea */
 const KKEY = {}; Object.keys(D.kindOf || {}).forEach((k) => D.kindOf[k].split(" ").forEach((id) => { KKEY[id] = k; }));
@@ -470,10 +470,12 @@ DOTS.features.forEach((f) => { f.properties.ic = "wi-f-" + evFig(N[f.properties.
 /* ---------- the shape of a movement ----------
    A route is drawn as a body of people spreading over the ground, not a line (see routeGeo). Its width at the front is how wide the
    movement was: where the border data shows the invading side taking land near a stretch in the years of that stretch, the width comes
-   from the area taken (the square root of the area, so a sweep that took a million km² is drawn about 550 km wide); elsewhere it is a set
-   width for the kind of movement (a migration wide, a raid or a fleet narrow). One figure of that kind rides at its front, a ship on the
+   from the area taken (an eighth of the square root of the area, between 40 and 220 km, so a sweep that took a million km² is drawn about
+   120 km wide); elsewhere it is a set width for the kind of movement: 300 km for a migration of farmers or herders spreading on a broad
+   front, 60 km for an army, 25 for a raid, 12 for ships at sea. At world scale a narrow band is thinner than a pixel, so a line in the
+   same colour runs along its middle (wi-cur). One figure of that kind rides at its front, a ship on the
    stretches at sea. The colour is the kind of movement. Earlier routes keep a thin line. */
-const KW = { migration: 600, colony: 170, conquest: 140, war: 140, raid: 60, trade: 90, revolt: 110, civil: 120, collapse: 160, partition: 120, covert: 50, force: 50, occupation: 120, consequence: 140 };
+const KW = { migration: 300, colony: 40, conquest: 60, war: 60, raid: 25, trade: 20, revolt: 40, civil: 50, collapse: 60, partition: 50, covert: 15, force: 20, occupation: 50, consequence: 50 };
 const KCOL = { conquest: "#a0564d", war: "#a0564d", migration: "#6f9066", colony: "#8a724f", raid: "#8d5872", trade: "#6c5c8a", revolt: "#55789b", civil: "#7d6a8c", collapse: "#7b7569", partition: "#7b7569", covert: "#626874", force: "#55789b", occupation: "#8c6b5a", consequence: "#6f8090", sea: "#4f7792" };
 const KLAB = [["conquest", "Conquest or war"], ["migration", "Migration"], ["colony", "Colonisation"], ["raid", "Raid"], ["trade", "Forced trade in people"], ["revolt", "Revolt, independence, show of force"], ["civil", "Civil war"], ["collapse", "Collapse or partition"], ["occupation", "Occupation"], ["covert", "Covert intervention"], ["consequence", "Consequence of an earlier event"]];
 const evKind = (e) => KKEY[e.id] || (e.kind === "consequence" ? "consequence" : "conquest");
@@ -483,11 +485,11 @@ function segKm(px, py, a, b) { const cs = Math.cos(a.lat * RAD), ax = a.lng * cs
 function legW(e, t, i) {
   if (!t._w) t._w = []; if (t._w[i] != null) return t._w[i];
   const a = t[Math.min(i, t.length - 1)], b = t[Math.min(i + 1, t.length - 1)]; let w = KW[evKind(e)] || 140, src = "kind";
-  if (t.length > 1 && seaLeg(t, clamp(i, 0, t.length - 2)) && !(SHIPFIG[evFig(e)] && evKind(e) === "migration")) w = 70;
+  if (t.length > 1 && seaLeg(t, clamp(i, 0, t.length - 2)) ) w = 12;
   else if (e.inv && e.inv.length) {
     const y0 = Math.min(a.y, b.y) - 3, y1 = Math.max(a.y, b.y) + 3; let A = 0;
     for (let k = mvLo(y0); k < MV.length && MV[k][0] <= y1; k++) { const m = MV[k]; if (e.inv.indexOf(m[1]) >= 0 && segKm(m[3], m[4], a, b) < 700) A += m[5]; }
-    if (A > 0) { w = clamp(Math.sqrt(A) * 0.55, 50, 950); src = "land"; }
+    if (A > 0) { w = clamp(Math.sqrt(A) * 0.12, 40, 220); src = "land"; }
   }
   t._wsrc = t._wsrc || []; t._wsrc[i] = src; return (t._w[i] = w);
 }
@@ -622,7 +624,7 @@ function addLayers() {
   map.addLayer({ id: "wi-pi", type: "circle", source: "wi-pi", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.5, 5, 3.4], "circle-color": "#7fa3b5", "circle-opacity": 0.8, "circle-stroke-width": 0.5, "circle-stroke-color": "rgba(0,0,0,.55)" } });
   map.addLayer({ id: "wi-bt", type: "circle", source: "wi-bt", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.7, 5, 3.6, 8, 5.5], "circle-opacity": 0.9, "circle-stroke-width": 0.8 } });
   map.addLayer({ id: "wi-cur-halo", type: "line", source: "wi-cur", layout: { visibility: "none", "line-cap": "round", "line-join": "round" }, paint: { "line-width": 4, "line-opacity": 0.5 } });
-  map.addLayer({ id: "wi-cur", type: "line", source: "wi-cur", layout: { visibility: "none", "line-cap": "round", "line-join": "round" }, paint: { "line-width": 1.6, "line-dasharray": [3, 2] } });
+  map.addLayer({ id: "wi-cur", type: "line", source: "wi-cur", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.2, 5, 1.4], "line-opacity": 0.9 } });
   map.addLayer({ id: "wi-dots", type: "circle", source: "wi-dots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.6, 5, 4.5], "circle-stroke-width": 1.4, "circle-opacity": 0.95 } });
   map.addLayer({ id: "wi-dots-ic", type: "symbol", source: "wi-dots", layout: { "icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.58, 5, 0.85], "icon-allow-overlap": true, "icon-ignore-placement": true } });
   map.addLayer({ id: "wi-wp", type: "circle", source: "wi-wp", paint: { "circle-radius": 4.2, "circle-stroke-width": 2 } });
@@ -647,7 +649,7 @@ function paint() {
   const P = (l, k, v) => map.setPaintProperty(l, k, v);
   P("wi-pol-fill", "fill-color", m); P("wi-pol-fill", "fill-opacity", C.fo); P("wi-grow", "fill-color", m); P("wi-grow", "fill-opacity", Math.min(0.85, C.fo * 1.5)); P("wi-grow-line", "line-color", C.rt); P("wi-grow-halo", "line-color", C.halo); SPOT.key = null; setTimeout(spot, 0);
   P("wi-pol-line", "line-color", m); P("wi-pol-line", "line-opacity", 0.9);
-  P("wi-past", "line-color", C.rtp); P("wi-band-edge", "line-color", C.halo); P("wi-cur-halo", "line-color", C.halo); P("wi-cur", "line-color", C.rt); P("wi-conn", "line-color", C.ui[1]);
+  P("wi-past", "line-color", C.rtp); P("wi-band-edge", "line-color", C.halo); P("wi-cur-halo", "line-color", C.halo); P("wi-cur", "line-color", ["coalesce", ["get", "col"], C.rt]); P("wi-conn", "line-color", C.ui[1]);
   P("wi-co", "line-color", C.ui[1]); P("wi-new", "line-color", C.rt); P("wi-front", "line-color", C.ui[1]); P("wi-front-lab", "text-color", C.ui[1]); P("wi-front-lab", "text-halo-color", C.labh); P("wi-bt-lab", "text-color", C.lab); P("wi-bt-lab", "text-halo-color", C.labh); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
   P("wi-wp", "circle-color", C.rt); P("wi-wp", "circle-stroke-color", C.halo); P("wi-mv", "circle-stroke-color", C.rt);
   P("wi-conn-pt", "circle-color", C.ui[1]); P("wi-conn-pt", "circle-stroke-color", C.halo);
@@ -669,18 +671,18 @@ function spot() {
   P("wi-grow-hatch", "fill-opacity", !on ? 0.75 : has ? ["case", inS, 0.9, 0.2] : 0.35); P("wi-grow", "fill-opacity", !on ? Math.min(0.85, C.fo * 1.5) : has ? ["case", inS, Math.min(0.85, C.fo * 1.9), C.fo * 0.35] : C.fo * 0.6); P("wi-grow-line", "line-opacity", !on ? 0.85 : has ? ["case", inS, 1, 0.25] : 0.4);
   P("wi-pol-line", "line-width", on && has ? ["interpolate", ["linear"], ["zoom"], 1, ["case", inS, 1.7, 0.5], 5, ["case", inS, 3.2, 1.2]] : ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 1.2]);
   P("wi-pol-lab", "text-opacity", polLabOp(!on ? 0.95 : has ? ["case", inS, 1, 0.38] : 0.45));
-  P("wi-new", "line-opacity", on && has ? ["*", ["case", inS, 1, 0.2], NEW_OP] : NEW_OP);
-  P("wi-mv", "circle-stroke-opacity", !on ? MVRING_OP : ["*", has ? ["case", inM, 1, 0.18] : 0.22, MVRING_OP]);
+  P("wi-new", "line-opacity", on && has ? ["*", ["case", inS, 1, e ? 0 : 0.2], NEW_OP] : NEW_OP);
+  P("wi-mv", "circle-stroke-opacity", !on ? MVRING_OP : ["*", has ? ["case", inM, 1, e ? 0 : 0.18] : e ? 0 : 0.22, MVRING_OP]);
   ["wi-mv-lab", "wi-mv-lab0"].forEach((l) => P(l, "text-opacity", !on ? MVLAB_OP : has ? ["*", ["case", inM, 1, 0], MVLAB_OP] : 0));
-  P("wi-mv-ic", "icon-opacity", !on ? MVIC_OP : ["*", has ? ["case", inM, 1, 0.15] : 0.2, MVIC_OP]); P("wi-dots-ic", "icon-opacity", on ? 0.2 : 1);
-  P("wi-past", "line-opacity", on ? 0.12 : 0.5);
-  P("wi-dots", "circle-opacity", on ? 0.18 : 0.95); P("wi-dots", "circle-stroke-opacity", on ? 0.18 : 1);
+  P("wi-mv-ic", "icon-opacity", !on ? MVIC_OP : ["*", has ? ["case", inM, 1, e ? 0 : 0.15] : e ? 0 : 0.2, MVIC_OP]); P("wi-dots-ic", "icon-opacity", on ? 0.2 : 1);
+  P("wi-past", "line-opacity", on ? (e ? 0.06 : 0.12) : 0.5);
+  P("wi-dots", "circle-opacity", on ? (e ? 0.08 : 0.18) : 0.95); P("wi-dots", "circle-stroke-opacity", on ? (e ? 0.08 : 0.18) : 1);
   const b = on && e;   /* a stop in a country's playback is about its battles, so they stay bright there */
   P("wi-bt", "circle-opacity", b ? 0.22 : 0.9); P("wi-bt", "circle-stroke-opacity", b ? 0.22 : 1); P("wi-bt-lab", "text-opacity", b ? 0.3 : 1);
   P("wi-rec", "circle-opacity", on ? 0.2 : 0.85); P("wi-rec", "circle-stroke-opacity", on ? 0.2 : 1);
   P("wi-pi", "circle-opacity", on ? 0.2 : 0.8); P("wi-pi", "circle-stroke-opacity", on ? 0.2 : 1); P("wi-cl", "circle-opacity", on ? 0.15 : 0.6);
   P("wi-pg", "circle-opacity", on ? 0.3 : 1); P("wi-pg", "circle-stroke-opacity", on ? 0.3 : 1); P("wi-pg-lab", "text-opacity", on ? 0.3 : 1);
-  P("wi-cur", "line-width", on ? 2 : 1.6); P("wi-cur-halo", "line-width", on ? 5 : 4); P("wi-band", "fill-opacity", ["*", ["get", "o"], on ? 1.15 : 1]);
+  P("wi-cur-halo", "line-width", on ? 5 : 4); P("wi-band", "fill-opacity", ["*", ["get", "o"], on ? 1.15 : 1]);
 }
 function vis() {
   const v = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
@@ -754,7 +756,7 @@ function drawCur(e, p) {
   e.tracks.forEach((t) => {
     const n = Math.max(1, t.length - 1), q = clamp(g - acc, 0, n); acc += n;
     if (g < acc - n) return;
-    const co = trackCoords(t, q); const f = lineF(co, {}); if (f) lines.push(f); routeGeo(e, t, q, 0, bands);
+    const co = trackCoords(t, q); const f = lineF(co, { col: shade(KCOL[evKind(e)] || KCOL.conquest, 0.15) }); if (f) lines.push(f); routeGeo(e, t, q, 0, bands);
     for (let i = 0; i < t.length && i <= q + 1e-6; i++) { const key = t[i].lng + "," + t[i].lat; if (!seen[key]) { seen[key] = 1; wps.push(ptF([t[i].lng, t[i].lat], { n: t[i].name, o: reached })); } reached++; lastNote = t[i]; }
     if (g < acc && g >= acc - n) { const i = Math.min(t.length - 2, Math.floor(q)), fr = q - i; if (t.length > 1) year = t[i].y + (t[i + 1].y - t[i].y) * fr; else year = t[0].y; }
     if (co.length > 1 && q > 0.02) heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(q - 1e-6)), id: e.id }));
@@ -776,11 +778,12 @@ const DOCKB = '<button class="bx" title="Close this note">&times;</button><butto
 function dockOn(d, open) {
   const set = () => { d.classList.toggle("min", !!S.dockMin); const b = d.querySelector(".bu"); if (b) { b.innerHTML = S.dockMin ? "&#9662;" : "&#9652;"; b.title = S.dockMin ? "Let this note down again" : "Pull this note up to its title"; } };
   set(); d.classList.add("on");
-  d.onclick = (ev) => { if (ev.target.classList.contains("bx")) { if (!S.playing) clearShown(); d.classList.remove("on"); return; } if (ev.target.classList.contains("bu")) { S.dockMin = !S.dockMin; set(); return; } open(); };
+  d.onclick = (ev) => { if (ev.target.classList.contains("bx")) { pause(); S.queue = null; clearShown(); d.classList.remove("on"); return; } if (ev.target.classList.contains("bu")) { S.dockMin = !S.dockMin; set(); return; } open(); };
 }
 function showDock(e) {
   const d = $("#dock");
   d.innerHTML = DOCKB + '<div class="s-y">' + esc(fspan(e.y[0], e.y[1])) + " &middot; " + esc(e.a) + " &rarr; " + esc(e.d) + '</div><div class="s-h">' + esc(e.t) + "</div>" + (S.queue && S.queue.indexOf(e) >= 0 ? '<div class="s-y">' + esc(S.qlab) + ": " + (S.queue.indexOf(e) + 1) + " of " + S.queue.length + "</div>" : "") + '<div class="s-w"><b style="font-weight:400;color:var(--accent-hi)">Why:</b> ' + esc(e.why) + "</div>" + (A.cap != null && e === A.ev ? '<div class="s-y" style="margin-top:4px">This went on until ' + esc(fy(Math.min(e.y[1], NOW))) + ". The timeline holds at " + esc(fy(A.cap)) + " so that what happened in between is not skipped.</div>" : "") + '<div class="s-n"></div><div class="s-m">Open the full account &rsaquo;</div>';
+  d.insertAdjacentHTML("beforeend", '<div class="s-x">Only this account and the land of its invading side are in full colour. The rest of the world in these years is shown pale for context: other states, their own changes of border and other accounts are not part of this one. The &times; stops it and clears the map.</div>');
   dockOn(d, () => { pause(); openNode(e.id); });
 }
 /* show one invasion by itself (used by the one-by-one mode, and whenever an account is opened) */
@@ -849,7 +852,7 @@ function drawAll(dt, force) {
     if (p >= 1 && y > e.y[1] + linger(y)) { delete H.act[id]; H.fin[id] = 1; changed = true; return; }
     let head = null;
     if (p >= 1) { tags.push(ptF(e.at, { t: e.t, o: e.y[0], id })); return; }     // once drawn, a route settles into the thin line of earlier invasions; its name stays while it lasts
-    e.tracks.forEach((t) => { const co = trackCoords(t, p * Math.max(1, t.length - 1)); const f = lineF(co, {}); if (f) lines.push(f); routeGeo(e, t, p * Math.max(1, t.length - 1), 0, bands); if (co.length > 1) { heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(p * Math.max(1, t.length - 1) - 1e-6)), id: e.id })); if (!head) head = co[co.length - 1]; } else if (!head) head = co[0]; });
+    e.tracks.forEach((t) => { const co = trackCoords(t, p * Math.max(1, t.length - 1)); const f = lineF(co, { col: shade(KCOL[evKind(e)] || KCOL.conquest, 0.15) }); if (f) lines.push(f); routeGeo(e, t, p * Math.max(1, t.length - 1), 0, bands); if (co.length > 1) { heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(p * Math.max(1, t.length - 1) - 1e-6)), id: e.id })); if (!head) head = co[co.length - 1]; } else if (!head) head = co[0]; });
     tags.push(ptF(head || e.at, { t: e.t, o: e.y[0], id }));
   });
   const tn = performance.now();
@@ -893,7 +896,7 @@ function frame(now) {
 }
 function kick() { A.last = performance.now(); if (!A.raf) A.raf = requestAnimationFrame(frame); }
 function play() {
-  S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; closeDet(true); clearConn(); if (pop) pop.remove();
+  S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; if (!wide()) closeDet(true); clearConn(); if (pop) pop.remove();
   if (S.mode === "all") { const y = A.ev ? A.ev.y[0] : S.year >= NOW ? -70000 : S.year; if (A.ev || !Object.keys(H.act).length && !Object.keys(H.fin).length || S.year >= NOW) seekAll(y); H.year = Math.max(H.year, S.year); kick(); return; }
   if (A.stop) { kick(); return; }
   if (!A.ev) startEvent(EV.find((e) => e.y[0] >= S.year) || EV[0]); else if (A.done && nextEv()) startItem(nextEv()); else { A.run = true; showDock(A.ev); kick(); }
@@ -1066,7 +1069,11 @@ function topActs() {
   const h = $("#detBody h3"); if (!h) return;
   $$("#detBody .acts:not(.top)").forEach((a) => { if (a.querySelector("#replay,#showst,#showco,#wkMap,#showln,#showbt,#playst,#playco")) { a.classList.add("top"); let at = h; while (at.nextElementSibling && at.nextElementSibling.classList.contains("acts")) at = at.nextElementSibling; at.after(a); } });
 }
-function closeDet(quiet) { S.focus = null; S.bkey = ""; const was = $("#det").classList.contains("open"); $("#det").classList.remove("open"); document.body.classList.remove("det-open"); if (ready) map.getSource("wi-co").setData(FC([])); if (was && !quiet && !S.playing) { clearShown(); if (S.mode === "all") { seekAll(S.year); } wholeWorld(map.getCenter().lng); } }
+function closeDet(quiet) { S.focus = null; S.bkey = ""; const was = $("#det").classList.contains("open"); $("#det").classList.remove("open"); document.body.classList.remove("det-open"); if (ready) map.getSource("wi-co").setData(FC([])); /* closing the box stops whatever it set playing (an account, a state's or country's history) and clears it from the map; the run of
+     all of history, if that is what is playing, carries on */
+  if (!was || quiet) return;
+  if (S.playing && !(A.ev || A.stop)) return;
+  pause(); S.queue = null; clearShown(); if (S.mode === "all") seekAll(S.year); wholeWorld(map.getCenter().lng); }
 /* closing a box, the note at the top, or pressing Escape takes off the map whatever the box had put there: a route being watched and its
    spotlight, drawn links, a marker or a popup */
 function clearShown() { clearConn(); if (A.ev || A.stop) clearCur(); if (typeof pop !== "undefined" && pop) pop.remove(); if (ready) map.getSource("wi-co").setData(FC([])); }
@@ -1592,7 +1599,10 @@ function mvWhy(i) {
   if (hand) return (MVW[i] = { k: "hand", t: hand });
   const cores = [coreName(g), coreName(l)].filter((c) => c.length >= 4), has = (txt) => { const t = " " + norm(txt) + " "; return cores.some((c) => t.indexOf(" " + c + " ") >= 0); };
   const live = EV.filter((e) => e.y[0] - 15 <= y && e.y[1] + 15 >= y);
-  let e = live.find((x) => (x.inv || []).some((si) => si === m[1] || si === m[2]) || has(x.a + " " + x.d));
+  /* an account is matched only if it names one of the two states and its route passes within about 1,200 km of the change, so an account
+     about one frontier of an empire is not given as the reason for changes on another */
+  const cs0 = Math.cos(m[4] * Math.PI / 180), nearR = (x) => x.pts.some((p) => { const dx = (p.lng - m[3]) * cs0 * 111, dy = (p.lat - m[4]) * 111; return dx * dx + dy * dy < 1200 * 1200; });
+  let e = live.find((x) => ((x.inv || []).some((si) => si === m[1] || si === m[2]) || has(x.a + " " + x.d)) && nearR(x));
   if (e) return (MVW[i] = { k: "acc", go: e.id, s: "Told in the account \u201c" + e.t + "\u201d.", t: "Part of what the account \u201c" + e.t + "\u201d (" + when(e) + ") tells: " + lcf(e.why) });
   const win = mvWin(y), w = WARS.find((x) => x.y[0] <= y && x.y[1] >= y - win && has(x.n + " " + (x.d.comb || "")));
   if (w) return (MVW[i] = { k: "war", go: w.id, s: "During " + w.n + " (" + fspan(w.y[0], w.y[1]) + ").", t: "It falls in the years of " + w.n + " (" + fspan(w.y[0], w.y[1]) + ")" + (w.d.comb ? ", fought between " + w.d.comb.replace(/\s+vs\.?\s+/g, " and ") : "") + "." });
@@ -1603,7 +1613,7 @@ function mvWhy(i) {
   if (bs.length) { bs.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const top = bs.slice(0, 3).map((x) => x[2]); return (MVW[i] = { k: "bt", go: top[0].id, t: (bs.length === 1 ? "One battle is" : bs.length + " battles are") + " recorded within 450 km in the " + win + " years before" + (bs.length > 3 ? ", among them " : ": ") + top.map((b) => b.n + " (" + fy(b.y[0]) + (b.d[6] ? "; " + String(b.d[6]).split(/[.;]/)[0].trim().toLowerCase() : "") + ")").join(", ") + "." }); }
   return (MVW[i] = { k: "none", s: "No explanation on this map yet.", t: "Nothing on this map explains this change yet: no account, war or battle here matches it." });
 }
-const WHY_NOTE = { hand: "Written for this map from general knowledge; not yet checked against sources.", acc: "Matched automatically: an account on this map names one of these states in these years.", war: "Matched automatically by year and by the names of the sides; the war may not be the cause.", near: "Matched automatically by year and place only; it may not be the cause.", bt: "Matched automatically by year and distance only; these battles may not be the cause.", none: "" };
+const WHY_NOTE = { hand: "Written for this map from general knowledge; not yet checked against sources.", acc: "Matched automatically: an account on this map names one of these states in these years, and its route passes within about 1,200 km. It may not be the cause.", war: "Matched automatically by year and by the names of the sides; the war may not be the cause.", near: "Matched automatically by year and place only; it may not be the cause.", bt: "Matched automatically by year and distance only; these battles may not be the cause.", none: "" };
 function movePopup(i) {
   const m = MV[i], acc = accountsNear(m[3], m[4], m[0], [SNAMES[m[1]], SNAMES[m[2]]]), wy = mvWhy(i);
   let h = '<div class="pp"><h4>' + esc(mvShort(m)) + '</h4><div class="mute" style="font-size:11.4px">Border change, ' + esc(fy(m[0])) + '</div><div class="pp-cat"><img alt="" src="' + (ICON["wi-f-" + catFig(mvCat(i), m[0]) + "-s"] || "") + '">' + esc(MVLAB[mvCat(i)]) + '</div><div class="pp-k">How and why</div><div class="pp-why">' + (wy.k === "hand" ? lx(wy.t, { y: m[0], c: SNAMES[m[1]] }) : esc(wy.t)) + "</div>" + (WHY_NOTE[wy.k] ? '<div class="mute" style="font-size:10.8px;margin:2px 0 7px">' + WHY_NOTE[wy.k] + "</div>" : '<div style="height:6px"></div>') + '<div class="pp-k">What the border data shows</div><div class="mute" style="font-size:11.8px;margin:1px 0 8px">' + esc(moveText(m)) + "</div>";
@@ -1872,7 +1882,7 @@ function init() {
   /* when every box on the right is folded up, the whole-world and zoom buttons move into the corner above the timeline */
   { const rc = () => { const tr = $("#tr"), fd = $("#feed"); document.body.classList.toggle("rcol-min", !!(tr && tr.classList.contains("min")) && !!(fd && (!fd.classList.contains("on") || fd.classList.contains("min")))); };
     if (window.MutationObserver) ["#tr", "#feed"].forEach((q) => { if ($(q)) new MutationObserver(rc).observe($(q), { attributes: true, attributeFilter: ["class"] }); }); rc(); }
-  addEventListener("keydown", (ev) => { if (ev.key !== "Escape" || /INPUT|TEXTAREA|SELECT/.test((ev.target && ev.target.tagName) || "")) return; if ($("#det").classList.contains("open")) closeDet(); else if (!S.playing) clearShown(); });
+  addEventListener("keydown", (ev) => { if (ev.key !== "Escape" || /INPUT|TEXTAREA|SELECT/.test((ev.target && ev.target.tagName) || "")) return; if ($("#det").classList.contains("open")) closeDet(); else { pause(); S.queue = null; clearShown(); } });
   $("#detWide").onclick = () => { const on = document.body.classList.toggle("det-wide"); $("#detWide").title = on ? "Narrow this box again" : "Widen this box"; $("#detWide").classList.toggle("on", on); };
   const nav = (fn) => { navving = true; try { fn(); } finally { navving = false; } };
   $("#detBack").onclick = () => { if (NAV.i > 0) { NAV.i--; nav(NAV.st[NAV.i].fn); } else { const o = NAV.origin; NAV.st = []; NAV.i = -1; NAV.origin = null; if (o) { closeDet(true); o(); } else closeDet(); } };
