@@ -69,7 +69,7 @@ function card(d) {
   h += '<p class="nnote"><b>' + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal.</b> Across all daily targets it covers " + Math.round(nu.avg) + "% on average." +
     (top.length ? " Most covered: " + top.map(function (x) { return LAB[x.c][0] + " " + Math.round(x.pct) + "%"; }).join(", ") + "." : "") +
     (nu.blank.length ? " No figures on record for: " + esc_(nu.blank.join(", ")) + ", so the real totals are higher." : "") +
-    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost." : "") + "</p></div>";
+    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost. Frying, roasting and grilling at high heat also form compounds, in browned starchy foods and in charred meat, that cause cancer in animal tests; studies of what people eat have not settled how much risk they add. Boiling and steaming do not form them." : "") + "</p></div>";
   d.avg = nu.avg; d.html = h; return d;
 }
 
@@ -103,11 +103,26 @@ function mixes(o, count) {
 // ---------- a full combo turned into dishes ----------
 function fromCombo(o) {
   var r = api.solve(Object.assign({}, o, { out: {} }), null); if (!r.foods || !r.foods.length) return { html: '<p class="nwarn">No combo could be built here. Open Nutrition and Full-Day Combos to see why.</p>' };
-  var groups = [["Pan-cooked mushrooms", "cooked", ["Cut the mushrooms into even pieces.", "Cook them in the oil, if there is any in the list, until browned.", "Salt them."], function (it) { return it.c === "K"; }],
-    ["Stew or roast", "cooked", ["Take the seeds out and cut everything up.", "Cook it until tender, in oil or water.", "Animal parts must be cooked right through."], function (it) { return it.c === "E" || it.c === "R" || (it.c === "V" && /egg/i.test(it.n)); }],
-    ["Fruit bowl", "raw", ["Take out every stone, pip and seed.", "Cut the fruit up and mix it.", "Use any honey, salt or oil in the list to dress it."], function (it) { return true; }]];
-  var buckets = groups.map(function () { return []; });
-  r.foods.forEach(function (ch) { var it = ch.f.its[0]; for (var g = 0; g < groups.length; g++) if (groups[g][3](it)) { buckets[g].push({ it: it, g: ch.g }); break; } });
+  // Each food goes to the first dish whose test it meets. Oil, salt and honey are shared out afterwards.
+  var starch = function (it) { var p = prof(it); return /plantain|breadfruit/i.test(it.n) || (p.carb >= 20 && (p.sugar || 0) < p.carb / 2 && "ABCDEF".indexOf(it.c) >= 0); };
+  var groups = [
+    ["Cooked animal foods", "cooked", ["Use only what the rows for these foods allow, and heed their warnings.", "Cook everything right through, in water or in any oil from the list.", "Salt to taste."], function (it) { return it.c === "R" || (it.c === "V" && /egg/i.test(it.n)); }],
+    ["Pan-cooked mushrooms", "cooked", ["Cut the mushrooms into even pieces. Soak any dried ones in water first.", "Cook them over a high heat until browned, in oil if the list has any.", "Salt them."], function (it) { return it.c === "K"; }],
+    ["Roast or boiled starchy fruit", "cooked", ["Peel, and take out any core or seeds.", "Roast, boil or fry until soft.", "Salt to taste."], starch],
+    ["Stew", "cooked", ["Take the seeds out and cut everything up.", "Simmer in a little water until tender."], function (it) { return it.c === "E" && !it.ro.salad; }],
+    ["Raw salad", "raw", ["Take the seeds out and slice or cube everything.", "Dress with any sour juice, oil and salt from the list."], function (it) { return (it.c === "E" && it.ro.salad) || it.c === "M" || (it.ro.fat && "ABCDEF".indexOf(it.c) >= 0); }],
+    ["Fruit bowl", "raw", ["Take out every stone, pip and seed.", "Cut the fruit up and mix it."], function (it) { return "ABCDF".indexOf(it.c) >= 0; }],
+    ["On the side", "raw", ["Eat these as they are, or stir them into any dish above."], function (it) { return true; }]];
+  var buckets = groups.map(function () { return []; }), extras = [];
+  r.foods.forEach(function (ch) { var it = ch.f.its[0], pt = { it: it, g: ch.g };
+    if (it.ro.oil || it.ro.salt || it.ro.sweetener) { extras.push(pt); return; }
+    for (var g = 0; g < groups.length; g++) if (groups[g][3](it)) { buckets[g].push(pt); break; } });
+  // A big fruit bowl is split in two so it reads as two meals.
+  var fb = 5; if (buckets[fb].length > 4) { var half = Math.ceil(buckets[fb].length / 2); groups.splice(fb + 1, 0, ["Second fruit bowl", "raw", groups[fb][2], null]); buckets.splice(fb + 1, 0, buckets[fb].splice(half)); }
+  // Oil and salt go to the first cooked dish or the salad; honey goes to the fruit bowl.
+  extras.forEach(function (pt) { var want = pt.it.ro.sweetener ? [5, 6, 4] : [1, 0, 2, 3, 4, 5], put = false;
+    for (var w = 0; w < want.length && !put; w++) if (buckets[want[w]] && buckets[want[w]].length) { buckets[want[w]].push(pt); put = true; }
+    if (!put) buckets[buckets.length - 1].push(pt); });
   var h = (r.complete ? '<p class="nok"><b>These dishes together cover every daily target.</b> ' : '<p class="nwarn"><b>These dishes come from the closest combo, which falls short on:</b> ' + r.short.map(function (s) { return LAB[s.c][0] + " " + Math.round(s.pct) + "%"; }).join(", ") + ". ") + "The amounts come from the calculator and are for one day.</p>";
   groups.forEach(function (g, i) { if (buckets[i].length) h += card({ n: g[0], k: g[1], s: g[2], parts: buckets[i], miss: [], known: true }).html; });
   return { html: h };
@@ -149,4 +164,5 @@ $n("rcGo").addEventListener("click", function () { go(false); });
 $n("rcMore").addEventListener("click", function () { $n("rcKind").value === "known" ? go(false) : go(true); });
 $n("rcCombo").addEventListener("click", function () { read(); var o = scopeOpt(); if (o.scope === "?") { $n("rcOut").innerHTML = '<p class="nwarn">Choose a place in the Where list first.</p>'; return; } $n("rcOut").innerHTML = fromCombo(o).html; });
 window.recApi = { known: known, mixes: mixes, card: card, ro: ro };
+if (window.nutTips) window.nutTips();
 })();

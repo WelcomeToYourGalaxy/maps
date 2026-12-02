@@ -1,5 +1,5 @@
 {
- "about": "Daily targets for an adult. Vitamins, minerals, protein and fibre are the United States Daily Values (21 CFR 101.9), which include iodine, biotin, chromium, molybdenum and chloride. Sodium's lower figure is the Adequate Intake (National Academies 2019). Omega-6 and omega-3 are the Adequate Intakes for adult men, the higher of the two adult figures (Institute of Medicine 2005). Amino acids are the WHO/FAO/UNU 2007 adult requirements in mg per kg of body weight per day. Upper limits are the Tolerable Upper Intake Levels for adults (Institute of Medicine / National Academies); sodium is the Chronic Disease Risk Reduction level; iodine 1,100 µg and molybdenum 2,000 µg are the adult ULs. 'reference' holds label reference amounts that are not requirements.",
+ "about": "Daily targets for an adult. Vitamins, minerals, protein and fibre are the United States Daily Values (21 CFR 101.9), which include iodine, biotin, chromium, molybdenum and chloride. Sodium's lower figure is the Adequate Intake (National Academies 2019). Omega-6 and omega-3 are the Adequate Intakes for adult men, the higher of the two adult figures (Institute of Medicine 2005). Amino acids are the WHO/FAO/UNU 2007 adult requirements in mg per kg of body weight per day. Upper limits are the Tolerable Upper Intake Levels for adults (Institute of Medicine / National Academies); sodium is the Chronic Disease Risk Reduction level; iodine 1,100 µg and molybdenum 2,000 µg are the adult ULs. 'reference' holds label reference amounts that are not requirements. The sugar reference of 90 g is the European label Reference Intake for total sugars (Regulation 1169/2011), which counts fruit sugar; it is not a limit.",
  "energy_kcal": 2000,
  "body_kg": 70,
  "min": {
@@ -67,6 +67,7 @@
  },
  "reference": {
   "fat": 78,
-  "carb": 275
+  "carb": 275,
+  "sugar": 90
  }
 }

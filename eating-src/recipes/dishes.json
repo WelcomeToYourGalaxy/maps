@@ -1077,6 +1077,490 @@
 "Cook the mushrooms in the oil.",
 "Stir in the beaten eggs and cook until set."
 ]
+},
+{
+"n": "Papaya with lime",
+"k": "raw",
+"i": [
+[
+"Carica papaya",
+300
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+]
+],
+"s": [
+"Halve the papaya and scoop out the seeds.",
+"Squeeze the juice over the flesh and eat it from the skin."
+]
+},
+{
+"n": "Pineapple and mango bowl",
+"k": "raw",
+"i": [
+[
+"Ananas comosus",
+200
+],
+[
+"Mangifera indica",
+200
+]
+],
+"s": [
+"Cut the skin and core off the pineapple and the flesh off the mango stone.",
+"Cube both and mix."
+]
+},
+{
+"n": "Guava and banana mash",
+"k": "raw",
+"i": [
+[
+"Psidium guajava",
+150
+],
+[
+"Musa acuminata",
+150
+]
+],
+"s": [
+"Press the guava flesh through a sieve to take out the seeds.",
+"Mash it with the banana."
+]
+},
+{
+"n": "Kiwifruit and pear bowl",
+"k": "raw",
+"i": [
+[
+"Actinidia deliciosa",
+150
+],
+[
+"Pyrus communis",
+200
+]
+],
+"s": [
+"Peel and slice the kiwifruit. Core and cube the pear.",
+"Mix."
+]
+},
+{
+"n": "Persimmon and apple slices",
+"k": "raw",
+"i": [
+[
+"Diospyros kaki",
+200
+],
+[
+"Malus domestica",
+150
+]
+],
+"s": [
+"Use only soft, ripe persimmon. Take out any seeds.",
+"Slice both fruits and lay them out."
+]
+},
+{
+"n": "Stone fruit bowl",
+"k": "raw",
+"i": [
+[
+"Prunus persica",
+150
+],
+[
+"Prunus domestica",
+150
+],
+[
+"Prunus avium",
+100
+],
+[
+"Prunus armeniaca",
+100,
+1
+]
+],
+"s": [
+"Take the stone out of every fruit.",
+"Cut them up and mix."
+]
+},
+{
+"n": "Figs with honey",
+"k": "raw",
+"i": [
+[
+"Ficus carica",
+250
+],
+[
+"=Raw honey|=Honey",
+10,
+1
+]
+],
+"s": [
+"Halve the figs.",
+"Trickle the honey over."
+]
+},
+{
+"n": "Avocado with lemon and salt",
+"k": "raw",
+"i": [
+[
+"Persea americana",
+200
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+10
+],
+[
+"=Sea salt|=Rock salt",
+1
+]
+],
+"s": [
+"Halve the avocado and take out the stone.",
+"Squeeze the juice over, salt, and eat from the skin."
+]
+},
+{
+"n": "Tomato and olive plate",
+"k": "raw",
+"i": [
+[
+"Solanum lycopersicum",
+250
+],
+[
+"Olea europaea",
+40
+],
+[
+"=Avocado oil|=Olive oil",
+10,
+1
+],
+[
+"=Sea salt|=Rock salt",
+1
+]
+],
+"s": [
+"Slice the tomato and take out its seeds.",
+"Stone the olives and scatter them over.",
+"Dress with oil and salt."
+]
+},
+{
+"n": "Grape and melon cooler",
+"k": "raw",
+"i": [
+[
+"Vitis vinifera",
+200
+],
+[
+"Cucumis melo",
+300
+]
+],
+"s": [
+"Take the seeds out of both.",
+"Crush or blend them together and drink it straight away."
+]
+},
+{
+"n": "Durian as it comes",
+"k": "raw",
+"i": [
+[
+"Durio zibethinus",
+250
+]
+],
+"s": [
+"Open the fruit along its seams.",
+"Lift out the soft flesh and take out the seeds."
+]
+},
+{
+"n": "Baked figs",
+"k": "cooked",
+"i": [
+[
+"Ficus carica",
+250
+],
+[
+"=Raw honey|=Honey",
+10,
+1
+]
+],
+"s": [
+"Halve the figs and lay them cut side up.",
+"Bake until soft and syrupy.",
+"Trickle the honey over."
+]
+},
+{
+"n": "Stewed plums",
+"k": "cooked",
+"i": [
+[
+"Prunus domestica",
+400
+],
+[
+"=Water",
+80
+],
+[
+"=Raw honey|=Honey",
+15,
+1
+]
+],
+"s": [
+"Halve the plums and take out the stones.",
+"Simmer in the water until they collapse.",
+"Sweeten with the honey."
+]
+},
+{
+"n": "Apple sauce",
+"k": "cooked",
+"i": [
+[
+"Malus domestica",
+500
+],
+[
+"=Water",
+100
+]
+],
+"s": [
+"Core and chop the apples.",
+"Simmer in the water until soft, then mash."
+]
+},
+{
+"n": "Mushroom broth",
+"k": "cooked",
+"i": [
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+200
+],
+[
+"=Water",
+700
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Slice the mushrooms.",
+"Simmer them in the water with the salt for forty minutes.",
+"Strain, or eat the mushrooms in the broth."
+]
+},
+{
+"n": "Grilled mushrooms with lemon",
+"k": "cooked",
+"i": [
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Brush the whole caps with oil.",
+"Cook them over embers or under a grill until soft.",
+"Finish with juice and salt."
+]
+},
+{
+"n": "Squash stuffed with mushrooms",
+"k": "cooked",
+"i": [
+[
+"Cucurbita moschata|Cucurbita maxima|Cucurbita pepo",
+400
+],
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+150
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Halve the squash and scoop out the seeds.",
+"Chop the mushrooms, cook them in the oil with the salt, and fill the hollow.",
+"Bake until the squash is soft."
+]
+},
+{
+"n": "Boiled plantain",
+"k": "cooked",
+"i": [
+[
+"Musa balbisiana|Musa paradisiaca",
+300
+],
+[
+"=Water",
+500
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Boil the plantain in its skin until soft.",
+"Peel and salt it."
+]
+},
+{
+"n": "Tomato and squash soup",
+"k": "cooked",
+"i": [
+[
+"Solanum lycopersicum",
+300
+],
+[
+"Cucurbita moschata|Cucurbita maxima|Cucurbita pepo",
+300
+],
+[
+"=Water",
+300
+],
+[
+"=Avocado oil|=Olive oil",
+10
+],
+[
+"=Sea salt|=Rock salt",
+3
+]
+],
+"s": [
+"Take the seeds out of both and cut them up.",
+"Simmer in the water with the salt until soft.",
+"Mash or blend and stir in the oil."
+]
+},
+{
+"n": "Chilli tomato relish",
+"k": "cooked",
+"i": [
+[
+"Solanum lycopersicum",
+300
+],
+[
+"Capsicum frutescens",
+20
+],
+[
+"Citrus limon|Citrus aurantiifolia|Citrus sinensis",
+15
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Take the seeds out of the tomato and chilli and chop them.",
+"Simmer until thick.",
+"Stir in the juice and salt."
+]
+},
+{
+"n": "Seaweed broth with mushrooms",
+"k": "cooked",
+"i": [
+[
+"Palmaria palmata|Porphyra umbilicalis|Chondrus crispus",
+15
+],
+[
+"Agaricus bisporus|Pleurotus ostreatus|Lentinula edodes|Cantharellus cibarius|Boletus edulis|Grifola frondosa",
+150
+],
+[
+"=Water",
+600
+],
+[
+"=Sea salt|=Rock salt",
+2
+]
+],
+"s": [
+"Rinse the washed-up seaweed in fresh water.",
+"Simmer it with the sliced mushrooms in the water for twenty minutes.",
+"Salt to taste."
+]
+},
+{
+"n": "Baked pears",
+"k": "cooked",
+"i": [
+[
+"Pyrus communis",
+350
+],
+[
+"=Raw honey|=Honey",
+10,
+1
+]
+],
+"s": [
+"Halve and core the pears.",
+"Bake until soft.",
+"Trickle the honey over."
+]
 }
 ],
 "templates": [
