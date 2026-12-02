@@ -1,19 +1,22 @@
 category,match_on,text,reference_id,figures_are_for
-R,name,Muscle meat,usda:17164,raw deer meat
-R,name,Heart,usda:13321,raw beef heart
-R,name,Liver,usda:13325,raw beef liver
-R,name,Kidneys,usda:13323,raw beef kidney
-R,name,Tongue,usda:13339,raw beef tongue
-R,name,Brain and spinal cord,usda:13318,raw beef brain
+R,name,Muscle meat,tafi:Muscle meat+usda:17164,raw deer meat
+R,name,Heart,tafi:Heart+usda:13321,raw beef heart
+R,name,Liver,tafi:Liver+usda:13325,raw beef liver
+R,name,Kidneys,tafi:Kidneys+usda:13323,raw beef kidney
+R,name,Tongue,tafi:Tongue+usda:13339,raw beef tongue
+R,name,Brain and spinal cord,tafi:Brain and spinal cord+usda:13318,raw beef brain
 R,name,Sweetbreads,usda:13337,raw beef thymus
-R,name,Stomach and intestines,usda:13341,raw beef tripe
-R,name,Lungs and spleen,usda:13328,raw beef lungs
-R,name,Bone marrow,usda:35021,raw caribou bone marrow
-R,name,Fat,usda:04001,beef tallow
-R,name,Roe and eggs found inside the body,usda:15072,raw mixed fish roe
-R,name,Whole soft body,usda:15164,raw blue mussel
+R,name,Stomach and intestines,tafi:Stomach and intestines+usda:13341,raw beef tripe
+R,name,Lungs and spleen,tafi:Lungs and spleen+usda:13328,raw beef lungs
+R,name,Bone marrow,tafi:Bone marrow+usda:35021,raw caribou bone marrow
+R,name,Fat,tafi:Fat+usda:04001,beef tallow
+R,name,Roe and eggs found inside the body,tafi:Roe and eggs found inside the body+usda:15072,raw mixed fish roe
+R,name,Whole soft body,tafi:Whole soft body+usda:15164,raw blue mussel
+R,name,Blood,tafi:Blood,
+R,name,Skin,tafi:Skin,
+R,name,Eyes,tafi:Eyes,
 V,part,honey,usda:19296,honey
-V,name,Unfertilised wild eggs,usda:01138,raw whole duck egg
+V,name,Unfertilised wild eggs,tafi:Unfertilised wild eggs+usda:01138,raw whole duck egg
 U,name,Human breast milk,usda:01107,mature human milk
 O,name,Water,usda:14411,tap water
 O,part,salt,usda:02047,table salt

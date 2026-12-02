@@ -260,9 +260,10 @@ BIO_TAGS = [("kcal", ["ENERC(kcal) (original)", "ENERC(kcal)"], 1), ("water", ["
             ("thr", ["THR(mg)"], 1), ("trp", ["TRP(mg)"], 1), ("val", ["VAL(mg)"], 1)]
 
 
-def biofoodcomp_entries():
+def biofoodcomp_entries(fname="biofoodcomp4.xlsx", src="FAO/INFOODS BioFoodComp 4.0", pre="bfc"):
+    """Reads BioFoodComp, and AnFooD (same layout, slightly different column titles)."""
     import openpyxl
-    p = os.path.join(RAW, "other", "biofoodcomp4.xlsx")
+    p = os.path.join(RAW, "other", fname)
     if not os.path.exists(p):
         return []
     wb = openpyxl.load_workbook(p, read_only=True)
@@ -272,6 +273,9 @@ def biofoodcomp_entries():
         rows = list(wb[sheet].iter_rows(values_only=True))
         head = [str(c).strip() if c is not None else "" for c in rows[0]]
         col = {h: i for i, h in enumerate(head)}
+        for alt, std in (("Foodname in English", "Food name in English"), ("Scientific name", "Species/Subspecies")):
+            if std not in col and alt in col:
+                col[std] = col[alt]
         for r in rows[2:]:
             if not r or r[col["Processing"]] != "r":
                 continue
@@ -305,7 +309,7 @@ def biofoodcomp_entries():
     out = []
     for (sp, cls), d in pool.items():
         nrec = len(names[(sp, cls)])
-        out.append({"id": f"bfc:{sp}:{cls}", "src": "FAO/INFOODS BioFoodComp 4.0", "name": sp, "cls": cls, "raw": True,
+        out.append({"id": f"{pre}:{sp}:{cls}", "src": src, "name": sp, "cls": cls, "raw": True,
                     "desc": f"average of {nrec} raw sample record{'s' if nrec != 1 else ''}",
                     "n": {k: sig(statistics.mean(v)) for k, v in d.items()}})
     return out
@@ -615,6 +619,89 @@ def fallback(codes):
 IOD_ALL = {}
 
 
+TAFI_COLS = {"kCal (unit/100g)": ("kcal", 1), "H2O (g/100g)": ("water", 1), "CHO-T (g/100g)": ("carb", 1), "Protein (g/100g)": ("prot", 1),
+             "Fat (g/100g)": ("fat", 1), "Omega-3 18:3n3 (g/100g)": ("ala", 1), "Omega-6 18:2n6 (g/100g)": ("la", 1), "C (mg/100g)": ("vitc", 1),
+             "THIA (mg/100g)": ("b1", 1), "RIBO (mg/100g)": ("b2", 1), "NIAC (mg/100g)": ("b3", 1), "BIOT (ug/100g)": ("biot", 1),
+             "B5/PA (mg/100g)": ("b5", 1), "B6 (mg/100g)": ("b6", 1), "FOLA (ug/100g)": ("fol", 1), "B12 (ug/100g)": ("b12", 1),
+             "Ca (mg/100g)": ("ca", 1), "Fe (mg/100g)": ("fe", 1), "Cu (mg/100g)": ("cu", 1), "Zn (mg/100g)": ("zn", 1), "P (mg/100g)": ("p", 1),
+             "Mg (mg/100g)": ("mg", 1), "Na (mg/100g)": ("na", 1), "Mn (mg/100g)": ("mn", 1), "K (mg/100g)": ("k", 1), "Se (mg/100g)": ("se", 1000)}
+TAFI_PARTS = {"Muscle meat": {"meat", "muscle", "fillet", "flesh", "dark meat", "light meat", "breast", "breast meat", "leg meat", "lean meat", "muscle, dark meat", "muscle, light meat"},
+              "Liver": {"liver"}, "Heart": {"heart"}, "Kidneys": {"kidney", "kidneys"}, "Tongue": {"tongue"}, "Brain and spinal cord": {"brain"},
+              "Stomach and intestines": {"stomach", "intestine", "intestines", "gizzard"}, "Lungs and spleen": {"lung", "lungs"}, "Blood": {"blood"},
+              "Bone marrow": {"bone marrow", "marrow"}, "Fat": {"fat", "blubber"}, "Skin": {"skin"}, "Eyes": {"eyes", "eye"}}
+
+
+def tafi_entries():
+    """Traditional Animal Foods of Indigenous Peoples of Northern North America (McGill): measured figures per
+    100 g for wild animals, by species, body part and preparation. The page's animal rows cover any animal found
+    dead, so each row gets the median over species of the raw samples for that part (a species' own samples are
+    reduced to their median first; the median keeps one odd sample or one extreme animal from steering the figure). Vitamins A, D and E carry their unit inside each cell (IU, RE, ug, mg) and are converted:
+    vitamin A 1 IU = 0.3 ug retinol, vitamin D 40 IU = 1 ug, vitamin E in mg. Selenium is printed in mg and is
+    turned to micrograms. Cells reading 'trace', '<x' or 'below detection limit' are left blank, not counted as zero."""
+    import html as H, glob
+    d = os.path.join(RAW, "tafi")
+    files = sorted(glob.glob(os.path.join(d, "nutrients-*.xls")))
+    if not files:
+        return []
+
+    def cells(r):
+        return [H.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+
+    def val(x, units=None):
+        x = re.sub(r"\(.*?\)", "", x).strip().replace(",", ".")
+        m = re.match(r"^(\d+(?:\.\d+)?)\s*(.*)$", x)
+        if not m:
+            return None
+        u = m.group(2).strip().lower().replace("\u00b5", "u").replace("\u03bc", "u")
+        if units is None:
+            return float(m.group(1)) if not u else None
+        return float(m.group(1)) * units[u] if u in units else None
+
+    VIT = {"A (units/100g)": ("vita", {"re": 1, "ug": 1, "iu": 0.3, "ug re": 1}),
+           "D (units/100g)": ("vitd", {"ug": 1, "iu": 0.025}),
+           "Vitamin E (units/100g)": ("vite", {"mg": 1, "mg at": 1, "mg ate": 1, "ug": 0.001}),
+           "Se (mg/100g)": ("se", {"ug": 1})}
+
+    pool = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
+    common = collections.defaultdict(dict)
+    for f in files:
+        kind = os.path.basename(f).lower()
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", open(f, encoding="utf8", errors="replace").read(), re.S)
+        head = cells(rows[0])
+        for r in rows[1:]:
+            c = cells(r)
+            if len(c) != len(head) or c[6].lower() != "raw" or not c[4]:
+                continue
+            part, row = c[5].lower(), None
+            if "invertebrates" in kind:
+                row = "Whole soft body" if part in ("whole", "meat", "muscle", "flesh") else None
+            elif "birds" in kind and part in ("eggs", "egg", "whole egg"):
+                row = "Unfertilised wild eggs"
+            elif "fish" in kind and part in ("eggs", "roe"):
+                row = "Roe and eggs found inside the body"
+            else:
+                row = next((k for k, v in TAFI_PARTS.items() if part in v), None)
+            if not row:
+                continue
+            common[row][c[4]] = c[3]
+            for h, (code, fac) in TAFI_COLS.items():
+                v = val(c[head.index(h)])
+                if v is not None:
+                    pool[row][code][c[4]].append(v * fac)
+            for h, (code, units) in VIT.items():
+                v = val(c[head.index(h)], units)
+                if v is not None:
+                    pool[row][code][c[4]].append(v)
+    out = []
+    for row, codes in pool.items():
+        n = {code: sig(statistics.median(statistics.median(v) for v in sp.values())) for code, sp in codes.items()}
+        names = sorted(common[row].values())
+        show = ", ".join(names[:4]) + (" and others" if len(names) > 4 else "")
+        out.append({"id": "tafi:" + row, "src": "Traditional Animal Foods of Indigenous Peoples of Northern North America", "name": "", "cls": None,
+                    "bin": None, "raw": True, "desc": f"raw, the middle figure among {len(names)} kinds of wild animal ({show})", "n": n, "species": len(names)})
+    return out
+
+
 def gbif_keys(entries):
     """Attach GBIF name keys so old and new Latin names for one species still meet.
     Answers are kept in gbif_names.json, so a rerun only looks up names it has not seen."""
@@ -663,9 +750,10 @@ def gbif_keys(entries):
 
 
 def main():
-    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + cofid_entries() + kalac_entries() + duke_entries()
+    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
-    manual = {r["reference_id"] for r in csv.DictReader(open(os.path.join(HERE, "manual_map.csv"), encoding="utf8"))}
+    entries += tafi_entries()
+    manual = {i for r in csv.DictReader(open(os.path.join(HERE, "manual_map.csv"), encoding="utf8")) for i in r["reference_id"].split("+")}
     entries = [e for e in entries if (e["n"] or e.get("ppm")) and (e["cls"] or e["id"] in manual)]
     gbif_keys(entries)
     ref = {"about": "Per 100 g fresh weight of the food as analysed. Built by make_reference.py; do not edit by hand.",

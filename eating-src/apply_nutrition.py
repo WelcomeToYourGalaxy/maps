@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ND = os.path.join(HERE, "nutrition")
 START, END = "<!-- NUTRITION:START -->", "<!-- NUTRITION:END -->"
 SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "Kuhnlein and Turner, Traditional Plant Foods of Canadian Indigenous Peoples", "FAO/INFOODS West African Food Composition Table 2019",
-             "FAO/INFOODS BioFoodComp 4.0", "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
+             "FAO/INFOODS BioFoodComp 4.0", "FAO/INFOODS AnFooD 2.0", "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
              "Kalač 2016, Edible Mushrooms: Chemical Composition and Nutritional Value",
              "Dr. Duke's Phytochemical and Ethnobotanical Databases"]
 
@@ -126,14 +126,22 @@ def main():
     byid = {e["id"]: e for e in ref["entries"]}
     M = []
     for r in csv.DictReader(open(os.path.join(ND, "manual_map.csv"), encoding="utf8")):
-        e = byid[r["reference_id"]]
-        v = dict(e["n"])
+        # Several ids joined with "+" : the first that has a figure for a nutrient supplies it.
+        es = [byid[i] for i in r["reference_id"].split("+")]
+        e, v, frm = es[0], {}, {}
+        for x in es:
+            for k, val in x["n"].items():
+                if k not in v:
+                    v[k], frm[k] = val, x["id"]
         if e["id"] == "usda:02047" and "na" in v and "cl" not in v:
             # Table salt is sodium chloride: chloride follows from sodium by the weights of the two atoms.
             v["cl"] = float(f"{v['na'] * 35.45 / 22.99:.4g}")
-        P.append({"i": [], "c": "manual", "d": r["figures_are_for"], "v": v})
+        d = r["figures_are_for"]
+        if e["id"].startswith("tafi:"):
+            d = e["desc"] + ("; nutrients not measured in those are from " + d if len(es) > 1 else "")
+        P.append({"i": [], "c": "manual", "d": d, "v": v})
         energy(P[-1])
-        prov.append({"ids": [], "part": "hand link: " + r["text"], "figures_from": {k: e["id"] for k in e["n"]}, "entries": [e["id"]]})
+        prov.append({"ids": [], "part": "hand link: " + r["text"], "figures_from": frm, "entries": [x["id"] for x in es]})
         M.append([r["category"], "n" if r["match_on"] == "name" else "p", r["text"].lower(), len(P) - 1])
     data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
             "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
