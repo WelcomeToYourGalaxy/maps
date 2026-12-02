@@ -497,11 +497,69 @@ def kalac_entries():
     return out
 
 
+KUHN_MAP = {"protein": "prot", "moisture": "water", "fat": "fat", "fibre": "fiber", "carbohydrate": "carb", "energy": "kcal",
+            "calcium": "ca", "phosphorus": "p", "iron": "fe", "vitamin C": "vitc", "magnesium": "mg", "potassium": "k",
+            "sodium": "na", "riboflavin": "b2", "zinc": "zn", "copper": "cu", "manganese": "mn", "vitamin A": "vita",
+            "thiamin": "b1", "niacin": "b3", "chloride": "cl"}
+KUHN_OUT = []   # (harm group, label, figures) for parts that are outside the page's rules
+
+
+def kuhnlein_entries():
+    """Kuhnlein & Turner, Traditional Plant Foods of Canadian Indigenous Peoples: the table rows in the
+    other chat's export (raw/export/nutrient_figures.csv). Only rows read from the book's own
+    'per 100 g fresh weight' tables are used. The export's line-read rows are left out: its own notes say
+    a figure can land on the wrong species, and they have not been checked page by page.
+    Vitamin A is printed in retinol equivalents; for plants that is twice the retinol activity
+    equivalents used here, so it is halved."""
+    p = os.path.join(RAW, "export", "nutrient_figures.csv")
+    if not os.path.exists(p):
+        return []
+    pool = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in csv.DictReader(open(p, encoding="utf8")):
+        if r["name_found"] != "table row" or r["per_basis"] != "per 100 g fresh" or r["nutrient"] not in KUHN_MAP:
+            continue
+        sp, v = binomial(r["latin"]), num(r["amount"])
+        if not sp or v is None or r["amount"].strip().startswith("<"):
+            continue
+        code = KUHN_MAP[r["nutrient"]]
+        if code == "vita":
+            if r["unit"] != "RE":
+                continue
+            v = v / 2
+        pool[(sp, r["part"].strip().lower())][code].append(v)
+    out = []
+    for (sp, part), d in pool.items():
+        if re.search(r"\b(dry|dried|cooked|steamed|parched|flour|meal|syrup|boiled|roasted|canned|frozen)\b", part):
+            continue
+        n = {k: sig(statistics.mean(v)) for k, v in d.items()}
+        cls = tier = None
+        if re.search(r"fruit|berr|\bplum\b|\bhips?\b", part):
+            cls = "fruit"
+        elif re.search(r"^flowers?$", part):
+            cls = "flower"
+        elif "mushroom" in part:
+            cls = "mush"
+        elif re.search(r"seaweed|kelp|laver", part):
+            cls = "seaweed"
+        elif re.search(r"green|leaves|leaf|shoot|stalk|frond|fiddle|needle|twig|sap|bark|cambium|flower-bud", part):
+            tier = "A cut the plant survives"
+        elif re.search(r"root|bulb|tuber|rhizome|corm", part):
+            tier = "A whole plant killed"
+        elif re.search(r"seed|grain|nut|acorn|legume|\bpods?\b", part):
+            tier = "Seeds"
+        if cls:
+            out.append({"id": f"kuhnlein:{sp}:{part}", "src": "Kuhnlein and Turner, Traditional Plant Foods of Canadian Indigenous Peoples",
+                        "name": sp, "cls": cls, "raw": True, "desc": "the " + part + ", fresh", "n": n})
+        elif tier:
+            KUHN_OUT.append((tier, sp + ", " + part, n))
+    return out
+
+
 # Groups of foods outside the page's rules, by the kind of harm. They are listed, not ranked.
 # (name, what it is, test on food group and description, whether any form counts or only raw)
 TIERS = [
     ("Microscopic slavery", "Yeast and fermented foods. Microbes are kept and bred to make them.",
-     lambda g, d: re.search(r"\b(yeast|tempeh|miso|natto|sauerkraut|kimchi|kefir)\b|^yogurt, plain, whole", d), True),
+     lambda g, d: re.match(r"^(yeast|leavening agents, yeast|tempeh|miso|natto|sauerkraut|kimchi|kefir|yogurt, plain, whole|vinegar)", d), True),
     ("A plant kept", "Fruit and other passing parts from plants that live in a place only because people plant and tend them. Tick the box above the Build button to count them.",
      lambda g, d: False, False),
     ("An animal kept", "Milk and eggs. Nothing is killed for them, but the animal is kept.",
@@ -511,7 +569,7 @@ TIERS = [
     ("Seeds", "Seeds, nuts, grains and pulses. A seed is a plant that has not started growing; eating it ends it.",
      lambda g, d: g in ("1200", "1600", "2000"), False),
     ("A whole plant killed", "Roots, bulbs and tubers. Lifting them ends the plant.",
-     lambda g, d: g == "1100" and "seed" not in d and re.search(r"\b(roots?|carrots?|beets?|potato(es)?|yam|onions?|garlic|radish(es)?|turnips?|parsnips?|cassava|taro|leeks?)\b", d), False),
+     lambda g, d: g == "1100" and not re.search(r"seed|greens|leaves|tops", d) and re.search(r"\b(roots?|carrots?|beets?|potato(es)?|yam|onions?|garlic|radish(es)?|turnips?|parsnips?|cassava|taro|leeks?)\b", d), False),
     ("An animal killed", "Fish, shellfish and meat.",
      lambda g, d: g in ("1500", "0500", "1000", "1300", "1700"), False),
 ]
@@ -545,8 +603,9 @@ def fallback(codes):
             if ndb in IOD_ALL:
                 n["iod"] = IOD_ALL[ndb]
             pool.append((r[2], n))
+        pool += [(label, n) for t, label, n in KUHN_OUT if t == name]
         for c in codes:
-            best = sorted((x for x in pool if x[1].get(c, 0) > 0), key=lambda x: -x[1][c])[:6]
+            best = sorted((x for x in pool if x[1].get(c, 0) > 0), key=lambda x: -x[1][c])[:8]
             if best:
                 top[c] = [[d, sig(n[c])] for d, n in best]
         out.append({"name": name, "why": why, "top": top})
@@ -604,7 +663,7 @@ def gbif_keys(entries):
 
 
 def main():
-    entries = usda_entries() + cnf_entries() + wafct_entries() + biofoodcomp_entries() + cofid_entries() + kalac_entries() + duke_entries()
+    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + cofid_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
     manual = {r["reference_id"] for r in csv.DictReader(open(os.path.join(HERE, "manual_map.csv"), encoding="utf8"))}
     entries = [e for e in entries if (e["n"] or e.get("ppm")) and (e["cls"] or e["id"] in manual)]
