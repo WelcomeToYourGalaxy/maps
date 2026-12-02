@@ -38,6 +38,8 @@ NUTRIENTS = [
     ("his", "Histidine", "mg"), ("ile", "Isoleucine", "mg"), ("leu", "Leucine", "mg"), ("lys", "Lysine", "mg"),
     ("saa", "Methionine + cystine", "mg"), ("aaa", "Phenylalanine + tyrosine", "mg"),
     ("thr", "Threonine", "mg"), ("trp", "Tryptophan", "mg"), ("val", "Valine", "mg"),
+    ("iod", "Iodine", "µg"), ("biot", "Biotin", "µg"), ("cr", "Chromium", "µg"), ("mo", "Molybdenum", "µg"),
+    ("cl", "Chloride", "mg"),
 ]
 CODES = [n[0] for n in NUTRIENTS]
 
@@ -88,11 +90,44 @@ VEG_NOTFRUIT = re.compile(r"\b(leaves|leaf|leafy|greens|roots?|shoots?|sprouts?|
                           r"flowers?|tips|sun-dried)\b", re.I)
 
 
+USDA_RAW = {}
+
+
 def read_sr(path):
     out = []
     with open(path, encoding="latin-1") as f:
         for line in f:
             out.append([c.strip("~") for c in line.rstrip("\r\n").split("^")])
+    return out
+
+
+def classify(grp, desc):
+    """Which part of the plant a table entry is, from its food group and wording, and whether it is raw."""
+    cls = None
+    low = desc.lower()
+    if "mushroom" in low or "fungi" in low:
+        cls = "mush"
+    elif "seaweed" in low:
+        cls = "seaweed"
+    elif re.search(r"\b(flowers?|blossoms?)\b", low) and "cauliflower" not in low:
+        cls = "flower"
+    elif grp == "0900":
+        cls = "fruit"
+    elif grp == "1100" and VEG_FRUIT.search(low) and not VEG_NOTFRUIT.search(low):
+        cls = "fruit"
+    return cls, not NOT_RAW.search(low.replace("raw or frozen", "raw"))
+
+
+def iodine_by_ndb():
+    import openpyxl
+    p = os.path.join(RAW, "other", "iodine", "Iodine Database_Release 4_Per 100g.xlsx")
+    out = {}
+    if os.path.exists(p):
+        for r in openpyxl.load_workbook(p, read_only=True).active.iter_rows(values_only=True):
+            m = re.match(r"^(\d{5})", str(r[1] or ""))
+            v = num(r[5]) if len(r) > 5 else None
+            if m and v is not None:
+                out[m.group(1)] = v
     return out
 
 
@@ -106,21 +141,11 @@ def usda_entries():
             continue
         vals[ndb]["u" + nut] = v
     out = []
+    IOD = iodine_by_ndb()
+    USDA_RAW.update({ndb: (r, vals.get(ndb, {})) for ndb, r in foods.items()})
     for ndb, r in foods.items():
         grp, desc, sci = r[1], r[2], r[9]
-        cls = None
-        low = desc.lower()
-        if "mushroom" in low or "fungi" in low:
-            cls = "mush"
-        elif "seaweed" in low:
-            cls = "seaweed"
-        elif re.search(r"\b(flowers?|blossoms?)\b", low) and "cauliflower" not in low:
-            cls = "flower"
-        elif grp == "0900":
-            cls = "fruit"
-        elif grp == "1100" and VEG_FRUIT.search(low) and not VEG_NOTFRUIT.search(low):
-            cls = "fruit"
-        raw = not NOT_RAW.search(low.replace("raw or frozen", "raw"))
+        cls, raw = classify(grp, desc)
         v = vals.get(ndb, {})
         n = {}
         for unum, code in USDA_NUTR.items():
@@ -141,6 +166,8 @@ def usda_entries():
             n["ala"] = v["u851"]
         elif "u619" in v:
             n["ala"] = v["u619"]
+        if ndb in IOD:
+            n["iod"] = IOD[ndb]
         out.append({"id": "usda:" + ndb, "src": "USDA SR Legacy", "name": sci, "cls": cls, "raw": raw,
                     "desc": desc, "n": {k: sig(x) for k, x in n.items()}})
     return out
@@ -160,6 +187,8 @@ DUKE_CHEM = {"KILOCALORIES": ("kcal", 0.1), "WATER": ("water", 1e-4), "PROTEIN":
              "THIAMIN": ("b1", 0.1), "THIAMINE": ("b1", 0.1), "RIBOFLAVIN": ("b2", 0.1), "NIACIN": ("b3", 0.1),
              "PANTOTHENIC-ACID": ("b5", 0.1), "VIT-B-6": ("b6", 0.1), "PYRIDOXINE": ("b6", 0.1),
              "FOLACIN": ("fol", 100.0), "CHOLINE": ("chol", 0.1), "PHYLLOQUINONE": ("vitk", 100.0),
+             "IODINE": ("iod", 100.0), "BIOTIN": ("biot", 100.0), "CHROMIUM": ("cr", 100.0),
+             "MOLYBDENUM": ("mo", 100.0), "CHLORINE": ("cl", 0.1),
              "LINOLEIC-ACID": ("la", 1e-4), "ALPHA-LINOLENIC-ACID": ("ala", 1e-4),
              "HISTIDINE": ("his", 0.1), "ISOLEUCINE": ("ile", 0.1), "LEUCINE": ("leu", 0.1), "LYSINE": ("lys", 0.1),
              "THREONINE": ("thr", 0.1), "TRYPTOPHAN": ("trp", 0.1), "VALINE": ("val", 0.1),
@@ -329,6 +358,196 @@ def wafct_entries():
     return out
 
 
+def cnf_entries():
+    """Canadian Nutrient File. Entries copied from the USDA table are skipped; the rest are Canadian analyses."""
+    d = None
+    for root, _, files in os.walk(os.path.join(RAW, "other", "cnf")):
+        if "Food_Name.csv" in files:
+            d = root
+    if not d:
+        return []
+    vals = collections.defaultdict(dict)
+    for r in csv.DictReader(open(os.path.join(d, "Nutrient_Amount.csv"), encoding="utf-8-sig")):
+        v = num(r["Nutrient_Amount"])
+        if v is not None:
+            vals[r["Food_Code"]]["u" + r["Nutrient_Code"]] = v
+    out = []
+    for r in csv.DictReader(open(os.path.join(d, "Food_Name.csv"), encoding="utf-8-sig")):
+        sci = (r.get("ScientificName") or "").strip()
+        if not sci or (r.get("USDA_NDB_Code") or "").strip():
+            continue
+        grp = "%02d00" % int(r["CNF_Food_Group_Code"]) if (r.get("CNF_Food_Group_Code") or "").isdigit() else ""
+        cls, raw = classify(grp, r["Food_Description_EN"])
+        v = vals.get(r["Food_Code"], {})
+        n = {}
+        for unum, code in USDA_NUTR.items():
+            if "u" + unum in v:
+                n[code] = v["u" + unum] * 1000 if code in USDA_G_TO_MG else v["u" + unum]
+        if "u506" in v and "u507" in v:
+            n["saa"] = (v["u506"] + v["u507"]) * 1000
+        if "u508" in v and "u509" in v:
+            n["aaa"] = (v["u508"] + v["u509"]) * 1000
+        for a_, b_ in (("la", ("u675", "u618")), ("ala", ("u851", "u619"))):
+            for u in b_:
+                if u in v:
+                    n[a_] = v[u]
+                    break
+        if cls and n:
+            out.append({"id": "cnf:" + r["Food_Code"], "src": "Canadian Nutrient File", "name": sci, "cls": cls, "raw": raw,
+                        "desc": r["Food_Description_EN"], "n": {k: sig(x) for k, x in n.items()}})
+    return out
+
+
+COFID_COLS = {"1.3 Proximates": {"Water (g)": "water", "Protein (g)": "prot", "Fat (g)": "fat", "Carbohydrate (g)": "carb",
+                                 "Energy (kcal) (kcal)": "kcal", "Total sugars (g)": "sugar", "AOAC fibre (g)": "fiber"},
+              "1.4 Inorganics": {"Sodium (mg)": "na", "Potassium (mg)": "k", "Calcium (mg)": "ca", "Magnesium (mg)": "mg",
+                                 "Phosphorus (mg)": "p", "Iron (mg)": "fe", "Copper (mg)": "cu", "Zinc (mg)": "zn",
+                                 "Chloride (mg)": "cl", "Manganese (mg)": "mn", "Selenium (µg)": "se", "Iodine (µg)": "iod"},
+              "1.5 Vitamins": {"Retinol (µg)": "ret", "Vitamin D (µg)": "vitd", "Vitamin E (mg)": "vite",
+                               "Vitamin K1 (µg)": "vitk", "Thiamin (mg)": "b1", "Riboflavin (mg)": "b2", "Niacin (mg)": "b3",
+                               "Vitamin B6 (mg)": "b6", "Vitamin B12 (µg)": "b12", "Folate (µg)": "fol",
+                               "Pantothenate (mg)": "b5", "Biotin (µg)": "biot", "Vitamin C (mg)": "vitc"}}
+
+
+def cofid_entries():
+    """UK Composition of Foods. It gives no Latin names, so only the foods hand-linked in cofid_names.csv are read."""
+    import openpyxl
+    p = os.path.join(RAW, "other", "cofid.xlsx")
+    if not os.path.exists(p):
+        return []
+    links = {r["food_code"]: r for r in csv.DictReader(open(os.path.join(HERE, "cofid_names.csv"), encoding="utf8"))}
+    wb = openpyxl.load_workbook(p, read_only=True)
+    got = collections.defaultdict(dict)
+    names = {}
+    for sheet, cols in COFID_COLS.items():
+        rows = list(wb[sheet].iter_rows(values_only=True))
+        head = [str(c).strip() if c is not None else "" for c in rows[0]]
+        for r in rows[3:]:
+            code = str(r[0]).strip() if r[0] else ""
+            if code not in links:
+                continue
+            names[code] = str(r[1])
+            for h, c in cols.items():
+                if h in head:
+                    v = num(r[head.index(h)])
+                    if v is not None:
+                        got[code][c] = sig(v)
+    return [{"id": "cofid:" + c, "src": "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
+             "name": links[c]["latin_name"], "cls": links[c]["part"], "raw": True, "desc": names[c], "n": n} for c, n in got.items()]
+
+
+def kalac_entries():
+    """Kalač (2016) Edible Mushrooms, Tables 2.1 and 2.2. Proximate figures are per 100 g dry matter. Where a row also
+    gives the dry matter share of the fresh mushroom, the row is turned into fresh weight. A species with no
+    dry matter share on any row stays on a dry-weight basis and is marked so."""
+    p = os.path.join(RAW, "kalac", "k16.txt")
+    if not os.path.exists(p):
+        return []
+    lines = open(p, encoding="utf8").read().replace("\x0c", "").split("\n")
+    data = re.compile(r"^(?P<name>.*?)\s{2,}(?P<v>(?:[\d.]+|–)(?:\s+(?:[\d.]+|–)){5})(?:\s+(?P<ref>\S.*))?$")
+    rows, cur, need, on = collections.defaultdict(list), None, False, False
+    for ln in lines:
+        if re.match(r"^Table 2\.[12] Dry matter content", ln):
+            on = True
+            continue
+        if re.match(r"^\s*Table 2\.3 ", ln) or re.match(r"^\s*2\.2\s+Proteins", ln):
+            on = False
+        if not on:
+            continue
+        m = data.match(ln)
+        name = (m.group("name") if m else ln).rstrip()
+        indent = len(name) - len(name.lstrip())
+        t = name.strip()
+        if t and indent < 12 and len(t) < 40:
+            w = t.split()
+            if re.match(r"^[A-Z][a-z]+$", w[0]) and not t.startswith(("Species", "Table", "Edible", "Dry", "Reference")):
+                if len(w) >= 2 and re.match(r"^[a-z-]+$", w[1]):
+                    cur, need = w[0] + " " + w[1], False
+                elif len(w) == 1:
+                    cur, need = w[0], True
+            elif need and re.match(r"^[a-z-]+$", w[0]) and w[0] not in ("var", "syn", "matter", "protein", "fat"):
+                full = cur + " " + w[0]
+                rows[full].extend(rows.pop(cur, []))
+                cur, need = full, False
+        if m and cur:
+            rows[cur].append([None if x == "–" else float(x) for x in m.group("v").split()])
+    out = []
+    for sp, rs in rows.items():
+        if " " not in sp:
+            continue
+        fresh = [r for r in rs if r[0]]
+        if fresh:
+            def avg(f):
+                xs = [f(r) for r in fresh if f(r) is not None]
+                return sig(sum(xs) / len(xs)) if xs else None
+            n = {"water": avg(lambda r: 100 - r[0]), "prot": avg(lambda r: r[0] * r[1] / 100 if r[1] is not None else None),
+                 "fat": avg(lambda r: r[0] * r[2] / 100 if r[2] is not None else None),
+                 "carb": avg(lambda r: r[0] * r[4] / 100 if r[4] is not None else None),
+                 "kcal": avg(lambda r: r[5] / 10 if r[5] is not None else None)}
+            e = {"desc": f"the fresh mushroom, average of {len(fresh)} sample{'s' if len(fresh) != 1 else ''}"}
+        else:
+            def avg(i):
+                xs = [r[i] for r in rs if r[i] is not None]
+                return sig(sum(xs) / len(xs)) if xs else None
+            n = {"prot": avg(1), "fat": avg(2), "carb": avg(4)}
+            e = {"desc": f"the dried mushroom, per 100 g of dry weight, average of {len(rs)} sample{'s' if len(rs) != 1 else ''}", "dry": True}
+        e.update({"id": "kalac16:" + sp, "src": "Kalač 2016, Edible Mushrooms: Chemical Composition and Nutritional Value",
+                  "name": sp, "cls": "mush", "raw": True, "n": {k: v for k, v in n.items() if v is not None}})
+        out.append(e)
+    return out
+
+
+TIERS = [
+    ("A cut the plant survives", "Leaves and shoots picked from a living plant. The plant is wounded and lives.",
+     lambda g, d: g == "1100" and re.search(r"\b(leaves|leaf|greens|lettuce|spinach|kale|chard|cress|parsley|shoots|tips)\b", d)),
+    ("Seeds, nuts, grains and pulses", "A seed is a plant that has not started growing. Eating it ends it; the parent plant is not harmed.",
+     lambda g, d: g in ("1200", "1600", "2000")),
+    ("The whole plant is killed", "Roots, bulbs and tubers. Lifting them ends the plant.",
+     lambda g, d: g == "1100" and "seed" not in d and re.search(r"\b(roots?|carrots?|beets?|potato(es)?|yam|onions?|garlic|radish(es)?|turnips?|parsnips?|cassava|taro|leeks?)\b", d)),
+    ("Taken from a kept animal", "Milk and eggs. Nothing is killed for them, but the animal is kept.",
+     lambda g, d: g == "0100" and re.match(r"^(milk, (whole|sheep|goat)|egg, whole, raw)", d)),
+    ("An animal is killed", "Fish, shellfish and meat.",
+     lambda g, d: g in ("1500", "0500", "1000", "1300", "1700")),
+]
+
+
+def fallback(codes):
+    """For each nutrient, the richest raw foods in each group of foods that fail the page's rules, least harm first."""
+    out = []
+    for name, why, test in TIERS:
+        top = {}
+        pool = []
+        for ndb, (r, v) in USDA_RAW.items():
+            d = r[2].lower()
+            if NOT_RAW.search(d) or re.search(r"toasted|sprouted|oil|butter|flour|meal|paste", d) \
+                    or not re.search(r"\braw\b|^(nuts|seeds|milk),", d) or not test(r[1], d):
+                continue
+            n = {}
+            for unum, code in USDA_NUTR.items():
+                if "u" + unum in v:
+                    n[code] = v["u" + unum] * 1000 if code in USDA_G_TO_MG else v["u" + unum]
+            if "u506" in v and "u507" in v:
+                n["saa"] = (v["u506"] + v["u507"]) * 1000
+            if "u508" in v and "u509" in v:
+                n["aaa"] = (v["u508"] + v["u509"]) * 1000
+            if "u618" in v:
+                n["la"] = v.get("u675", v["u618"])
+            if "u619" in v:
+                n["ala"] = v.get("u851", v["u619"])
+            if ndb in IOD_ALL:
+                n["iod"] = IOD_ALL[ndb]
+            pool.append((r[2], n))
+        for c in codes:
+            best = sorted((x for x in pool if x[1].get(c, 0) > 0), key=lambda x: -x[1][c])[:6]
+            if best:
+                top[c] = [[d, sig(n[c])] for d, n in best]
+        out.append({"name": name, "why": why, "top": top})
+    return out
+
+
+IOD_ALL = {}
+
+
 def gbif_keys(entries):
     """Attach GBIF name keys so old and new Latin names for one species still meet.
     Answers are kept in gbif_names.json, so a rerun only looks up names it has not seen."""
@@ -377,12 +596,14 @@ def gbif_keys(entries):
 
 
 def main():
-    entries = usda_entries() + wafct_entries() + biofoodcomp_entries() + duke_entries()
+    entries = usda_entries() + cnf_entries() + wafct_entries() + biofoodcomp_entries() + cofid_entries() + kalac_entries() + duke_entries()
+    IOD_ALL.update(iodine_by_ndb())
     manual = {r["reference_id"] for r in csv.DictReader(open(os.path.join(HERE, "manual_map.csv"), encoding="utf8"))}
     entries = [e for e in entries if (e["n"] or e.get("ppm")) and (e["cls"] or e["id"] in manual)]
     gbif_keys(entries)
     ref = {"about": "Per 100 g fresh weight of the food as analysed. Built by make_reference.py; do not edit by hand.",
-           "nutrients": [{"code": c, "label": l, "unit": u} for c, l, u in NUTRIENTS], "entries": entries}
+           "nutrients": [{"code": c, "label": l, "unit": u} for c, l, u in NUTRIENTS], "entries": entries,
+           "fallback": fallback(CODES)}
     with open(os.path.join(HERE, "reference.json"), "w", encoding="utf8") as f:
         json.dump(ref, f, ensure_ascii=False, separators=(",", ":"))
     by = collections.Counter((e["src"], e["cls"]) for e in entries)
