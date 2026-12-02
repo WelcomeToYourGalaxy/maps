@@ -63,7 +63,7 @@
   <header>
     <h1>Invasion of non-humans</h1>
     <button id="fold" type="button" title="Fold the list of layers up, or open it">Fold up ▴</button>
-    <p class="lede">The ground and water people have taken over, the species they carried with them, the poisons sprayed against those species, and the protected places drawn, undone and mined around. Tick a row to draw it; click the map for what is there.</p>
+    <p class="lede">The ground and water people have taken over, the species they carried with them, the poisons sprayed against those species, the protected places drawn, undone and mined around, and the laws that hold them in place. Tick a row to draw it; click the map for what is there.</p>
     <p class="lede now" id="now"></p>
   </header>
   <div class="scroll" id="nh-panel"></div>
@@ -332,6 +332,28 @@
 .nh-pop .lst{max-height:220px;overflow:auto;margin-top:5px;border-top:1px solid #28303A;padding-top:4px}
 .nh-pop .lst div{padding:1px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 .nh-pop .note{font-size:10.5px;color:#8A939D;margin-top:6px}
+.maplibregl-popup.nh-pop:has(.nh-law){max-width:min(540px,94vw)!important}
+.maplibregl-popup.nh-pop .maplibregl-popup-content:has(.nh-law){max-width:none;max-height:min(62vh,600px);background:rgba(16,21,28,.985)}
+.nh-law p{margin:5px 0}
+.nh-law details.law-e{border-top:1px solid #28303A;padding:5px 0}
+.nh-law details.law-e>summary{cursor:pointer;display:flex;gap:7px;align-items:flex-start;color:#F2EEE4;font-size:12.5px;list-style:none}
+.nh-law details.law-e>summary::-webkit-details-marker{display:none}
+.nh-law details.law-e>summary i{flex:0 0 auto;width:10px;height:10px;border-radius:50%;margin-top:4px}
+.nh-law details>summary{cursor:pointer;color:#C9CFD6;margin-top:4px}
+.nh-law .law-meta,.nh-law .law-y{font-size:10.5px;color:#8A939D}
+.nh-law .law-rate{border-left:3px solid;padding:3px 0 3px 8px;margin:5px 0}
+.nh-law .law-h{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9AA3AD;margin:9px 0 2px}
+.nh-law .law-ev{margin:3px 0}
+.nh-law .law-ref{font-size:10px;text-decoration:none}
+.nh-law ol.law-src{margin:2px 0 6px;padding-left:20px;font-size:11px}
+.nh-law .law-see{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nh-law .law-see span{font-size:10.5px;color:#8A939D}
+.nh-law .lst{max-height:260px}
+.nh .nh-law .lst{max-height:300px;overflow:auto;font-size:11px}
+.nh .nh-law a{color:#9CC9DA}
+.nh-law .law-pick{display:block;font-size:11px;color:#A9B1BA;margin:2px 0}
+.nh-law select{font:inherit;font-size:11px;background:#151B23;color:#E9E4D8;border:1px solid #333D49;border-radius:3px;padding:1px 3px;max-width:100%}
+.nh .law-btn{font:inherit;font-size:11px;background:#151B23;color:#C9CFD6;border:1px solid #333D49;border-radius:3px;padding:2px 8px;cursor:pointer}
 .nh-pop input[type=search]{font:inherit;font-size:11px;background:#151B23;color:#E9E4D8;border:1px solid #333D49;border-radius:3px;padding:2px 4px;width:100%;box-sizing:border-box;margin-top:5px}
 `;
 
@@ -689,7 +711,10 @@
       { sec: "pa", t: "Protected areas, their undoing and extraction around them", items: [
         { sub: "areas", t: "Protected areas", items: ["pa", "gsn"] },
         { sub: "changed", t: "How much people have changed them, and protection taken away", items: ["papress", "paddd"] },
-        { sub: "threats", t: "Threats inside and near protected areas", items: ["mines", "oilgas", "paxin", "conc"] },
+        // Round nh14 (asked 2 December): the legal threats, and the old
+        // threats subsection renamed to say they are the physical ones.
+        { sub: "legal", t: "Legal threats inside and near protected areas", items: ["lawrun", "lawlist", "lawlive", "whdanger"] },
+        { sub: "threats", t: "Physical threats inside and near protected areas", items: ["mines", "oilgas", "paxin", "conc"] },
       ] },
     ];
     const root = document.createElement("div");
@@ -863,6 +888,20 @@
       if (!html) { popup.remove(); return; }
       holder.innerHTML = html;
       for (const { p } of boxes) if (p.wire) p.wire(holder);
+      // A box taller than the room above or below its point is brought wholly
+      // into view by moving the map under it (round nh14).
+      requestAnimationFrame(() => {
+        if (n !== clickSeq || !popup || !popup.isOpen()) return;
+        popup.setLngLat(popup.getLngLat());
+        const el = popup.getElement();
+        if (!el) return;
+        const r = el.getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect();
+        const pad = (map.getPadding && map.getPadding()) || {};
+        const left = mr.left + (pad.left || 0) + 8, right = mr.right - 8, top = mr.top + 8, bottom = mr.bottom - (pad.bottom || 0) - 8;
+        const dy = r.top < top ? r.top - top : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : 0;
+        const dx = r.left < left ? r.left - left : r.right > right ? Math.min(r.right - right, r.left - left) : 0;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) map.panBy([dx, dy], { duration: 300 });
+      });
     });
 
     function table(rows) {
@@ -2341,6 +2380,307 @@
       },
     });
 
+    /* =====================================================================
+       LEGAL THREATS INSIDE AND NEAR PROTECTED AREAS
+       Round nh14 (asked 2 December): the laws that hold protected and public
+       lands in place, what has been done to each and by whom. Four rows:
+       hand-written rundowns, every law on record, what is moving now, and
+       the World Heritage sites listed as in danger.
+       ===================================================================== */
+    const PAL = opts.paLaws || "https://welcometoyourgalaxy.github.io/maps/pa-laws/";
+    const RATE = { 5: ["#9A5878", "Being undone now"], 4: ["#D08A9C", "Under active attack"], 3: ["#B9A6C9", "Contested"], 2: ["#7DC6DC", "Holding"], 1: ["#1E6FA8", "Stable"] };
+    const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+    // Opens another row of this map from inside a box.
+    function seeButtons(ids) {
+      const ps = (ids || []).map((i) => parts.find((x) => x.id === i)).filter(Boolean);
+      return ps.length ? `<div class="law-see"><span>On this map:</span>${ps.map((x) => `<button type="button" data-see="${esc(x.id)}" title="Tick this row">${esc(x.title.replace(/\s*\(.*$/, "").slice(0, 64))}</button>`).join("")}</div>` : "";
+    }
+    function wireSee(holder) {
+      for (const b of holder.querySelectorAll("[data-see]")) b.addEventListener("click", () => {
+        const x = parts.find((q) => q.id === b.dataset.see);
+        if (!x) return;
+        const el = root.querySelector(`[data-part="${x.id}"]`);
+        for (let n = el; n && n !== root; n = n.parentElement) if (n.classList && (n.classList.contains("nh-sec") || n.classList.contains("nh-sub"))) n.classList.add("open");
+        toggle(x, true);
+        b.textContent = "✓ " + b.textContent.replace(/^✓ /, "");
+      });
+    }
+    // PADDDtracker's point events, country by country (the same copy the
+    // PADDDtracker row draws), for the record of past undoings.
+    let padddReady = null;
+    function padddByCountry() {
+      if (!padddReady) padddReady = Promise.all([json(NH + "paddd.json"), json(NH + "paddd_events.geojson")]).then(([meta, gj]) => {
+        const by = {};
+        for (const f of gj.features || []) { const q = f.properties || {}; if (q.ISO3166) (by[q.ISO3166] = by[q.ISO3166] || []).push(q); }
+        return { meta, by };
+      }).catch((e) => { padddReady = null; throw e; });
+      return padddReady;
+    }
+    function padddHtml(D, iso) {
+      const ev = D.by[iso] || [];
+      const tail = ` PADDDtracker's record ends in 2021; ${num(D.meta.outlines)} more events are mapped only as outlines and are not counted here.`;
+      if (!ev.length) return `<div class="note">None of PADDDtracker's ${num(D.meta.events)} point events is in this country.${tail}</div>` + seeButtons(["paddd"]);
+      const kinds = (l) => ["Downgrade", "Downsize", "Degazette"].map((k) => [k, l.filter((q) => q.EventType === k).length]).filter((x) => x[1]).map(([k, n]) => `${num(n)} ${k.toLowerCase()}${n === 1 ? "" : "s"}`).join(", ");
+      const en = ev.filter((q) => q.EnactedPro === "Enacted"), pr = ev.filter((q) => q.EnactedPro === "Proposed"), rev = ev.filter((q) => q.Reversal === "Y");
+      const yrs = en.map((q) => Number(q.YearPADDD)).filter((y) => y > 0);
+      const causes = {};
+      for (const q of ev) if (q.Cause && q.Cause !== "Null") causes[q.Cause] = (causes[q.Cause] || 0) + 1;
+      const line = (q) => `<div>${esc(q.allnames || q.primarynam || "unnamed")}: ${esc(String(q.EventType).toLowerCase())}${Number(q.YearPADDD) > 0 ? `, ${esc(q.YearPADDD)}` : ""}${q.Cause && q.Cause !== "Null" ? `, ${esc(q.Cause.toLowerCase())}` : ""}${q.Reversal === "Y" ? ` (reversed${Number(q.YR_Reverse) > 0 ? ` ${esc(q.YR_Reverse)}` : ""})` : ""}</div>`;
+      return table([
+        ["Enacted", en.length ? `${kinds(en)}${yrs.length ? `; ${Math.min(...yrs)} to ${Math.max(...yrs)}` : ""}` : "none"],
+        ["Proposed", pr.length ? kinds(pr) : "none"],
+        ["Reversed", rev.length ? `${num(rev.length)} of them later undone` : "none recorded"],
+        ["Causes given", Object.entries(causes).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${esc(k.toLowerCase())} ${num(n)}`).join(", ")],
+      ]) + (pr.length ? `<details><summary>The ${num(pr.length)} proposed (protection that someone has formally tried to remove)</summary><div class="lst">${pr.map(line).join("")}</div></details>` : "") +
+        `<details><summary>All ${num(ev.length)} events</summary><div class="lst">${ev.slice().sort((a, b) => Number(b.YearPADDD) - Number(a.YearPADDD)).map(line).join("")}</div></details>` +
+        `<div class="note">${tail.trim()}</div>` + seeButtons(["paddd"]);
+    }
+
+    /* ---- 1. the rundowns ---- */
+    function rundownHtml(e, scale) {
+      const S = e.sources || [];
+      const ref = (i) => S[i - 1] ? ` <a class="law-ref" href="${esc(S[i - 1][1])}" target="_blank" rel="noopener" title="${esc(S[i - 1][0])}">[${i}]</a>` : "";
+      const rows = (list) => list.map(([y, t, s]) => `<div class="law-ev"><b>${esc(y)}</b> ${esc(t)}${ref(s)}</div>`).join("");
+      const c = RATE[e.rating] || RATE[3];
+      return `<details class="law-e"${e._open ? " open" : ""}><summary><i style="background:${c[0]}"></i><span>${esc(e.law)}</span></summary>` +
+        `<div class="law-meta">${esc(e.jur)} · ${esc(e.level)}${e.year ? ` · since ${esc(e.year)}` : ""}</div>` +
+        `<div class="law-rate" style="border-color:${c[0]}"><b>${e.rating} of 5: ${esc(c[1])}.</b> ${esc(e.why)}</div>` +
+        `<p>${esc(e.does)}</p>` +
+        (e.past.length ? `<div class="law-h">Threats so far</div>${rows(e.past)}` : "") +
+        `<div class="law-h">Undoings, reversals and re-enactments</div>${e.undo.length ? rows(e.undo) : `<div class="law-ev">None found in the sources read.</div>`}` +
+        (e.future.length ? `<div class="law-h">What is coming</div>${e.future.map((t, i) => `<div class="law-ev">${esc(t)}${ref(e.future_src[i])}</div>`).join("")}` : "") +
+        `<div class="law-h">People on record</div>${e.people.length ? e.people.map(([n, role, did, s]) => `<div class="law-ev"><b>${esc(n)}</b>, ${esc(role)}. ${esc(did)}${ref(s)}</div>`).join("") : `<div class="law-ev">No individual is named in the sources read for this entry.</div>`}` +
+        (e.entities.length ? `<div class="law-h">Companies, agencies and other bodies</div>${e.entities.map(([n, did, s]) => `<div class="law-ev"><b>${esc(n)}</b>. ${esc(did)}${ref(s)}</div>`).join("")}` : "") +
+        seeButtons(e.see) +
+        `<div class="law-h">Sources</div><ol class="law-src">${S.map(([t, u]) => `<li>${link(u, t)}</li>`).join("")}</ol>` +
+        `<button type="button" class="law-go" data-go="${e.lon},${e.lat}">Go to ${esc(e.place)}</button></details>`;
+    }
+    part({
+      id: "lawrun", sec: "pa", title: "The laws holding protected and public lands in place, and who is undoing them: rundowns by jurisdiction",
+      copy: "Written by hand from court filings, official registers and press reports on the date shown in the row; it does not update itself. Each sentence carries the number of its source.",
+      about: `<p>For each law: what it holds in place, a rating of how threatened it is, the threats so far, where it has been undone, reversed or re-enacted, what is coming, and the people, companies and agencies on record as having acted against it, each sentence with its source. Countries are coloured by their most threatened law; a dot marks the place an entry is about, or the capital where a law covers the whole country. Click a country or a dot, or choose from the list.</p>
+<p>The rating is this map's own reading of the record cited, on five steps: 5, being undone now (a repeal, cut or opening has been enacted or is in formal process); 4, under active attack (a bill, order, case or official proposal is pending); 3, contested (weakened and repaired in turn); 2, holding; 1, stable. People are named only for acts a source records: a signature, a sponsored bill, an order, a stated position. Nobody is named on a guess about what they might do.</p>
+<p>This is a first set, not the world: the row's own line says how many laws and jurisdictions are written up. A country left grey has no rundown yet; its box still gives PADDDtracker's record of protection removed or proposed for removal there, and the two rows below list its laws and what is moving now.</p>`,
+      async build(p) {
+        const [d, names] = await Promise.all([json(PAL + "rundowns.json"), countries()]);
+        p.d = d; p.names = names;
+        const E = d.entries || [];
+        const top = {};
+        for (const e of E) if (e.iso3) top[e.iso3] = Math.max(top[e.iso3] || 0, e.rating);
+        const fill = ["match", ["get", "iso3"]];
+        for (const [iso, r] of Object.entries(top)) fill.push(iso, RATE[r][0]);
+        fill.push("#3A4350");
+        addLayer(p, { id: "lawrun-fill", type: "fill", source: "countries", paint: { "fill-color": fill, "fill-opacity": ["case", ["in", ["get", "iso3"], ["literal", Object.keys(top)]], 0.62, 0.16] } }, firstAbove());
+        addLayer(p, { id: "lawrun-edge", type: "line", source: "countries", paint: { "line-color": EDGE, "line-width": 0.6, "line-opacity": 0.8 } });
+        addSource("lawrun-pts", { type: "geojson", data: { type: "FeatureCollection", features: E.map((e) => ({ type: "Feature", geometry: { type: "Point", coordinates: [e.lon, e.lat] }, properties: { id: e.id, rating: e.rating } })) } });
+        const pc = ["match", ["get", "rating"]];
+        for (const r of [5, 4, 3, 2, 1]) pc.push(r, RATE[r][0]);
+        pc.push("#8A8F98");
+        const lid = dots(p, id("lawrun-pts"), pc, { radius: ["interpolate", ["linear"], ["zoom"], 1, 3.6, 5, 5.5, 9, 8] });
+        map.setPaintProperty(lid, "circle-stroke-color", "rgba(240,236,228,.85)");
+        map.setPaintProperty(lid, "circle-stroke-width", 1);
+        // The list: every entry, by jurisdiction.
+        const box = bodyOf(p);
+        const l = document.createElement("label");
+        l.className = "nh-ctl";
+        const jur = [...new Set(E.map((e) => e.jur))].sort();
+        l.innerHTML = `Read <select><option value="">choose a law…</option>${jur.map((j) => `<optgroup label="${esc(j)}">${E.filter((e) => e.jur === j).map((e) => `<option value="${esc(e.id)}">${e.rating}/5 · ${esc(e.law.slice(0, 70))}</option>`).join("")}</optgroup>`).join("")}</select>`;
+        box.appendChild(l);
+        l.querySelector("select").addEventListener("change", (ev) => {
+          const e = E.find((x) => x.id === ev.target.value);
+          if (!e) return;
+          if (popup) popup.remove();      // an open box would swallow the click made below
+          map.flyTo({ center: [e.lon, e.lat], zoom: Math.max(map.getZoom(), e.level === "National" || e.level === "International" ? 3.4 : 5.2) });
+          map.once("moveend", () => map.fire("click", { lngLat: new ml.LngLat(e.lon, e.lat), point: map.project([e.lon, e.lat]) }));
+        });
+        const counts = [5, 4, 3, 2, 1].map((r) => [RATE[r][0], `${r}: ${RATE[r][1].toLowerCase()} (${E.filter((e) => e.rating === r).length})`]);
+        keyBox(p).innerHTML = keyHtml([["", "how threatened each law is, this map's reading of the record", "h"]].concat(counts, [["#3A4350", "no rundown written yet"]]));
+        stateOf(p, `${E.length} laws in ${jur.length} jurisdictions, written up ${d.compiled}`);
+        padddByCountry().catch(() => {});
+      },
+      async box(f) {
+        const E = this.d.entries, q = f.properties || {};
+        let list, title, iso = null;
+        if (q.id) {
+          const e = E.find((x) => x.id === q.id);
+          list = E.filter((x) => x.jur === e.jur);
+          list.forEach((x) => { x._open = x.id === e.id; });
+          title = e.jur; iso = e.iso3 || null;
+        } else {
+          iso = q.iso3;
+          list = E.filter((x) => x.iso3 === iso).sort((a, b) => b.rating - a.rating);
+          list.forEach((x, i) => { x._open = list.length === 1 && i === 0; });
+          title = q.name || this.names[iso] || iso;
+        }
+        let paddd = "";
+        if (iso) { try { paddd = `<div class="law-h">Protection already removed or proposed for removal here (PADDDtracker)</div>` + padddHtml(await padddByCountry(), iso); } catch (e) { paddd = `<div class="note">PADDDtracker's record could not be read: ${esc(e.message)}</div>`; } }
+        return `<div class="nh-law"><h3>${esc(title)}</h3><div class="src">Laws holding protected and public lands in place; rundowns written ${esc(this.d.compiled)}</div>` +
+          (list.length ? list.map((e) => rundownHtml(e, this.d.scale)).join("") : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "Every protected-area and public-land law on record", and bills and news in the row "Moving now".</div>`) +
+          paddd + (iso ? `<div class="more">${link(`https://www.protectedplanet.net/country/${iso}`, "Every protected area in this country, on Protected Planet")}</div>` + seeButtons(["lawlist", "lawlive", "pa"]) : seeButtons(["whdanger"])) + `</div>`;
+      },
+      wire(holder) {
+        if (!holder.querySelector(".nh-law")) return;
+        wireSee(holder);
+        for (const b of holder.querySelectorAll("[data-go]")) b.addEventListener("click", () => { const [x, y] = b.dataset.go.split(",").map(Number); map.flyTo({ center: [x, y], zoom: Math.max(map.getZoom(), 6.5) }); });
+      },
+    });
+
+    /* ---- 2. every law on record ---- */
+    part({
+      id: "lawlist", sec: "pa", title: "Every protected-area and public-land law on record, by country, state and province (FAOLEX and Climate Change Laws of the World)",
+      copy: "Drawn from a copy of the law atlas behind the Laws on Paper map (FAOLEX; Climate Change Laws of the World), cut to protected areas and public land and remade when that atlas is.",
+      about: `<p>The laws, decrees, regulations, orders and policies catalogued for each country, and for each state or province that has its own record, whose titles name a protected area, a kind of protected area (national park, nature reserve, sanctuary, wilderness, conservation area, national monument, Ramsar site, World Heritage site, Natura 2000 site, Indigenous land and the like, in English, French, Spanish, Portuguese, German and Italian) or public land (public, state or Crown land, national and state forests, the public domain, commons). That covers the acts that create the systems and the single orders that draw, enlarge, shrink or cancel one park or reserve. Countries are shaded by how many are on record; dots are states and provinces. Click for the list; every title opens its record at the source.</p>
+<p>The count shows what has been catalogued, not what is enforced, and a title that does not use one of those words is missed: a mining or planning law that reaches into parks will not be here unless its title says so. The full law atlas, every subject, is in the Laws on Paper map. FAOLEX's record is nearly complete for national law and thin for states, provinces and local government; city and county law is not in it at all.</p>
+<p>Sources: FAOLEX, Food and Agriculture Organization of the United Nations; Climate Change Laws of the World, Grantham Research Institute and Climate Policy Radar (CC BY).</p>`,
+      async build(p) {
+        const [ix] = await Promise.all([json(PAL + "index.json"), countries()]);
+        p.ix = ix;
+        const vals = {};
+        for (const [iso, v] of Object.entries(ix.nat)) if (iso.length === 3) vals[iso] = v[0];
+        keyBox(p).innerHTML = shade(p, vals, (v) => num(v), "national laws on record naming protected areas or public land");
+        addSource("lawlist-sub", { type: "geojson", data: { type: "FeatureCollection", features: ix.sub.filter((s) => isFinite(s[3]) && isFinite(s[4])).map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s[3], s[4]] }, properties: { iso3: s[0], sub: s[1], n: s[2], country: s[5] } })) } });
+        dots(p, id("lawlist-sub"), POINT[0], { radius: ["interpolate", ["linear"], ["zoom"], 1, ["+", 1.6, ["*", 0.9, ["ln", ["+", 1, ["get", "n"]]]]], 6, ["+", 3, ["*", 1.4, ["ln", ["+", 1, ["get", "n"]]]]]] });
+        keyBox(p).innerHTML += keyHtml([[POINT[0], `a state or province with its own record (${num(ix.sub.length)}), sized by how many`]], true);
+        stateOf(p, `${num(ix.total)} laws in ${num(ix.jurisdictions)} jurisdictions, picked by title from ${num(ix.read)} catalogued`);
+        const g = document.createElement("div");
+        g.className = "nh-note";
+        g.innerHTML = `<button type="button" class="law-btn">International and regional instruments (${num(ix.global)})</button>`;
+        bodyOf(p).appendChild(g);
+        const gl = document.createElement("div");
+        gl.className = "nh-law";
+        gl.hidden = true;
+        g.appendChild(gl);
+        g.querySelector("button").addEventListener("click", async () => {
+          gl.hidden = !gl.hidden;
+          if (gl.hidden || gl.dataset.done) return;
+          gl.innerHTML = `<div class="note">reading…</div>`;
+          try { const d = await json(PAL + "_GLOBAL.json"); gl.innerHTML = p.listHtml(d.nat || [], "Treaties, EU law and other instruments above the country level"); gl.dataset.done = "1"; }
+          catch (e) { gl.innerHTML = `<div class="note">Could not be read: ${esc(e.message)}</div>`; }
+        });
+      },
+      listHtml(rows, label) {
+        const row = (r) => `<div data-t="${esc((r[0] + " " + r[1] + " " + r[2]).toLowerCase())}">${r[3] ? link(r[3], r[0]) : esc(r[0])} <span class="law-y">${esc([r[1], r[2], r[4] === "c" ? "CCLW" : "FAOLEX"].filter(Boolean).join(" · "))}</span></div>`;
+        return `<details class="law-e" open><summary><span>${esc(label)}: ${num(rows.length)}</span></summary><div class="lst law-rows">${rows.map(row).join("")}</div></details>`;
+      },
+      async box(f, ll) {
+        const q = f.properties || {}, iso = q.iso3;
+        if (!iso) return "";
+        const head = `<div class="nh-law"><h3>${esc(q.sub || q.name || (this.ix.nat[iso] || [])[3] || iso)}</h3><div class="src">Laws on record naming protected areas or public land (FAOLEX; Climate Change Laws of the World)</div>`;
+        let d;
+        try { d = await json(PAL + `${iso}.json`); } catch (e) { return head + `<div class="note">Nothing on record under these titles for this jurisdiction.</div></div>`; }
+        const subs = Object.entries(d.sub || {}).sort((a, b) => a[0].localeCompare(b[0]));
+        let body = "";
+        if (q.sub) body = this.listHtml((d.sub || {})[q.sub] || [], q.sub);
+        else body = (d.nat && d.nat.length ? this.listHtml(d.nat, "National") : `<div class="note">No national entry under these titles.</div>`) +
+          subs.map(([n, rows]) => this.listHtml(rows, n).replace(" open>", ">")).join("");
+        return head + `<input type="search" class="law-find" placeholder="Filter by word, year or type">` + body + seeButtons(["lawrun", "lawlive"]) + `</div>`;
+      },
+      wire(holder) {
+        const inp = holder.querySelector(".law-find");
+        if (!inp) return;
+        wireSee(holder);
+        inp.addEventListener("input", () => {
+          const w = inp.value.trim().toLowerCase();
+          for (const r of holder.querySelectorAll(".law-rows > div")) r.style.display = !w || r.dataset.t.includes(w) ? "" : "none";
+          if (w) for (const d of holder.querySelectorAll(".law-rows")) d.parentElement.open = true;
+        });
+      },
+    });
+
+    /* ---- 3. moving now ---- */
+    // Legislatures and registers that answer a browser directly. Others
+    // (the UK and Canadian parliaments among them) refuse, so are linked.
+    const FEEDS = {
+      USA: [{ name: "US Federal Register: rules, proposed rules, notices and presidential documents",
+        terms: ["national monument", "wilderness", "roadless", "national wildlife refuge", "public land order", "national park"],
+        url: (t) => `https://www.federalregister.gov/api/v1/documents.json?per_page=15&order=newest&conditions%5Bterm%5D=${encodeURIComponent(`"${t}"`)}&fields%5B%5D=title&fields%5B%5D=html_url&fields%5B%5D=publication_date&fields%5B%5D=type&fields%5B%5D=agency_names`,
+        rows: (j) => (j.results || []).map((r) => [r.title, r.html_url, r.publication_date, [r.type].concat(r.agency_names || []).join(" · ")]) }],
+      BRA: [{ name: "Brazil, Chamber of Deputies: bills and other proposals",
+        terms: ["unidade de conservação", "parque nacional", "terra indígena", "licenciamento ambiental", "floresta nacional", "reserva extrativista"],
+        url: (t) => `https://dadosabertos.camara.leg.br/api/v2/proposicoes?keywords=${encodeURIComponent(t)}&ordem=DESC&ordenarPor=id&itens=15`,
+        rows: (j) => (j.dados || []).map((r) => [`${r.siglaTipo} ${r.numero}/${r.ano}: ${r.ementa}`, `https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=${r.id}`, String(r.dataApresentacao || "").slice(0, 10), ""]) }],
+    };
+    const OTHER_TRACKERS = {
+      GBR: [["UK Parliament, bills", "https://bills.parliament.uk/?SearchTerm=national+park"]],
+      CAN: [["Parliament of Canada, LEGISinfo", "https://www.parl.ca/legisinfo/en/bills?text=park"]],
+      NZL: [["New Zealand Parliament, bills", "https://bills.parliament.nz/bills-proposed-laws?Tab=Current"]],
+      AUS: [["Parliament of Australia, bills", "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results"]],
+      USA: [["Congress.gov, public lands bills", "https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%2C%22subject%22%3A%22Public+Lands+and+Natural+Resources%22%7D"]],
+    };
+    const NEWS_Q = `("national park" OR "protected area" OR "nature reserve" OR "public land" OR "wildlife sanctuary") (law OR bill OR decree OR court OR repeal OR degazette OR mining)`;
+    part({
+      id: "lawlive", sec: "pa", live: true, title: "Moving now: bills, rules and news on protected and public lands, country by country",
+      about: `<p>Click a country for what is in motion there, read at the moment of the click. For the United States, the Federal Register's newest rules, proposed rules, notices and presidential documents on national monuments, wilderness, roadless areas, refuges, public land orders and national parks. For Brazil, the Chamber of Deputies' newest bills on conservation units, national parks, Indigenous lands and licensing. For every country, the last three months of press coverage of laws, bills, decrees and court cases on protected areas and public land, from GDELT, which reads news in over 65 languages.</p>
+<p>Only those two legislatures' services answer a web page directly. Other parliaments' bill trackers are linked from the box where this map knows one. No worldwide live register of bills exists; a bill that the press has not covered will not appear for other countries. The press search is by keyword and returns whatever matches, relevant or not.</p>
+<p>Sources: US Office of the Federal Register (federalregister.gov API); Câmara dos Deputados, Dados Abertos; the GDELT Project, DOC 2.0 API.</p>`,
+      async build(p) {
+        p.names = await countries();
+        addLayer(p, { id: "lawlive-fill", type: "fill", source: "countries", paint: { "fill-color": ["match", ["get", "iso3"], Object.keys(FEEDS), RAMP7[3], "#3A4350"], "fill-opacity": ["match", ["get", "iso3"], Object.keys(FEEDS), 0.5, 0.14] } }, firstAbove());
+        addLayer(p, { id: "lawlive-edge", type: "line", source: "countries", paint: { "line-color": EDGE, "line-width": 0.6, "line-opacity": 0.8 } });
+        keyBox(p).innerHTML = keyHtml([[RAMP7[3], "its register of bills or rules is read directly, with the press"], ["#3A4350", "press coverage only (click any country)"]]);
+        stateOf(p, "click a country; read at the moment of the click");
+      },
+      box(f) {
+        const q = f.properties || {}, iso = q.iso3, name = q.name || this.names[iso] || iso;
+        const feeds = FEEDS[iso] || [];
+        return `<div class="nh-law" data-live="${esc(iso)}" data-name="${esc(name)}"><h3>${esc(name)}: moving now</h3><div class="src">Read live at ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</div>` +
+          feeds.map((fd, i) => `<div class="law-h">${esc(fd.name)}</div><label class="law-pick">About <select data-feed="${i}">${fd.terms.map((t) => `<option>${esc(t)}</option>`).join("")}</select></label><div class="lst" data-feed-out="${i}"><div class="note">reading…</div></div>`).join("") +
+          ((OTHER_TRACKERS[iso] || []).length ? `<div class="law-h">Bill trackers to open</div>${OTHER_TRACKERS[iso].map(([t, u]) => `<div class="law-ev">${link(u, t)}</div>`).join("")}` : "") +
+          `<div class="law-h">In the press, last three months (GDELT)</div><div class="lst" data-news><div class="note">reading…</div></div>` + seeButtons(["lawrun", "lawlist"]) + `</div>`;
+      },
+      wire(holder) {
+        const el = holder.querySelector("[data-live]");
+        if (!el) return;
+        wireSee(holder);
+        const iso = el.dataset.live, name = el.dataset.name;
+        const list = (rows) => rows.length ? rows.map(([t, u, d, x]) => `<div>${link(u, String(t).slice(0, 260))} <span class="law-y">${esc([d, x].filter(Boolean).join(" · "))}</span></div>`).join("") : `<div class="note">Nothing returned for this.</div>`;
+        (FEEDS[iso] || []).forEach((fd, i) => {
+          const out = el.querySelector(`[data-feed-out="${i}"]`), sel = el.querySelector(`[data-feed="${i}"]`);
+          const run = () => { out.innerHTML = `<div class="note">reading…</div>`; json(fd.url(sel.value), 30000).then((j) => { out.innerHTML = list(fd.rows(j)); }).catch((e) => { out.innerHTML = `<div class="note">Could not be read just now: ${esc(e.message)}.</div>`; }); };
+          sel.addEventListener("change", run);
+          run();
+        });
+        const news = el.querySelector("[data-news]");
+        const word = { USA: "United States", TZA: "Tanzania", COD: "Congo" }[iso] || name;
+        const q = `${NEWS_Q} "${word.replace(/"/g, "")}"`;
+        const api = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&format=json&maxrecords=40&sort=datedesc&timespan=3months`;
+        fetch(api).then((r) => r.text()).then((t) => {
+          let j; try { j = JSON.parse(t); } catch (e) { throw new Error(t.slice(0, 90) || "no answer"); }
+          news.innerHTML = list((j.articles || []).map((a) => [a.title, a.url, String(a.seendate || "").replace(/^(\d{4})(\d{2})(\d{2}).*$/, "$1-$2-$3"), [a.domain, a.language].filter(Boolean).join(" · ")]));
+        }).catch((e) => {
+          news.innerHTML = `<div class="note">GDELT did not answer (${esc(e.message)}). It allows one request every five seconds; click the country again in a moment, or ${link(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&format=html&maxrecords=75&sort=datedesc&timespan=3months`, "open the search itself")}.</div>`;
+        });
+      },
+    });
+
+    /* ---- 4. World Heritage in danger ---- */
+    part({
+      id: "whdanger", sec: "pa", live: true, title: "World Heritage sites on the List of World Heritage in Danger (UNESCO)",
+      about: `<p>Every site now on the List of World Heritage in Danger, the one formal warning the World Heritage Convention can give a state: natural sites such as Virunga, and cultural and mixed ones. Each box gives the year it went on the list and opens UNESCO's page for it, where the Committee's decisions and the state's reports are filed. A site whose protection keeps being cut can be struck off the World Heritage List altogether, as Oman's Arabian Oryx Sanctuary was in 2007.</p>
+<p>Source: UNESCO World Heritage Centre, World Heritage List dataset, read live from data.unesco.org.</p>`,
+      async build(p) {
+        const j = await json(`https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records?limit=100&where=${encodeURIComponent('danger_list like "Y%"')}&select=${encodeURIComponent("name_en,category,states_names,danger_list,id_no,date_inscribed,geo_point_2d,area_hectares")}`, 40000);
+        const rows = (j.results || []).filter((r) => r.geo_point_2d);
+        if (!rows.length) throw new Error("UNESCO's service lists no site in danger just now");
+        addSource("whdanger", { type: "geojson", data: { type: "FeatureCollection", features: rows.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r.geo_point_2d.lon, r.geo_point_2d.lat] },
+          properties: { name: r.name_en, category: r.category, states: (r.states_names || []).join(", "), since: String(r.danger_list || "").replace(/^Y\s*/, ""), id_no: r.id_no, inscribed: r.date_inscribed, ha: r.area_hectares } })) } });
+        const CAT = { Natural: POINT[1], Mixed: POINT[3], Cultural: POINT[0] };
+        const col = ["match", ["get", "category"]];
+        for (const [k, c] of Object.entries(CAT)) col.push(k, c);
+        col.push("#8A8F98");
+        dots(p, id("whdanger"), col, { radius: ["interpolate", ["linear"], ["zoom"], 1, 3.2, 5, 5, 9, 7.5] });
+        const n = (k) => rows.filter((r) => r.category === k).length;
+        keyBox(p).innerHTML = keyHtml(Object.entries(CAT).map(([k, c]) => [c, `${k} (${n(k)})`]), true);
+        stateOf(p, `${rows.length} sites in danger${j.total_count > rows.length ? ` drawn of ${j.total_count} listed` : ""}, from UNESCO now`);
+      },
+      box(f) {
+        const q = f.properties;
+        return `<h3>${esc(q.name)}</h3><div class="src">On the List of World Heritage in Danger (UNESCO)</div>` +
+          table([["State", esc(q.states)], ["Kind", esc(q.category)], ["Inscribed", esc(q.inscribed)], ["In danger since", esc(q.since)], ["Area", q.ha ? `${num(q.ha)} ha` : null]]) +
+          `<div class="more">${link(`https://whc.unesco.org/en/list/${q.id_no}`, "UNESCO's page: decisions and state of conservation reports")}</div>`;
+      },
+    });
+
     render();
 
     const api = {
@@ -2538,6 +2878,7 @@
       griis: "introduced species by country", firsts: "first records of alien species", invacost: "costs of invasive species", pestuse: "pesticide use by country",
       pestgrid: "pesticides sprayed by ingredient", pestsea: "farm chemicals running into the sea", pestrisk: "pesticide pollution risk", pestco: "pesticide companies",
       plants_us: "US pesticide plants", plants_eu: "EU pesticide plants", pesttrade: "pesticide trade", panbans: "pesticide bans", bannedexp: "banned pesticides sold abroad",
+      lawrun: "the laws holding protected lands, and who is undoing them", lawlist: "every protected-area and public-land law on record", lawlive: "bills, rules and news moving now", whdanger: "World Heritage sites in danger",
       pa: "protected areas", gsn: "Global Safety Net", papress: "how much the land inside protected areas has changed", paddd: "protection taken away (PADDD)",
       mines: "mines near protected areas", oilgas: "oil and gas near protected areas", paxin: "oil, gas and coal projects inside protected areas",
       conc: "land licensed to companies (concessions)" };
