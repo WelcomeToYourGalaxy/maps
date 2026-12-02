@@ -141,6 +141,32 @@ def main():
             "static": open(os.path.join(ND, "static.html"), encoding="utf8").read(),
             "helpers": open(os.path.join(ND, "helpers.html"), encoding="utf8").read()}
     data["T"]["ref"] = targets.get("reference", {})
+    data["guide"] = open(os.path.join(ND, "guide.html"), encoding="utf8").read()
+    # Where each plant on the page lives without humans needed (see nutrition/make_wild.py).
+    import gzip
+    wn = os.path.join(ND, "wild_names.tsv.gz")
+    if os.path.exists(wn):
+        want = set()
+        for r in page_rows(html):
+            m = re.match(r"^([A-Z][a-z-]+)\s+(?:[x×]\s*)?([a-z][a-z-]+)", r[1] or "")
+            if m:
+                want.add(m.group(1) + " " + m.group(2))
+        idx = {}
+        with gzip.open(wn, "rt", encoding="utf8") as f:
+            for ln in f:
+                n, i = ln.rstrip("\n").split("\t")
+                if n in want:
+                    idx[n] = i
+        need = set(idx.values())
+        dist = {}
+        with gzip.open(os.path.join(ND, "wild_dist.tsv.gz"), "rt", encoding="utf8") as f:
+            for ln in f:
+                i, a_, b_ = ln.rstrip("\n").split("\t")
+                if i in need:
+                    dist[i] = [a_, b_]
+        data["W"] = {n: dist[i] for n, i in sorted(idx.items())}
+        areas = load("areas.json")
+        data["areas"] = {k: [v[0], v[1], ["GB" if c == "UK" else c for c in v[2]]] for k, v in areas.items()}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     block = (START + "\n<style id=\"nutrition-style\">\n" + open(os.path.join(ND, "panel.css"), encoding="utf8").read() + "</style>\n"
              "<script id=\"nutrition-data\" type=\"application/json\">" + blob + "</script>\n"

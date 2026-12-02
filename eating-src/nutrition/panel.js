@@ -41,11 +41,15 @@ function link(it) {
   return -1;
 }
 items.forEach(function (it) { it.nu = link(it); });
+// ---------- where each plant lives without humans needed ----------
+var AREAS = N.areas || {}, WILD = N.W || {}, PLANT = "ABCDEFGHIJN", areasOfC = {}, areasOfR = {};
+Object.keys(AREAS).forEach(function (a) { AREAS[a][2].forEach(function (c) { (areasOfC[c] = areasOfC[c] || []).push(a); var r = N.reg[c]; if (r) (areasOfR[r] = areasOfR[r] || {})[a] = 1; }); });
+items.forEach(function (it) { var w = WILD[binom(it.s)]; it.wa = w ? new Set((w[0] + "," + w[1]).split(",").filter(Boolean)) : null; });
 var linked = items.filter(function (it) { return it.nu >= 0; });
 var counted = linked.filter(function (it) { return N.P[it.nu].v.kcal !== undefined; });
 
 // ---------- settings, targets, units ----------
-var opt = { kcal: T.energy, kg: T.kg, units: "m", st: { E: true, S: true, Q: false }, scope: "", nohaz: false, wild: false, limits: true, next: true, off: {}, out: {} };
+var opt = { kcal: T.energy, kg: T.kg, units: "m", st: { E: true, S: true, Q: false }, scope: "?", nohaz: false, wild: true, limits: true, next: true, caps: true, cap: 500, day: 4000, block: 0, off: {}, out: {} };
 var cells = new Set();
 function target(code) { if (code === "kcal") return opt.kcal; if (T.min[code] !== undefined) return T.min[code]; if (T.perkg[code] !== undefined) return T.perkg[code] * opt.kg; return null; }
 var TCODES = Object.keys(T.min).concat(Object.keys(T.perkg));
@@ -56,14 +60,15 @@ function weight(g) {
   var lb = Math.floor(oz / 16), r = Math.round((oz - lb * 16) * 10) / 10; if (r >= 16) { lb++; r = 0; } return lb + " lb" + (r ? " " + r + " oz" : "");
 }
 function pctText(p) { return p > 0 && p < 1 ? "under 1%" : Math.round(p).toLocaleString() + "%"; }
-// One bar. The mark at 30% of the track is 100% of the target; the bar keeps going past it.
-// The track ends at 333%; a longer bar is cut there with a break mark and the true figure is in the text.
-function bar(pct, limPct, kind) {
-  var pos = function (p) { return Math.max(0, Math.min(100, p * 0.3)); };
+// One bar, drawn to scale against the longest bar in its table (top = that bar's percent, at least 100).
+// A mark shows 100% of the target; a second mark shows the upper limit when it falls inside the scale.
+function bar(pct, limPct, kind, top) {
+  top = Math.max(100, top || 100);
+  var pos = function (p) { return Math.max(0, Math.min(100, 100 * p / top)); };
   var over = limPct !== null && limPct !== undefined && pct > limPct;
-  var cls = over ? " over" : kind === "lim" ? " lim" : pct >= 99.5 ? " full" : "";
-  var h = '<span class="nbar' + cls + (pct > 333 ? " clip" : "") + '"><i style="width:' + pos(pct) + '%"></i><b class="t100" title="' + (kind === "lim" ? "The upper limit" : kind === "ref" ? "The reference amount" : "100% of the target") + '"></b>';
-  if (limPct !== null && limPct !== undefined && kind !== "lim" && limPct <= 333) h += '<b class="tlim" style="left:' + pos(limPct) + '%" title="The upper limit"></b>';
+  var cls = over ? " over" : kind === "lim" ? " lim" : pct >= 99 ? " full" : "";
+  var h = '<span class="nbar' + cls + '"><i style="width:' + pos(pct) + '%"></i><b class="t100" style="left:' + pos(100) + '%" title="' + (kind === "lim" ? "The upper limit" : kind === "ref" ? "The reference amount" : "100% of the target") + '"></b>';
+  if (limPct !== null && limPct !== undefined && kind !== "lim" && limPct <= top) h += '<b class="tlim" style="left:' + pos(limPct) + '%" title="The upper limit"></b>';
   return h + "</span>";
 }
 
@@ -81,9 +86,10 @@ function foodTable(p) {
   var rows = N.codes.filter(function (c) { return p.v[c] !== undefined; });
   if (rows.length) {
     h += '<table class="ntab"><thead><tr><th>Per ' + basis(p) + '</th><th>Amount</th><th colspan="2">Share of a day\'s target</th></tr></thead><tbody>';
+    var ftop = 100; rows.forEach(function (c) { var t = target(c); if (t) ftop = Math.max(ftop, 100 * p.v[c] / t); });
     rows.forEach(function (c) {
       var t = target(c), v = p.v[c], pct = t ? 100 * v / t : null;
-      h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(v) + " " + LAB[c][1] + "</td><td>" + (pct === null ? "" : pctText(pct)) + "</td><td>" + (pct === null ? "" : bar(pct, null)) + "</td></tr>";
+      h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(v) + " " + LAB[c][1] + "</td><td>" + (pct === null ? "" : pctText(pct)) + "</td><td>" + (pct === null ? "" : bar(pct, null, null, ftop)) + "</td></tr>";
     });
     h += "</tbody></table>";
     var miss = TCODES.filter(function (c) { return p.v[c] === undefined; }).map(function (c) { return LAB[c][0]; });
@@ -142,19 +148,28 @@ function simplex(c, A, types, b) {
 }
 
 // ---------- which foods are in play ----------
-function inScope(it, scope) {
+function hasAny(set, list) { for (var q = 0; q < list.length; q++) if (set.has(list[q])) return true; return false; }
+function inScope(it, o) {
+  var scope = o.scope;
   if (!scope) return true;
+  if (scope === "?") return false;
   if (scope === "F") return match(it);
   if (EVERYWHERE.indexOf(it.c) >= 0 && !it.cl.length) return true;
   if (scope === "S") { for (var q = 0; q < it.ce.length; q++) if (cells.has(it.ce[q])) return true; return false; }
-  if (scope[0] === "C") return it.cl.indexOf(scope.slice(2)) >= 0;
-  var r = scope.slice(2); return it.r === r || it.r === "WW" || it.cl.some(function (c) { return N.reg[c] === r; });
+  var code = scope.slice(2), rec, wildAreas;
+  if (scope[0] === "A") { var cs = AREAS[code] ? AREAS[code][2] : []; rec = it.cl.some(function (c) { return cs.indexOf(c) >= 0; }); wildAreas = [code]; }
+  else if (scope[0] === "C") { rec = it.cl.indexOf(code) >= 0; wildAreas = areasOfC[code] || []; }
+  else { rec = it.r === code || it.r === "WW" || it.cl.some(function (c) { return N.reg[c] === code; }); wildAreas = Object.keys(areasOfR[code] || {}); }
+  // Fungi, seaweeds and animal foods are counted where they have been recorded. A plant is counted where it
+  // is native or lives wild after being introduced; a planted one only when "a plant kept" is ticked.
+  if (PLANT.indexOf(it.c) < 0) return rec;
+  var wildHere = !!it.wa && hasAny(it.wa, wildAreas);
+  return o.wild ? wildHere : (wildHere || rec);
 }
 function pool(o) {
   var by = new Map();
   counted.forEach(function (it) {
-    if (!o.st[it.st] || (it.c === "O" && it.n === "Water") || o.out[it.nu] || (o.nohaz && it.haz) || !inScope(it, o.scope)) return;
-    if (o.wild && !it.ur.length && EVERYWHERE.indexOf(it.c) < 0) return;
+    if (!o.st[it.st] || (it.c === "O" && it.n === "Water") || o.out[it.nu] || (o.nohaz && it.haz) || !inScope(it, o)) return;
     var g = by.get(it.nu); if (!g) by.set(it.nu, g = { pi: it.nu, p: N.P[it.nu], its: [] }); g.its.push(it);
   });
   return Array.from(by.values());
@@ -167,8 +182,14 @@ function solve(o, weights) {
   var maxs = [["kcal", o.kcal * 1.1]]; if (o.limits) Object.keys(T.max).forEach(function (c) { maxs.push([c, T.max[c]]); });
   // Aim 1% past each target and 1% inside each limit, so that rounding to whole grams cannot tip a combo under.
   var ns = mins.length, nv = n + ns, UP = 1.01, DOWN = 0.99, A = [], ty = [], b = [], k, j, row;
-  for (k = 0; k < ns; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = (foods[j].p.v[mins[k][0]] || 0) / (mins[k][1] * UP); row[n + k] = 1; A.push(row); ty.push(1); b.push(1); }
-  for (k = 0; k < maxs.length; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = (foods[j].p.v[maxs[k][0]] || 0) / (maxs[k][1] * DOWN); A.push(row); ty.push(-1); b.push(1); }
+  // Energy the body takes up: the food's energy, less any share of its sugar the viewer says a helper blocks.
+  var val = function (f, code) { var v = f.p.v[code] || 0; return code === "kcal" ? Math.max(0, v - 4 * (f.p.v.sugar || 0) * (o.block || 0) / 100) : v; };
+  for (k = 0; k < ns; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], mins[k][0]) / (mins[k][1] * UP); row[n + k] = 1; A.push(row); ty.push(1); b.push(1); }
+  for (k = 0; k < maxs.length; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], maxs[k][0]) / (maxs[k][1] * DOWN); A.push(row); ty.push(-1); b.push(1); }
+  if (o.caps) {
+    row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = 100 / o.day; A.push(row); ty.push(-1); b.push(1);
+    for (j = 0; j < n; j++) { row = new Float64Array(nv); row[j] = 100 / o.cap; A.push(row); ty.push(-1); b.push(1); }
+  }
   var wj = function (q) { return (weights ? weights[foods[q].pi] || 1 : 1) / 40; };
   // Step 1: find the smallest total shortfall. Step 2, if nothing is short: the lightest combo that meets every target.
   var c = new Float64Array(nv); for (j = 0; j < n; j++) c[j] = wj(j) * 1e-5; for (k = 0; k < ns; k++) c[n + k] = 1;
@@ -181,7 +202,7 @@ function solve(o, weights) {
   }
   var chosen = []; for (var q = 0; q < n; q++) { var g = x[q] * 100; g = g < 20 ? Math.round(g * 10) / 10 : Math.round(g); if (g >= 0.1) chosen.push({ f: foods[q], g: g }); }
   chosen.sort(function (a, b2) { return b2.g - a.g; });
-  var tot = {}; N.codes.forEach(function (cd) { var s = 0; chosen.forEach(function (ch) { s += (ch.f.p.v[cd] || 0) * ch.g / 100; }); tot[cd] = s; });
+  var tot = {}; N.codes.forEach(function (cd) { var s = 0; chosen.forEach(function (ch) { s += val(ch.f, cd) * ch.g / 100; }); tot[cd] = s; });
   var cover = mins.map(function (mn) { return { c: mn[0], t: mn[1], v: tot[mn[0]], pct: 100 * tot[mn[0]] / mn[1], have: foods.filter(function (f) { return f.p.v[mn[0]] !== undefined; }).length }; });
   var short = cover.filter(function (cv) { return cv.pct < 99; });
   return { foods: chosen, tot: tot, cover: cover, short: short, complete: !short.length, n: n, pool: foods.map(function (f) { return f.pi; }), weight: chosen.reduce(function (s, ch) { return s + ch.g; }, 0) };
@@ -193,18 +214,24 @@ var REGN = typeof REG !== "undefined" ? REG : {};
 var regOpts = ["AF", "AS", "EU", "NA", "LA", "OC"].map(function (r) { return '<option value="R:' + r + '">' + REGN[r] + "</option>"; }).join("");
 var ccs = {}; counted.forEach(function (it) { it.cl.forEach(function (c) { ccs[c] = 1; }); });
 var ccOpts = Object.keys(ccs).filter(function (c) { return CNAME[c]; }).sort(function (a, b) { return CNAME[a].localeCompare(CNAME[b]); }).map(function (c) { return '<option value="C:' + c + '">' + CNAME[c] + "</option>"; }).join("");
+var byCont = {}; Object.keys(AREAS).forEach(function (a) { (byCont[AREAS[a][1]] = byCont[AREAS[a][1]] || []).push(a); });
+var areaOpts = Object.keys(byCont).sort().map(function (c) { return '<optgroup label="Local area: ' + c + '">' + byCont[c].sort(function (x, y) { return AREAS[x][0].localeCompare(AREAS[y][0]); }).map(function (a) { return '<option value="A:' + a + '">' + esc_(AREAS[a][0]) + "</option>"; }).join("") + "</optgroup>"; }).join("");
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp9"; sec.hidden = true;
 sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">' +
   '<p id="nutLede"></p>' +
   '<div class="nform">' +
-  '<label>Where<select id="nuScope"><option value="">Whole world</option><option value="S">Squares picked on the map</option><option value="F">Only the foods showing in the foods box (follows its filters)</option><optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Recorded growing in">' + ccOpts + "</optgroup></select></label>" +
+  '<label>Where<select id="nuScope"><option value="?">Choose your local area</option>' + areaOpts + '<optgroup label="Wider"><option value="">Whole world</option><option value="S">Squares picked on the map</option><option value="F">Only the foods showing in the foods box (follows its filters)</option></optgroup><optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Country">' + ccOpts + "</optgroup></select></label>" +
   '<label>Squares<button class="btn mini" id="nuPick" type="button">Pick squares on the map</button></label>' +
   '<label>Energy for the day (kcal)<input id="nuKcal" type="number" min="1200" max="4000" step="50" value="' + opt.kcal + '"></label>' +
   '<label>Weights in<select id="nuUnits"><option value="m">kilograms and grams</option><option value="u">pounds and ounces</option></select></label>' +
   '<label><span id="nuKgLab">Body weight (kg)</span><input id="nuKg" type="number" min="30" max="400" step="1" value="' + opt.kg + '"></label>' +
   '<div class="nchk"><span>Use foods marked</span><label><input type="checkbox" id="nuE" checked> Green light</label><label><input type="checkbox" id="nuS" checked> Situational green light</label><label><input type="checkbox" id="nuQ"> Your call</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuWild"> Only foods that grow there without human help (native, or introduced and now growing wild)</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show the next least harmful foods that would reach it</label></div>' +
+  '<label>Most of any one food (g)<input id="nuCap" type="number" min="50" max="5000" step="50" value="500"></label>' +
+  '<label>Most food in a day (g)<input id="nuDay" type="number" min="1500" max="12000" step="100" value="4000"></label>' +
+  '<label>Share of sugar a helper keeps from being absorbed (%)<input id="nuBlock" type="number" min="0" max="90" step="5" value="0"><span class="nnote">No measured figure exists. Leave at 0, or enter your own estimate.</span></label>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuCaps" checked> Use the two amount caps</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuKept"> A plant kept: also count plants that are there only because people plant and tend them</label></div>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show foods outside the rules that hold it, by kind of harm</label></div>' +
   '<details class="ntg"><summary>Targets to reach (untick any you cover another way, such as vitamin D from sunlight)</summary><div id="nuTargets"></div></details>' +
   '<div class="nbtns"><button class="btn" id="nuGo" type="button">Build a combo</button><button class="btn" id="nuAgain" type="button">Another combo</button><button class="btn mini" id="nuBack" type="button" hidden>Put back the foods I left out</button></div>' +
   "</div>" +
@@ -228,15 +255,15 @@ function readOpt() {
   var u = $n("nuUnits").value;
   if (u !== opt.units) { var cur = +$n("nuKg").value || 0; $n("nuKg").value = Math.round(u === "u" ? cur * 2.20462 : cur / 2.20462); opt.units = u; $n("nuKgLab").textContent = u === "u" ? "Body weight (lb)" : "Body weight (kg)"; }
   var w = +$n("nuKg").value; if (opt.units === "u") w = w / 2.20462; opt.kg = isFinite(w) && w >= 30 && w <= 180 ? w : T.kg;
-  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = $n("nuWild").checked; opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
+  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = !$n("nuKept").checked; opt.caps = $n("nuCaps").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000); opt.block = num("nuBlock", 0, 90, 0); opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
   opt.off = {}; $n("nuTargets").querySelectorAll("input").forEach(function (i) { if (!i.checked) opt.off[i.dataset.t] = 1; });
 }
 function lede() {
   readOpt(); var inplay = pool(opt).length;
   $n("nutLede").innerHTML = "<b>" + linked.length.toLocaleString() + "</b> of the " + items.length.toLocaleString() + " foods on this page have nutrition figures on record. Open any of them in the foods box to see its figures. <b>" + counted.length.toLocaleString() + "</b> of them can be used in the sums here. The others have no figures for energy, or for the protein, fat and carbohydrate that energy is worked out from, so there is no way to tell when enough of them has been eaten." +
-    "<br><br>Choose a place and press Build a combo. The calculator looks for a set of foods, with an amount of each, that covers every daily target at once. Press Another combo to get a different set that also works. There are far more working sets than could be listed, which is why they are drawn one at a time. With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" +
-    (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + "." +
-    (opt.wild ? " Which plants grow without human help is known here only for the United States and Canada, so that setting leaves out plants everywhere else." : "");
+    "<br><br>Choose your local area and press Build a combo. The calculator looks for a set of foods, with an amount of each, that covers every daily target at once. Press Another combo to get a different set that also works. There are far more working sets than could be listed, which is why they are drawn one at a time." +
+    (opt.scope === "?" ? " <b>No place is chosen yet.</b>" : " With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" + (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + ".") +
+    "<br><br>A local area counts a plant only where it is native or lives wild without humans needed. Tick A plant kept to add plants that are there because people plant and tend them. Mushrooms, seaweeds and animal foods are counted wherever they have been recorded. Whole world, squares and the foods box count every food recorded there, planted or not.";
   var so = $n("nuScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + cells.size + ")";
 }
 var used = {};
@@ -255,17 +282,21 @@ function nameOf(g) {
 }
 function nextBest(short) {
   if (!N.fallback || !N.fallback.length) return "";
-  var h = '<h3>The next least harmful foods for what is missing</h3><p>Every food below fails the rules of this page. The groups run from least harm to most, as those rules weigh it: a cut the plant survives, then a seed, then a whole plant killed, then an animal kept, then an animal killed. For each missing nutrient, the first group that holds any of it is shown with its richest foods per 100 g.</p>';
+  var h = '<h3>Foods outside the rules that hold what is missing</h3><p>None of the foods below is on this page. They are grouped by the kind of harm involved, in no order: ' + N.fallback.map(function (t) { return t.name.toLowerCase(); }).join(", ") + '. For each missing nutrient, each group that holds any of it is shown with its richest foods per 100 g.</p>';
   short.forEach(function (s) {
-    var tier = null; for (var q = 0; q < N.fallback.length; q++) if (N.fallback[q].top[s.c]) { tier = N.fallback[q]; break; }
     h += "<h4>" + LAB[s.c][0] + "</h4>";
-    if (!tier) { h += '<p class="nnote">No food in any of these groups has a figure on record for it.</p>'; return; }
-    h += '<p class="nnote"><b>' + tier.name + ".</b> " + tier.why + '</p><ol class="nlist">' + tier.top[s.c].map(function (x) { return "<li>" + esc_(x[0]) + ": " + fmt(x[1]) + " " + LAB[s.c][1] + "</li>"; }).join("") + "</ol>";
+    var any = false;
+    N.fallback.forEach(function (t) {
+      if (!t.top[s.c] && t.name !== "A plant kept") return; any = true;
+      h += '<details class="ngrp"><summary>' + t.name + '</summary><p class="nnote">' + t.why + "</p>" + (t.top[s.c] ? '<ol class="nlist">' + t.top[s.c].map(function (x) { return "<li>" + esc_(x[0]) + ": " + fmt(x[1]) + " " + LAB[s.c][1] + "</li>"; }).join("") + "</ol>" : "") + "</details>";
+    });
+    if (!any) h += '<p class="nnote">No food in any of these groups has a figure on record for it.</p>';
   });
   return h;
 }
 function show(r) {
   var o = $n("nuOut");
+  if (opt.scope === "?") { o.innerHTML = '<p class="nwarn">Choose a place in the Where list first.</p>'; return; }
   if (r.none) { o.innerHTML = '<p class="nwarn">No food that can be counted is in play here. Widen the place, or tick more kinds of food.</p>'; return; }
   if (r.fail) { o.innerHTML = '<p class="nwarn">The sums did not settle with these settings.</p>'; return; }
   var h = "";
@@ -277,16 +308,17 @@ function show(r) {
     h += "<tr><td>" + nameOf(ch.f) + ' <span class="pill ' + it.st + '">' + ST[it.st][0] + "</span>" + (it.st !== "E" && it.note ? '<span class="ncond">' + esc_(it.note) + "</span>" : "") + (it.haz ? '<span class="ncond haz">Warning: ' + esc_(it.haz) + "</span>" : "") + "</td><td>" + weight(ch.g) + (ch.f.p.b === "dry" ? " dried" : "") + "</td><td>" + Math.round((ch.f.p.v.kcal || 0) * ch.g / 100) + '</td><td><button class="mapb" data-out="' + ch.f.pi + '" type="button">Leave out</button></td></tr>';
   });
   h += "</tbody></table>";
-  h += '<p class="nnote nkey"><span class="nbar full"><i style="width:30%"></i><b class="t100"></b><b class="tlim" style="left:62%"></b></span> The first mark on each bar is 100% of the target. The bar runs on past it to the amount actually reached. The second mark, where there is one, is the safe upper limit. A bar that would run off the end is cut there; its true figure is in the Reached column.</p>';
+  h += '<p class="nnote nkey"><span class="nbar full"><i style="width:45%"></i><b class="t100" style="left:30%"></b><b class="tlim" style="left:72%"></b></span> All bars share one scale, set by the longest. The first mark on each is 100% of the target; the bar runs on to the amount actually reached. A second mark, where it fits on the scale, is the safe upper limit.</p>';
+  var top = 100; r.cover.forEach(function (cv) { top = Math.max(top, cv.pct); });
   h += '<table class="ntab"><thead><tr><th>Over the day</th><th>Amount</th><th>Target</th><th>Upper limit</th><th colspan="2">Reached</th></tr></thead><tbody>';
   r.cover.forEach(function (cv) {
     var mx = cv.c === "kcal" ? null : T.max[cv.c], lp = mx ? 100 * mx / cv.t : null;
-    h += "<tr><td>" + LAB[cv.c][0] + "</td><td>" + fmt(cv.v) + " " + LAB[cv.c][1] + "</td><td>" + fmt(cv.t) + "</td><td>" + (mx ? fmt(mx) : "none set") + "</td><td>" + pctText(cv.pct) + (mx && cv.v > mx ? ' <span class="nover">over the limit</span>' : "") + "</td><td>" + bar(cv.pct, lp) + "</td></tr>";
+    h += "<tr><td>" + LAB[cv.c][0] + "</td><td>" + fmt(cv.v) + " " + LAB[cv.c][1] + "</td><td>" + fmt(cv.t) + "</td><td>" + (mx ? fmt(mx) : "none set") + "</td><td>" + pctText(cv.pct) + (mx && cv.v > mx ? ' <span class="nover">over the limit</span>' : "") + "</td><td>" + bar(cv.pct, lp, null, top) + "</td></tr>";
   });
   // Rows that have a limit or a reference amount but no target to reach.
-  if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only</td><td>" + fmt(T.max.ret) + "</td><td>" + pctText(rp) + " of the limit</td><td>" + bar(rp, 100, "lim") + "</td></tr>"; }
-  Object.keys(T.ref || {}).forEach(function (c) { var p = 100 * r.tot[c] / T.ref[c]; h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(r.tot[c]) + " g</td><td>" + fmt(T.ref[c]) + " (a label reference, not a need)</td><td>none set</td><td>" + pctText(p) + "</td><td>" + bar(p, null, "ref") + "</td></tr>"; });
-  h += "<tr><td>" + LAB.sugar[0] + "</td><td>" + fmt(r.tot.sugar) + ' g</td><td colspan="4">No target and no limit exists for the sugar that comes inside whole fruit, so there is nothing to measure this against.</td></tr>';
+  if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only</td><td>" + fmt(T.max.ret) + "</td><td>" + pctText(rp) + " of the limit</td><td>" + bar(rp, 100, "lim", top) + "</td></tr>"; }
+  Object.keys(T.ref || {}).forEach(function (c) { var p = 100 * r.tot[c] / T.ref[c]; h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(r.tot[c]) + " g</td><td>" + fmt(T.ref[c]) + " (a label reference, not a need)</td><td>none set</td><td>" + pctText(p) + "</td><td>" + bar(p, null, "ref", top) + "</td></tr>"; });
+  h += "<tr><td>" + LAB.sugar[0] + "</td><td>" + fmt(r.tot.sugar) + ' g</td><td colspan="4">No bar. Health bodies set a limit only for sugar added to food. They set none for the sugar already inside whole fruit, so there is no figure to draw this against.' + (opt.block ? " The energy row above is counted with " + opt.block + "% of this sugar taken as not absorbed, which is your own estimate." : "") + '</td></tr>';
   h += "</tbody></table>";
   var off = Object.keys(opt.off); if (off.length) h += '<p class="nnote">Left unticked and not counted: ' + off.map(function (c) { return LAB[c][0]; }).join(", ") + ".</p>";
   if (!opt.limits) h += '<p class="nnote">Upper limits were switched off for this combo. Rows marked over the limit are above the amount held to be safe every day.</p>';
@@ -334,5 +366,26 @@ try {
   });
   map.on("styledata", function () { if (cells.size) setTimeout(drawCells, 400); });
 } catch (e) {}
+// ---------- page furniture ----------
+var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.guide);
+(function () {
+  var lst = $n("lst"), head = lst && lst.querySelector(".khead .psec"), st = $n("status");
+  if (head) head.dataset.tip = "The foods|Every food on this page, grouped into categories and subcategories. Open a group to see its foods. The three boxes below switch each verdict on or off.";
+  if (st) st.dataset.tip = "Foods shown|How many foods pass the filters now set, out of all the foods on the page.";
+  var sync = function () { document.body.classList.toggle("lstmin", !!lst && lst.classList.contains("min")); };
+  if (lst) { new MutationObserver(sync).observe(lst, { attributes: true, attributeFilter: ["class"] }); sync(); }
+  // The display font draws a capital H in a shape that reads as lower case. Swap in a plain capital.
+  var fixH = function (el) { if (!el || el.dataset.hfix) return; el.dataset.hfix = "1"; el.innerHTML = el.innerHTML.replace(/(^|[\s(>])H(?=[a-z])/g, '$1<span class="capH">H</span>'); };
+  var fit = function () {
+    document.querySelectorAll("#key h1, #info .hpanel > h2").forEach(fixH);
+    var h1 = document.querySelector("#key h1"); if (h1) { var f = 30; h1.style.fontSize = f + "px"; while (f > 12 && h1.scrollWidth > h1.clientWidth) { f -= 0.5; h1.style.fontSize = f + "px"; } }
+    var tbn = $n("topbtns"), inf = $n("info"); if (tbn && inf && window.innerWidth > 1100) inf.style.top = (tbn.offsetTop + tbn.offsetHeight + 8) + "px";
+  };
+  fit(); window.addEventListener("resize", fit); setTimeout(fit, 1500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  new MutationObserver(function () { document.querySelectorAll("#foodbox h2").forEach(function (e) { delete e.dataset.hfix; }); }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: false });
+  // Open over Africa and Europe, not the Pacific.
+  try { var seen = false; map.once("idle", function () { if (seen) return; seen = true; var c = map.getCenter(); if (c.lng < -60 || c.lng > 90) map.jumpTo({ center: [10, 24] }); }); } catch (e) {}
+})();
 if (typeof render === "function") render();
 })();

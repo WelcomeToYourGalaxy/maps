@@ -68,3 +68,10 @@ the others (`id`, `src`, `name`, `cls`, `raw`, `desc`, `n`) and add it to `main(
   as fresh weight only when the pair differs by the water share Duke records for that part.
   Every other Duke figure is shown on the food as recorded and is not counted.
 - Duke's beta-carotene is turned into vitamin A at 12 µg to 1 µg.
+
+## Where plants live without humans needed
+
+`nutrition/make_wild.py` turns Kew's World Checklist of Vascular Plants into `wild_names.tsv.gz`,
+`wild_dist.tsv.gz` and `areas.json`. They cover every plant species in the checklist, so a plant added
+to the page later is picked up the next time `apply_nutrition.py` runs (the workflow runs it on every
+push). Run `make_wild.py` again only to take in a newer checklist.
