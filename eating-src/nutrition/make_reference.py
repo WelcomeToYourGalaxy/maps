@@ -662,8 +662,7 @@ def tafi_entries():
            "Vitamin E (units/100g)": ("vite", {"mg": 1, "mg at": 1, "mg ate": 1, "ug": 0.001}),
            "Se (mg/100g)": ("se", {"ug": 1})}
 
-    pool = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
-    common = collections.defaultdict(dict)
+    sp = {}
     for f in files:
         kind = os.path.basename(f).lower()
         rows = re.findall(r"<tr[^>]*>(.*?)</tr>", open(f, encoding="utf8", errors="replace").read(), re.S)
@@ -683,23 +682,199 @@ def tafi_entries():
                 row = next((k for k, v in TAFI_PARTS.items() if part in v), None)
             if not row:
                 continue
-            common[row][c[4]] = c[3]
+            d = sp.setdefault((row, c[4]), {"row": row, "name": c[3], "latin": c[4], "group": c[1], "sub": c[2],
+                                            "kept": c[2] == "Domesticated", "codes": collections.defaultdict(list)})
             for h, (code, fac) in TAFI_COLS.items():
                 v = val(c[head.index(h)])
                 if v is not None:
-                    pool[row][code][c[4]].append(v * fac)
+                    d["codes"][code].append(v * fac)
             for h, (code, units) in VIT.items():
                 v = val(c[head.index(h)], units)
                 if v is not None:
-                    pool[row][code][c[4]].append(v)
+                    d["codes"][code].append(v)
     out = []
-    for row, codes in pool.items():
-        n = {code: sig(statistics.median(statistics.median(v) for v in sp.values())) for code, sp in codes.items()}
-        names = sorted(common[row].values())
+    for d in sp.values():
+        d["n"] = {k: sig(statistics.median(v)) for k, v in d.pop("codes").items()}
+        if d["n"]:
+            ANIMALS.append({"row": d["row"], "name": d["name"], "latin": d["latin"], "group": d["group"], "sub": d["sub"], "n": d["n"],
+                            "use": 0 if d["kept"] else 1, "note": "a kept animal, shown for reference and not counted" if d["kept"] else ""})
+    for row in sorted({d["row"] for d in sp.values()}):
+        wild = [d for d in sp.values() if d["row"] == row and not d["kept"] and d["n"]]
+        n = {}
+        for code in CODES:
+            vals = [d["n"][code] for d in wild if code in d["n"]]
+            if vals:
+                n[code] = sig(statistics.median(vals))
+        names = sorted({d["name"] for d in wild})
         show = ", ".join(names[:4]) + (" and others" if len(names) > 4 else "")
         out.append({"id": "tafi:" + row, "src": "Traditional Animal Foods of Indigenous Peoples of Northern North America", "name": "", "cls": None,
                     "bin": None, "raw": True, "desc": f"raw, the middle figure among {len(names)} kinds of wild animal ({show})", "n": n, "species": len(names)})
     return out
+
+
+ANIMALS = []
+UFISH = {"ENERC(kcal)": "kcal", "WATER(g)": "water", "PROTCNT(g)": "prot", "FAT(g)": "fat", "CHOAVLDF(g)": "carb", "FIBTG(g)": "fiber",
+         "CA(mg)": "ca", "CU(mg)": "cu", "FE(mg)": "fe", "K(mg)": "k", "MG(mg)": "mg", "NA(mg)": "na", "P(mg)": "p", "ZN(mg)": "zn",
+         "ID(mcg)": "iod", "SE(mcg)": "se", "RETOL(mcg)": "ret", "CHOCAL(mcg)": "vitd", "TOCPHA(mg)": "vite", "THIA(mg)": "b1",
+         "RIBF(mg)": "b2", "NIA(mg)": "b3", "PANTAC(mg)": "b5", "VITB6C(mg)": "b6", "FOL(mcg)": "fol", "VITB12(mcg)": "b12",
+         "VITC(mg)": "vitc", "HIS(mg)": "his", "ILE(mg)": "ile", "LEU(mg)": "leu", "LYS(mg)": "lys", "THR(mg)": "thr", "TRP(mg)": "trp",
+         "VAL(mg)": "val", "F18D2N6(g)": "la", "F18D3N3(g)": "ala"}
+
+
+def ufish_animals():
+    """FAO/INFOODS uFiSh 1.0: raw fish and shellfish, one entry per species (per 100 g edible part). These go to the
+    per-animal list only. Farmed entries are kept in the list but marked, since a farmed animal is a kept animal."""
+    import openpyxl
+    p = os.path.join(RAW, "other", "ufish1.xlsx")
+    if not os.path.exists(p):
+        return
+    wb = openpyxl.load_workbook(p, read_only=True)
+    latin = {}
+    for r in wb["02 Overview Species"].iter_rows(values_only=True):
+        if r[1] and r[4]:
+            latin[str(r[1]).strip()] = re.sub(r"\s*[,(].*$", "", str(r[4])).replace("\u2206", "").strip()
+    rows = list(wb["04 NV_sum (per 100 g EP)"].iter_rows(values_only=True))
+    col = {str(h).strip(): i for i, h in enumerate(rows[0]) if h}
+    for r in rows[2:]:
+        if r[col["State of food"]] != "r":
+            continue
+        eng = re.sub(r"\s+", " ", str(r[col["Food name in English"]])).strip()
+        low = eng.lower()
+        farmed = str(r[col["Habitat"]] or "").strip() == "F" or "farmed" in low
+        code = r[col["ISSCAAP"]] or 0
+        shell = 40 <= int(code) < 60
+        row = "Whole soft body" if shell else "Muscle meat"
+        n = {}
+        for h, c in UFISH.items():
+            v = r[col[h]] if h in col else None
+            if isinstance(v, (int, float)):
+                n[c] = sig(v)
+        g = lambda h: r[col[h]] if h in col and isinstance(r[col[h]], (int, float)) else None
+        if g("MET(mg)") is not None and g("CYS(mg)") is not None:
+            n["saa"] = sig(g("MET(mg)") + g("CYS(mg)"))
+        if g("PHE(mg)") is not None and g("TYR(mg)") is not None:
+            n["aaa"] = sig(g("PHE(mg)") + g("TYR(mg)"))
+        if "ret" in n:
+            n["vita"] = sig(n["ret"] + (g("CARTB(mcg)") or 0) / 12)
+        if not n:
+            continue
+        part = re.sub(r",\s*", ", ", eng)
+        ANIMALS.append({"row": row, "name": part, "latin": latin.get(str(r[col["3-Alpha"]] or "").strip(), ""),
+                        "group": "Shellfish" if shell else "Fish", "sub": "Shellfish, world table" if shell else "Fish, world table", "n": n,
+                        "use": 0 if farmed else 1, "note": "farmed, which is a kept animal: shown for reference and not counted" if farmed else ""})
+
+
+INSECT_ROWS = ("Whole insect or other small land animal, adult", "Insect larvae, pupae and eggs")
+
+
+def bfc_meat():
+    """The meat sheet of BioFoodComp 4.0: raw insects (wild or underused kinds) and raw wild mammals, birds and reptiles.
+    Farm breeds (type B) are kept animals and are not read. Insects: each species is reduced to the median of its
+    samples and listed; the two insect rows on the page get the median across species. Wild animals whose Latin
+    name is already in the per-animal list for the same part are skipped, since both tables print the same studies."""
+    import openpyxl
+    p = os.path.join(RAW, "other", "biofoodcomp4.xlsx")
+    if not os.path.exists(p):
+        return []
+    rows = list(openpyxl.load_workbook(p, read_only=True)["07 Meat"].iter_rows(values_only=True))
+    col = {str(h).strip(): i for i, h in enumerate(rows[0]) if h}
+    extra = BIO_TAGS + [("iod", ["ID(mcg)"], 1), ("cr", ["CR(mcg)"], 1), ("mo", ["MO(mcg)"], 1), ("cl", ["CLD(mg)"], 1), ("ret", ["RETOL(mcg)"], 1),
+                        ("b6", ["VITB6A(mg)", "VITB6C(mg)", "VITB6-(mg)"], 1), ("b12", ["VITB12(mcg)"], 1), ("b5", ["PANTAC(mg)"], 1)]
+    have = {(a["row"], a["latin"]) for a in ANIMALS}
+    sp = {}
+    for r in rows[2:]:
+        if not r or r[col["Processing"]] != "r" or r[col["Type"]] == "B":
+            continue
+        eng = re.sub(r"\s+", " ", str(r[col["Food name in English"]] or "")).strip()
+        low, latin, sub = eng.lower(), str(r[col["Species/Subspecies"]] or "").strip(), str(r[col["Subgroup"]] or "")
+        if "dried" in low:
+            continue
+        if sub == "Insects":
+            young = re.search(r"larva|pupa|nymph|instar|immature|caterpillar|grub|\begg|half-grown|week old", low)
+            row, group, subn = INSECT_ROWS[1 if young else 0], "Insects", "Insects, young stages" if young else "Insects, adult"
+            name = eng.split(",")[0].strip() + (" (young stage)" if young else "")
+        else:
+            segs = [x.strip() for x in low.split(",")]
+            row = next((k for k, v in TAFI_PARTS.items() if any(x in v for x in segs)), None)
+            if not row or (row, latin) in have:
+                continue
+            group, subn = {"Mammals": "Mammals", "Poultry": "Birds"}.get(sub, "Reptiles"), {"Mammals": "Mammals", "Poultry": "Birds"}.get(sub, "Reptiles") + ", world table"
+            name = re.sub(r",\s*raw$", "", eng, flags=re.I)
+        d = sp.setdefault((row, latin or name), {"row": row, "name": name, "latin": latin, "group": group, "sub": subn, "codes": collections.defaultdict(list),
+                                                 "kept": "domestic" in low})
+        for code, tags, fac in extra:
+            for t in tags:
+                if t in col:
+                    v = num(r[col[t]])
+                    if v is not None:
+                        d["codes"][code].append(v * fac)
+                        break
+    out = []
+    for d in sp.values():
+        d["n"] = {k: sig(statistics.median(v)) for k, v in d.pop("codes").items()}
+        if d["n"]:
+            ANIMALS.append({"row": d["row"], "name": d["name"], "latin": d["latin"], "group": d["group"], "sub": d["sub"], "n": d["n"],
+                            "use": 0 if d["kept"] else 1, "note": "a kept animal, shown for reference and not counted" if d["kept"] else ""})
+    for row in INSECT_ROWS:
+        wild = [d for d in sp.values() if d["row"] == row and not d["kept"] and d["n"]]
+        n = {}
+        for code in CODES:
+            vals = [d["n"][code] for d in wild if code in d["n"]]
+            if vals:
+                n[code] = sig(statistics.median(vals))
+        names = sorted({d["name"] for d in wild})
+        if names:
+            out.append({"id": "bfcm:" + row, "src": "FAO/INFOODS BioFoodComp 4.0", "name": "", "cls": None, "bin": None, "raw": True,
+                        "desc": f"raw, the middle figure among {len(names)} kinds of insect ({', '.join(names[:4])} and others)", "n": n})
+    return out
+
+
+WM_COLS = {"ptn": ("prot", 1), "lip": ("fat", 1), "fe": ("fe", 1000), "zn": ("zn", 1000), "cu": ("cu", 1000), "mn": ("mn", 1000),
+           "ca ": ("ca", 1000), "k ": ("k", 1000), "mg": ("mg", 1000), "na": ("na", 1000), "p": ("p", 1000), "se": ("se", 1e6),
+           "mo": ("mo", 1e6), "cr": ("cr", 1e6)}
+WM_PART = (("f[ií]gado", "Liver", "liver"), ("rim", "Kidneys", "kidney"), ("v[ií]scera", "Stomach and intestines", "organs, kind not stated"),
+           ("", "Muscle meat", "muscle"))
+WM_CLASS = {"mamifero": "Mammals", "ave": "Birds", "reptil": "Reptiles"}
+
+
+def wildmeat_animals():
+    """A compiled sheet of published wild meat measurements (wet weight). The sheet prints no units. Protein and fat
+    read as g per 100 g; the minerals only make sense as g per 100 g too (iron 0.0034 = 3.4 mg), so they are converted
+    on that reading. Because the unit is a reading and not a statement, these rows are shown but never counted.
+    A figure more than 100 times above or below the middle of its column is marked as likely misprinted."""
+    p = os.path.join(RAW, "wildmeat", "input_data.csv")
+    if not os.path.exists(p):
+        return
+    R = list(csv.DictReader(open(p, encoding="utf8", errors="replace")))
+    fl = lambda x: float(x.strip().replace(",", ".")) if re.match(r"^[\d.,]+$", x.strip()) else None
+    med = {}
+    for h in WM_COLS:
+        v = [fl(r[h]) for r in R if fl(r[h])]
+        med[h] = statistics.median(v) if v else None
+    for r in R:
+        n, odd = {}, []
+        for h, (code, fac) in WM_COLS.items():
+            v = fl(r[h])
+            if v is None:
+                continue
+            if med[h] and v and not (med[h] / 100 <= v <= med[h] * 100):
+                odd.append(dict((c, l) for c, l, u in NUTRIENTS)[code].lower())
+                continue
+            n[code] = sig(v * fac)
+        if not n and not odd:
+            continue
+        part = r["parte"].strip().lower()
+        row, plain = next((b, c) for a, b, c in WM_PART if re.search(a, part))
+        note = "unit not printed in the source sheet, read as grams per 100 g wet weight; shown for reference and not counted"
+        if odd:
+            note += "; left blank because the printed figure is over 100 times off the rest of its column: " + ", ".join(odd)
+        land = {"brasil": "Brazil", "espanha": "Spain", "peru": "Peru", "itália": "Italy", "italia": "Italy", "polônia": "Poland",
+                "áfrica do sul": "South Africa", "africa do sul": "South Africa", "estados unidos da américa": "United States",
+                "eua": "United States", "letónia": "Latvia", "canadá": "Canada", "alemanha": "Germany", "nova zelândia": "New Zealand"}
+        c0 = r["pais_coleta"].strip()
+        nm = r["nom_art"].strip().capitalize() + ", " + plain + " (" + land.get(c0.lower(), c0) + ")"
+        ANIMALS.append({"row": row, "name": nm, "latin": r["taxon"].strip(), "group": WM_CLASS.get(r["classificação"].strip(), ""),
+                        "sub": "Wild meat sheet", "n": n, "use": 0, "note": note})
 
 
 def gbif_keys(entries):
@@ -753,12 +928,15 @@ def main():
     entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
     entries += tafi_entries()
+    ufish_animals()
+    entries += bfc_meat()
+    wildmeat_animals()
     manual = {i for r in csv.DictReader(open(os.path.join(HERE, "manual_map.csv"), encoding="utf8")) for i in r["reference_id"].split("+")}
     entries = [e for e in entries if (e["n"] or e.get("ppm")) and (e["cls"] or e["id"] in manual)]
     gbif_keys(entries)
     ref = {"about": "Per 100 g fresh weight of the food as analysed. Built by make_reference.py; do not edit by hand.",
            "nutrients": [{"code": c, "label": l, "unit": u} for c, l, u in NUTRIENTS], "entries": entries,
-           "fallback": fallback(CODES)}
+           "fallback": fallback(CODES), "animals": ANIMALS}
     with open(os.path.join(HERE, "reference.json"), "w", encoding="utf8") as f:
         json.dump(ref, f, ensure_ascii=False, separators=(",", ":"))
     by = collections.Counter((e["src"], e["cls"]) for e in entries)

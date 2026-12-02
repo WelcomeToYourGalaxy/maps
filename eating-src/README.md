@@ -103,3 +103,14 @@ and E cells carry their own unit and are converted; selenium is printed in mg an
 `provenance.json` records which source each figure came from.
 
 AnFooD 2.0 (`<raw>/other/anfood2.xlsx`) is read by the same function as BioFoodComp.
+
+## Per-animal figures, the animal chooser and the all-figures table (added)
+
+`reference.json` now carries `animals`: one line per animal measured for each animal-part row (wild animal tables,
+uFiSh 1.0 raw fish and shellfish in `<raw>/other/ufish1.xlsx`, the BioFoodComp meat sheet for insects and a few more
+wild animals, and the wild meat sheet in `<raw>/wildmeat/input_data.csv`). `use: 0` lines are shown but never counted:
+kept or farmed animals, and the wild meat sheet, whose units are not printed (read as g per 100 g wet weight; figures
+over 100 times off their column are left blank and named in the note). The page embeds the list as `N.D`.
+`panel.js` uses it for the "Animal found" chooser (swaps a part row's figures for one animal's or one group's) and for
+the spread table under each animal food. `nutrition/sheet.js` is the "All Nutrition Figures" table: every food, every
+nutrient, sortable, with the per-animal lines optional.
