@@ -403,3 +403,8 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 #tr2{flex:0 1 auto}
 /* round sixty-one: the title on one line */
 #key h1{white-space:nowrap;font-size:23px;letter-spacing:.2px}
+/* round sixty-two: the card on a movement, and the sound switch */
+#ttip .cdl{margin:3px 0 0;font-size:12px;line-height:1.38}
+#ttip .cdl i{font-style:normal;color:var(--accent-hi);margin-right:6px}
+#ttip .cdl:last-of-type{margin-bottom:4px}
+#tlSnd.on{background:var(--accent);color:#fff}
