@@ -123,7 +123,7 @@ PAL.none = PAL.night;
 let C = PAL.hell, curBase = "hell";
 
 /* ---------- state ---------- */
-const S = { year: -70000, mode: "all", playing: false, speed: 2, even: false, pol: true, names: true, past: true, mv: true, bt: true, pi: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, pg: true, tab: "ev", free: false, bkey: "" };
+const S = { year: -70000, mode: "all", playing: false, speed: 2, even: false, pol: true, names: true, past: true, mv: true, bt: true, pi: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, pg: true, tab: "ev", free: false, bkey: "", tBand: true, tLine: true, tFig: true, tTag: true, tWp: true, tDots: true, tMvIc: true, tMvRing: true, tMvLab: true, tNew: true, tGrow: true, tOut: true, tFront: true, tFall: true };
 const A = { ev: null, el: 0, dur: 1, done: false, hold: 0, wp: -1, follow: false, last: 0 };
 const H = { year: -70000, act: {}, fin: {}, lastB: 0 };
 let map = null, proj = "globe", ready = false;
@@ -203,10 +203,24 @@ function unring(s, close) { const out = []; let i = 0, x = 0, y = 0; const rd = 
 function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 let RINGS = {}, nRing = 0;
 const ringOf = (i) => { if (!RINGS[i]) { if (nRing > 7000) { RINGS = {}; nRing = 0; } RINGS[i] = unring(B.rings[i], true); nRing++; } return RINGS[i]; };
-function recFeat(i) {
-  const r = RC[i], name = SNAMES[r[0]], mem = SMETA[r[0]][0];
-  return { type: "Feature", id: i + 1, properties: { n: name, s: mem, c: hash(mem || name) % 8, si: r[0] }, geometry: { type: "MultiPolygon", coordinates: r[6].map((p) => p.map(ringOf)) } };
+/* Small outposts (round fifty-nine). The border data marks a place a state held away from its main territory (a fort, trading post,
+   mission, town or small island) with a small hexagon of about 800 km², 4,465 of them in all, most for the British, Spanish, American,
+   French and Byzantine states. Drawn as outlined patches they showed as rows of little diamonds with dark edges (the user asked what the
+   jagged marks across the United States were). They are drawn instead as small round marks in the state's colour, with a box that says
+   what they are; the main territory is drawn as before. A part counts as an outpost when its outline has at most 8 points and covers
+   under 1,000 km². */
+const TINY = {};
+function tinyPart(p) {
+  const k = p[0]; if (TINY[k] !== undefined) return TINY[k];
+  if (p.length > 1) return (TINY[k] = null); const r = ringOf(k); if (r.length > 9) return (TINY[k] = null);
+  const ra = ringArea(r), lat = ra.c[1], km2 = ra.a * 111 * 111 * Math.cos(lat * RAD);
+  return (TINY[k] = km2 < 1000 ? ra.c : null);
 }
+function recFeat(i) {
+  const r = RC[i], name = SNAMES[r[0]], mem = SMETA[r[0]][0], main = r[6].filter((p) => !tinyPart(p));
+  return { type: "Feature", id: i + 1, properties: { n: name, s: mem, c: hash(mem || name) % 8, si: r[0] }, geometry: { type: "MultiPolygon", coordinates: (main.length ? main : r[6]).map((p) => p.map(ringOf)) } };
+}
+function recOut(i) { const r = RC[i], name = SNAMES[r[0]], mem = SMETA[r[0]][0], out = []; if (!r[6].some((p) => !tinyPart(p))) return out; r[6].forEach((p) => { const c = tinyPart(p); if (c) out.push(ptF(c, { n: name, c: hash(mem || name) % 8, si: r[0], y0: r[1], y1: r[2] })); }); return out; }
 function ringArea(r) { let a = 0, cx = 0, cy = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const f = r[j][0] * r[i][1] - r[i][0] * r[j][1]; a += f; cx += (r[j][0] + r[i][0]) * f; cy += (r[j][1] + r[i][1]) * f; } a /= 2; return a ? { a: Math.abs(a), c: [cx / (6 * a), cy / (6 * a)] } : { a: 0, c: r[0] }; }
 const SN = D.snaps, SNC = {};
 function snap(i) {
@@ -258,18 +272,32 @@ function growCore(d, PC) {
   if (nv(nw) + (od ? nv(od) : 0) > 400000) return [];
   const diff = od ? PC.difference(nw, od) : nw; if (!diff.length) return [];
   let cx = 0, cy = 0, n = 0; diff.forEach((pg) => pg[0].forEach((c) => { cx += c[0]; cy += c[1]; n++; })); cx /= n; cy /= n;
-  /* it spreads from the point of the old border nearest the account's route where the route passes the land taken, or else nearest
-     the middle of the land taken */
-  let o = [cx, cy]; const ref = d.rp || [cx, cy];
-  if (od) { let bd = 1e18; od.forEach((pg) => pg[0].forEach((c) => { const q = (c[0] - ref[0]) * (c[0] - ref[0]) + (c[1] - ref[1]) * (c[1] - ref[1]); if (q < bd) { bd = q; o = c; } })); }
-  else if (d.rp || d.acc) o = d.rp || d.acc;
-  const cs = Math.max(0.15, Math.cos(o[1] * Math.PI / 180)); let md = 0;
-  diff.forEach((pg) => pg[0].forEach((c) => { const dx = (c[0] - o[0]) * cs, dy = c[1] - o[1]; md = Math.max(md, Math.sqrt(dx * dx + dy * dy)); }));
-  if (md > 120) return [];
+  const ref = d.rp || [cx, cy], cs = Math.max(0.15, Math.cos(ref[1] * Math.PI / 180)), dist = (a, b) => Math.hypot((a[0] - b[0]) * cs, a[1] - b[1]);
+  /* round fifty-nine: the land is filled in from the old frontier, as a front moving inland, not as circles from one point (the user
+     found circles spreading across Russia unrealistic). The frontier is the stretch of the old outline that the new land touches: the
+     points of the land gained that lie on the old outline. Each step is the land within a growing distance of that frontier. Where an
+     account's route passes the land (chosen by hand), the part of the frontier nearest the route moves first. */
+  let F = [];
+  if (od) {
+    const key = (c) => Math.round(c[0] * 1e4) + "," + Math.round(c[1] * 1e4), on = new Set();
+    od.forEach((pg) => pg.forEach((r) => r.forEach((c) => on.add(key(c)))));
+    diff.forEach((pg) => pg.forEach((r) => r.forEach((c) => { if (on.has(key(c))) F.push(c); })));
+  }
+  if (F.length > 48) { const st = F.length / 48, G = []; for (let i = 0; i < 48; i++) G.push(F[Math.floor(i * st)]); F = G; }
+  if (!F.length) {   /* nothing shared with the old outline (land overseas, or a new state): from the point nearest the route or the middle */
+    let o = [cx, cy]; if (od && d.rp) { let bd = 1e18; od.forEach((pg) => pg[0].forEach((c) => { const q = dist(c, ref); if (q < bd) { bd = q; o = c; } })); } else if (d.rp || d.acc) o = d.rp || d.acc;
+    F = [o];
+  }
+  const dr = F.map((f) => (d.rp ? dist(f, ref) : 0)), dmin = Math.min.apply(null, dr), lag = F.map((f, j) => (dr[j] - dmin) * 0.6);
+  let md = 0; diff.forEach((pg) => pg[0].forEach((c) => { let b = 1e9; F.forEach((f, j) => { b = Math.min(b, dist(c, f) + lag[j]); }); md = Math.max(md, b); }));
+  if (md > 120 || !(md > 0)) return [];
   const out = [];
   for (let k = 1; k < 6; k++) {
-    const r = md * k / 6 * 1.02, circ = []; for (let a = 0; a < 72; a++) { const t = a / 72 * 2 * Math.PI; circ.push([o[0] + r * Math.cos(t) / cs, o[1] + r * Math.sin(t)]); } circ.push(circ[0]);
-    out.push(PC.intersection(diff, [[circ]]));
+    const R = md * k / 6 * 1.02, discs = [];
+    F.forEach((f, j) => { const r = R - lag[j]; if (r <= 0) return; const circ = []; for (let a = 0; a < 20; a++) { const t = a / 20 * 2 * Math.PI; circ.push([f[0] + r * Math.cos(t) / cs, f[1] + r * Math.sin(t)]); } circ.push(circ[0]); discs.push([circ]); });
+    if (!discs.length) { out.push([]); continue; }
+    const reach = discs.length > 1 ? PC.union.apply(null, discs) : [discs[0]];
+    out.push(PC.intersection(diff, reach));
   }
   return out;
 }
@@ -298,7 +326,7 @@ function grow(y, force) {
     if (y < sp.t0 || yi >= sp.y0) continue;
     const st = GC[sp.g]; if (!st.length) continue;
     const k = clamp(Math.floor((y - sp.t0) / (sp.y0 - sp.t0) * NST), 0, NST - 2), geo = st[k]; if (!geo || !geo.length) continue;
-    feats.push({ type: "Feature", properties: { c: colOf(sp.si), si: sp.si }, geometry: { type: "MultiPolygon", coordinates: geo } }); sig.push(sp.g + "/" + k);
+    feats.push({ type: "Feature", properties: { c: colOf(sp.si), si: sp.si, i }, geometry: { type: "MultiPolygon", coordinates: geo } }); sig.push(sp.g + "/" + k);
   }
   put("wi-grow", feats, sig.join(",") + (force ? "" : "")); growPump();
 }
@@ -313,6 +341,7 @@ function borders(y) {
   else so.setData(FC(ids.map(recFeat)));
   POL.ok = true; POL.ids = nowIds;
   map.getSource("wi-pollab").setData(FC(ids.map((i) => ptF([RC[i][3], RC[i][4]], { n: SNAMES[RC[i][0]], k: RC[i][5], si: RC[i][0] }))));
+  if (map.getSource("wi-out")) { const os = []; ids.forEach((i) => { os.push.apply(os, recOut(i)); }); map.getSource("wi-out").setData(FC(os)); }
   /* the invasion being followed: every outline its invading state has had since the invasion began is kept on the map as a dashed line with its year, so the advance can be read step by step */
   const fe = A.ev || S.focus, fr = [], fl = [];
   if (fe && fe.inv && fe.inv.length && y >= fe.y[0] - 1) fe.inv.forEach((si) => { const rs = ST[si].recs.filter((i) => RC[i][1] >= fe.y[0] - 1 && RC[i][1] <= Math.min(y, fe.y[1] + 1)); rs.forEach((i, k) => { const f = recFeat(i); f.properties.age = rs.length > 1 ? 1 - k / (rs.length - 1) : 0; fr.push(f); const ring = ringOf(RC[i][6][0][0]); let top = ring[0]; ring.forEach((c) => { if (c[1] > top[1]) top = c; }); fl.push(ptF(top, { t: fy(RC[i][1]) })); }); });
@@ -396,7 +425,7 @@ function filt(layer, f) { const k = JSON.stringify(f); if (FSIG[layer] === k) re
 const ROUTE_MS = 66, TAG_MS = 240, ICLAYERS = ["wi-mv-ic", "wi-head-ic", "wi-dots-ic"];
 const MVIC_OP = ["-", 1, ["*", 0.45, ["get", "age"]]], MVLAB_OP = ["-", 1, ["*", 0.35, ["get", "age"]]], MVRING_OP = ["-", 1, ["*", 0.75, ["get", "age"]]], NEW_OP = ["-", 0.95, ["*", 0.85, ["get", "age"]]];
 const polLabOp = (mult) => { const o = (k) => ["case", [">", ["get", "k"], k], mult, 0]; return ["interpolate", ["linear"], ["zoom"], 0.6, o(9), 2.4, o(3.5), 4, o(1.2), 5.5, mult]; };
-const MY = ["wi-pol-fill", "wi-pol-line", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line", "wi-band", "wi-band-edge", "wi-band-rim", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-dots-ic", "wi-wp", "wi-head", "wi-head-ic", "wi-mv-ic", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-mv-lab0", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-conn-pt", "wi-conn-lab"];
+const MY = ["wi-pol-fill", "wi-pol-line", "wi-out", "wi-fall", "wi-fall-line", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line", "wi-band", "wi-band-edge", "wi-band-rim", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-dots-ic", "wi-wp", "wi-head", "wi-head-ic", "wi-mv-ic", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-mv-lab0", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-fall-pt", "wi-conn-pt", "wi-conn-lab"];
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
   initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3,
   onApply: (k) => {
@@ -457,7 +486,7 @@ function iconImgs() {
   Object.keys(ICON).forEach((k) => { delete ICON[k]; });
   Object.keys(FIG).forEach((n) => { badge(n, false); badge(n, true); plainFig(n); });
   const el = $("#iclist"); if (!el) return;
-  el.innerHTML = '<div class="ich">The shape of a movement</div><div class="mute" style="font-size:11.4px;line-height:1.45;margin-bottom:4px">A movement is drawn as the ground it covers: one even colour, narrow where it set out and widening towards where it has reached, with smooth turns and a rounded front. Where its strands cross or share a start they merge into one shape. Its width is a rough guide to how wide the movement was: about 300 km for farmers or herders spreading on a broad front, about 60 km for an army on the march (up to 220 km where the invading side took much land near the route), 25 km for a raid and 12 km for ships at sea. Zoomed out, a narrow movement shows as a line in its colour; zoom in to see its width. Its colour is the kind of movement:</div>' + KLAB.map((k) => '<div class="icr"><i class="sw" style="background:' + KCOL[k[0]] + '"></i>' + esc(k[1]) + "</div>").join("") + '<div class="ich">At the head of a route, and where an account took place</div>' + ROUTE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + r[0] + "-r"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="ich">On a change of border</div>' + MOVE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + catFig(r[0], 1000) + "-s"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="mute" style="font-size:11px;margin-top:5px">The kind of a border change is sorted automatically from the wording of the note written for it, so a few will be wrong. Click any figure for the full note.</div><div class="mute" style="font-size:11px;margin-top:4px">Figures from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by ' + esc(Array.from(new Set(Object.keys(FIG).map((n) => FIG[n].a))).map((a) => a.replace(/(^|-)(\w)/g, (x, p, c) => (p ? " " : "") + c.toUpperCase())).join(", ")) + ', under the Creative Commons Attribution 3.0 licence.</div>';
+  el.innerHTML = '<div class="ich">The shape of a movement</div><div class="mute" style="font-size:11.4px;line-height:1.45;margin-bottom:4px">A movement is drawn as the ground it covers: one even colour and one width from where it set out to where it has reached, with smooth turns and a rounded front. Where its strands cross or share a start they merge into one shape. Its width is a rough guide to how wide the movement was, the same from start to front: about 120 km for farmers or herders spreading on a broad front, about 25 km for an army on the march (up to 90 km where the invading side took much land near the route), 12 km for a raid and 5 km for ships at sea. Zoomed out, these are thinner than a line, so a line in the same colour runs along the middle. Zoomed out, a narrow movement shows as a line in its colour; zoom in to see its width. Its colour is the kind of movement:</div>' + KLAB.map((k) => '<div class="icr"><i class="sw" style="background:' + KCOL[k[0]] + '"></i>' + esc(k[1]) + "</div>").join("") + '<div class="ich">At the head of a route, and where an account took place</div>' + ROUTE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + r[0] + "-r"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="ich">On a change of border</div>' + MOVE_IC.map((r) => '<div class="icr"><img alt="" src="' + ICON["wi-f-" + catFig(r[0], 1000) + "-s"] + '">' + esc(r[1]) + "</div>").join("") + '<div class="mute" style="font-size:11px;margin-top:5px">The kind of a border change is sorted automatically from the wording of the note written for it, so a few will be wrong. Click any figure for the full note.</div><div class="mute" style="font-size:11px;margin-top:4px">Figures from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by ' + esc(Array.from(new Set(Object.keys(FIG).map((n) => FIG[n].a))).map((a) => a.replace(/(^|-)(\w)/g, (x, p, c) => (p ? " " : "") + c.toUpperCase())).join(", ")) + ', under the Creative Commons Attribution 3.0 licence.</div>';
 }
 /* what kind of movement an account is, and so which figure it carries on land and on sea */
 const KKEY = {}; Object.keys(D.kindOf || {}).forEach((k) => D.kindOf[k].split(" ").forEach((id) => { KKEY[id] = k; }));
@@ -477,15 +506,36 @@ function seaLeg(t, i) { if (!t._sea) t._sea = {}; if (t._sea[i] != null) return 
 const LANDONLY = { caveman: 1, "plague-doctor-profile": 1, "shaking-hands": 1, "pay-money": 1, "plane-pilot": 1, spy: 1, canoe: 1, drakkar: 1, "iron-hulled-warship": 1 };
 function legIcon(e, t, i) { const f = evFig(e), j = clamp(i, 0, Math.max(0, t.length - 2)); if (!LANDONLY[f] && t.length > 1 && seaLeg(t, j)) return "wi-f-" + SHIP(t[j].y) + "-r"; return "wi-f-" + f + "-r"; }
 DOTS.features.forEach((f) => { f.properties.ic = "wi-f-" + evFig(N[f.properties.id]) + "-r"; });
+/* ---------- states brought down (round fifty-nine) ----------
+   An account that ends a state draws that state falling in its year (data/evfall.js, chosen by hand): its outline goes grey with a
+   broken edge and a ruin mark, with a line saying what happened, and fades over the following years. The Bronze Age collapse is drawn as
+   ruin marks appearing at its places in order, with no moving band, since it was not one body of people on the move. */
+const FALL = D.evfall || {}, isSeq = (e) => !!(FALL[e.id] && FALL[e.id].seq), SIDX = {};
+SNAMES.forEach((n, i) => { if (SIDX[n] == null) SIDX[n] = i; });
+function recNear(si, y) { const rs = (ST[si] && ST[si].recs) || []; let best = null, bd = 1e9; rs.forEach((ri) => { const r = RC[ri], d = y < r[1] ? r[1] - y : y > r[2] ? y - r[2] : 0; if (d < bd) { bd = d; best = ri; } }); return best; }
+function falls(evs, y) {
+  if (!ready || !map.getSource("wi-fall")) return;
+  const P = [], T = [], sig = [], L = Math.max(10, mvWin(y) * 2);
+  evs.forEach((e) => { const fd = e && FALL[e.id]; if (!fd || !fd.falls) return; fd.falls.forEach((f, k) => {
+    if (y < f.y || y > f.y + L) return; const si = SIDX[f.s]; if (si == null) return; const ri = recNear(si, f.y); if (ri == null) return;
+    const age = Math.round(clamp((y - f.y) / L, 0, 1) * 10) / 10, g = recFeat(ri); g.id = undefined; g.properties = { age, id: e.id };
+    P.push(g); T.push(ptF([RC[ri][3], RC[ri][4]], { t: f.s + " falls, " + fy(f.y) + ". " + f.t + ".", age, id: e.id })); sig.push(e.id + k + ":" + age);
+  }); });
+  put("wi-fall", P, sig.join(",")); put("wi-fall-pt", T, sig.join(","));
+}
+
 /* ---------- the shape of a movement ----------
    A route is drawn as a body of people spreading over the ground, not a line (see routeGeo). Its width at the front is how wide the
    movement was: where the border data shows the invading side taking land near a stretch in the years of that stretch, the width comes
-   from the area taken (an eighth of the square root of the area, between 40 and 220 km, so a sweep that took a million km² is drawn about
-   120 km wide); elsewhere it is a set width for the kind of movement: 300 km for a migration of farmers or herders spreading on a broad
-   front, 60 km for an army, 25 for a raid, 12 for ships at sea. At world scale a narrow band is thinner than a pixel, so a line in the
+   from the area taken (a twentieth of the square root of the area, between 15 and 90 km, so a sweep that took a million km² is drawn
+   50 km wide); elsewhere it is a set width for the kind of movement: 120 km for a migration of farmers or herders spreading on a broad
+   front, 25 km for an army, 12 for a raid, 5 for ships at sea (round fifty-nine: all about halved again, after the user found them
+   still too wide). The width is the same the whole way along: it is not narrowed at the start, and it is drawn at one scale for the
+   whole route (the scale at the middle of its latitudes), so on the flat map a route that runs far north, such as the crossing to
+   America by Beringia, is not drawn wider in the north than in the south. At world scale a narrow band is thinner than a pixel, so a line in the
    same colour runs along its middle (wi-cur). One figure of that kind rides at its front, a ship on the
    stretches at sea. The colour is the kind of movement. Earlier routes keep a thin line. */
-const KW = { migration: 300, colony: 40, conquest: 60, war: 60, raid: 25, trade: 20, revolt: 40, civil: 50, collapse: 60, partition: 50, covert: 15, force: 20, occupation: 50, consequence: 50 };
+const KW = { migration: 120, colony: 20, conquest: 25, war: 25, raid: 12, trade: 10, revolt: 20, civil: 20, collapse: 25, partition: 20, covert: 8, force: 10, occupation: 20, consequence: 20 };
 const KCOL = { conquest: "#a0564d", war: "#a0564d", migration: "#6f9066", colony: "#8a724f", raid: "#8d5872", trade: "#6c5c8a", revolt: "#55789b", civil: "#7d6a8c", collapse: "#7b7569", partition: "#7b7569", covert: "#626874", force: "#55789b", occupation: "#8c6b5a", consequence: "#6f8090", sea: "#4f7792" };
 const KLAB = [["conquest", "Conquest or war"], ["migration", "Migration"], ["colony", "Colonisation"], ["raid", "Raid"], ["trade", "Forced trade in people"], ["revolt", "Revolt, independence, show of force"], ["civil", "Civil war"], ["collapse", "Collapse or partition"], ["occupation", "Occupation"], ["covert", "Covert intervention"], ["consequence", "Consequence of an earlier event"]];
 const evKind = (e) => KKEY[e.id] || (e.kind === "consequence" ? "consequence" : "conquest");
@@ -494,12 +544,12 @@ function legFig(e, t, i) { const f = evFig(e); if (SHIPFIG[f] || LANDONLY[f]) re
 function segKm(px, py, a, b) { const cs = Math.cos(a.lat * RAD), ax = a.lng * cs, ay = a.lat, bx = b.lng * cs, by = b.lat, x = px * cs, y = py; let dx = bx - ax, dy = by - ay; const L = dx * dx + dy * dy; let u = L ? ((x - ax) * dx + (y - ay) * dy) / L : 0; u = clamp(u, 0, 1); return Math.hypot(x - (ax + u * dx), y - (ay + u * dy)) * 111; }
 function legW(e, t, i) {
   if (!t._w) t._w = []; if (t._w[i] != null) return t._w[i];
-  const a = t[Math.min(i, t.length - 1)], b = t[Math.min(i + 1, t.length - 1)]; let w = KW[evKind(e)] || 140, src = "kind";
-  if (t.length > 1 && seaLeg(t, clamp(i, 0, t.length - 2)) ) w = 12;
+  const a = t[Math.min(i, t.length - 1)], b = t[Math.min(i + 1, t.length - 1)]; let w = KW[evKind(e)] || 40, src = "kind";
+  if (t.length > 1 && seaLeg(t, clamp(i, 0, t.length - 2)) ) w = 5;
   else if (e.inv && e.inv.length) {
     const y0 = Math.min(a.y, b.y) - 3, y1 = Math.max(a.y, b.y) + 3; let A = 0;
     for (let k = mvLo(y0); k < MV.length && MV[k][0] <= y1; k++) { const m = MV[k]; if (e.inv.indexOf(m[1]) >= 0 && segKm(m[3], m[4], a, b) < 700) A += m[5]; }
-    if (A > 0) { w = clamp(Math.sqrt(A) * 0.12, 40, 220); src = "land"; }
+    if (A > 0) { w = clamp(Math.sqrt(A) * 0.05, 15, 90); src = "land"; }
   }
   t._wsrc = t._wsrc || []; t._wsrc[i] = src; return (t._w[i] = w);
 }
@@ -515,7 +565,7 @@ function routeGeo(e, t, q, ti, bands) {
   const W = []; for (let i = 0; i < L; i++) W.push(legW(e, t, i));
   let P = [], H = [];
   for (let i = 0; i < L && i < q; i++) {
-    const f = Math.min(1, q - i), n = f * SPS, full = Math.floor(n + 1e-9), wa = i ? (W[i - 1] + W[i]) / 2 : W[i] * 0.55, wb = i < L - 1 ? (W[i] + W[i + 1]) / 2 : W[i];
+    const f = Math.min(1, q - i), n = f * SPS, full = Math.floor(n + 1e-9), wa = i ? (W[i - 1] + W[i]) / 2 : W[i], wb = i < L - 1 ? (W[i] + W[i + 1]) / 2 : W[i];
     for (let j = i ? 1 : 0; j <= full; j++) { P.push(sp[i][j]); H.push((wa + (wb - wa) * j / SPS) / 2); }
     if (full < SPS && n - full > 0.02) { const a = sp[i][full], b = sp[i][full + 1], r = n - full; if (Math.abs(b[0] - a[0]) < 180) { P.push([a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]); H.push((wa + (wb - wa) * n / SPS) / 2); } }
   }
@@ -525,7 +575,10 @@ function routeGeo(e, t, q, ti, bands) {
      line is no break; kilometres are turned into that frame at each point by the local scale */
   let lw = P[0][0]; const X = P.map((p) => { lw = lw + wrap(p[0] - lw); return [lw, clamp(p[1], -84, 84)]; });
   const toK = (p) => [p[0], Math.log(Math.tan(Math.PI / 4 + p[1] * RAD / 2)) / RAD], fromK = (k) => [k[0], (2 * Math.atan(Math.exp(k[1] * RAD)) - Math.PI / 2) / RAD];
-  const kmU = (k) => 111 * Math.max(0.12, Math.cos(fromK(k)[1] * RAD));   /* kilometres per unit of the frame at a point */
+  /* kilometres per unit of the frame: one scale for the whole route, taken at the middle of its latitudes, so the band keeps one width
+     on the flat map from end to end (round fifty-nine) */
+  const latMid = (() => { const ls = X.map((p) => p[1]).sort((a, b) => a - b); return ls[Math.floor(ls.length / 2)]; })(), KMU0 = 111 * Math.max(0.12, Math.cos(latMid * RAD));
+  const kmU = () => KMU0;
   let K = X.map(toK); const n0 = K.length;
   const D = [0]; for (let k = 1; k < n0; k++) D.push(D[k - 1] + Math.hypot(K[k][0] - K[k - 1][0], K[k][1] - K[k - 1][1]) * kmU(K[k]));
   const Dn = D[n0 - 1]; if (Dn < 1) return;
@@ -539,7 +592,7 @@ function routeGeo(e, t, q, ti, bands) {
     let sx = 0, sy = 0, sw = 0; for (let i = -w; i <= w; i++) { const p = R[k + i], wt = w + 1 - Math.abs(i); sx += p[0] * wt; sy += p[1] * wt; sw += wt; } S2.push([sx / sw, sy / sw]);
   }
   const Hmax = Math.max.apply(null, RH), Tk = Math.max(300, Math.min(1600, Hmax * 4));
-  const taper = (d) => { const x = clamp(d / Tk, 0, 1); return 0.35 + 0.65 * x * x * (3 - 2 * x); };
+  const taper = () => 1;   /* one width from start to front */
   /* direction and turning at each point; the inside of a turn is narrowed to stay within the curve */
   const dir = (k) => { const a = S2[Math.max(0, k - 1)], b = S2[Math.min(m - 1, k + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
   const lft = [], rgt = [];
@@ -615,6 +668,11 @@ function addLayers() {
   const F = ["EBGaramond-SemiBold"];
   map.addLayer({ id: "wi-pol-fill", type: "fill", source: "wi-pol", paint: {} });
   map.addLayer({ id: "wi-pol-line", type: "line", source: "wi-pol", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 1.2] } });
+  map.addSource("wi-out", { type: "geojson", data: FC([]) });
+  map.addSource("wi-fall", { type: "geojson", data: FC([]) }); map.addSource("wi-fall-pt", { type: "geojson", data: FC([]) });
+  map.addLayer({ id: "wi-fall", type: "fill", source: "wi-fall", paint: { "fill-color": "#4a4640", "fill-opacity": ["-", 0.55, ["*", 0.5, ["get", "age"]]] } });
+  map.addLayer({ id: "wi-fall-line", type: "line", source: "wi-fall", layout: { "line-join": "round" }, paint: { "line-color": "#1e1b18", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.4, 5, 2.4], "line-dasharray": [1.4, 1.6], "line-opacity": ["-", 1, ["*", 0.8, ["get", "age"]]] } });
+  map.addLayer({ id: "wi-out", type: "circle", source: "wi-out", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.4, 4, 2.6, 8, 5], "circle-opacity": 0.85, "circle-stroke-width": 0.7, "circle-stroke-color": "rgba(20,16,12,.55)" } });
   map.addLayer({ id: "wi-grow", type: "fill", source: "wi-grow", paint: {} });
   map.addLayer({ id: "wi-grow-hatch", type: "fill", source: "wi-grow", paint: { "fill-pattern": "wi-hatch", "fill-opacity": 0.75 } });
   map.addLayer({ id: "wi-grow-halo", type: "line", source: "wi-grow", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.6, 5, 4.2], "line-opacity": 0.7 } });
@@ -649,7 +707,8 @@ function addLayers() {
   map.addLayer({ id: "wi-pg-lab", type: "symbol", source: "wi-pg", minzoom: 2.4, layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-Italic"], "text-size": 11.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-optional": true }, paint: { "text-halo-width": 1.2 } });
   map.addLayer({ id: "wi-bt-lab", type: "symbol", source: "wi-bt", minzoom: 4.6, layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-Italic"], "text-size": 11, "text-offset": [0, 0.7], "text-anchor": "top", "text-max-width": 9, "text-optional": true }, paint: { "text-halo-width": 1.2 } });
   map.addLayer({ id: "wi-wp-lab", type: "symbol", source: "wi-wp", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": 13.5, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.7, "text-allow-overlap": false, "text-optional": true, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 1.8 } });
-  map.addLayer({ id: "wi-tag", type: "symbol", source: "wi-tag", layout: { "text-field": ["get", "t"], "text-font": F, "text-size": 13, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.9, "text-max-width": 11, "text-allow-overlap": false, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 2 } });
+  map.addLayer({ id: "wi-tag", type: "symbol", source: "wi-tag", layout: { "text-field": ["get", "t"], "text-font": F, "text-size": 13, "text-variable-anchor": ["top", "left", "right", "bottom"], "text-radial-offset": 0.7, "text-max-width": 12, "text-allow-overlap": false, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 2 } });
+  map.addLayer({ id: "wi-fall-pt", type: "symbol", source: "wi-fall-pt", layout: { "icon-image": "wi-f-ancient-ruins-s", "icon-size": 1.05, "icon-allow-overlap": true, "text-field": ["get", "t"], "text-font": F, "text-size": 12.5, "text-anchor": "top", "text-offset": [0, 1.3], "text-max-width": 14, "text-optional": true }, paint: { "text-halo-width": 2, "icon-opacity": ["-", 1, ["*", 0.7, ["get", "age"]]], "text-opacity": ["-", 1, ["*", 0.7, ["get", "age"]]] } });
   map.addLayer({ id: "wi-conn-pt", type: "circle", source: "wi-connpt", paint: { "circle-radius": 6, "circle-stroke-width": 2 } });
   map.addLayer({ id: "wi-conn-lab", type: "symbol", source: "wi-connpt", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": 13.5, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": 0.8, "text-allow-overlap": true, "text-max-width": 9 }, paint: { "text-halo-width": 2 } });
 }
@@ -658,12 +717,12 @@ function paint() {
   const m = ["match", ["get", "c"]]; C.pol.forEach((c, i) => { if (i < 7) m.push(i, c); }); m.push(C.pol[7]);
   const P = (l, k, v) => map.setPaintProperty(l, k, v);
   P("wi-pol-fill", "fill-color", m); P("wi-pol-fill", "fill-opacity", C.fo); P("wi-grow", "fill-color", m); P("wi-grow", "fill-opacity", Math.min(0.85, C.fo * 1.5)); P("wi-grow-line", "line-color", C.rt); P("wi-grow-halo", "line-color", C.halo); SPOT.key = null; setTimeout(spot, 0);
-  P("wi-pol-line", "line-color", m); P("wi-pol-line", "line-opacity", 0.9);
+  P("wi-pol-line", "line-color", m); P("wi-pol-line", "line-opacity", 0.9); if (map.getLayer("wi-out")) P("wi-out", "circle-color", m);
   P("wi-past", "line-color", C.rtp); P("wi-band-edge", "line-color", C.halo); P("wi-cur-halo", "line-color", C.halo); P("wi-cur", "line-color", ["coalesce", ["get", "col"], C.rt]); P("wi-conn", "line-color", C.ui[1]);
   P("wi-co", "line-color", C.ui[1]); P("wi-new", "line-color", C.rt); P("wi-front", "line-color", C.ui[1]); P("wi-front-lab", "text-color", C.ui[1]); P("wi-front-lab", "text-halo-color", C.labh); P("wi-bt-lab", "text-color", C.lab); P("wi-bt-lab", "text-halo-color", C.labh); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
   P("wi-wp", "circle-color", C.rt); P("wi-wp", "circle-stroke-color", C.halo); P("wi-mv", "circle-stroke-color", C.rt);
   P("wi-conn-pt", "circle-color", C.ui[1]); P("wi-conn-pt", "circle-stroke-color", C.halo);
-  ["wi-pol-lab", "wi-wp-lab", "wi-conn-lab", "wi-mv-lab", "wi-mv-lab0", "wi-tag", "wi-pg-lab"].forEach((l) => { P(l, "text-color", C.lab); P(l, "text-halo-color", C.labh); });
+  ["wi-pol-lab", "wi-wp-lab", "wi-conn-lab", "wi-mv-lab", "wi-mv-lab0", "wi-tag", "wi-fall-pt", "wi-pg-lab"].forEach((l) => { P(l, "text-color", C.lab); P(l, "text-halo-color", C.labh); });
 }
 /* Spotlight. While one thing is being watched (an account, or one stop in the playback of a state or a country), everything else on the map
    is drawn faint so the thing watched stands out: other states' colours and names, earlier routes, other border changes, battles and records.
@@ -698,8 +757,19 @@ function spot() {
 }
 function vis() {
   const v = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
-  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-grow", S.pol); v("wi-grow-hatch", S.pol); v("wi-grow-halo", S.pol); v("wi-grow-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-mv-lab0", S.mv); v("wi-mv-ic", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); v("wi-pg", S.pg); v("wi-pg-lab", S.pg); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5, 6].some((c) => S["rc" + c])); S.btY = null; if (ready) filters();
+  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-grow", S.pol); v("wi-grow-hatch", S.pol); v("wi-grow-halo", S.pol); v("wi-grow-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-mv-lab0", S.mv); v("wi-mv-ic", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); v("wi-pg", S.pg); v("wi-pg-lab", S.pg); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5, 6].some((c) => S["rc" + c]));
+  /* round fifty-nine: every part of what plays can be switched off on its own (the boxes under "Parts of what plays" in the right-hand
+     panel). Layers the switches above already govern are only turned off here; the others follow their switch. */
+  const ruled = new Set(["wi-pol-lab", "wi-mv", "wi-mv-lab", "wi-mv-lab0", "wi-mv-ic", "wi-new", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line"]);
+  TOG.forEach((t) => t[2].forEach((l) => { if (!map.getLayer(l)) return; if (ruled.has(l)) { if (!S[t[0]]) v(l, false); } else v(l, S[t[0]]); }));
+  S.btY = null; if (ready) filters();
 }
+const TOG = [["tBand", "Moving bodies of people (the shaded bands)", ["wi-band", "wi-band-edge", "wi-band-rim"]], ["tLine", "The line along the middle of each movement", ["wi-cur"]],
+  ["tFig", "Figures at the front of each movement", ["wi-head-ic"]], ["tTag", "Titles under the figures", ["wi-tag"]], ["tWp", "Places along a watched route, with their names", ["wi-wp", "wi-wp-lab"]],
+  ["tDots", "Dots and badges where accounts took place", ["wi-dots", "wi-dots-ic"]], ["tMvIc", "Icons for changes of border", ["wi-mv-ic"]], ["tMvRing", "Rings where land changed hands", ["wi-mv"]],
+  ["tMvLab", "Labels naming who took land from whom", ["wi-mv-lab", "wi-mv-lab0"]], ["tNew", "Newly moved borders traced in a dark line", ["wi-new"]],
+  ["tGrow", "Conquests filling in step by step", ["wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line"]], ["tOut", "Small outposts, islands and forts held by a state", ["wi-out"]],
+  ["tFront", "Earlier outlines of a watched invader, with their years", ["wi-front", "wi-front-lab"]], ["tFall", "States falling, with what happened", ["wi-fall", "wi-fall-line", "wi-fall-pt"]]];
 /* how far back earlier routes stay on screen: longer in the deep past, where little else is drawn */
 const win = (y) => (y < -3000 ? 1e6 : y < 0 ? 900 : y < 1400 ? 350 : y < 1800 ? 180 : 90);
 /* how long a battle's dot stays on the map after its year */
@@ -768,21 +838,24 @@ function drawCur(e, p) {
   e.tracks.forEach((t) => {
     const n = Math.max(1, t.length - 1), q = clamp(g - acc, 0, n); acc += n;
     if (g < acc - n) return;
-    const co = trackCoords(t, q); const f = lineF(co, { col: shade(KCOL[evKind(e)] || KCOL.conquest, 0.15) }); if (f) lines.push(f); routeGeo(e, t, q, 0, bands);
-    for (let i = 0; i < t.length && i <= q + 1e-6; i++) { const key = t[i].lng + "," + t[i].lat; if (!seen[key]) { seen[key] = 1; wps.push(ptF([t[i].lng, t[i].lat], { n: t[i].name, o: reached })); } reached++; lastNote = t[i]; }
+    const co = trackCoords(t, q), seq = isSeq(e); if (!seq) { const f = lineF(co, { col: shade(KCOL[evKind(e)] || KCOL.conquest, 0.15) }); if (f) lines.push(f); routeGeo(e, t, q, 0, bands); }
+    for (let i = 0; i < t.length && i <= q + 1e-6; i++) { const key = t[i].lng + "," + t[i].lat; if (!seen[key]) { seen[key] = 1; wps.push(ptF([t[i].lng, t[i].lat], { n: seq && t[i].note ? t[i].name + ": " + t[i].note : t[i].name, o: reached })); if (seq) heads.push(ptF([t[i].lng, t[i].lat], { b: 0, ic: "wi-f-ancient-ruins-s", id: e.id })); } reached++; lastNote = t[i]; }
     if (g < acc && g >= acc - n) { const i = Math.min(t.length - 2, Math.floor(q)), fr = q - i; if (t.length > 1) year = t[i].y + (t[i + 1].y - t[i].y) * fr; else year = t[0].y; }
-    if (co.length > 1 && q > 0.02) heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(q - 1e-6)), id: e.id }));
+    if (!seq && co.length > 1 && q > 0.02) heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(q - 1e-6)), id: e.id }));
   });
   if (p >= 1) year = Math.max(year, Math.min(e.y[1], NOW));
   if (A.cap != null && e === A.ev) year = Math.min(year, A.cap);
   const tn = performance.now();
-  if (p >= 1 || reached !== A.wp || tn - (A.lastD || 0) >= ROUTE_MS) { A.lastD = tn; put("wi-cur", lines); put("wi-head", heads); putRoutes(bands); put("wi-wp", wps, e.id + ":" + wps.length); }
+  if (p >= 1 || reached !== A.wp || tn - (A.lastD || 0) >= ROUTE_MS) { A.lastD = tn; put("wi-cur", lines); put("wi-head", heads); putRoutes(bands); put("wi-wp", wps, e.id + ":" + wps.length);
+    /* the account's title rides under its figure (round fifty-nine), on the leading head only */
+    const hd = heads.length ? heads[heads.length - 1].geometry.coordinates : null; put("wi-tag", hd ? [ptF(hd, { t: e.t, o: e.y[0], id: e.id })] : [], hd ? e.id + "@" + hd[0].toFixed(1) + "," + hd[1].toFixed(1) : ""); }
   if (reached !== A.wp) {
     A.wp = reached;
     $("#dock .s-n").innerHTML = lastNote ? "<b>" + esc(fy(lastNote.y)) + " &middot; " + esc(lastNote.name) + (lastNote.note ? ".</b> " + esc(lastNote.note) : "</b>") : "";
     if (A.follow && !S.free && wps.length) { const c = wps[wps.length - 1].geometry.coordinates; map.easeTo({ center: c, zoom: Math.max(map.getZoom(), 2.2), padding: pad(), duration: 1300 }); }
   }
   if (Math.abs(year - S.year) >= 1 || p >= 1) setYear(Math.round(year), false, p < 1);
+  falls([e], year);
 }
 /* the note at the top while accounts run one after another: it can be pulled up to its title line and let down again, and stays as
    it was left for the accounts that follow */
@@ -828,7 +901,7 @@ function startEvent(e) {
   const cur = $("#ilist .li.cur"), il = $("#ilist"); if (cur && S.playing) il.scrollTop = cur.offsetTop - il.offsetTop - il.clientHeight / 2 + 20;
   spot(); kick();
 }
-function clearCur() { A.ev = null; A.stop = null; spot(); ["wi-cur", "wi-wp", "wi-head", "wi-band"].forEach((s) => put(s, [])); $("#dock").classList.remove("on"); $$(".ev.cur").forEach((el) => el.classList.remove("cur")); }
+function clearCur() { A.ev = null; A.stop = null; spot(); ["wi-cur", "wi-wp", "wi-head", "wi-band", "wi-tag", "wi-fall", "wi-fall-pt"].forEach((s) => { if (map.getSource(s)) put(s, []); }); $("#dock").classList.remove("on"); $$(".ev.cur").forEach((el) => el.classList.remove("cur")); }
 
 /* ---------- all of history: the years run forward and every invasion under way is drawn together ---------- */
 const PACE = [[-10000, 6000], [STATES_FROM, 660], [-800, 40], [500, 14], [1400, 10], [1800, 4], [1900, 2], [1e9, 1.2]];   // years per second at normal speed
@@ -864,6 +937,7 @@ function drawAll(dt, force) {
     if (p >= 1 && y > e.y[1] + linger(y)) { delete H.act[id]; H.fin[id] = 1; changed = true; return; }
     let head = null;
     if (p >= 1) { tags.push(ptF(e.at, { t: e.t, o: e.y[0], id })); return; }     // once drawn, a route settles into the thin line of earlier invasions; its name stays while it lasts
+    if (isSeq(e)) { tags.push(ptF(e.at, { t: e.t, o: e.y[0], id })); return; }
     e.tracks.forEach((t) => { const co = trackCoords(t, p * Math.max(1, t.length - 1)); const f = lineF(co, { col: shade(KCOL[evKind(e)] || KCOL.conquest, 0.15) }); if (f) lines.push(f); routeGeo(e, t, p * Math.max(1, t.length - 1), 0, bands); if (co.length > 1) { heads.push(ptF(co[co.length - 1], { b: bearing(co[co.length - 2], co[co.length - 1]), ic: legIcon(e, t, Math.floor(p * Math.max(1, t.length - 1) - 1e-6)), id: e.id })); if (!head) head = co[co.length - 1]; } else if (!head) head = co[0]; });
     tags.push(ptF(head || e.at, { t: e.t, o: e.y[0], id }));
   });
@@ -871,19 +945,31 @@ function drawAll(dt, force) {
   if (force || changed || !S.playing || tn - (H.lastD || 0) >= ROUTE_MS) { H.lastD = tn; put("wi-cur", lines); put("wi-head", heads); putRoutes(bands); }
   if (force || changed || !S.playing || tn - (H.lastT || 0) >= TAG_MS) { H.lastT = tn; put("wi-tag", tags, tags.map((f) => f.properties.id + "@" + f.geometry.coordinates[0].toFixed(1) + "," + f.geometry.coordinates[1].toFixed(1)).join("|")); }
   if (changed) { filters(); feed(); }
+  falls(Object.keys(H.act).map((id) => N[id]), y);
+}
+/* round fifty-nine: the list is rebuilt many times a second while history plays, so a click could land on a row or button that had just
+   been replaced and be lost. One listener on the box itself acts on the press, whatever was drawn since. */
+function feedWire(f) {
+  if (f._wired) return; f._wired = true;
+  f.addEventListener("pointerdown", (ev) => {
+    const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
+    if (t.closest(".fmin")) { ev.preventDefault(); ev.stopPropagation(); S.feedMin = !S.feedMin; f.classList.toggle("min", S.feedMin); const bt = f.querySelector(".fmin"); if (bt) { bt.innerHTML = S.feedMin ? "&#9660;" : "&#9650;"; bt.title = S.feedMin ? "Pull this list down" : "Pull this list up out of the way"; } if (!S.feedMin) feed(); return; }
+    const b = t.closest("[data-b]"); if (b) { const n = BT[+b.dataset.b]; pause(); S.free = true; map.flyTo({ center: n.at, zoom: Math.max(map.getZoom(), 4.2), duration: 1000 }); battlePopup(n.bi); return; }
+    const e = t.closest(".fe"); if (e) { pause(); openEvent(N[e.dataset.id], true); return; }
+    const m = t.closest(".fm[data-m]"); if (m) { const mm = MV[+m.dataset.m]; pause(); S.free = true; map.flyTo({ center: [mm[3], mm[4]], zoom: Math.max(map.getZoom(), 3.6), duration: 1000 }); movePopup(+m.dataset.m); }
+  });
 }
 function feed() {
   const f = $("#feed"); if (S.mode !== "all" || A.ev) { f.classList.remove("on"); return; }
+  /* pulled up, only its heading changes while history plays, so the button stays under the pointer */
+  if (S.feedMin && f.classList.contains("on") && f.querySelector(".fmin")) { f.classList.add("min"); const fh = f.querySelector(".fh"); if (fh) fh.textContent = "Under way in " + fy(S.year); return; }
   const act = Object.keys(H.act).map((id) => N[id]).sort((a, b) => b.y[0] - a.y[0]);
   let h = '<button class="fmin" type="button" title="' + (S.feedMin ? "Pull this list down" : "Pull this list up out of the way") + '">' + (S.feedMin ? "&#9660;" : "&#9650;") + '</button><div class="fh">Under way in ' + esc(fy(S.year)) + '</div><div class="fbody">';
   h += act.length ? act.map((e) => '<div class="fe' + (H.act[e.id].el >= H.act[e.id].dur ? " old" : "") + '" data-id="' + e.id + '"><i>' + esc(fspan(e.y[0], e.y[1])) + "</i><b>" + esc(e.t) + "</b><span>" + esc(e.why) + "</span></div>").join("") : '<div class="mute" style="font-size:12.4px;margin-bottom:8px">No invasion with a written account in these years yet.</div>';
   if (S.mvr && S.year >= STATES_FROM) { const rows = []; for (let i = S.mvr[1] - 1; i >= S.mvr[0] && rows.length < 7; i--) { const m = MV[i]; const wb = mvBrief(i, 230) || mvWhy(i).s || ""; rows.push('<div class="fm" data-m="' + i + '"><i>' + esc(fy(m[0])) + "</i><b>" + esc(mvShort(m)) + "</b> <span class=\"mute\">(about " + num(r2(m[5])) + " km&sup2;)</span>" + (wb ? "<u>" + esc(wb) + "</u>" : "") + "</div>"); } if (rows.length) h += '<div class="fh" style="margin-top:10px">Land Changing Hands</div>' + rows.join(""); }
   if (S.bt) { const y = Math.round(S.year), a = btLo(y - (y < 1400 ? 5 : 1)), b = btLo(y + 1); if (b > a) { h += '<div class="fh" style="margin-top:10px">Battles ' + (y < 1400 ? "in the Five Years to " : "in ") + esc(fy(y)) + (b - a > 8 ? " (8 of " + (b - a) + ")" : "") + "</div>"; for (let i = b - 1; i >= a && i > b - 9; i--) h += '<div class="fm" data-b="' + i + '">' + esc(BT[i].n) + (BT[i].d[5] ? ' <span class="mute">' + esc(BT[i].d[5].split("; ")[0]) + "</span>" : "") + "</div>"; } }
   f.innerHTML = h + "</div>"; f.classList.add("on"); f.classList.toggle("min", !!S.feedMin);
-  $("#feed .fmin").onclick = (ev) => { ev.stopPropagation(); S.feedMin = !S.feedMin; f.classList.toggle("min", S.feedMin); const bt = $("#feed .fmin"); bt.innerHTML = S.feedMin ? "&#9660;" : "&#9650;"; bt.title = S.feedMin ? "Pull this list down" : "Pull this list up out of the way"; };
-  $$("#feed [data-b]").forEach((el) => { el.onclick = () => { const n = BT[+el.dataset.b]; pause(); S.free = true; map.flyTo({ center: n.at, zoom: Math.max(map.getZoom(), 4.2), duration: 1000 }); battlePopup(n.bi); }; });
-  $$("#feed .fe").forEach((el) => { el.onclick = () => { pause(); openEvent(N[el.dataset.id], true); }; });
-  $$("#feed .fm[data-m]").forEach((el) => { el.onclick = () => { const m = MV[+el.dataset.m]; pause(); S.free = true; map.flyTo({ center: [m[3], m[4]], zoom: Math.max(map.getZoom(), 3.6), duration: 1000 }); movePopup(+el.dataset.m); }; });
+  feedWire(f);
 }
 
 /* ---------- the clock ---------- */
@@ -924,8 +1010,10 @@ function play() {
 function pause() { S.playing = false; loadNote(false); $("#tlPlay").innerHTML = "&#9654; Play"; if (ready) { H.lastB = 0; borders(S.year); grow(S.year); S.mvr = moves(S.year); S.btY = null; filters(); } }
 function step(d) {
   if (S.mode === "all") { const y = S.year; const e = d > 0 ? EV.find((x) => x.y[0] > y) : EV.slice().reverse().find((x) => x.y[0] < y - 1); if (e) { const was = S.playing; seekAll(e.y[0]); setYear(e.y[0]); if (was) kick(); else { H.year = e.y[0] + 0.01; drawAll(0, true); } } return; }
-  if (S.queue && (A.ev || A.stop)) { const qi = S.queue.indexOf(A.ev || A.stop) + d; if (qi >= 0 && qi < S.queue.length) startItem(S.queue[qi]); return; }
-  const i = A.ev ? A.ev.i + d : Math.max(0, EV.findIndex((e) => e.y[0] >= S.year)); startEvent(EV[clamp(i, 0, EV.length - 1)]);
+  /* stepping back or forward keeps the map as it was: paused stays paused (round fifty-nine), showing the start of the account */
+  const was = S.playing, held = () => { if (!was) { A.run = false; if (A.ev) drawCur(A.ev, 0); } };
+  if (S.queue && (A.ev || A.stop)) { const qi = S.queue.indexOf(A.ev || A.stop) + d; if (qi >= 0 && qi < S.queue.length) { startItem(S.queue[qi]); held(); } return; }
+  const i = A.ev ? A.ev.i + d : Math.max(0, EV.findIndex((e) => e.y[0] >= S.year)); startEvent(EV[clamp(i, 0, EV.length - 1)]); held();
 }
 let gyT = 0, gyNext = null;
 function goYearNow(y, keep) { if (S.mode === "all") { seekAll(y); if (!keep) setYear(y); } else { clearCur(); setYear(y, keep); } }
@@ -1079,7 +1167,7 @@ function show(html, key, fn) {
     NAV.st = NAV.st.slice(0, NAV.i + 1); NAV.st.push({ key, fn }); NAV.i = NAV.st.length - 1;
   }
   originNext = null;
-  const d = $("#det"); $("#detBody").innerHTML = html; topActs(); d.classList.add("open"); d.scrollTop = 0; document.body.classList.add("det-open");
+  const d = $("#det"); $("#detBody").innerHTML = html; topActs(); minBox(false); d.classList.add("open"); d.scrollTop = 0; document.body.classList.add("det-open");
   $("#detBack").disabled = false; $("#detBack").title = NAV.i <= 0 ? "Back to the map" : "Back"; $("#detFwd").disabled = NAV.i >= NAV.st.length - 1;
   $$("#detBody [data-go]").forEach((el) => { el.onclick = (ev) => { ev.stopPropagation(); fromDet(() => openNode(el.dataset.go)); }; });
   $$("#detBody [data-m]").forEach((el) => { el.onclick = () => { const m = MV[+el.dataset.m]; goYear(m[0]); S.free = true; map.flyTo({ center: [m[3], m[4]], zoom: Math.max(3.4, map.getZoom()), padding: pad(), duration: 1100 }); movePopup(+el.dataset.m); }; });
@@ -1094,6 +1182,10 @@ function closeDet(quiet) { S.focus = null; S.bkey = ""; const was = $("#det").cl
   if (!was || quiet) return;
   if (S.playing && !(A.ev || A.stop)) return;
   pause(); S.queue = null; clearShown(); if (S.mode === "all") seekAll(S.year); wholeWorld(map.getCenter().lng); }
+/* round fifty-nine: the box can also be closed by itself, leaving whatever it set playing on the map (its × button); the square button
+   closes it and stops and clears what it put on the map, as Escape does; the ▴ button pulls it up to its title */
+function closeBox() { $("#det").classList.remove("open", "min"); document.body.classList.remove("det-open"); }
+function minBox(on) { const d = $("#det"), m = on == null ? !d.classList.contains("min") : on; d.classList.toggle("min", m); const b = $("#detMin"); if (b) { b.innerHTML = m ? "&#9662;" : "&#9652;"; b.title = m ? "Let this box down again" : "Pull this box up to its title"; } }
 /* closing a box, the note at the top, or pressing Escape takes off the map whatever the box had put there: a route being watched and its
    spotlight, drawn links, a marker or a popup */
 function clearShown() { clearConn(); if (A.ev || A.stop) clearCur(); if (typeof pop !== "undefined" && pop) pop.remove(); if (ready) map.getSource("wi-co").setData(FC([])); }
@@ -1629,6 +1721,10 @@ function movePopup(i) {
   h += lk("s" + m[1]) + lk("s" + m[2]) + "</div>";
   popup([m[3], m[4]], h, () => movePopup(i));
 }
+function outPopup(f, ll) {
+  const pr = f.properties, si = +pr.si;
+  popup(ll, '<div class="pp"><h4>' + esc(pr.n) + '</h4><div class="mute" style="font-size:11.6px;margin-bottom:6px">A small place held away from its main territory, ' + esc(fspan(+pr.y0, +pr.y1)) + '</div><div style="font-size:12.2px">The border data marks a fort, trading post, mission, town or small island held by a state with a small patch of about 800 km\u00b2. It does not say which of these it was. Each is drawn here as a small round mark in the state\u2019s colour.</div>' + (ST[si] ? lk(ST[si].id) : "") + "</div>");
+}
 function polityPopup(f, ll) {
   const name = f.properties.n, si = f.properties.si, era = eraOf(S.year);
   let h = '<div class="pp"><h4>' + esc(name) + "</h4>";
@@ -1653,8 +1749,8 @@ function wireMap() {
     /* the figures sit on top of every dot and line, so a click on one always opens what the figure stands for */
     let f = map.queryRenderedFeatures([[ev.point.x - 2, ev.point.y - 2], [ev.point.x + 2, ev.point.y + 2]], { layers: ICLAYERS.filter((l) => map.getLayer(l)) })[0];
     if (f) { pause(); if (f.layer.id === "wi-mv-ic") return movePopup(f.properties.i); const id = f.properties.id; if (id && N[id]) return openEvent(N[id], true); }
-    f = map.queryRenderedFeatures(b, { layers: ["wi-conn-pt", "wi-tag"] })[0];
-    if (f && f.properties.id) { pause(); return f.layer.id === "wi-tag" ? openEvent(N[f.properties.id], true) : openNode(f.properties.id); }
+    f = map.queryRenderedFeatures(b, { layers: ["wi-conn-pt", "wi-tag", "wi-fall-pt"] })[0];
+    if (f && f.properties.id) { pause(); return f.layer.id === "wi-tag" || f.layer.id === "wi-fall-pt" ? openEvent(N[f.properties.id], true) : openNode(f.properties.id); }
     if (map.queryRenderedFeatures(b, { layers: ["wi-cur"] })[0] && A.ev) { pause(); return openEvent(A.ev, true); }
     f = S.mv && map.queryRenderedFeatures(b, { layers: ["wi-mv-ic", "wi-mv-lab", "wi-mv-lab0"] })[0];
     if (f) { pause(); return movePopup(f.properties.i); }
@@ -1672,6 +1768,11 @@ function wireMap() {
     if (f) { pause(); return clashPopup(f.properties.i); }
     f = S.mv && map.queryRenderedFeatures(b, { layers: ["wi-mv"] })[0];
     if (f) { pause(); return movePopup(f.properties.i); }
+    f = map.getLayer("wi-out") && map.queryRenderedFeatures(b, { layers: ["wi-out"] })[0];
+    if (f) { pause(); return outPopup(f, ev.lngLat); }
+    /* land filling in step by step opens the change of border it draws */
+    f = map.queryRenderedFeatures(ev.point, { layers: ["wi-grow"] })[0];
+    if (f && f.properties.i != null) { pause(); return movePopup(+f.properties.i); }
     /* dots and marks come before the shapes underneath them: a moving body, a past route, and the territories */
     if (map.getLayer("wi-fort") && map.queryRenderedFeatures(ev.point, { layers: ["wi-fort"] }).length) return;   /* a fort's own handler opens it */
     f = map.queryRenderedFeatures(b, { layers: ["wi-past"] })[0];
@@ -1685,6 +1786,8 @@ function wireMap() {
     const b = [[ev.point.x - 4, ev.point.y - 4], [ev.point.x + 4, ev.point.y + 4]];
     let f = map.queryRenderedFeatures(b, { layers: hot })[0], h = "";
     if (f) h = f.layer.id.indexOf("wi-mv") === 0 ? '<span class="mute">' + esc(MVLAB[mvCat(f.properties.i)]) + "</span><br><b>" + esc(fy(MV[f.properties.i][0]) + ": " + mvShort(MV[f.properties.i])) + "</b><br>" + esc(mvBrief(f.properties.i, 320) || mvWhy(f.properties.i).s || moveText(MV[f.properties.i])) + '<br><span class="mute">Click for the full note on how and why.</span>' : f.layer.id === "wi-dots-ic" || f.layer.id === "wi-dots" ? esc(f.properties.t) + '<br><span class="mute">' + esc(ICLAB[f.properties.ic] || "") + ". Click for the full account.</span>" : esc(f.properties.t || f.properties.n || (A.ev && A.ev.t) || "");
+    else if ((f = map.getLayer("wi-out") && map.queryRenderedFeatures(b, { layers: ["wi-out"] })[0])) h = "<b>" + esc(f.properties.n) + "</b><br>A small place it held here: a fort, trading post, town or island. Click for more.";
+    else if ((f = map.queryRenderedFeatures(ev.point, { layers: ["wi-grow"] })[0]) && f.properties.i != null) { const gi = +f.properties.i; h = '<span class="mute">Land being taken, drawn spreading in steps</span><br><b>' + esc(fy(MV[gi][0]) + ": " + mvShort(MV[gi])) + "</b><br>" + esc(mvBrief(gi, 320) || mvWhy(gi).s || "") + '<br><span class="mute">Click for how and why.</span>'; }
     else if (S.pol) { f = map.queryRenderedFeatures(ev.point, { layers: ["wi-pol-fill"] })[0]; if (f) h = esc(f.properties.n) + (f.properties.s ? ' <span class="mute">(' + esc(f.properties.s) + ")</span>" : ""); }
     map.getCanvas().style.cursor = f ? "pointer" : ""; tip(h, ev.originalEvent.clientX, ev.originalEvent.clientY);
   });
@@ -1806,6 +1909,7 @@ function buildTr() {
   h += '<div class="psec">3D</div><label class="chk"><input type="checkbox" id="t3d"' + (BM.terrainOn && BM.terrainOn() ? " checked" : "") + '> Ground in 3D: mountains and valleys stand up</label><div class="mute" style="font-size:11.6px;margin:2px 0 6px 22px">To tilt and turn the map: hold the right mouse button and drag; on a trackpad, hold Ctrl and drag; or hold Shift and use the arrow keys. Heights are raised more when zoomed out so ranges show at world scale. It asks more of the computer while history plays.</div>';
   h += '<div class="psec">On the Map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["pg", "Progressions and discoveries (" + ENTS.filter(isPG).length + ")"], ["bt", "Battles (" + num(BT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc6", "Organisations listed as terrorist, dissolved before 2020"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000), each shown in the years its type was built and used<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
   h += '<div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d4" style="background:rgba(179,154,184,.28);border:1.5px solid #b39ab8;width:8px;height:8px"></i>A progression or discovery</div><div><i class="d3"></i>A battle, shown for a few years after it was fought</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div></div>';
+  h += '<details class="dd"><summary>Parts of what plays<i>' + TOG.length + '</i></summary><div class="unf">' + TOG.map((t) => '<label class="chk"><input type="checkbox" data-c="' + t[0] + '"' + (S[t[0]] ? " checked" : "") + "> " + t[1] + "</label>").join("") + "</div></details>";
   h += '<details class="dd icl"><summary>What the icons mean<i>' + (ROUTE_IC.length + MOVE_IC.length) + '</i></summary><div id="iclist"></div></details>';
   $("#trBody").innerHTML = h; if (ready) iconImgs();
   $$("#trBody input[name=bm]").forEach((r) => { r.onchange = () => BM.set(r.value); });
@@ -1888,7 +1992,7 @@ function init() {
   setYear(-70000, true); $("#tlScroll").scrollLeft = 0;
   const mini = (box, btn) => { btn.onclick = () => { box.classList.toggle("min"); btn.textContent = box.classList.contains("min") ? "+" : "−"; }; };
   mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr"));
-  $("#detX").onclick = () => closeDet();
+  $("#detX").onclick = () => closeBox(); $("#detStop").onclick = () => closeDet(); $("#detMin").onclick = () => minBox();
   /* when every box on the right is folded up, the whole-world and zoom buttons move into the corner above the timeline */
   { const rc = () => { const tr = $("#tr"), fd = $("#feed"); document.body.classList.toggle("rcol-min", !!(tr && tr.classList.contains("min")) && !!(fd && (!fd.classList.contains("on") || fd.classList.contains("min")))); };
     if (window.MutationObserver) ["#tr", "#feed"].forEach((q) => { if ($(q)) new MutationObserver(rc).observe($(q), { attributes: true, attributeFilter: ["class"] }); }); rc(); }

@@ -1,0 +1,48 @@
+/* Round fifty-nine: states that an account brings down, chosen by hand. While the account plays (watched, or under way in All of history),
+   each state here is drawn falling in its year: its outline in the border data at that year goes grey with a broken edge and a ruin mark,
+   with a short line saying what happened, and fades over the following years. The year is the account's year for the fall; where the
+   border data ends the state at another date, its outline is taken from the record nearest that year. Names are the border data's.
+   seq: true marks an account that is a run of places falling, not one body of people moving (the Bronze Age collapse): it is drawn as
+   ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
+WI.evfall = {
+bronze_collapse: { seq: true, falls: [
+  { s: "Mycenaean Greece", y: -1190, t: "The Greek palaces burn, and writing is lost in Greece for about 400 years" },
+  { s: "Hittites", y: -1180, t: "The Hittite empire breaks up and its capital Hattusa is abandoned" }] },
+assyria: { falls: [{ s: "Neo-Assyrian Empire", y: -612, t: "Babylonians and Medes sack Nineveh; Assyria is gone within three years" }] },
+babylon_judah: { falls: [{ s: "Kingdom of Judah", y: -586, t: "Jerusalem and its temple are destroyed and Judah's leaders taken to Babylon" }] },
+persia_cyrus: { falls: [{ s: "Lydia", y: -547, t: "Cyrus takes Sardis and ends the kingdom of Lydia" }, { s: "Neo-Babylonian Empire", y: -539, t: "Babylon opens its gates to Cyrus" }] },
+alexander: { falls: [{ s: "Achaemenid Empire", y: -330, t: "The last Persian king is killed by his own officers and Persepolis burns" }] },
+punic_wars: { falls: [{ s: "Carthage", y: -146, t: "Rome destroys Carthage and sells its people into slavery" }] },
+sasanian_rise: { falls: [{ s: "Parthian Empire", y: 224, t: "Ardashir kills the last Parthian king and founds the Sasanian empire" }] },
+huns_goths: { falls: [{ s: "Hunnic Empire", y: 454, t: "After Attila's death his subject peoples beat his sons at the Nedao, and the Hunnic empire breaks up" }, { s: "Western Roman Empire", y: 476, t: "Odoacer deposes the last western emperor" }] },
+arab_conquests: { falls: [{ s: "Sasanian Empire", y: 651, t: "The last Sasanian king is killed near Merv; Persia falls to the Arabs" }] },
+five_dynasties_song: { falls: [{ s: "Tang Dynasty", y: 907, t: "The general Zhu Wen deposes the last Tang emperor" }] },
+jurchen_jin: { falls: [{ s: "Liao Dynasty", y: 1125, t: "The Jurchens capture the last Liao emperor" }] },
+mongol_china: { falls: [{ s: "Khwarezmid Empire", y: 1221, t: "The Mongols destroy the Khwarazm-shah's cities; his empire is gone" }, { s: "Western Xia", y: 1227, t: "The Mongols destroy the Western Xia and kill much of its people" }] },
+mongol_song: { falls: [{ s: "Southern Song", y: 1279, t: "The last Song fleet is destroyed at Yamen; China is under the Mongols" }] },
+mongol_baghdad: { falls: [{ s: "Abbasid Caliphate", y: 1258, t: "The Mongols sack Baghdad and kill the last Abbasid caliph there" }] },
+crusades: { falls: [{ s: "Kingdom of Jerusalem", y: 1291, t: "The Mamluks take Acre, the crusaders' last city" }] },
+ming_yuan: { falls: [{ s: "Yuan Dynasty", y: 1368, t: "The Mongol court flees Beijing for the steppe" }] },
+ottoman_conquest: { falls: [{ s: "Byzantine Empire", y: 1453, t: "Constantinople falls to Mehmed II; the last emperor dies on the walls" }] },
+inca_expansion: { falls: [{ s: "Chimu Empire", y: 1470, t: "The Inca take Chan Chan and carry the Chimu king to Cuzco" }] },
+reconquista: { falls: [{ s: "Emirate of Granada", y: 1492, t: "Granada surrenders; the last Muslim state in Spain is gone" }] },
+uzbek_timurid: { falls: [{ s: "Timurid Empire", y: 1507, t: "The Uzbeks take Herat, the last Timurid capital" }] },
+cortes_aztec: { falls: [{ s: "Aztec Triple Alliance", y: 1521, t: "Tenochtitlan falls after a siege of nearly three months, amid smallpox" }] },
+mughal_conquest: { falls: [{ s: "Lodi Dynasty", y: 1526, t: "Babur kills Ibrahim Lodi at Panipat" }] },
+russia_expansion: { falls: [{ s: "Khanate of Kazan", y: 1552, t: "Ivan IV storms Kazan" }, { s: "Astrakhan Khanate", y: 1556, t: "Russia annexes Astrakhan and the lower Volga" }, { s: "Khanate of Sibir", y: 1582, t: "Yermak's Cossacks take Qashliq, the khan's capital" }] },
+pizarro_inca: { falls: [{ s: "Inca Empire", y: 1572, t: "The Spanish take Vilcabamba and behead Túpac Amaru, the last Inca ruler" }] },
+songhai_fall: { falls: [{ s: "Songhai Empire", y: 1591, t: "Moroccan musketeers break the Songhai army at Tondibi" }] },
+manchu_conquest: { falls: [{ s: "Ming Dynasty", y: 1644, t: "Rebels take Beijing and the last Ming emperor hangs himself; the Manchus enter weeks later" }] },
+qing_dzungar: { falls: [{ s: "Dzungar Khanate", y: 1757, t: "The Qing destroy the Dzungars; most of their people are killed or die of smallpox" }] },
+burma_ayutthaya: { falls: [{ s: "Ayutthaya Kingdom", y: 1767, t: "Burmese armies burn Ayutthaya" }] },
+partitions_poland: { falls: [{ s: "Polish-Lithuanian Commonwealth", y: 1795, t: "The third partition ends Poland-Lithuania" }] },
+egypt_sudan: { falls: [{ s: "Funj Sultanate", y: 1821, t: "The last Funj sultan surrenders to Egypt's army" }] },
+british_india: { falls: [{ s: "Maratha Empire", y: 1818, t: "The last Peshwa surrenders to the Company" }, { s: "Sikh Empire", y: 1849, t: "Britain annexes the Punjab" }, { s: "Mughal Empire", y: 1857, t: "After the rising of 1857 the last Mughal emperor is exiled to Burma" }] },
+russia_caucasus: { falls: [{ s: "Caucasian Imamate", y: 1859, t: "Imam Shamil surrenders at Gunib" }, { s: "Khanate of Kokand", y: 1876, t: "Russia abolishes the khanate of Kokand" }] },
+franco_prussian: { falls: [{ s: "Second French Empire", y: 1870, t: "Napoleon III is captured at Sedan and a republic is declared in Paris" }] },
+mfecane_zulu: { falls: [{ s: "Zululand", y: 1879, t: "British troops burn the Zulu capital Ulundi" }] },
+scramble_africa: { falls: [{ s: "Mahdist State", y: 1898, t: "British machine guns kill about 12,000 at Omdurman" }, { s: "Ashanti Empire", y: 1900, t: "Britain crushes the War of the Golden Stool and annexes Asante" }, { s: "Sokoto Caliphate", y: 1903, t: "British troops take Kano and Sokoto" }] },
+japan_empire: { falls: [{ s: "Korean Empire", y: 1910, t: "Japan annexes Korea" }] },
+ww1: { falls: [{ s: "Russian Empire", y: 1917, t: "Revolution ends the rule of the tsars" }, { s: "Austria-Hungary", y: 1918, t: "The Habsburg empire breaks into new states" }, { s: "German Empire", y: 1918, t: "The Kaiser abdicates and flees to the Netherlands" }] },
+ww2_europe: { falls: [{ s: "Nazi Germany", y: 1945, t: "Germany surrenders unconditionally" }] }
+};
