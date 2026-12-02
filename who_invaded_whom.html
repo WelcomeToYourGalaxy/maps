@@ -62,9 +62,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 .btnrow{display:flex;gap:6px;align-self:flex-end}
 .btnrow .card{position:relative;padding:7px 13px;cursor:pointer}
 .btnrow .card:hover{border-color:var(--accent-hi);color:#fff}
-#tr{padding:11px 14px 12px}
-#tr.min .body{display:none}
-#tr.min{align-self:flex-end;padding:6px 10px}
+#tr,#tr2{padding:11px 14px 12px}
+#tr.min .body,#tr2.min .body{display:none}
+#tr.min,#tr2.min{align-self:flex-end;padding:6px 10px}
 .bases{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12.8px;margin:4px 0 2px}
 .bases label{cursor:pointer;white-space:nowrap}
 .seg{display:flex;gap:6px;margin:4px 0 2px;flex-wrap:wrap}
@@ -288,12 +288,12 @@ details.dd summary .mute{font-size:11.2px}
 #wtl .wb{position:absolute;height:11px;border-radius:2px;cursor:pointer;overflow:hidden;min-width:4px}
 #wtl .wb span{font-size:9.2px;line-height:11px;color:#fff;padding:0 3px;white-space:nowrap;text-shadow:0 0 2px #000}
 #wtl .wb:hover{outline:1px solid #fff;z-index:3}
-#tr{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#tr,#tr2{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
 #tl.min #wtl,#tl.min #tlScroll{display:none}
 #rcol{bottom:var(--tlh,206px)!important}
 #key{max-height:calc(100% - var(--tlh,206px) - 12px)!important}
-#tr .trT{display:none;font-size:12.4px;color:#e6e2ea;margin-right:30px}
-#tr.min .trT{display:inline}
+#tr .trT,#tr2 .trT{display:none;font-size:12.4px;color:#e6e2ea;margin-right:30px}
+#tr.min .trT,#tr2.min .trT{display:inline}
 .wlanes{position:absolute;left:0;right:0;display:none}
 #tl.wars .wlanes{display:block}
 #tl.wars .ev.wr{display:none}
@@ -404,6 +404,15 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 #det.min #detBody>*:not(h3):not(.acts.top){display:none}
 @media (max-width:900px){#detStop,#detMin{width:24px;height:24px}}
 
+/* round sixty: Globe buttons and the 3D switch on one row, with an information mark that opens a note on hover or focus */
+#trBody .grow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#trBody .grow .seg{margin:0}
+#trBody .g3d{margin:0;display:inline-flex;align-items:center;gap:5px}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);color:var(--ink);font:italic 11px/1 Georgia,serif;cursor:help;flex:none}
+.info:hover,.info:focus{border-color:var(--accent-hi);color:#fff;outline:none}
+#tr{flex:0 0 auto!important}
+#tr2{flex:0 1 auto}
+
 </style>
 </head>
 <body>
@@ -421,7 +430,8 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 
 <div id="rcol">
   <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
-  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><span class="trT">Basemap and what is on the map</span><div class="body" id="trBody"></div></div>
+  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold this box away">&minus;</button><span class="trT">Basemap</span><div class="body" id="trBody"></div></div>
+  <div id="tr2" class="card"><button id="toggleTr2" class="tog" type="button" title="Fold this box away">&minus;</button><span class="trT">Key and what is on the map</span><div class="body" id="tr2Body"></div></div>
   <div id="feed" class="card scroll"></div>
 </div>
 
@@ -451,7 +461,7 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
   <p>This map plays world history as one chain of invasions, from the first humans to this year. Each invasion or movement of people spreads across the map as a body of one width, about as wide as it was on the ground, with a figure at its front showing who was moving: soldiers of the period, horsemen, ships, herders with their animals. Click it for the full account: what came before, what was done, and what it led to. The strip along the bottom is the timeline; its top row opens a description of the whole world at any period. The box that opens on the right can be widened with its &#8644; button, and the note at the top that follows each account can be pulled up to its title with &#9652;.</p>
   <p>There are two ways to watch. <b>All of history</b> runs the years forward on a flat map of the whole world: borders move year by year, every invasion under way is drawn at the same time, and a list on the right says what each one is and why. <b>Major events, one by one</b> takes the most influential invasions and follows each in turn, zooming to it.</p>
   <p>The search box on the left finds any invasion, country, state, person, war, battle or thing by name. Click any country for its own history.</p>
-  <p><b>Why a border moved.</b> Each change of land is marked with a small square icon that shows what kind of change it was: a conquest, a treaty, a sale, an inheritance, a revolt and so on. Its label on the map names who took land from whom; hold the pointer over it to read the reason in a line, and click the icon, its ring or its label for the full note on how and why. <b>The history of a state.</b> Click any coloured territory on the map, or choose States in the list on the left, or type its name in the search box. <b>The round icons</b> on a route say what kind of movement the line is: an invasion on land, a fleet, a migration, a raid. The full list of icons is under &ldquo;What the icons mean&rdquo; in the box at the top right.</p>
+  <p><b>Why a border moved.</b> Each change of land is marked with a small square icon that shows what kind of change it was: a conquest, a treaty, a sale, an inheritance, a revolt and so on. Its label on the map names who took land from whom; hold the pointer over it to read the reason in a line, and click the icon, its ring or its label for the full note on how and why. <b>The history of a state.</b> Click any coloured territory on the map, or choose States in the list on the left, or type its name in the search box. <b>The round icons</b> on a route say what kind of movement the line is: an invasion on land, a fleet, a migration, a raid. The full list of icons is under &ldquo;What the icons mean&rdquo; in the Key box on the right, under the Basemap box. The same box lists what is on the map, with a switch for each kind of thing and each part of what plays.</p>
   <p><b>Names in the text are links.</b> A solid underline opens that state, country, person, war or battle on this map and shows where it was. A dotted underline opens the start of its Wikipedia article and, for a place, flies the map there. <b>Conquests spread.</b> Where a change of border came from a conquest, the land is filled in a step at a time in the years before, spreading out from the conqueror's old border, with a dashed edge; it is a picture of the advance, since the border data has no dates between its own.</p>
   <div id="istat"></div>
   <table class="keys"><tr><td><kbd>Space</kbd></td><td>Play or pause</td><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Previous or next invasion</td></tr><tr><td><kbd>+</kbd> <kbd>&minus;</kbd></td><td>Faster or slower</td><td><kbd>Esc</kbd></td><td>Close the open box</td></tr><tr><td>Drag the strip</td><td>Scroll through time</td><td>Click the strip</td><td>Jump to that year</td></tr><tr><td>Click a territory</td><td>The history of that state</td><td>Click a square icon</td><td>How and why a border moved</td></tr><tr><td>Click a round icon</td><td>The account of that event</td><td>Hover over anything</td><td>A line saying what it is</td></tr></table>
@@ -1098,7 +1108,17 @@ const ATLAS_RELIEF = { "hillshade-method": "multidirectional",
   "hillshade-shadow-color": ["rgba(52,40,24,0.55)", "rgba(52,40,24,0.3)", "rgba(52,40,24,0.3)", "rgba(52,40,24,0.15)"],
   "hillshade-accent-color": "rgba(52,40,24,0.22)", "hillshade-illumination-anchor": "map",
   "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 6, 0.5, 10, 0.3, 12, 0] };
-function atlasLayers() { return [T("atlas-relief", { type: "hillshade", source: "outline-dem", paint: ATLAS_RELIEF })]; }
+/* Round sixty: the height of the ground itself, as a printed atlas tints it (the user asked for elevation data like the Culprits map's):
+   lowlands left clear, rising through olive and earth browns to grey and pale stone on the high ranges, and the sea floor darkening
+   with depth. Mapterhorn heights on land, AWS heights (which carry the sea floor) at sea. Muted, no yellow or orange. */
+const ATLAS_TINT = ["interpolate", ["linear"], ["elevation"],
+  0, "rgba(0,0,0,0)", 200, "rgba(96,110,74,0.10)", 600, "rgba(112,114,78,0.18)", 1200, "rgba(122,108,80,0.26)", 2000, "rgba(118,96,76,0.32)",
+  3000, "rgba(108,92,82,0.36)", 4000, "rgba(124,118,112,0.38)", 5200, "rgba(176,172,166,0.42)", 7000, "rgba(214,212,208,0.46)"];
+const ATLAS_DEPTH = ["interpolate", ["linear"], ["elevation"],
+  -8000, "rgba(10,24,40,0.55)", -4000, "rgba(14,32,50,0.45)", -1500, "rgba(18,42,58,0.32)", -200, "rgba(28,62,74,0.16)", -20, "rgba(28,62,74,0.04)", -1, "rgba(0,0,0,0)", 0, "rgba(0,0,0,0)"];
+function atlasLayers() { return [T("atlas-tint", { type: "color-relief", source: "outline-dem", paint: { "color-relief-color": ATLAS_TINT, "color-relief-opacity": 1 } }),
+  T("atlas-depth", { type: "color-relief", source: "sea-dem", paint: { "color-relief-color": ATLAS_DEPTH, "color-relief-opacity": 1 } }),
+  T("atlas-relief", { type: "hillshade", source: "outline-dem", paint: ATLAS_RELIEF })]; }
 function satLayers() {          // Jurassic (Culprits "satellite") relief over the imagery
   return [
     T("sat-relief-colour", { type: "color-relief", source: "outline-dem", paint: { "color-relief-color": SAT_RELIEF.colour, "color-relief-opacity": 1 } }),
@@ -1310,11 +1330,15 @@ function create(container, opts) {
     night() { share("boundaries", BOUNDARIES); share("osm", OSM_SOURCE); share("outline-dem", RELIEF_SOURCE); share("sea-dem", TERRAIN_SOURCE);
       share("outline-night-lights", { type: "raster", tiles: ["nightlights://{z}/{y}/{x}"], tileSize: 256, maxzoom: 8, attribution: NIGHT.attribution });
       add(nightLayers(), afterPlate()); return nightLayers(); },
-    atlas() { share("outline-dem", RELIEF_SOURCE); add(atlasLayers(), afterPlate()); return atlasLayers(); },
+    atlas() { share("outline-dem", RELIEF_SOURCE); share("sea-dem", TERRAIN_SOURCE); add(atlasLayers(), afterPlate()); return atlasLayers(); },
     none() { return []; },      // no ground at all: the data over open space
   };
   const ids = (k) => (state.stacks[k] || (state.stacks[k] = build[k]())).map((l) => l.id);
-  const show = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); };
+  /* Who Invaded Whom, round sixty: a history map must not show today's political names and lines under the past. With noModern set,
+     the names of countries, states, cities, towns, villages and roads, the points of interest, CARTO's names and today's borders are
+     never shown on any basemap; seas, lakes, rivers and peaks keep their names. */
+  const MODERN = /(-name-(road|village|town|state|city|country)$|^labels$|^outline-places-(dot|name)$|^outline(-hell|-wood|-night)?-(line|border)$)/;
+  const show = (id, on) => { if (opts.noModern && MODERN.test(id)) on = false; if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); };
 
   function apply(k) {
     if (!build[k]) throw new Error("unknown basemap " + k);
@@ -1336,7 +1360,9 @@ function create(container, opts) {
     if (opts.onApply) opts.onApply(k);
   }
   function attribution() {}
-  const LIFT = [[3, 4.5], [6, 3], [9, 2], [12, 1.4]];
+  /* round sixty: much higher far out, so on the globe whole ranges stand up (a 9 km peak raised 25 times is about 3 per cent of the
+     Earth's radius), easing to 1.4 times close in */
+  const LIFT = [[1, 25], [2, 14], [3, 8], [5, 4], [7, 2.5], [9, 2], [12, 1.4]];
   function lift3d() { const z = map.getZoom(); if (z <= LIFT[0][0]) return LIFT[0][1];
     for (let i = 1; i < LIFT.length; i++) if (z <= LIFT[i][0]) { const t = (z - LIFT[i - 1][0]) / (LIFT[i][0] - LIFT[i - 1][0]); return Math.round((LIFT[i - 1][1] + t * (LIFT[i][1] - LIFT[i - 1][1])) * 2) / 2; }
     return LIFT[LIFT.length - 1][1]; }
@@ -1364,7 +1390,7 @@ function create(container, opts) {
       if (on) {
         share("terrain-dem", TERRAIN_SOURCE); state.lift = lift3d(); map.setTerrain({ source: "terrain-dem", exaggeration: state.lift });
         map.dragRotate.enable(); map.touchPitch.enable(); map.touchZoomRotate.enableRotation();
-        if (map.getZoom() >= 5 && map.getPitch() < 25) map.easeTo({ pitch: 55, duration: 700 });
+        if (map.getPitch() < 25) map.easeTo({ pitch: map.getZoom() >= 5 ? 55 : 40, duration: 700 });   /* tilted at once, so the heights show */
       } else {
         map.setTerrain(null); state.lift = null;
         map.dragRotate.disable(); map.touchPitch.disable(); map.touchZoomRotate.disableRotation();
@@ -13032,7 +13058,7 @@ const MVIC_OP = ["-", 1, ["*", 0.45, ["get", "age"]]], MVLAB_OP = ["-", 1, ["*",
 const polLabOp = (mult) => { const o = (k) => ["case", [">", ["get", "k"], k], mult, 0]; return ["interpolate", ["linear"], ["zoom"], 0.6, o(9), 2.4, o(3.5), 4, o(1.2), 5.5, mult]; };
 const MY = ["wi-pol-fill", "wi-pol-line", "wi-out", "wi-fall", "wi-fall-line", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line", "wi-band", "wi-band-edge", "wi-band-rim", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-pg-lab", "wi-cur-halo", "wi-cur", "wi-dots", "wi-dots-ic", "wi-wp", "wi-head", "wi-head-ic", "wi-mv-ic", "wi-new", "wi-front", "wi-front-lab", "wi-pol-lab", "wi-mv-lab", "wi-mv-lab0", "wi-bt-lab", "wi-wp-lab", "wi-tag", "wi-fall-pt", "wi-conn-pt", "wi-conn-lab"];
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
-  initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3,
+  initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3, noModern: true,
   onApply: (k) => {
     C = PAL[k] || PAL.night; curBase = k; POL.ok = false; S.bkey = "";
     const rs = document.documentElement.style;
@@ -14510,17 +14536,19 @@ function drawIndex() {
 /* ---------- right panel ---------- */
 function buildTr() {
   let h = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (BM.current() === b[0] ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>";
-  h += '<div class="psec">Globe</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Round</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>';
-  h += '<div class="psec">3D</div><label class="chk"><input type="checkbox" id="t3d"' + (BM.terrainOn && BM.terrainOn() ? " checked" : "") + '> Ground in 3D: mountains and valleys stand up</label><div class="mute" style="font-size:11.6px;margin:2px 0 6px 22px">To tilt and turn the map: hold the right mouse button and drag; on a trackpad, hold Ctrl and drag; or hold Shift and use the arrow keys. Heights are raised more when zoomed out so ranges show at world scale. It asks more of the computer while history plays.</div>';
-  h += '<div class="psec">On the Map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["pg", "Progressions and discoveries (" + ENTS.filter(isPG).length + ")"], ["bt", "Battles (" + num(BT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc6", "Organisations listed as terrorist, dissolved before 2020"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000), each shown in the years its type was built and used<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
-  h += '<div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d4" style="background:rgba(179,154,184,.28);border:1.5px solid #b39ab8;width:8px;height:8px"></i>A progression or discovery</div><div><i class="d3"></i>A battle, shown for a few years after it was fought</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div></div>';
-  h += '<details class="dd"><summary>Parts of what plays<i>' + TOG.length + '</i></summary><div class="unf">' + TOG.map((t) => '<label class="chk"><input type="checkbox" data-c="' + t[0] + '"' + (S[t[0]] ? " checked" : "") + "> " + t[1] + "</label>").join("") + "</div></details>";
-  h += '<details class="dd icl"><summary>What the icons mean<i>' + (ROUTE_IC.length + MOVE_IC.length) + '</i></summary><div id="iclist"></div></details>';
-  $("#trBody").innerHTML = h; if (ready) iconImgs();
+  h += '<div class="psec">Globe</div><div class="grow"><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Round</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div><label class="chk g3d"><input type="checkbox" id="t3d"' + (BM.terrainOn && BM.terrainOn() ? " checked" : "") + '> 3D</label><span class="info" tabindex="0" aria-label="About 3D" data-tip="Raises the ground in 3D, with its real heights: mountains and valleys stand up. Heights are raised more when zoomed out, so whole ranges show at world scale. To tilt and turn the map, hold the right mouse button and drag; on a trackpad, hold Ctrl and drag; or hold Shift and use the arrow keys. It asks more of the computer while history plays.">i</span></div>';
+  let k = '';
+  k += '<div class="psec" style="margin-top:0">Key</div><div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d4" style="background:rgba(179,154,184,.28);border:1.5px solid #b39ab8;width:8px;height:8px"></i>A progression or discovery</div><div><i class="d3"></i>A battle, shown for a few years after it was fought</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div><div><i class="d4" style="background:linear-gradient(90deg,rgba(96,110,74,.5),rgba(118,96,76,.7),rgba(214,212,208,.9));width:22px;border-radius:2px"></i>Height of the land on the Atlas, low to high, and the sea floor darker with depth</div></div>';
+  k += '<div class="psec">On the map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["pg", "Progressions and discoveries (" + ENTS.filter(isPG).length + ")"], ["bt", "Battles (" + num(BT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc6", "Organisations listed as terrorist, dissolved before 2020"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000), each shown in the years its type was built and used<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
+  k += '<details class="dd"><summary>Parts of what plays<i>' + TOG.length + '</i></summary><div class="unf">' + TOG.map((t) => '<label class="chk"><input type="checkbox" data-c="' + t[0] + '"' + (S[t[0]] ? " checked" : "") + "> " + t[1] + "</label>").join("") + "</div></details>";
+  k += '<details class="dd icl"><summary>What the icons mean<i>' + (ROUTE_IC.length + MOVE_IC.length) + '</i></summary><div id="iclist"></div></details>';
+  $("#trBody").innerHTML = h; $("#tr2Body").innerHTML = k; if (ready) iconImgs();
   $$("#trBody input[name=bm]").forEach((r) => { r.onchange = () => BM.set(r.value); });
   $$("#trBody [data-proj]").forEach((b) => { b.onclick = () => { setProj(b.dataset.proj); setTimeout(() => { if (A.ev && !A.done) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 800); else wholeWorld(map.getCenter().lng); }, 80); }; });
   const t3 = $("#t3d"); if (t3) t3.onchange = () => { if (BM.terrain) BM.terrain(t3.checked); };
-  $$("#trBody [data-c]").forEach((c) => { c.onchange = () => { S[c.dataset.c] = c.checked; if (c.dataset.c === "fortu") loadForts(c.checked); else vis(); }; });
+  /* the information mark beside 3D opens its note in the map's hover box (round sixty), so the note is not clipped by the panel */
+  $$("#trBody .info").forEach((el) => { const on = (ev) => { const r = el.getBoundingClientRect(); tip(esc(el.dataset.tip), Math.max(8, r.left - 280), r.bottom + 8); }; el.onmouseenter = on; el.onfocus = on; el.onmouseleave = () => tip(""); el.onblur = () => tip(""); });
+  $$("#tr2Body [data-c]").forEach((c) => { c.onchange = () => { S[c.dataset.c] = c.checked; if (c.dataset.c === "fortu") loadForts(c.checked); else vis(); }; });
 }
 
 /* ---------- sky ---------- */
@@ -14596,11 +14624,11 @@ function init() {
   addLayers(); paint(); vis(); buildTL(); buildKey(); buildTr(); buildInfo(); buildStat(); buildMore(); wireMap(); freeFlat(); ready = true; setTimeout(() => { if (S.fortu) loadForts(true); }, 6000);
   setYear(-70000, true); $("#tlScroll").scrollLeft = 0;
   const mini = (box, btn) => { btn.onclick = () => { box.classList.toggle("min"); btn.textContent = box.classList.contains("min") ? "+" : "−"; }; };
-  mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr"));
+  mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr")); mini($("#tr2"), $("#toggleTr2"));
   $("#detX").onclick = () => closeBox(); $("#detStop").onclick = () => closeDet(); $("#detMin").onclick = () => minBox();
   /* when every box on the right is folded up, the whole-world and zoom buttons move into the corner above the timeline */
-  { const rc = () => { const tr = $("#tr"), fd = $("#feed"); document.body.classList.toggle("rcol-min", !!(tr && tr.classList.contains("min")) && !!(fd && (!fd.classList.contains("on") || fd.classList.contains("min")))); };
-    if (window.MutationObserver) ["#tr", "#feed"].forEach((q) => { if ($(q)) new MutationObserver(rc).observe($(q), { attributes: true, attributeFilter: ["class"] }); }); rc(); }
+  { const rc = () => { const tr = $("#tr"), t2 = $("#tr2"), fd = $("#feed"); document.body.classList.toggle("rcol-min", !!(tr && tr.classList.contains("min")) && !!(t2 && t2.classList.contains("min")) && !!(fd && (!fd.classList.contains("on") || fd.classList.contains("min")))); };
+    if (window.MutationObserver) ["#tr", "#tr2", "#feed"].forEach((q) => { if ($(q)) new MutationObserver(rc).observe($(q), { attributes: true, attributeFilter: ["class"] }); }); rc(); }
   addEventListener("keydown", (ev) => { if (ev.key !== "Escape" || /INPUT|TEXTAREA|SELECT/.test((ev.target && ev.target.tagName) || "")) return; if ($("#det").classList.contains("open")) closeDet(); else { pause(); S.queue = null; clearShown(); } });
   $("#detWide").onclick = () => { const on = document.body.classList.toggle("det-wide"); $("#detWide").title = on ? "Narrow this box again" : "Widen this box"; $("#detWide").classList.toggle("on", on); };
   const nav = (fn) => { navving = true; try { fn(); } finally { navving = false; } };
@@ -14611,7 +14639,7 @@ function init() {
   $("#method").innerHTML += "<h3>Figures, the spreading of conquests, and names in the text</h3><p>The figures on routes and on changes of border are from game-icons.net (github.com/game-icons/icons), drawn by Lorc, Delapouite, Cathelineau, Caro Asercion, Sbed and Skoll, under the Creative Commons Attribution 3.0 licence; they are recoloured and set in badges here. Which figure a route carries comes from the kind of each account and a few rules by name and period; which figure a change of border carries is sorted automatically from the wording of the note written for it. Where a change of border was a conquest, the land gained is worked out with polygon-clipping (MIT licence) and filled in over up to 25 years before the new outline, in six steps spreading from the conqueror's old border; the border data has no dates between its own, so the steps are a picture of the advance and not a record of it. Names in the text are linked by matching them against the map's own states, countries, people, wars, battles and route places; any other name opens the start of its Wikipedia article, fetched live, which may be the wrong article when a name is shared.</p>";
   full("#aboutBtn", "#about", "#aboutX"); full("#methodBtn", "#method", "#methodX");
   const closeIntro = () => { $("#intro").classList.remove("on"); $("#veil").classList.remove("on"); };
-  const foldTr = () => { if (!$("#tr").classList.contains("min")) $("#toggleTr").click(); };
+  const foldTr = () => { if (!$("#tr").classList.contains("min")) $("#toggleTr").click(); if (!$("#tr2").classList.contains("min")) $("#toggleTr2").click(); };
   $("#goPlay").onclick = () => { closeIntro(); foldTr(); setMode("all", true); setTimeout(play, 500); };
   $("#goMajor").onclick = () => { closeIntro(); setProj("mercator"); setMode("major", true); play(); };
   $("#goFree").onclick = () => { closeIntro(); foldTr(); setMode("all", true); goYear(1500); };
