@@ -401,3 +401,5 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 .info:hover,.info:focus{border-color:var(--accent-hi);color:#fff;outline:none}
 #tr{flex:0 0 auto!important}
 #tr2{flex:0 1 auto}
+/* round sixty-one: the title on one line */
+#key h1{white-space:nowrap;font-size:23px;letter-spacing:.2px}
