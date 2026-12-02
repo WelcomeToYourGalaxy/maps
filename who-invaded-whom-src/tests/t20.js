@@ -42,11 +42,6 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.evaluate(() => { wi.pause(); wi.setMode('all'); wi.seekAll(1236); wi.S.speed = 16; wi.play(); }); await p.waitForTimeout(9000); await p.evaluate(() => wi.pause());
   out.allYear = await p.evaluate(() => wi.S.year); out.allPins = (await src('wi-mk')).length; out.allHeads = (await src('wi-head')).filter((f) => f.properties.fs).length;
   /* sound */
-  await p.click('#tlSnd'); await p.waitForTimeout(300);
-  out.snd = await p.evaluate(() => [document.querySelector('#tlSnd').textContent, !!wi.MSND.ctx, wi.MSND.timer > 0]);
-  await p.evaluate(() => wi.play()); await p.waitForTimeout(2500); out.voice = await p.evaluate(() => wi.MSND.voice); await p.evaluate(() => wi.pause());
-  await p.evaluate(() => wi.startEvent(wi.N.mongol_west)); await p.evaluate(() => { wi.A.run = true; }); await p.waitForTimeout(2500); out.voiceMongols = await p.evaluate(() => wi.MSND.voice); await p.evaluate(() => { wi.pause(); wi.A.run = false; }); await p.waitForTimeout(400);
-  out.voicePaused = await p.evaluate(() => wi.MSND.voice);
-  await p.click('#tlSnd'); out.sndOff = await p.evaluate(() => [document.querySelector('#tlSnd').textContent, wi.MSND.timer]);
+  out.noSound = await p.evaluate(() => !document.querySelector('#tlSnd') && !wi.MSND);   /* round sixty-four: sounds removed */
   console.log(JSON.stringify(out, null, 1)); console.log('errors', errs); await b.close();
 })();

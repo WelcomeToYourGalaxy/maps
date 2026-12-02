@@ -462,3 +462,15 @@ The user saw round sixty-two on their screen and found it too busy: a movement c
 - **Notes and histories:** data/moves27.js (150; 3,285 written; 3,065 left), data/states22.js (44; 540 written; 978 left; Duchy of Sandomierz still left for tests/t9.js), from model knowledge, not checked.
 - `tests/t21.js` checks the group, the width, the zoom sizing, the cities and the new texts; `tests/t20.js` was changed to expect no badge and no banner. The headless browser is killed for lack of memory at zoom 6.6 over Europe in this sandbox, on the previous build too, so pictures were checked up to zoom 5.4 only.
 - Not seen on a real screen. Not done: figures of a settlement for villages (no worldwide data found yet); Wikidata founding and abandonment dates could add smaller places.
+
+## Round sixty-four
+
+The user asked: stop titles and subtitles on the map lying on each other, without moving them so far they can no longer be tied to what they name; remove the sounds; stop the groups of figures cluttering the map when they pass over other entries and their words; show every city at every zoom; continue notes and histories.
+
+- **Labels.** No label layer may overlap text any more (`text-allow-overlap` is off everywhere, including scene captions and connection labels, which had it on). Each label tries the eight sides of its point (`ANY`; pins use `BELOW`, the sides under or beside the pin) at a distance just clear of its icon, `rad(half, fs, prop)`, which grows with the icon as the map zooms. Where no side is free, the label is left out until zoomed in; the hover card still names it. The icons of border changes, route stops and pins no longer ignore placement, so labels below them in the stack keep clear of them.
+- **Stacking order** (`MY`, now applied at the end of `addLayers` as well as on basemap change; before, the first load used the order of creation and a basemap change used `MY`, which differed). Labels are placed from the top down: `wi-conn-lab`, `wi-tag` (the moving title) and `wi-wp-lab` first, then the icons that labels avoid, then the other labels, with state names lowest, then scene pictures and cities.
+- **Figures** (`wi-fm0`, `wi-fm`) sit under every other mark and every word, at 0.82 opacity and a little smaller (far out 0.64 to 0.98; close 0.9 to 1.8). The key says so.
+- **Sounds** removed: the round sixty-two sound section, the Sound button, its tooltip, key text and opening line. The hand-picked recordings in account boxes (data/sounds.js) are separate and stay.
+- **Cities:** one layer, `wi-ct0`, no zoom limits or filter: every city of the time at every zoom. Figures a little smaller (`zs(0.74, "z")`) since all are drawn far out; names give way where crowded.
+- **Notes and histories:** data/moves28.js (150; 3,435 written; 2,915 left), data/states23.js (44; 584 written; 934 left), from model knowledge, not checked.
+- Tests: t20 now checks the sound is gone; t21 checks all cities in one layer, no text layer allowing overlap, and figures under every label and icon layer.
