@@ -22,6 +22,12 @@ SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "Kuhnlein and Turner, T
              "Dr. Duke's Phytochemical and Ethnobotanical Databases"]
 
 
+PAGE_EDITS = [
+    (", since those methods work by keeping some microbes and killing the rest.", "."),
+    # lists are shown whole: no "Show the other N in this subcategory" button
+    ("const full=state.open.has(k); let ee=ent, rest=0;", "const full=true; let ee=ent, rest=0;"),
+]
+
 def energy(p):
     """Where a food has protein, fat and carbohydrate on record but no energy figure, work the energy out
     with the standard factors: 4 kcal per gram of protein and carbohydrate, 9 per gram of fat."""
@@ -121,6 +127,9 @@ def page_rows(html):
 def main():
     path = sys.argv[1]
     html = open(path, encoding="utf8").read()
+    # Small standing edits to the page's own text and code, asked for by the owner. Each is safe to apply again.
+    for old, new in PAGE_EDITS:
+        html = html.replace(old, new)
     ref, targets, regions = load("reference.json"), load("targets.json"), load("regions.json")
     P, prov = profiles(ref)
     byid = {e["id"]: e for e in ref["entries"]}

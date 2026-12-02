@@ -316,9 +316,23 @@ function show(r) {
   h += '<p class="nnote nkey"><span class="nbar full"><i style="width:45%"></i><b class="t100" style="left:30%"></b><b class="tlim" style="left:72%"></b></span> The green mark is 100% of the target. The red mark, where it fits on the scale, is the safe upper limit.</p>';
   var top = 100; r.cover.forEach(function (cv) { top = Math.max(top, cv.pct); });
   h += '<table class="ntab"><thead><tr><th>Over the day</th><th>Amount</th><th>Target</th><th>Reached</th><th>Upper limit, as a share of the target</th><th></th></tr></thead><tbody>';
+  // With no animal chosen, the animal foods carry a middle figure. Show how far each total could move:
+  // the same combo worked again with the lowest and the highest figure among the animals measured.
+  var anF = opt.animal ? [] : r.foods.filter(function (ch) { return ch.f.p.an !== undefined; }), swing = false;
+  var span = function (cv) {
+    if (!anF.length) return "";
+    var lo = cv.v, hi = cv.v, moved = false;
+    anF.forEach(function (ch) {
+      var xs = kinds(anRows(ch.f.p.an, ""), cv.c), mid = ch.f.p.v[cv.c]; if (xs.length < 2 || mid === undefined) return;
+      lo += ch.g / 100 * (Math.min.apply(null, xs) - mid); hi += ch.g / 100 * (Math.max.apply(null, xs) - mid); moved = true;
+    });
+    if (!moved || Math.round(100 * lo / cv.t) === Math.round(100 * hi / cv.t)) return "";
+    swing = true;
+    return '<span class="nspan">' + pctText(100 * lo / cv.t) + " to " + pctText(100 * hi / cv.t) + " depending on the animal</span>";
+  };
   r.cover.forEach(function (cv) {
     var mx = cv.c === "kcal" ? null : T.max[cv.c], lp = mx ? 100 * mx / cv.t : null;
-    h += "<tr><td>" + LAB[cv.c][0] + "</td><td>" + fmt(cv.v) + " " + LAB[cv.c][1] + "</td><td>" + fmt(cv.t) + "</td><td>" + pctText(cv.pct) + (mx && cv.v > mx ? ' <span class="nover">over the limit</span>' : "") + "</td><td>" + (mx ? pctText(lp) : "none set") + "</td><td>" + bar(cv.pct, lp, null, top) + "</td></tr>";
+    h += "<tr><td>" + LAB[cv.c][0] + "</td><td>" + fmt(cv.v) + " " + LAB[cv.c][1] + "</td><td>" + fmt(cv.t) + "</td><td>" + pctText(cv.pct) + span(cv) + (mx && cv.v > mx ? ' <span class="nover">over the limit</span>' : "") + "</td><td>" + (mx ? pctText(lp) : "none set") + "</td><td>" + bar(cv.pct, lp, null, top) + "</td></tr>";
   });
   // Rows that have a limit or a reference amount but no target to reach.
   if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only (" + fmt(T.max.ret) + " µg)</td><td>" + pctText(rp) + " of the limit</td><td>100%</td><td>" + bar(rp, 100, "lim", top) + "</td></tr>"; }
@@ -326,6 +340,7 @@ function show(r) {
     var v = c === "sugar" ? r.tot.sugar * (1 - (opt.block || 0) / 100) : r.tot[c], p = 100 * v / T.ref[c];
     h += "<tr><td>" + LAB[c][0] + (c === "sugar" && opt.block ? " absorbed" : "") + "</td><td>" + fmt(v) + " g</td><td>" + fmt(T.ref[c]) + (c === "sugar" ? " (a label reference for all sugars, fruit sugar included; not a limit)" : " (a label reference, not a need)") + "</td><td>" + pctText(p) + "</td><td>" + (c === "sugar" && opt.sugarMax ? pctText(100 * opt.sugarMax / T.ref[c]) + " (your ceiling)" : "none set") + "</td><td>" + bar(p, c === "sugar" && opt.sugarMax ? 100 * opt.sugarMax / T.ref[c] : null, "ref", top) + "</td></tr>"; });
   h += "</tbody></table>";
+  if (swing) h += '<p class="nnote"><b>Animal not chosen.</b> ' + anF.map(function (ch) { return esc_(ch.f.its[0].n); }).join(", ") + ' in this combo ' + (anF.length === 1 ? "uses" : "use") + ' the middle figure of all the wild animals measured. The second line in the Reached column shows where each total would land with the lowest and the highest animal measured. Choose the animal under "Animal found" above and the combo is worked out again from that animal\'s own figures.</p>';
   var off = Object.keys(opt.off); if (off.length) h += '<p class="nnote">Left unticked and not counted: ' + off.map(function (c) { return LAB[c][0]; }).join(", ") + ".</p>";
   if (!opt.limits) h += '<p class="nnote">Upper limits were switched off for this combo. Rows marked over the limit are above the amount held to be safe every day.</p>';
   h += '<p><button class="btn" id="nuDish" type="button">Sort this combo into dishes</button></p><div id="nuDishOut"></div>';
