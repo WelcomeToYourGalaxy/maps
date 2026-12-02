@@ -24,11 +24,11 @@ def main(atlas, out):
         meta["read"] += len(rows)
         keep = [[r.get("name") or "", str(r.get("year") or ""), r.get("type") or "", r.get("url") or "",
                  "c" if r.get("source") == "cclw" else "f"] for r in rows if RX.search(r.get("name") or "")]
-        if not keep:
-            continue
         keep.sort(key=lambda r: r[1], reverse=True)
         meta["total"] += len(keep)
         info = index.get(jid, {})
+        if not rows:
+            continue
         if jid == "_GLOBAL":
             by_country["_GLOBAL"]["nat"] = keep
             meta["global"] = len(keep)
@@ -38,18 +38,19 @@ def main(atlas, out):
         iso3 = nat.get("iso3") or info.get("iso3") or iso2
         if "_" in jid:
             name = info.get("name") or jid.split("_", 1)[1].replace("_", " ")
-            by_country[iso3]["sub"][name] = keep
-            meta["sub"].append([iso3, name, len(keep), info.get("lon"), info.get("lat"), nat.get("name") or iso2])
+            if keep: by_country[iso3]["sub"][name] = keep
+            meta["sub"].append([iso3, name, len(keep), info.get("lon"), info.get("lat"), nat.get("name") or iso2, jid, len(rows)])
         else:
-            by_country[iso3]["nat"] = keep
+            if keep: by_country[iso3]["nat"] = keep
             yrs = [int(r[1][:4]) for r in keep if r[1][:4].isdigit()]
-            meta["nat"][iso3] = [len(keep), min(yrs) if yrs else None, max(yrs) if yrs else None, info.get("name") or iso2]
+            meta["nat"][iso3] = [len(keep), min(yrs) if yrs else None, max(yrs) if yrs else None, info.get("name") or iso2, jid, len(rows)]
     os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, "*.json")):
         os.remove(old)
     for iso3, d in by_country.items():
         json.dump(d, open(os.path.join(out, f"{iso3}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-    meta["jurisdictions"] = len(meta["nat"]) + len(meta["sub"]) + (1 if meta["global"] else 0)
+    meta["jurisdictions"] = sum(1 for v in meta["nat"].values() if v[0]) + sum(1 for v in meta["sub"] if v[2]) + (1 if meta["global"] else 0)
+    meta["all"] = len(meta["nat"]) + len(meta["sub"])
     json.dump(meta, open(os.path.join(out, "index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     print(meta["read"], "entries read;", meta["total"], "kept in", meta["jurisdictions"], "jurisdictions;", len(by_country), "files")
 

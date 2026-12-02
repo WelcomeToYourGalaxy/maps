@@ -2436,6 +2436,34 @@
         `<div class="note">${tail.trim()}</div>` + seeButtons(["paddd"]);
     }
 
+    // Where no name is on record: the sectors PADDDtracker gives as the cause
+    // of protection being removed in a country, and the kind of office that
+    // grants what each sector needs. A direction to look in, not a finding.
+    const CAUSE_WATCH = {
+      "Infrastructure": ["Roads, dams, power lines, pipelines and railways", "the ministries and state agencies for public works, transport and energy, and their contractors"],
+      "Mining": ["Mining", "the ministry or agency that grants mining titles, and mining companies"],
+      "Oil and Gas": ["Oil and gas", "the hydrocarbons ministry or licensing agency, and oil companies"],
+      "Forestry": ["Logging", "the forestry department that grants concessions, and logging companies"],
+      "Industrial Agriculture": ["Plantations and industrial farming", "the agriculture and land ministries that grant concessions, and plantation companies"],
+      "Industrialization": ["Industry", "the industry and investment ministries, and industrial developers"],
+      "Fisheries": ["Fishing", "the fisheries ministry, and fishing fleets"],
+      "Subsistence": ["Subsistence use", "local use of the land by residents; the office to watch is the one that rewrites the rules, usually the protected areas agency"],
+      "Rural Settlements": ["Rural settlement", "the land and resettlement agencies"],
+      "Land Claims": ["Land claims", "land claims by residents and Indigenous peoples, settled by land commissions and courts; these are often rights restored, not a threat"],
+      "Degradation": ["Degradation", "the agency that declares land too degraded to stay protected"],
+      "Conservation Planning": ["Redrawing for conservation plans", "the protected areas agency itself"],
+      "Shifting Sovereignty": ["Change of sovereignty", "the national government"],
+      "Refugee Accomodation": ["Refugee settlement", "the national government and relief agencies"],
+    };
+    function directionHtml(D, iso) {
+      const n = {};
+      for (const q of D.by[iso] || []) if (CAUSE_WATCH[q.Cause]) n[q.Cause] = (n[q.Cause] || 0) + 1;
+      const rows = Object.entries(n).sort((a, b) => b[1] - a[1]);
+      if (!rows.length) return "";
+      return `<div class="law-h">Offices and sectors to watch here</div><div class="law-meta">From the causes PADDDtracker records for protection removed or proposed for removal in this country. The kinds of office are the ones that normally grant what each sector needs; no one is named. The acts in the laws row say which office holds the power.</div>` +
+        rows.map(([k, c]) => `<div class="law-ev"><b>${esc(CAUSE_WATCH[k][0])}</b> (${num(c)} event${c === 1 ? "" : "s"}): ${esc(CAUSE_WATCH[k][1])}.</div>`).join("");
+    }
+
     /* ---- 1. the rundowns ---- */
     function rundownHtml(e, scale) {
       const S = e.sources || [];
@@ -2450,6 +2478,7 @@
         `<div class="law-h">Undoings, reversals and re-enactments</div>${e.undo.length ? rows(e.undo) : `<div class="law-ev">None found in the sources read.</div>`}` +
         (e.future.length ? `<div class="law-h">What is coming</div>${e.future.map((t, i) => `<div class="law-ev">${esc(t)}${ref(e.future_src[i])}</div>`).join("")}` : "") +
         `<div class="law-h">People on record</div>${e.people.length ? e.people.map(([n, role, did, s]) => `<div class="law-ev"><b>${esc(n)}</b>, ${esc(role)}. ${esc(did)}${ref(s)}</div>`).join("") : `<div class="law-ev">No individual is named in the sources read for this entry.</div>`}` +
+        ((e.watch || []).length ? `<div class="law-h">Offices and sectors to watch</div><div class="law-meta">Who holds the power to undo this law, and which industries press on it. Direction from how the law works, not a record of acts.</div>${e.watch.map(([n, why]) => `<div class="law-ev"><b>${esc(n)}</b>. ${esc(why)}</div>`).join("")}` : "") +
         (e.entities.length ? `<div class="law-h">Companies, agencies and other bodies</div>${e.entities.map(([n, did, s]) => `<div class="law-ev"><b>${esc(n)}</b>. ${esc(did)}${ref(s)}</div>`).join("")}` : "") +
         seeButtons(e.see) +
         `<div class="law-h">Sources</div><ol class="law-src">${S.map(([t, u]) => `<li>${link(u, t)}</li>`).join("")}</ol>` +
@@ -2459,7 +2488,7 @@
       id: "lawrun", sec: "pa", title: "The laws holding protected and public lands in place, and who is undoing them: rundowns by jurisdiction",
       copy: "Written by hand from court filings, official registers and press reports on the date shown in the row; it does not update itself. Each sentence carries the number of its source.",
       about: `<p>For each law: what it holds in place, a rating of how threatened it is, the threats so far, where it has been undone, reversed or re-enacted, what is coming, and the people, companies and agencies on record as having acted against it, each sentence with its source. Countries are coloured by their most threatened law; a dot marks the place an entry is about, or the capital where a law covers the whole country. Click a country or a dot, or choose from the list.</p>
-<p>The rating is this map's own reading of the record cited, on five steps: 5, being undone now (a repeal, cut or opening has been enacted or is in formal process); 4, under active attack (a bill, order, case or official proposal is pending); 3, contested (weakened and repaired in turn); 2, holding; 1, stable. People are named only for acts a source records: a signature, a sponsored bill, an order, a stated position. Nobody is named on a guess about what they might do.</p>
+<p>The rating is this map's own reading of the record cited, on five steps: 5, being undone now (a repeal, cut or opening has been enacted or is in formal process); 4, under active attack (a bill, order, case or official proposal is pending); 3, contested (weakened and repaired in turn); 2, holding; 1, stable. People are named only for acts a source records: a signature, a sponsored bill, an order, a stated position. Nobody is named on a guess about what they might do. In place of a guess, each law lists the offices and sectors to watch: the positions that hold the power to undo it and the industries that press on it, whoever holds them. Every country's box, written up or not, gives the same kind of direction from the causes PADDDtracker records there.</p>
 <p>This is a first set, not the world: the row's own line says how many laws and jurisdictions are written up. A country left grey has no rundown yet; its box still gives PADDDtracker's record of protection removed or proposed for removal there, and the two rows below list its laws and what is moving now.</p>`,
       async build(p) {
         const [d, names] = await Promise.all([json(PAL + "rundowns.json"), countries()]);
@@ -2513,7 +2542,7 @@
           title = q.name || this.names[iso] || iso;
         }
         let paddd = "";
-        if (iso) { try { paddd = `<div class="law-h">Protection already removed or proposed for removal here (PADDDtracker)</div>` + padddHtml(await padddByCountry(), iso); } catch (e) { paddd = `<div class="note">PADDDtracker's record could not be read: ${esc(e.message)}</div>`; } }
+        if (iso) { try { paddd = `<div class="law-h">Protection already removed or proposed for removal here (PADDDtracker)</div>` + padddHtml(await padddByCountry(), iso) + directionHtml(await padddByCountry(), iso); } catch (e) { paddd = `<div class="note">PADDDtracker's record could not be read: ${esc(e.message)}</div>`; } }
         return `<div class="nh-law"><h3>${esc(title)}</h3><div class="src">Laws holding protected and public lands in place; rundowns written ${esc(this.d.compiled)}</div>` +
           (list.length ? list.map((e) => rundownHtml(e, this.d.scale)).join("") : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "Every protected-area and public-land law on record", and bills and news in the row "Moving now".</div>`) +
           paddd + (iso ? `<div class="more">${link(`https://www.protectedplanet.net/country/${iso}`, "Every protected area in this country, on Protected Planet")}</div>` + seeButtons(["lawlist", "lawlive", "pa"]) : seeButtons(["whdanger"])) + `</div>`;
@@ -2526,22 +2555,32 @@
     });
 
     /* ---- 2. every law on record ---- */
+    const ATLAS = opts.lawAtlas || "https://welcometoyourgalaxy.github.io/enviro-atlas/atlas_data/";
+    // The law atlas's own subject headings (FAOLEX's and Climate Change Laws
+    // of the World's), the ones under which laws reaching into protected
+    // land are filed, with what each covers in plain words.
+    const SUBJECTS = [["Mineral resources", "mining, quarrying, oil and gas extraction"], ["Energy", "dams, power lines, oil, gas, renewables"], ["Forestry", "logging, forest tenure"],
+      ["Land and soil", "land tenure, expropriation, land-use planning"], ["Wild species and ecosystems", "wildlife, habitats, protected areas"], ["Environment", "impact assessment, licensing, pollution"],
+      ["Water", "dams, abstraction, wetlands"], ["Sea", "coasts and marine areas"], ["Coastal zones", ""], ["Indigenous peoples", "territories and rights"], ["National development", "development plans"],
+      ["Transport", "roads, railways, ports"], ["Tourism", ""], ["Urban", ""], ["Private sector and entrepreneurship", "investment and concessions"], ["*", "Every subject on record"]];
     part({
       id: "lawlist", sec: "pa", title: "Every protected-area and public-land law on record, by country, state and province (FAOLEX and Climate Change Laws of the World)",
       copy: "Drawn from a copy of the law atlas behind the Laws on Paper map (FAOLEX; Climate Change Laws of the World), cut to protected areas and public land and remade when that atlas is.",
       about: `<p>The laws, decrees, regulations, orders and policies catalogued for each country, and for each state or province that has its own record, whose titles name a protected area, a kind of protected area (national park, nature reserve, sanctuary, wilderness, conservation area, national monument, Ramsar site, World Heritage site, Natura 2000 site, Indigenous land and the like, in English, French, Spanish, Portuguese, German and Italian) or public land (public, state or Crown land, national and state forests, the public domain, commons). That covers the acts that create the systems and the single orders that draw, enlarge, shrink or cancel one park or reserve. Countries are shaded by how many are on record; dots are states and provinces. Click for the list; every title opens its record at the source.</p>
-<p>The count shows what has been catalogued, not what is enforced, and a title that does not use one of those words is missed: a mining or planning law that reaches into parks will not be here unless its title says so. The full law atlas, every subject, is in the Laws on Paper map. FAOLEX's record is nearly complete for national law and thin for states, provinces and local government; city and county law is not in it at all.</p>
+<p>A mining, energy, land or planning law seldom names a park in its title, so each box also lists by subject: choose mineral resources, energy, forestry, land, water, environment, transport or any other heading, or every subject, and the box reads all of that jurisdiction's laws under it from the law atlas (220,035 entries in all) at that moment. The filter box then searches whatever is listed. The count shows what has been catalogued, not what is enforced. Laws filed outside these catalogues, such as general planning, finance and emergency-powers laws, are not in the atlas at all. FAOLEX's record is nearly complete for national law and thin for states, provinces and local government; city and county law is not in it at all.</p>
 <p>Sources: FAOLEX, Food and Agriculture Organization of the United Nations; Climate Change Laws of the World, Grantham Research Institute and Climate Policy Radar (CC BY).</p>`,
       async build(p) {
         const [ix] = await Promise.all([json(PAL + "index.json"), countries()]);
         p.ix = ix;
         const vals = {};
         for (const [iso, v] of Object.entries(ix.nat)) if (iso.length === 3) vals[iso] = v[0];
+        p.subOf = {};
+        for (const s2 of ix.sub) p.subOf[`${s2[0]}|${s2[1]}`] = s2;
         keyBox(p).innerHTML = shade(p, vals, (v) => num(v), "national laws on record naming protected areas or public land");
         addSource("lawlist-sub", { type: "geojson", data: { type: "FeatureCollection", features: ix.sub.filter((s) => isFinite(s[3]) && isFinite(s[4])).map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s[3], s[4]] }, properties: { iso3: s[0], sub: s[1], n: s[2], country: s[5] } })) } });
         dots(p, id("lawlist-sub"), POINT[0], { radius: ["interpolate", ["linear"], ["zoom"], 1, ["+", 1.6, ["*", 0.9, ["ln", ["+", 1, ["get", "n"]]]]], 6, ["+", 3, ["*", 1.4, ["ln", ["+", 1, ["get", "n"]]]]]] });
         keyBox(p).innerHTML += keyHtml([[POINT[0], `a state or province with its own record (${num(ix.sub.length)}), sized by how many`]], true);
-        stateOf(p, `${num(ix.total)} laws in ${num(ix.jurisdictions)} jurisdictions, picked by title from ${num(ix.read)} catalogued`);
+        stateOf(p, `${num(ix.total)} laws named by title in ${num(ix.jurisdictions)} jurisdictions; all ${num(ix.read)} laws of ${num(ix.all)} jurisdictions readable by subject`);
         const g = document.createElement("div");
         g.className = "nh-note";
         g.innerHTML = `<button type="button" class="law-btn">International and regional instruments (${num(ix.global)})</button>`;
@@ -2567,18 +2606,36 @@
         if (!iso) return "";
         const head = `<div class="nh-law"><h3>${esc(q.sub || q.name || (this.ix.nat[iso] || [])[3] || iso)}</h3><div class="src">Laws on record naming protected areas or public land (FAOLEX; Climate Change Laws of the World)</div>`;
         let d;
-        try { d = await json(PAL + `${iso}.json`); } catch (e) { return head + `<div class="note">Nothing on record under these titles for this jurisdiction.</div></div>`; }
+        try { d = await json(PAL + `${iso}.json`); } catch (e) { d = { nat: [], sub: {} }; }
         const subs = Object.entries(d.sub || {}).sort((a, b) => a[0].localeCompare(b[0]));
         let body = "";
-        if (q.sub) body = this.listHtml((d.sub || {})[q.sub] || [], q.sub);
-        else body = (d.nat && d.nat.length ? this.listHtml(d.nat, "National") : `<div class="note">No national entry under these titles.</div>`) +
+        if (q.sub) body = ((d.sub || {})[q.sub] || []).length ? this.listHtml(d.sub[q.sub], q.sub) : `<div class="note">None under these titles; choose a subject below.</div>`;
+        else body = (d.nat && d.nat.length ? this.listHtml(d.nat, "National") : `<div class="note">No national entry under these titles; choose a subject below.</div>`) +
           subs.map(([n, rows]) => this.listHtml(rows, n).replace(" open>", ">")).join("");
-        return head + `<input type="search" class="law-find" placeholder="Filter by word, year or type">` + body + seeButtons(["lawrun", "lawlive"]) + `</div>`;
+        const aid = q.sub ? (this.subOf[`${iso}|${q.sub}`] || [])[6] : (this.ix.nat[iso] || [])[4];
+        const tot = q.sub ? (this.subOf[`${iso}|${q.sub}`] || [])[7] : (this.ix.nat[iso] || [])[5];
+        const subj = aid ? `<div class="law-h">Laws that can reach into protected land, by subject</div><div class="law-meta">A mining, energy, land or planning law seldom names a park in its title. Choose a subject to list every law on record under it for this jurisdiction (${num(tot)} in all), read from the law atlas now.</div>` +
+          `<label class="law-pick">Subject <select data-subj="${esc(aid)}"><option value="">choose…</option>${SUBJECTS.map(([v, t]) => `<option value="${esc(v)}">${esc(v === "*" ? t : `${v}${t ? `: ${t}` : ""}`)}</option>`).join("")}</select></label><div data-subj-out></div>` : "";
+        return head + `<input type="search" class="law-find" placeholder="Filter by word, year or type">` + `<div class="law-h">Laws whose titles name protected areas or public land</div>` + body + subj + seeButtons(["lawrun", "lawlive"]) + `</div>`;
       },
       wire(holder) {
         const inp = holder.querySelector(".law-find");
         if (!inp) return;
         wireSee(holder);
+        const self = this;
+        for (const sel of holder.querySelectorAll("[data-subj]")) sel.addEventListener("change", async () => {
+          const out = sel.parentElement.nextElementSibling, v = sel.value;
+          if (!v) { out.innerHTML = ""; return; }
+          out.innerHTML = `<div class="note">reading the law atlas… larger countries take a few seconds</div>`;
+          try {
+            const rows = await json(ATLAS + encodeURIComponent(sel.dataset.subj) + ".json", 120000);
+            const m = rows.filter((r) => v === "*" || String(r.sector || "").split(";").some((x) => x.trim() === v))
+              .sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")))
+              .map((r) => [r.name || "", String(r.year || ""), [r.type, v === "*" ? r.sector : ""].filter(Boolean).join(" · "), r.url || "", r.source === "cclw" ? "c" : "f"]);
+            out.innerHTML = m.length ? self.listHtml(m, v === "*" ? "Every subject" : v) : `<div class="note">Nothing on record under this subject here.</div>`;
+            inp.dispatchEvent(new Event("input"));
+          } catch (e) { out.innerHTML = `<div class="note">The law atlas could not be read: ${esc(e.message)}.</div>`; }
+        });
         inp.addEventListener("input", () => {
           const w = inp.value.trim().toLowerCase();
           for (const r of holder.querySelectorAll(".law-rows > div")) r.style.display = !w || r.dataset.t.includes(w) ? "" : "none";
