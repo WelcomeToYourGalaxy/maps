@@ -474,3 +474,13 @@ The user asked: stop titles and subtitles on the map lying on each other, withou
 - **Cities:** one layer, `wi-ct0`, no zoom limits or filter: every city of the time at every zoom. Figures a little smaller (`zs(0.74, "z")`) since all are drawn far out; names give way where crowded.
 - **Notes and histories:** data/moves28.js (150; 3,435 written; 2,915 left), data/states23.js (44; 584 written; 934 left), from model knowledge, not checked.
 - Tests: t20 now checks the sound is gone; t21 checks all cities in one layer, no text layer allowing overlap, and figures under every label and icon layer.
+
+## Round sixty-five
+
+The user asked for as many state histories and border notes as possible, and an estimate of the rounds left.
+
+- data/moves29.js (150) and data/moves30.js (151): 3,736 of 6,350 border changes now have a written how-and-why; 2,614 left.
+- data/states24.js and data/states25.js (44 each, a little shorter than before, since the states left are smaller): 672 written; 846 of the states with border changes still without one.
+- All from model knowledge, not checked against sources. More of the remaining border changes are relabellings or thin in the record, and more carry labels the notes flag as wrong.
+- Estimate given to the user: about nine more rounds at this round's pace (300 notes and 88 histories), or about eighteen at the old pace.
+- t21 checks some of the new keys.
