@@ -186,6 +186,7 @@ function solve(o, weights) {
   var val = function (f, code) { var v = f.p.v[code] || 0; return code === "kcal" ? Math.max(0, v - 4 * (f.p.v.sugar || 0) * (o.block || 0) / 100) : v; };
   for (k = 0; k < ns; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], mins[k][0]) / (mins[k][1] * UP); row[n + k] = 1; A.push(row); ty.push(1); b.push(1); }
   for (k = 0; k < maxs.length; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], maxs[k][0]) / (maxs[k][1] * DOWN); A.push(row); ty.push(-1); b.push(1); }
+  if (o.sugarMax > 0) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = (foods[j].p.v.sugar || 0) * (1 - (o.block || 0) / 100) / (o.sugarMax * DOWN); A.push(row); ty.push(-1); b.push(1); }
   if (o.caps) {
     row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = 100 / o.day; A.push(row); ty.push(-1); b.push(1);
     for (j = 0; j < n; j++) { row = new Float64Array(nv); row[j] = 100 / o.cap; A.push(row); ty.push(-1); b.push(1); }
@@ -230,6 +231,7 @@ sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">'
   '<label>Most of any one food (g)<input id="nuCap" type="number" min="50" max="5000" step="50" value="500"></label>' +
   '<label>Most food in a day (g)<input id="nuDay" type="number" min="1500" max="12000" step="100" value="4000"></label>' +
   '<label>Share of sugar a helper keeps from being absorbed (%)<input id="nuBlock" type="number" min="0" max="90" step="5" value="0"><span class="nnote">No measured figure exists. Leave at 0, or enter your own estimate.</span></label>' +
+  '<label>Sugar ceiling for the day (g), optional<input id="nuSugar" type="number" min="0" max="500" step="5" value=""><span class="nnote">Blank means none. No official ceiling exists for sugar inside whole fruit; 25 to 50 g are the ceilings set for added sugar and juice.</span></label>' +
   '<div class="nchk"><label><input type="checkbox" id="nuCaps" checked> Use the two amount caps</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
   '<div class="nchk"><label><input type="checkbox" id="nuKept"> A plant kept: also count plants that are there only because people plant and tend them</label></div>' +
   '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show foods outside the rules that hold it, by kind of harm</label></div>' +
@@ -256,7 +258,7 @@ function readOpt() {
   var u = $n("nuUnits").value;
   if (u !== opt.units) { var cur = +$n("nuKg").value || 0; $n("nuKg").value = Math.round(u === "u" ? cur * 2.20462 : cur / 2.20462); opt.units = u; $n("nuKgLab").textContent = u === "u" ? "Body weight (lb)" : "Body weight (kg)"; }
   var w = +$n("nuKg").value; if (opt.units === "u") w = w / 2.20462; opt.kg = isFinite(w) && w >= 30 && w <= 180 ? w : T.kg;
-  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = !$n("nuKept").checked; opt.caps = $n("nuCaps").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000); opt.block = num("nuBlock", 0, 90, 0); opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
+  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = !$n("nuKept").checked; opt.caps = $n("nuCaps").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000); opt.block = num("nuBlock", 0, 90, 0); opt.sugarMax = num("nuSugar", 1, 500, 0); opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
   opt.off = {}; $n("nuTargets").querySelectorAll("input").forEach(function (i) { if (!i.checked) opt.off[i.dataset.t] = 1; });
 }
 function lede() {
@@ -318,8 +320,9 @@ function show(r) {
   });
   // Rows that have a limit or a reference amount but no target to reach.
   if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only</td><td>" + fmt(T.max.ret) + "</td><td>" + pctText(rp) + " of the limit</td><td>" + bar(rp, 100, "lim", top) + "</td></tr>"; }
-  Object.keys(T.ref || {}).forEach(function (c) { var p = 100 * r.tot[c] / T.ref[c]; h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(r.tot[c]) + " g</td><td>" + fmt(T.ref[c]) + " (a label reference, not a need)</td><td>none set</td><td>" + pctText(p) + "</td><td>" + bar(p, null, "ref", top) + "</td></tr>"; });
-  h += "<tr><td>" + LAB.sugar[0] + "</td><td>" + fmt(r.tot.sugar) + ' g</td><td colspan="4">No bar. Health bodies set a limit only for sugar added to food. They set none for the sugar already inside whole fruit, so there is no figure to draw this against.' + (opt.block ? " The energy row above is counted with " + opt.block + "% of this sugar taken as not absorbed, which is your own estimate." : "") + '</td></tr>';
+  Object.keys(T.ref || {}).forEach(function (c) {
+    var v = c === "sugar" ? r.tot.sugar * (1 - (opt.block || 0) / 100) : r.tot[c], p = 100 * v / T.ref[c];
+    h += "<tr><td>" + LAB[c][0] + (c === "sugar" && opt.block ? " absorbed" : "") + "</td><td>" + fmt(v) + " g</td><td>" + fmt(T.ref[c]) + (c === "sugar" ? " (a label reference for all sugars, fruit sugar included; not a limit)" : " (a label reference, not a need)") + "</td><td>" + (c === "sugar" && opt.sugarMax ? fmt(opt.sugarMax) + " (your ceiling)" : "none set") + "</td><td>" + pctText(p) + "</td><td>" + bar(p, c === "sugar" && opt.sugarMax ? 100 * opt.sugarMax / T.ref[c] : null, "ref", top) + "</td></tr>"; });
   h += "</tbody></table>";
   var off = Object.keys(opt.off); if (off.length) h += '<p class="nnote">Left unticked and not counted: ' + off.map(function (c) { return LAB[c][0]; }).join(", ") + ".</p>";
   if (!opt.limits) h += '<p class="nnote">Upper limits were switched off for this combo. Rows marked over the limit are above the amount held to be safe every day.</p>';
@@ -330,7 +333,7 @@ $n("nuGo").addEventListener("click", function () { build(false); });
 $n("nuAgain").addEventListener("click", function () { build(true); });
 $n("nuBack").addEventListener("click", function () { opt.out = {}; build(false); });
 $n("nuOut").addEventListener("click", function (e) { var b = e.target.closest("[data-out]"); if (!b) return; opt.out[b.dataset.out] = 1; build(false); });
-sec.addEventListener("change", function (e) { if (!e.target.closest(".nform")) return; if (e.target.id === "nuScope" && e.target.value === "S" && !cells.size) startPick(); lede(); });
+sec.addEventListener("change", function (e) { if (!e.target.closest(".nform")) return; if (e.target.id === "nuScope" && e.target.value === "S" && !cells.size) startPick("calc"); lede(); });
 
 $n("nuRichGo").addEventListener("click", rich);
 function rich() {
@@ -355,10 +358,15 @@ function drawCells() {
   } catch (e) {}
 }
 function pickText() { $n("nutPickTxt").textContent = "Click squares on the map to add or remove them. " + cells.size + " picked."; }
-function startPick() { picking = true; showInfo(null); pb.hidden = false; pickText(); drawCells(); }
-$n("nuPick").addEventListener("click", startPick);
+var pickFrom = "calc";
+function startPick(from) { pickFrom = from === "filter" ? "filter" : "calc"; picking = true; showInfo(null); pb.hidden = false; pickText(); drawCells(); }
+$n("nuPick").addEventListener("click", function () { startPick("calc"); });
 $n("nutPickClear").addEventListener("click", function () { cells.clear(); drawCells(); pickText(); });
-$n("nutPickDone").addEventListener("click", function () { picking = false; pb.hidden = true; $n("nuScope").value = cells.size ? "S" : ""; showInfo("9"); lede(); });
+$n("nutPickDone").addEventListener("click", function () {
+  picking = false; pb.hidden = true;
+  if (pickFrom === "filter") { fx.cells = cells.size > 0; var fp = $n("fPick"); if (fp) fp.textContent = cells.size ? "Map squares: " + cells.size + " picked (change)" : "Pick squares on the map"; render(); return; }
+  $n("nuScope").value = cells.size ? "S" : "?"; showInfo("9"); lede();
+});
 try {
   map.on("click", "hot-fill", function (e) {
     if (!picking) return; var k = +e.features[0].properties.k;
@@ -367,6 +375,84 @@ try {
   });
   map.on("styledata", function () { if (cells.size) setTimeout(drawCells, 400); });
 } catch (e) {}
+// ---------- foods box: local area and map squares as filters ----------
+var fx = { area: "", cells: false };
+(function () {
+  var reg = $n("region"); if (!reg) return;
+  var sel = document.createElement("select"); sel.id = "fArea"; sel.setAttribute("aria-label", "Local area");
+  sel.dataset.tip = "Local area|Shows only foods found in one local area. A plant counts where it is native or lives wild without humans needed. Mushrooms, seaweeds and animal foods count where they have been recorded. Use Region for a part of the world, or leave both alone for the whole globe.";
+  sel.innerHTML = '<option value="">Any local area</option>' + areaOpts; reg.parentNode.insertBefore(sel, reg);
+  var pk = document.createElement("button"); pk.type = "button"; pk.className = "btn"; pk.id = "fPick"; pk.textContent = "Pick squares on the map";
+  pk.dataset.tip = "Map squares|Click one square or any number of squares on the map, then press Use these squares. The list then shows only foods recorded in them. Press this again to change or clear them.";
+  reg.parentNode.insertBefore(pk, reg);
+  var base = match;
+  match = function (it, skip) {
+    if (!base(it, skip)) return false;
+    if (fx.area && !inScope(it, { scope: fx.area, wild: true })) return false;
+    if (fx.cells && cells.size && skip !== "cc" && !inScope(it, { scope: "S" })) return false;
+    return true;
+  };
+  sel.addEventListener("change", function () { fx.area = sel.value; render(); });
+  pk.addEventListener("click", function () { startPick("filter"); });
+  var rs = $n("reset"); if (rs) rs.addEventListener("click", function () { fx.area = ""; fx.cells = false; sel.value = ""; pk.textContent = "Pick squares on the map"; });
+})();
+
+// ---------- a popup for every control ----------
+window.nutTips = function () {
+  var T2 = {
+    "#whyBtn": "What Passes, What Fails, and Why|Opens the rules of this page and the reasons foods were left off.",
+    "#nutBtn": "Nutrition and Full-Day Combos|Opens the calculator that builds sets of foods covering a day's needs from what is found in a place.",
+    "#helpBtn": "Helpers and Pairings|Opens the list of foods that raise or lower what the body takes up from other foods.",
+    "#recBtn": "Recipes|Opens dishes made only from foods on this page, for the place you choose.",
+    '.hbtn[data-p="4"]': "Completeness|What the list covers and where it is thin.",
+    '.hbtn[data-p="1"]': "Verdicts|How green light, situational green light and your call were decided.",
+    '.hbtn[data-p="2"]': "Ratings|How availability, growing and microbe cost were scored.",
+    "#worldBtn": "Whole world|Zooms the map back out to show the whole world.",
+    ".maplibregl-ctrl-zoom-in": "Zoom in|Brings the map closer.", ".maplibregl-ctrl-zoom-out": "Zoom out|Pulls the map back.",
+    "#mproj [data-proj=globe]": "Round|Shows the map as a globe.", "#mproj [data-proj=mercator]": "Flat|Shows the map as a flat sheet.",
+    "#rgrip": "Drag|Drag left or right to make the foods box wider or narrower.",
+    "#lmenu > summary": "Sort, open and filter|Opens the controls that sort the list, open or close its groups, and narrow it down.",
+    "#infoClose": "Close|Closes this box and shows the map again.",
+    "#maplegend": "Key|Darker squares hold more of the foods shown.",
+    "#nuScope": "Where|The place whose foods are used. A local area counts only plants that live there without humans needed.",
+    "#nuPick": "Pick squares|Closes this box so you can click squares on the map. Only foods recorded in those squares are then used.",
+    "#nuKcal": "Energy|The calories the combo must reach. It may run up to a tenth over.",
+    "#nuUnits": "Weights in|Shows amounts in grams and kilograms, or in ounces and pounds.",
+    "#nuKg": "Body weight|Used to set the targets for the protein building blocks, which scale with body weight.",
+    "#nuCap": "Most of any one food|No single food may exceed this amount, so a combo is not built on a huge pile of one thing.",
+    "#nuDay": "Most food in a day|The whole combo may not weigh more than this.",
+    "#nuBlock": "Sugar a helper blocks|Your own estimate of the share of sugar a helper, such as a tea of fallen mulberry leaves, keeps from being absorbed. It lowers the energy counted from sugar, so more fruit fits.",
+    "#nuSugar": "Sugar ceiling|An optional top limit on sugar for the day. Leave blank for none.",
+    "#nuCaps": "Amount caps|Untick to ignore the two caps above.",
+    "#nuHaz": "Safety warnings|Leaves out every food that carries a warning.",
+    "#nuKept": "A plant kept|Adds plants that are in the place only because people plant and tend them.",
+    "#nuLim": "Upper limits|Keeps each nutrient under the amount held to be safe every day. Untick to see combos without that guard.",
+    "#nuNext": "Foods outside the rules|When a target cannot be met, lists foods that are not on this page and hold the missing nutrient, grouped by the kind of harm involved.",
+    "#nuE": "Green light|Use foods that pass as normally eaten.", "#nuS": "Situational green light|Use foods that pass in one situation, such as fallen flowers or animals found dead.", "#nuQ": "Your call|Use foods whose verdict is left to you.",
+    ".ntg > summary": "Targets|Opens the list of nutrients the combo must cover. Untick any you get another way.",
+    "#nuGo": "Build a combo|Works out the lightest set of foods that covers every ticked target.", "#nuAgain": "Another combo|Draws a different set that also works.", "#nuBack": "Put back|Returns the foods you pressed Leave out on.",
+    "#nuRichGo": "Richest foods|Lists the five foods with the most of each nutrient among those in play.",
+    "#rcScope": "Where|The place whose foods the dishes may use.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
+    "#rcFirst": "Put first|Choose whether familiar dishes or the most nourishing ones come first.",
+    "#rcE": "Green light|Use foods that pass as normally eaten.", "#rcS": "Situational green light|Use foods that pass in one situation.", "#rcQ": "Your call|Use foods whose verdict is left to you.",
+    "#rcRaw": "Raw only|Hides every dish that needs heat.", "#rcKept": "A plant kept|Adds plants that are in the place only because people plant and tend them.",
+    "#rcMiss": "Missing ingredients|Also shows known dishes that lack one or more ingredients here, and names what is missing.", "#rcHaz": "Safety warnings|Leaves out dishes that use a food with a warning.",
+    "#rcGo": "Show recipes|Lists the dishes that can be made with these settings.", "#rcMore": "More untested mixes|Adds another batch of rule-built mixes.", "#rcCombo": "Combo into dishes|Builds a full-day combo with the calculator, then sorts its foods into dishes."
+  };
+  Object.keys(T2).forEach(function (q) { document.querySelectorAll(q).forEach(function (el) { var t = /^(INPUT|SELECT)$/.test(el.tagName) && el.closest("label") ? el.closest("label") : el; if (!t.dataset.tip) { t.dataset.tip = T2[q]; t.removeAttribute("title"); } }); });
+  document.querySelectorAll(".tog").forEach(function (el) { if (!el.dataset.tip) el.dataset.tip = "Fold|Folds this box away, or opens it again."; });
+};
+window.nutTips();
+// The page shows popups only inside its left box. This does the same everywhere else.
+document.addEventListener("mouseover", function (e) {
+  var d = e.target.closest && e.target.closest("[data-tip]"); if (!d || d.closest(".side")) return;
+  if (d !== tipEl) { var p = d.dataset.tip.split("|"); putTip(d, "<b>" + p[0] + "</b>" + (p[1] || "")); }
+});
+document.addEventListener("mouseout", function (e) {
+  var d = e.target.closest && e.target.closest("[data-tip]"); if (!d || d.closest(".side")) return;
+  if (!e.relatedTarget || !d.contains(e.relatedTarget)) hideTip();
+});
+
 // ---------- page furniture ----------
 var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.guide);
 (function () {
