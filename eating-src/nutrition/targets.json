@@ -1,0 +1,14 @@
+{
+ "about": "Daily targets for an adult. Vitamins, minerals, protein and fibre are the United States Daily Values (21 CFR 101.9). Omega-6 and omega-3 are the Adequate Intakes for adult men, the higher of the two adult figures (Institute of Medicine 2005). Amino acids are the WHO/FAO/UNU 2007 adult requirements in mg per kg of body weight per day, shown here for 70 kg. Upper limits are the Tolerable Upper Intake Levels for adults (Institute of Medicine / National Academies); sodium is the Chronic Disease Risk Reduction level.",
+ "energy_kcal": 2000,
+ "body_kg": 70,
+ "min": {"prot": 50, "fiber": 28,
+         "vita": 900, "vitc": 90, "vitd": 20, "vite": 15, "vitk": 120,
+         "b1": 1.2, "b2": 1.3, "b3": 16, "b5": 5, "b6": 1.7, "fol": 400, "b12": 2.4, "chol": 550,
+         "ca": 1300, "fe": 18, "mg": 420, "p": 1250, "k": 4700, "zn": 11, "cu": 0.9, "mn": 2.3, "se": 55,
+         "la": 17, "ala": 1.6},
+ "min_per_kg": {"his": 10, "ile": 20, "leu": 39, "lys": 30, "saa": 15, "aaa": 25, "thr": 15, "trp": 4, "val": 26},
+ "max": {"ret": 3000, "ca": 2500, "fe": 45, "zn": 40, "cu": 10, "mn": 11, "se": 400, "vitc": 2000, "vitd": 100,
+         "b6": 100, "p": 4000, "na": 2300, "chol": 3500},
+ "not_tracked": ["Iodine", "Biotin", "Chromium", "Molybdenum", "Chloride"]
+}

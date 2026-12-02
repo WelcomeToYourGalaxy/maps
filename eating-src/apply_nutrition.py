@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Step 2 of 2. Put the nutrition layer into the eating page.
+
+    python3 eating-src/apply_nutrition.py slavery_pain_death_free_eating.html
+
+Safe to run any number of times. It rewrites only the block between the
+NUTRITION:START and NUTRITION:END markers (and adds one hook to the food row the
+first time). It needs no downloads: everything it reads is in eating-src/nutrition/.
+
+The page links each food to the table when it loads, by Latin name or name key, so a
+food added to the page later gets its figures without this script being run again.
+Run it again only after reference.json, the targets, the hand links or the panel change.
+"""
+import csv, json, os, re, sys, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ND = os.path.join(HERE, "nutrition")
+START, END = "<!-- NUTRITION:START -->", "<!-- NUTRITION:END -->"
+SRC_ORDER = ["USDA SR Legacy", "FAO/INFOODS West African Food Composition Table 2019", "FAO/INFOODS BioFoodComp 4.0",
+             "Dr. Duke's Phytochemical and Ethnobotanical Databases"]
+PLAIN = {"fruit": "the fruit as analysed", "flower": "the flower as analysed", "pollen": "the pollen as analysed",
+         "exudate": "the gum, resin or sap as analysed", "thallus": "the whole body as analysed",
+         "plant": "the whole plant or body as analysed", "mush": "the mushroom as analysed", "seaweed": "the seaweed as analysed"}
+
+
+def load(name):
+    with open(os.path.join(ND, name), encoding="utf8") as f:
+        return json.load(f)
+
+
+def clean_desc(d):
+    d = re.sub(r"\s*\((Includes foods for USDA[^)]*|Alaska Native|Shoshone Bannock|Northern Plains Indians)\)", "", d)
+    return d[:1].lower() + d[1:] if d and not d[1:2].isupper() else d
+
+
+def profiles(ref):
+    """Merge the source entries for one species and part into one profile."""
+    ents = [e for e in ref["entries"] if e["cls"] and e.get("raw", True)]
+    parent = {}
+
+    def find(a):
+        while parent.setdefault(a, a) != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for n, e in enumerate(ents):
+        ids = [f"{e['cls']}|{k}" for k in e["keys"]] + ([f"{e['cls']}|{e['bin']}"] if e.get("bin") else [])
+        e["_ids"] = ids
+        for i in ids:
+            parent[find(i)] = find(("e", n))
+    groups = collections.defaultdict(list)
+    for n, e in enumerate(ents):
+        if e["_ids"]:
+            groups[find(("e", n))].append(e)
+    out, prov = [], []
+    for g in groups.values():
+        def rank(e):
+            d = clean_desc(e["desc"]).lower()
+            general = re.search(r"year round average|all commercial varieties|all varieties|all areas|all types|mixed species", d)
+            return (SRC_ORDER.index(e["src"]), 0 if re.search(r"\braw\b", d) else 1, 0 if general else 1, len(d), e["id"])
+        g.sort(key=rank)
+        ids = sorted({i.split("|", 1)[1] for e in g for i in e["_ids"]})
+        lead = next((e for e in g if e["n"]), g[0])
+        # One species can have several entries in the leading table (cantaloupe, honeydew and casaba are
+        # all Cucumis melo). Each becomes its own profile; the page picks the one whose description
+        # shares the most words with the food's name, and falls back to the first.
+        variants = [e for e in g if e["src"] == lead["src"] and e["n"]] or [lead]
+        rest = [e for e in g if e["src"] != lead["src"]]
+        first = None
+        for e0 in variants:
+            v, r, src = {}, {}, {}
+            for e in [e0] + rest:
+                for k, x in e["n"].items():
+                    if k not in v:
+                        v[k] = x
+                        src[k] = e["id"]
+                for k, x in (e.get("ppm") or {}).items():
+                    r.setdefault(k, x)
+            desc = clean_desc(e0["desc"]) if e0["desc"] and not e0["desc"].startswith("average") else PLAIN[e0["cls"]]
+            if e0["desc"].startswith("average"):
+                desc = PLAIN[e0["cls"]] + ", " + e0["desc"]
+            p = {"i": ids if first is None else [], "c": g[0]["cls"], "d": desc, "v": v}
+            rr = {k: x for k, x in r.items() if k not in v}
+            if rr:
+                p["r"] = rr
+            out.append(p)
+            prov.append({"ids": ids, "part": g[0]["cls"], "figures_for": desc, "figures_from": src, "entries": [e0["id"]] + [e["id"] for e in rest]})
+            if first is None:
+                first = p
+            else:
+                first.setdefault("a", []).append(len(out) - 1)
+    return out, prov
+
+
+def page_rows(html):
+    i = html.index("[", html.index("const DATA"))
+    rows, _ = json.JSONDecoder().raw_decode(html, i)
+    return rows
+
+
+def main():
+    path = sys.argv[1]
+    html = open(path, encoding="utf8").read()
+    ref, targets, regions = load("reference.json"), load("targets.json"), load("regions.json")
+    P, prov = profiles(ref)
+    byid = {e["id"]: e for e in ref["entries"]}
+    M = []
+    for r in csv.DictReader(open(os.path.join(ND, "manual_map.csv"), encoding="utf8")):
+        e = byid[r["reference_id"]]
+        P.append({"i": [], "c": "manual", "d": r["figures_are_for"], "v": e["n"]})
+        prov.append({"ids": [], "part": "hand link: " + r["text"], "figures_from": {k: e["id"] for k in e["n"]}, "entries": [e["id"]]})
+        M.append([r["category"], "n" if r["match_on"] == "name" else "p", r["text"].lower(), len(P) - 1])
+    data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
+            "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
+            "reg": regions, "P": P, "M": M, "static": open(os.path.join(ND, "static.html"), encoding="utf8").read()}
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    block = (START + "\n<style id=\"nutrition-style\">\n" + open(os.path.join(ND, "panel.css"), encoding="utf8").read() + "</style>\n"
+             "<script id=\"nutrition-data\" type=\"application/json\">" + blob + "</script>\n"
+             "<script id=\"nutrition-code\">\n" + open(os.path.join(ND, "panel.js"), encoding="utf8").read() + "</script>\n" + END)
+    if START in html:
+        html = html[:html.index(START)] + block + html[html.index(END) + len(END):]
+    else:
+        k = html.rindex("</body>")
+        html = html[:k] + block + "\n" + html[k:]
+    hook = '${window.nutRow?nutRow(it):""}'
+    if hook not in html:
+        old = "${rateHtml(it)}\n      </div>`;"
+        if html.count(old) != 1:
+            sys.exit("Could not find the food row to hook into. The page's row template has changed; update the hook in apply_nutrition.py.")
+        html = html.replace(old, "${rateHtml(it)}" + hook + "\n      </div>`;")
+    open(path, "w", encoding="utf8").write(html)
+    json.dump({"about": "Which source entry each figure in the page came from. Written by apply_nutrition.py.", "profiles": prov},
+              open(os.path.join(ND, "provenance.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    rows = page_rows(html)
+    print(f"{len(P)} nutrition profiles embedded ({len(blob) // 1024} KB); page has {len(rows)} foods")
+
+
+if __name__ == "__main__":
+    main()
