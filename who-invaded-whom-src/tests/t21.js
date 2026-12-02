@@ -9,7 +9,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.waitForTimeout(3000); await p.evaluate(() => document.querySelector('#goFree').click()); await p.waitForTimeout(900); const out = {};
   const src = (id) => p.evaluate((id) => wi.map.getSource(id).serialize().data.features || [], id);
   /* every icon layer's size changes with zoom */
-  out.zoomSized = await p.evaluate(() => ['wi-dots-ic', 'wi-head-ic', 'wi-mv-ic', 'wi-fm0', 'wi-fm', 'wi-mk', 'wi-mk2', 'wi-sc', 'wi-sc2', 'wi-fall-pt', 'wi-ct0', 'wi-ct3'].filter((l) => !/"zoom"/.test(JSON.stringify(wi.map.getLayoutProperty(l, 'icon-size')))));
+  out.zoomSized = await p.evaluate(() => ['wi-dots-ic', 'wi-head-ic', 'wi-mv-ic', 'wi-fm0', 'wi-fm', 'wi-mk', 'wi-mk2', 'wi-sc', 'wi-sc2', 'wi-fall-pt', 'wi-ct0'].filter((l) => !/"zoom"/.test(JSON.stringify(wi.map.getLayoutProperty(l, 'icon-size')))));
   /* a watched account with several strands: one group, on the strand now moving; one width for the whole account */
   await p.evaluate(() => wi.startEvent(wi.N.out_of_africa)); await p.waitForTimeout(400); await p.evaluate(() => { wi.A.el = wi.A.dur * 0.8; }); await p.waitForTimeout(1500); await p.evaluate(() => { wi.pause(); wi.A.run = false; });
   const hd = await src('wi-head'); out.heads = hd.map((f) => [!!f.properties.fs, !!f.properties.fm, f.properties.an, f.properties.ic || null]);
@@ -26,11 +26,15 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   out.states = await p.evaluate(() => { const at = (n, y) => { const c = wi.CT.find((x) => x[0] === n), a = c && wi.ctAt(c, y); return a ? a.st : null; }; return { romeFall: at('Rome', 450), uruk: [at('Uruk', -3400), at('Uruk', -1150), at('Uruk', -900)], lyon: [at('Lyon', 150), at('Lyon', 250), at('Lyon', 600)] }; });
   out.newRing = await p.evaluate(() => { wi.goYear(763); return null; }); await p.waitForTimeout(1200); out.newRing = (await src('wi-ctnew')).length;
   /* far out only the largest are drawn; the switch hides them */
-  await p.evaluate(() => wi.map.jumpTo({ center: [30, 35], zoom: 1.6 })); await p.waitForTimeout(3500); out.farDrawn = await p.evaluate(() => wi.map.queryRenderedFeatures({ layers: ['wi-ct0', 'wi-ct1', 'wi-ct2', 'wi-ct3'] }).length);
+  await p.evaluate(() => wi.map.jumpTo({ center: [30, 35], zoom: 1.6 })); await p.waitForTimeout(3500); out.farDrawn = await p.evaluate(() => wi.map.queryRenderedFeatures({ layers: ['wi-ct0'] }).length);
   if (await p.evaluate(() => document.querySelector('#tr2').classList.contains('min'))) await p.click('#toggleTr2');
   out.sw = await p.evaluate(() => { const el = document.querySelector('#tr2Body input[data-c="ct"]'); if (!el) return 'missing'; el.click(); const off = wi.map.getLayoutProperty('wi-ct0', 'visibility'); el.click(); return off + '/' + wi.map.getLayoutProperty('wi-ct0', 'visibility'); });
   out.keyText = await p.evaluate(() => { const t = document.querySelector('#tr2Body').textContent; return [/One group of small figures/.test(t), /Each city is one small figure/.test(t), /villages and small towns are not in them/.test(t), !/banner in the colour/.test(t)]; });
+  /* round sixty-four: every city at every zoom; no label layer lets text lie on text; figures under every label and icon */
+  out.allCities = await p.evaluate(() => [wi.map.getSource('wi-ct').serialize().data.features.length, wi.map.getLayer('wi-ct0').minzoom || 0, !wi.map.getLayer('wi-ct1'), JSON.stringify(wi.map.getFilter('wi-ct0') || null)]);
+  out.overlapText = await p.evaluate(() => wi.map.getStyle().layers.filter((l) => l.type === 'symbol' && l.layout && l.layout['text-field'] && l.layout['text-allow-overlap']).map((l) => l.id));
+  out.figUnder = await p.evaluate(() => { const ids = wi.map.getStyle().layers.map((l) => l.id), f = ids.indexOf('wi-fm'); return ['wi-tag', 'wi-mv-lab', 'wi-mv-ic', 'wi-dots-ic', 'wi-ct0', 'wi-mk', 'wi-sc', 'wi-pol-lab'].every((l) => ids.indexOf(l) > f); });
   /* notes and histories of this round */
-  out.text = await p.evaluate(() => [Object.keys(WI.mvwhy).length, Object.keys(WI.sthist).length, !!WI.sthist['Goryeo'], !!WI.mvwhy['1516|Grand Principality of Moscow|House of Jagiellon']]);
+  out.text = await p.evaluate(() => [Object.keys(WI.mvwhy).length, Object.keys(WI.sthist).length, !!WI.sthist['Goryeo'], !!WI.mvwhy['1516|Grand Principality of Moscow|House of Jagiellon'], !!WI.sthist['Balhae'], !!WI.mvwhy['1453|Kingdom of France|Kingdom of England']]);
   console.log(JSON.stringify(out, null, 1)); console.log('errors', JSON.stringify(errs.slice(0, 8))); await b.close();
 })();
