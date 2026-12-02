@@ -1,4 +1,4 @@
-/* Round forty-two: written histories for states of the border set, sixth batch (15 states). Same form as states5.js.
+/* Round forty-two: written histories for states of the border data, sixth batch (15 states). Same form as states5.js.
    Written from model knowledge; not yet checked against sources. Figures and early dates are the usual modern estimates and are uncertain. */
 Object.assign(WI.sthist, {
 "Despotate of Epirus": {

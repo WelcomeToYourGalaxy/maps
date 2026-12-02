@@ -1,6 +1,6 @@
-/* Round fifty-three: written histories for states of the border set, fourteenth batch (15 states). Same form as states13.js.
+/* Round fifty-three: written histories for states of the border data, fourteenth batch (15 states). Same form as states13.js.
    Written from model knowledge; not yet checked against sources. Figures and early dates are the usual modern estimates and are uncertain.
-   Some names are the border set's own (Free French, Estado Novo, Zaire); the text says what each covers. */
+   Some names are the border data's own (Free French, Estado Novo, Zaire); the text says what each covers. */
 Object.assign(WI.sthist, {
 "Maurya Empire": {
 b: "In the 300s BCE the strongest kingdom of the Ganges plain was Magadha, ruled from Pataliputra, the present Patna, by the Nanda kings, who were rich and disliked. Alexander's army reached the Indus in 326 BCE and turned back. A young man named Chandragupta Maurya, by tradition guided by a Brahmin adviser, Kautilya, overthrew the Nandas about 321 BCE.",
@@ -68,7 +68,7 @@ x: "Few listened at first. The colonies of French Equatorial Africa and Cameroon
 n: "De Gaulle entered liberated Paris on 25 August 1944 and became head of the provisional government. France's colonial subjects who had fought were expected to receive more rights, and when they demanded them, as at Sétif in Algeria on 8 May 1945, French forces killed thousands. The Fourth Republic was founded in 1946."
 },
 "Estado Novo": {
-b: "This is the set's name for Portugal under its dictatorship of 1933 to 1974. Portugal's republic, founded in 1910, had 45 governments in 16 years and was overthrown by the army in 1926. The generals invited António de Oliveira Salazar, an economics professor at Coimbra, to be finance minister in 1928; he balanced the budget and became prime minister in 1932.",
+b: "This is the border data's name for Portugal under its dictatorship of 1933 to 1974. Portugal's republic, founded in 1910, had 45 governments in 16 years and was overthrown by the army in 1926. The generals invited António de Oliveira Salazar, an economics professor at Coimbra, to be finance minister in 1928; he balanced the budget and became prime minister in 1932.",
 x: "Salazar's constitution of 1933 founded the Estado Novo, the New State: a Catholic, corporatist regime with one party, censorship and a political police, the PIDE, which imprisoned opponents, some in the camp at Tarrafal in Cape Verde. Portugal stayed neutral in the Second World War while selling tungsten to both sides and letting Britain use bases in the Azores. Most Portuguese remained poor, and over a million emigrated, many to France, in the 1960s. When Britain and France gave up their African colonies, Salazar refused, and from 1961 Portugal fought independence movements in Angola, Guinea-Bissau and Mozambique, sending tens of thousands of conscripts. Salazar had a stroke in 1968 and Marcelo Caetano succeeded him.",
 n: "On 25 April 1974 junior officers tired of the colonial wars overthrew the regime almost without bloodshed; people put carnations in the soldiers' rifles, and it is called the Carnation Revolution. The colonies became independent in 1974 and 1975 and Portugal became a democracy. The account of Portugal's colonial war tells it."
 },
