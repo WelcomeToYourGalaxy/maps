@@ -492,6 +492,48 @@ R.append(E(id="kh-pa", iso3="KHM", jur="Cambodia", level="National", lon=103.3, 
           ["Mongabay, Skepticism as Cambodia expands protected areas by more than a million hectares, August 2023", "https://news.mongabay.com/2023/08/skepticism-as-cambodia-expands-protected-areas-by-more-than-a-million-hectares/"],
           ["Phnom Penh Post, Rare Giant Ibis loses habitat", "https://www.phnompenhpost.com/national/rare-giant-ibis-loses-habitat"]]))
 
+
+R.append(E(id="ug-forest", iso3="UGA", jur="Uganda", level="National", lon=30.97, lat=1.27, place="Bugoma Central Forest Reserve, Kikuube",
+ law="Uganda's central forest reserves, which cannot be degazetted without Parliament's approval", year=1998, rating=3,
+ does="A forest reserve stays a reserve unless Parliament approves its removal. At Bugoma the reserve was not degazetted: land beside it was titled and leased, and a court ruled the leased land lay outside the reserve.",
+ why="About 22 square miles went to sugar cane through a land title and a court ruling, with no vote in Parliament; in 2026 the government moved the other way and began upgrading what is left.",
+ past=[["2016", "The king of Bunyoro-Kitara leased land at Bugoma to Hoima Sugar for 99 years, saying it was ancestral land and not part of the reserve.", 1],
+       ["2019", "25 April: the High Court in Masindi ruled Hoima Sugar the rightful occupant of the 22 square miles; the National Forestry Authority had argued it was reserve land.", 2],
+       ["2021", "A court ruling let the company clear 5,500 hectares. Campaigners later withdrew their appeal.", 1]],
+ undo=[["2026", "January: the President ordered every land title inside Kitubulu Central Forest Reserve cancelled.", 4],
+       ["2026", "9 May: Bugoma was transferred from the Ministry of Water and Environment to the Uganda Wildlife Authority, with an instruction to make it a national park; the Prime Minister said illegal titles should be cancelled.", 3],
+       ["2026", "The environment authority NEMA issued a restoration order against Hoima Sugar.", 5]],
+ future=["Whether Bugoma is gazetted as a national park, and whether the titles are in fact cancelled.", "The local administrator said in February 2026 that government has an interest in protecting the investor."],
+ future_src=[3, 6],
+ people=[["Solomon Iguru Gafabusa", "King (Omukama) of Bunyoro-Kitara", "Leased the Bugoma land to Hoima Sugar in 2016.", 1]],
+ entities=[["Hoima Sugar Ltd", "Holds the lease and cleared the land; it denies responsibility for the wider destruction and blames local encroachment.", 2], ["Bunyoro-Kitara Kingdom", "The lessor.", 1]],
+ see=["pa", "paddd", "ghm"],
+ sources=[["The Guardian via inkl, Campaigners lose court case to stop Ugandan forest clearance, May 2021", "https://www.inkl.com/news/campaigners-lose-court-case-to-stop-ugandan-forest-clearance"],
+          ["New Vision, NEMA moves to restore degraded land at Bugoma", "https://www.newvision.co.ug/category/agriculture/nema-moves-to-restore-1277-square-miles-of-de-NV_235164_062026"],
+          ["The Observer, Can UWA save and restore Bugoma forest?", "https://observer.ug/news/can-uwa-save-and-restore-bugoma-forest/"],
+          ["allAfrica, Uganda: Museveni Orders Cancellation of All Titles in Kitubulu Central Forest Reserve, January 2026", "https://allafrica.com/stories/202601210601.html"],
+          ["Jane Goodall Institute, Kyangwali restoration, 8 September 2026", "https://janegoodall.org/?p=31266"],
+          ["allAfrica, Uganda: NFA to Open Bugoma Forest Boundaries Next Week, 15 February 2026", "https://allafrica.com/stories/202602160690.html"]]))
+
+R.append(E(id="mx-lgeepa", iso3="MEX", jur="Mexico", level="National", lon=-99.13, lat=19.43, place="Mexico City (federal law)",
+ law="General Law of Ecological Balance and Environmental Protection (LGEEPA), 1988, article 46 on protected natural areas", year=1988, rating=2,
+ does="Defines Mexico's federal protected natural areas. Since a 2023 reform no mining concession may be granted inside them.",
+ why="The last three years moved toward more protection, and the Supreme Court has upheld the decrees; the open hole is the mining concessions granted before 2023.",
+ past=[["Before 2023", "Mining concessions were granted inside protected areas. The 2023 ban was not applied to them retroactively, and the areas also face organised crime and underfunding.", 3]],
+ undo=[["2023", "8 May: reform of the Mining Law, the LGEEPA and two other laws barred new concessions in protected areas.", 1],
+       ["2026", "20 July: an environment ministry (SEMARNAT) agreement formally closed mining procedures in federal protected areas and gave the protected areas commission CONANP a binding say.", 1],
+       ["2026", "April and August: the Supreme Court upheld the decree making Lago de Texcoco a protected area against challenges from landholders and a company.", 2]],
+ future=["Holders of older concessions must bring authorised programmes in line with the new review; expect challenges from them.", "A treaty tribunal's July 2026 award in the Calica quarry case dismissed nearly all of the company's claims."],
+ future_src=[4, 5],
+ people=[],
+ entities=[["Holders of mining concessions granted before 2023", "Keep their titles inside protected areas.", 3]],
+ see=["pa", "mines", "conc"],
+ sources=[["Garrigues, Mexico: SEMARNAT Formally Bans Mining Procedures in Federal Natural Protected Areas, 23 July 2026", "https://www.garrigues.com/en_GB/new/mexico-semarnat-formally-bans-mining-procedures-federal-natural-protected-areas"],
+          ["Suprema Corte de Justicia de la Nación, comunicado on Lago de Texcoco, 2026", "https://www.internet2.scjn.gob.mx/red2/comunicados/comunicado.asp?id=8487"],
+          ["Mongabay Latam, Balance ambiental de México 2025", "https://es.mongabay.com/2025/12/balance-ambiental-mexico-dependencia-gas-petroleo/"],
+          ["Holland & Knight, SEMARNAT de México emite acuerdo, 22 July 2026", "https://www.hklaw.com/es/insights/publications/2026/07/semarnat-de-mexico-emite-acuerdo"],
+          ["Mexico Business News, SEMARNAT Ends Mining Permits Within Protected Natural Areas", "https://mexicobusiness.news/mining/news/semarnat-ends-mining-permits-within-protected-natural-areas"]]))
+
 # Offices and sectors to watch: who holds the power to undo each law, and
 # which industries the record shows pressing on it. Direction, not a record
 # of acts; it follows from how each law works as described in the entry.
@@ -519,6 +561,8 @@ WATCH = {
  "ke-forest": [["Cabinet Secretary for Environment, Climate Change and Forestry; Chief Conservator of Forests", "Grant the easements, wayleaves and approvals under the amended Act."], ["Road-building agencies and Kenya Railways", "The projects cutting into forests and Nairobi National Park are roads and rail."], ["Developers of hotels, golf ranges and housing on forest land", "The private holders in the court cases."]],
  "pe-anp": [["Minister of Energy and Mines", "The ministry the bill would strengthen."], ["Congress's Energy and Mines committee", "Holds the bill."], ["Oil and gas companies with blocks beside Amazon protected areas", "The beneficiaries."]],
  "za-nempaa": [["Minister of Mineral and Petroleum Resources and Minister of Forestry, Fisheries and the Environment", "Both must sign a section 48 permission."], ["Provincial MECs for environment", "Can exclude land from a protected environment."], ["Coal mining companies in the Mpumalanga grasslands", "The applicants."]],
+ "ug-forest": [["Uganda Land Commission, district land boards and the land registry", "A title issued over or beside a reserve does what degazettement would need Parliament for."], ["Traditional kingdoms holding or claiming land", "The Bugoma lease came from one."], ["Sugar and other plantation companies", "The lessee on record."]],
+ "mx-lgeepa": [["Secretary of Environment (SEMARNAT) and the head of CONANP", "Hold the review of mining work in protected areas."], ["Secretary of Economy", "Administers mining concessions."], ["Mining companies with pre-2023 concessions", "The remaining legal route into the areas."]],
  "kh-pa": [["Prime Minister and Council of Ministers", "Sign the sub-decrees."], ["Minister of Environment; provincial governors and land offices", "Propose the cuts and issue the titles."], ["Agro-industry and resort conglomerates", "The concession holders on record."]],
 }
 
