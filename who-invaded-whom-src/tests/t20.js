@@ -12,20 +12,20 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   out.scAll = await p.evaluate(() => wi.EV.filter((e) => !wi.SC[e.id]).map((e) => e.id));
   /* a watched account: block, banner, pins and one scene */
   await p.evaluate(() => wi.startEvent(wi.N.crusades)); await p.waitForTimeout(400); await p.evaluate(() => { wi.A.el = wi.A.dur * 0.55; }); await p.waitForTimeout(1500); await p.evaluate(() => { wi.pause(); wi.A.run = false; });
-  const hd = await src('wi-head'); out.head = hd.map((f) => [f.properties.fm ? 'fm' : '-', f.properties.bn, f.properties.fo]);
-  out.cross = hd.some((f) => /cross/.test(f.properties.bn));
+  const hd = await src('wi-head'); out.head = hd.map((f) => [f.properties.fm ? 'fm' : '-', f.properties.fs ? 'fs' : '-', f.properties.an, f.properties.ic || null, f.properties.bn || null]);
+  out.noBadgeNoBanner = hd.every((f) => !f.properties.ic && !f.properties.bn) && !(await p.evaluate(() => !!wi.map.getLayer('wi-ban')));   /* round sixty-three: one group of figures, nothing else */
   const mk = await src('wi-mk'); out.pins = mk.map((f) => f.properties.k + (f.properties.sc ? '!' : '') + ' ' + f.properties.t);
   const sc = await src('wi-sc'); out.scenes = sc.length;
   const c = hd[hd.length - 1].geometry.coordinates;
   await p.evaluate(() => { ['#dock', '#det'].forEach((q) => document.querySelector(q).classList.remove('on')); });
   await p.evaluate((c) => wi.map.jumpTo({ center: c, zoom: 6 }), c); await p.waitForTimeout(4000);
   out.fmDrawn = await p.evaluate(() => wi.map.queryRenderedFeatures({ layers: ['wi-fm'] }).length);
-  out.banDrawn = await p.evaluate(() => wi.map.queryRenderedFeatures({ layers: ['wi-ban'] }).length);
+  await p.evaluate((c) => wi.map.jumpTo({ center: c, zoom: 2.5 }), c); await p.waitForTimeout(3000); out.fm0Drawn = await p.evaluate(() => wi.map.queryRenderedFeatures({ layers: ['wi-fm0'] }).length); await p.evaluate((c) => wi.map.jumpTo({ center: c, zoom: 6 }), c); await p.waitForTimeout(3000);
   /* the card: pointing at the front figure */
   const pt = await p.evaluate((c) => { const q = wi.map.project(c), r = wi.map.getCanvas().getBoundingClientRect(); return [r.left + q.x, r.top + q.y - 30]; }, c);
   await p.mouse.move(pt[0], pt[1]); await p.waitForTimeout(500);
   out.card = await p.evaluate(() => document.querySelector('#ttip').textContent);
-  out.cardOk = /Led by/.test(out.card) && /Made up of/.test(out.card) && /Banner/.test(out.card) && /not yet checked/.test(out.card);
+  out.cardOk = /Led by/.test(out.card) && /Made up of/.test(out.card) && !/Banner/.test(out.card) && /not yet checked/.test(out.card);
   await p.screenshot({ path: '/tmp/t20_card.png' });
   /* the pins: pointing at one */
   const m0 = mk.find((f) => f.properties.k === 'b') || mk[0];
@@ -36,11 +36,11 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.screenshot({ path: '/tmp/t20_pin.png' });
   /* switches */
   if (await p.evaluate(() => document.querySelector('#tr2').classList.contains('min'))) await p.click('#toggleTr2');
-  out.toggles = await p.evaluate(() => { const r = {}; ['tForm', 'tBan', 'tMk', 'tSc'].forEach((k) => { const el = document.querySelector('#tr2Body input[data-c="' + k + '"]'); if (!el) { r[k] = 'missing'; return; } el.click(); const L = { tForm: 'wi-fm', tBan: 'wi-ban', tMk: 'wi-mk', tSc: 'wi-sc' }[k]; const off = wi.map.getLayoutProperty(L, 'visibility'); el.click(); r[k] = off + '/' + wi.map.getLayoutProperty(L, 'visibility'); }); return r; }); out.togText = await p.evaluate(() => /Soldiers in formation/.test(document.querySelector('#tr2Body').textContent) && /Small scenes/.test(document.querySelector('#tr2Body').textContent));
+  out.toggles = await p.evaluate(() => { const r = {}; ['tFig', 'tMk', 'tSc'].forEach((k) => { const el = document.querySelector('#tr2Body input[data-c="' + k + '"]'); if (!el) { r[k] = 'missing'; return; } el.click(); const L = { tFig: 'wi-fm', tMk: 'wi-mk', tSc: 'wi-sc' }[k]; const off = wi.map.getLayoutProperty(L, 'visibility'); el.click(); r[k] = off + '/' + wi.map.getLayoutProperty(L, 'visibility'); }); return r; }); out.togText = await p.evaluate(() => /group of small figures/.test(document.querySelector('#tr2Body').textContent) && /Small scenes/.test(document.querySelector('#tr2Body').textContent));
   out.keyText = await p.evaluate(() => /Along a route/.test(document.querySelector('#tr2Body').textContent) && /At the front of a movement/.test(document.querySelector('#tr2Body').textContent));
   /* all of history: pins and scenes for what is under way */
   await p.evaluate(() => { wi.pause(); wi.setMode('all'); wi.seekAll(1236); wi.S.speed = 16; wi.play(); }); await p.waitForTimeout(9000); await p.evaluate(() => wi.pause());
-  out.allYear = await p.evaluate(() => wi.S.year); out.allPins = (await src('wi-mk')).length; out.allHeads = (await src('wi-head')).filter((f) => f.properties.bn).length;
+  out.allYear = await p.evaluate(() => wi.S.year); out.allPins = (await src('wi-mk')).length; out.allHeads = (await src('wi-head')).filter((f) => f.properties.fs).length;
   /* sound */
   await p.click('#tlSnd'); await p.waitForTimeout(300);
   out.snd = await p.evaluate(() => [document.querySelector('#tlSnd').textContent, !!wi.MSND.ctx, wi.MSND.timer > 0]);
