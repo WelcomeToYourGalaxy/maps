@@ -631,7 +631,17 @@ const ATLAS_RELIEF = { "hillshade-method": "multidirectional",
   "hillshade-shadow-color": ["rgba(52,40,24,0.55)", "rgba(52,40,24,0.3)", "rgba(52,40,24,0.3)", "rgba(52,40,24,0.15)"],
   "hillshade-accent-color": "rgba(52,40,24,0.22)", "hillshade-illumination-anchor": "map",
   "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 6, 0.5, 10, 0.3, 12, 0] };
-function atlasLayers() { return [T("atlas-relief", { type: "hillshade", source: "outline-dem", paint: ATLAS_RELIEF })]; }
+/* Round sixty: the height of the ground itself, as a printed atlas tints it (the user asked for elevation data like the Culprits map's):
+   lowlands left clear, rising through olive and earth browns to grey and pale stone on the high ranges, and the sea floor darkening
+   with depth. Mapterhorn heights on land, AWS heights (which carry the sea floor) at sea. Muted, no yellow or orange. */
+const ATLAS_TINT = ["interpolate", ["linear"], ["elevation"],
+  0, "rgba(0,0,0,0)", 200, "rgba(96,110,74,0.10)", 600, "rgba(112,114,78,0.18)", 1200, "rgba(122,108,80,0.26)", 2000, "rgba(118,96,76,0.32)",
+  3000, "rgba(108,92,82,0.36)", 4000, "rgba(124,118,112,0.38)", 5200, "rgba(176,172,166,0.42)", 7000, "rgba(214,212,208,0.46)"];
+const ATLAS_DEPTH = ["interpolate", ["linear"], ["elevation"],
+  -8000, "rgba(10,24,40,0.55)", -4000, "rgba(14,32,50,0.45)", -1500, "rgba(18,42,58,0.32)", -200, "rgba(28,62,74,0.16)", -20, "rgba(28,62,74,0.04)", -1, "rgba(0,0,0,0)", 0, "rgba(0,0,0,0)"];
+function atlasLayers() { return [T("atlas-tint", { type: "color-relief", source: "outline-dem", paint: { "color-relief-color": ATLAS_TINT, "color-relief-opacity": 1 } }),
+  T("atlas-depth", { type: "color-relief", source: "sea-dem", paint: { "color-relief-color": ATLAS_DEPTH, "color-relief-opacity": 1 } }),
+  T("atlas-relief", { type: "hillshade", source: "outline-dem", paint: ATLAS_RELIEF })]; }
 function satLayers() {          // Jurassic (Culprits "satellite") relief over the imagery
   return [
     T("sat-relief-colour", { type: "color-relief", source: "outline-dem", paint: { "color-relief-color": SAT_RELIEF.colour, "color-relief-opacity": 1 } }),
@@ -843,11 +853,15 @@ function create(container, opts) {
     night() { share("boundaries", BOUNDARIES); share("osm", OSM_SOURCE); share("outline-dem", RELIEF_SOURCE); share("sea-dem", TERRAIN_SOURCE);
       share("outline-night-lights", { type: "raster", tiles: ["nightlights://{z}/{y}/{x}"], tileSize: 256, maxzoom: 8, attribution: NIGHT.attribution });
       add(nightLayers(), afterPlate()); return nightLayers(); },
-    atlas() { share("outline-dem", RELIEF_SOURCE); add(atlasLayers(), afterPlate()); return atlasLayers(); },
+    atlas() { share("outline-dem", RELIEF_SOURCE); share("sea-dem", TERRAIN_SOURCE); add(atlasLayers(), afterPlate()); return atlasLayers(); },
     none() { return []; },      // no ground at all: the data over open space
   };
   const ids = (k) => (state.stacks[k] || (state.stacks[k] = build[k]())).map((l) => l.id);
-  const show = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); };
+  /* Who Invaded Whom, round sixty: a history map must not show today's political names and lines under the past. With noModern set,
+     the names of countries, states, cities, towns, villages and roads, the points of interest, CARTO's names and today's borders are
+     never shown on any basemap; seas, lakes, rivers and peaks keep their names. */
+  const MODERN = /(-name-(road|village|town|state|city|country)$|^labels$|^outline-places-(dot|name)$|^outline(-hell|-wood|-night)?-(line|border)$)/;
+  const show = (id, on) => { if (opts.noModern && MODERN.test(id)) on = false; if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); };
 
   function apply(k) {
     if (!build[k]) throw new Error("unknown basemap " + k);
@@ -869,7 +883,9 @@ function create(container, opts) {
     if (opts.onApply) opts.onApply(k);
   }
   function attribution() {}
-  const LIFT = [[3, 4.5], [6, 3], [9, 2], [12, 1.4]];
+  /* round sixty: much higher far out, so on the globe whole ranges stand up (a 9 km peak raised 25 times is about 3 per cent of the
+     Earth's radius), easing to 1.4 times close in */
+  const LIFT = [[1, 25], [2, 14], [3, 8], [5, 4], [7, 2.5], [9, 2], [12, 1.4]];
   function lift3d() { const z = map.getZoom(); if (z <= LIFT[0][0]) return LIFT[0][1];
     for (let i = 1; i < LIFT.length; i++) if (z <= LIFT[i][0]) { const t = (z - LIFT[i - 1][0]) / (LIFT[i][0] - LIFT[i - 1][0]); return Math.round((LIFT[i - 1][1] + t * (LIFT[i][1] - LIFT[i - 1][1])) * 2) / 2; }
     return LIFT[LIFT.length - 1][1]; }
@@ -897,7 +913,7 @@ function create(container, opts) {
       if (on) {
         share("terrain-dem", TERRAIN_SOURCE); state.lift = lift3d(); map.setTerrain({ source: "terrain-dem", exaggeration: state.lift });
         map.dragRotate.enable(); map.touchPitch.enable(); map.touchZoomRotate.enableRotation();
-        if (map.getZoom() >= 5 && map.getPitch() < 25) map.easeTo({ pitch: 55, duration: 700 });
+        if (map.getPitch() < 25) map.easeTo({ pitch: map.getZoom() >= 5 ? 55 : 40, duration: 700 });   /* tilted at once, so the heights show */
       } else {
         map.setTerrain(null); state.lift = null;
         map.dragRotate.disable(); map.touchPitch.disable(); map.touchZoomRotate.disableRotation();
