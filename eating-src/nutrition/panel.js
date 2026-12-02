@@ -49,7 +49,7 @@ var linked = items.filter(function (it) { return it.nu >= 0; });
 var counted = linked.filter(function (it) { return N.P[it.nu].v.kcal !== undefined; });
 
 // ---------- settings, targets, units ----------
-var opt = { kcal: T.energy, kg: T.kg, units: "m", st: { E: true, S: true, Q: false }, scope: "?", nohaz: false, wild: true, limits: true, next: true, caps: true, cap: 500, day: 4000, block: 0, off: {}, out: {} };
+var opt = { kcal: T.energy, kg: T.kg, units: "m", st: { E: true, S: true, Q: false }, scope: "?", nohaz: false, wild: true, limits: true, next: true, capOn: true, dayOn: true, cap: 500, day: 4000, block: 0, off: {}, out: {} };
 var cells = new Set();
 function target(code) { if (code === "kcal") return opt.kcal; if (T.min[code] !== undefined) return T.min[code]; if (T.perkg[code] !== undefined) return T.perkg[code] * opt.kg; return null; }
 var TCODES = Object.keys(T.min).concat(Object.keys(T.perkg));
@@ -187,10 +187,8 @@ function solve(o, weights) {
   for (k = 0; k < ns; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], mins[k][0]) / (mins[k][1] * UP); row[n + k] = 1; A.push(row); ty.push(1); b.push(1); }
   for (k = 0; k < maxs.length; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], maxs[k][0]) / (maxs[k][1] * DOWN); A.push(row); ty.push(-1); b.push(1); }
   if (o.sugarMax > 0) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = (foods[j].p.v.sugar || 0) * (1 - (o.block || 0) / 100) / (o.sugarMax * DOWN); A.push(row); ty.push(-1); b.push(1); }
-  if (o.caps) {
-    row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = 100 / o.day; A.push(row); ty.push(-1); b.push(1);
-    for (j = 0; j < n; j++) { row = new Float64Array(nv); row[j] = 100 / o.cap; A.push(row); ty.push(-1); b.push(1); }
-  }
+  if (o.dayOn) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = 100 / o.day; A.push(row); ty.push(-1); b.push(1); }
+  if (o.capOn) for (j = 0; j < n; j++) { row = new Float64Array(nv); row[j] = 100 / o.cap; A.push(row); ty.push(-1); b.push(1); }
   var wj = function (q) { return (weights ? weights[foods[q].pi] || 1 : 1) / 40; };
   // Step 1: find the smallest total shortfall. Step 2, if nothing is short: the lightest combo that meets every target.
   var c = new Float64Array(nv); for (j = 0; j < n; j++) c[j] = wj(j) * 1e-5; for (k = 0; k < ns; k++) c[n + k] = 1;
@@ -222,24 +220,28 @@ var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = 
 sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">' +
   '<p id="nutLede"></p>' +
   '<div class="nform">' +
-  '<label>Where<select id="nuScope"><option value="?">Choose your local area</option>' + areaOpts + '<optgroup label="Wider"><option value="">Whole world</option><option value="S">Squares picked on the map</option><option value="F">Only the foods showing in the foods box (follows its filters)</option></optgroup><optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Country">' + ccOpts + "</optgroup></select></label>" +
+  '<label>Place the foods come from<select id="nuScope"><option value="?">Choose your local area</option>' + areaOpts + '<optgroup label="Wider"><option value="">Whole world</option><option value="S">Squares picked on the map</option><option value="F">Only the foods showing in the foods box (follows its filters)</option></optgroup><optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Country">' + ccOpts + "</optgroup></select></label>" +
   '<label>Squares<button class="btn mini" id="nuPick" type="button">Pick squares on the map</button></label>' +
   '<label>Energy for the day (kcal)<input id="nuKcal" type="number" min="1200" max="4000" step="50" value="' + opt.kcal + '"></label>' +
   '<label>Weights in<select id="nuUnits"><option value="m">kilograms and grams</option><option value="u">pounds and ounces</option></select></label>' +
+  '<label>Or mark the place on the map<button class="btn mini" id="nuPick" type="button">Pick squares on the map</button></label>' +
+  '<label>Daily Calorie Goal (kcal)<input id="nuKcal" type="number" min="1200" max="4000" step="50" value="' + opt.kcal + '"></label>' +
   '<label><span id="nuKgLab">Body weight (kg)</span><input id="nuKg" type="number" min="30" max="400" step="1" value="' + opt.kg + '"></label>' +
   '<div class="nchk"><span>Use foods marked</span><label><input type="checkbox" id="nuE" checked> Green light</label><label><input type="checkbox" id="nuS" checked> Situational green light</label><label><input type="checkbox" id="nuQ"> Your call</label></div>' +
-  '<label>Most of any one food (g)<input id="nuCap" type="number" min="50" max="5000" step="50" value="500"></label>' +
-  '<label>Most food in a day (g)<input id="nuDay" type="number" min="1500" max="12000" step="100" value="4000"></label>' +
-  '<label>Share of sugar a helper keeps from being absorbed (%)<input id="nuBlock" type="number" min="0" max="90" step="5" value="0"><span class="nnote">No measured figure exists. Leave at 0, or enter your own estimate.</span></label>' +
-  '<label>Sugar ceiling for the day (g), optional<input id="nuSugar" type="number" min="0" max="500" step="5" value=""><span class="nnote">Blank means none. No official ceiling exists for sugar inside whole fruit; 25 to 50 g are the ceilings set for added sugar and juice.</span></label>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuCaps" checked> Use the two amount caps</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuKept"> A plant kept: also count plants that are there only because people plant and tend them</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show foods outside the rules that hold it, by kind of harm</label></div>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuKept"> Plants slavery: also count plants that are there only because people plant and tend them</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show the next least unethical foods that hold it</label></div>' +
+  '<details class="ntg nmore"><summary>More settings (all optional)</summary><div class="nform nsub">' +
+  '<label>Weights in<select id="nuUnits"><option value="m">kilograms and grams</option><option value="u">pounds and ounces</option></select></label>' +
+  '<label><span><input type="checkbox" id="nuCapOn" checked> Most of any one food (g)</span><input id="nuCap" type="number" min="50" max="5000" step="50" value="500"></label>' +
+  '<label><span><input type="checkbox" id="nuDayOn" checked> Most food in a day (g)</span><input id="nuDay" type="number" min="1500" max="12000" step="100" value="4000"></label>' +
+  '<label><span><input type="checkbox" id="nuSugarOn"> Most sugar in a day (g)</span><input id="nuSugar" type="number" min="1" max="500" step="5" value="55"><span class="nnote">No official ceiling exists for sugar inside whole fruit; 25 to 50 g are the ceilings set for added sugar and juice.</span></label>' +
+  '<label><span><input type="checkbox" id="nuBlockOn"> Sugar kept from being absorbed by a sugar-slowing food, such as tea of fallen mulberry leaves (%)</span><input id="nuBlock" type="number" min="0" max="90" step="5" value="20"><span class="nnote">No measured figure exists; this is your own estimate. See Helpers and Pairings.</span></label>' +
+  '</div></details>' +
   '<details class="ntg"><summary>Targets to reach (untick any you cover another way, such as vitamin D from sunlight)</summary><div id="nuTargets"></div></details>' +
   '<div class="nbtns"><button class="btn" id="nuGo" type="button">Build a combo</button><button class="btn" id="nuAgain" type="button">Another combo</button><button class="btn mini" id="nuBack" type="button" hidden>Put back the foods I left out</button></div>' +
   "</div>" +
   '<div id="nuOut"></div>' +
-  '<h3>Richest foods for each target</h3><p>The five foods with the most of each nutrient per 100 g, among the foods in play above.</p><div id="nuRich"><button class="btn mini" id="nuRichGo" type="button">Show the list</button></div>' +
+  '<h3>Richest foods for each target</h3><p>The five foods with the most of each nutrient per 100 g, among the foods in play above.</p><div id="nuRich"><button class="btn mini" id="nuRichGo" type="button">Show the list</button></div><div id="nuNextOut"></div>' +
   N.static + "</div>";
 $n("info").appendChild(sec);
 var sec2 = document.createElement("section"); sec2.className = "hpanel"; sec2.id = "hp10"; sec2.hidden = true;
@@ -258,7 +260,8 @@ function readOpt() {
   var u = $n("nuUnits").value;
   if (u !== opt.units) { var cur = +$n("nuKg").value || 0; $n("nuKg").value = Math.round(u === "u" ? cur * 2.20462 : cur / 2.20462); opt.units = u; $n("nuKgLab").textContent = u === "u" ? "Body weight (lb)" : "Body weight (kg)"; }
   var w = +$n("nuKg").value; if (opt.units === "u") w = w / 2.20462; opt.kg = isFinite(w) && w >= 30 && w <= 180 ? w : T.kg;
-  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = !$n("nuKept").checked; opt.caps = $n("nuCaps").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000); opt.block = num("nuBlock", 0, 90, 0); opt.sugarMax = num("nuSugar", 1, 500, 0); opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
+  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = !$n("nuKept").checked; opt.capOn = $n("nuCapOn").checked; opt.dayOn = $n("nuDayOn").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000);
+  opt.block = $n("nuBlockOn").checked ? num("nuBlock", 0, 90, 0) : 0; opt.sugarMax = $n("nuSugarOn").checked ? num("nuSugar", 1, 500, 0) : 0; opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
   opt.off = {}; $n("nuTargets").querySelectorAll("input").forEach(function (i) { if (!i.checked) opt.off[i.dataset.t] = 1; });
 }
 function lede() {
@@ -266,10 +269,10 @@ function lede() {
   $n("nutLede").innerHTML = "<b>" + linked.length.toLocaleString() + "</b> of the " + items.length.toLocaleString() + " foods on this page have nutrition figures on record. Open any of them in the foods box to see its figures. <b>" + counted.length.toLocaleString() + "</b> of them can be used in the sums here. The others have no figures for energy, or for the protein, fat and carbohydrate that energy is worked out from, so there is no way to tell when enough of them has been eaten." +
     "<br><br>Choose your local area and press Build a combo. The calculator looks for a set of foods, with an amount of each, that covers every daily target at once. Press Another combo to get a different set that also works. There are far more working sets than could be listed, which is why they are drawn one at a time." +
     (opt.scope === "?" ? " <b>No place is chosen yet.</b>" : " With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" + (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + ".") +
-    "<br><br>A local area counts a plant only where it is native or lives wild without humans needed. Tick A plant kept to add plants that are there because people plant and tend them. Mushrooms, seaweeds and animal foods are counted wherever they have been recorded. Whole world, squares and the foods box count every food recorded there, planted or not.";
+    "<br><br>A local area counts a plant only where it is native or lives wild without humans needed. Tick Plants slavery to add plants that are there because people plant and tend them. Mushrooms, seaweeds and animal foods are counted wherever they have been recorded. Whole world, squares and the foods box count every food recorded there, planted or not.";
   var so = $n("nuScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + cells.size + ")";
 }
-var used = {};
+var used = {}, lastR = null;
 function build(again) {
   readOpt(); lede();
   var w = null;
@@ -285,12 +288,12 @@ function nameOf(g) {
 }
 function nextBest(short) {
   if (!N.fallback || !N.fallback.length) return "";
-  var h = '<h3>Foods outside the rules that hold what is missing</h3><p>None of the foods below is on this page. They are grouped by the kind of harm involved, in no order: ' + N.fallback.map(function (t) { return t.name.toLowerCase(); }).join(", ") + '. For each missing nutrient, each group that holds any of it is shown with its richest foods per 100 g.</p>';
+  var h = '<h3>Next least unethical foods for the missing nutrients</h3><p>These are the next least unethical foods available if the foods above do not give you every nutrient, or if some of the foods in a combo cannot be found even though they occur in your region. None of them is on this page. They are grouped by the kind of harm involved, in no order: ' + N.fallback.map(function (t) { return t.name.toLowerCase(); }).join(", ") + '. For each missing nutrient, each group that holds any of it is shown with its richest foods per 100 g.</p>';
   short.forEach(function (s) {
     h += "<h4>" + LAB[s.c][0] + "</h4>";
     var any = false;
     N.fallback.forEach(function (t) {
-      if (!t.top[s.c] && t.name !== "A plant kept") return; any = true;
+      if (!t.top[s.c] && t.name !== "Plants slavery") return; any = true;
       h += '<details class="ngrp"><summary>' + t.name + '</summary><p class="nnote">' + t.why + "</p>" + (t.top[s.c] ? '<ol class="nlist">' + t.top[s.c].map(function (x) { return "<li>" + esc_(x[0]) + ": " + fmt(x[1]) + " " + LAB[s.c][1] + "</li>"; }).join("") + "</ol>" : "") + "</details>";
     });
     if (!any) h += '<p class="nnote">No food in any of these groups has a figure on record for it.</p>';
@@ -304,35 +307,38 @@ function show(r) {
   if (r.fail) { o.innerHTML = '<p class="nwarn">The sums did not settle with these settings.</p>'; return; }
   var h = "";
   if (r.complete) h += '<p class="nok"><b>This combo covers every ticked target for one day.</b> ' + r.foods.length + " foods, " + weight(r.weight) + " in all, " + Math.round(r.tot.kcal).toLocaleString() + " kcal.</p>";
-  else h += '<p class="nwarn"><b>No combo here covers every ticked target.</b> This is the closest. It falls short on: ' + r.short.map(function (s) { return LAB[s.c][0] + " (" + Math.round(s.pct) + "% reached; " + s.have + " of the " + r.n + " foods in play have a figure for it)"; }).join(", ") + ".</p>";
+  else h += '<p class="nwarn"><b>No combo here covers every ticked target.</b> This is the closest. It falls short on:</p><ul class="nlist">' + r.short.map(function (s) { return "<li>" + LAB[s.c][0] + ": " + Math.round(s.pct) + "% reached. " + s.have + " of the " + r.n + " foods in play have a figure for it.</li>"; }).join("") + "</ul>";
   h += '<table class="ntab ncombo"><thead><tr><th>Food</th><th>Amount</th><th>kcal</th><th></th></tr></thead><tbody>';
   r.foods.forEach(function (ch) {
     var it = ch.f.its[0];
     h += "<tr><td>" + nameOf(ch.f) + ' <span class="pill ' + it.st + '">' + ST[it.st][0] + "</span>" + (it.st !== "E" && it.note ? '<span class="ncond">' + esc_(it.note) + "</span>" : "") + (it.haz ? '<span class="ncond haz">Warning: ' + esc_(it.haz) + "</span>" : "") + "</td><td>" + weight(ch.g) + (ch.f.p.b === "dry" ? " dried" : "") + "</td><td>" + Math.round((ch.f.p.v.kcal || 0) * ch.g / 100) + '</td><td><button class="mapb" data-out="' + ch.f.pi + '" type="button">Leave out</button></td></tr>';
   });
   h += "</tbody></table>";
-  h += '<p class="nnote nkey"><span class="nbar full"><i style="width:45%"></i><b class="t100" style="left:30%"></b><b class="tlim" style="left:72%"></b></span> All bars share one scale, set by the longest. The first mark on each is 100% of the target; the bar runs on to the amount actually reached. A second mark, where it fits on the scale, is the safe upper limit.</p>';
+  h += '<p class="nnote nkey"><span class="nbar full"><i style="width:45%"></i><b class="t100" style="left:30%"></b><b class="tlim" style="left:72%"></b></span> The green mark is 100% of the target. The red mark, where it fits on the scale, is the safe upper limit.</p>';
   var top = 100; r.cover.forEach(function (cv) { top = Math.max(top, cv.pct); });
-  h += '<table class="ntab"><thead><tr><th>Over the day</th><th>Amount</th><th>Target</th><th>Upper limit</th><th colspan="2">Reached</th></tr></thead><tbody>';
+  h += '<table class="ntab"><thead><tr><th>Over the day</th><th>Amount</th><th>Target</th><th>Reached</th><th>Upper limit, as a share of the target</th><th></th></tr></thead><tbody>';
   r.cover.forEach(function (cv) {
     var mx = cv.c === "kcal" ? null : T.max[cv.c], lp = mx ? 100 * mx / cv.t : null;
-    h += "<tr><td>" + LAB[cv.c][0] + "</td><td>" + fmt(cv.v) + " " + LAB[cv.c][1] + "</td><td>" + fmt(cv.t) + "</td><td>" + (mx ? fmt(mx) : "none set") + "</td><td>" + pctText(cv.pct) + (mx && cv.v > mx ? ' <span class="nover">over the limit</span>' : "") + "</td><td>" + bar(cv.pct, lp, null, top) + "</td></tr>";
+    h += "<tr><td>" + LAB[cv.c][0] + "</td><td>" + fmt(cv.v) + " " + LAB[cv.c][1] + "</td><td>" + fmt(cv.t) + "</td><td>" + pctText(cv.pct) + (mx && cv.v > mx ? ' <span class="nover">over the limit</span>' : "") + "</td><td>" + (mx ? pctText(lp) : "none set") + "</td><td>" + bar(cv.pct, lp, null, top) + "</td></tr>";
   });
   // Rows that have a limit or a reference amount but no target to reach.
-  if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only</td><td>" + fmt(T.max.ret) + "</td><td>" + pctText(rp) + " of the limit</td><td>" + bar(rp, 100, "lim", top) + "</td></tr>"; }
+  if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only (" + fmt(T.max.ret) + " µg)</td><td>" + pctText(rp) + " of the limit</td><td>100%</td><td>" + bar(rp, 100, "lim", top) + "</td></tr>"; }
   Object.keys(T.ref || {}).forEach(function (c) {
     var v = c === "sugar" ? r.tot.sugar * (1 - (opt.block || 0) / 100) : r.tot[c], p = 100 * v / T.ref[c];
-    h += "<tr><td>" + LAB[c][0] + (c === "sugar" && opt.block ? " absorbed" : "") + "</td><td>" + fmt(v) + " g</td><td>" + fmt(T.ref[c]) + (c === "sugar" ? " (a label reference for all sugars, fruit sugar included; not a limit)" : " (a label reference, not a need)") + "</td><td>" + (c === "sugar" && opt.sugarMax ? fmt(opt.sugarMax) + " (your ceiling)" : "none set") + "</td><td>" + pctText(p) + "</td><td>" + bar(p, c === "sugar" && opt.sugarMax ? 100 * opt.sugarMax / T.ref[c] : null, "ref", top) + "</td></tr>"; });
+    h += "<tr><td>" + LAB[c][0] + (c === "sugar" && opt.block ? " absorbed" : "") + "</td><td>" + fmt(v) + " g</td><td>" + fmt(T.ref[c]) + (c === "sugar" ? " (a label reference for all sugars, fruit sugar included; not a limit)" : " (a label reference, not a need)") + "</td><td>" + pctText(p) + "</td><td>" + (c === "sugar" && opt.sugarMax ? pctText(100 * opt.sugarMax / T.ref[c]) + " (your ceiling)" : "none set") + "</td><td>" + bar(p, c === "sugar" && opt.sugarMax ? 100 * opt.sugarMax / T.ref[c] : null, "ref", top) + "</td></tr>"; });
   h += "</tbody></table>";
   var off = Object.keys(opt.off); if (off.length) h += '<p class="nnote">Left unticked and not counted: ' + off.map(function (c) { return LAB[c][0]; }).join(", ") + ".</p>";
   if (!opt.limits) h += '<p class="nnote">Upper limits were switched off for this combo. Rows marked over the limit are above the amount held to be safe every day.</p>';
-  if (!r.complete && opt.next) h += nextBest(r.short);
-  o.innerHTML = h; $n("nuBack").hidden = !Object.keys(opt.out).length;
+  h += '<p><button class="btn" id="nuDish" type="button">Sort this combo into dishes</button></p><div id="nuDishOut"></div>';
+  $n("nuNextOut").innerHTML = !r.complete && opt.next ? nextBest(r.short) : "";
+  o.innerHTML = h; lastR = r; $n("nuBack").hidden = !Object.keys(opt.out).length;
 }
 $n("nuGo").addEventListener("click", function () { build(false); });
 $n("nuAgain").addEventListener("click", function () { build(true); });
 $n("nuBack").addEventListener("click", function () { opt.out = {}; build(false); });
-$n("nuOut").addEventListener("click", function (e) { var b = e.target.closest("[data-out]"); if (!b) return; opt.out[b.dataset.out] = 1; build(false); });
+$n("nuOut").addEventListener("click", function (e) {
+  if (e.target.id === "nuDish" && lastR && window.recApi) { $n("nuDishOut").innerHTML = window.recApi.dishes(lastR); return; }
+  var b = e.target.closest("[data-out]"); if (!b) return; opt.out[b.dataset.out] = 1; build(false); });
 sec.addEventListener("change", function (e) { if (!e.target.closest(".nform")) return; if (e.target.id === "nuScope" && e.target.value === "S" && !cells.size) startPick("calc"); lede(); });
 
 $n("nuRichGo").addEventListener("click", rich);
@@ -414,30 +420,30 @@ window.nutTips = function () {
     "#lmenu > summary": "Sort, open and filter|Opens the controls that sort the list, open or close its groups, and narrow it down.",
     "#infoClose": "Close|Closes this box and shows the map again.",
     "#maplegend": "Key|Darker squares hold more of the foods shown.",
-    "#nuScope": "Where|The place whose foods are used. A local area counts only plants that live there without humans needed.",
-    "#nuPick": "Pick squares|Closes this box so you can click squares on the map. Only foods recorded in those squares are then used.",
-    "#nuKcal": "Energy|The calories the combo must reach. It may run up to a tenth over.",
+    "#nuScope": "Place the foods come from|The place whose foods are used. A local area counts only plants that live there without humans needed.",
+    "#nuPick": "Mark the place on the map|Closes this box so you can click squares on the map. Only foods recorded in those squares are then used.",
+    "#nuKcal": "Daily Calorie Goal|The calories the combo must reach. It may run up to a tenth over.",
     "#nuUnits": "Weights in|Shows amounts in grams and kilograms, or in ounces and pounds.",
     "#nuKg": "Body weight|Used to set the targets for the protein building blocks, which scale with body weight.",
     "#nuCap": "Most of any one food|No single food may exceed this amount, so a combo is not built on a huge pile of one thing.",
     "#nuDay": "Most food in a day|The whole combo may not weigh more than this.",
     "#nuBlock": "Sugar a helper blocks|Your own estimate of the share of sugar a helper, such as a tea of fallen mulberry leaves, keeps from being absorbed. It lowers the energy counted from sugar, so more fruit fits.",
     "#nuSugar": "Sugar ceiling|An optional top limit on sugar for the day. Leave blank for none.",
-    "#nuCaps": "Amount caps|Untick to ignore the two caps above.",
+    "#nuCapOn": "Use this cap|Untick to ignore it.", "#nuDayOn": "Use this cap|Untick to ignore it.", "#nuSugarOn": "Use a sugar ceiling|Tick to keep the day's sugar under the figure in the box.", "#nuBlockOn": "Count a sugar-slowing food|Tick to take the share in the box off the sugar the body absorbs.", ".nmore > summary": "More settings|Opens the optional settings: units, amount caps and the two sugar settings.",
     "#nuHaz": "Safety warnings|Leaves out every food that carries a warning.",
-    "#nuKept": "A plant kept|Adds plants that are in the place only because people plant and tend them.",
+    "#nuKept": "Plants slavery|Adds plants that are in the place only because people plant and tend them.",
     "#nuLim": "Upper limits|Keeps each nutrient under the amount held to be safe every day. Untick to see combos without that guard.",
     "#nuNext": "Foods outside the rules|When a target cannot be met, lists foods that are not on this page and hold the missing nutrient, grouped by the kind of harm involved.",
     "#nuE": "Green light|Use foods that pass as normally eaten.", "#nuS": "Situational green light|Use foods that pass in one situation, such as fallen flowers or animals found dead.", "#nuQ": "Your call|Use foods whose verdict is left to you.",
     ".ntg > summary": "Targets|Opens the list of nutrients the combo must cover. Untick any you get another way.",
     "#nuGo": "Build a combo|Works out the lightest set of foods that covers every ticked target.", "#nuAgain": "Another combo|Draws a different set that also works.", "#nuBack": "Put back|Returns the foods you pressed Leave out on.",
-    "#nuRichGo": "Richest foods|Lists the five foods with the most of each nutrient among those in play.",
+    "#nuDish": "Sort into dishes|Sorts the foods and amounts of this combo into dishes for one day.", "#nuRichGo": "Richest foods|Lists the five foods with the most of each nutrient among those in play.",
     "#rcScope": "Where|The place whose foods the dishes may use.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
     "#rcFirst": "Put first|Choose whether familiar dishes or the most nourishing ones come first.",
     "#rcE": "Green light|Use foods that pass as normally eaten.", "#rcS": "Situational green light|Use foods that pass in one situation.", "#rcQ": "Your call|Use foods whose verdict is left to you.",
-    "#rcRaw": "Raw only|Hides every dish that needs heat.", "#rcKept": "A plant kept|Adds plants that are in the place only because people plant and tend them.",
+    "#rcRaw": "Raw only|Hides every dish that needs heat.", "#rcKept": "Plants slavery|Adds plants that are in the place only because people plant and tend them.",
     "#rcMiss": "Missing ingredients|Also shows known dishes that lack one or more ingredients here, and names what is missing.", "#rcHaz": "Safety warnings|Leaves out dishes that use a food with a warning.",
-    "#rcGo": "Show recipes|Lists the dishes that can be made with these settings.", "#rcMore": "More untested mixes|Adds another batch of rule-built mixes.", "#rcCombo": "Combo into dishes|Builds a full-day combo with the calculator, then sorts its foods into dishes."
+    "#rcGo": "Show recipes|Lists the dishes that can be made with these settings.", "#rcMore": "More untested mixes|Adds another batch of rule-built mixes."
   };
   Object.keys(T2).forEach(function (q) { document.querySelectorAll(q).forEach(function (el) { var t = /^(INPUT|SELECT)$/.test(el.tagName) && el.closest("label") ? el.closest("label") : el; if (!t.dataset.tip) { t.dataset.tip = T2[q]; t.removeAttribute("title"); } }); });
   document.querySelectorAll(".tog").forEach(function (el) { if (!el.dataset.tip) el.dataset.tip = "Fold|Folds this box away, or opens it again."; });

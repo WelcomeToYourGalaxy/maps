@@ -62,3 +62,8 @@
 .rlist,.rsteps{margin:4px 0 6px;padding-left:22px;font-size:13.5px}
 .rlist li,.rsteps li{margin:2px 0}
 .rlist .pill{font-size:11px;padding:1px 5px}
+.hbtns .hbtn{font-size:14.5px;padding:7px 12px}
+.nbar .t100{background:var(--go);width:3px}
+.nutp .nsub{margin:8px 0 2px}
+.nutp .nsub>label>span:first-child{color:var(--ink)}
+#key .hbtns .hbtn{font-size:14.5px!important;padding:7px 12px!important}
