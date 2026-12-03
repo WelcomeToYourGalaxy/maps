@@ -13,7 +13,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.evaluate(() => document.querySelector('#goFree').click());
   const find = (name) => p.evaluate((nm) => Object.keys(window.wi.N).find((id) => window.wi.N[id].type === 'st' && window.wi.N[id].n === nm), name);
   const out = {};
-  for (const nm of ['Parthian Empire', 'British Colonial Empire', 'County of Nevers', 'Duchy of Sandomierz']) {
+  for (const nm of ['Parthian Empire', 'British Colonial Empire', 'Indus Valley Civilization', 'Teotihuacan']) {
     const id = await find(nm); await p.evaluate((i) => window.wi.openNode(i), id); await p.waitForTimeout(1800);
     const t = await p.evaluate(() => document.querySelector('#det').innerText);
     out[nm] = { written: /written for this map from general knowledge/.test(t), lead: /TESTLEAD/.test(t), km2list: /it (took|lost) about [\d,]+ km/.test(t), sample: t.replace(/\s+/g, ' ').slice(0, 420) };
