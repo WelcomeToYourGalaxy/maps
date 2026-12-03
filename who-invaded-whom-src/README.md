@@ -526,3 +526,14 @@ The user asked to continue with more histories and notes. Nothing else was chang
 - In the state histories, the border data's reference for "Cuban Nationalists" (1895 to 1899) points to Fidel Castro, which is wrong; the text says so. "Polish Armed Forces" (1918) is drawn around Babruysk and was written as the Polish First Corps there.
 - Tests run: t2, t4, t9, t11, t21, t22, t23, no errors from the page (t11 logs Wikipedia refusing the sandbox). The rest were not run this round.
 - This was the fifth of the ten agreed rounds of 300 notes and 88 histories.
+
+## Round seventy
+
+The user asked to continue with more histories and notes. Nothing else was changed.
+
+- data/moves39.js, moves40.js (150 each; 5,236 of 6,350 border changes written, 1,114 left). The changes left are small (about 3,000 to 4,200 km² each). 168 of the 300 notes say the record is thin or that the border data's label, date or direction is doubtful or wrong for the place, among them: the upper Severn around Newtown passed among Powys, Gwynedd, Seisyllwg and Deheubarth (860 to 1040); Berga and Ribagorza labels on the Berguedà, Roussillon and the Solsonès; Mạc labels around Phan Rang (1653, 1677); Portuguese labels at Aden (1516 to 1547); Cabo Verde and French India labels on Grande Comore (1842, 1976); a Cape label on Freetown (1797) and on the Petite Côte of Senegal (1653); Yerevan passing to the Ottomans in 1636 (they lost it that year); land near Tilsit passing to Russia in 1807 and back in 1809; a point in today's Flevoland (1552), which was then sea.
+- data/states34.js, states35.js (44 each): 1,112 of 1,551 states written; 406 of the states with border changes still without one. County of Nevers and Duchy of Sandomierz are left unwritten for tests/t9.js. Present states written this round: Second Republic of Austria, Republic of Panama, Czech Republic, United Arab Emirates, Republic of Serbia, Éire, Sierra Leone, Sri Lanka, Republic of Croatia, Kingdom of Bhutan; each points to its country page.
+- Labels that do not fit their place are said so in the text: "Syrian Mujahideen" (one shape around Raqqa and Tal Abyad from 2014 to 2024, held in turn by the Islamic State, the Syrian Democratic Forces and Turkish-backed groups; the text stops at December 2024), "Merovingian Empire" and "Carolingian Empire" (drawn only in Provence, 710 to 723), "House of Ascania" (drawn around Zeitz and Altenburg), "Portuguese Africa" (Morocco, then Mozambique, then Angola), "Bessarabia" (passing to Moldavia in 1814, which did not happen).
+- All from model knowledge, not checked against sources.
+- Tests run: t2, t4, t9, t11, t21, t22, t23, no errors from the page (t11 logs Wikipedia refusing the sandbox). The rest were not run this round.
+- This was the sixth of the ten agreed rounds of 300 notes and 88 histories.
