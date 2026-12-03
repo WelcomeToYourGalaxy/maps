@@ -63,9 +63,14 @@ def main(atlas, out):
     meta["regionOf"] = {k: regions.get(k, "Other") for k in meta["nat"]}
     os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, "*.json")):
+        if os.path.basename(old) == "press.json":   # kept by press_by_country.py, weekly
+            continue
         os.remove(old)
     for iso3, d in by_country.items():
-        json.dump(d, open(os.path.join(out, f"{iso3}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+        # GitHub Pages (Jekyll) leaves out files whose names start with "_",
+        # so the international list is written as GLOBAL.json (round nh17).
+        fn = "GLOBAL" if iso3 == "_GLOBAL" else iso3
+        json.dump(d, open(os.path.join(out, f"{fn}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     meta["jurisdictions"] = sum(1 for v in meta["nat"].values() if v[0]) + sum(1 for v in meta["sub"] if v[2]) + (1 if meta["global"] else 0)
     meta["all"] = len(meta["nat"]) + len(meta["sub"])
     json.dump(meta, open(os.path.join(out, "index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
