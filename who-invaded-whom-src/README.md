@@ -515,3 +515,14 @@ The user asked for more notes and histories; a more elaborate timeline view behi
 - data/moves35.js, moves36.js (150 each; 4,636 written, 1,714 left); data/states30.js, states31.js (44 each; 936 written, 582 of the states with border changes left). From model knowledge, not checked. Several notes say the border data's label or date is wrong for the place (New Caledonia drawn in southern Vietnam, "Nassau" for Berg, "Uyghur" for Karluk, the plain of Vic).
 - `tests/t23.js` checks the one row of buttons, the tour at four screen sizes (no scrolling, numbers match rings, the unnumbered group), and the chart (every state drawn, areas, hover, both widths, height, a click opening the state in the clicked year, Escape).
 - Not seen on a real screen. The chart's colours repeat (ten muted colours in turn), so a colour does not identify a state.
+
+## Round sixty-nine
+
+The user asked to continue with more histories and notes. Nothing else was changed.
+
+- data/moves37.js, moves38.js (150 each; 4,936 of 6,350 border changes written, 1,414 left).
+- data/states32.js (46), states33.js (42): 1,024 of 1,551 states written; 494 of the states with border changes still without one. Duchy of Sandomierz is still left unwritten for tests/t9.js.
+- All from model knowledge, not checked against sources. About sixty of the notes say the record is thin, or that the border data's label, date or direction is wrong for the place: Guadeloupe drawn as Portuguese (1811), Gilgit under the Talpur label (1842 to 1860), Fujairah under the Qatar label (1905), Réunion as New Caledonia and French India (1848, 1856), Gotland passing to Denmark in 1333, the Gepids gaining Sirmium in 510, the Ankara district under Aq Qoyunlu and Germiyanid labels (1440 to 1463), Kaiserslautern under the Brandenburg label (1326).
+- In the state histories, the border data's reference for "Cuban Nationalists" (1895 to 1899) points to Fidel Castro, which is wrong; the text says so. "Polish Armed Forces" (1918) is drawn around Babruysk and was written as the Polish First Corps there.
+- Tests run: t2, t4, t9, t11, t21, t22, t23, no errors from the page (t11 logs Wikipedia refusing the sandbox). The rest were not run this round.
+- This was the fifth of the ten agreed rounds of 300 notes and 88 histories.
