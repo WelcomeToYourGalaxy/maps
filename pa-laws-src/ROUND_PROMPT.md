@@ -56,7 +56,7 @@ fields are:
 - `entities` — `[["Body or company", "what it did", source number], ...]`
 - `see` — ids of other rows on the map to offer as buttons. Valid ids:
   `pa`, `gsn`, `papress`, `paddd`, `mines`, `oilgas`, `paxin`, `conc`, `ghm`,
-  `anthromes`, `lawlist`, `lawlive`, `whdanger`
+  `anthromes`, `lawlist`, `lawlive`
 - `sources` — `[["Publisher, headline, date", "https://…"], ...]`, numbered from
   1 in the order given; every number used above points into this list
 
