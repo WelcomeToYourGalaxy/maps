@@ -7,4 +7,8 @@
 - `flag_rundowns.py` — run monthly by `.github/workflows/pa-laws-refresh.yml` after it rebuilds the lists from the atlas. For each rundown it records new entries on that country's law list and the last month's press (GDELT, or Google News RSS when GDELT refuses the runner), writes `pa-laws/flags.json`, and keeps one issue, "Protected-land rundowns to review", up to date. It never edits a rundown. A flag clears when that entry is edited in `rundowns.py`:
   `python3 pa-laws-src/flag_rundowns.py /path/to/last-month's/pa-laws pa-laws`
 
-Read live by the map itself, nothing stored here: US Federal Register API, Câmara dos Deputados Dados Abertos, GDELT DOC API, UNESCO World Heritage List dataset (data.unesco.org), and PADDDtracker's copy in culprits-tiles-more.
+- `press_by_country.py` — run weekly by `.github/workflows/pa-laws-press.yml`. Keeps `pa-laws/press.json`, each country's newest headlines from Google News RSS for the last 30 days under the same words the map asks GDELT for. The live feed row shows it while GDELT refuses a search and when it never answers:
+  `python3 pa-laws-src/press_by_country.py pa-laws`
+- The international and regional list is `pa-laws/GLOBAL.json`, not `_GLOBAL.json`: GitHub Pages leaves out files whose names start with an underscore.
+
+Read live by the map itself, nothing stored here: US Federal Register API, Câmara dos Deputados Dados Abertos, GDELT DOC API, and PADDDtracker's copy in culprits-tiles-more.

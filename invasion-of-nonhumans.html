@@ -28,7 +28,7 @@
   #fold { position: absolute; right: 12px; top: 14px; font: inherit; font-size: 12px; background: #151B23; color: #C9CFD6; border: 1px solid #3A434E; border-radius: 3px; padding: 3px 9px; cursor: pointer; }
   #fold:hover { color: #F2EEE4; border-color: #5A6572; }
   #side.folded { bottom: auto; }
-  #side.folded .scroll, #side.folded .lede { display: none; }
+  #side.folded .scroll, #side.folded .lede, #side.folded .nowbar { display: none; }
   #side.folded header { border-bottom: 0; }
   #basemap { position: absolute; top: 12px; right: 52px; z-index: 2; display: flex; gap: 0; border: 1px solid #28303A; border-radius: 4px; overflow: hidden; }
   #basemap button { font: inherit; font-size: 12px; padding: 5px 10px; background: rgba(13,17,23,.92); color: #C9CFD6; border: 0; cursor: pointer; }
@@ -38,11 +38,24 @@
   #world { position: absolute; top: 12px; right: 52px; z-index: 2; margin-top: 36px; font: inherit; font-size: 12.5px; padding: 5px 11px; background: rgba(13,17,23,.92); color: #E9E4D8;
            border: 1px solid #3A6E92; border-radius: 4px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
   #world:hover { background: #1E3A52; }
+  /* Globe or flat map (round nh17, asked 2 December). */
+  #proj { position: absolute; top: 12px; right: 160px; z-index: 2; margin-top: 36px; display: flex; border: 1px solid #28303A; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  #proj button { font: inherit; font-size: 12px; padding: 5px 10px; background: rgba(13,17,23,.92); color: #C9CFD6; border: 0; cursor: pointer; }
+  #proj button + button { border-left: 1px solid #28303A; }
+  #proj button.on { background: #1E3A52; color: #F2EEE4; }
+  /* Untick every row at once (round nh17). */
+  #side .nowbar { display: flex; align-items: flex-start; gap: 8px; margin-top: 7px; }
+  #side .nowbar .lede.now { margin: 0; flex: 1; }
+  #alloff { flex: 0 0 auto; font: inherit; font-size: 11.5px; background: #151B23; color: #C9CFD6; border: 1px solid #3A434E; border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+  #alloff:hover { color: #F2EEE4; border-color: #5A6572; }
+  #alloff[disabled] { opacity: .45; cursor: default; }
   @media (max-width: 720px) {
     #side { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-width: none; height: 52vh; border-radius: 10px 10px 0 0; }
     #side.folded { height: 58px; }
     #side h1 { font-size: 18px; padding-right: 70px; }
     #world { top: 46px; right: 50px; margin-top: 0; font-size: 11.5px; padding: 4px 8px; }
+    #proj { top: 46px; right: 146px; margin-top: 0; }
+    #proj button { padding: 4px 7px; font-size: 11px; }
     #basemap { top: 10px; right: 50px; flex-wrap: wrap; max-width: calc(100vw - 70px); }
     #basemap button { padding: 4px 7px; font-size: 11px; }
   }
@@ -59,12 +72,16 @@
   <button type="button" data-base="hell">Hell</button>
 </div>
 <button type="button" id="world" title="Zoom back out to see the whole world">Whole world</button>
+<div id="proj" role="group" aria-label="Globe or flat map">
+  <button type="button" data-proj="globe" class="on" title="The Earth as a globe">Globe</button>
+  <button type="button" data-proj="mercator" title="The Earth as a flat map">Flat map</button>
+</div>
 <aside id="side">
   <header>
     <h1>Invasion of non-humans</h1>
     <button id="fold" type="button" title="Fold the list of layers up, or open it">Fold up ▴</button>
     <p class="lede">The ground and water people have taken over, the species they carried with them, the poisons sprayed against those species, the protected places drawn, undone and mined around, and the laws that hold them in place. Tick a row to draw it; click the map for what is there.</p>
-    <p class="lede now" id="now"></p>
+    <div class="nowbar"><p class="lede now" id="now"></p><button type="button" id="alloff" title="Take every row off the map">Turn all off</button></div>
   </header>
   <div class="scroll" id="nh-panel"></div>
 </aside>
@@ -362,6 +379,9 @@
 .nh .nh-pace tr:first-child td{color:#8A939D;font-size:9.5px;line-height:1.2}
 .nh .nh-pace tr+tr{border-top:1px solid rgba(255,255,255,.06)}
 .nh .law-btn{font:inherit;font-size:11px;background:#151B23;color:#C9CFD6;border:1px solid #333D49;border-radius:3px;padding:2px 8px;cursor:pointer}
+.nh-tip{position:fixed;z-index:60;max-width:290px;background:#10151C;color:#E9E4D8;border:1px solid #3A6E92;border-radius:4px;padding:6px 9px;font-size:11.5px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .12s}
+.nh-tip.show{opacity:1}
+.nh-tip i{display:block;font-style:normal;color:#8A939D;font-size:10.5px;margin-top:3px}
 .nh-pop input[type=search]{font:inherit;font-size:11px;background:#151B23;color:#E9E4D8;border:1px solid #333D49;border-radius:3px;padding:2px 4px;width:100%;box-sizing:border-box;margin-top:5px}
 `;
 
@@ -718,11 +738,13 @@
       ] },
       { sec: "pa", t: "Protected areas, their undoing and extraction around them", items: [
         { sub: "areas", t: "Protected areas", items: ["pa", "gsn"] },
-        { sub: "changed", t: "How much people have changed them, and protection taken away", items: ["papress", "paddd"] },
+        { sub: "changed", t: "How much people have changed them, and protection taken away in the past", items: ["papress", "paddd"] },
         // Round nh14 (asked 2 December): the legal threats, and the old
         // threats subsection renamed to say they are the physical ones.
-        { sub: "legal", t: "Legal threats inside and near protected areas", items: ["lawrun", "lawlist", "lawlive", "whdanger"] },
-        { sub: "threats", t: "Physical threats inside and near protected areas", items: ["mines", "oilgas", "paxin", "conc"] },
+        // Round nh17 (asked 2 December): "in the past" and "now" added to
+        // these three headings; the World Heritage in Danger row taken out.
+        { sub: "legal", t: "Legal threats inside and near protected areas now", items: ["lawrun", "lawlist", "lawlive"] },
+        { sub: "threats", t: "Physical threats inside and near protected areas now", items: ["mines", "oilgas", "paxin", "conc"] },
       ] },
     ];
     const root = document.createElement("div");
@@ -730,6 +752,83 @@
     host.appendChild(root);
 
     function part(def) { parts.push(def); return def; }
+
+    // Hover notes (round nh17, asked 2 December): a line on what a row is,
+    // shown over its name in the list and over any "On this map" button
+    // that opens it. The full note stays behind each row's i button.
+    const BRIEF = {
+      anthromes: "What people have made of the land at 60 dates from 10,000 BCE to 2017: cities, farms, pasture, used woods, and what is left wild.",
+      ghm: "A score from 0 to 1 of how much people have changed each place, 1990 to 2022, all threats together or one kind at a time.",
+      ocean: "Fourteen human pressures on the sea, such as fishing, warming and shipping, added up for 2003 and 2013.",
+      urban: "Land projected to become town or city by 2100, under five possible futures.",
+      devpot: "How likely each place is to be taken next for solar, wind, dams, oil, gas, coal, mining, crops or biofuels.",
+      dti: "Land scored 0 to 100 for how much future development of each kind could take from nature.",
+      gbif: "Records of introduced and invasive species shared with GBIF, counted in hexagons.",
+      inat: "iNaturalist photographs of species seen where they are not native.",
+      griis: "How many introduced species each country's official checklist lists, and how many of them do harm.",
+      firsts: "The year each alien species was first recorded in each country.",
+      invacost: "What invasive species are reported to have cost each country, year by year.",
+      pestgrid: "Kilograms per hectare of each of 95 pesticide ingredients sprayed on farmland, at about 10 km.",
+      pestrisk: "Farmland scored for its risk of pesticide pollution, worldwide.",
+      pestuse: "Each country's own yearly total of pesticides used in farming, since 1990.",
+      pesttrade: "The value and amount of pesticides each country buys and sells abroad, each year.",
+      pestco: "The largest pesticide makers' headquarters, and the companies they own.",
+      pestsea: "Where pesticides and fertiliser washing off the land reach the sea, 2003 and 2013.",
+      plants_us: "Every site registered with the US EPA to make pesticides.",
+      plants_eu: "Plants in Europe that reported making pesticides and other farm chemicals, 2007 to 2017.",
+      bannedexp: "Pesticides banned in the EU that EU countries notified for export in 2024.",
+      panbans: "The pesticides each country has banned.",
+      pa: "Every protected and conserved area in the World Database on Protected Areas.",
+      gsn: "Protected, conserved and Indigenous lands, and the land most important for nature and climate.",
+      papress: "Each protected area coloured by how much people have changed the land inside it.",
+      paddd: "Protected areas whose rules were loosened, land cut or protection removed, enacted or proposed, 1892 to 2021.",
+      mines: "Mines marked by how far they lie from the nearest protected area.",
+      oilgas: "Oil and gas wells, platforms, pipelines and plants, marked by how far they lie from protected areas.",
+      paxin: "Oil, gas and coal projects found inside protected areas.",
+      conc: "Land licensed to companies for mining, logging, oil, gas and plantations, read live from Global Forest Watch.",
+      lawrun: "Write-ups of the main laws protecting land in each place, rated 1 to 5 for how threatened they are, with who has acted against them.",
+      lawlist: "Every catalogued law whose title names a protected area or public land, country by country, and any law by subject.",
+      lawlive: "The newest bills, government rules and press stories on protected land, fetched when you click a country.",
+    };
+    function briefOf(p) {
+      if (BRIEF[p.id]) return BRIEF[p.id];
+      const t = String(p.about || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const m = t.match(/^.{20,220}?[.:](\s|$)/);
+      return m ? m[0].trim().replace(/:$/, ".") : t.slice(0, 200);
+    }
+    const hover = typeof matchMedia === "function" ? matchMedia("(hover: hover)").matches : true;
+    let tip = null, tipFor = null, tipT = null;
+    function tipHide() { clearTimeout(tipT); tipFor = null; if (tip) tip.classList.remove("show"); }
+    function tipOver(e) {
+      const t = e.target && e.target.closest ? e.target.closest("[data-see], .nh-row .nh-t") : null;
+      if (t === tipFor) return;
+      tipHide();
+      if (!t) return;
+      const row = t.closest(".nh-part");
+      const id = t.dataset.see || (row ? row.dataset.part : "");
+      const p = parts.find((x) => x.id === id);
+      if (!p) return;
+      tipFor = t;
+      tipT = setTimeout(() => {
+        if (tipFor !== t || !document.contains(t)) return;
+        if (!tip) { tip = document.createElement("div"); tip.className = "nh-tip"; document.body.appendChild(tip); }
+        tip.innerHTML = esc(briefOf(p)) + `<i>${t.dataset.see ? (on.has(p.id) ? "On the map now. Click to take it off." : "Click to draw it on the map.") : "Tick to draw it; the i button says more."}</i>`;
+        const r = t.getBoundingClientRect(), w = Math.min(290, innerWidth - 16);
+        tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
+        tip.style.top = "0px";
+        const h = tip.offsetHeight;
+        tip.style.top = `${r.bottom + 6 + h < innerHeight ? r.bottom + 6 : Math.max(8, r.top - h - 6)}px`;
+        tip.classList.add("show");
+      }, 280);
+    }
+    if (hover) {
+      for (const el of [host, map.getContainer()]) {
+        el.addEventListener("mouseover", tipOver);
+        el.addEventListener("mouseleave", tipHide);
+      }
+      host.addEventListener("scroll", tipHide, true);
+      document.addEventListener("click", tipHide, true);
+    }
     function stateOf(p, text, bad) {
       const el = root.querySelector(`[data-part="${p.id}"] .nh-body > .nh-state`);
       if (el) { el.textContent = text; el.classList.toggle("bad", !!bad); }
@@ -848,6 +947,8 @@
         if (f) { f.hidden = !want; f.textContent = "▾"; }
       }
       if (want) on.add(p.id); else on.delete(p.id);
+      markSee(p.id);
+      root.dispatchEvent(new CustomEvent("nh-toggle", { bubbles: true, detail: { id: p.id, on: want } }));
       if (want && !p._built) {
         p._built = true;
         stateOf(p, "loading…");
@@ -2391,9 +2492,10 @@
     /* =====================================================================
        LEGAL THREATS INSIDE AND NEAR PROTECTED AREAS
        Round nh14 (asked 2 December): the laws that hold protected and public
-       lands in place, what has been done to each and by whom. Four rows:
-       hand-written rundowns, every law on record, what is moving now, and
-       the World Heritage sites listed as in danger.
+       lands in place, what has been done to each and by whom. Three rows:
+       hand-written rundowns, every law on record, and the live feed of new
+       bills, rules and news (the World Heritage in Danger row came out in
+       round nh17).
        ===================================================================== */
     const PAL = opts.paLaws || "https://welcometoyourgalaxy.github.io/maps/pa-laws/";
     const RATE = { 5: ["#9A5878", "Being undone now"], 4: ["#D08A9C", "Under active attack"], 3: ["#B9A6C9", "Contested"], 2: ["#7DC6DC", "Holding"], 1: ["#1E6FA8", "Stable"] };
@@ -2401,17 +2503,29 @@
     // Opens another row of this map from inside a box.
     function seeButtons(ids) {
       const ps = (ids || []).map((i) => parts.find((x) => x.id === i)).filter(Boolean);
-      return ps.length ? `<div class="law-see"><span>On this map:</span>${ps.map((x) => `<button type="button" data-see="${esc(x.id)}" title="Tick this row">${esc(x.title.replace(/\s*\(.*$/, "").slice(0, 64))}</button>`).join("")}</div>` : "";
+      // A row already drawn shows a tick; clicking a ticked button unticks
+      // the row again (round nh17, asked 2 December).
+      return ps.length ? `<div class="law-see"><span>On this map:</span>${ps.map((x) => `<button type="button" data-see="${esc(x.id)}">${on.has(x.id) ? "✓ " : ""}${esc(x.title.replace(/\s*\(.*$/, "").slice(0, 64))}</button>`).join("")}</div>` : "";
     }
     function wireSee(holder) {
-      for (const b of holder.querySelectorAll("[data-see]")) b.addEventListener("click", () => {
+      // Several rows' boxes share one holder and each wires it, so a button
+      // is wired once only (a second listener would untick it again).
+      for (const b of holder.querySelectorAll("[data-see]:not([data-wired])")) b.dataset.wired = "1", b.addEventListener("click", () => {
         const x = parts.find((q) => q.id === b.dataset.see);
         if (!x) return;
-        const el = root.querySelector(`[data-part="${x.id}"]`);
-        for (let n = el; n && n !== root; n = n.parentElement) if (n.classList && (n.classList.contains("nh-sec") || n.classList.contains("nh-sub"))) n.classList.add("open");
-        toggle(x, true);
-        b.textContent = "✓ " + b.textContent.replace(/^✓ /, "");
+        const want = !on.has(x.id);
+        if (want) {
+          const el = root.querySelector(`[data-part="${x.id}"]`);
+          for (let n = el; n && n !== root; n = n.parentElement) if (n.classList && (n.classList.contains("nh-sec") || n.classList.contains("nh-sub"))) n.classList.add("open");
+        }
+        toggle(x, want);
       });
+    }
+    // Every "On this map" button for a row follows that row's tick.
+    function markSee(id) {
+      const p = parts.find((q) => q.id === id);
+      if (!p) return;
+      for (const b of document.querySelectorAll(`.nh-pop [data-see="${id}"], .nh [data-see="${id}"]`)) b.textContent = (on.has(id) ? "✓ " : "") + b.textContent.replace(/^✓ /, "");
     }
     // PADDDtracker's point events, country by country (the same copy the
     // PADDDtracker row draws), for the record of past undoings.
@@ -2497,7 +2611,7 @@
       copy: "Written by hand from court filings, official registers and press reports on the date shown in the row; it does not update itself. Each sentence carries the number of its source.",
       about: `<p>For each law: what it holds in place, a rating of how threatened it is, the threats so far, where it has been undone, reversed or re-enacted, what is coming, and the people, companies and agencies on record as having acted against it, each sentence with its source. Countries are coloured by their most threatened law; a dot marks the place an entry is about, or the capital where a law covers the whole country. Click a country or a dot, or choose from the list.</p>
 <p>The rating is this map's own reading of the record cited, on five steps: 5, being undone now (a repeal, cut or opening has been enacted or is in formal process); 4, under active attack (a bill, order, case or official proposal is pending); 3, contested (weakened and repaired in turn); 2, holding; 1, stable. People are named only for acts a source records: a signature, a sponsored bill, an order, a stated position. Nobody is named on a guess about what they might do. In place of a guess, each law lists the offices and sectors to watch: the positions that hold the power to undo it and the industries that press on it, whoever holds them. Every country's box, written up or not, gives the same kind of direction from the causes PADDDtracker records there.</p>
-<p>This is a first set, not the world: the row's own line says how many laws and jurisdictions are written up. A country left grey has no rundown yet; its box still gives PADDDtracker's record of protection removed or proposed for removal there, and the two rows below list its laws and what is moving now.</p>`,
+<p>This is a first set, not the world: the row's own line says how many laws and jurisdictions are written up. A country left grey has no rundown yet; its box still gives PADDDtracker's record of protection removed or proposed for removal there, and the two rows below list its laws and the newest bills, rules and press on them.</p>`,
       async build(p) {
         const [d, names] = await Promise.all([json(PAL + "rundowns.json"), countries()]);
         p.d = d; p.names = names;
@@ -2552,8 +2666,8 @@
         let paddd = "";
         if (iso) { try { paddd = `<div class="law-h">Protection already removed or proposed for removal here (PADDDtracker)</div>` + padddHtml(await padddByCountry(), iso) + directionHtml(await padddByCountry(), iso); } catch (e) { paddd = `<div class="note">PADDDtracker's record could not be read: ${esc(e.message)}</div>`; } }
         return `<div class="nh-law"><h3>${esc(title)}</h3><div class="src">Laws holding protected and public lands in place; rundowns written ${esc(this.d.compiled)}</div>` +
-          (list.length ? list.map((e) => rundownHtml(e, this.d.scale)).join("") : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "Every protected-area and public-land law on record", and bills and news in the row "Moving now".</div>`) +
-          paddd + (iso ? `<div class="more">${link(`https://www.protectedplanet.net/country/${iso}`, "Every protected area in this country, on Protected Planet")}</div>` + seeButtons(["lawlist", "lawlive", "pa"]) : seeButtons(["whdanger"])) + `</div>`;
+          (list.length ? list.map((e) => rundownHtml(e, this.d.scale)).join("") : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "Every protected-area and public-land law on record", and new bills, rules and press in the row "Live feed".</div>`) +
+          paddd + (iso ? `<div class="more">${link(`https://www.protectedplanet.net/country/${iso}`, "Every protected area in this country, on Protected Planet")}</div>` + seeButtons(["lawlist", "lawlive", "pa"]) : seeButtons(["lawlist"])) + `</div>`;
       },
       wire(holder) {
         if (!holder.querySelector(".nh-law")) return;
@@ -2601,7 +2715,7 @@
           gl.hidden = !gl.hidden;
           if (gl.hidden || gl.dataset.done) return;
           gl.innerHTML = `<div class="note">reading…</div>`;
-          try { const d = await json(PAL + "_GLOBAL.json"); gl.innerHTML = p.listHtml(d.nat || [], "Treaties, EU law and other instruments above the country level"); gl.dataset.done = "1"; }
+          try { const d = await json(PAL + "GLOBAL.json"); gl.innerHTML = p.listHtml(d.nat || [], "Treaties, EU law and other instruments above the country level"); gl.dataset.done = "1"; }
           catch (e) { gl.innerHTML = `<div class="note">Could not be read: ${esc(e.message)}</div>`; }
         });
       },
@@ -2652,7 +2766,7 @@
       },
     });
 
-    /* ---- 3. moving now ---- */
+    /* ---- 3. live feed (was "Moving now"; retitled in round nh17 so it is not read as the rundowns) ---- */
     // Legislatures and registers that answer a browser directly. Others
     // (the UK and Canadian parliaments among them) refuse, so are linked.
     const FEEDS = {
@@ -2672,12 +2786,42 @@
       AUS: [["Parliament of Australia, bills", "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results"]],
       USA: [["Congress.gov, public lands bills", "https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%2C%22subject%22%3A%22Public+Lands+and+Natural+Resources%22%7D"]],
     };
+    // GDELT takes one search every five seconds from each connection and
+    // answers a faster one with a refusal the browser reports only as
+    // "Failed to fetch". Searches here wait their turn, five and a half
+    // seconds apart, and a refused one is asked again twice (round nh17).
+    let gdeltNext = 0;
+    const gdeltDone = new Map();
+    function gdeltAsk(q, onWait) {
+      if (gdeltDone.has(q)) return gdeltDone.get(q);
+      const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&format=json&maxrecords=40&sort=datedesc&timespan=3months`;
+      const slot = () => { const now = Date.now(), at = Math.max(now, gdeltNext); gdeltNext = at + 5500; return new Promise((r) => setTimeout(r, at - now)); };
+      const p = (async () => {
+        for (let n = 1; ; n++) {
+          await slot();
+          try {
+            const r = await fetch(url);
+            const t = await r.text();
+            if (!r.ok) throw new Error(`answered ${r.status}`);
+            try { return JSON.parse(t); } catch (e) { throw new Error(t.slice(0, 90) || "no answer"); }
+          } catch (e) {
+            if (n >= 3) throw e;
+            const wait = 6 * n;
+            if (onWait) onWait(n + 1, wait);
+            gdeltNext = Math.max(gdeltNext, Date.now() + wait * 1000);
+          }
+        }
+      })();
+      p.catch(() => gdeltDone.delete(q));
+      gdeltDone.set(q, p);
+      return p;
+    }
     const NEWS_Q = `("national park" OR "protected area" OR "nature reserve" OR "public land" OR "wildlife sanctuary") (law OR bill OR decree OR court OR repeal OR degazette OR mining)`;
     part({
-      id: "lawlive", sec: "pa", live: true, title: "Moving now: bills, rules and news on protected and public lands, country by country",
-      about: `<p>Click a country for what is in motion there, read at the moment of the click. For the United States, the Federal Register's newest rules, proposed rules, notices and presidential documents on national monuments, wilderness, roadless areas, refuges, public land orders and national parks. For Brazil, the Chamber of Deputies' newest bills on conservation units, national parks, Indigenous lands and licensing. For every country, the last three months of press coverage of laws, bills, decrees and court cases on protected areas and public land, from GDELT, which reads news in over 65 languages.</p>
+      id: "lawlive", sec: "pa", live: true, title: "Live feed: the newest bills, government rules and press reports on protected and public lands, read when you click a country",
+      about: `<p>Click a country for what is in motion there, read at the moment of the click. For the United States, the Federal Register's newest rules, proposed rules, notices and presidential documents on national monuments, wilderness, roadless areas, refuges, public land orders and national parks. For Brazil, the Chamber of Deputies' newest bills on conservation units, national parks, Indigenous lands and licensing. For every country, the last three months of press coverage of laws, bills, decrees and court cases on protected areas and public land, from GDELT, which reads news in over 65 languages. GDELT turns away busy connections and can take a while; the box asks it up to three times, and meanwhile shows a weekly copy of the last 30 days' Google News headlines naming the country with a national park, protected area, nature reserve, public land or wildlife sanctuary, which stays if GDELT returns nothing.</p>
 <p>Only those two legislatures' services answer a web page directly. Other parliaments' bill trackers are linked from the box where this map knows one. No worldwide live register of bills exists; a bill that the press has not covered will not appear for other countries. The press search is by keyword and returns whatever matches, relevant or not.</p>
-<p>Sources: US Office of the Federal Register (federalregister.gov API); Câmara dos Deputados, Dados Abertos; the GDELT Project, DOC 2.0 API.</p>`,
+<p>Sources: US Office of the Federal Register (federalregister.gov API); Câmara dos Deputados, Dados Abertos; the GDELT Project, DOC 2.0 API; Google News RSS (the weekly copy).</p>`,
       async build(p) {
         p.names = await countries();
         addLayer(p, { id: "lawlive-fill", type: "fill", source: "countries", paint: { "fill-color": ["match", ["get", "iso3"], Object.keys(FEEDS), RAMP7[3], "#3A4350"], "fill-opacity": ["match", ["get", "iso3"], Object.keys(FEEDS), 0.5, 0.14] } }, firstAbove());
@@ -2688,10 +2832,12 @@
       box(f) {
         const q = f.properties || {}, iso = q.iso3, name = q.name || this.names[iso] || iso;
         const feeds = FEEDS[iso] || [];
-        return `<div class="nh-law" data-live="${esc(iso)}" data-name="${esc(name)}"><h3>${esc(name)}: moving now</h3><div class="src">Read live at ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</div>` +
+        return `<div class="nh-law" data-live="${esc(iso)}" data-name="${esc(name)}"><h3>${esc(name)}: newest bills, rules and press</h3><div class="src">Read live at ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</div>` +
           feeds.map((fd, i) => `<div class="law-h">${esc(fd.name)}</div><label class="law-pick">About <select data-feed="${i}">${fd.terms.map((t) => `<option>${esc(t)}</option>`).join("")}</select></label><div class="lst" data-feed-out="${i}"><div class="note">reading…</div></div>`).join("") +
           ((OTHER_TRACKERS[iso] || []).length ? `<div class="law-h">Bill trackers to open</div>${OTHER_TRACKERS[iso].map(([t, u]) => `<div class="law-ev">${link(u, t)}</div>`).join("")}` : "") +
-          `<div class="law-h">In the press, last three months (GDELT)</div><div class="lst" data-news><div class="note">reading…</div></div>` + seeButtons(["lawrun", "lawlist"]) + `</div>`;
+          `<div class="law-h">In the press, last three months, read now (GDELT)</div><div class="lst" data-news><div class="note">reading…</div></div>` +
+          `<div data-kept hidden><div class="law-h">In the press, last 30 days (Google News, copied <span data-kept-d></span>)</div><div class="lst" data-kept-l></div></div>` +
+          seeButtons(["lawrun", "lawlist"]) + `</div>`;
       },
       wire(holder) {
         const el = holder.querySelector("[data-live]");
@@ -2706,43 +2852,33 @@
           run();
         });
         const news = el.querySelector("[data-news]");
-        const word = { USA: "United States", TZA: "Tanzania", COD: "Congo" }[iso] || name;
+        const word = { USA: "United States", TZA: "Tanzania", COD: "Congo", GBR: "United Kingdom" }[iso] || name;
         const q = `${NEWS_Q} "${word.replace(/"/g, "")}"`;
-        const api = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&format=json&maxrecords=40&sort=datedesc&timespan=3months`;
-        fetch(api).then((r) => r.text()).then((t) => {
-          let j; try { j = JSON.parse(t); } catch (e) { throw new Error(t.slice(0, 90) || "no answer"); }
-          news.innerHTML = list((j.articles || []).map((a) => [a.title, a.url, String(a.seendate || "").replace(/^(\d{4})(\d{2})(\d{2}).*$/, "$1-$2-$3"), [a.domain, a.language].filter(Boolean).join(" · ")]));
-        }).catch((e) => {
-          news.innerHTML = `<div class="note">GDELT did not answer (${esc(e.message)}). It allows one request every five seconds; click the country again in a moment, or ${link(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&format=html&maxrecords=75&sort=datedesc&timespan=3months`, "open the search itself")}.</div>`;
+        const page = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&format=html&maxrecords=75&sort=datedesc&timespan=3months`;
+        // The weekly copy (pa-laws-src/press_by_country.py), shown at once
+        // while GDELT is asked, and kept unless GDELT returns articles
+        // (round nh17).
+        const kept = el.querySelector("[data-kept]");
+        let gotLive = false;
+        const showKept = () => json(PAL + "press.json", 30000).then((d) => {
+          if (gotLive || !document.contains(el)) return;
+          const rows = (d.by || {})[iso] || [];
+          el.querySelector("[data-kept-d]").textContent = d.generated || "";
+          el.querySelector("[data-kept-l]").innerHTML = rows.length ? list(rows.map(([t, u, dd, src]) => [t, u, String(dd || "").replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3"), src])) : `<div class="note">Nothing in the copy for this country.</div>`;
+          kept.hidden = false;
+        }).catch(() => {});
+        showKept();
+        gdeltAsk(q, (n, wait) => {
+          news.innerHTML = `<div class="note">GDELT is busy (it takes one search every five seconds from each connection). Asking again in ${wait} seconds, try ${n} of 3…</div>`;
+        }).then((j) => {
+          const rows = (j.articles || []).map((a) => [a.title, a.url, String(a.seendate || "").replace(/^(\d{4})(\d{2})(\d{2}).*$/, "$1-$2-$3"), [a.domain, a.language].filter(Boolean).join(" · ")]);
+          gotLive = rows.length > 0;
+          if (gotLive) kept.hidden = true; else showKept();
+          news.innerHTML = list(rows);
+        }).catch(() => {
+          news.innerHTML = `<div class="note">GDELT did not answer after three tries; it turns away busy connections. ${link(page, "Open the same search on GDELT")}, or read the weekly copy below where there is one.</div>`;
+          showKept();
         });
-      },
-    });
-
-    /* ---- 4. World Heritage in danger ---- */
-    part({
-      id: "whdanger", sec: "pa", live: true, title: "World Heritage sites on the List of World Heritage in Danger (UNESCO)",
-      about: `<p>Every site now on the List of World Heritage in Danger, the one formal warning the World Heritage Convention can give a state: natural sites such as Virunga, and cultural and mixed ones. Each box gives the year it went on the list and opens UNESCO's page for it, where the Committee's decisions and the state's reports are filed. A site whose protection keeps being cut can be struck off the World Heritage List altogether, as Oman's Arabian Oryx Sanctuary was in 2007.</p>
-<p>Source: UNESCO World Heritage Centre, World Heritage List dataset, read live from data.unesco.org.</p>`,
-      async build(p) {
-        const j = await json(`https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records?limit=100&where=${encodeURIComponent('danger_list like "Y%"')}&select=${encodeURIComponent("name_en,category,states_names,danger_list,id_no,date_inscribed,geo_point_2d,area_hectares")}`, 40000);
-        const rows = (j.results || []).filter((r) => r.geo_point_2d);
-        if (!rows.length) throw new Error("UNESCO's service lists no site in danger just now");
-        addSource("whdanger", { type: "geojson", data: { type: "FeatureCollection", features: rows.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r.geo_point_2d.lon, r.geo_point_2d.lat] },
-          properties: { name: r.name_en, category: r.category, states: (r.states_names || []).join(", "), since: String(r.danger_list || "").replace(/^Y\s*/, ""), id_no: r.id_no, inscribed: r.date_inscribed, ha: r.area_hectares } })) } });
-        const CAT = { Natural: POINT[1], Mixed: POINT[3], Cultural: POINT[0] };
-        const col = ["match", ["get", "category"]];
-        for (const [k, c] of Object.entries(CAT)) col.push(k, c);
-        col.push("#8A8F98");
-        dots(p, id("whdanger"), col, { radius: ["interpolate", ["linear"], ["zoom"], 1, 3.2, 5, 5, 9, 7.5] });
-        const n = (k) => rows.filter((r) => r.category === k).length;
-        keyBox(p).innerHTML = keyHtml(Object.entries(CAT).map(([k, c]) => [c, `${k} (${n(k)})`]), true);
-        stateOf(p, `${rows.length} sites in danger${j.total_count > rows.length ? ` drawn of ${j.total_count} listed` : ""}, from UNESCO now`);
-      },
-      box(f) {
-        const q = f.properties;
-        return `<h3>${esc(q.name)}</h3><div class="src">On the List of World Heritage in Danger (UNESCO)</div>` +
-          table([["State", esc(q.states)], ["Kind", esc(q.category)], ["Inscribed", esc(q.inscribed)], ["In danger since", esc(q.since)], ["Area", q.ha ? `${num(q.ha)} ha` : null]]) +
-          `<div class="more">${link(`https://whc.unesco.org/en/list/${q.id_no}`, "UNESCO's page: decisions and state of conservation reports")}</div>`;
       },
     });
 
@@ -2798,6 +2934,8 @@
       /** Every map layer id this map has added so far. */
       layerIds() { return [].concat(...[...layersOf.values()]); },
       open(partId, want = true) { const p = parts.find((x) => x.id === partId); if (p) return toggle(p, want); },
+      /** Unticks every row (round nh17: the "Turn all off" button). */
+      allOff() { if (popup) popup.remove(); return Promise.all(parts.filter((p) => on.has(p.id)).map((p) => toggle(p, false))); },
       el: root,
       map,
     };
@@ -2961,7 +3099,25 @@
   // The "Whole world" button (round nh12: words, not a symbol) takes the
   // map back out to the whole world.
   const HOME = { center: [10, 18], zoom: 2.3 };
-  document.getElementById("world").addEventListener("click", () => map.easeTo(Object.assign({ bearing: 0, pitch: 0, duration: 900 }, HOME)));
+  // A flat map shows the whole world at a lower zoom than the globe does.
+  let flat = false;
+  const home = () => flat ? { center: [10, 22], zoom: window.innerWidth > 720 ? 1.25 : 0.6 } : HOME;
+  document.getElementById("world").addEventListener("click", () => map.easeTo(Object.assign({ bearing: 0, pitch: 0, duration: 900 }, home())));
+  // Globe or flat map (round nh17, asked 2 December). The flat map is the
+  // Web Mercator one; it does not repeat past its edges (round nh12).
+  document.getElementById("proj").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-proj]");
+    if (!b) return;
+    const want = b.dataset.proj === "mercator";
+    for (const x of document.querySelectorAll("#proj button")) x.classList.toggle("on", x === b);
+    if (want === flat) return;
+    flat = want;
+    const go = () => {
+      map.setProjection({ type: b.dataset.proj });
+      if (map.getZoom() < 2.6) map.jumpTo(home());
+    };
+    if (ready) go(); else map.once("load", go);
+  });
   const pad = () => map.setPadding({ left: window.innerWidth > 720 ? 396 : 0, top: 0, right: 0, bottom: window.innerWidth > 720 ? 0 : Math.round(window.innerHeight * 0.5) });
   pad();
   window.addEventListener("resize", pad);
@@ -2982,7 +3138,7 @@
       griis: "introduced species by country", firsts: "first records of alien species", invacost: "costs of invasive species", pestuse: "pesticide use by country",
       pestgrid: "pesticides sprayed by ingredient", pestsea: "farm chemicals running into the sea", pestrisk: "pesticide pollution risk", pestco: "pesticide companies",
       plants_us: "US pesticide plants", plants_eu: "EU pesticide plants", pesttrade: "pesticide trade", panbans: "pesticide bans", bannedexp: "banned pesticides sold abroad",
-      lawrun: "the laws holding protected lands, and who is undoing them", lawlist: "every protected-area and public-land law on record", lawlive: "bills, rules and news moving now", whdanger: "World Heritage sites in danger",
+      lawrun: "the laws holding protected lands, and who is undoing them", lawlist: "every protected-area and public-land law on record", lawlive: "live feed of new bills, rules and news",
       pa: "protected areas", gsn: "Global Safety Net", papress: "how much the land inside protected areas has changed", paddd: "protection taken away (PADDD)",
       mines: "mines near protected areas", oilgas: "oil and gas near protected areas", paxin: "oil, gas and coal projects inside protected areas",
       conc: "land licensed to companies (concessions)" };
@@ -2991,8 +3147,13 @@
       const ids = [...document.querySelectorAll("#nh-panel .nh-part")].filter((el) => el.querySelector(".nh-row input").checked).map((el) => el.dataset.part);
       nowEl.textContent = ids.length ? `On the map now: ${ids.map((i) => SHORT[i] || i).join("; ")}. Untick any in the list below.` : "Nothing is on the map now: tick a row below.";
     };
-    showNow();
-    document.getElementById("nh-panel").addEventListener("change", () => setTimeout(showNow, 0));
+    const allOff = document.getElementById("alloff");
+    const showAll = () => { allOff.disabled = !atlas.parts.some((p) => document.querySelector(`#nh-panel [data-part="${p.id}"] .nh-row input:checked`)); };
+    showNow(); showAll();
+    // Rows ticked from the list, from a box's "On this map" buttons or by
+    // "Turn all off" all say so with an nh-toggle event (round nh17).
+    document.getElementById("nh-panel").addEventListener("nh-toggle", () => setTimeout(() => { showNow(); showAll(); }, 0));
+    allOff.addEventListener("click", () => { atlas.allOff(); });
   });
 
   // Each basemap's layers, added the first time it is chosen, under every

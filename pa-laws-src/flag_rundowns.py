@@ -99,7 +99,7 @@ def main(old_dir, out_dir, with_press=True):
         digest = hashlib.sha1(json.dumps(e, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
         edited = was.get("digest") not in (None, digest)
         kept = {} if edited else {r[2] or r[0]: r for r in was.get("new_laws", [])}
-        iso = e.get("iso3") or "_GLOBAL"
+        iso = e.get("iso3") or "GLOBAL"
         new, old = rows_of(os.path.join(out_dir, iso + ".json")), rows_of(os.path.join(old_dir, iso + ".json"))
         if new is not None and old is not None:
             for k, r in new.items():
