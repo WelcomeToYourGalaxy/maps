@@ -537,3 +537,15 @@ The user asked to continue with more histories and notes. Nothing else was chang
 - All from model knowledge, not checked against sources.
 - Tests run: t2, t4, t9, t11, t21, t22, t23, no errors from the page (t11 logs Wikipedia refusing the sandbox). The rest were not run this round.
 - This was the sixth of the ten agreed rounds of 300 notes and 88 histories.
+
+## Round seventy-one
+
+The user asked to continue with more histories and notes. One stale sentence was fixed; nothing else was changed.
+
+- data/moves41.js, moves42.js (150 each; 5,536 of 6,350 border changes written, 814 left). The changes left are about 2,000 to 3,000 km² each. 139 of the 300 notes say the record is thin or that the border data's label, date or direction is doubtful or wrong for the place, among them: "Maynila" on central Okinawa (1521, 1572); "Free City of Lübeck" on Neubrandenburg (1806, 1871); "New Netherland" on Dutch Brazil near Recife (1659); "Earldom of Desmond" on Belfast and the Ards (1333); Dzungar, Bukhara and Qing labels on the Alay valley (1636, 1822); "Kingdom of Lunda" north of Luanda (1856); the Danube delta passing to the Ottomans in 1812 and 1836; Iraq gaining Iranian land in 1990, the year it gave land back; Hong Kong's New Territories in 1842 and its return in 2000; "Grand Duchy of Berg" in the Wetterau and near Saalfeld.
+- data/states36.js (48) and states37.js (40): 1,200 of 1,551 states written; 318 of the states with border changes still without one. County of Nevers and Duchy of Sandomierz are still left unwritten for tests/t9.js. Present states written this round: Togo, Republic of Costa Rica, Bosnia and Herzegovina, Slovakia, State of Kuwait, Republic of Estonia, Republic of Armenia; each points to its country page. Swaziland points to Eswatini, and the Qatar Dynasty text to Qatar.
+- Labels and dates that do not fit are said so in the text: the Revolutionary Roman Republic and the Ambrosian Republic drawn a year or more after they fell; the Sixteenth Dynasty of Egypt drawn near Memphis; the Qatar label's last outline at Fujairah; Slovakia and Estonia drawn as gaining from the Soviet Union in 1992; British Ceylon passing to the East India Company in 1815; the Republic of Florence label in Greece for the Acciaioli dukes of Athens; "Italian Nationalists" for the Sicilian revolution of 1848.
+- **Wording fixed**: the source line at the foot of every state page still said the changes without a hand-written note were "matched automatically" to accounts, wars and battles. That matching was removed in round fifty-eight. It now says that where a change was chosen by hand as part of an account, the account is named, and otherwise the line says no note is written yet.
+- All from model knowledge, not checked against sources. The present-day sentences in the seven present states were not looked up; they stop at what was known by mid-2026 and point to the country pages.
+- Tests run: t2, t4, t9, t11, t21, t22, t23, no errors from the page (t11 logs Wikipedia refusing the sandbox). The rest were not run this round.
+- This was the seventh of the ten agreed rounds of 300 notes and 88 histories.
