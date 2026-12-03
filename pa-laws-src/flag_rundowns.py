@@ -8,7 +8,9 @@ lists have been rebuilt. For each rundown in pa-laws/rundowns.json it records:
             last run. They stay on the flag until the rundown itself is
             edited, so a month without a review does not lose them.
   press     how many articles the GDELT DOC API returns for the last month,
-            with the newest headlines. Rundowns pinned to a real place are
+            with the newest headlines. GDELT often refuses GitHub's shared
+            runners (HTTP 429), so a refused search is asked of Google News
+            RSS instead; flags.json says which one answered. Rundowns pinned to a real place are
             searched by that place's name; rundowns pinned to a capital are
             searched by country with the same words the map uses.
 
@@ -17,7 +19,8 @@ summary (flags.md) for the reminder issue; a person decides what to change.
 
   python3 flag_rundowns.py OLD_LISTS_DIR PA_LAWS_DIR [--no-press]
 """
-import datetime, hashlib, json, os, sys, time, urllib.parse, urllib.request
+import datetime, email.utils, hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
 
 PLACE_MIN = 1      # articles naming the rundown's own place that raise a flag
 COUNTRY_MIN = 10   # articles for a country-wide search that raise a flag
@@ -37,14 +40,50 @@ def rows_of(path):
     return out
 
 
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (pa-laws-refresh; github.com/WelcomeToYourGalaxy/maps)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def gdelt(query):
+    text = get("https://api.gdeltproject.org/api/v2/doc/doc?query=" + urllib.parse.quote(query)
+               + "&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=1months")
+    if not text.strip().startswith("{"):        # a plain-text refusal is not "no articles"
+        raise ValueError("GDELT answered: " + text.strip()[:80])
+    return [[a.get("title", ""), a.get("url", ""), (a.get("seendate") or "")[:8]] for a in json.loads(text).get("articles", [])]
+
+
+def google_news(query):
+    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query + " when:30d") + "&hl=en-US&gl=US&ceid=US:en"
+    for attempt in (1, 2, 3):                   # it answers 503 now and then; a second ask usually works
+        try:
+            text = get(url)
+            break
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(10)
+    out = []
+    for it in ET.fromstring(text).iter("item"):
+        d = email.utils.parsedate_to_datetime(it.findtext("pubDate")).strftime("%Y%m%d") if it.findtext("pubDate") else ""
+        out.append([it.findtext("title") or "", it.findtext("link") or "", d])
+    return sorted(out, key=lambda r: r[2], reverse=True)
+
+
+GDELT_OFF = [0]     # refusals in a row; after three GDELT is left alone for the run
+
+
 def press(query):
-    url = ("https://api.gdeltproject.org/api/v2/doc/doc?query=" + urllib.parse.quote(query)
-           + "&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=1months")
-    req = urllib.request.Request(url, headers={"User-Agent": "pa-laws-refresh (github.com/WelcomeToYourGalaxy/maps)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        text = r.read().decode("utf-8", "replace")
-    arts = json.loads(text).get("articles", []) if text.strip().startswith("{") else []
-    return [[a.get("title", ""), a.get("url", ""), (a.get("seendate") or "")[:8]] for a in arts]
+    """(articles, source). GDELT first, Google News RSS if GDELT refuses."""
+    if GDELT_OFF[0] < 3:
+        try:
+            arts = gdelt(query)
+            GDELT_OFF[0] = 0
+            return arts, "GDELT"
+        except Exception:
+            GDELT_OFF[0] += 1
+    return google_news(query), "Google News"
 
 
 def main(old_dir, out_dir, with_press=True):
@@ -83,7 +122,7 @@ def main(old_dir, out_dir, with_press=True):
                 time.sleep(PAUSE)
             first = False
             try:
-                arts = press(q)
+                arts, rec["press_src"] = press(q)
                 rec["press_n"], rec["press"] = len(arts), arts[:5]
             except Exception as err:            # one failed search must not lose the rest
                 rec["press_n"], rec["press"], rec["press_err"] = None, [], str(err)[:160]
