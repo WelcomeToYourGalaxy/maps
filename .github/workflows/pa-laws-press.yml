@@ -1,0 +1,45 @@
+name: protected-land press copy
+
+# The live feed row of invasion-of-nonhumans.html reads GDELT when a country
+# is clicked. GDELT often refuses (one search every five seconds per
+# connection), so once a week this keeps a copy of each country's newest
+# press from Google News, shown in the box when GDELT does not answer.
+# pa-laws-src/press_by_country.py says how.
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"        # Mondays
+  workflow_dispatch:
+  push:
+    paths:
+      - "pa-laws-src/press_by_country.py"
+      - ".github/workflows/pa-laws-press.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pa-laws-refresh
+  cancel-in-progress: false
+
+jobs:
+  press:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: press copy from Google News
+        run: python3 pa-laws-src/press_by_country.py pa-laws
+      - name: commit the copy
+        run: |
+          git config user.name  "pa-laws-bot"
+          git config user.email "pa-laws-bot@users.noreply.github.com"
+          git add pa-laws/press.json
+          git diff --staged --quiet || git commit -m "protected-land laws: press copy refreshed $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push
