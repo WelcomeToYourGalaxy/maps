@@ -1448,6 +1448,7 @@ function openNode(id) { const n = N[id]; if (!n) return; if (n.type === "ev") op
 const ECX = (e) => ({ y: Math.round((e.y[0] + Math.min(e.y[1], NOW)) / 2), self: e.id, c: e.a + " " + e.d });
 const SCX = (s) => ({ y: Math.round((s.y[0] + Math.min(s.y[1], NOW)) / 2), self: s.id, c: s.n });
 function openEvent(e, noplay) {
+  if (WHYC) return whyEv(e);
   const era = eraOf(e.y[0]);
   let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(e)) + " &middot; " + esc(fspan(e.y[0], e.y[1])) + "</div><h3>" + esc(e.t) + '</h3><p class="who"><b>' + esc(e.a) + "</b> &rarr; " + esc(e.d) + '</p><p class="why">' + esc(e.why) + '</p><div class="acts"><button class="btn on" id="replay">&#9654; Watch it unfold on the map</button><button class="btn" data-go="' + era.id + '">The world at this time</button></div><figure id="pic"></figure>';
   S.focus = e; S.bkey = "";
@@ -1475,6 +1476,7 @@ function openEra(r) {
 }
 function entLinks(n) { const pairs = (INN[n.id] || []).map((l) => [l.from, n.id]).concat((OUT[n.id] || []).map((l) => [n.id, l.to])).sort((a, b) => Math.max(yr(a[0]), yr(a[1])) - Math.max(yr(b[0]), yr(b[1]))); const ids = [n.id]; pairs.forEach((p) => p.forEach((x) => { if (ids.indexOf(x) < 0) ids.push(x); })); drawConn(ids, pairs); }
 function openEnt(n) {
+  if (WHYC) return whyEnt(n);
   const person = n.k === "person", pg = isPG(n), wt = pg ? n.w : n.n.replace(/\s*\(.*?\)/, "");
   let h = '<div class="hp"><div class="hp-k">' + esc(kindOf(n)) + " &middot; " + esc(person ? n.life : pg ? (n.y2 ? fspan(n.y, n.y2) : fy(n.y)) : "enters the story " + fy(n.y)) + "</div><h3>" + esc(n.n) + "</h3>" + (person || pg ? '<figure id="pic"></figure>' : "") + '<p class="why">' + lx(n.s, { y: n.y, self: n.id, c: n.n }) + "</p>";
   if (n.k !== "event" && !pg) h += linksHtml(n.id);
@@ -1662,6 +1664,7 @@ function stPlay(s, named) {
   return (s._pl = { items, label: (named.length ? named.length + (named.length === 1 ? " account, " : " accounts, ") : "") + np + (np === 1 ? " period" : " periods") });
 }
 function openState(s) {
+  if (WHYC) return whyState(s);
   const named = (INN[s.id] || []).concat(OUT[s.id] || []).map((l) => l.from || l.to).filter((id, i, a) => N[id].type === "ev" && a.indexOf(id) === i);
   let h = '<div class="hp"><div class="hp-k">State &middot; on the map ' + esc(fspan(s.y[0], s.y[1])) + "</div><h3>" + esc(s.n) + '</h3><figure id="pic"></figure>' + stStory(s, named);
   h += '<p class="kv">' + (s.member ? "Counted as part of " + esc(s.member) + ". " : "") + "Its outline changes " + (s.recs.length - 1) + (s.recs.length === 2 ? " time" : " times") + " in the border data. It was largest around " + esc(fy(s.peak)) + ".</p>";
@@ -1756,7 +1759,60 @@ function nowOf(n) { if (n.now) return n.now; if (n.type === "co" || n.c) return 
 const tt = $("#ttip");
 function tip(html, x, y) { if (!html) { tt.style.display = "none"; return; } tt.innerHTML = html; tt.style.display = "block"; tt.style.left = Math.min(innerWidth - tt.offsetWidth - 8, x + 14) + "px"; tt.style.top = Math.min(innerHeight - tt.offsetHeight - 8, y + 14) + "px"; }
 let pop = null;
+
+/* ---------- the guided tour (round sixty-six) ----------
+   The opening box used to explain the map in five paragraphs. The user asked for one sentence, the war-dead figures and a button that
+   starts a short tour: one step per part of the screen, each with a ring round the part it speaks of. */
+const TOUR = [
+  ["#map", "The map", "Each invasion or movement of people is a coloured band with a group of small figures at its front. Click it for the full account: what came before, what was done, what it led to. Hold the pointer over it to see who led it."],
+  ["#tl .modes", "Two ways to watch", "<b>All of history</b> runs the years forward with everything under way drawn at once. <b>Major events, one by one</b> follows the most influential invasions in turn."],
+  ["#tlScroll", "The timeline", "Drag it to move through time, or click to jump to a year. Its top row opens a description of the whole world in that period."],
+  ["#tlPlay", "Playing", "Play and pause here, with the speed beside it. <b>Even pace</b> slows the crowded centuries and speeds the quiet ones. Keys: Space plays or pauses, ← → step between invasions, + and − change speed, Esc closes a box."],
+  ["#tlWhy", "Why", "Switch this on, then click anything on the map: a small box says why it happened."],
+  ["#map", "Borders and states", "Each coloured territory is a state; click it for its history. A square icon marks a change of border; click it for how and why. Conquests fill in step by step with a dashed edge: that spread is drawn, since the border data has no dates in between."],
+  ["#tr2", "Icons and switches", "Round icons mark where an account took place, pins mark battles, sieges and treaties along a route, and settlement figures are cities, larger for more people. This box lists every icon and has a switch for each thing on the map."],
+  ["#key", "Search and lists", "Type a name to find any invasion, country, state, person, war, battle or thing. Click any country on the map for its own history."],
+  ["#map", "Reading a box", "In the text, a name with a solid underline opens on this map; a dotted underline opens Wikipedia. ⇄ widens the box. ▴ folds it up to its title."]
+];
+let tourI = -1;
+function tourShow(i) {
+  tourI = i; const st = TOUR[i], card = $("#tour"), ring = $("#tourRing"), el = $(st[0]);
+  if (st[0] === "#tr2" && $("#tr2").classList.contains("min")) $("#toggleTr2").click();
+  if (st[0] === "#key" && $("#key").classList.contains("min")) $("#toggleKey").click();
+  card.innerHTML = '<div class="tk">Guided tour · ' + (i + 1) + " of " + TOUR.length + "</div><h4>" + st[1] + "</h4><p>" + st[2] + '</p><div class="tb"><button class="btn" id="tourEnd" type="button">End tour</button>' + (i ? '<button class="btn" id="tourBack" type="button">Back</button>' : "") + '<button class="btn on" id="tourNext" type="button">' + (i === TOUR.length - 1 ? "Done" : "Next") + "</button></div>";
+  card.classList.add("on");
+  const r = el && st[0] !== "#map" ? el.getBoundingClientRect() : null;
+  if (r && r.width) { ring.style.display = "block"; ring.style.left = r.left - 5 + "px"; ring.style.top = r.top - 5 + "px"; ring.style.width = r.width + 10 + "px"; ring.style.height = r.height + 10 + "px"; } else ring.style.display = "none";
+  /* the card sits clear of the part it speaks of: above the timeline for parts at the bottom, otherwise low in the middle */
+  card.style.bottom = r && r.top > innerHeight * 0.55 ? innerHeight - r.top + 16 + "px" : "calc(var(--tlh,206px) + 20px)";
+  $("#tourEnd").onclick = tourEnd; if (i) $("#tourBack").onclick = () => tourShow(i - 1); $("#tourNext").onclick = () => (i === TOUR.length - 1 ? tourEnd() : tourShow(i + 1));
+}
+function tourEnd() { tourI = -1; $("#tour").classList.remove("on"); $("#tourRing").style.display = "none"; }
+
+/* ---------- the Why switch (round sixty-six) ----------
+   The user asked for a Why button: while it is on, a click on anything on the map opens a small box saying why it happened, in place of
+   the full page. An account gives its one-line reason and what led to it; a border change its how-and-why note; a state what came
+   before it; a battle the account or war it belongs to. Records with no written reason (cities, forts, bases, pirate attacks) say so. */
+let WHYC = null;
+const whyArm = (ev) => { WHYC = S.why ? ev.lngLat : null; if (WHYC) setTimeout(() => { WHYC = null; }, 0); };
+const WHY_UNCHK = "Written for this map from general knowledge; not yet checked against sources.";
+function whyBox(title, kind, body, go, goLabel, note) {
+  const ll = WHYC; WHYC = null; pause();
+  popup(ll, '<div class="pp whyp"><div class="pp-k">Why it happened</div><h4>' + esc(title) + '</h4><div class="mute" style="font-size:11.4px;margin-bottom:5px">' + esc(kind) + '</div><div class="pp-why whys">' + body + "</div>" + (note ? '<div class="mute" style="font-size:10.8px;margin:4px 0 6px">' + esc(note) + "</div>" : "") + (go && N[go] ? lk(go, goLabel) : "") + "</div>");
+}
+const cap1 = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : "");
+function whyEv(e) { whyBox(e.t, kindOf(e) + " \u00b7 " + fspan(e.y[0], e.y[1]), (e.why ? "<p><b>" + esc(cap1(e.why)) + (/[.!?]$/.test(e.why) ? "" : ".") + "</b></p>" : "") + (e.b ? '<div class="pp-k" style="margin-top:6px">What led to it</div><p>' + lx(e.b, ECX(e)) + "</p>" : ""), e.id, "Open the full account", WHY_UNCHK); }
+function whyMove(i) { const m = MV[i], wy = mvWhy(i); whyBox(mvShort(m), "Border change, " + fy(m[0]) + " · " + MVLAB[mvCat(i)].replace(/\s*\(.*\)$/, ""), "<p>" + (wy.k === "hand" ? lx(wy.t, { y: m[0], c: SNAMES[m[1]] }) : esc(wy.t)) + "</p>", wy.go, "Open the account", WHY_NOTE[wy.k]); }
+function whyState(st) { const w = WI.sthist && WI.sthist[st.n]; whyBox(st.n, "State \u00b7 on the map " + fspan(st.y[0], st.y[1]), w ? '<div class="pp-k">What came before it</div><p>' + lx(w.b, { self: st.id, c: st.n }) + '</p><div class="pp-k" style="margin-top:6px">How it ended</div><p>' + lx(w.n, { self: st.id, c: st.n }) + "</p>" : "<p>No history has been written for this state yet, so the map has no reason to give for it.</p>", st.id, "Open its full history", w ? WHY_UNCHK : ""); }
+function whyTied(n, kind) {
+  const tied = (INN[n.id] || []).map((l) => l.from).filter((id) => N[id]); let h = "";
+  tied.forEach((id) => { const t = N[id]; h += "<p>Part of <b>" + esc(t.title) + "</b>" + (t.type === "ev" && t.why ? ": " + esc(t.why) + (/[.!?]$/.test(t.why) ? "" : ".") : t.type === "war" && t.d && t.d.ext ? ". " + esc(t.d.ext.split(/(?<=\.)\s/)[0]) : ".") + "</p>"; });
+  whyBox(n.n || n.title, kind, h || "<p>The record of this one gives its place, date and sides, but no reason, and the map ties it to no written account.</p>", tied[0] || n.id, tied[0] ? "Open what it was part of" : "Open its page", tied.some((id) => N[id].type === "ev") ? WHY_UNCHK : "");
+}
+function whyEnt(n) { whyBox(n.n, kindOf(n), "<p>" + lx(n.b || n.s || "", { y: n.y, self: n.id, c: n.n }) + "</p>", n.id, "Open its page", WHY_UNCHK); }
+const WHY_NONE = '<div class="pp-k">Why it happened</div><div class="pp-why" style="margin-bottom:8px">The map\'s record of this gives what, where and when, but no reason.</div>';
 function popup(ll, h, again) {
+  if (WHYC) { WHYC = null; h = h.replace('<div class="pp">', '<div class="pp">' + WHY_NONE); }
   if (pop) pop.remove(); pop = new maplibregl.Popup({ maxWidth: "310px" }).setLngLat(ll).setHTML(h).addTo(map);
   $$("[data-go]", pop.getElement()).forEach((el) => { el.onclick = () => {
     const year = S.year, cam = { center: map.getCenter(), zoom: map.getZoom() };
@@ -1774,6 +1830,7 @@ const btFacts = (d) => frow("Part of", d[5]) + frow("Sides", d[7]) + frow("Resul
 const btWiki = (d) => (d[8] === 0 ? "" : d[8] || d[4]);
 const btSrc = (d) => (d[9] === 1 ? "DBpedia" : d[9] === 2 ? "Wikidata" : "DBpedia and Wikidata");
 function battlePopup(i) {
+  if (WHYC) return whyTied(BT[i], "Battle or other armed clash \u00b7 " + fspan(BT[i].d[2], BT[i].d[3]));
   const n = BT[i], d = n.d, tied = (INN[n.id] || []).map((l) => l.from), acc = tied.length ? [] : accountsNear(d[0], d[1], d[2], []);
   let h = '<div class="pp"><h4>' + esc(n.n) + '</h4><div class="mute" style="font-size:11.6px;margin-bottom:5px">Battle or other armed clash &middot; ' + esc(fspan(d[2], d[3])) + "</div>" + btFacts(d);
   h += lk(n.id, "Open this battle's page");
@@ -1791,6 +1848,7 @@ function piratePopup(i) {
 }
 function showAt(n, z) { goYear(n.y[0] + (n.type === "bt" ? 0 : 0)); S.free = true; map.flyTo({ center: n.at, zoom: z, padding: pad(), duration: 1100 }); }
 function openBattle(n) {
+  if (WHYC) return whyTied(n, "Battle \u00b7 " + fspan(n.y[0], n.y[1]));
   const d = n.d, wt = btWiki(d), tied = (INN[n.id] || []), acc = accountsNear(d[0], d[1], d[2], []).filter((e) => !tied.some((l) => l.from === e.id));
   let h = '<div class="hp"><div class="hp-k">Battle or other armed clash &middot; ' + esc(fspan(d[2], d[3])) + "</div><h3>" + esc(n.n) + '</h3><div class="acts top"><button class="btn on" id="showbt">Show it on the map</button></div><figure id="pic"></figure>' + btFacts(d);
   if (tied.length) h += '<div class="hp-h">What It Was Part Of</div>' + tied.map((l) => lk(l.from, l.how)).join("");
@@ -1800,6 +1858,7 @@ function openBattle(n) {
   show(h, n.id, () => openBattle(n)); $("#showbt").onclick = () => showAt(n, 5); if (wt) picture(wt, $("#pic"));
 }
 function openWar(n) {
+  if (WHYC) return whyTied(n, "War \u00b7 " + fspan(n.y[0], n.y[1]));
   const w = n.d, wt = w.u ? decodeURIComponent(w.u.split("/wiki/")[1] || "").replace(/_/g, " ") : n.n;
   let h = '<div class="hp"><div class="hp-k">War &middot; ' + esc(w.date || fspan(n.y[0], n.y[1])) + "</div><h3>" + esc(n.n) + '</h3><div class="acts top"><button class="btn on" id="showbt">Show it on the map</button></div><figure id="pic"></figure>';
   h += frow("Fought by", w.comb) + frow("Where", w.loc) + frow("Deaths", w.deaths) + frow("Share of the world's people then", w.share);
@@ -1880,7 +1939,7 @@ function loadForts(on) {
     FSP = j.spans; const fs = j.rows.split("\n").map((t) => { const q = t.split("\t"); return ptF([+q[0], +q[1]], { g: +q[2], k: j.kinds[+q[3]], c: j.countries[+q[4]], w: q[5], n: q[6] }); });
     map.addSource("wi-fort", { type: "geojson", data: FC(fs) });
     map.addLayer({ id: "wi-fort", type: "circle", source: "wi-fort", minzoom: 3, filter: ["in", ["get", "g"], ["literal", []]], layout: { visibility: S.fortu ? "visible" : "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 1.2, 8, 4], "circle-color": "#a59a8e", "circle-opacity": 0.75 } }, "wi-rec");
-    map.on("click", "wi-fort", (ev) => { if (map.queryRenderedFeatures([[ev.point.x - 2, ev.point.y - 2], [ev.point.x + 2, ev.point.y + 2]], { layers: ICLAYERS }).length) return; const p = ev.features[0].properties, sp = FSP[p.g]; pause(); popup(ev.lngLat, '<div class="pp"><h4>' + esc(p.n || p.k) + '</h4><div style="font-size:12.2px;margin:4px 0">' + esc([p.k, p.c].filter(Boolean).join("; ")) + ". No date is recorded for this one. It is shown from " + esc(fy(sp[0])) + " to " + esc(fy(sp[1])) + ", the years when works of its type were built and used. " + esc(sp[2]) + '.</div><div class="mute" style="font-size:11px">The span is set by type, not by this record, and was written from general knowledge without a source check. Record from Wikidata' + (p.w ? ': <a href="https://www.wikidata.org/entity/' + esc(p.w) + '" target="_blank" rel="noopener" style="color:var(--accent-hi)">open it</a>' : "") + ".</div></div>"); });
+    map.on("click", "wi-fort", (ev) => { whyArm(ev); if (map.queryRenderedFeatures([[ev.point.x - 2, ev.point.y - 2], [ev.point.x + 2, ev.point.y + 2]], { layers: ICLAYERS }).length) return; const p = ev.features[0].properties, sp = FSP[p.g]; pause(); popup(ev.lngLat, '<div class="pp"><h4>' + esc(p.n || p.k) + '</h4><div style="font-size:12.2px;margin:4px 0">' + esc([p.k, p.c].filter(Boolean).join("; ")) + ". No date is recorded for this one. It is shown from " + esc(fy(sp[0])) + " to " + esc(fy(sp[1])) + ", the years when works of its type were built and used. " + esc(sp[2]) + '.</div><div class="mute" style="font-size:11px">The span is set by type, not by this record, and was written from general knowledge without a source check. Record from Wikidata' + (p.w ? ': <a href="https://www.wikidata.org/entity/' + esc(p.w) + '" target="_blank" rel="noopener" style="color:var(--accent-hi)">open it</a>' : "") + ".</div></div>"); });
     fortState = 2; fortSpans(Math.floor(S.year)); if (lab) lab.textContent = " " + num(fs.length) + " read; shown from zoom 3";
   }).catch(fail);
 }
@@ -1954,6 +2013,7 @@ function mvWhy(i) {
 }
 const WHY_NOTE = { hand: "Written for this map from general knowledge; not yet checked against sources.", link: "This change was chosen by hand as part of this account: the account's own side gains this land, in its years and on its ground. Chosen from general knowledge; not checked against sources.", none: "" };
 function movePopup(i) {
+  if (WHYC) return whyMove(i);
   const m = MV[i], acc = accountsNear(m[3], m[4], m[0], [SNAMES[m[1]], SNAMES[m[2]]]), wy = mvWhy(i);
   let h = '<div class="pp"><h4>' + esc(mvShort(m)) + '</h4><div class="mute" style="font-size:11.4px">Border change, ' + esc(fy(m[0])) + '</div><div class="pp-cat"><img alt="" src="' + (ICON["wi-f-" + catFig(mvCat(i), m[0]) + "-s"] || "") + '">' + esc(MVLAB[mvCat(i)]) + '</div><div class="pp-k">How and why</div><div class="pp-why">' + (wy.k === "hand" ? lx(wy.t, { y: m[0], c: SNAMES[m[1]] }) : esc(wy.t)) + "</div>" + (WHY_NOTE[wy.k] ? '<div class="mute" style="font-size:10.8px;margin:2px 0 7px">' + WHY_NOTE[wy.k] + "</div>" : '<div style="height:6px"></div>') + '<div class="pp-k">What the border data shows</div><div class="mute" style="font-size:11.8px;margin:1px 0 8px">' + esc(moveText(m)) + "</div>";
   h += acc.length ? '<div class="mute" style="font-size:11.4px">Accounts covering this place and time:</div>' + acc.map((e) => lk(e.id)).join("") : "";
@@ -1994,6 +2054,7 @@ function mkCard(p) { const e = N[p.id]; return '<span class="mute">' + esc(MK[p.
 function wireMap() {
   const hot = ["wi-sc", "wi-sc2", "wi-mk", "wi-mk2", "wi-head-ic", "wi-fm", "wi-fm0", "wi-ct0", "wi-mv-ic", "wi-mv-lab", "wi-mv-lab0", "wi-pg", "wi-dots-ic", "wi-dots", "wi-past", "wi-cur", "wi-conn-pt", "wi-tag", "wi-bt", "wi-pi", "wi-rec", "wi-cl", "wi-mv", "wi-band"];
   map.on("click", (ev) => {
+    whyArm(ev);
     const b = [[ev.point.x - 5, ev.point.y - 5], [ev.point.x + 5, ev.point.y + 5]];
     /* the figures sit on top of every dot and line, so a click on one always opens what the figure stands for */
     let f = map.queryRenderedFeatures([[ev.point.x - 2, ev.point.y - 2], [ev.point.x + 2, ev.point.y + 2]], { layers: ICLAYERS.filter((l) => map.getLayer(l)) })[0];
@@ -2098,6 +2159,8 @@ function buildTL() {
   $("#tlPrev").onclick = () => step(-1); $("#tlNext").onclick = () => step(1);
   $("#tlStart").onclick = () => { pause(); S.free = false; $("#tlScroll").scrollLeft = 0; if (S.mode === "all") { wholeWorld(); seekAll(-70000); play(); } else { S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(EV[0]); } };
   $("#tlSpeed").onchange = (ev) => { S.speed = +ev.target.value; };
+  $("#tlWhy").onclick = () => { S.why = !S.why; $("#tlWhy").classList.toggle("on", S.why); $("#tlWhy").textContent = "Why: " + (S.why ? "on" : "off"); if (pop) pop.remove(); };
+  { const wb = $("#tlWhy"), showTip = () => { tt.innerHTML = "<b>Why</b><br>On: click anything on the map and a small box says why it happened, with a link to the full page.<br>Off: a click opens the full page."; const r = wb.getBoundingClientRect(); tt.style.display = "block"; tt.style.left = Math.max(8, r.left) + "px"; tt.style.top = Math.max(8, r.top - tt.offsetHeight - 8) + "px"; }; wb.onmouseenter = showTip; wb.onmouseleave = () => { tt.style.display = "none"; }; }
   $("#tlEven").onclick = () => { S.even = !S.even; $("#tlEven").classList.toggle("on", S.even); $("#tlEven").textContent = "Even pace: " + (S.even ? "on" : "off"); };
   { const eb = $("#tlEven"), showTip = () => { tt.innerHTML = "<b>Even pace</b><br>Off: the years run at a set rate, so the map sits still through long stretches of early history and is crowded in recent centuries.<br>On: the years run fast when little is changing on the map and slowly when much is, so about the same amount of change passes each second. It applies to &ldquo;All of history&rdquo;."; tt.style.display = "block"; tt.style.maxWidth = "300px"; const r = eb.getBoundingClientRect(); tt.style.left = Math.max(8, Math.min(innerWidth - tt.offsetWidth - 8, r.left)) + "px"; tt.style.top = Math.max(8, r.top - tt.offsetHeight - 8) + "px"; }; eb.onmouseenter = showTip; eb.onfocus = showTip; eb.onmouseleave = eb.onblur = () => { tt.style.display = "none"; tt.style.maxWidth = ""; }; }
   $("#tlEra").onclick = () => openNode(eraOf(S.year).id);
@@ -2266,12 +2329,14 @@ function init() {
   const foldTr = () => { if (!$("#tr").classList.contains("min")) $("#toggleTr").click(); if (!$("#tr2").classList.contains("min")) $("#toggleTr2").click(); };
   $("#goPlay").onclick = () => { closeIntro(); foldTr(); setMode("all", true); setTimeout(play, 500); };
   $("#goMajor").onclick = () => { closeIntro(); setProj("mercator"); setMode("major", true); play(); };
+  $("#goTour").onclick = () => { closeIntro(); setProj("mercator"); setMode("all", true); goYear(1500); setTimeout(() => tourShow(0), 400); };
+  addEventListener("resize", () => { if (tourI >= 0) tourShow(tourI); });
   $("#goFree").onclick = () => { closeIntro(); foldTr(); setMode("all", true); goYear(1500); };
   addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return; if ($("#intro").classList.contains("on")) return; if (ev.key === " ") { ev.preventDefault(); if (S.playing) { pause(); A.run = false; } else play(); } else if (ev.key === "ArrowRight") step(1); else if (ev.key === "ArrowLeft") step(-1); else if (ev.key === "+" || ev.key === "=") speedBy(1); else if (ev.key === "-" || ev.key === "_") speedBy(-1); else if (ev.key === "Escape") closeDet(); });
   addEventListener("resize", () => { if (A.ev && !A.done && !S.free) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 400); });
   if (!wide()) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
   $("#intro").classList.add("on"); $("#veil").classList.add("on");
-  window.wi = { evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
+  window.wi = { tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
   setTimeout(() => wholeWorld(25), 150);
 }
 })();

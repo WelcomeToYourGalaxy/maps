@@ -484,3 +484,13 @@ The user asked for as many state histories and border notes as possible, and an 
 - All from model knowledge, not checked against sources. More of the remaining border changes are relabellings or thin in the record, and more carry labels the notes flag as wrong.
 - Estimate given to the user: about nine more rounds at this round's pace (300 notes and 88 histories), or about eighteen at the old pace.
 - t21 checks some of the new keys.
+
+## Round sixty-six
+
+The user confirmed ten more rounds of notes and histories, and asked for a Why button, a shorter opening box and a guided tour.
+
+- **Why switch** (`#tlWhy` beside Even pace; `S.why`). While on, a click on the map opens a small box headed "Why it happened" in place of the full page. `whyArm(ev)` at the top of both click handlers sets `WHYC` to the click's place for that click only; `openEvent`, `movePopup`, `openState`, `openWar`, `openBattle`, `battlePopup` and `openEnt` return early through `whyEv`, `whyMove`, `whyState`, `whyTied`, `whyEnt`. An account shows its one-line reason and its Before text; a border change its how-and-why note; a state what came before it and how it ended (or says no history is written yet); a battle or war what it was part of. Everything else (cities, forts, records, pirate attacks, today's countries) keeps its usual popup with a line saying the record gives no reason (`WHY_NONE`, added in `popup()`). Each box links to the full page.
+- **Opening box**: one sentence, the war-dead figures and charts (`#istat`), and four buttons: Brief guided tour, then the three ways in as before. The five paragraphs and the table of keys are gone; their content is in the tour.
+- **Guided tour** (`TOUR`, `tourShow`, `tourEnd`; `#tour`, `#tourRing`): nine steps, each two or three sentences, with a ring round the part of the screen it speaks of (the modes, the timeline, Play, Why, the Key box, the search panel) and the card placed clear of it. Add a step by adding a row to `TOUR`.
+- data/moves31.js, moves32.js (150 each; 4,036 written, 2,314 left); data/states26.js, states27.js (44 each; 760 written, 758 left). From model knowledge, not checked.
+- `tests/t22.js` checks the opening box, each tour step (ring, card on screen and clear of the ring) and the Why box on a state, a border change and an account, and that with Why off a click opens the full page.
