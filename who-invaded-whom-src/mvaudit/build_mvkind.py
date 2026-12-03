@@ -1,0 +1,42 @@
+"""Writes data/mvkind.js: what kind of record each border change is, where it is not an ordinary change of hands.
+Run from who-invaded-whom-src after audit_moves.py has written mvaudit/audit.json.
+  s  the same land under a new name, a new ruling house or a new government; no land was taken from another state
+  o  the two outlines overlap: the losing state still holds this land in the border data after the change, so nothing passed
+  x  no such change happened, by what is known (the border data's outline or label is wrong here)
+  l  a real change, but the border data names the wrong state on one side
+  d  doubtful: the record is thin, or the change may not have happened as drawn
+Order of precedence when several apply: x, o, s, l, d."""
+import json, re, glob, sys
+sys.path.insert(0, 'mvaudit'); from decisions import *
+B = json.load(open('borders.json')); N = B['names']
+A = json.load(open('mvaudit/audit.json'))
+W = {}
+for f in glob.glob('data/moves*.js'):
+    for m in re.finditer(r'^"(-?\d+\|[^"]*)"\s*:\s*"((?:[^"\\]|\\.)*)"', open(f).read(), re.M): W[m.group(1)] = m.group(2)
+def lines(fn): return [l.split(' ', 1)[1].split(' ::')[0].rsplit(' ', 1)[0] if fn == 'S' else l.split(' ', 1)[1].split(' ::')[0] for l in open('mvaudit/%s.txt' % fn).read().splitlines()]
+SL, XL = lines('S'), lines('X')
+K = {}
+def put(k, c):
+    order = 'xosld'
+    if k not in K or order.index(c) < order.index(K[k]): K[k] = c
+for i, k in enumerate(SL):
+    if i not in S_KEEP: put(k, 's')
+for i, k in enumerate(XL):
+    if i in X_X: put(k, 'x')
+    elif i in X_S: put(k, 's')
+    elif i in X_L: put(k, 'l')
+    elif i in X_D: put(k, 'd')
+for k, v in A.items():
+    if v['kept'] >= 0.5: put(k, 'o')
+for k, t in W.items():
+    if k in XL: continue
+    bd = ' '.join(s for s in re.findall(r'[^.]*\.', t) if re.search(r'border data|record|relabel', s, re.I))
+    if re.search(r'relabell?ing', bd, re.I): put(k, 's')
+    elif re.search(r'doubtful|record[^.]{0,40}thin|is thin', bd, re.I): put(k, 'd')
+keys = {f"{m[0]}|{N[m[1]]}|{N[m[2]]}" for m in B['moves']}
+bad = [k for k in K if k not in keys]
+assert not bad, bad[:5]
+from collections import Counter
+print(Counter(K.values()), len(K))
+out = '/* Round seventy-six: what kind of record each border change is, where it is not an ordinary change of hands. Built by\n   mvaudit/build_mvkind.py from the outline audit (mvaudit/audit_moves.py) and hand decisions (mvaudit/decisions.py). Codes:\n   s same land under a new name or ruling house; o outlines overlap, nothing passed; x no such change happened; l real change,\n   wrong state named; d doubtful. Keys as in data/moves*.js. */\nWI.mvkind = ' + json.dumps(dict(sorted(K.items())), ensure_ascii=False, indent=0) + ';\n'
+open('data/mvkind.js', 'w').write(out)
