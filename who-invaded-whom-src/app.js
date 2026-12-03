@@ -262,6 +262,9 @@ function growSpan(i) {
   if (acc && acc.tracks) { let bd = 1e9; acc.tracks.forEach((t) => t.forEach((p) => { const dx = (p.lng - m[3]) * Math.cos(m[4] * RAD), dy = p.lat - m[4], d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; rp = p; } })); if (bd > 100) rp = null; }
   if (rp && rp.y < y0 && rp.y >= prev) t0 = Math.max(t0, Math.min(rp.y, y0 - 1));
   if (y0 - t0 < 1) return (GS[key] = null);
+  /* round seventy-five: a state with no outline the year before (a new name, such as Muscovy becoming the Tsardom of Russia in 1547)
+     has no frontier to spread from, so it appears in one step, unless a watched account's route passes its land */
+  if (or == null && !rp) return (GS[key] = null);
   return (GS[key] = { t0, y0, g: m[1] + ":" + y0 + (wev ? ":" + wev.id : ""), nr, or, si: m[1], acc, rp: rp ? [rp.lng, rp.lat] : null });
 }
 const ringsOf = (ri) => RC[ri][6].map((pg) => pg.map(ringOf));
@@ -1799,7 +1802,7 @@ function tourLay(tier) {
   const step = (st, n) => '<div class="tstep' + (n ? "" : " nr") + '">' + (n ? '<span class="tn">' + n + "</span>" : "") + "<h4>" + st[1] + "</h4><p>" + st[2] + "</p></div>";
   card.innerHTML = '<div class="tk">Guided tour<button class="btn on" id="tourEnd" type="button">Close</button></div>' +
     '<div class="tgh">Numbered: each of these has a ring with the same number on the screen.</div><div class="tgrid">' + ringed.map((x, i) => step(x[0], i + 1)).join("") + "</div>" +
-    '<div class="tgh">No number and no ring: these are about the map itself and the boxes that open from it.</div><div class="tgrid">' + plain.map((st) => step(st, 0)).join("") + "</div>";
+    '<div class="tgrid tgplain">' + plain.map((st) => step(st, 0)).join("") + "</div>";
   card.classList.add("on"); $("#veil").classList.add("on", "tourv");
   /* the panel fills the open map between the side boxes and above the timeline */
   const L = $("#key").getBoundingClientRect(), R = $("#rcol").getBoundingClientRect(), T = $("#tl").getBoundingClientRect();
@@ -1821,7 +1824,11 @@ function tourEnd() { tourI = -1; $("#tl").classList.remove("tourc"); $("#tour").
    holds in the border data in that year, worked out from its outlines. Every state is drawn, none left out or merged; a state too small
    for a pixel shows as a hairline. States are set side by side west to east in seven parts of the world and keep their place, so
    streams never cross. Built on first opening (about half a second), not at page load. */
-const HM = { built: false, zoom: 1, land: false, T: [], order: [], A: null, tot: null };
+const HMINFO = {
+  st: "<b>Share of land held by states</b><br>Each stream is as wide as that state's share of all the land held by states in that year. The streams always fill the chart from side to side, so a state's width shows how large it was next to the other states of its time, not next to the whole Earth.",
+  land: "<b>Share of all land</b><br>Each stream is as wide as that state's share of all the land on Earth outside Antarctica. The blank space at the sides is land that no state in the border data held in that year, so early centuries are mostly blank."
+};
+const HM = { built: false, zoom: 3.375, land: false, T: [], order: [], A: null, tot: null };
 const HM_PAL = ["#b9736f", "#8e9a80", "#7d94a4", "#bda598", "#9a879f", "#6f8f8a", "#a8a39b", "#c08f86", "#7f8a6c", "#93a3b3"];
 const HM_REG = ["The Americas", "Europe", "Africa", "West and Central Asia", "South Asia", "East and South-East Asia", "Oceania"];
 const HM_LAND = 134e6; /* km² of land outside Antarctica, rounded */
@@ -1896,6 +1903,8 @@ function hmAt(ev) { const r = $("#hmIn2").getBoundingClientRect(), y = hmYear(ev
 function hmInit() {
   $("#tlChart").onclick = hmOpen; $("#hmScroll").addEventListener("scroll", hmRegShow, { passive: true }); $("#hmX").onclick = hmClose; $("#hmNow").onclick = hmNow;
   $("#hmSt").onclick = () => { HM.land = false; hmDraw(); }; $("#hmLand").onclick = () => { HM.land = true; hmDraw(); };
+  /* round seventy-five: the two width buttons explain themselves in a box on hover */
+  [["#hmSt", HMINFO.st], ["#hmLand", HMINFO.land]].forEach(([s, h]) => { const b = $(s); b.addEventListener("mouseenter", (ev) => tip(h, ev.clientX, ev.clientY)); b.addEventListener("mousemove", (ev) => tip(h, ev.clientX, ev.clientY)); b.addEventListener("mouseleave", () => tip("")); });
   const zoom = (f) => { const sc = $("#hmScroll"), mid = hmYear(sc.scrollTop + sc.clientHeight / 2 - 14); HM.zoom = Math.max(0.5, Math.min(4, HM.zoom * f)); hmDraw(); sc.scrollTop = hmY(mid) + 14 - sc.clientHeight / 2; };
   $("#hmIn").onclick = () => zoom(1.5); $("#hmOut").onclick = () => zoom(1 / 1.5);
   const box = $("#hmIn2");

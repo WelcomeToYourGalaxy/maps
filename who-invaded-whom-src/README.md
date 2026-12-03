@@ -580,3 +580,11 @@ The user asked to continue with more histories and notes. Nothing else was chang
 - All from model knowledge, not checked against sources.
 - Tests run: t1, t2, t4, t6, t7, t8, t9, t10 to t23; no errors from the page (t11, t12, t14, t15 and t17 log Wikipedia and Wikimedia refusing the sandbox, or a missing file on localhost).
 - This was the last of the ten agreed rounds. Outstanding 0a (border notes) and 0 (state histories of states with border changes) are finished.
+
+## Round seventy-five
+- data/states46.js: histories for the last 33 states, the ones with no border changes (Indus Valley, Phrygia, Olmec, eight Janapadas, Zapotec, Teotihuacan, Classic Veracruz, Toltec, Amalfi, Cumans, Kanem, Orange, Nanzan, Andorra, Kongo, Monaco and the border data's "Kingdom of Monaco", Liechtenstein, San Marino, Frankfurt, Lichtenberg, Tangier, Seychelles, Micronesia, Aruba, Gaza/Hamas, Sint Maarten). Every one of the 1,551 states now has a written history; the Wikipedia fallback no longer shows for any state. From model knowledge, not checked; present states stop at mid-2026 and point to their country pages; Gaza's 2026 figures follow the Palestine country page (news of 30 November 2026). tests/t9.js still names Indus Valley Civilization and Teotihuacan; they now show as written.
+- The guided tour no longer has the heading "No number and no ring…"; the unnumbered steps sit below a thin line (.tgplain).
+- The Chart of states opens at zoom 3.375 (three presses of +), centred on the map's year.
+- Hovering "Share of land held by states" or "Share of all land" shows a box explaining it (HMINFO in app.js); their plain title tooltips were removed.
+- growSpan: a state with no outline the year before (a new name in the border data, such as Muscovy becoming the Tsardom of Russia in 1547) no longer grows in circles from its middle; it appears in one step, unless a watched account's route passes its land. Land gained by a state that already had an outline still fills in from its old frontier.
+- Tests run: t2, t9, t13, t14, t16, t22, t23, and a check of the four changes; no errors from the page.
