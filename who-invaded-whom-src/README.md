@@ -494,3 +494,12 @@ The user confirmed ten more rounds of notes and histories, and asked for a Why b
 - **Guided tour** (`TOUR`, `tourShow`, `tourEnd`; `#tour`, `#tourRing`): nine steps, each two or three sentences, with a ring round the part of the screen it speaks of (the modes, the timeline, Play, Why, the Key box, the search panel) and the card placed clear of it. Add a step by adding a row to `TOUR`.
 - data/moves31.js, moves32.js (150 each; 4,036 written, 2,314 left); data/states26.js, states27.js (44 each; 760 written, 758 left). From model knowledge, not checked.
 - `tests/t22.js` checks the opening box, each tour step (ring, card on screen and clear of the ring) and the Why box on a state, a border change and an account, and that with Why off a click opens the full page.
+
+## Round sixty-seven
+
+The user asked for the guided tour to show all its steps at once rather than one slide at a time, and for more notes and histories.
+
+- **Guided tour**: `tourShow()` now builds one panel (`#tour`, header with Close) holding all nine steps in a grid (`.tgrid`; three columns from 640px wide, two from 440px), each with a number in a circle. Every step that points at part of the screen gets a ring there (`.tring`) carrying the same number; steps about the map itself have no ring. The panel sits between the Key box and the right-hand column and above the timeline, so it covers none of the rings, and is rebuilt on resize. Escape, Close or a click on the dimmed screen ends it. Three step texts were shortened so all nine fit without scrolling at 1400×850.
+- data/moves33.js, moves34.js (150 each; 4,336 written, 2,014 left); data/states28.js, states29.js (88 together; 848 written, 670 left). From model knowledge, not checked.
+- `tests/t22.js` now checks that all nine steps show at once, that the panel is on screen without scrolling and covers no ring, and that Close ends the tour.
+
