@@ -44,6 +44,7 @@
     <select id="tlSpeed" title="Speed"><option value="0.5">Quarter speed</option><option value="1">Half speed</option><option value="2" selected>Normal speed</option><option value="4">2&times; faster</option><option value="8">4&times; faster</option><option value="16">8&times; faster</option><option value="32">16&times; faster</option></select>
     <button id="tlEven" type="button">Even pace: off</button>
     <button id="tlWhy" type="button">Why: off</button>
+    <button id="tlChart" type="button" title="Open a tall chart of every state through time, in the manner of the 1931 Histomap: time runs down the page and each coloured stream is a state, as wide as its share of the land">&#9638; Chart of states</button>
     <div class="modes"><button id="mAll" class="on" type="button" title="The years run forward and everything under way is drawn at once">All of history</button><button id="mMajor" type="button" title="The invasions that changed the most, followed one at a time">Major events, one by one</button></div>
     <button id="tlWars" type="button" title="Show the wars by death toll as labelled bars on this timeline">&#9650; Expand the deadliest wars on this timeline</button>
     <div id="tlYear"></div>
@@ -63,6 +64,7 @@
 
 <div id="about" class="card scroll full"></div><button id="aboutX" class="btn fullX" type="button">Close</button>
 <div id="method" class="card scroll full"></div><button id="methodX" class="btn fullX" type="button">Close</button>
+<div id="hm" class="card"><div id="hmHead"><div class="hmT"><h2>Chart of states through time</h2><p id="hmSub"></p></div><div class="hmB"><button class="btn on" id="hmSt" type="button" title="Each stream is as wide as the state's share of all land held by states in that year, so the streams always fill the chart">Share of land held by states</button><button class="btn" id="hmLand" type="button" title="Each stream is as wide as the state's share of all the land on Earth outside Antarctica; the blank sides are land outside every state in the border data">Share of all land</button><button class="btn" id="hmOut" type="button" title="Make the chart shorter">&minus;</button><button class="btn" id="hmIn" type="button" title="Make the chart taller, so crowded years spread out">+</button><button class="btn" id="hmNow" type="button">Go to the map's year</button><button class="btn on" id="hmX" type="button">Close</button></div></div><div id="hmReg"></div><div id="hmScroll"><div id="hmIn2"></div></div></div>
 <div id="ttip"></div>
 <div id="tourRing"></div><div id="tour" class="card"></div>
 
