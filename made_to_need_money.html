@@ -77,6 +77,20 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
 .seg{display:flex;flex-wrap:wrap;gap:.25rem}
 .seg .b{padding:.3rem .42rem;font-size:.58rem;letter-spacing:.06em}
 .khelp{font-size:.64rem;line-height:1.45;color:var(--soft);margin:.45rem 0 .1rem}
+#ktip{position:absolute;z-index:940;display:none;width:300px;max-width:calc(100% - 24px);padding:.6rem .75rem;font-size:.74rem;line-height:1.5;color:var(--ink);pointer-events:none}
+#ktip b{display:block;color:var(--gold-light);font-weight:600;margin-bottom:.25rem}
+#charts{display:grid;grid-template-columns:1.85fr 1fr;gap:.2rem 1.6rem;margin:.5rem 0 .2rem;align-items:start}
+#charts h3{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .25rem;font-weight:600}
+#charts table{border-collapse:collapse;width:100%;font-size:.7rem;color:var(--ink)}
+#charts th{text-align:left;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:.2rem .35rem;border-bottom:1px solid var(--line);vertical-align:bottom}
+#charts td{vertical-align:top;padding:.26rem .35rem;border-bottom:1px solid rgba(212,175,55,.12);line-height:1.36}
+#charts td:first-child{color:var(--gold-light);font-weight:600}
+#charts .cnt td:first-child,#charts th{white-space:nowrap}
+#charts .cnt td:last-child{width:58%}
+#charts td.n,#charts th.n{text-align:right;white-space:nowrap}
+#charts tr.tot td{border-top:1px solid var(--line)}
+#charts .note{font-size:.66rem;line-height:1.4;color:var(--soft);margin:.35rem 0 0}
+@media (max-width:900px){#charts{grid-template-columns:1fr}}
 
 /* timeline, bottom */
 #tl{left:12px;right:12px;bottom:12px;border-color:var(--line)}
@@ -95,7 +109,7 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
 
 /* intro and full boxes */
 #veil{position:absolute;inset:0;z-index:950;background:rgba(0,0,0,.6);display:none}
-#intro{z-index:960;top:50%;left:50%;transform:translate(-50%,-50%);width:1120px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:1.4rem 1.7rem 1.3rem}
+#intro{z-index:960;top:50%;left:50%;transform:translate(-50%,-50%);width:1240px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:1.4rem 1.7rem 1.3rem}
 #intro h2,.full h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.8rem;font-weight:600;line-height:1.14;margin-bottom:.6rem}
 #intro p,.full p,.full li,#intro li{color:var(--ink);font-size:.84rem;line-height:1.56;margin-bottom:.55rem}
 #intro p b,.full p b{color:var(--gold-light);font-weight:600}
@@ -141,7 +155,11 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
   #intro .go{margin-top:.55rem}
 }
 @media (max-height:780px){
-  #intro p,#intro li{font-size:.74rem;line-height:1.4}
+  #intro p,#intro li{font-size:.72rem;line-height:1.38}
+  #charts table{font-size:.66rem}
+  #charts td{padding:.18rem .35rem;line-height:1.3}
+  #charts .note{font-size:.62rem;margin-top:.25rem}
+  #intro .go{margin-top:.4rem}
 }
 @media (max-width:1000px){
   #intro{padding:1rem 1.2rem .9rem}
@@ -152,6 +170,7 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
   #intro{padding:.85rem 1.1rem .75rem}
   #intro h2{font-size:1.3rem}
   #intro p,#intro li{font-size:.69rem;line-height:1.36;margin-bottom:.28rem}
+  #charts table{font-size:.63rem}
   #parts .est,#intro .mapped{font-size:.66rem}
 }
 @media (max-width:820px){
@@ -185,11 +204,10 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
         <p class="khelp" id="kMapped"></p>
         <div class="kh">Background</div>
         <div class="seg" id="basemap">
-          <button class="b on" type="button" data-base="land">Plain</button>
+          <button class="b on" type="button" data-base="atlas">Atlas</button>
+          <button class="b" type="button" data-base="land">Plain</button>
           <button class="b" type="button" data-base="night">Bioluminescent</button>
-          <button class="b" type="button" data-base="atlas">Atlas</button>
           <button class="b" type="button" data-base="jurassic">Jurassic</button>
-          <button class="b" type="button" data-base="sat">Satellite</button>
           <button class="b" type="button" data-base="hell">Hell</button>
         </div>
         <div class="kh">View</div>
@@ -201,7 +219,6 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
         <div class="kh">Read</div>
         <div class="seg">
           <button class="b" id="bList" type="button">All entries</button>
-          <button class="b" id="bBig" type="button">The big picture</button>
           <button class="b" id="bPlay" type="button">The strategy</button>
           <button class="b" id="bAbout" type="button">About</button>
           <button class="b" id="bMethod" type="button">Method</button>
@@ -228,24 +245,21 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
       <div id="tlScroll"><div id="tlTrack"></div></div>
     </div>
 
+    <div id="ktip" class="pane"></div>
     <div id="veil"></div>
     <div id="intro" class="pane sc">
       <h2>How was everyone made to need money?</h2>
       <p>For most of history a household with land, water and neighbours could feed, clothe and house itself, and used money rarely or never. A household like that has no reason to work for anyone else. Those were matters for anyone who wanted workers for a mine or a plantation, crops to export, or an army supplied. How such households came to need money depends on where money itself came from, and on who was in control of it once it existed.</p>
       <p>Historians and economists give three accounts of where money came from: out of trade, out of records of debt, or out of rulers' demands for payment. The map follows all three. Where money grew out of trade, whoever held the goods, held the power. Where it grew out of debt records, it was whoever kept the books over whoever owed. Where rulers made it, they made people owe it, in taxes payable only in the ruler's money, closed off the other ways to live, and used force on those who refused.</p>
-      <p><b>Was money ever only a convenience?</b> Economists usually say money began as a handier way to trade. The record shows no date when it stopped being a convenience and became a means of control, because in the earliest cases the two arrive together. The first accounts were kept by Mesopotamian temples that people owed, and the first coins carried the stamp of the kings and cities that issued them and gained the most from them. The clearest case of money arising with no one in charge, cigarettes in a wartime prison camp, still depended on supplies from outside, and the first body there able to issue notes tried to fix prices. Convenience shows most among the people who used money: the economist Polly Hill found that cocoa farmers in southern Ghana moved, bought land and built businesses with their earnings by their own choice from the 1890s on. So the line falls between using money and creating it. Many people took up money because it helped them. The question for each money is who created it, and for what.</p>
-      <p><b>Who made each money, and for what?</b> The map surveys <span id="nAll"></span> cases of a money being created or replaced, and sorts each one twice: by which of the three accounts it fits, and by who made it. <b>Made for control</b> means the maker had power over the people who used it: a ruler, a temple, a bank, a company or an occupying government. <b>Made by a peaceful community</b> means the people who used it made it, or a body that answered to them did, and nobody was forced to take it. <span id="tally"></span></p>
-      <ol id="parts"></ol>
-      <p class="mapped" id="mapped"></p>
+      <p><b>Who made each money, and for what?</b> The map surveys <span id="nAll"></span> cases of a money being created or replaced, and sorts each one twice: by which of the three accounts it fits, and by who made it. <b>Made for control</b> means the maker had power over the people who used it: a ruler, a temple, a bank, a company or an occupying government. <b>Made for convenience by a peaceful community</b> means the people who used it made it, or a body that answered to them did, and nobody was forced to take it. <span id="tally"></span></p>
+      <div id="charts"></div>
       <div class="go">
         <button class="b on" id="goFree" type="button">Open the map &#8250;</button>
-        <button class="b" id="goBig" type="button">The big picture</button>
         <button class="b" id="goPlay" type="button">The strategy</button>
       </div>
     </div>
     <div id="about" class="pane full sc"></div>
     <div id="method" class="pane full sc"></div>
-    <div id="big" class="pane full sc"></div>
     <div id="play" class="pane full sc"></div>
   </div>
 </div>
@@ -256,7 +270,7 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
 const NOW = 2026;
 /* the three accounts: [name, what it means, best estimate of how often it holds, colour variable] */
 const KIND = {
-  pT: ["1. Out of trade: power to whoever held the goods", "Where money grew out of trade, whatever people traded with had to be mined, grown, gathered or shipped. Whoever controlled that supply decided how much there was, who got it first and what it would buy.", "Best estimate: about 1 in 10 of all currencies ever made, mostly before 1900.", "--cT", "Best estimate: about 1 in 10 currencies ever made"],
+  pT: ["1. Out of trade: power to whoever held the goods", "Where money grew out of trade, two kinds of holder gained. Whatever served as money had to be mined, grown, gathered or shipped, and whoever controlled that supply decided how much there was and who got it first. And whoever already held the most goods to trade had the most to gain from a common money, because it let them sell more widely and build up wealth faster than people with little to sell.", "Best estimate: about 1 in 10 of all currencies ever made, mostly before 1900.", "--cT", "Best estimate: about 1 in 10 currencies ever made"],
   pC: ["2. Out of debt records: power to whoever kept the books", "Where money began as records of who owed what, whoever kept the records could collect on them, cancel them, trade them, and in time create new money by writing a new loan.", "Best estimate: few currencies by count, but about 97 percent of money by amount today, as bank deposits.", "--cC", "Best estimate: few currencies, but 97 percent of money today"],
   p1: ["3. Out of rulers' demands: power to whoever issued it", "Where rulers made money, they issued it, decided what counted as payment, demanded taxes in it, and could replace it with a new one.", "Best estimate: about 9 in 10 of all currencies ever made, including all 568 official currencies created since 1850.", "--c1", "Best estimate: about 9 in 10, and all 568 official ones since 1850"]
 };
@@ -617,7 +631,92 @@ const EV = [
 {y:[2014,2026], d:"2014 to today", k:"China: the digital yuan", t:"A central bank issues money it can program", p:"Shenzhen and other pilot cities, China", c:"p1", n:"ctl", v:"ok", z:4,
  pts:[[22.5431,114.0579,"Shenzhen, a pilot city since 2020"]],
  h:`<p>The People's Bank of China, the country's central bank, began researching a digital form of its currency in 2014, and the State Council approved its development in 2017. Testing started in April 2020 in Shenzhen, Suzhou, Chengdu and Xiong'an. The digital yuan is issued by the central bank, as cash is, and is held in a wallet on a phone. By the end of 2021 the trial had 261 million users, who had made 13.8 billion dollars' worth of payments. The bank says it limits how far it tracks individuals, under a principle it calls "controllable anonymity": the most basic wallet needs only a phone number and is capped at a balance of 10,000 yuan. The money can also be given rules. On 12 October 2020, 50,000 lottery winners in one Shenzhen district each received 200 digital yuan that were programmed to expire six days later, to push them to spend. Critics say it gives the government a new means of watching people and their payments. Notes and coins could be issued and cancelled, but the issuer could not see them change hands or set conditions on them. With this form of money the issuer can do both.</p>`,
- s:[["Wikipedia: Digital renminbi", W+"Digital_renminbi"]]}
+ s:[["Wikipedia: Digital renminbi", W+"Digital_renminbi"]]},
+
+{y:[693,699], d:"693 to 699", k:"The caliph's dinar", t:"A caliph replaces two empires' coins with his own", p:"Damascus, Umayyad Caliphate", c:"p1", n:"ctl", v:"deb", z:5,
+ pts:[[33.5138,36.2765,"Damascus"]],
+ h:`<p>Until the 690s the Umayyad caliphate, which ruled from Damascus, used other rulers' coins. Syria and Egypt used the gold solidus of the Byzantine Empire, which had governed them before the Arab conquest, and the eastern provinces used the silver coins of the fallen Sasanian kings of Persia. In 693 the caliph Abd al-Malik introduced an Islamic gold coin, the dinar, in place of the solidus. The first dinars showed the caliph himself as the community's spiritual leader and supreme military commander. In 696 or 697 the images were removed and the coins carried only quotations from the Qur'an and statements of the faith, and in 698 or 699 the silver dirhams of the east were changed in the same way and lost the portrait of the Sasanian king. One Byzantine chronicler says the emperor Justinian II went back to war because he refused to accept tribute in the new coins, though scholars doubt the report. Around 700 Arabic also replaced Greek as the language of the government's records in Syria. The reform put the caliph's name and creed on the money in place of two foreign rulers', as one of several measures that brought the administration of the conquered lands under the caliph's own control.</p>`,
+ s:[["Wikipedia: Abd al-Malik ibn Marwan", W+"Abd_al-Malik_ibn_Marwan"]]},
+
+{y:[1294,1294], d:"1294", k:"Persia: paper money fails", t:"A Mongol ruler copies China's paper money, and his subjects refuse it", p:"Persia (the Ilkhanate)", c:"p1", n:"ctl", v:"ok", z:5,
+ pts:[[38.0800,46.2919,"Tabriz, Persia"]],
+ h:`<p>In 1294 Gaykhatu, the Mongol ruler of Persia, tried to introduce paper money in his khanate in order to control the treasury. The notes copied those of Kublai Khan's China so closely that they carried Chinese words. The attempt was a complete failure, and Gaykhatu was assassinated shortly afterwards. The same kind of note was circulating in China at the time, where the Khan's government required everyone to accept it. In Persia a ruler printed the same notes to control his treasury and was unable to make his subjects take them.</p>`,
+ s:[["Wikipedia: Jiaochao", W+"Jiaochao"]]},
+
+{y:[1720,1721], d:"1720 to 1721", k:"France: John Law's bank", t:"A private bank prints France's money and turns the king's debts into paper", p:"Paris, France", c:"pC", n:"ctl", v:"ok", z:5,
+ pts:[[48.8660,2.3400,"Paris"]],
+ h:`<p>The Scottish financier John Law founded a bank in France that issued paper notes and became the country's first central bank. He also ran the Mississippi Company, which traded with France's colonies. Shares in the company had a face value of 500 livres and could be paid for entirely with government debt, so people the king owed became shareholders in Law's company. Demand for the shares called for more bank notes, and the profits on them were paid out in notes. In February 1720 the company took over the bank, and the two became practically the same thing. The shares peaked at 10,000 livres. As holders sold, the amount of money suddenly doubled, and in January 1720 prices were rising by 23 percent a month. During 1720 Law cut the value of the shares in stages and reduced the bank's notes to half their face value. The shares stood at 1,000 livres by December 1720 and 500 by September 1721. Law was dismissed and left France. One man's bank had been given the power to print the country's money. It used that power to convert the state's debts into shares, and the people left holding the notes lost half their value within the year.</p>`,
+ s:[["Wikipedia: Mississippi Company", W+"Mississippi_Company"]]},
+
+{y:[1861,1865], d:"1861 to 1865", k:"The Confederate dollar", t:"Money that promised payment only if the war was won", p:"Richmond, Confederate States", c:"p1", n:"ctl", v:"ok", z:5,
+ pts:[[37.5407,-77.4360,"Richmond, the Confederate capital"]],
+ h:`<p>The Confederate States began issuing their own paper dollars in April 1861, at the start of the American Civil War. The notes were backed by no gold, silver or other asset. Most of them carried a promise to pay the bearer six months after a peace treaty between the Confederate States and the United States was ratified, which meant they would be honoured only if the Confederacy survived. About 1.7 billion dollars of them were issued. By October 1863 a soldier's monthly pay of 11 dollars bought what 1 dollar had bought when the war began. A Confederate dollar was worth six cents in gold at the end of 1863 and three cents in September 1864. By the end a bar of soap could cost 50 dollars and a suit of clothes 2,700, and when the Confederacy ceased to exist its money lost all value. A government paid its soldiers and suppliers with a promise that depended on its own survival, and the people who had accepted that promise were left with nothing when the government fell.</p>`,
+ s:[["Wikipedia: Confederate States dollar", W+"Confederate_States_dollar"]]},
+
+{y:[1902,1945], d:"1902 to 1945", k:"Korea: the yen", t:"A Japanese bank's notes replace Korea's currency before the annexation", p:"Seoul, Korea", c:"p1", n:"ctl", v:"ok", z:5,
+ pts:[[37.5665,126.9780,"Seoul"]],
+ h:`<p>From 1902 a Japanese commercial bank, the Dai-Ichi Bank, issued banknotes in Korea, in yen, redeemable in Japanese currency at any of its Korean branches. In 1909 a central bank, the Bank of Korea, was founded in Seoul, and its notes were only slightly altered versions of the Dai-Ichi notes. In 1910 Japan took control of Korea and the bank was renamed the Bank of Chōsen. The Korean yen was fixed at one to one with the Japanese yen and replaced Korea's own currency, the won, which stayed in use beside it only until 1910. The yen remained Korea's money until Japan's defeat in 1945, when it was replaced by separate currencies in the north and the south. A foreign bank's notes were circulating in Korea eight years before the country was annexed, so that by the time Japan took over the government, Korea's money was already issued on Japanese terms.</p>`,
+ s:[["Wikipedia: Korean yen", W+"Korean_yen"]]},
+
+{y:[1921,1924], d:"1921 to 1924", k:"Germany: hyperinflation", t:"A government prints until its money is worth nothing, then issues a new one", p:"Germany", c:"p1", n:"ctl", v:"deb", z:5,
+ pts:[[51.4556,7.0116,"The Ruhr, occupied in January 1923"]],
+ h:`<p>Germany paid for the First World War mainly by borrowing, and owed 156 billion marks by 1918. In 1921 the victors set reparations of about 50 billion gold marks. From August 1921 the central bank, the Reichsbank, bought foreign currency with newly printed marks at any price. German officials said this was to pay reparations; British and French experts said it was meant to ruin the currency and escape both the reparations and budget reform. When France and Belgium occupied the Ruhr industrial region in January 1923, the government paid the striking workers there by printing more. A dollar cost about 90 marks in early 1921, 7,400 in December 1922 and 4.2 trillion in November 1923. With official money failing, towns, savings banks and companies printed emergency notes of their own, called Notgeld, in denominations that reached trillions of marks. Inflation cancelled most of the state's domestic war debt, which it repaid in worthless marks, and wiped out the claims of savers and lenders. On 16 November 1923 a new currency, the Rentenmark, replaced the old at one for a trillion, and in 1924 the Reichsbank banned further local issues. Historians still dispute how much reparations were to blame. The body that issued the money printed it until its own debts had disappeared along with its citizens' savings, and then replaced the currency and ended the local ones.</p>`,
+ s:[["Wikipedia: Hyperinflation in the Weimar Republic", W+"Hyperinflation_in_the_Weimar_Republic"],["Wikipedia: Notgeld", W+"Notgeld"]]},
+
+{y:[1929,1931], d:"1929 to 1931", k:"Germany: the Wära", t:"A private money reopens a coal mine, and the finance ministry bans it", p:"Erfurt and Schwanenkirchen, Germany", c:"pT", n:"com", f:"hit", fn:"Banned by the German finance ministry, 30 October 1931", v:"ok", z:6,
+ pts:[[50.9848,11.0299,"Erfurt: the Wära agency"],[48.8409,12.9607,"Deggendorf district: the Schwanenkirchen mine"]],
+ h:`<p>In October 1929 Hans Timm and Helmut Rödiger, followers of the economist Silvio Gesell, set up an agency in Erfurt to circulate a money called the Wära. One Wära was worth one Reichsmark. Each note lost 1 percent of its value every month unless its holder bought a small stamp and stuck it on, which gave holders a reason to spend the notes. By 1931 more than 1,000 businesses across Germany belonged to the agency. Its best-known use was at Schwanenkirchen in Bavaria, where the engineer Max Hebecker had bought a bankrupt coal mine for 8,000 Reichsmarks. The agency's backers lent him 50,000 Reichsmarks, mostly in Wära, and the mine reopened in 1931 with 45 workers, later 60, who received two-thirds of their wages in Wära. A court declined to prosecute Hebecker for issuing banknotes without authority, saying it could find no punishable act. On 30 October 1931 the national finance ministry banned the Wära anyway. Businesses and workers had agreed among themselves to use this money and no one was made to take it. No court found it unlawful, and the ministry that controlled the national currency ended it within two years.</p>`,
+ s:[["Wikipedia: Wära", W+"W%C3%A4ra"]]},
+
+{y:[1942,1945], d:"1942 to 1945", k:"Japanese invasion money", t:"An occupying army seizes people's money and pays in its own", p:"Philippines, Malaya, Burma and the Dutch East Indies", c:"p1", n:"ctl", v:"ok", z:3,
+ pts:[[14.5995,120.9842,"Manila"],[1.3521,103.8198,"Singapore"],[21.9588,96.0891,"Mandalay, Burma"],[-6.2088,106.8456,"Jakarta (Batavia), Dutch East Indies"]],
+ h:`<p>As Japan conquered south-east Asia it replaced the money of each territory with notes of its own. Its troops entered Manila on 2 January 1942, took Singapore on 15 February, held the Dutch East Indies by 9 March and took Mandalay in Burma on 21 May. Starting in the Philippines, the Japanese military seized hard currency from governments and from individuals, and paid out locally printed notes that carried a military proclamation. A Southern Development Bank was set up in February 1942 to issue them. The amount outstanding rose from more than 470 million in December 1942 to more than 13 billion in March 1945, and the denominations climbed with the inflation: a 500-peso note in the Philippines in 1944 and 1,000-peso and 1,000-dollar notes in the Philippines and Malaya in 1945. Filipinos called it "Mickey Mouse money". When Japan was defeated the notes became worthless at once, and tons of them were burned. An association of Filipino holders sued for compensation in 1967 and lost, and no individual holder has ever been paid. The occupier took the money people already had and issued its own in exchange. It printed as much as it needed, and the entire loss stayed with the people who had been made to use it.</p>`,
+ s:[["Wikipedia: Japanese invasion money", W+"Japanese_invasion_money"]]},
+
+{y:[1944,1944], d:"1944", k:"Bretton Woods", t:"Forty-four countries tie their money to the dollar", p:"Bretton Woods, New Hampshire", c:"p1", n:"ctl", v:"ok", z:5,
+ pts:[[44.2581,-71.4412,"Mount Washington Hotel, Bretton Woods"]],
+ h:`<p>From 1 to 22 July 1944, with the Second World War still being fought, delegates from 44 Allied countries met at the Mount Washington Hotel in Bretton Woods, New Hampshire, to agree on how money would work between countries after the war. The British economist John Maynard Keynes proposed a new world currency, the bancor, run by an international central bank that could create it. The United States objected, and its negotiator, Harry Dexter White, rejected the plan in favour of a fund holding a fixed pool of national currencies and gold. Under the system that was adopted, every member fixed its currency to the United States dollar, within 1 percent, and the United States promised foreign governments and central banks gold for dollars at 35 dollars an ounce. The United States held two-thirds of the world's gold at the time. The dollar took over gold's role in international finance and became the standard against which every other currency was measured. A proposal for a money that no single country issued was on the table, and the country with most of the gold turned it down in favour of its own currency.</p>`,
+ s:[["Wikipedia: Bretton Woods system", W+"Bretton_Woods_system"]]},
+
+{y:[1945,1946], d:"1945 to 1946", k:"Hungary: the pengő", t:"The worst inflation on record ends with a new currency", p:"Budapest, Hungary", c:"p1", n:"ctl", v:"ok", z:5,
+ pts:[[47.4979,19.0402,"Budapest"]],
+ h:`<p>Hungary came out of the Second World War with its economy destroyed, large reparations to pay and little tax revenue. Its national bank was practically under the government's control and issued money to match whatever the budget required, and the occupying Soviet army issued military money of its own. In 1946 prices at one stage doubled about every 15 hours. The largest note put into circulation, on 11 July 1946, had a face value of 100 quintillion pengő, a 1 followed by 20 zeros, and was worth about 20 American cents. From January 1946 the government kept its own accounts in a separate unit that was adjusted for inflation, the tax pengő, and from July made bills in that unit legal tender. On 1 August 1946 a new currency, the forint, replaced the pengő at a rate of 400 octillion to one, a 4 followed by 29 zeros. The government printed to cover its bills, and protected its own income with an inflation-proof unit while ordinary holders of pengő lost everything they held in it.</p>`,
+ s:[["Wikipedia: Hungarian pengő", W+"Hungarian_peng%C5%91"]]},
+
+{y:[1973,2026], d:"1973 to today", k:"Time banks", t:"An hour of help is the unit, whoever gives it", p:"Japan, then 34 countries", c:"pC", n:"com", f:"alive", fn:"Still running in dozens of countries, on a small scale", v:"ok", z:4,
+ pts:[[35.6762,139.6503,"Japan: the first time bank, 1973"]],
+ h:`<p>In 1973 Teruko Mizushima founded the Volunteer Labour Bank in Japan, which is credited as the world's first time bank. It had about 2,600 members by 1978 and more than 3,800 in 262 branches by 1983. In a time bank a member who spends an hour helping another earns one credit and can spend it on an hour of someone else's help, and every hour counts the same whatever the work or the skill. The credits pay no interest and do not expire. In the United States Edgar Cahn gave the credits the name Time Dollars in a book of 1992. In Japan a system called Fureai kippu, started in 1995, gives credits for hours of care for elderly people; the credits can be saved for one's own old age or sent to a parent in another town, and surveys found that elderly people preferred helpers paid this way to helpers paid in yen. Time banks have been set up in 34 countries. Counts of them disagree: for the United States one figure is at least 500 and another is 276. A time bank is a record of what members owe one another, kept by the members, with nothing to be gained from issuing it. Time banks have lasted fifty years and spread widely, and they remain small groups working beside the national currency.</p>`,
+ s:[["Wikipedia: Time-based currency", W+"Time-based_currency"],["Wikipedia: Fureai kippu", W+"Fureai_kippu"]]},
+
+{y:[2006,2026], d:"2006 to today", k:"BerkShares", t:"A region's own notes, sold at local banks", p:"The Berkshires, Massachusetts", c:"pT", n:"com", f:"alive", fn:"Still running, with fewer banks and shops each year", v:"ok", z:6,
+ pts:[[42.1959,-73.3621,"The Berkshires, Massachusetts"]],
+ h:`<p>BerkShares were launched on 29 September 2006 in the Berkshire region of Massachusetts by BerkShares Inc., a local body, with help from the Schumacher Center for a New Economics. Residents exchange dollars for BerkShares at local bank offices and spend them at shops and firms in the region that have agreed to take them. For years a BerkShare cost 95 cents, which gave shoppers a 5 percent discount for buying locally; by 2024 the rate was one for one, and a business changing BerkShares back into dollars paid a fee of 1.5 percent. More than 10 million BerkShares had been issued by February 2020. Participation has been shrinking steadily: four banks with sixteen branches took part in 2013, three banks with nine branches in 2020 and two banks with six offices in 2024, and the number of businesses fell from around 400 to just over 300. The notes are made by a body its users run and nobody is required to accept them. They exist only as dollars exchanged at a bank, and the number of banks and businesses taking part keeps falling.</p>`,
+ s:[["Wikipedia: BerkShares", W+"BerkShares"]]},
+
+{y:[2007,2019], d:"2007 to 2019", k:"The Totnes pound", t:"A town's pound ends when cash does", p:"Totnes, Devon, England", c:"pT", n:"com", f:"faded", fn:"Ended in 2019 as cash use fell", v:"ok", z:7,
+ pts:[[50.4319,-3.6850,"Totnes"]],
+ h:`<p>The Totnes pound went into circulation in March 2007 in the Devon town of Totnes developed by Rob Hopkins and Naresh Giangrande as part of the Transition Towns movement, of which Totnes was a pioneer. A Totnes pound was worth one pound sterling and was backed by sterling held in a bank account. More than 120 businesses accepted it in 2014, and more than 12,000 pounds' worth was issued. It ended on 30 June 2019 because use had declined, partly as people stopped paying in cash. It was made by residents for their own town and nobody had to take it. The amount issued was counted in thousands of pounds, and it stopped when the paper cash it relied on fell out of daily use.</p>`,
+ s:[["Wikipedia: Totnes pound", W+"Totnes_pound"]]},
+
+{y:[2012,2021], d:"2012 to 2021", k:"The Bristol Pound", t:"A city currency its mayor was paid in", p:"Bristol, England", c:"pT", n:"com", f:"faded", fn:"Wound up between 2020 and 2021 after use declined", v:"ok", z:7,
+ pts:[[51.4545,-2.5879,"Bristol"]],
+ h:`<p>The Bristol Pound was launched on 19 September 2012 by a not-for-profit company working with the Bristol Credit Union. Every Bristol pound was backed by one pound sterling held on deposit, and it existed both as paper notes and as electronic balances. Bristol became the first city in the United Kingdom where local taxes and business rates could be paid in a local currency, and the mayor, George Ferguson, took his whole salary of 51,000 pounds in it. About 1 million had been issued by June 2015, and 5 million had been spent by late 2017, by which time use was falling. The electronic scheme stopped in August 2020, the notes were withdrawn that September, and the last date for exchanging them passed in December 2021. This was a community currency with unusual official support, accepted by the city council for taxes. It still lasted under ten years, always as sterling under another name, and closed when too few people used it.</p>`,
+ s:[["Wikipedia: Bristol Pound", W+"Bristol_Pound"]]},
+
+{y:[2013,2026], d:"2013 to today", k:"The eusko", t:"Europe's largest local currency", p:"Northern Basque Country, France", c:"pT", n:"com", f:"alive", fn:"Still running, with 4.5 million in circulation", v:"ok", z:7,
+ pts:[[43.4929,-1.4748,"Bayonne, Northern Basque Country"]],
+ h:`<p>The eusko was first issued on 31 January 2013 in the Basque region of south-western France, by a non-profit association. One eusko is worth one euro. It is described as the biggest local currency in Europe, with 4.5 million euskos in circulation in 2025. That is the upper limit of what a money made by its own users has reached in Europe after twelve years. The euro area's money is counted in trillions, so the largest community currency on the continent amounts to less than one-millionth of the official one, and its value is fixed to the euro's.</p>`,
+ s:[["Wikipedia: Eusko", W+"Eusko"]]},
+
+{y:[2014,2026], d:"2014 to today", k:"Tether", t:"A private company issues dollars of its own", p:"British Virgin Islands (company registration)", c:"pC", n:"ctl", v:"ok", z:5,
+ pts:[[18.4286,-64.6185,"British Virgin Islands, where Tether's parent company is registered"]],
+ h:`<p>On 6 October 2014 a company called Tether issued the first units of a digital token meant to be worth exactly one United States dollar each. The company belongs to a holding registered in the British Virgin Islands and is owned by iFinex, which also runs a cryptocurrency exchange. Its terms long stated that every token was "always backed 1-to-1, by traditional currency held in our reserves". In October 2021 a United States regulator fined it 41.6 million dollars, finding that the claim had been inaccurate and that full reserves had been held on only 27.6 percent of days between 2016 and 2018. Earlier that year the company and its affiliates paid 18.5 million dollars to settle a case brought by New York's attorney general, without admitting wrongdoing. The company changed its terms in 2019 to say the tokens are backed by its reserves, which now consist largely of United States government debt. About 184.6 billion dollars' worth of tokens were in issue in mid-2026, and the company reported profits of about 13 billion dollars for 2024. Tether is a record of what a private company says it owes, circulating as dollars. One firm creates it, holds the reserves and keeps the profit.</p>`,
+ s:[["Wikipedia: Tether (cryptocurrency)", W+"Tether_(cryptocurrency)"]]},
+
+{y:[2017,2024], d:"2017 to 2024", k:"Venezuela: the petro", t:"A government invents a digital currency and orders its use", p:"Caracas, Venezuela", c:"p1", n:"ctl", v:"ok", z:5,
+ pts:[[10.4806,-66.9036,"Caracas"]],
+ h:`<p>On 3 December 2017, in a televised address, President Nicolás Maduro of Venezuela announced a state digital currency, the petro, which he said would be backed by the country's oil, gasoline, gold and diamonds. The government's paper set one petro equal to one barrel of oil from a named district, where reporters found no oil activity, and the news agency Reuters found no way to convert petros into the national currency. The government said a sale in early 2018 raised 3.3 billion dollars, a figure no independent audit confirmed. The United States banned its citizens from dealing in it from 19 March 2018. In 2018 the government allowed the petro for almost any payment, and from January 2020 it made payment in petros compulsory for government document services and for aviation fuel on international flights. On 15 January 2024 it shut the petro down and liquidated what remained. A government created a currency by announcing it, stated a backing that could not be checked, and required its use for services only the government provides. The currency existed for six years, for as long as the government maintained it.</p>`,
+ s:[["Wikipedia: Petro (token)", W+"Petro_(token)"]]}
 ];
 
 /* ---------------------------------------------------------------- helpers */
@@ -626,7 +725,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",
 const yl = (y) => y < 0 ? Math.abs(y) + " BCE" : String(y);
 EV.sort((a, b) => a.y[0] - b.y[0] || a.y[1] - b.y[1]);
 EV.forEach((e, i) => { e.id = i; });
-const S = { cur: -1, off: new Set(), offN: new Set(), list: false, base: "land", proj: "globe" };
+const S = { cur: -1, off: new Set(), offN: new Set(), list: false, base: "atlas", proj: "globe" };
 const small = () => window.innerWidth <= 820;
 const shown = () => EV.filter((e) => !S.off.has(e.c) && !S.offN.has(e.n));
 const col = (c) => "var(" + KIND[c][3] + ")";
@@ -636,7 +735,7 @@ const cnt = (f) => EV.filter(f).length;
 const pct = (a, of) => Math.round(a / (of || EV.length) * 100);
 const T = { all: EV.length, ctl: cnt((e) => e.n === "ctl"), com: cnt((e) => e.n === "com"), late: cnt((e) => e.n === "com" && e.y[0] >= 1900),
   hit: cnt((e) => e.f === "hit"), faded: cnt((e) => e.f === "faded"), alive: cnt((e) => e.f === "alive") };
-const MAPPED = "The shares are of the " + T.all + " cases mapped here, which are a small sample of all the monies ever made. Governments alone have issued 568 official currencies since 1850, and only a handful of those are on the map. The big picture explains how the cases were chosen.";
+const pre = (n) => cnt((e) => e.y[0] < 1900 && (!n || e.n === n));
 
 /* Marker colours for each background, picked to stand out on it: [trade, debt records, rulers, outline] */
 const PAL = {
@@ -644,7 +743,6 @@ const PAL = {
   night:    ["#C4A9D6", "#8EC3DE", "#EFE8DA", "#02040C"],
   atlas:    ["#C7A1BE", "#8FC4DA", "#F2EEE4", "#10141A"],
   jurassic: ["#D7C7E3", "#9FD0E0", "#F1E9DA", "#12160E"],
-  sat:      ["#C7A1BE", "#8FC4DA", "#F2EEE4", "#10141A"],
   hell:     ["#A9B8A0", "#9DB8CC", "#E8DCCB", "#0A0405"]
 };
 
@@ -715,7 +813,8 @@ const JURASSIC = {
   depth: { "hillshade-method": "standard", "hillshade-illumination-direction": 315, "hillshade-illumination-anchor": "map",
     "hillshade-highlight-color": "rgba(240,236,222,0.04)", "hillshade-shadow-color": "rgba(12,18,10,0.55)", "hillshade-accent-color": "rgba(12,18,10,0)", "hillshade-exaggeration": 0.6 }
 };
-const PLATE = { url: "https://welcometoyourgalaxy.github.io/maps/invasion-of-nonhumans-atlas-plate.webp?v=1",
+/* This map's own copy of the painted plate, its cartouche repainted to read "Made to Need Money Map"; kept beside this page in the maps repo. */
+const PLATE = { url: "https://welcometoyourgalaxy.github.io/maps/made-to-need-money-atlas-plate.webp?v=1",
   fallback: "https://welcometoyourgalaxy.github.io/culprits/atlas-plate.webp?v=207", top: 85.05112877980659, bottom: -80.55, fadeIn: 3, fadeOut: 5 };
 const toPng = async (cv) => (cv.convertToBlob ? await cv.convertToBlob({ type: "image/png" }) : await new Promise((r) => cv.toBlob(r, "image/png"))).arrayBuffer();
 const canvas = (w, h) => (typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(w, h) : Object.assign(document.createElement("canvas"), { width: w, height: h }));
@@ -866,16 +965,7 @@ const BASES = {
         { id: "b-hell-name-country", type: "symbol", source: "b-osm", "source-layer": "place", maxzoom: 8, filter: kind(["country"]),
           layout: { "text-field": nm, "text-font": F.bold, "text-size": zs(1, 10, 3, 13, 6, 17), "text-transform": "uppercase", "text-letter-spacing": 0.26, "text-max-width": 7 }, paint: Object.assign({ "text-color": N.country }, halo(N.halo, 1.3)) }
       ] };
-  },
-  sat: () => ({
-    sources: { "b-s2": { type: "raster", tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg"], tileSize: 256, maxzoom: 14,
-        attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)' }, "b-esri": ESRI },
-    layers: [
-      { id: "b-sat-sheet", type: "background", paint: { "background-color": "#0B1017" } },
-      { id: "b-sat-s2", type: "raster", source: "b-s2", maxzoom: 13.25, paint: { "raster-brightness-min": 0.02, "raster-brightness-max": 0.92, "raster-saturation": 0.12, "raster-contrast": 0.06 } },
-      { id: "b-sat-close", type: "raster", source: "b-esri", minzoom: 12.5, paint: { "raster-brightness-min": 0.02, "raster-brightness-max": 0.92, "raster-saturation": 0.12, "raster-contrast": 0.06,
-        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 12.5, 0, 13.25, 1] } }
-    ] })
+  }
 };
 
 const pin = (id) => ["==", ["get", "id"], id];
@@ -932,7 +1022,7 @@ function showBase() {
       map.setLayoutProperty(l.id + "-flat", "visibility", on && S.proj !== "globe" ? "visible" : "none");
     } else map.setLayoutProperty(l.id, "visibility", on ? "visible" : "none");
   }
-  map.setLayoutProperty("land-edge", "visibility", S.base === "land" || S.base === "sat" ? "visible" : "none");
+  map.setLayoutProperty("land-edge", "visibility", S.base === "land" ? "visible" : "none");
 }
 function setBase(kind) {
   S.base = kind;
@@ -1016,10 +1106,10 @@ function setTh() { document.documentElement.style.setProperty("--th", $("#tl").o
 /* ---------------------------------------------------------------- key */
 function buildKey() {
   $("#chips").innerHTML = '<div class="kh" style="margin-top:.3rem">Who made it</div>' +
-    NK.map((n) => '<button type="button" class="chip' + (S.offN.has(n) ? " off" : "") + '" data-n="' + n + '">' + dot("var(--ink)", n) + "<span>" + esc(NAT[n][0]) + ": " + T[n] + " of " + T.all + " (" + pct(T[n]) + "%)</span></button>").join("") +
+    NK.map((n) => '<button type="button" class="chip' + (S.offN.has(n) ? " off" : "") + '" data-n="' + n + '" data-tip="' + esc(NAT[n][1]) + '" data-th="' + esc(NAT[n][0]) + '">' + dot("var(--ink)", n) + "<span>" + esc(NAT[n][0]) + ": " + T[n] + " of " + T.all + " (" + pct(T[n]) + "%)</span></button>").join("") +
     '<div class="kh">Which account it fits</div>' +
     PK.map((c) => { const a = cnt((e) => e.c === c), k = cnt((e) => e.c === c && e.n === "ctl");
-      return '<button type="button" class="chip' + (S.off.has(c) ? " off" : "") + '" data-c="' + c + '"><i style="background:' + col(c) + '"></i><span>' + esc(KIND[c][0]) + " (" + a + ")</span></button><p class=\"est\">" + k + " for control, " + (a - k) + " by a peaceful community</p>"; }).join("");
+      return '<button type="button" class="chip' + (S.off.has(c) ? " off" : "") + '" data-c="' + c + '" data-tip="' + esc(KIND[c][1]) + '" data-th="' + esc(KIND[c][0]) + '"><i style="background:' + col(c) + '"></i><span>' + esc(KIND[c][0].split(":")[0]) + " (" + a + ")</span></button><p class=\"est\">" + k + " for control, " + (a - k) + " by a peaceful community</p>"; }).join("");
 }
 $("#chips").addEventListener("click", (ev) => {
   const ch = ev.target.closest(".chip"); if (!ch) return;
@@ -1029,6 +1119,15 @@ $("#chips").addEventListener("click", (ev) => {
   buildKey(); paint();
   if (S.list) list(); else if (S.cur >= 0) pos();
 });
+/* hovering a line in the key shows what it means */
+$("#chips").addEventListener("mouseover", (ev) => {
+  const ch = ev.target.closest(".chip"), t = $("#ktip"); if (!ch || small()) return;
+  t.innerHTML = "<b>" + esc(ch.dataset.th) + "</b>" + esc(ch.dataset.tip);
+  const k = $("#key").getBoundingClientRect(), c = ch.getBoundingClientRect(), st = $("#stage").getBoundingClientRect();
+  t.style.display = "block"; t.style.left = (k.right - st.left + 8) + "px";
+  t.style.top = Math.max(8, Math.min(c.top - st.top - 6, st.height - t.offsetHeight - 8)) + "px";
+});
+$("#chips").addEventListener("mouseleave", () => { $("#ktip").style.display = "none"; });
 $("#kHead").onclick = () => { const f = $("#key").classList.toggle("fold"); $("#kTog").innerHTML = f ? "+" : "&minus;"; };
 
 /* ---------------------------------------------------------------- story */
@@ -1092,46 +1191,6 @@ $("#reopen").onclick = () => { if (S.cur >= 0 && !S.list) open(S.cur, true); els
 const X = '<button class="b x" type="button" data-x>Close</button>';
 const SRC = (list) => '<div class="srcs">' + list.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
 
-$("#big").innerHTML = X + "<h2>The big picture</h2>" +
-  "<h3>Where convenience ends and control begins</h3>" +
-  "<p>Textbooks usually say money began as a convenience: swapping one good for another is awkward, so people settled on something everyone would take. Looking for the point where that convenience turned into control, the record gives no single date. In the earliest cases on record the two come together, and later cases where money arose with no one in charge are rare and small.</p><ul>" +
-  "<li><b>The first accounts.</b> In Mesopotamia around 3000 BCE the unit for counting debts, a measure of barley, was set by the temples, which were also the institutions people owed.</li>" +
-  "<li><b>The first coins.</b> Gold and silver were already weighed out in payments in western Turkey before coins existed. The coin added the issuer's stamp, and the economist Jacques Melitz argues that the Lydian kings and Greek cities paid to spread coins because the state, as the biggest payer and collector of metal, saved the most from them.</li>" +
-  "<li><b>Money with no one in charge.</b> The clearest case, cigarettes in a German prisoner-of-war camp from 1942 to 1945, still depended on Red Cross parcels arriving from outside, and the camp shop's paper notes and price list were an attempt to manage it.</li>" +
-  "<li><b>Money built to have no centre.</b> Gill Seyfang and Noel Longhurst counted 3,418 community currency projects in 23 countries in 2013, and they remain small beside national money. Bitcoin was designed without an issuer, yet by the end of 2020 about 0.01 percent of its holders held about 27 percent of the coins.</li>" +
-  "<li><b>People who chose money.</b> Convenience is clearest among the people who used money. The economist Polly Hill showed that cocoa farmers in southern Ghana moved, bought land and built up farms with their earnings by their own enterprise from the 1890s on. The money they earned was a currency issued by others.</li></ul>" +
-  "<p>So the line falls between using money and creating it. Many people at many times took up money because it helped them. Most of the currencies themselves were created by someone with power over the people who used them, as the count below shows.</p>" +
-  "<h3>The count: who made each money, and for what</h3>" +
-  "<p>Each of the " + T.all + " cases on the map is sorted by the account it fits and by who made it. <b>Made for control</b> means the maker had power over the people who used the money. <b>Made by a peaceful community</b> means the users made it themselves, or a body that answered to them did, and nobody was forced to take it. The Method box gives the rules.</p>" +
-  '<table class="num"><tr><th>Account</th><th>Cases</th><th>Made for control</th><th>By a peaceful community</th></tr>' +
-  PK.map((c) => { const a = cnt((e) => e.c === c), k = cnt((e) => e.c === c && e.n === "ctl");
-    return "<tr><td>" + esc(KIND[c][0].split(":")[0]) + "</td><td>" + a + "</td><td>" + k + " (" + pct(k) + "%)</td><td>" + (a - k) + " (" + pct(a - k) + "%)</td></tr>"; }).join("") +
-  "<tr><td>All cases</td><td>" + T.all + "</td><td>" + T.ctl + " (" + pct(T.ctl) + "%)</td><td>" + T.com + " (" + pct(T.com) + "%)</td></tr></table>" +
-  "<p>Percentages are shares of all " + T.all + " cases and are rounded, so they may not add to exactly 100. Of the " + T.com + " monies made by a peaceful community, " + T.late + " date from after 1900. Only one, the town money of Wörgl, was issued by a government.</p>" +
-  "<h3>What became of the monies a peaceful community made</h3><ul>" +
-  Object.keys(FATE).map((f) => { const es = EV.filter((e) => e.f === f);
-    return "<li><b>" + esc(FATE[f]) + ": " + es.length + " of " + T.com + ".</b> " + es.map((e) => esc(e.k) + " (" + esc(e.fn.charAt(0).toLowerCase() + e.fn.slice(1)) + ")").join("; ") + ".</li>"; }).join("") + "</ul>" +
-  "<p>None of the " + T.com + " replaced a national currency. The ones still running work beside one, and two of them, the Chiemgauer and the palma, are tied to it one-for-one.</p>" +
-  "<h3>How far the count can be trusted</h3>" +
-  "<p>The percentages are shares of the cases mapped here. They are not shares of every money ever made, which nobody has counted. Two things about the selection matter. First, the peaceful-community cases were searched for on purpose, and every one whose record could be checked was included, while the monies made by rulers are a small sample: governments have issued 568 official currencies since 1850 alone, and only a handful are on the map. The peaceful share shown here is therefore higher than it would be in a full count by amount of money or by number of people. Second, counted by number of projects, community monies are not rare today: one study found 3,418 of them in 23 countries in 2013. They are small and local, and none has replaced a national currency.</p>" +
-  "<h3>Beyond the map: best estimates for all money</h3>" +
-  "<table><tr><th>Account</th><th>Best estimate</th><th>What it rests on</th></tr>" +
-  "<tr><td>1. Trade</td><td>About 1 in 10 of all currencies ever made, mostly before 1900</td><td>Shells, beads, cloth, tobacco, furs and metals served on every inhabited continent, but nobody has counted them all. Since coinage spread, ruler-issued coins and notes have far outnumbered them.</td></tr>" +
-  "<tr><td>2. Debt records</td><td>Few currencies by count; about 97 percent of money by amount today</td><td>The Bank of England reports that bank deposits, which banks create when they lend, make up about 97 percent of the money in circulation in the United Kingdom.</td></tr>" +
-  "<tr><td>3. Rulers</td><td>About 9 in 10 of all currencies ever made</td><td>A Bank for International Settlements database records 568 government-issued currencies created between 1850 and 2026; independence was the most common reason a new one was issued, in 28 percent of cases. Before 1850 most coinages were struck by rulers or cities.</td></tr>" +
-  "<tr><td>No one in charge</td><td>Well under 1 percent of money</td><td>Community currencies are numerous but small, and Bitcoin's holdings concentrated.</td></tr>" +
-  "<tr><td>Mapped here</td><td>" + T.all + " cases</td><td>Only a handful of the 568 official currencies created since 1850 appear here. Counting every money ever made, the share mapped is far below 1 percent.</td></tr></table>" +
-  "<p>The shares overlap, because one currency can fit more than one account: the Bank of England's notes began as a record of the government's debt and became the ruler's legal money. They are rough estimates built from the figures above. No study has counted every money ever created.</p>" +
-  "<h3>Sources</h3>" + SRC([
-    ["Iñaki Aldasoro, Jon Frost, Rudraksh Kansal and Catherine Schenk, Gaining (and losing) currency: a global database of currencies, 1850 to 2026 (BIS Working Paper 1392)", "https://www.bis.org/publications/working-paper-1392-gaining-and-losing-currency-global-database-currencies-1850-2026"],
-    ["Michael McLeay, Amar Radia and Ryland Thomas, Money creation in the modern economy (Bank of England Quarterly Bulletin, 2014 Q1)", "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"],
-    ["Jacques Melitz, The profitability of early coinage (VoxEU, CEPR, 2015)", "https://cepr.org/voxeu/columns/profitability-early-coinage"],
-    ["R. A. Radford, The economic organisation of a P.O.W. camp (Economica, 1945), full text", "https://gist.github.com/vwkd/feab35e71288746faad401eb13911c8b"],
-    ["Gill Seyfang and Noel Longhurst, Growing green money? Mapping community currencies for sustainable development (Ecological Economics, 2013)", "https://econpapers.repec.org/RePEc:eee:ecolec:v:86:y:2013:i:c:p:65-77"],
-    ["Igor Makarov and Antoinette Schoar, Blockchain analysis of the Bitcoin market (2022)", "https://mitsloan.mit.edu/sites/default/files/2022-06/Bitcoin-blockchain%20-%20AER.pdf"],
-    ["Wikipedia: Polly Hill", W + "Polly_Hill"],
-    ["Wikipedia: History of money", W + "History_of_money"]]);
-
 $("#play").innerHTML = X + "<h2>The strategy</h2>" +
   "<p>The entries on the map are the moments when a currency was made or replaced. What follows is how the people in control of a new currency used it to get work, crops and land from people who had lived without it. These cases are not on the map because they are not the creation of a currency; they show what was done with one.</p>" +
   "<h3>1. A debt payable only in the issuer's money</h3>" +
@@ -1168,13 +1227,13 @@ $("#about").innerHTML = X + "<h2>About this map</h2>" +
   "<p>Each dot is a moment when a currency was first created or replaced another. The three colours are the three accounts of where money came from: out of trade, out of records of debt, or out of rulers' demands for payment. A solid dot is a money made for control, by a body with power over the people who used it. A ring is a money made by a peaceful community, meaning by its own users or a body that answered to them. Each entry is one paragraph giving the dates, sums and names from its sources and what they show about who was in control of the new money.</p>" +
   "<h3>The three accounts</h3><ul>" + PK.map((k) => "<li><b>" + esc(KIND[k][0]) + ".</b> " + esc(KIND[k][1]) + " " + esc(KIND[k][2]) + "</li>").join("") + "</ul>" +
   "<h3>What is on the map</h3><ul>" +
-  "<li><b>The dots</b> are the " + EV.length + " entries, coloured by account, solid where the money was made for control and a ring where a peaceful community made it. The box at the top left lists the accounts and the two kinds of maker with their shares, and clicking a line hides or shows its dots on the map and its bars on the timeline.</li>" +
+  "<li><b>The dots</b> are the " + EV.length + " entries, coloured by account, solid where the money was made for control and a ring where a peaceful community made it. The box at the top left lists the two kinds of maker and the three accounts with their counts. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
   "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
-  "<li><b>The big picture</b> sets out where convenience ends and control begins, the count of who made each money and for what, and what became of the monies peaceful communities made. <b>The strategy</b> shows how a new currency was used to take work, crops and land.</li></ul>" +
+  "<li><b>The opening box</b> gives the count of who made each money and for what, and what became of the monies peaceful communities made. <b>The strategy</b> shows how a new currency was used to take work, crops and land.</li></ul>" +
   "<h3>How to use it</h3><ul>" +
   "<li><b>Click a dot or a timeline bar</b> to open that entry. The map moves to it and the timeline scrolls to its date.</li>" +
   "<li><b>Earlier and Later</b>, at the bottom of the entry box, move to the previous or next entry by date. The left and right arrow keys do the same.</li>" +
-  "<li><b>Background</b> changes the map underneath: plain, bioluminescent, a painted atlas, Jurassic relief, satellite pictures or Hell. The dots change colour to stand out on each.</li>" +
+  "<li><b>Background</b> changes the map underneath: a painted atlas, plain, bioluminescent, Jurassic relief or Hell. The dots change colour to stand out on each.</li>" +
   "<li><b>Globe</b> shows the Earth as a ball that turns when dragged; <b>Flat</b> shows one flat map. Beyond the edge of the world on either is open sky.</li>" +
   "<li><b>All entries</b> lists every entry under its account, <b>Whole world</b> zooms back out, and <b>Close</b> hides the entry box.</li></ul>";
 
@@ -1183,7 +1242,7 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<h3>Which account an entry fits</h3><p>An entry is coloured by the account its record fits best: trade where the money was a thing traded and supplied by whoever controlled it; debt records where it began as a written or notched record of what was owed; rulers where a government issued it or required it. Many entries also fit a second account, and the text says so where it matters.</p>" +
   "<h3>Who made it: control or a peaceful community</h3><p>Every entry is also sorted by who made the money, judged from the record of its creation and not from how it was used later.</p><ul>" +
   "<li><b>Made for control:</b> the maker had power over the people who used the money, or gained from issuing it at their cost. This covers rulers and governments, temples, banks and creditors, monopoly companies, employers who paid in their own money, and outside powers that supplied or imposed a money.</li>" +
-  "<li><b>Made by a peaceful community:</b> the people who used the money made it themselves, or a body that answered to them did, and nobody was forced to accept it. A money that arose with no one in charge, such as the prison-camp cigarettes, is counted here.</li>" +
+  "<li><b>Made for convenience by a peaceful community:</b> the people who used the money made it themselves, or a body that answered to them did, and nobody was forced to accept it. A money that arose with no one in charge, such as the prison-camp cigarettes, is counted here.</li>" +
   "<li><b>Hard cases.</b> Yap's stone money is counted as control because the chiefs commanded the quarrying and took the largest stones. Wampum is counted as control because it became money by the decision of colonial governments and traders, not of the peoples who made it. Colonial paper money in America is counted as control because governments issued it to pay for wars. Bitcoin is counted as a peaceful community's money because it was designed with no issuer and nobody is forced to use it, although its ownership has since concentrated. A reader who sorts these differently will get slightly different percentages.</li></ul>" +
   "<p>For each money made by a peaceful community, the entry also records what became of it: an authority took it over or moved against it, it faded or collapsed, or it is still running.</p>" +
   "<h3>The labels</h3><ul>" +
@@ -1193,7 +1252,25 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<li><b>Where money came from.</b> One account says money grew out of trade, as a handier way to swap goods. Another says it grew out of records of who owed what. The third says rulers created it by demanding payment in it. The oldest records, from Mesopotamian temples and early coinage, fit the second and third better than the first, but many scholars think money had more than one origin, so the map follows all three.</li>" +
   "<li><b>Who gained from the first coins.</b> Some scholars hold that the first coins were overvalued and earned their issuers a profit; Jacques Melitz argues they were costly to make and that the state gained mainly in collecting and spending.</li>" +
   "<li><b>How much money existed before colonial coin.</b> Recent work on West Africa stresses that the region already had working currencies, so colonial coin replaced money and did not introduce it.</li></ul>" +
-  "<h3>The estimates</h3><p>The shares given for each account are rough estimates built from published counts: the Bank for International Settlements database of 568 official currencies since 1850, the Bank of England's figure for bank deposits, and counts of community currencies. No study has counted every money ever created, so the shares are given in round terms.</p>" +
+  "<h3>How far the count can be trusted</h3>" +
+  "<p>The percentages in the opening box are shares of the " + T.all + " cases mapped here. The cases were chosen to cover every period and continent and all three accounts, and peaceful-community cases were searched for on purpose, with every one whose record could be checked included. Before 1900 the map has " + pre() + " cases, and " + pre("com") + " of them were made by a peaceful community. Community monies are not rare today when counted by number of projects: one study found 3,418 of them in 23 countries in 2013. They are small and local, and none has replaced a national currency.</p>" +
+  "<h3>The estimate for every money ever made</h3>" +
+  "<p>No study has counted every money ever created, so the whole-history figure in the opening box is a rough estimate with a wide margin.</p><ul>" +
+  "<li><b>By number of monies.</b> Published counts of monies made by a body with power over their users: more than 1,000 ancient Greek city-states struck their own coins; governments have issued 568 official currencies since 1850; the United States had 1,466 state banks in 1863, when such banks issued their own notes; and there were more than 5,000 cryptocurrencies in early 2020, most launched by a founder or a company. That is about 8,000. Not counted anywhere are the coinages of kingdoms and empires outside Greece, medieval mints, banks outside the United States, company scrip and emergency town money (about 600 Belgian communes issued it, and German issuers are described as innumerable). Allowing as many again for those gives about 16,000. Published counts of community-made monies: 3,418 projects in 2013, more than 3,600 kinds of Argentine barter-club credits, many of them from the same networks, and several hundred time banks, or roughly 5,000 to 8,000. On those figures about 7 in 10 of all monies ever made were made for control. Nearly all the community-made ones date from after 1980 or from the crises of the 1930s and of Argentina around 2001.</li>" +
+  "<li><b>By amount of money in use today.</b> The world's broad money was about 144 trillion dollars in December 2025. All cryptocurrencies together were worth about 2 trillion dollars at the end of 2021, and Bitcoin is the only community-made money of any size among them. The other community monies on this map hold from a few thousand to a few billion each. Community-made money is therefore at most 1 to 2 percent of the money in use, nearly all of it Bitcoin, and 98 to 99 percent was made by states, central banks and commercial banks.</li></ul>" +
+  "<p>The shares overlap, because one currency can fit more than one account: the Bank of England's notes began as a record of the government's debt and became the ruler's legal money.</p>" +
+  "<h3>Sources for the counts and estimates</h3>" + SRC([
+    ["Iñaki Aldasoro, Jon Frost, Rudraksh Kansal and Catherine Schenk, Gaining (and losing) currency: a global database of currencies, 1850 to 2026 (BIS Working Paper 1392)", "https://www.bis.org/publications/working-paper-1392-gaining-and-losing-currency-global-database-currencies-1850-2026"],
+    ["Michael McLeay, Amar Radia and Ryland Thomas, Money creation in the modern economy (Bank of England Quarterly Bulletin, 2014 Q1)", "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"],
+    ["Gill Seyfang and Noel Longhurst, Growing green money? Mapping community currencies for sustainable development (Ecological Economics, 2013)", "https://econpapers.repec.org/RePEc:eee:ecolec:v:86:y:2013:i:c:p:65-77"],
+    ["Marcelo Gryckiewicz and Miguel Puertas, catalogue of more than 3,600 Argentine and Uruguayan club credits since 1995 (summary, in Spanish)", "https://www.iss.nl/sites/corporate/files/Marcelo_Gryckiewicz_-_Miguel_Puertas.pdf"],
+    ["Wikipedia: Ancient Greek coinage", W + "Ancient_Greek_coinage"],
+    ["Wikipedia: National Bank Act (state bank numbers)", W + "National_Bank_Act"],
+    ["Wikipedia: Cryptocurrency", W + "Cryptocurrency"],
+    ["Wikipedia: Notgeld", W + "Notgeld"],
+    ["Wikipedia: Time-based currency", W + "Time-based_currency"],
+    ["Voronoi: Global broad money supply reaches $144 trillion in 2025", "https://www.voronoiapp.com/money/-Global-Broad-Money-Supply-Reaches-144-Trillion-in-2025-5166"],
+    ["Igor Makarov and Antoinette Schoar, Blockchain analysis of the Bitcoin market (2022)", "https://mitsloan.mit.edu/sites/default/files/2022-06/Bitcoin-blockchain%20-%20AER.pdf"]]) +
   "<h3>Sources</h3><p>Every entry lists its sources at the bottom of its box. Where an original record was available the link goes to it, such as Marco Polo's account of Kublai Khan's paper money, Radford's article on the prison camp, the House of Commons answer of 1921 on East Africa's currency and the Federal Reserve's own history of Jekyll Island. Academic papers are linked where they could be read. For the remaining facts the link goes to the Wikipedia article or encyclopedia entry they were checked against; use those as a starting point and follow their footnotes.</p>" +
   "<p>Each statement was checked against the linked source for that entry, and details the sources did not confirm were left out. Quotations are short and given as the source prints them.</p>" +
   "<h3>Limits</h3><ul>" +
@@ -1203,14 +1280,13 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
 
 
 /* ---------------------------------------------------------------- wiring */
-const FULL = ["#about", "#method", "#intro", "#big", "#play"];
+const FULL = ["#about", "#method", "#intro", "#play"];
 function full(id) { FULL.forEach((q) => { $(q).style.display = "none"; }); $("#veil").style.display = "block"; $(id).style.display = "block"; $(id).scrollTop = 0; }
 function unfull() { $("#veil").style.display = "none"; FULL.forEach((q) => { $(q).style.display = "none"; }); }
 document.addEventListener("click", (ev) => { if (ev.target.matches("[data-x]")) unfull(); });
 $("#veil").addEventListener("click", unfull);
 $("#bAbout").onclick = () => full("#about");
 $("#bMethod").onclick = () => full("#method");
-$("#bBig").onclick = $("#goBig").onclick = () => full("#big");
 $("#bPlay").onclick = $("#goPlay").onclick = () => full("#play");
 $("#bList").onclick = list;
 $("#bWorld").onclick = world;
@@ -1227,10 +1303,26 @@ document.addEventListener("keydown", (ev) => {
 });
 window.addEventListener("resize", setTh);
 
-$("#parts").innerHTML = PK.map((k) => '<li><b><i style="background:' + col(k) + '"></i>' + esc(KIND[k][0].replace(/^\d+\.\s*/, "")) + "</b>" + esc(KIND[k][1]) + '<div class="est">' + cnt((e) => e.c === k) + " cases: " + cnt((e) => e.c === k && e.n === "ctl") + " made for control, " + cnt((e) => e.c === k && e.n === "com") + " by a peaceful community.</div></li>").join("");
 $("#nAll").textContent = T.all;
-$("#tally").textContent = T.ctl + " of the " + T.all + " cases (" + pct(T.ctl) + " percent) were made for control. " + T.com + " (" + pct(T.com) + " percent) were made by a peaceful community, " + T.late + " of them after 1900. Of those " + T.com + ", an authority took over or moved against " + T.hit + ", " + T.faded + " faded or collapsed, and " + T.alive + " still run, each beside a national currency.";
-$("#mapped").textContent = MAPPED; $("#kMapped").textContent = "A solid dot was made for control; a ring was made by a peaceful community. Click a line to hide or show its dots.";
+$("#tally").textContent = "Of the " + T.com + " monies made by a peaceful community, " + T.late + " date from after 1900. Only one, the town money of Wörgl, was issued by a government.";
+const BEYOND = {
+  pT: "Shells, beads, cloth, tobacco, furs and metals served as money on every inhabited continent; nobody has counted them all.",
+  pC: "Few by number before banks spread, but most money by amount today: the Bank of England reports that bank deposits, created when banks lend, are about 97 percent of the money in the United Kingdom.",
+  p1: "Over half of the 2,000-plus ancient Greek city-states struck their own coins, and a Bank for International Settlements database records 568 government-issued currencies since 1850, most often created on independence (28 percent)."
+};
+$("#charts").innerHTML = "<div><h3>The count: who made each money, and for what</h3>" +
+  '<table class="cnt"><tr><th>Account</th><th class="n">Cases</th><th class="n">For control</th><th class="n">Peaceful community</th><th>Beyond the map: what the wider record shows</th></tr>' +
+  PK.map((c) => { const a = cnt((e) => e.c === c), k = cnt((e) => e.c === c && e.n === "ctl");
+    return "<tr><td>" + esc(KIND[c][0].split(":")[0]) + '</td><td class="n">' + a + '</td><td class="n">' + k + " (" + pct(k) + '%)</td><td class="n">' + (a - k) + " (" + pct(a - k) + "%)</td><td>" + esc(BEYOND[c]) + "</td></tr>"; }).join("") +
+  '<tr class="tot"><td>All cases</td><td class="n">' + T.all + '</td><td class="n">' + T.ctl + " (" + pct(T.ctl) + '%)</td><td class="n">' + T.com + " (" + pct(T.com) + "%)</td><td>Best estimate for every money ever made: about 7 in 10 made for control by number, and 98 to 99 percent by amount of money in use today. The Method box shows the working.</td></tr></table>" +
+  '<p class="note">The shares overlap, because one currency can fit more than one account: the Bank of England\'s notes began as a record of the government\'s debt and became the ruler\'s legal money. They are rough estimates built from the figures above. No study has counted every money ever created.</p></div>' +
+  "<div><h3>What became of the monies a peaceful community made</h3>" +
+  '<table><tr><th>Outcome</th><th class="n">Cases</th><th>Which ones</th></tr>' +
+  Object.keys(FATE).map((f) => { const es = EV.filter((e) => e.f === f);
+    return "<tr><td>" + esc(FATE[f]) + '</td><td class="n">' + es.length + " (" + pct(es.length, T.com) + "%)</td><td>" + es.map((e) => esc(e.k)).join("; ") + "</td></tr>"; }).join("") +
+  "</table></div>";
+$("#kMapped").textContent = "A solid dot was made for control; a ring was made by a peaceful community. Rest the pointer on a line to see what it means; click it to hide or show its dots.";
+setBase(S.base);
 buildKey(); buildTl(); paint();
 if (small()) { $("#key").classList.add("fold"); $("#kTog").innerHTML = "+"; $("#tl").classList.add("min"); $("#tlMin").textContent = "Show timeline"; setTh(); }
 $("#veil").style.display = "block";
