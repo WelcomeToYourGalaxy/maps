@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Made to Need Money</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a0a;--gold:#d4af37;--gold-light:#f4d03f;--gold-dark:#b8942c;
+  --line:rgba(212,175,55,.26);--soft:rgba(212,175,55,.74);--ink:#e8dfc4;--panel:rgba(10,10,10,.95);
+  --pw:620px;--th:150px;--cT:#A3B18A;--cC:#7FB0B8;--c1:#D9CFBA;
+}
+html,body{height:100%}
+body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--gold);overflow:hidden}
+#app{width:100%;height:100vh;min-height:580px;display:flex;flex-direction:column;background:var(--black)}
+#top{flex:none;display:flex;align-items:baseline;gap:1rem;justify-content:center;flex-wrap:wrap;padding:.75rem 1rem .6rem;border-bottom:1px solid var(--line)}
+#top h1{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:300;letter-spacing:.1em;text-transform:uppercase;line-height:1.05;
+  background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,var(--gold-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#top p{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+#stage{flex:1;position:relative;min-height:0}
+#map{position:absolute;inset:0;background:#03050a}
+a{color:var(--gold-light)}
+button{font-family:'Montserrat',sans-serif}
+.b{font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;font-weight:600;background:rgba(10,10,10,.92);color:var(--gold);border:1px solid var(--gold);border-radius:2px;padding:.42rem .68rem;cursor:pointer;white-space:nowrap}
+.b:hover,.b.on{background:var(--gold);color:var(--black)}
+.b.q{border-color:var(--line)}
+.b:disabled{opacity:.35;cursor:default;background:rgba(10,10,10,.92);color:var(--gold)}
+.sc{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.45) transparent}
+.pane{position:absolute;z-index:900;background:var(--panel);border:1px solid var(--gold);border-radius:2px;box-shadow:0 10px 36px rgba(0,0,0,.6)}
+
+/* story panel, right side */
+#story{top:12px;right:12px;bottom:calc(var(--th) + 24px);width:min(var(--pw),46vw);max-width:calc(100% - 24px);display:flex;flex-direction:column}
+#story.shut{display:none}
+#sHead{flex:none;display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+#sChap{flex:1;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);line-height:1.4}
+#sBody{flex:1;min-height:0;padding:1rem 1.2rem 1.1rem}
+#sFoot{flex:none;display:flex;align-items:center;gap:.45rem;padding:.5rem .7rem;border-top:1px solid var(--line)}
+#sPos{flex:1;text-align:center;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+#reopen{position:absolute;z-index:900;top:12px;right:12px;display:none}
+#story.shut ~ #reopen{display:block}
+.when{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#sBody h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.7rem;font-weight:600;line-height:1.14;margin:.25rem 0 .6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.tag{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:.2rem .45rem;border:1px solid var(--line);border-radius:2px;color:var(--ink);display:inline-flex;align-items:center;gap:.38rem}
+.tag i,.chip i,.row i,#parts i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.tag.ok{border-color:#7f9a86;color:#bcd0c0}
+.tag.deb{border-color:#a99a78;color:#ddd2b4}
+.tag.no{border-color:#a8554a;color:#e0aba4}
+#sBody p{color:var(--ink);font-size:.87rem;line-height:1.64;margin-bottom:.7rem;font-weight:400}
+#sBody p b{color:var(--gold-light);font-weight:600}
+.pclaim{font-size:.8rem;line-height:1.5;color:var(--soft);margin:0 0 .45rem}
+.src{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.4rem;font-size:.72rem;line-height:1.5}
+.src b{display:block;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:.25rem;font-weight:600}
+.src a{display:block;margin-bottom:.25rem}
+.grp{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:1rem 0 .3rem}
+.grp:first-child{margin-top:0}
+.row{display:flex;gap:.6rem;align-items:baseline;padding:.32rem 0;border-bottom:1px solid rgba(212,175,55,.12);cursor:pointer;color:var(--ink);font-size:.83rem;line-height:1.35}
+.row:hover{color:var(--gold-light)}
+.row em{font-style:normal;min-width:88px;font-size:.7rem;color:var(--gold)}
+.row i{align-self:center}
+
+/* key, left side */
+#key{top:12px;left:12px;width:272px;max-width:calc(100% - 24px);max-height:calc(100% - var(--th) - 140px);display:flex;flex-direction:column}
+#kHead{flex:none;display:flex;align-items:center;padding:.45rem .6rem;gap:.5rem;cursor:pointer}
+#kHead span{flex:1;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+#kBody{padding:.2rem .6rem .65rem;border-top:1px solid var(--line);min-height:0}
+#key.fold #kBody{display:none}
+.chip{display:flex;width:100%;align-items:flex-start;gap:.5rem;background:none;border:0;color:var(--ink);font-size:.72rem;line-height:1.3;text-align:left;padding:.3rem 0 .1rem;cursor:pointer}
+.chip i{margin-top:.2rem}
+.chip.off{opacity:.36}
+.est{font-size:.62rem;line-height:1.4;color:var(--soft);margin:0 0 .25rem 1.05rem}
+.kh{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:.6rem 0 .3rem}
+.seg{display:flex;flex-wrap:wrap;gap:.25rem}
+.seg .b{padding:.3rem .42rem;font-size:.58rem;letter-spacing:.06em}
+.khelp{font-size:.64rem;line-height:1.45;color:var(--soft);margin:.45rem 0 .1rem}
+
+/* timeline, bottom */
+#tl{left:12px;right:12px;bottom:12px;border-color:var(--line)}
+#tlBar{display:flex;gap:.45rem;align-items:center;padding:.42rem .6rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#tlNow{flex:1;min-width:120px;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--gold-light);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tlScroll{overflow-x:auto;overflow-y:auto;max-height:max(120px,24vh);cursor:grab;scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.45) transparent}
+#tlScroll.drag{cursor:grabbing}
+#tl.min #tlScroll{display:none}
+#tlTrack{position:relative;user-select:none}
+.bar{position:absolute;height:10px;border-radius:6px;cursor:pointer;opacity:.92}
+.bar span{position:absolute;left:0;top:0;white-space:nowrap;font-size:.58rem;line-height:10px;padding:0 6px;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000;pointer-events:none}
+.bar:hover,.bar.cur{outline:1px solid #fff;opacity:1}
+.bar.cur span{color:var(--gold-light)}
+.bar.hid{display:none}
+.tick{position:absolute;bottom:0;height:15px;border-left:1px solid rgba(212,175,55,.3);font-size:.55rem;color:var(--soft);padding-left:3px;line-height:15px;white-space:nowrap}
+
+/* intro and full boxes */
+#veil{position:absolute;inset:0;z-index:950;background:rgba(0,0,0,.6);display:none}
+#intro{z-index:960;top:50%;left:50%;transform:translate(-50%,-50%);width:1120px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:1.4rem 1.7rem 1.3rem}
+#intro h2,.full h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.8rem;font-weight:600;line-height:1.14;margin-bottom:.6rem}
+#intro p,.full p,.full li,#intro li{color:var(--ink);font-size:.84rem;line-height:1.56;margin-bottom:.55rem}
+#intro p b,.full p b{color:var(--gold-light);font-weight:600}
+.full ul{margin:0 0 .7rem 1.2rem}
+#parts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1.6rem;margin:.2rem 0 .3rem}
+#parts li{margin:0}
+#parts li b{color:var(--gold-light);font-weight:600;display:flex;align-items:center;gap:.45rem;margin-bottom:.15rem}
+#parts .est{margin:.2rem 0 0;font-size:.74rem}
+#intro .mapped{font-size:.74rem;color:var(--soft);margin:.35rem 0 0}
+@media (max-width:820px){#parts{grid-template-columns:1fr}}
+.full li b{color:var(--gold-light);font-weight:600}
+.full h3{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1.1rem 0 .45rem}
+.full table{border-collapse:collapse;width:100%;margin:.3rem 0 .7rem;font-size:.78rem;color:var(--ink)}
+.full th{text-align:left;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:.3rem .4rem;border-bottom:1px solid var(--line)}
+.full td{vertical-align:top;padding:.4rem .4rem;border-bottom:1px solid rgba(212,175,55,.12);line-height:1.45}
+.full td:first-child{color:var(--gold-light);font-weight:600;white-space:nowrap}
+.full .srcs a{display:block;font-size:.74rem;line-height:1.5;margin-bottom:.2rem}
+.go{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.full{z-index:960;top:12px;bottom:12px;left:50%;transform:translateX(-50%);width:720px;max-width:calc(100% - 24px);padding:1.4rem 1.7rem;display:none}
+.full .x{position:sticky;top:0;float:right}
+
+/* map furniture */
+.maplibregl-popup.tt .maplibregl-popup-content{background:rgba(10,10,10,.95);border:1px solid var(--gold);color:var(--gold-light);font-family:'Montserrat',sans-serif;font-size:.7rem;border-radius:2px;box-shadow:none;padding:.3rem .5rem;line-height:1.35}
+.maplibregl-popup.tt .maplibregl-popup-tip{display:none}
+.maplibregl-popup.tt small{display:block;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-size:.56rem}
+.maplibregl-ctrl-bottom-left{bottom:calc(var(--th) + 14px)}
+.maplibregl-ctrl-group{background:rgba(10,10,10,.92)!important;border:1px solid var(--gold);border-radius:2px!important;box-shadow:none!important}
+.maplibregl-ctrl-group button+button{border-top:1px solid var(--line)!important}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(72%) sepia(42%) saturate(640%) hue-rotate(5deg) brightness(92%)}
+.maplibregl-ctrl-group button:hover{background:rgba(212,175,55,.18)!important}
+.maplibregl-ctrl-attrib{background:rgba(10,10,10,.7)!important;color:var(--soft)!important;font-size:9px!important}
+.maplibregl-ctrl-attrib a{color:var(--soft)!important}
+.maplibregl-ctrl-attrib-button{filter:invert(1) opacity(.6)}
+
+@media (max-height:900px){
+  #intro{padding:1rem 1.4rem .9rem}
+  #intro h2{font-size:1.5rem;margin-bottom:.4rem}
+  #intro p,#intro li{font-size:.78rem;line-height:1.47;margin-bottom:.38rem}
+  #parts .est,#intro .mapped{font-size:.7rem}
+  #intro .go{margin-top:.55rem}
+}
+@media (max-height:780px){
+  #intro p,#intro li{font-size:.74rem;line-height:1.4}
+}
+@media (max-width:1000px){
+  #intro{padding:1rem 1.2rem .9rem}
+  #intro h2{font-size:1.45rem;margin-bottom:.45rem}
+  #intro p,#intro li{font-size:.76rem;line-height:1.46;margin-bottom:.4rem}
+}
+@media (max-width:1000px) and (max-height:780px){
+  #intro{padding:.85rem 1.1rem .75rem}
+  #intro h2{font-size:1.3rem}
+  #intro p,#intro li{font-size:.71rem;line-height:1.38;margin-bottom:.3rem}
+  #parts .est,#intro .mapped{font-size:.66rem}
+}
+@media (max-width:820px){
+  #top h1{font-size:1.35rem}
+  #top p{font-size:.54rem;letter-spacing:.12em}
+  #top{padding:.5rem .5rem .4rem;gap:.3rem}
+  #story{left:6px;right:6px;top:auto;bottom:calc(var(--th) + 14px);width:auto;max-width:none;height:52%}
+  #reopen{top:auto;right:6px;bottom:calc(var(--th) + 14px)}
+  #key{left:6px;top:6px;width:240px}
+  #intro{padding:1rem 1rem .9rem}
+  #tl{left:6px;right:6px;bottom:6px}
+  #sBody h2{font-size:1.35rem}
+  #tlNow{display:none}
+  .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <h1>Made to Need Money</h1>
+    <p>3000 BCE to today</p>
+  </div>
+  <div id="stage">
+    <div id="map"></div>
+
+    <div id="key" class="pane">
+      <div id="kHead" title="Fold or unfold this box"><span>On the map</span><button class="b q" id="kTog" type="button">&minus;</button></div>
+      <div id="kBody" class="sc">
+        <div id="chips"></div>
+        <p class="khelp" id="kMapped"></p>
+        <div class="kh">Background</div>
+        <div class="seg" id="basemap">
+          <button class="b on" type="button" data-base="land">Plain</button>
+          <button class="b" type="button" data-base="night">Bioluminescent</button>
+          <button class="b" type="button" data-base="atlas">Atlas</button>
+          <button class="b" type="button" data-base="jurassic">Jurassic</button>
+          <button class="b" type="button" data-base="sat">Satellite</button>
+          <button class="b" type="button" data-base="hell">Hell</button>
+        </div>
+        <div class="kh">View</div>
+        <div class="seg" id="view">
+          <button class="b on" type="button" data-proj="globe">Globe</button>
+          <button class="b" type="button" data-proj="mercator">Flat</button>
+          <button class="b q" id="bWorld" type="button">Whole world</button>
+        </div>
+        <div class="kh">Read</div>
+        <div class="seg">
+          <button class="b" id="bList" type="button">All entries</button>
+          <button class="b" id="bBig" type="button">The big picture</button>
+          <button class="b" id="bPlay" type="button">The strategy</button>
+          <button class="b" id="bAbout" type="button">About</button>
+          <button class="b" id="bMethod" type="button">Method</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="story" class="pane shut">
+      <div id="sHead"><div id="sChap"></div><button class="b q" id="sShut" type="button" title="Close this box. The button that appears here brings it back.">Close</button></div>
+      <div id="sBody" class="sc"></div>
+      <div id="sFoot">
+        <button class="b" id="prev" type="button" title="Previous entry by date (left arrow key)">&#8249; Earlier</button>
+        <div id="sPos"></div>
+        <button class="b" id="next" type="button" title="Next entry by date (right arrow key)">Later &#8250;</button>
+      </div>
+    </div>
+    <button class="b" id="reopen" type="button" title="Bring back the box with the entry or the list">&#8249; Show the reading box</button>
+
+    <div id="tl" class="pane">
+      <div id="tlBar">
+        <div id="tlNow"></div>
+        <button class="b q" id="tlMin" type="button">Hide timeline</button>
+      </div>
+      <div id="tlScroll"><div id="tlTrack"></div></div>
+    </div>
+
+    <div id="veil"></div>
+    <div id="intro" class="pane sc">
+      <h2>How was everyone made to need money?</h2>
+      <p>For most of history a household with land, water and neighbours could feed, clothe and house itself, and used money rarely or never. A household like that has no reason to work for anyone else. Those were matters for anyone who wanted workers for a mine or a plantation, crops to export, or an army supplied. How such households came to need money depends on where money itself came from, and on who was in control of it once it existed.</p>
+      <p>Historians and economists give three accounts of where money came from: out of trade, out of records of debt, or out of rulers' demands for payment. The map follows all three. Where money grew out of trade, whoever held the goods, held the power. Where it grew out of debt records, it was whoever kept the books over whoever owed. Where rulers made it, they made people owe it, in taxes payable only in the ruler's money, closed off the other ways to live, and used force on those who refused.</p>
+      <p><b>Was money ever only a convenience?</b> Economists usually say money began as a handier way to trade. The record shows no date when it stopped being a convenience and became a means of control, because in the earliest cases the two arrive together. The first accounts were kept by Mesopotamian temples that people owed, and the first coins carried the stamp of the kings and cities that issued them and gained the most from them. The clearest case of money arising with no one in charge, cigarettes in a wartime prison camp, still depended on supplies from outside, and the first body there able to issue notes tried to fix prices. Convenience shows most among the people who used money: the economist Polly Hill found that cocoa farmers in southern Ghana moved, bought land and built businesses with their earnings by their own choice from the 1890s on. So the line falls between using money and creating it. Many people took up money because it helped them, but each currency on this map was created, or soon taken over, by someone who gained from controlling it.</p>
+      <ol id="parts"></ol>
+      <p class="mapped" id="mapped"></p>
+      <div class="go">
+        <button class="b on" id="goFree" type="button">Open the map &#8250;</button>
+        <button class="b" id="goBig" type="button">The big picture</button>
+        <button class="b" id="goPlay" type="button">The strategy</button>
+      </div>
+    </div>
+    <div id="about" class="pane full sc"></div>
+    <div id="method" class="pane full sc"></div>
+    <div id="big" class="pane full sc"></div>
+    <div id="play" class="pane full sc"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+/* ---------------------------------------------------------------- data */
+const NOW = 2026;
+/* the three accounts: [name, what it means, best estimate of how often it holds, colour variable] */
+const KIND = {
+  pT: ["1. Out of trade: power to whoever held the goods", "Where money grew out of trade, whatever people traded with had to be mined, grown, gathered or shipped. Whoever controlled that supply decided how much there was, who got it first and what it would buy.", "Best estimate: about 1 in 10 of all currencies ever made, mostly before 1900.", "--cT", "Best estimate: about 1 in 10 currencies ever made"],
+  pC: ["2. Out of debt records: power to whoever kept the books", "Where money began as records of who owed what, whoever kept the records could collect on them, cancel them, trade them, and in time create new money by writing a new loan.", "Best estimate: few currencies by count, but about 97 percent of money by amount today, as bank deposits.", "--cC", "Best estimate: few currencies, but 97 percent of money today"],
+  p1: ["3. Out of rulers' demands: power to whoever issued it", "Where rulers made money, they issued it, decided what counted as payment, demanded taxes in it, and could replace it with a new one.", "Best estimate: about 9 in 10 of all currencies ever made, including all 568 official currencies created since 1850.", "--c1", "Best estimate: about 9 in 10, and all 568 official ones since 1850"]
+};
+const PK = Object.keys(KIND);
+const MAPPED = "On this map: 30 cases. That is about 1 percent of the official currencies created since 1850 (6 of 568), and far less than 1 percent of all the monies ever made. Many cases fit more than one account.";
+const VERD = {
+  ok:  ["ok", "Documented"],
+  deb: ["deb", "Documented; effect debated"],
+  mod: ["deb", "A historian's model; debated"],
+  no:  ["no", "Account not supported"]
+};
+const W = "https://en.wikipedia.org/wiki/";
+const HANS = "https://api.parliament.uk/historic-hansard/";
+const FORST = ["Mathew Forstater, Taxation: a secret of colonial capitalist (so-called) primitive accumulation (working paper; published 2005 in Research in Political Economy, vol. 22)", "https://tools.bard.edu/wwwmedia/resources/files/941/WP%2025%20-%20Taxation%20-%20A%20Secret%20of%20Colonial%20Capitalist%20(So-Called)%20Primitive%20Accumulation%20-%20Forstater.pdf"];
+
+/* y = [first year, last year] (negative = BCE); d = date shown; k = short label for the timeline;
+   t = title; p = place; c = which account it fits; v = label; pts = [[lat, lon, label]]; z = zoom; h = text; s = sources */
+const EV = [
+{y:[-3000,-2000], d:"c. 3000 to 2000 BCE", k:"Barley and silver accounts", t:"Money begins as a record of what is owed", p:"Southern Mesopotamia (present-day Iraq)", c:"pC", v:"ok", z:5,
+ pts:[[30.9626,46.1031,"Ur"]],
+ h:`<p>The oldest money on record was a way of counting what people owed to an authority. In the first cities of southern Mesopotamia, around 3000 BCE, farmers deposited grain in the temples, and the temples recorded each deposit on a clay tablet. A fixed measure of barley became the unit in which fees and debts to the temple were counted. The shekel, first recorded about 2150 BCE, was a weight tied to a set weight of barley, and the temple, which financed and controlled most foreign trade, fixed how much silver a measure of barley was worth. The institution that people owed therefore also chose the unit of payment and set its value, which meant it decided how much grain or work it took to clear a debt. Keeping the records gave the temple power over everyone who appeared in them.</p>`,
+ s:[["Wikipedia: History of money", W+"History_of_money"]]},
+
+{y:[-630,-400], d:"c. 630 to 400 BCE", k:"First coins", t:"The first coins", p:"Lydia (western Turkey) and Athens", c:"p1", v:"deb", z:5,
+ pts:[[38.4880,28.0400,"Sardis, capital of Lydia"],[37.9715,23.7267,"Athens"]],
+ h:`<p>Coins were first struck around 630 BCE in Lydia, a kingdom in the west of what is now Turkey, or in the Greek cities on the coast beside it; which came first may never be known. They were stamped lumps of electrum, a natural mix of gold and silver, and every modern coin descends from them. Gold and silver had already been weighed out in payments across the region for centuries, so what the coin added was a stamp that let a payer count pieces instead of weighing metal. Who gained from that is disputed. One view holds that the first electrum coins were valued above their metal, which would have given the issuers a profit of about 15 to 20 percent. The economist Jacques Melitz argues instead that minting was costly and early coins were at best mildly profitable, and that the Lydian kings and the Greek cities paid to spread them because the state, as the largest payer and receiver of gold and silver, saved the most when its own taxes and spending could be counted in coin. By the 5th century BCE Athens paid its soldiers in silver coin. On either view the stamp was the issuer's, and an issuer that also decided what it would accept in payment controlled both ends of the arrangement.</p>`,
+ s:[["Jacques Melitz, The profitability of early coinage (VoxEU, CEPR, 2015)", "https://cepr.org/voxeu/columns/profitability-early-coinage"],
+    ["Jacques Melitz, Reasons for the Lydian electrum coins and the succeeding Greek silver coins in antiquity (VoxEU, CEPR)", "https://cepr.org/voxeu/columns/reasons-lydian-electrum-coins-and-succeeding-greek-silver-coins-antiquity"],
+    ["Jacques Melitz, A model of the beginnings of coinage in antiquity (European Review of Economic History, 2017)", "https://econpapers.repec.org/RePEc:oup:ereveh:v:21:y:2017:i:1:p:83-103."],
+    ["Wikipedia: History of money", W+"History_of_money"]]},
+
+{y:[-221,-206], d:"221 BCE", k:"Qin: one coin", t:"The first emperor abolishes every other money", p:"Qin China", c:"p1", v:"ok", z:4,
+ pts:[[34.3300,108.7100,"Xianyang, the Qin capital"]],
+ h:`<p>In 221 BCE the king of Qin finished conquering the rival states of China and made himself its first emperor, Qin Shi Huang. Before that, the states had used their own forms of money, among them bronze knives and spades. The emperor abolished the existing forms of money and set up one system for the whole empire: gold for large payments and a round bronze coin, the Ban Liang, for everyday ones, each coin weighing half a tael, about 7.2 grams. The reform was part of a wider effort to standardise writing, weights and measures and to concentrate power at the centre. From then on, whatever a household in any of the conquered states earned or owed was counted in the conqueror's coin.</p>`,
+ s:[["Wikipedia: Ban Liang", W+"Ban_Liang"]]},
+
+{y:[1023,1256], d:"1023 to 1256", k:"China: paper money", t:"The state takes over paper money, then prints too much", p:"Sichuan, Song China", c:"p1", v:"ok", z:5,
+ pts:[[30.5728,104.0668,"Chengdu, where paper money began"]],
+ h:`<p>The first paper money in history appeared in Chengdu, in Sichuan, in the early 11th century, issued by private merchants to replace the region's heavy iron coins. After some of the merchants went bankrupt, the Song government took over, and in 1023 it set up an office to issue the notes, called <i>jiaozi</i>. It capped the number in circulation and held copper coin worth only one fifth of their face value to back them. Over the following century it issued far more. In 1204 alone another 5.3 million units were put out, and a note with a face value of 1,000 coins then exchanged for between 400 and as few as 100. Local governments sold tax exemptions and official titles to cope, and in 1256 the remaining notes were replaced with a new currency. Once a government could make money out of paper, how much money there was depended on how much it chose to print, and the people holding the notes bore the loss when it printed too much.</p>`,
+ s:[["Wikipedia: Jiaozi (currency)", W+"Jiaozi_(currency)"]]},
+
+{y:[1100,1826], d:"c. 1100 to 1826", k:"England: tally sticks", t:"The Crown's wooden IOUs circulate as money", p:"Westminster, England", c:"pC", v:"ok", z:6,
+ pts:[[51.4995,-0.1248,"Westminster, seat of the Exchequer"]],
+ h:`<p>From about 1100, under Henry I, the English Exchequer recorded payments with tally sticks: a stick notched to show a sum and split lengthways, so that each party kept a matching half. Because a holder could present a tally to the treasury as proof that taxes had been paid, tallies became something people would accept in exchange, and they were traded, and taken for goods, at a discount. The Crown then began issuing tallies in advance, to pay for wars and other spending before the taxes came in, and these circulated as "wooden money". The longer half, the stock, went to whoever had advanced money or goods to the Crown, which is where the word stockholder comes from. In 1697 the new Bank of England took £800,000 of tallies in exchange for its own stock. The system ran until 1826, and in 1834 the old tallies were burned in the furnaces of the Houses of Parliament; the fire spread and destroyed most of the building. For more than seven centuries a record of debt to the Crown served as money, and the Crown decided how many such records to cut.</p>`,
+ s:[["Wikipedia: Tally stick", W+"Tally_stick"]]},
+
+{y:[1260,1356], d:"1260 to 1356", k:"Yuan: paper by decree", t:"Kublai Khan's paper money, refused on pain of death", p:"Khanbaliq (Beijing), Yuan China", c:"p1", v:"ok", z:4,
+ pts:[[39.9042,116.4074,"Khanbaliq (Beijing), seat of the Khan's mint"]],
+ h:`<p>From 1260, when Kublai Khan took the title of emperor of China, paper notes became the main money of his government, and it recorded the amount it issued every year until 1356. The Venetian merchant Marco Polo, who lived at the Khan's court, described how the notes were made from the bark of trees, stamped in red with the ruler's seal and put into circulation everywhere the Khan ruled, and wrote that "nobody, however important he may think himself, dares to refuse them on pain of death". Forging them was also punished with death. Merchants who brought gold, silver and gems sold them to the Khan's officials and were paid in notes; Polo says they accepted readily because no one else offered as good a price and they were paid at once. He added that the Khan had made every year "such a vast quantity of this money, which costs him nothing", that it must equal all the treasure in the world. The ruler could print money at almost no cost, require everyone to take it, and use it to buy up the gold, silver and gems that arrived in his capital.</p>`,
+ s:[["Marco Polo, The Travels, Yule–Cordier translation, Book 2, chapter 24 (Project Gutenberg)", "https://gutenberg.org/cache/epub/10636/pg10636-images.html"],
+    ["History of Information: Marco Polo describes the issue of paper money (quoting T. F. Carter)", "https://historyofinformation.com/detail.php?id=243"],
+    ["Oxford, History of Science Museum cabinet: Printing and the state, the first paper money", "https://www.cabinet.ox.ac.uk/node/6959"]]},
+
+{y:[1518,1600], d:"1518 to 1600", k:"The first thaler", t:"A silver mine's coin gives the dollar its name", p:"Joachimsthal (Jáchymov), Bohemia", c:"pT", v:"ok", z:7,
+ pts:[[50.3586,12.9342,"Joachimsthal (Jáchymov)"]],
+ h:`<p>In 1516 rich silver deposits were opened near Joachimsthal, in Bohemia (now Jáchymov in the Czech Republic), mined by the Counts of Schlick, and from 1518 large silver coins of about 29 grams were struck there from that silver. They were named after the valley, Joachimsthaler, which was shortened to thaler, and coins struck in other silver valleys took the same name. The Low German form, daler, reached English by 1550 and became dollar by about 1600, and English speakers later gave the name to the Spanish silver coin of nearly the same weight, the model for the United States and Canadian dollars. The name dollar began with the coins of one noble family's silver mine: whoever owned the metal could put it into circulation as money under their own stamp.</p>`,
+ s:[["Wikipedia: Joachimsthaler", W+"Joachimsthaler"]]},
+
+{y:[1520,1880], d:"1500s to 1800s", k:"Cowries: imported money", t:"Outsiders supply West Africa's money", p:"Maldive Islands to the West African coast", c:"pT", v:"ok", z:3,
+ pts:[[4.1755,73.5093,"Maldive Islands, where the shells were fished"],[6.3667,2.0833,"Ouidah (Whydah), on the Slave Coast"]],
+ h:`<p>Across much of West Africa the everyday market currency was the cowrie, a small sea shell, and most of these shells did not come from Africa. They were fished in the lagoons of the Maldive Islands in the Indian Ocean and reached West Africa on a journey of a year or more: at first with Arab merchants who carried them across the Sahara, and later with Portuguese, Dutch, English and French trading companies, which shipped them to Lisbon, Amsterdam or London as ballast and then by the barrel to the West African coast. Europeans used them to buy enslaved people, and at least 30 billion cowries reached the Bight of Benin between 1500 and 1875. Because the supply came from outside, the people who used cowries as money had no say over how many there were. In the 1800s traders brought in thousands of tons of cheaper cowries from Zanzibar, and the currency lost much of its value; the historian Robin Law describes the "Great Inflation" of that century in Dahomey as reflecting the uncontrolled increase in the money supply through European imports of cowries. Colonial governments later pointed to that inflation as a reason to replace cowries with their own coins. Here a money that people used by choice was supplied by outsiders, who decided how much of it there was and used it to buy enslaved people.</p>`,
+ s:[["Jan Hogendorn and Marion Johnson, The Shell Money of the Slave Trade (Cambridge, 1986), introduction", "https://resolve.cambridge.org/core/books/shell-money-of-the-slave-trade/introduction/BA6D7BD61FE400185074DE612E61A8C0"],
+    ["The Shell Money of the Slave Trade, catalogue summary (Zanzibar cowries and inflation)", "https://find.mtsu.edu/vufind/Record/mig00005063024/Description"],
+    ["Robin Law, Posthumous questions for Karl Polanyi: price inflation in pre-colonial Dahomey (Journal of African History)", "https://www.doi.org/10.1017/S0021853700032540"],
+    ["Wikipedia: Shell money", W+"Shell_money"]]},
+
+{y:[1569,1857], d:"1570s to 1857", k:"Potosí: the Spanish dollar", t:"Forced labour mines the silver for the first world currency", p:"Potosí, Viceroyalty of Peru (Bolivia)", c:"pT", v:"ok", z:5,
+ pts:[[-19.5836,-65.7531,"Potosí, its silver mountain and mint"]],
+ h:`<p>Spain's silver coin of eight reales, the Spanish dollar, was set by a monetary reform of 1497 and by the 16th century had become the first world currency, used across Europe, the Americas and East Asia. Most of its silver came from the mountain of Potosí, in present-day Bolivia, and much of the labour came from Indigenous people under compulsion. Under the Inca, people had owed the state labour, called the <i>mit'a</i>, and no money. Francisco de Toledo, Spain's viceroy from 1569 to 1581, turned that into two demands: every Indigenous man aged 18 to 50 owed the Crown a yearly tribute in money, and one man in seven was drafted in turns to work for Spaniards, mostly in the mines of Potosí, where the first drafted workers arrived in 1573. Most of the little the drafted miners earned went back to the state as their tribute, and villages sold or leased their common land and animals to raise the rest. The Crown drafted the miners, set the tribute and struck the coin at mints including Potosí, and that coin became the money of world trade: the Japanese yen, the Chinese yuan and the United States dollar were all first based on it, and it stayed legal tender in the United States until 1857.</p>`,
+ s:[["Wikipedia: Spanish dollar", W+"Spanish_dollar"],
+    ["University of Pennsylvania, Dispossessions in the Americas: tribute after Toledo's reforms", "https://dia.upenn.edu/en/content/TL007Tributo/"],
+    ["University of Pennsylvania, Dispossessions in the Americas: the Potosí mita", "https://dia.upenn.edu/en/content/TL005Mita/"],
+    ["Wikipedia: Mit'a", W+"Mit%27a"]]},
+
+{y:[1580,1580], d:"1580", k:"China: Single Whip", t:"An empire's taxes become one payment in silver", p:"Ming China", c:"p1", v:"ok", z:4,
+ pts:[[39.9163,116.3972,"Beijing"]],
+ h:`<p>Ming China had collected its taxes in rice and in days of labour. A reform tried out locally from the early 1500s was applied to the whole empire in 1580 by the chief minister, Zhang Juzheng, and it folded the land tax, the head tax and the labour duties into a single payment in silver. The silver came into China from Japan and from Spanish America, so a tax once counted in rice was now counted in a metal that arrived from abroad. Nothing about a farmer's work changed in 1580. What changed was what the state would accept, and every taxpaying household now had to find silver in a market it did not control. In regions far from that trade, such as the northern border, silver cost more, and farmers there found the tax harder to meet.</p>`,
+ s:[["Wikipedia: Single whip law", W+"Single_whip_law"]]},
+
+{y:[1620,1730], d:"1620s to 1730", k:"Virginia: tobacco money", t:"Tobacco becomes the colony's legal tender", p:"Colonial Virginia", c:"pT", v:"ok", z:6,
+ pts:[[37.2096,-76.7775,"Jamestown, Virginia"]],
+ h:`<p>In colonial Virginia gold and silver were scarce, and by the mid-1620s tobacco had become the most common thing to trade with. Officials rated it in pounds, shillings and pence, and it was used to pay taxes and fines. In 1713 a Tobacco Act under Governor Alexander Spotswood required inspection of all tobacco meant for export or "for use as legal tender", and low-grade "trash tobacco" was kept out of tax payments. The price swung with each harvest, falling from 6.5 pence a pound in the 1620s to as little as 0.8 pence in the 1690s, and the government's efforts to hold it up failed. The people who grew the most tobacco held the most money, and leading planters often had significant political influence in the colonial governments that decided what tobacco counted as payment.</p>`,
+ s:[["Wikipedia: Tobacco in the American colonies", W+"Tobacco_in_the_American_colonies"]]},
+
+{y:[1640,1672], d:"1640 to 1672", k:"London goldsmiths' notes", t:"Receipts for gold become money, and credit is made from nothing", p:"Lombard Street, London", c:"pC", v:"ok", z:9,
+ pts:[[51.5127,-0.0870,"Lombard Street, home of the goldsmith bankers"]],
+ h:`<p>In 1640 King Charles I seized bullion that merchants had left for safekeeping at the Tower of London. Afterwards, Londoners increasingly left their gold and coin with goldsmiths, who gave each depositor a receipt showing his name and the amount. The receipts could be handed on in payment, and they developed into the banknote. The goldsmiths began paying interest on deposits so that they could lend out more and more of the gold, and they came to keep in their vaults only part of what their receipts promised to pay. That practice, fractional reserve banking, was limited for any one banker but, in the words of one account, "enabled them as a group to create credit out of thin air". By 1672 most of the transferable government orders created in a scheme of 1663 had ended up with a handful of goldsmith bankers, which increased their power. A receipt that recorded a debt had become money, and the people who wrote the receipts could write more of them than they had gold to cover.</p>`,
+ s:[["Wikipedia: Goldsmith banker", W+"Goldsmith_banker"]]},
+
+{y:[1657,1668], d:"1657 to 1668", k:"Stockholms Banco", t:"Europe's first banknotes, printed to lend", p:"Stockholm, Sweden", c:"pC", v:"ok", z:8,
+ pts:[[59.3251,18.0711,"Stockholm"]],
+ h:`<p>Johan Palmstruch founded Stockholms Banco in 1657, and in 1661 it began issuing Europe's first banknotes, credit notes in round sums of copper daler. At first the bank lent out its depositors' money, which ran short when depositors withdrew it. Printing notes let it lend without relying on other depositors' money at all, because the loan was paid out in new notes. By autumn 1663 it had lent and issued so much that the notes began to lose value, and when holders asked for more metal than the bank held, it stopped operating in 1664. Palmstruch was imprisoned and blamed for the losses. On 17 September 1668 his banking privilege passed to a bank run by parliament, later named Sveriges Riksbank, the world's oldest surviving central bank. The state did not end the practice of creating money by lending; it took the practice over.</p>`,
+ s:[["Wikipedia: Stockholms Banco", W+"Stockholms_Banco"]]},
+
+{y:[1670,1870], d:"1670 to 1870", k:"Made beaver", t:"A fur company sets the money of the north", p:"Hudson Bay basin, North America", c:"pT", v:"ok", z:4,
+ pts:[[57.0033,-92.3036,"York Factory, a chief Hudson's Bay Company post"]],
+ h:`<p>The Hudson's Bay Company, chartered in England in 1670, traded with Indigenous peoples across the Hudson Bay basin, and by 1718 it held a monopoly on trade there. To price that trade the company made its own unit of account, the made beaver, equal to one male beaver skin taken in winter. Everything at its posts was priced in it: in 1795 one made beaver bought eight knives or one kettle, and a gun cost ten. The company kept two price lists, one for the goods it sold and one for the pelts it bought, and the lists were meant to reduce competition, maximise profit and stop its own managers cheating. Private trapping was outlawed in 1770, and the company later issued made-beaver tokens cut from brass and copper and stamped HBC. A money that grew out of trade was defined, priced and issued by the one company that controlled both the goods and the trading posts, so the people who supplied the furs traded on the company's terms.</p>`,
+ s:[["Wikipedia: Made beaver", W+"Made_beaver"]]},
+
+{y:[1694,1844], d:"1694 to 1844", k:"Bank of England", t:"A war loan becomes a bank, and its notes become money", p:"London", c:"pC", v:"ok", z:9,
+ pts:[[51.5142,-0.0885,"City of London"]],
+ h:`<p>In 1694 England's government needed money for its war against France, and the navy needed rebuilding after its defeat at Beachy Head in 1690. A Scottish trader, William Paterson, had proposed a national bank, and the Tonnage Act of that year invited subscribers to lend the government up to £1.2 million, at 8 percent a year plus £4,000 a year for managing the loan. The sum was raised in 12 days from 1,268 subscribers, who were incorporated as "the Governor and Company of the Bank of England". The Act barred the bank from trading in goods, but it could deal in gold and silver and in bills of exchange, and before long it was issuing banknotes, taking deposits and lending on mortgages. In 1844 the Bank Charter Act tied its note issue to its gold reserves and gave it sole rights over the issue of banknotes in England, apart from existing private banks that kept theirs under conditions. A private company's loan to the state became the base of the nation's money: the government owed the bank, and the bank's promises to pay circulated as cash.</p>`,
+ s:[["Wikipedia: Bank of England", W+"Bank_of_England"]]},
+
+{y:[1789,1796], d:"1789 to 1796", k:"France: assignats", t:"Paper backed by seized land, printed until it was nearly worthless", p:"Paris, France", c:"p1", v:"ok", z:5,
+ pts:[[48.8566,2.3522,"Paris"]],
+ h:`<p>In 1789 the revolutionary government of France took over the property of the Crown and of the Catholic Church. A decree of 21 December 1789 ordered the issue of assignats, certificates backed by those national lands and bearing interest, and on 17 April 1790 they were declared legal tender, which meant creditors had to accept them. The government then kept printing: about 2.4 billion livres were in circulation by October 1792, nearly 8 billion by June 1794, and 45.5 billion francs by 1796, not counting forgeries. Their value fell with each issue. A 100-livre note was worth 52 percent of its face value in May 1793 and 8 percent in April 1795. The National Convention ordered that notes and coin be exchanged at equal value, but the law could never be enforced. In 1796 the assignats were replaced by land warrants, the mandats territoriaux, which also quickly failed. A government that could pay its bills by printing claims on land it had taken did so until the claims were close to worthless, and the people holding them bore the loss.</p>`,
+ s:[["Wikipedia: Assignat", W+"Assignat"]]},
+
+{y:[1805,1818], d:"1805 to 1818", k:"Odisha: cowries abolished", t:"Shell money is abolished and the tax is due in silver", p:"Odisha, eastern India", c:"p1", v:"ok", z:6,
+ pts:[[20.1826,85.6160,"Khurda"],[19.8135,85.8312,"Puri"]],
+ h:`<p>Cowrie shells had circulated in India since ancient times, and ordinary people could earn and hold them among themselves. After the East India Company conquered Odisha, it abolished the cowrie in 1805 and required every tax to be paid in silver, which had to be acquired from those who had it. That one rule moved control of money out of the villages, and it caused widespread hardship and discontent. The Company also took the rent-free lands of the Paikas, the local militia, and raised the price of salt. In March 1817 the Paikas rose under their former commander, Bakshi Jagabandhu, and took Khurda and Puri. The Company retook both, declared martial law, and executed, transported or jailed captured rebels, and the revenue rules that had caused the rising were left unchanged.</p>`,
+ s:[["Wikipedia: Paika Rebellion", W+"Paika_Rebellion"],["Wikipedia: Shell money", W+"Shell_money"]]},
+
+{y:[1827,1938], d:"1827 to 1938", k:"Company scrip", t:"Paid in the employer's own money", p:"Britain and the United States", c:"pC", v:"ok", z:3,
+ pts:[[53.4808,-2.2426,"Manchester: 1827 prosecution"],[37.7780,-81.1880,"Coalfields of West Virginia, Kentucky and Virginia"],[29.7958,-90.8229,"Thibodaux, Louisiana: 1887 strike"]],
+ h:`<p>Some employers stopped paying in the country's money and paid in tokens, vouchers or credit that could be spent only at the employer's own shop, at the employer's prices. In Britain this was called the truck system, and it was widespread in the 1700s and early 1800s; in a case prosecuted in Manchester in 1827, a worker had received two shillings in nine months, and Parliament passed a Truck Act in 1831. In the United States, mining and logging camps were often owned by one company. About three-quarters of all company money was issued by coal firms in Kentucky, Virginia and West Virginia, and miners who drew their pay early received only 50 to 80 percent of it, so many stayed permanently in debt to the company. In Louisiana in 1887, sugar workers struck to be paid in money, and the strike ended in the Thibodaux massacre. In each case the company made the money, paid it out for labour and owned the only place to spend it, so it set both the wage and the prices, and workers stayed in debt to it however hard they worked. Paying wages this way became illegal in the United States in 1938, but coal companies in Kentucky and West Virginia went on doing it until Congress banned it outright in 1967.</p>`,
+ s:[["Wikipedia: Truck wages", W+"Truck_system"],["Wikipedia: Company scrip", W+"Company_scrip"]]},
+
+{y:[1861,1871], d:"1861 to 1871", k:"US: greenbacks", t:"A government prints money for a war and makes everyone take it", p:"Washington, United States", c:"p1", v:"ok", z:5,
+ pts:[[38.8899,-77.0091,"Washington: Congress passed the Legal Tender Act"]],
+ h:`<p>To pay for the Civil War, the United States government began issuing paper money in 1861. The Legal Tender Act of 25 February 1862 authorised $150 million in United States Notes, known as greenbacks, and declared them legal tender, so they had to be accepted in payment of debts; by 1863 a further $450 million had been authorised. The notes lost value against gold, which meant debts taken on earlier could be repaid in cheaper money. Two payments were excluded: import duties and the interest on the government's own bonds. The Supreme Court ruled such paper money unconstitutional in 1870 and reversed itself the next year, by five votes to four. The government had created money for a war by printing it and requiring everyone else to accept it.</p>`,
+ s:[["Wikipedia: Legal Tender Act of 1862", W+"Legal_Tender_Act_of_1862"]]},
+
+{y:[1871,1882], d:"1871 to 1882", k:"Japan: the yen", t:"One currency replaces all others, then the tax is due in it", p:"Tokyo, Japan", c:"p1", v:"ok", z:5,
+ pts:[[35.6762,139.6503,"Tokyo"]],
+ h:`<p>Before 1871 Japan had no single money. Eastern Japan counted in gold and western Japan weighed silver, and each feudal domain issued its own paper notes, called hansatsu. The new Meiji government adopted the yen on 27 June 1871, merging the old units into one decimal currency and replacing the domain notes. Two years later it changed what farmers owed. The land tax had been paid in rice as a share of each harvest, so a poor harvest meant a smaller payment; from 1873 it was due in cash, set at 3 percent of the land's assessed value, so the bill stayed the same in a bad year and farmers had to sell rice at the going price to pay it. From 1875 officials forced land values up to meet targets, farmers rioted, and in January 1877 the rate was cut to 2.5 percent. In 1882 the Bank of Japan was founded and given a monopoly on controlling the money supply. Within eleven years one government had replaced every money in the country, required its tax in the new currency, and given one bank control over how much of it there was.</p>`,
+ s:[["Wikipedia: Japanese yen", W+"Japanese_yen"],
+    ["Wikipedia: Land Tax Reform (Japan 1873)", W+"Land_Tax_Reform_(Japan_1873)"]]},
+
+{y:[1873,1900], d:"1873 to 1900", k:"US: silver dropped", t:"Silver stops being coined, and gold becomes the standard", p:"United States", c:"pT", v:"deb", z:4,
+ pts:[[38.8977,-77.0365,"Washington, where the Act was signed"],[41.8781,-87.6298,"Chicago, site of the 1896 'Cross of Gold' speech"]],
+ h:`<p>Under American law anyone holding silver or gold could have it coined into dollars. The Coinage Act, signed by President Ulysses S. Grant on 12 February 1873, ended that right for silver while keeping it for gold, which put the country on a gold standard. A gold standard ties the amount of money to the gold available, which tends to push prices down; coining silver freely would have meant more money and rising prices, and its supporters argued that this would let people in debt repay more easily. Critics called the Act the "Crime of '73", and the fight over silver ran for the rest of the century, through the depression after the Panic of 1873, the Bland–Allison Act of 1878 and William Jennings Bryan's "Cross of Gold" speech of 1896. Gold won, and the Gold Standard Act made it law in 1900. Whether dropping silver was deliberate is disputed. For much of the 20th century many historians treated it as an unplanned by-product of a technical revision of the mint laws, and there is little evidence of bribery or a corrupt motive. The economist Milton Friedman, drawing on Walter Nugent's research, concluded instead that silver was left out intentionally, in full knowledge of the likely consequences, and that Senator John Sherman had wanted it gone since at least 1867. Making gold the only metal coined freely limited the amount of money to the gold available, which favoured those who were owed money over those who owed it.</p>`,
+ s:[["Wikipedia: Coinage Act of 1873", W+"Coinage_Act_of_1873"]]},
+
+{y:[1901,1911], d:"1901 to 1911", k:"The 'moralising tax'", t:"The \"moralising tax\"", p:"Madagascar and French West Africa", c:"p1", v:"ok", z:3,
+ pts:[[-18.8792,47.5079,"Antananarivo, Madagascar"],[14.6937,-17.4441,"Dakar, capital of French West Africa"],[12.3714,-1.5197,"Ouagadougou, Upper Volta"]],
+ h:`<p>In 1900 the French parliament ruled that each colony must pay its own way. In Madagascar, conquered a few years earlier, General Joseph Gallieni imposed a head tax in 1901. The anthropologist David Graeber set out how it ran. The tax was high and could be paid only in the new francs that the French themselves issued, and it was timed for the point in the year when rice sold for least. A family that came up short grew a crop for sale or sent its children to work for wages on the settlers' plantations. Another study of the island describes the purpose as freeing up a workforce by creating a need for money. One authority set every term: the amount, the only money accepted, the supply of that money, and the due date. The French also named the purpose. They called the tax the <i>impôt moralisateur</i>, the "moralising tax", meant to teach people the value of work, which states openly that it was meant to change how people lived and not only to raise funds. In France's other African colonies, the historian Coquery-Vidrovitch found, taxes were introduced so that Africans would have to earn wages. In 1911 a senior official in French West Africa, Ponty, presented taxation as a step toward civilisation, and among the Mossi of Upper Volta a man who did not pay had his goods seized and sold by the chief.</p>`,
+ s:[["First Things, Taxes and markets: summary of Graeber, Debt: The First 5,000 Years (2011), chapter 3", "https://firstthings.com/taxes-and-markets/"],
+    ["L. A. Sharp, The Sacrificed Generation (University of California Press), excerpt citing Covell 1987 on the 1901 head tax", "https://muse.jhu.edu/books/9780520935884/9780520935884-17.pdf"], FORST]},
+
+{y:[1902,1949], d:"1902 to 1949", k:"Nigeria's own monies ended", t:"Fifty years to kill a currency", p:"Southern Nigeria", c:"p1", v:"ok", z:6,
+ pts:[[4.9517,8.3220,"Calabar: the manilla country"],[6.4541,3.3947,"Lagos"],[6.3667,2.0833,"Ouidah, Bight of Benin: the cowrie coast"]],
+ h:`<p>West Africa was not without money when the British arrived. Cowrie shells and manillas, horseshoe-shaped pieces of brass or copper, served for markets, marriages and fines, and Europeans had themselves shipped both in to buy enslaved people: at least 30 billion cowries reached the Bight of Benin between 1500 and 1875. What the colony changed was whose money counted, and it took about fifty years of rules. In 1912 London set up the West African Currency Board, which issued a West African pound equal to the pound sterling for Nigeria, the Gold Coast, Sierra Leone and the Gambia, with coins of its own that would not be taken in British shops and so stayed in West Africa. In 1902 the Native Currency Proclamation banned bringing in manillas without the High Commissioner's permission, to push people toward coin. Frederick Lugard, who governed Nigeria, instructed that tax "must be collected in cash wherever possible", and cowries, which had been taken for tax until the early 1900s, were then refused. The older monies were never recognised as legal tender. Finally, in 1948 and 1949, "Operation Manilla" bought up more than 32 million pieces and sold them for scrap, and manillas stopped being money on 1 April 1949. A historian of the changeover found that the older currencies still did their job well, which is why it took so long, and that they ended up worthless in the hands of the last people holding them. Colonial coin did not fill an empty space: people had money that worked and kept using it for half a century against official pressure, until the government refused it for tax, denied it legal standing, and bought it up for scrap.</p>`,
+ s:[["Walter Ofonagoro, From traditional to British currency in Southern Nigeria, 1880 to 1948 (Journal of Economic History, 1979)", "https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/from-traditional-to-british-currency-in-southern-nigeria-analysis-of-a-currency-revolution-18801948/0153DA3573B899A5B76A22260D9994CB"],
+    ["Wikipedia: British West African pound", W+"British_West_African_pound"],["Wikipedia: West African Currency Board", W+"West_African_Currency_Board"],["Wikipedia: Manilla (money)", W+"Manilla_(money)"],["Wikipedia: Shell money", W+"Shell_money"],
+    ["Gareth Austin, From commodity to colonial currencies in West Africa (African Economic History, 2025)", "https://aeh.uwpress.org/content/53/1/1"], FORST]},
+
+{y:[1910,1913], d:"1910 to 1913", k:"US: the Federal Reserve", t:"A central bank planned in secret on an island", p:"Jekyll Island, Georgia, and Washington", c:"pC", v:"ok", z:4,
+ pts:[[31.0602,-81.4218,"Jekyll Island Club, Georgia"],[38.8977,-77.0365,"Washington, where the Act was signed"]],
+ h:`<p>After the bank panic of 1907, Senator Nelson Aldrich, chairman of the National Monetary Commission, took a small group to the Jekyll Island Club, off the coast of Georgia, in November 1910 to write a plan for a new central banking system. The Federal Reserve's own history site names six men: Aldrich, the Treasury official A. Piatt Andrew, Henry Davison of J.P. Morgan &amp; Company, Arthur Shelton, Frank Vanderlip, president of the National City Bank of New York, and Paul Warburg of Kuhn, Loeb &amp; Co. They left by train in secret, used first names or code names, and gave out that they were going duck hunting; Vanderlip later wrote that even the servants had no idea who they were. Their draft became the Aldrich Plan, and the Federal Reserve Act, signed by President Woodrow Wilson on 23 December 1913, kept its main premise. The Act created twelve regional Federal Reserve Banks, controlled by private banks that were required to buy their stock, and a single new currency, the Federal Reserve note. The plan for the country's central bank was drafted in secret by a senator and five others, three of them leading bankers.</p>`,
+ s:[["Federal Reserve History (Federal Reserve Bank of Richmond): The meeting at Jekyll Island", "https://www.federalreservehistory.org/essays/jekyll_island_conference"],
+    ["Wikipedia: Jekyll Island Club", W+"Jekyll_Island_Club"],
+    ["The Saturday Evening Post: Jekyll Island and the secret behind the Fed (on Vanderlip's 1935 account)", "https://www.saturdayeveningpost.com/2012/05/jekyll-island"],
+    ["Wikipedia: Federal Reserve Act", W+"Federal_Reserve_Act"]]},
+
+{y:[1919,1921], d:"1919 to 1921", k:"East Africa: rupee to shilling", t:"A colony's money is replaced twice in two years", p:"British East Africa (Kenya)", c:"p1", v:"ok", z:5,
+ pts:[[-1.2864,36.8172,"Nairobi"]],
+ h:`<p>British East Africa first used the Indian rupee and then, from 1906, a local East African rupee. On 30 December 1919 Britain approved an East African Currency Board to replace it. The rupee was a silver coin and rose in value with the price of silver after the First World War, so in 1920 the authorities replaced it with a florin worth two shillings sterling, and in 1921 with the East African shilling, which stayed pegged to the shilling sterling until 1969; contracts written in rupees were to be read at two shillings to the rupee. A historian of the board describes it as originating in crisis and presiding over considerable chaos. The change came while the colony was pushing Africans into wage work through taxes. A poll tax on every man of sixteen or over followed a march by white settlers in 1908 demanding that Africans be made to take paid work, and in 1913 the governor was reported as calling taxation "the only possible method of compelling the native to leave his reserve". The new currency tied the wages Africans were pushed to earn, and the taxes they owed, to sterling.</p>`,
+ s:[["Wambui Mwangi, Of coins and conquest: the East African Currency Board and the rupee crisis (Comparative Studies in Society and History, 2001)", "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0010417501004327"],
+    ["Wikipedia: East African rupee", W+"East_African_rupee"],
+    ["Wikipedia: East African shilling", W+"East_African_shilling"],
+    ["House of Commons, 30 May 1921: currency, East Africa", "https://api.parliament.uk/historic-hansard/commons/1921/may/30/currency-east-africa"],
+    ["Isaac Tarus, Taxation, migration and the creation of a working class in Kenya (Africa Development, CODESRIA)", "https://journals.codesria.org/index.php/ad/article/download/1917/1971/5304"],
+    ["Daily Nation: the 1908 settlers' march and the 1910 poll tax", "https://nation.africa/kenya/news/120-years-later-why-ruto-s-housing-levy-mimics-the-colonial-hut-tax-4327482"]]},
+
+{y:[1942,1945], d:"1942 to 1945", k:"Prison-camp cigarettes", t:"Money that arose with no one in charge, and the first attempt to take charge", p:"Stalag VII-A, Moosburg, Bavaria", c:"pT", v:"ok", z:7,
+ pts:[[48.4706,11.9361,"Stalag VII-A, Moosburg"]],
+ h:`<p>Richard Radford, a British economist captured in Libya in 1942, spent the rest of the war in Stalag VII-A, a prisoner-of-war camp in Bavaria, and described its economy in the journal <i>Economica</i> in 1945. It is the clearest case on record of money arising with no one in charge, and economists often cite it in support of the trade account of money's origin. Prisoners received equal rations and Red Cross parcels and traded what they did not want, and cigarettes rose from an ordinary item to the camp's currency without any authority creating it. Even so, the supply came from outside: when several hundred thousand cigarettes arrived in a fortnight prices rose, and when the parcels ran out in early 1945 prices slumped. An organisation also stepped in. The camp shop, backed by the Senior British Officer, issued its own paper notes, the Bully Mark, backed entirely by food, and promoted a recommended price list, crossing off notices that strayed more than 5 percent from it. When parcels were halved in August 1944 the notes fell to about four-fifths of a cigarette and the price list could not keep up; in Radford's words, public opinion turned against it and "authority gave up the struggle". Even in a camp where everyone started equal, the supply of money came from outside, and the first organisation able to issue money tried to set its terms.</p>`,
+ s:[["R. A. Radford, The economic organisation of a P.O.W. camp (Economica, 1945), full text", "https://gist.github.com/vwkd/feab35e71288746faad401eb13911c8b"],
+    ["Wikipedia: Richard A. Radford", W+"Richard_A._Radford"]]},
+
+{y:[1945,2026], d:"1945 to today", k:"The CFA franc", t:"France creates a currency for its African colonies, and keeps a hand on it", p:"French West and Central Africa", c:"p1", v:"ok", z:3,
+ pts:[[14.7167,-17.4677,"Dakar, Senegal"],[3.8480,11.5021,"Yaoundé, Cameroon"],[45.7744,3.0667,"Chamalières, France, where the notes are printed"]],
+ h:`<p>On 26 December 1945 France created new currencies for its colonies, among them the CFA franc for its territories in West and Central Africa. Member states had to deposit half of their foreign exchange reserves with the French Treasury, France guaranteed a fixed exchange rate, and France kept a right of veto over the monetary policy of the CFA zones. The rate was set from Paris: 1.70 French francs to the CFA franc at first, 2 from 1948, and on 12 January 1994 an overnight 50 percent devaluation. The notes and coins are still made by the Banque de France at its works in Chamalières. In December 2019 the presidents of Ivory Coast and France announced that the West African CFA franc would be replaced by a new currency, the Eco, and the deposit requirement ended for West Africa from 2021; the Eco has been postponed repeatedly, and the Central African CFA franc is unchanged. Fourteen countries still use the CFA franc, now fixed to the euro, and critics say it restricts the sovereignty of its African member states.</p>`,
+ s:[["Wikipedia: CFA franc", W+"CFA_franc"]]},
+
+{y:[1959,1959], d:"1959", k:"The Tiv study", t:"What one money does to three", p:"Tiv country, central Nigeria", c:"p1", v:"deb", z:6,
+ pts:[[7.7322,8.5391,"Makurdi, Benue valley"]],
+ h:`<p>The anthropologists Paul and Laura Bohannan studied the Tiv of central Nigeria and described three separate kinds of exchange, ranked in honour. At the bottom were food and tools: yams, grain, small livestock and household goods. Above them was wealth: brass rods, cattle and white cloth. At the top was marriage, arranged between families. Goods normally moved within a level. Trading up was admired, and trading down, such as giving brass rods for food, was shameful. Because food, wealth and family ties were not priced against one another, a man short of brass rods was not for that reason short of food. In a paper of 1959, Paul Bohannan argued that colonial money, which bought anything, gave everything one price and broke the walls between the three. On his account the ruler's money did more than replace the older ones: it ended that protection, so that whoever lacked money now lacked everything. Later scholars have qualified the picture. Elsewhere on the Cross River brass rods were divided into wires and used for everyday buying, and the Tiv system was already changing before the study.</p>`,
+ s:[["Wikipedia: Spheres of exchange", W+"Spheres_of_exchange"],
+    ["Savage Minds: Anthro classics online, Bohannan's The Impact of Money on an African Subsistence Economy (1959)", "https://savageminds.org/2010/04/05/anthro-classics-online-the-impact-of-money/"],
+    ["A. J. H. Latham, Currency, credit and capitalism on the Cross River (Journal of African History, 1971)", "https://dx.doi.org/10.1017/S002185370001118X"]]},
+
+{y:[1971,1973], d:"1971 to 1973", k:"Nixon ends gold", t:"The dollar stops being exchangeable for gold", p:"Camp David and Washington, United States", c:"p1", v:"ok", z:6,
+ pts:[[39.6480,-77.4650,"Camp David, where the decision was made in secret"]],
+ h:`<p>Under the Bretton Woods system set up after the Second World War, other countries pegged their currencies to the dollar, and foreign governments could exchange dollars for gold at $35 an ounce. On 13 August 1971 President Richard Nixon met in secret at Camp David with Arthur Burns, John Connally, Paul Volcker and twelve other advisers, and on 15 August he announced that the dollar would no longer be convertible into gold. The decision made Bretton Woods inoperative and effectively turned the dollar into a fiat currency, money backed by nothing but the government's word, and by 1973 the major currencies were floating against each other. From then on, how much money existed in the world's main currency depended on decisions by the Federal Reserve and the banks, with no metal to limit it.</p>`,
+ s:[["Wikipedia: Nixon shock", W+"Nixon_shock"]]},
+
+{y:[1999,2002], d:"1999 to 2002", k:"The euro", t:"Eleven currencies replaced, and a central bank put above them", p:"Frankfurt, seat of the European Central Bank", c:"p1", v:"ok", z:4,
+ pts:[[50.1096,8.6724,"Frankfurt, European Central Bank"]],
+ h:`<p>On 1 January 1999 the euro replaced eleven national currencies for accounting and financial markets, among them the German mark, the French franc, the Italian lira and the Spanish peseta, and the Greek drachma joined in 2001. Notes and coins followed on 1 January 2002, and the old currencies were gone by March. The euro is now the official currency of 21 of the 27 member states of the European Union. Monetary policy for all of them is set by the European Central Bank, which as an independent central bank has sole authority to do so. The governments gave up the power to issue their own money, and that power went to a central bank that is independent of them.</p>`,
+ s:[["Wikipedia: Euro", W+"Euro"]]}
+];
+
+/* ---------------------------------------------------------------- helpers */
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yl = (y) => y < 0 ? Math.abs(y) + " BCE" : String(y);
+EV.sort((a, b) => a.y[0] - b.y[0] || a.y[1] - b.y[1]);
+EV.forEach((e, i) => { e.id = i; });
+const S = { cur: -1, off: new Set(), list: false, base: "land", proj: "globe" };
+const small = () => window.innerWidth <= 820;
+const shown = () => EV.filter((e) => !S.off.has(e.c));
+const col = (c) => "var(" + KIND[c][3] + ")";
+
+/* Marker colours for each background, picked to stand out on it: [trade, debt records, rulers, outline] */
+const PAL = {
+  land:     ["#A3B18A", "#7FB0B8", "#D9CFBA", "#0B0F14"],
+  night:    ["#C4A9D6", "#8EC3DE", "#EFE8DA", "#02040C"],
+  atlas:    ["#C7A1BE", "#8FC4DA", "#F2EEE4", "#10141A"],
+  jurassic: ["#D7C7E3", "#9FD0E0", "#F1E9DA", "#12160E"],
+  sat:      ["#C7A1BE", "#8FC4DA", "#F2EEE4", "#10141A"],
+  hell:     ["#A9B8A0", "#9DB8CC", "#E8DCCB", "#0A0405"]
+};
+
+/* ---------------------------------------------------------------- stars beyond the edge of the world */
+(function () {
+  const c = document.createElement("canvas"); c.width = 1800; c.height = 1100;
+  const x = c.getContext("2d"); x.fillStyle = "#03050a"; x.fillRect(0, 0, c.width, c.height);
+  let s = 20261203; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 1100; i++) {
+    const a = r(), b = r(), m = r();
+    x.globalAlpha = 0.18 + 0.8 * m * m; x.fillStyle = m > 0.92 ? "#cfdcf2" : "#e9e6dd";
+    x.beginPath(); x.arc(a * c.width, b * c.height, m > 0.985 ? 1.4 : m > 0.85 ? 0.95 : 0.55, 0, 7); x.fill();
+  }
+  $("#map").style.background = "#03050a url(" + c.toDataURL() + ") center / cover no-repeat";
+})();
+
+/* ---------------------------------------------------------------- map */
+/* The six backgrounds are those of the Invasion of Non-Humans map in the same repository, copied with their settings. */
+const BOUND = "https://raw.githubusercontent.com/WelcomeToYourGalaxy/culprits/main/map/data/boundaries.geojson";
+const NIGHT = {
+  tiles: "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png",
+  ramp: [[0, "#02040C"], [14, "#050918"], [34, "#0B1430"], [62, "#17295A"], [100, "#2E5390"], [145, "#5E8DC2"], [190, "#A5C7E2"], [230, "#DCE8F0"], [255, "#F1F4F6"]],
+  shade: { "hillshade-method": "multidirectional", "hillshade-illumination-direction": [315, 270, 0, 225], "hillshade-illumination-altitude": [35, 30, 30, 45],
+    "hillshade-highlight-color": ["rgba(170,196,230,0.12)", "rgba(170,196,230,0.05)", "rgba(170,196,230,0.05)", "rgba(170,196,230,0.03)"],
+    "hillshade-shadow-color": ["rgba(0,1,6,0.45)", "rgba(0,1,6,0.25)", "rgba(0,1,6,0.25)", "rgba(0,1,6,0.15)"],
+    "hillshade-accent-color": "rgba(0,1,6,0.15)", "hillshade-exaggeration": 0.8, "hillshade-illumination-anchor": "map" },
+  road: ["rgba(150,186,222,0.30)", "rgba(170,202,232,0.45)", "rgba(206,226,240,0.70)"], roadGlow: "#2D5C96",
+  seaGlow: ["interpolate", ["linear"], ["elevation"], -9000, "rgba(31,79,126,0)", -150, "rgba(31,79,126,0)", -60, "rgba(31,79,126,0.28)", -15, "rgba(31,79,126,0.55)",
+    -3, "rgba(74,154,182,0.85)", 0, "rgba(74,154,182,0)", 9000, "rgba(74,154,182,0)"],
+  border: "rgba(120,140,196,0.32)"
+};
+const HELL = {
+  sheet: "#1E080B",
+  ground: ["interpolate", ["linear"], ["elevation"],
+    -8000, "#110407", -5000, "#18060A", -3000, "#20070C", -1500, "#2A0A0F", -500, "#360C11",
+    -120, "#481116", -20, "#57151A", -1, "#5F181D",
+    0, "#131215", 200, "#151215", 600, "#1A1214", 1200, "#1F1416", 2000, "#241418",
+    3000, "#2B151A", 4200, "#33161C", 5600, "#3B171E"],
+  shade: { "hillshade-method": "multidirectional", "hillshade-illumination-direction": [315, 270, 0, 225], "hillshade-illumination-altitude": [40, 35, 35, 50],
+    "hillshade-highlight-color": ["rgba(150,164,186,0.2)", "rgba(150,164,186,0.08)", "rgba(150,164,186,0.08)", "rgba(150,164,186,0.04)"],
+    "hillshade-shadow-color": ["rgba(0,0,0,0.8)", "rgba(0,0,0,0.45)", "rgba(0,0,0,0.45)", "rgba(0,0,0,0.25)"],
+    "hillshade-accent-color": "rgba(0,0,0,0.3)", "hillshade-exaggeration": 1, "hillshade-illumination-anchor": "map" },
+  coast: "#521419", lake: "#3A0C11", lakeEdge: "#5E171C", river: "#9C252B", riverGlow: "#6A1318",
+  grave: "#561519", graveEdge: "#74202A", town: "#1C1719", townWork: "#221C1E",
+  road: ["#2B1C1E", "#3A2124", "#4C2529"], rail: "#3A3034", building: "#201B1D", border: "rgba(170,58,62,0.32)",
+  font: { regular: ["EBGaramond-Regular"], bold: ["EBGaramond-SemiBold"], italic: ["EBGaramond-Italic"] },
+  name: { country: "#A9504C", state: "#8C4A47", city: "#CDBDB4", town: "#B4A39B", minor: "#9A8B85", water: "#B0605F", peak: "#958680",
+    halo: "rgba(8,4,5,0.85)", haloWater: "rgba(24,6,9,0.8)" },
+  glyphs: "https://welcometoyourgalaxy.github.io/culprits/glyphs/{fontstack}/{range}.pbf"
+};
+const JURASSIC = {
+  colour: ["interpolate", ["linear"], ["elevation"],
+    -8000, "rgba(10,22,42,0.8)", -3500, "rgba(12,28,50,0.72)", -1200, "rgba(16,40,60,0.6)",
+    -200, "rgba(26,70,86,0.38)", -40, "rgba(40,96,102,0.22)", 0, "rgba(40,90,90,0.1)",
+    1, "rgba(46,52,34,0.32)", 400, "rgba(48,54,36,0.3)", 1000, "rgba(64,70,44,0.28)",
+    1700, "rgba(108,100,66,0.26)", 2500, "rgba(118,90,60,0.3)", 3300, "rgba(110,80,62,0.32)",
+    4300, "rgba(102,92,84,0.3)", 5500, "rgba(132,128,122,0.2)"],
+  seabed: ["interpolate", ["linear"], ["elevation"],
+    -8000, "rgba(10,22,42,0.8)", -3500, "rgba(12,28,50,0.72)", -1200, "rgba(16,40,60,0.6)",
+    -200, "rgba(26,70,86,0.38)", -40, "rgba(40,96,102,0.22)", -1, "rgba(40,90,90,0.1)", 0, "rgba(0,0,0,0)"],
+  sea: ["interpolate", ["linear"], ["elevation"],
+    -8000, "rgba(10,22,42,0.6)", -3000, "rgba(12,26,46,0.55)", -1500, "rgba(14,32,52,0.42)",
+    -400, "rgba(20,48,64,0.2)", -80, "rgba(20,48,64,0)", 0, "rgba(0,0,0,0)"],
+  shade: { "hillshade-method": "multidirectional", "hillshade-illumination-direction": [315, 270, 0, 225], "hillshade-illumination-altitude": [40, 35, 35, 50],
+    "hillshade-highlight-color": ["rgba(240,236,222,0.1)", "rgba(240,236,222,0.04)", "rgba(240,236,222,0.04)", "rgba(240,236,222,0.02)"],
+    "hillshade-shadow-color": ["rgba(18,24,14,0.78)", "rgba(18,24,14,0.42)", "rgba(18,24,14,0.42)", "rgba(18,24,14,0.2)"],
+    "hillshade-accent-color": "rgba(18,24,14,0.3)", "hillshade-exaggeration": 1, "hillshade-illumination-anchor": "map" },
+  depth: { "hillshade-method": "standard", "hillshade-illumination-direction": 315, "hillshade-illumination-anchor": "map",
+    "hillshade-highlight-color": "rgba(240,236,222,0.04)", "hillshade-shadow-color": "rgba(12,18,10,0.55)", "hillshade-accent-color": "rgba(12,18,10,0)", "hillshade-exaggeration": 0.6 }
+};
+const PLATE = { url: "https://welcometoyourgalaxy.github.io/maps/invasion-of-nonhumans-atlas-plate.webp?v=1",
+  fallback: "https://welcometoyourgalaxy.github.io/culprits/atlas-plate.webp?v=207", top: 85.05112877980659, bottom: -80.55, fadeIn: 3, fadeOut: 5 };
+const toPng = async (cv) => (cv.convertToBlob ? await cv.convertToBlob({ type: "image/png" }) : await new Promise((r) => cv.toBlob(r, "image/png"))).arrayBuffer();
+const canvas = (w, h) => (typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(w, h) : Object.assign(document.createElement("canvas"), { width: w, height: h }));
+let nightTable = null;
+maplibregl.addProtocol("mnnight", async (params, ac) => {
+  const m = params.url.match(/^mnnight:\/\/(\d+)\/(\d+)\/(\d+)$/);
+  const r = await fetch(NIGHT.tiles.replace("{z}", m[1]).replace("{y}", m[2]).replace("{x}", m[3]), { signal: ac && ac.signal });
+  if (!r.ok) throw new Error("GIBS " + r.status);
+  const img = await createImageBitmap(await r.blob());
+  if (!nightTable) {
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    nightTable = new Uint8Array(768);
+    for (let v = 0; v < 256; v++) {
+      let k = 0; while (k < NIGHT.ramp.length - 2 && v > NIGHT.ramp[k + 1][0]) k++;
+      const [v0, c0] = NIGHT.ramp[k], [v1, c1] = NIGHT.ramp[k + 1], f = Math.max(0, Math.min(1, (v - v0) / (v1 - v0))), a = hex(c0), b = hex(c1);
+      for (let i = 0; i < 3; i++) nightTable[v * 3 + i] = Math.round(a[i] + (b[i] - a[i]) * f);
+    }
+  }
+  const cv = canvas(img.width, img.height), cx = cv.getContext("2d");
+  cx.drawImage(img, 0, 0);
+  const d = cx.getImageData(0, 0, img.width, img.height), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const v = Math.round(0.5 * Math.max(px[i], px[i + 1], px[i + 2]) + 0.5 * (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]));
+    px[i] = nightTable[v * 3]; px[i + 1] = nightTable[v * 3 + 1]; px[i + 2] = nightTable[v * 3 + 2]; px[i + 3] = 255;
+  }
+  cx.putImageData(d, 0, 0);
+  return { data: await toPng(cv) };
+});
+let plateImg = null;
+const merc = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2;
+maplibregl.addProtocol("mnplate", async (params) => {
+  const [z, x, y] = params.url.replace("mnplate://", "").split("/").map(Number);
+  if (!plateImg) {
+    const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((b) => createImageBitmap(b));
+    plateImg = get(PLATE.url).catch(() => get(PLATE.fallback));
+    plateImg.catch(() => { plateImg = null; });
+  }
+  const img = await plateImg;
+  const n = 2 ** z, top = merc(PLATE.top), bot = merc(PLATE.bottom), y0 = y / n, y1 = (y + 1) / n;
+  const cv = canvas(256, 256), cx = cv.getContext("2d");
+  const a = Math.max(y0, top), b = Math.min(y1, bot);
+  if (b > a) { cx.imageSmoothingQuality = "high"; cx.drawImage(img, x / n * img.width, (a - top) / (bot - top) * img.height, img.width / n, (b - a) / (bot - top) * img.height, 0, (a - y0) * n * 256, 256, (b - a) * n * 256); }
+  return { data: await toPng(cv) };
+});
+
+const OFM = { type: "vector", url: "https://tiles.openfreemap.org/planet", attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenStreetMap contributors' };
+const RELIEF = { type: "raster-dem", tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"], encoding: "terrarium", tileSize: 512, maxzoom: 12, attribution: '<a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a>' };
+const SEA = { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12, attribution: '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>' };
+const ESRI = { type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 18, attribution: "Imagery © Esri, Maxar, Earthstar Geographics and the GIS user community" };
+const LABELS = { type: "raster", tiles: ["https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png?key=cb1_494p_1_eebbbfcb65bc573e54783d42"], tileSize: 256, attribution: "Labels © CARTO, © OpenStreetMap" };
+const BASES = {
+  land: () => ({ sources: {}, layers: [
+    { id: "b-land-sea", type: "background", paint: { "background-color": "#0A1119" } },
+    { id: "b-land-fill", type: "fill", source: "land", paint: { "fill-color": "#1B1D1F", "fill-opacity": 1 } }
+  ] }),
+  night: () => {
+    const road = (w) => ["interpolate", ["exponential", 1.4], ["zoom"], 6, w * .3, 10, w, 16, w * 5];
+    const kind = (list) => ["match", ["get", "class"], list, true, false];
+    const fade = (z0, z1, a) => ["interpolate", ["linear"], ["zoom"], z0, 0, z1, a];
+    return { sources: { "b-night": { type: "raster", tiles: ["mnnight://{z}/{y}/{x}"], tileSize: 256, maxzoom: 8,
+        attribution: '<a href="https://earthobservatory.nasa.gov/features/NightLights" target="_blank" rel="noopener">NASA Black Marble 2016</a> via GIBS' }, "b-relief": RELIEF, "b-sea": SEA, "b-osm": OFM },
+      layers: [
+        { id: "b-night-sheet", type: "background", paint: { "background-color": "#02040C" } },
+        { id: "b-night-lights", type: "raster", source: "b-night", paint: { "raster-fade-duration": 200 } },
+        { id: "b-night-shade", type: "hillshade", source: "b-relief", paint: NIGHT.shade },
+        { id: "b-night-sea-glow", type: "color-relief", source: "b-sea", paint: { "color-relief-color": NIGHT.seaGlow, "color-relief-opacity": 1 } },
+        { id: "b-night-road-glow", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 7, filter: kind(["motorway", "trunk", "primary"]),
+          layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": NIGHT.roadGlow, "line-width": road(3), "line-blur": road(2.5), "line-opacity": fade(7, 10, .35) } },
+        { id: "b-night-road-minor", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 11, filter: kind(["minor", "service", "street", "street_limited"]),
+          paint: { "line-color": NIGHT.road[0], "line-width": road(.4), "line-opacity": fade(11, 13, 1) } },
+        { id: "b-night-road", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 9, filter: kind(["secondary", "tertiary"]),
+          paint: { "line-color": NIGHT.road[1], "line-width": road(.5), "line-opacity": fade(9, 11, 1) } },
+        { id: "b-night-road-major", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 7, filter: kind(["motorway", "trunk", "primary"]),
+          layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": NIGHT.road[2], "line-width": road(.6), "line-opacity": fade(7, 9, 1) } },
+        { id: "b-night-border", type: "line", source: "land", paint: { "line-color": NIGHT.border, "line-width": ["interpolate", ["linear"], ["zoom"], 2, .4, 6, .8] } }
+      ] };
+  },
+  atlas: () => ({
+    sources: { "b-esri": ESRI,
+      "b-hill": { type: "raster", tiles: ["https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 16, attribution: "Hillshade © Esri" },
+      "b-plate": { type: "raster", tiles: ["mnplate://{z}/{x}/{y}"], tileSize: 256, maxzoom: 3, bounds: [-180, PLATE.bottom, 180, PLATE.top], attribution: "Painted atlas: Welcome to Your Galaxy" },
+      "b-labels": LABELS },
+    layers: [
+      { id: "b-atlas-sea", type: "background", paint: { "background-color": "#0B1017" } },
+      { id: "b-atlas-img", type: "raster", source: "b-esri", paint: { "raster-brightness-min": .03, "raster-brightness-max": 1, "raster-saturation": .15, "raster-contrast": .05, "raster-hue-rotate": -6 } },
+      { id: "b-atlas-hill", type: "raster", source: "b-hill", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 4, .18, 9, .34, 13, .46] } },
+      { id: "b-atlas-plate", type: "raster", source: "b-plate", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], PLATE.fadeIn, 1, PLATE.fadeOut, 0], "raster-fade-duration": 0 } },
+      { id: "b-atlas-labels", type: "raster", source: "b-labels", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], PLATE.fadeIn, 0, PLATE.fadeOut, .92] } }
+    ] }),
+  jurassic: () => ({
+    sources: { "b-esri": ESRI, "b-relief": RELIEF, "b-sea": SEA, "b-labels": LABELS },
+    layers: [
+      { id: "b-jur-sea", type: "background", paint: { "background-color": "#0B1017" } },
+      { id: "b-jur-img", type: "raster", source: "b-esri", paint: { "raster-brightness-min": 0.02, "raster-brightness-max": 0.92, "raster-saturation": 0.12, "raster-contrast": 0.06, "raster-hue-rotate": 0 } },
+      { id: "b-jur-colour", type: "color-relief", source: "b-relief", paint: { "color-relief-color": JURASSIC.colour, "color-relief-opacity": 1 } },
+      { id: "b-jur-seabed", type: "color-relief", source: "b-sea", paint: { "color-relief-color": JURASSIC.seabed, "color-relief-opacity": 1 } },
+      { id: "b-jur-shade", type: "hillshade", source: "b-relief", paint: JURASSIC.shade },
+      { id: "b-jur-depth", type: "hillshade", source: "b-relief", paint: JURASSIC.depth },
+      { id: "b-jur-calm", type: "color-relief", source: "b-sea", paint: { "color-relief-color": JURASSIC.sea, "color-relief-opacity": 1 } },
+      { id: "b-jur-labels", type: "raster", source: "b-labels", paint: { "raster-opacity": 0.8, "raster-saturation": -1 } }
+    ] }),
+  hell: () => {
+    const road = (w) => ["interpolate", ["exponential", 1.4], ["zoom"], 4, w * .25, 10, w, 16, w * 6];
+    const kind = (list) => ["match", ["get", "class"], list, true, false];
+    const fade = (z0, z1, a) => ["interpolate", ["linear"], ["zoom"], z0, 0, z1, a];
+    const nm = ["coalesce", ["get", "name_en"], ["get", "name:latin"], ["get", "name"]];
+    const zs = (...a) => ["interpolate", ["linear"], ["zoom"], ...a];
+    const halo = (c, w) => ({ "text-halo-color": c, "text-halo-width": w, "text-halo-blur": 0.6 });
+    const N = HELL.name, F = HELL.font;
+    return { sources: { "b-relief": RELIEF, "b-sea": SEA, "b-osm": OFM },
+      layers: [
+        { id: "b-hell-sheet", type: "background", paint: { "background-color": HELL.sheet } },
+        { id: "b-hell-ground", type: "color-relief", source: "b-sea", paint: { "color-relief-color": HELL.ground, "color-relief-opacity": 1 } },
+        { id: "b-hell-shade", type: "hillshade", source: "b-relief", paint: HELL.shade },
+        { id: "b-hell-coast", type: "fill", source: "b-osm", "source-layer": "water", minzoom: 7, filter: ["==", ["get", "class"], "ocean"], paint: { "fill-color": HELL.coast, "fill-opacity": fade(7, 9, 1) } },
+        { id: "b-hell-lake", type: "fill", source: "b-osm", "source-layer": "water", filter: ["!=", ["get", "class"], "ocean"], paint: { "fill-color": HELL.lake, "fill-outline-color": HELL.lakeEdge } },
+        { id: "b-hell-town", type: "fill", source: "b-osm", "source-layer": "landuse", minzoom: 6, filter: kind(["residential", "commercial", "industrial", "retail", "suburb", "neighbourhood"]),
+          paint: { "fill-color": ["match", ["get", "class"], "industrial", HELL.townWork, HELL.town], "fill-opacity": fade(6, 8, .9) } },
+        { id: "b-hell-grave", type: "fill", source: "b-osm", "source-layer": "landuse", minzoom: 9, filter: ["==", ["get", "class"], "cemetery"], paint: { "fill-color": HELL.grave, "fill-outline-color": HELL.graveEdge, "fill-opacity": fade(9, 11, .8) } },
+        { id: "b-hell-river-glow", type: "line", source: "b-osm", "source-layer": "waterway", minzoom: 3, filter: ["==", ["get", "class"], "river"],
+          layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": HELL.riverGlow, "line-width": road(4), "line-blur": road(3), "line-opacity": .45 } },
+        { id: "b-hell-river", type: "line", source: "b-osm", "source-layer": "waterway", minzoom: 3, layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": HELL.river,
+            "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 4, ["match", ["get", "class"], "river", .25, .11], 10, ["match", ["get", "class"], "river", 1, .45], 16, ["match", ["get", "class"], "river", 6, 2.7]],
+            "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "class"], "river", .9, 0], 11, ["match", ["get", "class"], "river", .9, .7]] } },
+        { id: "b-hell-rail", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 9, filter: kind(["rail", "transit"]), paint: { "line-color": HELL.rail, "line-width": 1, "line-dasharray": [3, 2] } },
+        { id: "b-hell-road-minor", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 11, filter: kind(["minor", "service", "track", "street", "street_limited"]), paint: { "line-color": HELL.road[0], "line-width": road(.45) } },
+        { id: "b-hell-road", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 7, filter: kind(["secondary", "tertiary"]), paint: { "line-color": HELL.road[1], "line-width": road(.6) } },
+        { id: "b-hell-road-major", type: "line", source: "b-osm", "source-layer": "transportation", minzoom: 4, filter: kind(["motorway", "trunk", "primary"]), paint: { "line-color": HELL.road[2], "line-width": road(.8), "line-opacity": fade(4, 6, 1) } },
+        { id: "b-hell-buildings", type: "fill", source: "b-osm", "source-layer": "building", minzoom: 13, paint: { "fill-color": HELL.building, "fill-opacity": .9 } },
+        { id: "b-hell-border", type: "line", source: "land", paint: { "line-color": HELL.border, "line-width": ["interpolate", ["linear"], ["zoom"], 2, .5, 5, .9] } },
+        { id: "b-hell-name-ocean", type: "symbol", source: "b-osm", "source-layer": "water_name", filter: kind(["ocean", "sea"]),
+          layout: { "text-field": nm, "text-font": F.italic, "text-size": zs(1, 11, 6, 16), "text-letter-spacing": 0.22, "text-max-width": 6 }, paint: Object.assign({ "text-color": N.water }, halo(N.haloWater, 1)) },
+        { id: "b-hell-name-water", type: "symbol", source: "b-osm", "source-layer": "water_name", minzoom: 5, filter: ["!", kind(["ocean", "sea"])],
+          layout: { "text-field": nm, "text-font": F.italic, "text-size": zs(5, 11, 14, 14), "text-letter-spacing": 0.08, "text-max-width": 7 }, paint: Object.assign({ "text-color": N.water }, halo(N.haloWater, 1)) },
+        { id: "b-hell-name-river", type: "symbol", source: "b-osm", "source-layer": "waterway", minzoom: 9,
+          layout: { "text-field": nm, "text-font": F.italic, "text-size": zs(9, 11, 15, 14), "symbol-placement": "line", "text-letter-spacing": 0.1 }, paint: Object.assign({ "text-color": N.water }, halo(N.haloWater, 1)) },
+        { id: "b-hell-name-peak", type: "symbol", source: "b-osm", "source-layer": "mountain_peak", minzoom: 9,
+          layout: { "text-field": nm, "text-font": F.italic, "text-size": 12, "text-max-width": 7 }, paint: Object.assign({ "text-color": N.peak }, halo(N.halo, 1.1)) },
+        { id: "b-hell-name-village", type: "symbol", source: "b-osm", "source-layer": "place", minzoom: 11, filter: kind(["village", "hamlet", "suburb", "neighbourhood", "quarter"]),
+          layout: { "text-field": nm, "text-font": F.regular, "text-size": zs(11, 11, 16, 14), "text-max-width": 7 }, paint: Object.assign({ "text-color": N.minor }, halo(N.halo, 1.2)) },
+        { id: "b-hell-name-town", type: "symbol", source: "b-osm", "source-layer": "place", minzoom: 7, filter: kind(["town"]),
+          layout: { "text-field": nm, "text-font": F.regular, "text-size": zs(7, 11, 14, 16), "text-max-width": 7 }, paint: Object.assign({ "text-color": N.town }, halo(N.halo, 1.2)) },
+        { id: "b-hell-name-state", type: "symbol", source: "b-osm", "source-layer": "place", minzoom: 4, maxzoom: 9, filter: kind(["state", "province"]),
+          layout: { "text-field": nm, "text-font": F.italic, "text-size": zs(4, 10, 8, 13), "text-transform": "uppercase", "text-letter-spacing": 0.15, "text-max-width": 8 }, paint: Object.assign({ "text-color": N.state, "text-opacity": 0.9 }, halo(N.halo, 1)) },
+        { id: "b-hell-name-city", type: "symbol", source: "b-osm", "source-layer": "place", minzoom: 3, filter: kind(["city"]),
+          layout: { "text-field": nm, "text-font": F.bold, "text-size": zs(3, 11, 8, 15, 14, 20), "text-max-width": 7 }, paint: Object.assign({ "text-color": N.city }, halo(N.halo, 1.3)) },
+        { id: "b-hell-name-country", type: "symbol", source: "b-osm", "source-layer": "place", maxzoom: 8, filter: kind(["country"]),
+          layout: { "text-field": nm, "text-font": F.bold, "text-size": zs(1, 10, 3, 13, 6, 17), "text-transform": "uppercase", "text-letter-spacing": 0.26, "text-max-width": 7 }, paint: Object.assign({ "text-color": N.country }, halo(N.halo, 1.3)) }
+      ] };
+  },
+  sat: () => ({
+    sources: { "b-s2": { type: "raster", tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg"], tileSize: 256, maxzoom: 14,
+        attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)' }, "b-esri": ESRI },
+    layers: [
+      { id: "b-sat-sheet", type: "background", paint: { "background-color": "#0B1017" } },
+      { id: "b-sat-s2", type: "raster", source: "b-s2", maxzoom: 13.25, paint: { "raster-brightness-min": 0.02, "raster-brightness-max": 0.92, "raster-saturation": 0.12, "raster-contrast": 0.06 } },
+      { id: "b-sat-close", type: "raster", source: "b-esri", minzoom: 12.5, paint: { "raster-brightness-min": 0.02, "raster-brightness-max": 0.92, "raster-saturation": 0.12, "raster-contrast": 0.06,
+        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 12.5, 0, 13.25, 1] } }
+    ] })
+};
+
+const pin = (id) => ["==", ["get", "id"], id];
+const pts = { type: "FeatureCollection", features: [] };
+EV.forEach((e) => e.pts.forEach((p) => pts.features.push({ type: "Feature", geometry: { type: "Point", coordinates: [p[1], p[0]] }, properties: { id: e.id, c: e.c, place: p[2] } })));
+const WORLD = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-180, -85.0511], [180, -85.0511], [180, 85.0511], [-180, 85.0511], [-180, -85.0511]]] } };
+const style = {
+  version: 8,
+  sources: {
+    land: { type: "geojson", data: BOUND },
+    world: { type: "geojson", data: WORLD },
+    ev: { type: "geojson", data: pts }
+  },
+  layers: [
+    { id: "land-edge", type: "line", source: "land", paint: { "line-color": "#4A4F55", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.35, 6, 0.9], "line-opacity": 0.75 } },
+    { id: "ev-glow", type: "circle", source: "ev", filter: pin(-1), paint: { "circle-radius": 15, "circle-color": "#F2EEE4", "circle-opacity": 0.22, "circle-blur": 0.7, "circle-pitch-alignment": "map" } },
+    { id: "ev", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 6.5], "circle-color": "#D9CFBA", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 1.6, "circle-pitch-alignment": "map" } }
+  ],
+  projection: { type: "globe" }
+};
+const HOME = () => S.proj === "globe" ? { center: [15, 18], zoom: small() ? 0.9 : 1.7 }
+  : { center: [15, 18], zoom: Math.max(0, Math.log2(Math.max(300, $("#map").clientWidth * 0.92) / 512)) };
+/* One world only. On the flat map the world can be dragged and zoomed out past its edges, so the sky shows around it; on the globe it turns freely. */
+const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+const constrain = (ll, z) => ({ center: new maplibregl.LngLat(S.proj === "globe" ? ((ll.lng + 540) % 360) - 180 : clampN(ll.lng, -180, 180), clampN(ll.lat, -84, 84)), zoom: clampN(z, 0, 15) });
+const map = new maplibregl.Map(Object.assign({ container: "map", style, minZoom: 0, maxZoom: 15, attributionControl: false, renderWorldCopies: false, dragRotate: false, pitchWithRotate: false, transformConstrain: constrain }, HOME()));
+map.touchZoomRotate.disableRotation();
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-left");
+map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+let ready = false;
+const added = new Set();
+
+/* A background layer fills the whole window on the flat map, which would cover the stars, so on the flat map each one is drawn instead as a fill over the world's own outline. */
+function addBase(kind) {
+  if (added.has(kind)) return;
+  const b = BASES[kind]();
+  if (kind === "hell" && map.setGlyphs && !map.getGlyphs()) map.setGlyphs(HELL.glyphs);
+  for (const [k, v] of Object.entries(b.sources)) if (!map.getSource(k)) map.addSource(k, v);
+  for (const l of b.layers) {
+    const before = l.type === "symbol" ? "ev-glow" : "land-edge";
+    const hide = (o) => Object.assign({}, o, { layout: Object.assign({}, o.layout || {}, { visibility: "none" }) });
+    map.addLayer(hide(l), before);
+    if (l.type === "background") map.addLayer(hide({ id: l.id + "-flat", type: "fill", source: "world", paint: { "fill-color": l.paint["background-color"], "fill-antialias": false } }), before);
+  }
+  added.add(kind);
+}
+function showBase() {
+  for (const k of added) for (const l of BASES[k]().layers) {
+    const on = k === S.base;
+    if (l.type === "background") {
+      map.setLayoutProperty(l.id, "visibility", on && S.proj === "globe" ? "visible" : "none");
+      map.setLayoutProperty(l.id + "-flat", "visibility", on && S.proj !== "globe" ? "visible" : "none");
+    } else map.setLayoutProperty(l.id, "visibility", on ? "visible" : "none");
+  }
+  map.setLayoutProperty("land-edge", "visibility", S.base === "land" || S.base === "sat" ? "visible" : "none");
+}
+function setBase(kind) {
+  S.base = kind;
+  const P = PAL[kind], r = document.documentElement.style;
+  r.setProperty("--cT", P[0]); r.setProperty("--cC", P[1]); r.setProperty("--c1", P[2]);
+  document.querySelectorAll("#basemap .b").forEach((x) => x.classList.toggle("on", x.dataset.base === kind));
+  if (!ready) return;
+  addBase(kind); showBase();
+  map.setPaintProperty("ev", "circle-color", ["match", ["get", "c"], "pT", P[0], "pC", P[1], P[2]]);
+  map.setPaintProperty("ev", "circle-stroke-color", P[3]);
+}
+function setProj(p) {
+  S.proj = p;
+  document.querySelectorAll("#view .b").forEach((x) => x.classList.toggle("on", x.dataset.proj === p));
+  if (!ready) return;
+  map.setProjection({ type: p });
+  showBase();
+}
+$("#basemap").addEventListener("click", (ev) => { const b = ev.target.closest("[data-base]"); if (b) setBase(b.dataset.base); });
+$("#view").addEventListener("click", (ev) => { const b = ev.target.closest("[data-proj]"); if (b) setProj(b.dataset.proj); });
+
+const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: "tt", maxWidth: "280px" });
+map.on("mousemove", "ev", (ev) => {
+  const f = ev.features[0], e = EV[f.properties.id];
+  map.getCanvas().style.cursor = "pointer";
+  tip.setLngLat(f.geometry.coordinates).setHTML("<small>" + esc(e.d) + (e.pts.length > 1 ? " &middot; " + esc(f.properties.place) : "") + "</small>" + esc(e.t)).addTo(map);
+});
+map.on("mouseleave", "ev", () => { map.getCanvas().style.cursor = ""; tip.remove(); });
+map.on("click", "ev", (ev) => { tip.remove(); open(ev.features[0].properties.id); });
+map.on("load", () => { ready = true; setBase(S.base); setProj(S.proj); paint(); });
+
+function pad() {
+  const th = $("#tl").offsetHeight + 24, st = $("#story");
+  const isOpen = !st.classList.contains("shut"), H = $("#map").clientHeight;
+  if (small()) return { top: 20, left: 20, right: 20, bottom: Math.min(H - 120, isOpen ? th + st.offsetHeight : th) };
+  let l = $("#key").offsetWidth + 30, r = isOpen ? st.offsetWidth + 30 : 30;
+  const band = $("#map").clientWidth - l - r, MIN = 260;
+  if (band < MIN) { const cut = (MIN - band) / 2; l = Math.max(20, l - cut); r = Math.max(20, r - cut); }
+  return { top: 30, left: l, right: r, bottom: Math.min(H - 120, th) };
+}
+function fly(e) {
+  const p = pad(), z = Math.max(1.5, (e.z || 6) - 1);
+  if (e.pts.length === 1) map.flyTo({ center: [e.pts[0][1], e.pts[0][0]], zoom: z, padding: p, duration: 1300, essential: true });
+  else {
+    const b = new maplibregl.LngLatBounds();
+    e.pts.forEach((q) => b.extend([q[1], q[0]]));
+    map.fitBounds(b, { padding: p, maxZoom: z, duration: 1300, essential: true });
+  }
+}
+function world() { map.flyTo(Object.assign({ padding: { top: 0, left: 0, right: 0, bottom: 0 }, duration: 1100, essential: true }, HOME())); }
+
+/* ---------------------------------------------------------------- timeline */
+const SEG = [[-3100, 0], [1000, 280], [1500, 500], [1700, 790], [1850, 1030], [1900, 1230], [1950, 1500], [NOW + 1, 1760]];
+const TW = SEG[SEG.length - 1][1] + 200;
+function xOf(y) {
+  for (let i = 1; i < SEG.length; i++) if (y <= SEG[i][0]) { const a = SEG[i - 1], b = SEG[i]; return a[1] + (y - a[0]) / (b[0] - a[0]) * (b[1] - a[1]); }
+  return SEG[SEG.length - 1][1];
+}
+function buildTl() {
+  let h = "";
+  const lanes = [];
+  EV.forEach((e) => {
+    const a = xOf(e.y[0]), wd = Math.max(12, xOf(e.y[1] + 1) - a), need = Math.max(wd, e.k.length * 5.7 + 16);
+    let l = lanes.findIndex((end) => end <= a); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = a + need + 8;
+    h += '<div class="bar" data-id="' + e.id + '" data-c="' + e.c + '" title="' + esc(e.d + ": " + e.t) + '" style="left:' + a + "px;width:" + wd + "px;top:" + (4 + l * 12) + "px;background:" + col(e.c) + '"><span>' + esc(e.k) + "</span></div>";
+  });
+  const top = 4 + lanes.length * 12 + 4;
+  const yrs = [-3000, -2000, -1000, 1, 500, 1000, 1250, 1500, 1600, 1700, 1750, 1800, 1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025];
+  yrs.forEach((y) => { h += '<div class="tick" style="left:' + xOf(y) + 'px">' + (y === 1 ? "1 CE" : yl(y)) + "</div>"; });
+  const tr = $("#tlTrack"); tr.style.width = TW + "px"; tr.style.height = (top + 16) + "px"; tr.innerHTML = h;
+  const sc = $("#tlScroll"); let drag = null, moved = false;
+  sc.addEventListener("pointerdown", (ev) => { drag = { x: ev.clientX, s: sc.scrollLeft }; moved = false; });
+  window.addEventListener("pointermove", (ev) => { if (!drag) return; const dx = ev.clientX - drag.x; if (Math.abs(dx) > 4) { moved = true; sc.classList.add("drag"); } if (moved) sc.scrollLeft = drag.s - dx; });
+  window.addEventListener("pointerup", () => { drag = null; sc.classList.remove("drag"); });
+  tr.addEventListener("click", (ev) => { if (moved) return; const b = ev.target.closest(".bar"); if (b) { open(+b.dataset.id); } });
+  setTh();
+}
+function setTh() { document.documentElement.style.setProperty("--th", $("#tl").offsetHeight + "px"); }
+
+/* ---------------------------------------------------------------- key */
+function buildKey() {
+  $("#chips").innerHTML = PK.map((c) => '<button type="button" class="chip' + (S.off.has(c) ? " off" : "") + '" data-c="' + c + '"><i style="background:' + col(c) + '"></i><span>' + esc(KIND[c][0]) + " (" + EV.filter((e) => e.c === c).length + ")</span></button><p class=\"est\">" + esc(KIND[c][4]) + "</p>").join("");
+}
+$("#chips").addEventListener("click", (ev) => {
+  const ch = ev.target.closest(".chip"); if (!ch) return;
+  const c = ch.dataset.c;
+  S.off.has(c) ? S.off.delete(c) : S.off.add(c); if (S.cur >= 0 && S.off.has(EV[S.cur].c)) S.cur = -1;
+  buildKey(); paint();
+  if (S.list) list(); else if (S.cur >= 0) pos();
+});
+$("#kHead").onclick = () => { const f = $("#key").classList.toggle("fold"); $("#kTog").innerHTML = f ? "+" : "&minus;"; };
+
+/* ---------------------------------------------------------------- story */
+function paint() {
+  if (ready) {
+    const vis = PK.filter((c) => !S.off.has(c)), cur = S.cur;
+    map.setFilter("ev", ["in", ["get", "c"], ["literal", vis]]);
+    map.setFilter("ev-glow", pin(cur >= 0 && !S.off.has(EV[cur].c) ? cur : -1));
+    const isCur = pin(cur);
+    map.setPaintProperty("ev", "circle-radius", ["interpolate", ["linear"], ["zoom"], 1, ["case", isCur, 7, 4.5], 6, ["case", isCur, 9, 6.5]]);
+    map.setPaintProperty("ev", "circle-opacity", cur < 0 ? 1 : ["case", isCur, 1, 0.5]);
+    map.setPaintProperty("ev", "circle-stroke-opacity", cur < 0 ? 1 : ["case", isCur, 1, 0.5]);
+    map.setPaintProperty("ev", "circle-stroke-color", cur < 0 ? PAL[S.base][3] : ["case", isCur, "#F2EEE4", PAL[S.base][3]]);
+    map.setLayoutProperty("ev", "circle-sort-key", ["case", isCur, 1, 0]);
+  }
+  document.querySelectorAll("#tlTrack .bar").forEach((b) => { b.classList.toggle("cur", +b.dataset.id === S.cur); b.classList.toggle("hid", S.off.has(b.dataset.c)); });
+  const e = EV[S.cur];
+  $("#tlNow").textContent = e ? e.d + " · " + e.k : "Click a dot or a bar to read an entry";
+}
+function pos() {
+  const l = shown(), k = l.indexOf(EV[S.cur]);
+  $("#sPos").textContent = k >= 0 ? (k + 1) + " of " + l.length : "";
+  $("#prev").disabled = k <= 0; $("#next").disabled = k < 0 || k >= l.length - 1;
+}
+function show() { $("#story").classList.remove("shut"); }
+function open(id, stay) {
+  const e = EV[id]; if (!e) return;
+  S.list = false; S.cur = id;
+  const v = VERD[e.v];
+  $("#sChap").textContent = KIND[e.c][0];
+  $("#sBody").innerHTML = '<div class="when">' + esc(e.d) + " &middot; " + esc(e.p) + "</div><h2>" + esc(e.t) + "</h2>" +
+    '<div class="tags"><span class="tag ' + v[0] + '">' + esc(v[1]) + "</span></div>" +
+    e.h +
+    '<div class="src"><b>Sources</b>' + e.s.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
+  show(); $("#sBody").scrollTop = 0; $("#sFoot").style.display = "flex";
+  tip.remove(); pos(); paint();
+  const sc = $("#tlScroll"); sc.scrollTo({ left: Math.max(0, xOf(e.y[0]) - sc.clientWidth * 0.3), behavior: "smooth" });
+  if (!stay) fly(e);
+}
+function list() {
+  S.list = true;
+  $("#sChap").textContent = "All " + shown().length + " entries, by account";
+  let h = "";
+  PK.forEach((r) => {
+    const es = shown().filter((e) => e.c === r); if (!es.length) return;
+    h += '<div class="grp">' + esc(KIND[r][0]) + '</div><p class="pclaim">' + esc(KIND[r][1]) + "</p>" + es.map((e) => '<div class="row" data-id="' + e.id + '"><i style="background:' + col(e.c) + '"></i><em>' + esc(e.y[0] < 0 ? yl(e.y[0]) : e.y[0] === e.y[1] ? String(e.y[0]) : e.y[0] + "–" + e.y[1]) + "</em><span>" + esc(e.t) + "</span></div>").join("");
+  });
+  $("#sBody").innerHTML = h || "<p>Every account is hidden. Turn one back on in the box at the top left.</p>";
+  $("#sFoot").style.display = "none"; show(); $("#sBody").scrollTop = 0;
+}
+$("#sBody").addEventListener("click", (ev) => { const r = ev.target.closest(".row"); if (r) open(+r.dataset.id); });
+function step(d) {
+  const l = shown(); if (!l.length) return;
+  let k = l.indexOf(EV[S.cur]); if (k < 0) k = d > 0 ? -1 : l.length;
+  const n = l[k + d]; if (n) open(n.id);
+}
+function shut() { $("#story").classList.add("shut"); }
+$("#reopen").onclick = () => { if (S.cur >= 0 && !S.list) open(S.cur, true); else list(); };
+
+/* ---------------------------------------------------------------- the four boxes */
+const X = '<button class="b x" type="button" data-x>Close</button>';
+const SRC = (list) => '<div class="srcs">' + list.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
+
+$("#big").innerHTML = X + "<h2>The big picture</h2>" +
+  "<h3>Where convenience ends and control begins</h3>" +
+  "<p>Textbooks usually say money began as a convenience: swapping one good for another is awkward, so people settled on something everyone would take. Looking for the point where that convenience turned into control, the record gives no single date. In the earliest cases on record the two come together, and later cases where money arose with no one in charge are rare and small.</p><ul>" +
+  "<li><b>The first accounts.</b> In Mesopotamia around 3000 BCE the unit for counting debts, a measure of barley, was set by the temples, which were also the institutions people owed.</li>" +
+  "<li><b>The first coins.</b> Gold and silver were already weighed out in payments in western Turkey before coins existed. The coin added the issuer's stamp, and the economist Jacques Melitz argues that the Lydian kings and Greek cities paid to spread coins because the state, as the biggest payer and collector of metal, saved the most from them.</li>" +
+  "<li><b>Money with no one in charge.</b> The clearest case, cigarettes in a German prisoner-of-war camp from 1942 to 1945, still depended on Red Cross parcels arriving from outside, and the camp shop's paper notes and price list were an attempt to manage it.</li>" +
+  "<li><b>Money built to have no centre.</b> Gill Seyfang and Noel Longhurst counted 3,418 community currency projects in 23 countries in 2013, and they remain small beside national money. Bitcoin was designed without an issuer, yet by the end of 2020 about 0.01 percent of its holders held about 27 percent of the coins.</li>" +
+  "<li><b>People who chose money.</b> Convenience is clearest among the people who used money. The economist Polly Hill showed that cocoa farmers in southern Ghana moved, bought land and built up farms with their earnings by their own enterprise from the 1890s on. The money they earned was a currency issued by others.</li></ul>" +
+  "<p>So the line falls between using money and creating it. Many people at many times took up money because it helped them. The currencies themselves, in the cases on record, were created, or soon taken over, by someone who gained from controlling them.</p>" +
+  "<h3>How often each account holds</h3>" +
+  "<table><tr><th>Account</th><th>Best estimate</th><th>What it rests on</th></tr>" +
+  "<tr><td>1. Trade</td><td>About 1 in 10 of all currencies ever made, mostly before 1900</td><td>Shells, beads, cloth, tobacco, furs and metals served on every inhabited continent, but nobody has counted them all. Since coinage spread, ruler-issued coins and notes have far outnumbered them.</td></tr>" +
+  "<tr><td>2. Debt records</td><td>Few currencies by count; about 97 percent of money by amount today</td><td>The Bank of England reports that bank deposits, which banks create when they lend, make up about 97 percent of the money in circulation in the United Kingdom.</td></tr>" +
+  "<tr><td>3. Rulers</td><td>About 9 in 10 of all currencies ever made</td><td>A Bank for International Settlements database records 568 government-issued currencies created between 1850 and 2026; independence was the most common reason a new one was issued, in 28 percent of cases. Before 1850 most coinages were struck by rulers or cities.</td></tr>" +
+  "<tr><td>No one in charge</td><td>Well under 1 percent of money</td><td>Community currencies are numerous but small, and Bitcoin's holdings concentrated.</td></tr>" +
+  "<tr><td>Mapped here</td><td>30 cases</td><td>Six of the 568 official currencies created since 1850 appear here, about 1 percent. Counting every money ever made, the share is far below 1 percent.</td></tr></table>" +
+  "<p>The shares overlap, because one currency can fit more than one account: the Bank of England's notes began as a record of the government's debt and became the ruler's legal money. They are rough estimates built from the figures above. No study has counted every money ever created.</p>" +
+  "<h3>Sources</h3>" + SRC([
+    ["Iñaki Aldasoro, Jon Frost, Rudraksh Kansal and Catherine Schenk, Gaining (and losing) currency: a global database of currencies, 1850 to 2026 (BIS Working Paper 1392)", "https://www.bis.org/publications/working-paper-1392-gaining-and-losing-currency-global-database-currencies-1850-2026"],
+    ["Michael McLeay, Amar Radia and Ryland Thomas, Money creation in the modern economy (Bank of England Quarterly Bulletin, 2014 Q1)", "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"],
+    ["Jacques Melitz, The profitability of early coinage (VoxEU, CEPR, 2015)", "https://cepr.org/voxeu/columns/profitability-early-coinage"],
+    ["R. A. Radford, The economic organisation of a P.O.W. camp (Economica, 1945), full text", "https://gist.github.com/vwkd/feab35e71288746faad401eb13911c8b"],
+    ["Gill Seyfang and Noel Longhurst, Growing green money? Mapping community currencies for sustainable development (Ecological Economics, 2013)", "https://econpapers.repec.org/RePEc:eee:ecolec:v:86:y:2013:i:c:p:65-77"],
+    ["Igor Makarov and Antoinette Schoar, Blockchain analysis of the Bitcoin market (2022)", "https://mitsloan.mit.edu/sites/default/files/2022-06/Bitcoin-blockchain%20-%20AER.pdf"],
+    ["Wikipedia: Polly Hill", W + "Polly_Hill"],
+    ["Wikipedia: History of money", W + "History_of_money"]]);
+
+$("#play").innerHTML = X + "<h2>The strategy</h2>" +
+  "<p>The entries on the map are the moments when a currency was made or replaced. What follows is how the people in control of a new currency used it to get work, crops and land from people who had lived without it. These cases are not on the map because they are not the creation of a currency; they show what was done with one.</p>" +
+  "<h3>1. A debt payable only in the issuer's money</h3>" +
+  "<p>A people who fed themselves had no reason to earn a colonial currency until they owed it. Colony after colony put a cash charge on each hut or each man soon after taking control, payable in its own coin. Natal charged fourteen shillings a hut from 1857, Mashonaland ten shillings from 1894, and Southern Rhodesia one pound from every adult man by 1909; in 1917 that tax supplied nearly a third of Southern Rhodesia's revenue. Nyasaland charged six shillings a hut in 1909 and cut it to three for a man who could show he had worked a month that year for a European, which the economist Mathew Forstater points to as evidence that revenue was not the only aim.</p>" +
+  "<h3>2. Officials said what it was for</h3>" +
+  "<p>The people who designed these taxes described the purpose themselves up front. On 30 July 1894 Cecil Rhodes, prime minister of the Cape Colony, told its parliament that a labour tax of ten shillings would oblige young African men to go out and work, calling it \"some gentle stimulus\". In 1913 the governor of British East Africa was reported calling taxation \"the only possible method of compelling the native to leave his reserve\". Portugal's labour law of 1899 opened by declaring that every native of its colonies had a moral and legal duty to acquire through work the means of living he lacked. By the late 1920s the International Labour Office gave the method its own heading: \"Taxation as a means of forcing workers to seek employment\".</p>" +
+  "<h3>3. The other ways to live were closed</h3>" +
+  "<p>A tax in the issuer's money only works if people cannot live without that money, so the land and the necessities that let them do so were taken. Between 1604 and 1914 England's Parliament passed more than 5,200 enclosure acts, turning about 28,000 square kilometres of open fields and common land, which had supplied grazing, firewood and food without money, into private property. South Africa's Natives Land Act of 1913 marked out about 7 percent of the country as reserves and barred the Black majority from buying or leasing land outside them. Under the Dawes Act of 1887 Native American landholding fell from 138 million acres to 48 million by 1934. India's Salt Act of 1882 made it a crime to make salt from seawater, so a thing people had always made for themselves had to be bought from the government.</p>" +
+  "<h3>4. Refusal was met with force</h3>" +
+  "<p>In Sierra Leone the house tax of 1898 brought a nine-month war in its first year. In Natal in 1906, after a poll tax of one pound was added on Zulu men, colonial troops killed between 3,000 and 4,000 people in the rising led by Chief Bambatha. In south-eastern Nigeria in 1929, women who feared they would be taxed protested across more than 6,000 square miles, and colonial troops killed 55 of them.</p>" +
+  "<h3>5. What it left behind</h3>" +
+  "<p>Once food, land and schooling had to be bought, the need for money no longer depended on any one tax, and the head taxes outlived the empires that set them. Kenya kept its colonial poll tax, renamed the graduated personal tax, until 1973; Tanzania abolished its development levy in 2003; and Uganda abolished its graduated tax in 2005.</p>" +
+  "<h3>Sources</h3>" + SRC([
+    ["Wikipedia: Hut tax", W + "Hut_tax"],
+    ["House of Commons written answers, 15 November 1917: native tax and Southern Rhodesia's revenue", HANS + "written-answers/1917/nov/15/rhodesia-native-reserves"],
+    ["House of Commons, 29 June 1909: Rhodesia and Nyasaland hut tax rates", HANS + "commons/1909/jun/29/rhodesia-and-nyassaland-hut-tax"],
+    FORST,
+    ["South African History Online: transcript of Rhodes's Glen Grey speech, 30 July 1894", "https://sahistory.org.za/sites/default/files/glen_grey_speech.pdf"],
+    ["Isaac Tarus, Taxation, migration and the creation of a working class in Kenya (Africa Development, CODESRIA)", "https://journals.codesria.org/index.php/ad/article/download/1917/1971/5304"],
+    ["Regulamento do trabalho dos indígenas, 9 November 1899 (text, Faculdade de Direito, Universidade Nova de Lisboa)", "https://fd.unl.pt/Anexos/Investigacao/1428.pdf"],
+    ["Forced Labour in Africa (pamphlet, 1930), quoting the International Labour Office report, p. 290", "https://digi.econbiz.de/viewer/fulltext/1831009978/14/"],
+    ["Wikipedia: Inclosure acts", W + "Inclosure_acts"],
+    ["Wikipedia: Natives Land Act, 1913", W + "Natives_Land_Act,_1913"],
+    ["Wikipedia: Dawes Act", W + "Dawes_Act"],
+    ["Wikipedia: Salt March", W + "Salt_March"],
+    ["Wikipedia: Hut Tax War of 1898", W + "Hut_Tax_War_of_1898"],
+    ["Wikipedia: Bambatha Rebellion", W + "Bambatha_Rebellion"],
+    ["Wikipedia: Women's War", W + "Women%27s_War"],
+    ["Isaac Tarus, A history of the direct taxation of the African people of Kenya, 1895 to 1973 (Rhodes University)", "https://researchrepository.ru.ac.za/handle/20.500.14915/10393"],
+    ["Ole Therkildsen, The rise and fall of mass taxation in Uganda, 1900 to 2005 (Danish Institute for International Studies)", "https://www.diis.dk/files/media/documents/publications/wp202006-25.final20til20web.pdf"]]);
+
+$("#about").innerHTML = X + "<h2>About this map</h2>" +
+  "<p>The map makes one argument: a handful of powers came to control the world's money by creating it themselves, and every account of where money came from puts that power with whoever controlled it.</p>" +
+  "<p>Each dot is a moment when a currency was first created or replaced another. The three colours are the three accounts of where money came from: out of trade, out of records of debt, or out of rulers' demands for payment. Each entry is one paragraph giving the dates, sums and names from its sources and what they show about who was in control of the new money.</p>" +
+  "<h3>The three accounts</h3><ul>" + PK.map((k) => "<li><b>" + esc(KIND[k][0]) + ".</b> " + esc(KIND[k][1]) + " " + esc(KIND[k][2]) + "</li>").join("") + "</ul>" +
+  "<h3>What is on the map</h3><ul>" +
+  "<li><b>The dots</b> are the " + EV.length + " entries, coloured by account. The box at the top left lists the accounts, and clicking one hides or shows its dots on the map and its bars on the timeline.</li>" +
+  "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
+  "<li><b>The big picture</b> sets out where convenience ends and control begins, and how often each account holds. <b>The strategy</b> shows how a new currency was used to take work, crops and land.</li></ul>" +
+  "<h3>How to use it</h3><ul>" +
+  "<li><b>Click a dot or a timeline bar</b> to open that entry. The map moves to it and the timeline scrolls to its date.</li>" +
+  "<li><b>Earlier and Later</b>, at the bottom of the entry box, move to the previous or next entry by date. The left and right arrow keys do the same.</li>" +
+  "<li><b>Background</b> changes the map underneath: plain, bioluminescent, a painted atlas, Jurassic relief, satellite pictures or Hell. The dots change colour to stand out on each.</li>" +
+  "<li><b>Globe</b> shows the Earth as a ball that turns when dragged; <b>Flat</b> shows one flat map. Beyond the edge of the world on either is open sky.</li>" +
+  "<li><b>All entries</b> lists every entry under its account, <b>Whole world</b> zooms back out, and <b>Close</b> hides the entry box.</li></ul>";
+
+$("#method").innerHTML = X + "<h2>Method</h2>" +
+  "<h3>What counts as an entry</h3><p>An entry is a dated record of a currency coming into being for the first time, or of one currency replacing another, together with what the record shows about who created it and who controlled it afterwards. A money spreading from one region to another is not an entry unless it replaced a money already in use there. How a currency was then used to make people need it, such as taxes payable only in it, the closing of land, and force against those who refused, is set out under The strategy and is not mapped.</p>" +
+  "<h3>Which account an entry fits</h3><p>An entry is coloured by the account its record fits best: trade where the money was a thing traded and supplied by whoever controlled it; debt records where it began as a written or notched record of what was owed; rulers where a government issued it or required it. Many entries also fit a second account, and the text says so where it matters.</p>" +
+  "<h3>The labels</h3><ul>" +
+  "<li><b>Documented:</b> the facts in the text are stated in the linked sources.</li>" +
+  "<li><b>Documented; effect debated:</b> the event is on record, but historians disagree about its purpose or its effect. The text says what the disagreement is.</li></ul>" +
+  "<h3>What historians argue about</h3><ul>" +
+  "<li><b>Where money came from.</b> One account says money grew out of trade, as a handier way to swap goods. Another says it grew out of records of who owed what. The third says rulers created it by demanding payment in it. The oldest records, from Mesopotamian temples and early coinage, fit the second and third better than the first, but many scholars think money had more than one origin, so the map follows all three.</li>" +
+  "<li><b>Who gained from the first coins.</b> Some scholars hold that the first coins were overvalued and earned their issuers a profit; Jacques Melitz argues they were costly to make and that the state gained mainly in collecting and spending.</li>" +
+  "<li><b>How much money existed before colonial coin.</b> Recent work on West Africa stresses that the region already had working currencies, so colonial coin replaced money and did not introduce it.</li></ul>" +
+  "<h3>The estimates</h3><p>The shares given for each account are rough estimates built from published counts: the Bank for International Settlements database of 568 official currencies since 1850, the Bank of England's figure for bank deposits, and counts of community currencies. No study has counted every money ever created, so the shares are given in round terms.</p>" +
+  "<h3>Sources</h3><p>Every entry lists its sources at the bottom of its box. Where an original record was available the link goes to it, such as Marco Polo's account of Kublai Khan's paper money, Radford's article on the prison camp, the House of Commons answer of 1921 on East Africa's currency and the Federal Reserve's own history of Jekyll Island. Academic papers are linked where they could be read. For the remaining facts the link goes to the Wikipedia article or encyclopedia entry they were checked against; use those as a starting point and follow their footnotes.</p>" +
+  "<p>Each statement was checked against the linked source for that entry, and details the sources did not confirm were left out. Quotations are short and given as the source prints them.</p>" +
+  "<h3>Limits</h3><ul>" +
+  "<li>The entries are a selection: 30 of the thousands of currencies ever created, chosen because the record shows who controlled them.</li>" +
+  "<li>Dots are placed at a city or district. A date range on the timeline shows the years the text covers.</li></ul>";
+
+
+/* ---------------------------------------------------------------- wiring */
+const FULL = ["#about", "#method", "#intro", "#big", "#play"];
+function full(id) { FULL.forEach((q) => { $(q).style.display = "none"; }); $("#veil").style.display = "block"; $(id).style.display = "block"; $(id).scrollTop = 0; }
+function unfull() { $("#veil").style.display = "none"; FULL.forEach((q) => { $(q).style.display = "none"; }); }
+document.addEventListener("click", (ev) => { if (ev.target.matches("[data-x]")) unfull(); });
+$("#veil").addEventListener("click", unfull);
+$("#bAbout").onclick = () => full("#about");
+$("#bMethod").onclick = () => full("#method");
+$("#bBig").onclick = $("#goBig").onclick = () => full("#big");
+$("#bPlay").onclick = $("#goPlay").onclick = () => full("#play");
+$("#bList").onclick = list;
+$("#bWorld").onclick = world;
+$("#sShut").onclick = shut;
+$("#prev").onclick = () => { step(-1); };
+$("#next").onclick = () => { step(1); };
+$("#tlMin").onclick = () => { const m = $("#tl").classList.toggle("min"); $("#tlMin").textContent = m ? "Show timeline" : "Hide timeline"; setTh(); };
+$("#goFree").onclick = () => { unfull(); };
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.closest("input,textarea,select")) return;
+  if (ev.key === "ArrowRight") { step(1); }
+  else if (ev.key === "ArrowLeft") { step(-1); }
+  else if (ev.key === "Escape") { if ($("#veil").style.display === "block") unfull(); else shut(); }
+});
+window.addEventListener("resize", setTh);
+
+$("#parts").innerHTML = PK.map((k) => '<li><b><i style="background:' + col(k) + '"></i>' + esc(KIND[k][0].replace(/^\d+\.\s*/, "")) + "</b>" + esc(KIND[k][1]) + '<div class="est">' + esc(KIND[k][2]) + "</div></li>").join("");
+$("#mapped").textContent = MAPPED; $("#kMapped").textContent = "On this map: 30 cases, about 1 percent of the official currencies created since 1850 (6 of 568). Click a line to hide its dots.";
+buildKey(); buildTl(); paint();
+if (small()) { $("#key").classList.add("fold"); $("#kTog").innerHTML = "+"; $("#tl").classList.add("min"); $("#tlMin").textContent = "Show timeline"; setTh(); }
+$("#veil").style.display = "block";
+</script>
+</body>
+</html>
