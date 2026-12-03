@@ -1764,30 +1764,40 @@ let pop = null;
    The opening box used to explain the map in five paragraphs. The user asked for one sentence, the war-dead figures and a button that
    starts a short tour: one step per part of the screen, each with a ring round the part it speaks of. */
 const TOUR = [
-  ["#map", "The map", "Each invasion or movement of people is a coloured band with a group of small figures at its front. Click it for the full account: what came before, what was done, what it led to. Hold the pointer over it to see who led it."],
+  ["#map", "The map", "Each invasion or movement of people is a coloured band with small figures at its front. Click it for the full account: what came before, what was done, what it led to. Hover to see who led it."],
   ["#tl .modes", "Two ways to watch", "<b>All of history</b> runs the years forward with everything under way drawn at once. <b>Major events, one by one</b> follows the most influential invasions in turn."],
   ["#tlScroll", "The timeline", "Drag it to move through time, or click to jump to a year. Its top row opens a description of the whole world in that period."],
   ["#tlPlay", "Playing", "Play and pause here, with the speed beside it. <b>Even pace</b> slows the crowded centuries and speeds the quiet ones. Keys: Space plays or pauses, ← → step between invasions, + and − change speed, Esc closes a box."],
-  ["#tlWhy", "Why", "Switch this on, then click anything on the map: a small box says why it happened."],
+  ["#tlWhy", "Why", "Switch it on, then click anything on the map: a small box says why it happened."],
   ["#map", "Borders and states", "Each coloured territory is a state; click it for its history. A square icon marks a change of border; click it for how and why. Conquests fill in step by step with a dashed edge: that spread is drawn, since the border data has no dates in between."],
-  ["#tr2", "Icons and switches", "Round icons mark where an account took place, pins mark battles, sieges and treaties along a route, and settlement figures are cities, larger for more people. This box lists every icon and has a switch for each thing on the map."],
+  ["#tr2", "Icons and switches", "Round icons mark where an account took place, pins mark battles, sieges and treaties, and settlement figures are cities, larger for more people. This box lists every icon, with a switch for each thing on the map."],
   ["#key", "Search and lists", "Type a name to find any invasion, country, state, person, war, battle or thing. Click any country on the map for its own history."],
   ["#map", "Reading a box", "In the text, a name with a solid underline opens on this map; a dotted underline opens Wikipedia. ⇄ widens the box. ▴ folds it up to its title."]
 ];
 let tourI = -1;
-function tourShow(i) {
-  tourI = i; const st = TOUR[i], card = $("#tour"), ring = $("#tourRing"), el = $(st[0]);
-  if (st[0] === "#tr2" && $("#tr2").classList.contains("min")) $("#toggleTr2").click();
-  if (st[0] === "#key" && $("#key").classList.contains("min")) $("#toggleKey").click();
-  card.innerHTML = '<div class="tk">Guided tour · ' + (i + 1) + " of " + TOUR.length + "</div><h4>" + st[1] + "</h4><p>" + st[2] + '</p><div class="tb"><button class="btn" id="tourEnd" type="button">End tour</button>' + (i ? '<button class="btn" id="tourBack" type="button">Back</button>' : "") + '<button class="btn on" id="tourNext" type="button">' + (i === TOUR.length - 1 ? "Done" : "Next") + "</button></div>";
-  card.classList.add("on");
-  const r = el && st[0] !== "#map" ? el.getBoundingClientRect() : null;
-  if (r && r.width) { ring.style.display = "block"; ring.style.left = r.left - 5 + "px"; ring.style.top = r.top - 5 + "px"; ring.style.width = r.width + 10 + "px"; ring.style.height = r.height + 10 + "px"; } else ring.style.display = "none";
-  /* the card sits clear of the part it speaks of: above the timeline for parts at the bottom, otherwise low in the middle */
-  card.style.bottom = r && r.top > innerHeight * 0.55 ? innerHeight - r.top + 16 + "px" : "calc(var(--tlh,206px) + 20px)";
-  $("#tourEnd").onclick = tourEnd; if (i) $("#tourBack").onclick = () => tourShow(i - 1); $("#tourNext").onclick = () => (i === TOUR.length - 1 ? tourEnd() : tourShow(i + 1));
+/* round sixty-seven: the user asked for every step at once rather than one slide at a time. All steps sit in one panel over the middle
+   of the map, numbered, and each part of the screen a step speaks of gets a ring with the same number. */
+function tourShow() {
+  tourI = 0; const card = $("#tour");
+  if ($("#tr2").classList.contains("min")) $("#toggleTr2").click();
+  if ($("#key").classList.contains("min")) $("#toggleKey").click();
+  card.innerHTML = '<div class="tk">Guided tour<button class="btn on" id="tourEnd" type="button">Close</button></div><div class="tgrid">' + TOUR.map((st, i) => '<div class="tstep"><span class="tn">' + (i + 1) + "</span><h4>" + st[1] + "</h4><p>" + st[2] + "</p></div>").join("") + "</div>";
+  card.classList.add("on"); $("#veil").classList.add("on", "tourv");
+  $$(".tring").forEach((r) => r.remove());
+  /* the panel fills the open map between the side boxes and above the timeline */
+  const L = $("#key").getBoundingClientRect(), R = $("#rcol").getBoundingClientRect(), T = $("#tl").getBoundingClientRect();
+  const left = (L.width ? L.right : 0) + 12, right = (R.width ? R.left : innerWidth) - 12, bottom = T.height ? T.top - 12 : innerHeight - 12;
+  const w = Math.max(320, right - left);
+  card.style.left = (w > 320 ? left : (innerWidth - 320) / 2) + "px"; card.style.width = w + "px"; card.style.transform = "none"; card.style.top = "12px"; card.style.bottom = "auto"; card.style.maxHeight = Math.max(260, bottom - 12) + "px";
+  card.classList.toggle("c3", w >= 640); card.classList.toggle("c2", w >= 440 && w < 640);
+  TOUR.forEach((st, i) => {
+    if (st[0] === "#map") return; const el = $(st[0]); if (!el) return; const r = el.getBoundingClientRect(); if (!r.width) return;
+    const d = document.createElement("div"); d.className = "tring"; d.style.left = r.left - 4 + "px"; d.style.top = r.top - 4 + "px"; d.style.width = r.width + 8 + "px"; d.style.height = r.height + 8 + "px";
+    d.innerHTML = '<span class="tn">' + (i + 1) + "</span>"; document.body.appendChild(d);
+  });
+  $("#tourEnd").onclick = tourEnd;
 }
-function tourEnd() { tourI = -1; $("#tour").classList.remove("on"); $("#tourRing").style.display = "none"; }
+function tourEnd() { tourI = -1; $("#tour").classList.remove("on"); $$(".tring").forEach((r) => r.remove()); $("#veil").classList.remove("on", "tourv"); }
 
 /* ---------- the Why switch (round sixty-six) ----------
    The user asked for a Why button: while it is on, a click on anything on the map opens a small box saying why it happened, in place of
@@ -2329,10 +2339,11 @@ function init() {
   const foldTr = () => { if (!$("#tr").classList.contains("min")) $("#toggleTr").click(); if (!$("#tr2").classList.contains("min")) $("#toggleTr2").click(); };
   $("#goPlay").onclick = () => { closeIntro(); foldTr(); setMode("all", true); setTimeout(play, 500); };
   $("#goMajor").onclick = () => { closeIntro(); setProj("mercator"); setMode("major", true); play(); };
-  $("#goTour").onclick = () => { closeIntro(); setProj("mercator"); setMode("all", true); goYear(1500); setTimeout(() => tourShow(0), 400); };
-  addEventListener("resize", () => { if (tourI >= 0) tourShow(tourI); });
+  $("#goTour").onclick = () => { closeIntro(); setProj("mercator"); setMode("all", true); goYear(1500); setTimeout(tourShow, 400); };
+  addEventListener("resize", () => { if (tourI >= 0) tourShow(); });
+  $("#veil").addEventListener("click", () => { if (tourI >= 0) tourEnd(); });
   $("#goFree").onclick = () => { closeIntro(); foldTr(); setMode("all", true); goYear(1500); };
-  addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return; if ($("#intro").classList.contains("on")) return; if (ev.key === " ") { ev.preventDefault(); if (S.playing) { pause(); A.run = false; } else play(); } else if (ev.key === "ArrowRight") step(1); else if (ev.key === "ArrowLeft") step(-1); else if (ev.key === "+" || ev.key === "=") speedBy(1); else if (ev.key === "-" || ev.key === "_") speedBy(-1); else if (ev.key === "Escape") closeDet(); });
+  addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return; if (tourI >= 0) { if (ev.key === "Escape") tourEnd(); return; } if ($("#intro").classList.contains("on")) return; if (ev.key === " ") { ev.preventDefault(); if (S.playing) { pause(); A.run = false; } else play(); } else if (ev.key === "ArrowRight") step(1); else if (ev.key === "ArrowLeft") step(-1); else if (ev.key === "+" || ev.key === "=") speedBy(1); else if (ev.key === "-" || ev.key === "_") speedBy(-1); else if (ev.key === "Escape") closeDet(); });
   addEventListener("resize", () => { if (A.ev && !A.done && !S.free) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 400); });
   if (!wide()) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
   $("#intro").classList.add("on"); $("#veil").classList.add("on");

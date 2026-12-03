@@ -10,8 +10,11 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   out.intro = await p.evaluate(() => { const e = document.querySelector('#intro'); return [e.querySelectorAll('p').length, e.querySelector('p').textContent, !!e.querySelector('#istat svg'), !!e.querySelector('.keys'), [...e.querySelectorAll('.go button')].map((x) => x.textContent)]; });
   await p.screenshot({ path: '/tmp/t22_intro.png' });
   await p.click('#goTour'); await p.waitForTimeout(1500);
-  out.tour = []; const n = await p.evaluate(() => wi.TOUR.length);
-  for (let i = 0; i < n; i++) { out.tour.push(await p.evaluate(() => { const c = document.querySelector('#tour'), r = document.querySelector('#tourRing'), cr = c.getBoundingClientRect(), rr = r.getBoundingClientRect(); return [c.querySelector('h4').textContent, c.querySelector('p').textContent.length, r.style.display, r.style.display === 'block' && !(cr.right < rr.left || cr.left > rr.right || cr.bottom < rr.top || cr.top > rr.bottom) ? 'OVERLAP' : 'clear', cr.top >= 0 && cr.bottom <= innerHeight]; })); if (i === 4 || i === 6) await p.screenshot({ path: '/tmp/t22_tour' + i + '.png' }); await p.click('#tourNext'); await p.waitForTimeout(250); }
+  out.tour = await p.evaluate(() => { const c = document.querySelector('#tour'), cr = c.getBoundingClientRect(), rings = [...document.querySelectorAll('.tring')];
+    const ov = rings.filter((r) => { const rr = r.getBoundingClientRect(); return !(cr.right < rr.left || cr.left > rr.right || cr.bottom < rr.top || cr.top > rr.bottom); }).map((r) => r.textContent);
+    return { steps: c.querySelectorAll('.tstep').length, rings: rings.map((r) => r.textContent), ringsUnderPanel: ov, onScreen: cr.top >= 0 && cr.bottom <= innerHeight && cr.left >= 0 && cr.right <= innerWidth, scrolls: c.scrollHeight > c.clientHeight + 2, box: [Math.round(cr.left), Math.round(cr.top), Math.round(cr.width), Math.round(cr.height)] }; });
+  await p.screenshot({ path: '/tmp/t22_tour.png' });
+  await p.click('#tourEnd'); await p.waitForTimeout(300);
   out.tourClosed = await p.evaluate(() => !document.querySelector('#tour').classList.contains('on'));
   /* Why switch */
   await p.click('#tlWhy'); out.whyBtn = await p.evaluate(() => [document.querySelector('#tlWhy').textContent, wi.S.why]);
