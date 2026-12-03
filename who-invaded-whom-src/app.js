@@ -1764,40 +1764,150 @@ let pop = null;
    The opening box used to explain the map in five paragraphs. The user asked for one sentence, the war-dead figures and a button that
    starts a short tour: one step per part of the screen, each with a ring round the part it speaks of. */
 const TOUR = [
-  ["#map", "The map", "Each invasion or movement of people is a coloured band with small figures at its front. Click it for the full account: what came before, what was done, what it led to. Hover to see who led it."],
-  ["#tl .modes", "Two ways to watch", "<b>All of history</b> runs the years forward with everything under way drawn at once. <b>Major events, one by one</b> follows the most influential invasions in turn."],
-  ["#tlScroll", "The timeline", "Drag it to move through time, or click to jump to a year. Its top row opens a description of the whole world in that period."],
-  ["#tlPlay", "Playing", "Play and pause here, with the speed beside it. <b>Even pace</b> slows the crowded centuries and speeds the quiet ones. Keys: Space plays or pauses, ← → step between invasions, + and − change speed, Esc closes a box."],
-  ["#tlWhy", "Why", "Switch it on, then click anything on the map: a small box says why it happened."],
-  ["#map", "Borders and states", "Each coloured territory is a state; click it for its history. A square icon marks a change of border; click it for how and why. Conquests fill in step by step with a dashed edge: that spread is drawn, since the border data has no dates in between."],
-  ["#tr2", "Icons and switches", "Round icons mark where an account took place, pins mark battles, sieges and treaties, and settlement figures are cities, larger for more people. This box lists every icon, with a switch for each thing on the map."],
-  ["#key", "Search and lists", "Type a name to find any invasion, country, state, person, war, battle or thing. Click any country on the map for its own history."],
-  ["#map", "Reading a box", "In the text, a name with a solid underline opens on this map; a dotted underline opens Wikipedia. ⇄ widens the box. ▴ folds it up to its title."]
+  ["#tl .modes", "Two ways to watch", "<b>All of history</b> plays every year with all that is under way. <b>Major events, one by one</b> follows the most influential invasions in turn."],
+  ["#tlScroll", "The timeline", "Drag to move through time; click to jump to a year. The top row opens a description of the world in that period."],
+  ["#tlPlay", "Playing", "Play or pause; the speed is beside it. <b>Even pace</b> slows the crowded centuries. Keys: Space, ← →, + −."],
+  ["#tlWhy", "Why", "Switch it on, then click anything on the map to read why it happened."],
+  ["#tlChart", "Chart of states", "One tall chart of every state since 3400 BCE. Time runs down it; each stream is a state, wider when it held more land."],
+  ["#tr2", "Icons and switches", "Every icon and its meaning, with a switch to hide each kind of thing.", "In the box headed Key, on the right."],
+  ["#key", "Search and lists", "Type a name to find any invasion, country, state, person, war, battle or thing.", "In the panel on the left, under the title."],
+  ["#map", "Invasions and movements", "Coloured bands with small figures at the front. Click one for the full account: what came before, what was done, what it led to."],
+  ["#map", "Borders and states", "Each coloured territory is a state; click it for its history. A square icon marks a change of border; click it for how and why. A conquest fills in step by step behind a dashed edge. The border data records only the border before and the border after, so the steps between the two are this map's estimate, not a record."],
+  ["#map", "Boxes", "A box is the panel of text that opens on the right when you click something on the map or in a list. In it, a solid underline opens that name on this map and a dotted underline opens Wikipedia. At its top: ⇄ widens it, ▴ folds it, × closes it. Esc closes it and clears what it drew."]
 ];
 let tourI = -1;
-/* round sixty-seven: the user asked for every step at once rather than one slide at a time. All steps sit in one panel over the middle
-   of the map, numbered, and each part of the screen a step speaks of gets a ring with the same number. */
+/* round sixty-seven: every step at once in one panel. Round sixty-eight: the user found numbers that pointed at nothing, and had to scroll.
+   Now only a step with a ring on the screen carries a number (the same number as its ring), under its own heading; the steps about the map
+   itself and about boxes sit under a second heading with no number, so nobody looks for a ring that is not there. The text shrinks, down
+   to a floor, until the panel fits without scrolling. */
 function tourShow() {
   tourI = 0; const card = $("#tour");
   if ($("#tr2").classList.contains("min")) $("#toggleTr2").click();
   if ($("#key").classList.contains("min")) $("#toggleKey").click();
-  card.innerHTML = '<div class="tk">Guided tour<button class="btn on" id="tourEnd" type="button">Close</button></div><div class="tgrid">' + TOUR.map((st, i) => '<div class="tstep"><span class="tn">' + (i + 1) + "</span><h4>" + st[1] + "</h4><p>" + st[2] + "</p></div>").join("") + "</div>";
-  card.classList.add("on"); $("#veil").classList.add("on", "tourv");
   $$(".tring").forEach((r) => r.remove());
+  $("#tl").classList.remove("tourc"); tourLay(false);
+  /* on a small screen the steps do not fit above the full timeline, so its rows are folded to a strip while the tour is up */
+  if (card.scrollHeight > card.clientHeight + 1) { $("#tl").classList.add("tourc"); tourLay(1); }
+  /* smaller still: the panel takes the whole width above the timeline, over the side boxes; the two steps about those boxes lose
+     their rings and say in words where the boxes are */
+  if (card.scrollHeight > card.clientHeight + 1) tourLay(2);
+}
+function tourLay(tier) {
+  const card = $("#tour"); $$(".tring").forEach((r) => r.remove());
+  const ringed = [], plain = [];
+  TOUR.forEach((st) => { const el = st[0] === "#map" || (tier === 2 && st[3]) ? null : $(st[0]), r = el && el.getBoundingClientRect(); if (r && r.width) ringed.push([st, r]); else plain.push(st[3] ? [st[0], st[1], "<i>" + st[3] + "</i> " + st[2]] : st); });
+  const step = (st, n) => '<div class="tstep' + (n ? "" : " nr") + '">' + (n ? '<span class="tn">' + n + "</span>" : "") + "<h4>" + st[1] + "</h4><p>" + st[2] + "</p></div>";
+  card.innerHTML = '<div class="tk">Guided tour<button class="btn on" id="tourEnd" type="button">Close</button></div>' +
+    '<div class="tgh">Numbered: each of these has a ring with the same number on the screen.</div><div class="tgrid">' + ringed.map((x, i) => step(x[0], i + 1)).join("") + "</div>" +
+    '<div class="tgh">No number and no ring: these are about the map itself and the boxes that open from it.</div><div class="tgrid">' + plain.map((st) => step(st, 0)).join("") + "</div>";
+  card.classList.add("on"); $("#veil").classList.add("on", "tourv");
   /* the panel fills the open map between the side boxes and above the timeline */
   const L = $("#key").getBoundingClientRect(), R = $("#rcol").getBoundingClientRect(), T = $("#tl").getBoundingClientRect();
-  const left = (L.width ? L.right : 0) + 12, right = (R.width ? R.left : innerWidth) - 12, bottom = T.height ? T.top - 12 : innerHeight - 12;
+  const left = tier === 2 ? 12 : (L.width ? L.right : 0) + 12, right = tier === 2 ? innerWidth - 12 : (R.width ? R.left : innerWidth) - 12, bottom = T.height ? T.top - 12 : innerHeight - 12;
   const w = Math.max(320, right - left);
   card.style.left = (w > 320 ? left : (innerWidth - 320) / 2) + "px"; card.style.width = w + "px"; card.style.transform = "none"; card.style.top = "12px"; card.style.bottom = "auto"; card.style.maxHeight = Math.max(260, bottom - 12) + "px";
-  card.classList.toggle("c3", w >= 640); card.classList.toggle("c2", w >= 440 && w < 640);
-  TOUR.forEach((st, i) => {
-    if (st[0] === "#map") return; const el = $(st[0]); if (!el) return; const r = el.getBoundingClientRect(); if (!r.width) return;
-    const d = document.createElement("div"); d.className = "tring"; d.style.left = r.left - 4 + "px"; d.style.top = r.top - 4 + "px"; d.style.width = r.width + 8 + "px"; d.style.height = r.height + 8 + "px";
-    d.innerHTML = '<span class="tn">' + (i + 1) + "</span>"; document.body.appendChild(d);
-  });
+  card.classList.toggle("c4", w >= 900); card.classList.toggle("c3", w >= 540 && w < 900); card.classList.toggle("c2", w >= 380 && w < 540);
+  let ts = 1; card.style.setProperty("--ts", ts); while (card.scrollHeight > card.clientHeight + 1 && ts > (tier === 0 ? 0.9 : 0.82)) { ts -= 0.03; card.style.setProperty("--ts", ts); }
+  const rings = () => { $$(".tring").forEach((r) => r.remove()); ringed.forEach((x, i) => { const r = $(x[0][0]).getBoundingClientRect(), d = document.createElement("div"); d.className = "tring"; d.style.left = r.left - 4 + "px"; d.style.top = r.top - 4 + "px"; d.style.width = r.width + 8 + "px"; d.style.height = r.height + 8 + "px"; d.innerHTML = '<span class="tn">' + (i + 1) + "</span>"; document.body.appendChild(d); }); };
+  /* drawn now, and again once the side boxes have settled to the timeline's new height */
+  rings(); clearTimeout(tourLay.t); tourLay.t = setTimeout(() => { if (tourI >= 0) rings(); }, 450);
   $("#tourEnd").onclick = tourEnd;
 }
-function tourEnd() { tourI = -1; $("#tour").classList.remove("on"); $$(".tring").forEach((r) => r.remove()); $("#veil").classList.remove("on", "tourv"); }
+function tourEnd() { tourI = -1; $("#tl").classList.remove("tourc"); $("#tour").classList.remove("on"); $$(".tring").forEach((r) => r.remove()); $("#veil").classList.remove("on", "tourv"); }
+
+/* ---------- the chart of states through time (round sixty-eight) ----------
+   The user asked for a timeline view like John B. Sparks's Histomap of 1931 (David Rumsey Map Collection): time runs down the page and
+   each state is a coloured stream. Sparks drew width as his own judgement of "relative power". Here width is measured: the land a state
+   holds in the border data in that year, worked out from its outlines. Every state is drawn, none left out or merged; a state too small
+   for a pixel shows as a hairline. States are set side by side west to east in seven parts of the world and keep their place, so
+   streams never cross. Built on first opening (about half a second), not at page load. */
+const HM = { built: false, zoom: 1, land: false, T: [], order: [], A: null, tot: null };
+const HM_PAL = ["#b9736f", "#8e9a80", "#7d94a4", "#bda598", "#9a879f", "#6f8f8a", "#a8a39b", "#c08f86", "#7f8a6c", "#93a3b3"];
+const HM_REG = ["The Americas", "Europe", "Africa", "West and Central Asia", "South Asia", "East and South-East Asia", "Oceania"];
+const HM_LAND = 134e6; /* km² of land outside Antarctica, rounded */
+function hmRegion(x, y) { if (x < -28) return 0; if (x > 110 && y < -9) return 6; if (x > 140 && y < 2) return 6; if (x < 45 && y >= 36 && !(x >= 26 && y < 42)) return 1; if (x < 52 && y < 36 && !(x >= 34 && y >= 12)) return 2; if (x < 62 || (x < 90 && y >= 35)) return 3; if (x < 92 && y < 35) return 4; return 5; }
+function hmSph(r) { let a = 0; for (let i = 0; i < r.length - 1; i++) { let dx = r[i + 1][0] - r[i][0]; if (dx > 180) dx -= 360; else if (dx < -180) dx += 360; a += dx * RAD * (2 + Math.sin(r[i][1] * RAD) + Math.sin(r[i + 1][1] * RAD)); } return Math.abs(a) * 6371 * 6371 / 2; }
+/* years on the page: early millennia are squeezed, recent centuries opened out, as on the timeline */
+const HM_SC = [[-3400, 0], [-1000, 300], [500, 760], [1500, 1280], [1800, 1680], [NOW, 2420]];
+function hmY(y) { y = Math.max(HM_SC[0][0], Math.min(NOW, y)); for (let i = 1; i < HM_SC.length; i++) if (y <= HM_SC[i][0]) { const a = HM_SC[i - 1], b = HM_SC[i]; return (a[1] + ((y - a[0]) / (b[0] - a[0])) * (b[1] - a[1])) * HM.zoom; } return 0; }
+function hmYear(py) { py /= HM.zoom; for (let i = 1; i < HM_SC.length; i++) if (py <= HM_SC[i][1]) { const a = HM_SC[i - 1], b = HM_SC[i]; return Math.round(a[0] + ((py - a[1]) / (b[1] - a[1])) * (b[0] - a[0])); } return NOW; }
+function hmBuild() {
+  const T = []; const seen = {}; RC.forEach((r) => { if (!seen[r[1]]) { seen[r[1]] = 1; T.push(r[1]); } }); T.sort((a, b) => a - b); if (T[T.length - 1] < NOW) T.push(NOW);
+  const K = T.length, A = ST.map(() => null), tot = new Float64Array(K), ki = {}; T.forEach((t, k) => { ki[t] = k; });
+  RC.forEach((r) => { let km = 0; r[6].forEach((p) => p.forEach((ri, h) => { const a = hmSph(unring(B.rings[ri], true)); km += h ? -a : a; })); if (km <= 0) return; const a = A[r[0]] || (A[r[0]] = new Float64Array(K)); for (let k = ki[r[1]]; k < K && T[k] <= r[2]; k++) { a[k] += km; tot[k] += km; } });
+  const order = ST.filter((s) => A[s.si]).map((s) => { let w = 0, x = 0, y = 0; s.recs.forEach((i) => { const r = RC[i], q = r[5] * r[5] * Math.max(1, r[2] - r[1]); w += q; x += r[3] * q; y += r[4] * q; }); x /= w; y /= w; return { s, x, reg: hmRegion(x, y) }; }).sort((a, b) => a.reg - b.reg || a.x - b.x);
+  order.forEach((o, i) => { o.col = HM_PAL[(i * 3) % HM_PAL.length]; });
+  HM.T = T; HM.A = A; HM.tot = tot; HM.order = order; HM.built = true;
+}
+function hmDraw() {
+  if (!HM.built) hmBuild();
+  const box = $("#hmScroll"), W = Math.max(720, box.clientWidth), GL = 62, GR = Math.max(170, Math.min(300, W * 0.2)), CW = W - GL - GR, PT = 14, H = hmY(NOW) + PT + 30, T = HM.T, K = T.length, A = HM.A, O = HM.order;
+  const den = (k) => (HM.land ? Math.max(HM_LAND, HM.tot[k]) : HM.tot[k]) || 1, off = (k) => (HM.land ? (1 - HM.tot[k] / den(k)) / 2 : 0);
+  const ys = T.map((t) => PT + hmY(t)), cum = new Float64Array(K), parts = [], labs = [], regS = []; let lastReg = -1;
+  for (let k = 0; k < K; k++) cum[k] = off(k) * CW;
+  O.forEach((o) => {
+    while (lastReg < o.reg) { lastReg++; regS[lastReg] = Float32Array.from(cum, (c) => GL + c); }
+    const a = A[o.s.si]; let k0 = -1, k1 = -1; for (let k = 0; k < K; k++) if (a[k] > 0) { if (k0 < 0) k0 = k; k1 = k; }
+    let best = 0, bk = k0, tall = [0, 0, 0], run = -1, d = "";
+    /* one outline for each unbroken run of years; a state that leaves the map and comes back is two shapes, with no line between */
+    for (let k = k0; k <= k1; k++) { if (!(a[k] > 0)) continue; let e = k; while (e < k1 && a[e + 1] > 0) e++;
+      const Lp = [], Rp = [], lo = Math.max(0, k - 1), hi = Math.min(K - 1, e + 1);
+      for (let j = lo; j <= hi; j++) { const w = (a[j] / den(j)) * CW, x = GL + cum[j]; Lp.push(x.toFixed(1) + " " + ys[j].toFixed(1)); Rp.push((x + w).toFixed(1) + " " + ys[j].toFixed(1)); }
+      /* the last year holds its width to the foot of the chart */
+      if (e === K - 1) { const w = (a[e] / den(e)) * CW, x = GL + cum[e]; Lp.push(x.toFixed(1) + " " + (ys[e] + 16)); Rp.push((x + w).toFixed(1) + " " + (ys[e] + 16)); }
+      d += "M" + Lp.join("L") + "L" + Rp.reverse().join("L") + "Z"; k = e; }
+    for (let k = k0; k <= k1; k++) { const w = (a[k] / den(k)) * CW; if (w > best) { best = w; bk = k; }
+      if (w >= 12) { if (run < 0) run = k; if (ys[k] - ys[run] > tall[0]) tall = [ys[k] - ys[run], run, k]; } else run = -1; }
+    for (let k = 0; k < K; k++) cum[k] += (a[k] / den(k)) * CW;
+    parts.push('<path class="hs' + (best < 3 ? " th" : "") + '" data-si="' + o.s.si + '" fill="' + o.col + '" d="' + d + '"/>');
+    const x0 = GL + cum[bk] - best;
+    labs.push({ o, best, cx: x0 + best / 2, cy: ys[bk], bk, tall, a });
+  });
+  /* names: written across a stream where it is wide enough, or down it where it is narrow but long; left out where neither fits or
+     another name is already there, since words must never lie on each other. Pointing at a stream always names it. */
+  while (lastReg < HM_REG.length) { lastReg++; regS[lastReg] = Float32Array.from(cum, (c) => GL + c); }
+  HM.regS = regS; HM.ys = ys;
+  const ny = PT + hmY(Math.max(-3400, S.year)), nowTxt = "The map is at " + fy(S.year), nowB = [GL + 6, ny - 22, GL + 14 + nowTxt.length * 6.6, ny + 2];
+  const placed = S.year >= -3400 ? [nowB] : [], hit = (b) => placed.some((p) => !(b[2] < p[0] || b[0] > p[2] || b[3] < p[1] || b[1] > p[3]));
+  const txt = [];
+  labs.sort((p, q) => q.best - p.best).forEach((l) => {
+    const n = l.o.s.n, cw = 0.54;
+    for (const fs of [15, 13, 11, 9.5]) { const tw = n.length * fs * cw + 6; if (l.best < tw) continue; const b = [l.cx - tw / 2, l.cy - fs * 0.75, l.cx + tw / 2, l.cy + fs * 0.75]; if (b[1] < PT || hit(b)) continue; placed.push(b); txt.push('<text x="' + l.cx.toFixed(1) + '" y="' + (l.cy + fs * 0.34).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '">' + esc(n) + "</text>"); return; }
+    const fs = 10, th = n.length * fs * cw + 8; if (l.tall[0] >= th) { const k = Math.round((l.tall[1] + l.tall[2]) / 2); let c = 0; for (const o of O) { if (o === l.o) break; c += (A[o.s.si][k] / den(k)) * CW; } const w = (l.a[k] / den(k)) * CW, x = GL + off(k) * CW + c + w / 2, y = ys[k], b = [x - 6, y - th / 2, x + 6, y + th / 2]; if (w < 12 || hit(b)) return; placed.push(b); txt.push('<text transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ') rotate(90)" text-anchor="middle" font-size="' + fs + '" dy="3.4">' + esc(n) + "</text>"); }
+  });
+  /* years down both sides */
+  const tk = []; const stepY = (y) => (y < -1000 ? 200 : y < 1500 ? 100 : y < 1800 ? 50 : 25);
+  for (let y = -3400; y <= NOW; y += stepY(y) / (HM.zoom >= 2 ? 2 : 1)) { const py = PT + hmY(y); tk.push('<line x1="' + (GL - 6) + '" x2="' + (GL + CW + 6) + '" y1="' + py + '" y2="' + py + '" stroke="#2b2422" stroke-opacity=".16"/><text class="yt" x="' + (GL - 9) + '" y="' + (py + 3.5) + '" text-anchor="end">' + fy(y) + "</text>"); }
+  /* the written accounts down the right side: a dot at each one's first year, its title where there is room */
+  const evs = [], used = []; EV.filter((e) => e.y[0] >= -3400).sort((a, b) => a.y[0] - b.y[0]).forEach((e) => { const py = PT + hmY(e.y[0]), x = GL + CW + 14; evs.push('<circle class="evd" data-ev="' + e.id + '" cx="' + x + '" cy="' + py + '" r="3.2"/>'); const b = [py - 6.5, py + 6.5]; if (used.some((u) => !(b[1] < u[0] || b[0] > u[1]))) return; used.push(b); const mx = Math.floor((GR - 30) / 5.7), t = e.title.length > mx ? e.title.slice(0, mx - 1) + "…" : e.title; evs.push('<text class="ev" data-ev="' + e.id + '" x="' + (x + 8) + '" y="' + (py + 3.6) + '">' + esc(t) + "</text>"); });
+  $("#hmIn2").style.height = H + "px";
+  $("#hmIn2").innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' + tk.join("") + parts.join("") + txt.join("") + evs.join("") + (S.year >= -3400 ? '<line class="nowl" x1="' + (GL - 40) + '" x2="' + (GL + CW + 10) + '" y1="' + ny + '" y2="' + ny + '"/><rect x="' + nowB[0] + '" y="' + (ny - 20) + '" width="' + (nowB[2] - nowB[0]) + '" height="18" rx="3" fill="#5a2f33"/><text class="nowt" x="' + (GL + 11) + '" y="' + (ny - 7) + '">' + nowTxt + "</text>" : "") + "</svg>";
+  hmRegShow();
+  $("#hmSub").innerHTML = "Time runs down the page, from 3400 BCE at the top to today. Each coloured stream is one state, placed west to east, and its width is " + (HM.land ? "its share of all the land on Earth outside Antarctica; the blank sides are land outside every state in the border data" : "its share of all the land held by states in that year") + ". The layout follows John B. Sparks's <a href=\"https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~200375~3001080\" target=\"_blank\" rel=\"noopener\">Histomap</a> of 1931, which drew width as his own judgement of power; here it is land area measured from the border data, which is not the same as power or numbers of people. Point at a stream for its name and size. Click it to open that state on the map in that year. The dots on the right are this map's " + EV.filter((e) => e.y[0] >= -3400).length + " written accounts from these years.";
+  $("#hmSt").classList.toggle("on", !HM.land); $("#hmLand").classList.toggle("on", HM.land);
+}
+/* the seven parts of the world shift as states grow and shrink, so the headings follow the year at the top of the window */
+function hmRegShow() { if (!HM.regS) return; const top = $("#hmScroll").scrollTop + 26; let k = 0; while (k < HM.ys.length - 1 && HM.ys[k + 1] <= top) k++;
+  $("#hmReg").innerHTML = HM_REG.map((n, i) => { const x0 = HM.regS[i][k], w = HM.regS[i + 1][k] - x0; return w > 1 ? '<span style="left:' + x0.toFixed(0) + "px;width:" + w.toFixed(0) + 'px" title="' + n + '">' + (w > n.length * 7.6 + 8 ? n : w > 46 ? n.split(" ")[n.split(" ").length - 1] : "") + "</span>" : ""; }).join(""); }
+function hmOpen() { pause(); $("#hm").classList.add("open"); hmDraw(); hmNow(); }
+function hmNow() { $("#hmScroll").scrollTop = Math.max(0, hmY(Math.max(-3400, S.year)) - $("#hmScroll").clientHeight / 2); }
+function hmClose() { $("#hm").classList.remove("open"); tip(""); }
+function hmAt(ev) { const r = $("#hmIn2").getBoundingClientRect(), y = hmYear(ev.clientY - r.top - 14), T = HM.T; let k = 0; while (k < T.length - 1 && T[k + 1] <= y) k++; return { y, k }; }
+function hmInit() {
+  $("#tlChart").onclick = hmOpen; $("#hmScroll").addEventListener("scroll", hmRegShow, { passive: true }); $("#hmX").onclick = hmClose; $("#hmNow").onclick = hmNow;
+  $("#hmSt").onclick = () => { HM.land = false; hmDraw(); }; $("#hmLand").onclick = () => { HM.land = true; hmDraw(); };
+  const zoom = (f) => { const sc = $("#hmScroll"), mid = hmYear(sc.scrollTop + sc.clientHeight / 2 - 14); HM.zoom = Math.max(0.5, Math.min(4, HM.zoom * f)); hmDraw(); sc.scrollTop = hmY(mid) + 14 - sc.clientHeight / 2; };
+  $("#hmIn").onclick = () => zoom(1.5); $("#hmOut").onclick = () => zoom(1 / 1.5);
+  const box = $("#hmIn2");
+  box.addEventListener("mousemove", (ev) => { const t = ev.target, si = t.getAttribute && t.getAttribute("data-si"), id = t.getAttribute && t.getAttribute("data-ev");
+    if (si != null) { const s = ST[+si], q = hmAt(ev), a = HM.A[+si], km = a[q.k]; tip("<b>" + esc(s.n) + "</b><br>" + fy(q.y) + (km > 0 ? ": about " + num(r2(km)) + " km², " + (100 * km / HM.tot[q.k]).toFixed(km / HM.tot[q.k] < 0.01 ? 2 : 1) + "% of the land held by states" : ": not on the map in this year") + '<br><span class="mute">On the map ' + fspan(s.y[0], Math.min(s.y[1], NOW)) + ". Click to open it there.</span>", ev.clientX, ev.clientY); }
+    else if (id && N[id]) tip("<b>" + esc(N[id].title) + "</b><br>" + fspan(N[id].y[0], N[id].y[1]) + '<br><span class="mute">Click to open this account.</span>', ev.clientX, ev.clientY); else tip(""); });
+  box.addEventListener("mouseleave", () => tip(""));
+  box.addEventListener("click", (ev) => { const t = ev.target, si = t.getAttribute && t.getAttribute("data-si"), id = t.getAttribute && t.getAttribute("data-ev");
+    if (si != null) { const s = ST[+si], q = hmAt(ev), y = Math.max(s.y[0], Math.min(Math.min(s.y[1], NOW), q.y)); hmClose(); pause(); openState(s); goYear(y); }
+    else if (id && N[id]) { hmClose(); openEvent(N[id]); } });
+  addEventListener("resize", () => { if ($("#hm").classList.contains("open")) hmDraw(); });
+}
 
 /* ---------- the Why switch (round sixty-six) ----------
    The user asked for a Why button: while it is on, a click on anything on the map opens a small box saying why it happened, in place of
@@ -2334,7 +2444,9 @@ function init() {
   $("#worldBtn").onclick = () => { S.free = true; wholeWorld(map.getCenter().lng); };
   const full = (btn, box, x) => { $(btn).onclick = () => { $(box).classList.add("open"); $(box).scrollTop = 0; }; $(x).onclick = () => $(box).classList.remove("open"); };
   $("#method").innerHTML += "<h3>Figures, the spreading of conquests, and names in the text</h3><p>The figures on routes and on changes of border are from game-icons.net (github.com/game-icons/icons), drawn by Lorc, Delapouite, Cathelineau, Caro Asercion, Sbed and Skoll, under the Creative Commons Attribution 3.0 licence; they are recoloured and set in badges here. Which figure a route carries comes from the kind of each account and a few rules by name and period; which figure a change of border carries is sorted automatically from the wording of the note written for it. Where a change of border was a conquest, the land gained is worked out with polygon-clipping (MIT licence) and filled in over up to 25 years before the new outline, in six steps spreading from the conqueror's old border; the border data has no dates between its own, so the steps are a picture of the advance and not a record of it. Names in the text are linked by matching them against the map's own states, countries, people, wars, battles and route places; any other name opens the start of its Wikipedia article, fetched live, which may be the wrong article when a name is shared.</p>";
+  $("#method").innerHTML += "<h3>The chart of states</h3><p>The button <b>Chart of states</b> on the timeline opens one tall chart of every state in the border data, from 3400 BCE to today. Its layout follows <i>The Histomap: Four Thousand Years of World History</i> by John B. Sparks (Chicago, 1931), seen in the David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries. Sparks drew each stream as wide as his own judgement of a people's power. Here the width is measured: the land inside a state's outline in the border data in each of its " + 508 + " mapped years, worked out on the sphere, as a share either of all land held by states that year or of the 134 million km² of land outside Antarctica. Land is not power or population: a steppe khanate draws wider than a small rich kingdom. Between two mapped years the streams are joined by straight edges. States are set west to east by where most of their land lay, in seven parts of the world, and a state with land on several continents sits where the largest share was. Nothing from Sparks's chart itself is copied.</p>";
   full("#aboutBtn", "#about", "#aboutX"); full("#methodBtn", "#method", "#methodX");
+  hmInit();
   const closeIntro = () => { $("#intro").classList.remove("on"); $("#veil").classList.remove("on"); };
   const foldTr = () => { if (!$("#tr").classList.contains("min")) $("#toggleTr").click(); if (!$("#tr2").classList.contains("min")) $("#toggleTr2").click(); };
   $("#goPlay").onclick = () => { closeIntro(); foldTr(); setMode("all", true); setTimeout(play, 500); };
@@ -2343,11 +2455,11 @@ function init() {
   addEventListener("resize", () => { if (tourI >= 0) tourShow(); });
   $("#veil").addEventListener("click", () => { if (tourI >= 0) tourEnd(); });
   $("#goFree").onclick = () => { closeIntro(); foldTr(); setMode("all", true); goYear(1500); };
-  addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return; if (tourI >= 0) { if (ev.key === "Escape") tourEnd(); return; } if ($("#intro").classList.contains("on")) return; if (ev.key === " ") { ev.preventDefault(); if (S.playing) { pause(); A.run = false; } else play(); } else if (ev.key === "ArrowRight") step(1); else if (ev.key === "ArrowLeft") step(-1); else if (ev.key === "+" || ev.key === "=") speedBy(1); else if (ev.key === "-" || ev.key === "_") speedBy(-1); else if (ev.key === "Escape") closeDet(); });
+  addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return; if (tourI >= 0) { if (ev.key === "Escape") tourEnd(); return; } if ($("#hm").classList.contains("open")) { if (ev.key === "Escape") hmClose(); return; } if ($("#intro").classList.contains("on")) return; if (ev.key === " ") { ev.preventDefault(); if (S.playing) { pause(); A.run = false; } else play(); } else if (ev.key === "ArrowRight") step(1); else if (ev.key === "ArrowLeft") step(-1); else if (ev.key === "+" || ev.key === "=") speedBy(1); else if (ev.key === "-" || ev.key === "_") speedBy(-1); else if (ev.key === "Escape") closeDet(); });
   addEventListener("resize", () => { if (A.ev && !A.done && !S.free) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 400); });
   if (!wide()) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
   $("#intro").classList.add("on"); $("#veil").classList.add("on");
-  window.wi = { tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
+  window.wi = { HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
   setTimeout(() => wholeWorld(25), 150);
 }
 })();

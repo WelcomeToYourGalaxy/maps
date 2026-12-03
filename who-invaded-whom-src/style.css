@@ -143,12 +143,15 @@ body.det-open #dock{right:464px}
 /* opening box, about, method */
 #veil{position:absolute;inset:0;z-index:1000;background:rgba(2,4,8,.5);display:none}
 #veil.on{display:block}
-#intro{z-index:1001;left:50%;top:46%;transform:translate(-50%,-50%);width:min(720px,calc(100% - 32px));max-height:calc(100% - 60px);overflow:auto;padding:24px 30px 20px;box-sizing:border-box;display:none}
+#intro{z-index:1001;left:50%;top:46%;transform:translate(-50%,-50%);width:min(800px,calc(100% - 32px));max-height:calc(100% - 60px);overflow:auto;padding:24px 30px 20px;box-sizing:border-box;display:none}
 #intro.on{display:block}
 #intro h2{font:800 30px/1.15 'Uncial Antiqua','Marcellus',Georgia,serif;margin:0 0 10px;color:#f0ece4}
 #intro p{font-size:15px;line-height:1.6;margin:0 0 10px;color:#e6e2ea}
-#intro .go{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
-#intro .go .btn{padding:8px 16px;font-size:14px}
+/* round sixty-eight: the four buttons stay on one row; they only wrap on a phone */
+#intro .go{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:nowrap}
+#intro .go .btn{padding:8px 12px;font-size:14px;white-space:nowrap;flex:1 1 auto}
+@media (max-width:760px){#intro .go .btn{padding:7px 6px;font-size:12px}}
+@media (max-width:600px){#intro .go{flex-wrap:wrap}}
 .full{inset:0;z-index:1101;border-radius:0;border:0;display:none;overflow:auto;padding:60px max(28px,calc((100% - 820px)/2)) 50px;background:rgba(5,6,16,.975)}
 .full.open{display:block}
 .full h2{font:400 22px/1.3 'Uncial Antiqua','Marcellus',Georgia,serif;margin:0 0 16px;color:#f0ece4}
@@ -412,11 +415,14 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 #tour{position:absolute;z-index:1200;padding:12px 16px 10px;box-sizing:border-box;display:none;overflow:auto;box-shadow:0 6px 28px rgba(0,0,0,.55)}
 #tour.on{display:block}
 #tour .tk{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}#tour .tk .btn{text-transform:none;letter-spacing:0;padding:4px 12px;font-size:13px}
-#tour .tgrid{display:grid;grid-template-columns:1fr;gap:8px 14px}
-#tour.c2 .tgrid{grid-template-columns:1fr 1fr}#tour.c3 .tgrid{grid-template-columns:1fr 1fr 1fr}
-#tour .tstep{position:relative;padding:0 0 0 28px}
-#tour h4{font:400 15.5px/1.25 'Marcellus',Georgia,serif;margin:1px 0 3px;color:#f0ece4}
-#tour p{font-size:12.8px;line-height:1.4;margin:0;color:#e6e2ea}
+#tour .tgrid{column-gap:16px}
+#tour.c2 .tgrid{column-count:2}#tour.c3 .tgrid{column-count:3}
+#tour .tstep{position:relative;padding:0 0 0 28px;break-inside:avoid;margin:0 0 8px}
+#tour h4{font:400 calc(15.5px*var(--ts,1))/1.25 'Marcellus',Georgia,serif;margin:1px 0 3px;color:#f0ece4}
+#tour p{font-size:calc(12.8px*var(--ts,1));line-height:1.4;margin:0;color:#e6e2ea}
+#tour.c4 .tgrid{column-count:4}
+#tour .tgh{font-size:calc(12.4px*var(--ts,1));color:var(--accent-hi);margin:8px 0 6px;padding-top:7px;border-top:1px solid var(--line)}#tour .tgh:first-of-type{border-top:0;padding-top:0;margin-top:0}
+#tour .tstep.nr{padding-left:0}
 #tour .tb{display:flex;justify-content:flex-end;margin-top:10px}
 .tn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);border:1px solid var(--accent-hi);color:#fff;font:600 12px/1 Georgia,serif}
 #tour .tstep .tn{position:absolute;left:0;top:1px}
@@ -425,3 +431,28 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 #veil.tourv{background:rgba(2,4,8,.38);z-index:1150}
 #tourRing{display:none}
 .whyp .whys{max-height:250px;overflow:auto}.whyp .whys p{margin:0 0 6px}
+
+/* round sixty-eight: the chart of states through time, after the Histomap of 1931 */
+#hm{display:none;z-index:1300;left:10px;right:10px;top:10px;bottom:10px;flex-direction:column;overflow:hidden}
+#hm.open{display:flex}
+#hmHead{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:10px 14px 8px;border-bottom:1px solid var(--line);flex:none}
+#hmHead h2{font:400 20px/1.2 'Marcellus',Georgia,serif;margin:0 0 3px;color:#f0ece4}
+#hmHead p{margin:0;font-size:12.6px;line-height:1.45;color:#dcd8de;max-width:900px}
+#hmHead .hmB{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:46%}
+#hmHead .hmB .btn{white-space:nowrap}
+#hmReg{position:relative;height:22px;flex:none;background:#2a2624;border-bottom:1px solid #111}
+#hmReg span{position:absolute;top:0;height:22px;line-height:22px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#e9e4dc;text-align:center;overflow:hidden;white-space:nowrap;border-left:1px solid #111;box-sizing:border-box}
+#hmScroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;background:#d6d1c7}
+#hmIn2{position:relative}
+#hmIn2 svg{display:block}
+#hmIn2 .hs{stroke:#2b2422;stroke-width:.45;cursor:pointer}
+#hmIn2 .hs.th{stroke:none}
+#hmIn2 .hs:hover{stroke:#000;stroke-width:1.6}
+#hmIn2 text{font-family:'Marcellus',Georgia,serif;fill:#1b1413;pointer-events:none}
+#hmIn2 .yt{font-size:11px;fill:#2b2422}
+#hmIn2 .ev{font-size:11px;fill:#2b2422;cursor:pointer;pointer-events:auto}
+#hmIn2 .ev:hover{text-decoration:underline}
+#hmIn2 .evd{fill:#5a2f33;stroke:#d6d1c7;stroke-width:1;cursor:pointer}
+#hmIn2 .nowl{stroke:#5a2f33;stroke-width:1.6;stroke-dasharray:6 4;pointer-events:none}
+#hmIn2 .nowt{font-size:12px;fill:#f0ece4}
+#tl.tourc #tlScroll{height:58px!important}
