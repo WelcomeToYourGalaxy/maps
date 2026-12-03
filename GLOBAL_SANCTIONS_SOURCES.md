@@ -198,6 +198,51 @@ LEI is also given a link to the GLEIF register so the company can be
 looked up. The remaining four-fifths of values are shown as published,
 with a note that the list does not state what they are.
 
+## The street-level geocoding pass
+
+A run of `refine_sanctions_geocoding.py` looked up 139,128 distinct published
+addresses against Photon over about three days. The results are kept in
+`geocode_progress.jsonl.gz` in this repository, so the work survives any later
+rebuild of the data from source.
+
+| | Count |
+|---|---:|
+| Listings moved to a finer precision band | 30,131 |
+| Listings corrected within the band they were already in | 123,939 |
+| Results refused | 908 |
+| Street-level listings before | 7,716 |
+| Street-level listings after | 37,728 |
+
+The second row was the surprise. A town-level answer for a point already at its
+town gains no precision, but it turned out to be correcting the build's own
+town matching, which had resolved a good many addresses to the wrong place of
+that name: `208 Airport Road, Perkinsville, VT` had been sitting in Honolulu,
+`678 Fort Graham Road, Whitney, TX` in Las Vegas, and a Madrid street in
+Colombia. The geocoder reads the whole address where the build matched a town
+name, so its answer is taken whenever it passes the test below.
+
+### What a result has to pass
+
+The geocoder matches free text and, at best, a country. Asked for `Aleppo` in a
+Syrian listing it returns Aleppo, Pennsylvania. Two checks therefore apply
+before a result is accepted:
+
+- the point must fall inside a country the list itself names for that party,
+  tested against Natural Earth's 110m outlines (`country_outlines.json.gz`),
+  with dependencies mapped to their sovereign state so a Hong Kong address is
+  not rejected for reading as China;
+- where the list names no country at all, and so there is nothing to test
+  against, a result more than 1,000 km from the point it would replace is
+  refused. `88 Union Street, Jersey City, NJ` came back 5,500 km away.
+
+That leaves one case the checks cannot settle: 29 addresses where a list names
+several countries and the result moves the point from one of them to another.
+Reading them, roughly half are corrections and half are errors — `Mirpur Khas`
+moved from Afghanistan to Pakistan, where it is, while `Dangam, Kunar` moved
+the other way, out of Afghanistan, where it is. No rule separates the two
+without breaking the other half, so they stand as they are. It is 29 listings
+in 421,241.
+
 ## Location precision
 
 | Precision | Listings | Share | What it means |

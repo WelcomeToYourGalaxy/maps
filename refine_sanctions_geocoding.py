@@ -316,6 +316,71 @@ def geocode_all(data, rate, limit, tier="all", retry_misses=False):
         % (counts["street"], counts["city"], counts["miss"], counts["failed"]))
 
 
+# Natural Earth's 110m outlines carry no separate polygon for a dependency, so a
+# point in Hong Kong reads as China and one in Puerto Rico as the United States.
+SOVEREIGN = {
+    "HK": "CN", "MO": "CN", "PR": "US", "GU": "US", "VI": "US", "AS": "US", "MP": "US",
+    "GF": "FR", "GP": "FR", "MQ": "FR", "RE": "FR", "YT": "FR", "PF": "FR", "NC": "FR",
+    "BL": "FR", "MF": "FR", "PM": "FR", "WF": "FR", "AW": "NL", "CW": "NL", "SX": "NL",
+    "BQ": "NL", "GL": "DK", "FO": "DK", "SJ": "NO", "AX": "FI", "IM": "GB", "JE": "GB",
+    "GG": "GB", "GI": "GB", "BM": "GB", "KY": "GB", "VG": "GB", "TC": "GB", "AI": "GB",
+    "MS": "GB", "FK": "GB", "SH": "GB", "PN": "GB", "IO": "GB", "GS": "GB", "CX": "AU",
+    "CC": "AU", "NF": "AU", "HM": "AU", "CK": "NZ", "NU": "NZ", "TK": "NZ", "EH": "MA",
+}
+_outlines = None
+
+
+def outlines():
+    """Country outlines, downloaded once and cached, for checking that a result
+    landed in a country the list actually names."""
+    global _outlines
+    if _outlines is not None:
+        return _outlines
+    path = os.path.join(CACHE, "country_outlines.json.gz")
+    if not os.path.exists(path):
+        log("downloading country outlines")
+        open(path, "wb").write(fetch(BASE.rsplit("/", 2)[0] + "/country_outlines.json.gz"))
+    raw = json.loads(gzip.decompress(open(path, "rb").read()).decode("utf-8"))
+    _outlines = []
+    for iso, rings in raw.items():
+        for ring in rings:
+            xs = [c[0] for c in ring]
+            ys = [c[1] for c in ring]
+            _outlines.append((iso, min(xs), min(ys), max(xs), max(ys), ring))
+    return _outlines
+
+
+def in_ring(x, y, ring):
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def in_named_country(lat, lon, ccs):
+    """False only when the point demonstrably sits outside every country the list
+    names for the party. A list that names no country cannot be checked against,
+    and a gap in the 110m outlines must not condemn a result, so both pass."""
+    want = {SOVEREIGN.get(c, c) for c in ccs if c}
+    if not want:
+        return True
+    here = set()
+    for iso, x0, y0, x1, y1, ring in outlines():
+        if lon < x0 or lon > x1 or lat < y0 or lat > y1:
+            continue
+        if in_ring(lon, lat, ring):
+            here.add(iso)
+    if not here:
+        return True
+    return bool(here & want)
+
+
 def haversine(a, b, c, d):
     R = 6371.0
     p = math.radians
@@ -337,8 +402,9 @@ def rebuild(data):
         log("nothing geocoded yet — nothing to rebuild")
         return
     os.makedirs(OUTDIR, exist_ok=True)
-    moved = improved = 0
+    moved = improved = refused = sideways = 0
     gain = {}
+    far = {}
     prec = [0] * len(data["meta"]["prec"])
     for name in SHARDS:
         rows = data.get(name)
@@ -346,15 +412,33 @@ def rebuild(data):
             continue
         for r in rows:
             b = better.get(r[6])
-            # Only take a result that lands in a finer band. A town-level answer
-            # for a point already at its town is not an improvement: it swaps one
-            # gazetteer's idea of the centre for another's, and a same-name town
-            # elsewhere in the country would pass unnoticed.
-            if b and b[2] < r[2]:
-                if haversine(r[0], r[1], b[0], b[1]) > 0.05:
+            # Take a result when it reaches a finer band, and also when it stays
+            # in the same band: the geocoder reads the whole address, where the
+            # build matched a town name, and on the evidence it is right more
+            # often — a street in Whitney, Texas had been sitting in Las Vegas.
+            #
+            # The one test it must pass is that the point lands in a country the
+            # list names. Without that, an address reading "Aleppo" in a Syrian
+            # listing comes back as Aleppo, Pennsylvania.
+            if b and b[2] <= r[2]:
+                ccs = [c.strip().upper() for c in (r[10] or "").split(";") if c.strip()]
+                d = haversine(r[0], r[1], b[0], b[1])
+                # Where the list names no country there is nothing to check the
+                # result against, so a long jump is refused on its own account.
+                # "88 Union Street, Jersey City, NJ" came back 5,500 km away.
+                bad = not in_named_country(b[0], b[1], ccs) or (not ccs and d > 1000.0)
+                if bad:
+                    refused += 1
+                    far[(r[2], b[2])] = far.get((r[2], b[2]), 0) + 1
+                    prec[r[2]] += 1
+                    continue
+                if d > 0.05:
                     moved += 1
-                improved += 1
-                gain[(r[2], b[2])] = gain.get((r[2], b[2]), 0) + 1
+                if b[2] < r[2]:
+                    improved += 1
+                    gain[(r[2], b[2])] = gain.get((r[2], b[2]), 0) + 1
+                else:
+                    sideways += 1
                 r[0], r[1], r[2] = round(b[0], 5), round(b[1], 5), b[2]
             prec[r[2]] += 1
         blob = json.dumps(rows, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -369,7 +453,13 @@ def rebuild(data):
     log("\n%d listings moved to a finer band" % improved)
     for (a, b2) in sorted(gain):
         log("   %-18s -> %-18s %6d" % (labels[a].lower(), labels[b2].lower(), gain[(a, b2)]))
-    log("%d of them moved more than 50 m" % moved)
+    log("%d listings corrected within the band they were already in" % sideways)
+    log("%d listings moved more than 50 m in all" % moved)
+    if refused:
+        log("\n%d results refused: outside every country the list names, or, where it"
+            "\n    names none, more than 1,000 km from the point they would replace:" % refused)
+        for (a, b2) in sorted(far):
+            log("   %-18s -> %-18s %6d" % (labels[a].lower(), labels[b2].lower(), far[(a, b2)]))
     log("precision now: " + ", ".join(
         "%d %s" % (prec[i], data["meta"]["prec"][i][0].lower()) for i in range(len(prec))))
     log("\nCopy everything in:\n  %s\ninto the maps repo folder global_sanctions_data/ and commit." % OUTDIR)
