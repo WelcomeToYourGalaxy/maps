@@ -4,5 +4,7 @@
   `python3 pa-laws-src/rundowns.py pa-laws/rundowns.json`
 - `build_lists.py` — per-jurisdiction lists of protected-area and public-land laws, picked by title from the law atlas (enviro-atlas: FAOLEX and Climate Change Laws of the World). Writes `pa-laws/index.json` and one file per country:
   `python3 pa-laws-src/build_lists.py /path/to/enviro-atlas pa-laws`
+- `flag_rundowns.py` — run monthly by `.github/workflows/pa-laws-refresh.yml` after it rebuilds the lists from the atlas. For each rundown it records new entries on that country's law list and the last month's press (GDELT), writes `pa-laws/flags.json`, and keeps one issue, "Protected-land rundowns to review", up to date. It never edits a rundown. A flag clears when that entry is edited in `rundowns.py`:
+  `python3 pa-laws-src/flag_rundowns.py /path/to/last-month's/pa-laws pa-laws`
 
 Read live by the map itself, nothing stored here: US Federal Register API, Câmara dos Deputados Dados Abertos, GDELT DOC API, UNESCO World Heritage List dataset (data.unesco.org), and PADDDtracker's copy in culprits-tiles-more.
