@@ -1,0 +1,81 @@
+name: protected-land laws
+
+# The "Legal threats inside and near protected areas" rows of
+# invasion-of-nonhumans.html. Once a month this rebuilds the per-country law
+# lists from the law atlas (WelcomeToYourGalaxy/enviro-atlas), then checks
+# every hand-written rundown for new entries on its country's list and for
+# press in the last month. Rundowns with something new are written to
+# pa-laws/flags.json and listed in one issue, "Protected-land rundowns to
+# review". It never edits a rundown; pa-laws-src/flag_rundowns.py says how a
+# flag is raised and cleared.
+
+on:
+  schedule:
+    - cron: "23 4 3 * *"        # the 3rd of each month
+  workflow_dispatch:
+  push:
+    paths:
+      - "pa-laws-src/flag_rundowns.py"
+      - "pa-laws-src/build_lists.py"
+      - ".github/workflows/pa-laws-refresh.yml"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pa-laws-refresh
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@v4
+        with:
+          repository: WelcomeToYourGalaxy/enviro-atlas
+          path: _atlas
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # build_lists.py clears pa-laws before writing, so last month's lists
+      # and flags are set aside first: the lists to compare against, the
+      # flags so that unreviewed ones carry over
+      - name: keep last month's lists
+        run: cp -r pa-laws "$RUNNER_TEMP/old"
+      - name: law lists from the atlas
+        run: python3 -I pa-laws-src/build_lists.py _atlas pa-laws
+      - name: rundowns
+        run: python3 -I pa-laws-src/rundowns.py pa-laws/rundowns.json
+      - name: flag rundowns with new laws or press
+        run: |
+          if [ -f "$RUNNER_TEMP/old/flags.json" ]; then cp "$RUNNER_TEMP/old/flags.json" pa-laws/flags.json; fi
+          python3 -I pa-laws-src/flag_rundowns.py "$RUNNER_TEMP/old" pa-laws
+          mv pa-laws/flags.md "$RUNNER_TEMP/flags.md"
+          cat "$RUNNER_TEMP/flags.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: commit the lists and flags
+        run: |
+          rm -rf _atlas
+          git config user.name  "pa-laws-bot"
+          git config user.email "pa-laws-bot@users.noreply.github.com"
+          git add pa-laws
+          git diff --staged --quiet || git commit -m "protected-land laws: lists and flags refreshed $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push
+      - name: one issue listing what to review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Protected-land rundowns to review"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          flagged=$(python3 -I -c "import json;print(sum(1 for v in json.load(open('pa-laws/flags.json'))['entries'].values() if v['flag']))")
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file "$RUNNER_TEMP/flags.md"
+          elif [ "$flagged" != "0" ]; then
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/flags.md"
+          fi
