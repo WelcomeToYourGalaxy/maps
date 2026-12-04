@@ -54,7 +54,14 @@ fields are:
   numbers the same length
 - `people` — `[["Name", "position", "what a source records them doing", source number], ...]`
 - `entities` — `[["Body or company", "what it did", source number], ...]`
-- `see` — ids of other rows on the map to offer as buttons. Valid ids:
+- Why this law. Each box says why its law was the one written up, from the
+  `KIND` table near the foot of `rundowns.py`. The default is "system" (the
+  law the place's protected-area, forest-reserve or public-land system rests
+  on) and needs no line. Add `"<id>": "area"` when the entry is one protected
+  place's own law or decision, or `"<id>": "other"` when it is not a
+  protected-area law at all (a mining act, a planning or fast-track law).
+  Prefer the system's own law wherever the sources allow it.
+- `see` — ids of related rows on the map (kept in the data; the box no longer shows them as buttons). Valid ids:
   `pa`, `gsn`, `papress`, `paddd`, `mines`, `oilgas`, `paxin`, `conc`, `ghm`,
   `anthromes`, `lawlist`, `lawlive`
 - `sources` — `[["Publisher, headline, date", "https://…"], ...]`, numbered from

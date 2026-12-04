@@ -3687,6 +3687,19 @@ WATCH = {
  "pg-bv-mining2015": [["Bougainville Executive Council and the Minister for Mining and Petroleum", "Decide when a former mine is fast-tracked and who gets the lease."], ["Registrar of Tenements", "Records, suspends and grants tenements."], ["Bougainville House of Representatives", "Passes mining amendments and the health and safety bill."], ["Mining companies partnering with the government at Panguna", "The redevelopment's operators."]],
 }
 
+# Why each law was the one written up (shown in its box as "Why this law").
+# "system", the default: the law the place's protected-area, forest-reserve
+# or public-land system rests on. "area": the law or decision behind one
+# protected place. "other": not a protected-area law, but the instrument
+# that holds the land or is being used to open it. International entries
+# are marked from their level.
+KIND = {
+ "us-ak-bristol": "area", "ru-baikal": "area", "tz-ngorongoro": "area", "ec-yasuni": "area", "id-papua-591": "area",
+ "gf-pag-mining": "area", "gl-nationalparks": "area", "pk-margalla": "area",
+ "ca-ab-coal": "other", "ar-glaciares": "other", "us-roadless": "other", "us-ut-lands": "other", "us-ca-ceqa": "other",
+ "ca-fed-building": "other", "gh-forest": "other", "is-rammaaaetlun": "other", "pg-bv-mining2015": "other", "fj-leases-mining": "other",
+}
+
 RATING = {5: "Being undone now: a repeal, cut or opening has been enacted or is in formal process",
           4: "Under active attack: a bill, order, case or official proposal is pending that would weaken it",
           3: "Contested: weakened and repaired in turn, outcome open",
@@ -3703,5 +3716,7 @@ if __name__ == "__main__":
         for row in r["people"]: assert 1 <= row[3] <= n, (r["id"], row)
         for row in r["entities"]: assert 1 <= row[2] <= n, (r["id"], row)
     for r in R: r["watch"] = WATCH[r["id"]]
+    for r in R: r["kind"] = "international" if r["level"] == "International" else KIND.get(r["id"], "system")
+    assert not set(KIND) - {r["id"] for r in R}, set(KIND) - {r["id"] for r in R}
     json.dump({"compiled": "2026-12-03", "scale": RATING, "entries": R}, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
     print(len(R), "entries,", len({r["jur"] for r in R}), "jurisdictions,", sum(len(r["sources"]) for r in R), "source links")
