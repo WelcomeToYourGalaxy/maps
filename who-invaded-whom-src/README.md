@@ -597,3 +597,13 @@ Why there are false changes: Cliopatria gives names, outlines and dates. Who los
 - app.js: m[7] holds the kind. mvReal() is true for ordinary, l and d. s, o and x get their own words (mvShort, moveText, KINDLAB in hover and box), are greyed (.mvodd) in every list, and are left out of the map's marks (unless the new switch "Also mark renamings and probable errors in the border data" under On the map is on), of the spreading conquests (growSpan), of the even pace (EVEN), of state summaries (stArc), of the land changes listed in a state's popup and of the state-to-state links (big1). l and d say "(a name here is wrong)" or "(doubtful)". The state box's source line explains this.
 - Not changed: borders.json itself (rebuilding it would change keys that the 6,350 notes use).
 - Tests: t2, t4, t6, t8, t9, t10, t11, t13, t16 and a check of Tsardom of Russia 1547 (now s, no mark, greyed in its list) and an x popup; no errors from the page.
+
+## Round seventy-seven: false border changes (continued)
+- Steps a and b of the plan, and a reading of every remaining note that itself remarks on the border data. 719 more changes classified; data/mvkind.js now marks 2,048 of 6,350 (s 695, o 30, x 219, l 336, d 768).
+- mvaudit/list_a.py writes A.txt (205 changes into a state new in the border data, iou 0.4 to 0.7). 71 are s (dynasty changes and renamings such as Sui to Tang, Roman Republic to Empire, Sardinia to Italy, North German Confederation to German Empire), 1 x, 8 l, 11 d; the other 114 stay ordinary (conquests from outside, civil-war victories, splits such as the Roman Empire in 395, independence).
+- B.txt: 86 unclassified changes between two labels of one empire, family or country; 31 s, 2 x, 7 l, 2 d.
+- C.txt: the 1,267 remaining notes that mention the border data, a label, a renaming or an approximation. 474 only remark on a date and stay ordinary. Of the 793 read (C2.txt): 158 s, 65 x, 208 l, 155 d; the other 207 stay ordinary.
+- Rules: a raid, claim or march drawn as held land and its "return" is x (the Huns in Anatolia 396 to 402, the Mongols in Poland 1241 to 1250, the Roman expedition into Arabia). An occupation drawn as the occupier's land is d, not x, so its mark stays (Soviet troops in eastern Europe and Afghanistan, American forces in South Vietnam).
+- build_mvkind.py reads the three lists; the automatic wording pass no longer overrides a decision made by hand.
+- No change to app.js. Tests: t2, t4, t6, t8, t9, t10, t11, t13, t16, and a check that the new kinds reach the page; no page errors.
+- All of it rests on notes written from model knowledge; nothing was checked against sources.
