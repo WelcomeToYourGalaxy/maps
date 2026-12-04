@@ -13,12 +13,17 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   const r = await p.evaluate(() => {
     const w = window.wi, o = {};
     o.years = w.MV.filter(m => m[8] != null).length;
+    o.names = Object.keys(w.MVNAME || {}).length;
+    const mn = w.MV.find(m => (w.MVNAME || {})[m[0] + "|" + w.SNAMES[m[1]] + "|" + w.SNAMES[m[2]]]);
+    o.nameKey = mn ? mn[0] + "|" + w.SNAMES[mn[1]] + "|" + w.SNAMES[mn[2]] : null;
     const pal = w.CT.find(c => c[0] === 'Palermo'), del = w.CT.find(c => c[0] === 'Delhi'), stl = w.CT.find(c => c[0] === 'St. Louis');
     o.palermo1150 = Math.round(w.ctAt(pal, 1150).p); o.palSt = w.ctAt(pal, 1120).st; o.delhi1375 = Math.round(w.ctAt(del, 1375).p);
     o.kept = [pal[6].indexOf(125) > 0, stl[7].length === stl[6].length];
     w.cityPopup(w.CT.indexOf(pal)); o.popup = (document.querySelector('.pp') || {}).innerText.match(/\* [^\n]+/)[0];
     return o; }); const r2 = await p.evaluate(async () => { const w = window.wi, o = {}, wait = (ms) => new Promise(r => setTimeout(r, ms)); const st = w.ST.find(s => s.n === 'Greek City-States'); o.ids = [st.id, Object.keys(w.N).filter(k => w.N[k] === st || (w.N[k].n === st.n)).slice(0,3)]; w.openNode(o.ids[1][0] || ('s' + st.id)); await wait(800); o.label = /never one state/.test(document.body.innerText);
     const st2 = w.ST.find(s => s.n === 'Kingdom of Hungary'); w.openNode(Object.keys(w.N).find(k => w.N[k].n === st2.n && w.N[k].type === 'st') || ('s' + st2.id)); await wait(800); o.hap = (document.body.innerText.match(/\(happened in [^)]+\)/g) || []).slice(0, 2);
+    const st3 = w.ST.find(s => s.n === 'Ottoman Empire'); w.openNode(st3.id); await wait(900);
+    o.right = (document.body.innerText.match(/in fact taken from [^).]+/g) || []).slice(0, 2);
     return o;
   });
   console.log(JSON.stringify(r, null, 1), JSON.stringify(r2, null, 1)); console.log('errors', JSON.stringify(errs)); await b.close();
