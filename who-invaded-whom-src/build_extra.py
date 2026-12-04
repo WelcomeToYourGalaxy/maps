@@ -115,6 +115,11 @@ for r in csv.DictReader(io.open(p, encoding="utf8")):
     pir.append([round(lng, 2), round(lat, 2), r["date"], t, r.get("vessel_name") if r.get("vessel_name") not in ("NA", None) else "", r.get("vessel_type") if r.get("vessel_type") not in ("NA", None) else "", ("" if r.get("location_description") in ("NA", None) else r["location_description"])[:120], ("" if r.get("attack_description") in ("NA", None) else r["attack_description"])[:420], r.get("nearest_country", "")])
 pir.sort(key=lambda r: r[2])
 print("pirate attacks", len(pir), collections.Counter(r[3] for r in pir))
+# round eighty-three: repairs to what the sources give, kept in mvaudit/source_fixes.py so a rebuild carries them
+import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mvaudit"))
+import source_fixes
+print("battle years repaired:", source_fixes.fix_battles(rows, setyears=lambda r, a, b: (r.__setitem__(2, a), r.__setitem__(3, b))))
+
 out = {"pop": J("pop_world.json"), "battlesNoDate": nodate, "battles": rows, "wars": wars, "warsRead": WJ.get("read"), "pirates": pir}
 s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 open(os.path.join(here, "extra.json"), "w", encoding="utf8").write(s); print("extra.json", round(len(s.encode()) / 1e6, 2), "MB")

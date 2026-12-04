@@ -10,6 +10,13 @@ is kept and the other is dropped. One repair: Chandler's column BC_100 holds his
 Lyon and Nimes, which did not exist in 100 BC, and Carthage and Corinth, which lay destroyed then, and leaves out Rome); its figures are
 moved to AD 100 where that year has none.
 
+Three more repairs, added in round eighty-three. (1) Names of two letters were left out of the matching, so Ur appeared twice,
+once from each table at the same coordinates; names of two letters now match. (2) Chandler's St. Louis row carries a figure of
+15,000 for AD 1000, which is Cahokia, the Mississippian city whose mounds stand across the river; the town of St. Louis was
+founded in 1764. Chandler has a Cahokia row of its own, so the figure is moved to it. (3) The second column of the tables, which
+holds other names and the American state, is now carried through to the output, so two places of the same name (Brasov and
+Kronstadt, Gwalior and Lashkar, the three Springfields) can be told apart on the map.
+
 Output: WI.cities = [[name, lng, lat, country, certainty, [year, people, year, people, ...]], ...]"""
 import csv, json, os, re, math, unicodedata
 here = os.path.dirname(os.path.abspath(__file__)); src = os.path.join(here, "cities-src")
@@ -41,7 +48,7 @@ for c in ch:
         if 100 not in c["rec"]: c["rec"][100] = v; moved += 1
 norm = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 def km(a, b): return 111 * math.hypot((a["lng"] - b["lng"]) * math.cos(math.radians(a["lat"])), a["lat"] - b["lat"])
-def names(c): return set(x for x in [norm(c["n"])] + [norm(p) for p in re.split(r"[,;/()]", c["o"])] if len(x) > 2)
+def names(c): return set(x for x in [norm(c["n"])] + [norm(p) for p in re.split(r"[,;/()]", c["o"])] if len(x) >= 2)
 out = [dict(c, srcs={"Chandler"}) for c in ch]; joined = 0
 for extra, lab in ((ma, "Modelski"), (mm, "Modelski")):
     for c in extra:
@@ -53,11 +60,15 @@ for extra, lab in ((ma, "Modelski"), (mm, "Modelski")):
             joined += 1; hit["srcs"].add(lab)
             for y, v in c["rec"].items(): hit["rec"].setdefault(y, v)
         else: out.append(dict(c, srcs={lab}))
+# Chandler files Cahokia's people of AD 1000 under St. Louis; Chandler has a Cahokia row too, so move the figure there
+sl = next((c for c in out if c["n"] == "St. Louis" and 1000 in c["rec"]), None)
+ca = next((c for c in out if c["n"] == "Cahokia"), None)
+if sl and ca: ca["rec"].setdefault(1000, sl["rec"].pop(1000)); print("Cahokia's AD 1000 figure moved out of St. Louis")
 res = []
 for c in out:
     ys = sorted(c["rec"]); flat = []
     for y in ys: flat += [y, c["rec"][y]]
-    res.append([c["n"], round(c["lng"], 3), round(c["lat"], 3), c["c"], c["cert"], "+".join(sorted(c["srcs"])), flat])
+    res.append([c["n"], round(c["lng"], 3), round(c["lat"], 3), c["c"], c["cert"], "+".join(sorted(c["srcs"])), flat, c["o"]])
 res.sort(key=lambda r: r[6][0])
-open(os.path.join(here, "data", "cities.js"), "w", encoding="utf8").write("/* Cities and their recorded populations through time. Built by build_cities.py from Reba, Reitsma and Seto (2016), CC BY 4.0: the tables of Chandler (1987) and Modelski (2003). [name, lng, lat, country today, certainty of the place (1 best to 3), tables, [year, people, ...]] */\nWI.cities = " + json.dumps(res, ensure_ascii=False, separators=(",", ":")) + ";\n")
+open(os.path.join(here, "data", "cities.js"), "w", encoding="utf8").write("/* Cities and their recorded populations through time. Built by build_cities.py from Reba, Reitsma and Seto (2016), CC BY 4.0: the tables of Chandler (1987) and Modelski (2003). [name, lng, lat, country today, certainty of the place (1 best to 3), tables, [year, people, ...], other names and American state as the tables give them] */\nWI.cities = " + json.dumps(res, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print(len(ch), len(ma), len(mm), "rows; joined", joined, "; cities", len(res), "; figures", sum(len(r[6]) // 2 for r in res), "; BC_100 moved", moved)

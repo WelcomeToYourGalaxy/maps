@@ -131,4 +131,9 @@ U = J(os.path.join(ext, "wars_data.json"))["ucdp"]
 cl = [[U["cells"][e[0]][0], U["cells"][e[0]][1], e[1], e[2], e[3], e[4]] for e in U["e"] if e[1] < 2020]
 print("clash square-years before 2020:", len(cl), "of", len(U["e"]), "sample", cl[0], "events in file", U.get("events"))
 out = {"countries": countries, "mvc": mvc, "btc": btc, "rec": REC, "clash": cl}
+# round eighty-three: repairs to what the sources give, kept in mvaudit/source_fixes.py so a rebuild carries them
+import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mvaudit"))
+import source_fixes
+print("record end years dropped:", source_fixes.fix_record_ends(REC))
+
 s = json.dumps(out, ensure_ascii=False, separators=(",", ":")); open(os.path.join(here, "places.json"), "w", encoding="utf8").write(s); print("places.json", round(len(s.encode()) / 1e6, 2), "MB")

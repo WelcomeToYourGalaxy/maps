@@ -3,6 +3,8 @@
    WI.ctdoubt: figures in the city tables (Chandler and Modelski, as mapped by Reba, Reitsma and Seto) that look like misprints or
    mixed-up places. Key "city|country today|year". The map does not draw the city collapsing or booming to such a figure; the list of
    every figure still shows it, with this note.
+   Left as the tables give them: Inwa in Burma swings between 8,000 in 1755, 170,000 in 1770, 4,000 in 1800 and 125,665 in 1832,
+   which looks like a misprint but is not: the court moved to Ava in 1765, away to Amarapura in 1783, and back in 1823.
    WI.stlabel: names in the border data that stand for many separate states or peoples, or for a rising, not for one state. */
 WI.ctdoubt = {
 "Palermo|Italy|1150": "Almost certainly a misprint for about 125,000: the tables give 90,000 for 1100 and 150,000 for 1200.",
@@ -12,7 +14,8 @@ WI.ctdoubt = {
 "Baghdad|Iraq|1150": "Probably a misprint for about 100,000: the tables give 150,000 for 1100 and 100,000 for 1200.",
 "Lahore|Pakistan|1600": "Probably a misprint for about 340,000: the tables give 300,000 for 1590 and 500,000 for 1622.",
 "Cordoba|Spain|900": "Probably a misprint for about 200,000: the tables give 160,000 for 800 and 450,000 for 1000.",
-"St. Louis|United States of America|1000": "This figure is for Cahokia, the Mississippian city whose mounds stand across the river from modern St. Louis. It was abandoned by about 1350 and has no link to the town founded in 1764."
+"Nimes|France|1399": "Probably a misprint for about 10,000: the tables give 16,000 for 1320 and 10,000 for 1592. The city did lose people to plague and to the routiers, but not to a thousand.",
+"Narbonne|France|1378": "Probably a misprint for about 10,000: the tables give 30,000 for 1300 and 8,000 for 1698. Narbonne did decline badly as its harbour silted up, but not to a thousand."
 };
 WI.stlabel = {
 "Sumerian City-States": "This is the border data's name for many separate cities, each with its own ruler. It was never one state.",

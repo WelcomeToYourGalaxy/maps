@@ -587,10 +587,15 @@ function falls(evs, y) {
 const CTDOUBT = WI.ctdoubt || {};
 /* round seventy-nine: c[7] is the series the map draws: the tables' figures without those doubted in data/fixes.js (WI.ctdoubt).
    c[6] keeps every figure for the list in the popup. The Cahokia figure under St. Louis is kept in the drawing; only its note is added. */
-(D.cities || []).forEach((c) => { const r = c[6], d = []; for (let k = 0; k < r.length; k += 2) { const why = CTDOUBT[c[0] + "|" + c[3] + "|" + r[k]]; if (!why || c[0] === "St. Louis") d.push(r[k], r[k + 1]); } c[7] = d.length >= 2 ? d : r; });
+/* round eighty-three: c[7] is the tables' second column (other names, and the American state), used to tell apart two places of
+   the same name; CTNAME is the label. c[8] is the series the map draws: the figures without those doubted in data/fixes.js. */
+const CTSHARE = {};
+(D.cities || []).forEach((c) => { CTSHARE[c[0]] = (CTSHARE[c[0]] || 0) + 1; });
+const CTNAME = (c) => (CTSHARE[c[0]] > 1 && c[7] ? c[0] + " (" + c[7] + ")" : c[0]);
+(D.cities || []).forEach((c) => { const r = c[6], d = []; for (let k = 0; k < r.length; k += 2) { if (!CTDOUBT[c[0] + "|" + c[3] + "|" + r[k]]) d.push(r[k], r[k + 1]); } c[8] = d.length >= 2 ? d : r; });
 const CT = D.cities || [], ctHold = (y) => (y < -1000 ? 200 : y < 1000 ? 100 : y < 1800 ? 50 : 25), CT_END = 1950;
 function ctAt(c, y) {
-  const r = c[7] || c[6], n = r.length; if (y < r[0]) return null;
+  const r = c[8] || c[6], n = r.length; if (y < r[0]) return null;
   const yl = r[n - 2], pl = r[n - 1];
   if (y >= yl) {
     if (yl >= CT_END) return { p: pl, st: "e", y0: yl, p0: pl, end: 1 };
@@ -633,7 +638,7 @@ function cities(y) {
   const out = F2.map((x, k) => { const c = CT[x[0]], a = x[1], z = ctSize(a.p), o = a.st === "x" ? Math.round((0.75 - 0.6 * a.age) * 10) / 10 : 1, ic = ctImg(ctFig(c, y, a.p), a.st);
     sig.push(x[0] + ic + z + o + (k < 25 ? "a" : k < 90 ? "b" : k < 300 ? "c" : "d"));
     if (a.nw != null) NW.push(ptF([c[1], c[2]], { age: Math.round(a.nw * 10) / 10, z }));
-    return ptF([c[1], c[2]], { i: x[0], n: c[0], ic, z, k, o }); });
+    return ptF([c[1], c[2]], { i: x[0], n: CTNAME(c), ic, z, k, o }); });
   const sg = sig.join(","); put("wi-ct", out, sg); put("wi-ctnew", NW, sg);
 }
 function ctWords(c, a, y) {
@@ -645,10 +650,10 @@ function ctWords(c, a, y) {
   return (a.st === "n" ? "First listed in " + yr(c[6][0]) + ". The tables give " : a.st === "f" ? "Losing half its people or more: " : a.st === "g" ? "Growing: " : a.st === "s" ? "Shrinking: " : "Holding steady: ") + span + ".";
 }
 const CTSRC = "Figures from the tables of Tertius Chandler and George Modelski, as mapped by Reba, Reitsma and Seto (2016).";
-function ctCard(i) { const c = CT[i], a = ctAt(c, S.year); if (!a) return esc(c[0]); return '<span class="mute">City</span><br><b>' + esc(c[0]) + '</b> <span class="mute">(in ' + esc(c[3]) + " today)</span><br>About " + ctNum(a.p) + " people around " + fy(Math.floor(S.year)) + ".<br>" + esc(ctWords(c, a, S.year)) + '<br><span class="mute">Click for every figure.</span>'; }
+function ctCard(i) { const c = CT[i], a = ctAt(c, S.year); if (!a) return esc(CTNAME(c)); return '<span class="mute">City</span><br><b>' + esc(CTNAME(c)) + '</b> <span class="mute">(in ' + esc(c[3]) + " today)</span><br>About " + ctNum(a.p) + " people around " + fy(Math.floor(S.year)) + ".<br>" + esc(ctWords(c, a, S.year)) + '<br><span class="mute">Click for every figure.</span>'; }
 function cityPopup(i, ll) {
-  const c = CT[i], r = c[6], a = ctAt(c, S.year); let rows = "", dn = ""; for (let k = 0; k < r.length; k += 2) { const why = CTDOUBT[c[0] + "|" + c[3] + "|" + r[k]]; rows += "<tr><td>" + fy(r[k]) + '</td><td style="text-align:right;padding-left:14px">' + num(r[k + 1]) + (why ? " *" : "") + "</td></tr>"; if (why) dn += '<p class="mute" style="font-size:11.6px;margin-top:6px">* ' + esc(fy(r[k])) + ": " + esc(why) + (c[0] === "St. Louis" ? "" : " The map does not draw this figure.") + "</p>"; }
-  popup(ll || [c[1], c[2]], '<div class="pp"><h4>' + esc(c[0]) + '</h4><div class="mute" style="font-size:11.6px;margin-bottom:6px">A city in the tables of large cities; in ' + esc(c[3]) + " today</div>" + (a ? "<p>" + esc(ctWords(c, a, S.year)) + "</p>" : "") + '<div class="psec" style="margin-top:6px">Every figure the tables give</div><table style="font-size:12.5px;border-collapse:collapse">' + rows + "</table>" + dn + '<p class="mute" style="font-size:11.6px;margin-top:8px">' + CTSRC + " The tables list a city only in the years it stood above their cut-off (for Chandler, 20,000 people from 800 to 1850, 40,000 in Asia, and 40,000 everywhere after 1850), so the first figure is not the year it was founded and the last is not the year it ended. Between two figures the map draws the number changing evenly. The figures are the tables' own estimates and were not checked for this map." + (c[4] && c[4] !== "1" ? " The place on the map is uncertain for this city (the mappers' grade " + esc(c[4]) + " of 3)." : "") + "</p></div>");
+  const c = CT[i], r = c[6], a = ctAt(c, S.year); let rows = "", dn = ""; for (let k = 0; k < r.length; k += 2) { const why = CTDOUBT[c[0] + "|" + c[3] + "|" + r[k]]; rows += "<tr><td>" + fy(r[k]) + '</td><td style="text-align:right;padding-left:14px">' + num(r[k + 1]) + (why ? " *" : "") + "</td></tr>"; if (why) dn += '<p class="mute" style="font-size:11.6px;margin-top:6px">* ' + esc(fy(r[k])) + ": " + esc(why) + " The map does not draw this figure." + "</p>"; }
+  popup(ll || [c[1], c[2]], '<div class="pp"><h4>' + esc(CTNAME(c)) + '</h4><div class="mute" style="font-size:11.6px;margin-bottom:6px">A city in the tables of large cities; in ' + esc(c[3]) + " today</div>" + (a ? "<p>" + esc(ctWords(c, a, S.year)) + "</p>" : "") + '<div class="psec" style="margin-top:6px">Every figure the tables give</div><table style="font-size:12.5px;border-collapse:collapse">' + rows + "</table>" + dn + '<p class="mute" style="font-size:11.6px;margin-top:8px">' + CTSRC + " The tables list a city only in the years it stood above their cut-off (for Chandler, 20,000 people from 800 to 1850, 40,000 in Asia, and 40,000 everywhere after 1850), so the first figure is not the year it was founded and the last is not the year it ended. Between two figures the map draws the number changing evenly. The figures are the tables' own estimates and were not checked for this map." + (c[4] && c[4] !== "1" ? " The place on the map is uncertain for this city (the mappers' grade " + esc(c[4]) + " of 3)." : "") + "</p></div>");
 }
 
 /* ---------- round sixty-two: soldiers in formation, banners, marks and scenes along a route ----------
@@ -2507,7 +2512,7 @@ function init() {
   addEventListener("resize", () => { if (A.ev && !A.done && !S.free) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 400); });
   if (!wide()) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
   $("#intro").classList.add("on"); $("#veil").classList.add("on");
-  window.wi = { MVNAME, MVYEAR, SNAMES, HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
+  window.wi = { CTNAME, CTSHARE, REC, MVNAME, MVYEAR, SNAMES, HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
   setTimeout(() => wholeWorld(25), 150);
 }
 })();
