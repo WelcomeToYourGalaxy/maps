@@ -607,3 +607,15 @@ Why there are false changes: Cliopatria gives names, outlines and dates. Who los
 - build_mvkind.py reads the three lists; the automatic wording pass no longer overrides a decision made by hand.
 - No change to app.js. Tests: t2, t4, t6, t8, t9, t10, t11, t13, t16, and a check that the new kinds reach the page; no page errors.
 - All of it rests on notes written from model knowledge; nothing was checked against sources.
+
+## Round seventy-eight: false border changes (step c) and a look for the same kind of mistake elsewhere
+- Step c of the plan. mvaudit/list_d.py writes D.txt: the unclassified back-and-forth pairs (a change and its return between the same two states within 40 years, centres within 400 km, areas within a factor of two): 440 pairs, 880 changes. All 880 notes were read. 141 are marked (decisions.py, D_X, D_L, D_D): 67 x (a raid, march, siege or camp drawn as held land, and its return), 2 l, 72 d (overlordship, tribute or a protectorate drawn as held land; an occupation under which the country's own government went on; a rebellion drawn with wide borders; a drawing the note calls approximate). The other 739 are real conquests, wartime occupations and revolts with their ends, and stay ordinary.
+- data/mvkind.js now marks 2,189 of 6,350 (s 695, o 30, x 286, l 338, d 840). No change to app.js.
+- Left ordinary on purpose: wartime occupations that lasted months or years and ended at a peace (Trajan in Mesopotamia, the Swedes in Germany, Napoleon in Russia and Portugal, Germany's occupations of 1940 to 1945).
+- Other mistakes of the same kind found this round, none fixed yet:
+  1. Dates. 528 notes say the border data's year for a change is early or late (450 of them otherwise ordinary). The change still plays in the border data's year. A fix would be a hand list of the right year per key, shown in the words and used for the mark.
+  2. Cities. Twelve population figures in the Chandler and Modelski tables are almost certainly misprints or mixed-up places, and each draws a false collapse or boom: Palermo 1150 (125 people), Delhi 1375 (1,250,000), Philadelphia 1914 (17,600,000), Baghdad 1150 (10,000), Lahore 1600 (34,000), Delhi 1596 (8,000), Córdoba 900 (20,000), Nîmes 1399 and Narbonne 1378 (1,000 each), Inwa 1770 and 1800, St. Louis 1000 (this is Cahokia's figure under the modern city's name). 27 city names are used for more than one place.
+  3. Hand links. 71 of the hand links in data/evmv.js point at changes now marked s, o or x. They are kept out of the spreading already; the lists inside account boxes still show them, greyed.
+  4. Generic labels in the border data that are not states ("Greek City-States", "Holy Roman Empire Minor States", "Viking settlements", "Brythons", "Poles", "Sikhs", "Italian Nationalists" and others, 20 in all) each have a state box and a written history as if they were one state.
+- Tests: t2, t4, t6, t9, t11, t13, t16; no page errors (t11 prints the sandbox's blocked Wikipedia fetch, as before).
+- As before, all of it rests on notes written from model knowledge; nothing was checked against sources.
