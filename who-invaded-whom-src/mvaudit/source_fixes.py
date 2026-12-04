@@ -15,6 +15,9 @@ Only the ordering is repaired here; the era is left as the source gives it."""
 
 BATTLE_YEARS = {
  "Actions of the Bluff, 1916": (1916, 1916),
+ # round eighty-four: both are actions of the Battle of the Somme and were dated to the day of the month, 13 and 27
+ "Hawthorn Ridge Redoubt": (1916, 1916),
+ "Capture of Stuff Redoubt": (1916, 1916),
  "Battle of Thessalonica (995)": (995, 995),
  "Siege of Thessalonica (1422–1430)": (1422, 1430),
  "Siege of Stralsund (1711–1715)": (1711, 1715),
@@ -23,6 +26,28 @@ BATTLE_YEARS = {
  "Siege of Chittorgarh (1303)": (1303, 1303),
  "2004 Grozny raid": (2004, 2004),
 }
+
+BCE_TITLE = __import__("re").compile(r"\((\d{1,4})(?:\s*[–-]\s*(\d{1,4}))?\s*BC\)")
+
+def fix_battles_bce(rows, wars, name=lambda r: r[4], years=lambda r: (r[2], r[3]), setyears=None):
+    """Round eighty-four. Some battles before the Common Era are stored with positive years, so the Second Punic War turns up in
+    the 200s CE and Alexander's sieges in the 300s. Two signs catch them, and nothing else is touched:
+      - the battle's own title gives its year as BC, as in "Siege of Rhodes (305-304 BC)";
+      - every war the battle is listed under ended before year 1, and negating the battle's year puts it inside that war.
+    wars: {war name: (y0, y1)}. Returns how many were changed."""
+    n = 0
+    for r in rows:
+        y0, y1 = years(r)
+        if y0 is None or y0 <= 0: continue
+        m = BCE_TITLE.search(name(r))
+        if m:
+            a = -int(m.group(1)); b = -int(m.group(2)) if m.group(2) else a
+            setyears(r, a, b); n += 1; continue
+        ws = [w for w in (r[5] or "").split(";") if w.strip()]
+        ws = [wars[w.strip()] for w in ws if w.strip() in wars]
+        if ws and all(w[1] < 0 for w in ws) and any(w[0] - 3 <= -y0 <= w[1] + 3 for w in ws):
+            setyears(r, -y0, -(y1 if y1 is not None else y0)); n += 1
+    return n
 
 def fix_battles(rows, name=lambda r: r[4], setyears=None):
     """rows: the list of battles; setyears(row, y0, y1) writes the years. Returns how many were changed."""

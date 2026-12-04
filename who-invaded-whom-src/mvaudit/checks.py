@@ -57,6 +57,28 @@ for k,v in EVJ.items():
         for y in v['stops']:
             if y<v['y0']-50 or y>v['y1']+50: off.append((k,v['y0'],v['y1'],y))
 out['route stops dated outside their account by more than 50 years']=(len(off),off[:14])
+
+# round eighty-four: a battle listed under a war it cannot belong to, by date or by place.
+# The two are judged apart. The first takes the war list's own years. The second is only a flag: wars like the
+# First World War really were fought in far-apart theatres, so every one found so far has turned out to be real.
+import math, statistics, collections
+W = {w["n"]: (w["y0"], w["y1"]) for w in E["wars"] if w.get("y0") is not None and w.get("y1") is not None}
+def wars_of(b): return [x.strip() for x in (b[5] or "").split(";") if x.strip()]
+odd = [(b[4], b[2], w, W[w][0], W[w][1]) for b in E["battles"] for w in wars_of(b) if w in W and not (W[w][0] - 3 <= b[2] <= W[w][1] + 3)]
+out['battles dated outside the span of a war they are listed under']=(len(odd),odd)
+by = collections.defaultdict(list)
+for b in E["battles"]:
+    for w in wars_of(b): by[w].append(b)
+far = []
+for w, bs in by.items():
+    if len(bs) < 8: continue
+    mx = statistics.median(b[0] for b in bs); my = statistics.median(b[1] for b in bs)
+    d = [(111 * math.hypot((b[0] - mx) * math.cos(math.radians(b[1])), b[1] - my), b) for b in bs]
+    med = statistics.median(x[0] for x in d)
+    for dist, b in d:
+        if dist > 8000 and dist > 12 * max(med, 50): far.append((b[4], w, int(dist)))
+out['battles far from the middle of the war they are listed under']=(len(far),far)
+
 for k,(n,ex) in out.items():
     print('%-62s %5d' % (k,n))
     for e in (ex if isinstance(ex,list) else []): print('      ',e)

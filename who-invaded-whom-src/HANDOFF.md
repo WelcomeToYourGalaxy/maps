@@ -1,6 +1,6 @@
 # Who Invaded Whom: handoff for a new chat
 
-Written 3 December 2026, after round eighty-three. Read this first, then `who-invaded-whom-src/README.md` in the repo for the round-by-round notes (rounds five to eighty-three).
+Written 4 December 2026, after round eighty-four. Read this first, then `who-invaded-whom-src/README.md` in the repo for the round-by-round notes (rounds five to eighty-four).
 
 ## What it is
 `who_invaded_whom.html` in github.com/WelcomeToYourGalaxy/maps: a single-file world-history map (MapLibre 5.24 + the shared CulpritsBasemaps engine). It is the history counterpart of `wars_militaries_weapons.html`, which covers the present only. Live at https://welcometoyourgalaxy.github.io/maps/who_invaded_whom.html
@@ -122,6 +122,7 @@ An account can carry `air: true` (its lines join places struck and are not groun
 - The built page is about 19 MB; the repo clone is about 1.7 GB.
 - Round seventy-four: the tool that adds the repo with push access accepted at the start. `git sparse-checkout add who_invaded_whom.html` needs `--skip-checks` (it is a file, not a folder). register_repo_root wants /home/claude/maps, so link that path to the clone. Start the test server (`python3 -m http.server 8765 --bind 127.0.0.1` from the repo root) as its own background command; chaining it with other commands was refused.
 - Round eighty-three: mvaudit/checks.py reruns all eight checks in a few seconds and is safe to run any time; mvaudit/source_fixes.py holds the hand lists and is called from build_extra.py and build_places.py, so rebuilding either keeps the repairs. mvaudit/fix_now.py applies them to extra.json and places.json as they stand.
+- Round eighty-four: icon buttons use the map's own hover box, not the browser's tooltip; one delegated handler moves each `title` to `data-tip` on first hover, so any button added later is covered without being touched. Code that changes a button's text must set `dataset.tip` alongside `title`. `mvaudit/lxcheck.js` reruns the wrong-link check in the browser; `mvaudit/checks.py` now also reports battles outside their war's span and far from its middle.
 - Round eighty-two: rebuild_moves.py is safe to run again; it only ever marks changes 'o' and narrows areas, and keys do not move, so notes carry over. It needs shapely and takes about ten minutes. Keep a copy of borders.json before running it.
 - Round eighty-one: H.txt and F.txt, like the earlier lists, are written once; do not run list_h.py or screen_e.py again, since they read the current mvkind.js and the line numbers would shift. H.txt has an area field and a flag field before the note, so its drop count in build_mvkind.py is 2. shapely is needed (pip install --break-system-packages). MVNAME, MVYEAR and SNAMES are exported on window.wi for the tests.
 - Round eighty: E.txt, like A, B, C, D and Y, is written once; do not run list_e.py again, since it reads the current mvkind.js and the line numbers would shift. The lists in build_mvkind.py take a drop count: E.txt has no area field, so its drop is 0 (D.txt's is 1).

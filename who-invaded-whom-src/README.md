@@ -671,3 +671,29 @@ mvaudit/checks.py runs eight checks over the datasets the border work has not to
 - **Clean:** city series with years out of order, battles ending before they start, battles outside 3000 BCE to 2026, records or battles at zero coordinates, and route stops dated outside their account.
 - Note on app.js: a city's c[7] is now the tables' second column and c[8] the series the map draws (c[7] held the drawn series in round seventy-nine). CTNAME, CTSHARE and REC are exported on window.wi for the tests.
 - Tests: t24 (extended for the cities and the records), t2, t1, t4, t9, t21; no page errors.
+
+## Round 84
+
+Icon buttons explain themselves. Hovering any icon button in a box, on the timeline or on the chart now shows the map's own
+small box with a line of plain text, instead of the browser's slow grey tooltip. It is one handler: the first time the pointer
+reaches an element with a `title`, the text is moved to `data-tip` and the native tooltip is turned off, so nothing had to be
+rewritten wherever these buttons are built, and buttons added later are covered too.
+
+Nineteen battles moved before the Common Era. Some were stored with positive years, which put Second Punic War battles in the
+200s CE and Alexander's sieges in the 300s. Two signs catch them and nothing else is touched: the battle's own title gives its
+year as BC, as in "Siege of Rhodes (305–304 BC)", or every war it is listed under ended before year 1 and negating its year puts
+it inside that war. Two Somme actions dated 13 and 27, the day of the month, were set to 1916 by hand. The rule lives in
+`mvaudit/source_fixes.py`, so a rebuild keeps it.
+
+Links that opened the wrong page. A single capitalised word that happened to match a name in the border data was linking to that
+state however far away in time it sat: "Africa" in an account of the ice age opened a state of the 1150s, and "Song", "Arab",
+"Latin", "Greek", "Spanish", "Jin", "Tibetan" and "Russian" opened states of their own. A single-word match more than 400 years
+from the account being read now goes to Wikipedia instead. A few shortened state names that are also the name of a sea or a
+region ("North Sea" for the North Sea Empire) no longer resolve at all. Across 3,175 links in 402 accounts, 166 wrong links
+became 3, and all three are right: an account of Assyria that mentions what is now the United States, one of the Ottomans that
+mentions the Roman Empire, and one of the Athabaskan peoples.
+
+Two checks added to `mvaudit/checks.py`: battles dated outside the span of a war they are listed under (33 left, all cases where
+the war list's years are narrower than the label's use, as with the Crusades past 1291 and the two Nine Years' Wars), and
+battles far from the middle of the war they are listed under (86, every one checked so far a real distant theatre, such as the
+Falklands and Cocos actions of the First World War). `mvaudit/lxcheck.js` holds the link check.

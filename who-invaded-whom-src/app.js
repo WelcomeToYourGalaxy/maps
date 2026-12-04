@@ -1143,7 +1143,7 @@ function drawCur(e, p) {
    it was left for the accounts that follow */
 const DOCKB = '<button class="bx" title="Close this note">&times;</button><button class="bu" title="Pull this note up to its title, or let it down again"></button>';
 function dockOn(d, open) {
-  const set = () => { d.classList.toggle("min", !!S.dockMin); const b = d.querySelector(".bu"); if (b) { b.innerHTML = S.dockMin ? "&#9662;" : "&#9652;"; b.title = S.dockMin ? "Let this note down again" : "Pull this note up to its title"; } };
+  const set = () => { d.classList.toggle("min", !!S.dockMin); const b = d.querySelector(".bu"); if (b) { b.innerHTML = S.dockMin ? "&#9662;" : "&#9652;"; b.dataset.tip = b.title = S.dockMin ? "Let this note down again" : "Pull this note up to its title"; } };
   set(); d.classList.add("on");
   d.onclick = (ev) => { if (ev.target.classList.contains("bx")) { pause(); S.queue = null; clearShown(); d.classList.remove("on"); return; } if (ev.target.classList.contains("bu")) { S.dockMin = !S.dockMin; set(); return; } open(); };
 }
@@ -1238,7 +1238,7 @@ function feedWire(f) {
   if (f._wired) return; f._wired = true;
   f.addEventListener("pointerdown", (ev) => {
     const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
-    if (t.closest(".fmin")) { ev.preventDefault(); ev.stopPropagation(); S.feedMin = !S.feedMin; f.classList.toggle("min", S.feedMin); const bt = f.querySelector(".fmin"); if (bt) { bt.innerHTML = S.feedMin ? "&#9660;" : "&#9650;"; bt.title = S.feedMin ? "Pull this list down" : "Pull this list up out of the way"; } if (!S.feedMin) feed(); return; }
+    if (t.closest(".fmin")) { ev.preventDefault(); ev.stopPropagation(); S.feedMin = !S.feedMin; f.classList.toggle("min", S.feedMin); const bt = f.querySelector(".fmin"); if (bt) { bt.innerHTML = S.feedMin ? "&#9660;" : "&#9650;"; bt.dataset.tip = bt.title = S.feedMin ? "Pull this list down" : "Pull this list up out of the way"; } if (!S.feedMin) feed(); return; }
     const b = t.closest("[data-b]"); if (b) { const n = BT[+b.dataset.b]; pause(); S.free = true; map.flyTo({ center: n.at, zoom: Math.max(map.getZoom(), 4.2), duration: 1000 }); battlePopup(n.bi); return; }
     const e = t.closest(".fe"); if (e) { pause(); openEvent(N[e.dataset.id], true); return; }
     const m = t.closest(".fm[data-m]"); if (m) { const mm = MV[+m.dataset.m]; pause(); S.free = true; map.flyTo({ center: [mm[3], mm[4]], zoom: Math.max(map.getZoom(), 3.6), duration: 1000 }); movePopup(+m.dataset.m); }
@@ -1471,7 +1471,7 @@ function closeDet(quiet) { S.focus = null; S.bkey = ""; const was = $("#det").cl
 /* round fifty-nine: the box can also be closed by itself, leaving whatever it set playing on the map (its × button); the square button
    closes it and stops and clears what it put on the map, as Escape does; the ▴ button pulls it up to its title */
 function closeBox() { $("#det").classList.remove("open", "min"); document.body.classList.remove("det-open"); }
-function minBox(on) { const d = $("#det"), m = on == null ? !d.classList.contains("min") : on; d.classList.toggle("min", m); const b = $("#detMin"); if (b) { b.innerHTML = m ? "&#9662;" : "&#9652;"; b.title = m ? "Let this box down again" : "Pull this box up to its title"; } }
+function minBox(on) { const d = $("#det"), m = on == null ? !d.classList.contains("min") : on; d.classList.toggle("min", m); const b = $("#detMin"); if (b) { b.innerHTML = m ? "&#9662;" : "&#9652;"; b.dataset.tip = b.title = m ? "Let this box down again" : "Pull this box up to its title"; } }
 /* closing a box, the note at the top, or pressing Escape takes off the map whatever the box had put there: a route being watched and its
    spotlight, drawn links, a marker or a popup */
 function clearShown() { clearConn(); if (A.ev || A.stop) clearCur(); if (typeof pop !== "undefined" && pop) pop.remove(); if (ready) map.getSource("wi-co").setData(FC([])); }
@@ -1563,6 +1563,7 @@ const LXSTOP = new Set(("A An The In On At By For From To Of And But Or Nor So Y
   "North South East West Northern Southern Eastern Western Central Upper Lower Great Greater Little New Old Holy Grand Early Late Middle Ancient Modern Age Ages Era War Wars Battle Peace Treaty Empire Kingdom Republic State States Dynasty Church King Queen Emperor Sultan Shah Tsar Pope God Lord").split(" "));
 const LXCON = new Set("of the de del da di la le von van du des der den y al ibn bin bint ben".split(" "));
 const LXTITLE = /^(King|Queen|Emperor|Empress|Sultan|Shah|Tsar|Tsarina|Pope|Saint|St|Prince|Princess|Duke|Duchess|Count|Countess|General|Admiral|President|Prime|Minister|Chancellor|Caliph|Lord|Lady|Sir|Bishop|Archbishop|Cardinal|Marshal|Colonel|Captain|Governor|Viceroy|Khagan|Imam|Emir|Amir|Raja|Maharaja|Nawab|Nizam|Peshwa|Shogun|Pharaoh|Consul|Senator|Chief|Crown|Grand|Holy|Roman|Sir)$/;
+const LXNOTALIAS = new Set(["North Sea", "Baltic", "Mediterranean", "Levant", "Rhineland", "Indies", "Pacific", "Atlantic"]);
 const LXADJ = new Set("Norman Viking Saxon Danish Swedish Norwegian Polish Hungarian Czech Serbian Bulgarian Romanian Austrian Prussian Bavarian Scottish Irish Welsh Mexican Peruvian Brazilian Argentine Egyptian Ethiopian Moroccan Algerian Afghan Iranian Iraqi Syrian Israeli Palestinian Ukrainian Vietnamese Thai Burmese Khmer Malay Javanese Tamil Bengali Sikh Hindustani Mughal Muslim Christian Jewish Hindu Buddhist Catholic Protestant Orthodox Sunni Shia Shiite Latin Greek Arab Arabic Turkic Turkish Persian Roman Indian Chinese Japanese Korean Russian British English French Spanish Portuguese Dutch German Italian African European American Asian Indigenous Native Western Eastern Northern Southern Islamic Zoroastrian Confucian Coptic Slavic Celtic Germanic Mongol Ottoman Soviet Communist Nazi Allied Imperial Royal Papal Byzantine Frankish".split(" "));
 function lxAdd(k, t) { k = k.toLowerCase().replace(/[’]/g, "'"); if (k.length < 3) return; (LXI[k] || (LXI[k] = [])).push(t); }
 function stAliases(n) {
@@ -1571,7 +1572,8 @@ function stAliases(n) {
   r = r.replace(/ (Empire|Kingdom|Dynasty|Sultanate|Khanate|Khaganate|Caliphate|Emirate|Republic|Confederation|Confederacy|Horde|Shogunate|Principality|Duchy|State|City-States|Federation|Union|Kingdoms|Principalities|Emirates)$/, "");
   if (r !== n) out.push(r);
   if (/ic$/.test(r) && r.length > 5) out.push(r.slice(0, -2));
-  return out.filter((a) => a.length >= 3 && !bad.test(a) && !LXSTOP.has(a) && /^\p{Lu}/u.test(a));
+  /* round eighty-four: a few shortened names are the name of a sea or a region, so the word in a sentence is almost never the state */
+  return out.filter((a) => a.length >= 3 && !bad.test(a) && !LXSTOP.has(a) && !LXNOTALIAS.has(a) && /^\p{Lu}/u.test(a));
 }
 function lxIndex() {
   LXI = {};
@@ -1620,6 +1622,10 @@ function lx(text, ctx) {
     while (a <= j) {
       let hit = null, hb = -1;
       for (let b = Math.min(j, a + 6); b >= a; b--) { if (LXCON.has(T[b].w)) continue; const t = lxFind(T.slice(a, b + 1).map((x) => x.w), ctx.y); if (t) { hit = t; hb = b; break; } }
+      /* round eighty-four: a single word that happens to match a name in the border data, centuries away from the account being
+         read, is almost always a different thing: "Africa" in an account of the ice age was linking to a state of the 1150s, and
+         "Song", "Arab", "Latin", "Greek" and "Spanish" to states of their own. Such a hit goes to Wikipedia instead. */
+      if (hit && hb === a && hit.y && ctx.y != null && (ctx.y < hit.y[0] - 400 || ctx.y > hit.y[1] + 400)) hit = null;
       if (hit && !(LXSTOP.has(T[a].w) && hb === a)) {
         if (wa >= 0) { flushW(wa, a - 1); wa = -1; }
         const span = text.slice(T[a].s, T[hb].e);
@@ -2489,8 +2495,31 @@ function init() {
   /* when every box on the right is folded up, the whole-world and zoom buttons move into the corner above the timeline */
   { const rc = () => { const tr = $("#tr"), t2 = $("#tr2"), fd = $("#feed"); document.body.classList.toggle("rcol-min", !!(tr && tr.classList.contains("min")) && !!(t2 && t2.classList.contains("min")) && !!(fd && (!fd.classList.contains("on") || fd.classList.contains("min")))); };
     if (window.MutationObserver) ["#tr", "#tr2", "#feed"].forEach((q) => { if ($(q)) new MutationObserver(rc).observe($(q), { attributes: true, attributeFilter: ["class"] }); }); rc(); }
+  /* round eighty-four: the icon buttons in the boxes and on the timeline explain themselves in the map's own small box on hover,
+     instead of the browser's slow grey tooltip. The title is moved to data-tip the first time the pointer reaches the element,
+     so the native tooltip never appears and nothing has to be rewritten wherever these buttons are built. */
+  {
+    const inPanel = (el) => el.closest("#det, #dock, #tl, #tr, #tr2, #feed, #hm, #intro, #tour, .card");
+    const tipOf = (el) => {
+      const t = el.closest("[data-tip], [title]");
+      if (!t || !inPanel(t)) return null;
+      if (t.title) { t.dataset.tip = t.title; t.title = ""; }
+      return t.dataset.tip ? t : null;
+    };
+    const show = (ev) => {
+      const t = tipOf(ev.target);
+      if (!t) { if (tipFor) { tipFor = null; tip(""); } return; }
+      tipFor = t;
+      const r = t.getBoundingClientRect();
+      tip(esc(t.dataset.tip), Math.min(r.left, innerWidth - 360), r.bottom + 6);
+    };
+    let tipFor = null;
+    document.addEventListener("mouseover", show, true);
+    document.addEventListener("mouseout", (ev) => { if (tipFor && !tipOf(ev.target)) { tipFor = null; tip(""); } }, true);
+    document.addEventListener("click", () => { if (tipFor) { tipFor = null; tip(""); } }, true);
+  }
   addEventListener("keydown", (ev) => { if (ev.key !== "Escape" || /INPUT|TEXTAREA|SELECT/.test((ev.target && ev.target.tagName) || "")) return; if ($("#det").classList.contains("open")) closeDet(); else { pause(); S.queue = null; clearShown(); } });
-  $("#detWide").onclick = () => { const on = document.body.classList.toggle("det-wide"); $("#detWide").title = on ? "Narrow this box again" : "Widen this box"; $("#detWide").classList.toggle("on", on); };
+  $("#detWide").onclick = () => { const on = document.body.classList.toggle("det-wide"); $("#detWide").dataset.tip = $("#detWide").title = on ? "Narrow this box again" : "Widen this box"; $("#detWide").classList.toggle("on", on); };
   const nav = (fn) => { navving = true; try { fn(); } finally { navving = false; } };
   $("#detBack").onclick = () => { if (NAV.i > 0) { NAV.i--; nav(NAV.st[NAV.i].fn); } else { const o = NAV.origin; NAV.st = []; NAV.i = -1; NAV.origin = null; if (o) { closeDet(true); o(); } else closeDet(); } };
   $("#detFwd").onclick = () => { if (NAV.i < NAV.st.length - 1) { NAV.i++; nav(NAV.st[NAV.i].fn); } };
@@ -2512,7 +2541,7 @@ function init() {
   addEventListener("resize", () => { if (A.ev && !A.done && !S.free) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 400); });
   if (!wide()) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
   $("#intro").classList.add("on"); $("#veil").classList.add("on");
-  window.wi = { CTNAME, CTSHARE, REC, MVNAME, MVYEAR, SNAMES, HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
+  window.wi = { CTNAME, CTSHARE, REC, BT, MVNAME, MVYEAR, SNAMES, HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
   setTimeout(() => wholeWorld(25), 150);
 }
 })();
