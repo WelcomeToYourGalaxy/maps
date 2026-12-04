@@ -43,3 +43,22 @@ C_D = {7,35,46,49,52,75,81,88,91,94,110,120,125,126,127,128,135,140,149,156,158,
        365,372,374,376,385,406,433,440,444,445,446,459,464,465,466,468,470,471,477,479,481,488,495,497,500,502,510,511,525,560,562,567,573,576,578,579,607,621,631,632,645,656,658,661,669,683,686,692,704,709,
        746,767,774,779,819,829,883,897,923,925,930,932,942,955,961,968,970,972,984,1024,1048,1049,1055,1100,1109,
        1117,1118,1120,1121,1122,1124,1129,1134,1139,1159,1163,1165,1178,1181,1184,1186,1187,1188,1189,1190,1191,1192,1193,1214,1218,1222,1223,1226,1235,1242,1243,1245,1249}
+
+# Round seventy-eight: step c. mvaudit/D.txt (written once by mvaudit/list_d.py) lists 880 unclassified changes that form 440
+# back-and-forth pairs: a change and its return between the same two states within 40 years, about the same place and size.
+# All 880 notes were read. Most are real: a conquest or wartime occupation and its loss, a revolt and its end. Marked here:
+# x: a raid, march, siege or camp drawn as held land, and its "return" (Alaric in Greece and Italy, the Vandals' two weeks in
+#    Rome, Khosrow I's raid of 540, the Avars before Constantinople in 626, the Tibetans' two weeks in Chang'an, the Vikings before
+#    Paris, the Mongols in Hungary in 1241, Timur in Syria, the Crimean raid on Moscow, armies passing through in the wars of
+#    1618 to 1648 and 1740 to 1748, Lettow-Vorbeck's march through Mozambique), or a change the note says did not happen.
+# d: overlordship, tribute or a protectorate drawn as held land; an occupation under which the country's own government went on
+#    (Russia, Britain and the Soviet Union in Iran, Britain in Iraq, the United States in Haiti, Russia in Manchuria); a
+#    rebellion drawn as a state with wide borders; or a note that calls the drawing approximate.
+# l: a real change with a wrong name on one side.
+D_X = {49,66,80,81,92,93,98,99,100,101,114,115,120,121,128,129,138,139,140,141,156,157,180,181,182,183,192,193,201,218,226,
+       230,231,233,244,245,334,335,336,337,390,391,400,401,430,431,438,439,446,447,496,497,508,509,536,588,589,598,599,
+       688,689,814,815,816,817,878,879}
+D_L = {752,753}
+D_D = {48,74,75,90,91,124,125,162,163,166,167,168,169,170,171,190,200,203,211,215,232,252,253,308,309,340,341,348,349,
+       380,381,392,393,428,429,465,470,471,514,526,527,533,537,554,579,597,611,641,736,737,740,772,773,778,779,780,781,
+       783,791,792,793,794,795,797,802,803,808,809,852,853,856,857}
