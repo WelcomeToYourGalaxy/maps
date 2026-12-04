@@ -285,7 +285,7 @@ const RK = Object.keys(REQ);
 const QK = {
   law: ["A law or order to accept it, or the old money cancelled", "A law or an order made people accept this money, or cancelled, banned or withdrew the money they already had.", "Law or order"],
   tax: ["Taxes, tribute or other set payments due in it", "Taxes, tribute, fines, fees, or payments that custom set, such as bride price, had to be paid in this money, so everyone who owed them had to get hold of it.", "Taxes or set payments"],
-  pay: ["Pay or trade offered in nothing else", "Soldiers, workers or suppliers were paid in this money and offered nothing else, or the buying and selling people relied on ran only in it while its supply was in other hands.", "Nothing else offered"],
+  pay: ["Pay or trade offered in nothing else, to people who needed money to live", "Soldiers, workers or suppliers were paid in this money and offered nothing else, or the buying and selling people relied on ran only in it while its supply was in other hands, and the people concerned could not feed and house themselves without money.", "Nothing else offered"],
   debt: ["Debts counted in it", "What people owed was counted in this money by the body they owed it to, or by the body that kept the accounts.", "Debts counted in it"],
   shut: ["The other ways to live closed off", "Land, trade or goods that had let people live without this money were taken, banned or put under one company's control.", "Other ways to live closed"]
 };
@@ -303,7 +303,7 @@ const FORST = ["Mathew Forstater, Taxation: a secret of colonial capitalist (so-
 /* y = [first year, last year] (negative = BCE); d = date shown; k = short label for the timeline; t = title; p = place;
    r = the answer to the map's one question: "req" came with a requirement, "free" no requirement on record;
    q = for "req", the kinds of requirement the record shows (law, tax, pay, debt, shut), the main one first; nr = 1 where no written rule is on record;
-   fn = for "free", a short note on what became of the money;
+   fn = for "free", a short note on what became of the money; nd = 1 where a "free" money was offered as pay or trade to people who could live without money;
    v = label; pts = [[lat, lon, label]]; z = zoom; h = text;
    m, w = the closing paragraph: m is the summary of the case, shown after "In summary:", and w is what was required and by whom
    (or "None" and why), shown after "The requirement:"; s = sources */
@@ -536,12 +536,12 @@ const EV = [
  m:`One man's bank had been given the power to print the country's money. It used that power to convert the state's debts into shares, and the people left holding the notes lost half their value within the year.`,
  w:`One bank was given the power to print the country's money, and during 1720 its notes were reduced by order to half their face value. Holders could not refuse the cut.`,
  s:[["Wikipedia: Mississippi Company", W+"Mississippi_Company"]]},
-{y:[1741,1962], d:"1741 to 1962", k:"The Maria Theresa thaler", t:"An Austrian coin becomes the money of Ethiopia and Arabia, minted by outsiders", p:"Vienna, then Ethiopia and Arabia", r:"req", q:["pay"], nr:1, v:"ok", z:4,
+{y:[1741,1962], d:"1741 to 1962", k:"The Maria Theresa thaler", t:"An Austrian coin becomes the money of Ethiopia and Arabia, minted by outsiders", p:"Vienna, then Ethiopia and Arabia", r:"free", fn:"Used for larger deals, jewellery and dowries", nd:1, v:"ok", z:4,
  pts:[[48.201,16.385,"Vienna, the mint"],[9.03,38.74,"Ethiopia"],[41.8902,12.4922,"Rome, struck for Italy's invasion from 1935"],[18.934,72.837,"Bombay, struck by Britain in the Second World War"]],
- h:`<p>The Maria Theresa thaler is a silver coin first struck in 1741 for Maria Theresa, who ruled Austria. From 1750 each coin held 23.39 grams of pure silver. After she died in 1780 every new coin kept the date 1780. Austria declared it an official trade coin in 1857 and stopped using it as its own currency in 1858, but went on minting it for export. It became everyday money in lands Austria never ruled: from North Africa to Somalia, Ethiopia, Kenya, Tanzania and Mozambique, and in Oman, Yemen and the Hejaz in Arabia, where it stayed in use until after the Second World War. About 389 million were minted between 1751 and 2000, and one estimate is that more than a fifth of the 245 million struck up to 1931 ended up in Ethiopia. In 1935 Mussolini obtained a 25-year concession to produce the coin. Italy struck it in Rome for its conquest of Ethiopia and blocked banks and bullion dealers of other countries from obtaining it. Britain, France and Belgium then began minting their own, and Britain struck about 18 million in Bombay during the Second World War for its campaign in East Africa. Austria asked the other governments to stop when the concession ended in 1961, and Britain was the last to agree, in February 1962.</p>`,
- m:`The people who used the thaler had no part in making it: foreign mints supplied it, and in the 1930s and 1940s the powers invading and fighting over Ethiopia minted it to pay their way.`,
- w:`No order to use it appears in the sources used here, but it was the everyday money of Ethiopia and parts of Arabia, and every coin came from foreign mints. In the 1930s and 1940s Italy and Britain struck it to pay for their campaigns there, and Italy blocked others from obtaining it. This is a judgement, because no written rule is on record.`,
- s:[["Wikipedia: Maria Theresa thaler", W+"Maria_Theresa_thaler"]]},
+ h:`<p>The Maria Theresa thaler is a silver coin first struck in 1741 for Maria Theresa, who ruled Austria. From 1750 each coin held 23.39 grams of pure silver. After she died in 1780 every new coin kept the date 1780. Austria declared it an official trade coin in 1857 and stopped using it as its own currency in 1858, but went on minting it for export. It became everyday money in lands Austria never ruled: from North Africa to Somalia, Ethiopia, Kenya, Tanzania and Mozambique, and in Oman, Yemen and the Hejaz in Arabia, where it stayed in use until after the Second World War. About 389 million were minted between 1751 and 2000, and one estimate is that more than a fifth of the 245 million struck up to 1931 ended up in Ethiopia. In 1935 Mussolini obtained a 25-year concession to produce the coin. Italy struck it in Rome for its conquest of Ethiopia and blocked banks and bullion dealers of other countries from obtaining it. Britain, France and Belgium then began minting their own, and Britain struck about 18 million in Bombay during the Second World War for its campaign in East Africa. Austria asked the other governments to stop when the concession ended in 1961, and Britain was the last to agree, in February 1962. In Ethiopia most market trade was carried on by barter. Merchants in the larger trading centres accepted the thaler, and for smaller change people used cloth, black pepper, beads and above all bars of salt called amole; a study of the Era of the Princes, from the mid-18th to the mid-19th century, adds that the great majority of Ethiopians were too poor to buy gold. On a journey to Gondar in 1921 the traveller Hermann Norden found barter the main form of trade at the market and money of minor importance: cartridges, balls of wool and salt bars served as payment, five to seven salt bars equalled one thaler, and thalers were melted down to make jewellery. The thaler was also kept for dowries and as a sign of status, and local people repeatedly rejected the coins Italy issued in its place, among them an Italian thaler in 1890 and a lira in 1938.</p>`,
+ m:`Foreign mints supplied the thaler and foreign armies paid their way with it, while most Ethiopians traded by barter and kept the coin for larger deals, jewellery and dowries.`,
+ w:`None: no order to use the thaler appears in the sources used here, and most Ethiopians did not depend on money to live, since market trade ran mostly on barter, salt bars and cloth. The coin was offered in trade and as pay, and nothing else required it. This is a judgement, because the sources do not cover every land where the thaler circulated.`,
+ s:[["Wikipedia: Maria Theresa thaler", W+"Maria_Theresa_thaler"], ["Taylor and Francis: chapter on money in Ethiopia in the Era of the Princes (abstract)", "https://www.taylorfrancis.com/books/9780203043035/chapters/10.4324/9780203043035-39"], ["MoneyMuseum: Maria Theresa taler, with Hermann Norden's account of Gondar in 1921", "https://www.moneymuseum.com/en/coins?&id=591"], ["Gian Luca Podestà, Limited sovereignty: colonial currencies and the Maria Theresa thaler in Eritrea and Ethiopia, 1885 to 1941 (abstract)", "https://econpapers.repec.org/RePEc:pal:psitcp:978-3-032-11810-3_11"], ["Wikipedia: Economy of the Ethiopian Empire", W+"Economy_of_the_Ethiopian_Empire"]]},
 {y:[1775,1781], d:"1775 to 1781", k:"The Continental dollar", t:"A revolution paid for in paper that ended at one cent on the dollar", p:"Philadelphia, United States", r:"req", q:["pay"], v:"ok", z:5,
  pts:[[39.9526,-75.1652,"Philadelphia, seat of the Continental Congress"]],
  h:`<p>After the American Revolutionary War began in 1775, the Continental Congress paid for it by issuing paper money called Continentals, 199,990,000 dollars in all. Britain counterfeited the notes on a large scale, and Benjamin Franklin wrote that the forgeries "operated significantly in depreciating the whole mass". By the end of 1778 a Continental kept about a fifth to a seventh of its face value, and by 1780 a fortieth. By May 1781 the notes had stopped circulating as money, which is the origin of the phrase "not worth a continental". In the 1790s holders could exchange them for government bonds at 1 percent of face value. The Constitution then barred the states from making anything but gold and silver coin a legal payment for debts, a clause added to keep them from issuing paper money of their own.</p>`,
@@ -570,7 +570,7 @@ const EV = [
  pts:[[20.1826,85.616,"Khurda"],[19.8135,85.8312,"Puri"]],
  h:`<p>Cowrie shells had circulated in India since ancient times, and ordinary people could earn and hold them among themselves. After the East India Company conquered Odisha, it abolished the cowrie in 1805 and required every tax to be paid in silver, which had to be acquired from those who had it. That one rule moved control of money out of the villages, and it caused widespread hardship and discontent. The Company also took the rent-free lands of the Paikas, the local militia, and raised the price of salt.</p>`,
  m:`In March 1817 the Paikas rose under their former commander, Bakshi Jagabandhu, and took Khurda and Puri. The Company retook both, declared martial law, and executed, transported or jailed captured rebels, and the revenue rules that had caused the rising were left unchanged.`,
- w:`The Company abolished the cowrie and required every tax in silver, which villagers had to obtain from those who had it. It also took the militia's rent-free lands and raised the price of salt.`,
+ w:`Yes: the Company abolished the cowrie and required every tax in silver, which villagers had to obtain from those who had it. It also took the militia's rent-free lands and raised the price of salt.`,
  s:[["Wikipedia: Paika Rebellion", W+"Paika_Rebellion"], ["Wikipedia: Shell money", W+"Shell_money"]]},
 {y:[1816,1836], d:"1816 to 1836", k:"Guernsey: the States notes", t:"An island pays for public works with its own interest-free notes until the banks object", p:"St Peter Port, Guernsey", r:"free", fn:"Capped in 1836 after banks with rival notes objected", v:"ok", z:8,
  pts:[[49.4555,-2.5368,"St Peter Port, the Market"]],
@@ -1184,14 +1184,16 @@ EV.forEach((e, i) => { e.id = i; });
 const S = { cur: -1, off: new Set(), offN: new Set(), list: false, base: "atlas", proj: "globe" };
 const small = () => window.innerWidth <= 820;
 /* the line of the key an entry is counted under: its main kind of requirement, or what became of it */
-const sub = (e) => e.r === "req" ? e.q[0] : "free";
+const sub = (e) => e.r === "req" ? e.q[0] : e.nd ? "nodep" : "free";
+/* the no-requirement monies offered as pay or trade to people who could live without money */
+const NODEP = ["Offered as pay or trade to people who could live without money", "This money was offered as pay or used in trade, but the people who took it could feed and house themselves without money, and nothing else required it."];
 const shown = () => EV.filter((e) => !S.offN.has(e.r) && !S.off.has(sub(e)));
 const col = (r) => r === "free" ? "var(--cF)" : "var(--cR)";
 /* a solid dot is a money that came with a requirement, a ring is one with no requirement on record */
 const dot = (r) => r === "free" ? '<i class="h" style="color:var(--cF)"></i>' : '<i style="background:var(--cR)"></i>';
 const cnt = (f) => EV.filter(f).length;
 const pct = (a, of) => Math.round(a / (of || EV.length) * 100);
-const T = { all: EV.length, req: cnt((e) => e.r === "req"), free: cnt((e) => e.r === "free"), late: cnt((e) => e.r === "free" && e.y[0] >= 1900) };
+const T = { all: EV.length, req: cnt((e) => e.r === "req"), free: cnt((e) => e.r === "free"), late: cnt((e) => e.r === "free" && e.y[0] >= 1900), nodep: cnt((e) => e.nd) };
 const pre = (r) => cnt((e) => e.y[0] < 1900 && (!r || e.r === r));
 
 /* Marker colours for each background, picked to stand out on it: [ring for no requirement on record, unused, dot for came with a requirement, outline] */
@@ -1572,7 +1574,8 @@ function setTh() { document.documentElement.style.setProperty("--th", $("#tl").o
 function buildKey() {
   const chip = (attr, key, off, cls, lead, label, tipHead, tipBody) => '<button type="button" class="chip' + cls + (off ? " off" : "") + '" data-' + attr + '="' + key + '" data-tip="' + esc(tipBody) + '" data-th="' + esc(tipHead) + '">' + lead + "<span>" + esc(label) + "</span></button>";
   $("#chips").innerHTML = '<p class="knote">This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers under 1 percent of them (about " + (T.all / COUNTED * 100).toFixed(1) + '%). The Method box shows the working.</p><div class="kh">Did it come with a requirement?</div>' +
-    RK.map((r) => chip("r", r, S.offN.has(r), "", dot(r), REQ[r][0] + ": " + T[r] + " of " + T.all + " (" + pct(T[r]) + "%)", REQ[r][0], REQ[r][1])).join("") +
+    RK.map((r) => chip("r", r, S.offN.has(r), "", dot(r), REQ[r][0] + ": " + T[r] + " of " + T.all + " (" + pct(T[r]) + "%)", REQ[r][0], REQ[r][1]) +
+      (r === "free" && T.nodep ? chip("s", "nodep", S.off.has("nodep"), " sub", "", "of these, " + NODEP[0].toLowerCase() + " (" + T.nodep + ")", NODEP[0], NODEP[1]) : "")).join("") +
     '<div class="kh">What was required</div>' +
     QKS.map((q) => chip("s", q, S.off.has(q), " sub", "", QK[q][0] + " (" + cnt((e) => sub(e) === q) + ")", QK[q][0], QK[q][1])).join("");
 }
@@ -1598,7 +1601,7 @@ $("#kHead").onclick = () => { const f = $("#key").classList.toggle("fold"); $("#
 /* ---------------------------------------------------------------- story */
 function paint() {
   if (ready) {
-    const visR = RK.filter((r) => !S.offN.has(r)), visS = QKS.concat(["free"]).filter((s) => !S.off.has(s)), cur = S.cur, P = PAL[S.base];
+    const visR = RK.filter((r) => !S.offN.has(r)), visS = QKS.concat(["free", "nodep"]).filter((s) => !S.off.has(s)), cur = S.cur, P = PAL[S.base];
     map.setFilter("ev", ["all", ["in", ["get", "r"], ["literal", visR]], ["in", ["get", "s"], ["literal", visS]]]);
     map.setFilter("ev-glow", pin(cur >= 0 && shown().includes(EV[cur]) ? cur : -1));
     const isCur = pin(cur);
@@ -1641,9 +1644,9 @@ function list() {
   RK.forEach((r) => {
     const es = shown().filter((e) => e.r === r); if (!es.length) return;
     h += '<div class="grp">' + esc(REQ[r][0]) + " (" + es.length + ')</div><p class="pclaim">' + esc(REQ[r][1]) + "</p>";
-    (r === "req" ? QKS : ["free"]).forEach((s) => {
+    (r === "req" ? QKS : ["nodep", "free"]).forEach((s) => {
       const g = es.filter((e) => sub(e) === s); if (!g.length) return;
-      h += (r === "req" ? '<p class="pclaim lead">' + esc(QK[s][0]) + " (" + g.length + ")</p>" : "") + g.map((e) => '<div class="row" data-id="' + e.id + '" title="' + esc(REQ[e.r][0]) + '">' + dot(e.r) + "<em>" + esc(e.y[0] < 0 ? yl(e.y[0]) : e.y[0] === e.y[1] ? String(e.y[0]) : e.y[0] + "–" + e.y[1]) + "</em><span>" + esc(e.t) + "</span></div>").join("");
+      h += (s !== "free" ? '<p class="pclaim lead">' + esc(QK[s] ? QK[s][0] : NODEP[0]) + " (" + g.length + ")</p>" : "") + g.map((e) => '<div class="row" data-id="' + e.id + '" title="' + esc(REQ[e.r][0]) + '">' + dot(e.r) + "<em>" + esc(e.y[0] < 0 ? yl(e.y[0]) : e.y[0] === e.y[1] ? String(e.y[0]) : e.y[0] + "–" + e.y[1]) + "</em><span>" + esc(e.t) + "</span></div>").join("");
     });
   });
   $("#sBody").innerHTML = h ? '<p class="pclaim">A solid dot is a money that came with a requirement. A ring is one with no requirement on record.</p>' + h : "<p>Everything is hidden. Turn a line back on in the box at the top left.</p>";
@@ -1721,7 +1724,8 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<li><b>No requirement on record:</b> none of these appears in the sources used. That covers two situations: sources that say outright that people used the money by choice, and sources that say nothing either way. The entry says which.</li></ul>" +
   "<p>The paragraph of each entry also records who profited and who bore the loss, and those facts do not change the answer. A money with no requirement could still enrich its issuer, as the London goldsmiths' receipts and Tether did, and a requirement was sometimes used to end an inflation, as in Brazil in 1994.</p>" +
   "<h3>Hard cases</h3><ul>" +
-  "<li><b>No written rule.</b> " + NR.length + " entries are counted as coming with a requirement although the sources used show no written rule: " + names(NR.map((e) => esc(e.k))) + ". In each, the buying and selling people relied on ran only in that money and others controlled its supply. Moving them to the other answer would change the share that came with a requirement from " + pct(T.req) + " to " + pct(T.req - NR.length) + " percent. The siege money of Leiden is counted the same way on the ground that soldiers had nothing else to be paid in.</li>" +
+  "<li><b>No written rule.</b> " + names(NR.map((e) => esc(e.k))) + (NR.length === 1 ? " is" : " are") + " counted as coming with a requirement although the sources used show no written rule: the buying and selling people relied on ran only in that money, and others controlled its supply. Moving " + (NR.length === 1 ? "it" : "them") + " to the other answer would change the share that came with a requirement from " + pct(T.req) + " to " + pct(T.req - NR.length) + " percent. The siege money of Leiden is counted the same way on the ground that soldiers had nothing else to be paid in.</li>" +
+  "<li><b>Dependence on money to live.</b> Pay or trade offered in nothing else counts as a requirement only where the people paid could not feed and house themselves without money: soldiers living on their pay (under Julius Caesar, Roman soldiers paid for their own food and arms out of it), workers paid in company scrip, a besieged town, merchants who lived by trade. Where the people who took a money could live without it and nothing else required it, the entry is counted as having no requirement and marked separately: " + names(EV.filter((e) => e.nd).map((e) => esc(e.k))) + ". The cowries of West Africa still need checking on this point: the sources used do not say whether their users could live without money, and the one tax in cowries found so far, in Bornu, is unsourced in the article that reports it.</li>" +
   "<li><b>A requirement read from the issuer's legal position.</b> The Song government's paper money, John Law's bank, the Bank of England and the Federal Reserve are counted as coming with a requirement because a law or a government put the issue of the country's money in one body's hands; the sources used do not quote an order to accept the notes. The Bank of England's sole right dates from 1844, 150 years after it was founded.</li>" +
   "<li><b>Thin records.</b> The first coins, the daric and Yap's stone money are counted as coming with a requirement on limited evidence, which each entry sets out. The Tiv study is counted through the tax recorded in the Nigeria entry.</li>" +
   "<li><b>Silent sources.</b> The first thaler, the pine tree shilling, Guernsey's States notes and Wörgl's town money are counted as having no requirement because their sources record none. Those sources do not say that use was voluntary. India's punch-marked coins are counted the same way, and so are most of the first monies of a region: their sources describe how the money was used and say nothing either way about a requirement.</li>" +
@@ -1788,7 +1792,7 @@ window.addEventListener("resize", setTh);
 
 /* ---------------------------------------------------------------- the opening box: every figure is counted from the entries */
 $("#nAll").textContent = T.all;
-$("#tally").textContent = T.req + " (" + pct(T.req) + "%) came with a requirement and " + T.free + " (" + pct(T.free) + "%) did not. Before 1900 it was " + pre("req") + " of " + pre() + " (" + pct(pre("req"), pre()) + "%), and " + T.late + " of the " + T.free + " with no requirement date from 1900 or later.";
+$("#tally").textContent = T.req + " (" + pct(T.req) + "%) came with a requirement and " + T.free + " (" + pct(T.free) + "%) did not. Before 1900 it was " + pre("req") + " of " + pre() + " (" + pct(pre("req"), pre()) + "%), and " + T.late + " of the " + T.free + " with no requirement date from 1900 or later." + (T.nodep ? " " + T.nodep + " of the " + T.free + " with no requirement " + (T.nodep === 1 ? "was" : "were") + " offered as pay or trade to people who could live without money, so nothing made its users need it." : "");
 const PERIODS = [["Before 1500", -1e9, 1499], ["1500 to 1899", 1500, 1899], ["1900 to 1979", 1900, 1979], ["1980 to today", 1980, 1e9]];
 $("#charts").innerHTML = "<div><h3>The count, by when the money was made</h3>" +
   '<table class="cnt"><tr><th>Period</th><th class="n">Cases</th><th class="n">' + dot("req") + 'With a requirement</th><th class="n">' + dot("free") + "None on record</th></tr>" +
