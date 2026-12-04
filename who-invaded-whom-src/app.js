@@ -78,7 +78,10 @@ MV.forEach((m, i) => { ST[m[1]].gain.push(i); ST[m[2]].lose.push(i); });
    wrong state named on one side; d, doubtful. s, o and x are left out of the map's marks (unless the viewer switches them on), of the
    spreading conquests, of the even pace and of the summaries of whom a state grew against; every list still shows them, marked. */
 const MVKIND = WI.mvkind || {};
-MV.forEach((m) => { m[7] = MVKIND[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]] || ""; });
+/* round eighty-two: index 7 of each change comes from the build (rebuild_moves.py): 'o' where the border data itself
+   contradicts the change, because the loser's outline that year still covers the land or two states are shown losing the same
+   ground. A hand mark in data/mvkind.js takes precedence over it. */
+MV.forEach((m) => { m[7] = MVKIND[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]] || m[7] || ""; });
 /* round seventy-nine: the year a change happened where the border data's year is early or late (data/mvyear.js). The change still
    plays in the border data's year, since the outlines change then; lists, the hover box and the popup give both years. */
 const MVYEAR = WI.mvyear || {};
@@ -91,8 +94,8 @@ const mvRight = (m) => {
   const r = MVNAME[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]];
   if (!r) return "";
   const p = [];
-  if (r.g) p.push("the land in fact went to " + r.g);
-  if (r.l) p.push("it was in fact taken from " + r.l);
+  if (r.g) p.push(/^no state/.test(r.g) ? "in fact " + r.g : "the land in fact went to " + r.g);
+  if (r.l) p.push(/^no state/.test(r.l) ? "in fact " + r.l : "it was in fact taken from " + r.l);
   return ' <span class="mute">(' + esc(p.join("; ")) + ")</span>";
 };
 const mvReal = (m) => !m[7] || m[7] === "l" || m[7] === "d";
