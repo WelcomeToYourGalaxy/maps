@@ -64,7 +64,13 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
 .row i{align-self:center}
 
 /* key, left side */
-#key{top:12px;left:12px;width:272px;max-width:calc(100% - 24px);max-height:calc(100% - var(--th) - 140px);display:flex;flex-direction:column}
+#key{top:12px;left:12px;bottom:calc(var(--th) + 24px);width:272px;max-width:calc(100% - 24px);display:flex;flex-direction:column}
+#key.fold{bottom:auto}
+#kBody{flex:1}
+details.knote{padding:.3rem .5rem}
+details.knote summary{cursor:pointer;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:600;list-style-position:inside}
+details.knote summary:hover{color:var(--gold-light)}
+details.knote[open] summary{margin-bottom:.3rem}
 #kHead{flex:none;display:flex;align-items:center;padding:.45rem .6rem;gap:.5rem;cursor:pointer}
 #kHead span{flex:1;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 #kBody{padding:.2rem .6rem .65rem;border-top:1px solid var(--line);min-height:0}
@@ -77,15 +83,21 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
 .seg{display:flex;flex-wrap:wrap;gap:.25rem}
 .seg .b{padding:.3rem .42rem;font-size:.58rem;letter-spacing:.06em}
 .khelp{font-size:.64rem;line-height:1.45;color:var(--soft);margin:.45rem 0 .1rem}
-#ktip{position:absolute;z-index:940;display:none;width:300px;max-width:calc(100% - 24px);padding:.6rem .75rem;font-size:.74rem;line-height:1.5;color:var(--ink);pointer-events:none}
+#ktip{position:absolute;z-index:990;display:none;width:300px;max-width:calc(100% - 24px);padding:.6rem .75rem;font-size:.74rem;line-height:1.5;color:var(--ink);pointer-events:none}
 #ktip b{display:block;color:var(--gold-light);font-weight:600;margin-bottom:.25rem}
-#charts{display:grid;grid-template-columns:1.2fr 1fr;gap:.2rem 1.6rem;margin:.5rem 0 .2rem;align-items:start}
+#ktip.wide{width:400px}
+#ktip h4{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:.55rem 0 .15rem}
+#ktip p{margin:0}
+#ktip .ts{color:var(--soft);font-size:.66rem;margin-top:.4rem}
+#charts tr.tip td:first-child{cursor:help;text-decoration:underline dotted rgba(212,175,55,.5);text-underline-offset:3px}
+#charts{display:grid;grid-template-columns:1.75fr 1fr;gap:.2rem 1.6rem;margin:.5rem 0 .2rem;align-items:start}
 #charts h3{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .25rem;font-weight:600}
 #charts table{border-collapse:collapse;width:100%;font-size:.7rem;color:var(--ink)}
 #charts th{text-align:left;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:.2rem .35rem;border-bottom:1px solid var(--line);vertical-align:bottom}
 #charts td{vertical-align:top;padding:.26rem .35rem;border-bottom:1px solid rgba(212,175,55,.12);line-height:1.36}
 #charts td:first-child{color:var(--gold-light);font-weight:600}
-#charts .cnt td:first-child,#charts th{white-space:nowrap}
+#charts .cnt td:first-child{white-space:nowrap}
+#charts .cnt th.n{white-space:normal;width:15%;line-height:1.3}
 #charts th i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:-1px}
 #intro .beyond{font-size:.74rem;line-height:1.45;color:var(--soft);margin:.5rem 0 0}
 #intro .beyond b{color:var(--gold-light);font-weight:600}
@@ -145,7 +157,10 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
 .maplibregl-popup.tt .maplibregl-popup-content{background:rgba(10,10,10,.95);border:1px solid var(--gold);color:var(--gold-light);font-family:'Montserrat',sans-serif;font-size:.7rem;border-radius:2px;box-shadow:none;padding:.3rem .5rem;line-height:1.35}
 .maplibregl-popup.tt .maplibregl-popup-tip{display:none}
 .maplibregl-popup.tt small{display:block;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-size:.56rem}
-.maplibregl-ctrl-bottom-left{bottom:calc(var(--th) + 14px)}
+.maplibregl-ctrl-top-right{top:2px;right:2px}
+#stage:has(#story:not(.shut)) .maplibregl-ctrl-top-right{right:calc(min(var(--pw),46vw) + 14px)}
+#stage:has(#story.shut) .maplibregl-ctrl-top-right{top:42px}
+.wbtn svg{width:17px;height:17px;display:block;margin:auto;stroke:var(--gold);fill:none;stroke-width:1.3}
 .maplibregl-ctrl-group{background:rgba(10,10,10,.92)!important;border:1px solid var(--gold);border-radius:2px!important;box-shadow:none!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)!important}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(72%) sepia(42%) saturate(640%) hue-rotate(5deg) brightness(92%)}
@@ -191,7 +206,8 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
   #tl{left:6px;right:6px;bottom:6px}
   #sBody h2{font-size:1.35rem}
   #tlNow{display:none}
-  .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group{display:none}
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group:has(.maplibregl-ctrl-zoom-in){display:none}
+  #stage:has(#story:not(.shut)) .maplibregl-ctrl-top-right,#stage:has(#story.shut) .maplibregl-ctrl-top-right{right:2px;top:2px}
 }
 </style>
 </head>
@@ -221,12 +237,10 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
         <div class="seg" id="view">
           <button class="b on" type="button" data-proj="globe">Globe</button>
           <button class="b" type="button" data-proj="mercator">Flat</button>
-          <button class="b q" id="bWorld" type="button">Whole world</button>
         </div>
         <div class="kh">Read</div>
         <div class="seg">
           <button class="b" id="bList" type="button">All entries</button>
-          <button class="b" id="bPlay" type="button">How a requirement works</button>
           <button class="b" id="bAbout" type="button">About</button>
           <button class="b" id="bMethod" type="button">Method</button>
         </div>
@@ -262,12 +276,10 @@ i.h{background:transparent!important;border:2px solid currentColor;box-shadow:no
       <p class="beyond" id="beyond"></p>
       <div class="go">
         <button class="b on" id="goFree" type="button">Open the map &#8250;</button>
-        <button class="b" id="goPlay" type="button">How a requirement works</button>
       </div>
     </div>
     <div id="about" class="pane full sc"></div>
     <div id="method" class="pane full sc"></div>
-    <div id="play" class="pane full sc"></div>
   </div>
 </div>
 
@@ -1331,7 +1343,7 @@ const yl = (y) => y < 0 ? Math.abs(y) + " BCE" : String(y);
 EV.sort((a, b) => a.y[0] - b.y[0] || a.y[1] - b.y[1]);
 EV.forEach((e, i) => { e.id = i; });
 /* S.offN = hidden answers (req, free); S.off = hidden kinds of requirement and outcomes */
-const S = { cur: -1, off: new Set(), offN: new Set(), list: false, base: "atlas", proj: "globe" };
+const S = { cur: -1, off: new Set(), offN: new Set(), offK: new Set(), list: false, base: "atlas", proj: "globe", kn: false };
 const small = () => window.innerWidth <= 820;
 /* the line of the key an entry is counted under: its main kind of requirement, or what became of it */
 const sub = (e) => e.r === "req" ? e.q[0] : e.nd ? "nodep" : e.oc ? "occ" : "free";
@@ -1339,6 +1351,53 @@ const sub = (e) => e.r === "req" ? e.q[0] : e.nd ? "nodep" : e.oc ? "occ" : "fre
 const OCC = ["Required only for particular acts, such as a fine, a marriage or army pay", "A payment in this money was required only of people doing particular things, such as paying a fine, marrying, settling a killing, carrying certain goods or serving as a soldier. Nothing on record required it of most people in their everyday lives."];
 /* the no-requirement monies offered as pay or trade to people who could live without money */
 const NODEP = ["Offered as pay or trade to people who could live without money", "This money was offered as pay or used in trade, but the people who took it could feed and house themselves without money, and nothing else required it."];
+/* Notes beside the entries, not counted in the totals: places where officials said what a tax payable only in their money was for, and where refusal was met with force. [group, date, title, place, [lat, lon], text, sources] */
+const NG = {
+  said: ["Officials said what it was for", "Places where the people who designed a tax payable only in a colonial money said in their own words what it was for. Click a mark to read what was said. These notes sit beside the entries and are not counted in the totals.", "#8FA6BC"],
+  force: ["Refusal was met with force", "Places where people who refused a tax payable only in a colonial money were met with troops. Click a mark to read what happened. These notes sit beside the entries and are not counted in the totals.", "#B9787A"]
+};
+const NGK = Object.keys(NG);
+const NOTES = [
+  { g: "said", d: "30 July 1894", t: "Cecil Rhodes calls a labour tax \"some gentle stimulus\"", p: "Cape Town, Cape Colony", pt: [-33.9249, 18.4241],
+    h: "On 30 July 1894 Cecil Rhodes, prime minister of the Cape Colony, told its parliament that a labour tax of ten shillings would oblige young African men to go out and work, calling it \"some gentle stimulus\".",
+    s: [["South African History Online: transcript of Rhodes's Glen Grey speech, 30 July 1894", "https://sahistory.org.za/sites/default/files/glen_grey_speech.pdf"]] },
+  { g: "said", d: "9 November 1899", t: "Portugal's labour law declares a duty to work for a living", p: "Lisbon, Portugal", pt: [38.7223, -9.1393],
+    h: "Portugal's labour law of 1899 opened by declaring that every native of its colonies had a moral and legal duty to acquire through work the means of living he lacked.",
+    s: [["Regulamento do trabalho dos indígenas, 9 November 1899 (text, Faculdade de Direito, Universidade Nova de Lisboa)", "https://fd.unl.pt/Anexos/Investigacao/1428.pdf"]] },
+  { g: "said", d: "1913", t: "A governor calls taxation the only way to make men leave the reserves", p: "British East Africa (Kenya)", pt: [-1.2864, 36.8172],
+    h: "In 1913 the governor of British East Africa was reported calling taxation \"the only possible method of compelling the native to leave his reserve\".",
+    s: [["Isaac Tarus, Taxation, migration and the creation of a working class in Kenya (Africa Development, CODESRIA)", "https://journals.codesria.org/index.php/ad/article/download/1917/1971/5304"]] },
+  { g: "said", d: "late 1920s", t: "The International Labour Office gives the method its own heading", p: "Geneva, Switzerland", pt: [46.2044, 6.1432],
+    h: "By the late 1920s the International Labour Office gave the method its own heading: \"Taxation as a means of forcing workers to seek employment\".",
+    s: [["Forced Labour in Africa (pamphlet, 1930), quoting the International Labour Office report, p. 290", "https://digi.econbiz.de/viewer/fulltext/1831009978/14/"]] },
+  { g: "force", d: "1898", t: "Sierra Leone's house tax brings a nine-month war", p: "Sierra Leone", pt: [8.62, -12.45],
+    h: "In Sierra Leone the house tax of 1898 brought a nine-month war in its first year.",
+    s: [["Wikipedia: Hut Tax War of 1898", W + "Hut_Tax_War_of_1898"]] },
+  { g: "force", d: "1906", t: "Troops kill 3,000 to 4,000 people after a poll tax on Zulu men", p: "Natal, South Africa", pt: [-28.84, 31.02],
+    h: "In Natal in 1906, after a poll tax of one pound was added on Zulu men, colonial troops killed between 3,000 and 4,000 people in the rising led by Chief Bambatha.",
+    s: [["Wikipedia: Bambatha Rebellion", W + "Bambatha_Rebellion"]] },
+  { g: "force", d: "1929", t: "Troops kill 55 women in protests against taxation", p: "South-eastern Nigeria", pt: [5.1066, 7.3667],
+    h: "In south-eastern Nigeria in 1929, women who feared they would be taxed protested across more than 6,000 square miles, and colonial troops killed 55 of them.",
+    s: [["Wikipedia: Women's War", W + "Women%27s_War"]] }
+];
+NOTES.forEach((n, i) => { n.id = i; });
+/* Longer examples shown when the pointer rests on two kinds of requirement. Their sources are listed in the Method box. */
+const EXTRA = {
+  tax: [["Example: a debt payable only in the issuer's money", "A people who fed themselves had no reason to earn a colonial currency until they owed it. Colony after colony put a cash charge on each hut or each man soon after taking control, payable in its own coin. Natal charged fourteen shillings a hut from 1857, Mashonaland ten shillings from 1894, and Southern Rhodesia one pound from every adult man by 1909; in 1917 that tax supplied nearly a third of Southern Rhodesia's revenue. Nyasaland charged six shillings a hut in 1909 and cut it to three for a man who could show he had worked a month that year for a European, which the economist Mathew Forstater points to as evidence that revenue was not the only aim."],
+        ["What it left behind", "Once food, land and schooling had to be bought, the need for money no longer depended on any one tax, and the head taxes outlived the empires that set them. Kenya kept its colonial poll tax, renamed the graduated personal tax, until 1973; Tanzania abolished its development levy in 2003; and Uganda abolished its graduated tax in 2005."]],
+  shut: [["Example: the other ways to live were closed", "A tax in the issuer's money only works if people cannot live without that money, so the land and the necessities that let them do so were taken. Between 1604 and 1914 England's Parliament passed more than 5,200 enclosure acts, turning about 28,000 square kilometres of open fields and common land, which had supplied grazing, firewood and food without money, into private property. South Africa's Natives Land Act of 1913 marked out about 7 percent of the country as reserves and barred the Black majority from buying or leasing land outside them. Under the Dawes Act of 1887 Native American landholding fell from 138 million acres to 48 million by 1934. India's Salt Act of 1882 made it a crime to make salt from seawater, so a thing people had always made for themselves had to be bought from the government."]]
+};
+const EXTRA_SRC = [
+  ["Wikipedia: Hut tax", W + "Hut_tax"],
+  ["House of Commons written answers, 15 November 1917: native tax and Southern Rhodesia's revenue", HANS + "written-answers/1917/nov/15/rhodesia-native-reserves"],
+  ["House of Commons, 29 June 1909: Rhodesia and Nyasaland hut tax rates", HANS + "commons/1909/jun/29/rhodesia-and-nyassaland-hut-tax"],
+  FORST,
+  ["Isaac Tarus, A history of the direct taxation of the African people of Kenya, 1895 to 1973 (Rhodes University)", "https://researchrepository.ru.ac.za/handle/20.500.14915/10393"],
+  ["Ole Therkildsen, The rise and fall of mass taxation in Uganda, 1900 to 2005 (Danish Institute for International Studies)", "https://www.diis.dk/files/media/documents/publications/wp202006-25.final20til20web.pdf"],
+  ["Wikipedia: Inclosure acts", W + "Inclosure_acts"],
+  ["Wikipedia: Natives Land Act, 1913", W + "Natives_Land_Act,_1913"],
+  ["Wikipedia: Dawes Act", W + "Dawes_Act"],
+  ["Wikipedia: Salt March", W + "Salt_March"]];
 const shown = () => EV.filter((e) => !S.offN.has(e.r) && !S.off.has(sub(e)));
 const col = (r) => r === "free" ? "var(--cF)" : "var(--cR)";
 /* a solid dot is a money that came with a requirement, a ring is one with no requirement on record */
@@ -1588,12 +1647,14 @@ const style = {
   sources: {
     land: { type: "geojson", data: BOUND },
     world: { type: "geojson", data: WORLD },
-    ev: { type: "geojson", data: pts }
+    ev: { type: "geojson", data: pts },
+    notes: { type: "geojson", data: { type: "FeatureCollection", features: NOTES.map((n) => ({ type: "Feature", geometry: { type: "Point", coordinates: [n.pt[1], n.pt[0]] }, properties: { id: n.id, g: n.g } })) } }
   },
   layers: [
     { id: "land-edge", type: "line", source: "land", paint: { "line-color": "#4A4F55", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.35, 6, 0.9], "line-opacity": 0.75 } },
     { id: "ev-glow", type: "circle", source: "ev", filter: pin(-1), paint: { "circle-radius": 15, "circle-color": "#F2EEE4", "circle-opacity": 0.22, "circle-blur": 0.7, "circle-pitch-alignment": "map" } },
-    { id: "ev", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 6.5], "circle-color": "#D9CFBA", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 1.6, "circle-pitch-alignment": "map" } }
+    { id: "ev", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 6.5], "circle-color": "#D9CFBA", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 1.6, "circle-pitch-alignment": "map" } },
+    { id: "nt", type: "circle", source: "notes", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 5.5], "circle-color": ["match", ["get", "g"], "force", NG.force[2], NG.said[2]], "circle-stroke-color": "#0B0F14", "circle-stroke-width": 2.2, "circle-pitch-alignment": "map" } }
   ],
   projection: { type: "globe" }
 };
@@ -1604,8 +1665,11 @@ const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
 const constrain = (ll, z) => ({ center: new maplibregl.LngLat(S.proj === "globe" ? ((ll.lng + 540) % 360) - 180 : clampN(ll.lng, -180, 180), clampN(ll.lat, -84, 84)), zoom: clampN(z, 0, 15) });
 const map = new maplibregl.Map(Object.assign({ container: "map", style, minZoom: 0, maxZoom: 15, attributionControl: false, renderWorldCopies: false, dragRotate: false, pitchWithRotate: false, transformConstrain: constrain }, HOME()));
 map.touchZoomRotate.disableRotation();
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-left");
-map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+/* a button that zooms back out to the whole world, beside the zoom buttons */
+map.addControl({ onAdd() { const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group";
+  d.innerHTML = '<button type="button" class="wbtn" id="bWorld" title="Whole world" aria-label="Whole world"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><path d="M2.6 7.5h14.8M2.6 12.5h14.8"/></svg></button>'; return d; }, onRemove() {} }, "top-right");
+map.addControl(new maplibregl.AttributionControl({ compact: true }), "top-right");
 let ready = false;
 const added = new Set();
 
@@ -1663,9 +1727,16 @@ map.on("mousemove", "ev", (ev) => {
 });
 map.on("mouseleave", "ev", () => { map.getCanvas().style.cursor = ""; tip.remove(); });
 map.on("click", "ev", (ev) => { tip.remove(); open(ev.features[0].properties.id); });
+map.on("mousemove", "nt", (ev) => {
+  const f = ev.features[0], n = NOTES[f.properties.id];
+  map.getCanvas().style.cursor = "pointer";
+  tip.setLngLat(f.geometry.coordinates).setHTML("<small>" + esc(NG[n.g][0]) + " &middot; " + esc(n.d) + "</small>" + esc(n.t)).addTo(map);
+});
+map.on("mouseleave", "nt", () => { map.getCanvas().style.cursor = ""; tip.remove(); });
+map.on("click", "nt", (ev) => { tip.remove(); openNote(ev.features[0].properties.id); });
 /* the credits line starts folded to its "i" button, so it does not run across the boxes */
 const foldCredits = () => document.querySelectorAll(".maplibregl-ctrl-attrib").forEach((a) => { a.classList.remove("maplibregl-compact-show"); a.removeAttribute("open"); });
-map.on("load", () => { ready = true; foldCredits(); setTimeout(foldCredits, 600); setBase(S.base); setProj(S.proj); paint(); });
+map.on("load", () => { ready = true; foldCredits(); setTimeout(foldCredits, 600); setBase(S.base); setProj(S.proj); paint(); paintNotes(); });
 
 function pad() {
   const th = $("#tl").offsetHeight + 24, st = $("#story");
@@ -1724,31 +1795,60 @@ function setTh() { document.documentElement.style.setProperty("--th", $("#tl").o
 
 /* ---------------------------------------------------------------- key */
 function buildKey() {
-  const chip = (attr, key, off, cls, lead, label, tipHead, tipBody) => '<button type="button" class="chip' + cls + (off ? " off" : "") + '" data-' + attr + '="' + key + '" data-tip="' + esc(tipBody) + '" data-th="' + esc(tipHead) + '">' + lead + "<span>" + esc(label) + "</span></button>";
-  $("#chips").innerHTML = '<p class="knote">This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers under 1 percent of them (about " + (T.all / COUNTED * 100).toFixed(1) + '%). The Method box shows the working.</p><div class="kh">Did it come with a requirement?</div>' +
+  const chip = (attr, key, off, cls, lead, label, tipHead, tipBody) => '<button type="button" class="chip' + cls + (off ? " off" : "") + '" data-' + attr + '="' + key + '" data-tip="' + esc(tipBody) + '" data-th="' + esc(tipHead) + '"' + (EXTRA[key] ? ' data-ex="' + key + '"' : "") + ">" + lead + "<span>" + esc(label) + "</span></button>";
+  $("#chips").innerHTML = '<details class="knote"' + (S.kn ? " open" : "") + '><summary>How much of all money the map covers</summary>This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers under 1 percent of them (about " + (T.all / COUNTED * 100).toFixed(1) + '%). The Method box shows the working.</details><div class="kh">Did it come with a requirement?</div>' +
     RK.map((r) => chip("r", r, S.offN.has(r), "", dot(r), REQ[r][0] + ": " + T[r] + " of " + T.all + " (" + pct(T[r]) + "%)", REQ[r][0], REQ[r][1]) +
       (r === "free" && T.occ ? chip("s", "occ", S.off.has("occ"), " sub", "", "of these, " + OCC[0].toLowerCase() + " (" + T.occ + ")", OCC[0], OCC[1]) : "") +
       (r === "free" && T.nodep ? chip("s", "nodep", S.off.has("nodep"), " sub", "", "of these, " + NODEP[0].toLowerCase() + " (" + T.nodep + ")", NODEP[0], NODEP[1]) : "")).join("") +
     '<div class="kh">What was required</div>' +
-    QKS.map((q) => chip("s", q, S.off.has(q), " sub", "", QK[q][0] + " (" + cnt((e) => sub(e) === q) + ")", QK[q][0], QK[q][1])).join("");
+    QKS.map((q) => chip("s", q, S.off.has(q), " sub", "", QK[q][0] + " (" + cnt((e) => sub(e) === q) + ")", QK[q][0], QK[q][1])).join("") +
+    '<div class="kh">Beside the entries, not counted</div>' +
+    NGK.map((g) => chip("k", g, S.offK.has(g), "", '<i style="background:' + NG[g][2] + '"></i>', NG[g][0] + " (" + NOTES.filter((n) => n.g === g).length + ")", NG[g][0], NG[g][1])).join("");
+  const d = $("#chips details"); d.addEventListener("toggle", () => { S.kn = d.open; });
 }
 $("#chips").addEventListener("click", (ev) => {
   const ch = ev.target.closest(".chip"); if (!ch) return;
-  const s = ch.dataset.s, r = ch.dataset.r;
+  const s = ch.dataset.s, r = ch.dataset.r, k = ch.dataset.k;
+  if (k) { S.offK.has(k) ? S.offK.delete(k) : S.offK.add(k); buildKey(); paintNotes(); return; }
   if (s) { S.off.has(s) ? S.off.delete(s) : S.off.add(s); } else { S.offN.has(r) ? S.offN.delete(r) : S.offN.add(r); }
   if (S.cur >= 0 && !shown().includes(EV[S.cur])) S.cur = -1;
   buildKey(); paint();
   if (S.list) list(); else if (S.cur >= 0) pos();
 });
+/* the hover box: what a line means, with the longer example where there is one */
+function tipFor(head, body, ex) {
+  const t = $("#ktip");
+  t.innerHTML = "<b>" + esc(head) + "</b>" + esc(body) + (ex ? EXTRA[ex].map((x) => "<h4>" + esc(x[0]) + "</h4><p>" + esc(x[1]) + "</p>").join("") + '<p class="ts">Sources for the example are listed in the Method box.</p>' : "");
+  t.classList.toggle("wide", !!ex);
+  t.style.display = "block";
+  return t;
+}
+function placeTip(t, left, top) {
+  const st = $("#stage").getBoundingClientRect();
+  t.style.display = "block";
+  t.style.left = Math.max(8, Math.min(left, st.width - t.offsetWidth - 8)) + "px";
+  t.style.top = Math.max(8, Math.min(top, st.height - t.offsetHeight - 8)) + "px";
+}
 /* hovering a line in the key shows what it means */
 $("#chips").addEventListener("mouseover", (ev) => {
-  const ch = ev.target.closest(".chip"), t = $("#ktip"); if (!ch || small()) return;
-  t.innerHTML = "<b>" + esc(ch.dataset.th) + "</b>" + esc(ch.dataset.tip);
+  const ch = ev.target.closest(".chip"); if (!ch || small()) return;
+  const t = tipFor(ch.dataset.th, ch.dataset.tip, ch.dataset.ex);
   const k = $("#key").getBoundingClientRect(), c = ch.getBoundingClientRect(), st = $("#stage").getBoundingClientRect();
-  t.style.display = "block"; t.style.left = (k.right - st.left + 8) + "px";
-  t.style.top = Math.max(8, Math.min(c.top - st.top - 6, st.height - t.offsetHeight - 8)) + "px";
+  placeTip(t, k.right - st.left + 8, c.top - st.top - 6);
 });
 $("#chips").addEventListener("mouseleave", () => { $("#ktip").style.display = "none"; });
+function paintNotes() { if (ready) map.setFilter("nt", ["in", ["get", "g"], ["literal", NGK.filter((g) => !S.offK.has(g))]]); }
+function openNote(i) {
+  const n = NOTES[i]; if (!n) return;
+  S.list = false; S.cur = -1;
+  $("#sChap").textContent = NG[n.g][0];
+  $("#sBody").innerHTML = '<div class="when">' + esc(n.d) + " &middot; " + esc(n.p) + "</div><h2>" + esc(n.t) + "</h2>" +
+    '<div class="tags"><span class="tag"><i style="background:' + NG[n.g][2] + '"></i>' + esc(NG[n.g][0]) + "</span></div>" +
+    "<p>" + esc(n.h) + '</p><p class="sum">This note sits beside the entries and is not counted in the totals.</p>' +
+    '<div class="src"><b>Sources</b>' + n.s.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
+  $("#sFoot").style.display = "none"; show(); $("#sBody").scrollTop = 0; paint();
+  map.flyTo({ center: [n.pt[1], n.pt[0]], zoom: 4, padding: pad(), duration: 1300, essential: true });
+}
 $("#kHead").onclick = () => { const f = $("#key").classList.toggle("fold"); $("#kTog").innerHTML = f ? "+" : "&minus;"; };
 
 /* ---------------------------------------------------------------- story */
@@ -1820,37 +1920,6 @@ const SRC = (list) => '<div class="srcs">' + list.map((s) => '<a href="' + s[1] 
 const names = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const NR = EV.filter((e) => e.nr);
 
-$("#play").innerHTML = X + "<h2>How a requirement works</h2>" +
-  "<p>The entries on the map record whether each money came with a requirement. What follows shows how the plainest kind of requirement, a tax payable only in the issuer's money, was used to get work, crops and land from people who had lived without that money. These cases are not on the map because they are not the creation of a currency; they show what was done with one.</p>" +
-  "<h3>1. A debt payable only in the issuer's money</h3>" +
-  "<p>A people who fed themselves had no reason to earn a colonial currency until they owed it. Colony after colony put a cash charge on each hut or each man soon after taking control, payable in its own coin. Natal charged fourteen shillings a hut from 1857, Mashonaland ten shillings from 1894, and Southern Rhodesia one pound from every adult man by 1909; in 1917 that tax supplied nearly a third of Southern Rhodesia's revenue. Nyasaland charged six shillings a hut in 1909 and cut it to three for a man who could show he had worked a month that year for a European, which the economist Mathew Forstater points to as evidence that revenue was not the only aim.</p>" +
-  "<h3>2. Officials said what it was for</h3>" +
-  "<p>The people who designed these taxes described the purpose themselves up front. On 30 July 1894 Cecil Rhodes, prime minister of the Cape Colony, told its parliament that a labour tax of ten shillings would oblige young African men to go out and work, calling it \"some gentle stimulus\". In 1913 the governor of British East Africa was reported calling taxation \"the only possible method of compelling the native to leave his reserve\". Portugal's labour law of 1899 opened by declaring that every native of its colonies had a moral and legal duty to acquire through work the means of living he lacked. By the late 1920s the International Labour Office gave the method its own heading: \"Taxation as a means of forcing workers to seek employment\".</p>" +
-  "<h3>3. The other ways to live were closed</h3>" +
-  "<p>A tax in the issuer's money only works if people cannot live without that money, so the land and the necessities that let them do so were taken. Between 1604 and 1914 England's Parliament passed more than 5,200 enclosure acts, turning about 28,000 square kilometres of open fields and common land, which had supplied grazing, firewood and food without money, into private property. South Africa's Natives Land Act of 1913 marked out about 7 percent of the country as reserves and barred the Black majority from buying or leasing land outside them. Under the Dawes Act of 1887 Native American landholding fell from 138 million acres to 48 million by 1934. India's Salt Act of 1882 made it a crime to make salt from seawater, so a thing people had always made for themselves had to be bought from the government.</p>" +
-  "<h3>4. Refusal was met with force</h3>" +
-  "<p>In Sierra Leone the house tax of 1898 brought a nine-month war in its first year. In Natal in 1906, after a poll tax of one pound was added on Zulu men, colonial troops killed between 3,000 and 4,000 people in the rising led by Chief Bambatha. In south-eastern Nigeria in 1929, women who feared they would be taxed protested across more than 6,000 square miles, and colonial troops killed 55 of them.</p>" +
-  "<h3>5. What it left behind</h3>" +
-  "<p>Once food, land and schooling had to be bought, the need for money no longer depended on any one tax, and the head taxes outlived the empires that set them. Kenya kept its colonial poll tax, renamed the graduated personal tax, until 1973; Tanzania abolished its development levy in 2003; and Uganda abolished its graduated tax in 2005.</p>" +
-  "<h3>Sources</h3>" + SRC([
-    ["Wikipedia: Hut tax", W + "Hut_tax"],
-    ["House of Commons written answers, 15 November 1917: native tax and Southern Rhodesia's revenue", HANS + "written-answers/1917/nov/15/rhodesia-native-reserves"],
-    ["House of Commons, 29 June 1909: Rhodesia and Nyasaland hut tax rates", HANS + "commons/1909/jun/29/rhodesia-and-nyassaland-hut-tax"],
-    FORST,
-    ["South African History Online: transcript of Rhodes's Glen Grey speech, 30 July 1894", "https://sahistory.org.za/sites/default/files/glen_grey_speech.pdf"],
-    ["Isaac Tarus, Taxation, migration and the creation of a working class in Kenya (Africa Development, CODESRIA)", "https://journals.codesria.org/index.php/ad/article/download/1917/1971/5304"],
-    ["Regulamento do trabalho dos indígenas, 9 November 1899 (text, Faculdade de Direito, Universidade Nova de Lisboa)", "https://fd.unl.pt/Anexos/Investigacao/1428.pdf"],
-    ["Forced Labour in Africa (pamphlet, 1930), quoting the International Labour Office report, p. 290", "https://digi.econbiz.de/viewer/fulltext/1831009978/14/"],
-    ["Wikipedia: Inclosure acts", W + "Inclosure_acts"],
-    ["Wikipedia: Natives Land Act, 1913", W + "Natives_Land_Act,_1913"],
-    ["Wikipedia: Dawes Act", W + "Dawes_Act"],
-    ["Wikipedia: Salt March", W + "Salt_March"],
-    ["Wikipedia: Hut Tax War of 1898", W + "Hut_Tax_War_of_1898"],
-    ["Wikipedia: Bambatha Rebellion", W + "Bambatha_Rebellion"],
-    ["Wikipedia: Women's War", W + "Women%27s_War"],
-    ["Isaac Tarus, A history of the direct taxation of the African people of Kenya, 1895 to 1973 (Rhodes University)", "https://researchrepository.ru.ac.za/handle/20.500.14915/10393"],
-    ["Ole Therkildsen, The rise and fall of mass taxation in Uganda, 1900 to 2005 (Danish Institute for International Studies)", "https://www.diis.dk/files/media/documents/publications/wp202006-25.final20til20web.pdf"]]);
-
 $("#about").innerHTML = X + "<h2>About this map</h2>" +
   "<p>The map asks one question: when a money was created, or replaced another, did it come with a requirement? The answer is a measure of how far money has been a means of control and how far a convenience. A convenience can be left alone by anyone it does not help, and a money that comes with a requirement cannot.</p>" +
   "<p>Each dot is a dated case of a currency being created or replacing another. A solid dot came with a requirement. A ring has no requirement on record. Each entry gives the dates, sums and names from its sources in one paragraph, and a closing paragraph sums the case up and states the requirement.</p>" +
@@ -1862,13 +1931,14 @@ $("#about").innerHTML = X + "<h2>About this map</h2>" +
   "<h3>What is on the map</h3><ul>" +
   "<li><b>The dots</b> are the " + EV.length + " entries, solid where the money came with a requirement and a ring where none is on record. The box at the top left gives the two answers with their counts, then the kinds of requirement. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
   "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
-  "<li><b>The opening box</b> gives the count by period and the kinds of requirement. <b>How a requirement works</b> shows how a tax payable only in the issuer's money was used to take work, crops and land.</li></ul>" +
+  "<li><b>The opening box</b> gives the count by period and the kinds of requirement. Resting the pointer on the taxes line or on the other-ways-to-live line, there or in the box at the top left, shows an example of how that kind of requirement was used.</li>" +
+  "<li><b>The blue-grey and rose-brown dots</b> mark notes beside the entries: places where officials said what a tax in their money was for, and places where refusal was met with force. Each group can be hidden or shown in the box at the top left. They are not counted in the totals.</li></ul>" +
   "<h3>How to use it</h3><ul>" +
   "<li><b>Click a dot or a timeline bar</b> to open that entry. The map moves to it and the timeline scrolls to its date.</li>" +
   "<li><b>Earlier and Later</b>, at the bottom of the entry box, move to the previous or next entry by date. The left and right arrow keys do the same.</li>" +
   "<li><b>Background</b> changes the map underneath: a painted atlas, plain, bioluminescent, Jurassic relief or Hell. The dots change colour to stand out on each.</li>" +
   "<li><b>Globe</b> shows the Earth as a ball that turns when dragged; <b>Flat</b> shows one flat map. Beyond the edge of the world on either is open sky.</li>" +
-  "<li><b>All entries</b> lists every entry under its answer, <b>Whole world</b> zooms back out, and <b>Close</b> hides the entry box.</li></ul>";
+  "<li><b>All entries</b> lists every entry under its answer, and <b>Close</b> hides the entry box. The buttons at the top right of the map zoom in and out, return to the whole world, and open the map credits.</li></ul>";
 
 $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<h3>What counts as an entry</h3><p>An entry is a dated record of a currency coming into being for the first time, or of one currency replacing another. A money spreading from one region to another is not an entry unless it replaced a money already in use there.</p>" +
@@ -1913,6 +1983,7 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
     ["Loren Gatch, Local Money in the United States During the Great Depression (2008)", "https://www.ebhsoc.org/journal/index.php/ebhs/article/download/191/174"],
     ["Voronoi: Global broad money supply reaches $144 trillion in 2025", "https://www.voronoiapp.com/money/-Global-Broad-Money-Supply-Reaches-144-Trillion-in-2025-5166"],
     ["Igor Makarov and Antoinette Schoar, Blockchain analysis of the Bitcoin market (2022)", "https://mitsloan.mit.edu/sites/default/files/2022-06/Bitcoin-blockchain%20-%20AER.pdf"]]) +
+  "<h3>Sources for the examples in the hover boxes</h3>" + SRC(EXTRA_SRC) +
   "<h3>Sources</h3><p>Every entry lists its sources at the bottom of its box. Where an original record was available the link goes to it, such as Marco Polo's account of Kublai Khan's paper money, Radford's article on the prison camp, the House of Commons answer of 1921 on East Africa's currency and the Federal Reserve's own history of Jekyll Island. Academic papers are linked where they could be read. For the remaining facts the link goes to the Wikipedia article or encyclopedia entry they were checked against; use those as a starting point and follow their footnotes.</p>" +
   "<p>Each statement was checked against the linked source for that entry, and details the sources did not confirm were left out. Quotations are short and given as the source prints them. The answer to the map's question was judged from the same sources, with no facts added.</p>" +
   "<h3>Limits</h3><ul>" +
@@ -1922,14 +1993,13 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
 
 
 /* ---------------------------------------------------------------- wiring */
-const FULL = ["#about", "#method", "#intro", "#play"];
+const FULL = ["#about", "#method", "#intro"];
 function full(id) { FULL.forEach((q) => { $(q).style.display = "none"; }); $("#veil").style.display = "block"; $(id).style.display = "block"; $(id).scrollTop = 0; }
 function unfull() { $("#veil").style.display = "none"; FULL.forEach((q) => { $(q).style.display = "none"; }); }
 document.addEventListener("click", (ev) => { if (ev.target.matches("[data-x]")) unfull(); });
 $("#veil").addEventListener("click", unfull);
 $("#bAbout").onclick = () => full("#about");
 $("#bMethod").onclick = () => full("#method");
-$("#bPlay").onclick = $("#goPlay").onclick = () => full("#play");
 $("#bList").onclick = list;
 $("#bWorld").onclick = world;
 $("#sShut").onclick = shut;
@@ -1949,16 +2019,24 @@ window.addEventListener("resize", setTh);
 $("#nAll").textContent = T.all;
 $("#tally").textContent = T.req + " (" + pct(T.req) + "%) came with a requirement and " + T.free + " (" + pct(T.free) + "%) did not. Before 1900 it was " + pre("req") + " of " + pre() + " (" + pct(pre("req"), pre()) + "%), and " + T.late + " of the " + T.free + " with no requirement date from 1900 or later." + (T.occ ? " " + T.occ + " of the " + T.free + " required a payment in the money only for particular acts, such as a fine, a marriage or army pay." : "") + (T.nodep ? " " + T.nodep + " of the " + T.free + " with no requirement " + (T.nodep === 1 ? "was" : "were") + " offered as pay or trade to people who could live without money, so nothing made its users need it." : "");
 const PERIODS = [["Before 1500", -1e9, 1499], ["1500 to 1899", 1500, 1899], ["1900 to 1979", 1900, 1979], ["1980 to today", 1980, 1e9]];
+const ROWC = (es) => { const a = es.length, k = es.filter((e) => e.r === "req").length, o = es.filter((e) => e.oc).length, n = es.filter((e) => e.nd).length, f = a - k - o - n;
+  return '<td class="n">' + a + "</td>" + [k, o, f, n].map((v) => '<td class="n">' + v + " (" + pct(v, a) + "%)</td>").join(""); };
 $("#charts").innerHTML = "<div><h3>The count, by when the money was made</h3>" +
-  '<table class="cnt"><tr><th>Period</th><th class="n">Cases</th><th class="n">' + dot("req") + 'With a requirement</th><th class="n">' + dot("free") + "None on record</th></tr>" +
-  PERIODS.map((p) => { const es = EV.filter((e) => e.y[0] >= p[1] && e.y[0] <= p[2]), a = es.length, k = es.filter((e) => e.r === "req").length;
-    return "<tr><td>" + p[0] + '</td><td class="n">' + a + '</td><td class="n">' + k + " (" + pct(k, a) + '%)</td><td class="n">' + (a - k) + " (" + pct(a - k, a) + "%)</td></tr>"; }).join("") +
-  '<tr class="tot"><td>All cases</td><td class="n">' + T.all + '</td><td class="n">' + T.req + " (" + pct(T.req) + '%)</td><td class="n">' + T.free + " (" + pct(T.free) + "%)</td></tr></table>" +
-  '<p class="note">Monies with no requirement were searched for on purpose, and every one whose record could be checked is included.</p></div>' +
+  '<table class="cnt"><tr><th>Period</th><th class="n">Cases</th><th class="n">' + dot("req") + 'With a requirement</th><th class="n">' + dot("free") + 'Only for particular acts</th><th class="n">' + dot("free") + 'None on record</th><th class="n">' + dot("free") + "Offered to people who could live without money</th></tr>" +
+  PERIODS.map((p) => "<tr><td>" + p[0] + "</td>" + ROWC(EV.filter((e) => e.y[0] >= p[1] && e.y[0] <= p[2])) + "</tr>").join("") +
+  '<tr class="tot"><td>All cases</td>' + ROWC(EV) + "</tr></table>" +
+  '<p class="note">The last three columns together are the monies with no requirement on record. Monies with no requirement were searched for on purpose, and every one whose record could be checked is included.</p></div>' +
   "<div><h3>What was required</h3>" +
   '<table><tr><th>Requirement</th><th class="n">Cases</th></tr>' +
-  QKS.map((q) => { const a = cnt((e) => sub(e) === q); return "<tr><td>" + esc(QK[q][0]) + '</td><td class="n">' + a + " (" + pct(a, T.req) + "%)</td></tr>"; }).join("") +
+  QKS.map((q) => { const a = cnt((e) => sub(e) === q); return '<tr class="' + (EXTRA[q] ? "tip" : "") + '" data-q="' + q + '"><td>' + esc(QK[q][0]) + '</td><td class="n">' + a + " (" + pct(a, T.req) + "%)</td></tr>"; }).join("") +
   '</table><p class="note">Each case is counted once, under the main requirement on record.</p></div>';
+/* hovering a kind of requirement in the opening box shows what it means and, for two of them, an example */
+$("#charts").addEventListener("mouseover", (ev) => {
+  const r = ev.target.closest("tr[data-q]"); if (!r || small()) return;
+  const q = r.dataset.q, t = tipFor(QK[q][0], QK[q][1], EXTRA[q] ? q : ""), c = r.getBoundingClientRect(), st = $("#stage").getBoundingClientRect();
+  placeTip(t, c.left - st.left - t.offsetWidth - 12, c.top - st.top - 6);
+});
+$("#charts").addEventListener("mouseout", (ev) => { if (!ev.relatedTarget || !ev.relatedTarget.closest || !ev.relatedTarget.closest("tr[data-q]")) $("#ktip").style.display = "none"; });
 $("#beyond").innerHTML = "<b>Beyond the map.</b> By amount, 98 to 99 percent of the money in use today is in national currencies, which come with requirements. Examples from the map: in Germany taxes are due in euros and wages must by law be paid in euros; United States notes were made legal tender for debts in 1862; India cancelled 86 percent of its cash in one evening in 2016. By number of separate monies the published counts point the other way: roughly 14,000 with no requirement on record, nearly all of them local schemes and cryptocurrencies started after 1980 or in a crisis, against 568 official currencies since 1850. No study has counted every money ever made. The Method box shows the working.";
 $("#kMapped").textContent = "A solid dot came with a requirement; a ring has none on record. Rest the pointer on a line to see what it means; click it to hide or show its dots.";
 setBase(S.base);
