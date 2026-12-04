@@ -62,3 +62,20 @@ D_L = {752,753}
 D_D = {48,74,75,90,91,124,125,162,163,166,167,168,169,170,171,190,200,203,211,215,232,252,253,308,309,340,341,348,349,
        380,381,392,393,428,429,465,470,471,514,526,527,533,537,554,579,597,611,641,736,737,740,772,773,778,779,780,781,
        783,791,792,793,794,795,797,802,803,808,809,852,853,856,857}
+
+# Round eighty: step d. mvaudit/E.txt (written once by mvaudit/list_e.py) lists the 840 changes marked d (doubtful) in round
+# seventy-nine's mvkind.js, with their notes. All 840 were read a second time. Most stay d: their notes say the record is thin,
+# which is what d means. Marked here:
+# E_X: the note says plainly that the change did not happen: the land stayed with the loser (Carthage's home land in 247 BCE,
+#   Lemnos under Athens, Portoferraio under Tuscany, Kinsale after 1602, Tashkent under the Kazakhs, the Belgian strip behind the
+#   Yser, south Lebanon until 2000), the gainer never ruled there (the country north-east of Ankara, the Kuwait coast, Ewe land
+#   east of the Volta, Phari in Tibet), the direction is the reverse of the treaty (the Danube delta in 1812 and 1836), the writer
+#   knows of no event for it (Auvergne 1352, Nevers 1521), or it is the "return" of a change already false.
+# E_L: a real change or real period of control with the wrong state named on one side, or drawn in the wrong place: Cai's land
+#   around Zhengzhou, which was Zheng's; the Habbari of Sindh sixty years after they ended; the Germiyanids of Kütahya put in
+#   upper Mesopotamia; Berg given land in the Rhön it never held; western New Guinea taken by American forces drawn as Australia's.
+E_X = {1,46,62,113,151,166,177,215,239,268,272,313,493,507,519,549,569,570,579,592,595,602,605,612,614,616,622,623,625,692,698,
+       723,732,741,745,752,793,838}
+E_L = {10,15,17,20,25,32,47,51,81,171,174,203,233,255,260,261,266,289,314,318,319,346,381,390,392,403,407,409,423,427,430,444,
+       445,452,490,504,527,538,539,547,550,556,561,563,575,581,585,588,596,600,708,715,717,721,726,728,729,735,743,750,758,759,
+       760,764,773,783,791,805,809,812,813,825,830}
