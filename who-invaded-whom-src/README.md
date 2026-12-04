@@ -619,3 +619,12 @@ Why there are false changes: Cliopatria gives names, outlines and dates. Who los
   4. Generic labels in the border data that are not states ("Greek City-States", "Holy Roman Empire Minor States", "Viking settlements", "Brythons", "Poles", "Sikhs", "Italian Nationalists" and others, 20 in all) each have a state box and a written history as if they were one state.
 - Tests: t2, t4, t6, t9, t11, t13, t16; no page errors (t11 prints the sandbox's blocked Wikipedia fetch, as before).
 - As before, all of it rests on notes written from model knowledge; nothing was checked against sources.
+
+## Round seventy-nine: clean-up of what is already on the map (years, city figures, labels)
+The user asked to put errors in existing material first, before any new coverage.
+- **Right years for border changes.** mvaudit/list_y.py writes Y.txt: the 528 changes whose note says the border data's year is early or late. All were read; mvaudit/years.py gives the year for 394 of them where the note names one clearly (the other 134 say "the 1050s", "approximate", or name several years). data/mvyear.js (WI.mvyear) carries them; m[8] in app.js. The change still plays in the border data's year, because the outlines change then. Lists, the hover box and the popup now say "(happened in 1180; the border data shows it in 1188)" (mvHap). 63 are one year out, 252 are three years or more out, 16 are thirty years or more out.
+- **City figures.** data/fixes.js, WI.ctdoubt: seven figures that look like misprints (Palermo 1150, Delhi 1375 and 1596, Philadelphia 1914, Baghdad 1150, Lahore 1600, Córdoba in Spain 900). The map no longer draws a collapse or boom to them (c[7] is the drawn series); the list of every figure in the popup keeps them, starred, with the reason. The St. Louis figure for the year 1000 is Cahokia's and has a note. Left as they are: Nîmes 1399 and Narbonne 1378 (real declines, figures too low to be sure) and Inwa (the capital did move away and back).
+- **Labels that are not states.** WI.stlabel: 20 names of the border data that stand for many separate states or for a rising. Each state box says so under its title. Their written histories already said it.
+- **Hand links to marked changes** (71): left as they are. The account does tell that raid or renaming; the change shows greyed with its label and is kept out of the spreading.
+- tests/t24.js checks all three. Also run: t2, t4, t6, t9, t11, t13, t16, t21; no page errors.
+- Not checked against sources: the years and the city notes come from model knowledge.

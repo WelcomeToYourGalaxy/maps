@@ -1,0 +1,25 @@
+// round seventy-nine: right years beside border changes, doubted city figures, labels that are not states
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'] });
+  const p = await b.newPage({ viewport: { width: 1400, height: 850 } });
+  const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + String(e).slice(0, 300)));
+  await p.route('**/forts_undated.json', r => r.fulfill({ path: '/home/claude/welcometoyourgalaxy/maps/who-invaded-whom-src/forts_undated.json', contentType: 'application/json' }));
+  await p.route(/wikipedia\.org|wikimedia\.org/, r => r.abort());
+  await p.goto('http://localhost:8765/who_invaded_whom.html', { waitUntil: 'load' });
+  await p.waitForFunction(() => window.wi && document.querySelector('#tlPlay'), null, { timeout: 120000 });
+  await p.waitForTimeout(3000);
+  await p.evaluate(() => document.querySelector('#goFree').click());
+  const r = await p.evaluate(() => {
+    const w = window.wi, o = {};
+    o.years = w.MV.filter(m => m[8] != null).length;
+    const pal = w.CT.find(c => c[0] === 'Palermo'), del = w.CT.find(c => c[0] === 'Delhi'), stl = w.CT.find(c => c[0] === 'St. Louis');
+    o.palermo1150 = Math.round(w.ctAt(pal, 1150).p); o.palSt = w.ctAt(pal, 1120).st; o.delhi1375 = Math.round(w.ctAt(del, 1375).p);
+    o.kept = [pal[6].indexOf(125) > 0, stl[7].length === stl[6].length];
+    w.cityPopup(w.CT.indexOf(pal)); o.popup = (document.querySelector('.pp') || {}).innerText.match(/\* [^\n]+/)[0];
+    return o; }); const r2 = await p.evaluate(async () => { const w = window.wi, o = {}, wait = (ms) => new Promise(r => setTimeout(r, ms)); const st = w.ST.find(s => s.n === 'Greek City-States'); o.ids = [st.id, Object.keys(w.N).filter(k => w.N[k] === st || (w.N[k].n === st.n)).slice(0,3)]; w.openNode(o.ids[1][0] || ('s' + st.id)); await wait(800); o.label = /never one state/.test(document.body.innerText);
+    const st2 = w.ST.find(s => s.n === 'Kingdom of Hungary'); w.openNode(Object.keys(w.N).find(k => w.N[k].n === st2.n && w.N[k].type === 'st') || ('s' + st2.id)); await wait(800); o.hap = (document.body.innerText.match(/\(happened in [^)]+\)/g) || []).slice(0, 2);
+    return o;
+  });
+  console.log(JSON.stringify(r, null, 1), JSON.stringify(r2, null, 1)); console.log('errors', JSON.stringify(errs)); await b.close();
+})();
