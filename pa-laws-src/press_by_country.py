@@ -54,8 +54,16 @@ def main(out_dir):
                 by[iso] = prev["by"][iso]
             print(iso, "failed:", e, file=sys.stderr)
         time.sleep(PAUSE)
+    # Parliament registers that refuse a web page, read here instead
+    # (registers_weekly.py); last week's copy is kept if the reading fails.
+    try:
+        from registers_weekly import collect
+        registers = collect(prev.get("registers"))
+    except Exception as e:
+        registers = prev.get("registers", {})
+        print("registers failed:", e, file=sys.stderr)
     json.dump({"generated": datetime.date.today().isoformat(), "source": "Google News RSS, last 30 days",
-               "query": PLACE_Q + ' "<country>"', "failed": failed, "by": by},
+               "query": PLACE_Q + ' "<country>"', "failed": failed, "by": by, "registers": registers},
               open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(by), "countries;", sum(len(v) for v in by.values()), "headlines;", len(failed), "failed")
 
