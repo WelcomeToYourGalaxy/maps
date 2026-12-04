@@ -79,3 +79,21 @@ E_X = {1,46,62,113,151,166,177,215,239,268,272,313,493,507,519,549,569,570,579,5
 E_L = {10,15,17,20,25,32,47,51,81,171,174,203,233,255,260,261,266,289,314,318,319,346,381,390,392,403,407,409,423,427,430,444,
        445,452,490,504,527,538,539,547,550,556,561,563,575,581,585,588,596,600,708,715,717,721,726,728,729,735,743,750,758,759,
        760,764,773,783,791,805,809,812,813,825,830}
+
+# Round eighty-one: step e, first batch. mvaudit/H.txt (written once by mvaudit/list_h.py) holds the 430 unclassified changes that
+# fail one of two mechanical tests on borders.json: "grew" (the loser's outline in the year of the change is no smaller than the
+# year before, so the gainer takes land while the loser loses none) and "swap" (the gainer has no earlier outline, the loser none
+# after, and the land is most of the loser: the shape of a renaming). All 430 were read.
+# H_S: the same state under a new name, a union of the same lands, or a dissolution (Norway out of Denmark-Norway, Bavaria into
+#   the German Empire, South Yemen into Yemen, East Germany into the Federal Republic, Curaçao out of the Netherlands Antilles).
+# H_X: the change did not happen: Cornwallis's camp at Yorktown drawn as a British gain, the failed British attack on Buenos
+#   Aires, the Versilia that stayed Tuscan, a Japanese landing on the Fujian coast that withdrew in five months.
+# H_L: a real change with the wrong state named (Thessaloniki taken from Venice, not Byzantium; Qeshm and Ambon taken from
+#   Portugal, not Spain; Białystok and Kraków taken from Prussia and Austria, not from France).
+# H_D: tribute, a protectorate, a lease, a joint occupation, or a wartime occupation under which the country's own government
+#   went on (Britain in Egypt, the Majeerteen treaty with Italy, the Alaska panhandle lease, Oregon held jointly).
+H_S = {56,77,114,142,148,158,163,186,187,197,217,219,223,284,332,340,353,354,357,366,369,404,419,420,422,425,426,427,429}
+H_O = {1}
+H_X = {55,78,88,100,171,185,234,298,322,323,334,409}
+H_L = {5,8,9,74,192,227,228,271,314,324,325,381,389,396}
+H_D = {6,11,45,54,69,80,82,94,101,116,149,150,205,210,226,243,257,265,274,277,278,279,286,352,355,356,374,376,377,385,386,388,395,406}
