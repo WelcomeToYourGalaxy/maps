@@ -30,5 +30,14 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
     o.right = (document.body.innerText.match(/in fact taken from [^).]+/g) || []).slice(0, 2);
     return o;
   });
+  /* round eighty-four: hovering an icon button in a box shows the map's own small box, not the browser's grey tooltip */
+  const tipFor = async (sel) => { await p.hover(sel); await p.waitForTimeout(90);
+    return p.evaluate(() => { const t = document.querySelector('#ttip'); return { on: getComputedStyle(t).display !== 'none', text: t.textContent.trim() }; }); };
+  const r3 = {};
+  for (const sel of ['#detX', '#detStop', '#detWide', '#detMin']) { const g = await tipFor(sel); r3[sel] = g.on && g.text.length > 8 ? g.text.slice(0, 28) : 'NO TIP'; }
+  r3.noNativeTitle = await p.evaluate(() => ['#detX', '#detStop', '#detWide', '#detMin'].every((s) => !document.querySelector(s).title));
+  /* nineteen battles that were stored with positive years belong before the Common Era */
+  r3.trasimene = await p.evaluate(() => { const b = (window.wi.BT || []).find((x) => x.n === 'Battle of Lake Trasimene'); return b ? b.y[0] : null; });
+  console.log('round84', JSON.stringify(r3));
   console.log(JSON.stringify(r, null, 1), JSON.stringify(r2, null, 1)); console.log('errors', JSON.stringify(errs)); await b.close();
 })();
