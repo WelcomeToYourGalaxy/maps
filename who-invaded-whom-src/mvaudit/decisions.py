@@ -97,3 +97,15 @@ H_O = {1}
 H_X = {55,78,88,100,171,185,234,298,322,323,334,409}
 H_L = {5,8,9,74,192,227,228,271,314,324,325,381,389,396}
 H_D = {6,11,45,54,69,80,82,94,101,116,149,150,205,210,226,243,257,265,274,277,278,279,286,352,355,356,374,376,377,385,386,388,395,406}
+
+# Round eighty-five. F.txt (mvaudit/F.txt) lists the 1,045 changes that the weak-signal screen flagged on their geometry alone:
+# [solo] the only change of its year for that pair, [far Nkm] land far from the gainer's other ground, [flood N] the same pair
+# N times over. The flag is not a doubt about the history, so each note was read. Lines 0 to 149 were read in round seventy-eight
+# and nearly all were real. Lines 150 to 429 were read in this round, with two rules written down:
+#   x  the note itself says no transfer took place, or that the record does not support one, or describes a raid whose army left.
+#   d  overlordship changed but the land stayed under its own ruler: tribute, vassalage, a trading fort, a dynasty that survived.
+# Splits of one state into parts stay ordinary, as in rounds seventy-seven and eighty-one.
+F_X = {178, 181, 310, 311, 341, 383, 425}
+F_D = {189, 190, 308, 324, 347, 351, 422}
+F_S = {239, 282, 340}
+F_L = {196, 294}

@@ -38,6 +38,10 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   r3.noNativeTitle = await p.evaluate(() => ['#detX', '#detStop', '#detWide', '#detMin'].every((s) => !document.querySelector(s).title));
   /* nineteen battles that were stored with positive years belong before the Common Era */
   r3.trasimene = await p.evaluate(() => { const b = (window.wi.BT || []).find((x) => x.n === 'Battle of Lake Trasimene'); return b ? b.y[0] : null; });
+  /* round eighty-five: the Tang's gain of Gilgit names the state it really came from */
+  r3.bolu = await p.evaluate(() => { const r = window.wi.MVNAME['750|Tang Dynasty|Tibetan Empire']; return r ? r.l.slice(0, 20) : null; });
+  r3.louis = await p.evaluate(() => { const r = window.wi.MVNAME['1216|Kingdom of France|Kingdom of England']; return r ? r.g.slice(0, 13) : null; });
+  r3.mvnames = await p.evaluate(() => Object.keys(window.wi.MVNAME).length);
   console.log('round84', JSON.stringify(r3));
   console.log(JSON.stringify(r, null, 1), JSON.stringify(r2, null, 1)); console.log('errors', JSON.stringify(errs)); await b.close();
 })();

@@ -697,3 +697,26 @@ Two checks added to `mvaudit/checks.py`: battles dated outside the span of a war
 the war list's years are narrower than the label's use, as with the Crusades past 1291 and the two Nine Years' Wars), and
 battles far from the middle of the war they are listed under (86, every one checked so far a real distant theatre, such as the
 Falklands and Cocos actions of the First World War). `mvaudit/lxcheck.js` holds the link check.
+
+## Round 85
+
+F.txt read to line 429. The list holds the 1,045 changes the weak-signal screen flagged on their geometry alone: the only
+change of its year for that pair, land far from the gainer's other ground, or the same pair over and over. The flag is not a
+doubt about the history, so each note has to be read. Lines 0 to 149 were read in round 78. Lines 150 to 429 were read here,
+with two rules written down. A change is marked `x` where the note itself says no transfer took place, that the record does not
+support one, or that an army raided and left: the Türk raid into Armenia in 629, the Arab force that beat the Byzantine governor
+of Africa in 647 and went home on a tribute, the Mongol wings that crossed Silesia and Opole in 1241 and rode on to Hungary
+within weeks, and three notes that say outright the record shows no change. A change is marked `d` where overlordship changed
+but the land stayed under its own ruler: Tamna's submission to Silla, Smolensk's tribute to the Mongols after they passed it by,
+Cilician Armenia's vassalage, the Georgian princes who accepted Arab overlordship and ruled themselves, the Eshrefids under
+Mongol oversight, the Chandela kings who survived Khalji's raids in their hill forts, and the Portuguese trade agreement with
+Kotte, which the data draws as 12,290 km² held. Splits of one state into parts stay ordinary, as in rounds 77 and 81.
+
+Three marked `s`, the same land under a new name: the Buyids taking over the Abbasid caliphate's government in 945, the Pueblo
+centre moving from Chaco to Aztec, and the Yuan dynasty's 14.5 million km² "gain" from the Mongol Empire in 1294, which was the
+empire's division and the largest false change left on the map.
+
+Two more right names: the Tang took Gilgit in 747 from the kingdom of Lesser Bolü, Tibet's ally, not from Tibet; and the land
+held in England in 1216 went to Prince Louis of France as claimant to the English throne, not to the kingdom of France.
+
+Marked so far: 2,297 of 6,350 (d 769, s 727, l 427, x 343, o 31).

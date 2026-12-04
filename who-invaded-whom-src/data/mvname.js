@@ -332,5 +332,8 @@ WI.mvname = {
 "1992|Czech Republic|Union of Soviet Socialist Republics": { l: "Czechoslovakia" },
 "1992|Slovakia|Union of Soviet Socialist Republics": { l: "Czechoslovakia" },
 "1996|Bosnia and Herzegovina|Republic of Croatia": { l: "the Croat statelet of Herceg-Bosna" },
-"1996|Republic of Croatia|Serbia-Montenegro": { l: "the Republic of Serbian Krajina" }
+"1996|Republic of Croatia|Serbia-Montenegro": { l: "the Republic of Serbian Krajina" },
+/* round eighty-five, from F.txt */
+"750|Tang Dynasty|Tibetan Empire": { l: "the kingdom of Lesser Bolu (Gilgit), Tibet's ally" },
+"1216|Kingdom of France|Kingdom of England": { g: "Prince Louis of France, as claimant to the English throne" }
 };
