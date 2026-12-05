@@ -11,7 +11,7 @@
 :root{
   --black:#0a0a0a;--gold:#d4af37;--gold-light:#f4d03f;--gold-dark:#b8942c;
   --line:rgba(212,175,55,.26);--soft:rgba(212,175,55,.74);--ink:#e8dfc4;--panel:rgba(10,10,10,.95);
-  --pw:620px;--th:150px;--cR:#F2EEE4;--cF:#C7A1BE;
+  --pw:620px;--th:150px;--oh:90px;--cR:#C9A227;--cF:#EBDDB2;--cN:#9C7D4A;
 }
 html,body{height:100%}
 body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--gold);overflow:hidden}
@@ -32,14 +32,23 @@ button{font-family:'Montserrat',sans-serif}
 .pane{position:absolute;z-index:900;background:var(--panel);border:1px solid var(--gold);border-radius:2px;box-shadow:0 10px 36px rgba(0,0,0,.6)}
 
 /* story panel, right side */
-#story{top:12px;right:12px;bottom:calc(var(--th) + 24px);width:min(var(--pw),46vw);max-width:calc(100% - 24px);display:flex;flex-direction:column}
+#story{top:calc(var(--oh) + 20px);right:12px;bottom:calc(var(--th) + 24px);width:min(var(--pw),46vw);max-width:calc(100% - 24px);display:flex;flex-direction:column}
 #story.shut{display:none}
 #sHead{flex:none;display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
 #sChap{flex:1;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);line-height:1.4}
 #sBody{flex:1;min-height:0;padding:1rem 1.2rem 1.1rem}
 #sFoot{flex:none;display:flex;align-items:center;gap:.45rem;padding:.5rem .7rem;border-top:1px solid var(--line)}
 #sPos{flex:1;text-align:center;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-#reopen{position:absolute;z-index:900;top:12px;right:12px;display:none}
+#reopen{position:absolute;z-index:900;top:calc(var(--oh) + 20px);right:12px;display:none}
+#opts{top:12px;right:12px;width:min(var(--pw),46vw);max-width:calc(100% - 24px)}
+#oHead{display:flex;align-items:center;padding:.4rem .6rem;gap:.5rem;cursor:pointer}
+#oHead span{flex:1;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+#oBody{padding:0 .6rem .55rem;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:.35rem .6rem;align-items:center}
+#oBody .kh{margin:0}
+#opts.fold #oBody{display:none}
+#tlGrip{height:9px;cursor:ns-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
+#tlGrip::before{content:"";width:46px;height:3px;border-radius:2px;background:rgba(212,175,55,.45)}
+#tlGrip:hover::before{background:var(--gold)}
 #story.shut ~ #reopen{display:block}
 .when{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 #sBody h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.7rem;font-weight:600;line-height:1.14;margin:.25rem 0 .6rem}
@@ -158,9 +167,7 @@ details.knote[open] summary{margin-bottom:.3rem}
 .maplibregl-popup.tt .maplibregl-popup-content{background:rgba(10,10,10,.95);border:1px solid var(--gold);color:var(--gold-light);font-family:'Montserrat',sans-serif;font-size:.7rem;border-radius:2px;box-shadow:none;padding:.3rem .5rem;line-height:1.35}
 .maplibregl-popup.tt .maplibregl-popup-tip{display:none}
 .maplibregl-popup.tt small{display:block;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-size:.56rem}
-.maplibregl-ctrl-top-right{top:2px;right:2px}
-#stage:has(#story:not(.shut)) .maplibregl-ctrl-top-right{right:calc(min(var(--pw),46vw) + 14px)}
-#stage:has(#story.shut) .maplibregl-ctrl-top-right{top:42px}
+.maplibregl-ctrl-top-right{top:2px;right:calc(min(var(--pw),46vw) + 14px)}
 .wbtn svg{width:17px;height:17px;display:block;margin:auto;stroke:var(--gold);fill:none;stroke-width:1.3}
 .maplibregl-ctrl-group{background:rgba(10,10,10,.92)!important;border:1px solid var(--gold);border-radius:2px!important;box-shadow:none!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)!important}
@@ -208,7 +215,8 @@ details.knote[open] summary{margin-bottom:.3rem}
   #sBody h2{font-size:1.35rem}
   #tlNow{display:none}
   .maplibregl-ctrl-top-right .maplibregl-ctrl-group:has(.maplibregl-ctrl-zoom-in){display:none}
-  #stage:has(#story:not(.shut)) .maplibregl-ctrl-top-right,#stage:has(#story.shut) .maplibregl-ctrl-top-right{right:2px;top:2px}
+  .maplibregl-ctrl-top-right{right:2px;top:calc(var(--oh) + 14px)}
+  #opts{left:auto;width:240px}
 }
 </style>
 </head>
@@ -226,6 +234,12 @@ details.knote[open] summary{margin-bottom:.3rem}
       <div id="kBody" class="sc">
         <div id="chips"></div>
         <p class="khelp" id="kMapped"></p>
+      </div>
+    </div>
+
+    <div id="opts" class="pane">
+      <div id="oHead" title="Fold or unfold this box"><span>Map and reading</span><button class="b q" id="oTog" type="button">&minus;</button></div>
+      <div id="oBody">
         <div class="kh">Background</div>
         <div class="seg" id="basemap">
           <button class="b on" type="button" data-base="atlas">Atlas</button>
@@ -241,6 +255,7 @@ details.knote[open] summary{margin-bottom:.3rem}
         </div>
         <div class="kh">Read</div>
         <div class="seg">
+          <button class="b" id="bIntro" type="button">Introduction</button>
           <button class="b" id="bList" type="button">All entries</button>
           <button class="b" id="bAbout" type="button">About</button>
           <button class="b" id="bMethod" type="button">Method</button>
@@ -248,7 +263,6 @@ details.knote[open] summary{margin-bottom:.3rem}
         </div>
       </div>
     </div>
-
     <div id="story" class="pane shut">
       <div id="sHead"><div id="sChap"></div><button class="b q" id="sShut" type="button" title="Close this box. The button that appears here brings it back.">Close</button></div>
       <div id="sBody" class="sc"></div>
@@ -261,6 +275,7 @@ details.knote[open] summary{margin-bottom:.3rem}
     <button class="b" id="reopen" type="button" title="Bring back the box with the entry or the list">&#8249; Show the reading box</button>
 
     <div id="tl" class="pane">
+      <div id="tlGrip" title="Drag up or down to change the timeline's height"></div>
       <div id="tlBar">
         <div id="tlNow"></div>
         <button class="b q" id="tlMin" type="button">Hide timeline</button>
@@ -273,7 +288,7 @@ details.knote[open] summary{margin-bottom:.3rem}
     <div id="intro" class="pane sc">
       <h2>Did money come with a requirement?</h2>
       <p>A money used to control people comes with a requirement: a tax that can be paid only in it, a law ordering people to accept it, the cancelling of the money they already hold, pay or trade offered in nothing else, a debt counted in it, or the closing of the other ways to live.</p>
-      <p>This map asks that one question of <span id="nAll"></span> cases of a money being created or replaced, from 3000 BCE to today. <b>With a requirement</b> means the record shows that most people had to get the money, take it or pay in it; <b>only for particular acts</b> means a payment was required only of people doing particular things, such as paying a fine, marrying or serving as a soldier; <b>no requirement on record</b> means the sources show nobody who had to. Each answer is also split by whether most people there <b>already depended on money</b> to live or <b>could live without it</b>, feeding and housing themselves from their own land, herds or fishing. <span id="tally"></span></p>
+      <p>This map asks that one question of <span id="nAll"></span> cases of a money being created or replaced, from 3000 BCE to today. <b>With a requirement</b> means the record shows that most people had to get the money, take it or pay in it; <b>only for particular acts</b> means a payment was required only of people doing particular things, such as paying a fine, marrying or serving as a soldier; <b>no requirement on record</b> means the sources show nobody who had to. Monies with no requirement are split by whether most people there <b>already depended on money</b> to live or <b>could live without it</b>, feeding and housing themselves from their own land, herds or fishing. <span id="tally"></span></p>
       <div id="charts"></div>
       <p class="beyond" id="beyond"></p>
       <div class="go">
@@ -301,7 +316,7 @@ const RK = Object.keys(REQ);
 const QK = {
   law: ["A law or order to accept it, or the old money cancelled", "A law or an order made people accept this money, or cancelled, banned or withdrew the money they already had.", "Law or order"],
   tax: ["Taxes or tribute due in it", "Taxes or tribute that most people owed, such as a head tax or a land tax, had to be paid in this money, so everyone who owed them had to get hold of it.", "Taxes or tribute"],
-  pay: ["Pay or trade offered in nothing else, to people who needed money to live", "Soldiers, workers or suppliers were paid in this money and offered nothing else, or the buying and selling that people relied on ran only in it while others controlled its supply. The people concerned could not feed and house themselves without money. This counts only where it tied the hands of most people where the money was used, as in a company town or a besieged city.", "Nothing else offered"],
+  pay: ["Pay or trade offered in nothing else", "Soldiers, workers or suppliers were paid in this money and offered nothing else, or the buying and selling that people relied on ran only in it while others controlled its supply. The people concerned could not feed and house themselves without money. This counts only where it tied the hands of most people where the money was used, as in a company town or a besieged city.", "Nothing else offered"],
   debt: ["Debts counted in it", "What people owed was counted in this money by the body they owed it to, or by the body that kept the accounts.", "Debts counted in it"],
   shut: ["The other ways to live closed off", "Land, trade or goods that had let people live without this money were taken, banned or put under one company's control.", "Other ways to live closed"]
 };
@@ -1414,16 +1429,15 @@ const CTX = {
   changed: ["Changed a money already in use", "No new money: the rules of a money already in use were changed, such as its metal content, what it could be exchanged for or who issued it."]
 };
 const CK = Object.keys(CTX);
-/* The five answers, which split the requirement answers by whether most people where the money was used already depended on money to live (field dp) */
+/* The four answers; the answer with no requirement is split by whether most people where the money was used already depended on money to live (field dp) */
 const ANS = {
-  reqd: ["With a requirement, to people dependent on money", "The record shows that most people had to get this money, take it or pay in it, and most people where it was used already depended on money to live: they bought their food and shelter or lived on wages."],
-  reqn: ["With a requirement, to people who could live without money", "The record shows that most people had to get this money, take it or pay in it, although most of them fed and housed themselves from their own land, herds, gardens or fishing. The requirement made them need the money."],
+  req: ["With a requirement", REQ.req[1]],
   occ: ["With a requirement only for particular acts", REQ.occ[1]],
   free: ["No requirement on record, to people dependent on money", "The sources used here show no requirement in this money, and most people where it was used already depended on money to live."],
   nd: ["No requirement, to people who could live without money", "The sources used here show no requirement in this money, and most people where it was used fed and housed themselves without money, so nothing made them need it."]
 };
 const AK = Object.keys(ANS);
-EV.forEach((e) => { e.a = e.r === "req" ? (e.dp ? "reqd" : "reqn") : e.r === "occ" ? "occ" : e.r === "nd" || !e.dp ? "nd" : "free"; });
+EV.forEach((e) => { e.a = e.r === "req" ? "req" : e.r === "occ" ? "occ" : e.r === "nd" || !e.dp ? "nd" : "free"; });
 /* S.offN = hidden answers (req, free); S.off = hidden kinds of requirement and outcomes */
 const S = { cur: -1, off: new Set(), offN: new Set(), offK: new Set(), offC: new Set(), list: false, base: "atlas", proj: "globe", kn: false };
 const small = () => window.innerWidth <= 820;
@@ -1435,8 +1449,8 @@ const OCC = ["Required only for particular acts, such as a fine, a marriage or a
 const NODEP = ["Offered as pay or trade to people who could live without money", "This money was offered as pay or used in trade, but the people who took it could feed and house themselves without money, and nothing else required it."];
 /* Notes beside the entries, not counted in the totals: places where officials said what a tax payable only in their money was for, and where refusal was met with force. [group, date, title, place, [lat, lon], text, sources] */
 const NG = {
-  said: ["Officials said what it was for", "Places where the people who designed a tax payable only in a colonial money said in their own words what it was for. Click a mark to read what was said. These notes sit beside the entries and are not counted in the totals.", "#8FA6BC"],
-  force: ["Refusal was met with force", "Places where people who refused a tax payable only in a colonial money were met with troops. Click a mark to read what happened. These notes sit beside the entries and are not counted in the totals.", "#B9787A"]
+  said: ["Officials said what it was for", "Places where the people who designed a tax payable only in a colonial money said in their own words what it was for. Click a mark to read what was said. These notes sit beside the entries and are not counted in the totals.", "#B9B4A4"],
+  force: ["Refusal was met with force", "Places where people who refused a tax payable only in a colonial money were met with troops. Click a mark to read what happened. These notes sit beside the entries and are not counted in the totals.", "#8A5E4E"]
 };
 const NGK = Object.keys(NG);
 const NOTES = [
@@ -1478,7 +1492,7 @@ const EXTRA_SRC = [
   ["Wikipedia: Dawes Act", W + "Dawes_Act"],
   ["Wikipedia: Salt March", W + "Salt_March"]];
 const shown = () => EV.filter((e) => !S.offN.has(e.a) && !S.off.has(sub(e)) && !S.offC.has(e.c));
-const col = (a) => a === "reqd" || a === "req" ? "var(--cR)" : a === "reqn" || a === "nd" ? "var(--cN)" : "var(--cF)";
+const col = (a) => a === "req" ? "var(--cR)" : a === "nd" ? "var(--cN)" : "var(--cF)";
 /* a solid dot is a money that came with a requirement, a ring is one with no requirement on record */
 const dot = (a) => a === "free" ? '<i class="h" style="color:var(--cF)"></i>' : a === "occ" ? '<i class="h o" style="color:var(--cF)"></i>' : a === "nd" ? '<i class="h" style="color:var(--cN)"></i>' : a === "reqn" ? '<i style="background:var(--cN)"></i>' : '<i style="background:var(--cR)"></i>';
 const cnt = (f) => EV.filter(f).length;
@@ -1488,11 +1502,11 @@ const pre = (r) => cnt((e) => e.y[0] < 1900 && (!r || e.r === r));
 
 /* Marker colours for each background, picked to stand out on it: [ring for no requirement on record, unused, dot for came with a requirement, outline] */
 const PAL = {
-  land:     ["#A3B18A", "#7FB0B8", "#D9CFBA", "#0B0F14"],
-  night:    ["#C4A9D6", "#8EC3DE", "#EFE8DA", "#02040C"],
-  atlas:    ["#C7A1BE", "#8FC4DA", "#F2EEE4", "#10141A"],
-  jurassic: ["#D7C7E3", "#9FD0E0", "#F1E9DA", "#12160E"],
-  hell:     ["#A9B8A0", "#9DB8CC", "#E8DCCB", "#0A0405"]
+  land:     ["#E8D8A8", "#A98A55", "#D4AF37", "#0B0F14"],
+  night:    ["#F0E3BA", "#B7975E", "#E0BE52", "#02040C"],
+  atlas:    ["#EBDDB2", "#9C7D4A", "#C9A227", "#14110B"],
+  jurassic: ["#ECDDB0", "#A68757", "#D6B142", "#12160E"],
+  hell:     ["#E6D7AB", "#A3855A", "#D2B04A", "#0A0405"]
 };
 
 /* ---------------------------------------------------------------- stars beyond the edge of the world */
@@ -1732,7 +1746,8 @@ const style = {
   },
   layers: [
     { id: "land-edge", type: "line", source: "land", paint: { "line-color": "#4A4F55", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.35, 6, 0.9], "line-opacity": 0.75 } },
-    { id: "ev-glow", type: "circle", source: "ev", filter: pin(-1), paint: { "circle-radius": 15, "circle-color": "#F2EEE4", "circle-opacity": 0.22, "circle-blur": 0.7, "circle-pitch-alignment": "map" } },
+    { id: "ev-glow", type: "circle", source: "ev", filter: pin(-1), paint: { "circle-radius": 15, "circle-color": "#E6C766", "circle-opacity": 0.28, "circle-blur": 0.7, "circle-pitch-alignment": "map" } },
+    { id: "ev-halo", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 6.2, 6, 8.4], "circle-color": "#000000", "circle-opacity": 0.42, "circle-blur": 0.55, "circle-pitch-alignment": "map" } },
     { id: "ev", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 6.5], "circle-color": "#D9CFBA", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 1.6, "circle-pitch-alignment": "map" } },
     { id: "ev-in", type: "circle", source: "ev", filter: ["==", ["get", "r"], "occ"], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 6, 2.3], "circle-color": "#F2EEE4", "circle-pitch-alignment": "map" } },
     { id: "nt", type: "circle", source: "notes", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 5.5], "circle-color": ["match", ["get", "g"], "force", NG.force[2], NG.said[2]], "circle-stroke-color": "#0B0F14", "circle-stroke-width": 2.2, "circle-pitch-alignment": "map" } }
@@ -1786,8 +1801,8 @@ function setBase(kind) {
   document.querySelectorAll("#basemap .b").forEach((x) => x.classList.toggle("on", x.dataset.base === kind));
   if (!ready) return;
   addBase(kind); showBase();
-  map.setPaintProperty("ev", "circle-color", ["case", isFree, P[3], ["match", ["get", "a"], "reqn", P[1], P[2]]]);
-  map.setPaintProperty("ev", "circle-stroke-width", ["case", isFree, 2.6, 1.6]);
+  map.setPaintProperty("ev", "circle-color", ["case", isFree, P[3], P[2]]);
+  map.setPaintProperty("ev", "circle-stroke-width", ["case", isFree, 2.1, 1.1]);
   map.setPaintProperty("ev-in", "circle-color", P[2]);
   paint();
 }
@@ -1873,7 +1888,14 @@ function buildTl() {
   tr.addEventListener("click", (ev) => { if (moved) return; const b = ev.target.closest(".bar"); if (b) { open(+b.dataset.id); } });
   setTh();
 }
-function setTh() { document.documentElement.style.setProperty("--th", $("#tl").offsetHeight + "px"); }
+function setTh() { document.documentElement.style.setProperty("--th", $("#tl").offsetHeight + "px"); document.documentElement.style.setProperty("--oh", $("#opts").offsetHeight + "px"); }
+/* drag the top edge of the timeline to make it taller or shorter */
+(() => { const g = $("#tlGrip"); let y0 = 0, h0 = 0, on = false;
+  g.addEventListener("pointerdown", (ev) => { on = true; y0 = ev.clientY; h0 = $("#tlScroll").offsetHeight; g.setPointerCapture(ev.pointerId); if ($("#tl").classList.contains("min")) $("#tlMin").click(); });
+  g.addEventListener("pointermove", (ev) => { if (!on) return; const max = $("#stage").clientHeight * 0.75, hh = Math.max(50, Math.min(max, h0 + y0 - ev.clientY));
+    const s = $("#tlScroll"); s.style.maxHeight = hh + "px"; s.style.height = hh + "px"; setTh(); });
+  g.addEventListener("pointerup", () => { on = false; });
+})();
 
 /* ---------------------------------------------------------------- key */
 function buildKey() {
@@ -1945,7 +1967,7 @@ function paint() {
   if (ready) {
     const visR = AK.filter((r) => !S.offN.has(r)), visS = QKS.concat(["free", "nodep", "occ"]).filter((s) => !S.off.has(s)), cur = S.cur, P = PAL[S.base];
     const visC = CK.filter((c) => !S.offC.has(c)), fl = ["all", ["in", ["get", "a"], ["literal", visR]], ["in", ["get", "s"], ["literal", visS]], ["in", ["get", "c"], ["literal", visC]]];
-    map.setFilter("ev", fl); map.setFilter("ev-in", fl.concat([["==", ["get", "r"], "occ"]]));
+    map.setFilter("ev", fl); map.setFilter("ev-halo", fl); map.setFilter("ev-in", fl.concat([["==", ["get", "r"], "occ"]]));
     map.setPaintProperty("ev-in", "circle-opacity", cur < 0 ? 1 : ["case", isCur0(cur), 1, 0.5]);
     map.setFilter("ev-glow", pin(cur >= 0 && shown().includes(EV[cur]) ? cur : -1));
     const isCur = pin(cur);
@@ -1953,7 +1975,7 @@ function paint() {
     map.setPaintProperty("ev", "circle-opacity", cur < 0 ? 1 : ["case", isCur, 1, 0.5]);
     map.setPaintProperty("ev", "circle-stroke-opacity", cur < 0 ? 1 : ["case", isCur, 1, 0.5]);
     const ring = ["case", ["==", ["get", "a"], "nd"], P[1], P[0]];
-    map.setPaintProperty("ev", "circle-stroke-color", cur < 0 ? ["case", isFree, ring, P[3]] : ["case", isFree, ring, isCur, "#F2EEE4", P[3]]);
+    map.setPaintProperty("ev", "circle-stroke-color", cur < 0 ? ["case", isFree, ring, P[3]] : ["case", isFree, ring, isCur, "#FFF6DA", P[3]]);
     map.setLayoutProperty("ev", "circle-sort-key", ["case", isCur, 1, 0]);
   }
   document.querySelectorAll("#tlTrack .bar").forEach((b) => { b.classList.toggle("cur", +b.dataset.id === S.cur); b.classList.toggle("hid", S.offN.has(b.dataset.r) || S.off.has(b.dataset.s) || S.offC.has(b.dataset.c)); });
@@ -1989,7 +2011,7 @@ function list() {
   AK.forEach((r) => {
     const es = shown().filter((e) => e.a === r); if (!es.length) return;
     h += '<div class="grp">' + esc(ANS[r][0]) + " (" + es.length + ')</div><p class="pclaim">' + esc(ANS[r][1]) + "</p>";
-    (r === "reqd" || r === "reqn" ? QKS : [null]).forEach((s) => {
+    (r === "req" ? QKS : [null]).forEach((s) => {
       const g = s ? es.filter((e) => sub(e) === s) : es; if (!g.length) return;
       h += (QK[s] ? '<p class="pclaim lead">' + esc(QK[s] ? QK[s][0] : NODEP[0]) + " (" + g.length + ")</p>" : "") + g.map((e) => '<div class="row" data-id="' + e.id + '" title="' + esc(ANS[e.a][0]) + '">' + dot(e.a) + "<em>" + esc(e.y[0] < 0 ? yl(e.y[0]) : e.y[0] === e.y[1] ? String(e.y[0]) : e.y[0] + "–" + e.y[1]) + "</em><span>" + esc(e.t) + "</span></div>").join("");
     });
@@ -2015,7 +2037,7 @@ const NR = EV.filter((e) => e.nr);
 $("#about").innerHTML = X + "<h2>About this map</h2>" +
   "<p>The map asks one question: when a money was created, or replaced another, did it come with a requirement? The answer is a measure of how far money has been a means of control and how far a convenience. A convenience can be left alone by anyone it does not help, and a money that comes with a requirement cannot.</p>" +
   "<p>Each dot is a dated case of a currency being created or replacing another. A solid dot came with a requirement. A ring has no requirement on record. Each entry gives the dates, sums and names from its sources in one paragraph, and a closing paragraph sums the case up and states the requirement.</p>" +
-  "<h3>The five answers</h3><ul>" + AK.map((r) => "<li><b>" + esc(ANS[r][0]) + ".</b> " + esc(ANS[r][1]) + "</li>").join("") + "</ul>" +
+  "<h3>The four answers</h3><ul>" + AK.map((r) => "<li><b>" + esc(ANS[r][0]) + ".</b> " + esc(ANS[r][1]) + "</li>").join("") + "</ul>" +
   "<h3>What the requirement was</h3><ul>" + QKS.map((q) => "<li><b>" + esc(QK[q][0]) + ".</b> " + esc(QK[q][1]) + "</li>").join("") + "</ul>" +
   "<p>An entry can show more than one kind. It is counted under the main one, and its box lists them all.</p>" +
   "<h3>Why the map does not sort by where money came from</h3>" +
@@ -2034,10 +2056,10 @@ $("#about").innerHTML = X + "<h2>About this map</h2>" +
     ["Marten Scheffer, Luke Kemp and others, The vulnerability of aging states: a survival analysis across premodern societies (PNAS, 2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691336/"],
     ["Santa Fe Institute: Aging societies more vulnerable to collapse (2023)", "https://www.eurekalert.org/news-releases/1009931"]]) +
   "<h3>What is on the map</h3><ul>" +
-  "<li><b>The dots</b> are the " + EV.length + " entries. A solid dot came with a requirement, a ring with a dot in the middle was required only for particular acts, and a plain ring has no requirement on record. Cream solid dots and rose rings mark money among people already dependent on money; blue solid dots and blue rings mark money among people who could live without it. The box at the top left gives the five answers, the kinds of requirement and how each money arose, with counts and percentages that follow whatever is shown. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
+  "<li><b>The dots</b> are the " + EV.length + " entries, in shades of gold. A solid gold dot came with a requirement, a pale ring with a gold centre was required only for particular acts, a pale ring has no requirement among people dependent on money, and a bronze ring has no requirement among people who could live without money. The stone-grey and brick-brown dots are the notes beside the entries. The box at the top left gives the four answers, the kinds of requirement and how each money arose, with counts and percentages that follow whatever is shown. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
   "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
   "<li><b>The opening box</b> gives the count by period and the kinds of requirement. Resting the pointer on the taxes line or on the other-ways-to-live line, there or in the box at the top left, shows an example of how that kind of requirement was used.</li>" +
-  "<li><b>The blue-grey and rose-brown dots</b> mark notes beside the entries: places where officials said what a tax in their money was for, and places where refusal was met with force. Each group can be hidden or shown in the box at the top left. They are not counted in the totals.</li></ul>" +
+  "<li><b>The stone-grey and brick-brown dots</b> mark notes beside the entries: places where officials said what a tax in their money was for, and places where refusal was met with force. Each group can be hidden or shown in the box at the top left. They are not counted in the totals.</li></ul>" +
   "<h3>How to use it</h3><ul>" +
   "<li><b>Click a dot or a timeline bar</b> to open that entry. The map moves to it and the timeline scrolls to its date.</li>" +
   "<li><b>Earlier and Later</b>, at the bottom of the entry box, move to the previous or next entry by date. The left and right arrow keys do the same.</li>" +
@@ -2047,12 +2069,12 @@ $("#about").innerHTML = X + "<h2>About this map</h2>" +
 
 $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<h3>What counts as an entry</h3><p>An entry is a dated record of a currency coming into being for the first time, or of one currency replacing another. A money spreading from one region to another is not an entry unless it replaced a money already in use there.</p>" +
-  "<h3>The one test</h3><p>Every entry gets one of five answers, judged from the record of the money's creation or replacement as given in that entry's sources.</p><ul>" +
+  "<h3>The one test</h3><p>Every entry gets one of four answers, judged from the record of the money's creation or replacement as given in that entry's sources.</p><ul>" +
   "<li><b>Came with a requirement:</b> at least one of these is on record. " + QKS.map((q) => esc(QK[q][1])).join(" ") + "</li>" +
   "<li><b>Required only for particular acts:</b> a payment in the money was required, but only of people doing particular things, such as paying a fine, marrying, settling a killing, carrying certain goods or serving as a soldier, so it did not reach most people in their everyday lives.</li>" +
   "<li><b>No requirement on record:</b> none of these appears in the sources used. That covers two situations: sources that say outright that people used the money by choice, and sources that say nothing either way. The entry says which.</li>" +
-  "</ul><p>The answers with a requirement and with none are each split in two by whether most people where the money was used already depended on money to live.</p>" +
-  "<h3>Dependence on money</h3><p>Each entry is judged by one rule, from its own text and from what kind of economy it arose in. People could live without money where most of them fed and housed themselves from their own land, herds, gardens, fishing or hunting, or lived on rations, even if traders, courts and armies used the money; that covers nearly every entry before 1800, and later entries in largely farming countries and colonies. People depended on money where most of them bought their food and shelter or lived on wages: in cities, company towns, besieged towns and industrial and modern economies. The judgement is the map's, not the sources', and it is approximate for countries partway between the two, such as the United States in the 1860s or the Soviet Union in the 1940s. Currently " + cnt((e) => e.dp && e.a !== "occ") + " entries are counted as among people dependent on money and " + cnt((e) => !e.dp && e.a !== "occ") + " among people who could live without it. The " + T.occ + " entries required only for particular acts are not split.</p>" +
+  "</ul><p>The answer with no requirement is split in two by whether most people where the money was used already depended on money to live.</p>" +
+  "<h3>Dependence on money</h3><p>Each entry is judged by one rule, from its own text and from what kind of economy it arose in. People could live without money where most of them fed and housed themselves from their own land, herds, gardens, fishing or hunting, or lived on rations, even if traders, courts and armies used the money; that covers nearly every entry before 1800, and later entries in largely farming countries and colonies. People depended on money where most of them bought their food and shelter or lived on wages: in cities, company towns, besieged towns and industrial and modern economies. The judgement is the map's, not the sources', and it is approximate for countries partway between the two, such as the United States in the 1860s or the Soviet Union in the 1940s. Of the entries with no requirement on record, " + T.free + " are counted as among people dependent on money and " + T.nd + " among people who could live without it. Entries with a requirement, and those required only for particular acts, are not split.</p>" +
   "<p>The paragraph of each entry also records who profited and who bore the loss, and those facts do not change the answer. A money with no requirement could still enrich its issuer, as the London goldsmiths' receipts and Tether did, and a requirement was sometimes used to end an inflation, as in Brazil in 1994.</p>" +
   "<h3>How each money arose</h3><p>Each entry is also sorted by what was in use where the money appeared, judged from the entry's own text and sources. This sort is a judgement and does not change the answer to the main question.</p><ul>" + CK.map((c) => "<li><b>" + esc(CTX[c][0]) + " (" + cnt((e) => e.c === c) + ").</b> " + esc(CTX[c][1]) + "</li>").join("") +
   "<li>Where an entry's sources say nothing about earlier money, it is counted as the first money where none was in use, unless another entry on the map shows money already in use there, as Lydia's coins do for the Persian daric. Goods that people bartered, such as grain and cloth, are not counted as money already in use unless a source calls them currency.</li></ul>" +
@@ -2110,6 +2132,8 @@ document.addEventListener("click", (ev) => { if (ev.target.matches("[data-x]")) 
 $("#veil").addEventListener("click", unfull);
 $("#bAbout").onclick = () => full("#about");
 $("#bMethod").onclick = () => full("#method");
+$("#bIntro").onclick = () => full("#intro");
+$("#oHead").onclick = (ev) => { if (ev.target.closest("#oBody")) return; const f = $("#opts").classList.toggle("fold"); $("#oTog").innerHTML = f ? "+" : "&minus;"; setTh(); };
 $("#bPlan").onclick = () => { full("#about"); const t = $("#planned"); $("#about").scrollTop = t.offsetTop - 16; };
 $("#bList").onclick = list;
 $("#bWorld").onclick = world;
@@ -2128,7 +2152,7 @@ window.addEventListener("resize", setTh);
 
 /* ---------------------------------------------------------------- the opening box: every figure is counted from the entries */
 $("#nAll").textContent = T.all;
-$("#tally").textContent = T.req + " (" + pct(T.req) + "%) came with a requirement: " + T.reqd + " to people dependent on money and " + T.reqn + " to people who could live without it. " + T.occ + " (" + pct(T.occ) + "%) were required only for particular acts. " + (T.free + T.nd) + " (" + pct(T.free + T.nd) + "%) had no requirement on record: " + T.free + " among people dependent on money and " + T.nd + " among people who could live without it. Before 1900, " + pre("req") + " of " + pre() + " (" + pct(pre("req"), pre()) + "%) came with a requirement, " + cnt((e) => e.y[0] < 1900 && e.a === "reqn") + " of them to people who could live without money.";
+$("#tally").textContent = T.req + " (" + pct(T.req) + "%) came with a requirement. " + T.occ + " (" + pct(T.occ) + "%) were required only for particular acts. " + (T.free + T.nd) + " (" + pct(T.free + T.nd) + "%) had no requirement on record: " + T.free + " among people dependent on money and " + T.nd + " among people who could live without it. Before 1900, " + pre("req") + " of " + pre() + " (" + pct(pre("req"), pre()) + "%) came with a requirement.";
 const PERIODS = [["Before 1500", -1e9, 1499], ["1500 to 1899", 1500, 1899], ["1900 to 1979", 1900, 1979], ["1980 to today", 1980, 1e9]];
 const ROWC = (es) => { const a = es.length;
   return '<td class="n">' + a + "</td>" + AK.map((k) => { const v = es.filter((e) => e.a === k).length; return '<td class="n">' + v + " (" + pct(v, a) + "%)</td>"; }).join(""); };
@@ -2149,10 +2173,10 @@ $("#charts").addEventListener("mouseover", (ev) => {
 });
 $("#charts").addEventListener("mouseout", (ev) => { if (!ev.relatedTarget || !ev.relatedTarget.closest || !ev.relatedTarget.closest("tr[data-q]")) $("#ktip").style.display = "none"; });
 $("#beyond").innerHTML = "<b>Beyond the map.</b> By amount, 98 to 99 percent of the money in use today is in national currencies, which come with requirements. Examples from the map: in Germany taxes are due in euros and wages must by law be paid in euros; United States notes were made legal tender for debts in 1862; India cancelled 86 percent of its cash in one evening in 2016. By number of separate monies the published counts point the other way: roughly 14,000 with no requirement on record, nearly all of them local schemes and cryptocurrencies started after 1980 or in a crisis, against 568 official currencies since 1850. No study has counted every money ever made.";
-$("#kMapped").textContent = "A solid dot came with a requirement; a ring with a dot was required only for particular acts; a plain ring has none on record. Blue marks people who could live without money. Rest the pointer on a line to see what it means; click it to hide or show its dots.";
+$("#kMapped").textContent = "Solid gold: with a requirement. Pale ring with a gold centre: only for particular acts. Pale ring: no requirement, among people dependent on money. Bronze ring: no requirement, among people who could live without it. Rest the pointer on a line to see what it means; click it to hide or show its dots.";
 setBase(S.base);
 buildKey(); buildTl(); paint();
-if (small()) { $("#key").classList.add("fold"); $("#kTog").innerHTML = "+"; $("#tl").classList.add("min"); $("#tlMin").textContent = "Show timeline"; setTh(); }
+if (small()) { $("#opts").classList.add("fold"); $("#oTog").innerHTML = "+"; $("#key").classList.add("fold"); $("#kTog").innerHTML = "+"; $("#tl").classList.add("min"); $("#tlMin").textContent = "Show timeline"; setTh(); }
 $("#veil").style.display = "block";
 </script>
 </body>
