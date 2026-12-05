@@ -44,6 +44,9 @@ kk = keysF()
 for st, c in zip((F_S, F_X, F_L, F_D), 'sxld'):
     for i in st: put(kk[i], c)
 assert not (F_S & F_X) and not ((F_S | F_X) & (F_L | F_D)) and not (F_L & F_D)
+# round eighty-six: the note screen over the changes nobody had looked at (mvaudit/screen_notes.py); keys, not line numbers
+for st, c in ((G_S, 's'), (G_X, 'x'), (G_L, 'l'), (G_D, 'd')):
+    for k in st: put(k, c)
 for k, t in W.items():
     if k in XL or k in K: continue
     bd = ' '.join(s for s in re.findall(r'[^.]*\.', t) if re.search(r'border data|record|relabel', s, re.I))

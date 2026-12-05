@@ -36,6 +36,28 @@ WI.stlabel = {
 "Spanish Nationalists": "This is the border data's name for the side led by Franco in the civil war of 1936 to 1939.",
 "Nalyvaiko Uprising": "This is the border data's name for a Cossack and peasant rising of 1594 to 1596, not a state. Its outline is far wider than what the rebels held.",
 "Panthay Rebellion": "This is the border data's name for the Muslim-led state at Dali in Yunnan, 1856 to 1873.",
+/* round eighty-five: more of the border data's collective and colonial labels, met while reading mvaudit/F.txt */
+"New France": "This is the border data's name for all French land in the Americas, drawn as one state. It covers Canada, Louisiana, Saint-Domingue and the French Caribbean islands, which were separate colonies under separate governors.",
+"Portuguese Colonies": "This is the border data's name for Portuguese holdings overseas, drawn as one state. Each was a separate fort, port or captaincy.",
+"Portuguese Empire": "This is the border data's name for all Portuguese land overseas, drawn as one state.",
+"Spanish Empire": "This is the border data's name for all Spanish land overseas, drawn as one state, alongside a separate Kingdom of Spain for the peninsula.",
+"First French colonial empire": "This is the border data's name for French land overseas before 1814, drawn as one state.",
+"Dutch East India Company": "The company was a chartered trading company with its own armies and treaties, not a state. The border data draws its forts and territories as one.",
+"British East India Company": "The company was a chartered trading company with its own army, not a state. The border data draws its holdings in India as one.",
+"French India": "This is the border data's name for the separate French trading towns in India \u2014 Pondicherry, Chandernagore, Mahe, Yanam and Karikal \u2014 drawn as one state.",
+"Danish India": "This is the border data's name for Denmark's separate trading posts in Asia, drawn as one state.",
+"Jesuit Reducciones": "These were thirty mission towns of the Society of Jesus among the Guaran\u00ed, under Spanish sovereignty. They were not a state, though they had their own workshops and militia.",
+"Khanates of the Caucasus": "This is the border data's name for the separate khanates of the eastern Caucasus \u2014 Baku, Derbent, Shaki, Ganja and others \u2014 drawn as one state.",
+"Ceylon kingdoms": "This is the border data's name for the separate Sinhala and Tamil kingdoms of the island, drawn as one state.",
+"Albanian Principalities": "This is the border data's name for the separate Albanian lordships of the Balshas, Thopias, Kastriotis and others, drawn as one state.",
+/* round eighty-six, from the second half of mvaudit/F.txt */
+"East Africa Protectorate": "This is the border data's name for several separate British territories in Africa, drawn as one state. The East Africa Protectorate was Kenya's own name before 1920; the data also uses it for Nyasaland, Northern and Southern Rhodesia and Bechuanaland, which were never part of it.",
+"Mexicans": "This is the border data's name for the Mexican insurgents of 1810 to 1821, who had no single government. Hidalgo's and Morelos's risings were separate.",
+"Afghanistan Mujahideen": "This is the border data's name for the rival commanders who took Kabul in 1992 and then fought each other. They were never one state.",
+"Syrian Mujahideen": "This is the border data's name for the rebel and jihadist groups fighting the Syrian government, which fought each other as well.",
+"Russian-occupied territories": "This is the border data's name for land held by Russian or Russian-backed forces outside Russia's own borders, drawn as one state.",
+"Anti-Kuomintang Coalition": "This is the border data's name for the generals who turned on Chiang Kai-shek in 1930, each with his own army.",
+"Chinese Communists": "This is the border data's name for the Communist base areas, which were separate and far apart.",
 "English Colonial Empire": "This is the border data's name for all English land overseas before 1707, drawn as one state.",
 "British Colonial Empire": "This is the border data's name for all British land overseas, drawn as one state."
 };
