@@ -8,6 +8,7 @@ WI.evfall = {
 justinian_reconquest: { falls: [{ s: "Vandal Kingdom", y: 534, t: "Gelimer surrenders to Belisarius and the Vandal kingdom ends" }, { s: "Ostrogothic Kingdom", y: 553, t: "The last Gothic army is beaten near Vesuvius" }] },
 mali_empire: { falls: [{ s: "Sosso Empire", y: 1235, t: "Sundiata defeats Sumanguru at Kirina and Sosso is destroyed" }] },
 boer_wars: { falls: [{ s: "South African Republic", y: 1900, t: "Pretoria is taken; the Transvaal is annexed and becomes a British colony in 1902" }, { s: "Free Orange State", y: 1900, t: "Bloemfontein is taken; the Orange Free State is annexed and becomes a British colony in 1902" }] },
+lombards_italy: { falls: [{ s: "Kingdom of the Gepids", y: 567, t: "The Lombards and Avars destroy the Gepid kingdom; King Cunimund is killed" }] },
 aksum_himyar: { falls: [{ s: "Himyarite Kingdom", y: 525, t: "Kaleb's army kills King Yusuf and takes Zafar; Himyar comes under Aksum" }] },
 maya_conquest: { falls: [{ s: "Itza Mayans", y: 1697, t: "Spanish soldiers storm Nojpetén, the last independent Maya kingdom" }] },
 maratha_mughal: { falls: [{ s: "Bijapur Sultanate", y: 1686, t: "Aurangzeb's army takes Bijapur after a long siege" }, { s: "Golconda Sultanate", y: 1687, t: "Golconda falls after an eight-month siege" }] },

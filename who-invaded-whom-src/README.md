@@ -987,3 +987,29 @@ South Asia, East Asia) and spread across periods:
   the sentences not looked up are listed at the top of data/events16.js.
 - tests/t26.js (new, a copy of t25 for the new ids): the six open with all sections, play with a route, pins and a figure group, and
   carry their ties; pictures in tests/r92_*.png. Tests t2 (all 191 accounts open, no errors), t20, t24, t25 and t26 pass.
+
+## Round 93: widening the map, fourth batch
+
+data/events17.js adds six accounts, 197 in all:
+- lombards_italy: the Gepids destroyed (567), the crossing into Italy (568), Pavia (572), Rothari (643), Ravenna (751), Pippin (754,
+  756) and Charlemagne at Pavia (774) (conquest). Tied to thirteen changes: Gepids (567), the Avars taking Pannonia (569), the Lombard
+  gains from the Eastern Romans (569 to 751) and the Papal States' gains (757, 763). Left out: the 587 and 741 to 755 duchy records (s
+  or d; 750 Byzantine from Lombards is a back-and-forth of the border data), 775 Franks (held by charlemagne). Brings down the Gepids
+  (567).
+- teotihuacan_maya: Siyaj K'ahk' at Tikal (378), Tikal's defeat (562), Dos Pilas, and Tikal's victory over Calakmul (695) (war). No
+  change tied: the border data draws the Maya lowlands as one "Mayan City-States" record.
+- ming_vietnam: the Ming conquest (1406 to 1407), Jiaozhi, the Lam Sơn rising (1418), Chi Lăng (1427), Lê Lợi crowned (1428)
+  (conquest). Tied to 1407 Ming from Đại Việt and 1429 Lê from Ming. No state falls: the border data's Đại Việt record runs on to 1833.
+- war_of_pacific: Antofagasta (1879) to the truce with Bolivia (1884) (war). Tied to 1880 Chile from Peru, 1885 Peru from Chile (the end
+  of the occupation) and 1905 Chile from Bolivia (the treaty of 1904). The 1904 and 1929 treaties are told in the text, not drawn as
+  stops, since they fall after the account's years.
+- adwa_1896: Massawa (1885), Wuchale (1889), Amba Alagi, Mekele and Adwa (1896), the Treaty of Addis Ababa (war). No change tied: the
+  only candidate, 1890 Italian Africa from Ethiopia, belongs to scramble_africa.
+- balkan_wars: the First and Second Balkan Wars, 1912 to 1913 (war). Tied to eleven changes: the five Ottoman losses of 1912 and the six
+  changes of 1913. Left out: 1912 Bulgaria from Serbia (l), 1911 Montenegro (s).
+- Kinds, figures (EFIG: swordman, pikeman, guards, iron-hulled-warship, walking-scout, cannon), scenes, evmv and evfall as before; every
+  tied key checked against borders.json; every from/to link checked against the account ids.
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 4 December 2026; sources and unchecked
+  sentences listed at the top of data/events17.js.
+- tests/t27.js (new, a copy of t26 for the new ids); pictures in tests/r93_*.png. Tests t2 (197 accounts, no errors), t20, t24, t26 and
+  t27 pass.
