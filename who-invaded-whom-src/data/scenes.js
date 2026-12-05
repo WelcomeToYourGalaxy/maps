@@ -13,6 +13,12 @@
    leaders and forces: the words in the card shown on pointing at a movement.
    Written from model knowledge; not checked against sources. */
 WI.sc = {
+kush_egypt: ["0.1:b 0.2:s! 0.3:f! 0.4:t 1.0:c 1.1:k! 1.3:c 1.4:f 2.0:c 2.1:f 2.2:x!", "AFC", "Piye, Shabaka, Taharqa, Tantamani; on the other side Tefnakht and Bakenranef of Sais, and the Assyrian kings Esarhaddon and Ashurbanipal", "Nubian archers and foot soldiers, chariots, and boats on the Nile"],
+peloponnesian_war: ["0.1:b 0.2:x 0.3:p! 1.1:f! 1.2:b 1.3:m! 2.1:b! 3.0:n 3.2:b! 3.3:t!", "FFA", "Archidamus, Brasidas and Lysander for Sparta; Pericles, Cleon, Nicias and Alcibiades for Athens; Cyrus the Younger for Persia", "Hoplites, citizen foot soldiers in bronze armour with spear and round shield; fleets of oared warships, triremes"],
+magyar_conquest: ["0.0:d 0.2:f 0.3:f 0.4:b! 1.1:b 1.2:x 1.3:b 2.1:s 2.2:b!", "HHH", "Árpád and Kurszán, later Bulcsú and Lél; against them Luitpold of Bavaria, Berengar of Italy, Henry I and Otto I", "Horse archers of the steppe with spare horses, riding in small fast bands"],
+khmer_champa: ["0.1:f! 0.2:b 1.3:x! 2.0:b! 2.1:c 3.1:k! 3.2:c 3.3:f", "EFA", "Suryavarman II and Jayavarman VII of Angkor; Jaya Harivarman I and Jaya Indravarman IV of Champa; the Cham prince Vidyanandana", "Foot soldiers with spears and shields, war elephants carrying commanders, archers, and war canoes on the rivers and the lake"],
+portugal_ndongo: ["0.0:n! 0.1:n 0.2:d! 0.3:t 1.0:c 1.1:c 1.2:f! 1.3:f 1.4:b 1.5:f 1.6:t! 2.1:k! 2.2:b 2.3:f!", "FFG", "Paulo Dias de Novais, Luís Mendes de Vasconcelos, Salvador de Sá; on the other side Ngola Mbandi, Queen Njinga and King António I of Kongo", "Portuguese musketeers and a few cannon, with many more African soldiers and Imbangala warriors fighting beside them"],
+chaco_war: ["0.1:f 0.2:f 1.2:s! 1.3:b 1.4:f! 1.5:b 1.6:b!", "FFG", "Daniel Salamanca, Hans Kundt and Enrique Peñaranda for Bolivia; Eusebio Ayala and José Félix Estigarribia for Paraguay", "Conscript infantry with rifles and machine guns, some artillery, lorries and a few aircraft; water was the hardest supply to carry"],
 out_of_africa: ["0.4:l!", "UUU", "No names are known", "Small bands of hunters and gatherers on foot, some crossing short stretches of sea by boat or raft"],
 neolithic_farmers: ["", "ZOZ", "No names are known", "Farming families with sheep, goats, cattle and seed grain, moving a few kilometres a generation"],
 indo_european: ["", "OCO", "No names are known", "Herding families with ox-wagons and later horse-drawn chariots"],

@@ -8,6 +8,8 @@ WI.evfall = {
 justinian_reconquest: { falls: [{ s: "Vandal Kingdom", y: 534, t: "Gelimer surrenders to Belisarius and the Vandal kingdom ends" }, { s: "Ostrogothic Kingdom", y: 553, t: "The last Gothic army is beaten near Vesuvius" }] },
 mali_empire: { falls: [{ s: "Sosso Empire", y: 1235, t: "Sundiata defeats Sumanguru at Kirina and Sosso is destroyed" }] },
 boer_wars: { falls: [{ s: "South African Republic", y: 1900, t: "Pretoria is taken; the Transvaal is annexed and becomes a British colony in 1902" }, { s: "Free Orange State", y: 1900, t: "Bloemfontein is taken; the Orange Free State is annexed and becomes a British colony in 1902" }] },
+kush_egypt: { falls: [{ s: "Twenty-second Dynasty of Egypt", y: -715, t: "Shabaka takes direct rule of all Egypt; the Delta kings become his vassals or are removed" }, { s: "Twenty-third Dynasty of Egypt", y: -715, t: "Shabaka takes direct rule of all Egypt" }] },
+magyar_conquest: { falls: [{ s: "Great Moravia", y: 906, t: "Great Moravia is destroyed and its land in the north taken by the Magyars" }] },
 kipchak_steppe: { falls: [{ s: "Magyars", y: 895, t: "The Pechenegs drive the Magyars off the steppe; they cross the Carpathians into the Danube plain" }, { s: "Oghuz Turks", y: 1055, t: "The Kipchaks push the Oghuz off the steppe north of the Caspian and the Aral Sea" }] },
 bronze_collapse: { seq: true, falls: [
   { s: "Mycenaean Greece", y: -1190, t: "The Greek palaces burn, and writing is lost in Greece for about 400 years" },
