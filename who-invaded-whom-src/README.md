@@ -923,3 +923,32 @@ Per the user's order (round eighty-nine), the map is widened with new entries be
   (sources at the top of data/events14.js); the Justinian and Bangladesh dates were not looked up this round.
 - Tests: t2 (all 179 accounts open, no errors), t20, t14 (its one 404 is an outside resource the test server does not serve, as before).
 - HANDOFF.md now lists the candidates for further widening under Outstanding W.
+
+## Round 91: widening the map, second batch
+
+data/events15.js adds six accounts, 185 in all, spread across periods and continents:
+- kush_egypt: Piye's conquest of Egypt from Napata (about 728 BCE), the Kushite Twenty-fifth Dynasty, and its expulsion by Assyria to 656
+  BCE (conquest). Tied (data/evmv.js) to the border data's two changes of -700, Kush taking the Twenty-second and Twenty-third Dynasties'
+  land; brings both down (data/evfall.js, -715, Shabaka's direct rule). The Assyrian change of -675 stays with assyria.
+- peloponnesian_war: 431 to 404 BCE (war). No change tied: the border data draws the Greek cities as one "Greek City-States" record in
+  these years, and its two changes of -404 (Carthage in Sicily, the Bosporus) are other wars.
+- magyar_conquest: the Magyars cross the Carpathians in 895, take the basin and raid Europe until the Lechfeld in 955 (conquest). Tied to
+  six changes: Hungary's gains from Great Moravia (896), the East Franks (900, 911), Bulgaria (900) and Nitra (911), and Germany's gain
+  from Hungary in 960 after the Lechfeld. Left out: 896 and 898 Hungary/Bulgaria at 29.6 E 46.3 N, which is Etelköz, the land the
+  Magyars lost, drawn the wrong way round; 896 Magyars to Principality of Hungary (a renaming, s); the 926 and 947 d changes. Brings down
+  Great Moravia (906).
+- khmer_champa: Suryavarman II's capture of Vijaya (1145), the Cham sack of Angkor (1177), Jayavarman VII's conquest of Champa (1190 to
+  1203) and the Khmer withdrawal (1220) (war). Tied to 1206 Khmer Empire from Chámpa and 1220 Chámpa from the Khmer Empire.
+- portugal_ndongo: Luanda founded (1575), the wars on Ndongo, Queen Njinga in Ndongo and Matamba, Mbwila (1665) and the fall of Pungo
+  Andongo (1671) (colony). No change tied: the border data has no Ndongo or Matamba, and its only change in the area (1582, Spain and
+  Portuguese Africa) is the union of the crowns, marked s.
+- chaco_war: 1932 to 1935 (war). Tied to the border data's 1936 change, Paraguay from Bolivia.
+- Each has its kind (data/kinds.js), figure (EFIG: bowman, spartan, cavalry, elephant, conqueror, walking-scout), line in data/scenes.js
+  (marks only where a stop's own note says what happened) and entry in data/evmv.js. Candidates were read with a short script over
+  borders.json (gainer or loser by regular expression, the account's years, an optional bounding box, with the hand mark from
+  data/mvkind.js and any account already holding the change); it is not kept in the repo.
+- Story text from model knowledge, not checked sentence by sentence. Key dates and figures were looked up on 4 December 2026 (sources at
+  the top of data/events15.js). Present-day sentences not looked up are listed there too: the Khartoum museum looting, Cham numbers in
+  Vietnam, the Khmer Rouge tribunal's verdict on the Cham, Kimbundu words in Brazil, the Ayoreo.
+- tests/t25.js (new): the six accounts open with all sections, play with a route, pins and a figure group, and carry their ties; pictures
+  in tests/r91_*.png. Tests t2 (all 185 accounts open, no errors), t20, t24 and t25 pass.
