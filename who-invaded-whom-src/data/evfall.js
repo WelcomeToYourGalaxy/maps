@@ -6,6 +6,8 @@
    ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
 WI.evfall = {
 scythians: { falls: [{ s: "Scythia", y: -250, t: "The Sarmatians take the open steppe; the Scythians keep only Crimea and the Dobruja (date approximate)" }] },
+sengoku_unification: { falls: [{ s: "Ashikaga Shogunate", y: 1573, t: "Nobunaga drives the last Ashikaga shogun out of Kyoto" }] },
+american_civil_war: { falls: [{ s: "Confederate States of America", y: 1865, t: "Richmond falls and Lee surrenders at Appomattox; the Confederacy's armies give up" }] },
 italy_libya: { falls: [{ s: "Ottoman Tripolitania", y: 1912, t: "By the peace of Ouchy the Ottomans give up Libya to Italy" }] },
 gupta_empire: { falls: [{ s: "Yaudheya Republic", y: 378, t: "The Yaudheyas' own coins stop as the Guptas take direct rule of their land" }, { s: "Western Satraps", y: 409, t: "Chandragupta II defeats Rudrasimha III, the last Saka king" }] },
 bulgar_balkans: { falls: [{ s: "Principality of Serbia", y: 924, t: "Simeon conquers Serbia and carries off many of its people" }] },
