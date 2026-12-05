@@ -68,7 +68,7 @@ Object.assign(WI.mvwhy, {
 "1285|County of Nevers|County of Flanders": "A relabelling. Yolande of Nevers died in 1280 and Nevers passed to her son Louis, separate from his father's Flanders.",
 "1407|County of Nevers|Duchy of Burgundy": "A relabelling. Philip the Bold of Burgundy had acquired Nevers with his wife's inheritance in 1384 and left it to his youngest son Philip, who became count in 1404.",
 "1521|Kingdom of France|County of Nevers": "The record is thin. Nevers was held by the Cleves family from 1491 and was made a duchy in 1539; the writer knows of no return to the crown in 1521.",
-"970|Byzantine Empire|Principality of Salerno": "The record is thin. Byzantium reorganised its Italian lands about 970 under a governor at Bari and created the province of Lucania from borderland Salerno had claimed.",
+"970|Byzantine Empire|Principality of Salerno": "The record is thin. Byzantium reorganised its Italian lands in the late 960s under a governor at Bari and created the province of Lucania from borderland Salerno had claimed.",
 "1540|Lê Dynasty|Cambodia": "The data has an error here: these central highlands were held by neither the Lê nor Cambodia in 1540, but by upland peoples and, on the coast, the remnant of Champa.",
 "1917|British Africa|Ottoman Empire": "General Allenby's army, advancing from Egypt, broke the Ottoman line at Beersheba and Gaza in November 1917 and took Jerusalem on 9 December. The data labels it British Africa.",
 "990|Old Kingdom of Norway|Viking settlements": "The record is thin. The Hebrides were ruled by Norse sea-kings and the earls of Orkney. The data hands them to Norway about 990.",
