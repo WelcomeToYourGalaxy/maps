@@ -5,6 +5,9 @@
    seq: true marks an account that is a run of places falling, not one body of people moving (the Bronze Age collapse): it is drawn as
    ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
 WI.evfall = {
+justinian_reconquest: { falls: [{ s: "Vandal Kingdom", y: 534, t: "Gelimer surrenders to Belisarius and the Vandal kingdom ends" }, { s: "Ostrogothic Kingdom", y: 553, t: "The last Gothic army is beaten near Vesuvius" }] },
+mali_empire: { falls: [{ s: "Sosso Empire", y: 1235, t: "Sundiata defeats Sumanguru at Kirina and Sosso is destroyed" }] },
+boer_wars: { falls: [{ s: "South African Republic", y: 1900, t: "Pretoria is taken; the Transvaal is annexed and becomes a British colony in 1902" }, { s: "Free Orange State", y: 1900, t: "Bloemfontein is taken; the Orange Free State is annexed and becomes a British colony in 1902" }] },
 kipchak_steppe: { falls: [{ s: "Magyars", y: 895, t: "The Pechenegs drive the Magyars off the steppe; they cross the Carpathians into the Danube plain" }, { s: "Oghuz Turks", y: 1055, t: "The Kipchaks push the Oghuz off the steppe north of the Caspian and the Aral Sea" }] },
 bronze_collapse: { seq: true, falls: [
   { s: "Mycenaean Greece", y: -1190, t: "The Greek palaces burn, and writing is lost in Greece for about 400 years" },
