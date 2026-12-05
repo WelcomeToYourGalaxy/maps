@@ -115,6 +115,7 @@ W. NEXT: widen the map (the user's order, round eighty-nine): more entries, not 
 - The swapped Iran and Dutch East Indies names of 1895 to 1897 in borders.json were fixed in round thirty-four (fix_qajar_dei.py). Since round eighty-nine build_borders.py does this itself, so a rebuild needs no extra step.
 
 ## Sandbox notes
+- Round ninety-one: the tool that adds the repo with push access refused at the start and accepted when asked again after the work was committed. A sparse clone (`--depth 1 --filter=blob:none --sparse`, about 0.8 GB) at /home/claude/welcometoyourgalaxy/maps, linked to /home/claude/maps for register_repo_root, pushed fine.
 - Round eighty-nine: the Cliopatria source can be fetched: `git clone --depth 1 https://github.com/Seshat-Global-History-Databank/cliopatria.git` (47 MB zip; unzip gives cliopatria.geojson, 177 MB). mapshaper installs with `npm i mapshaper` in a scratch folder; the mapshaper line in the README's file list then takes about 7 seconds and build_borders.py about 30. Keep the clone outside the repo.
 - The headless browser is killed for lack of memory when zoomed past about 6 over Europe (the previous build too); keep test pictures at zoom 5.5 or less.
 - A copy of the Chandler and Modelski files is in cities-src/; figshare refuses scripted downloads, so they came from the public GitHub repo ConfoederatioVF/Stadester.
