@@ -147,8 +147,8 @@ that country, the PADDDtracker file above is a good check.
 
 ## Step 4: build and check
 
-Set `compiled` in the `json.dump(...)` line at the foot of `rundowns.py` to
-today's date, then:
+Add each new id to `pa-laws-src/checked.json` with today's date (the build
+fails without it; `compiled` is now worked out from those dates), then:
 
 ```
 python3 pa-laws-src/rundowns.py pa-laws/rundowns.json

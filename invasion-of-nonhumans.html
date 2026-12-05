@@ -2594,6 +2594,9 @@
         international: "it is an international instrument that national protected-area law leans on or answers to." };
       return `<details class="law-e"${e._open ? " open" : ""}><summary><i style="background:${c[0]}"></i><span>${esc(e.law)}</span><em>${e.rating} of 5</em></summary>` +
         `<div class="law-meta">${esc(e.jur)} · ${esc(e.level)}${e.year ? ` · since ${esc(e.year)}` : ""}</div>` +
+        // Round nh22 (asked 5 December): every rundown carries the day it was
+        // last read against its sources, and says so once that is a year old.
+        (e.checked ? `<div class="law-meta">Last checked against its sources: ${esc(e.checked)}.${(Date.now() - Date.parse(e.checked)) > 366 * 864e5 ? " That is over a year ago; what is pending may have been decided since. The live feed row has the newest bills and press." : ""}</div>` : "") +
         `<div class="law-meta">Why this law was chosen: ${e.why_law ? esc(e.why_law) : (WHY[e.kind] || WHY.system).replace(/^./, (m) => m.toUpperCase())}</div>` +
         lawDoes(e) +
         `<div class="law-h">How threatened this law is</div><div class="law-rate" style="border-color:${c[0]}"><b>${e.rating} of 5: ${esc(c[1])}.</b> ${esc(e.why)}</div>` +
@@ -2607,10 +2610,11 @@
     }
     part({
       id: "lawrun", sec: "pa", title: "Threat rundowns: the main law in each place, what it protects, how threatened it is (1 to 5) and who is undoing it",
-      copy: "Written by hand from court filings, official registers and press reports on the date shown in the row; it does not update itself. Each sentence carries the number of its source. Each threat rating is for one law, not for the country.",
+      copy: "Written from court filings, official registers and press reports. Each rundown shows the day it was last checked against its sources. Each sentence carries the number of its source. Each threat rating is for one law, not for the country.",
       about: `<p>How the laws were chosen: this row does not cover every law, and the choice is this map's own. In most places it is the law the protected-area, forest-reserve or public-land system itself rests on: the act that says how a park or reserve is made, what is banned inside it and who may shrink it. In a smaller number it is the law or decision behind one protected place, such as Lake Baikal, Ngorongoro or Yasuní. In a few it is not a protected-area law at all but the instrument that holds the land or is being used to open it, such as Fiji's mining act where no protected-area act exists, or Iceland's plan that sorts rivers between power and protection. Each entry says which of these it is, and the key counts them. Places were written up ten at a time from a fixed list, from court filings, official gazettes, parliament records and press. A law left out is not judged safe; every other law on record is in the row "The full list", which has no ratings.</p>
 <p>For each chosen law: what it does, a rating of how threatened it is, the threats so far, where it has been undone, reversed or re-enacted, what is coming, and the people, companies and agencies on record as having acted against it, each sentence with its source. The rating belongs to that one law, not to the country. A country is coloured by its highest-rated law; a dot marks the place an entry is about, or the capital where a law covers the whole country. Click a country or a dot, or choose from the list.</p>
 <p>The rating is this map's own reading of the record cited, on five steps: 5, being undone now (a repeal, cut or opening has been enacted or is in formal process); 4, under active attack (a bill, order, case or official proposal is pending); 3, contested (weakened and repaired in turn); 2, holding; 1, stable. People are named only for acts a source records: a signature, a sponsored bill, an order, a stated position. Nobody is named on a guess about what they might do. In place of a guess, each law lists the offices and sectors to watch: the positions that hold the power to undo it and the industries that press on it, whoever holds them.</p>
+<p>Keeping it current: each rundown is re-read against its sources on a cycle set by its rating (every 3 months at 4 or 5, every 6 at 3, every 12 at 1 or 2), sooner when the monthly check finds a new law or new press for it. A rundown leaves the map only when its law has been repealed or replaced and a year has passed, or when a one-place dispute has had its final decision and nothing new for two years; it is then kept in <a href="${PAL}rundowns-archive.json" target="_blank" rel="noopener">the archive file</a> with the reason.</p>
 <p>A country left grey has no rundown yet. Protection already taken away, whichever law it was under, is in its own row, "Protected areas downgraded, downsized or degazetted, 1892 to 2021 (PADDDtracker)".</p>`,
       async build(p) {
         const [d, names] = await Promise.all([json(PAL + "rundowns.json"), countries()]);
@@ -2648,7 +2652,7 @@
         const kn = (k) => E.filter((e) => (e.kind || "system") === k).length;
         keyBox(p).innerHTML = keyHtml([["", "how threatened each law is, this map's reading; a country takes the colour of its highest-rated law", "h"]].concat(counts, [["#3A4350", "no rundown written yet"]])) +
           `<div class="nh-note">Which law was written up: in ${kn("system")} entries the law the protected-area, forest-reserve or public-land system rests on; in ${kn("area")} the law or decision behind one protected place; in ${kn("other")} another instrument that holds the land or is being used to open it; ${kn("international")} are international.</div>`;
-        stateOf(p, `${E.length} laws in ${jur.length} jurisdictions, written up ${d.compiled}`);
+        stateOf(p, `${E.length} laws in ${jur.length} jurisdictions, newest check ${d.compiled}`);
       },
       box(f) {
         const E = this.d.entries, q = f.properties || {};
@@ -2664,7 +2668,7 @@
           list.forEach((x, i) => { x._open = list.length === 1 && i === 0; });
           title = q.name || this.names[iso] || iso;
         }
-        return `<div class="nh-law"><h3>${esc(title)}</h3><div class="src">Threat rundowns of chosen laws, written ${esc(this.d.compiled)}</div>` +
+        return `<div class="nh-law"><h3>${esc(title)}</h3><div class="src">Threat rundowns of chosen laws; each shows the day it was last checked</div>` +
           (list.length ? `<div class="law-meta">${list.length === 1 ? "One law is" : `${list.length} laws are`} written up here, and each entry says why that law was chosen. Each threat rating is for that law alone${iso ? "; the map colours the country by its highest" : ""}. Every other law here is in the row "The full list".</div>` + list.map((e) => rundownHtml(e, this.d.scale)).join("")
             : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "The full list", and new bills, rules and press in the row "Live feed".</div>`) + `</div>`;
       },

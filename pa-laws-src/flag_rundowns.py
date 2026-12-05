@@ -96,8 +96,15 @@ def main(old_dir, out_dir, with_press=True):
     first = True
     for e in run["entries"]:
         was = prev["entries"].get(e["id"], {})
-        digest = hashlib.sha1(json.dumps(e, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
-        edited = was.get("digest") not in (None, digest)
+        # "checked" (the day the entry was last read against its sources) is
+        # left out of the digest, so that adding the field did not clear every
+        # flag. A later check date clears the flag like an edit does: the
+        # entry was looked at again.
+        body = {k: v for k, v in e.items() if k != "checked"}
+        digest = hashlib.sha1(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+        if was.get("digest") and "checked" not in was:      # flags written before the field existed: keep them
+            was = dict(was, digest=digest)
+        edited = was.get("digest") not in (None, digest) or (was.get("checked") and e.get("checked") and e["checked"] > was["checked"])
         kept = {} if edited else {r[2] or r[0]: r for r in was.get("new_laws", [])}
         iso = e.get("iso3") or "GLOBAL"
         new, old = rows_of(os.path.join(out_dir, iso + ".json")), rows_of(os.path.join(old_dir, iso + ".json"))
@@ -105,7 +112,7 @@ def main(old_dir, out_dir, with_press=True):
             for k, r in new.items():
                 if k not in old:
                     kept[r[2] or r[0]] = r
-        rec = {"jur": e["jur"], "law": e["law"], "digest": digest,
+        rec = {"jur": e["jur"], "law": e["law"], "digest": digest, "checked": e.get("checked"),
                "new_laws": sorted(kept.values(), key=lambda r: r[1], reverse=True)}
         place = e["place"].split(",")[0].strip()
         country = e["jur"].split(",")[-1].strip()
