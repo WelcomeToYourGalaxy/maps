@@ -156,6 +156,22 @@ details.knote[open] summary{margin-bottom:.3rem}
 .full td{vertical-align:top;padding:.4rem .4rem;border-bottom:1px solid rgba(212,175,55,.12);line-height:1.45}
 .full td:first-child{color:var(--gold-light);font-weight:600;white-space:nowrap}
 .full table.num td:not(:first-child),.full table.num th:not(:first-child){text-align:right;white-space:nowrap}
+.tchart{margin:.5rem 0 .6rem}
+.ttiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.9rem}
+.ttile{border:1px solid var(--line);border-radius:2px;padding:.55rem .7rem;cursor:help}
+.ttile:hover{border-color:var(--gold)}
+.ttile b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--gold-light);line-height:1.1}
+.ttile span{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.trow{display:grid;grid-template-columns:150px 1fr;gap:.7rem;align-items:center;margin-bottom:.45rem}
+.tlab{font-size:.72rem;line-height:1.3;color:var(--ink);cursor:help;text-decoration:underline dotted rgba(212,175,55,.5);text-underline-offset:3px}
+.tbar{display:flex;height:26px;border-radius:2px;overflow:hidden;gap:2px}
+.tseg{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.7rem;font-weight:600;color:#14110B;cursor:help;min-width:5px}
+.tseg:hover{filter:brightness(1.18)}
+.tleg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.7rem;font-size:.68rem;color:var(--ink)}
+.tleg span{display:inline-flex;align-items:center;gap:.4rem;cursor:help}
+.tleg i{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.full p.tnote{font-size:.72rem;line-height:1.45;color:var(--soft)}
+@media (max-width:620px){.ttiles{grid-template-columns:1fr}.trow{grid-template-columns:1fr;gap:.2rem}}
 .full table.num.wrap th{white-space:normal;vertical-align:bottom}
 .full table.num.wrap{font-size:.72rem}
 .full table.num.wrap th{font-size:.5rem;letter-spacing:.08em;padding:.3rem .25rem}
@@ -266,7 +282,7 @@ details.knote[open] summary{margin-bottom:.3rem}
           <button class="b" id="bAbout" type="button">About</button>
           <button class="b" id="bMethod" type="button">Method</button>
           <button class="b" id="bPlan" type="button">Run as an experiment?</button>
-          <button class="b" id="bTrap" type="button">Set as a trap?</button>
+          <button class="b" id="bTrap" type="button">Trap or fall?</button>
         </div>
       </div>
     </div>
@@ -1521,11 +1537,12 @@ EV.forEach((e) => { e.a = e.r === "req" ? "req" : e.r === "occ" ? "occ" : e.r ==
    "own" = it served the issuer's own ends, such as paying for a war or a court, collecting revenue, bringing all money under one issuer, repairing a failing money or profit;
    "none" = no purpose on record. bk = 1 where the entry records the measure failing or turning on its makers. A new entry can carry ai and bk itself. */
 const AIM = {
-  need: ["Requirement meant to make people need money", "The people who set the requirement said that it was meant to make people earn money or work for wages.", "Stated purpose: to make people need money"],
-  own: ["Requirement for the issuer's own ends", "The requirement served an end of the ruler, government or company that set it: paying for a war or a court, collecting revenue, bringing all money under one issuer, repairing a failing money or profit. The entry shows no statement that making people need money was the purpose.", "Purpose: the issuer's own ends"],
-  none: ["Requirement with no purpose on record", "A requirement is on record and the entry's sources give no purpose for it.", "No purpose on record"]
+  need: ["Trap: meant to make people need money", "The people behind this money said that it was meant to make people earn money or work for wages. This is the only group where the intention to trap is on record in the makers' own words.", "Intention: to make people need money"],
+  own: ["Pushed on people for the makers' own ends", "The people behind this money pushed it on others deliberately, to pay for a war or a court, to collect revenue, to bring all money under one issuer, to repair a failing money or to profit. Whether they also meant people to end up unable to live without money is not on record, so these cases could be either a trap or a fall.", "Intention: the makers' own ends"],
+  none: ["Pushed on people, intention unknown", "This money was pushed on people and the sources give no purpose for it.", "Intention not on record"],
+  fall: ["Fall: nobody is on record intending it", "Nothing on record shows anyone pushing this money on most people. Where people came to depend on it, the sources show nobody who meant them to.", ""]
 };
-const AIMK = Object.keys(AIM);
+const AIMK = ["need", "own", "none"];
 const AIM_NEED = ["The 'moralising tax'", "East Africa: rupee to shilling"];
 const AIM_NONE = ["Barley and silver accounts", "First coins", "Cowries: imported money", "Wampum made money"];
 const BACKFIRED = ["Persia: paper money fails", "Delhi: token coins", "Ming: the Treasure Note", "China: paper money", "Cowries: imported money", "England: Great Debasement", "Virginia: tobacco money", "Wampum made money", "France: John Law's bank", "France: assignats", "New South Wales: rum, then the holey dollar", "Odisha: cowries abolished", "Company scrip", "Japan: the yen", "Germany: hyperinflation", "Soviet Union: the chervonets", "Japanese invasion money", "Hungary: the pengő", "China: the gold yuan", "Burma: notes cancelled", "Iraq: Swiss dinars and Saddam dinars", "Brazil: the real", "Ecuador: the dollar adopted", "Zimbabwe: the dollar destroyed", "North Korea: the won replaced", "India: demonetisation"];
@@ -2132,25 +2149,39 @@ const SRC = (list) => '<div class="srcs">' + list.map((s) => '<a href="' + s[1] 
 const names = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const NR = EV.filter((e) => e.nr);
 
-/* The last question: was the need for money set on purpose, or fallen into? Every figure is counted from the entries. */
+/* The last question: was the need for money a trap set on purpose, or a fall nobody intended? A chart counted from the entries; every part has a hover box. */
+const TCOL = { need: "var(--cR)", own: "var(--cN)", none: "#6E675A", fall: "var(--cF)" };
 function TRAP() {
-  const n = (f, es) => (es || EV).filter(f).length, P = (a, b) => b ? Math.round(a / b * 100) : 0;
-  const isReq = (e) => e.r === "req", ai = (k) => (e) => isReq(e) && e.ai === k;
-  const row = (name, es) => { const a = es.length, c = (v) => "<td>" + v + " (" + P(v, a) + "%)</td>";
-    return "<tr><td>" + name + "</td><td>" + a + "</td>" + AIMK.map((k) => c(n(ai(k), es))).join("") + c(n((e) => e.r === "occ", es)) + c(n((e) => e.a === "free" || e.a === "nd", es)) + "</tr>"; };
-  const all = EV.length, req = n(isReq), need = n(ai("need")), own = n(ai("own")), none = n(ai("none")), occ = n((e) => e.r === "occ"), nor = all - req - occ;
-  const first = EV.filter((e) => e.c === "first"), fReq = n(isReq, first), fNeed = n(ai("need"), first);
-  const share = (c) => { const es = EV.filter((e) => e.c === c); return P(n(isReq, es), es.length); };
-  const bk = n((e) => e.bk);
-  return "<p>The last question the map can be asked is how the need for money began: whether those in power set it as a trap, or whether societies fell into it with nobody understanding where a requirement to hold money would lead. The entries can answer part of it. Each money with a requirement was read for the purpose that its makers stated or that its entry shows, and sorted three ways. The table gives the count for monies that arose where none was in use before, for entries before 1900 and for all entries.</p>" +
-    '<table class="num wrap"><tr><th></th><th>Cases</th>' + AIMK.map((k) => "<th>" + esc(AIM[k][0]) + "</th>").join("") + "<th>Required only for particular acts</th><th>No requirement on record</th></tr>" +
-    row("Where no money was in use before", first) + row("Before 1900", EV.filter((e) => e.y[0] < 1900)) + row("All entries", EV) + "</table>" +
-    "<p><b>Set on purpose, with the purpose on record: " + need + " of " + all + " (" + P(need, all) + "%).</b> In these cases the people who set the requirement said that it was meant to make people earn money: " + names(EV.filter(ai("need")).map((e) => esc(e.k))) + ". Both are colonial taxes of the early 1900s. The notes on the map marked “Officials said what it was for” record the same purpose stated in the Cape Colony, in Portugal's colonies and at the International Labour Office.</p>" +
-    "<p><b>Set on purpose, for another end: " + own + " (" + P(own, all) + "%).</b> A ruler, a government or a company required the money in order to pay for a war or a court, to collect revenue, to bring all money under one issuer, to repair a failing money or to make a profit. Whoever demands payment in a money knows that people must then get hold of it, so the requirement was deliberate in each of these cases. The entries do not show whether its makers foresaw, or wanted, generations of people unable to live without money. In " + none + " more (" + P(none, all) + "%) a requirement is on record with no purpose given.</p>" +
-    "<p><b>No requirement on most people: " + (occ + nor) + " (" + P(occ + nor, all) + "%).</b> In " + nor + " cases the sources show no requirement, and in " + occ + " the money was required only for particular acts. Where people came to need these monies, no order made them.</p>" +
-    "<p><b>At the start the deliberate share is smaller.</b> Of the " + first.length + " monies that arose where no money was in use before, " + fReq + " (" + P(fReq, first.length) + "%) came with a requirement on most people, and " + (fNeed ? fNeed : "none") + " with the stated purpose of making people need money. The requirements gather later: " + share("replaced") + " percent of the monies that replaced another came with one, and " + share("changed") + " percent of the changes to a money already in use.</p>" +
-    "<p><b>Ignorance cannot be counted directly,</b> because no source records what a ruler failed to foresee. One sign of it can be counted. In " + bk + " of the " + req + " cases with a requirement (" + P(bk, req) + "%), the entry records the measure failing or turning on those who made it: the money lost its value, people refused it, or it was followed by riots, a strike, a rising or the fall of the issuer. Those outcomes cost the people who chose the measures, which is evidence that they misjudged them. The section above gives what has been measured about how long states last and the strains that end them.</p>" +
-    "<p><b>The result is a mix.</b> A requirement on most people was set deliberately in " + P(req, all) + " percent of the cases mapped. Making people need money was the stated purpose in " + P(need, all) + " percent, and it may have been an unstated purpose in any of the others. In " + P(occ + nor, all) + " percent nobody set a requirement on most people, and about " + P(bk, req) + " percent of the deliberate requirements went wrong for their makers. These shares describe the " + all + " cases on this map and rest on a reading of each entry's text. A purpose that was never written down, or that the sources used here leave out, is counted as absent. The Method box lists which entries were sorted where.</p>";
+  const P = (a, b) => b ? Math.round(a / b * 100) : 0, grp = (e) => e.r === "req" ? e.ai : "fall", GK = ["need", "own", "none", "fall"];
+  const some = (es) => { const k = es.map((e) => e.k); return k.length ? (k.length > 14 ? k.slice(0, 14).join(", ") + " and " + (k.length - 14) + " more" : names(k)) + "." : ""; };
+  const hov = (head, body, list) => ' data-th="' + esc(head) + '" data-tip="' + esc(body) + '"' + (list ? ' data-tl="' + esc(list) + '"' : "");
+  const all = EV.length, req = EV.filter((e) => e.r === "req"), need = req.filter((e) => e.ai === "need"), fall = EV.filter((e) => e.r !== "req"), bk = req.filter((e) => e.bk);
+  const rows = [
+    ["Where no money was in use before", EV.filter((e) => e.c === "first"), "Monies that arose in a place with no money on record before them. These are the closest the map comes to the moment the need for money began."],
+    ["Before 1900", EV.filter((e) => e.y[0] < 1900), "Every money on the map that was made before 1900."],
+    ["All " + all + " monies", EV, "Every money on the map, from 3000 BCE to today."]];
+  const bar = (es) => GK.map((g) => { const m = es.filter((e) => grp(e) === g), w = m.length / es.length * 100;
+    return m.length ? '<i class="tseg" style="width:' + w + "%;background:" + TCOL[g] + '"' + hov(AIM[g][0] + ": " + m.length + " of " + es.length + " (" + P(m.length, es.length) + "%)", AIM[g][1], some(m)) + ">" + (w > 7 ? m.length : "") + "</i>" : ""; }).join("");
+  const tile = (big, label, head, body, list) => '<div class="ttile"' + hov(head, body, list) + "><b>" + big + "</b><span>" + label + "</span></div>";
+  return "<p>How far was the need for money a trap set by those in power, and how far a fall that nobody intended? The chart sorts every money on the map by the intention on record behind it. Rest the pointer on any part to see what it means and which monies it holds.</p>" +
+    '<div class="tchart"><div class="ttiles">' +
+    tile(P(need.length, all) + "% to " + P(req.length, all) + "%", "Trap",
+      "Trap: between " + P(need.length, all) + " and " + P(req.length, all) + " percent",
+      "The low figure counts only the monies whose makers said they meant to make people need money (" + need.length + " of " + all + "). The high figure counts every money that was pushed on people deliberately (" + req.length + " of " + all + "), on the ground that whoever makes people pay in a money knows they must then get hold of it. The true share lies between the two, because an intention that was never written down leaves no record.", some(need)) +
+    tile(P(fall.length, all) + "%", "Fall",
+      "Fall: " + P(fall.length, all) + " percent",
+      "For " + fall.length + " of " + all + " monies nobody is on record pushing the money on most people, so the sources show no one who meant people to need it. This is the share that fits a fall. It could shrink if fuller sources turned up an intention.", "") +
+    tile(P(bk.length, req.length) + "%", "Misjudged by its makers",
+      "Misjudged: " + bk.length + " of the " + req.length + " monies pushed on people (" + P(bk.length, req.length) + "%)",
+      "Ignorance cannot be counted directly, because no source records what a ruler failed to foresee. This is the nearest sign of it. The entry records the money losing its value, people refusing it, the measure missing its stated aims, or riots, a strike, a rising or the fall of the issuer. Those outcomes cost the people who chose them, which is evidence that they did not understand what they were setting off.", some(bk)) +
+    "</div>" +
+    rows.map((r) => '<div class="trow"><span class="tlab"' + hov(r[0] + ": " + r[1].length + " monies", r[2], "") + ">" + r[0] + '</span><div class="tbar">' + bar(r[1]) + "</div></div>").join("") +
+    '<div class="trow"><span class="tlab"' + hov("The " + req.length + " monies pushed on people", "The monies in the first three groups of the bars above, taken together: every case where someone deliberately made most people take a money or pay in it.", "") + ">Of the " + req.length + ' pushed on people</span><div class="tbar">' +
+    '<i class="tseg" style="width:' + bk.length / req.length * 100 + '%;background:#8A5E4E;color:#F1E6D2"' + hov("Went wrong for its makers: " + bk.length + " of " + req.length + " (" + P(bk.length, req.length) + "%)", "The entry records the money losing its value, people refusing it, the measure missing its stated aims, or riots, a strike, a rising or the fall of the issuer.", some(bk)) + ">" + bk.length + "</i>" +
+    '<i class="tseg" style="width:' + (req.length - bk.length) / req.length * 100 + '%;background:#4A463D;color:#E3D0A6"' + hov("No such outcome on record: " + (req.length - bk.length) + " of " + req.length, "The entry records no failure of the money and no revolt against it. That is the absence of a record, and some of these monies may still have gone wrong for their makers.", "") + ">" + (req.length - bk.length) + "</i></div></div>" +
+    '<div class="tleg">' + GK.map((g) => "<span" + hov(AIM[g][0], AIM[g][1], "") + '><i style="background:' + TCOL[g] + '"></i>' + esc(AIM[g][0]) + "</span>").join("") +
+    "<span" + hov("Went wrong for its makers", "Among the monies pushed on people: the entry records the money failing or the measure turning on those who made it.", "") + '><i style="background:#8A5E4E"></i>Went wrong for its makers</span></div></div>' +
+    '<p class="tnote">Counted from the ' + all + " monies on this map, by reading each entry for the intention its sources show. An intention that was never written down, or that the sources used here leave out, is counted as absent. The Method box lists which money was sorted where.</p>";
 }
 
 $("#about").innerHTML = X + "<h2>About this map</h2>" +
@@ -2174,7 +2205,7 @@ $("#about").innerHTML = X + "<h2>About this map</h2>" +
     ["Kottke: The lifespans of ancient civilizations (Luke Kemp's survey, 2019)", "https://kottke.org/19/05/the-lifespans-of-ancient-civilizations"],
     ["Marten Scheffer, Luke Kemp and others, The vulnerability of aging states: a survival analysis across premodern societies (PNAS, 2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691336/"],
     ["Santa Fe Institute: Aging societies more vulnerable to collapse (2023)", "https://www.eurekalert.org/news-releases/1009931"]]) +
-  "<h3 id=\"trap\">Was the need for money set as a trap?</h3>" + TRAP() +
+  "<h3 id=\"trap\">Trap or fall: was the need for money intended?</h3>" + TRAP() +
   "<h3>What is on the map</h3><ul>" +
   "<li><b>The dots</b> are the " + EV.length + " entries, in shades of gold. A solid gold dot came with a requirement, a pale ring with a gold centre was required only for particular acts, a pale ring has no requirement among people dependent on money, and a bronze ring has no requirement among people who could live without money. The stone-grey and brick-brown dots are the notes beside the entries. The box at the top left gives the four answers, the kinds of requirement and how each money arose, with counts and percentages that follow whatever is shown. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
   "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
@@ -2198,9 +2229,10 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<p>The paragraph of each entry also records who profited and who bore the loss, and those facts do not change the answer. A money with no requirement could still enrich its issuer, as the London goldsmiths' receipts and Tether did, and a requirement was sometimes used to end an inflation, as in Brazil in 1994.</p>" +
   "<h3>How each money arose</h3><p>Each entry is also sorted by what was in use where the money appeared, judged from the entry's own text and sources. This sort is a judgement and does not change the answer to the main question.</p><ul>" + CK.map((c) => "<li><b>" + esc(CTX[c][0]) + " (" + cnt((e) => e.c === c) + ").</b> " + esc(CTX[c][1]) + "</li>").join("") +
   "<li>Where an entry's sources say nothing about earlier money, it is counted as the first money where none was in use, unless another entry on the map shows money already in use there, as Lydia's coins do for the Persian daric. Goods that people bartered, such as grain and cloth, are not counted as money already in use unless a source calls them currency.</li></ul>" +
-  "<h3>The purpose of each requirement</h3><p>For the question in the About box on whether the need for money was set as a trap, each entry with a requirement was sorted by the purpose its own text shows. This is a judgement and does not change the answer to the main question.</p><ul>" +
-  AIMK.map((k) => "<li><b>" + esc(AIM[k][0]) + " (" + cnt((e) => e.ai === k) + ").</b> " + esc(AIM[k][1]) + (k === "own" ? "" : " " + names(EV.filter((e) => e.ai === k).map((e) => esc(e.k))) + ".") + "</li>").join("") +
-  "<li><b>The measure failed or turned on its makers (" + cnt((e) => e.bk) + ").</b> The entry records that the money lost its value or was refused, that the measure missed its stated aims, or that it was followed by riots, a strike, a rising or the fall of the issuer: " + names(EV.filter((e) => e.bk).map((e) => esc(e.k))) + ". Where an entry describes a government replacing its own collapsed money, the collapse is counted.</li></ul>" +
+  "<h3>Trap or fall: the intention behind each money</h3><p>For the chart in the About box, every money was sorted by the intention its own entry shows. This is a judgement and does not change the answer to the main question.</p><ul>" +
+  ["need", "own", "none"].map((k) => "<li><b>" + esc(AIM[k][0]) + " (" + cnt((e) => e.ai === k) + ").</b> " + esc(AIM[k][1]) + (k === "own" ? "" : " " + names(EV.filter((e) => e.ai === k).map((e) => esc(e.k))) + ".") + "</li>").join("") +
+  "<li><b>" + esc(AIM.fall[0]) + " (" + cnt((e) => e.r !== "req") + ").</b> " + esc(AIM.fall[1]) + " This group is every money counted as having no requirement or as required only for particular acts.</li>" +
+  "<li><b>Went wrong for its makers (" + cnt((e) => e.bk) + ").</b> Among the monies pushed on people, the entry records that the money lost its value or was refused, that the measure missed its stated aims, or that it was followed by riots, a strike, a rising or the fall of the issuer: " + names(EV.filter((e) => e.bk).map((e) => esc(e.k))) + ". Where an entry describes a government replacing its own collapsed money, the collapse is counted. The chart uses this as a sign of misjudgement, since ignorance itself leaves no record.</li></ul>" +
   "<h3>Hard cases</h3><ul>" +
   "<li><b>No written rule.</b> " + names(NR.map((e) => esc(e.k))) + (NR.length === 1 ? " is" : " are") + " counted as coming with a requirement although the sources used show no written rule: the buying and selling people relied on ran only in that money, and others controlled its supply. Moving " + (NR.length === 1 ? "it" : "them") + " to the other answer would change the share that came with a requirement from " + pct(T.req) + " to " + pct(T.req - NR.length) + " percent. The siege money of Leiden is counted the same way on the ground that soldiers had nothing else to be paid in.</li>" +
   "<li><b>Dependence on money to live.</b> Pay or trade offered in nothing else counts as a requirement only where it reached most people where the money was used and they could not feed and house themselves without money, as with workers in a company town or a besieged city. Where the people who took a money could live without it and nothing else required it, the entry is counted as having no requirement among people who could live without money: " + names(EV.filter((e) => e.nd).map((e) => esc(e.k))) + ". The cowries of West Africa are counted as reaching people who could live without money under the rule in the section on dependence; the sources used do not say so directly, and the one tax in cowries found so far, in Bornu, is unsourced in the article that reports it.</li>" +
@@ -2260,6 +2292,12 @@ $("#bMethod").onclick = () => full("#method");
 $("#bIntro").onclick = () => full("#intro");
 $("#oHead").onclick = (ev) => { if (ev.target.closest("#oBody")) return; S.auto = false; foldOpts(!$("#opts").classList.contains("fold")); };
 $("#bPlan").onclick = () => { full("#about"); const t = $("#planned"); $("#about").scrollTop = t.offsetTop - 16; };
+const trapTip = (ev) => { const el = ev.target.closest("#about [data-th]"); if (!el) { $("#ktip").style.display = "none"; return; }
+  const t = $("#ktip"); t.innerHTML = "<b>" + esc(el.dataset.th) + "</b>" + esc(el.dataset.tip) + (el.dataset.tl ? '<p class="ts">' + esc(el.dataset.tl) + "</p>" : ""); t.classList.add("wide");
+  const c = el.getBoundingClientRect(), st = $("#stage").getBoundingClientRect(); placeTip(t, c.left - st.left, c.bottom - st.top + 8);
+  if (t.offsetTop < c.bottom - st.top) placeTip(t, c.left - st.left, c.top - st.top - t.offsetHeight - 8); };
+$("#about").addEventListener("mouseover", trapTip); $("#about").addEventListener("click", trapTip);
+$("#about").addEventListener("mouseleave", () => { $("#ktip").style.display = "none"; });
 $("#bTrap").onclick = () => { full("#about"); const t = $("#trap"); $("#about").scrollTop = t.offsetTop - 16; };
 $("#bList").onclick = list;
 $("#bWorld").onclick = world;
