@@ -830,3 +830,30 @@ at that rate there are a few thousand small errors. The rate was highest in the 
 histories (about one in six), lowest in the state histories (one in 25). The full check is worth doing if exact dates and figures
 matter; it will mostly correct details, not overturn stories. Starting with the border notes and country histories finds the
 most errors per round. A sample of 100 is small: the true rate could be anywhere from about 7 to 20 per cent.
+
+## Round 88
+
+The user dropped the full source check ("skip the 40 rounds") and asked to go on with what is left. Next in their order is the depth
+work: peoples without states (Outstanding 0b).
+
+- **Peoples without states, third batch.** data/events12.js adds six accounts, 169 in all:
+  - the Numic-speaking ancestors of the Paiute, Shoshone and Ute spreading across the Great Basin (about 1000 to 1500, migration);
+  - Swedish and Danish-Norwegian settlers and officials moving into Sápmi, the Sámi land, up to the border treaty of 1751 and the closed
+    border of 1852 (colonisation);
+  - the Roma travelling from northern India to Europe (about 1000 to 1500, migration), with their slavery in Wallachia and Moldavia and the
+    Nazi genocide in the aftermath;
+  - the Mapuche holding the Biobío frontier against Spain and spreading over the Pampas, until Chile and Argentina took their land in
+    1861 to 1885 (war);
+  - the Japanese taking Ezo, the Ainu land, from Koshamain's rising in 1457 to the Hokkaido Former Aborigines Protection Act of 1899
+    (colonisation);
+  - the Makassan fleets sailing to Arnhem Land for trepang, about 1720 to 1907. These were trading voyages, not an invasion, so they get a
+    new kind, "Seasonal voyages" (data/kinds.js `voyages`; KW, KCOL #5d7f84 and KLAB in app.js).
+- Each has its line in data/scenes.js (marks only where a stop's own note says what happened), its figure in EFIG, and an entry in
+  data/evmv.js. All six are empty: the border data has no change near Hokkaido, the Mapuche lands or Arnhem Land in these years, and the
+  changes in the Sámi north are dynastic (Kalmar Union, Denmark-Norway, Sweden-Norway), not the settlement told here.
+- The story text is from model knowledge, not checked sentence by sentence. The dates, figures and present-day facts were looked up on
+  4 December 2026 (sources listed at the top of data/events12.js). Candidates left from the old list: the Turkic and Mongolic herders
+  before their empires, the Yolngu as their own account. The Germanic peoples and the Nguni were dropped from the list because
+  huns_goths and mfecane_zulu already tell them.
+- Tests t2 (all 169 accounts open, no errors), t20 and t24 pass. t14 logs two 404s for resources not served by the test server
+  (outside fetches); its checks pass.
