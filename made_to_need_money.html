@@ -39,7 +39,6 @@ button{font-family:'Montserrat',sans-serif}
 #sBody{flex:1;min-height:0;padding:1rem 1.2rem 1.1rem}
 #sFoot{flex:none;display:flex;align-items:center;gap:.45rem;padding:.5rem .7rem;border-top:1px solid var(--line)}
 #sPos{flex:1;text-align:center;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-#reopen{position:absolute;z-index:900;top:calc(var(--oh) + 20px);right:12px;display:none}
 #opts{top:12px;right:12px;width:var(--ow);max-width:calc(100% - 24px)}
 #oHead{display:flex;align-items:center;padding:.4rem .6rem;gap:.5rem;cursor:pointer}
 #oHead span{flex:1;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -49,7 +48,6 @@ button{font-family:'Montserrat',sans-serif}
 #tlGrip{height:9px;cursor:ns-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
 #tlGrip::before{content:"";width:46px;height:3px;border-radius:2px;background:rgba(212,175,55,.45)}
 #tlGrip:hover::before{background:var(--gold)}
-#story.shut ~ #reopen{display:block}
 .when{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 #sBody h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.7rem;font-weight:600;line-height:1.14;margin:.25rem 0 .6rem}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
@@ -237,7 +235,6 @@ details.knote[open] summary{margin-bottom:.3rem}
   #top p{font-size:.54rem;letter-spacing:.12em}
   #top{padding:.5rem .5rem .4rem;gap:.3rem}
   #story{left:6px;right:6px;top:auto;bottom:calc(var(--th) + 14px);width:auto;max-width:none;height:52%}
-  #reopen{top:auto;right:6px;bottom:calc(var(--th) + 14px)}
   #key{left:6px;top:6px;width:240px}
   #intro{padding:1rem 1rem .9rem}
   #tl{left:6px;right:6px;bottom:6px}
@@ -262,7 +259,6 @@ details.knote[open] summary{margin-bottom:.3rem}
       <div id="kHead" title="Fold or unfold this box"><span>On the map</span><button class="b q" id="kTog" type="button">&minus;</button></div>
       <div id="kBody" class="sc">
         <div id="chips"></div>
-        <p class="khelp" id="kMapped"></p>
       </div>
     </div>
 
@@ -300,7 +296,6 @@ details.knote[open] summary{margin-bottom:.3rem}
         <button class="b" id="next" type="button" title="Next entry by date (right arrow key)">Later &#8250;</button>
       </div>
     </div>
-    <button class="b" id="reopen" type="button" title="Bring back the box with the entry or the list">&#8249; Show the reading box</button>
 
     <div id="tl" class="pane">
       <div id="tlGrip" title="Drag up or down to change the timeline's height"></div>
@@ -1512,7 +1507,145 @@ const EV = [
  h:`<p>Coins were first struck on the island of Sumatra in the 11th century. They resembled the sandalwood-flower coins of Java, which are named for the four-petalled flower stamped on them, and more of the Sumatran ones were made of gold, of electrum (an alloy of gold and silver) and of silver alloys. The 11th-century sites of Barus, Bengkulu and Muara Jambi have yielded many gold coins and few silver ones. Sumatra was the seat of the kingdom of Srivijaya, and the two sources used here describe its money differently. Wikipedia's article on Srivijaya says that the currency of the kingdom was gold and silver coins stamped with the sandalwood flower and a Sanskrit word for glory, that gold coins were used on the coast and not inland, and that porcelain, silk, sugar, iron, rice and camphor could be used for barter. The article on the coins points out that no coins have been found at Palembang, said to have been the centre of Srivijaya's economy, and concludes that coins may have had a limited role there; trade with other countries may have run through exchanges between courts at values fixed by negotiation. Rulers under Srivijaya had to pay part of their revenue to the king, and the sources do not say in what. They record no tax or order involving the coins and do not describe how most people lived.</p>`,
  m:`Gold coins were struck in Sumatra from the 11th century and used on the coast, while the chief port of Srivijaya has yielded none and much of its trade went on without them.`,
  w:`None on record: the sources record no tax or order involving the coins, and they do not say whether the revenue that subject rulers owed the king was paid in coin. It is silent on the point, so fuller sources could change this answer.`,
- s:[["Wikipedia: Early Nusantara coins", W+"Early_Nusantara_coins"],["Wikipedia: Srivijaya", W+"Srivijaya"]]}
+ s:[["Wikipedia: Early Nusantara coins", W+"Early_Nusantara_coins"],["Wikipedia: Srivijaya", W+"Srivijaya"]]},
+{y:[-450,-300], d:"from the 5th century BCE", k:"Bosporus: the coins of Panticapaeum", c:"first", dp:0, t:"Grain-exporting cities on the Black Sea strike their own coins", p:"Panticapaeum (Kerch), Bosporan Kingdom", r:"free", fn:"Debased in the 3rd century CE", v:"ok", z:6,
+ pts:[[45.3531,36.4743,"Panticapaeum"]],
+ h:`<p>The Bosporan Kingdom grew out of Greek cities on the northern shore of the Black Sea. Several large series of coins were struck by its cities from the 5th century BCE, most of all at Panticapaeum, its chief city; its gold staters, with the head of the god Pan on one side and a griffin on the other, are known for their weight and workmanship. The kingdom's wealth came from exporting wheat, fish and slaves. Athens, which needed large amounts of grain, was its best customer, and the ruling Spartocid family traded grain with Athens for goods and silver; King Leucon I gave Athenian ships privileges in Bosporan ports. Before this the Black Sea Greeks had traded mainly in animals, slaves, furs and fish, with grain a minor part. Later kings dated their coins in a calendar beginning in 297 BCE, kept striking coins as a client state, and in the 3rd century CE debased them, as Rome debased its own.</p>`,
+ m:`The Greek cities of the Bosporan Kingdom struck coins from the 5th century BCE while the kingdom grew rich selling wheat, fish and slaves to Athens.`,
+ w:`None on record: the source names no tax, tribute or order that required the coins. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Bosporan Kingdom", W+"Bosporan_Kingdom"]]},
+{y:[-350,-100], d:"4th century BCE onward", k:"Dacia: copies of Philip II's coins", c:"beside", dp:0, t:"Peoples north of the Danube copy Macedonian silver coins", p:"Dacia (Romania)", r:"free", fn:"Later copies of Roman denarii and gold kosons", v:"ok", z:6,
+ pts:[[45.95,24.6,"Dacia, north of the Danube"]],
+ h:`<p>The Dacians and Getae, often grouped together as the Daco-Getae, lived north of the Danube and inside the Carpathian mountains, in what is now Romania. The first coins they made copied the silver tetradrachms (four-drachma pieces) of the Macedonian king Philip II, in the 4th century BCE. They later copied coins of Alexander the Great and Philip III, and then copied the copies, with the quality falling. Radio Romania International, drawing on the historian and numismatist Mihai Dima, says these peoples copied Greek and Roman coins to make exchange easier. After Rome reached the Danube, the Daco-Getae copied Roman silver denarii, and gold coins of about 8.5 grams called kosons, after a Dacian leader, appeared. Written sources say little about how the Daco-Getae lived, and nothing about who struck the coins or any tax paid in them.</p>`,
+ m:`The Daco-Getae began making coins in the 4th century BCE by copying Macedonian silver, and kept copying Greek and then Roman coins.`,
+ w:`None on record: the source says the coins were made to make exchange easier and names no tax, tribute or order. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Steliu Lambru, The Dacian kosons (Radio Romania International, 18 December 2023)", "https://rri.ro/en/features-and-reports/the-history-show/the-dacian-kosons-id621332.html"]]},
+{y:[-100,200], d:"1st century BCE to 2nd century CE", k:"Chorasmia: the first coins", c:"beside", dp:0, t:"Rulers on the lower Amu Darya copy Bactrian coins, then design their own", p:"Khwarazm (Uzbekistan and Turkmenistan)", r:"free", fn:"Kushan coins also circulated", v:"ok", z:6,
+ pts:[[41.93,60.82,"Toprak-Kala"]],
+ h:`<p>Chorasmia, also called Khwarazm, is a region of Central Asia. Its early rulers first struck copies of the coins of Eucratides I, a Greek king of Bactria. From the 1st century BCE they made coins of their own design, drawing on Greek Bactrian, Parthian and Indo-Scythian types. Coins of Artav, a Chorasmian ruler of the 1st and 2nd centuries CE, found at the capital, Toprak-Kala, copy a coin type of the Kushan ruler Heraios, and the site has also given coins of the Kushan kings Vima Kadphises and Kanishka. The source gives no date for the first copies, names no money used there before them, and says nothing about taxes.</p>`,
+ m:`Chorasmia's rulers began by copying the coins of a Greek king of Bactria and from the 1st century BCE struck coins of their own design.`,
+ w:`None on record: the source names no tax, tribute or order that required the coins. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Khwarazm", W+"Khwarazm"]]},
+{y:[250,621], d:"3rd or 4th century to after 621", k:"Kucha: cast cash coins", c:"beside", dp:0, t:"A Silk Road oasis casts copies of Chinese coins", p:"Kucha, Tarim Basin, Xinjiang", r:"free", fn:"Local casting probably ended after 621", v:"ok", z:6,
+ pts:[[41.7173,82.9625,"Kucha"]],
+ h:`<p>Kucha was an oasis kingdom on the northern branch of the Silk Road, and its position on that trade route made it rich; it was very powerful in the last quarter of the 4th century CE. Its king Jiangbin travelled to the Han court at Chang'an in 65 BCE to pay tribute. From around the 3rd or 4th century CE Kucha made its own cast cash coins, round coins with a square hole, modelled on the small, devalued Wu Zhu coins of China after the Han dynasty. One kind, the Han Qiu bilingual Wu Zhu, carries a text in a language spoken in Kucha that has not been deciphered. Excavations there have found both clipped Chinese Wu Zhu coins and local ones, as well as coins placed in the mouth or hand of the dead. Local casting probably stopped sometime after 621. The source names no issuer and no tax or order connected with the coins.</p>`,
+ m:`Kucha, rich from Silk Road trade, cast its own copies of Chinese coins from about the 3rd or 4th century until some time after 621.`,
+ w:`None on record: the source names no tax, tribute or order that required the coins. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Kingdom of Kucha", W+"Kingdom_of_Kucha"]]},
+{y:[-300,100], d:"c. 300 BCE to 100 CE", k:"South-east Arabia: the Abiel coins", c:"first", dp:0, t:"Coins in the name of Abiel copy Alexander's coins", p:"Mleiha, Sharjah, United Arab Emirates", r:"free", fn:"Silver, then bronze issues", v:"ok", z:6,
+ pts:[[25.1246,55.8786,"Mleiha"],[25.5476,55.6235,"Ed-Dur, where one coin was found"]],
+ h:`<p>Mleiha, in what is now the emirate of Sharjah in the United Arab Emirates, has given its name to a series of silver coins struck in south-eastern Arabia that copy the coins of Alexander the Great. One side shows a head of Herakles wearing a lion skin; the other a seated figure holding a sceptre, with a palm tree and the name Abiel in Aramaic letters where Alexander's name stood. Coin moulds found at Mleiha suggest the coins were made there. The National, an Abu Dhabi newspaper, reporting on the Zayed National Museum, dates one such coin, found at Ed-Dur in Umm Al Quwain, to between 300 BCE and 100 CE (its photo caption gives 300 to 100 BCE); the museum's associate curator, Ammar Al Banna, said the makers were expressing their identity through the coin. Who Abiel was is unknown: the word is read as a royal title, and some suggest a woman ruler or a line of rulers of that name. The sources say nothing about earlier money, taxes or how most people there lived.</p>`,
+ m:`Rulers in south-eastern Arabia struck coins in the name of Abiel, copying Alexander the Great's design, probably at Mleiha.`,
+ w:`None on record: the sources name no tax, tribute or order that required the coins. They are silent on the point, so fuller sources could change this answer.`,
+ s:[["Razmig Bedirian, Alexander the Great's ties to UAE to be explored at Zayed National Museum (The National, 27 October 2025)", "https://www.thenationalnews.com/arts-culture/art-design/2025/10/27/zayed-national-museum-abu-dhabi-connections-gallery"], ["Sharjah Archaeology Authority: Pre-Islamic silver coin, Mleiha", "https://saa.shj.ae/en/?p=20023"]]},
+{y:[1500,1906], d:"16th century to 1906", k:"Brunei: pitis coins", c:"beside", dp:0, t:"A sultanate makes its own bronze coins after centuries of Chinese ones", p:"Brunei, north Borneo", r:"free", fn:"Replaced by the Straits dollar from 1906", v:"ok", z:6,
+ pts:[[4.8895,114.9404,"Brunei"]],
+ h:`<p>The first coins used in Brunei, a sultanate on the north coast of Borneo, were Chinese, and their use probably began with Chinese contact between the 9th and 12th centuries; these were the first coins called pitis. Cowrie shells were used to buy small items, bronze teapots were used in barter along the coast of North Borneo, miniature cannons from 6 inches to a foot long passed as currency, and iron was used in flat pieces an inch square, 100 of them to the dollar. In the 16th century Brunei began making its own pitis; Antonio Pigafetta, who visited in 1521, described the pitis as bronze, pierced in the middle so that they could be strung. The first pitis with a definite date was issued by Sultan Abdul Momin in 1868, inscribed as made by order of the State Financial Administration of Brunei, at an official 4,000 pitis to the dollar. In 1906 Sultan Hashim agreed that the Straits dollar should be used in Brunei, and it replaced the pitis as the main currency.</p>`,
+ m:`Brunei used Chinese coins, cowries, teapots, small cannons and iron before making its own bronze pitis from the 16th century.`,
+ w:`None on record: the 1868 coins name the state as issuer, but the source names no tax or order that required people to take the pitis. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Brunei pitis", W+"Brunei_pitis"]]},
+{y:[-300,-200], d:"3rd century BCE", k:"Ptolemaic Egypt: one coinage", c:"beside", dp:0, t:"Greek kings confiscate foreign coins and move Egypt's taxes into money", p:"Memphis and Alexandria, Egypt", r:"req", q:["law","tax"], ai:"own", v:"ok", z:5,
+ pts:[[29.8494,31.2504,"Memphis, the first Ptolemaic mint"],[31.2001,29.9187,"Alexandria"]],
+ h:`<p>Before the Ptolemaic dynasty, the Greek kings of Egypt, copper and grain served as means of exchange there, and foreign coins that reached Egypt were used as bullion, by weight, rather than as money. The first coin minted in Egypt, a gold stater of the pharaoh Teos, dates from around 360 BCE. The Ptolemies introduced standard coinage, minted first at Memphis and later at Alexandria. For most of the kingdom's history it enforced a single currency, confiscating foreign coins found on its territory and requiring its dependencies to use Ptolemaic money; where a dependency such as the Jewish community in Palestine was allowed its own coins, they had to follow the Ptolemaic weight. Greek rule moved Egyptian taxation into money, which the source counts among the main reasons for the state's success, and by the 3rd century BCE Egypt had gone from a largely currency-free society to a largely monetised one, with Ptolemy II playing a major part.</p>`,
+ m:`The Ptolemaic kings gave Egypt a single coinage, seized the foreign coins they found there, and moved its taxation into money.`,
+ w:`The kings confiscated foreign coins found in Egypt and required their dependencies to use Ptolemaic money, and taxation was moved into money. The source does not say whether every tax had to be paid in coin.`,
+ s:[["Wikipedia: Ptolemaic coinage", W+"Ptolemaic_coinage"]]},
+{y:[1497,1642], d:"1497", k:"Castile: one coin by ordinance", c:"replaced", dp:0, t:"An ordinance removes every silver coin but the real", p:"Castile, Spain", r:"req", q:["law"], ai:"none", v:"ok", z:5,
+ pts:[[41.6523,-4.7245,"Castile"]],
+ h:`<p>The real, a silver coin, was introduced in Castile by King Pedro I in the mid-14th century, at 66 coins to the Castilian mark of silver, and for more than a century it circulated beside various other silver coins. A 1497 ordinance eliminated all the other coins and kept the real. Financial crises under King Philip II led, from 1600, to the real de vellón, a coin of billon, an alloy less than half silver. The first ordinance officially devaluing the real at home came in 1642, and the confusion that followed was not settled until 1737, when the real de vellón was fixed at 20 to the dollar.</p>`,
+ m:`The Crown of Castile used an ordinance in 1497 to remove every coin but its real, and after Philip II's financial crises it issued a real less than half silver.`,
+ w:`A 1497 ordinance eliminated every other coin and kept the real, and a 1642 ordinance devalued it.`,
+ s:[["Wikipedia: Spanish real", W+"Spanish_real"]]},
+{y:[1540,1545], d:"1538 or 1540 to 1545", k:"Sher Shah's rupiya", c:"beside", dp:0, t:"A ruler of northern India issues the silver coin that becomes the rupee", p:"Sur Empire, northern India", r:"free", fn:"Kept by the Mughals into the 20th century", v:"ok", z:5,
+ pts:[[28.6096,77.2437,"Northern India"]],
+ h:`<p>Sher Shah Suri, who reigned from 1538 or 1540 to 1545, set up a new civil and military administration and issued a silver coin of 178 grains called the rupiya. He also introduced copper coins called dam and gold coins called mohur, of 169 grains (10.95 grams). The Mughal emperors kept the rupee at the same standard and weight, though some rulers after Akbar issued heavier ones, and the coin remained largely unchanged until the early 20th century; it is the forerunner of the modern rupee. The source names no order to use it and no tax paid in it.</p>`,
+ m:`Sher Shah Suri issued a silver rupiya of 178 grains in a reign of a few years, and the Mughals kept its weight, so it became the model for the rupee.`,
+ w:`None on record: the source names no order to use the rupiya and no tax paid in it. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Rupiya", W+"Rupiya"]]},
+{y:[1601,1860], d:"1601 to 1860", k:"Japan: Tokugawa coinage", c:"replaced", dp:0, t:"The shoguns replace four centuries of Chinese coins, then debase their own", p:"Edo, Japan", r:"req", q:["law"], ai:"none", bk:1, v:"ok", z:5,
+ pts:[[35.6852,139.7528,"Edo (Tokyo)"]],
+ h:`<p>For more than four centuries before 1601, Japan's main currency had been Chinese copper coins, obtained through trade or through piracy by the wakō, sea raiders. In 1601 the shōgun Tokugawa Ieyasu established a new coinage. Its gold and silver coins were struck not by the shogunate itself but by private organisations owned by merchants. The Kan'ei Tsūhō copper coin replaced the Chinese coins that had been in circulation and became legal tender, though some places kept locally made coins. The gold content was cut in 1695 and again from 1706 to 1711, which caused inflation, and raised again in 1714, which caused severe deflation. In the crisis of 1858 to 1860 the shogunate cut the gold content of its coins by two thirds and was then forced to issue unbacked paper money, which led to major inflation.</p>`,
+ m:`Japan's shoguns replaced the Chinese coins the country had used for four centuries with a coinage of their own, then changed its gold content several times, causing inflation and deflation.`,
+ w:`The Kan'ei Tsūhō became legal tender and replaced the Chinese coins Japan had used for centuries. The source does not name the decree.`,
+ s:[["Wikipedia: Tokugawa coinage", W+"Tokugawa_coinage"]]},
+{y:[1654,1663], d:"1654 to 1663", k:"Moscow: copper money", c:"beside", dp:0, t:"A government declares copper worth as much as silver, and a riot follows", p:"Moscow, Russia", r:"req", q:["law"], ai:"none", bk:1, v:"ok", z:5,
+ pts:[[55.7601,37.6141,"Moscow"]],
+ h:`<p>From 1654 the Russian government issued copper coins in large quantities and declared them equal in value to silver coins. Moscow's economy had declined because of a war, and taxes had risen sharply. The copper coins lost value and prices rose. On 4 August 1662 (25 July in the old calendar) up to 10,000 people, mostly Muscovites, among them townspeople and soldiers, rose in what is called the Copper Riot. The Tsar ordered a merciless suppression: up to 1,000 men were killed, hanged or drowned, and several thousand were arrested and later exiled. In 1663 the copper coinage was abolished.</p>`,
+ m:`The government in Moscow issued copper coins and declared them worth as much as silver; when prices rose and Muscovites rioted, it killed or exiled thousands and then abolished the copper.`,
+ w:`The government declared its copper coins equal in value to silver, so they were to be taken at the value of silver. When people rioted, the Tsar had the riot put down by force.`,
+ s:[["Wikipedia: Copper Riot", W+"Copper_Riot"]]},
+{y:[1807,1861], d:"1807 to 1861", k:"Italy: the lira", c:"replaced", dp:0, t:"A kingdom set up by Napoleon introduces the lira, which replaces the Italian states' monies", p:"Kingdom of Italy (northern Italy)", r:"req", q:["law"], ai:"none", v:"ok", z:5,
+ pts:[[45.4669,9.1901,"Kingdom of Italy"]],
+ h:`<p>The Napoleonic Kingdom of Italy introduced the Italian lira in 1807, at par with the French franc. The lira was later adopted by the different states that would form the Kingdom of Italy in 1861, and it replaced their currencies at fixed rates: 270 Milanese lire, 45 Milanese scudi, 405 Venetian lire or 855 Parman lire for 207.23 Italian lire; one Tuscan francescone for 5.6 lire; one piastra of Naples for 5.1 lire; one papal scudo for 5.375 lire. The Piedmontese scudo, the Sardinian scudo and the Genoese lira were also replaced by it. The lira remained Italy's currency until 1 January 1999.</p>`,
+ m:`A kingdom created by Napoleon introduced the lira, and the states that became Italy replaced their own currencies with it at fixed rates.`,
+ w:`The lira replaced the currencies of the Italian states at fixed rates. The source does not name the laws that made the change.`,
+ s:[["Wikipedia: Italian lira", W+"Italian_lira"]]},
+{y:[1620,1623], d:"c. 1620 to 1623", k:"Kipper und Wipper", c:"changed", dp:0, t:"Cities debase their coins to pay for a war", p:"Holy Roman Empire", r:"free", fn:"Largely stopped around 1623", v:"ok", z:5,
+ pts:[[50.1,10.2,"Holy Roman Empire"]],
+ h:`<p>Around 1620 to 1623 city-states in the Holy Roman Empire heavily debased their coins to pay for the Thirty Years' War, which was being fought at the same time: coins were shaved down or melted and remade with less silver, and six cities decided to allow more mints to be set up. Prices rose fast. There were local riots, and soldiers and mercenaries refused to fight unless paid in real, undebased money. The result was financial disarray in almost all the city-states of the area, and the practice largely stopped around 1623. The period is known by the German name Kipper und Wipper.</p>`,
+ m:`City-states of the Holy Roman Empire shaved and melted their coins to pay for a war, and stopped when prices soared, riots broke out and soldiers refused the coins.`,
+ w:`None on record: the source names no order that made people accept the debased coins, and soldiers refused them. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Kipper und Wipper", W+"Kipper_und_Wipper"]]},
+{y:[1850,1850], d:"1850", k:"Switzerland: the franc", c:"replaced", dp:0, t:"A new federal state takes the issue of money from seventy-two issuers", p:"Bern, Switzerland", r:"req", q:["law"], ai:"own", v:"ok", z:6,
+ pts:[[46.9466,7.4444,"Bern"]],
+ h:`<p>Before 1850, seventy-two different authorities issued money in Switzerland. The federal constitution of 1848 made the federal government the only body allowed to issue money, and the first Federal Coinage Act, passed by the Federal Assembly on 7 May 1850, made the franc the country's unit of money, at par with the French franc. The cantonal currencies were converted by restating them in kronenthalers, at 7 écus brabant to 40 Swiss francs, and the earlier Swiss franc, worth a quarter of the French écu, was converted at 1.4597 new francs.</p>`,
+ m:`Switzerland's new federal state took the issue of money away from seventy-two issuers and replaced their currencies with one franc.`,
+ w:`The constitution gave the federal government sole power to issue money, and a federal act replaced the cantonal currencies with the franc.`,
+ s:[["Wikipedia: Swiss franc", W+"Swiss_franc"]]},
+{y:[1865,1927], d:"1865 to 1927", k:"Latin Monetary Union", c:"changed", dp:0, t:"Four governments agree to strike their coins to one standard", p:"France, Belgium, Italy and Switzerland", r:"free", fn:"Formally ended in 1927", oc:1, v:"ok", z:4,
+ pts:[[48.8566,2.3522,"Paris"],[50.8503,4.3517,"Brussels"],[41.9028,12.4964,"Rome"],[46.94,7.46,"Bern"]],
+ h:`<p>By a treaty of 23 December 1865, France, Belgium, Italy and Switzerland formed the Latin Monetary Union. Each state agreed to strike gold and silver coins to common specifications that could be freely exchanged across the union. The lower silver coins of the Papal States, which held less pure silver than the 5-franc piece, circulated in other member states in excess, according to the source, though a footnote there disputes this. After the price of silver fell in 1873, the members agreed in 1874 to limit the free conversion of silver, and by 1878 they had stopped striking silver coins altogether, which left the union effectively on gold. It was quietly disbanded in 1926 and formally ended in 1927.</p>`,
+ m:`Four governments agreed to strike their gold and silver coins to one standard so they could pass across their borders, then stopped striking silver when its price fell.`,
+ w:`Only for governments: the treaty bound the member states to strike their coins to common rules. The source records nothing in it that required ordinary people to accept the coins.`,
+ s:[["Wikipedia: Latin Monetary Union", W+"Latin_Monetary_Union"]]},
+{y:[1871,1876], d:"1871 to 1876", k:"Germany: the mark", c:"replaced", dp:0, t:"A new empire replaces its states' currencies and puts the mark on gold with France's indemnity", p:"Berlin, German Empire", r:"req", q:["law"], ai:"own", v:"ok", z:5,
+ pts:[[52.5186,13.4081,"Berlin"]],
+ h:`<p>A German law of 4 December 1871 named one tenth of a new imperial gold coin a mark, divided into 100 pfennigs, and the Coinage Act of 9 July 1873 made the mark the unit of account of the empire's gold currency, to replace the currencies of the individual states. The move to gold was backed by the indemnity France paid after the Franco-Prussian War, 5 billion gold francs, equal to 4.05 billion marks, which let the government launch gold 10- and 20-mark coins in 1873. The state currencies were converted at fixed rates: 3 marks to the Vereinsthaler, about 1.71 marks to the South German gulden, about 3.32 marks to the Bremen gold thaler and 1.2 marks to the Hamburg mark courant. From 1 January 1876 the mark and the Vereinsthaler were the only legal tender, and the old one-thaler coins stopped being legal tender on 1 October 1907.</p>`,
+ m:`The new German Empire replaced the currencies of its states with the mark and used the indemnity it took from France to put the mark on gold.`,
+ w:`The Coinage Act replaced the state currencies with the mark, and from 1 January 1876 only the mark and the Vereinsthaler were legal tender.`,
+ s:[["Wikipedia: German gold mark", W+"German_gold_mark"]]},
+{y:[1961,1961], d:"1961", k:"South Africa: the rand", c:"replaced", dp:1, t:"A decimal currency replaces the pound months before the republic", p:"Pretoria, South Africa", r:"req", q:["law"], ai:"own", v:"ok", z:5,
+ pts:[[-25.7479,28.2293,"Pretoria"]],
+ h:`<p>A Decimal Coinage Commission set up in South Africa in 1956 submitted its recommendations on 8 August 1958. The rand was introduced in the Union of South Africa in 1961, three months before the country declared itself a republic. It replaced the South African pound as legal tender at 2 rand to the pound, and the government promoted the change with a mascot called Decimal Dan. The rand was also legal tender in Botswana until 1976, when the pula replaced it at par, and it remains legal tender in Namibia, Lesotho and Eswatini, whose own currencies are pegged to it at par.</p>`,
+ m:`South Africa's government replaced the pound with a decimal rand in 1961, and the rand became legal tender in the neighbouring countries tied to it.`,
+ w:`The rand replaced the South African pound as legal tender, at 2 rand to the pound.`,
+ s:[["Wikipedia: South African rand", W+"South_African_rand"]]},
+{y:[1965,1982], d:"1965 to 1982", k:"Ghana: the cedi", c:"replaced", dp:0, t:"Three governments in turn replace the currency, change its face and cancel part of the cash", p:"Accra, Ghana", r:"req", q:["law"], ai:"own", v:"ok", z:5,
+ pts:[[5.6037,-0.187,"Accra"]],
+ h:`<p>In July 1965 Ghana's first president, Kwame Nkrumah, introduced cedi notes and pesewa coins to replace the Ghanaian pound, at 2.4 cedis to the pound. After the coup of 1967 the new leaders wanted to remove Nkrumah's face from the banknotes, and they issued a new cedi, worth 1.2 of the old one, which also allowed a decimal conversion with the pound. In 1979 the government carried out a currency confiscation: new notes were issued and exchanged for old ones at 7 new notes for 10 old. In 1982 it demonetised the 50-cedi note, the highest denomination, and publicly justified this as a way to discourage the flourishing black market.</p>`,
+ m:`Ghanaian governments replaced the pound with the cedi, removed a former president's face from it, and in 1979 and 1982 cancelled part of the cash people held.`,
+ w:`The cedi replaced the Ghanaian pound by the government's decision. In 1979 holders of old notes received 7 new notes for every 10, and in 1982 the 50-cedi note was cancelled.`,
+ s:[["Wikipedia: Ghanaian cedi", W+"Ghanaian_cedi"]]},
+{y:[1952,1980], d:"1952 to 1980", k:"Israel: the pound", c:"replaced", dp:1, t:"A new state replaces the Mandate's pound, then renames its own", p:"Israel", r:"req", q:["law"], ai:"none", v:"ok", z:6,
+ pts:[[32.0853,34.7818,"Tel Aviv"]],
+ h:`<p>Mandate Palestine and Transjordan used the Palestine pound, issued by the Palestine Currency Board, which was legal tender there. In 1952 Bank Leumi Le-Israel took over the production of paper money, and a new currency, the Israeli pound or lira, entered circulation on 9 June 1952, replacing the Palestine pound and pegged at first at par to the pound sterling. A debate in the 1960s over the currency's name, which was not Hebrew, led to a law ordering the Minister of Finance to change it to the Hebrew shekel, and the shekel replaced the lira on 24 February 1980 at one shekel to ten lirot.</p>`,
+ m:`Israel replaced the Mandate's Palestine pound with its own pound in 1952, and in 1980 replaced that with the shekel at one for ten.`,
+ w:`The Israeli pound replaced the Palestine pound, and a later law ordered its replacement by the shekel at one shekel to ten lirot.`,
+ s:[["Wikipedia: Israeli lira", W+"Israeli_lira"]]},
+{y:[1973,1973], d:"1973", k:"Nigeria: the naira", c:"replaced", dp:0, t:"The naira replaces the Nigerian pound", p:"Lagos, Nigeria", r:"req", q:["law"], ai:"none", v:"ok", z:5,
+ pts:[[6.4541,3.3947,"Lagos"]],
+ h:`<p>The naira was introduced on 1 January 1973, launched by Shehu Shagari as minister of finance, and replaced the Nigerian pound at 2 naira to the pound. In April 1984 the colours of all naira banknotes were changed in an attempt to control money laundering.</p>`,
+ m:`Nigeria's government replaced the pound with the naira in 1973, at two for one.`,
+ w:`The naira replaced the Nigerian pound at 2 naira to the pound.`,
+ s:[["Wikipedia: Nigerian naira", W+"Nigerian_naira"]]},
+{y:[1970,1980], d:"1970 to 1980", k:"Rhodesia: the dollar", c:"replaced", dp:0, t:"A dollar replaces the pound two weeks before a republic is declared", p:"Salisbury (Harare), Rhodesia", r:"req", q:["law"], ai:"none", v:"ok", z:5,
+ pts:[[-17.8165,31.0335,"Salisbury (Harare)"]],
+ h:`<p>On 17 February 1970, about two weeks before Rhodesia declared itself a republic on 2 March 1970, the Reserve Bank of Rhodesia introduced dollar notes of 1, 2 and 10 dollars. The dollar replaced the Rhodesian pound at 2 dollars to the pound. In 1980 it was replaced at par by the Zimbabwean dollar.</p>`,
+ m:`Rhodesia's reserve bank replaced the pound with a dollar in 1970, and the dollar gave way to Zimbabwe's in 1980.`,
+ w:`The dollar replaced the Rhodesian pound at 2 dollars to the pound.`,
+ s:[["Wikipedia: Rhodesian dollar", W+"Rhodesian_dollar"]]},
+{y:[1924,1924], d:"1924", k:"Poland: the złoty", c:"replaced", dp:0, t:"A new currency replaces a collapsing one at 1 to 1,800,000", p:"Warsaw, Poland", r:"req", q:["law"], ai:"own", v:"ok", z:5,
+ pts:[[52.2297,21.0122,"Warsaw"]],
+ h:`<p>Poland's marka was extremely unstable, disrupted the whole economy and set off galloping inflation. In April 1924 the minister of finance, Władysław Grabski, reintroduced the złoty, which replaced the marka at 1 złoty to 1,800,000 marks.</p>`,
+ m:`Poland's finance minister replaced the collapsing marka with the złoty in 1924, at one złoty for 1,800,000 marks.`,
+ w:`The złoty replaced the marka at 1 złoty to 1,800,000 marks.`,
+ s:[["Wikipedia: Polish złoty", W+"Polish_z%C5%82oty"]]},
+{y:[1950,1950], d:"1950", k:"Poland: the 1950 exchange", c:"replaced", dp:0, t:"All notes before 1948 are exchanged at a hundred to one", p:"Warsaw, Poland", r:"req", q:["law"], ai:"none", v:"ok", z:5,
+ pts:[[52.2407,21.0302,"Warsaw"]],
+ h:`<p>In 1950 a third złoty replaced all notes issued up to 1948 at a rate of 100 to 1, while all bank assets were redenominated at 100 to 3. The new złoty was set at first at 0.222168 grams of pure gold.</p>`,
+ m:`Poland's government exchanged all notes issued up to 1948 for a new złoty at a hundred to one, and bank assets at a hundred to three.`,
+ w:`The new złoty replaced all notes issued up to 1948 at 100 to 1.`,
+ s:[["Wikipedia: Polish złoty", W+"Polish_z%C5%82oty"]]}
 ];
 
 /* ---------------------------------------------------------------- helpers */
@@ -2145,7 +2278,6 @@ function step(d) {
   const n = l[k + d]; if (n) open(n.id);
 }
 function shut() { $("#story").classList.add("shut"); if (S.auto) { S.auto = false; foldOpts(false); } }
-$("#reopen").onclick = () => { if (S.cur >= 0 && !S.list) open(S.cur, true); else list(); };
 
 /* ---------------------------------------------------------------- the four boxes */
 const X = '<button class="b x" type="button" data-x>Close</button>';
@@ -2170,8 +2302,8 @@ $("#about").innerHTML = X + "<h2>Was it intended?</h2>" +
   "<p>Two questions that the counts on the map raise and cannot settle by themselves. Each is answered as far as the records allow.</p>" +
   "<h3 id=\"trap\">Trap or fall: was the need for money intended?</h3>" +
   "<p>How far was the need for money a trap set by those in power, and how far a fall that nobody intended? The records alone cannot say, because many are silent and few rulers wrote down their intention.</p>" +
-  "<h3 id=\"planned\">Has anyone been steering civilizations from behind the scenes?</h3>" +
-  "<p>Rulers and their advisers have long collected what worked and what failed in running a state, and most of that work is public. Sima Guang's history of almost 1,400 years of Chinese government, presented to the emperor in 1084, was titled a Comprehensive Mirror in Aid of Governance and meant to hold all that a ruler ought to know. Ibn Khaldun, writing in 1377, held that each dynasty carries the seeds of its own downfall, as the group loyalty that raised it weakens and a stronger one takes its place. Governments have also copied each other on purpose: from 1871 to 1873 the Iwakura Mission took Japanese officials through the United States and Europe to study their industrial, political, military and educational systems. Whether anyone behind the scenes has been orchestrating whole civilizations over time can be tested only indirectly, and no single hidden handbook or controlling body has come to light. Two things argue against one master plan. First, these networks often disagree with each other. Second, the collapse data shows states keep failing at roughly the same rate, which is not what you'd expect if someone held a working instruction book. It could simply be explained by the same strains wearing on every state, like growing inequality and damage to the environment, rather than by a hand setting the clock. Either that or a problem they never learned to solve or a failure set to arrive on a schedule.</p>" +
+  "<h3 id=\"planned\">Civilizations as experiments or tools behind the scenes?</h3>" +
+  "<p>Rulers and their advisers have long collected what worked and what failed in running a state, and most of that work is public. Sima Guang's history of almost 1,400 years of Chinese government, presented to the emperor in 1084, was titled a Comprehensive Mirror in Aid of Governance and meant to hold all that a ruler ought to know. Ibn Khaldun, writing in 1377, held that each dynasty carries the seeds of its own downfall, as the group loyalty that raised it weakens and a stronger one takes its place. Governments have also copied each other on purpose: from 1871 to 1873 the Iwakura Mission took Japanese officials through the United States and Europe to study their industrial, political, military and educational systems. Whether anyone behind the scenes has been orchestrating whole civilizations over time can be tested only indirectly, and no single hidden handbook or controlling body has come to light. Two things argue against one master plan. First, these networks often disagree with each other. Second, the collapse data shows states keep failing at roughly the same rate, which is not what you'd expect if someone held a working instruction book. It could simply be explained by the same strains wearing on every state, like growing inequality and damage to the environment, rather than by a hand setting the clock. Either that or a problem they never learned to solve or a failure set to arrive on a schedule. But no evidence of such a thing has been found.</p>" +
   SRC([
     ["Wikipedia: Zizhi Tongjian", W + "Zizhi_Tongjian"],
     ["Wikipedia: Muqaddimah", W + "Muqaddimah"],
@@ -2297,7 +2429,7 @@ $("#charts").innerHTML = "<div><h3>The count, by when the money was made</h3>" +
   '<table class="cnt"><tr><th>Period</th><th class="n">Cases</th>' + AK.map((k) => '<th class="n">' + dot(k) + esc(ANS[k][0]) + "</th>").join("") + "</tr>" +
   PERIODS.map((p) => "<tr><td>" + p[0] + "</td>" + ROWC(EV.filter((e) => e.y[0] >= p[1] && e.y[0] <= p[2])) + "</tr>").join("") +
   '<tr class="tot"><td>All cases</td>' + ROWC(EV) + "</tr></table>" +
-  '<p class="note">Whether people depended on money is judged for each entry; the Method box gives the rule. Monies with no requirement were searched for on purpose, and every one whose record could be checked is included.</p></div>' +
+  '</div>' +
   "<div><h3>What was required</h3>" +
   '<table><tr><th>Requirement</th><th class="n">Cases</th></tr>' +
   QKS.map((q) => { const a = cnt((e) => sub(e) === q); return '<tr class="' + (EXTRA[q] ? "tip" : "") + '" data-q="' + q + '"><td>' + esc(QK[q][0]) + '</td><td class="n">' + a + " (" + pct(a, T.req) + "%)</td></tr>"; }).join("") +
@@ -2309,8 +2441,7 @@ $("#charts").addEventListener("mouseover", (ev) => {
   placeTip(t, c.left - st.left - t.offsetWidth - 12, c.top - st.top - 6);
 });
 $("#charts").addEventListener("mouseout", (ev) => { if (!ev.relatedTarget || !ev.relatedTarget.closest || !ev.relatedTarget.closest("tr[data-q]")) $("#ktip").style.display = "none"; });
-$("#beyond").innerHTML = "<b>Beyond the map.</b> By amount, 98 to 99 percent of the money in use today is in national currencies, which come with requirements. Examples from the map: in Germany taxes are due in euros and wages must by law be paid in euros; United States notes were made legal tender for debts in 1862; India cancelled 86 percent of its cash in one evening in 2016. By number of separate monies the published counts point the other way: roughly 14,000 with no requirement on record, nearly all of them local schemes and cryptocurrencies started after 1980 or in a crisis, against 568 official currencies since 1850. No study has counted every money ever made.";
-$("#kMapped").textContent = "Solid gold: with a requirement. Pale ring with a gold centre: only for particular acts. Pale ring: no requirement, among people dependent on money. Bronze ring: no requirement, among people who could live without it. Rest the pointer on a line to see what it means; click it to hide or show its dots.";
+$("#beyond").innerHTML = "<b>Today:</b> By amount, 98 to 99 percent of the money in use today is in national currencies, which come with requirements. Examples from the map: in Germany taxes are due in euros and wages must by law be paid in euros; United States notes were made legal tender for debts in 1862; India cancelled 86 percent of its cash in one evening in 2016. By number of separate monies the published counts point the other way: roughly 14,000 with no requirement on record, against 568 official currencies since 1850. Nearly all of the 14,000 started after 1980 or in a crisis. Crisis monies (the 1930s, Argentina around 2001) filled in when the official money ran short. Local and community monies were made to keep spending in a town and support local shops and jobs. Time banks swap hours of help between neighbours. Cryptocurrencies were made as money outside the control of any government or bank, and many as investments.";
 setBase(S.base);
 buildKey(); buildTl(); paint();
 if (small()) { $("#opts").classList.add("fold"); $("#oTog").innerHTML = "+"; $("#key").classList.add("fold"); $("#kTog").innerHTML = "+"; $("#tl").classList.add("min"); $("#tlMin").textContent = "Show timeline"; setTh(); }
