@@ -633,6 +633,8 @@
     function countries() {
       if (!countriesReady) {
         countriesReady = json(boundariesUrl, 60000).then((gj) => {
+          // The boundary file codes Kosovo "-99" along with other disputed areas; give it its own code.
+          for (const f of gj.features || []) { const p = f.properties || {}; if (p.name === "Kosovo" && String(p.iso3) === "-99") p.iso3 = "XKX"; }
           addSource("countries", { type: "geojson", data: gj });
           const names = {};
           for (const f of gj.features || []) {
