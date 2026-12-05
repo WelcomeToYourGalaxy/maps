@@ -11,7 +11,7 @@
 :root{
   --black:#0a0a0a;--gold:#d4af37;--gold-light:#f4d03f;--gold-dark:#b8942c;
   --line:rgba(212,175,55,.26);--soft:rgba(212,175,55,.74);--ink:#e8dfc4;--panel:rgba(10,10,10,.95);
-  --pw:620px;--th:150px;--oh:90px;--cR:#C9A227;--cF:#EBDDB2;--cN:#9C7D4A;
+  --pw:620px;--th:150px;--oh:90px;--cR:#C0933E;--cF:#E3D0A6;--cN:#93744A;--ow:356px;
 }
 html,body{height:100%}
 body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--gold);overflow:hidden}
@@ -40,11 +40,11 @@ button{font-family:'Montserrat',sans-serif}
 #sFoot{flex:none;display:flex;align-items:center;gap:.45rem;padding:.5rem .7rem;border-top:1px solid var(--line)}
 #sPos{flex:1;text-align:center;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 #reopen{position:absolute;z-index:900;top:calc(var(--oh) + 20px);right:12px;display:none}
-#opts{top:12px;right:12px;width:min(var(--pw),46vw);max-width:calc(100% - 24px)}
+#opts{top:12px;right:12px;width:var(--ow);max-width:calc(100% - 24px)}
 #oHead{display:flex;align-items:center;padding:.4rem .6rem;gap:.5rem;cursor:pointer}
 #oHead span{flex:1;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-#oBody{padding:0 .6rem .55rem;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:.35rem .6rem;align-items:center}
-#oBody .kh{margin:0}
+#oBody{padding:.1rem .6rem .55rem;border-top:1px solid var(--line)}
+#oBody .kh{margin:.45rem 0 .25rem}
 #opts.fold #oBody{display:none}
 #tlGrip{height:9px;cursor:ns-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
 #tlGrip::before{content:"";width:46px;height:3px;border-radius:2px;background:rgba(212,175,55,.45)}
@@ -156,6 +156,11 @@ details.knote[open] summary{margin-bottom:.3rem}
 .full td{vertical-align:top;padding:.4rem .4rem;border-bottom:1px solid rgba(212,175,55,.12);line-height:1.45}
 .full td:first-child{color:var(--gold-light);font-weight:600;white-space:nowrap}
 .full table.num td:not(:first-child),.full table.num th:not(:first-child){text-align:right;white-space:nowrap}
+.full table.num.wrap th{white-space:normal;vertical-align:bottom}
+.full table.num.wrap{font-size:.72rem}
+.full table.num.wrap th{font-size:.5rem;letter-spacing:.08em;padding:.3rem .25rem}
+.full table.num.wrap td{padding:.4rem .25rem}
+.full table.num.wrap td:first-child{white-space:normal}
 .full table.num tr:last-child td{border-top:1px solid var(--line);color:var(--gold-light);font-weight:600}
 .full li i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.4rem}
 .full .srcs a{display:block;font-size:.74rem;line-height:1.5;margin-bottom:.2rem}
@@ -167,7 +172,8 @@ details.knote[open] summary{margin-bottom:.3rem}
 .maplibregl-popup.tt .maplibregl-popup-content{background:rgba(10,10,10,.95);border:1px solid var(--gold);color:var(--gold-light);font-family:'Montserrat',sans-serif;font-size:.7rem;border-radius:2px;box-shadow:none;padding:.3rem .5rem;line-height:1.35}
 .maplibregl-popup.tt .maplibregl-popup-tip{display:none}
 .maplibregl-popup.tt small{display:block;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-size:.56rem}
-.maplibregl-ctrl-top-right{top:2px;right:calc(min(var(--pw),46vw) + 14px)}
+.maplibregl-ctrl-top-right{top:2px;right:calc(var(--ow) + 14px)}
+@media (min-width:821px){#stage:has(#story:not(.shut)) .maplibregl-ctrl-top-right{right:calc(min(var(--pw),46vw) + 14px)}}
 .wbtn svg{width:17px;height:17px;display:block;margin:auto;stroke:var(--gold);fill:none;stroke-width:1.3}
 .maplibregl-ctrl-group{background:rgba(10,10,10,.92)!important;border:1px solid var(--gold);border-radius:2px!important;box-shadow:none!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)!important}
@@ -260,6 +266,7 @@ details.knote[open] summary{margin-bottom:.3rem}
           <button class="b" id="bAbout" type="button">About</button>
           <button class="b" id="bMethod" type="button">Method</button>
           <button class="b" id="bPlan" type="button">Run as an experiment?</button>
+          <button class="b" id="bTrap" type="button">Set as a trap?</button>
         </div>
       </div>
     </div>
@@ -1412,7 +1419,79 @@ const EV = [
  h:`<p>Coins from other parts of the Mediterranean may have circulated along the east coast of Spain from the 6th century BCE, increasing from the 4th. The Greek colony of Emporion struck mainly silver from the mid-5th century BCE, and the Iberian town of Arse, later Saguntum, struck bronze and silver from the mid-4th. Among the Iberians coins were used alongside jewellery and bullion to store, show and exchange wealth: a late 5th-century hoard at Puig de la Nau held gold earrings, a silver bracelet and one silver coin of Emporion, and silver was often cut into pieces, which suggests it passed as money by weight. Iberian towns earned coins partly by trading wine, pottery and finished goods for metals, wood, food and possibly slaves, and some may have been earned by Iberian mercenaries abroad. Widespread minting began only during the Second Punic War in the late 3rd century BCE, when Carthage minted to fund its war and many towns on the east coast struck silver drachmas. Many towns kept striking coins in the 2nd and early 1st centuries BCE under Roman rule, but their purpose is unclear: they may relate to occasional Roman tribute or rents on confiscated land, though the amounts were too small for regular taxation or legionary pay.</p>`,
  m:`Iberians first held silver and Greek coins as wealth and cut silver as money, and their towns struck their own coins on a large scale only during the war between Rome and Carthage.`,
  w:`None on record for the first coins: the source names no tax or order that required them. It is silent on the point, so fuller sources could change this answer.`,
- s:[["Wikipedia: Ancient Iberian coinage", W+"Ancient_Iberian_coinage"]]}
+ s:[["Wikipedia: Ancient Iberian coinage", W+"Ancient_Iberian_coinage"]]},
+{y:[1505,1949], d:"1505 to 1949", k:"Calabar and Benin: manillas", c:"first", dp:0, t:"Brass and copper manillas serve as money on the coast of south-eastern Nigeria", p:"Calabar and Benin, southern Nigeria", r:"free", fn:"Bought up by the colonial government in 1948 and 1949", oc:1, v:"ok", z:6,
+ pts:[[4.9757,8.3417,"Calabar"],[6.335,5.6037,"Benin"]],
+ h:`<p>A manilla is a horseshoe-shaped piece of brass, bronze or copper. The earliest dated report of manillas used as money comes from Calabar, on the coast of what is now south-eastern Nigeria, where in 1505 a slave could be bought for 8 to 10 of them. In 1508 the Portuguese navigator Duarte Pacheco Pereira wrote that the Kingdom of Benin sold captives for 12 to 15 brass or copper manillas each. The manillas came from Europe. The earliest were made in Antwerp for the king of Portugal, and from the early 1700s Bristol and then Birmingham were the main places of manufacture. Portuguese traders shipped 287,813 manillas to the Guinea coast between 1504 and 1507, and in 1548 an order for 1.4 million was placed with a merchant of the Fugger family. In 1522 the king of Portugal set a limit of 40 manillas for a slave in Benin, to curb inflation. Inside the region people used manillas for market purchases, bride price (the payment a groom's family makes to the bride's), fines, payments to diviners and burial money, and Wikipedia's article calls them the first true general-purpose currency known in West Africa. Cowrie shells, each worth a small fraction of a manilla, served for small purchases. Palm-oil trading companies later manipulated the value of manillas to their own advantage during the market season. The article records no tax or tribute in manillas and does not say how most people lived. In 1948 the British colonial government bought up more than 32 million of them and sold them as scrap, at a cost to the taxpayer of about 284,000 pounds, and manillas stopped being legal tender on 1 April 1949.</p>`,
+ m:`The peoples of Calabar and Benin used manillas as money for more than four centuries, and every manilla was made and shipped in by European traders, who decided how many arrived.`,
+ w:`Only for particular acts: bride price, fines, payments to diviners and burial money were paid in manillas by the people concerned. The article records no tax or tribute in them. Because cowries served for small purchases beside the manillas, the entry is not counted with the cowries of West Africa as a market that ran on one imported money, and that is a judgement.`,
+ s:[["Wikipedia: Manilla (money)", W+"Manilla_(money)"]]},
+{y:[950,1450], d:"10th to 15th century", k:"Baltic: silver ingots", c:"beside", dp:0, t:"Baltic peoples cast silver ingots after foreign coins stop arriving", p:"Lithuania, Latvia and the south-eastern Baltic coast", r:"free", fn:"Replaced by minted coins in the mid-15th century", v:"ok", z:5,
+ pts:[[55.2,23.9,"Lithuania: 22 find places"],[56.9,24.6,"Latvia: 5 find places"],[54.71,20.51,"Kaliningrad region: 5 find places"]],
+ h:`<p>The Baltic tribes and the early Grand Duchy of Lithuania used silver ingots, bars of cast metal, as money from the 12th to the 15th century. The region has no silver mines, so the silver was imported and the ingots were cast locally: a wax model was coated in clay and fired, and the wax melted out to leave a mould that could be used once. Coins from western Europe had been the earlier currency, and ingots of rougher make circulated from the 10th century. The supply of coins dried up in the second half of the 12th century, and a period without coins began. The most common ingot of that period was a half-round bar about 13 centimetres long, weighing between 100 and 110 grams. Such ingots have been found in about 40 places, 22 of them in Lithuania, 5 in Latvia and 5 in the Kaliningrad region. Kievan Rus and Novgorod had silver ingots of their own, called grivnas. A later three-edged ingot may have come from a reform made because the half-round ingots were falling in quality. Minted coins replaced the ingots in the middle of the 15th century. The source says that merchants needed a means of exchange. It names no maker, no tax, no tribute and no fine paid in ingots, and it does not say how most people lived.</p>`,
+ m:`Baltic peoples cast imported silver into bars of a standard size once foreign coins stopped arriving, and used the bars for about three centuries until minted coins took their place.`,
+ w:`None on record: the source describes the ingots and where they were found, and records no tax, tribute, fine or order involving them. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Lithuanian long currency", W+"Lithuanian_long_currency"]]},
+{y:[1930,1963], d:"recorded from 1930", k:"New Guinea highlands: kina shells", c:"first", dp:0, t:"Pearl shells are given for marriages, compensation and ceremonial exchange in the New Guinea highlands", p:"Highlands of Papua New Guinea", r:"free", fn:"Lost value after Europeans flew in millions of shells, and cash took their place in most payments", oc:1, v:"deb", z:6,
+ pts:[[-5.86,144.23,"Mount Hagen"],[-6.148,143.656,"Mendi"],[-10.58,142.22,"Thursday Island: shells flown in from 1934"]],
+ h:`<p>The kina is a crescent cut from the shell of the gold-lipped pearl oyster, which lives in the Torres Strait and around Manus Island. Shells passed from one neighbouring people to the next until they reached the highlands of New Guinea, far from the sea, where they first arrived in the late 1800s or as late as the 1920s. They were rare there. Broken shells were carefully repaired, only very important men owned many, and before Europeans came one shell could buy a large pig. Highlanders gave kina shells in bridewealth (the payment from a groom's family to the bride's), in compensation after a death or an injury, at mortuary feasts, and in the large ceremonial exchanges called moka around Mount Hagen and tee among the Enga, in which thousands of shells were given for pigs to raise the standing of the clans involved. In 1930 the Leahy brothers, who were prospecting for gold, and Jim Taylor walked into the Wahgi Valley and paid for food and labour with shells. In 1934 the Leahys chartered aircraft to bring shells from Thursday Island, and by 1936 they were flying in about 500 kina shells a month. One estimate is that Europeans distributed more than 5 million shells of all kinds in the 1930s, among a highland population probably under one million, and another puts the total between 1933 and 1963 at as many as 15 million. The shells lost value, and the rates Europeans had fixed for them changed as prices rose. Cash was introduced beside shells in 1947, and by the 1970s and 1980s bridewealth and compensation were paid mostly in pigs and cash. Writers disagree about the word money. An article of 1989 in the national airline's magazine calls kina the most important traditional currency of the western highlands. Colin Barron, writing the same year for the Oriental Numismatic Society, held that the shells were not to be equated with money, because highlanders passed them on in exchanges and did not keep them as hoards. Neither source records a tax or an order involving the shells.</p>`,
+ m:`Highlanders of New Guinea gave pearl shells in marriage, compensation and ceremonial exchange, and the shells lost their value within a generation once European prospectors and officials flew them in by the million.`,
+ w:`Only for particular acts: bridewealth, compensation and gifts in ceremonial exchange were made in shells by the families and clans concerned. The sources record no tax or order involving the shells, and one of them holds that the shells were not money.`,
+ s:[["Colin Barron, Traditional Currencies of Papua New Guinea No. 1: Kina Pearlshell (Oriental Numismatic Society Occasional Paper 23, February 1989)", "https://www.orientalnumismaticsociety.org/archive/OP_023.pdf"],["Kinatrees (Paradise, the magazine of Air Niugini, no. 72, January to February 1989)", "https://airniuginiparadise.com/wp-content/uploads/2024/08/OCR-SCANIssue-No-72-Jan-Feb-1989.pdf"]]},
+{y:[-240,-69], d:"c. 240 to 69 BCE", k:"Armenia: the coins of Sophene", c:"beside", dp:0, t:"The kings of Sophene strike the first Armenian coins", p:"Sophene (south-eastern Turkey today)", r:"free", fn:"Sophene was absorbed by Tigran II of Armenia, who gave it up in 69 BCE", v:"ok", z:5,
+ pts:[[38.5,39.9,"Sophene"],[40.14,44.535,"Erebuni: two silver coins of Miletus found"]],
+ h:`<p>The oldest coins found in Armenia are two small silver coins struck in the Greek city of Miletus in the 6th or 5th century BCE, which were dug up at Erebuni. Coins were in use in Armenia from the 3rd century BCE, when coins of Alexander the Great, the Seleucid kings, Athens and others reached its markets through military campaigns and trade across the borders. The first coins struck by Armenian rulers came from Sophene, a small kingdom in what is now south-eastern Turkey. King Arsames I struck them in about 240 BCE, with his name and the title of king in Greek letters. Sophene struck only bronze. Under the king before him, Sames, the kingdom had been obliged to provide troops and pay tribute to the Seleucid Empire. Later kings of Sophene went on striking bronze coins until the kingdom was absorbed by Tigran II of Armenia, who had to give it up in 69 BCE after his defeat by Rome. Minting in Greater Armenia itself dates from Tigran's reign, from 95 to 55 BCE. The sources record no tax, pay or order in Sophene's coins and do not say how most people lived.</p>`,
+ m:`A small Armenian kingdom that owed troops and tribute to a larger empire began striking bronze coins of its own in about 240 BCE, in a country where foreign coins already passed.`,
+ w:`None on record: the sources date and describe the coins and record no tax, pay or order in them. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["cba.am: the first mention of money circulation in Armenia", "https://www.cba.am/en/SitePages/achmoneycyclefirstmention.aspx"],["Steve M. Benner, Ancient Coins of the Kingdom of Sophene (CoinWeek, 13 April 2022)", "https://coinweek.com/ancient-coins/ancient-coins-of-the-kingdom-of-sophene/"]]},
+{y:[-500,-450], d:"c. 500 BCE", k:"Thrace: tribal silver", c:"first", dp:0, t:"Tribes between Macedon and Thrace strike silver in set weights", p:"Strymon valley, northern Greece and south-western Bulgaria", r:"free", fn:"The tribes came under Macedon and the Odrysian kings", v:"deb", z:6,
+ pts:[[40.85,23.75,"Lower Strymon: the Bisaltae"],[42.1,23.0,"Upper Strymon: the Laiaioi and Dentheletae"]],
+ h:`<p>Around 500 BCE the tribes living between Macedon and Thrace, in what is now northern Greece and south-western Bulgaria, began striking silver. They are known almost only from these pieces and from scattered mentions in ancient writers: the Bisaltae of the lower Strymon river, the Derrones, the Oreski, the Ichnai and others. The region had plenty of silver, and the largest pieces weigh more than 40 grams, where the first coins of Athens, Aegina and Corinth weighed between about 8 and 17. The Deutsche Bundesbank's coin collection reports that researchers regard the large pieces as silver made up in standard weights for export, closer to stamped ingots than to a local currency. The catalogue Corpus Nummorum also lists small pieces struck by the same tribes. The Bisaltae were annexed by King Alexander I of Macedon, and the Laiaioi of the upper Strymon were subdued by Sitalkes, king of the Odrysians, a Thracian kingdom. The historian Thucydides recorded that under Seuthes I the Odrysian king and his nobles received tribute of 400 talents of gold and silver, and the kingdom ruled its subject peoples mainly by raiding and demanding tribute. The sources do not say that this tribute was paid in coin, and they record no tax, pay or order in the tribes' own silver. Most Thracians lived in scattered hamlets by farming and herding.</p>`,
+ m:`Tribes with silver of their own struck it into pieces of set weight around 500 BCE, the large ones apparently for export, and the sources show nobody who was made to use them.`,
+ w:`None on record: no tax, pay or order in the tribes' silver appears in the sources. The Odrysian kings who later ruled part of the region took tribute in gold and silver from their subject peoples, and the sources do not say it was paid in coin, so counting this entry as having no requirement is a judgement.`,
+ s:[["Deutsche Bundesbank coin collection: Thraco-Macedonian tribes, large silver piece, around 500 BC", "https://bundesbank.de/en/bundesbank/art-and-numismatics/coin-and-banknote-collection/recent-acquisitions/ancient-greek-world-thraco-macedonian-tribes-616258"],["Corpus Nummorum: Coin Typology of the Thraco-Macedonian Tribes (state of research August 2019)", "https://www.corpus-nummorum.eu/en/typology/34"],["Wikipedia: Odrysian kingdom", W+"Odrysian_kingdom"]]},
+{y:[-540,-168], d:"c. 540 to 168 BCE", k:"Illyria: the first coins", c:"first", dp:0, t:"Illyrian tribes and kings strike silver and bronze coins", p:"Albania, North Macedonia and the eastern Adriatic coast", r:"free", fn:"Rome defeated the last king in 168 BCE and took his treasury", v:"ok", z:6,
+ pts:[[41.25,20.72,"North of Lake Ohrid: the Tyntenoi"],[42.068,19.513,"Shkodër: a mint of Gentius"],[41.324,19.456,"Durrës"]],
+ h:`<p>The earliest coins of the Illyrians, the peoples of the western Balkans, were probably silver pieces struck around 540 BCE by the Tyntenoi, who lived north of Lake Ohrid. Their minting stopped in the early 5th century BCE, most likely in 475. From the start of the 4th century BCE the Dyestes tribe, under Bardylis, struck silver coins at Damastion and Daparria, and Damastion's coins circulated across what are now Kosovo, southern Serbia and North Macedonia and along the Adriatic coast from Shkodër to Split. Later kings struck coins of their own: Monunios in silver at Durrës, a Greek colony, around 280 BCE, his successor Mytilus in bronze around 270 BCE, and Gentius from 181 BCE at Shkodra, Lezha and Durrës. Rome defeated Gentius in 168 BCE and carried his treasury of 120,000 silver pieces to Rome. The source says nothing about what was used before the coins, about any tax, tribute or pay in them, or about how most Illyrians lived.</p>`,
+ m:`Illyrian tribes and then kings struck coins for nearly four centuries, until Rome defeated King Gentius and took his treasury.`,
+ w:`None on record: the source lists who struck the coins and where, and records no tax, tribute, pay or order in them. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Illyrian coinage", W+"Illyrian_coinage"]]},
+{y:[966,966], d:"c. 966", k:"Bohemia: cloth kerchiefs", c:"beside", dp:0, t:"Small cloths pass as money in the market of Prague", p:"Prague, Bohemia", r:"free", fn:"Went out of use as coins spread", v:"ok", z:6,
+ pts:[[50.0755,14.4378,"Prague"]],
+ h:`<p>Ibrahim ibn Yaqub, a merchant from Tortosa in Spain, described the lands of the Slavs in a report dated to about 966, which survives in the work of the 11th-century geographer al-Bakri. He wrote that in Bohemia people made small, light kerchiefs of thin thread, woven like a net and of no use for anything else, and that ten of them were worth one of the coins he calls a qinshar. People kept containers full of them, and with them a buyer could get wheat, flour, horses, gold and silver. In the same country, he says, one qinshar bought a man enough flour for a month. The old Slavic word for a piece of cloth is related to the word for paying. Jan Kratochvíl and Jakub Koláček of Charles University, who tried to reconstruct such a cloth, argue that the kerchiefs recorded what one person owed another, as a tally stick does, and that no centre of power controlled their making; flax was probably worked in peasant households. In the second half of the 12th century the chronicler Helmold wrote that the Rans, a Slavic people of the Baltic, owned no coins and bought whatever they wanted at market with linen cloth. The same authors say the cloths went out of use as coins spread and power was concentrated. The sources used here record no tax, fine or order involving the cloths.</p>`,
+ m:`In 10th-century Prague small cloths with no other use passed as money beside coins, gold and silver, and the researchers who studied them hold that no ruler controlled their making.`,
+ w:`None on record: the traveller's report and the study of it record no tax, fine or order involving the cloths. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Jan Kratochvíl and Jakub Koláček, What was *platъ and how did it work? Reconstructing a piece of Slavic cloth currency (EXARC Journal 2020/4)", "https://exarc.net/ark%3A/88735/10544_"],["Ibrahim ibn Yaqub's account of the Slavs, as preserved by al-Bakri (English text transcribed at jassa.org, 2015)", "https://www.jassa.org/?p=1171"]]},
+{y:[1454,1470], d:"1454 to 1470", k:"Ryukyu: the first coins", c:"beside", dp:0, t:"The Ryukyu Kingdom makes coins of its own from Chinese ones", p:"Okinawa, Ryukyu Kingdom", r:"free", fn:"Minting stopped after 1470 and the kingdom went back to imported coins", v:"ok", z:6,
+ pts:[[26.217,127.719,"Okinawa"]],
+ h:`<p>When people in the Ryukyu Kingdom, on Okinawa and the islands around it, needed coins, they often used Chinese cash coins. A coin called the Chūzan Tsūhō is said to have been cast under King Satto, who reigned from 1350 to 1395, before the islands were united in 1429, but only a dozen or so survive and it is uncertain whether it circulated. The first coins of the united kingdom were the Taise Tsūhō, made in 1454 under King Shō Taikyū, followed by the Sekō Tsūhō in 1461 under King Shō Toku. Both were made from coins of the Chinese emperor Yongle by scraping off two characters and putting new ones in their place. A last coin, the Kin'en Yohō, was made in 1470 under King Shō En, in small amounts. After that the kingdom stopped minting and relied on coins brought from Japan and China, which stayed its everyday money until Japan annexed the kingdom in 1879 and replaced them with the yen, at 10,000 of the old coins to one yen. Ryukyuans were at first unwilling to use yen coins, and the old ones went on circulating into the 1880s. The source records no tax, tribute or order involving the kingdom's own coins and does not say how most people lived.</p>`,
+ m:`Three kings of Ryukyu issued coins of their own over sixteen years by altering Chinese ones, and the kingdom then went back to imported coins for four centuries.`,
+ w:`None on record: the source dates the coins and records no tax, tribute or order involving them. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Ryukyuan mon", W+"Ryukyuan_mon"]]},
+{y:[-600,-400], d:"c. 600 to 400 BCE", k:"Bengal: punch-marked coins", c:"first", dp:0, t:"Stamped silver coins with local symbols circulate at Wari-Bateshwar", p:"Wari-Bateshwar, Bangladesh", r:"free", fn:"Followed by the coins of the Mauryan empire", v:"ok", z:6,
+ pts:[[24.09,90.83,"Wari-Bateshwar"]],
+ h:`<p>Wari-Bateshwar, in Bangladesh, is the site of an ancient fortified town with a citadel, paved roads and brick houses. The silver coins found there are punch-marked, which means that each is a piece of silver stamped with several separate symbols. The older group, dated 600 to 400 BCE, carries four symbols on one side, among them a boat, a lobster and a fish on a hook, which are uncommon on coins elsewhere in India, and it is thought to have been the local currency of the kingdom of Vanga. A later group belongs to the coinage of the Mauryan empire. Labourers digging at Wari found a pot of coins in December 1933, and in 1956 a farmer found at least four thousand, which he sold to a silversmith who melted them down. Excavation began in 2000 under the archaeologist Sufi Mostafizur Rahman. The finds include rice, barley, pulses and a great deal of cotton seed, along with pottery and stone beads that point to contact with South-East Asia and the Roman world. The source records no tax or order involving the coins.</p>`,
+ m:`A town in Bengal used stamped silver coins carrying symbols of its own from about 600 BCE, and what is known of them comes from the coins themselves.`,
+ w:`None on record: the source describes the coins and the town and records no tax, pay or order in them. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Wari-Bateshwar ruins", W+"Wari-Bateshwar_ruins"]]},
+{y:[-350,-294], d:"4th century BCE", k:"Bactria: copies of Athenian owls", c:"beside", dp:0, t:"Copies of Athenian coins are struck in Bactria, then coins in the name of Sophytes", p:"Bactria (northern Afghanistan today)", r:"free", fn:"Who issued the Sophytes coins is still disputed", v:"deb", z:5,
+ pts:[[36.76,66.9,"Bactria"]],
+ h:`<p>In the 4th century BCE the silver coins of Athens, which showed the goddess Athena on one side and an owl on the other, passed across the Middle East and Central Asia, and copies of them were struck in Bactria before the Seleucid kings ruled there. Around 300 BCE, in an issue often dated 305 to 294 BCE, coins of the same family appeared with a name on them in Greek letters: Sophytes. They show Athena with an owl or an eagle, and one type shows a cock with a herald's staff. Scholars do not agree on who Sophytes was. Ancient writers name a king Sophytes in the Punjab who surrendered to Alexander the Great and kept his kingdom, and some scholars take the coins to be his. The coins are found in Bactria, and other scholars see a governor of Bactria or of Arachosia, or a local official under Seleucus. The name is not Greek and may be the Indian name Saubhuti. One scholar, Holt, has guessed that Sophytes was a mercenary captain who struck coins simply to pay his troops. The source records no tax or order involving the coins and does not say how most people lived.</p>`,
+ m:`Coins copied from those of Athens were made in Bactria in the 4th century BCE, and around 300 BCE a ruler whose identity is disputed put his own name on them.`,
+ w:`None on record: the source records no tax, pay or order in these coins. One scholar's suggestion that they were struck to pay troops is a guess. If it were confirmed, the entry would move to the answer for particular groups.`,
+ s:[["Wikipedia: Sophytes", W+"Sophytes"]]},
+{y:[-600,-350], d:"c. 600 BCE", k:"Black Sea: arrowhead money", c:"first", dp:0, t:"Bronze arrowheads and dolphins pass as money on the northern Black Sea coast", p:"Olbia and the north-western Black Sea coast", r:"free", fn:"Followed by Olbia's cast bronze coins", v:"deb", z:5,
+ pts:[[46.69,31.90,"Olbia"],[46.60,31.41,"Berezan"],[44.547,28.775,"Istros"],[42.50,27.47,"Burgas hoard"],[46.17,30.44,"Nikonion"]],
+ h:`<p>The earliest coin-like objects of the northern Black Sea were small pieces of bronze cast in the shape of arrowheads. A scratched inscription on a pot from Olbia, a Greek colony in present-day Ukraine, is dated to about 600 BCE and shows that they were in use there by then. They have been found at Olbia, Berezan, Nikonion, Istros, Tomis, Odessos and Apollonia Pontica, and they passed among Scythians, Thracians and Greeks. Who first made them is disputed: some researchers credit the Thracians, pointing to a clay mould found with a hoard at Burgas, some the Scythians, and some the Greek towns. The Burgas hoard, a container full of arrowheads, shows them still in use about a century later, and one arrowhead from Nikonion lay among pottery of the 4th century BCE. In the second half of the 6th century BCE a second kind appeared beside them, cast bronze tokens in the shape of dolphins. Elena Stolyarik of the American Numismatic Society describes both as token currencies, halfway between the region's tradition of cast bronze objects and true coins. From the second quarter of the 5th century BCE Olbia cast full-value bronze coins for its own market, and it sold wheat to Athens for coins of electrum, an alloy of gold and silver, struck at Cyzicus. Scythian rulers held economic and political sway over the Greek towns in the early 5th century BCE, though some scholars dispute that the towns were under Scythian protection. The article records no tribute, tax or order in arrowheads or dolphins.</p>`,
+ m:`Greeks, Scythians and Thracians around the Black Sea shared a token money of cast bronze arrowheads from about 600 BCE, and researchers still dispute which of them made it first.`,
+ w:`None on record: the article records no tribute, tax, pay or order in arrowheads or dolphins. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Elena Stolyarik, Scythian–Greek Relations in the North and Northwestern Black Sea Area (Sixth–Fifth Centuries BC): Numismatic Evidence (American Numismatic Society, 2018)", "https://numismatics.org/pocketchange/scythians/"]]},
+{y:[1000,1100], d:"11th century", k:"Sumatra: gold coins", c:"first", dp:0, t:"Small gold coins are struck in Sumatra", p:"Barus, Bengkulu and Muara Jambi, Sumatra", r:"free", fn:"The sources used do not record what replaced them", v:"deb", z:5,
+ pts:[[2.01,98.40,"Barus"],[-3.80,102.27,"Bengkulu"],[-1.478,103.667,"Muara Jambi"],[-2.99,104.76,"Palembang: no coins found"]],
+ h:`<p>Coins were first struck on the island of Sumatra in the 11th century. They resembled the sandalwood-flower coins of Java, which are named for the four-petalled flower stamped on them, and more of the Sumatran ones were made of gold, of electrum (an alloy of gold and silver) and of silver alloys. The 11th-century sites of Barus, Bengkulu and Muara Jambi have yielded many gold coins and few silver ones. Sumatra was the seat of the kingdom of Srivijaya, and the two sources used here describe its money differently. Wikipedia's article on Srivijaya says that the currency of the kingdom was gold and silver coins stamped with the sandalwood flower and a Sanskrit word for glory, that gold coins were used on the coast and not inland, and that porcelain, silk, sugar, iron, rice and camphor could be used for barter. The article on the coins points out that no coins have been found at Palembang, said to have been the centre of Srivijaya's economy, and concludes that coins may have had a limited role there; trade with other countries may have run through exchanges between courts at values fixed by negotiation. Rulers under Srivijaya had to pay part of their revenue to the king, and the sources do not say in what. They record no tax or order involving the coins and do not describe how most people lived.</p>`,
+ m:`Gold coins were struck in Sumatra from the 11th century and used on the coast, while the chief port of Srivijaya has yielded none and much of its trade went on without them.`,
+ w:`None on record: the sources record no tax or order involving the coins, and they do not say whether the revenue that subject rulers owed the king was paid in coin. It is silent on the point, so fuller sources could change this answer.`,
+ s:[["Wikipedia: Early Nusantara coins", W+"Early_Nusantara_coins"],["Wikipedia: Srivijaya", W+"Srivijaya"]]}
 ];
 
 /* ---------------------------------------------------------------- helpers */
@@ -1438,6 +1517,19 @@ const ANS = {
 };
 const AK = Object.keys(ANS);
 EV.forEach((e) => { e.a = e.r === "req" ? "req" : e.r === "occ" ? "occ" : e.r === "nd" || !e.dp ? "nd" : "free"; });
+/* The purpose of each requirement, read from the entry's own text (field ai): "need" = its makers said it was meant to make people need money or work for wages;
+   "own" = it served the issuer's own ends, such as paying for a war or a court, collecting revenue, bringing all money under one issuer, repairing a failing money or profit;
+   "none" = no purpose on record. bk = 1 where the entry records the measure failing or turning on its makers. A new entry can carry ai and bk itself. */
+const AIM = {
+  need: ["Requirement meant to make people need money", "The people who set the requirement said that it was meant to make people earn money or work for wages.", "Stated purpose: to make people need money"],
+  own: ["Requirement for the issuer's own ends", "The requirement served an end of the ruler, government or company that set it: paying for a war or a court, collecting revenue, bringing all money under one issuer, repairing a failing money or profit. The entry shows no statement that making people need money was the purpose.", "Purpose: the issuer's own ends"],
+  none: ["Requirement with no purpose on record", "A requirement is on record and the entry's sources give no purpose for it.", "No purpose on record"]
+};
+const AIMK = Object.keys(AIM);
+const AIM_NEED = ["The 'moralising tax'", "East Africa: rupee to shilling"];
+const AIM_NONE = ["Barley and silver accounts", "First coins", "Cowries: imported money", "Wampum made money"];
+const BACKFIRED = ["Persia: paper money fails", "Delhi: token coins", "Ming: the Treasure Note", "China: paper money", "Cowries: imported money", "England: Great Debasement", "Virginia: tobacco money", "Wampum made money", "France: John Law's bank", "France: assignats", "New South Wales: rum, then the holey dollar", "Odisha: cowries abolished", "Company scrip", "Japan: the yen", "Germany: hyperinflation", "Soviet Union: the chervonets", "Japanese invasion money", "Hungary: the pengő", "China: the gold yuan", "Burma: notes cancelled", "Iraq: Swiss dinars and Saddam dinars", "Brazil: the real", "Ecuador: the dollar adopted", "Zimbabwe: the dollar destroyed", "North Korea: the won replaced", "India: demonetisation"];
+EV.forEach((e) => { if (e.r !== "req") return; e.ai = e.ai || (AIM_NEED.includes(e.k) ? "need" : AIM_NONE.includes(e.k) ? "none" : "own"); if (BACKFIRED.includes(e.k)) e.bk = 1; });
 /* S.offN = hidden answers (req, free); S.off = hidden kinds of requirement and outcomes */
 const S = { cur: -1, off: new Set(), offN: new Set(), offK: new Set(), offC: new Set(), list: false, base: "atlas", proj: "globe", kn: false };
 const small = () => window.innerWidth <= 820;
@@ -1502,11 +1594,11 @@ const pre = (r) => cnt((e) => e.y[0] < 1900 && (!r || e.r === r));
 
 /* Marker colours for each background, picked to stand out on it: [ring for no requirement on record, unused, dot for came with a requirement, outline] */
 const PAL = {
-  land:     ["#E8D8A8", "#A98A55", "#D4AF37", "#0B0F14"],
-  night:    ["#F0E3BA", "#B7975E", "#E0BE52", "#02040C"],
-  atlas:    ["#EBDDB2", "#9C7D4A", "#C9A227", "#14110B"],
-  jurassic: ["#ECDDB0", "#A68757", "#D6B142", "#12160E"],
-  hell:     ["#E6D7AB", "#A3855A", "#D2B04A", "#0A0405"]
+  land:     ["#E2CFA4", "#9C7B4C", "#C39642", "#0B0F14"],
+  night:    ["#E9D7AE", "#AB8956", "#C99C4C", "#02040C"],
+  atlas:    ["#E3D0A6", "#93744A", "#C0933E", "#14110B"],
+  jurassic: ["#E5D2A8", "#9E7D52", "#C09444", "#12160E"],
+  hell:     ["#E0CDA2", "#9A7A54", "#BD9348", "#0A0405"]
 };
 
 /* ---------------------------------------------------------------- stars beyond the edge of the world */
@@ -1746,7 +1838,7 @@ const style = {
   },
   layers: [
     { id: "land-edge", type: "line", source: "land", paint: { "line-color": "#4A4F55", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.35, 6, 0.9], "line-opacity": 0.75 } },
-    { id: "ev-glow", type: "circle", source: "ev", filter: pin(-1), paint: { "circle-radius": 15, "circle-color": "#E6C766", "circle-opacity": 0.28, "circle-blur": 0.7, "circle-pitch-alignment": "map" } },
+    { id: "ev-glow", type: "circle", source: "ev", filter: pin(-1), paint: { "circle-radius": 15, "circle-color": "#D2AE6A", "circle-opacity": 0.28, "circle-blur": 0.7, "circle-pitch-alignment": "map" } },
     { id: "ev-halo", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 6.2, 6, 8.4], "circle-color": "#000000", "circle-opacity": 0.42, "circle-blur": 0.55, "circle-pitch-alignment": "map" } },
     { id: "ev", type: "circle", source: "ev", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 6.5], "circle-color": "#D9CFBA", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 1.6, "circle-pitch-alignment": "map" } },
     { id: "ev-in", type: "circle", source: "ev", filter: ["==", ["get", "r"], "occ"], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 6, 2.3], "circle-color": "#F2EEE4", "circle-pitch-alignment": "map" } },
@@ -1911,9 +2003,9 @@ function buildKey() {
     '<div class="kh">What was required</div>' +
     QKS.map((q) => { const n = poolK.filter((e) => e.q[0] === q).length; return chip("s", q, S.off.has(q), " sub", "", QK[q][0] + ": " + n + share(n, visK, S.off.has(q)), QK[q][0], QK[q][1]); }).join("") +
     '<div class="kh">How the money arose</div>' +
-    CK.map((c) => { const n = poolC.filter((e) => e.c === c).length; return chip("c", c, S.offC.has(c), "", "", CTX[c][0] + ": " + n + share(n, visC, S.offC.has(c)), CTX[c][0], CTX[c][1]); }).join("") +
+    CK.map((c) => { const n = poolC.filter((e) => e.c === c).length; return chip("c", c, S.offC.has(c), " sub", "", CTX[c][0] + ": " + n + share(n, visC, S.offC.has(c)), CTX[c][0], CTX[c][1]); }).join("") +
     '<div class="kh">Beside the entries, not counted</div>' +
-    NGK.map((g) => chip("k", g, S.offK.has(g), "", '<i style="background:' + NG[g][2] + '"></i>', NG[g][0] + " (" + NOTES.filter((n) => n.g === g).length + ")", NG[g][0], NG[g][1])).join("");
+    NGK.map((g) => chip("k", g, S.offK.has(g), " sub", '<i style="background:' + NG[g][2] + '"></i>', NG[g][0] + " (" + NOTES.filter((n) => n.g === g).length + ")", NG[g][0], NG[g][1])).join("");
   const d = $("#chips details"); d.addEventListener("toggle", () => { S.kn = d.open; });
 }
 $("#chips").addEventListener("click", (ev) => {
@@ -1987,7 +2079,13 @@ function pos() {
   $("#sPos").textContent = k >= 0 ? (k + 1) + " of " + l.length : "";
   $("#prev").disabled = k <= 0; $("#next").disabled = k < 0 || k >= l.length - 1;
 }
-function show() { $("#story").classList.remove("shut"); }
+/* On a short window the Map and reading box folds to its title while the reading box is open, to leave room for the text, and unfolds when the reading box is closed. */
+function foldOpts(f) { $("#opts").classList.toggle("fold", f); $("#oTog").innerHTML = f ? "+" : "&minus;"; setTh(); }
+function show() {
+  const st = $("#story"), was = st.classList.contains("shut");
+  if (was && !small() && $("#stage").clientHeight < 760 && !$("#opts").classList.contains("fold")) { foldOpts(true); S.auto = true; }
+  st.classList.remove("shut");
+}
 function open(id, stay) {
   const e = EV[id]; if (!e) return;
   S.list = false; S.cur = id;
@@ -1995,7 +2093,7 @@ function open(id, stay) {
   $("#sChap").textContent = ANS[e.a][0];
   $("#sBody").innerHTML = '<div class="when">' + esc(e.d) + " &middot; " + esc(e.p) + "</div><h2>" + esc(e.t) + "</h2>" +
     '<div class="tags"><span class="tag">' + dot(e.a) + esc(ANS[e.a][0]) + "</span>" +
-    (e.r === "req" ? e.q.map((q) => tag(QK[q][2])).join("") : tag(e.fn)) + tag(CTX[e.c][0]) +
+    (e.r === "req" ? e.q.map((q) => tag(QK[q][2])).join("") + tag(AIM[e.ai][2]) : tag(e.fn)) + tag(CTX[e.c][0]) +
     '<span class="tag ' + v[0] + '">' + esc(v[1]) + "</span></div>" +
     e.h + '<p class="sum"><b>In summary:</b> ' + e.m + " <b>The requirement:</b> " + e.w + "</p>" +
     '<div class="src"><b>Sources</b>' + e.s.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
@@ -2025,7 +2123,7 @@ function step(d) {
   let k = l.indexOf(EV[S.cur]); if (k < 0) k = d > 0 ? -1 : l.length;
   const n = l[k + d]; if (n) open(n.id);
 }
-function shut() { $("#story").classList.add("shut"); }
+function shut() { $("#story").classList.add("shut"); if (S.auto) { S.auto = false; foldOpts(false); } }
 $("#reopen").onclick = () => { if (S.cur >= 0 && !S.list) open(S.cur, true); else list(); };
 
 /* ---------------------------------------------------------------- the four boxes */
@@ -2033,6 +2131,27 @@ const X = '<button class="b x" type="button" data-x>Close</button>';
 const SRC = (list) => '<div class="srcs">' + list.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
 const names = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const NR = EV.filter((e) => e.nr);
+
+/* The last question: was the need for money set on purpose, or fallen into? Every figure is counted from the entries. */
+function TRAP() {
+  const n = (f, es) => (es || EV).filter(f).length, P = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const isReq = (e) => e.r === "req", ai = (k) => (e) => isReq(e) && e.ai === k;
+  const row = (name, es) => { const a = es.length, c = (v) => "<td>" + v + " (" + P(v, a) + "%)</td>";
+    return "<tr><td>" + name + "</td><td>" + a + "</td>" + AIMK.map((k) => c(n(ai(k), es))).join("") + c(n((e) => e.r === "occ", es)) + c(n((e) => e.a === "free" || e.a === "nd", es)) + "</tr>"; };
+  const all = EV.length, req = n(isReq), need = n(ai("need")), own = n(ai("own")), none = n(ai("none")), occ = n((e) => e.r === "occ"), nor = all - req - occ;
+  const first = EV.filter((e) => e.c === "first"), fReq = n(isReq, first), fNeed = n(ai("need"), first);
+  const share = (c) => { const es = EV.filter((e) => e.c === c); return P(n(isReq, es), es.length); };
+  const bk = n((e) => e.bk);
+  return "<p>The last question the map can be asked is how the need for money began: whether those in power set it as a trap, or whether societies fell into it with nobody understanding where a requirement to hold money would lead. The entries can answer part of it. Each money with a requirement was read for the purpose that its makers stated or that its entry shows, and sorted three ways. The table gives the count for monies that arose where none was in use before, for entries before 1900 and for all entries.</p>" +
+    '<table class="num wrap"><tr><th></th><th>Cases</th>' + AIMK.map((k) => "<th>" + esc(AIM[k][0]) + "</th>").join("") + "<th>Required only for particular acts</th><th>No requirement on record</th></tr>" +
+    row("Where no money was in use before", first) + row("Before 1900", EV.filter((e) => e.y[0] < 1900)) + row("All entries", EV) + "</table>" +
+    "<p><b>Set on purpose, with the purpose on record: " + need + " of " + all + " (" + P(need, all) + "%).</b> In these cases the people who set the requirement said that it was meant to make people earn money: " + names(EV.filter(ai("need")).map((e) => esc(e.k))) + ". Both are colonial taxes of the early 1900s. The notes on the map marked “Officials said what it was for” record the same purpose stated in the Cape Colony, in Portugal's colonies and at the International Labour Office.</p>" +
+    "<p><b>Set on purpose, for another end: " + own + " (" + P(own, all) + "%).</b> A ruler, a government or a company required the money in order to pay for a war or a court, to collect revenue, to bring all money under one issuer, to repair a failing money or to make a profit. Whoever demands payment in a money knows that people must then get hold of it, so the requirement was deliberate in each of these cases. The entries do not show whether its makers foresaw, or wanted, generations of people unable to live without money. In " + none + " more (" + P(none, all) + "%) a requirement is on record with no purpose given.</p>" +
+    "<p><b>No requirement on most people: " + (occ + nor) + " (" + P(occ + nor, all) + "%).</b> In " + nor + " cases the sources show no requirement, and in " + occ + " the money was required only for particular acts. Where people came to need these monies, no order made them.</p>" +
+    "<p><b>At the start the deliberate share is smaller.</b> Of the " + first.length + " monies that arose where no money was in use before, " + fReq + " (" + P(fReq, first.length) + "%) came with a requirement on most people, and " + (fNeed ? fNeed : "none") + " with the stated purpose of making people need money. The requirements gather later: " + share("replaced") + " percent of the monies that replaced another came with one, and " + share("changed") + " percent of the changes to a money already in use.</p>" +
+    "<p><b>Ignorance cannot be counted directly,</b> because no source records what a ruler failed to foresee. One sign of it can be counted. In " + bk + " of the " + req + " cases with a requirement (" + P(bk, req) + "%), the entry records the measure failing or turning on those who made it: the money lost its value, people refused it, or it was followed by riots, a strike, a rising or the fall of the issuer. Those outcomes cost the people who chose the measures, which is evidence that they misjudged them. The section above gives what has been measured about how long states last and the strains that end them.</p>" +
+    "<p><b>The result is a mix.</b> A requirement on most people was set deliberately in " + P(req, all) + " percent of the cases mapped. Making people need money was the stated purpose in " + P(need, all) + " percent, and it may have been an unstated purpose in any of the others. In " + P(occ + nor, all) + " percent nobody set a requirement on most people, and about " + P(bk, req) + " percent of the deliberate requirements went wrong for their makers. These shares describe the " + all + " cases on this map and rest on a reading of each entry's text. A purpose that was never written down, or that the sources used here leave out, is counted as absent. The Method box lists which entries were sorted where.</p>";
+}
 
 $("#about").innerHTML = X + "<h2>About this map</h2>" +
   "<p>The map asks one question: when a money was created, or replaced another, did it come with a requirement? The answer is a measure of how far money has been a means of control and how far a convenience. A convenience can be left alone by anyone it does not help, and a money that comes with a requirement cannot.</p>" +
@@ -2055,6 +2174,7 @@ $("#about").innerHTML = X + "<h2>About this map</h2>" +
     ["Kottke: The lifespans of ancient civilizations (Luke Kemp's survey, 2019)", "https://kottke.org/19/05/the-lifespans-of-ancient-civilizations"],
     ["Marten Scheffer, Luke Kemp and others, The vulnerability of aging states: a survival analysis across premodern societies (PNAS, 2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691336/"],
     ["Santa Fe Institute: Aging societies more vulnerable to collapse (2023)", "https://www.eurekalert.org/news-releases/1009931"]]) +
+  "<h3 id=\"trap\">Was the need for money set as a trap?</h3>" + TRAP() +
   "<h3>What is on the map</h3><ul>" +
   "<li><b>The dots</b> are the " + EV.length + " entries, in shades of gold. A solid gold dot came with a requirement, a pale ring with a gold centre was required only for particular acts, a pale ring has no requirement among people dependent on money, and a bronze ring has no requirement among people who could live without money. The stone-grey and brick-brown dots are the notes beside the entries. The box at the top left gives the four answers, the kinds of requirement and how each money arose, with counts and percentages that follow whatever is shown. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
   "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
@@ -2078,6 +2198,9 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<p>The paragraph of each entry also records who profited and who bore the loss, and those facts do not change the answer. A money with no requirement could still enrich its issuer, as the London goldsmiths' receipts and Tether did, and a requirement was sometimes used to end an inflation, as in Brazil in 1994.</p>" +
   "<h3>How each money arose</h3><p>Each entry is also sorted by what was in use where the money appeared, judged from the entry's own text and sources. This sort is a judgement and does not change the answer to the main question.</p><ul>" + CK.map((c) => "<li><b>" + esc(CTX[c][0]) + " (" + cnt((e) => e.c === c) + ").</b> " + esc(CTX[c][1]) + "</li>").join("") +
   "<li>Where an entry's sources say nothing about earlier money, it is counted as the first money where none was in use, unless another entry on the map shows money already in use there, as Lydia's coins do for the Persian daric. Goods that people bartered, such as grain and cloth, are not counted as money already in use unless a source calls them currency.</li></ul>" +
+  "<h3>The purpose of each requirement</h3><p>For the question in the About box on whether the need for money was set as a trap, each entry with a requirement was sorted by the purpose its own text shows. This is a judgement and does not change the answer to the main question.</p><ul>" +
+  AIMK.map((k) => "<li><b>" + esc(AIM[k][0]) + " (" + cnt((e) => e.ai === k) + ").</b> " + esc(AIM[k][1]) + (k === "own" ? "" : " " + names(EV.filter((e) => e.ai === k).map((e) => esc(e.k))) + ".") + "</li>").join("") +
+  "<li><b>The measure failed or turned on its makers (" + cnt((e) => e.bk) + ").</b> The entry records that the money lost its value or was refused, that the measure missed its stated aims, or that it was followed by riots, a strike, a rising or the fall of the issuer: " + names(EV.filter((e) => e.bk).map((e) => esc(e.k))) + ". Where an entry describes a government replacing its own collapsed money, the collapse is counted.</li></ul>" +
   "<h3>Hard cases</h3><ul>" +
   "<li><b>No written rule.</b> " + names(NR.map((e) => esc(e.k))) + (NR.length === 1 ? " is" : " are") + " counted as coming with a requirement although the sources used show no written rule: the buying and selling people relied on ran only in that money, and others controlled its supply. Moving " + (NR.length === 1 ? "it" : "them") + " to the other answer would change the share that came with a requirement from " + pct(T.req) + " to " + pct(T.req - NR.length) + " percent. The siege money of Leiden is counted the same way on the ground that soldiers had nothing else to be paid in.</li>" +
   "<li><b>Dependence on money to live.</b> Pay or trade offered in nothing else counts as a requirement only where it reached most people where the money was used and they could not feed and house themselves without money, as with workers in a company town or a besieged city. Where the people who took a money could live without it and nothing else required it, the entry is counted as having no requirement among people who could live without money: " + names(EV.filter((e) => e.nd).map((e) => esc(e.k))) + ". The cowries of West Africa are counted as reaching people who could live without money under the rule in the section on dependence; the sources used do not say so directly, and the one tax in cowries found so far, in Bornu, is unsourced in the article that reports it.</li>" +
@@ -2086,6 +2209,8 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<li><b>Silent sources.</b> The first thaler, the pine tree shilling, Guernsey's States notes and Wörgl's town money are counted as having no requirement because their sources record none. Those sources do not say that use was voluntary. India's punch-marked coins are counted the same way, and so are most of the first monies of a region: their sources describe how the money was used and say nothing either way about a requirement.</li>" +
   "<li><b>Everyday reach.</b> A requirement counts only if it reached most people wherever they were and whatever they were doing, as a head tax, a land tax or a law to accept the money does. Where the only payment required in a money fell on people doing particular things, such as paying a fine, marrying, settling a killing, carrying certain goods or serving as a soldier, the entry is given the third answer, required only for particular acts: " + names(EV.filter((e) => e.oc).map((e) => esc(e.k))) + ". A requirement that arose in a particular situation still counts when it tied the hands of nearly everyone where the money was used, as company scrip did in a company town and the siege money did in Leiden.</li>" +
   "<li><b>A state currency with no order on record.</b> Buganda's blue beads, and later its ivory discs, are said to have become the state currency under its kings, but the source records no order to accept them and no tax paid in them, so the entry is counted as having no requirement.</li>" +
+  "<li><b>Tribute by weight of metal.</b> Thrace's tribal silver is counted as having no requirement, although the Odrysian kings who later ruled part of the region took tribute in gold and silver from their subject peoples. The sources do not say the tribute was paid in coin.</li>" +
+  "<li><b>An imported money beside another.</b> The manillas of Calabar and Benin were made and shipped in by European traders, as West Africa's cowries were. Cowries served for small purchases beside them, so the manillas are counted as required only for particular acts.</li>" +
   "<li><b>Undated taxes.</b> The shell money of Kongo is counted as coming with a requirement because taxes were paid in it, although the sources do not date the taxes.</li>" +
   "<li><b>Mixed cases.</b> Depression scrip is counted as having no requirement for the self-help groups and town associations, although cities also paid their workers in scrip. The mumbuca is counted the same way because nobody owes anything in it, although residents receive the city's payment only in mumbucas.</li>" +
   "<li><b>New forms of a required money.</b> The digital yuan and the eNaira are forms of a national currency, and eurodollars, Tether and M-Pesa balances are counted in one. They are counted as having no requirement because the sources show nobody who had to use the new form. Somalia's shilling is counted the same way for the years after 1991, when no state stood behind it, and the special drawing right because the sources record no rule that makes a government use it.</li></ul>" +
@@ -2133,8 +2258,9 @@ $("#veil").addEventListener("click", unfull);
 $("#bAbout").onclick = () => full("#about");
 $("#bMethod").onclick = () => full("#method");
 $("#bIntro").onclick = () => full("#intro");
-$("#oHead").onclick = (ev) => { if (ev.target.closest("#oBody")) return; const f = $("#opts").classList.toggle("fold"); $("#oTog").innerHTML = f ? "+" : "&minus;"; setTh(); };
+$("#oHead").onclick = (ev) => { if (ev.target.closest("#oBody")) return; S.auto = false; foldOpts(!$("#opts").classList.contains("fold")); };
 $("#bPlan").onclick = () => { full("#about"); const t = $("#planned"); $("#about").scrollTop = t.offsetTop - 16; };
+$("#bTrap").onclick = () => { full("#about"); const t = $("#trap"); $("#about").scrollTop = t.offsetTop - 16; };
 $("#bList").onclick = list;
 $("#bWorld").onclick = world;
 $("#sShut").onclick = shut;
