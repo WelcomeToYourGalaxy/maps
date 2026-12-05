@@ -857,3 +857,47 @@ work: peoples without states (Outstanding 0b).
   huns_goths and mfecane_zulu already tell them.
 - Tests t2 (all 169 accounts open, no errors), t20 and t24 pass. t14 logs two 404s for resources not served by the test server
   (outside fetches); its checks pass.
+
+## Round 89: the last peoples without states, and the corrected border build
+
+The user reminded that this is a history map (they keep another map for events after 2020), and set the order: finish the peoples without
+states and the border-data fix, then widen the map with more entries before the depth work.
+
+**Peoples without states, last batch** (data/events13.js; 173 accounts in all):
+- kipchak_steppe: the Oghuz, Pechenegs and Kipchaks (Cumans) moving west across the steppe, 750 to 1241 (migration). Tied by hand
+  (data/evmv.js) to five border changes of the Kimek-Kipchak confederation and the Oghuz Turks; brings down the Magyars (895) and the
+  Oghuz Turks (1055) in data/evfall.js.
+- baltic_finnic: German crusaders, Denmark and Sweden conquering the Livs, Estonians, Finns and Karelians, 1198 to 1346 (conquest). Tied
+  to three changes (the Sword Brothers at Lihula in 1227, Sweden's gains in Karelia in 1294 and 1326).
+- banu_hilal: the Banu Hilal and Banu Sulaym sent into North Africa by the Fatimids, 1050 to 1200 (migration). No border change is
+  theirs: the tribes held no land as a state.
+- aotearoa_settlement: Polynesians settling Aotearoa around 1250 to 1300 and the Chatham Islands around 1500, to the Māori landing on
+  the Chathams in 1835 (migration). No border data there.
+- Each has its figure (EFIG), its line in data/scenes.js and its entry in data/evmv.js. Story text from model knowledge, not checked
+  sentence by sentence; dates and figures looked up 4 December 2026 (sources at the top of data/events13.js).
+- This finishes the candidate list. The Germanic peoples and the Nguni were dropped earlier because huns_goths, anglo_saxons and
+  mfecane_zulu tell them.
+
+**The border-data fix** (build_borders.py rewritten):
+- The Cliopatria source (github.com/Seshat-Global-History-Databank/cliopatria, version of 24 November 2026) was downloaded and run through
+  the same mapshaper line. The old build_borders.py reproduced the map's round-81 borders.json exactly (names, rings and changes) apart
+  from the Qajar/Dutch East Indies swap, so the source has not changed under the map.
+- The new build_borders.py makes the corrections while it works out the changes, instead of after:
+  1. the loser's outline in the year of the change is taken off the land said to have passed (under 400 km2 left: kind 'o'; otherwise
+     area and point from what really passed), and one piece of land lost by two states at once is counted once (what rebuild_moves.py
+     did in round eighty-two);
+  2. a state new in the border data taking land from a state that ends that year, with outlines overlapping 0.7 or more of their union,
+     is marked 's' (a new name on the same land). In the hand review this rule was right for 245 of the 273 changes it catches today;
+     the other 28 are real takeovers (Maurya over Nanda, the Normans in England). So with --old the mark is given only to changes the old
+     file did not have, and data/mvkind.js still overrides it;
+  3. the Qajar and Dutch East Indies records of 1895 to 1897 are swapped back, and a piece of Iran of about 13,000 km2 near Qom that the
+     source also drew inside the Indonesian outline goes back to Iran;
+  4. with --old, a change whose year or names moved in a newer source is matched to its old key (same two states, within 10 years and
+     about 500 km) and written to data/mvalias.js, which app.js and mvaudit/build_mvkind.py read, so notes follow the change; what cannot
+     be matched is listed in mvaudit/rebuild_report.txt.
+- Checked end to end: new build_borders.py --old, then retime.py, gives the same 6,350 changes as the current borders.json field for
+  field, and the same outlines except the two Qajar and Dutch East Indies records of 1895 to 1897. That file is now borders.json, so the
+  piece of Iran is no longer drawn as Dutch land.
+- rebuild_moves.py and fix_qajar_dei.py are kept for the record and marked as no longer needed. Order after any future rebuild:
+  mapshaper, build_borders.py --old, retime.py, build_places.py, mvaudit/build_mvkind.py, build.py.
+- Tests: t2 (all 173 accounts open), t6, t20, t24; no errors from the page.
