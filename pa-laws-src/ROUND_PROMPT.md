@@ -91,6 +91,11 @@ events in PADDDtracker's record, which is at
 `https://welcometoyourgalaxy.github.io/culprits-tiles-more/nonhuman/paddd_events.geojson`
 (the `ISO3166` field), and keep going ten at a time.
 
+That ranking is now finished too. Since 3 December 2026 rounds take the countries
+with the most protected land that have no rundown yet. Run
+`python3 pa-laws-src/rank_uncovered.py` (needs `pip install pycountry pyproj`)
+and take the top ten it prints.
+
 If a jurisdiction on the list turns out to have nothing worth an entry, say so
 in your report and take the next one down the queue, so the round is still ten.
 
