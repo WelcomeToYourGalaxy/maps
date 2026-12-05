@@ -1074,3 +1074,37 @@ data/events19.js adds six accounts, 209 in all:
   across delapouite's walking man. It replaces walking-scout everywhere. Not seen on a real screen.
 - tests/t29.js (new, a copy of t28 for the new ids); pictures in tests/r95_*.png. Tests t2 (209 accounts, 1,085 entries opened, no
   errors), t20 (run alone), t21, t24, t25, t28 and t29 pass.
+
+## Round 96: widening the map, seventh batch, and a new Occupation figure
+
+data/events20.js adds six accounts, 215 in all:
+- celtic_invasions: Gauls cross the Alps (about 400 BCE), the Allia and the sack of Rome (390 by the Roman count, probably 387), Sentinum
+  (295), the Senones driven out (283), Bolgios and Brennus in Macedon and Greece (279), Tylis, the crossing into Asia (278), the battle of
+  the elephants, Galatia, Attalus I, Telamon (225), Clastidium (222), Manlius Vulso and Bononia (189) (conquest). Four tracks: Italy,
+  the Balkans, Anatolia, Italy again. Tied to -279 Galatia from the Seleucids, the border data's only Celtic change.
+- heraclius_khosrow: the Roman-Persian war of 602 to 628 and the Cross's return in 630 (war). Tied to 11 changes from 612 to 629 (the
+  Persian conquests, Heraclius's reconquest, the Türks in the Caucasus, the Ghassanids). Left out: 602 the Lakhmids (abolished by Khosrow,
+  not this war), the Avar and Lombard changes, 623 Visigoths, the d and x marks of 623, 626, 627 and 629, 630 the Türks (after the peace).
+  No state falls.
+- sengoku_unification: the Ōnin War (1467) to the fall of Osaka (1615) (civil). Tied to 1572 Lake Biwa from the Ashikaga and 1602 the
+  Tokugawa redistribution. Left out: 1468 and 1600 (s), Korea (japan_korea_1592), Ryukyu (x and d). Brings down the Ashikaga Shogunate
+  (1573; the border data ends it in 1571, so its last outline is drawn).
+- american_civil_war: Lincoln's election (1860) to Juneteenth (1865) (civil). Tied to all six Confederate changes, 1861 to 1866. Brings
+  down the Confederate States of America (1865).
+- uganda_tanzania: Amin's coup (1971) to the end of the war at the Sudan border (June 1979) (war). No change tied: the border data has none.
+- rwanda_1990: the RPF invasion (1 October 1990), Arusha (1993), the genocide (April to July 1994), Kigali (4 July) and the flight to
+  Goma (civil). No change tied: the border data's only change here (1996 Zaire to DRC, s) belongs to congo_wars.
+- Kinds, figures (EFIG: swordman, cavalry, pikeman, rifleman, tank, rifleman), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json; every from/to link checked against the ids in the
+  page (all present).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources and unchecked sentences
+  listed at the top of data/events20.js. Present-day sentences looked up for 2025 and 2026: the Supreme Court's birthright citizenship
+  ruling (30 June 2026), the Army base names (2025), Juneteenth, Uganda's election (January 2026), Tanzania's election and killings
+  (October 2025, anniversary October 2026), Kagame's 2024 election, the Washington agreement (June and December 2025) and the Congo-M23
+  roadmap (August 2026), Welsh speakers (2021 census).
+- Occupation figure (the user said yes in round ninety-six): static-guard, an abstract hooded shape, is replaced by FIG.sentry, a
+  composite in app.js of delapouite's standing person and skoll's musket held upright. Composite parts may now carry a fifth number, a
+  turn in degrees about the part's middle (figPaths composites: translate, scale, then rotate about 256,256); existing composites are
+  unchanged. Used in KFIG.occupation and the icon list. Seen only in test pictures.
+- tests/t30.js (new, a copy of t29 for the new ids); pictures in tests/r96_*.png. Tests t2 (215 accounts, 1,091 entries opened, no
+  errors), t20 (run alone), t21, t24 and t30 pass.

@@ -213,6 +213,12 @@ WI.evmv = {
 "hussite_wars": [],
 "spanish_succession": ["1702|Habsburg Monarchy|Kingdom of Spain", "1702|Habsburg Monarchy|Holy Roman Empire Minor States", "1702|Kingdom of France|Holy Roman Empire Minor States", "1702|Duchy of Bavaria|Holy Roman Empire Minor States", "1702|Kingdom of France|Duchy of Lorraine", "1702|Pro-Habsburg Spain|Kingdom of Spain", "1706|Habsburg Monarchy|Kingdom of France", "1706|Habsburg Monarchy|Kingdom of Spain", "1706|Holy Roman Empire Minor States|Duchy of Bavaria", "1706|House of Savoy|Kingdom of France", "1706|Kingdom of Portugal|Kingdom of Spain", "1706|Spanish Empire|Portuguese Empire", "1709|House of Savoy|Habsburg Monarchy", "1709|Kingdom of Spain|Kingdom of Portugal", "1709|British Colonial Empire|Pro-Habsburg Spain", "1709|Habsburg Monarchy|Holy Roman Empire Minor States", "1709|Habsburg Monarchy|Kingdom of France", "1709|Habsburg Monarchy|Kingdom of Spain", "1709|Kingdom of Spain|Pro-Habsburg Spain", "1713|British Colonial Empire|New France", "1713|Habsburg Monarchy|Kingdom of Spain", "1713|House of Savoy|Habsburg Monarchy", "1713|House of Savoy|Kingdom of Spain", "1713|Kingdom of France|Habsburg Monarchy", "1713|Portuguese Empire|Spanish Empire"],
 "italy_libya": ["1912|Italian Africa|Ottoman Tripolitania", "1912|Kingdom of Italy|Ottoman Empire", "1926|Italian Africa|British Africa", "1930|Italian Africa|British Africa"],
+"celtic_invasions": ["-279|Galatia|Seleucid Empire"],
+"heraclius_khosrow": ["612|Sasanian Empire|Eastern Roman Empire", "617|Sasanian Empire|Eastern Roman Empire", "617|Sasanian Empire|Ghassanids", "623|Sasanian Empire|Eastern Roman Empire", "626|Eastern Roman Empire|Sasanian Empire", "627|Eastern Roman Empire|Sasanian Empire", "627|Western Göktürks|Sasanian Empire", "628|Eastern Roman Empire|Sasanian Empire", "628|Western Göktürks|Sasanian Empire", "629|Eastern Roman Empire|Sasanian Empire", "629|Ghassanids|Sasanian Empire"],
+"sengoku_unification": ["1572|Warring States Japan|Ashikaga Shogunate", "1602|Tokugawa Shogunate|Warring States Japan"],
+"american_civil_war": ["1861|Confederate States of America|United States of America", "1862|United States of America|Confederate States of America", "1863|United States of America|Confederate States of America", "1864|United States of America|Confederate States of America", "1865|United States of America|Confederate States of America", "1866|United States of America|Confederate States of America"],
+"uganda_tanzania": [],
+"rwanda_1990": [],
 "biafra_war": [],
 "sino_indian_1962": [],
 "iran_war_2026": []
