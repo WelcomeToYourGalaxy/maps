@@ -115,6 +115,14 @@ details.knote[open] summary{margin-bottom:.3rem}
 .lead{color:var(--gold-light);font-weight:600}
 .knote{font-size:.66rem;line-height:1.45;color:var(--ink);margin:.35rem 0 .1rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:2px}
 #sBody p.sum{border-top:1px solid var(--line);padding-top:.7rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.1rem 0 .8rem}
+.pair figure{margin:0;min-width:0}
+.pair .ph{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.25rem}
+.pair a{display:block;line-height:0}
+.pair img{width:100%;height:132px;object-fit:cover;border:1px solid var(--line);border-radius:3px;background:#0b0d12}
+.pair figcaption{font-size:.68rem;line-height:1.42;color:var(--soft);margin-top:.3rem}
+.pmiss{display:block;line-height:1.4;font-size:.66rem;color:var(--soft);padding:.5rem;border:1px dashed var(--line);border-radius:3px}
+.pcred{grid-column:1/-1;font-size:.6rem;color:var(--soft);opacity:.8}
 .maplibregl-ctrl-attrib.maplibregl-compact{max-width:min(420px,calc(100vw - 340px))}
 #charts td.n,#charts th.n{text-align:right;white-space:nowrap}
 #charts tr.tot td{border-top:1px solid var(--line)}
@@ -1680,6 +1688,56 @@ const AIM = {
   none: ["", "", "Intention not on record"]
 };
 const AIMK = ["need", "own", "none"];
+/* Pictures beside each entry: the rulers' end and the other end, from Wikimedia Commons. IMG holds [file name, caption] pairs;
+   IMGK says which pair each entry (by k) shows. Captions give the place and date, so a picture from the same civilization but another reign says so. */
+const IMG = {
+  ur: [["Ur_lyre.jpg", "A lyre from the royal graves at Ur, about 2500 BCE."], ["Standard_of_Ur_-_peace_side.jpg", "The Standard of Ur, about 2600 BCE: in the lower rows men bring animals and goods towards the banquet of the ruler in the top row."]],
+  egypt: [["CairoEgMuseumTaaMaskMostlyPhotographed.jpg", "The gold funerary mask of the pharaoh Tutankhamun, 14th century BCE (Egyptian Museum, Cairo)."], ["Harvest_Scenes,_Tomb_of_Menna_MET_DT207673.jpg", "Harvest scenes in the tomb of Menna, a royal field scribe, at Thebes, about 1400 to 1352 BCE (copy by Charles K. Wilkinson, Metropolitan Museum of Art)."]],
+  persia: [["Persepolis_Reconstruction_Apadana_Chipiez.jpg", "The Apadana, the Persian kings' audience hall at Persepolis, as reconstructed in a drawing by Charles Chipiez."], ["Persepolis_stairs_of_the_Apadana_relief.jpg", "Carving on the stairs of the Apadana at Persepolis, where delegations of the empire's subject peoples are shown bringing tribute."]],
+  lydia: [["Silver_croeseid_protomes_CdM.jpg", "A silver coin of Croesus, king of Lydia, 6th century BCE (Cabinet des médailles, Paris)."], ["Mines_1.jpg", "Miners at work, a painted clay tablet from Corinth, 6th century BCE."]],
+  greek: [["The_Parthenon_in_Athens.jpg", "The Parthenon on the Acropolis of Athens, 5th century BCE."], ["Mines_1.jpg", "Miners at work, a painted clay tablet from Corinth, 6th century BCE."]],
+  rome: [["Gemma_Augustea_KHM_2010.jpg", "The Gemma Augustea, a cameo of the emperor Augustus and his family, 1st century CE (Kunsthistorisches Museum, Vienna)."], ["Roman_collared_slaves_-_Ashmolean_Museum.jpg", "A Roman carving of slaves chained by the neck (Ashmolean Museum, Oxford)."]],
+  qin: [["01_terracottawarriorsgroup.jpg", "Terracotta soldiers buried with Qin Shi Huang, the first emperor, near Xi'an, late 3rd century BCE."], ["Alongtheriver_QingMing.jpg", "Detail of Along the River During the Qingming Festival, a handscroll of everyday life around the Song capital, 12th century."]],
+  china: [["Hall_of_Supreme_Harmony_(20241127120000).jpg", "The Hall of Supreme Harmony in the Forbidden City, Beijing, the palace of the Ming and Qing emperors."], ["Alongtheriver_QingMing.jpg", "Detail of Along the River During the Qingming Festival, a handscroll of everyday life around the Song capital, 12th century."]],
+  caliph: [["Ruler_in_Turkic_dress_(long_braids,_fur_hat,_boots,_fitting_coat),_in_the_Maqamat_of_al-Hariri,_1237_CE,_probably_Baghdad.jpg", "A ruler in Turkic dress, a painting by al-Wasiti in the Maqamat of al-Hariri, 1237, probably Baghdad."], ["Slaves_Zadib_Yemen_13th_century_BNF_Paris.jpg", "The slave market at Zabid in Yemen, from the same book, 13th century (Bibliothèque nationale de France)."]],
+  medieval: [["Les_Très_Riches_Heures_du_duc_de_Berry_Janvier.jpg", "January in the Très Riches Heures of the Duke of Berry, about 1412 to 1416: the duke at his New Year feast."], ["Les_Très_Riches_Heures_du_duc_de_Berry_février.jpg", "February in the same book: peasants in a farmyard in winter."]],
+  early: [["Chateau_Versailles_Galerie_des_Glaces.jpg", "The Hall of Mirrors in the Palace of Versailles, palace of the kings of France."], ["The_Harvesters.jpg", "The Harvesters, by Pieter Bruegel the Elder, 1565: peasants bringing in the wheat (Metropolitan Museum of Art)."]],
+  atlantic: [["Benin,_placca_con_tre_guerrieri,_XVI-XVII_sec.jpg", "Brass plaque of three warriors from the palace of the Oba of Benin, 16th to 17th century."], ["A_Liverpool_Slave_Ship_by_William_Jackson.jpg", "A Liverpool slave ship, painted by William Jackson."]],
+  colony: [["Palais_des_Colonies_(Tervuren)_03.jpg", "The Palace of the Colonies at Tervuren, Belgium, built for the colonial exhibition of 1897."], ["A_line_of_men_are_standing_against_a_wall_joined_by_chains_a_Wellcome_V0041206.jpg", "A line of men joined by chains, a photograph in the Wellcome Collection used in accounts of forced labour in the Congo Free State."]],
+  weimar: [["Bundesarchiv_Bild_183-R1215-506,_Berlin,_Reichsbank,_Geldauflieferungsstelle.jpg", "Banknotes at the cash office of the Reichsbank, Berlin, during the inflation (German Federal Archives)."], ["Bundesarchiv_Bild_102-00104,_Inflation,_Tapezieren_mit_Geldscheinen.jpg", "A wall papered with banknotes during the inflation in Germany (German Federal Archives)."]],
+  aztec: [["Codex_Mendoza_folio_47r.jpg", "A page of the Codex Mendoza, made in Mexico about 1541, listing the tribute one province owed the Aztec rulers."], ["Codex_Mendoza_folio_5v.jpg", "Another page of the Codex Mendoza, listing towns conquered by an Aztec ruler."]],
+  gilded: [["Breakers_01.jpg", "The Breakers, the Vanderbilt family's mansion at Newport, Rhode Island, 1890s."], ["Bandits_Roost,_59_and_a_half_Mulberry_Street.jpg", "Bandit's Roost, a tenement alley on Mulberry Street, New York, photographed by Jacob Riis for How the Other Half Lives (1890)."]],
+  slump: [["USA-NYC-New_York_Stock_Exchange.jpg", "The New York Stock Exchange on Wall Street."], ["Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg", "Unemployed men queue outside a soup kitchen in Chicago, February 1931 (US National Archives)."]],
+  ukNow: [["Cityoflondonskylinewide.jpg", "The City of London, Britain's financial district."], ["Barnet_Food_Hub_03.jpg", "A food bank in Barnet, north London."]],
+  usNow: [["USA-NYC-New_York_Stock_Exchange.jpg", "The New York Stock Exchange on Wall Street."], ["A_food_bank_at_Lee_University_in_Cleveland,_Tennessee.jpg", "A food bank at Lee University in Cleveland, Tennessee."]]
+};
+const IMGK = {
+  "Barley and silver accounts": "ur",
+  "Egypt: the deben": "egypt", "Ptolemaic Egypt: one coinage": "egypt",
+  "Persia: the daric": "persia",
+  "First coins": "lydia",
+  "Athens: coins for the allies": "greek", "Bosporus: the coins of Panticapaeum": "greek", "Black Sea: arrowhead money": "greek",
+  "Rome: the denarius": "rome", "Rome: the solidus": "rome",
+  "Qin: one coin": "qin",
+  "Tang: flying cash": "china", "China: paper money": "china", "Yuan: paper by decree": "china", "Ming: the Treasure Note": "china", "China: Single Whip": "china",
+  "The caliph's dinar": "caliph", "Persia: paper money fails": "caliph",
+  "Charlemagne: the silver penny": "medieval", "England: tally sticks": "medieval", "Florence: the florin": "medieval", "Venice: the ducat": "medieval", "Genoa: Bank of St George": "medieval", "Bohemia: cloth kerchiefs": "medieval", "Castile: one coin by ordinance": "medieval", "The first thaler": "medieval",
+  "England: Great Debasement": "early", "Leiden: siege money": "early", "Sweden: copper money": "early", "Bank of Amsterdam": "early", "Kipper und Wipper": "early", "London goldsmiths' notes": "early", "Stockholms Banco": "early", "Bank of England": "early", "France: John Law's bank": "early", "France: assignats": "early", "Britain: the Bank Restriction": "early", "Italy: the lira": "early",
+  "Cowries: imported money": "atlantic", "Calabar and Benin: manillas": "atlantic",
+  "The 'moralising tax'": "colony", "Nigeria's own monies ended": "colony", "East Africa: rupee to shilling": "colony", "The CFA franc": "colony",
+  "Germany: hyperinflation": "weimar",
+  "Mesoamerica: cacao and cloth": "aztec",
+  "US: greenbacks": "gilded", "US: state banknotes taxed out": "gilded", "US: silver dropped": "gilded", "US: the Federal Reserve": "gilded",
+  "US: Depression scrip": "slump",
+  "The Totnes pound": "ukNow", "The Lewes pound": "ukNow", "The Stroud pound": "ukNow", "The Bristol Pound": "ukNow", "The Exeter pound": "ukNow",
+  "Ithaca Hours": "usNow", "BerkShares": "usNow"
+};
+const FP = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + (w ? "?width=" + w : "");
+function pairHTML(k) {
+  const p = IMG[IMGK[k]]; if (!p) return "";
+  const fig = (x, lab) => '<figure><div class="ph">' + lab + '</div><a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(x[0]) + '" target="_blank" rel="noopener" title="Open on Wikimedia Commons"><img loading="lazy" src="' + FP(x[0], 480) + '" alt="' + esc(x[1]) + '" onerror="this.outerHTML=\'<span class=pmiss>The picture could not load here. Click to open it on Wikimedia Commons.</span>\'"></a><figcaption>' + esc(x[1]) + "</figcaption></figure>";
+  return '<div class="pair">' + fig(p[0], "The rulers' end") + fig(p[1], "The other end") + '<div class="pcred">Pictures: Wikimedia Commons. Click a picture for its author and licence.</div></div>';
+}
 const AIM_NEED = ["The 'moralising tax'", "East Africa: rupee to shilling"];
 const AIM_NONE = ["Barley and silver accounts", "First coins", "Cowries: imported money", "Wampum made money"];
 const BACKFIRED = ["Persia: paper money fails", "Delhi: token coins", "Ming: the Treasure Note", "China: paper money", "Cowries: imported money", "England: Great Debasement", "Virginia: tobacco money", "Wampum made money", "France: John Law's bank", "France: assignats", "New South Wales: rum, then the holey dollar", "Odisha: cowries abolished", "Company scrip", "Japan: the yen", "Germany: hyperinflation", "Soviet Union: the chervonets", "Japanese invasion money", "Hungary: the pengő", "China: the gold yuan", "Burma: notes cancelled", "Iraq: Swiss dinars and Saddam dinars", "Brazil: the real", "Ecuador: the dollar adopted", "Zimbabwe: the dollar destroyed", "North Korea: the won replaced", "India: demonetisation"];
@@ -2249,7 +2307,7 @@ function open(id, stay) {
     '<div class="tags"><span class="tag">' + dot(e.a) + esc(ANS[e.a][0]) + "</span>" +
     (e.r === "req" ? e.q.map((q) => tag(QK[q][2])).join("") + tag(AIM[e.ai][2]) : tag(e.fn)) + tag(CTX[e.c][0]) +
     '<span class="tag ' + v[0] + '">' + esc(v[1]) + "</span></div>" +
-    e.h + '<p class="sum"><b>In summary:</b> ' + e.m + " <b>The requirement:</b> " + e.w + "</p>" +
+    e.h + pairHTML(e.k) + '<p class="sum"><b>In summary:</b> ' + e.m + " <b>The requirement:</b> " + e.w + "</p>" +
     '<div class="src"><b>Sources</b>' + e.s.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>").join("") + "</div>";
   show(); $("#sBody").scrollTop = 0; $("#sFoot").style.display = "flex";
   tip.remove(); pos(); paint();
