@@ -1013,3 +1013,31 @@ data/events17.js adds six accounts, 197 in all:
   sentences listed at the top of data/events17.js.
 - tests/t27.js (new, a copy of t26 for the new ids); pictures in tests/r93_*.png. Tests t2 (197 accounts, no errors), t20, t24, t26 and
   t27 pass.
+
+## Round 94: widening the map, fifth batch
+
+data/events18.js adds six accounts, 203 in all:
+- gupta_empire: Samudragupta's conquests in the north, his southern march to Kanchi with its kings captured and released, Chandragupta
+  II's Vakataka marriage and his war on the Western Satraps, ending about 409 (conquest). Tied to 378 Gupta from the Yaudheyas and 410
+  Gupta from the Western Satraps. Left out: the 347 and 353 changes, which the border notes themselves say were tribute or a march, not
+  land held; 490 Hephthalites (held by hephthalites). Brings down the Yaudheyas (378) and the Western Satraps (409).
+- bulgar_balkans: the Khazar break-up of Old Great Bulgaria, Ongal (680), the recognition of 681, Tervel, Krum and Nikephoros (811),
+  Boris's baptism, Simeon, Achelous (917) and Serbia (924), to the peace of 927 (conquest). Tied to twelve changes from 674 to 926.
+  Left out: 633 and 656 (before the account's years), the d and x changes with the Franks, Byzantines and Magyars, 900 (held by
+  magyar_conquest), and everything after 927. Brings down Serbia (924).
+- mutapa_state: Great Zimbabwe's decline, Mutota and Matope, the Portuguese at Sofala, Sena and Tete, Silveira's death, Barreto's failed
+  expedition, and the vassal treaty of 1629 (conquest). No change tied: the border data draws no state on the Zimbabwe plateau before British rule in the 1890s.
+- dutch_revolt: the image-breaking of 1566 to the Peace of Münster, 1648 (revolt). Tied to 1579 Union of Utrecht from Spain, 1582 Spain
+  from the Union (Groningen), 1588 Spain from the Republic (Deventer), 1595 and 1600 (Maurice's campaigns) and 1632 (the Meuse
+  campaign). Left out: the 1582 relabel (s), 1595 Bentheim and 1648 Upper Guelders (d), 1609 near Bruges, the Swedish and French changes.
+- mexican_revolution: Madero's call of 1910 to Carranza's death in 1920 (civil). No change tied: the border data has none in Mexico.
+- chechen_wars: Dudayev's declaration of 1991 to the end of the operation in 2009 (war). Tied to 1992 Chechnya from the Soviet Union
+  (also held by soviet_breakup), 1996 Russia from Chechnya, 2000 Chechnya from Russia (the border data's late drawing of Khasavyurt) and
+  2006 Russia from Chechnya. Brings down the Chechen Republic (2000). Its Around You Today was looked up for late 2026 (Kadyrov still in
+  post on 24 November 2026, reported ill; sources in the file's header).
+- Kinds, figures (EFIG: elephant, cavalry, guards, galleon, cloaked-figure-on-horseback, tank), scenes, evmv and evfall as before; every
+  tied key checked against borders.json; every from/to link checked against the account ids.
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 4 December 2026; sources and unchecked
+  sentences listed at the top of data/events18.js.
+- tests/t28.js (new, a copy of t27 for the new ids); pictures in tests/r94_*.png. Tests t2 (203 accounts, 1,079 entries opened, no
+  errors), t20, t24 and t28 pass. t20 crashed the headless browser once when run straight after t2 and passed when run alone.
