@@ -1041,3 +1041,36 @@ data/events18.js adds six accounts, 203 in all:
   sentences listed at the top of data/events18.js.
 - tests/t28.js (new, a copy of t27 for the new ids); pictures in tests/r94_*.png. Tests t2 (203 accounts, 1,079 entries opened, no
   errors), t20, t24 and t28 pass. t20 crashed the headless browser once when run straight after t2 and passed when run alone.
+
+## Round 95: widening the map, sixth batch
+
+data/events19.js adds six accounts, 209 in all:
+- scythians: the Scythians take the steppe north of the Black Sea, ride into the Near East in the 600s BCE (Herodotus's 28 years, ended
+  by Cyaxares's feast), turn back Darius in 513 BCE, lose King Ateas to Philip II in 339 and destroy Zopyrion's army at Olbia in 331, and
+  are pushed into Crimea by the Sarmatians; ends with Diophantus of Pontus about 107 BCE (conquest). No change tied: the border data's
+  Scythia changes are Greek colonies (l or d) and the Indo-Scythian changes belong to the Saka in the east. Brings down Scythia (-250, date
+  approximate; the border data ends it at -224).
+- hussite_wars: Hus burned (1415), the defenestration (1419), Žižka's wagon forts, five crusades, the raids under Prokop, Domažlice
+  (1431), Lipany (1434) and the Compacts of 1436 (war). No change tied: the border data has none for Bohemia in these years except
+  Lower Lusatia (s or d).
+- spanish_succession: 1700 to 1714 (war). Tied to 25 changes from 1702 to 1713 (campaigns and the Utrecht transfers). Left out: the 1700
+  changes (Ryswick returns), 1702 Prussia (s), Detroit, the x changes, 1702 Savoy (d), 1706 England near Barcelona (l), the 1709 renamings
+  (s), 1713 Spanish Netherlands (l), 1713 Spain near Barcelona (d), 1713 Prussia from Sweden (Great Northern War). No state falls: the
+  border data's Pro-Habsburg Spain ends in 1708, so its fall in 1714 would draw the wrong outline.
+- italy_libya: the Italo-Turkish war (1911 to 1912), the Sanusi rising, the reconquest, the camps of 1930 to 1933, Kufra and the hanging of
+  Omar al-Mukhtar (colony). Tied to 1912 Italian Africa from Ottoman Tripolitania (also held by scramble_africa), 1912 Rhodes, 1926 Jaghbub
+  and 1930 the inland desert (l; the note tells the Kufra conquest). Left out: 1920 Fezzan border (treaty), 1936 Sarra triangle. Brings
+  down Ottoman Tripolitania (1912).
+- biafra_war: the coups and pogrom of 1966 to the surrender of 15 January 1970 (civil). No change tied: the border data has no Biafra.
+- sino_indian_1962: the Aksai Chin road (1957) to the ceasefire and withdrawal (1962) (war). No change tied: the border data has none.
+- Kinds, figures (EFIG: archer, old-wagon, cannon, plane-pilot, rifleman, rifleman), scenes (marks only where a stop's own note says
+  what happened), evmv and evfall as before; every tied key checked against borders.json; every from/to link checked against the ids.
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 4 December 2026; sources and unchecked sentences
+  listed at the top of data/events19.js. The present-day sentences on Gibraltar, Libya, Nnamdi Kanu, the India-China border and the
+  Scythian gold were looked up for 2026.
+- A fault found on the way: the figure "walking-scout", used as the foot soldier of every movement from 1900 to 1940 (FOOT in app.js) and
+  as the icon of adwa_1896, chaco_war and bangladesh_1971, is a walking robot from game-icons, not a person. Game-icons has no rifleman
+  (its "rifle" is a bullet), so a composite figure FIG.rifleman (app.js, beside FIG.herders) puts skoll's musket (added to data/figures.js)
+  across delapouite's walking man. It replaces walking-scout everywhere. Not seen on a real screen.
+- tests/t29.js (new, a copy of t28 for the new ids); pictures in tests/r95_*.png. Tests t2 (209 accounts, 1,085 entries opened, no
+  errors), t20 (run alone), t21, t24, t25, t28 and t29 pass.
