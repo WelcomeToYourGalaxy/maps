@@ -12,3 +12,11 @@
 - The international and regional list is `pa-laws/GLOBAL.json`, not `_GLOBAL.json`: GitHub Pages leaves out files whose names start with an underscore.
 
 Read live by the map itself, nothing stored here: US Federal Register API, Câmara dos Deputados Dados Abertos, GDELT DOC API, and PADDDtracker's copy in culprits-tiles-more.
+
+## Keeping the rundowns current
+
+- `checked.json` — the day each rundown was last read against its sources. The build copies it into each entry as `checked`, the map shows it, and the build fails if a new entry has no date.
+- `retired.json` — rundowns taken off the map, each with a day, a reason and a source. The entry stays in `rundowns.py`; the build writes it to `pa-laws/rundowns-archive.json` instead of `rundowns.json`.
+- `upkeep_queue.py` — lists which rundowns are due for a re-read (every 3 months at rating 4 or 5, 6 at 3, 12 at 1 or 2; half that when flagged) and writes `pa-laws/upkeep.json`:
+  `python3 -I pa-laws-src/upkeep_queue.py pa-laws 10`
+- `UPKEEP_PROMPT.md` — what a scheduled run does: re-read ten, add up to three, retire what is finished, log it in `pa-laws/upkeep-log.md`.

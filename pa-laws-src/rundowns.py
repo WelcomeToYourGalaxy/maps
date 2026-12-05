@@ -3,7 +3,7 @@
 Every statement carries the number of a source in the entry's own list.
   python3 rundowns.py /path/to/maps/pa-laws/rundowns.json
 """
-import json, sys
+import datetime, json, os, sys
 
 def E(**k): return k
 R = []
@@ -8066,6 +8066,175 @@ WHY_LAW.update({
  "mc-larvotto-1976": "Chosen for one protected place, the Larvotto reserve, created by sovereign order. Monaco's protected areas are its two small marine reserves, and the record found is about building at their edges.",
 })
 
+# ---- Round of 5 December 2026: second laws for large countries (Russia, United States, Brazil, Argentina) ----
+R.append(E(id="ru-oopt-1995", iso3="RUS", jur="Russia", level="National", lon=59.9, lat=65.0, place="Yugyd Va National Park, Komi",
+ law="Federal Law 33-FZ of 1995 'On Specially Protected Natural Territories', against government bill 1096223-8", year=1995, rating=4,
+ does="The law Russia's protected areas rest on, federal and regional: strict nature reserves (zapovedniks), national parks, zakazniks and others. It has no procedure for changing a protected area's boundaries.",
+ does_against="The bill adds one. Land could be taken out of a protected area for defence and security facilities, for facilities of federal or regional importance where no other site exists, and where an area has lost its value through natural causes. Housing, social and communal buildings stay banned. For a federal area the decision needs a commission of Duma deputies, senators, and presidential administration, government and FSB representatives. No public hearing is provided for.",
+ why="The government's bill passed first reading in March 2026 by 288 votes to 34. On 21 October 2026 the second reading had not been held and the amendments had not been published.",
+ past=[["2014", "Part of Sochi National Park was carved out for Winter Olympics infrastructure, a precedent the conservationist Vsevolod Stepanitsky cites.", 4],
+       ["2025", "12 December: the government sent bill 1096223-8 to the State Duma with no prior disclosure or public consultation.", 1],
+       ["2026", "March: the State Duma passed the bill at first reading, 288 for, 34 against, 32 abstaining.", 3],
+       ["2026", "At the first-reading hearing, which ran over an hour, deputies argued over whether commercial buildings could go up on former protected land under the label of state projects.", 5],
+       ["2026", "March: the Public Chamber's nature-protection commission gave a negative opinion on the bill. About four months later the commission was disbanded.", 3],
+       ["2026", "After the first reading scientists and conservationists wrote to the President with eight proposed amendments. Stepanitsky said the reply was a formal brush-off.", 4],
+       ["2026", "15 May: the Justice Ministry put the conservationists' union 'Zemlya kasayetsya kazhdogo' (The Earth Concerns Everyone) on the foreign agents register. The group had opposed the bill and suggested that was the reason.", 4],
+       ["2026", "Novaya Gazeta Europe reported that a negative opinion by the Duma's legal department disappeared from the Duma website and a positive one appeared in its place.", 3]],
+ undo=[["2023", "A bill by United Russia deputy Vitaly Pinsky to let officials shrink regional zakazniks and nature parks was withdrawn after criticism.", 4],
+       ["2026", "About a month after first reading, a second version of the bill added two Russian Academy of Sciences representatives to the commission.", 4]],
+ future=["Second and third readings in the State Duma. On 21 October 2026 no discussion had been announced.",
+         "Places named as where the bill could be used: the Chudnoe gold deposit, about 1,900 ha inside Yugyd Va National Park; the Glukhoe gold project about 100 m from the Sikhote-Alin reserve's border; a road and ski resorts in the Caucasus reserve.",
+         "Rivers without Boundaries also lists a Kislovodsk to Sochi road through the Caucasus reserve, a tourist complex on the Curonian Spit, and ports and roads at the Volcanoes of Kamchatka."],
+ future_src=[3, 3, 1],
+ people=[["Alexander Kozlov", "Minister of Natural Resources", "Presented the bill to the State Duma at first reading and said the 1995 law has no rule for changing boundaries.", 2],
+         ["Dmitry Kobylkin", "Chair of the State Duma environment committee, former natural resources minister", "Said oil rigs will not appear in reserves.", 4],
+         ["Vitaly Pinsky", "State Duma deputy, United Russia", "Proposed in 2023 to let officials shrink regional zakazniks and nature parks; the bill was withdrawn.", 4],
+         ["Anatoly Greshnevikov", "Deputy chair of the State Duma environment committee", "Called the bill a complete rout of the reserve system.", 4],
+         ["Nikolai Zykov", "Director of Yugyd Va National Park since December 2025", "Said he had not read the bill and saw no problem with taking reserve land for the Defence Ministry.", 4]],
+ entities=[["Ministry of Natural Resources", "Wrote the bill.", 3],
+           ["State Duma", "Passed it at first reading.", 3],
+           ["Regional legislatures of Volgograd, Nizhny Novgorod, Krasnodar Krai, Stavropol and Kabardino-Balkaria", "Sent positive reviews of the bill.", 3],
+           ["Kozhim exploration company", "Named by Novaya Gazeta Europe as holding the licence for the Chudnoe gold deposit in Yugyd Va.", 3],
+           ["Ministry of Justice", "Listed the group that opposed the bill as a foreign agent.", 4]],
+ see=["pa", "paddd", "mines", "lawlist"],
+ sources=[["Rivers without Boundaries, A major weakening of nature conservation laws in Russia, 18 December 2025", "https://transrivers.org/2025/4096/"],
+          ["RBC, State Duma approves the bill on building in protected natural areas, 18 March 2026 (in Russian)", "https://realty.rbc.ru/amp/news/69bac7199a79477769490873"],
+          ["Novaya Gazeta Europe, Obogatitelny kombinat, 21 October 2026 (in Russian)", "https://novayagazeta.eu/articles/2026/10/21/obogatitelnyi-kombinat"],
+          ["Mediazona, How the bill on carving up national parks will cripple Russia's nature, 21 May 2026 (in Russian)", "https://zona.media/article/2026/05/21/nature-reserves"],
+          ["Kommersant, Zapovednikam podsazhivayut novoye regulirovaniye, March 2026 (in Russian)", "https://www.kommersant.ru/doc/8515283"],
+          ["Garant, Federal Law 33-FZ of 14 March 1995 on Specially Protected Natural Territories (in Russian)", "https://base.garant.ru/10107990/"]]))
+
+R.append(E(id="us-wilderness-1964", iso3="USA", jur="United States", level="National", lon=-77.04, lat=38.9, place="Washington, D.C. (national law)",
+ law="Wilderness Act of 1964 (16 U.S.C. 1131 to 1136)", year=1964, rating=4,
+ does="Creates the National Wilderness Preservation System. Only Congress can designate a wilderness area. Inside one, roads, motor vehicles, motorised equipment and structures are banned, with narrow exceptions. Wilderness study areas are managed to keep their wilderness character while Congress decides whether to designate them.",
+ why="A Senate bill would amend the Act for Homeland Security roads and vehicles, and in June 2026 the Interior Department opened a review of its wilderness policies. Neither was decided in the sources read.",
+ past=[["2024", "June: Senator Mike Lee introduced S. 4561 to amend the Act to allow mountain bikes, strollers and game carts in every wilderness area unless a local manager rules them out.", 4],
+       ["2025", "October: Lee introduced the Border Lands Conservation Act with five Republican cosponsors. Homeland Security could use motor vehicles, motorboats and motorised equipment, reach roads and structures, and build airstrips in wilderness along the northern and southern borders.", 2],
+       ["2025", "Wilderness Watch's reading of the bill: its amendments to the Wilderness Act apply to every wilderness in the country, not only those near a border.", 3],
+       ["2026", "10 June: Interior announced a nationwide review of rock climbing management and of wilderness study area policy, covering BLM Manuals 6320, 6330 and 6340 and National Park Service Director's Order 41.", 5],
+       ["2026", "The BLM manages 491 wilderness study areas covering more than 11.1 million acres. Comments on the BLM, National Park Service and Fish and Wildlife Service reviews closed on 14 August.", 6],
+       ["2026", "11 June: The Wilderness Society said the Agriculture Department was preparing a secretarial memorandum that would open more than 5 million acres of recommended wilderness to development. This is the group's statement.", 8],
+       ["2026", "10 August: Senate Democrats wrote to Secretary Burgum opposing policy changes affecting designated wilderness, wilderness study areas and lands with wilderness characteristics.", 9]],
+ undo=[],
+ future=["Interior said it will finalise the climbing guidance and evaluate updates to its wilderness stewardship policies after the comment period.",
+         "The Border Lands Conservation Act, if taken up. Backcountry Hunters & Anglers' policy manager said its aim is to override the Wilderness Act."],
+ future_src=[5, 12],
+ people=[["Mike Lee", "U.S. Senator, Utah", "Wrote the Border Lands Conservation Act and the 2024 bill to allow bikes in wilderness.", 2],
+         ["Marsha Blackburn, Ted Cruz, Cindy Hyde-Smith, Cynthia Lummis and Rick Scott", "U.S. Senators", "Cosponsored the Border Lands Conservation Act.", 2],
+         ["Doug Burgum", "Secretary of the Interior", "Ordered the National Park Service, BLM and Fish and Wildlife Service to review how they manage wilderness and wilderness-quality lands.", 7],
+         ["Martin Heinrich", "U.S. Senator, New Mexico", "With other Senate Democrats, pressed Burgum over the review.", 10]],
+ entities=[["Department of the Interior", "Opened the review of wilderness study area and wilderness stewardship policies.", 5],
+           ["BlueRibbon Coalition", "Off-highway vehicle group; issued a statement supporting the review.", 11],
+           ["Sustainable Trails Coalition", "Mountain-biking group that backed the 2024 bill.", 4],
+           ["The Wilderness Society", "Published a map of wilderness and wilderness study areas that the review could affect.", 13],
+           ["Southern Utah Wilderness Alliance", "Opposed the border bill.", 2]],
+ see=["pa", "lawlist", "lawlive"],
+ sources=[["GovInfo, Wilderness Act, Public Law 88-577, 78 Stat. 890 (1964)", "https://www.govinfo.gov/content/pkg/STATUTE-78/pdf/STATUTE-78-Pg890.pdf"],
+          ["National Parks Traveler, GOP senators introduce legislation to open up wilderness to Homeland Security activities, 5 October 2025", "https://www.nationalparkstraveler.org/2025/10/gop-senators-introduce-legislation-open-wilderness-homeland-security-activities"],
+          ["Wilderness Watch, New border bill guts Wilderness Act", "https://wildernesswatch.salsalabs.org/border-bill"],
+          ["Explore Big Sky, Mountain bikers push to ride through wilderness (opinion), 22 July 2024", "https://www.explorebigsky.com/?p=56663"],
+          ["U.S. Department of the Interior, Interior begins nationwide review of rock climbing management and wilderness study area policies, 10 June 2026", "https://www.doi.gov/pressreleases/interior-begins-nationwide-review-rock-climbing-management-and-wilderness-study-area"],
+          ["GearJunkie, Major federal wilderness review, August 2026", "https://gearjunkie.com/parks-and-public-lands/major-federal-wilderness-review"],
+          ["National Parks Traveler, Trump administration taking aim at designated wilderness and wilderness-quality lands, 21 June 2026", "https://www.nationalparkstraveler.org/node/28789"],
+          ["The Wilderness Society, Interior puts wilderness study areas under scrutiny, 11 June 2026", "https://www.wilderness.org/articles/press-release/interior-puts-wilderness-study-areas-under-scrutiny-war-wildlands-widens"],
+          ["U.S. Senate Committee on Energy and Natural Resources, letter to Secretary Burgum, 10 August 2026", "https://www.energy.senate.gov/services/files/6B9CE4CE-403D-4662-A729-FBA5884F56E3"],
+          ["Bloomberg Government, Interior review of wilderness triggers public land concerns, 11 August 2026", "https://news.bgov.com/bloomberg-government-news/interior-review-of-wilderness-triggers-more-public-land-concerns"],
+          ["KJZZ, Feds' review of wilderness policies sparks public lands concerns, 12 August 2026", "https://www.kjzz.org/politics/2026-08-12/feds-review-of-wilderness-policies-sparks-public-lands-concerns"],
+          ["Field & Stream, Mike Lee attacks the Wilderness Act", "https://fieldandstream.com/stories/conservation/hunting-conservation/mike-lee-attacks-the-wilderness-act"],
+          ["Idaho Capital Sun, Wilderness in Idaho, the West is subject to review by Trump administration, 7 August 2026", "https://idahocapitalsun.com/2026/08/07/wilderness-in-idaho-the-west-is-subject-to-review-by-trump-administration-wilderness-society-says/"]]))
+
+R.append(E(id="br-codigo-florestal-2012", iso3="BRA", jur="Brazil", level="National", lon=-47.88, lat=-15.79, place="Brasília (national law)",
+ law="Law 12.651 of 2012 (Forest Code), against Bill 364/2019", year=2012, rating=4,
+ does="Brazil's native vegetation law for private rural land. Each rural property must keep a legal reserve of native vegetation: 80% in the Legal Amazon, 35% in Cerrado inside the Legal Amazon and 20% in the rest of the country. It also sets permanent preservation areas.",
+ does_against="Bill 364/2019 applies the Code's regularisation rules to every biome and sets aside conflicting rules in other laws, the Atlantic Forest Law (11.428/2006) among them. It treats altitude, general and native grasslands across the country as consolidated rural areas in use before 22 July 2008, and authorisation to clear native or regenerating vegetation can be waived for farming, ranching and forestry.",
+ why="The Chamber of Deputies sent Bill 364/2019 to the Senate; the file was transmitted on 13 November 2026. A second bill to cut the legal reserve in parts of the Amazon waits in a Senate committee.",
+ past=[["2019", "5 February: deputy Alceu Moreira presented Bill 364/2019, then limited to the altitude grasslands of the Atlantic Forest.", 3],
+       ["2024", "The Chamber's Constitution and Justice Committee approved a substitute that widened the bill to native grasslands across the country.", 4],
+       ["2026", "19 May: the Chamber rejected an appeal by PT and others for a floor vote and approved sending the bill to the Senate.", 2],
+       ["2026", "22 May: the Environment Ministry said the bill could remove more than 50 million hectares of non-forest native vegetation, which could be cleared without authorisation.", 5],
+       ["2026", "Observatório do Clima put the grasslands left unprotected at about 48 million hectares, including 50% of the Pantanal (7.4 million ha) and 32% of the Pampa (6.3 million ha).", 4],
+       ["2026", "4 November: the committee approved the bill's final wording by symbolic vote.", 6],
+       ["2026", "13 November: the Chamber sent the file to the Senate by Ofício 746/2026.", 7],
+       ["2023", "Senator Jaime Bagattoli's Bill 3334/2023 would let the legal reserve be reduced in Legal Amazon municipalities where more than half the territory is public protected areas.", 8]],
+ undo=[["2024", "24 October: the Supreme Federal Court ruled unanimously that legal reserve compensation between properties must be within the same biome, as the Code says.", 9],
+       ["2025", "1 December: the Supreme Federal Court unanimously struck down parts of Maranhão State Law 11.269/2020 that reduced legal reserves, as contrary to the Forest Code (ADI 7841).", 10]],
+ future=["The Senate's handling of Bill 364/2019.",
+         "Bill 3334/2023 has awaited a new rapporteur in the Senate's Constitution and Justice Committee since 13 May 2026.",
+         "The Supreme Federal Court is to decide how far Article 62, on preservation areas around older reservoirs, reaches."],
+ future_src=[7, 8, 11],
+ people=[["Alceu Moreira", "Federal deputy, MDB, Rio Grande do Sul", "Wrote Bill 364/2019. Said the grasslands have been altered by people since 1740 and should not count as native vegetation.", 2],
+         ["Lucas Redecker", "Federal deputy, PSD, Rio Grande do Sul", "Wrote the committee substitute that extended the bill to general and native grasslands across the country.", 2],
+         ["Jaime Bagattoli", "Senator, PL, Rondônia", "Wrote Bill 3334/2023.", 8],
+         ["Nilto Tatto", "Federal deputy, PT, São Paulo, coordinator of the environmental caucus", "Said the original bill had been completely distorted and would increase deforestation.", 2],
+         ["Dias Toffoli", "Justice of the Supreme Federal Court", "Rapporteur of the ruling against the Maranhão zoning law.", 10]],
+ entities=[["Chamber of Deputies", "Sent Bill 364/2019 to the Senate.", 2],
+           ["Ministry of the Environment and Climate Change", "Warned against the bill.", 5],
+           ["Observatório do Clima", "Published a technical note on the bills voted in May 2026.", 4],
+           ["Federal Prosecution Service, 4th Chamber", "Issued a technical note on Bill 364/2019 in 2024.", 12],
+           ["Prosecutor General's Office", "Brought the case against the Maranhão zoning law.", 10]],
+ see=["pa", "ghm", "anthromes", "lawlist", "lawlive"],
+ sources=[["Câmara dos Deputados, Lei 12.651 de 25 de maio de 2012", "https://www2.camara.leg.br/legin/fed/lei/2012/lei-12651-25-maio-2012-613076-norma-pl.html"],
+          ["Agência Câmara, Plenário rejeita recurso do PT e aprova mudança no Código Florestal, 19 May 2026", "https://www.camara.leg.br/noticias/1274032-plenario-rejeita-recurso-do-pt-e-aprova-mudanca-no-codigo-florestal/"],
+          ["Congresso Nacional, Projeto de Lei 364/2019, record", "https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pl-364-2019"],
+          ["Observatório do Clima, technical note on the bills of the 'Semana do Agro', May 2026", "https://oeco.org.br/wp-content/uploads/2026/05/OC-NT-PLs-Semana-do-Agro_.pdf"],
+          ["Agência Gov, via MMA, Projetos de lei provocam retrocesso na legislação ambiental, 22 May 2026", "https://agenciagov.ebc.com.br/noticias/202605/projetos-de-lei-provocam-retrocesso-na-legislacao-ambiental-e-ameacam-biomas-e-biodiversidade-do-brasil"],
+          ["Atlas Público, CCJC aprova redação final do projeto, 4 November 2026", "https://atlaspublico.com.br/camara/noticias/ccjc-aprova-redacao-final-do-projeto-sobre-protecao-da-98345"],
+          ["Atlas Público, Câmara envia ao Senado o PL 364/2019, 13 November 2026", "https://atlaspublico.com.br/camara/noticias/camara-envia-ao-senado-o-pl-364-2019-que-altera-o-codigo-101903"],
+          ["Senado Federal, Projeto de Lei 3334 de 2023, record", "https://www25.senado.leg.br/web/atividade/materias/-/materia/158548"],
+          ["Itatiaia, STF valida compensações de Reserva Legal no mesmo bioma, 25 October 2024", "https://www.itatiaia.com.br/agro/stf-valida-compensacoes-de-reserva-legal-no-mesmo-bioma-entenda/"],
+          ["Supremo Tribunal Federal, STF invalida regras do Zoneamento Ecológico-Econômico do Bioma Amazônico do Maranhão, 5 December 2025", "https://noticias.stf.jus.br/?p=158867"],
+          ["Supremo Tribunal Federal, STF vai definir alcance de regra do Código Florestal para entorno de reservatórios antigos", "https://noticias.stf.jus.br/postsnoticias/stf-vai-definir-alcance-de-regra-do-codigo-florestal-para-protecao-de-entorno-de-reservatorios-antigos/"],
+          ["Ministério Público Federal, Nota Técnica 3/2024 da 4ª Câmara, on PL 364/2019", "https://www.mpf.mp.br/atuacao/ccr4/coordenacao/notas-tecnicas/nota-tecnica-3-2024-4ccr.pdf"]]))
+
+R.append(E(id="ar-pn-1980", iso3="ARG", jur="Argentina", level="National", lon=-58.38, lat=-34.6, place="Buenos Aires (national law)",
+ law="Law 22.351 of 1980, National Parks, Natural Monuments and National Reserves", year=1980, rating=3,
+ does="Lets an area be declared a national park, natural monument or national reserve, and creates the National Parks Administration (APN), a self-governing state body run by a board of a president, a vice-president and four members, to protect them. Article 33 gives control and surveillance to the national park ranger corps.",
+ why="The law's text is unchanged in the sources read. The body it creates had its 2026 budget cut and its staff offered voluntary retirement, and tourism services in the parks were deregulated in 2025; a guides' association is in court over that.",
+ past=[["2025", "March: Deregulation Minister Federico Sturzenegger announced the end of exclusive concessions and tenders for tourism services in the national parks, opening them to tourism companies across the country.", 2],
+       ["2025", "The Santa Cruz tourist guides' association (Aguisac) went to court against the deregulation. A first-instance judge rejected its claim in July and it appealed.", 3],
+       ["2026", "Decisión Administrativa 20/2026 cut the APN's budget by 3,879 million pesos, affecting 46 protected areas.", 4],
+       ["2026", "A draft resolution in the Chamber of Deputies says 65.9% of the cut, 2,557 million pesos, falls on the day-to-day running of parks, reserves and monuments.", 5],
+       ["2026", "The park rangers' union said that, on the government's own inflation forecast, the APN's 2026 budget is 32.3% below 2023 in real terms.", 4],
+       ["2026", "19 June: the APN board's Resolution 191/2026 set up a voluntary retirement scheme for its staff.", 7]],
+ undo=[["2025", "August: the prosecutor before the Federal Chamber of Comodoro Rivadavia said the deregulation infringes environmental rights.", 3]],
+ future=["The guides' appeal before the Federal Chamber of Comodoro Rivadavia.",
+         "Take-up of the voluntary retirement scheme. Tiempo Argentino reported that it puts the agency's functioning at risk.",
+         "Draft resolutions in the Chamber of Deputies reject the 2026 cut."],
+ future_src=[3, 8, 5],
+ people=[["Federico Sturzenegger", "Minister of Deregulation and State Transformation", "Announced the 2025 deregulation of tourism services in the parks.", 2],
+         ["Federico Sturzenegger", "Minister of Deregulation and State Transformation", "Defended the 2026 cut as a reduction in political spending.", 6],
+         ["Manuel Adorni and Luis Caputo", "Chief of Cabinet and Minister of Economy", "Signed the 2026 budget cut.", 6],
+         ["Sergio Martín Álvarez", "President of the APN board, appointed by Decree 380/2025 of 4 June 2025", "With Sturzenegger, met tourism businesses in El Calafate on changes to tourism in protected areas.", 10],
+         ["Javier Milei", "President of Argentina", "Signed Decree 380/2025 appointing the APN board's president.", 9],
+         ["Ana María Ianni and Germán Martínez", "National deputies", "Signed a draft citing workers' reports of emptied budgets, dismissals and staff cuts in the parks.", 11]],
+ entities=[["National Parks Administration (APN)", "Its board approved the voluntary retirement scheme.", 7],
+           ["Ministry of Deregulation and State Transformation", "Led the 2025 deregulation of tourism services in the parks.", 2],
+           ["Asociación de Guías de Turismo de Santa Cruz (Aguisac)", "Took the deregulation to court.", 3],
+           ["Park rangers' union", "Criticised the cut and called on the government to reverse it.", 4]],
+ see=["pa", "lawlist"],
+ sources=[["FAOLEX, Argentina, Ley 22.351 de Parques Nacionales (1980)", "https://faolex.fao.org/docs/pdf/arg40249.pdf"],
+          ["Perfil, ¿Cuál es la nueva desregulación anunciada por Sturzenegger?, 26 March 2025", "https://noticias.perfil.com/noticias/politica/federico-sturzenegger-y-su-apoyo-a-la-desregulacion-de-parques-nacionales.phtml"],
+          ["Tiempo Argentino, Menos guías y vía libre para el ingreso de prestadores privados en Parques Nacionales", "https://www.tiempoar.com.ar/ta_article/menos-guias-y-via-libre-para-prestadores-privados-en-parques-nacionales/amp/"],
+          ["Mongabay Latam, Argentina: Milei recorta recursos a áreas protegidas, June 2026", "https://es.mongabay.com/2026/06/argentina-milei-recorta-recursos-areas-protegidas-golpea-zonas-afectadas-incendios/"],
+          ["Cámara de Diputados, draft resolution against Decisión Administrativa 20/2026", "https://rest.hcdn.gob.ar/web/proyectos/292031/adjuntos/105813"],
+          ["Misiones Online, Bertonatti on the cut to Parques Nacionales, 12 May 2026", "https://misionesonline.net/2026/05/12/bertonatti-ajuste-parques-nacionales/"],
+          ["Argentina.gob.ar, APN Resolución 191/2026, voluntary retirement scheme, 19 June 2026", "https://www.argentina.gob.ar/normativa/nacional/norma-426890/texto"],
+          ["Tiempo Argentino, El Gobierno oficializó un régimen de retiro voluntario en Parques Nacionales", "https://www.tiempoar.com.ar/ta_article/el-gobierno-oficializo-un-regimen-de-retiro-voluntario-en-parques-nacionales-y-pone-en-riesgo-su-funcionamiento/amp/"],
+          ["Boletín Oficial, Decreto 380/2025, 4 June 2025", "https://www.boletinoficial.gob.ar/detalleAviso/primera/326488/1"],
+          ["Argentina.gob.ar, Parques Nacionales y el Ministerio de Desregulación avanzan en un proceso de cambio", "https://www.argentina.gob.ar/node/484947"],
+          ["Cámara de Diputados, draft by Ianni and Martínez on national parks budgets", "https://rest.hcdn.gob.ar/web/proyectos/291894/adjuntos/105735"]]))
+
+WATCH.update({
+ "ru-oopt-1995": [["Government of Russia and the Ministry of Natural Resources", "Wrote the bill and would decide on facilities of federal importance."], ["The commission the bill creates", "Deputies, senators, presidential administration, government and FSB representatives would rule on taking land out of federal protected areas."], ["Regional governors", "Could start boundary changes for regional protected areas."], ["Gold mining, road, resort and defence builders", "The sectors behind the sites named in the sources."]],
+ "us-wilderness-1964": [["Congress, and the Senate Energy and Natural Resources Committee", "Only Congress can amend the Act, designate wilderness or release a study area."], ["Secretary of the Interior and the directors of the BLM, National Park Service and Fish and Wildlife Service", "Write the manuals and orders that say what is allowed in wilderness and study areas."], ["Secretary of Agriculture and the Forest Service", "Manage recommended wilderness in national forests."], ["Department of Homeland Security", "Would gain road and vehicle access under the border bill."], ["Off-highway vehicle and mountain-biking groups", "Have pressed for motor and bike access."]],
+ "br-codigo-florestal-2012": [["Federal Senate, its agriculture and constitution committees", "Bill 364/2019 and Bill 3334/2023 are both before the Senate."], ["The agribusiness caucus in Congress", "The bills' authors come from farm states."], ["State environment agencies", "Run the rural registry and the regularisation programmes the Code depends on."], ["Supreme Federal Court", "Has struck down state laws that cut the legal reserve."]],
+ "ar-pn-1980": [["Chief of Cabinet and Minister of Economy", "Sign the administrative decisions that set the APN's budget."], ["Minister of Deregulation and State Transformation", "Led the 2025 change to tourism services in the parks."], ["APN board", "Named by the President; sets concessions, fees and staffing by resolution."], ["Tourism operators in the parks", "The 2025 change opened services that concessions used to hold."]],
+})
+KIND.update({"br-codigo-florestal-2012": "other"})
+WHY_LAW.update({
+ "br-codigo-florestal-2012": "It is not a protected-area law. It was chosen because it sets how much native vegetation must stay standing on private rural land across Brazil, the land around and between the conservation units, and a bill to narrow it reached the Senate in November 2026.",
+})
+
 RATING = {5: "Being undone now: a repeal, cut or opening has been enacted or is in formal process",
           4: "Under active attack: a bill, order, case or official proposal is pending that would weaken it",
           3: "Contested: weakened and repaired in turn, outcome open",
@@ -8087,5 +8256,24 @@ if __name__ == "__main__":
     for r in R:
         if r["id"] in WHY_LAW: r["why_law"] = WHY_LAW[r["id"]]
     assert not {r["id"] for r in R if r["kind"] in ("area", "other")} - set(WHY_LAW), "every area/other entry needs WHY_LAW"
-    json.dump({"compiled": "2026-12-04", "scale": RATING, "entries": R}, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
-    print(len(R), "entries,", len({r["jur"] for r in R}), "jurisdictions,", sum(len(r["sources"]) for r in R), "source links")
+    # "checked" is the day each entry was last read against its sources
+    # (pa-laws-src/checked.json; a new entry gets the day it was written).
+    # RETIRED entries leave the map and go to pa-laws/rundowns-archive.json.
+    here = os.path.dirname(os.path.abspath(__file__))
+    CHECKED = json.load(open(os.path.join(here, "checked.json"), encoding="utf-8"))
+    RETIRED = json.load(open(os.path.join(here, "retired.json"), encoding="utf-8"))
+    missing = [r["id"] for r in R if r["id"] not in CHECKED]
+    assert not missing, ("add these ids to checked.json", missing)
+    for r in R:
+        datetime.date.fromisoformat(CHECKED[r["id"]])
+        r["checked"] = CHECKED[r["id"]]
+    assert not set(RETIRED) - {r["id"] for r in R}, set(RETIRED) - {r["id"] for r in R}
+    for k, v in RETIRED.items():
+        assert v.get("on") and v.get("why") and v.get("source"), ("a retired entry needs on, why and source", k)
+    gone = [dict(r, retired=RETIRED[r["id"]]) for r in R if r["id"] in RETIRED]
+    R = [r for r in R if r["id"] not in RETIRED]
+    out_dir = os.path.dirname(os.path.abspath(sys.argv[1]))
+    json.dump({"note": "Rundowns taken off the map, with the day and the reason. Rules: pa-laws-src/UPKEEP_PROMPT.md.", "entries": gone},
+              open(os.path.join(out_dir, "rundowns-archive.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"compiled": max(CHECKED[r["id"]] for r in R), "scale": RATING, "entries": R}, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
+    print(len(R), "entries,", len(gone), "retired,", len({r["jur"] for r in R}), "jurisdictions,", sum(len(r["sources"]) for r in R), "source links")
