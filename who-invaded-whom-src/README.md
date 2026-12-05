@@ -952,3 +952,38 @@ data/events15.js adds six accounts, 185 in all, spread across periods and contin
   Vietnam, the Khmer Rouge tribunal's verdict on the Cham, Kimbundu words in Brazil, the Ayoreo.
 - tests/t25.js (new): the six accounts open with all sections, play with a route, pins and a figure group, and carry their ties; pictures
   in tests/r91_*.png. Tests t2 (all 185 accounts open, no errors), t20, t24 and t25 pass.
+
+## Round 92: widening the map, third batch
+
+data/events16.js adds six accounts, 191 in all, chosen for the thin regions (Central Asia, Africa and Arabia, pre-Columbian America,
+South Asia, East Asia) and spread across periods:
+- kushan_empire: the Yuezhi driven west by the Xiongnu (170s or 160s BCE), their taking of Bactria, Kujula Kadphises uniting the clans
+  (about 30 CE), Kanishka (from about 127 CE), and the Sasanian conquest of Bactria (230s to 240s) (conquest). Tied to nine changes: the
+  Xiongnu and Wusun gains from the Yuezhi (-170), the Yuezhi gains from the Greco-Bactrian Kingdom (-144, -126), the Kushan gains from the
+  Indo-Parthians and Indo-Scythians (51, 91), and Kashgar from the Han (117). Left out: 51 Kushan from Dayuan (Fergana; the account does
+  not cover it), 30 Kushan from Yuezhi (a renaming, s), 215 Satavahana (d), the 238 split and the 260 Sasanian changes.
+- aksum_himyar: Najran (523), Kaleb's invasion (about 525; the dates are argued over), Abraha, the Year of the Elephant, and the Persian
+  conquest of Yemen (about 570) (conquest). Tied to 534 Axum from Himyar (the border data's date for the 525 conquest) and 577 Sasanian
+  from Axum. Brings down the Himyarite Kingdom (525).
+- teutonic_prussia: the Prussian crusade from 1230, the great uprising (1260 to 1274), Danzig (1308), Grunwald (1410), the Thirteen
+  Years' War and the Second Peace of Thorn (1466), and the duchy of 1525 (conquest). Tied to twelve changes from 1236 to 1468. Left out
+  to baltic_finnic's ground: 1241 Livonian Brothers and Novgorod, 1352 Denmark; Gotland (1402 Denmark, 1415 Kalmar Union); 1333 Masovia
+  (d); 1422 Livonian Conference (s). No state falls: the border data has no record of the Old Prussians.
+- maya_conquest: Alvarado in highland Guatemala (1524 to 1525), the Montejos in Yucatán (Mérida 1542, the revolt of 1546 to 1547),
+  Landa at Maní (1562) and Nojpetén (1697) (conquest). Tied to 1526, 1529 and 1547 Spanish Empire from the Later Mayan City-States and
+  1700 (key year; it plays in 1697) Spanish Empire from the Itza. Left out: 1519 (x), 1547 Itza (d), 1670 English (l). Brings down the
+  Itza (1697).
+- maratha_mughal: Shivaji (1646 to 1680), Aurangzeb in the Deccan (1681 to 1707), Bijapur (1686), Golconda (1687), Sambhaji (1689),
+  Jinji (1698), and the Maratha rise to 1737 (war). Tied to 1687 Mughal from Bijapur and Golconda, 1691 Mughal from Maratha, 1718
+  Maratha from Mughal. Left out: 1662 Mughal from Bijapur near Pune (Shaista Khan's occupation, but drawn under Bijapur's name), 1687
+  Mughal from Maratha (d), 1706 Portuguese from Mughal (48,280 km² inland; not a real change). Brings down Bijapur (1686) and Golconda
+  (1687).
+- taiping_rebellion: Jintian (1851) to the fall of Nanjing (1864) (civil). Tied to all seven Taiping and Qing changes from 1853 to 1865.
+  Brings down the Taiping Heavenly Kingdom (1864).
+- Each has its kind (data/kinds.js), figure (EFIG: cloaked-figure-on-horseback, galley, mounted-knight, conqueror, cavalry, pikeman),
+  line in data/scenes.js and entries in data/evmv.js and data/evfall.js. Candidates were read with the same short script as round
+  ninety-one (not kept in the repo); every tied key was checked against borders.json.
+- Story text from model knowledge, not checked sentence by sentence. Key dates and figures were looked up on 4 December 2026; sources and
+  the sentences not looked up are listed at the top of data/events16.js.
+- tests/t26.js (new, a copy of t25 for the new ids): the six open with all sections, play with a route, pins and a figure group, and
+  carry their ties; pictures in tests/r92_*.png. Tests t2 (all 191 accounts open, no errors), t20, t24, t25 and t26 pass.
