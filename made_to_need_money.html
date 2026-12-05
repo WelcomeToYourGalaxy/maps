@@ -93,6 +93,7 @@ details.knote[open] summary{margin-bottom:.3rem}
 .kh{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:.6rem 0 .3rem}
 .seg{display:flex;flex-wrap:wrap;gap:.25rem}
 .seg .b{padding:.3rem .42rem;font-size:.58rem;letter-spacing:.06em}
+#readSeg .b{padding:.3rem .34rem;letter-spacing:.03em}
 .khelp{font-size:.64rem;line-height:1.45;color:var(--soft);margin:.45rem 0 .1rem}
 #ktip{position:absolute;z-index:990;display:none;width:300px;max-width:calc(100% - 24px);padding:.6rem .75rem;font-size:.74rem;line-height:1.5;color:var(--ink);pointer-events:none}
 #ktip b{display:block;color:var(--gold-light);font-weight:600;margin-bottom:.25rem}
@@ -157,12 +158,9 @@ details.knote[open] summary{margin-bottom:.3rem}
 .full td{vertical-align:top;padding:.4rem .4rem;border-bottom:1px solid rgba(212,175,55,.12);line-height:1.45}
 .full td:first-child{color:var(--gold-light);font-weight:600;white-space:nowrap}
 .full table.num td:not(:first-child),.full table.num th:not(:first-child){text-align:right;white-space:nowrap}
-details.howto{margin:.45rem 0 0}
-details.howto summary{cursor:pointer;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:600}
-details.howto summary:hover{color:var(--gold-light)}
-#howtoBody h3{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:.7rem 0 .3rem;font-weight:600}
-#howtoBody ul{margin:0 0 .3rem 1.2rem}
-#howtoBody li b{color:var(--gold-light);font-weight:600}
+#method .mapguide h3{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:.7rem 0 .3rem;font-weight:600}
+#method .mapguide ul{margin:0 0 .3rem 1.2rem}
+#method .mapguide li b{color:var(--gold-light);font-weight:600}
 .tsub{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:.9rem 0 .4rem;font-weight:600}
 .ttile small{display:block;font-size:.66rem;color:var(--ink);margin-top:.2rem}
 .tchart{margin:.5rem 0 .6rem}
@@ -285,10 +283,10 @@ details.howto summary:hover{color:var(--gold-light)}
           <button class="b" type="button" data-proj="mercator">Flat</button>
         </div>
         <div class="kh">Read</div>
-        <div class="seg">
+        <div class="seg" id="readSeg">
           <button class="b" id="bIntro" type="button">Introduction</button>
           <button class="b" id="bList" type="button">All entries</button>
-          <button class="b" id="bAbout" type="button">Was it intended?</button>
+          <button class="b" id="bAbout" type="button">Intended?</button>
           <button class="b" id="bMethod" type="button">Method</button>
         </div>
       </div>
@@ -321,7 +319,6 @@ details.howto summary:hover{color:var(--gold-light)}
       <p>This map asks that one question of <span id="nAll"></span> cases of a money being created or replaced, from 3000 BCE to today. <b>With a requirement</b> means the record shows that most people had to get the money, take it or pay in it; <b>only for particular acts</b> means a payment was required only of people doing particular things, such as paying a fine, marrying or serving as a soldier; <b>no requirement on record</b> means the sources show nobody who had to. Monies with no requirement are split by whether most people there <b>already depended on money</b> to live or <b>could live without it</b>, feeding and housing themselves from their own land, herds or fishing. <span id="tally"></span></p>
       <div id="charts"></div>
       <p class="beyond" id="beyond"></p>
-      <details class="howto"><summary>What is on the map and how to use it</summary><div id="howtoBody"></div></details>
       <div class="go">
         <button class="b on" id="goFree" type="button">Open the map &#8250;</button>
       </div>
@@ -2173,8 +2170,8 @@ $("#about").innerHTML = X + "<h2>Was it intended?</h2>" +
   "<p>Two questions that the counts on the map raise and cannot settle by themselves. Each is answered as far as the records allow.</p>" +
   "<h3 id=\"trap\">Trap or fall: was the need for money intended?</h3>" +
   "<p>How far was the need for money a trap set by those in power, and how far a fall that nobody intended? The records alone cannot say, because many are silent and few rulers wrote down their intention.</p>" +
-  "<h3 id=\"planned\">Was or has there been a behind the scenes orchestrating these throughout time?</h3>" +
-  "<p>Rulers and their advisers have long collected what worked and what failed in running a state, and most of that work is public. Sima Guang's history of almost 1,400 years of Chinese government, presented to the emperor in 1084, was titled a Comprehensive Mirror in Aid of Governance and meant to hold all that a ruler ought to know. Ibn Khaldun, writing in 1377, held that each dynasty carries the seeds of its own downfall, as the group loyalty that raised it weakens and a stronger one takes its place. Governments have also copied each other on purpose: from 1871 to 1873 the Iwakura Mission took Japanese officials through the United States and Europe to study their industrial, political, military and educational systems. Whether anyone behind the scenes has been orchestrating whole civilizations over time can be tested only indirectly, and no single hidden handbook or controlling body has come to light. Two things argue against one master plan. First, these networks often disagree with each other. Second, the collapse data shows states keep failing at roughly the same rate, which is not what you'd expect if someone held a working instruction book. Either that or a problem they never learned to solve or a failure set to arrive on a schedule. That same pattern also appears in the Pueblo villages of the American Southwest, which had no contact with the states of Eurasia, and the researchers point to pressures found in every state, among them growing inequality and damage to the environment, so it is more simply explained by the same strains wearing on every state than by one hand setting the clock.</p>" +
+  "<h3 id=\"planned\">Has anyone been steering civilizations from behind the scenes?</h3>" +
+  "<p>Rulers and their advisers have long collected what worked and what failed in running a state, and most of that work is public. Sima Guang's history of almost 1,400 years of Chinese government, presented to the emperor in 1084, was titled a Comprehensive Mirror in Aid of Governance and meant to hold all that a ruler ought to know. Ibn Khaldun, writing in 1377, held that each dynasty carries the seeds of its own downfall, as the group loyalty that raised it weakens and a stronger one takes its place. Governments have also copied each other on purpose: from 1871 to 1873 the Iwakura Mission took Japanese officials through the United States and Europe to study their industrial, political, military and educational systems. Whether anyone behind the scenes has been orchestrating whole civilizations over time can be tested only indirectly, and no single hidden handbook or controlling body has come to light. Two things argue against one master plan. First, these networks often disagree with each other. Second, the collapse data shows states keep failing at roughly the same rate, which is not what you'd expect if someone held a working instruction book. It could simply be explained by the same strains wearing on every state, like growing inequality and damage to the environment, rather than by a hand setting the clock. Either that or a problem they never learned to solve or a failure set to arrive on a schedule.</p>" +
   SRC([
     ["Wikipedia: Zizhi Tongjian", W + "Zizhi_Tongjian"],
     ["Wikipedia: Muqaddimah", W + "Muqaddimah"],
@@ -2183,8 +2180,8 @@ $("#about").innerHTML = X + "<h2>Was it intended?</h2>" +
     ["Marten Scheffer, Luke Kemp and others, The vulnerability of aging states: a survival analysis across premodern societies (PNAS, 2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691336/"],
     ["Santa Fe Institute: Aging societies more vulnerable to collapse (2023)", "https://www.eurekalert.org/news-releases/1009931"]]);
 
-/* what is on the map and how to use it: shown folded in the opening box */
-$("#howtoBody").innerHTML = "<h3>What is on the map</h3><ul>" +
+$("#method").innerHTML = X + "<h2>Method</h2>" +
+  "<div class=\"mapguide\">" + "<h3>What is on the map</h3><ul>" +
   "<li><b>The dots</b> are the " + EV.length + " entries, in shades of gold. A solid gold dot came with a requirement, a pale ring with a gold centre was required only for particular acts, a pale ring has no requirement among people dependent on money, and a bronze ring has no requirement among people who could live without money. The stone-grey and brick-brown dots are the notes beside the entries. The box at the top left gives the four answers, the kinds of requirement and how each money arose, with counts and percentages that follow whatever is shown. Resting the pointer on a line shows what it means, and clicking it hides or shows its dots on the map and its bars on the timeline.</li>" +
   "<li><b>The timeline</b> along the bottom places every entry by date. Drag it sideways to move through time. The years after 1500 are stretched out because most entries fall in them.</li>" +
   "<li><b>The opening box</b> gives the count by period and the kinds of requirement. Resting the pointer on the taxes line or on the other-ways-to-live line, there or in the box at the top left, shows an example of how that kind of requirement was used.</li>" +
@@ -2194,10 +2191,8 @@ $("#howtoBody").innerHTML = "<h3>What is on the map</h3><ul>" +
   "<li><b>Earlier and Later</b>, at the bottom of the entry box, move to the previous or next entry by date. The left and right arrow keys do the same.</li>" +
   "<li><b>Background</b> changes the map underneath: a painted atlas, plain, bioluminescent, Jurassic relief or Hell. The dots change colour to stand out on each.</li>" +
   "<li><b>Globe</b> shows the Earth as a ball that turns when dragged; <b>Flat</b> shows one flat map. Beyond the edge of the world on either is open sky.</li>" +
-  "<li><b>Was it intended?</b> asks how far the need for money was a trap, and what is known about anyone working behind the scenes. <b>Method</b> gives the rules and the hard cases.</li>" +
-  "<li><b>All entries</b> lists every entry under its answer, and <b>Close</b> hides the entry box. The buttons at the top right of the map zoom in and out, return to the whole world, and open the map credits.</li></ul>";
-
-$("#method").innerHTML = X + "<h2>Method</h2>" +
+  "<li><b>Intended?</b> asks how far the need for money was a trap, and what is known about anyone working behind the scenes. <b>Method</b> gives the rules and the hard cases.</li>" +
+  "<li><b>All entries</b> lists every entry under its answer, and <b>Close</b> hides the entry box. The buttons at the top right of the map zoom in and out, return to the whole world, and open the map credits.</li></ul></div>" +
   "<h3>What counts as an entry</h3><p>An entry is a dated record of a currency coming into being for the first time, or of one currency replacing another. A money spreading from one region to another is not an entry unless it replaced a money already in use there.</p>" +
   "<h3>The one test</h3><p>Every entry gets one of four answers, judged from the record of the money's creation or replacement as given in that entry's sources.</p><ul>" +
   "<li><b>Came with a requirement:</b> at least one of these is on record. " + QKS.map((q) => esc(QK[q][1])).join(" ") + "</li>" +
