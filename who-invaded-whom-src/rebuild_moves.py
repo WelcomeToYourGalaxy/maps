@@ -1,4 +1,7 @@
-"""Round eighty-two: recomputes borders.json's list of border changes with the check the first build missed.
+"""Round eighty-nine: no longer needed. build_borders.py now makes both checks itself while it works out the changes, and
+reproduces the borders.json this script made, change for change. Kept for the record.
+
+Round eighty-two: recomputes borders.json's list of border changes with the check the first build missed.
 
 build_borders.py decided who lost land by intersecting a state's new outline with its neighbours' outlines OF THE YEAR BEFORE.
 It never asked whether the loser's own outline in the year of the change still covered that land. Where it does, the two outlines

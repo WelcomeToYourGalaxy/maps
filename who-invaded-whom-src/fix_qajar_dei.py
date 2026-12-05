@@ -1,4 +1,7 @@
-"""Round thirty-four. The border set has Iran (Qajar Dynasty) and the Dutch East Indies carrying each other's names for 1895 to 1897.
+"""Round eighty-nine: no longer needed. build_borders.py swaps the records back (and returns a piece of Iran that the source
+also drew inside the Indonesian outline of those years). Kept for the record; it finds nothing to do on the current file.
+
+Round thirty-four. The border set has Iran (Qajar Dynasty) and the Dutch East Indies carrying each other's names for 1895 to 1897.
 This swaps the two records back, removes the four false changes of land that the swap produced, and keeps places.json's per-change
 country list (mvc) in step. Run once: python3 fix_qajar_dei.py. It does nothing if the data is already fixed."""
 import json, io, os

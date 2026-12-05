@@ -53,6 +53,10 @@ for k, t in W.items():
     if re.search(r'relabell?ing', bd, re.I): put(k, 's')
     elif re.search(r'doubtful|record[^.]{0,40}thin|is thin', bd, re.I): put(k, 'd')
 keys = {f"{m[8] if len(m) > 8 and m[8] != '' else m[0]}|{N[m[1]]}|{N[m[2]]}" for m in B['moves']}   # round 87: index 8 holds the key year of a retimed change
+# round 89: after a rebuild, a change whose key changed carries its old key (data/mvalias.js, written by build_borders.py --old)
+import json as _j
+ALIAS = _j.loads(re.search(r'WI\.mvalias = (\{.*?\});', open('data/mvalias.js').read(), re.S).group(1))
+keys = {ALIAS.get(k, k) for k in keys}
 bad = [k for k in K if k not in keys]
 assert not bad, bad[:5]
 from collections import Counter
