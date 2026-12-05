@@ -9,6 +9,7 @@ Source for `death_investigation.html`, built on the shared story-map engine (tak
 - `build.py` — assembles everything into `../death_investigation.html` and checks the quoted country figures against the data
 - `prep.py` — turns the downloaded source files into `data/series.json` and `data/mm.json`
 - `data/series.json` — World Bank SP.REG.DTHS.ZS, SP.REG.BRTH.ZS, SP.DYN.CDRT.IN, SP.POP.TOTL and WHO Global Health Observatory SDGCODCOMPLETENESS, WHS10_9, downloaded 4 December 2026
+- `prep2.py` — turns the round-4 downloads into `data/extra.json`: Cremation Society international statistics 2022, the Fatal Encounters spreadsheet, the ANAB directory of forensic accreditations, and the CDC state list of death investigation systems (all downloaded 4 December 2026; raw files not kept here)
 - `data/mm.json` — IOM Missing Migrants Project incident file, downloaded 4 December 2026 (the raw CSV is not kept here; it is at https://missingmigrants.iom.int/downloads)
 - `make_plate.py`, `plate.webp`, `plate0.webp`, `cinzel.ttf` — the Atlas basemap plate with this map's cartouche
 

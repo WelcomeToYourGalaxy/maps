@@ -3,7 +3,7 @@
 from story import *
 TYPES = [
  ["intl", "International bodies", "The United Nations agencies and humanitarian bodies that count deaths, set the standard for examining them, or keep registers of the missing."],
- ["svc", "Death examination offices", "The police forces, coroners and medical examiners that decide whether a death is examined and how it is classed."],
+ ["svc", "Death examination and custody offices", "The police forces, detention agencies, coroners and medical examiners that hold people, decide whether a death is examined, or decide how it is classed."],
  ["lab", "Forensic laboratories", "The laboratories named in the story, where evidence from a death or a crime is tested."],
  ["prof", "Professional bodies", "The associations of pathologists, medical examiners and prosecutors."],
  ["watch", "Inquiries, courts and researchers", "The public inquiries, courts, auditors and research groups whose findings the story rests on."],
@@ -113,7 +113,23 @@ b("upm", "University of the Philippines Manila", "watch", "Philippines", "Manila
   "The university where the forensic pathologist Raquel Fortun examined the exhumed remains of 46 people killed in the anti-drug campaign.",
   "Rappler", RAPPLER)
 
-TOP = ["who", "unodc", "ohchr", "icrc", "iom", "pnp", "coroner_ew", "fbi_lab", "saps_fsl", "nas"]
+b("cdc", "Centers for Disease Control and Prevention", "watch", "United States", "Atlanta", 33.7990, -84.3280, "https://www.cdc.gov/", 0,
+  "The federal health agency of the United States. It collects the country's death certificates and publishes which death investigation system each state and county uses.",
+  "CDC, State medical examiner and coroner organizations", COMEC)
+b("nfda", "National Funeral Directors Association", "prof", "United States", "Brookfield, Wisconsin", 43.06, -88.11, "https://nfda.org/", 1,
+  "The American trade body of funeral directors. It projects that cremation will follow 63.4 per cent of American deaths in 2025 and 82.3 per cent by 2045.",
+  "NFDA, Statistics", NFDA)
+b("psi", "US Senate Permanent Subcommittee on Investigations", "watch", "United States", "Washington", 38.8925, -77.0045, "https://www.hsgac.senate.gov/subcommittees/investigations/", 1,
+  "A Senate investigating body. Its 2022 report found that the Department of Justice had failed to count at least 990 deaths in custody in one year.",
+  "Uncounted Deaths in America's Prisons and Jails (2022)", PSI_REP)
+b("ice", "US Immigration and Customs Enforcement", "svc", "United States", "Washington", 38.8840, -77.0170, "https://www.ice.gov/", 0,
+  "The federal agency that holds people in immigration detention and reports the deaths that occur there. It reported 33 deaths in its custody in 2025.",
+  "KFF, Deaths and health care issues in ICE detention centers", KFF)
+b("jep", "Special Jurisdiction for Peace (Jurisdicción Especial para la Paz)", "watch", "Colombia", "Bogotá", 4.65, -74.07, "https://www.jep.gov.co/", 1,
+  "The court set up under Colombia's 2016 peace agreement. It found that the army had killed at least 6,402 civilians between 2002 and 2008 and reported them as combat deaths.",
+  "NPR, Colombian war crimes tribunal exposes how troops kidnapped and killed civilians (2022)", FALSOS)
+
+TOP = ["who", "unodc", "ohchr", "icrc", "iom", "pnp", "cdc", "ice", "coroner_ew", "fbi_lab", "saps_fsl", "nas"]
 LINKS = {
  "md_ag": [["md_ocme", "audited"]], "sofronoff": [["qld_fss", "inquired into"]], "sjc": [["hinton", "dismissed cases from"], ["amherst", "dismissed cases from"]],
  "shipman": [["coroner_ew", "reported on"]], "nas": [["fbi_lab", "reviewed the methods of"]], "pcast": [["fbi_lab", "reviewed the methods of"]],
