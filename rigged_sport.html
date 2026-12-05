@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed: the scoreboard for rigged sport</title>
+<style>
+  :root{
+    --wall:#15171a;      /* page */
+    --board:#0c0e10;     /* scoreboard face */
+    --edge:#2a2e32;      /* board frame, rules */
+    --chalk:#e9e4d8;     /* main text, scores */
+    --dust:#a29c90;      /* secondary text */
+    --dim:#6a665f;       /* tertiary */
+    --red:#c0564c;       /* the score that matters */
+    --redbar:#8f3a34;
+    --slate:#71818f;     /* the whole it is measured against */
+    --display:"Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;
+    --text:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--wall);color:var(--chalk);font-family:var(--text);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* one label style, one score style, one prose style */
+  .label{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+  .score{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em;line-height:1}
+
+  /* masthead */
+  header{padding:44px 0 26px;border-bottom:1px solid var(--edge)}
+  h1{font-family:var(--display);font-weight:700;font-size:76px;line-height:.95;letter-spacing:.02em;text-transform:uppercase}
+  .sub{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dust);margin-top:8px}
+  .intro{max-width:720px;margin-top:20px}
+  .intro p + p{margin-top:.8em}
+
+  /* tonight's scores strip */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 8px}
+  .tile{display:block;text-decoration:none;background:var(--board);border:1px solid var(--edge);border-radius:3px;padding:10px 12px 11px}
+  .tile:hover{border-color:var(--dust)}
+  .tile .label{display:block;font-size:11.5px;margin-bottom:7px;color:var(--dim)}
+  .tile div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--display);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dust)}
+  .tile div + div{margin-top:3px}
+  .tile b{font-size:21px;font-weight:600;color:var(--chalk);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .tile div:first-of-type b{color:var(--red)}
+
+  /* sections */
+  section{display:grid;grid-template-columns:372px minmax(0,1fr);gap:48px;padding:54px 0;border-bottom:1px solid var(--edge)}
+  section > *{min-width:0;position:sticky;top:20px;align-self:start}
+  section > .boards{display:flex;flex-direction:column;gap:16px}
+  h2{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;margin-bottom:16px}
+  .prose p{max-width:660px}
+  .prose p + p{margin-top:1em}
+  .calc{color:var(--dust)}
+
+  /* scoreboard */
+  .board{background:var(--board);border:1px solid var(--edge);border-radius:3px}
+  .board .head{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--edge)}
+  .board .head .label:last-child{color:var(--dim)}
+  .line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 16px 12px}
+  .line + .line{border-top:1px solid var(--edge)}
+  .line .side{font-family:var(--display);font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk);line-height:1.25}
+  .line .score{font-size:40px;color:var(--chalk);white-space:nowrap}
+  .line.top .score{color:var(--red)}
+  .board .foot{padding:9px 16px 10px;border-top:1px solid var(--edge);font-family:var(--display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--dust)}
+
+  /* standings table */
+  table{width:100%;border-collapse:collapse;font-family:var(--display);font-variant-numeric:tabular-nums}
+  th{white-space:nowrap;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:right;padding:8px 16px 6px}
+  th:first-child{text-align:left}
+  td{font-size:16px;letter-spacing:.05em;text-transform:uppercase;padding:7px 16px;border-top:1px solid var(--edge);text-align:right;color:var(--dust);white-space:nowrap}
+  td:first-child{text-align:left;color:var(--chalk);white-space:normal;width:99%}
+  td.n{font-size:19px;font-weight:600;color:var(--chalk)}
+  td .bar{display:block;height:3px;margin-top:5px;background:var(--redbar)}
+  td .bar.w{background:var(--slate)}
+  tr.all td{color:var(--dust)}
+
+  .sources{margin-top:1.3em;font-family:var(--display);font-size:13.5px;letter-spacing:.04em;line-height:1.9;color:var(--dim);max-width:660px}
+  .sources .label{font-size:11.5px;margin-right:6px;color:var(--dim)}
+  .sources a{color:var(--dust);text-decoration:none;border-bottom:1px solid var(--edge);margin-right:12px;white-space:nowrap}
+  .sources a:hover{color:var(--chalk);border-color:var(--dust)}
+
+  footer{padding:26px 0 60px;font-family:var(--display);font-size:13.5px;letter-spacing:.05em;color:var(--dim)}
+
+  @media (max-width:980px){
+    section{grid-template-columns:minmax(0,1fr);gap:26px;padding:40px 0}
+    section > .boards{order:2}
+    section > *{position:static}
+    h1{font-size:58px}
+  }
+  @media (max-width:560px){
+    th,td{padding-left:10px;padding-right:10px}
+    th{white-space:normal}
+    .line .score{white-space:normal;text-align:right}
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .strip{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:48px}.sub{font-size:18px}
+    h2{font-size:28px}
+    .line .score{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Fixed</h1>
+  <div class="sub">The scoreboard for rigged sport</div>
+  <div class="intro">
+    <p>These are worldwide figures on rigged matches, players asked to cheat, referees who bet, athletes who dope, and betting money inside the game. Each figure is shown against what it is out of, where the source gives a total.</p>
+    <p>Several of the organizations that produce these numbers are paid by, partnered with, or answerable to the sports and betting industries they measure. Where that is the case, it is explained next to the figure. Sources are linked under each section.</p>
+  </div>
+  <nav class="strip" aria-label="Scores">
+    <a class="tile" href="#matches"><span class="label">Matches · 2025</span><div>Flagged <b>1,116</b></div><div>Watched <b>1M+</b></div></a>
+    <a class="tile" href="#players"><span class="label">Footballers</span><div>Asked to fix <b>7%</b></div><div>Surveyed <b>13,876</b></div></a>
+    <a class="tile" href="#tennis"><span class="label">Tennis</span><div>Knew of fixing <b>14.5%</b></div><div>Surveyed <b>3,200+</b></div></a>
+    <a class="tile" href="#referees"><span class="label">Referees · Turkey</span><div>Betting accounts <b>371</b></div><div>Referees <b>571</b></div></a>
+    <a class="tile" href="#doping"><span class="label">Doping</span><div>Admitted <b>43.6%</b></div><div>Caught <b>1–2%</b></div></a>
+    <a class="tile" href="#sponsors"><span class="label">Premier League</span><div>Betting deals <b>11</b></div><div>Clubs <b>20</b></div></a>
+  </nav>
+</header>
+
+<!-- MATCHES -->
+<section id="matches">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Suspicious matches</span><span class="label">2025</span></div>
+      <div class="line top"><span class="side">Flagged</span><span class="score">1,116</span></div>
+      <div class="line"><span class="side">Events watched</span><span class="score">1,000,000+</span></div>
+      <div class="foot">1 in every 709 · 12 sports · 94 countries</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Flagged, by sport</span><span class="label">2025</span></div>
+      <table>
+        <tr><th>Sport</th><th>Flagged</th><th>Rate</th></tr>
+        <tr><td>Football<span class="bar" style="width:100%"></span></td><td class="n">618</td><td>1 in 326</td></tr>
+        <tr><td>Basketball<span class="bar" style="width:37.7%"></span></td><td class="n">233</td><td>0.29%</td></tr>
+        <tr><td>Tennis<span class="bar" style="width:12.6%"></span></td><td class="n">78</td><td></td></tr>
+        <tr><td>Table tennis<span class="bar" style="width:10.5%"></span></td><td class="n">65</td><td></td></tr>
+        <tr><td>Cricket<span class="bar" style="width:9.5%"></span></td><td class="n">59</td><td></td></tr>
+        <tr><td>Esports<span class="bar" style="width:5.5%"></span></td><td class="n">34</td><td>1 in 2,997</td></tr>
+      </table>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Flagged, by region</span><span class="label">2025</span></div>
+      <table>
+        <tr><th>Region</th><th>Flagged</th></tr>
+        <tr><td>Europe<span class="bar" style="width:100%"></span></td><td class="n">385</td></tr>
+        <tr><td>Asia<span class="bar" style="width:91.2%"></span></td><td class="n">351</td></tr>
+        <tr><td>South America<span class="bar" style="width:47.5%"></span></td><td class="n">183</td></tr>
+        <tr><td>Africa<span class="bar" style="width:29.4%"></span></td><td class="n">113</td></tr>
+        <tr><td>North &amp; Central America<span class="bar" style="width:21.8%"></span></td><td class="n">84</td></tr>
+      </table>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Who keeps this score</span><span class="label">Sportradar, 2025</span></div>
+      <table>
+        <tr><th>Paid for by</th><th>€ million</th><th>Share</th></tr>
+        <tr><td>Betting technology<span class="bar" style="width:81.2%"></span></td><td class="n">1,047</td><td>81%</td></tr>
+        <tr><td>Sports content &amp; services<span class="bar w" style="width:18.8%"></span></td><td class="n">243</td><td>19%</td></tr>
+        <tr><td>of which: flagging fixed matches<span class="bar w" style="width:1.4%"></span></td><td class="n">17.6</td><td>1.4%</td></tr>
+        <tr class="all"><td>All revenue</td><td class="n">1,290</td><td>100%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Matches flagged as suspicious</h2>
+    <p>Sportradar is a data company that watches the betting on sporting events around the world. In 2025 it watched more than 1,000,000 events in 70 sports and flagged 1,116 of them as suspicious, in 12 sports and 94 countries. That is 1 in every 709. “Suspicious” means the betting on a match looked wrong, for example large sums suddenly placed on an unlikely result. It is a warning sign, not proof that the match was fixed.</p>
+    <p>Football had the most, with 618 flagged matches, or 1 in every 326 watched. A league of 20 teams plays 380 matches in a season, so at that rate an average league has slightly more than one flagged match every season <span class="calc">(arithmetic from the figures above)</span>. Of the flagged football matches, 77% involved live betting, meaning bets placed while the game is being played. Basketball came second with 233, which is 0.29% of the basketball games watched. Esports had the lowest rate, 34 matches or 1 in 2,997. North and Central America had 84 flagged matches, nearly double its 2024 count.</p>
+    <p>The company keeping this count earns most of its money from betting. Sportradar took in €1.29 billion in 2025, and €1,047 million of it, 81%, came from selling match data and betting software to betting companies. It works with more than 300 of them. The unit that flags suspicious matches earned €17.6 million, 1.4% of the total. Sports leagues are tied in as well: the NBA receives up to 3% of Sportradar under its exclusive data deal, and NBA team owners Mark Cuban and Michael Jordan, and a fund run by Ted Leonsis, invested in the company in 2015. Betting companies and leagues both lose customers if fans stop believing the games are honest, so the main worldwide count of possible fixing comes from a company whose paying customers are better off when that count is low.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://sportradar.com/content-hub/news/sports-integrity-strengthens-as-global-match-fixing-declines-in-2025/" target="_blank" rel="noopener">Sportradar</a> <a href="https://www.sportsbettingdime.com/news/industry/sportradar-reports-global-decline-in-2025-match-fixing/" target="_blank" rel="noopener">SportsBettingDime</a> <a href="https://sbcamericas.com/2026/02/10/sportradar-report-suspicious-activity/" target="_blank" rel="noopener">SBC Americas</a> <a href="https://lite.aol.com/sports/other/story/0022/20260210/9651481.htm" target="_blank" rel="noopener">GlobeNewswire via AOL</a> <a href="https://next.io/?p=150174" target="_blank" rel="noopener">next.io</a> <a href="https://www.sheepesports.com/articles/integrity-partner-of-riot-games-sportradar-flags-34-suspicious-esports-matches-in-2025/en" target="_blank" rel="noopener">Sheep Esports</a> <a href="https://esports.gg/news/betting/sportradar-esports-least-matchfixed-sports-2025" target="_blank" rel="noopener">esports.gg</a> <a href="https://www.gamblinginsider.com/?p=110806" target="_blank" rel="noopener">Gambling Insider</a> <a href="https://investors.sportradar.com/static-files/8a7dfa39-6fa8-4d7b-a369-bf6e869118df" target="_blank" rel="noopener">Sportradar results</a> <a href="https://www.financialcontent.com/article/gnwcq-2026-3-3-sportradar-reports-fourth-quarter-and-full-year-2025-financial-results-and-announces-significant-expansion-in-share-repurchase-plan-to-1-billion" target="_blank" rel="noopener">FinancialContent</a> <a href="https://sports.inquirer.net/?p=442127" target="_blank" rel="noopener">Reuters via Inquirer</a> <a href="https://news.yahoo.com/nba-grabs-3-data-giant-125318714.html" target="_blank" rel="noopener">Sportico via Yahoo</a> <a href="https://www.legalsportsreport.com/59545/nba-ownership-stake-sportradar/" target="_blank" rel="noopener">Legal Sports Report</a></p>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="players">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Footballers · 54 countries</span><span class="label">2016</span></div>
+      <div class="line top"><span class="side">Asked to fix a match</span><span class="score">7%</span></div>
+      <div class="line"><span class="side">Players surveyed</span><span class="score">13,876</span></div>
+      <div class="foot">About 1 in 14 · nearly 2 in a squad of 25</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Eastern Europe · 3,357 players</span><span class="label">2012</span></div>
+      <table>
+        <tr><th>Players who said</th><th>Share</th><th>Per squad of 25</th></tr>
+        <tr><td>Club did not pay them on time<span class="bar w" style="width:41.4%"></span></td><td class="n">41.4%</td><td>about 10</td></tr>
+        <tr><td>They knew of fixing in their league<span class="bar" style="width:23.6%"></span></td><td class="n">23.6%</td><td>about 6</td></tr>
+        <tr><td>They were asked to fix a match<span class="bar" style="width:11.9%"></span></td><td class="n">11.9%</td><td>about 3</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Players asked to fix</h2>
+    <p>FIFPRO is the worldwide union for professional footballers. In 2016 it surveyed 13,876 players in 54 countries, about 21% of its members, and 7% said someone had approached them to fix a match. Among players over 30 the figure was 11%. Seven percent is about 1 player in 14. A club’s first-team squad is usually around 25 players, so on average nearly two players in every squad have been asked <span class="calc">(arithmetic from the survey figure; the survey did not report results by team)</span>.</p>
+    <p>An earlier FIFPRO survey of 3,357 players in 12 Eastern European countries, published in 2012, shows which players get asked. There, 11.9% had been approached, about three in a squad of 25, and 23.6% knew of fixing in their own league, about six in a squad. In the same survey 41.4% said their club did not pay their wages on time. The unpaid wages are part of the fixing picture because the two went together: in both surveys, players who were paid late or paid less were more likely to be approached. A player who is not being paid by his club is easier for a fixer to buy.</p>
+    <p>FIFPRO ran these surveys itself. Its follow-up project against fixing, “Don’t Fix It,” was funded by the European Commission and by UEFA, the body that runs European football. Part of the research into fixing in European football was therefore paid for by the organization that runs the competitions being examined.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://www.playthegame.org/news/new-fifpro-report-maps-footballers-working-conditions/" target="_blank" rel="noopener">Play the Game</a> <a href="https://www.manchester.ac.uk/discover/news/football-fails-to-protect-players/" target="_blank" rel="noopener">University of Manchester</a> <a href="https://www.foxnews.com/sports/union-soccer-clubs-not-paying-in-eastern-europe.print" target="_blank" rel="noopener">AP via Fox News</a> <a href="https://results2021.ref.ac.uk/impact/d57816d4-8cb6-404d-9d88-3e57eb7d0bb6/pdf" target="_blank" rel="noopener">UK REF 2021</a> <a href="https://fifpro.org/en/articles/2020/03/fifpro-black-book-eastern-europe" target="_blank" rel="noopener">FIFPRO</a></p>
+  </div>
+</section>
+
+<!-- TENNIS -->
+<section id="tennis">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Tennis professionals</span><span class="label">2018</span></div>
+      <div class="line top"><span class="side">Had first-hand knowledge of fixing</span><span class="score">14.5%</span></div>
+      <div class="line"><span class="side">Players surveyed</span><span class="score">3,200+</span></div>
+      <div class="foot">About 1 player in 7</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Who can afford to play</span><span class="label">2018</span></div>
+      <div class="line top"><span class="side">Prize money covers their costs</span><span class="score">~600</span></div>
+      <div class="line"><span class="side">Professional players</span><span class="score">~15,000</span></div>
+      <div class="foot">4% · top 250 women and top 350 men</div>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Tennis</h2>
+    <p>The Independent Review of Integrity in Tennis surveyed more than 3,200 professional players in 2018, and 14.5%, about 1 in 7, said they had first-hand knowledge of match-fixing. The review found fixing was widespread below the famous tournaments, at small events called Futures and Challengers where the prize money is low.</p>
+    <p>Money explains why. Of roughly 15,000 professional players, only about 600, the top 250 women and top 350 men, win enough prize money to cover what it costs them to compete, and that is before paying a coach. The other 96% or so spend more on playing than they earn from it, which makes a fixer’s offer harder to turn down. In 2012 the official live scores from these small matches began to be sold to betting companies. That opened tens of thousands more matches to betting, played by the players with the least money, and alerts for suspicious betting rose sharply afterwards.</p>
+    <p>The review was commissioned by tennis’s own governing bodies: the ATP and WTA, which run the men’s and women’s tours, the International Tennis Federation and the Grand Slam Board. The sport paid for the examination of itself.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://www.irishtimes.com/sport/other-sports/tennis-engulfed-in-tsunami-of-match-fixing-says-review-1.3473825" target="_blank" rel="noopener">Irish Times</a> <a href="https://www.cnbc.com/2018/04/26/tennis-is-plagued-by-significant-corruption-report-warns.html" target="_blank" rel="noopener">CNBC</a> <a href="https://www.arabnews.com/node/1291511" target="_blank" rel="noopener">Arab News</a> <a href="https://www.dawn.com/news/1403872" target="_blank" rel="noopener">Dawn</a></p>
+  </div>
+</section>
+
+<!-- REFEREES -->
+<section id="referees">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Referees · Turkey</span><span class="label">2025</span></div>
+      <div class="line top"><span class="side">Held betting accounts</span><span class="score">371</span></div>
+      <div class="line top"><span class="side">Actively betting</span><span class="score">152</span></div>
+      <div class="line"><span class="side">Professional referees</span><span class="score">571</span></div>
+      <div class="foot">65% had accounts · 27% were betting</div>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Referees</h2>
+    <p>A football referee can decide a match with a single call, such as a penalty or a red card, which is why FIFA and Turkish football rules ban match officials from betting. In 2025 the Turkish Football Federation audited its 571 active professional referees. It found that 371 of them, about two in every three, held betting accounts, and 152, about one in four, were actively placing bets. A professional match is normally run by a crew of four officials, so at that rate an average crew included one official who was actively betting <span class="calc">(arithmetic from the audit figures; the audit did not report results by match)</span>.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://bianet.org/haber/football-federation-suspends-150-referees-over-betting-313106" target="_blank" rel="noopener">Bianet</a> <a href="https://www.al-monitor.com/index%2Ephp/originals/2025/11/match-fixing-probe-shakes-turkeys-football-referees-executives-detained" target="_blank" rel="noopener">Al-Monitor</a> <a href="https://www.dailysabah.com/sports/football/tff-launches-sweeping-probe-amid-massive-referee-betting-scandal" target="_blank" rel="noopener">Daily Sabah</a></p>
+  </div>
+</section>
+
+<!-- DOPING -->
+<section id="doping">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Doping · caught v admitted</span><span class="label">2011</span></div>
+      <div class="line top"><span class="side">Admitted in anonymous survey</span><span class="score">43.6%</span></div>
+      <div class="line"><span class="side">Caught by drug tests</span><span class="score">1–2%</span></div>
+      <div class="foot">2,167 athletes surveyed at two events</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Every estimate</span><span class="label">Doped in past year</span></div>
+      <table>
+        <tr><th>Measure</th><th>Share</th></tr>
+        <tr><td>Survey, Pan-Arab Games<span class="bar" style="width:57.1%"></span></td><td class="n">57.1%</td></tr>
+        <tr><td>Survey, World Championships<span class="bar" style="width:43.6%"></span></td><td class="n">43.6%</td></tr>
+        <tr><td>Leaked version, World Championships<span class="bar" style="width:34%"></span></td><td class="n">29–34%</td></tr>
+        <tr><td>2022 re-analysis, World Championships<span class="bar" style="width:21.2%"></span></td><td class="n">21.2%</td></tr>
+        <tr><td>2022 re-analysis, Pan-Arab Games<span class="bar" style="width:10.6%"></span></td><td class="n">10.6%</td></tr>
+        <tr><td>Positive drug tests<span class="bar w" style="width:1.5%"></span></td><td class="n">1–2%</td></tr>
+      </table>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Who pays the tester</span><span class="label">WADA, 2024</span></div>
+      <div class="line top"><span class="side">Paid by the Olympic committee</span><span class="score">$25M</span></div>
+      <div class="line"><span class="side">WADA budget</span><span class="score">$53M</span></div>
+      <div class="foot">47% of budget · 6 of 12 board seats</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Russia · Sochi Olympics</span><span class="label">2014</span></div>
+      <div class="line top"><span class="side">Medals from tampered samples</span><span class="score">15</span></div>
+      <div class="line"><span class="side">Medals Russia won</span><span class="score">33</span></div>
+      <div class="foot">1,000+ athletes · 30+ sports</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">East Germany</span><span class="label">From 1974</span></div>
+      <div class="line top"><span class="side">Athletes doped by the state</span><span class="score">10–15,000</span></div>
+      <div class="foot">State Plan 14.25 · some were children</div>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Doping</h2>
+    <p>Doping means using banned drugs or methods to perform better. The World Anti-Doping Agency, WADA, sets the rules and oversees drug testing worldwide. Of the several hundred thousand blood and urine samples it oversees each year, 1–2% test positive. Tests only count the athletes who get caught. When researchers instead asked 2,167 athletes anonymously at two events in 2011, the estimated share who had doped in the past year was 43.6% at the World Championships in Athletics and 57.1% at the Pan-Arab Games. A 2022 re-analysis that used a different survey method on the same athletes produced lower figures, 21.2% and 10.6%. The true rate is disputed, but every estimate is far above the share that drug tests catch.</p>
+    <p>That survey came close to not being published. WADA paid for it and wanted to question athletes at the 2011 World Championships, an event run by athletics’ world governing body, then called the IAAF. To get permission to approach the athletes, WADA agreed that the IAAF could stop the results from being published, and the researchers were told to sign a confidentiality agreement. A leaked version reported that 29–34% of 1,800 athletes admitted breaking doping rules in the previous year. The full study did not appear in a scientific journal until 2018, seven years after the survey, and it is the source of the 43.6% figure. The IAAF denied vetoing publication and questioned the study’s validity. The arrangement meant that the federation whose athletes were being asked about cheating held the power to keep the answer from the public.</p>
+    <p>WADA’s own funding works in a similar way. Its 2024 budget was about $53 million. The International Olympic Committee, the IOC, which runs the Olympics, paid about $25 million of that, 47%, and governments paid the rest. Because the IOC pays half, its members held 6 of the 12 seats on WADA’s executive board, the Associated Press reported. For scale, the IOC’s revenue for 2013–2016 was $5.7 billion. Every doping case at the Olympics damages the event that the IOC earns that money from, and the IOC supplies about half the budget of the agency whose job is to find those cases.</p>
+    <p>Governments, which pay the other half, have run doping programs themselves. A WADA investigation in 2016 found that more than 1,000 Russian athletes in over 30 sports were part of, or benefited from, a state conspiracy to hide positive tests. At the 2014 Sochi Olympics, athletes behind 15 of Russia’s 33 medals had their samples tampered with. In East Germany, the secret State Plan 14.25, begun in 1974, doped an estimated 10,000 to 15,000 athletes. Some were children who had not reached puberty, and many reportedly did not know what they were being given.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://eprints.kingston.ac.uk/id/eprint/39337/1/Petroczi-A-39337-AAM.pdf" target="_blank" rel="noopener">Ulrich et al., Sports Medicine</a> <a href="https://pubmed.ncbi.nlm.nih.gov/28849386/" target="_blank" rel="noopener">PubMed</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9760848" target="_blank" rel="noopener">Petróczi et al. 2022</a> <a href="https://www.gulf-times.com/story/451372/iaaf-suppressed-study-of-admitted-dope-cheats" target="_blank" rel="noopener">Reuters via Gulf Times</a> <a href="https://www.skysports.com/more-sports/athletics/news/29175/9952257/iaaf-buried-doping-survey" target="_blank" rel="noopener">Sky Sports</a> <a href="https://www.sbs.com.au/news/article/iaaf-suppressed-study-of-admitted-dope-cheats-report/us8nrx8j3" target="_blank" rel="noopener">SBS</a> <a href="https://www.pressreader.com/south-africa/cape-times/20150817/281543699660061" target="_blank" rel="noopener">Cape Times</a> <a href="https://www.washingtontimes.com/news/2024/jul/25/wada-why-fbi-is-investigating-it-and-why-it-is-feu/" target="_blank" rel="noopener">AP via Washington Times</a> <a href="https://olympics.com/ioc/funding" target="_blank" rel="noopener">IOC</a> <a href="https://sports.inquirer.net/?p=372363" target="_blank" rel="noopener">AP via Inquirer</a> <a href="https://africa.espn.com/olympics/story/_/id/22360757/wada-chief-says-doping-fight-hurt-lack-funding" target="_blank" rel="noopener">ESPN</a> <a href="https://abc7.com/post/wada-report-shows-over-1000-russians-involved-in-organized-doping/1647452/" target="_blank" rel="noopener">ESPN via ABC7</a> <a href="https://www.boston.com/sports/olympics/2016/12/09/russia-doping-institutional-conspiracy/" target="_blank" rel="noopener">AP via Boston.com</a> <a href="https://nesn.com/2016/05/russia-accused-of-doping-to-olympics-dominance-at-sochi-2014-winter-games" target="_blank" rel="noopener">NESN</a> <a href="https://live-global-sport-matter.ws.asu.edu/culture/2019/11/06/fall-of-berlin-wall-brought-curtain-down-on-gdrs-doping-program" target="_blank" rel="noopener">Global Sport Matters</a> <a href="https://www.thelocal.com/20100914/29815" target="_blank" rel="noopener">The Local</a> <a href="https://www.bpb.de/themen/deutsche-teilung/stasi/219625/staatsplan-sieg-die-stasi-im-leistungssport/" target="_blank" rel="noopener">bpb (German federal agency)</a></p>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Premier League</span><span class="label">2024/25</span></div>
+      <div class="line top"><span class="side">Clubs with gambling sponsors</span><span class="score">11</span></div>
+      <div class="line"><span class="side">Clubs in the league</span><span class="score">20</span></div>
+      <div class="foot">Up from 8 the season before</div>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">The league’s betting partners</span><span class="label">2025–26</span></div>
+      <table>
+        <tr><th>Partners that are</th><th>Share</th></tr>
+        <tr><td>Based outside the UK<span class="bar" style="width:90.9%"></span></td><td class="n">90.9%</td></tr>
+        <tr><td>Asian betting brands<span class="bar" style="width:45.5%"></span></td><td class="n">45.5%</td></tr>
+      </table>
+    </div>
+    <div class="board">
+      <div class="head"><span class="label">Flagged football matches</span><span class="label">2025</span></div>
+      <div class="line top"><span class="side">Involved bets placed during play</span><span class="score">77%</span></div>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Betting money inside the game</h2>
+    <p>A sponsor pays a club to show its name on shirts, around the stadium and in the club’s advertising. In 2024/25, 11 of the 20 clubs in England’s Premier League had gambling sponsorship deals, up from 8 the season before. A ban on gambling logos on the front of shirts began in 2026–27, but logos on sleeves and training kits, and “official partner” deals, continue. In 2025–26, 90.9% of the league’s betting partners were based outside the UK and 45.5% were Asian betting brands, so the shirts mainly advertise to betting customers abroad. A betting-industry source told the broadcaster SBS that match-fixers favour Asian betting markets because the rules there are looser.</p>
+    <p>Betting companies usually pay more than other sponsors for the same advertising space, and clubs outside the richest few have relied on that money most, so those clubs come to depend on it. A betting company makes its money from the bets people lose, which means the club is being paid by a company that profits when the club’s own fans lose bets on its matches. Leagues are supposed to catch cheating linked to betting, yet leagues and clubs take money from betting companies, and the main company that counts suspicious matches earns 81% of its revenue from them. The group that should be policing betting is paid by it.</p>
+    <p>The betting itself has also changed in a way that makes cheating easier. Bookmakers now take bets during a match on small events, such as who wins the next corner. A player can change a small event without losing the whole game, and 77% of the football matches flagged as suspicious in 2025 involved bets placed during play.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://statista.com/statistics/1498782/premier-league-clubs-gambling-sponsors" target="_blank" rel="noopener">Statista / University of Bristol</a> <a href="https://www.sportcal.com/?p=153320" target="_blank" rel="noopener">Sportcal</a> <a href="https://www.sportcal.com/?p=136295" target="_blank" rel="noopener">Sportcal</a> <a href="https://focusgn.com/premier-league-returns-with-gambling-sponsorship-shifted-but-still-present" target="_blank" rel="noopener">Focus Gaming News</a> <a href="https://www.sbs.com.au/sport/article/match-fixers-accused-of-running-ghost-tournament-during-covid-19-crisis/dz8hgtr4u" target="_blank" rel="noopener">SBS</a> <a href="https://investors.sportradar.com/static-files/8a7dfa39-6fa8-4d7b-a369-bf6e869118df" target="_blank" rel="noopener">Sportradar results</a> <a href="https://www.gamblinginsider.com/?p=110806" target="_blank" rel="noopener">Gambling Insider</a></p>
+  </div>
+</section>
+
+<!-- OTHER WAYS -->
+<section id="other">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">Results faked without a bribed player</span><span class="label">Four cases</span></div>
+      <table>
+        <tr><th>What was faked</th><th>Year</th></tr>
+        <tr><td>The choice of referee · Italy</td><td class="n">2006</td></tr>
+        <tr><td>The result · pro wrestling, USA</td><td class="n">1989</td></tr>
+        <tr><td>The match · Ukraine and Russia</td><td class="n">2020</td></tr>
+        <tr><td>The team · “Togo” v Bahrain</td><td class="n">2010</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>Other ways results are faked</h2>
+    <p>A result can be controlled without paying a player to lose. In Italy in 2006, police wiretaps caught club executives dealing with the officials who decide which referee works each match. Five clubs in the top division were punished, and Juventus was relegated, meaning sent down to the second division. In 1989 the WWF, now called WWE, told the New Jersey State Senate that professional wrestling was a performance and not a competition, in order to escape a 3% state tax on athletic events.</p>
+    <p>Some matches bet on were never played. In March 2020 bookmakers around the world took bets on a Ukrainian tournament that never took place, using fake match data. Together with a Russian version, about a dozen invented matches were bet on, with bets possibly reaching £100,000. In 2010 Bahrain’s national team played a “Togo” side that was entirely fake, in a fixture Togo’s football association knew nothing about.</p>
+    <p class="sources"><span class="label">Sources</span><a href="https://en.wikipedia.org/wiki/Calciopoli" target="_blank" rel="noopener">Wikipedia</a> <a href="https://www.espn.com/soccer/italian-serie-a/story/2364315" target="_blank" rel="noopener">ESPN</a> <a href="https://deadspin.com/thirty-years-ago-wwe-admitted-it-wasnt-a-sport-to-try-1832640826" target="_blank" rel="noopener">Deadspin</a> <a href="https://tax.unc.edu/?p=3492" target="_blank" rel="noopener">UNC Tax Center</a> <a href="https://insideworldfootball.com/?p=119309" target="_blank" rel="noopener">Inside World Football</a> <a href="https://www.sbs.com.au/sport/article/match-fixers-accused-of-running-ghost-tournament-during-covid-19-crisis/dz8hgtr4u" target="_blank" rel="noopener">SBS</a> <a href="https://igamingbusiness.com/sustainable-gambling/sports-integrity/how-to-fix-matches-and-incriminate-people/" target="_blank" rel="noopener">iGaming Business</a></p>
+  </div>
+</section>
+
+<footer>Rates marked as arithmetic are worked out from the published figures and are not in the sources themselves.</footer>
+
+</div>
+</body>
+</html>
