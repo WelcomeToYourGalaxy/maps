@@ -73,8 +73,6 @@
   td{font-size:16px;letter-spacing:.05em;text-transform:uppercase;padding:7px 16px;border-top:1px solid var(--edge);text-align:right;color:var(--dust);white-space:nowrap}
   td:first-child{text-align:left;color:var(--chalk);white-space:normal;width:99%}
   td.n{font-size:19px;font-weight:600;color:var(--chalk)}
-  td .bar{display:block;height:3px;margin-top:5px;background:var(--redbar)}
-  td .bar.w{background:var(--slate)}
   tr.all td{color:var(--dust)}
 
   .sources{margin-top:1.3em;font-family:var(--display);font-size:13.5px;letter-spacing:.04em;line-height:1.9;color:var(--dim);max-width:660px}
@@ -132,45 +130,12 @@
       <div class="line"><span class="side">Events watched</span><span class="score">1,000,000+</span></div>
       <div class="foot">1 in every 709 · 12 sports · 94 countries</div>
     </div>
-    <div class="board">
-      <div class="head"><span class="label">Flagged, by sport</span><span class="label">2025</span></div>
-      <table>
-        <tr><th>Sport</th><th>Flagged</th><th>Rate</th></tr>
-        <tr><td>Football<span class="bar" style="width:100%"></span></td><td class="n">618</td><td>1 in 326</td></tr>
-        <tr><td>Basketball<span class="bar" style="width:37.7%"></span></td><td class="n">233</td><td>0.29%</td></tr>
-        <tr><td>Tennis<span class="bar" style="width:12.6%"></span></td><td class="n">78</td><td></td></tr>
-        <tr><td>Table tennis<span class="bar" style="width:10.5%"></span></td><td class="n">65</td><td></td></tr>
-        <tr><td>Cricket<span class="bar" style="width:9.5%"></span></td><td class="n">59</td><td></td></tr>
-        <tr><td>Esports<span class="bar" style="width:5.5%"></span></td><td class="n">34</td><td>1 in 2,997</td></tr>
-      </table>
     </div>
-    <div class="board">
-      <div class="head"><span class="label">Flagged, by region</span><span class="label">2025</span></div>
-      <table>
-        <tr><th>Region</th><th>Flagged</th></tr>
-        <tr><td>Europe<span class="bar" style="width:100%"></span></td><td class="n">385</td></tr>
-        <tr><td>Asia<span class="bar" style="width:91.2%"></span></td><td class="n">351</td></tr>
-        <tr><td>South America<span class="bar" style="width:47.5%"></span></td><td class="n">183</td></tr>
-        <tr><td>Africa<span class="bar" style="width:29.4%"></span></td><td class="n">113</td></tr>
-        <tr><td>North &amp; Central America<span class="bar" style="width:21.8%"></span></td><td class="n">84</td></tr>
-      </table>
-    </div>
-    <div class="board">
-      <div class="head"><span class="label">Who keeps this score</span><span class="label">Sportradar, 2025</span></div>
-      <table>
-        <tr><th>Paid for by</th><th>€ million</th><th>Share</th></tr>
-        <tr><td>Betting technology<span class="bar" style="width:81.2%"></span></td><td class="n">1,047</td><td>81%</td></tr>
-        <tr><td>Sports content &amp; services<span class="bar w" style="width:18.8%"></span></td><td class="n">243</td><td>19%</td></tr>
-        <tr><td>of which: flagging fixed matches<span class="bar w" style="width:1.4%"></span></td><td class="n">17.6</td><td>1.4%</td></tr>
-        <tr class="all"><td>All revenue</td><td class="n">1,290</td><td>100%</td></tr>
-      </table>
-    </div>
-  </div>
   <div class="prose">
     <h2>Matches flagged as suspicious</h2>
     <p>Sportradar is a data company that watches the betting on sporting events around the world. In 2025 it watched more than 1,000,000 events in 70 sports and flagged 1,116 of them as suspicious, in 12 sports and 94 countries. That is 1 in every 709. “Suspicious” means the betting on a match looked wrong, for example large sums suddenly placed on an unlikely result. It is a warning sign, not proof that the match was fixed.</p>
-    <p>Football had the most, with 618 flagged matches, or 1 in every 326 watched. A league of 20 teams plays 380 matches in a season, so at that rate an average league has slightly more than one flagged match every season <span class="calc">(arithmetic from the figures above)</span>. Of the flagged football matches, 77% involved live betting, meaning bets placed while the game is being played. Basketball came second with 233, which is 0.29% of the basketball games watched. Esports had the lowest rate, 34 matches or 1 in 2,997. North and Central America had 84 flagged matches, nearly double its 2024 count.</p>
-    <p>The company keeping this count earns most of its money from betting. Sportradar took in €1.29 billion in 2025, and €1,047 million of it, 81%, came from selling match data and betting software to betting companies. It works with more than 300 of them. The unit that flags suspicious matches earned €17.6 million, 1.4% of the total. Sports leagues are tied in as well: the NBA receives up to 3% of Sportradar under its exclusive data deal, and NBA team owners Mark Cuban and Michael Jordan, and a fund run by Ted Leonsis, invested in the company in 2015. Betting companies and leagues both lose customers if fans stop believing the games are honest, so the main worldwide count of possible fixing comes from a company whose paying customers are better off when that count is low.</p>
+    <p>Football had the most, with 618 flagged matches, or 1 in every 326 watched. A league of 20 teams plays 380 matches in a season, so at that rate an average league has slightly more than one flagged match every season <span class="calc">(arithmetic from the figures above)</span>. Of the flagged football matches, 77% involved live betting, meaning bets placed while the game is being played. Basketball came second with 233, which is 0.29% of the basketball games watched, followed by tennis with 78, table tennis with 65 and cricket with 59. Esports had the lowest rate, 34 matches or 1 in 2,997. By region, Europe had 385 flagged matches, Asia 351, South America 183, Africa 113, and North and Central America 84, nearly double its 2024 count.</p>
+    <p>The company keeping this count earns most of its money from betting. Sportradar took in €1.29 billion in 2025, and €1,047 million of it, 81%, came from selling match data and betting software to betting companies. It works with more than 300 of them. The other €243 million, 19%, came from sports content and services, and within that, the unit that flags suspicious matches earned €17.6 million, 1.4% of the total. Sports leagues are tied in as well: the NBA receives up to 3% of Sportradar under its exclusive data deal, and NBA team owners Mark Cuban and Michael Jordan, and a fund run by Ted Leonsis, invested in the company in 2015. Betting companies and leagues both lose customers if fans stop believing the games are honest, so the main worldwide count of possible fixing comes from a company whose paying customers are better off when that count is low.</p>
     <p class="sources"><span class="label">Sources</span><a href="https://sportradar.com/content-hub/news/sports-integrity-strengthens-as-global-match-fixing-declines-in-2025/" target="_blank" rel="noopener">Sportradar</a> <a href="https://www.sportsbettingdime.com/news/industry/sportradar-reports-global-decline-in-2025-match-fixing/" target="_blank" rel="noopener">SportsBettingDime</a> <a href="https://sbcamericas.com/2026/02/10/sportradar-report-suspicious-activity/" target="_blank" rel="noopener">SBC Americas</a> <a href="https://lite.aol.com/sports/other/story/0022/20260210/9651481.htm" target="_blank" rel="noopener">GlobeNewswire via AOL</a> <a href="https://next.io/?p=150174" target="_blank" rel="noopener">next.io</a> <a href="https://www.sheepesports.com/articles/integrity-partner-of-riot-games-sportradar-flags-34-suspicious-esports-matches-in-2025/en" target="_blank" rel="noopener">Sheep Esports</a> <a href="https://esports.gg/news/betting/sportradar-esports-least-matchfixed-sports-2025" target="_blank" rel="noopener">esports.gg</a> <a href="https://www.gamblinginsider.com/?p=110806" target="_blank" rel="noopener">Gambling Insider</a> <a href="https://investors.sportradar.com/static-files/8a7dfa39-6fa8-4d7b-a369-bf6e869118df" target="_blank" rel="noopener">Sportradar results</a> <a href="https://www.financialcontent.com/article/gnwcq-2026-3-3-sportradar-reports-fourth-quarter-and-full-year-2025-financial-results-and-announces-significant-expansion-in-share-repurchase-plan-to-1-billion" target="_blank" rel="noopener">FinancialContent</a> <a href="https://sports.inquirer.net/?p=442127" target="_blank" rel="noopener">Reuters via Inquirer</a> <a href="https://news.yahoo.com/nba-grabs-3-data-giant-125318714.html" target="_blank" rel="noopener">Sportico via Yahoo</a> <a href="https://www.legalsportsreport.com/59545/nba-ownership-stake-sportradar/" target="_blank" rel="noopener">Legal Sports Report</a></p>
   </div>
 </section>
@@ -184,20 +149,11 @@
       <div class="line"><span class="side">Players surveyed</span><span class="score">13,876</span></div>
       <div class="foot">About 1 in 14 · nearly 2 in a squad of 25</div>
     </div>
-    <div class="board">
-      <div class="head"><span class="label">Eastern Europe · 3,357 players</span><span class="label">2012</span></div>
-      <table>
-        <tr><th>Players who said</th><th>Share</th><th>Per squad of 25</th></tr>
-        <tr><td>Club did not pay them on time<span class="bar w" style="width:41.4%"></span></td><td class="n">41.4%</td><td>about 10</td></tr>
-        <tr><td>They knew of fixing in their league<span class="bar" style="width:23.6%"></span></td><td class="n">23.6%</td><td>about 6</td></tr>
-        <tr><td>They were asked to fix a match<span class="bar" style="width:11.9%"></span></td><td class="n">11.9%</td><td>about 3</td></tr>
-      </table>
     </div>
-  </div>
   <div class="prose">
     <h2>Players asked to fix</h2>
     <p>FIFPRO is the worldwide union for professional footballers. In 2016 it surveyed 13,876 players in 54 countries, about 21% of its members, and 7% said someone had approached them to fix a match. Among players over 30 the figure was 11%. Seven percent is about 1 player in 14. A club’s first-team squad is usually around 25 players, so on average nearly two players in every squad have been asked <span class="calc">(arithmetic from the survey figure; the survey did not report results by team)</span>.</p>
-    <p>An earlier FIFPRO survey of 3,357 players in 12 Eastern European countries, published in 2012, shows which players get asked. There, 11.9% had been approached, about three in a squad of 25, and 23.6% knew of fixing in their own league, about six in a squad. In the same survey 41.4% said their club did not pay their wages on time. The unpaid wages are part of the fixing picture because the two went together: in both surveys, players who were paid late or paid less were more likely to be approached. A player who is not being paid by his club is easier for a fixer to buy.</p>
+    <p>An earlier FIFPRO survey of 3,357 players in 12 Eastern European countries, published in 2012, shows which players get asked. There, 11.9% had been approached, about three in a squad of 25, and 23.6% knew of fixing in their own league, about six in a squad. In the same survey 41.4% said their club did not pay their wages on time. A player who is not being paid by his club is easier for a fixer to buy.</p>
     <p>FIFPRO ran these surveys itself. Its follow-up project against fixing, “Don’t Fix It,” was funded by the European Commission and by UEFA, the body that runs European football. Part of the research into fixing in European football was therefore paid for by the organization that runs the competitions being examined.</p>
     <p class="sources"><span class="label">Sources</span><a href="https://www.playthegame.org/news/new-fifpro-report-maps-footballers-working-conditions/" target="_blank" rel="noopener">Play the Game</a> <a href="https://www.manchester.ac.uk/discover/news/football-fails-to-protect-players/" target="_blank" rel="noopener">University of Manchester</a> <a href="https://www.foxnews.com/sports/union-soccer-clubs-not-paying-in-eastern-europe.print" target="_blank" rel="noopener">AP via Fox News</a> <a href="https://results2021.ref.ac.uk/impact/d57816d4-8cb6-404d-9d88-3e57eb7d0bb6/pdf" target="_blank" rel="noopener">UK REF 2021</a> <a href="https://fifpro.org/en/articles/2020/03/fifpro-black-book-eastern-europe" target="_blank" rel="noopener">FIFPRO</a></p>
   </div>
@@ -256,18 +212,6 @@
       <div class="foot">2,167 athletes surveyed at two events</div>
     </div>
     <div class="board">
-      <div class="head"><span class="label">Every estimate</span><span class="label">Doped in past year</span></div>
-      <table>
-        <tr><th>Measure</th><th>Share</th></tr>
-        <tr><td>Survey, Pan-Arab Games<span class="bar" style="width:57.1%"></span></td><td class="n">57.1%</td></tr>
-        <tr><td>Survey, World Championships<span class="bar" style="width:43.6%"></span></td><td class="n">43.6%</td></tr>
-        <tr><td>Leaked version, World Championships<span class="bar" style="width:34%"></span></td><td class="n">29–34%</td></tr>
-        <tr><td>2022 re-analysis, World Championships<span class="bar" style="width:21.2%"></span></td><td class="n">21.2%</td></tr>
-        <tr><td>2022 re-analysis, Pan-Arab Games<span class="bar" style="width:10.6%"></span></td><td class="n">10.6%</td></tr>
-        <tr><td>Positive drug tests<span class="bar w" style="width:1.5%"></span></td><td class="n">1–2%</td></tr>
-      </table>
-    </div>
-    <div class="board">
       <div class="head"><span class="label">Who pays the tester</span><span class="label">WADA, 2024</span></div>
       <div class="line top"><span class="side">Paid by the Olympic committee</span><span class="score">$25M</span></div>
       <div class="line"><span class="side">WADA budget</span><span class="score">$53M</span></div>
@@ -305,23 +249,19 @@
       <div class="foot">Up from 8 the season before</div>
     </div>
     <div class="board">
-      <div class="head"><span class="label">The league’s betting partners</span><span class="label">2025–26</span></div>
-      <table>
-        <tr><th>Partners that are</th><th>Share</th></tr>
-        <tr><td>Based outside the UK<span class="bar" style="width:90.9%"></span></td><td class="n">90.9%</td></tr>
-        <tr><td>Asian betting brands<span class="bar" style="width:45.5%"></span></td><td class="n">45.5%</td></tr>
-      </table>
-    </div>
-    <div class="board">
       <div class="head"><span class="label">Flagged football matches</span><span class="label">2025</span></div>
       <div class="line top"><span class="side">Involved bets placed during play</span><span class="score">77%</span></div>
     </div>
   </div>
   <div class="prose">
     <h2>Betting money inside the game</h2>
-    <p>A sponsor pays a club to show its name on shirts, around the stadium and in the club’s advertising. In 2024/25, 11 of the 20 clubs in England’s Premier League had gambling sponsorship deals, up from 8 the season before. A ban on gambling logos on the front of shirts began in 2026–27, but logos on sleeves and training kits, and “official partner” deals, continue. In 2025–26, 90.9% of the league’s betting partners were based outside the UK and 45.5% were Asian betting brands, so the shirts mainly advertise to betting customers abroad. A betting-industry source told the broadcaster SBS that match-fixers favour Asian betting markets because the rules there are looser.</p>
-    <p>Betting companies usually pay more than other sponsors for the same advertising space, and clubs outside the richest few have relied on that money most, so those clubs come to depend on it. A betting company makes its money from the bets people lose, which means the club is being paid by a company that profits when the club’s own fans lose bets on its matches. Leagues are supposed to catch cheating linked to betting, yet leagues and clubs take money from betting companies, and the main company that counts suspicious matches earns 81% of its revenue from them. The group that should be policing betting is paid by it.</p>
-    <p>The betting itself has also changed in a way that makes cheating easier. Bookmakers now take bets during a match on small events, such as who wins the next corner. A player can change a small event without losing the whole game, and 77% of the football matches flagged as suspicious in 2025 involved bets placed during play.</p>
+    <p>Many clubs are paid by betting companies, and following that money step by step shows why it matters for whether the games are honest.</p>
+    <p>Start with what a sponsor is. A sponsor is a company that pays a club to show its name on the team’s shirts, around the stadium and in the club’s advertising. The club gets money, and the company gets its name in front of everyone watching. In 2024/25, 11 of the 20 clubs in England’s Premier League had a gambling company as a sponsor, up from 8 the season before. A ban on gambling logos on the front of shirts began in 2026–27, but logos on sleeves and training kits, and “official partner” deals, continue.</p>
+    <p>Betting companies usually pay more than other sponsors for the same advertising space. That makes their money the easiest for a club to take, and clubs outside the richest few have come to rely on it most. A club that relies on a sponsor’s money has a reason to keep that sponsor happy.</p>
+    <p>Next, look at how a betting company earns its money. A bookmaker sets the odds so that, over time, it collects more from losing bets than it pays out on winning ones. Its income is the money its customers lose. That means a club with a betting sponsor is being paid by a company whose income comes from people losing bets, including the club’s own fans betting on the club’s own matches.</p>
+    <p>Then look at who these sponsors are trying to reach. In 2025–26, 90.9% of the Premier League’s betting partners were based outside the UK, and 45.5% were Asian betting brands. Matches are broadcast worldwide, so a logo on an English shirt advertises to betting customers in other countries. A betting-industry source told the broadcaster SBS that match-fixers favour Asian betting markets because the rules there are looser. Nearly half of the league’s betting sponsors therefore come from the region whose betting markets fixers prefer.</p>
+    <p>Now consider who is supposed to stop cheating. Leagues are responsible for catching cheating linked to betting, and they rely on monitoring companies to spot it. But leagues and their clubs take money from betting companies, and Sportradar, the main company that counts suspicious matches, earns 81% of its revenue from betting companies, as shown in the first section. The groups responsible for catching betting-related cheating are partly paid by the betting industry.</p>
+    <p>Finally, the kind of betting on offer has changed. Betting used to be mostly on who would win. Bookmakers now also take bets while a match is being played, on small events such as which team wins the next corner. To fix a whole match, a player has to help his team lose, which is noticeable and costs the team. To fix one corner or one yellow card, a player can do something small and his team can still win. That makes players easier to persuade and fixes harder to spot. In 2025, 77% of the football matches flagged as suspicious involved bets placed during play.</p>
     <p class="sources"><span class="label">Sources</span><a href="https://statista.com/statistics/1498782/premier-league-clubs-gambling-sponsors" target="_blank" rel="noopener">Statista / University of Bristol</a> <a href="https://www.sportcal.com/?p=153320" target="_blank" rel="noopener">Sportcal</a> <a href="https://www.sportcal.com/?p=136295" target="_blank" rel="noopener">Sportcal</a> <a href="https://focusgn.com/premier-league-returns-with-gambling-sponsorship-shifted-but-still-present" target="_blank" rel="noopener">Focus Gaming News</a> <a href="https://www.sbs.com.au/sport/article/match-fixers-accused-of-running-ghost-tournament-during-covid-19-crisis/dz8hgtr4u" target="_blank" rel="noopener">SBS</a> <a href="https://investors.sportradar.com/static-files/8a7dfa39-6fa8-4d7b-a369-bf6e869118df" target="_blank" rel="noopener">Sportradar results</a> <a href="https://www.gamblinginsider.com/?p=110806" target="_blank" rel="noopener">Gambling Insider</a></p>
   </div>
 </section>
@@ -345,6 +285,27 @@
     <p>A result can be controlled without paying a player to lose. In Italy in 2006, police wiretaps caught club executives dealing with the officials who decide which referee works each match. Five clubs in the top division were punished, and Juventus was relegated, meaning sent down to the second division. In 1989 the WWF, now called WWE, told the New Jersey State Senate that professional wrestling was a performance and not a competition, in order to escape a 3% state tax on athletic events.</p>
     <p>Some matches bet on were never played. In March 2020 bookmakers around the world took bets on a Ukrainian tournament that never took place, using fake match data. Together with a Russian version, about a dozen invented matches were bet on, with bets possibly reaching £100,000. In 2010 Bahrain’s national team played a “Togo” side that was entirely fake, in a fixture Togo’s football association knew nothing about.</p>
     <p class="sources"><span class="label">Sources</span><a href="https://en.wikipedia.org/wiki/Calciopoli" target="_blank" rel="noopener">Wikipedia</a> <a href="https://www.espn.com/soccer/italian-serie-a/story/2364315" target="_blank" rel="noopener">ESPN</a> <a href="https://deadspin.com/thirty-years-ago-wwe-admitted-it-wasnt-a-sport-to-try-1832640826" target="_blank" rel="noopener">Deadspin</a> <a href="https://tax.unc.edu/?p=3492" target="_blank" rel="noopener">UNC Tax Center</a> <a href="https://insideworldfootball.com/?p=119309" target="_blank" rel="noopener">Inside World Football</a> <a href="https://www.sbs.com.au/sport/article/match-fixers-accused-of-running-ghost-tournament-during-covid-19-crisis/dz8hgtr4u" target="_blank" rel="noopener">SBS</a> <a href="https://igamingbusiness.com/sustainable-gambling/sports-integrity/how-to-fix-matches-and-incriminate-people/" target="_blank" rel="noopener">iGaming Business</a></p>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="boards">
+    <div class="board">
+      <div class="head"><span class="label">All problems combined</span><span class="label">Worked out</span></div>
+      <div class="line"><span class="side">Low end · betting signs of fixing</span><span class="score">0.14%</span></div>
+      <div class="line top"><span class="side">8-runner final · if 1 in 10 dope</span><span class="score">59%</span></div>
+      <div class="line top"><span class="side">8-runner final · if 4 in 10 dope</span><span class="score">99%</span></div>
+      <div class="line"><span class="side">Turkey · referee crews with a bettor</span><span class="score">71%</span></div>
+      <div class="foot">Arithmetic from the figures above</div>
+    </div>
+  </div>
+  <div class="prose">
+    <h2>How much of sport is affected</h2>
+    <p>No study has counted all of these problems together, so there is no published figure for the share of all matches affected. The numbers above allow a range, and the range is wide mainly because of doping.</p>
+    <p>The low end is fixing that shows up in betting: 1 in 709 events watched in 2025, or 0.14%. That leaves a lot out. It covers only the events Sportradar watched and only fixing that leaves a trace in the betting, and it counts none of the doping, referee betting or invented matches described above.</p>
+    <p>Doping raises the figure sharply, because one doped competitor is enough to affect a result. The anonymous surveys put the share of elite athletes who had doped in the past year at between 10.6% and 57.1%. At the lowest of those rates, a final with 8 runners would more likely than not, about 59%, include at least one runner who had doped that year. At the 43.6% estimate from the World Championships, it would be about 99%. Referee betting adds more where it has been measured: with 27% of Turkey’s referees actively betting, about 7 in 10 crews of four would include at least one official who bets.</p>
+    <p>Taken together, the share of top-level matches and races touched by at least one of these problems is probably somewhere between under 1% and more than half, depending mostly on how common doping really is in each sport. The doping surveys were taken at two events in 2011, the World Championships in Athletics and the multi-sport Pan-Arab Games, and rates in other sports may be lower or higher. These percentages are arithmetic from the figures above and assume every athlete or official is equally likely to be involved; they are not in the sources themselves.</p>
   </div>
 </section>
 
