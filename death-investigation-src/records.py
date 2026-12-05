@@ -126,6 +126,131 @@ r("wgeid", "59,000 enforced disappearances sent to governments since 1980", "Swi
   "Governments cleared up fewer than one in a hundred of the cases put to them.",
   "UN Working Group on Enforced or Involuntary Disappearances, annual report (2021)", WGEID, "ohchr")
 
+r("crem", "Japan cremates 99.97 per cent of its dead", "United Kingdom", 51.27, 0.52, 2022, "official",
+  "The Cremation Society's international table for 2022 gives cremation as a share of deaths: 99.97 per cent in Japan, 90.48 in South Korea, 86.82 in Denmark, 86.29 in the Czech Republic, 82.88 in Sweden, 79.83 in the British Isles and 58.97 in the United States. American funeral directors project 63.4 per cent for 2025 and 82.3 per cent by 2045.",
+  "After a cremation the body cannot be examined again.",
+  "The Cremation Society, International Statistics 2022", CREM)
+r("tokitaizan", "Police ruled heart failure; the autopsy found a beating", "Japan", 35.38, 136.94, 2007, "reported",
+  "A 17-year-old sumo trainee, Takashi Saito, died after practice in June 2007. Police ruled the death heart failure without an autopsy. His parents saw the battered body and demanded one, and it showed he had been beaten to death. His stablemaster, who had pressed for a quick cremation, and three wrestlers were arrested.",
+  "The killing was found only because the parents stopped the cremation.",
+  "The Japan Times, Autopsy report: too few deaths examined (17 March 2010)", TOKI)
+r("hathras", "A victim's body cremated by the authorities at night", "India", 27.60, 78.05, 2020, "filing",
+  "After a 19-year-old woman died following a gang rape in Hathras, Uttar Pradesh, the authorities cremated her body in the early hours of 30 September 2020 without handing it to her family or obtaining their consent. The Allahabad High Court held that this was, on its face, an infringement of the human rights of the victim and her family.",
+  "The body was destroyed by the authorities before the family could see it.",
+  "Bar and Bench, report of the Allahabad High Court order (October 2020)", HATHRAS)
+r("fe", "31,496 deaths in police encounters, 2000 to 2021", "United States", 39.53, -119.81, 2021, "study",
+  "Fatal Encounters is a public database, built from news reports and public records, of people who died during encounters with police in the United States from 2000 to 2021. Of the records with coordinates, 22,238 give gunshot as the highest level of force and 6,623 a vehicle. It includes deaths in pursuits and suicides during standoffs.",
+  "It is one of the independent lists against which official death certificates have been checked.",
+  "Fatal Encounters", FE)
+r("psi990", "At least 990 deaths in custody went uncounted in one year", "United States", 38.8925, -77.0045, 2022, "inquiry",
+  "A bipartisan Senate investigation with the Government Accountability Office found that the Department of Justice failed to identify at least 990 deaths in prisons, jails and arrests in fiscal year 2021, although a federal law requires them to be reported.",
+  "The national count of deaths in custody was short by nearly a thousand in a single year.",
+  "US Senate Permanent Subcommittee on Investigations, Uncounted Deaths in America's Prisons and Jails (2022)", PSI_REP, "psi")
+r("india_cust", "1,888 deaths in police custody, 26 police convicted", "India", 28.61, 77.21, 2021, "official",
+  "India's National Crime Records Bureau recorded 1,888 deaths in police custody from 2001 to 2020. Cases were registered against police in 893, 358 personnel were charge-sheeted and 26 were convicted.",
+  "Fewer than two convictions followed for every hundred deaths.",
+  "Deccan Herald, 1,888 custodial deaths in 20 years; 26 cops convicted: NCRB data", NCRB)
+r("aus_cust", "At least 630 Indigenous deaths in custody since the royal commission", "Australia", -35.28, 149.13, 2026, "reported",
+  "The Royal Commission into Aboriginal Deaths in Custody investigated 99 deaths and reported in 1991. At least 630 Indigenous people have died in custody in Australia since then.",
+  "The count has grown more than sixfold since the inquiry that was meant to stop it.",
+  "National Indigenous Times (15 April 2026)", AUS)
+r("ice2025", "33 deaths in American immigration detention in 2025", "United States", 38.8840, -77.0170, 2026, "study",
+  "Immigration and Customs Enforcement reported 33 deaths in its custody in 2025, up from 11 in 2024 and the most in over two decades.",
+  "Deaths tripled in a year.",
+  "KFF, Deaths and health care issues in ICE detention centers under the second Trump administration", KFF, "ice")
+r("mdi", "Thirteen American states rely on county coroners", "United States", 33.7990, -84.3260, 2024, "official",
+  "The Centers for Disease Control and Prevention lists the death investigation system of every state. Sixteen states and the District of Columbia have a centralized medical examiner, six have county or district medical examiners, thirteen have county coroners, and fifteen have a mixture.",
+  "Who rules on a death depends on which state, and often which county, a person dies in.",
+  "Centers for Disease Control and Prevention, State medical examiner and coroner organizations", COMEC, "cdc")
+r("anab", "808 forensic accreditations, two of them in Africa", "United States", 43.0389, -87.9065, 2026, "official",
+  "The public directory of the ANSI National Accreditation Board listed 808 active forensic accreditations on the build date: 655 in the United States, 97 in Mexico, 16 in Malaysia, 10 in Panama and 30 in the rest of the world, of which two are in Africa.",
+  "Outside inspection of forensic laboratories is concentrated in a few countries.",
+  "ANSI National Accreditation Board, Directory of accredited organizations", ANAB)
+r("herzog", "A death under torture certified as suicide for 37 years", "Brazil", -23.55, -46.63, 2013, "filing",
+  "Vladimir Herzog died in army custody in São Paulo on 25 October 1975. His death certificate gave hanging. The Inter-American Court's judgment records that the forensic doctor Harry Shibata testified he had signed the autopsy report without seeing the body, and that a federal judge found the report fabricated. The certificate was rectified in 2013.",
+  "The forensic doctor signed for a body he had never seen.",
+  "Inter-American Court of Human Rights, Herzog and others v. Brazil", HERZOG)
+r("timol", "A 1972 suicide ruling replaced by a finding of murder in 2017", "South Africa", -26.20, 28.04, 2017, "filing",
+  "Ahmed Timol died in police custody in Johannesburg in October 1971. A 1972 inquest ruled suicide. In October 2017 the Pretoria High Court found that he had been murdered by police and that the earlier finding was part of a cover-up. Seventy-two other political detainees died in custody between 1963 and 1990.",
+  "The inquest system recorded a police killing as suicide.",
+  "NPR, Four decades later, South African court rules that activist was murdered (2017)", TIMOL)
+r("caesar", "Photographs of 6,786 people who died in Syrian government detention", "Syria", 33.51, 36.29, 2015, "study",
+  "Human Rights Watch analysed 28,707 photographs smuggled out by a military defector and found they showed at least 6,786 people who died in detention or after transfer to a military hospital between May 2011 and August 2013. Of 19 victims it identified, families had received death certificates in two cases, both giving heart or respiratory failure.",
+  "Deaths in detention were certified as heart or respiratory failure.",
+  "Human Rights Watch, Syria: stories behind photos of killed detainees (2015)", CAESAR)
+r("falsos", "6,402 civilians recorded as combat deaths", "Colombia", 4.65, -74.07, 2021, "inquiry",
+  "Colombia's Special Jurisdiction for Peace found that at least 6,402 civilians were killed by the army between 2002 and 2008 and falsely presented as guerrillas killed in combat.",
+  "Thousands of murders entered the record as lawful deaths in battle.",
+  "NPR, Colombian war crimes tribunal exposes how troops kidnapped and killed civilians (2022)", FALSOS, "jep")
+r("magnitsky", "A death in jail recorded as heart failure", "Russia", 55.75, 37.62, 2013, "inquiry",
+  "Sergei Magnitsky died in pre-trial detention in Moscow in November 2009. A Council of Europe report records that he was beaten with rubber batons and died the same evening, and that the Russian president's human rights council had urged that those responsible be held to account. A preliminary death certificate referring to a head injury was later modified. No one was convicted.",
+  "The officials he had accused held him, and their own institutions recorded his death.",
+  "Council of Europe Parliamentary Assembly, Refusing impunity for the killers of Sergei Magnitsky (2013)", MAGN)
+r("hillsborough", "Accidental death verdicts quashed after 164 police statements were found altered", "United Kingdom", 53.38, -1.47, 2016, "inquiry",
+  "The original inquests into the 1989 Hillsborough disaster imposed a 3.15 pm cut-off and returned verdicts of accidental death. An independent panel found in 2012 that 164 police statements had been amended. The High Court quashed the verdicts, and in April 2016 a jury found that the 96 had been unlawfully killed.",
+  "It took 27 years to replace the first verdict.",
+  "UK Home Secretary, statement to Parliament on the Hillsborough inquests (2016)", HILLS, "coroner_ew")
+r("tomlinson", "A pathologist struck off after calling internal bleeding a heart attack", "United Kingdom", 51.51, -0.09, 2012, "filing",
+  "Freddy Patel ruled that Ian Tomlinson, who died at the 2009 G20 protests in London after being struck and pushed by a police officer, had died of a heart attack. Two other pathologists found internal bleeding. A medical tribunal found Patel misleading and dishonest and struck him off in August 2012.",
+  "The first finding stood until a bystander's video appeared.",
+  "Channel 4 News, Tomlinson pathologist struck off after years of blunders (2012)", TOML)
+r("khaled", "Two state autopsies said choking; an independent panel said the packet was forced in", "Egypt", 31.20, 29.92, 2011, "reported",
+  "Khaled Said died in Alexandria on 6 June 2010. Witnesses said two policemen beat him to death. Two state forensic reports said he had choked on a packet of drugs. An independent forensic committee reported in 2011 that the packet had been forced into his mouth, and two policemen were convicted of manslaughter.",
+  "The state's forensic service twice confirmed the police account.",
+  "Al Jazeera, Egyptian policemen jailed over activist death (2011)", KSAID2)
+r("cucchi", "Eight Carabinieri convicted of covering up a death in custody", "Italy", 41.90, 12.50, 2022, "filing",
+  "Stefano Cucchi died in Rome in October 2009, a week after his arrest. Two Carabinieri are serving 12-year terms for the beating that led to his death. Eight others were convicted over the cover-up that concealed how he died.",
+  "Senior officers altered the records of their own force.",
+  "ANSA, Three Carabinieri indicted over Cucchi killing cover-up (2024)", CUCCHI)
+r("ayotzinapa", "A former attorney general arrested over a false official account", "Mexico", 18.35, -99.54, 2022, "official",
+  "In August 2022 a Mexican government truth commission called the 2014 disappearance of 43 students a crime of the state and found that senior authorities had fabricated the official account. The former attorney general, Jesús Murillo Karam, was arrested the next day and charged with enforced disappearance, torture and obstruction of justice.",
+  "The country's chief prosecutor is charged with inventing the official version.",
+  "Washington Office on Latin America, on the Ayotzinapa truth commission report (2022)", AYOT)
+r("thompson", "Prosecutors hid a blood test for 14 years", "United States", 29.95, -90.07, 2011, "filing",
+  "John Thompson spent 18 years in prison in Louisiana, 14 of them on death row, before a hidden crime laboratory report showed that the blood of the robber in a linked case was not his type. At least four prosecutors had known. A jury awarded him 14 million dollars, and the US Supreme Court overturned the award in 2011.",
+  "Concealed evidence leaves no gap in the record to notice.",
+  "NPR, Man wrongly convicted: are prosecutors liable? (2011)", THOMP)
+r("redbull", "A forensic speed finding changed from 177 to 79 kilometres an hour", "Thailand", 13.75, 100.52, 2020, "inquiry",
+  "A panel appointed by Thailand's prime minister found in 2020 that there had been a conspiracy to shield the Red Bull heir Vorayuth Yoovidhya from prosecution over the 2012 death of a police officer, and that a police forensic officer had been pressured to change his finding on the car's speed. The National Anti-Corruption Commission later found against 15 senior police officers and prosecutors.",
+  "A forensic finding was rewritten to fit the outcome wanted.",
+  "Bangkok Post, Graft-busters implicate 15 in 'Boss' hit-and-run case", REDB)
+r("jalisco", "273 unidentified bodies in a lorry", "Mexico", 20.66, -103.35, 2018, "reported",
+  "In September 2018 a refrigerated trailer holding 273 unidentified bodies was moved around the Guadalajara area because the morgue was full. The governor of Jalisco dismissed the director of the state forensic institute and the state prosecutor. The dismissed director said bodies had been loaded in a hurry before a visit by the National Human Rights Commission, to hide them.",
+  "The bodies were moved to keep them from inspectors.",
+  "Mexico News Daily, Two semi-trailers used to store bodies in Jalisco: fired forensics director", JAL2, "cnb")
+r("hinds", "Identified, then buried under a number while his mother searched", "United States", 32.30, -90.18, 2023, "reported",
+  "Dexter Wade was struck and killed by an off-duty Jackson police officer's vehicle in March 2023. The Hinds County coroner's office confirmed his identity within days, but his mother was not told for months, by which time he had been buried in the county pauper's field. Coroner's records list 215 burials there from 2016 to 2023. The coroner's office and the police each say the other was responsible for telling the family.",
+  "A man killed by a police vehicle was buried without his family being told.",
+  "NPR, 215 people have been buried behind a Mississippi jail since 2016, attorney says (2024)", HINDS)
+r("zain", "A state police serologist falsified results in as many as 134 cases", "United States", 38.35, -81.63, 1993, "filing",
+  "In November 1993 the Supreme Court of Appeals of West Virginia accepted a special judge's report, made after a five-month investigation, on the state police serologist Fred Zain. The report found that he had falsified laboratory results and misstated evidence. Later accounts put the number of cases affected at as many as 134.",
+  "The state's chief serologist had been falsifying results for a decade.",
+  "Supreme Court of Appeals of West Virginia, No. 21973 (1993)", ZAIN)
+r("gilchrist", "A police chemist's evidence in 23 death sentences", "United States", 35.47, -97.52, 2001, "reported",
+  "Joyce Gilchrist of the Oklahoma City police laboratory was involved in roughly 3,000 cases. An FBI review in 2001 found errors in at least five of eight cases examined. Her evidence had featured in 23 death sentences, and 11 of those prisoners had been executed. She was dismissed in September 2001.",
+  "Eleven people were executed before her work was reviewed.",
+  "CBS News, Under the microscope (2001)", GILCH)
+r("hayne", "One doctor did four in five of a state's criminal autopsies", "United States", 32.9, -89.6, 2008, "reported",
+  "Steven Hayne performed about 80 per cent of criminal autopsies in Mississippi and said he did 1,200 to 1,800 a year, earning more than a million dollars a year. Kennedy Brewer and Levon Brooks, convicted on his findings and on Michael West's bite-mark evidence, were exonerated by DNA in 2008.",
+  "Volume and income depended on the prosecutors who sent him cases.",
+  "Innocence Project, Levon Brooks exonerated in Mississippi (2008)", HAYNE, "innocence")
+r("csmith", "Twenty child death findings by one pathologist disputed", "Canada", 43.6575, -79.3880, 2008, "inquiry",
+  "A review of 45 child autopsies in which the Toronto pathologist Charles Smith had found homicide or suspicious death questioned his conclusions in 20. Thirteen of those had led to criminal convictions by one count and 12 by another. A public inquiry reported in 2008.",
+  "Parents were convicted of killing their children on his word.",
+  "CBC News, 20 child autopsies by pathologist questionable: review (2007)", CSMITH)
+r("hess", "A funeral home owner cut up 560 bodies and sold the parts", "United States", 38.48, -107.88, 2023, "filing",
+  "Megan Hess, who ran the Sunset Mesa Funeral Home in Montrose, Colorado, was sentenced to 20 years in federal prison in January 2023 for defrauding relatives of the dead by dissecting 560 corpses and selling body parts without permission. Families were charged for cremations that did not take place.",
+  "Families paid for a cremation and received someone else's ashes.",
+  "Reuters, as carried by KSL (3 January 2023)", HESS)
+r("lodge", "A medical school morgue manager sold parts of donated bodies", "United States", 42.34, -71.10, 2025, "filing",
+  "Cedric Lodge, former manager of the Harvard Medical School morgue, was sentenced to eight years in December 2025 for stealing and selling organs, brains, skin, hands, faces and dissected heads from donated bodies between 2018 and 2020.",
+  "The theft happened just before cremation, which removed the evidence.",
+  "CBS News, Former Harvard morgue manager sentenced for selling body parts (2025)", LODGE)
+r("rtn", "189 bodies left to decay while families were given fake ashes", "United States", 38.43, -105.02, 2026, "filing",
+  "The owner of the Return to Nature Funeral Home in Penrose, Colorado was sentenced to 40 years in state prison in February 2026 for leaving nearly 200 bodies to decay in a building between 2019 and 2023 and giving families fake ashes.",
+  "Nobody outside the business checked what happened to a body after it was collected.",
+  "The Colorado Sun (6 February 2026)", RTN)
+
 GLOSS = {
  "autopsy": "An examination of a dead body by a doctor, who opens it and inspects the organs to find the cause of death.",
  "autopsies": "Examinations of dead bodies by a doctor, who opens them and inspects the organs to find the cause of death.",
@@ -138,4 +263,7 @@ GLOSS = {
   "excited delirium": "A term used to explain deaths in police custody as a medical condition. No test can confirm it, and American medical examiners rejected it as a cause of death in 2023.",
  "exoneration": "The formal clearing of a person who was convicted of a crime.",
  "cremation": "The burning of a dead body, after which it can no longer be examined.",
+ "accreditation": "A certificate from an outside body that has inspected a laboratory and found that it meets a set standard.",
+ "inquest": "A court hearing, held by a coroner or a judge, to decide who a dead person was and how the person died.",
+ "exhumed": "Dug up from a grave so that the body can be examined.",
 }

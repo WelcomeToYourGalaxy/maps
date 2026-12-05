@@ -13,7 +13,7 @@ ABOUT = """
 
 <h3>One Story in %(parts)s Parts</h3>
 
-<p>The story has %(chapters)s chapters and %(slides)s slides. Part 1 shows how many of the world's births and deaths are registered, how many deaths are given a cause of death, how many bodies are never named, and how few recorded killings end in a conviction. Part 2 counts the doctors who examine the dead and shows whom they answer to. Part 3 is about the person who signs the certificate. Part 4 is about forensic laboratories. Part 5 puts the whole chain in one view.</p>
+<p>The story has %(chapters)s chapters and %(slides)s slides. Part 1 shows how many of the world's births and deaths are registered, how many deaths are given a cause of death, how many bodies are never named, and how few recorded killings end in a conviction. Part 2 counts the doctors who examine the dead and shows whom they answer to. Part 3 is about the person who signs the certificate. Part 4 is about forensic laboratories. Part 5 sets out proved cases, from five continents, of officials who falsified the record of a death. Part 6 puts the whole chain in one view.</p>
 
 <p>It is shorter than the other story maps in this series, and it spends less time on how the system is organised. Most slides carry one finding and say what it means.</p>
 
@@ -25,9 +25,11 @@ ABOUT = """
 <p>Words with a dotted underline are defined when you hover over them. Slides marked <i>Regional Example</i> show a general failure at work in one country or one office. Slides that compare countries shade every country the source reports on, in the bands shown in the key. On those slides a country left clear has no published figure, and in this subject the absence of a figure is itself a finding.</p>
 
 
-<h3>The Dot Layer</h3>
+<h3>The Four Layers in the List on the Left</h3>
 
 <p>The small dots are %(mm_n)s incidents in which people died or went missing on a migration route, recorded by the Missing Migrants Project of the International Organization for Migration since 2014. Together they account for %(mm_tot)s people. A larger dot is a larger number of people. Hover or click on a dot for the date, the place, the number of people and how the project records that they died. The layer is switched off at the start, comes on for the slide on unidentified bodies, and can be switched on and off in the list on the left.</p>
+
+<p>Three more layers work the same way. <b>Deaths in police encounters</b> is %(fe_n)s dots, one for each death that Fatal Encounters recorded in the United States from 2000 to 2021. It comes on for the slide on police killings. <b>Who rules on a death, by American state</b> shades each state by its system: a state medical examiner, county medical examiners, county coroners, or a mixture. It comes on for the slide on the coroner. <b>Accredited forensic laboratories</b> is %(labs_n)s dots, one for each laboratory or crime scene unit accredited by the ANSI National Accreditation Board. It comes on for the slide on outside inspection.</p>
 
 
 <h3>The Diagram of Who Does What</h3>
@@ -74,7 +76,7 @@ METHOD = """
 
 <h2>Country Figures</h2>
 
-<p>Three slides shade countries.</p>
+<p>Four slides shade countries.</p>
 
 <p><b>Deaths registered with a cause of death.</b> World Bank indicator SP.REG.DTHS.ZS, completeness of death registration with cause-of-death information, which the World Bank takes from the World Health Organization. The most recent year for each country is used, whatever its age, and hovering shows the year. %(cod_n)s countries on the map have a figure and %(cod_none)s do not. The regional and world figures for 2017 in the text are from the WHO Global Health Observatory series on completeness of cause-of-death data.</p>
 
@@ -82,12 +84,30 @@ METHOD = """
 
 <p><b>Ill-defined cause of death.</b> WHO Global Health Observatory indicator WHS10_9, ill-defined causes in cause-of-death registration, most recent year, which for most countries is 2015. %(ill_n)s countries have a figure; in %(ill_high)s it is 20 per cent or more. This is a narrower measure than the garbage codes in the twenty-country study quoted on the same slide, which is why Japan and France show lower figures on the map than in the text.</p>
 
-<p>All three were downloaded from the publishers' data services on the build date. Territories that the map's country layer does not draw separately are not shaded.</p>
+<p><b>Cremation.</b> The Cremation Society's table of international statistics for 2022, cremations as a share of deaths. %(crem_n)s countries on the map have a rate. Where the table gives an earlier year for a country, that year is used and hovering shows it. Hong Kong has a rate in the table but is not drawn separately on the map. The American projections are from the National Funeral Directors Association.</p>
+
+<p>All four were downloaded from the publishers on the build date. Territories that the map's country layer does not draw separately are not shaded.</p>
 
 
 <h2>The Dot Layer</h2>
 
 <p>The dots are the full incident file of the IOM Missing Migrants Project as downloaded on the build date: %(mm_n)s incidents from January 2014 to 1 December 2026. Two records with no coordinates are left out and nothing else is. Each dot is placed at the coordinates the project gives, which are often approximate, especially at sea. The number shown is the project's total of dead and missing for the incident. The project states that its figures are a minimum.</p>
+
+
+<h2>The Three Added Layers</h2>
+
+<p><b>Deaths in police encounters.</b> The full Fatal Encounters spreadsheet as downloaded on the build date: %(fe_n)s records from 2000 to 2021 with coordinates. Two records without coordinates are left out and nothing else is. The project stopped updating at the end of 2021. It counts every death during a police encounter, including pursuits, accidents and suicides, and it has not checked every record. Mapping Police Violence keeps a newer list, but it offers no file to download, so it is not used.</p>
+
+<p><b>Who rules on a death, by American state.</b> The state-by-state list of the Centers for Disease Control and Prevention. Each state is put in one of four groups by the agency's own description, which is shown on hover. The agency also publishes the system for every county. Its website refused the download of that table, so the layer is by state and a state with a mixture is one colour throughout. The map does not show every death examination office: no public file lists all of them with a location.</p>
+
+<p><b>Accredited forensic laboratories.</b> The public directory of the ANSI National Accreditation Board on the build date: every active accreditation for forensic testing or calibration and for forensic inspection, %(labs_n)s in all. American entries are placed at the centre of their postal code and the rest at their city. Six were placed by hand at the city centre because the address could not be matched: those in Tijuana, Puebla, Penang, Seoul, Casablanca and Muscat. This is one accrediting body among many. Those of Britain, Australia, the European countries and others are not included, and no single worldwide list exists.</p>
+
+<p><b>Exonerations</b> are not mapped. The National Registry of Exonerations gives its case file only on request, and its website could not be reached from the build.</p>
+
+
+<h2>The Cases in Part 5</h2>
+
+<p>Each case in Part 5 rests on a court judgment, a public inquiry, a truth commission or a conviction, as reported by the source linked on the slide. I read search extracts and, where they opened, the pages themselves on the build date. Where a claim is an allegation and not a finding, the slide says who makes it: the planting of bone fragments in the Ayotzinapa case is the prosecutors' charge, and the hiding of bodies in Jalisco is the dismissed director's own statement. The 215 burials in Hinds County are the count in the coroner's records of all pauper burials since 2016; the slide does not say that all 215 families went unnotified. The cases were chosen to show each kind of official involved, and they are not a count of how often it happens. No such count exists.</p>
 
 
 <h2>The Bodies and the Records</h2>
@@ -101,10 +121,11 @@ METHOD = """
 <tr><th>Subject and what the story currently covers</th><th>Depth</th></tr>
 <tr><td><b>Registration of deaths</b><div class="mute">World and regional completeness; birth registration; ill-defined entries; unidentified bodies on migration routes, in Mexico and in the United States; the Red Cross and UN registers of the missing. Missing: unidentified bodies in every other country; mass graves; how registration works country by country; verbal autopsy; deaths in war.</div></td><td>Moderate</td></tr>
 <tr><td><b>Outcomes of recorded killings</b><div class="mute">Convictions by region. Missing: the share of murders solved, country by country; conviction figures by country; killings recorded as suicide or accident outside the cases shown; femicide; deaths of children.</div></td><td>Thin</td></tr>
-<tr><td><b>The examining workforce</b><div class="mute">Pathologists by continent; sub-Saharan Africa; the American autopsy rate. Missing: any count of forensic pathologists by country, because none is published; autopsy rates for most of the world.</div></td><td>Thin</td></tr>
-<tr><td><b>Independence from police</b><div class="mute">The UN finding; the Philippines; American police killings; Maryland; California. Missing: deaths in custody in India, Brazil, Russia, China and most other countries; prison deaths; deaths in immigration detention.</div></td><td>Moderate for the United States, thin elsewhere</td></tr>
+<tr><td><b>The examining workforce</b><div class="mute">Pathologists by continent; sub-Saharan Africa; the American autopsy rate; cremation rates. Missing: cremation rates for most countries, including India and China; any count of forensic pathologists by country, because none is published; autopsy rates for most of the world.</div></td><td>Thin</td></tr>
+<tr><td><b>Independence from police</b><div class="mute">The UN finding; the Philippines; American police killings; Maryland; California. Uncounted deaths in American prisons and jails; police custody deaths in India; Indigenous deaths in custody in Australia; American immigration detention. Missing: deaths in custody in Brazil, Russia, China and most other countries; any worldwide count of deaths in prison.</div></td><td>Moderate for the United States, thin elsewhere</td></tr>
 <tr><td><b>Coroners and certifying doctors</b><div class="mute">The American coroner; funeral directors; the Shipman case; the body parts trade. Missing: coroner systems in the rest of the Commonwealth; hospital deaths; care home deaths.</div></td><td>Moderate</td></tr>
-<tr><td><b>Forensic laboratories</b><div class="mute">American scientific reviews; hair comparison; cases in four countries; the South African backlog; exonerations. Missing: fingerprint and DNA mixture errors; laboratories in Asia, Latin America and most of Europe; any worldwide count of analysts, which does not exist.</div></td><td>Moderate</td></tr>
+<tr><td><b>Forensic laboratories</b><div class="mute">American scientific reviews; hair comparison; cases in four countries; the South African backlog; exonerations; one accrediting body's laboratories. Missing: other accrediting bodies; untested evidence such as rape kits; fingerprint and DNA mixture errors; laboratories in Asia, Latin America and most of Europe; any worldwide count of analysts, which does not exist.</div></td><td>Moderate</td></tr>
+<tr><td><b>Deliberate falsification</b><div class="mute">Twenty-one proved cases in twelve countries. Missing: any measure of how common it is; cases in China, the Gulf states and most of Africa and Asia, where no court or inquiry has published findings.</div></td><td>Examples only</td></tr>
 </table>
 
 <p>Most of the measured evidence is American, British, Australian or Canadian. That is where audits and public inquiries have been held and published. It does not show that these countries are worse than others. A country with no audit has no figures to put on a map.</p>

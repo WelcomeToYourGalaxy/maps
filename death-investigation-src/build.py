@@ -27,7 +27,16 @@ SER = {
  "birth": ser("birth", "Births registered, per cent of children under five", "%", [50, 80, 95], S.WB_BIRTH, "World Bank, Completeness of birth registration (SP.REG.BRTH.ZS)", dec=1),
  "ill": ser("ill", "Registered deaths given an ill-defined cause of death, per cent", "%", [5, 10, 20], S.GHO_ILL, "World Health Organization, Global Health Observatory, Ill-defined causes in cause-of-death registration (WHS10_9)", dec=1),
 }
+XT = json.load(open(DATA + "extra.json"))
+SER["crem"] = {"label": "Deaths followed by cremation, per cent", "unit": "%", "breaks": [25, 50, 80], "src": S.CREM, "srcname": "The Cremation Society, International Statistics 2022",
+               "v": {i: [round(v[0], 1), v[1]] for i, v in XT["crem"].items() if i in ISO2NAME}}
 V = lambda k, i: SER[k]["v"][i][0]
+assert V("crem", "JPN") > 99.9 and round(V("crem", "KOR")) == 90 and round(V("crem", "DNK")) == 87 and round(V("crem", "CZE")) == 86 and round(V("crem", "SWE")) == 83 and round(V("crem", "GBR")) == 80 and round(V("crem", "USA")) == 59
+LC = XT["labs_country"]; assert len(XT["labs"]) == 808 and LC["USA"] == 655 and LC["Mexico"] == 97 and LC["Malaysia"] == 16 and LC["Panama"] == 10 and LC["Nigeria"] == 1 and LC["Morocco"] == 1
+MT = {}
+for ft in XT["usmdi"]["features"]: MT[ft["properties"]["t"]] = MT.get(ft["properties"]["t"], 0) + 1
+assert MT == {"state": 17, "county_me": 6, "coroner": 13, "mix": 15}, MT
+assert len(XT["fe"]) == 31496
 def cnt(k, f): return sum(1 for v in SER[k]["v"].values() if f(v[0]))
 # figures quoted in the text, checked against the data
 assert round(raw["codwb"]["WLD"][0]) == 67 and raw["codwb"]["WLD"][1] == 2015 and round(raw["codreg"]["GLOBAL"][0]) == 48
@@ -42,6 +51,7 @@ N = dict(cod_n=len(SER["cod"]["v"]), cod_none=len(CTY) - len(SER["cod"]["v"]), c
          ill_n=len(SER["ill"]["v"]), ill_high=cnt("ill", lambda x: x >= 20), mm_n=format(len(PTS), ","), mm_tot=format(mm["total"], ","),
          mm_viol=format(round(viol, -2), ","), mm_unk=format(round(unk, -2), ","))
 WD = raw["wld"]["cdr"] * raw["wld"]["pop"] / 1000 / 1e6   # world deaths in a year, millions (World Bank crude death rate x population)
+N.update(crem_n=len(SER["crem"]["v"]), fe_n=format(len(XT["fe"]), ","), labs_n=len(XT["labs"]), labs_us=LC["USA"], labs_mx=LC["Mexico"])
 N.update(wdeaths=str(round(WD)), wlow=str(round(WD * 0.69)), whigh=str(round(WD * 0.89)), wyear=str(raw["wld"]["year"]))
 print("counts", N)
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
@@ -132,6 +142,7 @@ ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
 
 DATA_OUT = {"meta": {"built": "2026-12-04", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER,
+            "xl": {"fe": XT["fe"], "labs": XT["labs"]}, "usmdi": XT["usmdi"],
             "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
@@ -178,6 +189,49 @@ sub(""" + " places of worship from OpenStreetMap")""", """ + " recorded incident
 sub("""Places of worship, from OpenStreetMap <span""", """Deaths on migration routes <span""")
 sub("""Every church, mosque, temple, synagogue and shrine that OpenStreetMap volunteers have mapped, apart from those tagged as schools or town halls. Zoom in to separate them and hover for the name and religion. Remember the first chapter while you look: each dot is a collection point.""",
     """Every incident in which people died or went missing on a migration route, as recorded by the IOM Missing Migrants Project since 2014. A larger dot means more people. More than two thirds of the dead it has documented were never identified. Hover or click for the date, place and number of people.""")
+# ---------------------------------------------------------------- three more layers: police-encounter deaths, accredited laboratories, US states by system
+sub("""      addL({ id: "schools", type: "circle", source: "schools",""", """      const xfc = (a) => ({ type: "FeatureCollection", features: a.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], h: p[3] } })) });
+      map.addSource("usmdi", { type: "geojson", data: D.usmdi, attribution: 'US systems: <a href="https://www.cdc.gov/comec/state-mec-organizations/index.html" target="_blank" rel="noopener">CDC</a>' });
+      map.addSource("fe", { type: "geojson", data: xfc(D.xl.fe), attribution: 'Police encounters: <a href="https://fatalencounters.org/" target="_blank" rel="noopener">Fatal Encounters</a>' });
+      map.addSource("labs", { type: "geojson", data: xfc(D.xl.labs), attribution: 'Accreditations: <a href="https://search.anab.org/" target="_blank" rel="noopener">ANAB</a>' });
+      addL({ id: "usmdi", type: "fill", source: "usmdi", layout: { visibility: "none" }, paint: { "fill-color": mdiCol(), "fill-opacity": 0.62 } });
+      addL({ id: "usmdi-ln", type: "line", source: "usmdi", layout: { visibility: "none" }, paint: { "line-color": P.halo, "line-width": 0.7, "line-opacity": 0.8 } });
+      addL({ id: "fe", type: "circle", source: "fe", layout: { visibility: "none" },
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 3, 1.1, 5, 1.7, 7, 2.6, 10, 4.2], "circle-color": P.sch[1], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.35, 4, 0.45, 7, 0.7, 10, 0.9], "circle-pitch-alignment": "map" } });
+      addL({ id: "labs", type: "circle", source: "labs", layout: { visibility: "none" },
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 2.1, 3, 2.8, 6, 4.2, 10, 6], "circle-color": P.sch[0], "circle-opacity": 0.85, "circle-stroke-color": P.halo, "circle-stroke-width": 0.7, "circle-pitch-alignment": "map" } });
+      addL({ id: "schools", type: "circle", source: "schools",""")
+sub("""function vis(id, on) {""", """const MDI = [["state", "State medical examiner"], ["county_me", "County or district medical examiners"], ["mix", "Mixture of medical examiners and coroners"], ["coroner", "County coroners"]];
+function mdiCols() { return [P.role[0], P.role[2], P.sch[2], P.sch[1]]; }
+function mdiCol() { const c = mdiCols(), m = ["match", ["get", "t"]]; MDI.forEach((x, i) => m.push(x[0], c[i])); m.push("rgba(0,0,0,0)"); return m; }
+function mdiKey() { const c = mdiCols(); return '<div class="dleg">' + MDI.map((x, i) => '<span><i class="sw" style="background:' + c[i] + '"></i>' + x[1] + '</span>').join("") + '</div>'; }
+function visX() { const on = (k) => !!S[k] || !!(STORY.f && SHOWPTS === k); vis("fe", on("fe")); vis("labs", on("labs")); vis("usmdi", on("usmdi")); vis("usmdi-ln", on("usmdi")); }
+function feHtml(p) { const a = String(p.h || "").split("|"); return '<b>' + esc(p.n || "Name not given") + '</b><br><span class="mute">' + esc(a[0] || "") + (a[1] ? ' · ' + esc(a[1]) : '') + '</span>' + (a[2] ? '<br>Highest force recorded: ' + esc(a[2]) : '') + (a[3] ? '<br>Agency: ' + esc(a[3]) : '') + '<br><span class="mute">Source: Fatal Encounters</span>'; }
+function labHtml(p) { const a = String(p.h || "").split("|"); return '<b>' + esc(p.n) + '</b><br><span class="mute">' + esc(a[0] || "") + '</span><br>' + esc(a[1] || "") + (a[3] ? ' · ' + esc(a[3]) : '') + (a[2] ? '<br>Covers: ' + esc(a[2]) : '') + '<br><span class="mute">Source: ANAB directory</span>'; }
+function mdiHtml(p) { const m = MDI.find((x) => x[0] === p.t); return '<b>' + esc(p.n) + '</b><br>' + (m ? m[1] : '') + '<br><span class="mute">' + esc(p.d || "") + '<br>Source: CDC</span>'; }
+function vis(id, on) {""")
+sub("""  if (map.getLayer("schools")) { map.setPaintProperty("schools", "circle-color", P.sch[1]);""", """  if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]); map.setPaintProperty("labs", "circle-color", P.sch[0]); map.setPaintProperty("labs", "circle-stroke-color", P.halo); map.setPaintProperty("usmdi", "fill-color", mdiCol()); map.setPaintProperty("usmdi-ln", "line-color", P.halo); }
+  if (map.getLayer("schools")) { map.setPaintProperty("schools", "circle-color", P.sch[1]);""")
+sub("""vis("schools", S.schools || !!(STORY.f && SHOWPTS));""", """vis("schools", S.schools || !!(STORY.f && SHOWPTS === 1)); visX();""")
+sub("""  SHOWPTS = !!s.pts; vis("schools", S.schools || SHOWPTS);""", """  SHOWPTS = s.pts || false; vis("schools", S.schools || SHOWPTS === 1); visX();""")
+sub("""const S = { flows: true, players: true, schools: false,""", """const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false,""")
+sub("""  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""", """  h += '<label class="chk"><input type="checkbox" data-lay="fe"' + (S.fe ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[1] + '"></span>Deaths in police encounters, United States <span class="n" style="margin-left:auto">' + D.xl.fe.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Every death during an encounter with police that Fatal Encounters recorded from 2000 to 2021, one dot each. It includes deaths in car chases and suicides during standoffs. Hover or click for the name, date, place and agency.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="usmdi"' + (S.usmdi ? " checked" : "") + '><span class="sw" style="background:' + P.sch[1] + '"></span>Who rules on a death, by American state <span class="n" style="margin-left:auto">51</span></label>' +
+    '<div class="desc">Each state shaded by the death investigation system the federal health agency lists for it. Hover a state for the detail.' + mdiKey() + '</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="labs"' + (S.labs ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[0] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Accredited forensic laboratories <span class="n" style="margin-left:auto">' + D.xl.labs.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Every forensic laboratory and crime scene unit accredited by one body, the ANSI National Accreditation Board. Other countries\\' accrediting bodies are not included. Hover or click for the name and the kinds of work covered.</div>';
+  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""")
+sub("""const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools"];""", """const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi"];""")
+sub("""    else if (f.layer.id === "schools") tip(schoolHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "schools") tip(schoolHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "fe") tip(feHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "labs") tip(labHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "usmdi") tip(mdiHtml(p), oe.clientX, oe.clientY);""")
+sub("""function wireMap() {
+  map.on("click", "schools",""", """function wireMap() {
+  [["fe", feHtml], ["labs", labHtml]].forEach(([id, fn]) => map.on("click", id, (e) => { const f = e.features && e.features[0]; if (f) setTimeout(() => tip(fn(f.properties), e.originalEvent.clientX, e.originalEvent.clientY), 30); }));
+  map.on("click", "schools",""")
+sub("""    (ser ? legendHtml(ser) : '') + roles +""", """    (ser ? legendHtml(ser) : '') + (s.pts === "usmdi" ? mdiKey() : '') + roles +""")
 # ---------------------------------------------------------------- the diagram of positions, under the basemap box
 DIAG = 'flowchart TD\n  WHO["<b>World Health Organization</b><br/>sets the death certificate and its codes"]\n  UN["<b>UN human rights office</b><br/>sets the standard for examining deaths"]\n  GOV["<b>National or state government</b><br/>ministries of health, justice and interior"]\n  REG["<b>Civil registrar</b><br/>registers births and deaths"]\n  POL["<b>Police</b><br/>first at the scene, decide if a death is suspicious"]\n  PROS["<b>Prosecutor or investigating judge</b><br/>orders the examination in many countries"]\n  DOC["<b>The dead person\'s own doctor</b><br/>certifies deaths that look natural"]\n  COR["<b>Coroner, medical examiner or sheriff-coroner</b><br/>rules on cause and manner of death"]\n  FP["<b>Forensic pathologist</b><br/>opens and examines the body"]\n  LAB["<b>Forensic laboratory analyst</b><br/>tests drugs, DNA, hair and bullets"]\n  FD["<b>Funeral director</b><br/>embalms, buries or cremates"]\n  CRT["<b>Court</b><br/>convicts or acquits"]\n  WHO --> GOV\n  UN --> GOV\n  GOV --> POL\n  GOV --> PROS\n  GOV --> REG\n  POL --> COR\n  PROS --> COR\n  COR --> FP\n  COR --> LAB\n  COR --> FD\n  DOC --> REG\n  COR --> REG\n  FP --> CRT\n  LAB --> CRT\n  PROS --> CRT'
 sub('''<div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Pull the basemap box up or down">−</button><div class="body" id="trBody"></div></div>''',
@@ -250,7 +304,7 @@ sub("""Bodies that direct a very large membership from one centre, hold a govern
     """The United Nations agencies that count deaths and set the standard for examining them, and the national police forces, coroners and laboratories with the widest reach.""")
 sub("""The Story, From the Top of the System Down</div>""", """The Story, Link by Link</div>""")
 sub("""<span class="sw dot" style="background:' + P.sch[0] + '"></span>Deaths on migration routes <span""", """<span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Deaths on migration routes <span""")
-sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, schools: 2 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
+sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, schools: 2, labs: 2, fe: 2, usmdi: 9 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
     map.getCanvas().style.cursor = fs.length ? "pointer" : "";""")
 sub("""<div class="hp-h">Owns, controls or funds</div>""", """<div class="hp-h">Reviewed, ruled on or runs</div>""")
 sub("""<div class="hp-h">Owned, controlled or funded by</div>""", """<div class="hp-h">Reviewed, ruled on or run by</div>""")
