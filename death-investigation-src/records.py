@@ -251,6 +251,39 @@ r("rtn", "189 bodies left to decay while families were given fake ashes", "Unite
   "Nobody outside the business checked what happened to a body after it was collected.",
   "The Colorado Sun (6 February 2026)", RTN)
 
+r("pkill", "5,286 people killed by security forces in Venezuela in one year", "Venezuela", 10.49, -66.88, 2019, "study",
+  "A list kept by Wikipedia editors from government reports, national monitors and press counts gives killings by law enforcement officers for 65 countries and territories. The highest counts are Brazil with 6,602 in 2025, the Philippines with at least 6,069 from 2016 to 2021, and Venezuela with 5,286 in 2019. The United States has 1,096 for 2022.",
+  "No international body keeps this count.",
+  "Wikipedia, List of countries with annual rates and counts for killings by law enforcement officers (read 5 December 2026)", WP_POL)
+r("kits", "More than 71,200 untested rape kits in 42 American states", "United States", 40.75, -73.99, 2026, "study",
+  "End the Backlog, a programme of the Joyful Heart Foundation, reports more than 71,200 untested rape kits remaining in 42 states, from figures reported by states and the press. It cites a study estimating 300,000 to 400,000 unsubmitted kits nationwide between 2014 and 2018. Its California page lists 13,929 untested kits.",
+  "Evidence was taken from victims' bodies and never examined.",
+  "End the Backlog, The Problem", ETB)
+r("kp83", "83,000 forensic samples waiting in one Pakistani province", "Pakistan", 34.01, 71.52, 2025, "filing",
+  "The government of Khyber Pakhtunkhwa submitted a report to the Peshawar High Court stating that the provincial Forensic Science Laboratory had 83,000 samples awaiting testing, with 44 personnel available out of the 85 required.",
+  "A laboratory with half its staff cannot keep up with the cases sent to it.",
+  "The Express Tribune (2 December 2025)", KP83)
+r("delhi_fsl", "27,585 cases waiting at Delhi's forensic laboratory", "India", 28.72, 77.11, 2026, "official",
+  "Delhi's home minister said the Forensic Science Laboratory's pending cases fell from 27,585 in June 2025 to 7,178 on 31 July 2026. In December 2024 the national government told the Rajya Sabha that data on pending forensic cases is not maintained centrally.",
+  "Nobody counts the backlog for the country as a whole.",
+  "The Pioneer, Delhi FSL cuts case pendency by 72 per cent", DELHI)
+r("hmic25", "More than 25,000 seized devices waiting to be examined", "United Kingdom", 52.48, -1.90, 2022, "inquiry",
+  "The police inspectorate for England and Wales found a national backlog of over 25,000 digital devices waiting to be examined, and said this did not include all the devices likely to be in the system. It described delays in some areas so serious that victims were being failed.",
+  "The inspectorate said the true backlog was larger than it could count.",
+  "HMICFRS, An inspection into how well the police and other agencies use digital forensics in their investigations (2022)", HMIC)
+r("osmfun", "The only worldwide list of funeral businesses is drawn by volunteers", "Netherlands", 52.37, 4.90, 2026, "study",
+  "On 5 December 2026 OpenStreetMap held 35,318 places tagged as funeral directors, 5,525 funeral halls, 3,601 crematoria and 2,576 mortuaries with a location. A search of Wikidata for coroners, medical examiners, forensic medicine institutes and morgues with coordinates returned 158 entries.",
+  "No public worldwide list of the offices that handle the dead exists.",
+  "OpenStreetMap contributors, read through the QLever planet service", OSM)
+r("wjp23", "52 countries score below half marks on police corruption", "United States", 38.9010, -77.0260, 2025, "study",
+  "The World Justice Project Rule of Law Index 2025 scores 143 countries on whether police and military officials use public office for private gain (sub-factor 2.3). Of the 142 drawn on this map, 52 score below 0.50. The Democratic Republic of the Congo scores 0.20, Cambodia 0.21 and Mexico 0.31.",
+  "In more than a third of the countries measured, people and experts rate the police as more corrupt than not.",
+  "World Justice Project, Rule of Law Index 2025, historical data file", WJP)
+r("wjp85", "67 countries score below half marks on a corruption-free criminal system", "United States", 38.9025, -77.0290, 2025, "study",
+  "The World Justice Project Rule of Law Index 2025 scores 143 countries on whether the criminal system is free of corruption (sub-factor 8.5). Of the 142 drawn on this map, 67 score below 0.50. Cambodia scores 0.16, Bolivia 0.18 and Mexico 0.28. The index has no measure for coroners, medical examiners or forensic laboratories.",
+  "The offices that certify deaths are not measured by any corruption index.",
+  "World Justice Project, Rule of Law Index 2025, historical data file", WJP)
+
 GLOSS = {
  "autopsy": "An examination of a dead body by a doctor, who opens it and inspects the organs to find the cause of death.",
  "autopsies": "Examinations of dead bodies by a doctor, who opens them and inspects the organs to find the cause of death.",
@@ -264,6 +297,8 @@ GLOSS = {
  "exoneration": "The formal clearing of a person who was convicted of a crime.",
  "cremation": "The burning of a dead body, after which it can no longer be examined.",
  "accreditation": "A certificate from an outside body that has inspected a laboratory and found that it meets a set standard.",
+ "rape kit": "The box of swabs and samples taken from a person's body after a sexual assault, to be tested for the attacker's DNA.",
+ "backlog": "Work that has piled up waiting to be done.",
  "inquest": "A court hearing, held by a coroner or a judge, to decide who a dead person was and how the person died.",
  "exhumed": "Dug up from a grave so that the body can be examined.",
 }

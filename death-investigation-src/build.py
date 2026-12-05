@@ -8,7 +8,7 @@ import story as S, orgs as OG, records as RC, pages as PG
 REPO = os.environ.get("MAPS_REPO", "/home/claude/repo/"); TEMPLATE = REPO + "religion.html"
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/build/death_investigation.html"
-BUILT = "4 December 2026"
+BUILT = "5 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -28,11 +28,31 @@ SER = {
  "ill": ser("ill", "Registered deaths given an ill-defined cause of death, per cent", "%", [5, 10, 20], S.GHO_ILL, "World Health Organization, Global Health Observatory, Ill-defined causes in cause-of-death registration (WHS10_9)", dec=1),
 }
 XT = json.load(open(DATA + "extra.json"))
+_ha = json.load(open(os.environ.get("HOM_AREAS", "/home/claude/build/death_investigation_areas.json"))); HOM_N = len(_ha["geo"]["features"]); HOM_C = len(_ha["meta"]); del _ha
 SER["crem"] = {"label": "Deaths followed by cremation, per cent", "unit": "%", "breaks": [25, 50, 80], "src": S.CREM, "srcname": "The Cremation Society, International Statistics 2022",
                "v": {i: [round(v[0], 1), v[1]] for i, v in XT["crem"].items() if i in ISO2NAME}}
 V = lambda k, i: SER[k]["v"][i][0]
 assert V("crem", "JPN") > 99.9 and round(V("crem", "KOR")) == 90 and round(V("crem", "DNK")) == 87 and round(V("crem", "CZE")) == 86 and round(V("crem", "SWE")) == 83 and round(V("crem", "GBR")) == 80 and round(V("crem", "USA")) == 59
 LC = XT["labs_country"]; assert len(XT["labs"]) == 808 and LC["USA"] == 655 and LC["Mexico"] == 97 and LC["Malaysia"] == 16 and LC["Panama"] == 10 and LC["Nigeria"] == 1 and LC["Morocco"] == 1
+X2 = json.load(open(DATA + "extra2.json"))
+def ser2(key, label, breaks, src, srcname, mul=1, fmt="int", invert=False):
+    d = {"label": label, "unit": "", "fmt": fmt, "breaks": breaks, "src": src, "srcname": srcname, "v": {i: [round(v[0] * mul, 1) if fmt == "d1" else int(round(v[0] * mul)), v[1]] for i, v in X2[key].items() if i in ISO2NAME}}
+    if invert: d["invert"] = True
+    return d
+SER["pkill"] = ser2("pkill", "People killed by police, for every 10 million people", [5, 30, 100], S.WP_POL, "Wikipedia, List of countries with annual rates and counts for killings by law enforcement officers", fmt="d1")
+SER["pkill"]["tip"] = {i: v[2] + " people killed" for i, v in X2["pkill"].items() if i in ISO2NAME}
+SER["wjp23"] = ser2("wjp23", "Police and military do not use office for private gain, score out of 100 (lower is more corrupt)", [33, 50, 67], S.WJP, "World Justice Project, Rule of Law Index 2025, sub-factor 2.3", mul=100, invert=True)
+SER["wjp85"] = ser2("wjp85", "Criminal system is free of corruption, score out of 100 (lower is more corrupt)", [33, 50, 67], S.WJP, "World Justice Project, Rule of Law Index 2025, sub-factor 8.5", mul=100, invert=True)
+W = lambda k, i: SER[k]["v"][i][0]
+assert [W("wjp23", i) for i in ["COD", "KHM", "CMR", "KEN", "UGA", "MEX", "NGA", "IND", "DNK", "FIN"]] == [20, 21, 25, 26, 26, 31, 35, 43, 97, 97]
+assert [W("wjp85", i) for i in ["KHM", "BOL", "CMR", "COD", "PRY", "VEN", "MEX", "NGA", "PHL", "IND", "RUS", "USA", "GBR"]] == [16, 18, 22, 22, 23, 23, 28, 37, 44, 46, 46, 76, 86]
+assert min(SER["wjp23"]["v"].values())[0] == 20 and min(SER["wjp85"]["v"].values())[0] == 16
+for i in ["LBY", "SYR", "IRQ", "PRK", "CUB"]: assert i not in SER["wjp85"]["v"], i
+for i in ["CHN", "RUS", "SAU"]: assert i not in SER["pkill"]["v"], i
+PKC = lambda i: X2["pkill"][i][2]
+assert [PKC(i) for i in ["VEN", "PHL", "BRA", "SLV", "USA", "GBR", "JPN"]] == ["5286", "6069+", "6602", "1087", "1096", "3", "2"]
+FUN = X2["fun"]; eu = sum(1 for p in FUN if -11 < p[0] < 40 and 35 < p[1] < 71); assert eu * 2 > len(FUN)
+LABS_ALL = XT["labs"] + [[p[0], p[1], p[2], p[3].split("|")[0] + "|European Network of Forensic Science Institutes, member||"] for p in X2["enfsi"]] + [[p[0], p[1], p[2], "|Wikidata entry||"] for p in X2["wdlabs"]]
 MT = {}
 for ft in XT["usmdi"]["features"]: MT[ft["properties"]["t"]] = MT.get(ft["properties"]["t"], 0) + 1
 assert MT == {"state": 17, "county_me": 6, "coroner": 13, "mix": 15}, MT
@@ -52,6 +72,10 @@ N = dict(cod_n=len(SER["cod"]["v"]), cod_none=len(CTY) - len(SER["cod"]["v"]), c
          mm_viol=format(round(viol, -2), ","), mm_unk=format(round(unk, -2), ","))
 WD = raw["wld"]["cdr"] * raw["wld"]["pop"] / 1000 / 1e6   # world deaths in a year, millions (World Bank crude death rate x population)
 N.update(crem_n=len(SER["crem"]["v"]), fe_n=format(len(XT["fe"]), ","), labs_n=len(XT["labs"]), labs_us=LC["USA"], labs_mx=LC["Mexico"])
+cm = lambda n: format(n, ",")
+N.update(pk_rows=X2["pkill_rows"], fun0=cm(X2["fun_n"][0]), fun1=cm(X2["fun_n"][1]), fun2=cm(X2["fun_n"][2]), fun_all=cm(len(FUN)), off0=cm(X2["off_n"][0]), off1=X2["off_n"][1], enfsi_n=len(X2["enfsi"]), enfsi_c=X2["enfsi_countries"], wdl_n=len(X2["wdlabs"]),
+         labs_all=len(LABS_ALL), wjp_n=len(SER["wjp23"]["v"]), wjp23_low=sum(1 for v in X2["wjp23"].values() if v[0] < 0.5), wjp85_low=sum(1 for v in X2["wjp85"].values() if v[0] < 0.5), wjp21_low=sum(1 for v in X2["wjp21"].values() if v[0] < 0.5))
+assert N["fun0"] == "35,318" and N["fun1"] == "5,525" and N["fun2"] == "3,601" and N["off0"] == "2,576" and N["off1"] == 158 and N["wjp23_low"] == 52 and N["wjp85_low"] == 67 and N["wjp_n"] == 142 and N["pk_rows"] == 65
 N.update(wdeaths=str(round(WD)), wlow=str(round(WD * 0.69)), whigh=str(round(WD * 0.89)), wyear=str(raw["wld"]["year"]))
 print("counts", N)
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
@@ -140,9 +164,9 @@ for p in PLAY: CTY[p["c"]]["players"].append(p["k"])
 for i, r_ in enumerate(EX): CTY[r_["c"]]["ex"].append(i)
 ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
 
-DATA_OUT = {"meta": {"built": "2026-12-04", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
+DATA_OUT = {"meta": {"built": "2026-12-05", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER,
-            "xl": {"fe": XT["fe"], "labs": XT["labs"]}, "usmdi": XT["usmdi"],
+            "xl": {"fe": XT["fe"], "labs": LABS_ALL, "fun": FUN, "off": X2["off"]}, "xk": {"fun": X2["fun_kinds"], "off": ["Mortuary (OpenStreetMap)", "Coroner, medical examiner, forensic medicine institute or morgue (Wikidata)"]}, "usmdi": XT["usmdi"],
             "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
@@ -152,7 +176,7 @@ for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", 
     assert bad not in alltext.replace("%(", ""), (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
 
 # ---------------------------------------------------------------- the page
-PN = dict(N); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), recs=len(EX), built=BUILT)
+PN = dict(N); PN.update(hom_n=format(HOM_N, ','), hom_c=HOM_C); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), recs=len(EX), built=BUILT)
 def sub(a, b, count=1):
     global h
     assert h.count(a) >= 1, "not found: " + a[:70]
@@ -232,6 +256,63 @@ sub("""function wireMap() {
   [["fe", feHtml], ["labs", labHtml]].forEach(([id, fn]) => map.on("click", id, (e) => { const f = e.features && e.features[0]; if (f) setTimeout(() => tip(fn(f.properties), e.originalEvent.clientX, e.originalEvent.clientY), 30); }));
   map.on("click", "schools",""")
 sub("""    (ser ? legendHtml(ser) : '') + roles +""", """    (ser ? legendHtml(ser) : '') + (s.pts === "usmdi" ? mdiKey() : '') + roles +""")
+# ---------------------------------------------------------------- round 5 layers: funeral trade, mortuaries and offices, police stations, prisons, homicide by area
+sub("""      addL({ id: "usmdi", type: "fill", source: "usmdi",""", """      const xfk = (a) => ({ type: "FeatureCollection", features: a.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], k: p[3] } })) });
+      map.addSource("hom", { type: "geojson", data: { type: "FeatureCollection", features: [] }, attribution: 'Homicide by area: the sources listed on <a href="homicide.html" target="_blank" rel="noopener">Homicide Worldwide</a>' });
+      map.addSource("fun", { type: "geojson", data: xfk(D.xl.fun), attribution: 'Funeral trade and mortuaries © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });
+      map.addSource("off", { type: "geojson", data: xfk(D.xl.off) });
+      const BT = "https://welcometoyourgalaxy.github.io/culprits-buildings/tiles/buildings/";
+      map.addSource("pol", { type: "vector", url: "pmtiles://" + BT + "police_stations.pmtiles", attribution: "Police stations and prisons: the culprits atlas's buildings files" });
+      map.addSource("pris", { type: "vector", url: "pmtiles://" + BT + "prisons.pmtiles" });
+      addL({ id: "hom", type: "fill", source: "hom", layout: { visibility: "none" }, paint: { "fill-color": homCol(), "fill-opacity": 0.6 } });
+      addL({ id: "hom-ln", type: "line", source: "hom", layout: { visibility: "none" }, minzoom: 4, paint: { "line-color": P.halo, "line-width": 0.4, "line-opacity": 0.5 } });
+      const dotR = ["interpolate", ["linear"], ["zoom"], 0, 0.6, 3, 0.9, 5, 1.4, 8, 2.5, 11, 3.8, 14, 5], dotO = ["interpolate", ["linear"], ["zoom"], 0, 0.45, 4, 0.55, 7, 0.8, 10, 0.95];
+      addL({ id: "pol", type: "circle", source: "pol", "source-layer": "buildings", layout: { visibility: "none" }, paint: { "circle-radius": dotR, "circle-color": P.role[1], "circle-opacity": dotO, "circle-pitch-alignment": "map" } });
+      addL({ id: "pris", type: "circle", source: "pris", "source-layer": "buildings", layout: { visibility: "none" }, paint: { "circle-radius": dotR, "circle-color": P.ln, "circle-opacity": dotO, "circle-stroke-color": P.halo, "circle-stroke-width": 0.5, "circle-pitch-alignment": "map" } });
+      addL({ id: "fun", type: "circle", source: "fun", layout: { visibility: "none" }, paint: { "circle-radius": dotR, "circle-color": funCol(), "circle-opacity": dotO, "circle-pitch-alignment": "map" } });
+      addL({ id: "off", type: "circle", source: "off", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.4, 3, 1.9, 6, 3.2, 10, 5], "circle-color": P.role[0], "circle-opacity": 0.9, "circle-stroke-color": P.halo, "circle-stroke-width": 0.6, "circle-pitch-alignment": "map" } });
+      addL({ id: "usmdi", type: "fill", source: "usmdi",""")
+sub("""function visX() { const on = (k) => !!S[k] || !!(STORY.f && SHOWPTS === k); vis("fe", on("fe")); vis("labs", on("labs")); vis("usmdi", on("usmdi")); vis("usmdi-ln", on("usmdi")); }""",
+    """function funCol() { return ["match", ["get", "k"], 0, P.sch[2], 1, P.role[2], 2, P.sch[1], P.sch[2]]; }
+function homCol() { const r = P.seq, m = ["match", ["get", "b"]]; for (let i = 0; i < 6; i++) m.push(i, r[Math.min(r.length - 1, i)]); m.push(r[0]); return m; }
+let HOM = null, HOMWAIT = null;
+function loadHom() {
+  if (HOM || HOMWAIT) return;
+  HOMWAIT = fetch(new URL("death_investigation_areas.json", location.href)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((j) => { HOM = j.meta; map.getSource("hom").setData(j.geo); const el = document.getElementById("homNote"); if (el) el.textContent = ""; })
+    .catch((e) => { HOMWAIT = null; const el = document.getElementById("homNote"); if (el) el.textContent = " The file could not be loaded (" + (e && e.message || e) + ")."; });
+}
+function homHtml(p) { const m = (HOM || {})[p.k] || {}; return '<b>' + esc(p.n) + '</b><br><span class="mute">' + esc(m.c || "") + ' · ' + esc(m.l || "") + '</span><br><b>' + esc(String(p.v)) + '</b> ' + esc(m.u || "") + (p.y ? ' · ' + esc(String(p.y)) : '') + '<br><span class="mute">' + esc(m.m || "") + '<br>Bands are set within each country. Source: ' + esc(((m.src || [])[0] || [])[0] || "see Homicide Worldwide") + '</span>'; }
+function kHtml(id, p) { const ks = D.xk[id] || []; return '<b>' + esc(p.n || "No name in the file") + '</b><br><span class="mute">' + esc(ks[p.k] || "") + '</span>'; }
+function bHtml(kind, p) { return '<b>' + esc(p.name || kind + " (no name in the file)") + '</b><br><span class="mute">' + kind + '</span>'; }
+function visX() { const sp = String(SHOWPTS || "").split(","), on = (k) => !!S[k] || !!(STORY.f && sp.indexOf(k) >= 0); vis("fe", on("fe")); vis("labs", on("labs")); vis("usmdi", on("usmdi")); vis("usmdi-ln", on("usmdi"));
+  ["fun", "off", "pol", "pris"].forEach((k) => vis(k, on(k))); vis("hom", on("hom")); vis("hom-ln", on("hom")); if (on("hom")) loadHom(); }""")
+sub("""  if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]);""", """  if (map.getLayer("fun")) { map.setPaintProperty("fun", "circle-color", funCol()); map.setPaintProperty("off", "circle-color", P.role[0]); map.setPaintProperty("off", "circle-stroke-color", P.halo); map.setPaintProperty("pol", "circle-color", P.role[1]);
+    map.setPaintProperty("pris", "circle-color", P.ln); map.setPaintProperty("pris", "circle-stroke-color", P.halo); map.setPaintProperty("hom", "fill-color", homCol()); map.setPaintProperty("hom-ln", "line-color", P.halo); }
+  if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]);""")
+sub("""const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false,""", """const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false, fun: false, off: false, pol: false, pris: false, hom: false,""")
+sub("""Accredited forensic laboratories <span class="n" style="margin-left:auto">""", """Forensic laboratories <span class="n" style="margin-left:auto">""")
+sub("""Every forensic laboratory and crime scene unit accredited by one body, the ANSI National Accreditation Board. Other countries\\' accrediting bodies are not included. Hover or click for the name and the kinds of work covered.</div>';""",
+    """Three lists: every forensic laboratory and crime scene unit accredited by the ANSI National Accreditation Board, every member of the European Network of Forensic Science Institutes, and the forensic laboratories in Wikidata. Other accrediting bodies are not included. Hover or click for the name and the list it comes from.</div>' +
+    '<div class="desc" style="margin-top:8px"><b>Layers to pair with the ones above.</b> Switch on two or three together, for example police stations, homicide by area and forensic laboratories, to see where there is much policing and killing and little examination.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="hom"' + (S.hom ? " checked" : "") + '><span class="sw" style="background:' + P.seq[3] + '"></span>Homicide by area <span class="n" style="margin-left:auto">""" + format(HOM_N, ",") + """</span></label>' +
+    '<div class="desc">The latest homicide figure for each county, district or region, for the """ + str(HOM_C) + """ countries where the Homicide Worldwide map has figures below the national level. Some countries publish counts and some publish rates, so the shading bands are set within each country, darker for more: compare areas inside one country, not across borders. Hover an area for the figure, the year and the source.<span id="homNote"></span></div>' +
+    '<label class="chk"><input type="checkbox" data-lay="pol"' + (S.pol ? " checked" : "") + '><span class="sw dot" style="background:' + P.role[1] + '"></span>Police stations worldwide <span class="n" style="margin-left:auto">tiles</span></label>' +
+    '<div class="desc">Every police station in the building files used across this site. Zoom in to separate them.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="pris"' + (S.pris ? " checked" : "") + '><span class="sw dot" style="background:' + P.ln + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Prisons worldwide <span class="n" style="margin-left:auto">tiles</span></label>' +
+    '<div class="desc">Every prison in the same building files.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="fun"' + (S.fun ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[2] + '"></span>Funeral directors, funeral halls and crematoria <span class="n" style="margin-left:auto">' + D.xl.fun.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Everything OpenStreetMap volunteers have mapped under those three headings. <span class="dleg" style="display:inline-flex"><span><i class="sw" style="background:' + P.sch[2] + '"></i>Funeral director</span><span><i class="sw" style="background:' + P.role[2] + '"></i>Funeral hall</span><span><i class="sw" style="background:' + P.sch[1] + '"></i>Crematorium</span></span></div>' +
+    '<label class="chk"><input type="checkbox" data-lay="off"' + (S.off ? " checked" : "") + '><span class="sw dot" style="background:' + P.role[0] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Mortuaries and death examination offices <span class="n" style="margin-left:auto">' + D.xl.off.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Every mortuary in OpenStreetMap, and the coroners, medical examiners, forensic medicine institutes and morgues in Wikidata. No complete list exists for any country.</div>';""")
+sub("""const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi"];""", """const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi", "off", "fun", "pris", "pol", "hom"];""")
+sub("""    else if (f.layer.id === "fe") tip(feHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "fe") tip(feHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "fun" || f.layer.id === "off") tip(kHtml(f.layer.id, p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "pol") tip(bHtml("Police station", p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "pris") tip(bHtml("Prison", p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "hom") tip(homHtml(p), oe.clientX, oe.clientY);""")
+sub("""function labHtml(p) { const a = String(p.h || "").split("|"); return '<b>' + esc(p.n) + '</b><br><span class="mute">' + esc(a[0] || "") + '</span><br>' + esc(a[1] || "") + (a[3] ? ' · ' + esc(a[3]) : '') + (a[2] ? '<br>Covers: ' + esc(a[2]) : '') + '<br><span class="mute">Source: ANAB directory</span>'; }""",
+    """function labHtml(p) { const a = String(p.h || "").split("|"), anab = !!a[3]; return '<b>' + esc(p.n) + '</b><br><span class="mute">' + esc(a[0] || "") + '</span><br>' + esc(a[1] || "") + (a[3] ? ' · ' + esc(a[3]) : '') + (a[2] ? '<br>Covers: ' + esc(a[2]) : '') + (anab ? '<br><span class="mute">Source: ANAB directory</span>' : ''); }""")
 # ---------------------------------------------------------------- the diagram of positions, under the basemap box
 DIAG = 'flowchart TD\n  WHO["<b>World Health Organization</b><br/>sets the death certificate and its codes"]\n  UN["<b>UN human rights office</b><br/>sets the standard for examining deaths"]\n  GOV["<b>National or state government</b><br/>ministries of health, justice and interior"]\n  REG["<b>Civil registrar</b><br/>registers births and deaths"]\n  POL["<b>Police</b><br/>first at the scene, decide if a death is suspicious"]\n  PROS["<b>Prosecutor or investigating judge</b><br/>orders the examination in many countries"]\n  DOC["<b>The dead person\'s own doctor</b><br/>certifies deaths that look natural"]\n  COR["<b>Coroner, medical examiner or sheriff-coroner</b><br/>rules on cause and manner of death"]\n  FP["<b>Forensic pathologist</b><br/>opens and examines the body"]\n  LAB["<b>Forensic laboratory analyst</b><br/>tests drugs, DNA, hair and bullets"]\n  FD["<b>Funeral director</b><br/>embalms, buries or cremates"]\n  CRT["<b>Court</b><br/>convicts or acquits"]\n  WHO --> GOV\n  UN --> GOV\n  GOV --> POL\n  GOV --> PROS\n  GOV --> REG\n  POL --> COR\n  PROS --> COR\n  COR --> FP\n  COR --> LAB\n  COR --> FD\n  DOC --> REG\n  COR --> REG\n  FP --> CRT\n  LAB --> CRT\n  PROS --> CRT'
 sub('''<div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Pull the basemap box up or down">−</button><div class="body" id="trBody"></div></div>''',
@@ -304,7 +385,7 @@ sub("""Bodies that direct a very large membership from one centre, hold a govern
     """The United Nations agencies that count deaths and set the standard for examining them, and the national police forces, coroners and laboratories with the widest reach.""")
 sub("""The Story, From the Top of the System Down</div>""", """The Story, Link by Link</div>""")
 sub("""<span class="sw dot" style="background:' + P.sch[0] + '"></span>Deaths on migration routes <span""", """<span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Deaths on migration routes <span""")
-sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, schools: 2, labs: 2, fe: 2, usmdi: 9 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
+sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, schools: 2, labs: 2, fe: 2, off: 2, fun: 2, pris: 2, pol: 2, usmdi: 9, hom: 9 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
     map.getCanvas().style.cursor = fs.length ? "pointer" : "";""")
 sub("""<div class="hp-h">Owns, controls or funds</div>""", """<div class="hp-h">Reviewed, ruled on or runs</div>""")
 sub("""<div class="hp-h">Owned, controlled or funded by</div>""", """<div class="hp-h">Reviewed, ruled on or run by</div>""")
