@@ -81,17 +81,24 @@ const MVKIND = WI.mvkind || {};
 /* round eighty-two: index 7 of each change comes from the build (rebuild_moves.py): 'o' where the border data itself
    contradicts the change, because the loser's outline that year still covers the land or two states are shown losing the same
    ground. A hand mark in data/mvkind.js takes precedence over it. */
-MV.forEach((m) => { m[7] = MVKIND[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]] || m[7] || ""; });
-/* round seventy-nine: the year a change happened where the border data's year is early or late (data/mvyear.js). The change still
-   plays in the border data's year, since the outlines change then; lists, the hover box and the popup give both years. */
+/* round eighty-seven: a change that retime.py moved to the year it happened carries the border data's own year at index 8, and
+   keeps that year in its key, so every note, hand link and mark keyed "year|gainer|loser" still finds it. m.ky is the key year,
+   m.k the key; index 0 is the year it plays. */
+MV.forEach((m) => { m.ky = m[8] !== undefined && m[8] !== "" && m[8] != null ? m[8] : m[0]; m.k = m.ky + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]; });
+MV.forEach((m) => { m[7] = MVKIND[m.k] || m[7] || ""; });
+/* round seventy-nine: the year a change happened where the border data's year is early or late (data/mvyear.js). Since round
+   eighty-seven, retime.py moves the land itself to that year in borders.json, so most of these play in the right year; lists, the
+   hover box and the popup still give both years. */
 const MVYEAR = WI.mvyear || {};
-MV.forEach((m) => { const y = MVYEAR[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]]; m[8] = y == null ? null : y; });
-const mvHap = (m) => (m[8] != null ? ' <span class="mute">(happened in ' + esc(fy(m[8])) + "; the border data shows it in " + esc(fy(m[0])) + ")</span>" : "");
+MV.forEach((m) => { const y = MVYEAR[m.k]; m[8] = y == null ? null : y; });
+/* since round eighty-seven most of these play in the right year (m.ky differs from m[0]); the few that could not be moved still say both */
+const mvMoved = (m) => m.ky !== m[0];
+const mvHap = (m) => (mvMoved(m) ? ' <span class="mute">(played in ' + esc(fy(m[0])) + ", the year it happened; the border data has it in " + esc(fy(m.ky)) + ")</span>" : m[8] != null ? ' <span class="mute">(happened in ' + esc(fy(m[8])) + "; the border data shows it in " + esc(fy(m[0])) + ")</span>" : "");
 /* round eighty-one: for a change the border data names the wrong state in (kind l), data/mvname.js gives the right one. The
    border data's name is kept and the right one added after it, so the reader sees both. */
 const MVNAME = WI.mvname || {};
 const mvRight = (m) => {
-  const r = MVNAME[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]];
+  const r = MVNAME[m.k];
   if (!r) return "";
   const p = [];
   if (r.g) p.push(/^no state/.test(r.g) ? "in fact " + r.g : "the land in fact went to " + r.g);
@@ -390,13 +397,13 @@ function borders(y) {
 /* the reason for a border change, in short: the opening of the note written for it (data/moves*.js). The full note is in the box that
    opens on a click. Changes with no written note have no short reason here; their box says what the map could match automatically. */
 const MVS = {};
-function mvHand(i) { const m = MV[i]; return (WI.mvwhy && WI.mvwhy[m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]]) || ""; }
+function mvHand(i) { const m = MV[i]; return (WI.mvwhy && WI.mvwhy[m.k]) || ""; }
 /* the border changes each account covers, chosen by hand (data/evmv.js): the only ties between an account and a change of border. Nothing
    is tied by a state's name or by distance any more (round fifty-eight), since those guesses tied changes on one frontier to an account
    about another. */
 const EVMV = {}, MVEV = {};
 Object.keys(WI.evmv || {}).forEach((id) => { const set = new Set(WI.evmv[id]); EVMV[id] = set; set.forEach((k) => { (MVEV[k] = MVEV[k] || []).push(id); }); });
-const mvKey = (i) => { const m = MV[i]; return m[0] + "|" + SNAMES[m[1]] + "|" + SNAMES[m[2]]; };
+const mvKey = (i) => MV[i].k;
 const mvIn = (i, e) => !!(e && EVMV[e.id] && EVMV[e.id].has(mvKey(i)));
 const EVIDX = {};
 function evMvIdx(e) { if (EVIDX[e.id]) return EVIDX[e.id]; const set = EVMV[e.id], out = []; if (set) for (let i = 0; i < MV.length; i++) if (MV[i][0] >= e.y[0] - 3 && MV[i][0] <= e.y[1] + 4 && set.has(mvKey(i))) out.push(i); return (EVIDX[e.id] = out); }
@@ -2194,7 +2201,7 @@ const WHY_NOTE = { hand: "Written for this map from general knowledge; not yet c
 function movePopup(i) {
   if (WHYC) return whyMove(i);
   const m = MV[i], acc = accountsNear(m[3], m[4], m[0], [SNAMES[m[1]], SNAMES[m[2]]]), wy = mvWhy(i);
-  let h = '<div class="pp"><h4>' + esc(mvShort(m)) + '</h4><div class="mute" style="font-size:11.4px">Border change, ' + esc(fy(m[0])) + (m[8] != null ? " in the border data; it happened in " + esc(fy(m[8])) : "") + '</div><div class="pp-cat"><img alt="" src="' + (ICON["wi-f-" + catFig(mvCat(i), m[0]) + "-s"] || "") + '">' + esc(m[7] ? KINDLAB[m[7]] : MVLAB[mvCat(i)]) + '</div><div class="pp-k">How and why</div><div class="pp-why">' + (wy.k === "hand" ? lx(wy.t, { y: m[0], c: SNAMES[m[1]] }) : esc(wy.t)) + "</div>" + (WHY_NOTE[wy.k] ? '<div class="mute" style="font-size:10.8px;margin:2px 0 7px">' + WHY_NOTE[wy.k] + "</div>" : '<div style="height:6px"></div>') + '<div class="pp-k">What the border data shows</div><div class="mute" style="font-size:11.8px;margin:1px 0 8px">' + esc(moveText(m)) + "</div>";
+  let h = '<div class="pp"><h4>' + esc(mvShort(m)) + '</h4><div class="mute" style="font-size:11.4px">Border change, ' + esc(fy(m[0])) + (mvMoved(m) ? ", the year it happened; the border data has it in " + esc(fy(m.ky)) : m[8] != null ? " in the border data; it happened in " + esc(fy(m[8])) : "") + '</div><div class="pp-cat"><img alt="" src="' + (ICON["wi-f-" + catFig(mvCat(i), m[0]) + "-s"] || "") + '">' + esc(m[7] ? KINDLAB[m[7]] : MVLAB[mvCat(i)]) + '</div><div class="pp-k">How and why</div><div class="pp-why">' + (wy.k === "hand" ? lx(wy.t, { y: m[0], c: SNAMES[m[1]] }) : esc(wy.t)) + "</div>" + (WHY_NOTE[wy.k] ? '<div class="mute" style="font-size:10.8px;margin:2px 0 7px">' + WHY_NOTE[wy.k] + "</div>" : '<div style="height:6px"></div>') + '<div class="pp-k">What the border data shows</div><div class="mute" style="font-size:11.8px;margin:1px 0 8px">' + esc(moveText(m)) + "</div>";
   h += acc.length ? '<div class="mute" style="font-size:11.4px">Accounts covering this place and time:</div>' + acc.map((e) => lk(e.id)).join("") : "";
   h += lk("s" + m[1]) + lk("s" + m[2]) + "</div>";
   popup([m[3], m[4]], h, () => movePopup(i));
@@ -2280,7 +2287,7 @@ function wireMap() {
     if (f && /^wi-(mk|sc)/.test(f.layer.id)) h = mkCard(f.properties);
     else if (f && /^wi-ct/.test(f.layer.id)) h = ctCard(f.properties.i);
     else if (f && evl[f.layer.id] && (N[f.properties.id] || A.ev) && (N[f.properties.id] || A.ev).type === "ev") h = evCard(N[f.properties.id] || A.ev);
-    else if (f) h = f.layer.id.indexOf("wi-mv") === 0 ? '<span class="mute">' + esc(KINDLAB[MV[f.properties.i][7]] || MVLAB[mvCat(f.properties.i)]) + "</span><br><b>" + esc(fy(MV[f.properties.i][0]) + ": " + mvShort(MV[f.properties.i]) + (MV[f.properties.i][8] != null ? " (happened in " + fy(MV[f.properties.i][8]) + ")" : "") + (MVNAME[MV[f.properties.i][0] + "|" + SNAMES[MV[f.properties.i][1]] + "|" + SNAMES[MV[f.properties.i][2]]] ? " (the border data names the wrong state; see the note)" : "")) + "</b><br>" + esc(mvBrief(f.properties.i, 320) || mvWhy(f.properties.i).s || moveText(MV[f.properties.i])) + '<br><span class="mute">Click for the full note on how and why.</span>' : f.layer.id === "wi-dots-ic" || f.layer.id === "wi-dots" ? esc(f.properties.t) + '<br><span class="mute">' + esc(ICLAB[f.properties.ic] || "") + ". Click for the full account.</span>" : esc(f.properties.t || f.properties.n || (A.ev && A.ev.t) || "");
+    else if (f) h = f.layer.id.indexOf("wi-mv") === 0 ? '<span class="mute">' + esc(KINDLAB[MV[f.properties.i][7]] || MVLAB[mvCat(f.properties.i)]) + "</span><br><b>" + esc(fy(MV[f.properties.i][0]) + ": " + mvShort(MV[f.properties.i]) + (MV[f.properties.i][8] != null && !mvMoved(MV[f.properties.i]) ? " (happened in " + fy(MV[f.properties.i][8]) + ")" : "") + (MVNAME[MV[f.properties.i].k] ? " (the border data names the wrong state; see the note)" : "")) + "</b><br>" + esc(mvBrief(f.properties.i, 320) || mvWhy(f.properties.i).s || moveText(MV[f.properties.i])) + '<br><span class="mute">Click for the full note on how and why.</span>' : f.layer.id === "wi-dots-ic" || f.layer.id === "wi-dots" ? esc(f.properties.t) + '<br><span class="mute">' + esc(ICLAB[f.properties.ic] || "") + ". Click for the full account.</span>" : esc(f.properties.t || f.properties.n || (A.ev && A.ev.t) || "");
     else if ((f = map.getLayer("wi-out") && map.queryRenderedFeatures(b, { layers: ["wi-out"] })[0])) h = "<b>" + esc(f.properties.n) + "</b><br>A small place it held here: a fort, trading post, town or island. Click for more.";
     else if ((f = map.queryRenderedFeatures(ev.point, { layers: ["wi-grow"] })[0]) && f.properties.i != null) { const gi = +f.properties.i; h = '<span class="mute">Land being taken, drawn spreading in steps</span><br><b>' + esc(fy(MV[gi][0]) + ": " + mvShort(MV[gi])) + "</b><br>" + esc(mvBrief(gi, 320) || mvWhy(gi).s || "") + '<br><span class="mute">Click for how and why.</span>'; }
     else if (S.pol) { f = map.queryRenderedFeatures(ev.point, { layers: ["wi-pol-fill"] })[0]; if (f) h = esc(f.properties.n) + (f.properties.s ? ' <span class="mute">(' + esc(f.properties.s) + ")</span>" : ""); }

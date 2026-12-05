@@ -22,6 +22,7 @@ from shapely.strtree import STRtree
 
 path=sys.argv[1] if len(sys.argv)>1 else 'borders.json'
 B=json.load(open(path));N=B['names'];R=B['recs'];RINGS=B['rings']
+if any(len(m)>8 for m in B['moves']): sys.exit('borders.json has been retimed (round 87): run this on borders.before_retime.json, then retime.py again')
 def dec(s):
     out=[];x=y=0;i=0
     while i<len(s):
