@@ -60,7 +60,15 @@ fields are:
   on) and needs no line. Add `"<id>": "area"` when the entry is one protected
   place's own law or decision, or `"<id>": "other"` when it is not a
   protected-area law at all (a mining act, a planning or fast-track law).
-  Prefer the system's own law wherever the sources allow it.
+  Prefer the system's own law wherever the sources allow it. Every "area" or
+  "other" entry also needs a line in `WHY_LAW` (next to `KIND`): one or two
+  plain sentences saying why this law was the one written up, in its own terms
+  ("It is a mining law, not a protected-area law. It was chosen because…").
+  The build fails if one is missing.
+- `does_against` — only when `law` reads "X, against Y". Then `does` says what
+  X does, and `does_against` says what Y does to it. The map shows them under
+  "The law: X" and "Set against it: Y", so the reader always knows which of the
+  two a sentence is about.
 - `see` — ids of related rows on the map (kept in the data; the box no longer shows them as buttons). Valid ids:
   `pa`, `gsn`, `papress`, `paddd`, `mines`, `oilgas`, `paxin`, `conc`, `ghm`,
   `anthromes`, `lawlist`, `lawlive`
