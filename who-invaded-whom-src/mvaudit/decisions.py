@@ -105,7 +105,121 @@ H_D = {6,11,45,54,69,80,82,94,101,116,149,150,205,210,226,243,257,265,274,277,27
 #   x  the note itself says no transfer took place, or that the record does not support one, or describes a raid whose army left.
 #   d  overlordship changed but the land stayed under its own ruler: tribute, vassalage, a trading fort, a dynasty that survived.
 # Splits of one state into parts stay ordinary, as in rounds seventy-seven and eighty-one.
-F_X = {178, 181, 310, 311, 341, 383, 425}
-F_D = {189, 190, 308, 324, 347, 351, 422}
-F_S = {239, 282, 340}
-F_L = {196, 294}
+# Lines 430 to 1,044 were read in round eighty-six, by the same two rules. Leases to a chartered company and protectorates
+# where the ruler kept his throne go to d; an army that left within months, and a note that says the record shows no change,
+# go to x; a union, a dissolution or a personal union of the same lands goes to s. Colonial labels that stand for many separate
+# holdings (New France, Portuguese Empire, the East Africa Protectorate) are explained in WI.stlabel instead of marked here.
+F_X = {178, 181, 310, 311, 341, 383, 425,
+       430, 431, 525, 530, 558, 589, 624, 625, 762, 841, 843}
+F_D = {189, 190, 308, 324, 347, 351, 422,
+       433, 439, 451, 452, 454, 462, 471, 548, 549, 595, 660, 699, 715, 722, 733, 772, 773, 774, 775, 783, 788, 789, 828, 884}
+F_S = {239, 282, 340,
+       465, 505, 687, 939, 1006, 1008, 1041}
+F_L = {196, 294,
+       468, 476, 488, 500, 501, 520, 521, 596, 646, 655, 674, 679, 692, 856, 857, 990, 1026}
+
+
+# Round eighty-six, step e. With F.txt finished, the 4,005 changes nobody had looked at were screened on the words of their own
+# notes, for the five shapes that the hand reading had shown produce false changes: a note that says no transfer took place, a
+# raid, a change of overlordship only, a lease, and a note that calls the border data's own moves or labels approximate or
+# doubtful. 211 of the 4,005 matched and all 211 were read. mvaudit/screen_notes.py writes the list again.
+# The rules are the ones written down for F.txt, with one addition: a note that calls the moves, the line, the drawing or the
+# labels approximate or doubtful goes to d, while a note that says only that the date is approximate stays ordinary, since a
+# wrong date is handled by data/mvyear.js.
+G_X = {
+  "1385|Golden Horde|Qara Qoyunlu",
+  "1395|Holy Roman Empire Minor States|Kingdom of Sweden",
+  "1395|Timurid Empire|Chagatai Khanate",
+  "1830|Dutch East Indies|Sultan of Yogyakarta",
+  "1917|British Empire|Kingdom of Greece",
+  "970|Kievan Rus'|Byzantine Empire",
+}
+G_D = {
+  "-1700|Assyria|Babylonia",
+  "-284|Qi|Lu",
+  "-50|Han Dynasty|Wusun",
+  "-600|Median Kingdom|Kingdom of Urartu",
+  "-63|Kingdom of Osroene|Parthian Empire",
+  "-700|Neo-Assyrian Empire|Elam",
+  "-700|Neo-Assyrian Empire|Phoenicia",
+  "-800|Neo-Assyrian Empire|Babylonia",
+  "-91|Shunga Empire|Indo-Greeks",
+  "1056|Ghaznavid Empire|Chauhan Dynasty",
+  "1056|Sind-Habbari Dynasty|Chauhan Dynasty",
+  "1085|Great Seljuk Empire|Kingdom of Georgia",
+  "1085|Great Seljuk Empire|Shirvan",
+  "1094|Almoravid Dynasty|Taifa of Toledo",
+  "1111|Hoysala Kingdom|Western Chalukya Empire",
+  "1139|Kara-Khitans|Qocho Kingdom",
+  "1147|Kara-Khitans|Khwarezmid Dynasty",
+  "1236|Mamluk Dynasty|Paramara Dynasty",
+  "1250|Crown of Castile|Taifa of Murcia",
+  "1250|Mongol Empire|Southern Song",
+  "1305|Kingdom of Bohemia|Duchy of Racib\u00f3rz",
+  "1326|Beylik of Teke|Beylik of Hamid",
+  "1326|Hoysala Kingdom|Yadava Dynasty",
+  "1333|Kingdom of Poland|Kingdom of Bohemia",
+  "1333|Teutonic Order|Duchy of Masovia",
+  "1352|Majapahit|Samudera Pasai Sultanate",
+  "1395|Timurid Empire|Golden Horde",
+  "1402|Ottoman Empire|Moravian Serbia",
+  "1402|Timurid Empire|Golden Horde",
+  "1440|Sultanate of Bengal|Eastern Ganga Kingdom",
+  "1507|Safavid Dynasty|Samtskhe-Saatabago",
+  "1521|Golconda Sultanate|Vijayanagara Empire",
+  "1547|Toungoo Dynasty|Shan States",
+  "1564|Nogai Horde|Crimean Khanate",
+  "1564|Toungoo Dynasty|Kingdom of Mrauk U",
+  "1579|Ottoman Empire|Kingdom of Imereti",
+  "1636|Later Jin Dynasty|Ming Dynasty",
+  "1640|Sultanate of Johor|Sultanate of Aceh",
+  "1653|Toungoo Dynasty|Southern Ming",
+  "1702|Qing Dynasty|Tibet",
+  "1744|Afsharid Iran|Ottoman Empire",
+  "1791|Emirate of Bukhara|Durrani Empire",
+  "1811|Emirate of Diriyah|Sultanate of Oman",
+  "1811|Sultanate of Oman|Qajar Dynasty",
+  "1820|Talpur Dynasty|Durrani Empire",
+  "1822|Talpur Dynasty|Durrani Empire",
+  "1836|Sokoto Caliphate|Oyo Empire",
+  "1846|California Republic|Centralist Republic of Mexico",
+  "1866|French Indochina|Cambodia",
+  "1885|French Indochina|Nguy\u1ec5n Dynasty",
+  "1890|British Africa|Sultanate of Zanzibar",
+  "1890|British Colonial Empire|Negeri Sembilan",
+  "1890|British Colonial Empire|Pahang Kingdom",
+  "1890|British Colonial Empire|Sultanate of Zanzibar",
+  "1890|Dutch East Indies|Sultanate of Bima",
+  "1890|Italian Africa|Sultanate of Hobyo",
+  "1895|British Colonial Empire|Kingdom of Sarawak",
+  "1905|British Colonial Empire|Kelantan",
+  "1905|British Colonial Empire|Sultanate of Terengganu",
+  "1911|British Colonial Empire|Kedah-Perlis District",
+  "1911|British Colonial Empire|Sultanate of Kedah",
+  "1912|French Africa|Sharifian Empire",
+  "1912|Kingdom of Spain|Sharifian Empire",
+  "1914|Russian Empire|Republic of Uryankhay",
+  "306|Late Pallava Empire|Early Cheras",
+  "306|Late Pallava Empire|Early Cholas",
+  "306|Late Pallava Empire|Early Pandyas",
+  "353|Kamarupa Kingdom|Gupta Empire",
+  "441|Vandal Kingdom|Western Roman Empire",
+  "546|Ch\u00e1mpa|Liang Dynasty",
+  "638|Kingdom of Armenia|Byzantine Empire",
+  "644|Rashidun Caliphate|Kingdom of Armenia",
+  "647|Rashidun Caliphate|Kingdom of Armenia",
+  "661|Byzantine Empire|Rashidun Caliphate",
+  "724|Umayyad Caliphate|Byzantine Empire",
+  "806|Rashtrakuta Dynasty|Late Pallava Empire",
+  "960|Utpala Dynasty|Samanid Empire",
+  "990|Caliphate of C\u00f3rdoba|Kingdom of Le\u00f3n",
+}
+G_S = {
+  "1868|Empire of Japan|Tokugawa Shogunate",
+}
+G_L = {
+  "1094|Norman Italy|Fatimid Caliphate": "the Arab rulers of Malta, under the Kalbids of Sicily",
+  "1564|Toungoo Dynasty|Ming Dynasty": "the Shan hill states, which sent tribute to the Ming",
+  "1572|Tsardom of Russia|Nogai Horde": "the Bashkir clans, who had paid tribute to the Nogai and to Kazan",
+  "1900|Belgian Congo|Mahdist State": "Britain, which leased the Lado Enclave to the Congo Free State"
+}

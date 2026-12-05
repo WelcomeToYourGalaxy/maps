@@ -720,3 +720,55 @@ Two more right names: the Tang took Gilgit in 747 from the kingdom of Lesser Bol
 held in England in 1216 went to Prince Louis of France as claimant to the English throne, not to the kingdom of France.
 
 Marked so far: 2,297 of 6,350 (d 769, s 727, l 427, x 343, o 31).
+
+## Round 86
+
+F.txt finished. Lines 430 to 1,044 of the weak-signal list were read, by the rules written down in round 85. Eleven more
+marked `x`, where the note says no transfer took place: Cortés landing on Cozumel for a few days in 1519, the French invasion
+of Navarre beaten within months, Sheremetev's raids into Livonia in 1701 and 1702, the allied army that entered Madrid in 1706
+and left within weeks, French troops that marched through Liège in 1757 with the note's own words "no annexation", the Qing
+army that took Hanoi in December 1788 and was destroyed weeks later, the four-month French occupation of Tuscany in 1799,
+Spain's promised but never occupied Santa Cruz de Mar Pequeña, the British columns that left northern Mozambique after the
+armistice, and Lori, which the British made a neutral zone in 1919.
+
+Twenty-four more marked `d`, where overlordship changed but the land stayed under its own ruler: Kakheti's and Imereti's
+submissions, Macau's ground rent with Chinese sovereignty kept, the Russian-American Company's lease of the Alaska strip,
+Fort Ross sold to a private buyer, the Miskito protectorate, the British residents and advisers in Negeri Sembilan, Perak,
+Selangor, Pahang and Johor, the Sulu lease of North Borneo, Khiva's khan who kept his throne as a vassal, Nepal's tribute
+after 1792, the Kazakh khan's acceptance of Russian protection in 1731, and the 1941 agreement under which the United States
+defended Greenland while Denmark kept sovereignty, which the border data draws as 2.2 million km² of American land.
+
+Seven more marked `s`: the Iberian Union of 1580, Tyrol passing to the emperor within the Habsburg family, the Swedish-
+Norwegian union of 1814, the Iraq-Jordan federation of 1958, the merger of the two Yemens, German reunification, and the
+dissolution of the Netherlands Antilles.
+
+Seventeen more right names, among them Dutch Brazil for three changes the data calls New Netherland, the kingdom of Fetu for
+the land under Fort Carlsborg, the Khorezm and Bukharan People's Soviet Republics for the Red Army's two client states of
+1920, Prussia for Białystok, Sweden for Swedish Pomerania, and Republika Srpska for the land Dayton gave Bosnia.
+
+Thirteen more collective labels explained in `WI.stlabel`, where one name in the border data stands for many separate
+holdings: New France, the Portuguese Empire and Colonies, the Spanish Empire, the first French colonial empire, the Dutch and
+British East India Companies, French and Danish India, the Jesuit missions, the khanates of the Caucasus, the Ceylon
+kingdoms, the Albanian principalities, and the East Africa Protectorate, which the data uses for Nyasaland, both Rhodesias
+and Bechuanaland as well as for Kenya. Seven more were added for collective labels met in the second half of the list.
+
+Right names for the `l` changes (step f). Of the 96 that had none, 41 are now named, taken from what each change's own note
+already said: the Pallavas for the Kadamba gain of 353, Ferghana's peoples for the Greco-Bactrian gain of 203 BCE, the
+Seleucids for Tigranes in Cilicia, Southern Tang for two changes the data still calls Wu, the nawab of Bengal for the 24
+Parganas, the East India Company for Delhi in 1805, the British army for three changes the data files under "British Africa",
+the Arab forces of the revolt for the Wadi Araba in 1918, Soviet Russia for the Polish gains of 1920, and Tito's Yugoslavia
+for the defeat of the Croatian fascist state. The 55 left say only that a label is doubtful or muddled without naming what is
+right; those need outside sources and wait for the source check.
+
+The changes nobody had looked at (step e). With F.txt done, the remaining 4,005 were screened on the words of their own
+notes, for the five shapes the hand reading had shown produce false changes: a note that says no transfer took place, a raid,
+a change of overlordship only, a lease, and a note that calls the border data's own moves or labels approximate or doubtful.
+211 matched and all 211 were read: 6 marked `x`, 78 `d`, 1 `s` (the Meiji restoration) and 4 given right names, among them
+the Shan hill states for Bayinnaung's gain from the Ming and the Bashkir clans for Russia's gain from the Nogai. The screen
+is `mvaudit/screen_notes.py` and reruns in seconds.
+
+One rule added: a note that calls the moves, the line, the drawing or the labels approximate or doubtful goes to `d`, while a
+note that says only that the date is approximate stays ordinary, since a wrong date is handled by `data/mvyear.js`.
+
+Marked so far: 2,434 of 6,350 (d 867, s 730, l 446, x 360, o 31). The 3,916 left have notes that read as ordinary conquests
+and betray nothing mechanical; they can only be checked against sources.
