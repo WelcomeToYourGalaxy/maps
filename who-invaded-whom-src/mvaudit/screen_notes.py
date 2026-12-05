@@ -7,7 +7,7 @@ K = dict(re.findall(r'^"([^"]+)"\s*:\s*"(\w)"', re.search(r'\{(.*)\}', open('dat
 W = {}
 for f in glob.glob('data/moves*.js'):
     for m in re.finditer(r'^"(-?\d+\|[^"]*)"\s*:\s*"((?:[^"\\]|\\.)*)"', open(f).read(), re.M): W[m.group(1)] = m.group(2)
-keys = ['%d|%s|%s' % (m[0], N[m[1]], N[m[2]]) for m in B['moves']]
+keys = ['%d|%s|%s' % (m[8] if len(m) > 8 and m[8] != '' else m[0], N[m[1]], N[m[2]]) for m in B['moves']]   # round 87: key year of a retimed change
 un = [k for k in keys if k not in K]
 pats = {
  'no event': r'record does not|no annexation|did not happen|never held|no such|no transfer|was not taken|left within|went home|rode on|withdrew within|lasted (?:only )?(?:a few|three|two) week',

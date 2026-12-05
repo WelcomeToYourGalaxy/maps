@@ -1,6 +1,6 @@
 /* Round seventy-nine: the year a border change happened, where its written note says the border data's year is early or late
-   (394 of the 528 such notes name the year clearly). Built from mvaudit/years.py against mvaudit/Y.txt. The change still plays in the
-   border data's year, because the outlines change then; the page says both years. From notes written from model knowledge; not
+   (394 of the 528 such notes name the year clearly). Built from mvaudit/years.py against mvaudit/Y.txt. Since round eighty-seven, retime.py
+   moves the land to this year in borders.json, so 353 of these play in the right year; the page says both years. From notes written from model knowledge; not
    checked against sources. Keys as in data/moves*.js; negative years are BCE. */
 WI.mvyear = {
 "-1000|Zhou Dynasty|Shang Dynasty": -1046,

@@ -772,3 +772,29 @@ note that says only that the date is approximate stays ordinary, since a wrong d
 
 Marked so far: 2,434 of 6,350 (d 867, s 730, l 446, x 360, o 31). The 3,916 left have notes that read as ordinary conquests
 and betray nothing mechanical; they can only be checked against sources.
+
+## Round 87
+
+Border changes play in the year they happened. The user agreed in round 86 to change the outline dates for this. Of the 394
+changes whose note gives the right year (data/mvyear.js), 335 now play in that year. `retime.py` does it in borders.json.
+Moving a state's whole outline from one year to another would drag along every other change that state makes that year, so only
+the land of the one change is moved: if it happened earlier than the border data says, the part of that land the loser holds in
+each stretch of years in between passes to the gainer; if later, the part the gainer holds passes back to the loser. The two
+states' outlines are cut at each other's dates, so only land one state really holds in the border data is handed over and the
+move never draws two states on the same ground. `mvaudit/retime_check.py` confirms it: in all 438 years touched, the ground drawn
+under two states at once is no larger than before. Each moved change keeps its key (the border data's year at index 8 of the
+change), so every note, link and mark still finds it, and the page says both years: "played in 1180, the year it happened; the
+border data has it in 1188".
+
+The 59 not moved, and why: 32 are marked as no real change (x, o, s), so no land passed; 17 would have left a state with no land
+at all (the Republic of the Rio Grande, for one, existed only in the two years the data gives it, so moving its end to the year it
+was crushed would erase it); 9 failed the check that the land was where the move assumes in the years between; 1 would have put
+the land under a third state. These still say both years, as before.
+
+What a reader sees: the Kingdom of Hungary now takes the Dalmatian coast from Byzantium in 1180 rather than 1188, the Mamluks of
+Egypt stay in Egypt until the right year, Malta, Singapore and Grenada become independent in the year they did, and so on. 16 of
+the 335 moves show less land changing hands at the new year than the change's own area, because only the part the holder had in
+the border data in those years could pass.
+
+Kept: borders.before_retime.json is not in the repo (it is the old borders.json, in git history at the previous commit).
+rebuild_moves.py now refuses to run on a retimed file; run it on the old file, then retime.py again.

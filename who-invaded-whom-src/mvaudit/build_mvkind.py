@@ -52,7 +52,7 @@ for k, t in W.items():
     bd = ' '.join(s for s in re.findall(r'[^.]*\.', t) if re.search(r'border data|record|relabel', s, re.I))
     if re.search(r'relabell?ing', bd, re.I): put(k, 's')
     elif re.search(r'doubtful|record[^.]{0,40}thin|is thin', bd, re.I): put(k, 'd')
-keys = {f"{m[0]}|{N[m[1]]}|{N[m[2]]}" for m in B['moves']}
+keys = {f"{m[8] if len(m) > 8 and m[8] != '' else m[0]}|{N[m[1]]}|{N[m[2]]}" for m in B['moves']}   # round 87: index 8 holds the key year of a retimed change
 bad = [k for k in K if k not in keys]
 assert not bad, bad[:5]
 from collections import Counter

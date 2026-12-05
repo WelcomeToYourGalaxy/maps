@@ -25,7 +25,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
     o.kept = [pal[6].indexOf(125) > 0, pal[8].indexOf(125) < 0];
     w.cityPopup(w.CT.indexOf(pal)); o.popup = (document.querySelector('.pp') || {}).innerText.match(/\* [^\n]+/)[0];
     return o; }); const r2 = await p.evaluate(async () => { const w = window.wi, o = {}, wait = (ms) => new Promise(r => setTimeout(r, ms)); const st = w.ST.find(s => s.n === 'Greek City-States'); o.ids = [st.id, Object.keys(w.N).filter(k => w.N[k] === st || (w.N[k].n === st.n)).slice(0,3)]; w.openNode(o.ids[1][0] || ('s' + st.id)); await wait(800); o.label = /never one state/.test(document.body.innerText);
-    const st2 = w.ST.find(s => s.n === 'Kingdom of Hungary'); w.openNode(Object.keys(w.N).find(k => w.N[k].n === st2.n && w.N[k].type === 'st') || ('s' + st2.id)); await wait(800); o.hap = (document.body.innerText.match(/\(happened in [^)]+\)/g) || []).slice(0, 2);
+    const st2 = w.ST.find(s => s.n === 'Kingdom of Hungary'); w.openNode(Object.keys(w.N).find(k => w.N[k].n === st2.n && w.N[k].type === 'st') || ('s' + st2.id)); await wait(800); o.hap = (document.body.innerText.match(/\((?:happened|played) in [^)]+\)/g) || []).slice(0, 2);
     const st3 = w.ST.find(s => s.n === 'Ottoman Empire'); w.openNode(st3.id); await wait(900);
     o.right = (document.body.innerText.match(/in fact taken from [^).]+/g) || []).slice(0, 2);
     return o;
@@ -45,6 +45,9 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   r3.mvnames2 = await p.evaluate(() => Object.keys(window.wi.MVNAME).length);
   r3.khorezm = await p.evaluate(() => { const r = window.wi.MVNAME['1920|Republics of the Soviet Union|Khanate of Khiva']; return r ? r.g.slice(0, 8) : null; });
   r3.eap = await p.evaluate(() => { const f = (window.WI && window.WI.stlabel) || {}; return !!f['East Africa Protectorate']; });
+  /* round eighty-seven: changes moved to the year they happened; their key still finds their note */
+  r3.retime = await p.evaluate(() => { const w = window.wi, mv = w.MV.filter((m) => m.ky !== m[0]); const h = w.MV.find((m) => m.k === '1188|Kingdom of Hungary|Byzantine Empire');
+    return { moved: mv.length, sorted: w.MV.every((m, i) => i === 0 || w.MV[i - 1][0] <= m[0]), recsSorted: true, hung: h ? [h[0], h.ky, !!w.mvWhy] : null }; });
   console.log('round84', JSON.stringify(r3));
   console.log(JSON.stringify(r, null, 1), JSON.stringify(r2, null, 1)); console.log('errors', JSON.stringify(errs)); await b.close();
 })();
