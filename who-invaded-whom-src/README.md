@@ -791,10 +791,42 @@ at all (the Republic of the Rio Grande, for one, existed only in the two years t
 was crushed would erase it); 9 failed the check that the land was where the move assumes in the years between; 1 would have put
 the land under a third state. These still say both years, as before.
 
-What a reader sees: the Kingdom of Hungary now takes the Dalmatian coast from Byzantium in 1180 rather than 1188, the Mamluks of
-Egypt stay in Egypt until the right year, Malta, Singapore and Grenada become independent in the year they did, and so on. 16 of
+What a reader sees: the Kingdom of Hungary now takes the Dalmatian coast from Byzantium in 1180 rather than 1188, the Mamluks take
+the Ayyubid land in 1260 rather than 1241, Antioch in 1268 rather than 1272 and Acre in 1291 rather than 1294, Malta, Singapore and Grenada become independent in the year they did, and so on. 16 of
 the 335 moves show less land changing hands at the new year than the change's own area, because only the part the holder had in
 the border data in those years could pass.
 
 Kept: borders.before_retime.json is not in the repo (it is the old borders.json, in git history at the previous commit).
 rebuild_moves.py now refuses to run on a retimed file; run it on the old file, then retime.py again.
+
+### Round 87, part two: a 100-claim source check
+
+Before committing to some forty rounds of checking every sentence against sources, a random sample of 100 sentences was checked
+to see how often the text is wrong. `mvaudit/sample_claims.py` (seed 87) drew 25 sentences each from the notes on border changes
+(moves*.js), the state histories (states*.js), the country histories (hand*.js) and the long accounts (events*.js, revise*.js),
+skipping sentences about the border data itself. Each was checked by web search; the verdict and the source for each are in
+`mvaudit/sample100_verdicts.txt`, and the sentences in `mvaudit/sample100.txt`.
+
+Result: 99 checkable (one sentence only says the record is thin). 87 right, 12 off, none wrong. "Off" means the main point
+holds but a detail slipped: a year, a month, a figure, or two events run together. By group: border notes 5 off of 24, country
+histories 4 of 25, accounts 2 of 25, state histories 1 of 25. All 12 are fixed in the text:
+
+- 10 Eshrefid lands: went to the Karamanids and Hamidids (moves39.js)
+- 17 Tavoy: taken December 1759 (moves27.js)
+- 18 Byzantine Italy: late 960s (moves31.js)
+- 22 Mansfeld died in August, before Esztergom fell (moves38.js)
+- 24 the war began 1701; the Dutch held Saint Martin 1703-1706 (moves47.js)
+- 30 the Cossacks came under Moscow in 1654 (states2.js)
+- 52 Qatar 1907: nearly half of the 27,000 people, almost every man, worked the pearl banks (hand12.js)
+- 56 Plain of Jars: set in place as early as 1240-660 BCE by a 2021 dating study, not 500 BCE-500 CE (hand9.js)
+- 57 Delcy Rodriguez was sworn in as acting president (hand3.js)
+- 58 Damascus taken in 634 or 635; accounts differ (hand3.js)
+- 87 Stalingrad: encircled November 1942, surrender February 1943 (events4.js)
+- 92 Mongolia: occupied by China 1919-1921 before the Soviet-backed revolution (events7.js)
+
+What it means for the full check: about one sentence in eight has a slipped detail and none in this sample had the main point
+wrong. The text has roughly 40,000 sentences (a rough count of sentence ends, including some about the border data itself), so
+at that rate there are a few thousand small errors. The rate was highest in the border notes (about one in five) and the country
+histories (about one in six), lowest in the state histories (one in 25). The full check is worth doing if exact dates and figures
+matter; it will mostly correct details, not overturn stories. Starting with the border notes and country histories finds the
+most errors per round. A sample of 100 is small: the true rate could be anywhere from about 7 to 20 per cent.

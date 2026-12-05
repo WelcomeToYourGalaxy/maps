@@ -130,7 +130,7 @@ Object.assign(WI.mvwhy, {
 "-650|Carthage|Phoenicia": "This is the Cap Bon peninsula. Carthage was founded by Tyre; over the 600s BC it ran its own affairs and its own colonies. The change is close to a change of label.",
 "1056|Kamarupa Kingdom|Tibetans": "This is West Kameng in today's Arunachal Pradesh. The record is thin and the border data's change does not match a known event.",
 "1333|Ottoman Empire|Byzantine Empire": "This is the land around Gemlik, near İznik. Orhan took İznik (Nicaea) in 1331 and then the land around it; Nicomedia (İzmit) fell in 1337.",
-"1326|Beylik of Teke|Eshrefids": "This is the land west of Beyşehir. The Eshrefid beylik ended in 1326 when the Ilkhanid governor Timurtash had its bey Süleyman killed; the land was then shared among the Hamidids and their Teke branch.",
+"1326|Beylik of Teke|Eshrefids": "This is the land west of Beyşehir. The Eshrefid beylik ended in 1326 when the Ilkhanid governor Timurtash had its bey Süleyman killed; its lands were then divided between the Karamanids and the Hamidids, of whom the Teke beys were a branch.",
 "1820|Kingdom of Bavaria|German Confederation": "This is the Palatinate around Kaiserslautern. Austria and Bavaria ran it together from 1814; the Treaty of Munich gave it to Bavaria in 1816.",
 "555|Bavarians|Ostrogothic Kingdom": "This is the upper Drau in Carinthia. The Ostrogothic kingdom ended in 553 and 554. The Franks claimed the eastern Alps, and the Bavarians, under the Franks, settled into the land north of the Drau.",
 "1908|Dutch East Indies|Balinese Kingdom": "This is Badung, around Denpasar. Dutch troops landed in 1906; the raja and his court walked into Dutch fire in a ritual suicide march, the puputan. Klungkung followed in 1908, ending Bali's independent kingdoms.",
