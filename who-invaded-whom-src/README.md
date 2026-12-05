@@ -901,3 +901,25 @@ states and the border-data fix, then widen the map with more entries before the 
 - rebuild_moves.py and fix_qajar_dei.py are kept for the record and marked as no longer needed. Order after any future rebuild:
   mapshaper, build_borders.py --old, retime.py, build_places.py, mvaudit/build_mvkind.py, build.py.
 - Tests: t2 (all 173 accounts open), t6, t20, t24; no errors from the page.
+
+## Round 90: widening the map, first batch
+
+Per the user's order (round eighty-nine), the map is widened with new entries before the depth work. data/events14.js adds six accounts,
+179 in all, chosen to spread across periods and continents:
+- justinian_reconquest: Belisarius and Narses retake Vandal Africa, Ostrogothic Italy and south-east Spain, 533 to 555 (conquest).
+  Tied to seven border changes of the Eastern Roman Empire against the Vandals, Ostrogoths and Visigoths; brings down the Vandal Kingdom
+  (534) and the Ostrogothic Kingdom (553).
+- ghaznavid_india: Mahmud of Ghazni's raids into northern India, 1001 to 1027 (raid). The border data shows no Ghaznavid gain in India
+  in these years, so no change is tied.
+- mali_empire: Sundiata defeats Sumanguru at Kirina and founds the Mali Empire, to Mansa Musa (conquest). Tied to the two 1236 changes
+  from Sosso and Takrur; brings down Sosso (1235).
+- crimean_war: 1853 to 1856 (war). Tied to Austria's occupation of the principalities and southern Bessarabia going to Moldavia.
+- boer_wars: Majuba 1881 to Vereeniging 1902 (war). Tied to the two 1900 changes, which scramble_africa also holds; brings down both
+  republics.
+- bangladesh_1971: the war of independence (revolt). Tied to the border data's change of 1973.
+- Candidate border changes were read with a short script over borders.json (gainer's name by regular expression, the account's years,
+  with the hand mark from data/mvkind.js and any account already holding the change); the ones kept are listed above.
+- Story text from model knowledge, not checked sentence by sentence; key dates and figures looked up 4 December 2026 for four of the six
+  (sources at the top of data/events14.js); the Justinian and Bangladesh dates were not looked up this round.
+- Tests: t2 (all 179 accounts open, no errors), t20, t14 (its one 404 is an outside resource the test server does not serve, as before).
+- HANDOFF.md now lists the candidates for further widening under Outstanding W.
