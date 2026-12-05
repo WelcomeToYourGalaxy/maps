@@ -54,7 +54,8 @@ button{font-family:'Montserrat',sans-serif}
 #sBody h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.7rem;font-weight:600;line-height:1.14;margin:.25rem 0 .6rem}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
 .tag{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:.2rem .45rem;border:1px solid var(--line);border-radius:2px;color:var(--ink);display:inline-flex;align-items:center;gap:.38rem}
-.tag i,.chip i,.row i,#parts i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.tag i,.chip i,.row i,#parts i,.pclaim i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.pclaim i{margin-right:.15rem;vertical-align:-1px}
 i.h{background:transparent!important;border:2px solid currentColor;box-shadow:none!important}
 i.h.o{background:radial-gradient(circle,var(--cR) 0 34%,transparent 40%)!important}
 .tag.ok{border-color:#7f9a86;color:#bcd0c0}
@@ -1535,7 +1536,7 @@ const CK = Object.keys(CTX);
 const ANS = {
   req: ["With a requirement", REQ.req[1]],
   occ: ["With a requirement only for particular acts", REQ.occ[1]],
-  free: ["No requirement on record, to people dependent on money", "The sources used here show no requirement in this money, and most people where it was used already depended on money to live."],
+  free: ["No requirement on record, to people dependent on money", "The sources used here show no requirement in this money, but most people where it was used already depended on money to live."],
   nd: ["No requirement, to people who could live without money", "The sources used here show no requirement in this money, and most people where it was used fed and housed themselves without money, so nothing made them need it."]
 };
 const AK = Object.keys(ANS);
@@ -2021,7 +2022,7 @@ function buildKey() {
   const poolC = EV.filter((e) => passA(e) && passK(e)), visC = poolC.filter(passC).length;
   const share = (n, of, off) => off ? " (hidden)" : " (" + (of ? Math.round(n / of * 100) : 0) + "%)";
   const chip = (attr, key, off, cls, lead, label, tipHead, tipBody) => '<button type="button" class="chip' + cls + (off ? " off" : "") + '" data-' + attr + '="' + key + '" data-tip="' + esc(tipBody) + '" data-th="' + esc(tipHead) + '"' + (EXTRA[key] ? ' data-ex="' + key + '"' : "") + ">" + lead + "<span>" + esc(label) + "</span></button>";
-  $("#chips").innerHTML = '<details class="knote"' + (S.kn ? " open" : "") + '><summary>How much of all money the map covers</summary>This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers under 1 percent of them (about " + (T.all / COUNTED * 100).toFixed(1) + '%).</details><div class="kh">Did it come with a requirement?</div>' +
+  $("#chips").innerHTML = '<details class="knote"' + (S.kn ? " open" : "") + '><summary>How much of all money the map covers: about ' + (T.all / COUNTED * 100).toFixed(1) + '%</summary>This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers under 1 percent of them (about " + (T.all / COUNTED * 100).toFixed(1) + '%).</details><div class="kh">Did it come with a requirement?</div>' +
     AK.map((r) => { const n = poolA.filter((e) => e.a === r).length; return chip("r", r, S.offN.has(r), "", dot(r), ANS[r][0] + ": " + n + share(n, visA, S.offN.has(r)), ANS[r][0], ANS[r][1]); }).join("") +
     '<div class="kh">What was required</div>' +
     QKS.map((q) => { const n = poolK.filter((e) => e.q[0] === q).length; return chip("s", q, S.off.has(q), " sub", "", QK[q][0] + ": " + n + share(n, visK, S.off.has(q)), QK[q][0], QK[q][1]); }).join("") +
@@ -2137,7 +2138,7 @@ function list() {
       h += (QK[s] ? '<p class="pclaim lead">' + esc(QK[s] ? QK[s][0] : NODEP[0]) + " (" + g.length + ")</p>" : "") + g.map((e) => '<div class="row" data-id="' + e.id + '" title="' + esc(ANS[e.a][0]) + '">' + dot(e.a) + "<em>" + esc(e.y[0] < 0 ? yl(e.y[0]) : e.y[0] === e.y[1] ? String(e.y[0]) : e.y[0] + "–" + e.y[1]) + "</em><span>" + esc(e.t) + "</span></div>").join("");
     });
   });
-  $("#sBody").innerHTML = h ? '<p class="pclaim">A solid dot is a money that came with a requirement. A ring is one with no requirement on record.</p>' + h : "<p>Everything is hidden. Turn a line back on in the box at the top left.</p>";
+  $("#sBody").innerHTML = h ? '<p class="pclaim">' + dot("req") + ' Solid gold: with a requirement. ' + dot("occ") + ' Pale ring with a gold centre: only for particular acts. ' + dot("free") + ' Pale ring: no requirement, among people dependent on money. ' + dot("nd") + ' Bronze ring: no requirement, among people who could live without money.</p>' + h : "<p>Everything is hidden. Turn a line back on in the box at the top left.</p>";
   $("#sFoot").style.display = "none"; show(); $("#sBody").scrollTop = 0;
 }
 $("#sBody").addEventListener("click", (ev) => { const r = ev.target.closest(".row"); if (r) open(+r.dataset.id); });
