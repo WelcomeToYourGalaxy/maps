@@ -458,3 +458,15 @@ body.rcol-min:not(.det-open) #worldBtn{right:64px}
 #tl.tourc #tlScroll{height:58px!important}
 #tour .tgplain{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .mvl.mvodd{opacity:.62}
+
+/* round 102: the wars under the major strip, and the drag edge of the timeline */
+#tl.maj.wars .wlanes{display:block;top:calc(38px + var(--mjh,74px) + 36px)!important}
+#tl.maj.wars #tlTrack>.pgl.wrl{display:block}
+#tl.maj.wars .pgl.wrl span{top:calc(38px + var(--mjh,74px) + 22px)!important}
+#tl.maj.wars .yl{padding-top:calc(var(--mjh,120px) + 18px)}
+#tl.tlv #tlScroll{overflow-y:auto}
+#tlGrip{position:absolute;left:0;right:0;top:-6px;height:12px;cursor:ns-resize;z-index:3;touch-action:none}
+#tlGrip i{position:absolute;left:50%;top:3px;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:rgba(255,255,255,.22);transition:background .15s}
+#tlGrip:hover i,#tlGrip.on i{background:var(--accent-hi)}
+body.tlrs,body.tlrs *{cursor:ns-resize!important;user-select:none!important}
+#tl.min #tlGrip{display:none}

@@ -5,6 +5,9 @@
    seq: true marks an account that is a run of places falling, not one body of people moving (the Bronze Age collapse): it is drawn as
    ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
 WI.evfall = {
+normans_italy: { falls: [{ s: "Principality of Salerno", y: 1077, t: "Robert Guiscard takes Salerno, the last Lombard capital" }, { s: "Duchy of Benevento", y: 1077, t: "The last Lombard prince of Benevento dies; the Normans take his lands and the city goes to the pope" }, { s: "Emirate of Sicily", y: 1091, t: "Noto, the last Muslim town in Sicily, surrenders to Roger I" }] },
+boshin_war: { falls: [{ s: "Tokugawa Shogunate", y: 1868, t: "The shogun's army is beaten at Toba-Fushimi and Edo is handed over; the last holdouts surrender at Hakodate in June 1869" }] },
+cuban_revolution: { falls: [{ s: "Republic of Cuba", y: 1959, t: "Batista flees on 1 January and the rebels take power; the border data marks the change in 1960" }] },
 clovis_franks: { falls: [{ s: "Kingdom of Soissons", y: 486, t: "Clovis beats Syagrius, the last Roman ruler in northern Gaul, and takes his land" }, { s: "Ripuarian Franks", y: 509, t: "Clovis has the king of Cologne killed and takes his kingdom" }] },
 mahdist_sudan: { falls: [{ s: "Mahdist State", y: 1898, t: "Kitchener's army destroys the Khalifa's army at Omdurman; the Khalifa is killed a year later" }] },
 zhou_shang: { falls: [{ s: "Shang Dynasty", y: -1046, t: "King Wu takes the Shang capital, and the last Shang king dies in his burning palace" }] },
