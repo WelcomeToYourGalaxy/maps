@@ -19,6 +19,13 @@ links are marked in the "Threat rundowns" row):
           description and no rating. Each new law appears in one place only.
           An entry leaves after two years, or as soon as a written rundown
           cites its record.
+  archived  the Internet Archive's saved copy of each failing link, if any.
+  newest  the 40 newest findings across all countries; feed.xml holds 100
+          as an Atom feed anyone can subscribe to.
+  Rundowns in Spanish-, Portuguese-, French-, German-, Italian- and
+  Indonesian-speaking countries are searched a second time in that
+  language (auto_extra.py). Headlines carry any words that suggest a
+  decision ("repeal", "ruling", "aprueba").
   dead    source links that answered "not found" or "gone", or whose site
           no longer exists, and still do a week later. The map marks them
           as not loading for the test, since a few sites answer "not found"
@@ -33,6 +40,7 @@ import concurrent.futures, datetime, json, os, re, socket, sys, time, urllib.err
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import flag_rundowns as F
+import auto_extra as X
 
 NEWS_KEEP, NEWS_DAYS, ADDED_DAYS = 10, 365, 730
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
@@ -128,6 +136,8 @@ def main(d, with_press=True, with_links=True, only=None):
         since = e["checked"].replace("-", "")
         by, q, _ = F.press_query(e)
         rec = {"by": by, "news": [n for n in was.get("news", []) if n[0] > since and n[0] >= cut_news]}
+        words = [w.lower() for w in re.findall(r"[^\W\d_]{4,}", e["place"], re.UNICODE) if w.lower() not in GENERIC and w.lower() not in PLACE_GENERIC]
+        local = X.local_query(e, by, words)
         if with_press and (only is None or asked < only):
             if asked:
                 time.sleep(F.PAUSE)
@@ -143,14 +153,30 @@ def main(d, with_press=True, with_links=True, only=None):
             except Exception as err:        # one refused search must not lose the rest
                 rec["err"] = str(err)[:120]
                 rec["asked"] = was.get("asked")
+            if local:                       # the same search in the country's own language
+                rec["lang"] = local[0]
+                time.sleep(F.PAUSE)
+                try:
+                    seen = {norm(n[1]) for n in rec["news"]}
+                    for t, u, day in X.google_news(local[2], local[1]):
+                        if t and u and len(day) == 8 and day > since and day >= cut_news and norm(t) not in seen:
+                            seen.add(norm(t))
+                            # one edition serves every country of a language, so a
+                            # country search there is marked by whether the
+                            # headline names this country
+                            rec["news"].append([day, t[:200], u] + ([X.local_name(e).lower() in t.lower()] if by == "country" else []))
+                except Exception as err:
+                    rec["lang_err"] = str(err)[:120]
         else:
             rec["asked"] = was.get("asked")
+            if was.get("lang"):
+                rec["lang"] = was["lang"]
         # A place search often returns strays (a school fixture, another town
         # of the same name). Each headline of a place search is marked with
         # whether its title names the place; the map lists those and folds
-        # the rest under them. Nothing is thrown away.
-        words = [w.lower() for w in re.findall(r"[^\W\d_]{4,}", e["place"], re.UNICODE) if w.lower() not in GENERIC and w.lower() not in PLACE_GENERIC]
-        rec["news"] = [[n[0], n[1], n[2]] + ([any(w in n[1].lower() for w in words)] if by == "place" and words else []) for n in rec["news"]]
+        # the rest under them. Nothing is thrown away. Each headline also
+        # carries any words in it that suggest a decision ("repeal", "ruling").
+        rec["news"] = [[n[0], n[1], n[2], (any(w in n[1].lower() for w in words) if by == "place" and words else (n[3] if len(n) > 3 else None)), X.decision_words(n[1])] for n in rec["news"]]
         rec["news"] = sorted(rec["news"], key=lambda n: n[:3], reverse=True)[:NEWS_KEEP]
         rec["laws"] = []
         out["entries"][e["id"]] = rec
@@ -203,6 +229,13 @@ def main(d, with_press=True, with_links=True, only=None):
         out["dead"] = sorted(u for u, d in out["link_fail"].items() if d <= week_ago)
     else:
         out["link_fail"], out["dead"] = prev.get("link_fail", {}), prev.get("dead", [])
+    # the Internet Archive's saved copy of each failing page, where it has one
+    old = prev.get("archived", {})
+    out["archived"] = {u: a for u in out["link_fail"] for a in [old.get(u) or X.archived(u)] if a}
+
+    # 4. the newest findings in one list (for the map's row) and as a feed
+    out["newest"] = X.newest(out, E)[:40]
+    X.write_feed(os.path.join(d, "feed.xml"), X.newest(out, E), out["generated"])
 
     json.dump(out, open(os.path.join(d, "auto.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     failed = sum(1 for r in out["entries"].values() if r.get("err"))
