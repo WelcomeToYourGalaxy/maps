@@ -1141,3 +1141,36 @@ data/events21.js adds six accounts, 221 in all:
   the SDF fighting and ceasefire of January 2026, refugee returns to February 2026, al-Hol in late 2025.
 - tests/t31.js (new, a copy of t30 for the new ids); pictures in tests/r97_*.png. Tests t2 (221 accounts, 1,097 entries opened, no
   errors), t20 (run alone), t21, t24 and t31 pass.
+
+## Round 98: widening the map, ninth batch
+
+data/events22.js adds six accounts, 227 in all, finishing the candidate list of round ninety (the First Sino-Japanese and Russo-Japanese
+wars were left out: japan_empire already tells both, Tsushima included):
+- wars_of_roses: St Albans (22 May 1455) to Stoke Field (16 June 1487) (civil). Two tracks. No change tied: the border data has none in
+  England in these years. No state falls.
+- great_turkish_war: Kara Mustafa's march (1683) to Karlowitz (26 January 1699): Vienna, the Kahlenberg, Buda, Mohács, Belgrade, the Serb
+  migration of 1690, Slankamen, Zenta; Venice in the Peloponnese and the Parthenon; Golitsyn's Crimean campaigns and Azov (war). Three tracks.
+  Tied to 12 changes from 1683 to 1700 (Thököly's principality, Hungary, Transylvania, Slavonia, the Peloponnese, Athens, Podolia, Azov,
+  Lika). Left out: 1683 Ottoman Empire from the Habsburgs (x, held by ottoman_peak), 1683 Savran, 1691 Habsburg Monarchy from the Ottomans
+  (d), 1696 Ottoman Empire from Transylvania (l). Brings down the Principality of Upper Hungary (1685; the border data ends it in 1686).
+- russo_turkish_1768: Balta (1768) to Odesa (1794): the war of 1768 to 1774, the annexation of Crimea (1783), the war of 1787 to 1792
+  (war). Three tracks. Tied to 17 changes from 1769 to 1792 (the steppe, Moldavia and Wallachia taken and returned twice, Bukovina, Crimea,
+  the Bug-Dniester coast). Left out: 1769 Sloboda Ukraine, 1772 the Kalmyks, 1772 the Crimean south coast, 1775 the Zaporozhian Cossacks,
+  1788 Abkhazia (d), the Polish partitions. Brings down the Crimean Khanate (1783).
+- italian_unification: Palermo (12 January 1848) to Rome the capital (1871) (war). Three tracks. Tied to 21 changes from 1848 to 1871. Left
+  out: 1848 Tuscany (d), 1861 Kingdom of Italy from Sardinia (s), 1868 Austria-Hungary (s). Brings down Parma and Modena (1860), the Two
+  Sicilies (1861) and the Papal States (1870).
+- indo_pak_1965: the Rann of Kutch (April 1965) to Tashkent (10 January 1966) (war). No change tied: the border data has none.
+- russia_georgia_2008: Tskhinvali (January 1991), Sochi (1992), Sukhumi (1993), and the war of August 2008 to the withdrawal of October
+  (war). Two tracks. No change tied: the border data's only change here (1992 Georgia from the Soviet Union) belongs to soviet_breakup.
+- Kinds, figures (EFIG: mounted-knight, cavalry, rifleman, rifleman, tank, tank), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json; every from/to link and every scene mark checked
+  against the ids and stops.
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources and unchecked sentences
+  listed at the top of data/events22.js. Present-day sentences looked up for 2025 and 2026: the Indus Waters Treaty held in abeyance since
+  April 2025 and the court of arbitration's ruling of 31 August 2026, the fighting of May 2025 and the shut border, Georgia's State
+  Security Service report of 2026 on Russia's share of the two regions' budgets, the Russia-South Ossetia agreement of 2026, the abolition
+  of Georgia's South Ossetia administration (December 2025), Georgian Dream's hearings on 2008; also Richard III's reburial (2015) and the
+  Odesa monument (December 2022).
+- tests/t32.js (new, a copy of t31 for the new ids); pictures in tests/r98_*.png. Tests t2 (227 accounts, 1,103 entries opened, no
+  errors), t20 (run alone), t21, t24 and t32 pass.
