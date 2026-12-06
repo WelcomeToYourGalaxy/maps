@@ -263,5 +263,11 @@ WI.evmv = {
 "aceh_war": ["1914|Dutch East Indies|Sultanate of Aceh"],
 "koxinga_taiwan": ["1662|Southern Ming|Dutch East India Company"],
 "dutch_brazil": ["1632|New Netherland|Spanish Empire", "1636|New Netherland|Spanish Empire", "1642|New Netherland|Portuguese Empire", "1645|Portuguese Empire|New Netherland", "1648|Portuguese Empire|New Netherland", "1659|Portuguese Empire|New Netherland"],
-"dahomey_wars": []
+"dahomey_wars": [],
+"texas_revolution": ["1836|Republic of Texas|Federated Republic of Mexico"],
+"anglo_sikh_wars": ["1846|British Colonial Empire|Sikh Empire", "1846|British East India Company|Sikh Empire", "1846|Kashmir and Jammu|Sikh Empire", "1848|British East India Company|Sikh Empire", "1849|British East India Company|Sikh Empire", "1849|British East India Company|Talpur Dynasty"],
+"qing_xinjiang": ["1885|Qing Dynasty|Russian Empire"],
+"egypt_ottoman_wars": ["1834|Muhammad Ali Dynasty|Ottoman Empire", "1842|Ottoman Empire|Muhammad Ali Dynasty", "1842|Emirate of Jabal Shammar|Muhammad Ali Dynasty"],
+"basil_bulgaria": ["980|Byzantine Empire|Kievan Rus'", "990|First Bulgarian Empire|Byzantine Empire", "1003|Byzantine Empire|First Bulgarian Empire", "1010|Byzantine Empire|First Bulgarian Empire", "1015|Byzantine Empire|First Bulgarian Empire", "1018|Byzantine Empire|First Bulgarian Empire"],
+"maji_maji": []
 };

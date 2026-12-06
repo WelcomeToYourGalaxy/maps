@@ -83,5 +83,7 @@ safavid_rise: { falls: [{ s: "Aq Qoyunlu", y: 1508, t: "Ismail takes Baghdad, th
 anglo_burmese: { falls: [{ s: "Burma", y: 1885, t: "British troops take Mandalay; King Thibaw surrenders and is sent into exile" }] },
 livonian_war: { falls: [{ s: "Livonian Conference", y: 1561, t: "The Livonian Confederation breaks up: Reval goes to Sweden and the rest to Poland-Lithuania by the Treaty of Vilnius" }] },
 saudi_states: { falls: [{ s: "Emirate of Diriyah", y: 1818, t: "Abdullah ibn Saud surrenders to Ibrahim Pasha, who razes Diriyah" }, { s: "Emirate of Nejd", y: 1891, t: "The Rashidis of Ha'il defeat the Saudi side at al-Mulayda and the family goes into exile" }, { s: "Emirate of Jabal Shammar", y: 1921, t: "Ha'il surrenders to Ibn Saud after a siege" }, { s: "Kingdom of Hejaz", y: 1925, t: "Medina and Jeddah surrender to Ibn Saud, ending the Hashemite kingdom" }] },
-aceh_war: { falls: [{ s: "Sultanate of Aceh", y: 1903, t: "Sultan Muhammad Daud Syah surrenders to the Dutch; guerrilla fighting goes on" }] }
+aceh_war: { falls: [{ s: "Sultanate of Aceh", y: 1903, t: "Sultan Muhammad Daud Syah surrenders to the Dutch; guerrilla fighting goes on" }] },
+anglo_sikh_wars: { falls: [{ s: "Sikh Empire", y: 1849, t: "Lord Dalhousie annexes the Punjab and deposes the boy maharaja Duleep Singh" }] },
+basil_bulgaria: { falls: [{ s: "First Bulgarian Empire", y: 1018, t: "Tsaritsa Maria and the Bulgarian nobles surrender to Basil II at Ohrid" }] }
 };
