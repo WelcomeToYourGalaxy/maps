@@ -23,6 +23,6 @@ Read live by the map itself, nothing stored here: US Federal Register API, Câma
 
 ## The automatic weekly update (no person, no AI)
 
-- `auto_update.py` — run every Wednesday by `.github/workflows/pa-laws-auto.yml`. Writes `pa-laws/auto.json`: headlines found since each rundown's `checked` date (10 newest, none older than a year), laws new on the country's list, automatic entries for newly catalogued laws no rundown covers (kept two years), and source links that failed two runs in a row. The map shows all of it, labelled as automatic. It never edits `rundowns.py`.
+- `auto_update.py` — run every Wednesday by `.github/workflows/pa-laws-auto.yml`. Writes `pa-laws/auto.json`: headlines found since each rundown's `checked` date (10 newest, none older than a year), laws new in the catalogue matched to the rundown whose law number or name they repeat (`keys_of`/`matches`), own entries for those matching nothing (kept two years), and source links that failed two runs in a row. The map shows all of it, labelled as automatic. It never edits `rundowns.py`.
 - Rewriting a rundown by hand and moving its date in `checked.json` clears its automatic list.
 - `UPKEEP_PROMPT.md` is optional: the steps for a by-hand (or AI-assisted) re-read. Nothing runs it.
