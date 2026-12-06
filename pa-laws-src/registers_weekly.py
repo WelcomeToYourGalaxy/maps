@@ -368,14 +368,20 @@ def finland():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pa-laws", "fi_bill_titles.json")
     cache = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     y = datetime.date.today().year
-    asked = 0
+    asked, refused = 0, ""
     for kind in ("HE", "LA"):
         for yr in (y - 1, y):
+            if refused:
+                break
             n, miss = 1, 0
             while miss < 8 and n < 1000:
                 key = "%s %d/%d vp" % (kind, n, yr)
                 if key not in cache:
-                    j = json.loads(get("https://avoindata.eduskunta.fi/api/v1/tables/VaskiData/rows?perPage=10&page=0&columnName=Eduskuntatunnus&columnValue=" + urllib.parse.quote(key)))
+                    try:        # a refusal ends the asking for this week; the titles already kept are still shown
+                        j = json.loads(get("https://avoindata.eduskunta.fi/api/v1/tables/VaskiData/rows?perPage=10&page=0&columnName=Eduskuntatunnus&columnValue=" + urllib.parse.quote(key)))
+                    except Exception as err:
+                        refused = str(err)[:80]
+                        break
                     asked += 1
                     cols = j.get("columnNames") or []
                     got = j.get("rowData") or []
@@ -397,13 +403,39 @@ def finland():
         if has(title, words):
             rows.append([key + ": " + title, "https://www.eduskunta.fi/asiat-ja-aanestykset/valtiopaivaasiat/" + urllib.parse.quote(key), when,
                          "government bill" if key.startswith("HE") else "members' bill"])
-    print("finland: asked", asked, "new numbers;", len(cache), "titles kept", file=sys.stderr)
-    return {"name": "Finland, Eduskunta open data: government and members' bills of this year and last, by title", "words": words, "rows": rows}
+    print("finland: asked", asked, "new numbers;", len(cache), "titles kept;", refused or "no refusal", file=sys.stderr)
+    if refused and not cache:
+        raise RuntimeError(refused)
+    newest = max((v[1] for v in cache.values()), default="")
+    return {"name": "Finland, Eduskunta open data: government and members' bills of this year and last, by title" + (" (the register refused this week's reading; bills up to %s)" % newest if refused else ""), "words": words, "rows": rows}
+
+
+def austria():
+    # The Austrian Parliament's own list of business answers a filter sent
+    # as JSON: government bills (RV) and members' motions (A) of the
+    # current legislative period and the one before.
+    words = ["nationalpark", "naturschutz", "schutzgebiet", "forstgesetz", "bundesforste", "umweltverträglichkeit", "wasserrecht", "biodiversität",
+             "bodenschutz", "bodenverbrauch", "erneuerbaren-ausbau", "alpenkonvention", "forst", "waldfonds", "wälder"]
+    rows = []
+    for gp in ("XXVIII", "XXVII"):
+        req = urllib.request.Request("https://www.parlament.gv.at/Filter/api/filter/data/101?js=eval&showAll=true",
+                                     data=json.dumps({"GP_CODE": [gp], "VHG": ["RV", "ANTR"]}).encode(), headers=dict(UA, **{"Content-Type": "application/json"}))
+        with urllib.request.urlopen(req, timeout=120) as r:
+            j = json.loads(r.read())
+        col = {h["label"]: i for i, h in enumerate(j["header"])}
+        for x in j.get("rows", []):
+            title = x[col["Betreff"]] or ""
+            if not has(title, words):
+                continue
+            d = x[col["DATUMSORT"]] or ""
+            rows.append([re.sub(r"<[^>]+>", "", html.unescape(title)).strip(), "https://www.parlament.gv.at" + (x[col["HIS_URL"]] or ""),
+                         "%s-%s-%s" % (d[:4], d[4:6], d[6:8]) if len(d) == 8 else "", " · ".join(v for v in [x[col["DOKTYP_LANG"]] or "", x[col["Nummer"]] or ""] if v)])
+    return {"name": "Austria, Parliament open data: government bills and motions of this legislative period and the last, by title", "words": words, "rows": rows}
 
 
 READERS = {"GBR": [uk_bills, scotland], "CAN": [canada], "NOR": [norway], "CHL": [chile], "DNK": [denmark], "AUS": [australia], "EUU": [european_parliament],
            "POL": [poland], "EST": [estonia], "ISL": [iceland], "ZAF": [south_africa], "TWN": [taiwan], "ISR": [israel], "ESP": [spain], "ITA": [italy], "BRA": [brazil_senate],
-           "FRA": [france], "FIN": [finland]}
+           "FRA": [france], "FIN": [finland], "AUT": [austria]}
 
 
 def collect(prev=None):
