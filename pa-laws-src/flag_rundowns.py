@@ -86,6 +86,19 @@ def press(query):
     return google_news(query), "Google News"
 
 
+def press_query(e):
+    """(searched by, query, articles needed for a flag) for one rundown.
+    Rundowns pinned to a real place are searched by that place's name, those
+    pinned to a capital by country, international ones by the law's name."""
+    place = e["place"].split(",")[0].strip()
+    country = e["jur"].split(",")[-1].strip()
+    if not e.get("iso3"):
+        return "law name", '"' + e["law"].split(" of ")[0].split(",")[0].strip() + '" ' + LAW_WORDS, PLACE_MIN
+    if "(" in e["place"]:
+        return "country", NEWS_Q + ' "' + country + '"', COUNTRY_MIN
+    return "place", '"' + place.replace('"', "") + '" ' + LAW_WORDS, PLACE_MIN
+
+
 def main(old_dir, out_dir, with_press=True):
     run = json.load(open(os.path.join(out_dir, "rundowns.json"), encoding="utf-8"))
     prev_path = os.path.join(out_dir, "flags.json")
@@ -114,15 +127,7 @@ def main(old_dir, out_dir, with_press=True):
                     kept[r[2] or r[0]] = r
         rec = {"jur": e["jur"], "law": e["law"], "digest": digest, "checked": e.get("checked"),
                "new_laws": sorted(kept.values(), key=lambda r: r[1], reverse=True)}
-        place = e["place"].split(",")[0].strip()
-        country = e["jur"].split(",")[-1].strip()
-        if "(" in e["place"] or not e.get("iso3"):
-            rec["press_by"], q, need = "country", NEWS_Q + ' "' + country + '"', COUNTRY_MIN
-            if not e.get("iso3"):
-                q = '"' + e["law"].split(" of ")[0].split(",")[0].strip() + '" ' + LAW_WORDS
-                rec["press_by"], need = "law name", PLACE_MIN
-        else:
-            rec["press_by"], q, need = "place", '"' + place.replace('"', "") + '" ' + LAW_WORDS, PLACE_MIN
+        rec["press_by"], q, need = press_query(e)
         rec["press_q"] = q
         if with_press:
             if not first:

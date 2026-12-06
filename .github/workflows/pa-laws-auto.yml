@@ -1,0 +1,49 @@
+name: protected-land rundowns, automatic weekly update
+
+# The "Threat rundowns" row of invasion-of-nonhumans.html. Once a week, with
+# no person and no AI, pa-laws-src/auto_update.py writes pa-laws/auto.json:
+# headlines found since each rundown was last checked, laws newly catalogued
+# for its country (shown as automatic entries where no rundown covers them),
+# and source links that have stopped loading. It never changes a rundown's
+# text or rating. upkeep_queue.py then lists which rundowns are most overdue
+# for a re-read by hand (pa-laws/upkeep.json).
+
+on:
+  schedule:
+    - cron: "17 5 * * 3"        # Wednesdays
+  workflow_dispatch:
+  push:
+    paths:
+      - "pa-laws-src/auto_update.py"
+      - ".github/workflows/pa-laws-auto.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pa-laws-refresh
+  cancel-in-progress: false
+
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: headlines, new laws and dead links
+        run: python3 pa-laws-src/auto_update.py pa-laws
+      - name: which rundowns are most overdue
+        run: python3 pa-laws-src/upkeep_queue.py pa-laws 20 >> "$GITHUB_STEP_SUMMARY"
+      - name: commit
+        run: |
+          git config user.name  "pa-laws-bot"
+          git config user.email "pa-laws-bot@users.noreply.github.com"
+          git add pa-laws/auto.json pa-laws/upkeep.json
+          git diff --staged --quiet || git commit -m "protected-land rundowns: automatic weekly update $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push
