@@ -2579,27 +2579,35 @@
         `<div class="law-h">Set against it: ${esc(vs)}</div>` +
         (e.does_against ? `<p>${esc(e.does_against)}</p>` : `<div class="law-meta">What it has done so far is under "Threats so far" below.</div>`);
     }
-    // Round nh23 (asked 5 December): the row keeps moving without anyone
-    // writing. pa-laws/auto.json is remade weekly by a script (no person, no
-    // AI): headlines found since each rundown was last checked, laws newly
-    // catalogued for its country, and source links that have stopped loading.
+    // Round nh23 (asked 5 December): pa-laws/auto.json is remade weekly by a
+    // script (no person, no AI). Round nh24 (asked 5 December, later): what it
+    // collects is shown in the live feed row, not here; this row keeps the
+    // written text, each rundown's last-checked day and the marks on source
+    // links that have stopped loading.
     let LAW_DEAD = new Set();
     const autoDay = (d) => /^\d{8}$/.test(d || "") ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : (d || "");
-    function autoHtml(e) {
-      const a = e._auto;
-      if (!a || !((a.news || []).length || (a.laws || []).length)) return "";
-      return `<div class="law-h">New since this was last checked (collected automatically)</div>` +
-        `<div class="law-meta">Found by a weekly search of the press by ${esc(a.by || "place")}, and by a monthly check of the law catalogue for new laws whose titles repeat this law's number or name. Nobody has read any of it, some will be off-topic, and nothing written above has been changed to match it. Headlines drop off after a year.</div>` +
-        (a.laws || []).map(([n, y, u]) => `<div class="law-ev"><b>${esc(y || "law list")}</b> New in the law catalogue, naming this law: ${u ? link(u, n) : esc(n)}</div>`).join("") +
-        (a.news || []).map(([d, t, u]) => `<div class="law-ev"><b>${esc(autoDay(d))}</b> ${link(u, t)}</div>`).join("");
-    }
-    function addedHtml(list) {
-      if (!list.length) return "";
-      return `<div class="law-h">Added automatically from the law list, not written up</div>` +
-        `<div class="law-meta">Laws newly catalogued for this place (FAOLEX; Climate Change Laws of the World) whose titles name a protected area or public land, and which name none of the laws written up above. A script added them; nobody has read them, so there is no description and no rating. Each leaves after two years, or sooner if it is written up.</div>` +
-        list.map((a) => `<details class="law-e"><summary><i style="background:#8A8F98"></i><span>${esc(a.law)}</span><em>not rated</em></summary>` +
-          `<div class="law-meta">${esc(a.jur)}${a.year ? ` · ${esc(a.year)}` : ""} · added automatically on ${esc(a.seen)}</div>` +
-          `<div class="law-h">What this law does</div><div class="law-ev">Not written up. ${a.url ? link(a.url, "Open its record in the catalogue") : ""}</div></details>`).join("");
+    function autoBlock(iso, run, auto) {
+      const head = `<div class="law-h">New since each written rundown was last checked</div>`;
+      if (!run || !auto) return head + `<div class="note">The weekly automatic file could not be read just now.</div>`;
+      const A = auto.entries || {};
+      const item = ([d, t, u]) => `<div>${link(u, String(t).slice(0, 260))} <span class="law-y">${esc(autoDay(d))}</span></div>`;
+      const one = (e) => {
+        const a = A[e.id] || {}, news = a.news || [], laws = a.laws || [];
+        const on = news.filter((n) => n[3] !== false), off = news.filter((n) => n[3] === false);
+        const by = a.by === "place" ? `the place, ${e.place.split(",")[0]}` : (a.by === "law name" ? "the law's name" : "country");
+        return `<div class="law-ev"><b>${esc(e.law.slice(0, 140))}</b> <span class="law-y">rundown last checked ${esc(e.checked || "")} · press searched by ${esc(by)}</span></div>` +
+          laws.map(([n, y, u]) => `<div class="law-ev">Newly catalogued law whose title names this one: ${u ? link(u, n) : esc(n)} <span class="law-y">${esc(y || "")}</span></div>`).join("") +
+          `<div class="lst">${on.length ? on.map(item).join("") : `<div class="note">${news.length ? "No headline found names the place." : "No headlines found since the last check."}</div>`}` +
+          (off.length ? `<details class="law-more"><summary>${off.length} more that do not name the place (often off-topic)</summary>${off.map(item).join("")}</details>` : "") + `</div>`;
+      };
+      const all = run.entries || [], mine = all.filter((e) => e.iso3 === iso), intl = all.filter((e) => !e.iso3);
+      const added = (auto.added || []).filter((a) => a.iso3 === iso);
+      return head + `<div class="law-meta">A weekly script's findings, last run ${esc(auto.generated || "")}: headlines dated after each rundown's last check, and laws added to the catalogue since. No person and no AI has read them, and the rundowns' text and ratings have not been changed to match.</div>` +
+        (mine.length ? mine.map(one).join("") : `<div class="note">No rundown has been written for this country.</div>`) +
+        `<div class="law-h">Newly catalogued laws that name none of the written-up laws</div>` +
+        (added.length ? added.map((a) => `<div class="law-ev">${a.url ? link(a.url, a.law) : esc(a.law)} <span class="law-y">${esc([a.year, "catalogued by " + a.seen, "not written up, not rated"].filter(Boolean).join(" · "))}</span></div>`).join("")
+          : `<div class="note">None since the catalogue was last read (monthly).</div>`) +
+        (intl.length ? `<details class="law-more"><summary>International instruments: headlines since their rundowns were last checked</summary>${intl.map(one).join("")}</details>` : "");
     }
     function rundownHtml(e, scale) {
       const S = e.sources || [];
@@ -2618,7 +2626,7 @@
         `<div class="law-meta">${esc(e.jur)} · ${esc(e.level)}${e.year ? ` · since ${esc(e.year)}` : ""}</div>` +
         // Round nh22 (asked 5 December): every rundown carries the day it was
         // last read against its sources, and says so once that is a year old.
-        (e.checked ? `<div class="law-meta">Last checked against its sources: ${esc(e.checked)}.${(Date.now() - Date.parse(e.checked)) > 366 * 864e5 ? " That is over a year ago; what is pending may have been decided since. The live feed row has the newest bills and press." : ""}</div>` : "") +
+        (e.checked ? `<div class="law-meta">Last checked against its sources: ${esc(e.checked)}.${(Date.now() - Date.parse(e.checked)) > 366 * 864e5 ? " That is over a year ago; what is pending may have been decided since." : ""} What a weekly search has found since that day is in the row "Live feed", under this country.</div>` : "") +
         `<div class="law-meta">Why this law was chosen: ${e.why_law ? esc(e.why_law) : (WHY[e.kind] || WHY.system).replace(/^./, (m) => m.toUpperCase())}</div>` +
         lawDoes(e) +
         `<div class="law-h">How threatened this law is</div><div class="law-rate" style="border-color:${c[0]}"><b>${e.rating} of 5: ${esc(c[1])}.</b> ${esc(e.why)}</div>` +
@@ -2628,26 +2636,24 @@
         `<div class="law-h">People on record</div>${e.people.length ? e.people.map(([n, role, did, s]) => `<div class="law-ev"><b>${esc(n)}</b>, ${esc(role)}. ${esc(did)}${ref(s)}</div>`).join("") : `<div class="law-ev">No individual is named in the sources read for this entry.</div>`}` +
         ((e.watch || []).length ? `<div class="law-h">Offices and sectors to watch</div><div class="law-meta">Who holds the power to undo this law, and which industries press on it. Direction from how the law works, not a record of acts.</div>${e.watch.map(([n, why]) => `<div class="law-ev"><b>${esc(n)}</b>. ${esc(why)}</div>`).join("")}` : "") +
         (e.entities.length ? `<div class="law-h">Companies, agencies and other bodies</div>${e.entities.map(([n, did, s]) => `<div class="law-ev"><b>${esc(n)}</b>. ${esc(did)}${ref(s)}</div>`).join("")}` : "") +
-        autoHtml(e) +
-        `<div class="law-h">Sources</div><ol class="law-src">${S.map(([t, u]) => `<li>${link(u, t)}${LAW_DEAD.has(u) ? " (this page no longer loads; found by the weekly link check)" : ""}</li>`).join("")}</ol></details>`;
+        `<div class="law-h">Sources</div><ol class="law-src">${S.map(([t, u]) => `<li>${link(u, t)}${LAW_DEAD.has(u) ? " (did not load for the weekly link test, two weeks running; it may still open in a browser)" : ""}</li>`).join("")}</ol></details>`;
     }
     part({
-      id: "lawrun", sec: "pa", title: "Threat rundowns: the main law in each place, what it protects, how threatened it is (1 to 5) and who is undoing it",
-      copy: "Written from court filings, official registers and press reports. Each rundown shows the day it was last checked against its sources, and under it the headlines and new laws a weekly script has found since. Each sentence carries the number of its source. Each threat rating is for one law, not for the country.",
+      id: "lawrun", sec: "pa", title: "Threat rundowns, written and sourced by hand: the main law in each place, what it protects, how threatened it is (1 to 5) and who is undoing it",
+      copy: "Written from court filings, official registers and press reports. Each rundown shows the day it was last checked against its sources and does not change by itself; what has been found since is in the live feed row. Each sentence carries the number of its source. Each threat rating is for one law, not for the country.",
       about: `<p>How the laws were chosen: this row does not cover every law, and the choice is this map's own. In most places it is the law the protected-area, forest-reserve or public-land system itself rests on: the act that says how a park or reserve is made, what is banned inside it and who may shrink it. In a smaller number it is the law or decision behind one protected place, such as Lake Baikal, Ngorongoro or Yasuní. In a few it is not a protected-area law at all but the instrument that holds the land or is being used to open it, such as Fiji's mining act where no protected-area act exists, or Iceland's plan that sorts rivers between power and protection. Each entry says which of these it is, and the key counts them. Places were written up ten at a time from a fixed list, from court filings, official gazettes, parliament records and press. A law left out is not judged safe; every other law on record is in the row "The full list", which has no ratings.</p>
 <p>For each chosen law: what it does, a rating of how threatened it is, the threats so far, where it has been undone, reversed or re-enacted, what is coming, and the people, companies and agencies on record as having acted against it, each sentence with its source. The rating belongs to that one law, not to the country. A country is coloured by its highest-rated law; a dot marks the place an entry is about, or the capital where a law covers the whole country. Click a country or a dot, or choose from the list.</p>
 <p>The rating is this map's own reading of the record cited, on five steps: 5, being undone now (a repeal, cut or opening has been enacted or is in formal process); 4, under active attack (a bill, order, case or official proposal is pending); 3, contested (weakened and repaired in turn); 2, holding; 1, stable. People are named only for acts a source records: a signature, a sponsored bill, an order, a stated position. Nobody is named on a guess about what they might do. In place of a guess, each law lists the offices and sectors to watch: the positions that hold the power to undo it and the industries that press on it, whoever holds them.</p>
-<p>Keeping it current without anyone writing: once a week a script searches the press for every rundown, by its place or by country where the law covers the whole country, and lists the headlines dated after that rundown's last check under "New since this was last checked". Each month it also reads the law catalogue: a newly catalogued law whose title repeats the number or a distinctive word of a law written up here (as an amending law usually does) is listed under that rundown, and one that names none of them is shown on its own, with its title, year and link but no description and no rating. Each new law appears in one place only. The same script tests every source link and marks those that have stopped loading. No person and no AI reads any of this, so headlines can be off-topic and a new law can be filed under the wrong law or stand on its own when it belongs under one. The written account and the rating change only when someone rewrites the rundown, which moves its "last checked" date and clears the automatic list beneath it. Headlines drop off after a year and automatic law entries after two. A written rundown whose law is gone is moved by hand to <a href="${PAL}rundowns-archive.json" target="_blank" rel="noopener">the archive file</a> with the reason.</p>
+<p>This row is the written half. A rundown changes only when someone rewrites it, and it shows the day it was last checked against its sources, with a warning once that is over a year old. What a weekly script has found since that day (headlines, and laws newly added to the catalogue) is not shown here but in the row "Live feed", under the same country. The one automatic mark in this row is on source links: the script tests every link weekly and a link that has failed two weeks running is marked as not loading for the test. A few sites turn scripts away and still open in a browser, so the mark means look, not gone. A rundown whose law is gone is moved by hand to <a href="${PAL}rundowns-archive.json" target="_blank" rel="noopener">the archive file</a> with the reason.</p>
 <p>A country left grey has no rundown yet. Protection already taken away, whichever law it was under, is in its own row, "Protected areas downgraded, downsized or degazetted, 1892 to 2021 (PADDDtracker)".</p>`,
       async build(p) {
         const [d, names] = await Promise.all([json(PAL + "rundowns.json"), countries()]);
         p.d = d; p.names = names;
         const E = d.entries || [];
-        // the weekly automatic file; the row works without it
+        // the weekly automatic file, read here only for the source links
+        // that have stopped loading; the row works without it
         const auto = await json(PAL + "auto.json").catch(() => null) || {};
-        p.auto = auto;
         LAW_DEAD = new Set(auto.dead || []);
-        for (const e of E) e._auto = (auto.entries || {})[e.id] || null;
         const top = {};
         for (const e of E) if (e.iso3) top[e.iso3] = Math.max(top[e.iso3] || 0, e.rating);
         const fill = ["match", ["get", "iso3"]];
@@ -2680,7 +2686,7 @@
         const kn = (k) => E.filter((e) => (e.kind || "system") === k).length;
         keyBox(p).innerHTML = keyHtml([["", "how threatened each law is, this map's reading; a country takes the colour of its highest-rated law", "h"]].concat(counts, [["#3A4350", "no rundown written yet"]])) +
           `<div class="nh-note">Which law was written up: in ${kn("system")} entries the law the protected-area, forest-reserve or public-land system rests on; in ${kn("area")} the law or decision behind one protected place; in ${kn("other")} another instrument that holds the land or is being used to open it; ${kn("international")} are international.</div>`;
-        stateOf(p, `${E.length} laws in ${jur.length} jurisdictions, newest check ${d.compiled}${auto.generated ? `; automatic headlines and links updated ${auto.generated}` : ""}`);
+        stateOf(p, `${E.length} laws in ${jur.length} jurisdictions, newest check ${d.compiled}${auto.generated ? `; source links tested ${auto.generated}` : ""}`);
       },
       box(f) {
         const E = this.d.entries, q = f.properties || {};
@@ -2696,10 +2702,9 @@
           list.forEach((x, i) => { x._open = list.length === 1 && i === 0; });
           title = q.name || this.names[iso] || iso;
         }
-        const added = iso ? ((this.auto || {}).added || []).filter((a) => a.iso3 === iso) : [];
         return `<div class="nh-law"><h3>${esc(title)}</h3><div class="src">Threat rundowns of chosen laws; each shows the day it was last checked</div>` +
           (list.length ? `<div class="law-meta">${list.length === 1 ? "One law is" : `${list.length} laws are`} written up here, and each entry says why that law was chosen. Each threat rating is for that law alone${iso ? "; the map colours the country by its highest" : ""}. Every other law here is in the row "The full list".</div>` + list.map((e) => rundownHtml(e, this.d.scale)).join("")
-            : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "The full list", and new bills, rules and press in the row "Live feed".</div>`) + addedHtml(added) + `</div>`;
+            : `<div class="note">No rundown has been written for this jurisdiction yet. Its laws are listed in the row "The full list", and new bills, rules and press in the row "Live feed".</div>`) + `</div>`;
       },
       wire(holder) {
         if (!holder.querySelector(".nh-law")) return;
@@ -2907,24 +2912,37 @@
     }
     const NEWS_Q = `("national park" OR "protected area" OR "nature reserve" OR "public land" OR "wildlife sanctuary") (law OR bill OR decree OR court OR repeal OR degazette OR mining)`;
     part({
-      id: "lawlive", sec: "pa", live: true, title: "Live feed: the newest bills, government rules, threats and press reports on protected and public lands, read when you click a country",
-      about: `<p>Click a country for what is in motion there: new law, and the threats to protected land that reach a register or the press. Every country gets the press. Seven also get their own register, read at the moment of the click: the United States (the Federal Register's rules, proposed rules, notices and presidential documents), Brazil (the Chamber of Deputies' bills), the United Kingdom (Acts and statutory instruments on legislation.gov.uk), Ireland (bills before the Oireachtas), Sweden (bills, motions and committee reports in the Riksdag), the Netherlands (bills, motions and government letters in the Tweede Kamer) and Switzerland (business before the Federal Assembly). Four more registers refuse requests from a web page, so a job reads them once a week and the box shows that copy with its date: the UK Parliament's bills, Canada's, Norway's and Chile's. Each register is searched for a short list of kinds of protected or public land in its own language; choose one kind, or "all of these" to merge them, newest first.</p>
+      id: "lawlive", sec: "pa", live: true, title: "Live feed: what is new since the rundowns were written. Bills, government rules, newly catalogued laws and press for each country, collected automatically and read by no one",
+      about: `<p>This row is the automatic half of the legal threats; the row "Threat rundowns" is the written half. Nothing here is read, chosen or checked by a person or an AI.</p>
+<p>New since each written rundown was last checked: once a week a script searches the press for every rundown, by its place or by country where the law covers the whole country, and keeps the headlines dated after that rundown's last check (the ten newest, none older than a year). Headlines that name the place are listed; the rest are folded under them. Once a month it also reads the law catalogue: a newly catalogued law whose title repeats the number or a distinctive word of a written-up law, as an amending law usually does, is listed under that law, and one that names none of them is listed on its own with no description and no rating, for two years or until it is written up.</p>
+<p>Pitfalls. A headline is a search result, not a finding: it can be off-topic, wrong, or about another place with the same name, and nobody has opened it. The weekly search is in English, so most coverage in other languages is missed, and a place whose name is written in another script will find nothing that "names the place". A new law is matched by number or word only: an amendment that does not cite the law's number will stand on its own, and a law that happens to repeat a word will sit under the wrong one. The catalogues run a year or more behind and hold little state or local law, so "nothing new" does not mean nothing happened. Nothing in this row changes a rundown's text or its rating; a rating can be out of date while the headlines under it are new.</p>
+<p>Click a country for what is in motion there: new law, and the threats to protected land that reach a register or the press. Every country gets the press. Seven also get their own register, read at the moment of the click: the United States (the Federal Register's rules, proposed rules, notices and presidential documents), Brazil (the Chamber of Deputies' bills), the United Kingdom (Acts and statutory instruments on legislation.gov.uk), Ireland (bills before the Oireachtas), Sweden (bills, motions and committee reports in the Riksdag), the Netherlands (bills, motions and government letters in the Tweede Kamer) and Switzerland (business before the Federal Assembly). Four more registers refuse requests from a web page, so a job reads them once a week and the box shows that copy with its date: the UK Parliament's bills, Canada's, Norway's and Chile's. Each register is searched for a short list of kinds of protected or public land in its own language; choose one kind, or "all of these" to merge them, newest first.</p>
 <p>Off-topic results. Every search here is by keyword: it finds the words, not the subject, so some results have nothing to do with protected land (a UK flying restriction over a "wildlife park", a Swedish budget motion that mentions a national park once). Nothing a register returns is thrown away. Where a register searches whole documents, results with the words in the title or summary are listed first and the rest are folded under them. That is why the US Federal Register's Notices of Inventory Completion now sit in the folded part: they are signed by the National Park Service, so "national park" finds them, but they concern Native American remains and objects held by museums. The weekly registers and the UK, Dutch and Swiss ones are matched on titles only.</p>
 <p>For every country, the last three months of press coverage of laws, bills, decrees and court cases on protected areas and public land comes from GDELT, which reads news in over 65 languages. GDELT turns away busy connections and can take a while; the box asks it up to three times, and meanwhile shows a weekly copy of the last 30 days' Google News headlines naming the country with a national park, protected area, nature reserve, public land or wildlife sanctuary, which stays if GDELT returns nothing.</p>
 <p>Limits. No worldwide live register of bills exists. Outside these eleven registers a bill the press has not covered will not appear; other parliaments' bill trackers are linked from the box where this map knows one.</p>
 <p>Sources: US Office of the Federal Register (federalregister.gov API); Câmara dos Deputados, Dados Abertos; legislation.gov.uk (The National Archives); Houses of the Oireachtas Open Data API; Sveriges riksdag, öppna data; Tweede Kamer, Open Data Portaal; Swiss Parliament web services; UK Parliament Bills API; Parliament of Canada, LEGISinfo; Stortinget, data.stortinget.no; Cámara de Diputadas y Diputados de Chile, datos abiertos; the GDELT Project, DOC 2.0 API; Google News RSS (the weekly copy).</p>`,
       async build(p) {
-        p.names = await countries();
+        // the written rundowns and the weekly automatic file, for the box's
+        // first block; the registers and press work without them
+        [p.names, p.run, p.auto] = await Promise.all([countries(), json(PAL + "rundowns.json").catch(() => null), json(PAL + "auto.json").catch(() => null)]);
         addLayer(p, { id: "lawlive-fill", type: "fill", source: "countries", paint: { "fill-color": ["match", ["get", "iso3"], READ, RAMP7[3], "#3A4350"], "fill-opacity": ["match", ["get", "iso3"], READ, 0.5, 0.14] } }, firstAbove());
         addLayer(p, { id: "lawlive-edge", type: "line", source: "countries", paint: { "line-color": EDGE, "line-width": 0.6, "line-opacity": 0.8 } });
         keyBox(p).innerHTML = keyHtml([[RAMP7[3], `its own register of bills or rules is read, with the press (${READ.length} countries: ${Object.keys(FEEDS).length} live, ${WEEKLY.length} more from a weekly copy)`], ["#3A4350", "every other country: press coverage, read when clicked"]]);
-        stateOf(p, `click any country: press for all, own registers for ${READ.length}; read at the moment of the click`);
+        stateOf(p, `click any country: press for all, own registers for ${READ.length}, read at the moment of the click${p.auto && p.auto.generated ? `; headlines and new laws since each rundown's last check, copied ${p.auto.generated}` : ""}`);
       },
       box(f) {
         const q = f.properties || {}, iso = q.iso3, name = q.name || this.names[iso] || iso;
         const feeds = FEEDS[iso] || [];
-        return `<div class="nh-law" data-live="${esc(iso)}" data-name="${esc(name)}"><h3>${esc(name)}: newest bills, rules and press</h3><div class="src">Read live at ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC</div>` +
-          `<div class="law-meta">Everything here is found by keyword, so some results are off-topic. Results with the words in the title or summary come first; ones that match only in the body text are folded under them.</div>` +
+        return `<div class="nh-law" data-live="${esc(iso)}" data-name="${esc(name)}"><h3>${esc(name)}: newest bills, rules, laws and press</h3><div class="src">Registers and GDELT read live at ${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC; the first block is a weekly copy</div>` +
+          `<div class="law-meta">Everything here is found by keyword and read by no one, so some results are off-topic. Results with the words in the title or summary come first; ones that match only in the body text are folded under them.</div>` +
+          `<details class="law-more"><summary>Pitfalls: how this box can mislead</summary>` +
+          [`A headline is a search result, not a finding. Nobody has opened it; it can be off-topic or about another place with the same name.`,
+            `The weekly headline search is in English. Coverage in other languages is mostly missed; the GDELT block lower down reads more languages.`,
+            `A newly catalogued law is filed under a written-up law only if its title repeats that law's number or a distinctive word. An amendment that does not cite the number will be listed on its own; a law that repeats a word by chance will sit under the wrong one.`,
+            `The law catalogues run a year or more behind and hold little state or local law. "Nothing new" here does not mean nothing happened.`,
+            `Only eleven countries have a register of bills or rules read here. Elsewhere a bill the press has not covered will not appear.`,
+            `Nothing here changes a rundown. Its text and rating stay as written until someone rewrites it, so a rating can be out of date while the headlines are new.`].map((t) => `<div class="law-ev">${t}</div>`).join("") + `</details>` +
+          autoBlock(iso, this.run, this.auto) +
           feeds.map((fd, i) => `<div class="law-h">${esc(fd.name)}</div><label class="law-pick">About <select data-feed="${i}"><option value="*">all of these</option>${fd.terms.map((t) => `<option>${esc(t)}</option>`).join("")}</select></label><div class="lst" data-feed-out="${i}"><div class="note">reading…</div></div>`).join("") +
           `<div data-reg></div>` +
           ((OTHER_TRACKERS[iso] || []).length ? `<div class="law-h">Bill trackers to open</div>${OTHER_TRACKERS[iso].map(([t, u]) => `<div class="law-ev">${link(u, t)}</div>`).join("")}` : "") +
@@ -3026,7 +3044,7 @@
             `<p class="nh-note">Counted from this map's own rows when this note opens: laws from FAOLEX and Climate Change Laws of the World, removals from PADDDtracker (to 2021; its ${num(D.meta.outlines)} outline-only events are not counted). Both under-count: catalogues lag by a year or more, hold little state, provincial or local law, and PADDDtracker's events cluster in the countries that have been studied most closely. Read the table as a floor.</p>`;
         } catch (e) { done = false; out.innerHTML = `<div class="nh-note">Could not be worked out just now: ${esc(e.message)}. Close and open this note to try again.</div>`; }
       });
-      el.open = true;      // shown open (round nh18, asked 3 December)
+      // closed until opened (round nh24, asked 5 December; it was open from round nh18)
     })();
 
     const api = {

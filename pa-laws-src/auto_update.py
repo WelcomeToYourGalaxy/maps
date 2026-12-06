@@ -3,11 +3,14 @@
 
 Run once a week by .github/workflows/pa-laws-auto.yml. No AI and no person
 is involved, so it never changes a rundown's text or rating. It writes
-pa-laws/auto.json, which the map reads beside rundowns.json:
+pa-laws/auto.json, which the map shows in its "Live feed" row (the dead
+links are marked in the "Threat rundowns" row):
 
   news    for each rundown, headlines found since the rundown was last
           checked (same search as flag_rundowns.py: GDELT, or Google News
           when GDELT refuses). Kept: the 10 newest, none older than a year.
+          A place search's headlines carry true or false for whether the
+          title names the place; the map folds the false ones.
   laws    laws newly catalogued for a country (from flags.json, made
           monthly) whose title repeats the number or a distinctive name of
           one of that country's written-up laws, filed under that rundown.
@@ -17,9 +20,10 @@ pa-laws/auto.json, which the map reads beside rundowns.json:
           An entry leaves after two years, or as soon as a written rundown
           cites its record.
   dead    source links that answered "not found" or "gone", or whose site
-          no longer exists, on two runs in a row. The map marks them. A
-          site that merely refuses scripts (403, 429, timeouts) is not
-          counted.
+          no longer exists, and still do a week later. The map marks them
+          as not loading for the test, since a few sites answer "not found"
+          to scripts and still open in a browser. A site that refuses
+          scripts outright (403, 429, timeouts) is not counted.
 
 Nobody reads the headlines. Some will be off-topic; the map says so.
 
@@ -53,6 +57,8 @@ conserving environment environmental heritage monument monuments sanctuary sanct
 coastal maritime water waters wetland wetlands game hunting fishing fisheries amendment amending amended
 establishing establishment declaring designation management general special the and for with from that
 this its their our concerning respecting relating certain other""".split())
+
+PLACE_GENERIC = set("lake mount mountain mountains hills range valley river island islands region district province county coast coastal plain north south east west central northern southern eastern western upper lower great near edge deposit mine".split())
 
 NUM = re.compile(r"""(?x)
     \b\d{1,3}[-‑/]?(?:FZ|FL|FKZ|ФЗ)\b              # 33-FZ
@@ -139,7 +145,13 @@ def main(d, with_press=True, with_links=True, only=None):
                 rec["asked"] = was.get("asked")
         else:
             rec["asked"] = was.get("asked")
-        rec["news"] = sorted(rec["news"], reverse=True)[:NEWS_KEEP]
+        # A place search often returns strays (a school fixture, another town
+        # of the same name). Each headline of a place search is marked with
+        # whether its title names the place; the map lists those and folds
+        # the rest under them. Nothing is thrown away.
+        words = [w.lower() for w in re.findall(r"[^\W\d_]{4,}", e["place"], re.UNICODE) if w.lower() not in GENERIC and w.lower() not in PLACE_GENERIC]
+        rec["news"] = [[n[0], n[1], n[2]] + ([any(w in n[1].lower() for w in words)] if by == "place" and words else []) for n in rec["news"]]
+        rec["news"] = sorted(rec["news"], key=lambda n: n[:3], reverse=True)[:NEWS_KEEP]
         rec["laws"] = []
         out["entries"][e["id"]] = rec
 
@@ -182,9 +194,13 @@ def main(d, with_press=True, with_links=True, only=None):
         urls = sorted(cited)[: only * 10 if only else None]
         with concurrent.futures.ThreadPoolExecutor(16) as pool:
             states = dict(zip(urls, pool.map(link_state, urls)))
-        streak = prev.get("link_fail", {})
-        out["link_fail"] = {u: streak.get(u, 0) + 1 for u, s in states.items() if s == "dead"}
-        out["dead"] = sorted(u for u, n in out["link_fail"].items() if n >= 2)
+        # link_fail holds the day a link first failed. It is marked only when it
+        # is still failing a week or more later, so two runs on one day (a push
+        # starts a run) cannot mark anything.
+        first = {u: (d if isinstance(d, str) else today.isoformat()) for u, d in prev.get("link_fail", {}).items()}
+        out["link_fail"] = {u: first.get(u, today.isoformat()) for u, st in states.items() if st == "dead"}
+        week_ago = (today - datetime.timedelta(days=6)).isoformat()
+        out["dead"] = sorted(u for u, d in out["link_fail"].items() if d <= week_ago)
     else:
         out["link_fail"], out["dead"] = prev.get("link_fail", {}), prev.get("dead", [])
 
