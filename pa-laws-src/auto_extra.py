@@ -2,7 +2,7 @@
 """Helpers for auto_update.py: searches in the country's own language, words
 that suggest a decision, archived copies of failing links, and the feed.
 No person and no AI is involved in any of it."""
-import datetime, email.utils, json, re, urllib.error, urllib.parse, urllib.request
+import datetime, email.utils, json, re, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
@@ -137,8 +137,15 @@ def local_query(e, by, place_words, place_local=None):
 def google_news(query, ed):
     url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query + " when:30d") + "&" + ed
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        text = r.read().decode("utf-8", "replace")
+    for attempt in (1, 2, 3):                   # "too many requests" is asked again after a wait, twice
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                text = r.read().decode("utf-8", "replace")
+            break
+        except urllib.error.HTTPError as err:
+            if err.code != 429 or attempt == 3:
+                raise
+            time.sleep(60 * attempt)
     out = []
     for it in ET.fromstring(text).iter("item"):
         d = email.utils.parsedate_to_datetime(it.findtext("pubDate")).strftime("%Y%m%d") if it.findtext("pubDate") else ""
