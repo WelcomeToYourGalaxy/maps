@@ -1216,3 +1216,44 @@ data/events23.js adds six accounts from the sweep's thinnest regions and periods
 - mvaudit/cand.js: the candidate-change reader, kept in the repo from now on.
 - tests/t33.js (new, a copy of t32 for the new ids); pictures in tests/r99_*.png. Tests t2 (233 accounts, 1,109 entries opened, no
   errors), t20 (run alone; every account has its scene line), t21, t24 and t33 pass.
+
+## Round 100: widening the map, eleventh batch
+
+data/events24.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 239 in all:
+- maccabees: Modi'in (167 BCE), the hill war, Jerusalem retaken and the altar rededicated (164), Beth Zechariah, Elasa (160); Jonathan,
+  Simon, the Akra (141), Simon's murder (134); John Hyrcanus's conquests (Madaba, Idumea, Gerizim), Aristobulus I, Alexander Jannaeus
+  (Gadara, Gaza, the 800 crucified), Salome Alexandra, Pompey's siege (63 BCE) (revolt). Three tracks. Tied to -126 Judea from the Seleucid
+  Empire, -126 Judea from the Nabataeans, -110 and -91 Judea from the Seleucid Empire. Left out: -144 and -91 from the Nabataeans (d), -66
+  (a Seleucid gain from Judea that the note says never happened). No state falls (Judea runs on in the border data to 5 CE).
+- clovis_franks: Tournai (481), Soissons (486), Paris; Tolbiac and the baptism at Reims (496, with the later dating of about 508 noted),
+  Dijon (500); Vouillé (507), Toulouse, Arles, the consulship at Tours (508), Cologne (509), Orléans and his death (511) (conquest). Three
+  tracks. Tied to 490 Soissons, 500 Alamannia, 510 the Ripuarian Franks and 510 the Visigothic Kingdom. Left out: 510 the Kingdom of the
+  Franks from the Salian Franks (his own kingdom under a new name). Brings down the Kingdom of Soissons (486) and the Ripuarian Franks (509).
+- mongol_korea: the Yalu (26 August 1231), Kuju, Kaegyong; Ganghwa (1232), Buinsa burned, Saritai killed at Cheoin (16 December 1232); the
+  Tripitaka carved, Hwangnyongsa burned, Chungju, Jalairtai's 206,800 captives (1254), Ssangseong, Choe Ui killed (1258); the return to the
+  mainland, Jindo, Hangpaduri and Jeju (1273) (conquest). Three tracks. Tied to 1260 the Mongol Empire from Goryeo (also held by
+  mongol_song). No state falls (Goryeo became a vassal).
+- pueblo_revolt: Treviño's arrests (1675), Popé, the knotted cords, the rising of 10 August 1680, the siege of Santa Fe, Otermín's
+  retreat to El Paso; Isleta burned (1681), Zia, Vargas in 1692 and 1693, the rising of 1696 (revolt). Two tracks. No border changes
+  (the border data has none in New Mexico in these years); evmv entry empty. No state falls.
+- mahdist_sudan: Aba (1881), Jebel Qadir, El Obeid (January 1883), Shaykan, El Teb, the siege and fall of Khartoum (26 January 1885), the
+  Mahdi's death; Gallabat and Yohannes IV (March 1889), Toski, the famine; Wadi Halfa, Dongola (1896), Abu Hamed, the Atbara, Kerreri
+  (2 September 1898), Fashoda, Umm Diwaykarat (November 1899) (revolt). Three tracks. Tells what egypt_sudan does not (it ends with
+  Khartoum in 1885). Tied to 1890 the Mahdist State from British Africa (l; the right loser is Egypt) and 1898 and 1900 British Africa from
+  the Mahdist State (both also held by scramble_africa). Left out: 1895 (d), 1900 the Lado Enclave (l, a lease). Brings down the Mahdist
+  State (1898).
+- sri_lanka_war: Thirunelveli and Black July (1983), the Indo-Sri Lanka accord (29 July 1987), the Indian army in Jaffna, its withdrawal
+  (March 1990); Rajiv Gandhi (21 May 1991), Premadasa (1993), Jaffna retaken (December 1995), the Central Bank bomb (1996), Elephant
+  Pass (2000), the ceasefire (22 February 2002); Kilinochchi and Mullaitivu (January 2009), the no fire zone, Nandikadal (18 May 2009),
+  the camps (civil). Three tracks. No border changes (the border data has none in Sri Lanka in these years); evmv entry empty.
+- Kinds, figures (EFIG: swordman, swordman, cavalry, bowman, camel, rifleman), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border data's names, every
+  from/to link and scene mark against the ids and stops.
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events24.js. Present-day sentences looked up: the 22nd Maccabiah (opened
+  1 July 2026, a year late), the 1996 papal mass at Reims, the Hangpaduri site and Jeju's horses, the Po'pay statue (2005), the Vargas
+  and Oñate statues (2020, 2023, the Oñate statue in storage), the Khalifa House Museum looted, the Sudan war in November 2026, Sadiq
+  al-Mahdi (died 2020), Chemmani (574 remains by the interim report of October 2026), the provincial council elections not held in 2026,
+  the main Tamil party's statement of 2026.
+- tests/t34.js (new, a copy of t33 for the new ids); pictures in tests/r100_*.png. Tests t2 (239 accounts, 1,115 entries opened, no
+  errors), t20 (crashed the headless browser on its first run, passed on the second, run alone), t21, t24 and t34 pass.
