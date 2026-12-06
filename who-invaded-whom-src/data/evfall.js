@@ -5,6 +5,8 @@
    seq: true marks an account that is a run of places falling, not one body of people moving (the Bronze Age collapse): it is drawn as
    ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
 WI.evfall = {
+clovis_franks: { falls: [{ s: "Kingdom of Soissons", y: 486, t: "Clovis beats Syagrius, the last Roman ruler in northern Gaul, and takes his land" }, { s: "Ripuarian Franks", y: 509, t: "Clovis has the king of Cologne killed and takes his kingdom" }] },
+mahdist_sudan: { falls: [{ s: "Mahdist State", y: 1898, t: "Kitchener's army destroys the Khalifa's army at Omdurman; the Khalifa is killed a year later" }] },
 zhou_shang: { falls: [{ s: "Shang Dynasty", y: -1046, t: "King Wu takes the Shang capital, and the last Shang king dies in his burning palace" }] },
 majapahit_java: { falls: [{ s: "Singhasari", y: 1292, t: "Jayakatwang of Kediri kills King Kertanagara and takes his capital; the Mongols and Raden Wijaya then destroy Jayakatwang" }] },
 asante_wars: { falls: [{ s: "Ashanti Empire", y: 1896, t: "British troops enter Kumasi and exile King Prempeh I; Britain annexes Asante in 1902" }] },
