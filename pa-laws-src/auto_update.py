@@ -8,12 +8,14 @@ pa-laws/auto.json, which the map reads beside rundowns.json:
   news    for each rundown, headlines found since the rundown was last
           checked (same search as flag_rundowns.py: GDELT, or Google News
           when GDELT refuses). Kept: the 10 newest, none older than a year.
-  laws    for each rundown, laws that have appeared on its country's list
-          since it was last checked (from flags.json, made monthly).
-  added   laws newly catalogued for a country that no rundown covers. The
-          map shows each as an automatic entry: its title, year and link,
-          with no description and no rating. One leaves after two years, or
-          as soon as a written rundown cites its record.
+  laws    laws newly catalogued for a country (from flags.json, made
+          monthly) whose title repeats the number or a distinctive name of
+          one of that country's written-up laws, filed under that rundown.
+  added   newly catalogued laws that name none of them, each shown on the
+          map as an entry of its own: title, year and link, with no
+          description and no rating. Each new law appears in one place only.
+          An entry leaves after two years, or as soon as a written rundown
+          cites its record.
   dead    source links that answered "not found" or "gone", or whose site
           no longer exists, on two runs in a row. The map marks them. A
           site that merely refuses scripts (403, 429, timeouts) is not
@@ -30,6 +32,53 @@ import flag_rundowns as F
 
 NEWS_KEEP, NEWS_DAYS, ADDED_DAYS = 10, 365, 730
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+
+
+# Matching a newly catalogued law to a rundown, with nobody reading it.
+# A catalogue title counts as being about a rundown's law when it repeats
+# that law's number (an amending law nearly always does: "Lei 14.285 ...
+# altera a Lei no 12.651") or a distinctive word from its title ("Baikal",
+# "Ngorongoro", "Specially"). Words that name a kind of protected place or a
+# kind of instrument are too common to match on, so they are ignored, and
+# only laws of the same country are compared. A law that matches nothing
+# becomes an entry of its own, so each appears in one place only. The match
+# is crude: a miss gives a law its own entry, a false hit files it under the
+# wrong law, and both are labelled on the map as automatic.
+GENERIC = set("""act law laws decree decrees decreto order orders ordinance regulation regulations rule rules
+code statute bill chapter article section schedule part title ley lei loi legge gesetz zakon
+national state public federal provincial regional local municipal park parks parque parc reserve reserves
+reserved forest forests forestry protected protection protecting natural nature area areas zone zones
+land lands landscape territory territories site sites wildlife wild fauna flora species conservation
+conserving environment environmental heritage monument monuments sanctuary sanctuaries wilderness marine
+coastal maritime water waters wetland wetlands game hunting fishing fisheries amendment amending amended
+establishing establishment declaring designation management general special the and for with from that
+this its their our concerning respecting relating certain other""".split())
+
+NUM = re.compile(r"""(?x)
+    \b\d{1,3}[-‑/]?(?:FZ|FL|FKZ|ФЗ)\b              # 33-FZ
+  | \b\d{1,3}\.\d{3}(?:\.\d{3})?\b                      # 12.651, 22.351
+  | \b\d{1,3}/L[-‑]?\d{3}\b                        # 04/L-087
+  | \b\d{1,4}/\d{2,4}\b                                 # 364/2019, 22-07
+  | \bcap\.?\s?\d{1,4}\b                                # Cap. 284
+  | \b\d{1,3}\s?U\.?\s?S\.?\s?C\.?\s?§?\s?\d{3,6}\b  # 54 U.S.C. 320301
+  | \bno\.?\s?\d{2,7}\b                                 # No. 1096223
+""", re.I)
+
+FLAT = re.compile(r"[\s‑§]")
+
+
+def keys_of(law):
+    """(number keys, word keys) for one rundown's law title."""
+    head = law.split(", against ")[0]
+    nums = {FLAT.sub("", m.group(0)).lower() for m in NUM.finditer(head)}
+    words = re.findall(r"[^\W\d_]{5,}", head, re.UNICODE)
+    names = {w.lower() for w in words if w.lower() not in GENERIC}
+    return nums, names
+
+
+def matches(title, nums, names):
+    t = title.lower()
+    return any(n in FLAT.sub("", t) for n in nums) or any(n in t for n in names)
 
 
 def norm(t):
@@ -91,8 +140,27 @@ def main(d, with_press=True, with_links=True, only=None):
         else:
             rec["asked"] = was.get("asked")
         rec["news"] = sorted(rec["news"], reverse=True)[:NEWS_KEEP]
-        rec["laws"] = [[r[0][:240], r[1], r[2]] for r in flags.get(e["id"], {}).get("new_laws", [])][:20]
+        rec["laws"] = []
         out["entries"][e["id"]] = rec
+
+    # 2. each newly catalogued law goes under the rundown whose law it names,
+    #    or, naming none of them, becomes an entry of its own
+    fresh = {}
+    for e in E:
+        for name, year, url in flags.get(e["id"], {}).get("new_laws", []):
+            fresh.setdefault(url or name, [name, year, url, e.get("iso3"), e["jur"]])
+    keyed = [(e, *keys_of(e["law"])) for e in E]
+    unmatched = []
+    for name, year, url, iso3, jur in fresh.values():
+        hit = [e["id"] for e, nums, names in keyed
+               if (e.get("iso3") or None) == iso3 and matches(name, nums, names)]
+        if hit:
+            for i in hit:
+                out["entries"][i]["laws"].append([name[:240], year, url])
+        else:
+            unmatched.append([name, year, url, iso3, jur])
+    for r in out["entries"].values():
+        r["laws"] = r["laws"][:20]
 
     # 2. newly catalogued laws that no rundown covers
     cited = {u for e in E for _, u in e["sources"]}
@@ -101,11 +169,10 @@ def main(d, with_press=True, with_links=True, only=None):
         if e.get("iso3") and e["level"] == "National":
             jur_of.setdefault(e["iso3"], e["jur"])
     added = {a["url"] or a["law"]: a for a in prev.get("added", [])}
-    for e in E:
-        if not e.get("iso3"):
-            continue
-        for name, year, url in flags.get(e["id"], {}).get("new_laws", []):
-            added.setdefault(url or name, {"iso3": e["iso3"], "jur": jur_of.get(e["iso3"], e["jur"]), "law": name[:300], "year": year, "url": url, "seen": today.isoformat()})
+    for name, year, url, iso3, jur in unmatched:
+        if iso3:
+            added.setdefault(url or name, {"iso3": iso3, "jur": jur_of.get(iso3, jur), "law": name[:300],
+                                           "year": year, "url": url, "seen": today.isoformat()})
     cut_added = (today - datetime.timedelta(days=ADDED_DAYS)).isoformat()
     out["added"] = sorted((a for a in added.values() if a["seen"] >= cut_added and a["url"] not in cited),
                           key=lambda a: (a["iso3"], a["seen"], a["law"]))
