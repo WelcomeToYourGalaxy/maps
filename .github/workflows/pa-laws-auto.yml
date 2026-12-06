@@ -6,7 +6,9 @@ name: protected-land rundowns, automatic weekly update
 # for its country (shown as automatic entries where no rundown covers them),
 # and source links that have stopped loading (with the Internet Archive's
 # copy where there is one). It also writes pa-laws/feed.xml, an Atom feed of
-# the newest findings. It never changes a rundown's
+# the newest findings; pa-laws/place_names.json, each place's name in the
+# country's own script (Wikidata); and pa-laws/archive.json, a saved copy at
+# the Internet Archive for every source page, asking for 40 more each run. It never changes a rundown's
 # text or rating. upkeep_queue.py then lists which rundowns are most overdue
 # for a re-read by hand (pa-laws/upkeep.json).
 
@@ -30,7 +32,7 @@ concurrency:
 jobs:
   auto:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,7 +48,14 @@ jobs:
         run: |
           git config user.name  "pa-laws-bot"
           git config user.email "pa-laws-bot@users.noreply.github.com"
-          git add pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml
+          # The files are set aside, the branch is moved to whatever main is
+          # now, and the files are put back: a push made while this job ran
+          # cannot then collide with it (a rebase did, on 6 December).
+          mkdir -p "$RUNNER_TEMP/out"
+          cp pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml pa-laws/archive.json pa-laws/place_names.json "$RUNNER_TEMP/out/"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+          cp "$RUNNER_TEMP/out/"* pa-laws/
+          git add pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml pa-laws/archive.json pa-laws/place_names.json
           git diff --staged --quiet || git commit -m "protected-land rundowns: automatic weekly update $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push

@@ -63,7 +63,7 @@ def main(atlas, out):
     meta["regionOf"] = {k: regions.get(k, "Other") for k in meta["nat"]}
     os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, "*.json")):
-        if os.path.basename(old) in ("press.json", "auto.json", "upkeep.json"):   # kept by the weekly jobs
+        if os.path.basename(old) in ("press.json", "auto.json", "upkeep.json", "archive.json", "place_names.json"):   # kept by the weekly jobs
             continue
         os.remove(old)
     for iso3, d in by_country.items():

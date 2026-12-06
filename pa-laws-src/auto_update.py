@@ -20,11 +20,15 @@ links are marked in the "Threat rundowns" row):
           An entry leaves after two years, or as soon as a written rundown
           cites its record.
   archived  the Internet Archive's saved copy of each failing link, if any.
+            pa-laws/archive.json holds a copy's address for every source:
+            each run looks pages up and asks the Archive to save up to 40
+            that have none.
+  pa-laws/place_names.json holds each place's name in the country's own
+  script, from Wikidata, for searches in Russian, Arabic, Chinese and so on.
   newest  the 40 newest findings across all countries; feed.xml holds 100
           as an Atom feed anyone can subscribe to.
-  Rundowns in Spanish-, Portuguese-, French-, German-, Italian- and
-  Indonesian-speaking countries are searched a second time in that
-  language (auto_extra.py). Headlines carry any words that suggest a
+  Rundowns in 119 countries are searched a second time in the country's
+  own language, 30 languages in all (auto_extra.py). Headlines carry any words that suggest a
   decision ("repeal", "ruling", "aprueba").
   dead    source links that answered "not found" or "gone", or whose site
           no longer exists, and still do a week later. The map marks them
@@ -129,6 +133,19 @@ def main(d, with_press=True, with_links=True, only=None):
     out = {"generated": today.isoformat(), "entries": {}, "added": [], "dead": [], "link_fail": {},
            "note": "Made by pa-laws-src/auto_update.py with no person or AI reading anything. Headlines are search results, not findings."}
 
+    # 0. each place's name in the country's own script, from Wikidata (kept)
+    names_path = os.path.join(d, "place_names.json")
+    place_names = json.load(open(names_path, encoding="utf-8")) if os.path.exists(names_path) else {}
+    looked = 0
+    for e in E:
+        lang = X.LANG_OF.get(e.get("iso3") or "")
+        if with_press and lang in X.OTHER_SCRIPT and "(" not in e["place"] and looked < (only or 80) \
+                and (e["id"] not in place_names or "error" in place_names[e["id"]] or place_names[e["id"]].get("place") != e["place"]):
+            looked += 1
+            place_names[e["id"]] = dict(X.place_name(e["place"].split(",")[0].strip(), e["iso3"], lang), lang=lang, place=e["place"])
+    place_names = {k: v for k, v in place_names.items() if k in {e["id"] for e in E}}
+    json.dump(place_names, open(names_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
     # 1. news and new laws under each rundown
     asked = 0
     for e in E:
@@ -137,7 +154,10 @@ def main(d, with_press=True, with_links=True, only=None):
         by, q, _ = F.press_query(e)
         rec = {"by": by, "news": [n for n in was.get("news", []) if n[0] > since and n[0] >= cut_news]}
         words = [w.lower() for w in re.findall(r"[^\W\d_]{4,}", e["place"], re.UNICODE) if w.lower() not in GENERIC and w.lower() not in PLACE_GENERIC]
-        local = X.local_query(e, by, words)
+        loc = place_names.get(e["id"], {}).get("name")
+        local = X.local_query(e, by, words, loc)
+        if loc:
+            rec["place_local"] = loc
         if with_press and (only is None or asked < only):
             if asked:
                 time.sleep(F.PAUSE)
@@ -158,13 +178,13 @@ def main(d, with_press=True, with_links=True, only=None):
                 time.sleep(F.PAUSE)
                 try:
                     seen = {norm(n[1]) for n in rec["news"]}
-                    for t, u, day in X.google_news(local[2], local[1]):
+                    for t, u, day in X.google_news(local[2], local[1]):  # noqa
                         if t and u and len(day) == 8 and day > since and day >= cut_news and norm(t) not in seen:
                             seen.add(norm(t))
                             # one edition serves every country of a language, so a
                             # country search there is marked by whether the
                             # headline names this country
-                            rec["news"].append([day, t[:200], u] + ([X.local_name(e).lower() in t.lower()] if by == "country" else []))
+                            rec["news"].append([day, t[:200], u] + ([any(w in t.lower() for w in local[3])] if by == "country" else []))
                 except Exception as err:
                     rec["lang_err"] = str(err)[:120]
         else:
@@ -176,7 +196,7 @@ def main(d, with_press=True, with_links=True, only=None):
         # whether its title names the place; the map lists those and folds
         # the rest under them. Nothing is thrown away. Each headline also
         # carries any words in it that suggest a decision ("repeal", "ruling").
-        rec["news"] = [[n[0], n[1], n[2], (any(w in n[1].lower() for w in words) if by == "place" and words else (n[3] if len(n) > 3 else None)), X.decision_words(n[1])] for n in rec["news"]]
+        rec["news"] = [[n[0], n[1], n[2], (any(w in n[1].lower() for w in words + ([loc.lower()] if loc else [])) if by == "place" and (words or loc) else (n[3] if len(n) > 3 else None)), X.decision_words(n[1])] for n in rec["news"]]
         rec["news"] = sorted(rec["news"], key=lambda n: n[:3], reverse=True)[:NEWS_KEEP]
         rec["laws"] = []
         out["entries"][e["id"]] = rec
@@ -229,9 +249,15 @@ def main(d, with_press=True, with_links=True, only=None):
         out["dead"] = sorted(u for u, d in out["link_fail"].items() if d <= week_ago)
     else:
         out["link_fail"], out["dead"] = prev.get("link_fail", {}), prev.get("dead", [])
-    # the Internet Archive's saved copy of each failing page, where it has one
-    old = prev.get("archived", {})
-    out["archived"] = {u: a for u in out["link_fail"] for a in [old.get(u) or X.archived(u)] if a}
+    # a saved copy of every source page at the Internet Archive, so that a
+    # page that later stops loading can still be read (pa-laws/archive.json)
+    arch_path = os.path.join(d, "archive.json")
+    arch = json.load(open(arch_path, encoding="utf-8")) if os.path.exists(arch_path) else {}
+    if with_links:
+        arch, n_look, n_ask, n_got = X.archive_all(sorted(cited), arch, today.isoformat(), look_n=(only * 10 if only else 700), save_n=(2 if only else 40))
+        json.dump(arch, open(arch_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print("archive:", len(arch["saved"]), "of", len(cited), "sources have a saved copy;", n_look, "looked up,", n_ask, "asked to be saved,", n_got, "saved")
+    out["archived"] = {u: arch.get("saved", {}).get(u) for u in out["link_fail"] if arch.get("saved", {}).get(u)}
 
     # 4. the newest findings in one list (for the map's row) and as a feed
     out["newest"] = X.newest(out, E)[:40]
