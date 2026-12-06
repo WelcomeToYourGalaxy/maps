@@ -1309,3 +1309,55 @@ data/events25.js adds six accounts, one from each of six regions of the list in 
   (19 November 2026), USS Constitution in July and October 2026.
 - tests/t35.js (new, a copy of t34 for the new ids); pictures in tests/r101_*.png. Tests t2 (245 accounts, 1,121 entries opened, no
   errors), t20 (run alone; clean on three of four runs, the fourth printed an error that was not captured), t21, t24 and t35 pass.
+
+## Round 102: the wars button in Major mode, a drag edge for the timeline, and widening the map, thirteenth batch
+
+The timeline:
+- "Expand the deadliest wars on this timeline" did nothing in "Major events, one by one": tlFit used the major strip's height whatever the
+  wars button said, and the CSS hid the war lanes in that mode. Now the wars sit under the major strip (#tl.maj.wars rules in style.css),
+  the box grows to hold them (tlNeed in app.js), and pressing the button again folds them away. In "All of history" it worked before and
+  still does.
+- The top edge of the timeline box (#tlGrip, a small bar in the middle of the edge) can be dragged up or down to any height between 40 px
+  and the window height less 150 px. The height is kept in S.tlH and in localStorage (wiTlH) so it stays between visits; a double-click on
+  the edge, or the wars button, clears it and fits the box to its rows again. When the box is shorter than its rows it scrolls up and down
+  (class tlv), and dragging the timeline now pans up and down as well as sideways. The guided tour still squeezes the timeline to 58 px.
+- tests/t37.js checks all of this; picture tests/r102_major_wars.png.
+
+data/events26.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 251 in all:
+- normans_italy: Aversa (1030), Melfi (1042), Civitate (18 June 1053), Melfi (23 August 1059), Reggio (1060), Bari (16 April 1071);
+  Messina (1061), Cerami (1063), Palermo (January 1072), Syracuse, Enna, Noto (February 1091), Malta; Salerno (1077), the sack of Rome
+  (1084), Roger II crowned (Christmas 1130) (conquest). Three tracks. Tied to 11 changes: Norman Italy's gains from the Byzantines (1046,
+  1056, 1066, 1072), Benevento (1046, 1085), Salerno (1085) and the Emirate of Sicily (1066, 1072, 1085, 1094). Left out: 1040 and 1056
+  Capua (d), 1056 Benevento's return (d), 1028 Capua from Naples (before the Normans held land of their own). Brings down the
+  Principality of Salerno and the Duchy of Benevento (1077) and the Emirate of Sicily (1091).
+- oman_swahili: Nizwa (1649), Muscat (January 1650), Zanzibar and Pate (1652), Mombasa sacked (1661); the fleet (1696), the siege of Fort
+  Jesus (13 March 1696 to 13 December 1698), Zanzibar, Pemba, Kilwa; Pate's revolt (1727), Mombasa retaken by Portugal (12 March 1728) and
+  lost for good (26 November 1729) (conquest). Three tracks. Tied to 1653 and 1700 Yarubid gains from Portugal. Left out: Bahrain (1718,
+  1738) and the Persian invasion of 1741, which are other stories. No state falls.
+- boshin_war: Toba-Fushimi (27 January 1868), Osaka, Edo handed over (May), Ueno (4 July), Edo renamed Tokyo (3 September); Shirakawa,
+  Nagaoka (8 July), Bonari Pass (6 October), Aizu (siege and surrender, 6 November); Sendai, Hakodate, Otobe (April 1869), the surrender
+  (27 June 1869) (civil). Three tracks. Tied to 1868 (s) and 1870 Empire of Japan from the Tokugawa Shogunate. Brings down the Tokugawa
+  Shogunate (1868).
+- java_war: Tegalrejo (20 July 1825), Selarong, Yogyakarta besieged, Demak, Madiun; Plered (1826), Salatiga (26 September 1827), de Kock's
+  forts, Kyai Maja (12 November 1828), Sentot (1829); Magelang (28 March 1830), Batavia, Manado, Makassar (1833; died 8 January 1855)
+  (revolt). Three tracks. Tied to 1830 Dutch East Indies from Surakarta and from the 'Sultanate of Johor' (l; the south coast of central
+  Java). Left out: 1830 the core of Yogyakarta (x). No state falls.
+- kamehameha_hawaii: Mokuʻōhai (1782), the Fair American (1790), Keōua and Kīlauea (1790), Puʻukoholā (1791); Kepaniwai (1790), the sea
+  battle off Waipiʻo (1791); Maui, Molokaʻi, Waikīkī and Nuʻuanu (1795), the storm of 1796, Kauaʻi's submission in Honolulu (1810)
+  (conquest). Three tracks; the Hawaiian Islands' stops are split so no track crosses a channel and back. The border data has no
+  Hawaiian state before 1894, so no changes are tied and no state falls.
+- cuban_revolution: Moncada (26 July 1953), the trial speech, the amnesty (1955), Mexico, Tuxpan (25 November 1956); the Granma landing (2
+  December 1956), Alegría de Pío, El Uvero (28 May 1957), the summer offensive and La Plata (1958), Santa Clara (28 to 31 December 1958),
+  Havana (1 January 1959); Santiago, the march, Havana (8 January), the agrarian reform (17 May 1959) (civil). Three tracks. Tied to 1960
+  Communist Cuba from the Republic of Cuba (s). Brings down the Republic of Cuba (1959).
+- Kinds, figures (EFIG: mounted-knight, galleon, rifleman, cloaked-figure-on-horseback, canoe, rifleman), scenes (marks only where a stop's
+  own note says what happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border
+  data's names, every place, link and scene mark against the ids and stops (a short node check, not kept).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events26.js. Present-day sentences looked up: Arab-Norman Palermo (UNESCO
+  2015), Stone Town (2000) and Fort Jesus (2011), Yasukuni's founding and its 2.5 million names, Diponegoro's kris returned in March 2020
+  and the culture minister's request of January 2025, Kamehameha Schools' land and endowment, the Splintered Paddle in Hawaii's
+  constitution, Cuba's oil blockade, blackouts and talks with the United States in 2026 (reports up to August 2026), Cuba's emigration
+  figures and Pew's count of Cubans in the United States (May 2026).
+- tests/t36.js (a copy of t35 for the new ids); pictures in tests/r102_*.png. Tests t2 (251 accounts, 1,127 entries opened, no errors),
+  t4, t8, t16, t20 (run alone), t21, t23, t24, t36 and t37 pass.
