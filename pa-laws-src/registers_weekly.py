@@ -15,16 +15,22 @@ listed for its country. Nothing is judged for relevance beyond that.
 
 press_by_country.py calls collect() on its weekly run.
 """
-import datetime, json, os, re, sys, urllib.parse, urllib.request
+import datetime, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
-UA = {"User-Agent": "Mozilla/5.0 (pa-laws-registers; github.com/WelcomeToYourGalaxy/maps)"}
+UA = {"User-Agent": "Mozilla/5.0 (pa-laws-registers; github.com/WelcomeToYourGalaxy/maps)", "Accept": "application/json, application/xml;q=0.9, */*;q=0.8"}
 KEEP = 40
 
 
 def get(url, timeout=90):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read()
+    for attempt in (1, 2, 3):                   # a register that says "too many requests" is asked again, slowly
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as err:
+            if err.code != 429 or attempt == 3:
+                raise
+            time.sleep(20 * attempt)
 
 
 def has(title, words):
@@ -159,7 +165,156 @@ def european_parliament():
     return {"name": "European Parliament open data: texts adopted this year and last, by English title (shown for every EU member)", "words": words, "rows": rows}
 
 
-READERS = {"GBR": [uk_bills, scotland], "CAN": [canada], "NOR": [norway], "CHL": [chile], "DNK": [denmark], "AUS": [australia], "EUU": [european_parliament]}
+# ---- added 6 December 2026: nine more registers ----
+def poland():
+    words = ["parku narodow", "parków narodow", "parkach narodow", "ochronie przyrody", "o lasach", "rezerwat", "natura 2000", "obszar chronion", "obszarach chronion"]
+    terms = json.loads(get("https://api.sejm.gov.pl/sejm/term"))
+    term = max(t["num"] for t in terms)
+    rows = []
+    for x in json.loads(get("https://api.sejm.gov.pl/sejm/term%d/prints" % term, 180)):
+        if has(x.get("title"), words):
+            rows.append([x["title"].strip(), "https://www.sejm.gov.pl/Sejm%d.nsf/druk.xsp?nr=%s" % (term, x["number"]), x.get("documentDate") or "", "print no. %s · term %d" % (x["number"], term)])
+    return {"name": "Poland, Sejm: bills, reports and resolutions printed this term, by title", "words": words, "rows": rows}
+
+
+def estonia():
+    words = ["looduskaitse", "rahvuspar", "kaitseala", "metsaseadus", "maapõue"]
+    stage = {"VASTU_VOETUD": "adopted", "ESIMENE_LUGEMINE": "first reading", "TEINE_LUGEMINE": "second reading", "KOLMAS_LUGEMINE": "third reading", "MENETLUSSE_VOETUD": "taken into proceedings",
+             "TAGASI_LUKATUD": "rejected", "TAGASI_VOETUD": "withdrawn", "ALGATATUD": "initiated", "MENETLUSEST_VALJA_LANGENUD": "dropped from proceedings"}
+    rows, seen = [], set()
+    for w in words:
+        time.sleep(3)
+        j = json.loads(get("https://api.riigikogu.ee/api/volumes/drafts?lang=et&size=60&title=" + urllib.parse.quote(w)))
+        for x in (j.get("_embedded") or {}).get("content", []):
+            if x["uuid"] in seen or not has(x.get("title"), [w]):
+                continue
+            seen.add(x["uuid"])
+            st = x.get("activeDraftStage") or ""
+            rows.append(["%s %s: %s" % (x.get("mark") or "", x.get("draftTypeCode") or "", x["title"].strip()), "https://www.riigikogu.ee/tegevus/eelnoud/eelnou/" + x["uuid"],
+                         x.get("activeDraftStatusDate") or x.get("initiated") or "", "draft · " + stage.get(st, st.replace("_", " ").lower())])
+    return {"name": "Estonia, Riigikogu: draft laws, by title", "words": words, "rows": rows}
+
+
+def iceland():
+    words = ["þjóðgarð", "náttúruvernd", "friðlýs", "hálendi", "orkunýtingaráætlun", "vernd og orkunýting"]
+    rows, top = [], None
+    for back in (0, 1):
+        url = "https://www.althingi.is/altext/xml/thingmalalisti/" + ("?lthing=%d" % (top - back) if back and top else "")
+        if back and not top:
+            break
+        root = ET.fromstring(get(url))
+        for m in root.iter("mál"):
+            ses, no = int(m.get("þingnúmer")), int(m.get("málsnúmer"))
+            top = top or ses
+            name = (m.findtext("málsheiti") or "").strip()
+            if has(name + " " + (m.findtext("efnisgreining") or ""), words):
+                kind = m.find("málstegund")
+                rows.append([name, "https://www.althingi.is/thingstorf/thingmalalistar-eftir-thingum/ferill/%d/%d/?ltg=%d&mnr=%d" % (ses, no, ses, no), "",
+                             " · ".join(x for x in [(kind.findtext("heiti") if kind is not None else "") or "", "session %d, matter %d" % (ses, no)] if x), ses * 10000 + no])
+    rows.sort(key=lambda r: r[4], reverse=True)       # the list carries no dates; newest session and number first
+    return {"name": "Iceland, Althingi: bills and motions of this session and the last, newest first, by title (the list carries no dates)", "words": words, "rows": [r[:4] for r in rows], "sorted": True}
+
+
+def south_africa():
+    words = ["protected areas", "national parks", "biodiversity", "forest", "environmental management", "environmental laws", "mineral", "marine", "world heritage", "conservation", "expropriation", "communal land"]
+    rows, seen = [], set()
+    for page in range(6):                       # 50 a page, newest first
+        j = json.loads(get("https://api.pmg.org.za/bill/?format=json&page=%d" % page))
+        for b in j.get("results", []):
+            if has(b.get("title"), words) and b["id"] not in seen:
+                seen.add(b["id"])
+                rows.append([b["title"], "https://pmg.org.za/bill/%s/" % b["id"], b.get("date_of_introduction") or (str(b.get("year") or "")),
+                             " · ".join(x for x in [(b.get("type") or {}).get("name") or "", b.get("code") or "", (b.get("status") or {}).get("description") or ""] if x)])
+        if not j.get("next"):
+            break
+    return {"name": "South Africa, Parliamentary Monitoring Group: the 300 newest bills, by title", "words": words, "rows": rows}
+
+
+def taiwan():
+    words = ["國家公園", "野生動物保育", "森林法", "濕地保育", "海洋保育", "礦業法", "國土計畫"]
+    rows, seen = [], set()
+    for w in words:
+        j = json.loads(get("https://ly.govapi.tw/v2/bills?limit=100&q=" + urllib.parse.quote('"%s"' % w)))
+        for b in j.get("bills", []):
+            name = (b.get("議案名稱") or "").strip()
+            # 草案 marks a draft law; without it the title is a budget letter or report
+            if b.get("議案編號") in seen or w not in name or "草案" not in name:
+                continue
+            seen.add(b.get("議案編號"))
+            rows.append([name, b.get("url") or "https://ppg.ly.gov.tw/ppg/bills/%s/details" % b.get("議案編號"), b.get("最新進度日期") or "",
+                         " · ".join(x for x in [b.get("提案單位/提案委員") or "", b.get("議案狀態") or ""] if x)])
+    return {"name": "Taiwan, Legislative Yuan: draft laws and amendments, by title (ly.govapi.tw)", "words": words, "rows": rows}
+
+
+def israel():
+    words = ["גנים לאומיים", "שמורות טבע", "יערות", "הגנת חיית הבר", "הסביבה החופית"]
+    rows, seen = [], set()
+    for w in words:                             # one word a request: the Knesset's server refuses a long filter
+        time.sleep(2)
+        j = json.loads(get("https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_Bill?$filter=" + urllib.parse.quote("substringof('%s',Name)" % w) + "&$format=json&$top=30&$orderby=" + urllib.parse.quote("LastUpdatedDate desc")))
+        for b in j.get("value", []):
+            if b["BillID"] in seen:
+                continue
+            seen.add(b["BillID"])
+            rows.append([b["Name"], "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawBill.aspx?t=lawsuggestionssearch&lawitemid=%s" % b["BillID"], (b.get("LastUpdatedDate") or "")[:10],
+                         " · ".join(x for x in [b.get("SubTypeDesc") or "", "Knesset %s" % b.get("KnessetNum")] if x)])
+    return {"name": "Israel, Knesset open data: bills, by title", "words": words, "rows": rows}
+
+
+def spain():
+    words = ["parques nacionales", "parque nacional de", "espacios naturales", "espacios protegidos", "patrimonio natural", "montes", "reserva natural"]
+    q = {"query": {"query_string": {"query": "titulo:(%s)" % " OR ".join('"%s"' % w for w in words)}}, "sort": [{"fecha_publicacion": "desc"}]}
+    j = json.loads(get("https://www.boe.es/datosabiertos/api/legislacion-consolidada?limit=60&query=" + urllib.parse.quote(json.dumps(q))))
+    rows = []
+    for x in j.get("data", []):
+        d = x.get("fecha_publicacion") or ""
+        rows.append([x["titulo"].strip(), x.get("url_html_consolidada") or "https://www.boe.es/buscar/act.php?id=" + x["identificador"], "%s-%s-%s" % (d[:4], d[4:6], d[6:8]) if len(d) >= 8 else "",
+                     " · ".join(v for v in [(x.get("rango") or {}).get("texto") or "", (x.get("ambito") or {}).get("texto") or "", (x.get("departamento") or {}).get("texto") or ""] if v)])
+    return {"name": "Spain, Boletín Oficial del Estado: laws and decrees in force, state and regional, by title (bills before the Cortes are not in this register)", "words": words, "rows": rows}
+
+
+def italy():
+    words = ["parco nazionale", "parchi nazionali", "aree protette", "area protetta", "riserva naturale", "aree naturali protette", "demanio forestale"]
+    since = "%d0101" % (datetime.date.today().year - 2)
+    q = ('PREFIX ocd: <http://dati.camera.it/ocd/> PREFIX dc: <http://purl.org/dc/elements/1.1/> '
+         'SELECT DISTINCT ?a ?t ?d WHERE { ?a a ocd:atto ; dc:title ?t ; dc:date ?d . FILTER(?d > "%s") FILTER(REGEX(?t, "%s", "i")) } ORDER BY DESC(?d) LIMIT 80' % (since, "|".join(words)))
+    j = json.loads(get("https://dati.camera.it/sparql?format=json&query=" + urllib.parse.quote(q), 180))
+    rows, seen = [], set()
+    for b in j["results"]["bindings"]:
+        uri = b["a"]["value"]
+        if uri in seen:
+            continue
+        seen.add(uri)
+        m = re.search(r"ac(\d+)_(\d+)$", uri)
+        d = b["d"]["value"]
+        rows.append([re.sub(r"\s+", " ", html.unescape(b["t"]["value"])).strip(), "https://www.camera.it/leg%s/126?leg=%s&idDocumento=%s" % (m.group(1), m.group(1), m.group(2)) if m else uri,
+                     "%s-%s-%s" % (d[:4], d[4:6], d[6:8]), "bill, Chamber of Deputies" + (" no. " + m.group(2) if m else "")])
+    return {"name": "Italy, Chamber of Deputies open data: bills of the last two years, by title", "words": words, "rows": rows}
+
+
+def brazil_senate():
+    words = ["parque nacional", "unidade de conservação", "unidades de conservação", "terra indígena", "terras indígenas", "floresta nacional", "reserva extrativista"]
+    rows, seen = [], set()
+    y = datetime.date.today().year
+    for w in words:
+        for yr in (y, y - 1):
+            try:
+                j = json.loads(get("https://legis.senado.leg.br/dadosabertos/processo?v=1&termo=%s&ano=%d" % (urllib.parse.quote(w), yr)))
+            except Exception:
+                continue
+            for x in j if isinstance(j, list) else []:
+                if x.get("id") in seen or not has(x.get("ementa"), [w]):
+                    continue
+                seen.add(x.get("id"))
+                rows.append(["%s: %s" % (x.get("identificacao") or "", (x.get("ementa") or "").strip()), "https://www25.senado.leg.br/web/atividade/materias/-/materia/%s" % x.get("codigoMateria"),
+                             (x.get("dataUltimaAtualizacao") or x.get("dataApresentacao") or "")[:10], " · ".join(v for v in [x.get("autoria") or "", (x.get("situacaoAtual") or "").capitalize()] if v)])
+    if not rows and not seen:
+        raise RuntimeError("no answer")
+    return {"name": "Brazil, Federal Senate open data: bills and draft decrees of this year and last, by summary", "words": words, "rows": rows}
+
+
+READERS = {"GBR": [uk_bills, scotland], "CAN": [canada], "NOR": [norway], "CHL": [chile], "DNK": [denmark], "AUS": [australia], "EUU": [european_parliament],
+           "POL": [poland], "EST": [estonia], "ISL": [iceland], "ZAF": [south_africa], "TWN": [taiwan], "ISR": [israel], "ESP": [spain], "ITA": [italy], "BRA": [brazil_senate]}
 
 
 def collect(prev=None):

@@ -40,6 +40,17 @@ LANGS = {
     "cs": ("cs", "cs", '("národní park" OR "chráněná krajinná oblast" OR "přírodní rezervace")', '(zákon OR novela OR soud OR těžba)'),
     "hu": ("hu", "hu", '("nemzeti park" OR "védett terület" OR természetvédelmi)', '(törvény OR törvényjavaslat OR bíróság OR bánya OR rendelet)'),
     "sr": ("sr", "sr", '("nacionalni park" OR "zaštićeno područje" OR "zaštićena područja" OR "park prirode")', '(zakon OR "nacrt zakona" OR sud OR rudnik OR hidroelektrana)'),
+    # added 6 December 2026. Google News was tested for each: these ten return
+    # current headlines. Swahili, Urdu, Burmese, Khmer, Lao, Sinhala, Amharic,
+    # Mongolian, Georgian, Armenian, Albanian and Macedonian were tested too and
+    # returned nothing dated this year, so no search is made in them.
+    "ms": ("ms", "ms", '("taman negara" OR "hutan simpan" OR "kawasan perlindungan" OR "rizab hidupan liar" OR "taman negeri")', '(akta OR "rang undang-undang" OR enakmen OR mahkamah OR perlombongan OR pewartaan)'),
+    "sk": ("sk", "sk", '("národný park" OR "chránená krajinná oblasť" OR "chránené územie" OR "prírodná rezervácia")', '(zákon OR novela OR súd OR ťažba OR vyhláška)'),
+    "sl": ("sl", "sl", '("narodni park" OR "zavarovano območje" OR "krajinski park" OR "naravni rezervat")', '(zakon OR "predlog zakona" OR sodišče OR uredba)'),
+    "lt": ("lt", "lt", '("nacionalinis parkas" OR "saugoma teritorija" OR "saugomos teritorijos" OR "regioninis parkas" OR draustinis)', '(įstatymas OR projektas OR teismas OR Seimas)'),
+    "lv": ("lv", "lv", '("nacionālais parks" OR "aizsargājamā teritorija" OR "dabas liegums" OR "dabas parks")', '(likums OR likumprojekts OR tiesa OR Saeima)'),
+    "et": ("et", "et", '(rahvuspark OR looduskaitseala OR kaitseala OR maastikukaitseala)', '(seadus OR eelnõu OR kohus OR Riigikogu)'),
+    "is": ("is", "is", '(þjóðgarður OR friðland OR "friðlýst svæði" OR náttúruvernd)', '(lög OR frumvarp OR dómstóll OR Alþingi OR virkjun)'),
     # written in other scripts: a place rundown is searched by the place's
     # name in that language, taken from Wikidata (place_names below)
     "ru": ("ru", "ru", '("национальный парк" OR заповедник OR заказник OR ООПТ OR "охраняемые территории")', '(закон OR законопроект OR постановление OR суд OR добыча OR отмена)'),
@@ -54,8 +65,11 @@ LANGS = {
     "ja": ("ja", "ja", '("国立公園" OR "自然保護区" OR "国有林" OR "保護林")', '(法 OR 法案 OR 条例 OR 裁判 OR 訴訟 OR 開発)'),
     "ko": ("ko", "ko", '("국립공원" OR "보호구역" OR "자연보호" OR "국유림")', '(법 OR 법안 OR 개정 OR 법원 OR 소송 OR 개발)'),
     "th": ("th", "th", '("อุทยานแห่งชาติ" OR "เขตรักษาพันธุ์สัตว์ป่า" OR "ป่าสงวน" OR "พื้นที่คุ้มครอง")', '(กฎหมาย OR "พระราชบัญญัติ" OR ศาล OR เหมือง OR เพิกถอน)'),
+    "hi": ("hi", "hi", '("राष्ट्रीय उद्यान" OR "वन्यजीव अभयारण्य" OR "टाइगर रिजर्व" OR "संरक्षित क्षेत्र" OR "वन भूमि")', '(कानून OR विधेयक OR अधिनियम OR अदालत OR "सुप्रीम कोर्ट" OR खनन OR अधिसूचना)'),
+    "bn": ("bn", "bn", '("জাতীয় উদ্যান" OR "সংরক্ষিত বন" OR "বন্যপ্রাণী অভয়ারণ্য" OR "সংরক্ষিত এলাকা")', '(আইন OR বিল OR আদালত OR হাইকোর্ট OR খনি OR প্রজ্ঞাপন)'),
+    "ne": ("ne", "ne", '("राष्ट्रिय निकुञ्ज" OR "संरक्षण क्षेत्र" OR "वन्यजन्तु आरक्ष" OR "मध्यवर्ती क्षेत्र")', '(ऐन OR विधेयक OR अदालत OR नियमावली OR खानी)'),
 }
-OTHER_SCRIPT = {"ru", "uk", "bg", "el", "ar", "he", "fa", "zh-CN", "zh-TW", "ja", "ko", "th"}
+OTHER_SCRIPT = {"ru", "uk", "bg", "el", "ar", "he", "fa", "zh-CN", "zh-TW", "ja", "ko", "th", "hi", "bn", "ne"}
 WIKIDATA_LANG = {"zh-CN": ["zh-hans", "zh-cn", "zh"], "zh-TW": ["zh-hant", "zh-tw", "zh"]}
 # ISO3: (language, ISO2 for the edition, the country's name in that language)
 COUNTRY = {}
@@ -70,7 +84,9 @@ for lang, rows in {
     "ru": "RUS RU Россия|BLR BY Беларусь|KAZ KZ Казахстан|KGZ KG Кыргызстан|TJK TJ Таджикистан|UZB UZ Узбекистан|TKM TM Туркменистан",
     "uk": "UKR UA Україна", "bg": "BGR BG България", "el": "GRC GR Ελλάδα|CYP CY Κύπρος",
     "ar": "EGY EG مصر|SAU SA السعودية|ARE AE الإمارات|JOR JO الأردن|IRQ IQ العراق|SYR SY سوريا|LBN LB لبنان|LBY LY ليبيا|SDN SD السودان|YEM YE اليمن|OMN OM عُمان|KWT KW الكويت|QAT QA قطر|BHR BH البحرين|PSE PS فلسطين",
-    "he": "ISR IL ישראל", "fa": "IRN IR ایران", "zh-CN": "CHN CN 中国", "zh-TW": "TWN TW 台灣|HKG HK 香港", "ja": "JPN JP 日本", "ko": "KOR KR 韓國", "th": "THA TH ไทย"}.items():
+    "he": "ISR IL ישראל", "fa": "IRN IR ایران", "zh-CN": "CHN CN 中国", "zh-TW": "TWN TW 台灣|HKG HK 香港", "ja": "JPN JP 日本", "ko": "KOR KR 韓國", "th": "THA TH ไทย",
+    "hi": "IND IN भारत", "bn": "BGD BD বাংলাদেশ", "ne": "NPL NP नेपाल", "ms": "MYS MY Malaysia", "sk": "SVK SK Slovensko", "sl": "SVN SI Slovenija",
+    "lt": "LTU LT Lietuva", "lv": "LVA LV Latvija", "et": "EST EE Eesti", "is": "ISL IS Ísland"}.items():
     for row in rows.split("|"):
         iso3, iso2, name = row.split(" ", 2)
         COUNTRY[iso3] = (lang, iso2, name)

@@ -27,8 +27,8 @@ links are marked in the "Threat rundowns" row):
   script, from Wikidata, for searches in Russian, Arabic, Chinese and so on.
   newest  the 40 newest findings across all countries; feed.xml holds 100
           as an Atom feed anyone can subscribe to.
-  Rundowns in 119 countries are searched a second time in the country's
-  own language, 30 languages in all (auto_extra.py). Headlines carry any words that suggest a
+  Rundowns in 129 countries are searched a second time in the country's
+  own language, 40 languages in all (auto_extra.py). Headlines carry any words that suggest a
   decision ("repeal", "ruling", "aprueba").
   dead    source links that answered "not found" or "gone", or whose site
           no longer exists, and still do a week later. The map marks them
