@@ -1257,3 +1257,55 @@ data/events24.js adds six accounts, one from each of six regions of the list in 
   the main Tamil party's statement of 2026.
 - tests/t34.js (new, a copy of t33 for the new ids); pictures in tests/r100_*.png. Tests t2 (239 accounts, 1,115 entries opened, no
   errors), t20 (crashed the headless browser on its first run, passed on the second, run alone), t21, t24 and t34 pass.
+
+## Round 101: widening the map, twelfth batch
+
+data/events25.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 245 in all:
+- rome_macedon: Philip V's treaty with Hannibal, Apollonia and Lissus, the Aetolian alliance (211), Phoenice (205); the Aous (198),
+  Cynoscephalae (197), the freedom of the Greeks at the Isthmian Games (196); Thermopylae (191), Magnesia, Apamea (188); Pydna (22 June
+  168), the four republics, Epirus (150,000 sold), Perseus and the Achaean hostages in Rome; Andriscus, the second Pydna (148), the province,
+  Corinth destroyed (146) (conquest). Three tracks. Tied to -210 Zakynthos, -197 and -164 Greek City-States from Antigonid Macedonia (the
+  second is l), -188 from the Aetolian League and the Seleucids (l), -164 Molossians and Rhodes, -144 the Achaean League and Macedonia.
+  Left out: -202 Zakynthos back to Macedon, -170 and -164 Epirus near Preveza (x pair), -164 Thrace (d). Brings down Antigonid Macedonia
+  (-168) and the Achaean League (-146).
+- an_lushan: Fanyang (16 December 755), Luoyang, Great Yan (5 February 756), Yan Gaoqing, Yongqiu, the Tong Pass, Mawei, Chengdu, Lingwu;
+  An Lushan murdered (January 757), Suiyang, the Uyghurs, Chang'an and Luoyang retaken, Tibet in the north-west; Yecheng (759), Shi Siming,
+  Shi Chaoyi (761), Luoyang again (762), the end (February 763), the Tibetans in Chang'an (November 763) (civil). Three tracks. Tied to
+  757 Tibetan Empire and Uyghur Khaganate from the Tang (the first also held by tibetan_empire). The border data has no Yan state, so no
+  state falls.
+- almohads: Ibn Tumart in Marrakesh and Tinmel, the failed attack (1130), Tashfin's death (1145), Fez, Marrakesh (1147); Seville, Córdoba,
+  Bejaia (1152), Sétif (1153), Mahdia (1160), Ibn Mardanish's death (1172), Santarém (1184), Alarcos (18 July 1195), Rabat (1199); Majorca
+  (1203), Las Navas de Tolosa (16 July 1212), the succession war, Ibn Hud (1228), the Hafsids (1229), Tlemcen (1236), the Marinids in Fez
+  (1248) and Marrakesh (1269) (conquest). Three tracks. Tied to 20 changes: the Almohad gains from the Almoravids, the taifas, the
+  Hammadids, the Kingdom of Africa, Murcia, Portugal and León, the losses of 1216 to Castile and León (Castile's also held by reconquista),
+  and the break-up to the Hafsids, Zayyanids and Marinids. Left out: 1169 from the Fatimids (x), 1202 from Castile (d), 1152 Murcia's gain,
+  and the Christian conquests after 1220, which reconquista holds. Brings down the Almoravid Dynasty (1147), the Hammadids (1152), the
+  Kingdom of Africa (1160) and the Almohad Caliphate (1269).
+- safavid_rise: Ardabil and Lahijan, Erzincan (1500), Shirvan, Sharur, Tabriz (1501); Hamadan (1503), Fars, Diyarbakır, Baghdad, Najaf
+  (1508); Merv (2 December 1510), Herat, Babur in Samarkand, Ghijduvan (12 November 1512), Chaldiran (23 August 1514), Ismail's death (23
+  May 1524) (conquest). Three tracks. Tied to 1502, 1507 and 1512 Safavid from the Aq Qoyunlu, 1512 Safavid and Timurid from the
+  Shaybanids, 1516 Ottoman from Safavid (also held by ottoman_peak). Left out: 1507 Samtskhe (d), 1516 Bukhara from the Timurids
+  (uzbek_timurid's story). Brings down the Aq Qoyunlu (1508) and the Shaybanids (1510).
+- anglo_burmese: Manipur (1819), Assam (1821), Ramu, Rangoon (11 May 1824), Danubyu (Bandula killed, 1 April 1825), Prome, Yandabo (24
+  February 1826); Martaban, Rangoon and Pegu (1852), the proclamation, Mindon, Mandalay (1857); the teak fine, Minhla, Ava, Mandalay (28 and
+  29 November 1885), Thibaw to Ratnagiri, annexation (1 January 1886) (conquest). Three tracks. Tied to 1825 British Colonial Empire and
+  British East India Company from Burma (the second also held by british_india), 1853 and 1885. Brings down Burma (1885; the border data
+  has no Burma from 1885 to 1947).
+- war_of_1812: the declaration (18 June 1812), Mackinac, Fort Dearborn, Detroit, Queenston Heights, the River Raisin, York, Lake Erie,
+  the Thames, Newark and Buffalo; Fort Mims, Mobile, Horseshoe Bend, Fort Jackson (23 million acres), Pensacola, New Orleans (8 January
+  1815); Lundy's Lane, Bladensburg, Washington burned (24 August 1814), Plattsburgh, Fort McHenry, the treaty and its ratification
+  (war). Three tracks. Tied to 1814 and 1815 Sault Ste. Marie both ways, 1815 the south-west of Upper Canada returned, and 1814 Mobile and
+  1815 Pensacola (both also held by us_westward). Left out: 1814 near Brampton (x). No state falls.
+- Stops that would have sent a route across a sea and back were folded into nearby stops: Ghent (the treaty is told at the Washington stop
+  of 1815) and Delos (told in the account's text).
+- Kinds, figures (EFIG: swordman, cavalry, cloaked-figure-on-horseback, cavalry, rifleman, rifleman), scenes (marks only where a stop's
+  own note says what happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border
+  data's names, every from/to link and scene mark against the ids and stops (a short node check over the data files, not kept).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events25.js. Present-day sentences looked up: the Aigai museum (December
+  2022) and palace (January 2024), the Song of Everlasting Sorrow dance drama (5,300 shows by late 2024; new version 1 February 2026), the
+  end of China's salt controls (1 January 2017), the Tinmel mosque after the 2023 earthquake, the Bombay Burmah Trading Corporation and
+  Britannia, Mandalay Palace in the 2025 earthquake, the Arakan Army in Rakhine in late 2026, the World Court's Rohingya genocide judgment
+  (19 November 2026), USS Constitution in July and October 2026.
+- tests/t35.js (new, a copy of t34 for the new ids); pictures in tests/r101_*.png. Tests t2 (245 accounts, 1,121 entries opened, no
+  errors), t20 (run alone; clean on three of four runs, the fourth printed an error that was not captured), t21, t24 and t35 pass.
