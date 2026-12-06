@@ -313,8 +313,97 @@ def brazil_senate():
     return {"name": "Brazil, Federal Senate open data: bills and draft decrees of this year and last, by summary", "words": words, "rows": rows}
 
 
+def _acts(a, out):
+    """Every dated step under a French dossier's legislative acts."""
+    if isinstance(a, list):
+        for x in a:
+            _acts(x, out)
+    elif isinstance(a, dict):
+        if a.get("dateActe"):
+            out.append((a["dateActe"][:10], ((a.get("libelleActe") or {}).get("nomCanonique") or "")))
+        _acts((a.get("actesLegislatifs") or {}).get("acteLegislatif"), out)
+
+
+def france():
+    # The Assemblée nationale publishes every dossier of the current
+    # legislature as one zip of JSON files. It is downloaded whole (about
+    # 12 MB) and searched here by the dossier's title.
+    import io, zipfile
+    words = ["parc national", "parcs nationaux", "parc naturel", "réserve naturelle", "réserves naturelles", "aire protégée", "aires protégées",
+             "espaces naturels", "littoral", "forêt", "forestier", "zones humides", "biodiversité", "artificialisation"]
+    for leg in (18, 17):
+        try:
+            z = zipfile.ZipFile(io.BytesIO(get("https://data.assemblee-nationale.fr/static/openData/repository/%d/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip" % leg, timeout=180)))
+            break
+        except urllib.error.HTTPError:
+            continue
+    else:
+        raise RuntimeError("no legislature file")
+    rows = []
+    for n in z.namelist():
+        if "dossierParlementaire" not in n:
+            continue
+        d = json.loads(z.read(n)).get("dossierParlementaire") or {}
+        title = (d.get("titreDossier") or {}).get("titre") or ""
+        if not has(title, words):
+            continue
+        steps = []
+        _acts((d.get("actesLegislatifs") or {}).get("acteLegislatif"), steps)
+        today = datetime.date.today().isoformat()       # a step can be dated ahead (a meeting set for next week)
+        done = [x for x in steps if x[0] <= today]
+        last = max(done) if done else (max(steps) if steps else ("", ""))
+        kind = (d.get("procedureParlementaire") or {}).get("libelle") or ""
+        rows.append([title, "https://www.assemblee-nationale.fr/dyn/%d/dossiers/%s" % (leg, d.get("uid")), last[0], " · ".join(x for x in [kind, last[1]] if x)])
+    return {"name": "France, Assemblée nationale open data: legislative dossiers of the current legislature, by title", "words": words, "rows": rows}
+
+
+def finland():
+    # The Eduskunta's open data holds each parliamentary document as XML,
+    # findable by its number (HE = government bill, LA = members' bill).
+    # Titles already read are kept in pa-laws/fi_bill_titles.json, so each
+    # week asks only for numbers not seen before, stopping after a run of
+    # numbers that do not exist yet.
+    words = ["kansallispuisto", "luonnonsuojel", "suojelualue", "erämaa", "metsälai", "metsälaki", "natura 2000", "kaivoslai", "kaivoslaki",
+             "maankäyttö", "rakentamislai", "ulkoilulai", "metsästyslai", "vesilai", "valtion maa"]
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pa-laws", "fi_bill_titles.json")
+    cache = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    y = datetime.date.today().year
+    asked = 0
+    for kind in ("HE", "LA"):
+        for yr in (y - 1, y):
+            n, miss = 1, 0
+            while miss < 8 and n < 1000:
+                key = "%s %d/%d vp" % (kind, n, yr)
+                if key not in cache:
+                    j = json.loads(get("https://avoindata.eduskunta.fi/api/v1/tables/VaskiData/rows?perPage=10&page=0&columnName=Eduskuntatunnus&columnValue=" + urllib.parse.quote(key)))
+                    asked += 1
+                    cols = j.get("columnNames") or []
+                    got = j.get("rowData") or []
+                    if got:
+                        x = got[0][cols.index("XmlData")] or ""
+                        m = re.search(r"NimekeTeksti[^>]*>([^<]{3,600})<", x)
+                        when = min((r[cols.index("Created")] or "")[:10] for r in got)
+                        cache[key] = [html.unescape(m.group(1)).strip() if m else "", when]
+                    else:
+                        miss += 1
+                        n += 1
+                        continue
+                miss = 0
+                n += 1
+    cache = {k: v for k, v in cache.items() if int(k.split()[1].split("/")[1]) >= y - 1}
+    json.dump(cache, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    rows = []
+    for key, (title, when) in cache.items():
+        if has(title, words):
+            rows.append([key + ": " + title, "https://www.eduskunta.fi/asiat-ja-aanestykset/valtiopaivaasiat/" + urllib.parse.quote(key), when,
+                         "government bill" if key.startswith("HE") else "members' bill"])
+    print("finland: asked", asked, "new numbers;", len(cache), "titles kept", file=sys.stderr)
+    return {"name": "Finland, Eduskunta open data: government and members' bills of this year and last, by title", "words": words, "rows": rows}
+
+
 READERS = {"GBR": [uk_bills, scotland], "CAN": [canada], "NOR": [norway], "CHL": [chile], "DNK": [denmark], "AUS": [australia], "EUU": [european_parliament],
-           "POL": [poland], "EST": [estonia], "ISL": [iceland], "ZAF": [south_africa], "TWN": [taiwan], "ISR": [israel], "ESP": [spain], "ITA": [italy], "BRA": [brazil_senate]}
+           "POL": [poland], "EST": [estonia], "ISL": [iceland], "ZAF": [south_africa], "TWN": [taiwan], "ISR": [israel], "ESP": [spain], "ITA": [italy], "BRA": [brazil_senate],
+           "FRA": [france], "FIN": [finland]}
 
 
 def collect(prev=None):

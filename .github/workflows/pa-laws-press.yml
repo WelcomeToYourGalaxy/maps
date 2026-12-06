@@ -49,13 +49,13 @@ jobs:
           # ran cannot collide with it. Tried up to four times, since another
           # job can push in the same second.
           mkdir -p "$RUNNER_TEMP/out"
-          cp pa-laws/press.json "$RUNNER_TEMP/out/"
+          cp pa-laws/press.json pa-laws/fi_bill_titles.json "$RUNNER_TEMP/out/"
           pushed=0
           for try in 1 2 3 4; do
             git fetch origin "${GITHUB_REF_NAME}"
             git reset --hard "origin/${GITHUB_REF_NAME}"
             cp "$RUNNER_TEMP/out/"* pa-laws/
-            git add pa-laws/press.json
+            git add pa-laws/press.json pa-laws/fi_bill_titles.json
             if git diff --staged --quiet; then pushed=1; break; fi
             git commit -m "protected-land laws: press copy refreshed $(date -u +%Y-%m-%d)"
             if git push; then pushed=1; break; fi
