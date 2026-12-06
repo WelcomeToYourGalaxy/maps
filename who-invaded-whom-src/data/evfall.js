@@ -73,5 +73,9 @@ mfecane_zulu: { falls: [{ s: "Zululand", y: 1879, t: "British troops burn the Zu
 scramble_africa: { falls: [{ s: "Mahdist State", y: 1898, t: "British machine guns kill about 12,000 at Omdurman" }, { s: "Ashanti Empire", y: 1900, t: "Britain crushes the War of the Golden Stool and annexes Asante" }, { s: "Sokoto Caliphate", y: 1903, t: "British troops take Kano and Sokoto" }] },
 japan_empire: { falls: [{ s: "Korean Empire", y: 1910, t: "Japan annexes Korea" }] },
 ww1: { falls: [{ s: "Russian Empire", y: 1917, t: "Revolution ends the rule of the tsars" }, { s: "Austria-Hungary", y: 1918, t: "The Habsburg empire breaks into new states" }, { s: "German Empire", y: 1918, t: "The Kaiser abdicates and flees to the Netherlands" }] },
-ww2_europe: { falls: [{ s: "Nazi Germany", y: 1945, t: "Germany surrenders unconditionally" }] }
+ww2_europe: { falls: [{ s: "Nazi Germany", y: 1945, t: "Germany surrenders unconditionally" }] },
+rome_macedon: { falls: [{ s: "Antigonid Macedonia", y: -168, t: "Rome beats Perseus at Pydna, ends the kingdom and splits it into four republics" }, { s: "Achaean League", y: -146, t: "Mummius beats the league and destroys Corinth" }] },
+almohads: { falls: [{ s: "Almoravid Dynasty", y: 1147, t: "The Almohads take Marrakesh and kill the Almoravid family; a branch holds the Balearics until 1203" }, { s: "Hammadid Dynasty", y: 1152, t: "Abd al-Mu'min takes Bejaia" }, { s: "Kingdom of Africa", y: 1160, t: "The Almohads take Mahdia from the Normans of Sicily" }, { s: "Almohad Caliphate", y: 1269, t: "The Marinids take Marrakesh" }] },
+safavid_rise: { falls: [{ s: "Aq Qoyunlu", y: 1508, t: "Ismail takes Baghdad, the last Aq Qoyunlu city" }, { s: "Shaybanids", y: 1510, t: "Muhammad Shaybani is killed at Merv" }] },
+anglo_burmese: { falls: [{ s: "Burma", y: 1885, t: "British troops take Mandalay; King Thibaw surrenders and is sent into exile" }] }
 };
