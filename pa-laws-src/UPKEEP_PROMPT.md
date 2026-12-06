@@ -1,7 +1,8 @@
 # Upkeep prompt — keeps the threat rundowns current without being asked
 
-This is the instruction a scheduled run follows (or paste everything between
-the lines into a fresh chat). It replaces the round-by-round prompt now that
+Optional. Nothing runs this on a schedule: the weekly automatic update
+(`auto_update.py`) needs no one. These are the steps for re-reading rundowns
+by hand, or paste everything between the lines into a chat. It replaces the round-by-round prompt now that
 every place has a rundown. `ROUND_PROMPT.md` still holds the entry format and
 the writing rules; read it first and follow it for every sentence written here.
 

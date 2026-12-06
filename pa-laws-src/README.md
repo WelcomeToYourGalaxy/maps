@@ -20,3 +20,9 @@ Read live by the map itself, nothing stored here: US Federal Register API, Câma
 - `upkeep_queue.py` — lists which rundowns are due for a re-read (every 3 months at rating 4 or 5, 6 at 3, 12 at 1 or 2; half that when flagged) and writes `pa-laws/upkeep.json`:
   `python3 -I pa-laws-src/upkeep_queue.py pa-laws 10`
 - `UPKEEP_PROMPT.md` — what a scheduled run does: re-read ten, add up to three, retire what is finished, log it in `pa-laws/upkeep-log.md`.
+
+## The automatic weekly update (no person, no AI)
+
+- `auto_update.py` — run every Wednesday by `.github/workflows/pa-laws-auto.yml`. Writes `pa-laws/auto.json`: headlines found since each rundown's `checked` date (10 newest, none older than a year), laws new on the country's list, automatic entries for newly catalogued laws no rundown covers (kept two years), and source links that failed two runs in a row. The map shows all of it, labelled as automatic. It never edits `rundowns.py`.
+- Rewriting a rundown by hand and moving its date in `checked.json` clears its automatic list.
+- `UPKEEP_PROMPT.md` is optional: the steps for a by-hand (or AI-assisted) re-read. Nothing runs it.
