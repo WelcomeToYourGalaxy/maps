@@ -1,9 +1,10 @@
 name: protected-land rundowns, automatic weekly update
 
-# The "Threat rundowns" row of invasion-of-nonhumans.html. Once a week, with
-# no person and no AI, pa-laws-src/auto_update.py writes pa-laws/auto.json:
+# The "Threat rundowns" row of invasion-of-nonhumans.html: the live feed at
+# the foot of each write-up. Once a week, with no person and no AI,
+# pa-laws-src/auto_update.py writes pa-laws/auto.json:
 # headlines found since each rundown was last checked, laws newly catalogued
-# for its country (shown as automatic entries where no rundown covers them),
+# for its country (those naming no rundown are listed in the live feed row),
 # and source links that have stopped loading (with the Internet Archive's
 # copy where there is one). It also writes pa-laws/feed.xml, an Atom feed of
 # the newest findings; pa-laws/place_names.json, each place's name in the
@@ -25,8 +26,11 @@ on:
 permissions:
   contents: write
 
+# Its own queue (6 December): the three protected-land jobs shared one, and a
+# newer queued run replaced an older queued one, so a push that touched two
+# scripts ran only one job.
 concurrency:
-  group: pa-laws-refresh
+  group: pa-laws-auto
   cancel-in-progress: false
 
 jobs:
@@ -49,13 +53,20 @@ jobs:
           git config user.name  "pa-laws-bot"
           git config user.email "pa-laws-bot@users.noreply.github.com"
           # The files are set aside, the branch is moved to whatever main is
-          # now, and the files are put back: a push made while this job ran
-          # cannot then collide with it (a rebase did, on 6 December).
+          # now, and the files are put back, so a push made while this job
+          # ran cannot collide with it. Tried up to four times, since another
+          # job can push in the same second.
           mkdir -p "$RUNNER_TEMP/out"
           cp pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml pa-laws/archive.json pa-laws/place_names.json "$RUNNER_TEMP/out/"
-          git fetch origin "${GITHUB_REF_NAME}"
-          git reset --hard "origin/${GITHUB_REF_NAME}"
-          cp "$RUNNER_TEMP/out/"* pa-laws/
-          git add pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml pa-laws/archive.json pa-laws/place_names.json
-          git diff --staged --quiet || git commit -m "protected-land rundowns: automatic weekly update $(date -u +%Y-%m-%d)"
-          git push
+          pushed=0
+          for try in 1 2 3 4; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp "$RUNNER_TEMP/out/"* pa-laws/
+            git add pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml pa-laws/archive.json pa-laws/place_names.json
+            if git diff --staged --quiet; then pushed=1; break; fi
+            git commit -m "protected-land rundowns: automatic weekly update $(date -u +%Y-%m-%d)"
+            if git push; then pushed=1; break; fi
+            sleep $((try * 20))
+          done
+          [ "$pushed" = 1 ]

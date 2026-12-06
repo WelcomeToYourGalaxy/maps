@@ -1,10 +1,14 @@
 name: protected-land press copy
 
-# The live feed row of invasion-of-nonhumans.html reads GDELT when a country
-# is clicked. GDELT often refuses (one search every five seconds per
-# connection), so once a week this keeps a copy of each country's newest
-# press from Google News, shown in the box when GDELT does not answer.
-# pa-laws-src/press_by_country.py says how.
+# The "Live feed by country" row of invasion-of-nonhumans.html reads GDELT
+# when a country is clicked. GDELT often refuses (one search every five
+# seconds per connection), so once a week this keeps a copy of each country's
+# newest press from Google News, shown in the box when GDELT does not answer.
+# The same job keeps, for that row: the same search in the country's own
+# language (129 countries), how many headlines each search returned (the map
+# shades countries by it), Mongabay's protected-areas articles by country,
+# and seventeen parliament and gazette registers that refuse a web page
+# (pa-laws-src/registers_weekly.py). pa-laws-src/press_by_country.py says how.
 
 on:
   schedule:
@@ -20,13 +24,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: pa-laws-refresh
+  group: pa-laws-press        # its own queue; see pa-laws-auto.yml
   cancel-in-progress: false
 
 jobs:
   press:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,10 +44,21 @@ jobs:
         run: |
           git config user.name  "pa-laws-bot"
           git config user.email "pa-laws-bot@users.noreply.github.com"
-          cp pa-laws/press.json "$RUNNER_TEMP/press.json"
-          git fetch origin "${GITHUB_REF_NAME}"
-          git reset --hard "origin/${GITHUB_REF_NAME}"
-          cp "$RUNNER_TEMP/press.json" pa-laws/press.json
-          git add pa-laws/press.json
-          git diff --staged --quiet || git commit -m "protected-land laws: press copy refreshed $(date -u +%Y-%m-%d)"
-          git push
+          # The files are set aside, the branch is moved to whatever main is
+          # now, and the files are put back, so a push made while this job
+          # ran cannot collide with it. Tried up to four times, since another
+          # job can push in the same second.
+          mkdir -p "$RUNNER_TEMP/out"
+          cp pa-laws/press.json "$RUNNER_TEMP/out/"
+          pushed=0
+          for try in 1 2 3 4; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp "$RUNNER_TEMP/out/"* pa-laws/
+            git add pa-laws/press.json
+            if git diff --staged --quiet; then pushed=1; break; fi
+            git commit -m "protected-land laws: press copy refreshed $(date -u +%Y-%m-%d)"
+            if git push; then pushed=1; break; fi
+            sleep $((try * 20))
+          done
+          [ "$pushed" = 1 ]
