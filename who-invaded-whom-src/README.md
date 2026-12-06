@@ -1108,3 +1108,36 @@ data/events20.js adds six accounts, 215 in all:
   unchanged. Used in KFIG.occupation and the icon list. Seen only in test pictures.
 - tests/t30.js (new, a copy of t29 for the new ids); pictures in tests/r96_*.png. Tests t2 (215 accounts, 1,091 entries opened, no
   errors), t20 (run alone), t21, t24 and t30 pass.
+
+## Round 97: widening the map, eighth batch
+
+data/events21.js adds six accounts, 221 in all:
+- mamluk_ilkhanate: Ain Jalut (3 September 1260) to the peace with Abu Said (about 1323): Baybars, the sack of Sis (1266), Antioch (1268),
+  Elbistan and Kayseri (1277), the second battle of Homs (1281), Ghazan's invasion, Wadi al-Khazandar (1299) and Damascus (1300), Marj
+  al-Saffar (1303), al-Rahba (1312) (war). Two tracks. Tied to 1260 Syria from the Ayyubids (key 1241) and 1268 Antioch (key 1272). Left
+  out: 1260 Mongol Empire from the Mamluks (x, held by mongol_baghdad), 1260 Cilician districts (the Mongol conquest), 1272 Mamluks from the
+  Mongol Empire (x), Tripoli, Jerusalem and Acre (the Crusades), Makuria (d), the Delhi "Mamluk Dynasty" changes, the 1305 Anatolian
+  beyliks. Brings down the Principality of Antioch (1268).
+- italian_wars: Charles VIII's crossing (September 1494) to Cateau-Cambrésis (April 1559) (war). Three tracks. Tied to 16 changes from
+  1497 to 1564 (Ticino, Milan, Naples, Genoa, Piedmont and Savoy, Siena, Corsica, the 1559 returns). Left out: the Del Carretto lands near
+  Cosseria and Finale (d and x), Bazzano (l), the Natisone valleys (l), Neuchâtel (outside Italy), Vaud (Bern's war), Elba, the x changes of
+  1529, 1540 and 1564, the Ottoman change in Slavonia. Brings down the Duchy of Milan (1535; the border data ends it in 1539).
+- greek_independence: Ypsilantis (March 1821) to Otto's landing (February 1833) (revolt). Three tracks. Tied to eight changes from 1822 to
+  1834 (the Peloponnese, Ibrahim, Navarino, Attica, the 1830 and 1832 borders, Crete). Left out: 1824 and 1825 (d), 1834 the renaming to a
+  kingdom (s). No state falls.
+- spanish_civil_war: the coup of 17 July 1936 to 1 April 1939 (civil). Three tracks. Tied to the two Nationalist changes of 1936 (keys 1936
+  and 1938). Left out: 1939 Francoist Spain (s). Brings down the Second Spanish Republic (1939; the border data ends it in 1938).
+- western_sahara: Morocco's crossing (31 October 1975) and the Green March to the ceasefire (6 September 1991) (war). Three tracks. No
+  change tied: the border data has none for Western Sahara in these years.
+- syrian_civil_war: Daraa (March 2011) to Turkey's invasion of the border strip (October 2019) (civil); the years after are told in words.
+  Three tracks. Tied to 2014 Syrian Mujahideen from the Syrian Arab Republic, the border data's only change. No state falls.
+- Kinds, figures (EFIG: cavalry, pikeman, rifleman, rifleman, walk, tank), scenes (marks only where a stop's own note says what happened),
+  evmv and evfall as before; every tied key checked against borders.json; every from/to link and every scene mark checked against the ids
+  and stops. western_sahara and syrian_civil_war have no outgoing links (to: []).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources and unchecked sentences
+  listed at the top of data/events21.js. Present-day sentences looked up for 2025 and 2026: Spain's election of 29 November 2026 (PP 132,
+  Vox 52) and the parties' pledge to repeal the Democratic Memory Law, exhumations and Cuelgamuros (November 2025), resolution 2797 (31
+  October 2025), the Western Sahara talks of 2026 and the Secretary-General's report of 1 October 2026, Syria's transitional government,
+  the SDF fighting and ceasefire of January 2026, refugee returns to February 2026, al-Hol in late 2025.
+- tests/t31.js (new, a copy of t30 for the new ids); pictures in tests/r97_*.png. Tests t2 (221 accounts, 1,097 entries opened, no
+  errors), t20 (run alone), t21, t24 and t31 pass.

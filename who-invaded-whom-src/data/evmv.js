@@ -221,5 +221,11 @@ WI.evmv = {
 "rwanda_1990": [],
 "biafra_war": [],
 "sino_indian_1962": [],
-"iran_war_2026": []
+"iran_war_2026": [],
+"mamluk_ilkhanate": ["1241|Mamluk Sultanate|Ayyubid Sultanate", "1272|Mamluk Sultanate|Principality of Antioch"],
+"italian_wars": ["1497|Swiss Confederation|Duchy of Milan", "1502|Kingdom of France|Duchy of Milan", "1502|Kingdom of France|Kingdom of Naples", "1507|Crown of Aragon|Kingdom of France", "1512|Swiss Confederation|Kingdom of France", "1516|Kingdom of France|Swiss Confederation", "1526|Duchy of Milan|Kingdom of France", "1526|Republic of Genoa|Kingdom of France", "1540|Kingdom of France|Duchy of Savoy", "1540|Kingdom of France|Holy Roman Empire Minor States", "1540|Kingdom of France|Kingdom of Spain", "1540|Kingdom of Spain|Duchy of Milan", "1556|Kingdom of France|Republic of Genoa", "1556|Republic of Florence|Holy Roman Empire Minor States", "1564|House of Savoy|Kingdom of France", "1564|Republic of Genoa|Kingdom of France"],
+"greek_independence": ["1822|First Hellenic Republic|Ottoman Empire", "1825|Ottoman Empire|First Hellenic Republic", "1828|First Hellenic Republic|Ottoman Empire", "1828|Ottoman Empire|First Hellenic Republic", "1830|First Hellenic Republic|Ottoman Empire", "1830|Ottoman Empire|First Hellenic Republic", "1834|Kingdom of Greece|Ottoman Empire", "1834|Ottoman Empire|First Hellenic Republic"],
+"spanish_civil_war": ["1936|Spanish Nationalists|Second Spanish Republic", "1938|Spanish Nationalists|Second Spanish Republic"],
+"western_sahara": [],
+"syrian_civil_war": ["2014|Syrian Mujahideen|Syrian Arab Republic"]
 };
