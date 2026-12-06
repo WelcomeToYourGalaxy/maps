@@ -290,6 +290,7 @@ details.knote[open] summary{margin-bottom:.3rem}
         <div class="seg" id="readSeg">
           <button class="b" id="bIntro" type="button">Introduction</button>
           <button class="b" id="bList" type="button">All entries</button>
+          <button class="b" id="bFind" type="button">Findings</button>
           <button class="b" id="bAbout" type="button">Meta-Made?</button>
           <button class="b" id="bMethod" type="button">Method</button>
         </div>
@@ -324,6 +325,7 @@ details.knote[open] summary{margin-bottom:.3rem}
         <button class="b on" id="goFree" type="button">Open the map &#8250;</button>
       </div>
     </div>
+    <div id="findings" class="pane full sc"></div>
     <div id="about" class="pane full sc"></div>
     <div id="method" class="pane full sc"></div>
   </div>
@@ -351,6 +353,8 @@ const QK = {
 };
 /* Published counts of separate monies, added up in the Method box; used for the note at the top of the key. */
 const COUNTED = 16000;
+/* Of those, the published counts of small local, community, crisis and private-bank monies and cryptocurrencies (listed in the Method box). */
+const SMALLC = 14000;
 /* Major currencies: the BIS database of the 568 official currencies in circulation between 1850 and 2026 (Aldasoro, Frost, Kansal and Schenk, BIS Working Paper 1392),
    counted by the year each was issued. Entries name the currencies they cover in field bis as [name, issue year]. */
 const BISN = { pre: 76, mid: 380, post: 112 };
@@ -5549,7 +5553,7 @@ function buildKey() {
   const poolC = EV.filter((e) => passA(e) && passK(e)), visC = poolC.filter(passC).length;
   const share = (n, of, off) => off ? " (hidden)" : " (" + (of ? Math.round(n / of * 100) : 0) + "%)";
   const chip = (attr, key, off, cls, lead, label, tipHead, tipBody) => '<button type="button" class="chip' + cls + (off ? " off" : "") + '" data-' + attr + '="' + key + '" data-tip="' + esc(tipBody) + '" data-th="' + esc(tipHead) + '"' + (EXTRA[key] ? ' data-ex="' + key + '"' : "") + ">" + lead + "<span>" + esc(label) + "</span></button>";
-  $("#chips").innerHTML = '<details class="knote"' + (S.kn ? " open" : "") + '><summary>How much of all money the map covers: about ' + (T.all / COUNTED * 100).toFixed(1) + '%</summary>This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers about " + (T.all / COUNTED * 100).toFixed(1) + " percent of them. Counting major currencies only, the Bank for International Settlements lists 568 official currencies in circulation between 1850 and 2026. The map covers " + MC.pre + " of the " + BISN.pre + " issued before 1850 and still in use in 1850 (" + pct(MC.pre, BISN.pre) + "%), " + MC.mid + " of the " + BISN.mid + " issued from 1850 to 1979 (" + pct(MC.mid, BISN.mid) + "%) and " + MC.post + " of the " + BISN.post + " issued from 1980 on (" + pct(MC.post, BISN.post) + "%). Official currencies that had ended before 1850 are not on that list, and no count of them has been published." + '</details><div class="kh">Did it come with a requirement?</div>' +
+  $("#chips").innerHTML = '<details class="knote"' + (S.kn ? " open" : "") + '><summary>How much of all money the map covers: about ' + (T.all / COUNTED * 100).toFixed(1) + '%</summary>This map covers ' + T.all + " cases. Published counts record roughly " + COUNTED.toLocaleString("en-US") + " separate monies, and the number ever made is higher and unknown, so the map covers about " + (T.all / COUNTED * 100).toFixed(1) + " percent of them. About " + SMALLC.toLocaleString("en-US") + " of the " + COUNTED.toLocaleString("en-US") + " (" + Math.round(SMALLC / COUNTED * 100) + "%) are small local, community, crisis or private-bank monies and cryptocurrencies, most of them started since 1980. Counting major currencies only, the Bank for International Settlements lists 568 official currencies in circulation between 1850 and 2026. The map covers " + MC.pre + " of the " + BISN.pre + " issued before 1850 and still in use in 1850 (" + pct(MC.pre, BISN.pre) + "%), " + MC.mid + " of the " + BISN.mid + " issued from 1850 to 1979 (" + pct(MC.mid, BISN.mid) + "%) and " + MC.post + " of the " + BISN.post + " issued from 1980 on (" + pct(MC.post, BISN.post) + "%). The map also has " + cnt((e) => e.y[0] < 1850) + " entries for monies made before 1850, going back to 3000 BCE. Most of those monies had ended by 1850, so they are not on the Bank's list, and no count of all of them has been published to measure the entries against." + '</details><div class="kh">Did it come with a requirement?</div>' +
     AK.map((r) => { const n = poolA.filter((e) => e.a === r).length; return chip("r", r, S.offN.has(r), "", dot(r), ANS[r][0] + ": " + n + share(n, visA, S.offN.has(r)), ANS[r][0], ANS[r][1]); }).join("") +
     '<div class="kh">What was required <span style="text-transform:none;letter-spacing:0">(not including with a requirement only for particular acts)</span></div>' +
     QKS.map((q) => { const n = poolK.filter((e) => e.q[0] === q).length; return chip("s", q, S.off.has(q), " sub", "", QK[q][0] + ": " + n + share(n, visK, S.off.has(q)), QK[q][0], QK[q][1]); }).join("") +
@@ -5697,7 +5701,7 @@ const tgrp = (e) => e.r === "req" ? (e.ai === "need" ? "trap" : e.bk ? "ign" : "
 
 $("#about").innerHTML = X + "<h2>Meta-Made?</h2>" +
   "<h3 id=\"planned\">Civilizations as experiments or tools behind the scenes?</h3>" +
-  "<p>Rulers and their advisers have long collected what worked and what failed in running a state, and most of that work is public. Sima Guang's history of almost 1,400 years of Chinese government, presented to the emperor in 1084, was titled a Comprehensive Mirror in Aid of Governance and meant to hold all that a ruler ought to know. Ibn Khaldun, writing in 1377, held that each dynasty carries the seeds of its own downfall, as the group loyalty that raised it weakens and a stronger one takes its place. Governments have also copied each other on purpose: from 1871 to 1873 the Iwakura Mission took Japanese officials through the United States and Europe to study their industrial, political, military and educational systems. Whether anyone behind the scenes has been orchestrating whole civilizations over time can be tested only indirectly, and no single hidden handbook or controlling body has come to light. Two things argue against one master plan. First, these networks often disagree with each other. Second, the collapse data shows states keep failing at roughly the same rate, which is not what you'd expect if someone held a working instruction book. It could simply be explained by the same strains wearing on every state, like growing inequality and damage to the environment, rather than by a hand setting the clock. Either that or a problem they never learned to solve or a failure set to arrive on a schedule. But no evidence of such a thing has been found.</p>" +
+  "<p>Rulers and their advisers have long collected what worked and what failed in running a state, and most of that work is public. Sima Guang's history of almost 1,400 years of Chinese government, presented to the emperor in 1084, was titled a Comprehensive Mirror in Aid of Governance and meant to hold all that a ruler ought to know. Ibn Khaldun, writing in 1377, held that each dynasty carries the seeds of its own downfall, as the group loyalty that raised it weakens and a stronger one takes its place. Governments have also copied each other on purpose: from 1871 to 1873 the Iwakura Mission took Japanese officials through the United States and Europe to study their industrial, political, military and educational systems. Whether anyone behind the scenes has been orchestrating whole civilizations over time, though, can be tested only indirectly, and no single hidden handbook or controlling body has come to light. Two things argue against one master plan. First, these networks often disagree with each other. Second, the collapse data shows states keep failing at roughly the same rate, which is not what you'd expect if someone held a working instruction book. It could simply be explained by the same strains wearing on every state, like growing inequality and damage to the environment, both named as possible causes in a 2023 study of 324 states across five thousand years by Marten Scheffer, Luke Kemp and others, rather than by a hand setting the clock. Either that or a problem they never learned to solve or a failure set to arrive on a schedule. But no evidence of such a thing has been found.</p>" +
   SRC([
     ["Wikipedia: Zizhi Tongjian", W + "Zizhi_Tongjian"],
     ["Wikipedia: Muqaddimah", W + "Muqaddimah"],
@@ -5717,6 +5721,7 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<li><b>Earlier and Later</b>, at the bottom of the entry box, move to the previous or next entry by date. The left and right arrow keys do the same.</li>" +
   "<li><b>Background</b> changes the map underneath: a painted atlas, plain, bioluminescent, Jurassic relief or Hell. The dots change colour to stand out on each.</li>" +
   "<li><b>Globe</b> shows the Earth as a ball that turns when dragged; <b>Flat</b> shows one flat map. Beyond the edge of the world on either is open sky.</li>" +
+  "<li><b>Findings</b> sums up what the counts show about the map's question.</li>" +
   "<li><b>Meta-Made?</b> asks what is known about anyone working behind the scenes. <b>Method</b> gives the rules and the hard cases.</li>" +
   "<li><b>All entries</b> lists every entry under its answer, and <b>Close</b> hides the entry box. The buttons at the top right of the map zoom in and out, return to the whole world, and open the map credits.</li></ul></div>" +
   "<h3>What counts as an entry</h3><p>An entry is a dated record of a currency coming into being for the first time, or of one currency replacing another. A money spreading from one region to another is not an entry unless it replaced a money already in use there.</p>" +
@@ -5783,12 +5788,24 @@ $("#method").innerHTML = X + "<h2>Method</h2>" +
   "<li>Dots are placed at a city or district. A date range on the timeline shows the years the text covers.</li></ul>";
 
 
+/* The Findings box: every figure is counted from the entries. */
+(() => {
+  const g = (f) => { const es = EV.filter(f); const n = (k) => es.filter((e) => e.a === k).length; return { all: es.length, req: n("req"), occ: n("occ"), free: n("free"), nd: n("nd") }; };
+  const of = (a, b) => a + " of " + b + " (" + pct(a, b) + "%)";
+  const A = g(() => true), P = [[-1e9, 1499], [1500, 1899], [1900, 1979], [1980, 1e9]].map((p) => g((e) => e.y[0] >= p[0] && e.y[0] <= p[1])), F = g((e) => e.c === "first"), R = g((e) => e.c === "replaced"),
+    E = g((e) => e.y[0] < 1850), L = g((e) => e.y[0] >= 1980), kind = (q) => cnt((e) => e.r === "req" && e.q[0] === q), ai = (k) => cnt((e) => e.r === "req" && e.ai === k);
+  $("#findings").innerHTML = X + "<h2>Findings</h2>" +
+    "<h3>How much of money came with a requirement?</h3>" +
+    "<p>Of the " + A.all + " monies on the map, " + A.req + " (" + pct(A.req, A.all) + "%) came with a requirement that reached most of the people using them, and " + A.occ + " more (" + pct(A.occ, A.all) + "%) with one that fell only on particular acts or groups. The share with a requirement grows over time: " + pct(P[0].req, P[0].all) + "% of the monies made before 1500, " + pct(P[1].req, P[1].all) + "% of those from 1500 to 1899, " + pct(P[2].req, P[2].all) + "% from 1900 to 1979 and " + pct(P[3].req, P[3].all) + "% since 1980. Where a money was the first in its region, the record rarely shows anyone made to use it: " + F.req + " of the " + F.all + " first monies (" + pct(F.req, F.all) + "%) came with a requirement, and " + F.nd + " (" + pct(F.nd, F.all) + "%) were used by people who fed and housed themselves from their own land, herds or fishing and could leave the money alone. Most requirements arrived later, when one money was put in place of another: " + R.req + " of the " + R.all + " replacements (" + pct(R.req, R.all) + "%) came with one. The usual requirement was a law or order cancelling the money people already held or swapping it for a new one at a set rate (" + kind("law") + " of the " + A.req + " cases); a tax owed in the money is on record in " + kind("tax") + ". The monies with no requirement changed as well. Before 1850, " + E.nd + " of the " + (E.nd + E.free) + " were used by people who could live without money. Since 1980, " + L.free + " of the " + (L.nd + L.free) + " were offered to people who already bought their food and shelter, so they could turn down that one money but had to hold some money to live. On whether any of this was meant, the record says little: in " + ai("need") + " of the " + A.req + " cases the makers are on record saying the aim was to make people need money or work for wages, in " + ai("own") + " it gives another purpose, such as paying for a war or collecting revenue, and in " + ai("none") + " it gives none. Taken together, the entries show money starting in most regions as something people could take or leave, and becoming something most people had to hold, mainly through laws that replaced one money with another, over centuries in which fewer people could live without it. These figures describe the entries on the map, and an entry with no requirement on record could change if fuller sources turn up.</p>";
+})();
+
 /* ---------------------------------------------------------------- wiring */
-const FULL = ["#about", "#method", "#intro"];
+const FULL = ["#findings", "#about", "#method", "#intro"];
 function full(id) { FULL.forEach((q) => { $(q).style.display = "none"; }); $("#veil").style.display = "block"; $(id).style.display = "block"; $(id).scrollTop = 0; }
 function unfull() { $("#veil").style.display = "none"; FULL.forEach((q) => { $(q).style.display = "none"; }); }
 document.addEventListener("click", (ev) => { if (ev.target.matches("[data-x]")) unfull(); });
 $("#veil").addEventListener("click", unfull);
+$("#bFind").onclick = () => full("#findings");
 $("#bAbout").onclick = () => full("#about");
 $("#bMethod").onclick = () => full("#method");
 $("#bIntro").onclick = () => full("#intro");
