@@ -105,7 +105,61 @@ def chile():
     return {"name": "Chile, Chamber of Deputies open data: bills entered this year and last, by title", "words": words, "rows": rows}
 
 
-READERS = {"GBR": uk_bills, "CAN": canada, "NOR": norway, "CHL": chile}
+def denmark():
+    words = ["nationalpark", "naturbeskyttelse", "naturfredning", "fredning", "skovlov", "naturpark", "naturnationalpark", "råstoflov"]
+    f = " or ".join("substringof('%s',titel)" % w for w in words)
+    # type 3 is a bill (lovforslag), type 5 a motion for a resolution (beslutningsforslag)
+    url = "https://oda.ft.dk/api/Sag?$filter=" + urllib.parse.quote("(typeid eq 3 or typeid eq 5) and (%s)" % f) + "&$orderby=" + urllib.parse.quote("opdateringsdato desc") + "&$top=40&$expand=Periode&$format=json"
+    rows = []
+    for r in json.loads(get(url)).get("value", []):
+        rows.append([(r.get("nummer") or "") + ": " + (r.get("titel") or "").strip(), "https://www.ft.dk/samling/%s/%s/%s/index.htm" % ((r.get("Periode") or {}).get("kode") or "", "lovforslag" if r.get("typeid") == 3 else "beslutningsforslag", (r.get("nummer") or "").replace(" ", "")),
+                     (r.get("opdateringsdato") or "")[:10], "bill" if r.get("typeid") == 3 else "motion for a resolution"])
+    return {"name": "Denmark, Folketing open data: bills and motions, by title", "words": words, "rows": rows}
+
+
+def australia():
+    words = ["national park", "marine park", "environment protection", "biodiversity", "heritage", "nature repair", "wilderness", "native title"]
+    rows, seen = [], set()
+    for w in words:
+        url = "https://api.prod.legislation.gov.au/v1/titles/search(criteria='and(text(%22" + urllib.parse.quote(w) + "%22,name,contains),collection(Act))')?$top=100&$select=id,name,makingDate,status"
+        for r in json.loads(get(url)).get("value", []):
+            if r["id"] in seen:
+                continue
+            seen.add(r["id"])
+            rows.append([r["name"], "https://www.legislation.gov.au/" + r["id"], (r.get("makingDate") or "")[:10], "Act · " + (r.get("status") or "")])
+    return {"name": "Australia, Federal Register of Legislation: Commonwealth Acts as made, by title (bills before Parliament are not in this register)", "words": words, "rows": rows}
+
+
+def scotland():
+    words = ["national park", "land reform", "wildlife", "natural environment", "forestry", "crofting", "nature", "wild", "land management", "planning"]
+    bills = json.loads(get("https://data.parliament.scot/api/bills"))
+    rows = []
+    for b in sorted(bills, key=lambda b: b.get("ID") or 0, reverse=True):
+        name = b.get("ShortName") or b.get("FullName") or ""
+        if has(name, words):
+            # the register gives no dates; the newest bills have the highest numbers
+            rows.append([name, "https://www.parliament.scot/bills-and-laws/bills", "", " · ".join(x for x in [b.get("Reference") or "", "register no. %s" % b.get("ID")] if x)])
+    return {"name": "Scottish Parliament open data: bills, newest first, by title (the register carries no dates; each links to the Parliament's bills page)", "words": words, "rows": rows, "sorted": True}
+
+
+def european_parliament():
+    words = ["nature", "biodiversity", "forest", "protected area", "habitat", "deforestation", "wildlife", "marine", "restoration", "wolf", "soil", "land use"]
+    rows = []
+    y = datetime.date.today().year
+    for yr in (y, y - 1):
+        try:
+            data = json.loads(get("https://data.europarl.europa.eu/api/v2/adopted-texts?year=%d&format=application%%2Fld%%2Bjson&offset=0&limit=1000" % yr, 180)).get("data", [])
+        except Exception:
+            continue
+        for x in data:
+            title = ((x.get("title_dcterms") or {}).get("en") or "").strip()
+            ident = x.get("identifier") or ""
+            if title and ident and has(title, words):
+                rows.append([title, "https://www.europarl.europa.eu/doceo/document/%s_EN.html" % ident, x.get("document_date") or "", "text adopted by Parliament · " + (x.get("label") or ident)])
+    return {"name": "European Parliament open data: texts adopted this year and last, by English title (shown for every EU member)", "words": words, "rows": rows}
+
+
+READERS = {"GBR": [uk_bills, scotland], "CAN": [canada], "NOR": [norway], "CHL": [chile], "DNK": [denmark], "AUS": [australia], "EUU": [european_parliament]}
 
 
 def collect(prev=None):
@@ -113,17 +167,21 @@ def collect(prev=None):
     fails keeps last week's copy for its country."""
     prev = (prev or {}).get("by", {})
     by, failed = {}, []
-    for iso, fn in READERS.items():
-        try:
-            r = fn()
-            r["rows"] = sorted(r["rows"], key=lambda x: x[2], reverse=True)[:KEEP]
-            r["read"] = datetime.date.today().isoformat()
-            by[iso] = [r]
-        except Exception as e:
-            failed.append(iso)
-            if iso in prev:
-                by[iso] = prev[iso]
-            print(iso, "register failed:", e, file=sys.stderr)
+    for iso, fns in READERS.items():
+        was = {r.get("name"): r for r in prev.get(iso, [])}
+        for fn in fns:
+            try:
+                r = fn()
+                if not r.pop("sorted", False):
+                    r["rows"] = sorted(r["rows"], key=lambda x: x[2], reverse=True)
+                r["rows"] = r["rows"][:KEEP]
+                r["read"] = datetime.date.today().isoformat()
+                by.setdefault(iso, []).append(r)
+            except Exception as e:
+                failed.append(iso + ":" + fn.__name__)
+                old = [v for k, v in was.items() if fn.__name__.split("_")[0] in (k or "").lower()]
+                by.setdefault(iso, []).extend(old[:1])
+                print(iso, fn.__name__, "register failed:", e, file=sys.stderr)
     return {"generated": datetime.date.today().isoformat(), "failed": failed, "by": by}
 
 
@@ -132,6 +190,7 @@ if __name__ == "__main__":
     d = json.load(open(path, encoding="utf-8"))
     d["registers"] = collect(d.get("registers"))
     json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    for iso, v in d["registers"]["by"].items():
-        print(iso, len(v[0]["rows"]), "rows;", v[0]["rows"][0][:3] if v[0]["rows"] else "")
+    for iso, regs in d["registers"]["by"].items():
+        for v in regs:
+            print(iso, len(v["rows"]), "rows;", v["rows"][0][:3] if v["rows"] else "")
     print("failed:", d["registers"]["failed"])
