@@ -5,6 +5,9 @@
    seq: true marks an account that is a run of places falling, not one body of people moving (the Bronze Age collapse): it is drawn as
    ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
 WI.evfall = {
+great_turkish_war: { falls: [{ s: "Principality of Upper Hungary", y: 1685, t: "The Ottomans arrest Thököly, and imperial troops take the towns of his principality" }] },
+russo_turkish_1768: { falls: [{ s: "Crimean Khanate", y: 1783, t: "Catherine II declares Crimea annexed, and the last khan gives up his throne" }] },
+italian_unification: { falls: [{ s: "Duchy of Parma and Piacenza", y: 1860, t: "Parma votes to join Piedmont after its regent leaves" }, { s: "Duchy of Modena and Reggio", y: 1860, t: "Modena votes to join Piedmont after its duke leaves" }, { s: "Kingdom of the Two Sicilies", y: 1861, t: "Garibaldi takes Sicily and Naples, Gaeta surrenders, and the south is joined to Italy" }, { s: "Papal States", y: 1870, t: "The Italian army takes Rome, and the pope keeps only the Vatican" }] },
 mamluk_ilkhanate: { falls: [{ s: "Principality of Antioch", y: 1268, t: "Baybars takes Antioch; its people are killed or enslaved and the principality ends" }] },
 italian_wars: { falls: [{ s: "Duchy of Milan", y: 1535, t: "The last Sforza duke dies without heirs, and Charles V takes Milan" }] },
 spanish_civil_war: { falls: [{ s: "Second Spanish Republic", y: 1939, t: "Madrid falls, the Republic's armies give up, and Franco declares the war over" }] },
