@@ -1410,3 +1410,54 @@ data/events27.js adds six accounts, one from each of six regions of the list in 
   2026, the museum of memory in Ouidah (due 2027).
 - tests/t38.js (a copy of t36 for the new ids); pictures in tests/r103_*.png. Tests t2 (257 accounts, 1,133 entries opened, no errors), t4,
   t20 (run alone), t21, t24, t37 and t38 pass.
+
+## Round 104: widening the map, fifteenth batch
+
+data/events28.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 263 in all:
+- texas_revolution: Gonzales (2 October 1835), Goliad (10 October), the siege of Béxar (12 October to 11 December); Santa Anna from Saltillo,
+  the Rio Grande, the Alamo (23 February to 6 March 1836), San Felipe, Harrisburg; Urrea from Matamoros, San Patricio (27 February), Coleto
+  (19 and 20 March), the Goliad massacre (27 March); the declaration at Washington-on-the-Brazos (2 March), Gonzales burned, San Jacinto (21
+  April), the Treaties of Velasco (14 May) (revolt). Four tracks. Tied to 1836 Republic of Texas from the Federated Republic of Mexico. Left
+  out: 1836 Centralist from Federated Republic (s), 1840 and 1842 Republic of the Rio Grande, 1846 United States from Texas (held by
+  us_westward and mexican_american_war). No state falls.
+- anglo_sikh_wars: Lahore, the crossing at Ferozepur (11 December 1845), Mudki (18 December), Ferozeshah (21 and 22 December), Aliwal (28
+  January 1846), Sobraon (10 February), Lahore (20 February; treaty 9 March); Amritsar (16 March), Jammu, Srinagar, Bhyrowal (December
+  1846); Multan (April 1848 to 22 January 1849), Ramnagar (22 November), Chillianwala (13 January 1849), Gujrat (21 February), Rawalpindi,
+  the annexation (29 March 1849) (conquest). Three tracks. Tied to the 1846 changes of the British Colonial Empire, the East India Company and
+  Kashmir and Jammu from the Sikh Empire, 1848 and 1849 East India Company from the Sikh Empire, and 1849 from the 'Talpur Dynasty' (l; the
+  right loser in data/mvname.js is the Sikh Empire). Left out: 1849 Company from the British Colonial Empire (s). Brings down the Sikh Empire
+  (1849).
+- qing_xinjiang: Kucha (1864), Kashgar (1865), Yarkand, Khotan, Aksu, Ürümqi (1870); Russia from Vernyi into the Ili valley (July 1871), the
+  Treaty of Saint Petersburg (24 February 1881); Zuo Zongtang from Suzhou (1873), Hami, Ürümqi (August 1876), Dabancheng and Turpan (April
+  1877), Yakub Beg's death near Korla (May 1877), Aksu, Kashgar (17 or 18 December 1877), Khotan (January 1878) (conquest). Three tracks.
+  The border data has no Yettishar and no change for it; tied to 1885 Qing from Russia (the Ili valley handed back, played in the border
+  data's year). No state falls.
+- egypt_ottoman_wars: Alexandria (October 1831), Acre (stormed 27 May 1832), Damascus, Homs (8 July), the Belen pass (29 July), Konya (21
+  December), Kütahya (2 February 1833; the convention of May); the Russian squadron and Hünkâr İskelesi (8 July 1833); Nezib (24 June 1839),
+  the fleet at Alexandria, Beirut (11 September 1840), Acre (3 November), Alexandria (27 November; the decree of 13 February 1841) (war).
+  Three tracks. Tied to 1834 Muhammad Ali from the Ottomans, 1842 Ottomans from Muhammad Ali and 1842 Jabal Shammar from Muhammad Ali (his
+  troops leaving Arabia under the settlement). Left out: 1840 Muhammad Ali from Nejd (held by saudi_states). No state falls.
+- basil_bulgaria: Tzimiskes from Constantinople, Preslav (April 971), Dorostolon; the Cometopuli at Prespa (976), Serdica and the Gates of
+  Trajan (17 August 986), Larissa, the Spercheios (997); Pliska (1000), Vidin (1003), Skopje (1004), Kleidion (29 July 1014), Samuel's death
+  (6 October 1014), Dyrrachium (February 1018), Ohrid, Athens (conquest). Three tracks. Tied to 980 Byzantium from Kievan Rus' (plays 971),
+  990 Bulgaria from Byzantium, and 1003, 1010, 1015 and 1018 Byzantium from Bulgaria. Left out: 970 Kievan Rus' gains (for a future account
+  of Sviatoslav), 980 and 1000 Hungary (d and not Basil's war), 1010 Hungary from Bulgaria. Brings down the First Bulgarian Empire (1018).
+- maji_maji: Ngarambe, Nandete (late July 1905), Samanga (31 July), Liwale, Ifakara (16 August), Mahenge (30 August); the troops from
+  Germany at Dar es Salaam, the burning columns from Kilwa, the attack on the Ngoni camp (21 October), the hangings at Songea (February 1906)
+  (revolt). Two tracks. Three places (Ngarambe, Nandete, Samanga) are placed approximately and say so. The border data has no change in German
+  East Africa in these years, so nothing is tied and no state falls.
+- Kinds, figures (EFIG: rifleman, rifleman, cavalry, rifleman, mounted-knight, bowman), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border data's names and record
+  years, every place, link and scene mark against the ids and stops (a short node check, not kept).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 6 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events28.js. Present-day sentences looked up: the Alamo Plan (550 to 700
+  million dollars), the visitor centre's frame completed 25 March 2026 and opening due spring 2028; Mamdani on the Koh-i-Noor (30 April
+  2026) and Reform UK's reply; Khorgos (4,000 trains in the first five months of 2026, 372,000 containers on the Kazakh side in 2025), the
+  Dungan census figures, Masanchi and the Karakol mosque; North Macedonia's president on 3 November 2026 and Bulgaria's block since 2020;
+  Steinmeier at Songea (1 November 2023), the search for Songea Mbano's skull, the 1,100 skulls studied in Berlin, The Empty Grave (2025).
+  Not looked up: Juneteenth, the San Jacinto Monument and the Come and Take It flag today, the India-Pakistan fighting of May 2025, the Sikh
+  Regiment, Elveden and Thetford, the Xinjiang camps and the UN report of 2022, General Tso's chicken, the Montreux Convention and Turkey's
+  closing of the straits in 2022, the Citadel mosque, Ibrahim's statue, Lebanon's shares of seats, Acre's listing, Samuel's Fortress and
+  Ohrid's listing, the church's recognition in 2022, Klyuch, Saint Achillius, Ebrahim Hussein's play and Majimaji FC.
+- tests/t39.js (a copy of t38 for the new ids); pictures in tests/r104_*.png. Tests t2 (263 accounts, 1,139 entries opened, no errors), t4,
+  t20 (run alone), t21, t24, t37, t38 and t39 pass.
