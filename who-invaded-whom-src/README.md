@@ -1461,3 +1461,49 @@ data/events28.js adds six accounts, one from each of six regions of the list in 
   Ohrid's listing, the church's recognition in 2022, Klyuch, Saint Achillius, Ebrahim Hussein's play and Majimaji FC.
 - tests/t39.js (a copy of t38 for the new ids); pictures in tests/r104_*.png. Tests t2 (263 accounts, 1,139 entries opened, no errors), t4,
   t20 (run alone), t21, t24, t37, t38 and t39 pass.
+
+## Round 105: widening the map, sixteenth batch
+
+data/events29.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 269 in all:
+- chola_conquests: Thanjavur (985), Kandalur Salai (about 988), Madurai, Mantota and Anuradhapura (993), Polonnaruwa; Rajendra's army in
+  Ruhuna (1017, Mahinda V captured), Vijayabahu at Kataragama (from 1055), Polonnaruwa taken back (1070); Maski (1019 or 1020), Koppam (1054
+  or 1052); the march north from Vengi through Kalinga and Dandabhukti to the Ganges (1019 to 1021) (conquest). Four tracks. Tied to 1010,
+  1034 and 1040 between the Cholas and the Western Chalukyas, 1018 Cholas from Anurādhapura and 1072 Polonnaruwa from the Cholas. Left
+  out: 1056 Eastern Ganga from the Cholas (d). Brings down Anurādhapura (1017). The Srivijaya raid of 1025 stays in chola_srivijaya.
+- swiss_confederacy: Morgarten (15 November 1315), Lucerne (1332), Laupen (1339), Sempach (9 July 1386), Näfels (9 April 1388); the Aargau
+  (1415), Zurich and the Toggenburg quarrel (1440), St. Jakob an der Birs (26 August 1444), the Thurgau (1460); Bern, Grandson (2 March
+  1476), Murten (22 June 1476), Nancy (5 January 1477); Calven (22 May 1499), Dornach (22 July), the peace of Basel (22 September) (war).
+  Four tracks. Tied to 1333 and 1363 Swiss Confederation from the House of Habsburg, 1415 (the Aargau; the note says the loser was
+  Habsburg) and 1459 (the Toggenburg) from the minor states. Left out: 1333, 1352 and 1363 changes marked o, 1440 Urseren (an alliance),
+  1482 Sion, 1497 Biasca (held by italian_wars), 1502 the Grisons. Brings down the Duchy of Burgundy (1477).
+- chichimeca_war: Mexico City, Querétaro, Zacatecas (1550); San Miguel el Grande (1555), San Felipe (1562), Lagos (1563), León (1576);
+  Villamanrique's peace (1585), Caldera at San Luis (1590), the Tlaxcalan settlers at Saltillo (1591) (colony). Three tracks. The border
+  data has no state for New Spain or the Chichimec lands, so nothing is tied and no state falls.
+- ryukyu_japan: Yamakawa, Amami, Tokunoshima, northern Okinawa, Shuri (1609); Kagoshima, Sunpu (1610), Shuri (1611); southern Taiwan
+  (1871), Tokyo (October 1872), Naha (25 March 1879), Shuri (27 March 1879) (conquest). Three tracks. Tied to 1600 Tokugawa Shogunate from
+  Ryukyu Kingdom (d; plays 1609). Brings down the Ryukyu Kingdom in 1879; the border data ends the kingdom in 1608, so the fall is drawn
+  with its last outline, and the fall's line says so.
+- kanem_bornu: Ngazargamu (1564), Amsaka in the Sao country (mid-1570s); the Kanem wars (about 1573 to 1578); the embassy by Bilma and
+  Tripoli to Istanbul (1574) (conquest). Three tracks. Three places (Ngazargamu, the Sao country, Kanem) are placed approximately and say
+  so. Bornu's outline changes in 1579 with no change named, so nothing is tied and no state falls.
+- yom_kippur: Cairo, the crossing at Ismailia (6 October 1973), the passes (14 October); Deversoir (15 to 17 October), Suez (22 to 24
+  October), Kilometre 101 (27 and 28 October); Damascus, Quneitra (6 October), the Valley of Tears (6 to 9 October), Saasa (11 to 14
+  October), Mount Hermon (22 October) (war). Three tracks. Tied to 1973 Egypt from Israel, 1976 Israel from Egypt and 1976 Syria from
+  Israel (the Golan disengagement, played 1974). No state falls.
+- The border data draws all of Sinai as Egyptian from 1973 to 1976. That is far too much (Egypt held strips by the canal), so the 1973
+  change is now marked d in mvaudit/decisions.py (G_D; data/mvkind.js rebuilt, one line added) and its note in data/moves19.js says so.
+- Kinds, figures (EFIG: elephant, pikeman, conqueror, swordman, cavalry, tank), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border data's names and
+  record years, every place, link, scene mark, kind and figure (a short node check, not kept).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 6 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events29.js. Present-day sentences looked up: Modi at Gangaikonda
+  Cholapuram (27 July 2025); the Swiss neutrality vote (27 September 2026, 70.15 per cent against) and the battle commemorations; Zacatecas's
+  share of Mexican silver (February 2026) and the Camino Real's listings; Okinawa's share of US bases (March 2026), Governor Koja's election
+  (13 September 2026) and his closing of the Henoko office, Chinese state media on the Ryukyus' status since November 2025, Shuri Castle's
+  main hall reopened (23 November 2026); the insurgency in Borno in 2026 and the SOAS manuscript of Ibn Furtu; Israel in the Golan buffer
+  zone and the failed talks of September 2026. Not looked up: Ponniyin Selvan, Uthiramerur, the UNESCO listings of the Chola temples,
+  Polonnaruwa and San Miguel, the Federal Charter museum and the national day, the Burgundian booty, the Swiss call-up, the Chichimeca
+  Jonaz and Pame today, the Amami islands, the Ryukyuan languages, the Shehu of Borno, Kanuri, Ngazargamu's ruins, the Golan law of 1981
+  and its recognition, the observers in Sinai, Armed Forces Day and the 6th of October city, the IEA and the US oil reserve.
+- tests/t40.js (a copy of t39 for the new ids); pictures in tests/r105_*.png. Tests t2 (269 accounts, 1,145 entries opened, no errors), t4,
+  t20 (run alone), t21, t24, t37, t39 and t40 pass.

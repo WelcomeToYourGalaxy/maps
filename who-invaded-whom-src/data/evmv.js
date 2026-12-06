@@ -269,5 +269,11 @@ WI.evmv = {
 "qing_xinjiang": ["1885|Qing Dynasty|Russian Empire"],
 "egypt_ottoman_wars": ["1834|Muhammad Ali Dynasty|Ottoman Empire", "1842|Ottoman Empire|Muhammad Ali Dynasty", "1842|Emirate of Jabal Shammar|Muhammad Ali Dynasty"],
 "basil_bulgaria": ["980|Byzantine Empire|Kievan Rus'", "990|First Bulgarian Empire|Byzantine Empire", "1003|Byzantine Empire|First Bulgarian Empire", "1010|Byzantine Empire|First Bulgarian Empire", "1015|Byzantine Empire|First Bulgarian Empire", "1018|Byzantine Empire|First Bulgarian Empire"],
-"maji_maji": []
+"maji_maji": [],
+"chola_conquests": ["1010|Chola Empire|Western Chalukya Empire", "1018|Chola Empire|Anurādhapura", "1034|Western Chalukya Empire|Chola Empire", "1040|Chola Empire|Western Chalukya Empire", "1072|Kingdom of Polonnaruwa|Chola Empire"],
+"swiss_confederacy": ["1333|Swiss Confederation|House of Habsburg", "1363|Swiss Confederation|House of Habsburg", "1415|Swiss Confederation|Holy Roman Empire Minor States", "1459|Swiss Confederation|Holy Roman Empire Minor States"],
+"chichimeca_war": [],
+"ryukyu_japan": ["1600|Tokugawa Shogunate|Ryukyu Kingdom"],
+"kanem_bornu": [],
+"yom_kippur": ["1973|Arab Republic of Egypt|State of Israel", "1976|State of Israel|Arab Republic of Egypt", "1976|Syrian Arab Republic|State of Israel"]
 };

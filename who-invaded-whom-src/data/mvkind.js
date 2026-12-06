@@ -1933,6 +1933,7 @@ WI.mvkind = {
 "1969|Libyan Arab Republic|Kingdom of Libya": "s",
 "1969|Morocco|Francoist Spain": "l",
 "1969|Union of Soviet Socialist Republics|Czechoslovakia": "d",
+"1973|Arab Republic of Egypt|State of Israel": "d",
 "1973|Arab Republic of Egypt|United Arab Republic": "s",
 "1973|Kingdom of Bahrain|Bahrain": "s",
 "1973|Republic of Afghanistan|Kingdom of Afghanistan": "s",

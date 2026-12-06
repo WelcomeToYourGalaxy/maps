@@ -135,6 +135,7 @@ G_X = {
   "970|Kievan Rus'|Byzantine Empire",
 }
 G_D = {
+  "1973|Arab Republic of Egypt|State of Israel",  # round 105: all of Sinai drawn as Egypt's; Egypt held only strips by the canal
   "-1700|Assyria|Babylonia",
   "-284|Qi|Lu",
   "-50|Han Dynasty|Wusun",
