@@ -1507,3 +1507,50 @@ data/events29.js adds six accounts, one from each of six regions of the list in 
   and its recognition, the observers in Sinai, Armed Forces Day and the 6th of October city, the IEA and the US oil reserve.
 - tests/t40.js (a copy of t39 for the new ids); pictures in tests/r105_*.png. Tests t2 (269 accounts, 1,145 entries opened, no errors), t4,
   t20 (run alone), t21, t24, t37, t39 and t40 pass.
+
+## Round 106: widening the map, seventeenth batch
+
+data/events30.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 275 in all:
+- ogaden_war: Mogadishu, Dolo, Gode, Degehabur, Jijiga (late August or September 1977), the Marda Pass, Harar (November); the attack on Dire
+  Dawa (August); the Soviet airlift and Cuban troops from Addis Ababa, the counter-attack from Harar (22 and 23 January 1978), Jijiga retaken
+  (5 March), the withdrawal (9 March), the last border post (23 March) (war). Three tracks. The border data draws no change for Somalia's
+  occupation, so nothing is tied and no state falls.
+- caste_war_yucatan: Chichimilá, Valladolid, Tepich (30 July 1847), Tihosuco, Valladolid abandoned, Mérida and Campeche threatened (1848);
+  the Yucatecan counter-attack and the sale of captives to Cuba (1849 to 1861); Chi and Pat killed, the Speaking Cross at Chan Santa Cruz
+  (1850), Bacalar (1858), the trade with Belize; Payo Obispo (1898), Bravo from Peto, Chan Santa Cruz occupied (3 or 4 May 1901) (revolt).
+  Four tracks. The border data has no state for Chan Santa Cruz, so nothing is tied and no state falls.
+- boxer_rising: Shandong (1899), Baoding, the siege of the legations (20 June 1900), Taiyuan, the court's flight to Xi'an; Dagu (17 June),
+  Tianjin (13 and 14 July), Beijing relieved (14 August); Seymour's expedition turned back at Langfang; Blagoveshchensk, Harbin and Mukden
+  (war). Four tracks. Tied to 1900 Russian Empire from Qing Dynasty (Manchuria, d) and 1900 German Empire from Qing Dynasty (Tianjin). Left
+  out: the leases of 1898. No state falls.
+- vijayanagara_deccan: Anegondi (1336), Vijayanagara, Madurai (about 1371); Gulbarga (1347), Raichur (1367), Goa (1472), the break-up of the
+  Bahmani sultanate (Bidar, 1492); Krishnadevaraya at Raichur (1520) and his raids north; the alliance at Bijapur (1564), Talikota (23
+  January 1565), the sack of the capital, Penukonda (war). Four tracks. Tied to 1344, 1352 (Hoysala), 1375, 1450, 1492 and the Golconda,
+  Bijapur and Bidar changes of 1519 to 1547 between Vijayanagara and its northern neighbours, 1475 Bahmani from Vijayanagara, 1352 Bahmani
+  from Tughlaq and the four 1492 changes of the Bahmani break-up (sixteen in all). Left out: the Portuguese changes (held by portugal_route),
+  the Nayaks, 1519 Golconda from Bidar. Brings down the Vijayanagara Empire (1565); the border data ends it in 1571, and the fall's line says
+  its kings ruled on until 1646.
+- kazakh_dzungar: the Ili valley, the Talas and Chu (spring 1723), Tashkent, Turkistan (spring 1725); the flight toward Samarkand; Ordabasy
+  (1726), Bulanty (1727 or 1728), Añyraqai (1729 or 1730); Abulkhair's oath to Russia (1731), Orenburg, Ablai back in the eastern pastures
+  (1758) (war). Four tracks. Tied to 1738 Russian Empire from Kazakh Khanate (the Ural forts after the oath, d). The Dzungar Khanate's fall
+  stays with qing_dzungar. Three places (Ordabasy, Bulanty, Añyraqai) are placed approximately and say so.
+- albigensian_crusade: Lyon, Béziers (22 July 1209), Carcassonne (15 August), Minerve (1210), Lavaur (1211); Toulouse, Muret (12 September
+  1213), Montfort's death at Toulouse (25 June 1218); Louis VIII and Avignon (1226); Meaux (12 April 1229), Montségur (1244) (conquest). Four
+  tracks. Tied to 1210, 1216 and 1227 Kingdom of France from County of Toulouse and 1220 County of Toulouse from Kingdom of France. Left out:
+  1236 County of Foix from Kingdom of France (the data's drawing of Foix as its own state, played 1229). No state falls (the county passed to
+  the crown only in 1271).
+- Kinds, figures (EFIG: tank, rifleman, rifleman, elephant, cavalry, mounted-knight), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, the fall against the border data's names and record
+  years, every place, link, scene mark, kind and figure (a short node check, not kept).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 6 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events30.js. Present-day sentences looked up: the ONLF alliance in Jijiga
+  (18 January 2026), the Somalia–Ethiopia rapprochement (June 2026) and the Ethiopian warning on Somaliland (October 2026), the Tiglachin
+  monument; Mexico's apology to the Maya (3 May 2021), the Maya Train at Felipe Carrillo Puerto (2024 to 2026), Maya speakers in Yucatán
+  (2010 and 2020 censuses); Tsinghua and the Boxer indemnity, the canonisations of 2000 and 2016; Hampi's UNESCO review (October 2026), the
+  ASI digs (May 2026), the Hampi Utsava (February 2026); Turkistan as regional capital (2018) and the Yasawi mausoleum (2003), Kazakhstan's
+  constitutional referendum (15 March 2026); the Royal Fortresses of Languedoc inscribed by UNESCO (26 July 2026), the GR 367. Not looked up:
+  the Somali flag's star, China's protest in 2000, the Legation Quarter and Tianjin's concessions today, Chinese schoolbooks, Krishnadevaraya
+  in Karnataka and Andhra Pradesh, the sultans' monuments, the khans' graves at Turkistan, Kazakh historians' view, the Ablai statue, the
+  Kazakhs of Xinjiang, Occitan today.
+- tests/t41.js (a copy of t40 for the new ids); pictures in tests/r106_*.png. Tests t2 (275 accounts, 1,151 entries opened, no errors), t4,
+  t20 (run alone, second run; the first crashed the headless browser as in earlier rounds), t21, t24, t37, t40 and t41 pass.

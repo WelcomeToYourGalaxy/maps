@@ -275,5 +275,11 @@ WI.evmv = {
 "chichimeca_war": [],
 "ryukyu_japan": ["1600|Tokugawa Shogunate|Ryukyu Kingdom"],
 "kanem_bornu": [],
-"yom_kippur": ["1973|Arab Republic of Egypt|State of Israel", "1976|State of Israel|Arab Republic of Egypt", "1976|Syrian Arab Republic|State of Israel"]
+"yom_kippur": ["1973|Arab Republic of Egypt|State of Israel", "1976|State of Israel|Arab Republic of Egypt", "1976|Syrian Arab Republic|State of Israel"],
+"ogaden_war": [],
+"caste_war_yucatan": [],
+"boxer_rising": ["1900|Russian Empire|Qing Dynasty", "1900|German Empire|Qing Dynasty"],
+"vijayanagara_deccan": ["1344|Vijayanagara Empire|Tughlaq Dynasty", "1352|Vijayanagara Empire|Hoysala Kingdom", "1352|Bahmani Sultanate|Tughlaq Dynasty", "1375|Vijayanagara Empire|Bahmani Sultanate", "1450|Vijayanagara Empire|Bahmani Sultanate", "1475|Bahmani Sultanate|Vijayanagara Empire", "1492|Ahmadnagar Sultanate|Bahmani Sultanate", "1492|Berar Sultanate|Bahmani Sultanate", "1492|Bidar Sultanate|Bahmani Sultanate", "1492|Bijapur Sultanate|Bahmani Sultanate", "1492|Vijayanagara Empire|Bahmani Sultanate", "1519|Golconda Sultanate|Vijayanagara Empire", "1521|Bijapur Sultanate|Vijayanagara Empire", "1521|Bidar Sultanate|Vijayanagara Empire", "1521|Golconda Sultanate|Vijayanagara Empire", "1547|Bijapur Sultanate|Vijayanagara Empire"],
+"kazakh_dzungar": ["1738|Russian Empire|Kazakh Khanate"],
+"albigensian_crusade": ["1210|Kingdom of France|County of Toulouse", "1216|Kingdom of France|County of Toulouse", "1220|County of Toulouse|Kingdom of France", "1227|Kingdom of France|County of Toulouse"]
 };

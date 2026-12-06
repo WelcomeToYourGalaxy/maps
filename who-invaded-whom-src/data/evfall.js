@@ -88,5 +88,6 @@ anglo_sikh_wars: { falls: [{ s: "Sikh Empire", y: 1849, t: "Lord Dalhousie annex
 chola_conquests: { falls: [{ s: "Anurādhapura", y: 1017, t: "Rajendra I's army takes the south of Sri Lanka and carries King Mahinda V to India as a prisoner" }] },
 swiss_confederacy: { falls: [{ s: "Duchy of Burgundy", y: 1477, t: "Charles the Bold is killed at Nancy by René of Lorraine and his Swiss army; France takes the duchy" }] },
 ryukyu_japan: { falls: [{ s: "Ryukyu Kingdom", y: 1879, t: "Japan abolishes the kingdom and makes it Okinawa Prefecture; the border data draws it as Japan's from 1609" }] },
-basil_bulgaria: { falls: [{ s: "First Bulgarian Empire", y: 1018, t: "Tsaritsa Maria and the Bulgarian nobles surrender to Basil II at Ohrid" }] }
+basil_bulgaria: { falls: [{ s: "First Bulgarian Empire", y: 1018, t: "Tsaritsa Maria and the Bulgarian nobles surrender to Basil II at Ohrid" }] },
+vijayanagara_deccan: { falls: [{ s: "Vijayanagara Empire", y: 1565, t: "The sultans rout Rama Raya at Talikota and destroy his capital; the border data ends the empire in 1571, though its kings ruled from Penukonda and later Vellore until 1646" }] }
 };
