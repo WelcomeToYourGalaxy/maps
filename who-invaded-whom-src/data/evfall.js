@@ -89,5 +89,8 @@ chola_conquests: { falls: [{ s: "Anurādhapura", y: 1017, t: "Rajendra I's army 
 swiss_confederacy: { falls: [{ s: "Duchy of Burgundy", y: 1477, t: "Charles the Bold is killed at Nancy by René of Lorraine and his Swiss army; France takes the duchy" }] },
 ryukyu_japan: { falls: [{ s: "Ryukyu Kingdom", y: 1879, t: "Japan abolishes the kingdom and makes it Okinawa Prefecture; the border data draws it as Japan's from 1609" }] },
 basil_bulgaria: { falls: [{ s: "First Bulgarian Empire", y: 1018, t: "Tsaritsa Maria and the Bulgarian nobles surrender to Basil II at Ohrid" }] },
-vijayanagara_deccan: { falls: [{ s: "Vijayanagara Empire", y: 1565, t: "The sultans rout Rama Raya at Talikota and destroy his capital; the border data ends the empire in 1571, though its kings ruled from Penukonda and later Vellore until 1646" }] }
+vijayanagara_deccan: { falls: [{ s: "Vijayanagara Empire", y: 1565, t: "The sultans rout Rama Raya at Talikota and destroy his capital; the border data ends the empire in 1571, though its kings ruled from Penukonda and later Vellore until 1646" }] },
+nam_tien: { falls: [{ s: "Chámpa", y: 1832, t: "Minh Mạng abolishes Thuận Thành, the last Cham principality; the border data's last outline of Champa is of 1540 to 1652, larger than the land the Cham still held in 1832" }] },
+yemen_1962: { falls: [{ s: "Kingdom of Yemen", y: 1962, t: "Officers shell Imam al-Badr's palace and declare a republic on 26 September 1962; the imam's side fights on until 1970, and the border data keeps the kingdom's outline until 1972" }] },
+sviatoslav_khazars: { falls: [{ s: "Khazaria", y: 965, t: "Sviatoslav sacks Atil, the Khazar capital (965 in the Kyivan chronicle, 968 or 969 by Arab writers); the border data keeps a Khazar outline until 979" }] }
 };
