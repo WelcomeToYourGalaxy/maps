@@ -5,6 +5,9 @@
    seq: true marks an account that is a run of places falling, not one body of people moving (the Bronze Age collapse): it is drawn as
    ruin marks appearing at its places in order, with their notes, and no moving band. Written from model knowledge; not checked against sources. */
 WI.evfall = {
+mamluk_ilkhanate: { falls: [{ s: "Principality of Antioch", y: 1268, t: "Baybars takes Antioch; its people are killed or enslaved and the principality ends" }] },
+italian_wars: { falls: [{ s: "Duchy of Milan", y: 1535, t: "The last Sforza duke dies without heirs, and Charles V takes Milan" }] },
+spanish_civil_war: { falls: [{ s: "Second Spanish Republic", y: 1939, t: "Madrid falls, the Republic's armies give up, and Franco declares the war over" }] },
 scythians: { falls: [{ s: "Scythia", y: -250, t: "The Sarmatians take the open steppe; the Scythians keep only Crimea and the Dobruja (date approximate)" }] },
 sengoku_unification: { falls: [{ s: "Ashikaga Shogunate", y: 1573, t: "Nobunaga drives the last Ashikaga shogun out of Kyoto" }] },
 american_civil_war: { falls: [{ s: "Confederate States of America", y: 1865, t: "Richmond falls and Lee surrenders at Appomattox; the Confederacy's armies give up" }] },
