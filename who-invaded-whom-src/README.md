@@ -1554,3 +1554,56 @@ data/events30.js adds six accounts, one from each of six regions of the list in 
   Kazakhs of Xinjiang, Occitan today.
 - tests/t41.js (a copy of t40 for the new ids); pictures in tests/r106_*.png. Tests t2 (275 accounts, 1,151 entries opened, no errors), t4,
   t20 (run alone, second run; the first crashed the headless browser as in earlier rounds), t21, t24, t37, t40 and t41 pass.
+
+## Round 107: widening the map, eighteenth batch
+
+data/events31.js adds six accounts, 281 in all: Africa, the Americas, South-East Asia, the Middle East, and two from Europe.
+- eritrea_independence: Mount Adal (1 September 1961), Asmara (14 November 1962, the federation ended), Kassala (refugees from 1967), Keren
+  (1977); the Derg's counter-offensive of 1978, Nakfa, the Red Star campaign (1982); Afabet (17 to 19 March 1988), She'eb (12 May 1988),
+  Massawa (10 February 1990), Dekemhare, Asmara (24 May 1991), Assab (25 May), the referendum and independence (1993) (revolt). Three
+  tracks. Tied to 1992 State of Eritrea from Ethiopia. No state falls (the border data has no state for the Derg apart from Ethiopia).
+- muisca_conquest: Santa Marta (6 April 1536), La Tora and the Opón, Chipatá (March 1537), Bacatá (20 April), Hunza (20 August), the Sun
+  Temple at Sugamuxi (September); Tisquesusa killed near Facatativá, Bogotá founded (6 August 1538, or April 1539), Sagipa dead at Bosa
+  (early 1539), the three captains down the Magdalena (1539); Federmann from Coro across the Meta plains; Belalcázar from Quito and Popayán
+  (conquest). Four tracks. The border data draws no Muisca state, so nothing is tied and no state falls.
+- nam_tien: Thăng Long (1470), northern Champa, Vijaya (March 1471), the Cù Mông pass; Huế (1558), Phú Yên (1611), Nha Trang (1653), Po Saut
+  taken (1692 and 1693), Thuận Thành (1695), its end (1832); Oudong (about 1620), Prey Nokor (1623), the Ming refugees at Biên Hòa and Mỹ Tho
+  (1679), Gia Định (1698), Hà Tiên (1708), the cession of 1757, Cambodia ruled as a province (1834 to 1841) (conquest). Three tracks. Tied to
+  1475 Lê Dynasty from Chámpa, 1653 Nguyễn lords from Chámpa, 1691, 1700 and 1757 Nguyễn lords from Cambodia, 1803 Nguyễn Dynasty from
+  Cambodia and 1834 Nguyễn Dynasty from Đại Việt (Panduranga). Left out: 1475 Cambodia from Chámpa (l; the land is in the highlands, which
+  Đại Việt did not take in 1471), 1540 Lê Dynasty from Cambodia (x), the Phan Rang changes of 1653 and 1677 labelled Mạc (l; the record does
+  not match), and the Trịnh, Mạc and Tây Sơn changes. Brings down Chámpa in 1832; the border data's last outline of it is of 1540 to 1652,
+  and the fall's line says so.
+- yemen_1962: Sana'a (26 September 1962), Cairo, Hodeidah, Saada, the bombing of Najran and Jizan (1967); al-Badr in the north, Najran,
+  Kitaf (5 January 1967); Jeddah (24 August 1965), Khartoum (August 1967), the Egyptian withdrawal (December 1967), the siege of Sana'a (28
+  November 1967 to 8 February 1968), Saudi recognition (July 1970) (civil). Three tracks. Nothing tied: the border data draws the Yemen Arab
+  Republic only from 1973, as a change of name (s). Brings down the Kingdom of Yemen in 1962; the border data keeps it until 1972, and the
+  fall's line says so.
+- khmelnytsky_rising: the Sich (January 1648), Zhovti Vody, Korsun (26 May), Pyliavtsi (21 to 23 September), Lviv, Zamość, Kyiv (January
+  1649); Zboriv (1649), Berestechko (1651), Batih (1652); Pereiaslav (18 January 1654), Smolensk (23 September 1654), Vilnius (9 August 1655),
+  Khmelnytsky's death at Chyhyryn (6 August 1657), Konotop (1659), Andrusovo (30 January 1667); Poznań (July 1655), Warsaw and Kraków,
+  Jasna Góra, the battle of Warsaw (1656) (revolt). Four tracks. Tied to 1659 Tsardom of Russia from the Polish-Lithuanian Commonwealth, 1662
+  the Commonwealth from Russia, and 1659 Brandenburg-Prussia from the Commonwealth (the Lębork land, the price of Brandenburg's change of side
+  in 1657). The border data draws no Cossack Hetmanate and no change on the Dnieper in these years. No state falls.
+- sviatoslav_khazars: Kyiv (964), the Vyatichi on the Oka, the Volga Bulgars, Atil, Samandar, Sarkel (965, or 968 to 969); Kyiv (968),
+  the Danube, Preslav and Philippopolis (969), Arcadiopolis (970), Preslav (Easter 971), Dorostolon (July 971), the Dnieper rapids (972); the
+  Pecheneg siege of Kyiv (968) (conquest). Three tracks. Tied to 970 Kievan Rus' from the First Bulgarian Empire (left for it by
+  basil_bulgaria), 980 Byzantine Empire from Kievan Rus' (also held by basil_bulgaria), and 970 Oghuz Turks from Khazaria (the Oghuz were
+  Sviatoslav's allies; also held by kipchak_steppe). Left out: 970 Kievan Rus' from the Byzantine Empire (x), 970 Kimek-Kipchak from
+  Khazaria (d). Brings down Khazaria in 965; the border data keeps a Khazar outline until 979, and the fall's line says so.
+- Kinds, figures (EFIG: rifleman, conqueror, swordman, rifleman, cavalry, drakkar), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, the falls against the border data's names and record
+  years, every place, link, scene mark, kind and figure (a short node check, not kept). Place suffixes: _er, _mu, _nt, _ye, _bk, _vs (_kh
+  and _sv were taken).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 6 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events31.js. Present-day sentences looked up: Ethiopia's claim to Assab and
+  its letter of February 2026, Crisis Group's warning (18 February 2026), the border build-up (October 2026), the 35th anniversary of 1991
+  (24 May 2026), national service; the Muisca councils of Suba and Bosa and the land agreements (September 2026), the language books
+  (February 2026), the Muisca raft; the Khmer Krom in the 2019 census, the Cham of Khánh Hòa (March 2026), the Katê festival (10 October 2026),
+  the Cham festival (June 2026); the Houthi and Saudi fighting of October and November 2026, al-Mashat's terms (30 November 2026), the arrests
+  over 26 September and Abdul Majid Sabra (September 2026); Pereiaslav's renaming (2019), the five-hryvnia note withdrawn (2 March 2026), the
+  Kyiv monument, the Pereiaslav sculpture taken down (2024); Sarkel drowned (1952) and found by sonar (2019), Khortytsia after the Kakhovka
+  dam, the Belgorod statue. Not looked up: the 99.8 per cent referendum figure (the text says more than 99 per cent), Bogotá's population,
+  the salt cathedral, Vietnamese schoolbooks, Sienkiewicz in schools, Jasna Góra's pilgrims.
+- tests/t42.js (a copy of t41 for the new ids); pictures in tests/r107_*.png. Tests t2 (281 accounts, 1,157 entries opened, no errors), t4,
+  t20 (run alone, first run), t21, t24, t37, t41 and t42 pass.

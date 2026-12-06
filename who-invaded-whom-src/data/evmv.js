@@ -281,5 +281,11 @@ WI.evmv = {
 "boxer_rising": ["1900|Russian Empire|Qing Dynasty", "1900|German Empire|Qing Dynasty"],
 "vijayanagara_deccan": ["1344|Vijayanagara Empire|Tughlaq Dynasty", "1352|Vijayanagara Empire|Hoysala Kingdom", "1352|Bahmani Sultanate|Tughlaq Dynasty", "1375|Vijayanagara Empire|Bahmani Sultanate", "1450|Vijayanagara Empire|Bahmani Sultanate", "1475|Bahmani Sultanate|Vijayanagara Empire", "1492|Ahmadnagar Sultanate|Bahmani Sultanate", "1492|Berar Sultanate|Bahmani Sultanate", "1492|Bidar Sultanate|Bahmani Sultanate", "1492|Bijapur Sultanate|Bahmani Sultanate", "1492|Vijayanagara Empire|Bahmani Sultanate", "1519|Golconda Sultanate|Vijayanagara Empire", "1521|Bijapur Sultanate|Vijayanagara Empire", "1521|Bidar Sultanate|Vijayanagara Empire", "1521|Golconda Sultanate|Vijayanagara Empire", "1547|Bijapur Sultanate|Vijayanagara Empire"],
 "kazakh_dzungar": ["1738|Russian Empire|Kazakh Khanate"],
-"albigensian_crusade": ["1210|Kingdom of France|County of Toulouse", "1216|Kingdom of France|County of Toulouse", "1220|County of Toulouse|Kingdom of France", "1227|Kingdom of France|County of Toulouse"]
+"albigensian_crusade": ["1210|Kingdom of France|County of Toulouse", "1216|Kingdom of France|County of Toulouse", "1220|County of Toulouse|Kingdom of France", "1227|Kingdom of France|County of Toulouse"],
+"eritrea_independence": ["1992|State of Eritrea|Ethiopia"],
+"muisca_conquest": [],
+"nam_tien": ["1475|Lê Dynasty|Chámpa", "1653|Nguyễn lords|Chámpa", "1691|Nguyễn lords|Cambodia", "1700|Nguyễn lords|Cambodia", "1757|Nguyễn lords|Cambodia", "1803|Nguyễn Dynasty|Cambodia", "1834|Nguyễn Dynasty|Đại Việt"],
+"yemen_1962": [],
+"khmelnytsky_rising": ["1659|Tsardom of Russia|Polish-Lithuanian Commonwealth", "1662|Polish-Lithuanian Commonwealth|Tsardom of Russia", "1659|Brandenburg-Prussia|Polish-Lithuanian Commonwealth"],
+"sviatoslav_khazars": ["970|Oghuz Turks|Khazaria", "970|Kievan Rus'|First Bulgarian Empire", "980|Byzantine Empire|Kievan Rus'"]
 };
