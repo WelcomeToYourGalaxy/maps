@@ -85,5 +85,8 @@ livonian_war: { falls: [{ s: "Livonian Conference", y: 1561, t: "The Livonian Co
 saudi_states: { falls: [{ s: "Emirate of Diriyah", y: 1818, t: "Abdullah ibn Saud surrenders to Ibrahim Pasha, who razes Diriyah" }, { s: "Emirate of Nejd", y: 1891, t: "The Rashidis of Ha'il defeat the Saudi side at al-Mulayda and the family goes into exile" }, { s: "Emirate of Jabal Shammar", y: 1921, t: "Ha'il surrenders to Ibn Saud after a siege" }, { s: "Kingdom of Hejaz", y: 1925, t: "Medina and Jeddah surrender to Ibn Saud, ending the Hashemite kingdom" }] },
 aceh_war: { falls: [{ s: "Sultanate of Aceh", y: 1903, t: "Sultan Muhammad Daud Syah surrenders to the Dutch; guerrilla fighting goes on" }] },
 anglo_sikh_wars: { falls: [{ s: "Sikh Empire", y: 1849, t: "Lord Dalhousie annexes the Punjab and deposes the boy maharaja Duleep Singh" }] },
+chola_conquests: { falls: [{ s: "Anurādhapura", y: 1017, t: "Rajendra I's army takes the south of Sri Lanka and carries King Mahinda V to India as a prisoner" }] },
+swiss_confederacy: { falls: [{ s: "Duchy of Burgundy", y: 1477, t: "Charles the Bold is killed at Nancy by René of Lorraine and his Swiss army; France takes the duchy" }] },
+ryukyu_japan: { falls: [{ s: "Ryukyu Kingdom", y: 1879, t: "Japan abolishes the kingdom and makes it Okinawa Prefecture; the border data draws it as Japan's from 1609" }] },
 basil_bulgaria: { falls: [{ s: "First Bulgarian Empire", y: 1018, t: "Tsaritsa Maria and the Bulgarian nobles surrender to Basil II at Ohrid" }] }
 };

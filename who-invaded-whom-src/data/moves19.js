@@ -95,7 +95,7 @@ Object.assign(WI.mvwhy, {
 "1967|State of Israel|United Arab Republic": "Israel destroyed Egypt's air force on the ground on 5 June 1967 and took Sinai in four days.",
 "1241|Mongol Empire|Kingdom of Georgia": "The Mongol general Chormaqan overran Georgia between 1236 and 1239, and Queen Rusudan submitted. Georgia paid tribute to the Mongols for a century.",
 "-700|Kingdom of Kush|Twenty-third Dynasty of Egypt": "Piye, king of Kush in Nubia, marched down the Nile about 727 BCE and took Memphis. His successors ruled Egypt as its Twenty-fifth Dynasty.",
-"1973|Arab Republic of Egypt|State of Israel": "Egypt's army crossed the Suez Canal on 6 October 1973 and broke the Israeli line on its east bank.",
+"1973|Arab Republic of Egypt|State of Israel": "Egypt's army crossed the Suez Canal on 6 October 1973 and broke the Israeli line on its east bank. The border data draws all of Sinai as Egyptian from 1973, which is far too much: Egypt held strips some kilometres deep east of the canal, Israel held the rest of the peninsula and, until early 1974, a pocket west of the canal, and Israel handed Sinai back in stages from 1974 to 1982 (written from model knowledge).",
 "1976|State of Israel|Arab Republic of Egypt": "The border data's moves in Sinai in these years follow the disengagement lines agreed in 1974 and 1975 after the October war.",
 "1983|Arab Republic of Egypt|State of Israel": "Under the peace treaty of 1979 that followed the Camp David accords, Israel handed back Sinai in stages, the last in April 1982.",
 "682|Unified Silla|Tang Dynasty": "Silla had allied with Tang to conquer Baekje and Goguryeo, then turned on the Tang garrisons and drove them out by 676.",
