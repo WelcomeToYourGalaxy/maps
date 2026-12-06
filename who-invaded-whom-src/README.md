@@ -1174,3 +1174,45 @@ wars were left out: japan_empire already tells both, Tsushima included):
   Odesa monument (December 2022).
 - tests/t32.js (new, a copy of t31 for the new ids); pictures in tests/r98_*.png. Tests t2 (227 accounts, 1,103 entries opened, no
   errors), t20 (run alone), t21, t24 and t32 pass.
+
+## Round 99: the region-by-region sweep, and widening the map, tenth batch
+
+The sweep that round ninety-eight's handoff asked for was made first: every account's title and years were listed, and about 90 candidate
+events were searched by name in data/events*.js and data/revise*.js. Goguryeo turned out to be told already in sui_tang. The list of 63 that
+remain, by region, with the accounts that already mention some of them, is in HANDOFF.md under Outstanding W; the estimate is now about 13
+rounds (10 to 16), more than the 9 given before the sweep.
+
+data/events23.js adds six accounts from the sweep's thinnest regions and periods, 233 in all:
+- zhou_shang: King Wu's march from Feng, Muye (c. 1046 BCE, with the 1045 dating noted), the Three Guards' rebellion and the Duke of Zhou's
+  eastern campaign, the fiefs and Chengzhou (conquest). Two tracks. Tied to the one change, -1000 Zhou Dynasty from Shang Dynasty (it plays
+  in -1046). Brings down the Shang (-1046).
+- majapahit_java: the Yuan fleet from Quanzhou (1292), Tuban, the Kali Mas, Daha (26 April 1293), the Mongols driven out (by 31 May);
+  Gajah Mada's oath, Bali (1343), Bubat (1357), Dompu, the Nagarakretagama (1365), Palembang (1377), Hayam Wuruk's death (1389)
+  (conquest). Two tracks. Tied to 1294 Majapahit from Singhasari and 1344 Majapahit from the Early Balinese Kingdoms. Left out: 1294
+  Srivijaya (d), 1352 Malaya (x), 1352 Samudera Pasai (d). Brings down Singhasari (1292).
+- beaver_wars: the Haudenosaunee against the Wendat (1649), Tionontati, Neutral (1651) and Erie (1656); the Susquehannock, the Illinois,
+  La Barre, Denonville and Fort Niagara (1687), Lachine (5 August 1689), the Great Peace of Montreal (4 August 1701) (war). Two tracks.
+  Tied to 1687 New France from the Haudenosaunee (Niagara). Left out: 1677 (d), 1683 (l), 1702 Detroit (after the account's years).
+- asante_wars: Feyiase (1701), Opoku Ware's conquests, Dagomba; Anomabu (1807), Nsamankow (January 1824), Katamanso (1826), Amoaful
+  (31 January 1874), the burning of Kumasi and Fomena; Prempeh I deposed (1896), the War of the Golden Stool (1900), annexation (1902)
+  (war). Three tracks. Tied to 1898 British Gold Coast from the Ashanti Empire. Left out: 1744 (d), 1769 (x), 1885, 1890 and 1895 (l; the
+  last two are held by scramble_africa). Brings down the Ashanti Empire (1896).
+- durrani_empire: Kandahar (1747), Lahore (12 January 1748), Manupur, Herat, Mashhad and the Koh-i-Noor, Kashmir, Delhi and Mathura
+  (1757); Panipat (14 January 1761); the Vadda Ghallughara (5 February 1762), the Harmandir Sahib, Amritsar, Lahore lost (1765), death
+  (1772) (conquest). Three tracks. Tied to 7 changes from 1748 to 1763 (Afsharid Iran three times, Bukhara, the Mughals twice, the Sikh
+  Confederacy). Left out: 1757 from the Dzungars (d) and every Durrani loss.
+- lebanon_civil_war: Ain el-Rummaneh (13 April 1975), Karantina, Damour, Syria's entry (June 1976), Tel al-Zaatar (12 August 1976);
+  Operation Litani (1978), the invasion of 6 June 1982, the siege of West Beirut, the PLO's departure, Bashir Gemayel's killing, Sabra and
+  Shatila, the barracks bombings (23 October 1983), the pull-back of 1985; the Mountain War, the War of the Camps, Baabda (13 October
+  1990) (civil). Three tracks. Tied to 1983 Israel from Lebanon. Left out: 1987 (x), 2006 (x). No state falls.
+- Kinds, figures (EFIG: chariot, galley, canoe, rifleman, cavalry, rifleman), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border data's names, every
+  from/to link and scene mark against the ids and stops.
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 5 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events23.js. Present-day sentences looked up: the He zun, the Bandung and
+  Surabaya street names of 2017 to 2018, the Haudenosaunee and the 2028 Olympics (still undecided in November 2026), the Asante regalia
+  loans of 2024 and their extension to 2030 (November 2026), the Koh-i-Noor's claimants, the 2026 Lebanon war, the June 2026 agreement,
+  the strikes of November 2026 and UNIFIL's end on 31 December 2026.
+- mvaudit/cand.js: the candidate-change reader, kept in the repo from now on.
+- tests/t33.js (new, a copy of t32 for the new ids); pictures in tests/r99_*.png. Tests t2 (233 accounts, 1,109 entries opened, no
+  errors), t20 (run alone; every account has its scene line), t21, t24 and t33 pass.
