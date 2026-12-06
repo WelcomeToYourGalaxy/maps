@@ -257,5 +257,11 @@ WI.evmv = {
 "boshin_war": ["1868|Empire of Japan|Tokugawa Shogunate", "1870|Empire of Japan|Tokugawa Shogunate"],
 "java_war": ["1830|Dutch East Indies|Surakarta Sunanate", "1830|Dutch East Indies|Sultanate of Johor"],
 "kamehameha_hawaii": [],
-"cuban_revolution": ["1960|Communist Cuba|Republic of Cuba"]
+"cuban_revolution": ["1960|Communist Cuba|Republic of Cuba"],
+"livonian_war": ["1564|Tsardom of Russia|Livonian Conference", "1564|House of Jagiellon|Livonian Conference", "1564|Kingdom of Sweden|Livonian Conference", "1564|Denmark-Norway|Livonian Conference", "1564|Holy Roman Empire Minor States|Livonian Conference", "1572|Tsardom of Russia|House of Jagiellon", "1572|Tsardom of Russia|Holy Roman Empire Minor States", "1579|Polish-Lithuanian Commonwealth|Tsardom of Russia", "1588|Kingdom of Sweden|Tsardom of Russia", "1588|Polish-Lithuanian Commonwealth|Tsardom of Russia"],
+"saudi_states": ["1791|Emirate of Diriyah|Bani Khalid Emirate", "1796|Emirate of Diriyah|Ottoman Empire", "1800|Emirate of Diriyah|Sultanate of Oman", "1803|Emirate of Diriyah|Ottoman Empire", "1805|Emirate of Diriyah|Ottoman Empire", "1812|Ottoman Empire|Emirate of Diriyah", "1814|Ottoman Empire|Emirate of Diriyah", "1815|Ottoman Empire|Emirate of Diriyah", "1820|Ottoman Empire|Emirate of Diriyah", "1824|Emirate of Nejd|Ottoman Empire", "1825|Emirate of Nejd|Ottoman Empire", "1840|Muhammad Ali Dynasty|Emirate of Nejd", "1846|Emirate of Nejd|Emirate of Jabal Shammar", "1885|Emirate of Jabal Shammar|Emirate of Nejd", "1890|Emirate of Jabal Shammar|Emirate of Nejd", "1895|Emirate of Jabal Shammar|Emirate of Nejd", "1905|Third Saudi State|Emirate of Jabal Shammar", "1913|Third Saudi State|Ottoman Empire", "1922|Third Saudi State|Emirate of Jabal Shammar", "1924|Third Saudi State|Kingdom of Hejaz"],
+"aceh_war": ["1914|Dutch East Indies|Sultanate of Aceh"],
+"koxinga_taiwan": ["1662|Southern Ming|Dutch East India Company"],
+"dutch_brazil": ["1632|New Netherland|Spanish Empire", "1636|New Netherland|Spanish Empire", "1642|New Netherland|Portuguese Empire", "1645|Portuguese Empire|New Netherland", "1648|Portuguese Empire|New Netherland", "1659|Portuguese Empire|New Netherland"],
+"dahomey_wars": []
 };

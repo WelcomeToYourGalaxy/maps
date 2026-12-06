@@ -1361,3 +1361,52 @@ data/events26.js adds six accounts, one from each of six regions of the list in 
   figures and Pew's count of Cubans in the United States (May 2026).
 - tests/t36.js (a copy of t35 for the new ids); pictures in tests/r102_*.png. Tests t2 (251 accounts, 1,127 entries opened, no errors),
   t4, t8, t16, t20 (run alone), t21, t23, t24, t36 and t37 pass.
+
+## Round 103: widening the map, fourteenth batch
+
+data/events27.js adds six accounts, one from each of six regions of the list in HANDOFF.md, 257 in all:
+- livonian_war: Ivan IV's invasion (January 1558), Narva, Dorpat (18 July 1558), Ermes (2 August 1560), Fellin, Polotsk (February 1563),
+  the Ula (January 1564); Ösel sold to Denmark, Reval to Sweden (June 1561), the Treaty of Vilnius (28 November 1561), Kettler duke of Courland
+  (1562); Wenden (21 October 1578), Polotsk retaken (29 August 1579), Velikiye Luki, Pskov (from 18 August 1581; truce of Yam-Zapolsky 15
+  January 1582), Narva stormed by the Swedes (September 1581), the truce of Plussa (10 August 1583) (war). Three tracks. Tied to the five 1564
+  changes out of the Livonian Conference (to Russia, the Jagiellons, Sweden, Denmark-Norway and the 'Holy Roman Empire Minor States', l), 1572
+  Russia from the Jagiellons and from the 'Minor States' (l), 1579 and 1588 Poland-Lithuania from Russia, 1588 Sweden from Russia. Brings down
+  the Livonian Conference (1561).
+- saudi_states: the pact at Diriyah (1744), Riyadh (1773), al-Hasa (1790s), Karbala (1802), Mecca (1803), Medina (1805); Tusun at Yanbu and
+  the Wadi Safra (1811), Medina (1812), Mecca (1813), Bisil (1815), Ibrahim Pasha in Najd, the siege of Diriyah (22 April to 9 September 1818),
+  Turki in Riyadh (1824), al-Mulayda (1891); Ibn Saud from Kuwait, Riyadh (15 January 1902), al-Hasa (1913), Ha'il (2 November 1921), Taif,
+  Mecca (1924), Medina and Jeddah (December 1925), Sabilla (1929), the kingdom proclaimed (23 September 1932) (conquest). Three tracks. Tied to
+  20 changes of the Emirate of Diriyah, the Emirate of Nejd, the Third Saudi State, the Ottomans, Muhammad Ali and the Rashidis between 1791 and
+  1924. Left out: the d changes with Bahrain, Qatar, the Qasimids and Oman's coast, 1820 Bahrain and the Trucial States, 1842 and 1866 to 1877
+  Shammar, 1916 to 1922 d and l changes with the Hejaz, 1924 Asir, 1926 (s) and 1932 Yemen. Brings down the Emirate of Diriyah (1818), the
+  Emirate of Nejd (1891), the Emirate of Jabal Shammar (1921) and the Kingdom of Hejaz (1925).
+- aceh_war: the declaration (26 March 1873), the landing (6 April), Köhler killed at the Great Mosque (14 April); the palace taken (January
+  1874), Teungku Chik di Tiro (1881), Teuku Umar killed (11 February 1899); the sultan's surrender (early 1903), van Daalen in the Gayo
+  highlands and Kuta Reh (14 June 1904), Cut Nyak Dhien captured (1905), Cut Nyak Meutia killed (1910) (conquest). Three tracks. Tied to 1914
+  Dutch East Indies from the Sultanate of Aceh. Brings down the Sultanate of Aceh (1903; the border data keeps its outline to 1913).
+- koxinga_taiwan: Nanjing (1659), Kinmen, Penghu, the Luermen landing (30 April 1661), Fort Provintia, Fort Zeelandia (1 February 1662),
+  Koxinga's death (23 June 1662); Zheng Jing at Xiamen (1674), Zhangzhou (1678), the retreat (1680); Shi Lang from Tongshan, Penghu (16 and 17
+  July 1683), the surrender (3 October 1683) (conquest). Three tracks. Tied to 1662 Southern Ming from the Dutch East India Company. Left
+  out: 1683 Qing from the Southern Ming, whose land is southern China (held by manchu_conquest). No state falls: the border data's Southern
+  Ming of 1677 to 1682 is southern China, so its outline would be the wrong land.
+- dutch_brazil: Salvador (1624), Olinda (16 February 1630), Recife (3 March 1630); Natal (1633), Paraíba (1634), Bom Jesus (1635), Johan
+  Maurits (23 January 1637), São Luís (1641); Tabocas (3 August 1645), Guararapes (19 April 1648 and 19 February 1649), the surrender at
+  Recife (26 January 1654) (conquest). Three tracks. Tied to 1632, 1636 and 1642 'New Netherland' gains (l; the border data's name for Dutch
+  Brazil) and 1645, 1648 and 1659 Portuguese gains back. No state falls: the border data's 'New Netherland' is also the colony in North
+  America.
+- dahomey_wars: Allada (30 March 1724), Whydah (26 February 1727); Oyo's invasions (1726 to 1730) and the tribute, Abeokuta (1851; again
+  1864), the British blockade (1852); Cotonou and Porto-Novo (1890), Dogba (19 September 1892), Adégon, Cana, Abomey burned (16 and 17 November
+  1892) (conquest). Three tracks. The border data has no Dahomey and no change in its land, so nothing is tied and no state falls.
+- Kinds, figures (EFIG: cavalry, camel, rifleman, swordman, galleon, rifleman), scenes (marks only where a stop's own note says what
+  happened), evmv and evfall as before; every tied key checked against borders.json, every fall against the border data's names and record
+  years, every place, link and scene mark against the ids and stops (a short node check, not kept).
+- Story text from model knowledge, not checked sentence by sentence; key facts looked up 6 December 2026; sources, disagreements between
+  sources and unchecked sentences are listed at the top of data/events27.js. Present-day sentences looked up: Estonia's closing of the Narva
+  crossing (30 November 2026) and the bridge closed to cars since February 2024; King Salman and the crown prince (November 2026), Founding
+  Day (decree of 2022, 1727), at-Turaif and the Diriyah project (about 63 billion dollars); the Helsinki agreement of 15 August 2005 and sharia
+  in Aceh since about 2003; the Koxinga Shrine's ceremony of 29 April 2026, Tainan 400 (2024), the 400th birthday (2024); Army Day (decree of
+  24 March 1994; 378th year marked in April 2026), Kahal Zur Israel (museum since 2001) and the 23 Jews of 1654, Eckhout's paintings in
+  Copenhagen; the 26 Abomey treasures (9 and 10 November 2021), Benin's law 2024-31 and the first certificates (26 July 2025), Vodun Days
+  2026, the museum of memory in Ouidah (due 2027).
+- tests/t38.js (a copy of t36 for the new ids); pictures in tests/r103_*.png. Tests t2 (257 accounts, 1,133 entries opened, no errors), t4,
+  t20 (run alone), t21, t24, t37 and t38 pass.
