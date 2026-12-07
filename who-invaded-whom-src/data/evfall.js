@@ -94,5 +94,6 @@ nam_tien: { falls: [{ s: "Chámpa", y: 1832, t: "Minh Mạng abolishes Thuận T
 yemen_1962: { falls: [{ s: "Kingdom of Yemen", y: 1962, t: "Officers shell Imam al-Badr's palace and declare a republic on 26 September 1962; the imam's side fights on until 1970, and the border data keeps the kingdom's outline until 1972" }] },
 sviatoslav_khazars: { falls: [{ s: "Khazaria", y: 965, t: "Sviatoslav sacks Atil, the Khazar capital (965 in the Kyivan chronicle, 968 or 969 by Arab writers); the border data keeps a Khazar outline until 979" }] },
 british_civil_wars: { falls: [{ s: "Irish Catholic Confederation", y: 1653, t: "The last Confederate and Royalist forces in Ireland surrender to the army of the English Commonwealth; Galway had given up in May 1652" }] },
-indonesia_independence: { falls: [{ s: "Dutch East Indies", y: 1949, t: "27 December 1949: the Netherlands transfers sovereignty to the United States of Indonesia; western New Guinea stays Dutch until 1962" }] }
+indonesia_independence: { falls: [{ s: "Dutch East Indies", y: 1949, t: "27 December 1949: the Netherlands transfers sovereignty to the United States of Indonesia; western New Guinea stays Dutch until 1962" }] },
+ghana_empire: { falls: [{ s: "Ghana Empire", y: 1203, t: "By 1203 the Sosso king Soumaoro Kanté has taken Ghana's capital; the border data ends Ghana in 1201" }] }
 };
