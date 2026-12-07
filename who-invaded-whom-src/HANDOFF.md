@@ -37,7 +37,7 @@ An account can carry `air: true` (its lines join places struck and are not groun
 - Points on the map must only show in the years they existed. Nothing may show on the pre-civilisation slides.
 - Never lower the map's resolution or detail to gain speed. The user noticed and rejected it. Speed must come from doing less work.
 - While playing, the timeline must never run ahead of what the map shows.
-- "All of history" and "Major events, one by one" both start on the flat map, from the beginning, playing.
+- "All of history" and "Major events, one by one" both show the flat map. Since round one hundred and ten the two buttons keep the year (before, both restarted from the beginning, playing); only the opening box's Play buttons and the start button begin from the beginning.
 - The three lists inside an account are drop-downs, closed by default.
 - Asked for in round twenty-four and done: every border change has its own short words; progressions on the timeline must not overlap; the timeline shows only the major events while that mode is on; "Show it on the map" sits under the title in war and battle boxes; normal speed was the old 4× (changed in round fifty to the old 2×); an "Even pace" option slows the years where much changes and speeds them where little does.
 - The user wants pushes made directly, never files to upload, and replies kept short and plain.
