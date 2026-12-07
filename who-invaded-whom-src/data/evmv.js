@@ -295,5 +295,13 @@ WI.evmv = {
 "indonesia_independence": ["1946|Republic of Indonesia|Empire of Japan", "1946|Dutch East Indies|Empire of Japan", "1947|Dutch East Indies|Republic of Indonesia", "1949|Dutch East Indies|Republic of Indonesia", "1950|Republic of Indonesia|Dutch East Indies"],
 "angola_civil_war": ["1976|People's Republic of Angola|Estado Novo"],
 "south_sudan_wars": ["2014|South Sudan|Republic of Sudan"],
-"menelik_conquests": []
+"menelik_conquests": [],
+"serbian_revolution": ["1805|Principality of Serbia|Ottoman Empire", "1814|Ottoman Empire|Principality of Serbia", "1815|Principality of Serbia|Ottoman Empire"],
+"irish_independence": ["1922|Irish Free State|United Kingdom"],
+"ghana_empire": ["1202|Sosso Empire|Ghana Empire"],
+"wari_tiwanaku": [],
+"palmares": [],
+"west_papua": [],
+"herero_nama": [],
+"sino_french_war": ["1885|French Indochina|Nguyễn Dynasty"]
 };

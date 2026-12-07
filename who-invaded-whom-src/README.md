@@ -1607,3 +1607,112 @@ data/events31.js adds six accounts, 281 in all: Africa, the Americas, South-East
   the salt cathedral, Vietnamese schoolbooks, Sienkiewicz in schools, Jasna Góra's pilgrims.
 - tests/t42.js (a copy of t41 for the new ids); pictures in tests/r107_*.png. Tests t2 (281 accounts, 1,157 entries opened, no errors), t4,
   t20 (run alone, first run), t21, t24, t37, t41 and t42 pass.
+
+## Round 108: widening the map, nineteenth batch (sixteen accounts; the region-by-region list is finished)
+
+The user asked to keep adding the last accounts and to get as much as possible out of each round without giving up quality. This round wrote
+sixteen accounts in place of six, 297 in all, in four files of four, pushed in two parts of eight. HANDOFF.md, under W, says how it was done.
+
+data/events32.js (Europe):
+- time_of_troubles (civil): the first pretender from Sambir to Moscow (1604 to 1606), Bolotnikov (Putivl, Moscow, Tula, 10 October 1607),
+  Tushino and the Trinity siege (1608); Sigismund III at Smolensk (September 1609 to June 1611), Klushino (summer 1610), the Poles in
+  Moscow (21 September 1610), the burning (19 to 21 March 1611), Władysław's march of 1618 and Deulino (11 December 1618); the Swedes from
+  Vyborg (February 1609) to Novgorod (17 July 1611) and Stolbovo (1617); the militia from Nizhny Novgorod and Yaroslavl to Moscow (1612),
+  Michael's election (21 February 1613) and Kostroma. Four tracks. Tied to 1612 Polish-Lithuanian Commonwealth from the Tsardom (Smolensk),
+  1619 Swedish Empire from the Tsardom (Stolbovo) and 1619 Tsardom from the Commonwealth (the Poles leave the Moscow road). No state falls.
+- british_civil_wars (civil; the Wars of the Three Kingdoms; the id three_kingdoms is China's): the Scots (Covenant 1638, Berwick, Newburn
+  28 August 1640, Marston Moor 2 July 1644, Newark 5 May 1646, Preston 1648); England (4 January 1642, Nottingham, Edgehill, Naseby 14
+  June 1645, Oxford, the execution of 30 January 1649); Ireland (Ulster 1641, Kilkenny, Benburb, Dublin, Drogheda, Galway May 1652);
+  Dunbar, Scone and Worcester. Four tracks. Tied to 1642 and 1648 Irish Catholic Confederation from the Kingdom of England and 1653
+  Commonwealth of England from the Confederation. Left out: the changes between 'Kingdom of England' and 'Commonwealth of England' (s),
+  1645 Kingdom of England from the Confederation (d; held by english_ireland), 1653 Commonwealth from Kingdom (l). Brings down the Irish
+  Catholic Confederation in 1653.
+- hungary_1848 (revolt): Pest (15 March 1848), Pozsony (the April Laws), Debrecen, Isaszeg (6 April 1849), Komárom, Buda (21 May),
+  Világos (13 August), Arad (6 October); Jelačić from the Drava to Pákozd (29 September 1848) and Schwechat, Windisch-Grätz at Pest (5
+  January 1849) and Kápolna, Haynau at Temesvár (9 August); Bem at Nagyszeben, Segesvár (31 July) and Temesvár; Paskevich over the Dukla
+  pass to Debrecen and Világos. Four tracks. Tied to 1849 Hungarian Nationalists from the Austrian Empire and its reversal (key 1853, plays
+  1849). No fall: the border data has no outline for the Hungarian state of 1849.
+- russo_turkish_1877 (war): Chișinău (24 April 1877), Bucharest, Svishtov (27 June), Tarnovo, Shipka, Plevna (19 July to 10 December),
+  Sofia (4 January 1878), Plovdiv, Adrianople, San Stefano (3 March 1878); Nevesinje (1875) and Batak (1876), one stop each; Serbia
+  (Belgrade, Đunis, Niš); the Caucasus (Alexandropol, Ardahan, Kars 18 November 1877, Erzurum); Austria-Hungary in Bosnia (Brod, Sarajevo).
+  Six tracks. Tied to eleven changes: 1877 Russian Empire from the Ottomans (Bulgaria), 1880 Principality of Bulgaria from Russia and
+  Ottoman Empire from Russia (the occupation ends), 1885 Montenegro, 1880 Serbia, 1880 Austria-Hungary (Bosnia), 1880 British Empire
+  (Cyprus), 1885 Greece (Thessaly, promised at Berlin) and 1880 Russia (Kars; also held by russia_caucasus), all from the Ottomans, and the
+  Bessarabia and Dobruja exchange (1880 Romania from Russia, 1880 Russia from the United Principalities). Left out: 1885 Bulgaria from the
+  Ottomans (Eastern Rumelia; after the account's years), the renamings of Serbia and Romania (s), 1877 Khedivate of Egypt (l).
+
+data/events33.js:
+- indonesia_independence (revolt): Jakarta (17 August 1945), Yogyakarta, Linggadjati, Madiun, Yogyakarta (1 March 1949), Jakarta (27
+  December 1949); the British at Jakarta, Surabaya (November 1945), Ambarawa and Bandung; Makassar (Westerling); the Dutch offensives
+  (21 July 1947, Rawagede 9 December 1947, Yogyakarta 19 December 1948); Bukittinggi. Five tracks. Tied to 1946 Republic of Indonesia from
+  Japan, 1946 Dutch East Indies from Japan, 1947 and 1949 Dutch East Indies from the Republic, 1950 Republic from the Dutch East Indies.
+  Left out: 1946 Dutch East Indies from Australia (d). Brings down the Dutch East Indies in 1949.
+- angola_civil_war (civil): the South African column of 1975 (Ondjiva 14 October, Lubango, Lobito, Ebo 23 November, out in early 1976);
+  Ambriz, Quifangondo (10 November 1975), Luanda (11 November 1975; 27 May 1977); Cassinga (4 May 1978), Jamba, Mavinga (1987), Cuito
+  Cuanavale (1988); Luanda (October 1992), Huambo (1993), Kuito, Bailundo (1999), Lucusse (22 February 2002), Luena. Four tracks. Tied to
+  1976 People's Republic of Angola from the Estado Novo. No state falls.
+- south_sudan_wars (revolt): Torit (18 August 1955), Juba (1965), Addis Ababa (1972); Bor (16 May 1983), Itang, Kapoeta, Nasir (1991), Bor
+  (15 November 1991), Rumbek, Naivasha (9 January 2005), Juba (9 July 2011); Khartoum (1983, 1989), Aweil (1988), Bentiu (1999); the boys'
+  walk from Bor to Pinyudo, Pochalla and Kakuma. Four tracks. Tied to 2014 South Sudan from the Republic of Sudan (the border data draws
+  South Sudan from 2014). No state falls.
+- menelik_conquests (conquest): Entoto, Embabo (June 1882), Naqamte, Jimma, Kaffa (1897), Lake Turkana (29 March 1898); Azule (September
+  1886), Chelenqo and Harar (January 1887), Jijiga; Addis Ababa (1889), Wolaita (1894), Borana (1897); Beni Shangul (1898). Four tracks.
+  Nothing tied and no state falls: the border data's Ethiopian Empire has one outline through these years and it has no Kaffa, Wolaita or
+  Harar.
+
+data/events34.js:
+- serbian_revolution (revolt): Orašac (14 February 1804), Ivankovac, Mišar, Deligrad, Belgrade (8 January 1807), Čegar (31 May 1809), Niš,
+  Belgrade (October 1813); Takovo (23 April 1815), Ljubić, Dublje, Belgrade, Radovanje (1817), Kragujevac (15 February 1835). Two tracks.
+  Tied to 1805 Principality of Serbia from the Ottomans, 1814 Ottomans from Serbia, 1815 Serbia from the Ottomans. No state falls.
+- irish_independence (revolt): Dublin (the GPO 1916, the Mansion House 21 January 1919, Croke Park 21 November 1920, the Custom House 25
+  May 1921, the truce of 11 July 1921, the Four Courts 28 June 1922), each at its own building so the track has length; Soloheadbeg, Cork,
+  Kilmichael (28 November 1920), Cork (11 December 1920), Béal na Bláth (22 August 1922), Ballyseedy; Belfast (1920, 1921, 1922). Three
+  tracks. Tied to 1922 Irish Free State from the United Kingdom. No state falls.
+- ghana_empire (conquest): Dhar Tichitt, Koumbi Saleh, Awdaghust (about 990), al-Bakri (1068); the gold road from Bambuk to Sijilmasa;
+  the Almoravids at Awdaghust (1054) and the doubted conquest of 1076; the Sosso (1203) and Walata (1224). Four tracks. Tied to 1202 Sosso
+  Empire from the Ghana Empire. Brings down the Ghana Empire in 1203 (the border data ends it in 1201).
+- wari_tiwanaku (colony): Huari, Huarmey, Viracochapampa; Pikillacta, Cerro Baúl (to about 1050), Huari's end; Tiwanaku to Omo, to
+  Cochabamba and to the Atacama; Tiwanaku's end. Six tracks. Nothing tied: the border data draws neither state.
+
+data/events35.js:
+- palmares (war): the Dutch expeditions (1644, 1645), the peace of 1678 and Cucaú; Jorge Velho from the interior (1687) to Porto Calvo
+  (1692), Macaco (early 1694) and Zumbi's death (20 November 1695); Raposo Tavares from São Paulo to Guairá (1628 to 1632) and Mbororé
+  (1641); the gold of Minas Gerais. Four tracks. Nothing tied: the border data draws no Palmares.
+- west_papua (occupation): the Arafura Sea (15 January 1962), Kaimana, Fakfak, Sorong; Hollandia (1961), the United Nations (1 October
+  1962), the handover (1 May 1963); Manokwari (1965), the Paniai lakes (1969), the Act of Free Choice from Merauke (14 July) to Jayapura
+  (2 August 1969); Freeport (1967). Four tracks. Nothing tied: the border data shows western New Guinea as Indonesian from 1950 (inside
+  the change 1950 Republic of Indonesia from the Dutch East Indies, which indonesia_independence holds).
+- herero_nama (war): Okahandja (12 January 1904), the Waterberg (11 August), the Omaheke, the order of 2 October 1904, Bechuanaland;
+  Gibeon, Witbooi's death (29 October 1905), the Karas mountains; Swakopmund, Shark Island, the closing of the camps (27 January 1908).
+  Three tracks. Nothing tied. south_africa_namibia tells the rising, the Waterberg and the order in its Before section; this account adds
+  the Nama war, the camps, the numbers and what Germany and Namibia have done about it since.
+- sino_french_war (war): Paper Bridge (19 May 1883), Sơn Tây, Bắc Ninh, Bắc Lệ (23 June 1884), Lạng Sơn, Bang Bo (24 March 1885), the
+  retreat; Huế (August 1883); Fuzhou (23 August 1884), Keelung, Tamsui (8 October 1884), the Pescadores; Tuyên Quang; Tianjin (9 June
+  1885). Five tracks. Tied to 1885 French Indochina from the Nguyễn Dynasty (d; also held by french_indochina). No state falls.
+  The other East Asian candidate, Japan's seizure of Korea, is already told in japan_empire and was not written.
+
+- Kinds as given above; figures (EFIG): cavalry for the Troubles, pikeman for the Three Kingdoms, tank for Angola, camel for Ghana, walk
+  for Wari and Tiwanaku, conqueror for Palmares, rifleman for the rest. Scenes: marks only where a stop's own note says what happened.
+- Tracks: app.js reads r to r6. While an account is watched its tracks play one after another in that order, so three accounts were
+  reordered after the first build to run in order of time (the risings of 1875 and 1876 before the Serbian war and the Caucasus in
+  russo_turkish_1877; the Hungarian side first in hungary_1848; Makassar before the Dutch offensives in indonesia_independence), with
+  their scene marks renumbered.
+- mvaudit/check_new.js (new, kept): `node mvaudit/check_new.js . <ids>` checks each account's places, track years, links, kind, figure,
+  scene marks, tied keys (against borders.json, key year from index 8) and falls (a record within five years). All sixteen are clear.
+- Story text from model knowledge, not checked sentence by sentence. Key facts were looked up on 6 December 2026, most of them by reading
+  the Wikipedia page for each subject against a numbered list of claims; the sources, the points where sources disagree and the long
+  lists of sentences that were not looked up are at the top of each of the four files. Points the pages corrected and the text follows:
+  the April Laws' assent (April, the day left out), Tula's surrender (10 October 1607), the Poles' entry into Moscow (21 September 1610),
+  Deulino (11 December 1618), the debt Indonesia took over (4.5 billion guilders), Rawagede (9 December 1947, about 431 men), the Lusaka
+  agreement (1994), the peace of 2005 signed in Nairobi, Wolaita tradition's dead, the camps' closing (27 January 1908), the Germans
+  killed in January 1904 (123), the Kaiser's withdrawal of the order (December 1904), Soumaoro Kanté's name, Awdaghust's fall (1054).
+  Points where the page read and the text differ, on purpose: the Akkerman Convention (1826 in the text; the page says 1828), Macaco's
+  fall (early 1694 in the text; January in the page, 6 February in most histories), the start of the fight for Surabaya.
+  Present-day sentences looked up: Unity Day; the State Opening of 13 May 2026; Hungary's election of 12 April 2026 and the rallies of
+  15 March; Bulgaria's Liberation Day; the Dutch apologies and Rawagede; Angola's president, census and OPEC exit; South Sudan in 2025 and
+  2026 and the election date of 22 December 2026; Ethiopia's election of 1 June 2026; Serbia's Statehood Day and the Kragujevac rally of
+  15 February 2025; Northern Ireland's first minister and the survey of October 2024; Koumbi Saleh and the Soninke; Tiwanaku on 21 June
+  2026 (year 5534, 800 visitors, the blockades); the quilombola census; the Papua conflict's dead in 2025; the joint declaration of 2021
+  and Namibia's remembrance days of 2025 and 2026; the border treaty of 1999. Not looked up: listed in each file.
+- tests/t43.js and tests/t44.js (copies of t42 for the sixteen ids); tests/shot_acc.js takes a picture of one account's route in the
+  clear part of the screen. Tests t2 (297 accounts, 1,173 entries opened, no errors), t4, t20 (run alone), t21, t24, t37, t43 and t44 pass.
