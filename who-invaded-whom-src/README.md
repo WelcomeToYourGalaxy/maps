@@ -1716,3 +1716,29 @@ data/events35.js:
   and Namibia's remembrance days of 2025 and 2026; the border treaty of 1999. Not looked up: listed in each file.
 - tests/t43.js and tests/t44.js (copies of t42 for the sixteen ids); tests/shot_acc.js takes a picture of one account's route in the
   clear part of the screen. Tests t2 (297 accounts, 1,173 entries opened, no errors), t4, t20 (run alone), t21, t24, t37, t43 and t44 pass.
+
+## Round 109: twenty-seven more Progressions and discoveries (91 in all)
+- The user asked for the remaining Progressions and discoveries ("about 15 candidates"). data/progress3.js holds 27, in the form of
+  data/progress2.js (history, Around You Today with five or six present-day ties, links to accounts and to other entries). The fifteen
+  that were listed: the heavy plough and the three-field rotation, the stirrup, paper money, the telescope, the metric system, canned
+  food, dynamite, the periodic table, insulin, radar, the jet engine, the laser, navigation by satellite, electricity from sunlight,
+  electricity from the wind. Twelve more that were not on the list, added because the user asks for as much as a round can carry: the
+  calendar, water wheels and windmills, spectacles, Mercator's map, cement and concrete, the battery, the bicycle, the sewing machine and
+  ready-made clothes, blood groups and transfusion, air conditioning, oral rehydration, the Geneva Conventions. The user has not yet
+  said whether they want the twelve; each is one object in the file and can be taken out without touching anything else.
+- None repeats a Thing or an existing entry. Where an older entry already mentions a subject in a clause (the metric system under the
+  Enlightenment, radar and satellite navigation under radio, the laser under quantum physics, bacterial insulin under DNA, air
+  conditioning under refrigeration), the new entry tells what the clause does not. The alias "air conditioning" moved from
+  g_refrigeration to g_aircon, so a search for it opens the new entry.
+- Text from model knowledge, not checked sentence by sentence. Key dates and present-day figures were looked up on 6 December 2026 on 41
+  Wikipedia pages (stored copies of September to November 2026), one page per call against a numbered list of claims; two facts that
+  rested on one page were checked again by web search (the United Nations resolution "Correct the map" of 4 September 2026, 164 to 1
+  with 6 abstaining; the International Criminal Court's 125 members and the five notices of leaving given in June and July 2026). The
+  pages read, the points where sources differ and the long list of sentences that were not looked up are at the top of
+  data/progress3.js.
+- mvaudit/check_pg.js (new, kept): `node mvaudit/check_pg.js .` checks every Progression's fields, id, place, year, links and aliases
+  and prints the text lengths of the newest file. It reports two shared aliases from earlier rounds ("transistor", "genetics"), left
+  as they were. tests/shot_pg.js (new): `node tests/shot_pg.js <id> <out.png> [more ids]` opens entries in the built page and takes a
+  picture of the first.
+- Tests: t2 (1,200 entries opened, 297 accounts, no errors), t4, t8 (the Progressions rows on the timeline: nine rows, no overlaps),
+  t21 and t23 pass. No change to app.js, page.html or style.css.
