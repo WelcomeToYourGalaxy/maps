@@ -1742,3 +1742,74 @@ data/events35.js:
   picture of the first.
 - Tests: t2 (1,200 entries opened, 297 accounts, no errors), t4, t8 (the Progressions rows on the timeline: nine rows, no overlaps),
   t21 and t23 pass. No change to app.js, page.html or style.css.
+
+## Round 110: Yemen's war from 2014, a timeline in three parts, wars and battles on the map, and a view that follows what is watched
+
+The user's requests of 6 December 2026, each with what was done.
+
+**Yemen's war from 2014 (data/events36.js, `yemen_2014`, 298 accounts).** The last account on the widening list, held back in round 109 and
+asked for by the user. Six tracks, 29 stops: the Houthi advance from Saada to Aden (2014 to 2015), the coalition's counter-advance from
+Aden to Hodeidah (2015 to 2018), the Marib front (2015 to 2022), the Red Sea (2023 to 2025), the southern council's offensive and its
+defeat (December 2025 to January 2026), and the Houthi offensive of 2026 to the approaches of Aden. Kind civil, figure rifleman, a line
+in data/scenes.js, an empty list in data/evmv.js (the border data draws one Yemen and no change this account covers), no fall. Tied from
+yemen_1962, gaza_2023 and iran_war_2026, and to the war 'Yemeni civil war' in the list by death toll. The top of the file lists what was
+looked up on 6 December 2026 (Wikipedia's pages on the takeover, the war, the intervention, the southern campaign and the 2026
+offensives; The National of 2 December, Reuters of 5 December, Daily Sabah and Siasat of 30 November) and what is from model knowledge.
+The present is as of 5 December 2026: the coalition's 'decisive military response', the Houthi ceasefire terms sent through Oman on 29
+and 30 November, the UN envoy's statement of 2 December.
+
+**The timeline is three parts, each with its own height (buildTL, tlParts, tlFit, SEC in app.js).** Below the periods and the year marks
+(now one row directly under the periods) sit the accounts, the Progressions and discoveries, and the wars by death toll. Each part is a
+box (`.sec[data-s]`) with a label above it and a line under it (`.sgrip`). Dragging the line sets that part's height (S.secH, kept in
+localStorage as wiSecH; the key "mj" is the accounts part while "Major events, one by one" is on); a double-click sets it back. Each
+part has a short form (thin bars, as before) and a named form (one bar to a free row, with its name, as the major strip and the expanded
+wars already had; new for the Progressions). A part shows its named form when it is dragged at least 16 px taller than its short form,
+when the wars button is pressed (the wars) or in Major mode (the accounts). A part lower than its rows scrolls inside itself by dragging,
+and its label then says rows are out of sight. The wars button still expands the wars and clears any height set for that part.
+- The complaint that the major strip stayed five rows high when the timeline was dragged taller: when the whole box (S.tlH, the top
+  grip) is taller than the parts need, the spare height goes to the parts that have rows out of sight and no height of their own set, so
+  the major strip opens to as many rows as fit.
+- Old classes `.mlanes`, `.wlanes`, `.mjl` are gone; tests t8, t16 and t37 were changed to read the new parts.
+
+**The clock is left alone.**
+- The two mode buttons keep the year (runMode in buildTL). 'All of history' carries on playing from that year if the map was playing;
+  'Major events, one by one' waits at that year and Play starts the first major event beginning in or after it. This reverses the rule of
+  round thirteen at the user's request. The opening box's two Play buttons still start from the beginning.
+- The stop button (and Escape) hold the year showing when pressed (closeDet restores S.year after clearing). In the tests of this round
+  the button never moved the year; what did 'snap' was the drawing: in 'All of history' any jump into the middle of an account (the stop
+  button, a click on the timeline) drew that account complete, as if it had jumped to its end, or from nothing if the year was its first.
+  seekAll now draws an account under way as far as the share of its years gone by.
+
+**Battles and wars.**
+- Opening a battle or a war takes the map to its place and its first year at once (focusOn), with a white ring on the spot (source
+  wi-sel, cleared with everything else a box put on the map). A battle is shown at zoom 5.5; a war is framed on its recorded battles when
+  they fit one view, otherwise on its mark at zoom 3.2.
+- On the map: battles were dots only and wars were not on the map at all. Battles are now small crossed swords from zoom 4.5 (layer
+  wi-bt-ic; the dots stay below that zoom, so there is one mark per battle at any zoom). Wars are a square badge with crossed swords
+  (layer wi-war) through the years each lasted, larger for a higher toll, with the name; a switch and a key line in the Key box; hover
+  card and click.
+- War positions (data/warnow.js, WI.warat): the list gives no place, and the old build put each war at the middle of a country or of
+  several (the Second World War in Iran, the American Civil War in Kansas, the First Indochina War in France). All 133 now have a place
+  chosen by hand, with its name, from model knowledge; the box and the hover card name it and say it stands for the whole war. The Cold
+  War has none and is not drawn.
+- Around You Today: every war box has one (warNow, nowBlock). 56 wars were already tied to an account by name; 43 more are tied by hand
+  (WI.waracc), 28 of them marked as 'part' (WI.warpart: the account covers part of the war or tells it within a longer story, and the box
+  says so); 34 wars with no account have a text of their own (WI.warnow), written from model knowledge, with the present state of the nine
+  still being fought or just ended looked up on 6 December 2026 (sources at the top of the file). A battle box shows the text of the
+  account or war it was part of, under a line saying whose text it is; the 11,614 battles have none of their own.
+
+**'Watch it unfold on the map' zooms as well as centres (fitOf, camPad, camLeg).** At each stop reached, the view moves to hold the stop
+just left, the stop reached and the next one, never showing less than about 8 degrees across, up to zoom 6.6 (5.5 in the test browser,
+which runs out of memory past 6); a view already close to the right one is left alone; when the account ends the view draws back to the
+whole of it. Nothing moves after the reader drags or zooms by hand (S.free). The fit uses the real height of the timeline and of the note
+at the top (camPad), not the fixed 176 px of pad(); pad() is unchanged for everything else. On a small window the note at the top and the
+timeline leave a thin strip of map, and the zoom is limited by that strip.
+
+**Asked and answered in the reply, nothing built:** what else could show an account like the Beaver Wars spatially (the homelands of each
+people as tinted areas, each side's strand in its own colour at the same time, where the defeated went, the rivers and trade routes fought
+over, a zone of control growing and shrinking, villages destroyed and founded, numbered steps left on the map). The list is in HANDOFF.md.
+
+**Tests.** tests/t45.js covers all of the above (parts and their lines, the major strip growing, the year kept by the mode buttons and
+the stop button, an account drawn part-way after a jump, the following view, battle and war focus and ring, icons, 133 wars with text and
+place, the Yemen account). `node mvaudit/check_new.js . yemen_2014` is clear. Not seen on a real screen: the drag lines, the named
+Progressions bars, the war badges among everything else on a crowded map, and the following view at full speed.

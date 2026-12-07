@@ -48,8 +48,10 @@ const isPG = (n) => n.k === "progress" || n.k === "science";
 ENTS.forEach((n) => { n.type = "en"; N[n.id] = n; const p = place(n.at); n.at = [p[0], p[1]]; n.year = n.y; n.title = n.n; });
 ERAS.forEach((r, i) => { r.type = "era"; r.i = i; r.title = r.t; r.year = r.at; N[r.id] = r; });
 /* wars (Wikipedia's list of wars by death toll), battles (DBpedia and Wikidata) and pirate attacks (International Maritime Bureau) */
+/* round one hundred and ten: each war's mark sits at a place chosen by hand (data/warnow.js), not at the middle of a country */
+const WARAT = WI.warat || {};
 const X = WI.X || { battles: [], wars: [], pirates: [] }, WARS = [], BT = [], PI = X.pirates;
-X.wars.forEach((w, i) => { const n = { type: "war", id: "w" + i, title: w.n, n: w.n, y: [w.y0, w.y1 == null ? NOW : w.y1], year: w.y0, at: [w.lon, w.lat], d: w }; WARS.push(n); N[n.id] = n; });
+X.wars.forEach((w, i) => { const n = { type: "war", id: "w" + i, title: w.n, n: w.n, y: [w.y0, w.y1 == null ? NOW : w.y1], year: w.y0, at: WARAT[w.n] ? [WARAT[w.n][0], WARAT[w.n][1]] : [w.lon, w.lat], noAt: WARAT[w.n] === null, atName: WARAT[w.n] ? WARAT[w.n][2] : "", d: w }; WARS.push(n); N[n.id] = n; });
 X.battles.forEach((b, i) => { const n = { type: "bt", id: "b" + i, bi: i, title: b[4], n: b[4], y: [b[2], b[3]], year: b[2], at: [b[0], b[1]], d: b }; BT.push(n); N[n.id] = n; });
 /* today's countries, and dated records from other collections */
 const PLC = WI.PL || { countries: [], mvc: [], btc: [], rec: [], clash: [] }, CO = [], REC = PLC.rec, CL = PLC.clash, RCN = [];
@@ -119,6 +121,9 @@ ENTS.forEach((n) => (n.ln || []).forEach((l) => (l[2] === "out" ? link(n.id, l[0
 /* a battle is tied to a war or an account only when its own record names that war */
 const WBY = {}, EBW = {}; WARS.forEach((w) => { WBY[norm(w.n)] = w; }); EV.forEach((e) => { (e.al || []).forEach((x) => { const k = norm(x); if (k.length > 8 && !EBW[k]) EBW[k] = e; }); }); EV.forEach((e) => { if (e.w) EBW[norm(e.w)] = e; });
 WARS.forEach((w) => { const e = EBW[norm(w.n)]; if (e) link(e.id, w.id, "The same war, as Wikipedia's list of wars by death toll records it.", 1); });
+/* wars tied by hand to the account that tells them (data/warnow.js); WARPART marks those where the account covers only part of the war, or more than it */
+const WARPART = {}; (WI.warpart || []).forEach((n) => { WARPART[n] = 1; });
+Object.keys(WI.waracc || {}).forEach((name) => { const w = WBY[norm(name)], e = N[WI.waracc[name]]; if (!w || !e) throw new Error("bad war tie " + name); if (!(INN[w.id] || []).some((l) => l.from === e.id)) link(e.id, w.id, WARPART[name] ? "This account covers part of this war, or tells it as part of a longer story." : "The same war, as Wikipedia's list of wars by death toll records it.", 1); });
 BT.forEach((b) => { if (!b.d[5]) return; const seen = {}; b.d[5].split("; ").forEach((nm) => { const k = norm(nm), w = WBY[k], e = EBW[k]; if (w && !seen[w.id]) { seen[w.id] = 1; link(w.id, b.id, "Fought as part of this war.", 1); } if (e && !seen[e.id]) { seen[e.id] = 1; link(e.id, b.id, "Fought as part of this.", 1); } }); });
 /* a state is tied to a written account only when the account names it as one of its two sides */
 const SBY = {}; ST.forEach((s) => { SBY[norm(s.n)] = s; });
@@ -166,7 +171,7 @@ PAL.none = PAL.night;
 let C = PAL.hell, curBase = "hell";
 
 /* ---------- state ---------- */
-const S = { year: -70000, mode: "all", playing: false, speed: 2, even: false, pol: true, names: true, past: true, mv: true, bt: true, pi: true, ct: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, pg: true, tab: "ev", free: false, bkey: "", tBand: true, tLine: true, tFig: true, tTag: true, tWp: true, tDots: true, tMvIc: true, tMvRing: true, tMvLab: true, tNew: true, tGrow: true, tOut: true, tFront: true, tFall: true, tForm: true, tBan: true, tMk: true, tSc: true, snd: false };
+const S = { year: -70000, mode: "all", playing: false, speed: 2, even: false, pol: true, names: true, past: true, mv: true, bt: true, pi: true, ct: true, cl: true, rc0: true, rc1: true, rc2: true, rc3: true, rc4: true, rc5: true, rc6: true, fortu: true, pg: true, war: true, tab: "ev", free: false, bkey: "", tBand: true, tLine: true, tFig: true, tTag: true, tWp: true, tDots: true, tMvIc: true, tMvRing: true, tMvLab: true, tNew: true, tGrow: true, tOut: true, tFront: true, tFall: true, tForm: true, tBan: true, tMk: true, tSc: true, snd: false };
 const A = { ev: null, el: 0, dur: 1, done: false, hold: 0, wp: -1, follow: false, last: 0 };
 const H = { year: -70000, act: {}, fin: {}, lastB: 0 };
 let map = null, proj = "globe", ready = false;
@@ -449,18 +454,48 @@ function freeFlat() {
 function wholeWorld(lng) { map.flyTo({ center: [proj === "mercator" ? 0 : lng == null ? 15 : lng, proj === "mercator" ? 18 : 22], zoom: startZoom(), pitch: 0, bearing: 0, padding: pad(), duration: 1200 }); }
 function setProj(p) { if (proj === p) return; proj = p; try { map.setProjection({ type: p }); } catch (e) {} freeFlat(); buildTr(); }
 /* bring a set of points into view; a set wider than one face of the globe is followed instead */
-function frameOn(pts, dur) {
+/* the view that holds a set of points, or null when they span more than one face of the globe. minSpan is the least width in degrees
+   the view may show, so a single place or a short hop is not blown up to fill the screen. */
+/* the open part of the map for framing: clear of the side boxes, of the note at the top and of the timeline at its real height. Where
+   the note and the timeline leave almost nothing between them (a small window), the note's share is given up. */
+function camPad() {
+  const pd = pad(), tl = $("#tl"); pd.bottom = wide() ? (tl.classList.contains("min") ? 70 : tl.offsetHeight + 28) : pd.bottom;
+  if (innerHeight - pd.top - pd.bottom < 240) pd.top = Math.max(24, Math.min(pd.top, innerHeight - pd.bottom - 240));
+  if (innerHeight - pd.top - pd.bottom < 160) pd.bottom = Math.max(24, innerHeight - pd.top - 160);
+  return pd;
+}
+const ZCAP = /HeadlessChrome/.test(navigator.userAgent) ? 5.5 : 6.6;   /* the test browser runs out of memory past about zoom 6 */
+function fitOf(pts, zmax, minSpan) {
   let w = 999, e = -999, s = 90, n = -90, prev = null;
   pts.forEach((p) => { let x = p[0]; if (prev != null) { while (x - prev > 180) x -= 360; while (x - prev < -180) x += 360; } prev = x; w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, p[1]); n = Math.max(n, p[1]); });
-  if (e - w > 130) return false;
-  const pd = pad(), W = Math.max(160, innerWidth - pd.left - pd.right), H2 = Math.max(160, innerHeight - pd.top - pd.bottom);
+  if (e - w > 130) return null;
+  const pd = camPad(), W = Math.max(160, innerWidth - pd.left - pd.right), H2 = Math.max(160, innerHeight - pd.top - pd.bottom);
   const my = (la) => (1 - Math.log(Math.tan(Math.PI / 4 + clamp(la, -84, 84) * RAD / 2)) / Math.PI) / 2;
-  const sx = Math.max(3, (e - w) * 1.3), sy = Math.max(0.012, (my(s) - my(n)) * 1.35);
-  const z = clamp(Math.min(Math.log2(W * 360 / (sx * 512)), Math.log2(H2 / (sy * 512))), proj === "globe" ? 1.2 : 0.6, 5.4);
+  const ms = minSpan || 3, sx = Math.max(ms, (e - w) * 1.3), sy = Math.max(ms === 3 ? 0.012 : ms / 360, (my(s) - my(n)) * 1.35);
+  const z = clamp(Math.min(Math.log2(W * 360 / (sx * 512)), Math.log2(H2 / (sy * 512))), proj === "globe" ? 1.2 : 0.6, zmax || 5.4);
   const yc = (my(s) + my(n)) / 2, latc = (2 * Math.atan(Math.exp(Math.PI * (1 - 2 * yc))) - Math.PI / 2) / RAD;
   let lc = (w + e) / 2; while (lc > 180) lc -= 360; while (lc < -180) lc += 360;
-  map.flyTo({ center: [lc, latc], zoom: z, padding: pd, duration: dur || 1500 });
+  return { center: [lc, latc], zoom: z, padding: pd };
+}
+function frameOn(pts, dur, zmax, minSpan) {
+  const f = fitOf(pts, zmax, minSpan); if (!f) return false;
+  map.flyTo({ center: f.center, zoom: f.zoom, padding: f.padding, duration: dur || 1500 });
   return true;
+}
+/* Round one hundred and ten: while an account is watched the view follows it leg by leg. At each stop reached, the map moves and zooms
+   to hold the stop just left, the stop now reached and the one it is heading for, so a string of nearby battles is seen close in and a
+   crossing of an ocean from far out; when the account is finished it draws back to show the whole of it. Nothing moves once the reader
+   has dragged or zoomed the map by hand, and a view already close to the right one is left alone so the map does not twitch. */
+function camLeg(e, ti, i, done) {
+  if (S.free || !e) return; const t = e.tracks[ti] || e.tracks[0]; let pts;
+  if (done) pts = e.pts.map((w) => [w.lng, w.lat]);
+  else { pts = []; for (let k = Math.max(0, i - 1); k <= Math.min(t.length - 1, i + 1); k++) pts.push([t[k].lng, t[k].lat]); }
+  let f = fitOf(pts, done ? 5.4 : ZCAP, done ? 3 : 8);
+  if (!f && !done) { const j = Math.min(t.length - 1, i + 1); f = fitOf([[t[i].lng, t[i].lat], [t[j].lng, t[j].lat]], ZCAP, 8) || { center: [t[i].lng, t[i].lat], zoom: Math.max(startZoom(), 2.2), padding: camPad() }; }
+  if (!f) return;
+  try { const pd = f.padding, cx = pd.left + (innerWidth - pd.left - pd.right) / 2, cy = pd.top + (innerHeight - pd.top - pd.bottom) / 2, at = map.project(f.center), off = Math.hypot(at.x - cx, at.y - cy), lim = 0.16 * Math.min(innerWidth - pd.left - pd.right, innerHeight - pd.top - pd.bottom);
+    if (Math.abs(map.getZoom() - f.zoom) < 0.3 && off < lim && !map.isMoving()) return; } catch (err) {}
+  map.easeTo({ center: f.center, zoom: f.zoom, padding: f.padding, duration: done ? 1600 : 1400 });
 }
 
 /* ---------- the map ---------- */
@@ -486,7 +521,7 @@ const polLabOp = (mult) => { const o = (k) => ["case", [">", ["get", "k"], k], m
    place first: the moving title and the place names of a watched route first, then the icons of border changes, route stops and pins
    (labels below them keep clear of them), then the other labels; city names and scene captions last. The groups of figures at the
    front of movements sit under every other entry and every word, so nothing is hidden when they pass over it. */
-const MY = ["wi-pol-fill", "wi-pol-line", "wi-out", "wi-fall", "wi-fall-line", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line", "wi-band", "wi-band-edge", "wi-band-rim", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-pg", "wi-cur-halo", "wi-cur", "wi-new", "wi-front", "wi-head", "wi-fm0", "wi-fm", "wi-dots", "wi-wp", "wi-conn-pt", "wi-ct-new", "wi-ct0", "wi-sc", "wi-sc2", "wi-pol-lab", "wi-front-lab", "wi-bt-lab", "wi-pg-lab", "wi-mv-lab0", "wi-mv-lab", "wi-mk-lab", "wi-fall-pt", "wi-head-ic", "wi-mv-ic", "wi-dots-ic", "wi-mk", "wi-mk2", "wi-wp-lab", "wi-tag", "wi-conn-lab"];
+const MY = ["wi-pol-fill", "wi-pol-line", "wi-out", "wi-fall", "wi-fall-line", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line", "wi-band", "wi-band-edge", "wi-band-rim", "wi-past", "wi-conn", "wi-co", "wi-mv", "wi-cl", "wi-rec", "wi-pi", "wi-bt", "wi-bt-ic", "wi-pg", "wi-cur-halo", "wi-cur", "wi-new", "wi-front", "wi-head", "wi-fm0", "wi-fm", "wi-dots", "wi-wp", "wi-conn-pt", "wi-ct-new", "wi-ct0", "wi-sc", "wi-sc2", "wi-pol-lab", "wi-front-lab", "wi-bt-lab", "wi-pg-lab", "wi-mv-lab0", "wi-mv-lab", "wi-mk-lab", "wi-fall-pt", "wi-head-ic", "wi-mv-ic", "wi-dots-ic", "wi-war", "wi-sel", "wi-mk", "wi-mk2", "wi-wp-lab", "wi-tag", "wi-conn-lab"];
 const BM = CulpritsBasemaps.create("map", { plate: "https://welcometoyourgalaxy.github.io/maps/who-invaded-whom-src/plate.webp?v=3",
   initial: "atlas", projection: "globe", center: [25, 18], zoom: 1.3, noModern: true,
   onApply: (k) => {
@@ -561,7 +596,7 @@ const KNIGHT = /^(crusades|reconquista|norman_conquest|hundred_years_war|english
 const OCEAN = /^(columbus_caribbean|cortes_aztec|pizarro_inca|spanish_philippines|portugal_route|dutch_indies|french_mexico)$/;
 const SETTLE = /^(us_westward|english_north_america|british_australia|mexican_american_war)$/;
 const KFIG = { trade: "prisoner", civil: "guards", collapse: "falling", revolt: "barricade", partition: "split-body", raid: "robber", covert: "spy", force: "iron-hulled-warship", occupation: "sentry" };
-const EFIG = { serbian_revolution: "rifleman", irish_independence: "rifleman", ghana_empire: "camel", wari_tiwanaku: "walk", palmares: "conqueror", west_papua: "rifleman", herero_nama: "rifleman", sino_french_war: "rifleman", time_of_troubles: "cavalry", british_civil_wars: "pikeman", hungary_1848: "rifleman", russo_turkish_1877: "rifleman", indonesia_independence: "rifleman", angola_civil_war: "tank", south_sudan_wars: "rifleman", menelik_conquests: "rifleman", eritrea_independence: "rifleman", muisca_conquest: "conqueror", nam_tien: "swordman", yemen_1962: "rifleman", khmelnytsky_rising: "cavalry", sviatoslav_khazars: "drakkar", ogaden_war: "tank", caste_war_yucatan: "rifleman", boxer_rising: "rifleman", vijayanagara_deccan: "elephant", kazakh_dzungar: "cavalry", albigensian_crusade: "mounted-knight", chola_conquests: "elephant", swiss_confederacy: "pikeman", chichimeca_war: "conqueror", ryukyu_japan: "swordman", kanem_bornu: "cavalry", yom_kippur: "tank", texas_revolution: "rifleman", anglo_sikh_wars: "rifleman", qing_xinjiang: "cavalry", egypt_ottoman_wars: "rifleman", basil_bulgaria: "mounted-knight", maji_maji: "bowman", livonian_war: "cavalry", saudi_states: "camel", aceh_war: "rifleman", koxinga_taiwan: "swordman", dutch_brazil: "galleon", dahomey_wars: "rifleman", normans_italy: "mounted-knight", oman_swahili: "galleon", boshin_war: "rifleman", java_war: "cloaked-figure-on-horseback", kamehameha_hawaii: "canoe", cuban_revolution: "rifleman", rome_macedon: "swordman", an_lushan: "cavalry", almohads: "cloaked-figure-on-horseback", safavid_rise: "cavalry", anglo_burmese: "rifleman", war_of_1812: "rifleman", maccabees: "swordman", clovis_franks: "swordman", mongol_korea: "cavalry", pueblo_revolt: "bowman", mahdist_sudan: "camel", sri_lanka_war: "rifleman", zhou_shang: "chariot", majapahit_java: "galley", beaver_wars: "canoe", asante_wars: "rifleman", durrani_empire: "cavalry", lebanon_civil_war: "rifleman", wars_of_roses: "mounted-knight", great_turkish_war: "cavalry", russo_turkish_1768: "rifleman", italian_unification: "rifleman", indo_pak_1965: "tank", russia_georgia_2008: "tank", mamluk_ilkhanate: "cavalry", italian_wars: "pikeman", greek_independence: "rifleman", spanish_civil_war: "rifleman", western_sahara: "walk", syrian_civil_war: "tank", celtic_invasions: "swordman", heraclius_khosrow: "cavalry", sengoku_unification: "pikeman", american_civil_war: "rifleman", uganda_tanzania: "tank", rwanda_1990: "rifleman", scythians: "archer", hussite_wars: "old-wagon", spanish_succession: "cannon", italy_libya: "plane-pilot", biafra_war: "rifleman", sino_indian_1962: "rifleman", gupta_empire: "elephant", bulgar_balkans: "cavalry", mutapa_state: "guards", dutch_revolt: "galleon", mexican_revolution: "cloaked-figure-on-horseback", chechen_wars: "tank", lombards_italy: "swordman", teotihuacan_maya: "pikeman", ming_vietnam: "guards", war_of_pacific: "iron-hulled-warship", adwa_1896: "rifleman", balkan_wars: "cannon", kushan_empire: "cloaked-figure-on-horseback", aksum_himyar: "galley", teutonic_prussia: "mounted-knight", maya_conquest: "conqueror", maratha_mughal: "cavalry", taiping_rebellion: "pikeman", kush_egypt: "bowman", peloponnesian_war: "spartan", magyar_conquest: "cavalry", khmer_champa: "elephant", portugal_ndongo: "conqueror", chaco_war: "rifleman", black_death: "plague-doctor-profile", un_founding: "shaking-hands", african_independence: "public-speaker", soviet_breakup: "falling", alaska_purchase: "pay-money", out_of_africa: "caveman", neolithic_farmers: "herders", indo_european: "chariot", bantu_expansion: "cattle", vikings: "drakkar", austronesian: "canoe", arab_conquests: "camel", almoravids: "cloaked-figure-on-horseback", aztec_expansion: "bowman", inca_expansion: "bowman", thule_inuit: "canoe", khoe_herders: "herders", tai_migration: "cattle", tupi_expansion: "bowman", apache_navajo: "bowman", comanche: "cavalry", slavic_migrations: "herders", oromo_expansion: "cattle", fulani_sahel: "cattle", maasai_rift: "cattle", lakota_plains: "cavalry", caribbean_peoples: "canoe", numic_spread: "bowman", sami_settlers: "farmer", roma_migration: "old-wagon", mapuche_frontier: "cavalry", ainu_hokkaido: "farmer", makassan_trepang: "wood-canoe", kipchak_steppe: "cavalry", baltic_finnic: "mounted-knight", banu_hilal: "camel", aotearoa_settlement: "canoe", justinian_reconquest: "mounted-knight", ghaznavid_india: "cavalry", mali_empire: "cavalry", crimean_war: "cannon", boer_wars: "field-gun", bangladesh_1971: "rifleman" };
+const EFIG = { yemen_2014: "rifleman", serbian_revolution: "rifleman", irish_independence: "rifleman", ghana_empire: "camel", wari_tiwanaku: "walk", palmares: "conqueror", west_papua: "rifleman", herero_nama: "rifleman", sino_french_war: "rifleman", time_of_troubles: "cavalry", british_civil_wars: "pikeman", hungary_1848: "rifleman", russo_turkish_1877: "rifleman", indonesia_independence: "rifleman", angola_civil_war: "tank", south_sudan_wars: "rifleman", menelik_conquests: "rifleman", eritrea_independence: "rifleman", muisca_conquest: "conqueror", nam_tien: "swordman", yemen_1962: "rifleman", khmelnytsky_rising: "cavalry", sviatoslav_khazars: "drakkar", ogaden_war: "tank", caste_war_yucatan: "rifleman", boxer_rising: "rifleman", vijayanagara_deccan: "elephant", kazakh_dzungar: "cavalry", albigensian_crusade: "mounted-knight", chola_conquests: "elephant", swiss_confederacy: "pikeman", chichimeca_war: "conqueror", ryukyu_japan: "swordman", kanem_bornu: "cavalry", yom_kippur: "tank", texas_revolution: "rifleman", anglo_sikh_wars: "rifleman", qing_xinjiang: "cavalry", egypt_ottoman_wars: "rifleman", basil_bulgaria: "mounted-knight", maji_maji: "bowman", livonian_war: "cavalry", saudi_states: "camel", aceh_war: "rifleman", koxinga_taiwan: "swordman", dutch_brazil: "galleon", dahomey_wars: "rifleman", normans_italy: "mounted-knight", oman_swahili: "galleon", boshin_war: "rifleman", java_war: "cloaked-figure-on-horseback", kamehameha_hawaii: "canoe", cuban_revolution: "rifleman", rome_macedon: "swordman", an_lushan: "cavalry", almohads: "cloaked-figure-on-horseback", safavid_rise: "cavalry", anglo_burmese: "rifleman", war_of_1812: "rifleman", maccabees: "swordman", clovis_franks: "swordman", mongol_korea: "cavalry", pueblo_revolt: "bowman", mahdist_sudan: "camel", sri_lanka_war: "rifleman", zhou_shang: "chariot", majapahit_java: "galley", beaver_wars: "canoe", asante_wars: "rifleman", durrani_empire: "cavalry", lebanon_civil_war: "rifleman", wars_of_roses: "mounted-knight", great_turkish_war: "cavalry", russo_turkish_1768: "rifleman", italian_unification: "rifleman", indo_pak_1965: "tank", russia_georgia_2008: "tank", mamluk_ilkhanate: "cavalry", italian_wars: "pikeman", greek_independence: "rifleman", spanish_civil_war: "rifleman", western_sahara: "walk", syrian_civil_war: "tank", celtic_invasions: "swordman", heraclius_khosrow: "cavalry", sengoku_unification: "pikeman", american_civil_war: "rifleman", uganda_tanzania: "tank", rwanda_1990: "rifleman", scythians: "archer", hussite_wars: "old-wagon", spanish_succession: "cannon", italy_libya: "plane-pilot", biafra_war: "rifleman", sino_indian_1962: "rifleman", gupta_empire: "elephant", bulgar_balkans: "cavalry", mutapa_state: "guards", dutch_revolt: "galleon", mexican_revolution: "cloaked-figure-on-horseback", chechen_wars: "tank", lombards_italy: "swordman", teotihuacan_maya: "pikeman", ming_vietnam: "guards", war_of_pacific: "iron-hulled-warship", adwa_1896: "rifleman", balkan_wars: "cannon", kushan_empire: "cloaked-figure-on-horseback", aksum_himyar: "galley", teutonic_prussia: "mounted-knight", maya_conquest: "conqueror", maratha_mughal: "cavalry", taiping_rebellion: "pikeman", kush_egypt: "bowman", peloponnesian_war: "spartan", magyar_conquest: "cavalry", khmer_champa: "elephant", portugal_ndongo: "conqueror", chaco_war: "rifleman", black_death: "plague-doctor-profile", un_founding: "shaking-hands", african_independence: "public-speaker", soviet_breakup: "falling", alaska_purchase: "pay-money", out_of_africa: "caveman", neolithic_farmers: "herders", indo_european: "chariot", bantu_expansion: "cattle", vikings: "drakkar", austronesian: "canoe", arab_conquests: "camel", almoravids: "cloaked-figure-on-horseback", aztec_expansion: "bowman", inca_expansion: "bowman", thule_inuit: "canoe", khoe_herders: "herders", tai_migration: "cattle", tupi_expansion: "bowman", apache_navajo: "bowman", comanche: "cavalry", slavic_migrations: "herders", oromo_expansion: "cattle", fulani_sahel: "cattle", maasai_rift: "cattle", lakota_plains: "cavalry", caribbean_peoples: "canoe", numic_spread: "bowman", sami_settlers: "farmer", roma_migration: "old-wagon", mapuche_frontier: "cavalry", ainu_hokkaido: "farmer", makassan_trepang: "wood-canoe", kipchak_steppe: "cavalry", baltic_finnic: "mounted-knight", banu_hilal: "camel", aotearoa_settlement: "canoe", justinian_reconquest: "mounted-knight", ghaznavid_india: "cavalry", mali_empire: "cavalry", crimean_war: "cannon", boer_wars: "field-gun", bangladesh_1971: "rifleman" };
 function evFig(e) {
   if (e._ic) return e._ic; const k = KKEY[e.id];
   return (e._ic = e.air ? "plane-pilot" : EFIG[e.id] || (k === "migration" ? (e.y[0] < -8000 ? "caveman" : "herders") : KFIG[k]) || (STEPPE.test(e.id) ? "cavalry" : KNIGHT.test(e.id) ? "mounted-knight" : OCEAN.test(e.id) ? "conqueror" : SETTLE.test(e.id) || k === "colony" ? (e.y[0] < 1500 ? SOLD(e.y[0]) : "old-wagon") : SOLD(e.y[0])));
@@ -937,7 +972,7 @@ function addLayers() {
   src("wi-co"); src("wi-ct"); src("wi-ctnew"); src("wi-new"); src("wi-grow"); src("wi-band"); src("wi-front"); src("wi-frontlab"); src("wi-mk"); src("wi-sc");
   src("wi-rec", FC(REC.map((r, i) => ptF([r[1], r[2]], { i, c: r[0], y0: r[3], y1: r[4] == null ? 9999 : r[4], n: r[5] }))));
   src("wi-cl", FC([]));
-  src("wi-bt", FC([])); src("wi-pg", FC(ENTS.filter(isPG).map((n) => ptF(n.at, { id: n.id, n: n.n, y0: n.y, y1: (n.y2 || n.y) + pgWin(n.y) })))); src("wi-pi", FC(PI.map((r, i) => ptF([r[0], r[1]], { i, y: +r[2].slice(0, 4), t: "Pirate attack, " + r[2] }))));
+  src("wi-bt", FC([])); src("wi-sel", FC([])); src("wi-war", FC(WARS.filter((w) => !w.noAt && isFinite(w.at[0]) && isFinite(w.at[1]) && w.at[0] != null).map((w) => ptF(w.at, { id: w.id, n: w.n, y0: w.y[0], y1: w.y[1], k: WARK(w) })))); src("wi-pg", FC(ENTS.filter(isPG).map((n) => ptF(n.at, { id: n.id, n: n.n, y0: n.y, y1: (n.y2 || n.y) + pgWin(n.y) })))); src("wi-pi", FC(PI.map((r, i) => ptF([r[0], r[1]], { i, y: +r[2].slice(0, 4), t: "Pirate attack, " + r[2] }))));
   const F = ["EBGaramond-SemiBold"];
   map.addLayer({ id: "wi-pol-fill", type: "fill", source: "wi-pol", paint: {} });
   map.addLayer({ id: "wi-pol-line", type: "line", source: "wi-pol", layout: { "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 1.2] } });
@@ -963,7 +998,7 @@ function addLayers() {
   map.addLayer({ id: "wi-cl", type: "circle", source: "wi-cl", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["+", 1.2, ["min", 3, ["*", 0.6, ["log10", ["+", 1, ["get", "d"]]]]]], 6, ["+", 3, ["min", 9, ["*", 2, ["log10", ["+", 1, ["get", "d"]]]]]]], "circle-color": "#8aa0b8", "circle-opacity": 0.6 } });
   map.addLayer({ id: "wi-rec", type: "circle", source: "wi-rec", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.5, 5, 3.2, 9, 5], "circle-color": ["match", ["get", "c"], 0, "#b98aa0", 1, "#c8cfd4", 2, "#8f9bb8", 3, "#7f8fa8", 4, "#a59a8e", "#9fb0a8"], "circle-opacity": 0.85, "circle-stroke-width": 0.5, "circle-stroke-color": "rgba(0,0,0,.5)" } });
   map.addLayer({ id: "wi-pi", type: "circle", source: "wi-pi", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.5, 5, 3.4], "circle-color": "#7fa3b5", "circle-opacity": 0.8, "circle-stroke-width": 0.5, "circle-stroke-color": "rgba(0,0,0,.55)" } });
-  map.addLayer({ id: "wi-bt", type: "circle", source: "wi-bt", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.7, 5, 3.6, 8, 5.5], "circle-opacity": 0.9, "circle-stroke-width": 0.8 } });
+  map.addLayer({ id: "wi-bt", type: "circle", source: "wi-bt", maxzoom: 4.5, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.7, 5, 3.6, 8, 5.5], "circle-opacity": 0.9, "circle-stroke-width": 0.8 } });
   /* cities: every city of the time at every zoom (round sixty-four, at the user's request); the names give way where crowded */
   map.addLayer({ id: "wi-ct-new", type: "circle", source: "wi-ctnew", paint: { "circle-radius": zs(15, "z"), "circle-color": "rgba(95,127,90,0.12)", "circle-stroke-color": "#5f7f5a", "circle-stroke-width": 1.6, "circle-stroke-opacity": ["-", 0.95, ["*", 0.85, ["get", "age"]]], "circle-opacity": ["-", 1, ["get", "age"]] } });
   map.addLayer({ id: "wi-ct0", type: "symbol", source: "wi-ct", layout: { "icon-image": ["get", "ic"], "icon-size": zs(0.74, "z"), "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["get", "k"], "text-field": ["get", "n"], "text-font": F, "text-size": 11.5, "text-variable-anchor": ANY, "text-radial-offset": rad(16.3, 11.5, "z"), "text-optional": true, "text-padding": 2 }, paint: { "icon-opacity": ["get", "o"], "text-opacity": ["get", "o"], "text-halo-width": 1.5 } });
@@ -981,6 +1016,11 @@ function addLayers() {
   map.addLayer({ id: "wi-mv-lab0", type: "symbol", source: "wi-mv", maxzoom: 3.2, filter: [">=", ["get", "r"], 2.2], layout: { "text-field": ["get", "t"], "text-font": F, "text-size": 12, "text-variable-anchor": ANY, "text-radial-offset": rad(18.4, 12), "text-max-width": 10, "text-padding": 2, "symbol-sort-key": ["get", "age"] }, paint: { "text-halo-width": 1.8, "text-halo-blur": 0.4, "text-opacity": MVLAB_OP } });
   map.addLayer({ id: "wi-pg", type: "circle", source: "wi-pg", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.2, 5, 5, 8, 6.5], "circle-color": "rgba(179,154,184,.28)", "circle-stroke-color": "#b39ab8", "circle-stroke-width": 1.5 } });
   map.addLayer({ id: "wi-pg-lab", type: "symbol", source: "wi-pg", minzoom: 2.4, layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-Italic"], "text-size": 11.5, "text-variable-anchor": ANY, "text-radial-offset": 0.8, "text-optional": true, "text-padding": 2 }, paint: { "text-halo-width": 1.2 } });
+  /* round one hundred and ten: close in, a battle is a small pair of crossed swords in place of its dot; a war from the list by death
+     toll is a larger pair at the place the list gives for it, through the years it lasted, larger for a higher toll */
+  map.addLayer({ id: "wi-bt-ic", type: "symbol", source: "wi-bt", minzoom: 4.5, layout: { "icon-image": "wi-g-crossed-swords", "icon-size": zs(0.62), "icon-allow-overlap": true, "icon-ignore-placement": true } });
+  map.addLayer({ id: "wi-war", type: "symbol", source: "wi-war", layout: { "icon-image": "wi-f-crossed-swords-s", "icon-size": zs(0.8, "k"), "icon-allow-overlap": true, "symbol-sort-key": ["-", 0, ["get", "k"]], "text-field": ["get", "n"], "text-font": F, "text-size": 12, "text-variable-anchor": ANY, "text-radial-offset": rad(15, 12, "k"), "text-max-width": 10, "text-optional": true, "text-padding": 2 }, paint: { "text-halo-width": 1.8 } });
+  map.addLayer({ id: "wi-sel", type: "circle", source: "wi-sel", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 9, 5, 14, 8, 20], "circle-color": "rgba(255,255,255,0.08)", "circle-stroke-width": 2.2, "circle-stroke-color": "#fff", "circle-stroke-opacity": 0.95 } });
   map.addLayer({ id: "wi-bt-lab", type: "symbol", source: "wi-bt", minzoom: 4.6, layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-Italic"], "text-size": 11, "text-variable-anchor": ANY, "text-radial-offset": 0.7, "text-max-width": 9, "text-optional": true, "text-padding": 2 }, paint: { "text-halo-width": 1.2 } });
   map.addLayer({ id: "wi-wp-lab", type: "symbol", source: "wi-wp", layout: { "text-field": ["get", "n"], "text-font": F, "text-size": 13.5, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.7, "text-allow-overlap": false, "text-optional": true, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 1.8 } });
   map.addLayer({ id: "wi-tag", type: "symbol", source: "wi-tag", layout: { "text-field": ["get", "t"], "text-font": F, "text-size": 13, "text-variable-anchor": ["top", "left", "right", "bottom"], "text-radial-offset": 0.7, "text-max-width": 12, "text-allow-overlap": false, "text-padding": 2, "symbol-sort-key": ["-", 0, ["get", "o"]] }, paint: { "text-halo-width": 2.2 } });
@@ -1008,7 +1048,7 @@ function paint() {
   P("wi-pol-fill", "fill-color", m); P("wi-pol-fill", "fill-opacity", C.fo); P("wi-grow", "fill-color", m); P("wi-grow", "fill-opacity", Math.min(0.85, C.fo * 1.5)); P("wi-grow-line", "line-color", C.rt); P("wi-grow-halo", "line-color", C.halo); SPOT.key = null; setTimeout(spot, 0);
   P("wi-pol-line", "line-color", m); P("wi-pol-line", "line-opacity", 0.9); if (map.getLayer("wi-out")) P("wi-out", "circle-color", m);
   P("wi-past", "line-color", C.rtp); P("wi-band-edge", "line-color", C.halo); P("wi-cur-halo", "line-color", C.halo); P("wi-cur", "line-color", ["coalesce", ["get", "col"], C.rt]); P("wi-conn", "line-color", C.ui[1]);
-  P("wi-co", "line-color", C.ui[1]); P("wi-new", "line-color", C.rt); P("wi-front", "line-color", C.ui[1]); P("wi-front-lab", "text-color", C.ui[1]); P("wi-front-lab", "text-halo-color", C.labh); P("wi-bt-lab", "text-color", C.lab); P("wi-bt-lab", "text-halo-color", C.labh); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
+  P("wi-co", "line-color", C.ui[1]); P("wi-new", "line-color", C.rt); P("wi-front", "line-color", C.ui[1]); P("wi-front-lab", "text-color", C.ui[1]); P("wi-front-lab", "text-halo-color", C.labh); P("wi-bt-lab", "text-color", C.lab); P("wi-bt-lab", "text-halo-color", C.labh); P("wi-war", "text-color", C.lab); P("wi-war", "text-halo-color", C.labh); P("wi-bt", "circle-color", C.lab); P("wi-bt", "circle-stroke-color", C.halo); P("wi-dots", "circle-color", C.rtp); P("wi-dots", "circle-stroke-color", C.halo);
   P("wi-wp", "circle-color", C.rt); P("wi-wp", "circle-stroke-color", C.halo); P("wi-mv", "circle-stroke-color", C.rt);
   P("wi-conn-pt", "circle-color", C.ui[1]); P("wi-conn-pt", "circle-stroke-color", C.halo);
   ["wi-pol-lab", "wi-wp-lab", "wi-conn-lab", "wi-mv-lab", "wi-mv-lab0", "wi-tag", "wi-fall-pt", "wi-pg-lab", "wi-mk-lab", "wi-sc", "wi-sc2", "wi-ct0"].forEach((l) => { P(l, "text-color", C.lab); P(l, "text-halo-color", C.labh); });
@@ -1038,7 +1078,7 @@ function spot() {
   P("wi-past", "line-opacity", on ? (e ? 0.06 : 0.12) : 0.5);
   P("wi-dots", "circle-opacity", on ? (e ? 0.08 : 0.18) : 0.95); P("wi-dots", "circle-stroke-opacity", on ? (e ? 0.08 : 0.18) : 1);
   const b = on && e;   /* a stop in a country's playback is about its battles, so they stay bright there */
-  P("wi-bt", "circle-opacity", b ? 0.22 : 0.9); P("wi-bt", "circle-stroke-opacity", b ? 0.22 : 1); P("wi-bt-lab", "text-opacity", b ? 0.3 : 1);
+  P("wi-bt", "circle-opacity", b ? 0.22 : 0.9); P("wi-bt", "circle-stroke-opacity", b ? 0.22 : 1); P("wi-bt-lab", "text-opacity", b ? 0.3 : 1); P("wi-bt-ic", "icon-opacity", b ? 0.25 : 1); P("wi-war", "icon-opacity", on ? 0.25 : 1); P("wi-war", "text-opacity", on ? 0.3 : 1);
   P("wi-rec", "circle-opacity", on ? 0.2 : 0.85); P("wi-rec", "circle-stroke-opacity", on ? 0.2 : 1);
   ["wi-ct0"].forEach((l) => { P(l, "icon-opacity", on ? ["*", 0.3, ["get", "o"]] : ["get", "o"]); P(l, "text-opacity", on ? ["*", 0.3, ["get", "o"]] : ["get", "o"]); });
   P("wi-pi", "circle-opacity", on ? 0.2 : 0.8); P("wi-pi", "circle-stroke-opacity", on ? 0.2 : 1); P("wi-cl", "circle-opacity", on ? 0.15 : 0.6);
@@ -1047,7 +1087,7 @@ function spot() {
 }
 function vis() {
   const v = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
-  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-grow", S.pol); v("wi-grow-hatch", S.pol); v("wi-grow-halo", S.pol); v("wi-grow-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-mv-lab0", S.mv); v("wi-mv-ic", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); ["wi-ct-new", "wi-ct0"].forEach((l) => v(l, S.ct)); v("wi-pg", S.pg); v("wi-pg-lab", S.pg); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5, 6].some((c) => S["rc" + c]));
+  v("wi-pol-fill", S.pol); v("wi-pol-line", S.pol); v("wi-grow", S.pol); v("wi-grow-hatch", S.pol); v("wi-grow-halo", S.pol); v("wi-grow-line", S.pol); v("wi-pol-lab", S.pol && S.names); v("wi-past", S.past); v("wi-mv", S.mv); v("wi-mv-lab", S.mv); v("wi-mv-lab0", S.mv); v("wi-mv-ic", S.mv); v("wi-bt", S.bt); v("wi-bt-lab", S.bt); v("wi-bt-ic", S.bt); v("wi-war", S.war); v("wi-new", S.pol && S.mv); v("wi-pi", S.pi); ["wi-ct-new", "wi-ct0"].forEach((l) => v(l, S.ct)); v("wi-pg", S.pg); v("wi-pg-lab", S.pg); v("wi-cl", S.cl); v("wi-rec", [0, 1, 2, 3, 4, 5, 6].some((c) => S["rc" + c]));
   /* round fifty-nine: every part of what plays can be switched off on its own (the boxes under "Toggle any part playing" in the right-hand
      panel). Layers the switches above already govern are only turned off here; the others follow their switch. */
   const ruled = new Set(["wi-pol-lab", "wi-mv", "wi-mv-lab", "wi-mv-lab0", "wi-mv-ic", "wi-new", "wi-grow", "wi-grow-hatch", "wi-grow-halo", "wi-grow-line"]);
@@ -1093,7 +1133,7 @@ function filters() {
   if (by !== S.btY && (!S.playing || tn - (H.lastF || 0) > 300)) {
     S.btY = by; H.lastF = tn; yearSets(by); cities(by);
     const pg = ["in", ["get", "id"], ["literal", PGS.filter((n) => n.y <= by && (n.y2 || n.y) + pgWin(n.y) >= by).map((n) => n.id)]];
-    filt("wi-pg", pg); filt("wi-pg-lab", pg);
+    filt("wi-pg", pg); filt("wi-pg-lab", pg); filt("wi-war", ["all", ["<=", ["get", "y0"], by], [">=", ["get", "y1"], by]]);
     const py = by < 1992 || by > 2022 ? 0 : by; filt("wi-pi", ["all", ["<=", ["get", "y"], py], [">=", ["get", "y"], py - 1]]);
     /* the 22,000 dated records: re-filtered only when the border data in view changes, and no more than about once a second while playing */
     const cats = [0, 1, 2, 3, 4, 5, 6].filter((c) => S["rc" + c]), rs = cats.join("") + ":" + cntLE(RY0, by) + ":" + cntLE(RY1, by - btWin(by) - 1);
@@ -1126,12 +1166,13 @@ function setYear(y, keep, soft) {
 const evDur = (e) => clamp(4200 + 1900 * e.nseg, 9000, 30000);
 function drawCur(e, p) {
   const g = p * e.nseg; let acc = 0; const lines = [], wps = [], heads = [], bands = [], rows = []; let year = e.y[0], lastNote = null, reached = 0; const seen = {};
-  const qs = []; let mh = null;
+  const qs = []; let mh = null, legT = 0, legI = 0;
   e.tracks.forEach((t, ti) => {
     const n = Math.max(1, t.length - 1), q = clamp(g - acc, 0, n); acc += n;
     if (g < acc - n) return; qs[ti] = q;
     const co = trackCoords(t, q), seq = isSeq(e); if (!seq) { const f = lineF(co, { col: shade(KCOL[evKind(e)] || KCOL.conquest, 0.15) }); if (f) lines.push(f); routeGeo(e, t, q, 0, bands); }
     for (let i = 0; i < t.length && i <= q + 1e-6; i++) { const key = t[i].lng + "," + t[i].lat; if (!seen[key]) { seen[key] = 1; wps.push(ptF([t[i].lng, t[i].lat], { n: seq && t[i].note ? t[i].name + ": " + t[i].note : t[i].name, o: reached })); if (seq) heads.push(ptF([t[i].lng, t[i].lat], { b: 0, ic: "wi-f-ancient-ruins-s", id: e.id })); } reached++; lastNote = t[i]; }
+    if ((g < acc && g >= acc - n) || (p >= 1 && ti === e.tracks.length - 1)) { legT = ti; legI = Math.max(0, Math.min(t.length - 1, Math.floor(q + 1e-6))); }
     if (g < acc && g >= acc - n) { const i = Math.min(t.length - 2, Math.floor(q)), fr = q - i; if (t.length > 1) year = t[i].y + (t[i + 1].y - t[i].y) * fr; else year = t[0].y; }
     if (!seq && co.length > 1 && q > 0.02) mh = ptF(co[co.length - 1], headProps(e, t, Math.floor(q - 1e-6), co, bearing(co[co.length - 2], co[co.length - 1])));
   });
@@ -1148,8 +1189,9 @@ function drawCur(e, p) {
   if (reached !== A.wp) {
     A.wp = reached;
     $("#dock .s-n").innerHTML = lastNote ? "<b>" + esc(fy(lastNote.y)) + " &middot; " + esc(lastNote.name) + (lastNote.note ? ".</b> " + esc(lastNote.note) : "</b>") : "";
-    if (A.follow && !S.free && wps.length) { const c = wps[wps.length - 1].geometry.coordinates; map.easeTo({ center: c, zoom: Math.max(map.getZoom(), 2.2), padding: pad(), duration: 1300 }); }
+    camLeg(e, legT, legI, false);
   }
+  if (p >= 1 && !A.camEnd) { A.camEnd = true; camLeg(e, 0, 0, true); }
   if (Math.abs(year - S.year) >= 1 || p >= 1) setYear(Math.round(year), false, p < 1);
   falls([e], year);
 }
@@ -1191,8 +1233,7 @@ function startEvent(e) {
   const nx0 = !S.queue && e.i < EV.length - 1 ? EV[e.i + 1] : null;
   A.cap = S.playing && S.mode === "major" && nx0 && e.y[1] > nx0.y[0] + 400 ? Math.max(e.y[0], nx0.y[0]) : null;
   showDock(e); setYear(e.y[0]);
-  A.follow = !frameOn(e.pts.map((w) => [w.lng, w.lat]), 1500);
-  if (A.follow) map.flyTo({ center: [e.tracks[0][0].lng, e.tracks[0][0].lat], zoom: 2.2, padding: pad(), duration: 1400 });
+  A.camEnd = false; camLeg(e, 0, 0, false);
   $$(".ev").forEach((el) => el.classList.toggle("cur", el.dataset.id === e.id)); majInView(); $$("#ilist .li").forEach((el) => el.classList.toggle("cur", el.dataset.id === e.id));
   const cur = $("#ilist .li.cur"), il = $("#ilist"); if (cur && S.playing) il.scrollTop = cur.offsetTop - il.offsetTop - il.clientHeight / 2 + 20;
   spot(); kick();
@@ -1222,7 +1263,9 @@ const linger = (y) => Math.max(2, pace(y) * 5);
 function clearAll() { H.act = {}; H.fin = {}; if (ready) { put("wi-tag", []); put("wi-mk", []); put("wi-sc", []); } $("#feed").innerHTML = ""; }
 function seekAll(y) {       // put the all-at-once view at a year: whatever began before it is treated as already drawn
   clearCur(); clearAll(); H.year = y;
-  EV.forEach((e) => { if (e.y[0] < y) { if (e.y[1] + linger(y) >= y) H.act[e.id] = { el: 1e9, dur: 1 }; else H.fin[e.id] = 1; } });
+  /* an account still under way in that year is drawn as far as that year has brought it (the share of its years gone by), not as
+     finished: before round one hundred and ten a jump into the middle of an account drew it complete, as if it had snapped to its end */
+  EV.forEach((e) => { if (e.y[0] < y) { if (e.y[1] + linger(y) >= y) { const d = allDur(e), f = (y - e.y[0]) / (Math.min(e.y[1], NOW) - e.y[0] + 1); H.act[e.id] = f < 1 ? { el: f * d, dur: d } : { el: 1e9, dur: 1 }; } else H.fin[e.id] = 1; } });
   setYear(Math.floor(y), true); drawAll(0); feed();
 }
 function drawAll(dt, force) {
@@ -1481,14 +1524,15 @@ function closeDet(quiet) { S.focus = null; S.bkey = ""; const was = $("#det").cl
      all of history, if that is what is playing, carries on */
   if (!was || quiet) return;
   if (S.playing && !(A.ev || A.stop)) return;
-  pause(); S.queue = null; clearShown(); if (S.mode === "all") seekAll(S.year); wholeWorld(map.getCenter().lng); }
+  /* the clock stays on the year it showed when the button was pressed (round one hundred and ten) */
+  const y0 = S.year; pause(); S.queue = null; clearShown(); if (S.mode === "all") seekAll(y0); if (S.year !== y0) setYear(y0, true); wholeWorld(map.getCenter().lng); }
 /* round fifty-nine: the box can also be closed by itself, leaving whatever it set playing on the map (its × button); the square button
    closes it and stops and clears what it put on the map, as Escape does; the ▴ button pulls it up to its title */
 function closeBox() { $("#det").classList.remove("open", "min"); document.body.classList.remove("det-open"); }
 function minBox(on) { const d = $("#det"), m = on == null ? !d.classList.contains("min") : on; d.classList.toggle("min", m); const b = $("#detMin"); if (b) { b.innerHTML = m ? "&#9662;" : "&#9652;"; b.dataset.tip = b.title = m ? "Let this box down again" : "Pull this box up to its title"; } }
 /* closing a box, the note at the top, or pressing Escape takes off the map whatever the box had put there: a route being watched and its
    spotlight, drawn links, a marker or a popup */
-function clearShown() { clearConn(); if (A.ev || A.stop) clearCur(); if (typeof pop !== "undefined" && pop) pop.remove(); if (ready) map.getSource("wi-co").setData(FC([])); }
+function clearShown() { clearConn(); if (A.ev || A.stop) clearCur(); if (typeof pop !== "undefined" && pop) pop.remove(); if (ready) { map.getSource("wi-co").setData(FC([])); put("wi-sel", []); S.sel = null; } }
 const lk = (id, how) => '<div class="lk" data-go="' + id + '"><b>' + esc(N[id].title) + "</b><i>" + esc(when(N[id])) + "</i>" + (how ? "<span>" + esc(how) + "</span>" : "") + "</div>";
 /* is this linked thing part of the invasion itself (a state on one side, a person active in it) or does it come before or after? */
 function partOf(e, other, incoming) { const o = N[other]; if (o.type === "bt" || ((o.type === "co" || o.c) && !incoming && (e.type === "ev" || e.type === "war"))) return true; if (e.type !== "ev") return false; if (o.type === "st") return true; return o.k === "person" && incoming && o.y >= e.y[0] - 45 && o.y <= e.y[1]; }
@@ -1831,8 +1875,8 @@ let pop = null;
    The opening box used to explain the map in five paragraphs. The user asked for one sentence, the war-dead figures and a button that
    starts a short tour: one step per part of the screen, each with a ring round the part it speaks of. */
 const TOUR = [
-  ["#tl .modes", "Two ways to watch", "<b>All of history</b> plays every year with all that is under way. <b>Major events, one by one</b> follows the most influential invasions in turn."],
-  ["#tlScroll", "The timeline", "Drag to move through time; click to jump to a year. The top row opens a description of the world in that period."],
+  ["#tl .modes", "Two ways to watch", "<b>All of history</b> plays every year with all that is under way. <b>Major events, one by one</b> follows the most influential invasions in turn. Switching keeps the year."],
+  ["#tlScroll", "The timeline", "Drag to move through time; click to jump to a year. The top row opens a description of the world in that period. Each part below it has a line under it: drag the line down to make that part taller and show names on its bars."],
   ["#tlPlay", "Playing", "Play or pause; the speed is beside it. <b>Even pace</b> slows the crowded centuries. Keys: Space, ← →, + −."],
   ["#tlWhy", "Why", "Switch it on, then click anything on the map to read why it happened."],
   ["#tlChart", "Chart of states", "One tall chart of every state since 3400 BCE. Time runs down it; each stream is a state, wider when it held more land."],
@@ -2040,15 +2084,34 @@ function piratePopup(i) {
   popup([r[0], r[1]], h, () => piratePopup(i));
 }
 function showAt(n, z) { goYear(n.y[0] + (n.type === "bt" ? 0 : 0)); S.free = true; map.flyTo({ center: n.at, zoom: z, padding: pad(), duration: 1100 }); }
+/* Round one hundred and ten: opening a battle or a war takes the map to its place and its first year at once, with a ring on the spot.
+   A battle is shown close in. A war is framed on the battles recorded as part of it when they fit in one view, otherwise on the place chosen for its mark. */
+function focusOn(n) {
+  if (!ready || !isFinite(n.at[0]) || n.at[0] == null) return;
+  if (n.noAt) { goYear(n.y[0]); return; }      /* a war with no one place (the Cold War): the year only */
+  goYear(n.y[0]); S.free = true; S.sel = n.id; put("wi-sel", [ptF(n.at, {})], n.id);
+  if (n.type === "war") { const pts = (OUT[n.id] || []).filter((l) => N[l.to].type === "bt").map((l) => N[l.to].at); pts.push(n.at); const f = pts.length > 2 && fitOf(pts, 5, 10); if (f) return map.flyTo({ center: f.center, zoom: f.zoom, padding: f.padding, duration: 1200 }); return map.flyTo({ center: n.at, zoom: 3.2, padding: camPad(), duration: 1200 }); }
+  map.flyTo({ center: n.at, zoom: Math.min(5.5, ZCAP), padding: camPad(), duration: 1200 });
+}
+/* Around You Today for a war: its own text (data/warnow*.js, keyed by the war's name in the list) or, where this map has a written
+   account of the same war, that account's. A battle shows the text of the account or war it was part of, and says whose it is. */
+const WARNOW = WI.warnow || {};
+function warNow(w) { if (WARNOW[w.n]) return { t: WARNOW[w.n], from: null }; const l = (INN[w.id] || []).find((x) => N[x.from].type === "ev" && N[x.from].now); return l ? { t: N[l.from].now, from: N[l.from], part: !!WARPART[w.n] } : null; }
+function nowBlock(x, lead) { return x ? '<div class="hp-h">Around You Today</div>' + (lead || x.from ? '<p class="kv">' + (lead || "") + (x.from ? (x.part ? "This war has no text of its own here. This is from the account that covers part of it, or tells it as part of a longer story, <b data-go=\"" : "From this map&rsquo;s account of the same war, <b data-go=\"") + x.from.id + '\">' + esc(x.from.t) + "</b>." : "") + "</p>" : "") + '<div class="now">' + esc(x.t) + "</div>" : ""; }
+function btNow(n, tied) {
+  const ev = tied.map((l) => N[l.from]).find((e) => e.type === "ev" && e.now); if (ev) return nowBlock({ t: ev.now, from: null }, "This battle has no text of its own. This is from the account it was part of, <b data-go=\"" + ev.id + '\">' + esc(ev.t) + "</b>.");
+  const w = tied.map((l) => N[l.from]).find((e) => e.type === "war") || (n.d[5] || "").split("; ").map((x) => WBY[norm(x)]).find(Boolean), x = w && warNow(w);
+  return x ? nowBlock({ t: x.t, from: null }, "This battle has no text of its own. This is from the war it was part of, <b data-go=\"" + w.id + '\">' + esc(w.n) + "</b>.") : "";
+}
 function openBattle(n) {
   if (WHYC) return whyTied(n, "Battle \u00b7 " + fspan(n.y[0], n.y[1]));
   const d = n.d, wt = btWiki(d), tied = (INN[n.id] || []), acc = accountsNear(d[0], d[1], d[2], []).filter((e) => !tied.some((l) => l.from === e.id));
   let h = '<div class="hp"><div class="hp-k">Battle or other armed clash &middot; ' + esc(fspan(d[2], d[3])) + "</div><h3>" + esc(n.n) + '</h3><div class="acts top"><button class="btn on" id="showbt">Show it on the map</button></div><figure id="pic"></figure>' + btFacts(d);
   if (tied.length) h += '<div class="hp-h">What It Was Part Of</div>' + tied.map((l) => lk(l.from, l.how)).join("");
   if (acc.length) h += '<div class="hp-h">Accounts Covering This Place and Time</div><p class="kv">Chosen by place and year. The battle\'s own record does not name them.</p>' + acc.map((e) => lk(e.id)).join("");
-  h += lk(eraOf(d[2]).id, "The world at this time");
+  h += lk(eraOf(d[2]).id, "The world at this time") + btNow(n, tied);
   h += '<div class="src">Record from ' + btSrc(d) + ", which take it from Wikipedia" + (wt ? ': <a href="' + esc(wikiUrl(wt)) + '" target="_blank" rel="noopener">' + esc(wt) + "</a>" : "") + ". This map has not written its own account of this battle.</div></div>";
-  show(h, n.id, () => openBattle(n)); $("#showbt").onclick = () => showAt(n, 5); if (wt) picture(wt, $("#pic"));
+  show(h, n.id, () => openBattle(n)); $("#showbt").onclick = () => focusOn(n); if (wt) picture(wt, $("#pic")); focusOn(n);
 }
 function openWar(n) {
   if (WHYC) return whyTied(n, "War \u00b7 " + fspan(n.y[0], n.y[1]));
@@ -2056,9 +2119,9 @@ function openWar(n) {
   let h = '<div class="hp"><div class="hp-k">War &middot; ' + esc(w.date || fspan(n.y[0], n.y[1])) + "</div><h3>" + esc(n.n) + '</h3><div class="acts top"><button class="btn on" id="showbt">Show it on the map</button></div><figure id="pic"></figure>';
   h += frow("Fought by", w.comb) + frow("Where", w.loc) + frow("Deaths", w.deaths) + frow("Share of the world's people then", w.share);
   if (w.ext) h += '<p class="why">' + esc(w.ext) + "</p>";
-  h += linksHtml(n.id) + lk(eraOf(n.y[0]).id, "The world when it began");
-  h += '<div class="src">Death toll from Wikipedia\'s <a href="https://en.wikipedia.org/wiki/List_of_wars_by_death_toll" target="_blank" rel="noopener">List of wars by death toll</a> (CC BY-SA 4.0), as read ' + esc(X.warsRead || "") + '. The account is the opening of the Wikipedia article <a href="' + esc(w.u || wikiUrl(wt)) + '" target="_blank" rel="noopener">' + esc(wt) + "</a>." + (w.dotHow ? " " + esc(w.dotHow) : "") + ((w.refs || []).length ? "<br>Sources the list cites for the toll: " + w.refs.map((r) => '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + "</a>").join("; ") + "." : "") + "</div></div>";
-  show(h, n.id, () => openWar(n)); wireThread(n.id); $("#showbt").onclick = () => showAt(n, 3.2); picture(wt, $("#pic"));
+  h += linksHtml(n.id) + lk(eraOf(n.y[0]).id, "The world when it began") + nowBlock(warNow(n));
+  h += '<div class="src">Death toll from Wikipedia\'s <a href="https://en.wikipedia.org/wiki/List_of_wars_by_death_toll" target="_blank" rel="noopener">List of wars by death toll</a> (CC BY-SA 4.0), as read ' + esc(X.warsRead || "") + '. The account is the opening of the Wikipedia article <a href="' + esc(w.u || wikiUrl(wt)) + '" target="_blank" rel="noopener">' + esc(wt) + "</a>." + (n.atName ? " On the map the war&rsquo;s mark is at " + esc(n.atName) + ", a centre of the fighting chosen by hand for this map; it stands for the whole war and is not its only place." : w.dotHow ? " " + esc(w.dotHow) : "") + ((w.refs || []).length ? "<br>Sources the list cites for the toll: " + w.refs.map((r) => '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + "</a>").join("; ") + "." : "") + "</div></div>";
+  show(h, n.id, () => openWar(n)); wireThread(n.id); $("#showbt").onclick = () => focusOn(n); picture(wt, $("#pic")); focusOn(n);
 }
 const coRow = (c) => '<div class="lk" data-go="' + c.id + '"><b>Today this is ' + esc(c.title) + "</b><span>Its whole history: who held it, who invaded it, what was fought on it</span></div>";
 const RSRC = ["Wikidata", "OpenStreetMap", "Wikidata", "Wikidata, OpenStreetMap and the US Department of Defense register", "Wikidata", "Wikidata and OpenStreetMap", "Wikidata"];
@@ -2245,7 +2308,7 @@ function evCard(e) {
 }
 function mkCard(p) { const e = N[p.id]; return '<span class="mute">' + esc(MK[p.k] || "") + "</span><br><b>" + esc(p.n) + "</b><br>" + esc(p.t) + '<br><span class="mute">Part of ' + esc(e ? e.t : "") + ". Marked from the account's own note for this place. Click for the full account.</span>"; }
 function wireMap() {
-  const hot = ["wi-sc", "wi-sc2", "wi-mk", "wi-mk2", "wi-head-ic", "wi-fm", "wi-fm0", "wi-ct0", "wi-mv-ic", "wi-mv-lab", "wi-mv-lab0", "wi-pg", "wi-dots-ic", "wi-dots", "wi-past", "wi-cur", "wi-conn-pt", "wi-tag", "wi-bt", "wi-pi", "wi-rec", "wi-cl", "wi-mv", "wi-band"];
+  const hot = ["wi-sc", "wi-sc2", "wi-mk", "wi-mk2", "wi-head-ic", "wi-fm", "wi-fm0", "wi-ct0", "wi-mv-ic", "wi-mv-lab", "wi-mv-lab0", "wi-pg", "wi-dots-ic", "wi-dots", "wi-past", "wi-cur", "wi-conn-pt", "wi-tag", "wi-war", "wi-bt", "wi-bt-ic", "wi-pi", "wi-rec", "wi-cl", "wi-mv", "wi-band"];
   map.on("click", (ev) => {
     whyArm(ev);
     const b = [[ev.point.x - 5, ev.point.y - 5], [ev.point.x + 5, ev.point.y + 5]];
@@ -2261,7 +2324,9 @@ function wireMap() {
     if (f) return openNode(f.properties.id);
     f = S.pg && map.queryRenderedFeatures(b, { layers: ["wi-pg"] })[0];
     if (f) { pause(); return openNode(f.properties.id); }
-    f = S.bt && map.queryRenderedFeatures(b, { layers: ["wi-bt"] })[0];
+    f = S.war && map.queryRenderedFeatures(b, { layers: ["wi-war"] })[0];
+    if (f) { pause(); return openNode(f.properties.id); }
+    f = S.bt && map.queryRenderedFeatures(b, { layers: ["wi-bt", "wi-bt-ic"] })[0];
     if (f) { pause(); return battlePopup(f.properties.i); }
     f = S.ct && map.queryRenderedFeatures(b, { layers: ["wi-ct0"] })[0];
     if (f) { pause(); return cityPopup(f.properties.i, ev.lngLat); }
@@ -2294,6 +2359,8 @@ function wireMap() {
     if (f && /^wi-(mk|sc)/.test(f.layer.id)) h = mkCard(f.properties);
     else if (f && /^wi-ct/.test(f.layer.id)) h = ctCard(f.properties.i);
     else if (f && evl[f.layer.id] && (N[f.properties.id] || A.ev) && (N[f.properties.id] || A.ev).type === "ev") h = evCard(N[f.properties.id] || A.ev);
+    else if (f && f.layer.id === "wi-war") { const w = N[f.properties.id]; h = '<span class="mute">War, from the list of wars by death toll</span><br><b>' + esc(w.n) + "</b><br>" + esc(w.d.date || fspan(w.y[0], w.y[1])) + (w.d.deaths ? " &middot; " + esc(w.d.deaths) + " dead" : "") + (w.d.comb ? "<br>" + esc(w.d.comb) : "") + '<br><span class="mute">' + (w.atName ? "The mark is at " + esc(w.atName) + ". It stands for the whole war" + (w.d.loc ? ", which was fought in: " + esc(w.d.loc) : "") + "." : "") + " Click for the war.</span>"; }
+    else if (f && (f.layer.id === "wi-bt" || f.layer.id === "wi-bt-ic")) { const bn = BT[f.properties.i]; h = '<span class="mute">Battle or other armed clash</span><br><b>' + esc(bn.n) + "</b><br>" + esc(fspan(bn.y[0], bn.y[1])) + (bn.d[5] ? "<br>Part of " + esc(bn.d[5].split("; ")[0]) : "") + '<br><span class="mute">Click for the battle.</span>'; }
     else if (f) h = f.layer.id.indexOf("wi-mv") === 0 ? '<span class="mute">' + esc(KINDLAB[MV[f.properties.i][7]] || MVLAB[mvCat(f.properties.i)]) + "</span><br><b>" + esc(fy(MV[f.properties.i][0]) + ": " + mvShort(MV[f.properties.i]) + (MV[f.properties.i][8] != null && !mvMoved(MV[f.properties.i]) ? " (happened in " + fy(MV[f.properties.i][8]) + ")" : "") + (MVNAME[MV[f.properties.i].k] ? " (the border data names the wrong state; see the note)" : "")) + "</b><br>" + esc(mvBrief(f.properties.i, 320) || mvWhy(f.properties.i).s || moveText(MV[f.properties.i])) + '<br><span class="mute">Click for the full note on how and why.</span>' : f.layer.id === "wi-dots-ic" || f.layer.id === "wi-dots" ? esc(f.properties.t) + '<br><span class="mute">' + esc(ICLAB[f.properties.ic] || "") + ". Click for the full account.</span>" : esc(f.properties.t || f.properties.n || (A.ev && A.ev.t) || "");
     else if ((f = map.getLayer("wi-out") && map.queryRenderedFeatures(b, { layers: ["wi-out"] })[0])) h = "<b>" + esc(f.properties.n) + "</b><br>A small place it held here: a fort, trading post, town or island. Click for more.";
     else if ((f = map.queryRenderedFeatures(ev.point, { layers: ["wi-grow"] })[0]) && f.properties.i != null) { const gi = +f.properties.i; h = '<span class="mute">Land being taken, drawn spreading in steps</span><br><b>' + esc(fy(MV[gi][0]) + ": " + mvShort(MV[gi])) + "</b><br>" + esc(mvBrief(gi, 320) || mvWhy(gi).s || "") + '<br><span class="mute">Click for how and why.</span>'; }
@@ -2311,41 +2378,49 @@ function buildTL() {
   const marks = [-200000, -70000, -10000, -6000];
   for (let y = -3000; y < -500; y += 500) marks.push(y); for (let y = -500; y < 1400; y += 100) marks.push(y || 1); for (let y = 1400; y < 1800; y += 50) marks.push(y); for (let y = 1800; y <= 2020; y += 10) marks.push(y);
   marks.forEach((y) => { h += '<div class="yl" style="left:' + xOf(y) + 'px">' + esc(y <= -10000 ? Math.round(-y / 1000) + "k yrs ago" : fy(y).replace(" CE", "")) + "</div>"; });
-  const lanes = [0, 0, 0, 0];
-  EV.forEach((e) => { const a = xOf(e.y[0]), w = Math.max(6, xOf(Math.min(e.y[1], NOW)) - a); let l = lanes.findIndex((end) => end <= a); if (l < 0) l = lanes.indexOf(Math.min.apply(null, lanes)); lanes[l] = a + w + 3; h += '<div class="ev' + (e.kind ? " cq" : "") + '" data-id="' + e.id + '" style="left:' + a + "px;width:" + w + "px;top:" + (26 + l * 10) + 'px"></div>'; });
-  /* a block of its own for changes that were not invasions: long changes as bars, discoveries as short marks.
-     It gets as many rows as it takes for no two to overlap (up to twelve), and the wars move down to make room. */
-  const pl = []; let pgs = "";
-  ENTS.filter(isPG).sort((a, b) => a.y - b.y).forEach((n) => { const a = xOf(n.y), w = n.k === "progress" ? Math.max(8, xOf(Math.min(n.y2 || n.y, NOW)) - a) : 6; let l = pl.findIndex((end) => end <= a); if (l < 0) { if (pl.length < 12) { l = pl.length; pl.push(0); } else l = pl.indexOf(Math.min.apply(null, pl)); } pl[l] = a + w + 3; pgs += '<div class="ev pg' + (n.k === "science" ? " sc" : "") + '" data-id="' + n.id + '" style="left:' + a + "px;width:" + w + "px;top:" + (91 + l * 9) + 'px"></div>'; });
-  const wTop = 91 + pl.length * 9 + 16; S.wTop = wTop; S.baseH = wTop + 3 * 8 + 4;
-  h += '<div class="pgl"><span style="top:79px">Progressions and discoveries</span></div><div class="pgl wrl"><span style="top:' + (wTop - 12) + 'px">Wars, by death toll</span></div>' + pgs;
-  const wl = [0, 0, 0];
-  WARS.slice().sort((a, b) => a.y[0] - b.y[0]).forEach((w) => { const a = xOf(w.y[0]), wd = Math.max(5, xOf(Math.min(w.y[1], NOW)) - a); let l = wl.findIndex((end) => end <= a); if (l < 0) l = wl.indexOf(Math.min.apply(null, wl)); wl[l] = a + wd + 2; h += '<div class="ev wr" data-id="' + w.id + '" style="left:' + a + "px;width:" + wd + "px;top:" + (wTop + l * 8) + 'px"></div>'; });
-  /* the same wars as labelled bars, on the same scale as everything above them; shown when the wars button is pressed */
-  const wl2 = []; let wb = "";
-  WARS.slice().sort((a, b) => a.y[0] - b.y[0]).forEach((w) => { const a = xOf(w.y[0]), wd = Math.max(8, xOf(Math.min(w.y[1] + 1, NOW)) - a), need = Math.max(wd, Math.min(150, w.n.length * 5 + 8)); let l = wl2.findIndex((end) => end <= a); if (l < 0) { l = wl2.length; wl2.push(0); } wl2[l] = a + need + 6; wb += '<div class="ev wb2" data-id="' + w.id + '" style="left:' + a + "px;width:" + wd + "px;top:" + l * 14 + "px;background:" + WCOL(w.d.dhi) + '"><span>' + esc(w.n) + "</span></div>"; });
-  S.warH = wl2.length * 14 + 6;
-  h += '<div class="wlanes" style="top:' + (wTop - 1) + "px;height:" + S.warH + 'px">' + wb + "</div>";
-  /* the major events alone, each bar with its name: this takes the place of the rows above while "Major events, one by one" is on */
-  const ml = []; let mb = "";
-  EV.forEach((e) => { const a = xOf(e.y[0]), wd = Math.max(8, xOf(Math.min(e.y[1] + 1, NOW)) - a), lab = Math.min(190, e.t.length * 5.3 + 10), need = Math.max(wd, lab); let l = ml.findIndex((end) => end <= a); if (l < 0) { l = ml.length; ml.push(0); } ml[l] = a + need + 6; mb += '<div class="ev mj' + (e.kind ? " cq" : "") + '" data-id="' + e.id + '" style="left:' + a + "px;width:" + wd + "px;top:" + l * 14 + 'px"><span style="max-width:' + (lab - 6) + 'px">' + esc(e.t) + "</span></div>"; });
-  S.majH = ml.length * 14 + 4;
-  h += '<div class="pgl mjl mjl2"><span>Major events only</span></div><div class="mlanes" style="height:' + Math.min(S.majH, MAJ_VIS) + 'px"><div style="position:relative;height:' + S.majH + 'px">' + mb + "</div></div>";
+  /* Round one hundred and ten: the rows below the periods are three parts, each a box of its own height: the accounts, the Progressions
+     and discoveries, and the wars by death toll. Each part has a short form (thin bars, no names) and a named form (one bar to a row
+     that is free, with its name). A part shows its named form when the reader drags the line under it down, when the wars button is
+     pressed (the wars), or in "Major events, one by one" (the accounts). A part lower than its rows scrolls up and down inside itself. */
+  const lay = (items, pitch, maxRows, fold) => { const ln = []; items.forEach((it) => { let l = ln.findIndex((end) => end <= it.a); if (l < 0) { if (ln.length < maxRows) { l = ln.length; ln.push(0); } else if (fold) l = ln.indexOf(Math.min.apply(null, ln)); else { l = ln.length; ln.push(0); } } ln[l] = it.a + it.need; it.top = l * pitch; }); return ln.length; };
+  const evI = EV.map((e) => { const a = xOf(e.y[0]); return { e, a, w: Math.max(6, xOf(Math.min(e.y[1], NOW)) - a), wn: Math.max(8, xOf(Math.min(e.y[1] + 1, NOW)) - a), lab: Math.min(190, e.t.length * 5.3 + 10) }; });
+  evI.forEach((it) => { it.need = it.w + 3; }); lay(evI, 10, 4, true);
+  let evC = evI.map((it) => '<div class="ev' + (it.e.kind ? " cq" : "") + '" data-id="' + it.e.id + '" style="left:' + it.a + "px;width:" + it.w + "px;top:" + it.top + 'px"></div>').join("");
+  evI.forEach((it) => { it.need = Math.max(it.wn, it.lab) + 6; }); const evRows = lay(evI, 14, 1e9);
+  let evN = evI.map((it) => '<div class="ev mj' + (it.e.kind ? " cq" : "") + '" data-id="' + it.e.id + '" style="left:' + it.a + "px;width:" + it.wn + "px;top:" + it.top + 'px"><span style="max-width:' + (it.lab - 6) + 'px">' + esc(it.e.t) + "</span></div>").join("");
+  const pgI = ENTS.filter(isPG).sort((a, b) => a.y - b.y).map((n) => { const a = xOf(n.y), w = n.k === "progress" ? Math.max(8, xOf(Math.min(n.y2 || n.y, NOW)) - a) : 6; return { n, a, w, lab: Math.min(170, n.n.length * 5.3 + 10) }; });
+  pgI.forEach((it) => { it.need = it.w + 3; }); const pgRowsC = lay(pgI, 9, 12, true);
+  const pgC = pgI.map((it) => '<div class="ev pg' + (it.n.k === "science" ? " sc" : "") + '" data-id="' + it.n.id + '" style="left:' + it.a + "px;width:" + it.w + "px;top:" + it.top + 'px"></div>').join("");
+  pgI.forEach((it) => { it.need = (it.n.k === "science" ? 9 + it.lab : Math.max(it.w, it.lab)) + 6; }); const pgRowsN = lay(pgI, 14, 1e9);
+  const pgN = pgI.map((it) => '<div class="ev pg pgn' + (it.n.k === "science" ? " sc" : "") + '" data-id="' + it.n.id + '" style="left:' + it.a + "px;width:" + it.w + "px;top:" + (it.top + (it.n.k === "science" ? 3 : 0)) + 'px"><span style="max-width:' + (it.lab - 6) + 'px">' + esc(it.n.n) + "</span></div>").join("");
+  const wrS = WARS.slice().sort((a, b) => a.y[0] - b.y[0]);
+  const wrI = wrS.map((w) => { const a = xOf(w.y[0]); return { w, a, wd: Math.max(5, xOf(Math.min(w.y[1], NOW)) - a), wn: Math.max(8, xOf(Math.min(w.y[1] + 1, NOW)) - a) }; });
+  wrI.forEach((it) => { it.need = it.wd + 2; }); lay(wrI, 8, 3, true);
+  const wrC = wrI.map((it) => '<div class="ev wr" data-id="' + it.w.id + '" style="left:' + it.a + "px;width:" + it.wd + "px;top:" + it.top + 'px"></div>').join("");
+  wrI.forEach((it) => { it.need = Math.max(it.wn, Math.min(150, it.w.n.length * 5 + 8)) + 6; }); const wrRows = lay(wrI, 14, 1e9);
+  const wrN = wrI.map((it) => '<div class="ev wb2" data-id="' + it.w.id + '" style="left:' + it.a + "px;width:" + it.wn + "px;top:" + it.top + "px;background:" + WCOL(it.w.d.dhi) + '"><span>' + esc(it.w.n) + "</span></div>").join("");
+  SEC.ev = { t: "Invasions and other accounts", tm: "Major events only", cH: 38, nH: evRows * 14 + 4 };
+  SEC.pg = { t: "Progressions and discoveries", cH: pgRowsC * 9, nH: pgRowsN * 14 + 4, rows: pgRowsC };
+  SEC.wr = { t: "Wars, by death toll", cH: 24, nH: wrRows * 14 + 6 };
+  const secH = (id, c, n) => '<div class="pgl sl-' + id + '" data-s="' + id + '"><span></span></div><div class="sec" data-s="' + id + '"><div class="cmp" style="height:' + SEC[id].cH + 'px">' + c + '</div><div class="nmd" style="height:' + SEC[id].nH + 'px">' + n + '</div></div><div class="sgrip" data-s="' + id + '"></div>';
+  h += secH("ev", evC, evN) + secH("pg", pgC, pgN) + secH("wr", wrC, wrN);
+  S.baseH = 1;
   h += '<div id="tlCur"></div>';
   const tr = $("#tlTrack"); tr.style.width = TW + "px"; tr.innerHTML = h;
   const sc = $("#tlScroll"); let drag = null, moved = false;
-  sc.addEventListener("pointerdown", (ev) => { drag = { x: ev.clientX, y: ev.clientY, s: sc.scrollLeft, t: sc.scrollTop }; moved = false; });
-  addEventListener("pointermove", (ev) => { if (!drag) return; if (Math.abs(ev.clientX - drag.x) > 4 || Math.abs(ev.clientY - drag.y) > 4) { moved = true; sc.classList.add("drag"); } if (moved) { sc.scrollLeft = drag.s - (ev.clientX - drag.x); sc.scrollTop = drag.t - (ev.clientY - drag.y); } });
+  sc.addEventListener("pointerdown", (ev) => { const sec = ev.target.closest && ev.target.closest(".sec"), own = sec && sec.scrollHeight > sec.clientHeight + 1 ? sec : null; drag = { x: ev.clientX, y: ev.clientY, s: sc.scrollLeft, t: sc.scrollTop, sec: own, st: own ? own.scrollTop : 0 }; moved = false; });
+  addEventListener("pointermove", (ev) => { if (!drag) return; if (Math.abs(ev.clientX - drag.x) > 4 || Math.abs(ev.clientY - drag.y) > 4) { moved = true; sc.classList.add("drag"); } if (moved) { sc.scrollLeft = drag.s - (ev.clientX - drag.x); if (drag.sec) drag.sec.scrollTop = drag.st - (ev.clientY - drag.y); else sc.scrollTop = drag.t - (ev.clientY - drag.y); } });
   addEventListener("pointerup", () => { drag = null; sc.classList.remove("drag"); });
   sc.addEventListener("wheel", (ev) => { if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) { sc.scrollLeft += ev.deltaY; ev.preventDefault(); } }, { passive: false });
   tr.addEventListener("click", (ev) => {
     if (moved) return;
     const el = ev.target;
+    if (el.classList.contains("sgrip")) return;
     if (el.classList.contains("era")) return openNode(el.dataset.id);
     if (el.classList.contains("ev")) return openNode(el.dataset.id);
     goYear(yOf(ev.clientX - tr.getBoundingClientRect().left), true);
   });
-  tr.addEventListener("mousemove", (ev) => { const el = ev.target; let s = ""; if (el.classList.contains("ev")) { const e = N[el.dataset.id]; s = "<b style='font-weight:400'>" + esc(e.title) + (e.type === "war" && e.d.deaths ? " &middot; " + esc(e.d.deaths) + " dead" : "") + "</b><br><span class='mute'>" + esc(e.type === "en" ? KIND1[e.k] + ", " + (e.y2 ? fspan(e.y, e.y2) : fy(e.y)) : fspan(e.y[0], e.y[1])) + "</span>"; } else if (!el.classList.contains("era")) s = esc(fy(yOf(ev.clientX - tr.getBoundingClientRect().left))); tip(s, ev.clientX, ev.clientY - 60); });
+  tr.addEventListener("mousemove", (ev) => { const el = ev.target; let s = ""; if (el.classList.contains("ev")) { const e = N[el.dataset.id]; s = "<b style='font-weight:400'>" + esc(e.title) + (e.type === "war" && e.d.deaths ? " &middot; " + esc(e.d.deaths) + " dead" : "") + "</b><br><span class='mute'>" + esc(e.type === "en" ? KIND1[e.k] + ", " + (e.y2 ? fspan(e.y, e.y2) : fy(e.y)) : fspan(e.y[0], e.y[1])) + "</span>"; } else if (el.classList.contains("sgrip")) s = "Drag this line down or up to make the part above it taller or shorter. Made taller, its bars carry their names, one to a row.<br><span class='mute'>Double-click to set it back.</span>"; else if (!el.classList.contains("era")) s = esc(fy(yOf(ev.clientX - tr.getBoundingClientRect().left))); tip(s, ev.clientX, ev.clientY - 60); });
   tr.addEventListener("mouseleave", () => tip(""));
   const stopNow = () => { pause(); A.run = false; };
   $("#tlPlay").onclick = () => (S.playing ? stopNow() : play());
@@ -2358,9 +2433,18 @@ function buildTL() {
   { const eb = $("#tlEven"), showTip = () => { tt.innerHTML = "<b>Even pace</b><br>Off: the years run at a set rate, so the map sits still through long stretches of early history and is crowded in recent centuries.<br>On: the years run fast when little is changing on the map and slowly when much is, so about the same amount of change passes each second. It applies to &ldquo;All of history&rdquo;."; tt.style.display = "block"; tt.style.maxWidth = "300px"; const r = eb.getBoundingClientRect(); tt.style.left = Math.max(8, Math.min(innerWidth - tt.offsetWidth - 8, r.left)) + "px"; tt.style.top = Math.max(8, r.top - tt.offsetHeight - 8) + "px"; }; eb.onmouseenter = showTip; eb.onfocus = showTip; eb.onmouseleave = eb.onblur = () => { tt.style.display = "none"; tt.style.maxWidth = ""; }; }
   $("#tlEra").onclick = () => openNode(eraOf(S.year).id);
   $("#tlMin").onclick = () => { const m = $("#tl").classList.toggle("min"); $("#tlMin").innerHTML = m ? "&#9650; Show the timeline" : "&#9660; Hide the timeline"; $("#tlMin").classList.toggle("big", m); if (typeof tlFit === "function" && !m && S.baseH) tlFit(); };
-  $("#tlWars").onclick = () => { const on = $("#tl").classList.toggle("wars"); $("#tlWars").classList.toggle("on", on); S.tlH = null; try { localStorage.removeItem("wiTlH"); } catch (e) {} tlFit(); const sc = $("#tlScroll"); if (on && S.mode === "major") sc.scrollTop = 0; $("#tlWars").innerHTML = on ? "&#9660; Hide the wars" : "&#9650; Expand the deadliest wars on this timeline"; };
+  $("#tlWars").onclick = () => { const on = $("#tl").classList.toggle("wars"); $("#tlWars").classList.toggle("on", on); S.tlH = null; delete S.secH.wr; try { localStorage.removeItem("wiTlH"); localStorage.setItem("wiSecH", JSON.stringify(S.secH)); } catch (e) {} tlFit(); const sc = $("#tlScroll"); if (on && S.mode === "major") sc.scrollTop = 0; $("#tlWars").innerHTML = on ? "&#9660; Hide the wars" : "&#9650; Expand the deadliest wars on this timeline"; };
   /* the top edge of the timeline box can be dragged up or down to any height; a double-click fits it to its rows again */
   try { const v = +localStorage.getItem("wiTlH"); if (v > 0) S.tlH = v; } catch (e) {}
+  S.secH = {}; try { const o = JSON.parse(localStorage.getItem("wiSecH") || "{}"); ["ev", "mj", "pg", "wr"].forEach((k) => { if (o && o[k] > 0) S.secH[k] = +o[k]; }); } catch (e) {}
+  /* the line under each part: drag it to set that part's height; double-click to set it back */
+  $$("#tlTrack .sgrip").forEach((g) => { let st = null; const id = g.dataset.s, save = () => { try { localStorage.setItem("wiSecH", JSON.stringify(S.secH)); } catch (e) {} };
+    g.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ev.stopPropagation(); st = { y: ev.clientY, h: $('#tlTrack .sec[data-s="' + id + '"]').offsetHeight }; g.setPointerCapture(ev.pointerId); g.classList.add("on"); document.body.classList.add("tlrs"); tip(""); });
+    g.addEventListener("pointermove", (ev) => { if (!st) return; ev.stopPropagation(); S.secH[secKey(id)] = Math.round(clamp(st.h + (ev.clientY - st.y), 10, 900)); tlFit(); });
+    const end = (ev) => { if (!st) return; st = null; g.classList.remove("on"); document.body.classList.remove("tlrs"); save(); };
+    g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
+    g.addEventListener("click", (ev) => ev.stopPropagation());
+    g.addEventListener("dblclick", (ev) => { ev.stopPropagation(); delete S.secH[secKey(id)]; save(); tlFit(); }); });
   { const g = $("#tlGrip"); let st = null;
     g.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ev.stopPropagation(); st = { y: ev.clientY, h: $("#tlScroll").offsetHeight }; g.setPointerCapture(ev.pointerId); g.classList.add("on"); document.body.classList.add("tlrs"); });
     g.addEventListener("pointermove", (ev) => { if (!st) return; S.tlH = Math.max(40, Math.min(tlMax(), st.h + (st.y - ev.clientY))); tlFit(); });
@@ -2371,21 +2455,45 @@ function buildTL() {
   tlFit();
   /* the side boxes end where the timeline box begins, whatever its height */
   const fit = () => document.documentElement.style.setProperty("--tlh", $("#tl").offsetHeight + 22 + "px"); fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#tl")); addEventListener("resize", fit);
-  const runMode = (m) => { setProj("mercator"); setMode(m, true); $("#tlScroll").scrollLeft = 0; if (m === "all") { seekAll(-70000); play(); } else { wholeWorld(); S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(EV[0]); } };
+  /* Round one hundred and ten: the two mode buttons keep the year (they used to send both runs back to the beginning). "All of history"
+     carries on playing from the same year if the map was playing; "Major events, one by one" waits at the same year, and Play then starts
+     the first major event that begins in or after it. The opening box's two Play buttons still start from the beginning. */
+  const runMode = (m, fromStart) => { if (!fromStart && S.mode === m) return; const was = S.playing, y = S.year; setProj("mercator"); setMode(m, true);
+    if (fromStart) { $("#tlScroll").scrollLeft = 0; if (m === "all") { seekAll(-70000); play(); } else { wholeWorld(); S.playing = true; $("#tlPlay").innerHTML = "&#10073;&#10073; Pause"; startEvent(EV[0]); } return; }
+    if (S.year !== y) setYear(y, true); if (m === "all" && was) play(); };
+  S.runMode = runMode;
   $("#mAll").onclick = () => runMode("all"); $("#mMajor").onclick = () => runMode("major");
 }
-/* the height the timeline's rows need: in "Major events, one by one" the wars sit under the major strip; S.tlH is a height the
-   reader set by dragging the top edge, kept until they double-click the edge or press the wars button */
-function tlNeed() { const t = $("#tl"), maj = S.mode === "major", w = t.classList.contains("wars"), mj = Math.min(S.majH, MAJ_VIS); return maj ? 38 + mj + 18 + (w ? 18 + S.warH : 0) : w ? S.wTop + 4 + S.warH : S.baseH; }
+/* The parts of the timeline and their heights. S.secH holds the heights the reader set by dragging the line under a part (kept in
+   localStorage as wiSecH; "mj" is the accounts part while "Major events, one by one" is on). S.tlH is the height of the whole box set by
+   dragging its top edge: when it is taller than the parts need, the spare room goes to the parts that have rows out of sight, so the
+   major events strip (or any other part) opens up to show all its rows. */
+const SEC = {}, MAJ_VIS = 74, TL_TOP = 36;
+const secKey = (id) => (id === "ev" && S.mode === "major" ? "mj" : id);
+function tlParts() {
+  const t = $("#tl"), maj = S.mode === "major", wars = t.classList.contains("wars"), ids = maj ? (wars ? ["ev", "wr"] : ["ev"]) : ["ev", "pg", "wr"];
+  const L = ids.map((id) => { const s = SEC[id], u = S.secH[secKey(id)], forced = (id === "ev" && maj) || (id === "wr" && wars), named = forced || (u != null && u >= s.cH + 16), content = named ? s.nH : s.cH, def = id === "ev" && maj ? Math.min(s.nH, MAJ_VIS) : content; return { id, named, content, h: u != null ? u : def, auto: u == null }; });
+  const need = () => TL_TOP + L.reduce((a, x) => a + 12 + x.h + 7, 0) + 2;
+  if (S.tlH != null) { let extra = Math.min(tlMax(), S.tlH) - need(); L.forEach((x) => { if (extra > 0 && x.auto && x.content > x.h) { const d = Math.min(extra, x.content - x.h); x.h += d; extra -= d; } }); }
+  return { L, need: need() };
+}
 const tlMax = () => Math.max(60, innerHeight - 150);
-function tlFit() { const t = $("#tl"), maj = S.mode === "major"; t.classList.toggle("maj", maj); const need = tlNeed(), h = Math.round(Math.min(tlMax(), S.tlH != null ? S.tlH : need)); $("#tlScroll").style.height = h + "px"; t.classList.toggle("tlv", h < need - 2); document.documentElement.style.setProperty("--mjh", Math.min(S.majH, MAJ_VIS) + "px"); }
-/* the major-events strip shows about five rows at once; the rest scroll up and down inside it, and the row of the account being played
-   is brought into view */
-const MAJ_VIS = 74;
-function majInView() { const ml = $("#tlTrack .mlanes"), c = $("#tlTrack .ev.mj.cur"); if (!ml || !c || S.mode !== "major") return; const top = c.offsetTop; if (top < ml.scrollTop || top > ml.scrollTop + MAJ_VIS - 14) ml.scrollTop = Math.max(0, top - 28); }
+function tlFit() {
+  if (!SEC.ev) return; const t = $("#tl"), maj = S.mode === "major"; t.classList.toggle("maj", maj);
+  const P = tlParts(), tr = $("#tlTrack"); let y = TL_TOP;
+  ["ev", "pg", "wr"].forEach((id) => { const x = P.L.find((q) => q.id === id), sec = tr.querySelector('.sec[data-s="' + id + '"]'), lab = tr.querySelector('.pgl[data-s="' + id + '"]'), grip = tr.querySelector('.sgrip[data-s="' + id + '"]');
+    [sec, lab, grip].forEach((el) => { el.style.display = x ? "block" : "none"; }); if (!x) return;
+    const more = x.content > x.h + 2;
+    lab.firstChild.style.top = y + "px"; lab.firstChild.textContent = (id === "ev" && maj ? SEC.ev.tm : SEC[id].t) + (more ? " · more rows out of sight: drag inside this part, or pull the line under it down" : "");
+    sec.classList.toggle("named", x.named); sec.style.top = y + 12 + "px"; sec.style.height = x.h + "px"; grip.style.top = y + 12 + x.h + "px"; y += 12 + x.h + 7; });
+  const h = Math.round(Math.min(tlMax(), S.tlH != null ? S.tlH : P.need)); $("#tlScroll").style.height = h + "px"; tr.style.minHeight = P.need + "px"; t.classList.toggle("tlv", h < P.need - 2);
+}
+/* in "Major events, one by one" the row of the account being played is brought into view inside its part */
+function majInView() { const ml = $('#tlTrack .sec[data-s="ev"]'), c = $("#tlTrack .ev.mj.cur"); if (!ml || !c || S.mode !== "major") return; const top = c.offsetTop, vis = ml.clientHeight; if (top < ml.scrollTop || top > ml.scrollTop + vis - 14) ml.scrollTop = Math.max(0, top - Math.min(28, vis / 2)); }
 function speedBy(d) { const sel = $("#tlSpeed"); sel.selectedIndex = clamp(sel.selectedIndex + d, 0, sel.options.length - 1); S.speed = +sel.value; }
 
 /* ---------- the timeline of wars by death toll, as it stood on the Wars, Militaries and Weapons map ---------- */
+const WARK = (w) => { const v = w.d.dhi || w.d.dlo || 0; return v >= 1e7 ? 1.45 : v >= 1e6 ? 1.2 : v >= 3e5 ? 1 : 0.85; };
 const WCOL = (v) => { if (!v) return "#8a7f86"; const l = Math.log10(v); return l >= 7 ? "#5e1f33" : l >= 6 ? "#86354f" : l >= 5.5 ? "#a66578" : l >= 5 ? "#c99aa6" : "#e9d3d8"; };
 function buildWarTL() {
   const el = $("#wtl"); if (!el || !WARS.length) return;
@@ -2431,9 +2539,9 @@ function buildTr() {
   let h = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (BM.current() === b[0] ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>";
   h += '<div class="psec">Globe</div><div class="grow"><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Round</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div><label class="chk g3d"><input type="checkbox" id="t3d"' + (BM.terrainOn && BM.terrainOn() ? " checked" : "") + '> 3D</label><span class="info" tabindex="0" aria-label="About 3D" data-tip="Raises the ground in 3D, with its real heights: mountains and valleys stand up. Heights are raised more when zoomed out, so whole ranges show at world scale. To tilt and turn the map, hold the right mouse button and drag; on a trackpad, hold Ctrl and drag; or hold Shift and use the arrow keys. It asks more of the computer while history plays.">i</span></div>';
   let k = '';
-  k += '<div class="psec" style="margin-top:0">Key</div><div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d4" style="background:rgba(179,154,184,.28);border:1.5px solid #b39ab8;width:8px;height:8px"></i>A progression or discovery</div><div><i class="d3"></i>A battle, shown for a few years after it was fought</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div><div><i class="d4" style="background:linear-gradient(90deg,rgba(96,110,74,.5),rgba(118,96,76,.7),rgba(214,212,208,.9));width:22px;border-radius:2px"></i>Height of the land on the Atlas, low to high, and the sea floor darker with depth</div></div>';
+  k += '<div class="psec" style="margin-top:0">Key</div><div class="lg"><div><i class="l1"></i>An invasion under way, growing along its route</div><div><i class="l2"></i>Earlier invasions; they fade out with time</div><div><i class="d1"></i>An invasion: click for the full account</div><div><i class="d2"></i>Land that changed hands: click for who gained and who lost</div><div><i class="d4" style="background:rgba(179,154,184,.28);border:1.5px solid #b39ab8;width:8px;height:8px"></i>A progression or discovery</div><div><i class="d3"></i>A battle, shown for a few years after it was fought; close in it is a small pair of crossed swords</div><div><i class="d4" style="background:none;border:1.5px solid #cfc9c2;border-radius:2px;width:9px;height:9px"></i>A square with crossed swords: a war from the list by death toll, at a centre of its fighting chosen by hand, through the years it lasted, larger for a higher toll</div><div><i class="d4"></i>A pirate attack on a ship</div><div><i class="d4" style="background:#8aa0b8;opacity:.7;width:9px;height:9px"></i>Armed clashes in one year, larger for more deaths</div><div><i class="d4" style="background:#b98aa0"></i>Attack <i class="d4" style="background:#c8cfd4;margin-left:6px"></i>Nuclear explosion <i class="d4" style="background:#8f9bb8;margin-left:6px"></i>Unit</div><div><i class="d4" style="background:#7f8fa8"></i>Base <i class="d4" style="background:#a59a8e;margin-left:6px"></i>Castle or fort <i class="d4" style="background:#9fb0a8;margin-left:6px"></i>Test site</div><div><i class="l3"></i>A link found by the search box</div><div><i class="d4" style="background:linear-gradient(90deg,rgba(96,110,74,.5),rgba(118,96,76,.7),rgba(214,212,208,.9));width:22px;border-radius:2px"></i>Height of the land on the Atlas, low to high, and the sea floor darker with depth</div></div>';
   k += '<div class="psec">What the icons mean</div><div id="iclist" class="icl"></div>';
-  k += '<div class="psec">On the map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["mvOdd", "Also mark renamings and probable errors in the border data"], ["pg", "Progressions and discoveries (" + ENTS.filter(isPG).length + ")"], ["bt", "Battles (" + num(BT.length) + ")"], ["ct", "Cities rising, growing and shrinking (" + num(CT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc6", "Organisations listed as terrorist, dissolved before 2020"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000), each shown in the years its type was built and used<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
+  k += '<div class="psec">On the map</div>' + [["pol", "States and peoples of the time"], ["names", "Their names"], ["mv", "Land changing hands"], ["mvOdd", "Also mark renamings and probable errors in the border data"], ["pg", "Progressions and discoveries (" + ENTS.filter(isPG).length + ")"], ["bt", "Battles (" + num(BT.length) + ")"], ["war", "Wars from the list by death toll (" + WARS.length + ")"], ["ct", "Cities rising, growing and shrinking (" + num(CT.length) + ")"], ["pi", "Pirate attacks at sea, 1993 to 2020"], ["past", "Routes of earlier invasions"]].concat([["cl", "Armed clashes, 1989 to 2019 (UCDP)"], ["rc0", "Terrorist attacks before 2020 (Wikidata)"], ["rc1", "Nuclear explosions"], ["rc5", "Missile and weapons test sites"], ["rc6", "Organisations listed as terrorist, dissolved before 2020"], ["rc2", "Military units, from the year formed"], ["rc3", "Military bases, airfields and ports with a recorded date"], ["rc4", "Castles and forts with a recorded date"], ["fortu", "Castles and forts with no date (about 73,000), each shown in the years its type was built and used<span id=\"fortlab\" class=\"mute\"></span>"]]).map((c) => '<label class="chk"><input type="checkbox" data-c="' + c[0] + '"' + (S[c[0]] ? " checked" : "") + "> " + c[1] + "</label>").join("");
   k += '<div class="psec">Toggle any part playing</div><div class="togs">' + TOG.map((t) => '<label class="chk"><input type="checkbox" data-c="' + t[0] + '"' + (S[t[0]] ? " checked" : "") + "> " + t[1] + "</label>").join("") + "</div>";
   $("#trBody").innerHTML = h; $("#tr2Body").innerHTML = k; if (ready) iconImgs();
   $$("#trBody input[name=bm]").forEach((r) => { r.onchange = () => BM.set(r.value); });
@@ -2456,7 +2564,7 @@ function drawSky() {
 drawSky(); addEventListener("resize", drawSky);
 
 function buildMore() {
-  $("#about").innerHTML += "<h3>Wars, Battles and Pirate Attacks</h3><p>Three sets of records made by others are on the map beside its own accounts. <b>Battles:</b> " + num(BT.length) + " battles, sieges and other armed clashes that DBpedia and Wikidata give both a place and a year, shown as small dots for a few years after each was fought. <b>Wars:</b> the " + WARS.length + " wars on Wikipedia's list of wars by death toll, each with its toll, its sides and the opening of its Wikipedia article, drawn as the lower row of bars on the timeline. These were moved here from the Wars, Militaries and Weapons map, which now covers the present. <b>Pirate attacks:</b> " + num(PI.length) + " attacks on ships from 1993 to 2020. All three can be searched by name and switched off in the panel on the right.</p>";
+  $("#about").innerHTML += "<h3>Wars, Battles and Pirate Attacks</h3><p>Three sets of records made by others are on the map beside its own accounts. <b>Battles:</b> " + num(BT.length) + " battles, sieges and other armed clashes that DBpedia and Wikidata give both a place and a year, shown as small dots for a few years after each was fought and, close in, as small crossed swords. Opening one takes the map to its place and year. A battle has no text of its own; its box shows the Around You Today of the account or war it was part of and says so. <b>Wars:</b> the " + WARS.length + " wars on Wikipedia's list of wars by death toll, each with its toll, its sides and the opening of its Wikipedia article, drawn as the lower row of bars on the timeline and, on the map, as a square with crossed swords through the years the war lasted. The list gives no place for a war, so each mark sits at a city, battlefield or region at the centre of the fighting, chosen by hand for this map from general knowledge and named in the war's box; it stands for the whole war. Each war has an Around You Today: that of this map's own account of it where there is one, otherwise a text written for the war from general knowledge, not checked sentence by sentence against sources. These were moved here from the Wars, Militaries and Weapons map, which now covers the present. <b>Pirate attacks:</b> " + num(PI.length) + " attacks on ships from 1993 to 2020. All three can be searched by name and switched off in the panel on the right.</p>";
   $("#about").innerHTML += "<h3>Progressions and Discoveries</h3><p>Not everything that changed the world was an invasion. " + ENTS.filter(isPG).length + " entries cover the other kind of change: new tools and findings (writing, iron, the printing press, vaccination, the computer) and long changes in how people lived (the Renaissance, the Industrial Revolution, the abolition of slavery, votes for women). Most helped some people and cost others, often the people on the receiving end of the invasions, and the Around You Today notes give both where they are known. They have a titled row of their own on the timeline, between the invasions and the wars: bars are long changes, small rings are single findings or inventions. On the map each is a mauve ring at the place it began, shown from its year for a while afterwards. Each entry says what it was and what it has to do with the world around you today. The choice of entries is this map's own and is not complete.</p>";
   $("#about").innerHTML += "<h3>Countries of Today</h3><p>Each of " + CO.length + " countries and territories has its own page, opened from the Countries tab, the search box, or by clicking the map and choosing &ldquo;Today this is &hellip;&rdquo;. A page lists, in order, every state the border data draws over the present capital, then period by period the invasions that crossed the country, the wars and battles fought on it and the land that changed hands inside it, and ends with the present. These pages are put together from the map's records, not written by hand, so a country is only as well covered as the records are.</p><h3>Older Records From the Wars Map</h3><p>" + num(REC.length) + " dated records from before 2020 are copied from the files of the Wars, Militaries and Weapons map: terrorist attacks, nuclear explosions, military units, bases, and castles and forts. Armed clashes from 1989 to 2019 are shown as one circle per half-degree square per year (" + num(CL.length) + " circles). Units, bases and forts start switched off because there are so many. About 73,000 castles and forts and most bases have no date in their record, so they cannot be placed in time and remain only on that map.</p>";
   $("#method").innerHTML += "<h3>Countries</h3><p>Outlines and capitals: Natural Earth (public domain). Who held each capital: every outline in the Cliopatria border data that contains the capital's present position. Refugee figures: UNHCR Refugee Data Finder, end of 2024. Alliances: Wikidata.</p><h3>Battles</h3><p>From DBpedia (every military conflict with coordinates) and Wikidata (every item that is a battle, or a kind of battle, with coordinates), joined on the Wikipedia article they share. These are the two sources behind the <a href='https://battles.nodegoat.net/' target='_blank' rel='noopener'>nodegoat map of battles</a>, read directly; nodegoat's own file is not offered for download. " + num(X.battlesNoDate || 0) + " records with a place but no year could not be put on a timeline and are left off. A battle is tied to a war or an account only where its record names that war. Both sources are built from Wikipedia, so they share its gaps: Europe and North America since 1500 are covered far more thickly than anywhere else.</p><h3>Wars by Death Toll</h3><p>Wikipedia, List of wars by death toll (CC BY-SA 4.0), as read " + esc(X.warsRead || "") + ", with the sources the list cites for each toll. Each war's dot is a handle for the war, not a battle site.</p><h3>Pirate Attacks</h3><p>Benden, Feng and Wang, Crime at Sea: A Global Database of Maritime Pirate Attacks (1993&ndash;2020), Journal of Open Humanities Data, 2021 (CC BY 4.0), from International Maritime Bureau reports.</p><h3>Deaths in War</h3><p>The range of 150 million to 1 billion is from Chris Hedges, What Every Person Should Know About War (2003).</p>";
@@ -2568,7 +2676,7 @@ function init() {
   addEventListener("resize", () => { if (A.ev && !A.done && !S.free) frameOn(A.ev.pts.map((w) => [w.lng, w.lat]), 400); });
   if (!wide()) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
   $("#intro").classList.add("on"); $("#veil").classList.add("on");
-  window.wi = { CTNAME, CTSHARE, REC, BT, MVNAME, MVYEAR, SNAMES, HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
+  window.wi = { fitOf, camLeg, focusOn, pad, tlFit, SEC, CTNAME, CTSHARE, REC, BT, MVNAME, MVYEAR, SNAMES, HM, hmOpen, hmClose, hmDraw, tourShow, tourEnd, TOUR, evCard, SC, CT, ctAt, ctCard, cityPopup, cities, map, mvWhy, mvCat, evIcon, catFig, lx, growSpan, grow, GC, openWiki, N, EV, ERAS, ENTS, ST, MV, WARS, OUT, INN, S, A, H, pace, pace0, movePopup, openNode, openConn, openThread, ask, play, pause, step, goYear, setMode, mentions, bfs, tree, startEvent, setYear, seekAll };
   setTimeout(() => wholeWorld(25), 150);
 }
 })();

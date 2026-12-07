@@ -32,7 +32,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   out.startZoom = await p.evaluate(() => ({ zoom: +window.wi.map.getZoom().toFixed(2), playing: window.wi.S.playing, year: window.wi.S.year }));
   await p.evaluate(() => window.wi.pause());
   // major mode: pause mid-bar
-  await p.evaluate(() => { document.querySelector('#mMajor').click(); }); await p.waitForTimeout(2500);
+  await p.evaluate(() => { document.querySelector('#mMajor').click(); document.querySelector('#tlStart').click(); });   /* round 110: the mode button keeps the year, so the run is sent to its start by the start button */ await p.waitForTimeout(2500);
   const el1 = await p.evaluate(() => window.wi.A.el); await p.click('#tlPlay'); await p.waitForTimeout(200);
   const el2 = await p.evaluate(() => window.wi.A.el); await p.waitForTimeout(1500);
   const el3 = await p.evaluate(() => ({ el: window.wi.A.el, done: window.wi.A.done, dur: window.wi.A.dur, playing: window.wi.S.playing }));

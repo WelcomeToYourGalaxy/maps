@@ -303,5 +303,6 @@ WI.evmv = {
 "palmares": [],
 "west_papua": [],
 "herero_nama": [],
-"sino_french_war": ["1885|French Indochina|Nguyễn Dynasty"]
+"sino_french_war": ["1885|French Indochina|Nguyễn Dynasty"],
+"yemen_2014": []
 };

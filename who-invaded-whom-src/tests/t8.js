@@ -10,15 +10,15 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.waitForTimeout(3000);
   await p.evaluate(() => document.querySelector('#goFree').click()); await p.waitForTimeout(1500);
   const out = {};
-  out.speed = await p.evaluate(() => ({ s: window.wi.S.speed, sel: document.querySelector('#tlSpeed').selectedOptions[0].textContent, wars: document.querySelector('#tlWars').textContent, h: document.querySelector('#tlScroll').offsetHeight, pgRows: new Set([...document.querySelectorAll('.ev.pg')].map(e => e.style.top)).size }));
+  out.speed = await p.evaluate(() => ({ s: window.wi.S.speed, sel: document.querySelector('#tlSpeed').selectedOptions[0].textContent, wars: document.querySelector('#tlWars').textContent, h: document.querySelector('#tlScroll').offsetHeight, pgRows: new Set([...document.querySelectorAll('.sec[data-s="pg"] .cmp .ev.pg')].map(e => e.style.top)).size }));
   // overlap check among progressions
-  out.pgOverlap = await p.evaluate(() => { const r = [...document.querySelectorAll('.ev.pg')].map(e => e.getBoundingClientRect()); let n = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (r[i].top === r[j].top && r[i].left < r[j].right && r[j].left < r[i].right) n++; return n; });
+  out.pgOverlap = await p.evaluate(() => { const r = [...document.querySelectorAll('.sec[data-s="pg"] .cmp .ev.pg')].map(e => e.getBoundingClientRect()); let n = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (r[i].top === r[j].top && r[i].left < r[j].right && r[j].left < r[i].right) n++; return n; });
   await p.evaluate(() => { window.wi.goYear(1810); document.querySelector('#tlScroll').scrollLeft = 1e6; }); await p.waitForTimeout(2500);
   await p.screenshot({ path: 'r24_all.png' });
   out.mvLab = await p.evaluate(() => { const m = window.wiMap; return { src: (m.querySourceFeatures('wi-mv') || []).slice(0, 4).map(f => f.properties.t), lab0: m.queryRenderedFeatures({ layers: ['wi-mv-lab0'] }).length }; });
   await p.evaluate(() => document.querySelector('#tlWars').click()); await p.waitForTimeout(600); await p.screenshot({ path: 'r24_wars.png' }); await p.evaluate(() => document.querySelector('#tlWars').click());
   await p.evaluate(() => document.querySelector('#mMajor').click()); await p.waitForTimeout(3500);
-  out.maj = await p.evaluate(() => ({ cls: document.querySelector('#tl').className, h: document.querySelector('#tlScroll').offsetHeight, bars: document.querySelectorAll('.ev.mj').length, vis: getComputedStyle(document.querySelector('.ev.pg')).display, cur: (document.querySelector('.ev.mj.cur') || {}).textContent }));
+  out.maj = await p.evaluate(() => ({ cls: document.querySelector('#tl').className, h: document.querySelector('#tlScroll').offsetHeight, bars: document.querySelectorAll('.ev.mj').length, vis: getComputedStyle(document.querySelector('.sec[data-s="pg"]')).display, cur: (document.querySelector('.ev.mj.cur') || {}).textContent }));
   await p.screenshot({ path: 'r24_maj.png' });
   await p.evaluate(() => { document.querySelector('#tlScroll').scrollLeft = 1e6; }); await p.waitForTimeout(500); await p.screenshot({ path: 'r24_maj2.png' });
   await p.evaluate(() => document.querySelector('#mAll').click()); await p.waitForTimeout(2500);

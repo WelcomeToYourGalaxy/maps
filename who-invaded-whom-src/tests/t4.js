@@ -11,9 +11,9 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.evaluate(() => document.querySelector('#goFree').click()); await p.waitForTimeout(1200);
   const sl = (ms) => p.waitForTimeout(ms), out = {};
   // mode buttons
-  await p.evaluate(() => document.querySelector('#mMajor').click()); await sl(4000);
+  await p.evaluate(() => { document.querySelector('#mMajor').click(); document.querySelector('#tlStart').click(); }); await sl(4000);
   out.major = await p.evaluate(() => ({ proj: window.wiMap.getProjection().type, playing: window.wi.S.playing, ev: window.wi.A.ev && window.wi.A.ev.id, first: window.wi.EV[0].id, scroll: document.querySelector('#tlScroll').scrollLeft }));
-  await p.evaluate(() => document.querySelector('#mAll').click()); await sl(4000);
+  await p.evaluate(() => { document.querySelector('#mAll').click(); document.querySelector('#tlStart').click(); }); await sl(4000);
   out.all = await p.evaluate(() => ({ proj: window.wiMap.getProjection().type, playing: window.wi.S.playing, mode: window.wi.S.mode, year: window.wi.S.year, scroll: document.querySelector('#tlScroll').scrollLeft }));
   // sync at 8x from 1800: label year vs the year of the borders the map holds
   await p.evaluate(() => { const w = window.wi; w.pause(); w.goYear(1800); const sel = document.querySelector('#tlSpeed'); sel.selectedIndex = sel.options.length - 1; sel.onchange({ target: sel }); });

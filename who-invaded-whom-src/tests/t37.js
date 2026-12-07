@@ -13,7 +13,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   const out = {}, fail = [];
   await load('#goMajor');
   out.major = await h(); await p.click('#tlWars'); await p.waitForTimeout(500); out.majorWars = await h();
-  out.wlanes = await p.evaluate(() => getComputedStyle(document.querySelector('.wlanes')).display);
+  out.wlanes = await p.evaluate(() => (document.querySelector('.sec[data-s="wr"]').classList.contains('named') ? getComputedStyle(document.querySelector('.sec[data-s="wr"]')).display : 'none'));
   if (!(out.majorWars > out.major + 100) || out.wlanes !== 'block') fail.push('wars do not expand in major mode');
   await p.screenshot({ path: 'tests/r102_major_wars.png' });
   await p.click('#tlWars'); await p.waitForTimeout(400); out.majorBack = await h(); if (out.majorBack !== out.major) fail.push('wars do not fold back in major mode');

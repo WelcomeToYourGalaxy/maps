@@ -13,7 +13,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
   await p.waitForTimeout(400); out.ctrl1 = await pos(); await p.screenshot({ path: '/tmp/t16_corner.png' });
   // major events strip height
   await p.evaluate(() => wi.setMode('major')); await p.waitForTimeout(800);
-  out.major = await p.evaluate(() => [document.querySelector('#tlScroll').offsetHeight, document.querySelector('#tl').offsetHeight, document.querySelector('.mlanes').offsetHeight, document.querySelector('.mlanes').scrollHeight]);
+  out.major = await p.evaluate(() => [document.querySelector('#tlScroll').offsetHeight, document.querySelector('#tl').offsetHeight, document.querySelector('.sec[data-s="ev"]').offsetHeight, document.querySelector('.sec[data-s="ev"]').scrollHeight]);
   await p.evaluate(() => wi.pause()); await p.screenshot({ path: '/tmp/t16_major.png' });
   await p.evaluate(() => wi.setMode('all')); await p.waitForTimeout(500);
   // watch an account, then close its box and press Escape: the route goes
