@@ -287,5 +287,13 @@ WI.evmv = {
 "nam_tien": ["1475|Lê Dynasty|Chámpa", "1653|Nguyễn lords|Chámpa", "1691|Nguyễn lords|Cambodia", "1700|Nguyễn lords|Cambodia", "1757|Nguyễn lords|Cambodia", "1803|Nguyễn Dynasty|Cambodia", "1834|Nguyễn Dynasty|Đại Việt"],
 "yemen_1962": [],
 "khmelnytsky_rising": ["1659|Tsardom of Russia|Polish-Lithuanian Commonwealth", "1662|Polish-Lithuanian Commonwealth|Tsardom of Russia", "1659|Brandenburg-Prussia|Polish-Lithuanian Commonwealth"],
-"sviatoslav_khazars": ["970|Oghuz Turks|Khazaria", "970|Kievan Rus'|First Bulgarian Empire", "980|Byzantine Empire|Kievan Rus'"]
+"sviatoslav_khazars": ["970|Oghuz Turks|Khazaria", "970|Kievan Rus'|First Bulgarian Empire", "980|Byzantine Empire|Kievan Rus'"],
+"time_of_troubles": ["1612|Polish-Lithuanian Commonwealth|Tsardom of Russia", "1619|Swedish Empire|Tsardom of Russia", "1619|Tsardom of Russia|Polish-Lithuanian Commonwealth"],
+"british_civil_wars": ["1642|Irish Catholic Confederation|Kingdom of England", "1648|Irish Catholic Confederation|Kingdom of England", "1653|Commonwealth of England|Irish Catholic Confederation"],
+"hungary_1848": ["1849|Hungarian Nationalists|Austrian Empire", "1853|Austrian Empire|Hungarian Nationalists"],
+"russo_turkish_1877": ["1877|Russian Empire|Ottoman Empire", "1885|Principality of Montenegro|Ottoman Empire", "1880|Kingdom of Serbia|Ottoman Empire", "1880|Austria-Hungary|Ottoman Empire", "1880|British Empire|Ottoman Empire", "1880|Russian Empire|Ottoman Empire", "1880|Principality of Bulgaria|Russian Empire", "1880|Ottoman Empire|Russian Empire", "1880|Kingdom of Romania|Russian Empire", "1880|Russian Empire|United Principalities of Moldavia and Wallachia", "1885|Kingdom of Greece|Ottoman Empire"],
+"indonesia_independence": ["1946|Republic of Indonesia|Empire of Japan", "1946|Dutch East Indies|Empire of Japan", "1947|Dutch East Indies|Republic of Indonesia", "1949|Dutch East Indies|Republic of Indonesia", "1950|Republic of Indonesia|Dutch East Indies"],
+"angola_civil_war": ["1976|People's Republic of Angola|Estado Novo"],
+"south_sudan_wars": ["2014|South Sudan|Republic of Sudan"],
+"menelik_conquests": []
 };
