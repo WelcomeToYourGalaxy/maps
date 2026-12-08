@@ -1813,3 +1813,54 @@ over, a zone of control growing and shrinking, villages destroyed and founded, n
 the stop button, an account drawn part-way after a jump, the following view, battle and war focus and ring, icons, 133 wars with text and
 place, the Yemen account). `node mvaudit/check_new.js . yemen_2014` is clear. Not seen on a real screen: the drag lines, the named
 Progressions bars, the war badges among everything else on a crowded map, and the following view at full speed.
+
+## Round 111: every row of the key a switch, pictures shown whole, the wheel on the timeline, About and Method brought up to date
+
+Asked for by the user on 8 December 2026. No new accounts or data; app.js and style.css only.
+
+**Removed from About.** The end of the first paragraph ("and for each invasion it says three things in order…") and the whole second
+paragraph ("Invasions are the thread because…"), as quoted by the user. The lede under the title in the left box still says much the
+same in one sentence and was not named; ask before touching it.
+
+**Every row of the key is a switch.** The user listed rows of "What the icons mean" and asked that each can be switched on and off.
+- S.lg holds the rows switched off, by key: `k:` a kind of movement (the colour rows; kLeg maps an account's kind to the row that
+  shares its colour, so war goes with conquest, partition with collapse, show of force with revolt), `f:` the figure of an account
+  (Where an account took place), `m:` a kind of border change (mvCat), `p:` a kind of pin along a route, `c:` a kind of city figure,
+  `cs:` a state of a city (growing, shrinking, losing half, fading). S.lgV counts changes and is part of the signatures that guard
+  the map updates. lgRow and lgHead build the rows; each group has "all on" and "all off".
+- What a row does: evOff(e) leaves an account out of drawAll (band, line, figures, title, pins), of the dots and of the earlier
+  routes (filters). An account being watched is always drawn. A figure row also takes the group of figures off a stretch whose
+  figure it is (the ship rows on stretches at sea). moves() skips changes of a kind switched off (ring, icon and label; the dark
+  trace of the new border and the filling-in of a conquest are separate switches further down and are not touched). markFeats skips
+  pins of a kind switched off. cities() skips city figures and states switched off. applyLg redraws at once.
+- The first part of the key (the marks) is rows of `label.lgr` whose `data-l` lists the existing switches each stands for (S.bt,
+  S.mv, S.rc0 and so on; the first row is tBand, tLine, tFig and tTag together; "Castle or fort" is rc4 and fortu). lgSync keeps
+  them and the boxes under "On the map" and "Toggle any part playing" in step. The records row was three to a line and is now one
+  row each, with the dissolved organisations (rc6) added. New: S.hgt, the height tint and relief of the Atlas (layers atlas-tint,
+  atlas-depth, atlas-relief; applied again after a change of basemap).
+- The row "A link found by the search box" was removed: the search has not offered connections since round eleven (pairOf returns
+  null), so nothing draws that line.
+- One listener on #tr2Body handles all rows, because the icon list is drawn again on every change of basemap.
+
+**Pictures are shown whole.** `.hp figure img` was `width:100%; max-height:260px; object-fit:cover`, which cut every picture to one
+window. Now the picture keeps its proportions, as wide as the box allows and no taller than the box (`100vh - --tlh - 110px`, at
+least 240 px). When the box is widened (⇄) a 960 px copy is asked for where the original is that large (data-big; the 500 px copy
+is data-mid), and swapped back when narrowed. A tall picture is therefore narrower than the box and centred.
+
+**The timeline can be scrolled up and down.** The wheel handler turned every up-or-down wheel into a sideways slide, so rows out of
+sight (always the case in "Major events, one by one") could only be reached by dragging, and a drag moved both ways at once. Now an
+up-or-down wheel over a part with rows out of sight scrolls that part; over a timeline lower than its parts it scrolls the parts;
+with nothing out of sight, or with Shift held, it slides through time as before. A drag is locked to the direction it starts in.
+
+**About and Method rewritten to match the map** (buildInfo, and three passages in buildMore). Gone: "Everything this led to", the
+search for connections, "two entries are consequences", country pages "not written by hand", records "start switched off", undated
+forts "remain only on that map", "each war's dot is a handle". Added: the two modes as they now behave, the three parts of the
+timeline and how to scroll and size them, Why, the buttons of the box, the key's switches, state and country histories and their
+playback, the chart, the tour; in Method the kinds of account, how border changes were noted and marked (counts read from
+data/mvkind.js at run time), the hundred-claim sample of round eighty-seven, cities, band widths, and that this is a history map
+whose 2026 passages are not kept current. **Entries With a Recording**: a list in About of the 14 entries in data/sounds.js, in order
+of time, each name opening its entry (one listener on #about, since buildMore adds to its innerHTML afterwards).
+
+**Tests.** tests/t46.js covers all of it (a stand-in tall and wide picture is served in place of Wikipedia's). t2, t4, t8, t12, t16,
+t19, t20, t21, t22, t23, t37 and t45 pass. Not seen on a real screen: the wheel on a real trackpad (the test sends plain wheel
+events), and real pictures at both widths.
