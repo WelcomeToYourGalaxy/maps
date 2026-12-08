@@ -489,3 +489,19 @@ body.tlrs,body.tlrs *{cursor:ns-resize!important;user-select:none!important}
 .ev.pg.sc.pgn{height:6px}
 .ev.pg.sc.pgn span{position:absolute;left:8px;top:-4.5px;color:#e6dcea}
 .ev.pg.sc.pgn:hover span{color:#fff;text-shadow:0 0 2px #000}
+
+/* round one hundred and eleven: every row of the key is a switch */
+.lgr{display:flex;align-items:center;gap:6px;margin:3px 0;cursor:pointer}
+.lgr input,.icr input{flex:none;margin:0;width:13px;height:13px;accent-color:var(--accent);cursor:pointer}
+.lgr i{flex:none;margin-right:0!important}
+.lgr span{flex:1}
+.lgr.off span,.icr.off{opacity:.45}
+.lgr.off i,.icr.off img,.icr.off .sw{filter:grayscale(1)}
+label.icr{cursor:pointer}
+.ich{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.lga{letter-spacing:0;text-transform:none;font-size:11px;white-space:nowrap}
+.lga a{color:var(--mute);cursor:pointer;margin-left:9px;text-decoration:underline;text-underline-offset:2px}
+.lga a:hover{color:var(--ink)}
+/* pictures are shown whole, never cut to a set height: as wide as the box allows and no taller than the box itself */
+.hp figure img{width:auto;height:auto;max-width:100%;max-height:max(240px,calc(100vh - var(--tlh,170px) - 110px));object-fit:contain;margin:0 auto}
+.sndl{margin:4px 0 0;padding-left:18px}.sndl li{margin:3px 0}.sndgo{color:var(--accent-hi);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
