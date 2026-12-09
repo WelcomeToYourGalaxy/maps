@@ -1,0 +1,64 @@
+{
+ "records": [
+  {
+   "cb_iso3": "PAK",
+   "entity": "Reserve Bank of India",
+   "name_as_stated": "Reserve Bank of India",
+   "entity_type": "state body",
+   "entity_hq_city": "Mumbai",
+   "entity_hq_iso3": "IND",
+   "relation": "holds its gold reserves in custody",
+   "source_url": "https://www.sbp.org.pk/assets/document/publications/AFS-2025-26.pdf",
+   "summary": "The State Bank of Pakistan's own audited accounts record gold reserves held with the Reserve Bank of India, awaiting transfer under a settlement between the two governments that has not been made.",
+   "detail": "The State Bank of Pakistan's audited unconsolidated financial statements for the year ended 30 June 2026 state, in accounting policy note 4.4 on gold reserves, that unrealised appreciation or diminution on gold reserves held with the Reserve Bank of India is not recognised in the statement of changes in equity, pending transfer of these assets to the Bank subject to final settlement between the Governments of Pakistan and India. The same wording appears in the statements for the year ended 30 June 2022, so the arrangement has stood unchanged across at least five sets of accounts. This is not an operating custody mandate: it is gold the State Bank counts as its own and the Reserve Bank of India still holds, pending a settlement between the two states that has not taken place. The statements give no quantity or value for the part held with the Reserve Bank of India. Note 6 'Gold reserves held by the Bank' gives the whole holding only, 2,084,131 troy ounces valued at Rs 2,334,001,810 thousand at 30 June 2026 (2,081,886 troy ounces, Rs 1,942,111,796 thousand, at 30 June 2025), all of it shown under the issue department, and names no other holder or location for the rest. The statements are audited by KPMG Taseer Hadi & Co. and BDO Ebrahim & Co.",
+   "quote": "Unrealised appreciation / diminution on gold reserves held with the Reserve Bank of India is not recognised in the unconsolidated statement of changes in equity, pending transfer of these assets to the Bank subject to final settlement between the Governments of Pakistan and India.",
+   "verbatim_unverified": true,
+   "year": 2026,
+   "as_of": "2026-06-30",
+   "source_title": "State Bank of Pakistan, Annual Financial Statements 2025-26, unconsolidated statements, accounting policy note 4.4 and note 6 'Gold reserves held by the Bank'",
+   "evidence_note": "Read through WebFetch, which returned the policy wording in three fragments; the joined sentence above is reassembled from those fragments and has NOT been checked against raw extracted text, so it is marked verbatim_unverified. sbp.org.pk returns 403 to curl. The same policy wording was also returned for the 2022 statements (AFS-2022-eng_1.pdf)."
+  }
+ ],
+ "blanks": [
+  {
+   "iso3": "PNG",
+   "read": "Confirmed blank. Bank of Papua New Guinea Annual Report and Financial Statements 2024, Note 1(k): gold reserves placed on deposit with a financial institution; names no institution and no location. Read past the first 100,000 characters through a page reader.",
+   "source_url": "https://www.bankpng.gov.pg/sites/default/files/2025-06/BPNG%20Annual%20Report%202024.pdf"
+  },
+  {
+   "iso3": "PER",
+   "read": "Read in a real browser past the Incapsula wall. Memoria 2025 Estados Financieros, Nota 6 ORO, printed page 215: coins in the Bank's own vault; good-delivery bars abroad on term deposit with first-rank foreign banks, unnamed. Pending a curator decision on whether interest-bearing term-deposit gold abroad is custody, lending or an account holding.",
+   "source_url": "https://www.bcrp.gob.pe/docs/Publicaciones/Memoria/2025/memoria-bcrp-2025-8.pdf"
+  },
+  {
+   "iso3": "OMN",
+   "read": "The CBO publishes no full annual audited financial statements with notes, per the IMF 2025 Central Bank Transparency Code review, which records quarterly position and income statements only. No gold note to obtain.",
+   "source_url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1omnea2025003-print-pdf.pdf.md"
+  },
+  {
+   "iso3": "MLT",
+   "read": "centralbankmalta.org/ar-2025 serves a Cloudflare challenge to the real browser driven by the extension, not only to scripts; the check did not clear and was not worked around. Part III Financial Statements not reached. Needs a hand check by a person.",
+   "source_url": "https://www.centralbankmalta.org/ar-2025"
+  },
+  {
+   "iso3": "MKD",
+   "read": "nbrm.mk serves a Cloudflare challenge to the real browser driven by the extension ('Stuck?'); not worked around. The 2024 audited statements (Grant Thornton) are at /content/Извештај-на-независниот-ревизор-и-Финансиски-извештаи-на-НБ_2024.pdf. WebFetch returns a client error. Not reached. Needs a hand check by a person.",
+   "source_url": "https://www.nbrm.mk/content/"
+  },
+  {
+   "iso3": "URY",
+   "read": "Confirmed blank. Banco Central del Uruguay, Estados Financieros al 31 de diciembre de 2025 (KPMG), read in full from the Ministry of Economy and Finance's copy on gub.uy, which serves where bcu.gub.uy fails TLS. Note 2.2 is valuation only; note 31.2.1 gives 3,203 troy oz; names no holder or location for the gold. Note 31.4 says Bank of New York Mellon is contracted for custody and accounting valuation of the PORTFOLIOS, not stated to include gold, so not filed as a gold custodian. LEAD: the note 31.2.3 geographic-concentration table may place 'Oro Monetario' under a USA column; a page reader could not read the column header, so nothing is filed on it.",
+   "source_url": "https://www.gub.uy/ministerio-economia-finanzas/sites/ministerio-economia-finanzas/files/documentos/publicaciones/Informe%20BCU-KPMG-2025.pdf"
+  },
+  {
+   "iso3": "PRY",
+   "read": "Confirmed blank for this source. Contraloria General de la Republica, final financial audit of the BCP for fiscal 2011 (Resolucion CGR 988/2011): the reserve table carries a line '1) ORO EN EL EXTERIOR', 21,220 troy oz bought on 28 March 2008 for US$20,063,510, and names no institution and no country. This is the state auditor's report, not the BCP's own accounts, and it is 2011, so it is not filed as the abroad-undisclosed state; the BCP's own statements were not found, and BullionStar records the BCP refusing the question as classified.",
+   "source_url": "https://www.contraloria.gov.py/index.php/categorias-de-archivos/category/2504-banco-central-del-paraguay?download=5776%3Ainforme-final-resolucion-cgr-nr-988%2F2011--bcp"
+  },
+  {
+   "iso3": "KWT",
+   "read": "Not reached. The Central Bank of Kuwait annual-reports page lists English reports for 2023/2024 (download?compId=169504) and 2022/2023 (compId=163342), but the link is a direct file download: WebFetch returned a server error and the browser treated it as a download, not a page. Needs a hand check.",
+   "source_url": "https://www.cbk.gov.kw/en/statistics-and-publication/annual-publications/annual-reports"
+  }
+ ]
+}
