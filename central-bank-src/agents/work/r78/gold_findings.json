@@ -1,0 +1,102 @@
+{
+  "_schema_warning": "Field names are a GUESS. The repo was not available in this session, so normalise_agent_output.py could not be read. Re-key before running normalise/merge.",
+  "_round": 78,
+  "_date": "2026-11-20",
+  "_method": "No repo, no scripts, no searched.json. Targets taken from the brief's own corrected lists, NOT from mk_targets.py. Re-derive and spot-check against agents/searched.json before spending any agent on these.",
+
+  "gold_custodians": [
+    {
+      "country": "PNG",
+      "outcome": "negative_confirmed",
+      "reclassify_from": "document not obtained",
+      "reclassify_to": "tested, source silent",
+      "document": "Bank of Papua New Guinea, Annual Report and Financial Statements, 31 December 2024",
+      "source_url": "https://www.bankpng.gov.pg/sites/default/files/2025-06/BPNG%20Annual%20Report%202024.pdf",
+      "note_read": "Note 1(k)",
+      "quote": "Gold reserves placed on deposit with a financial institution",
+      "quote_2": "On this basis, the underlying transaction means that the Bank holds a gold asset which is separately disclosed as gold.",
+      "verbatim_unverified": true,
+      "verbatim_note": "Extracted by a page reader, not by text extraction I ran myself. Re-extract before filing the quote.",
+      "finding": "Names no institution and no location. Confirms the brief's standing decision to keep PNG out of gold_abroad_undisclosed: an unnamed institution with no location stated. The host did serve the document; the blocked-column classification for PNG was wrong.",
+      "action": "Record the blank against this document and note number, per standard 6."
+    },
+    {
+      "country": "PER",
+      "outcome": "document_obtained_source_silent",
+      "reclassify_from": "document not obtained",
+      "reclassify_to": "tested, source silent (pending the classification question below)",
+      "document": "Banco Central de Reserva del Peru, Memoria 2025, Estados Financieros",
+      "source_url": "https://www.bcrp.gob.pe/docs/Publicaciones/Memoria/2025/memoria-bcrp-2025-8.pdf",
+      "note_read": "Nota 6 - ORO (PDF page 31; printed page 215)",
+      "balance_sheet_line": "Oro (nota 6): S/ 16,140,556 thousand at 31 Dec 2025; S/ 10,983,757 thousand at 31 Dec 2024",
+      "split": {
+        "en_el_pais": "S/ 7,992,272 thousand. 552,033 troy oz in commemorative coins, in the Banco Central's own vault.",
+        "en_el_exterior": "S/ 8,148,284 thousand. 562,647 troy oz in good-delivery bars."
+      },
+      "quote_a": "Corresponde a 552 033 onzas troy de oro en monedas conmemorativas, depositadas en la boveda del Banco Central",
+      "quote_b": "corresponde a 562 647 onzas troy de oro, en barras de alta pureza o \"good delivery\" depositadas en bancos de primera linea del exterior bajo la modalidad de deposito a plazo",
+      "verbatim_unverified": true,
+      "verbatim_note": "Read off a screenshot of Chrome's PDF viewer. Accents were lost in transcription. Re-extract the text before filing either quote.",
+      "also_states": "Those deposits earn interest (0.01-0.15 percent a year at 31 Dec 2025, terms of 88-179 days), and the interest is booked under 'Depositos en bancos del exterior' (nota 3).",
+      "names_institution": false,
+      "DECISION_FOR_YOU": "Three rules collide here and I am not deciding it for you. (1) The metal is physical, outside the country, with no institution named - which is the gold_abroad_undisclosed test. (2) It is held 'bajo la modalidad de deposito a plazo' and earns interest - which reads as a gold deposit, and gold lending is not custody. (3) Gold held in accounts at foreign banks is excluded from the custody row outright, and the interest here is booked to the foreign-bank deposits line. Tajikistan was admitted on refinery metal and not on its account lines; Peru sits between the two."
+    },
+    {
+      "country": "OMN",
+      "outcome": "possibly_no_document_exists",
+      "reclassify_from": "document not obtained",
+      "reclassify_to": "candidate for a fourth class: document not published",
+      "document": "IMF, Central Bank Transparency Code review of Oman, 2025",
+      "source_url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1omnea2025003-print-pdf.pdf.md",
+      "finding": "The review records that the CBO publishes a quarterly Statement of Financial Position and Income Statement, and that full annual audited financial statements with notes are not published. If that holds, there is no gold note to obtain and Oman is not a blocked host at all.",
+      "verbatim_unverified": true,
+      "corroboration": "Oman Daily Observer, 2 April 2026, reports CBO bullion at RO 468.125 million at 31 Dec 2025 against RO 233.993 million a year earlier, and says the published accounts do not disclose year-end tonnage.",
+      "weak_source_on_corroboration": true,
+      "action": "Confirm against the IMF report directly, then consider whether to_80.py needs a 'not published' class distinct from 'document not obtained'. The two mean different things for the ceiling."
+    },
+    {
+      "country": "MLT",
+      "outcome": "document_located_not_read",
+      "lead": "The monthly balance sheets are served as plain PDFs and are reachable (e.g. /site/About-Us/Balance-Sheets/July-26.pdf), but they carry only the 'Gold and gold receivables' line. The custody disclosure, if any, is in Part III - Financial Statements of the Annual Report 2025.",
+      "source_url": "https://www.centralbankmalta.org/annual-reports",
+      "note": "The annual-reports page returns text without hrefs to a page reader, so the Part III PDF URL has to be taken from the browser."
+    },
+    {
+      "country": "MKD",
+      "outcome": "document_located_not_read",
+      "lead": "Audited IFRS financial statements are served directly from nbrm.mk and the host did not refuse the search engine. The 2018 file is at /content/Finansiski_izvestai_2018_NBRSM.pdf and the pattern holds for later years; an Albanian edition exists too.",
+      "source_url": "https://www.nbrm.mk/content/Finansiski_izvestai_2018_NBRSM.pdf",
+      "note": "MKD is in the silent column in coverage.py's output but is described as Cloudflare-blocked in the brief's prose. One of the two is wrong. The document appears reachable."
+    }
+  ],
+
+  "outside_reserve_managers": [
+    {
+      "country": "NOR",
+      "outcome": "negative_confirmed_with_lapsed_tie",
+      "was": "never worked (for reserves; the 103 existing ties are the sovereign wealth fund and stay there)",
+      "document": "Norges Bank Investment Management, GIPS report 2025",
+      "source_url": "https://www.nbim.no/contentassets/6db259ec684645ebbf171cacbe7cc7de/gpfg_gips-report-2025.pdf",
+      "section_read": "Sub-advisors paragraph, Reserves Fund equity composite",
+      "quote": "currently does not use external investment managers in the equity portfolio of the Reserves Fund",
+      "quote_2": "external managers were previously used to manage parts of the Reserves Fund equity composite's portfolio",
+      "lapsed_until": "March 2005",
+      "verbatim_unverified": true,
+      "finding": "This answers the question the brief said nobody had asked. The equity investments of Norges Bank's foreign exchange reserves are managed by Norges Bank Investment Management, which is an arm of Norges Bank, not an outside party. External mandates in the Reserves Fund ended in March 2005. The fixed income and petroleum buffer portfolios are run by Norges Bank's own Markets division.",
+      "trap": "The GIPS reports' headline external-manager counts (111 mandates, 103 managers at year-end 2025) belong to the Pension Fund composite, not the Reserves Fund. Reading them across is how Norway's reserves would get 103 ties a second time.",
+      "action": "File as a confirmed blank for the reserves row, naming this document and this paragraph. Decide separately whether a mandate that ended in March 2005 belongs among the lapses."
+    },
+    {
+      "country": "ZAF",
+      "outcome": "mechanism_confirmed_no_firm_named",
+      "belongs_to": "the 49-strong silent finding in section 4, not the backlog",
+      "document": "Daniel Mminele, Deputy Governor, South African Reserve Bank - keynote address, Asset and Risk Management Forum, Pretoria, 15 June 2018 (BIS Review r180723i)",
+      "source_url": "https://www.bis.org/review/r180723i.pdf",
+      "reported_wording": "the SARB previously made exclusive use of external fund managers, split between five private sector fund managers, before it began actively managing parts of its reserves through an internal portfolio",
+      "verbatim_unverified": true,
+      "verbatim_note": "IMPORTANT: this came from a search snippet. bis.org served only the landing page, not the 13-page PDF. Do not file a quote until the PDF itself is read. The 'five private sector fund managers' figure is the part to verify.",
+      "names_firms": false,
+      "action": "Read the PDF, then file as a silent-disclosure case. Also worth checking the SARB annual report for a fee line, the way Thailand's fee line was found."
+    }
+  ]
+}

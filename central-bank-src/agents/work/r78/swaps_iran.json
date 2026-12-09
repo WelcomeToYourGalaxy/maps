@@ -1,0 +1,40 @@
+{
+ "records": [
+  {
+   "provider_cb": "Bank of Russia",
+   "provider_iso3": "RUS",
+   "counterparty_cb": "Central Bank of the Islamic Republic of Iran",
+   "counterparty_iso3": "IRN",
+   "kind": "swap",
+   "currencies": "RUB/IRR",
+   "amount": null,
+   "amount_usd_bn": null,
+   "signed_or_renewed": "2024-07-04",
+   "expires": null,
+   "status": "active",
+   "source_title": "Swap agreement between Iran, Russia, to strengthen national currencies (TASS, 9 July 2024, quoting Central Bank of Iran Vice Governor Mohsen Karimi)",
+   "source_url": "https://tass.com/economy/1814707",
+   "two_way": true,
+   "weak_source": true,
+   "note": "The first swap record of any kind on the map for Iran. CBI Governor Mohammad Reza Farzin said a currency agreement 'to ensure the liquidity of national currencies in commercial transactions' was signed with the Bank of Russia at its Financial Congress in St Petersburg on 4 July 2024 (Trend, 7 July 2024), and CBI Vice Governor Mohsen Karimi called it a national-currencies swap agreement between the two central banks (TASS). Farzin said in January 2025 that it had become operational. The Bank of Russia's OWN press release on the 4 July 2024 meeting (cbr.ru/eng/press/pr/?id=39867) says only that the governors 'discussed a wide range of issues of financial and banking cooperation' and does not mention a swap, so the record rests on the Iranian side's statements as reported by news agencies. No amount or term was published."
+  },
+  {
+   "provider_cb": "Central Bank of the Republic of Turkey",
+   "provider_iso3": "TUR",
+   "counterparty_cb": "Central Bank of the Islamic Republic of Iran",
+   "counterparty_iso3": "IRN",
+   "kind": "swap",
+   "currencies": "TRY/IRR",
+   "amount": "TRY 5 billion (about USD 1.4 billion) and the equivalent in rials",
+   "amount_usd_bn": 1.4,
+   "signed_or_renewed": "2017-10",
+   "expires": "one-year maturity on drawings",
+   "status": "unknown",
+   "source_title": "Iran, Turkey Finalize Nat'l Currency Swap Agreement (Eghtesad Online, 23 October 2017); Iranian, Turkish Central Banks Ink Currency Swap Deal (Tasnim, 20 October 2017)",
+   "source_url": "https://www.eghtesadonline.com/en/news/779826/iran-turkey-finalize-natl-currency-swap-agreement",
+   "two_way": true,
+   "weak_source": true,
+   "note": "Signed in Ankara in October 2017 by CBI Governor Valiollah Seif and CBRT Governor Murat Cetinkaya. Each central bank allocated a credit of TRY 5 billion (USD 1.4 billion) or its rial equivalent to an agent bank, Bank Melli Iran and Ziraat Bank, for local-currency letters of credit with a one-year repayment period; the first rial-lira swap took place in April 2018. Status unknown: bne IntelliNews (8 July 2024) says the deal was 'seemingly cancelled' after US sanctions were re-imposed in 2018, which is a report, not a statement by either bank, so it is not recorded as lapsed."
+  }
+ ]
+}

@@ -39,6 +39,10 @@ ROW = [
     ("shareholder", "named_shareholders"), ("owner", "named_shareholders"),
     ("swap", "swap_lines"), ("reserve_manager", "reserve_managers"),
     ("mgr", "reserve_managers"), ("print", "banknote_printers"),
+    # Rounds 77 and 78 named their managers files managers.json, which matches none of the
+    # fragments above, so their blanks went to "unknown" and the row looked unworked. Matched
+    # last so that "reserve_manager" and "mgr" keep their precedence.
+    ("manager", "reserve_managers"),
 ]
 
 def row_of(fname):
@@ -89,7 +93,12 @@ def main(argv):
                 # Two shapes in the wild: {"iso3":..,"note":..} and a bare string that
                 # starts with the iso3. Both are the agent's own words; keep them whole.
                 if isinstance(b, dict):
-                    iso = (b.get("iso3") or "").strip().upper()
+                    # Round 77's blanks carry the place as "cb_iso3", the key the records
+                    # themselves use, and this line read only "iso3", so every one of them was
+                    # dropped here without a word -- nine managers blanks, MUS ISL ARE IND FJI CAN
+                    # OMN BRA GMB, the accumulator losing exactly what it exists to keep. Take
+                    # either key.
+                    iso = (b.get("iso3") or b.get("cb_iso3") or "").strip().upper()
                     # Agents do not agree on which key carries the prose, and this script used to
                     # read only "note". Round 75's gold slices used "read", "document" and "kind"
                     # instead, so their blanks were accumulated as place names with EMPTY text --
@@ -112,6 +121,33 @@ def main(argv):
                 if not note:
                     empty.append("%s/%s/%s" % (rnd, os.path.basename(f), iso))
                 store[iso][row].append({"round": rnd, "read": note})
+
+    # The blanks that rounds 66-70 and several later ones wrote STRAIGHT into gaps.json, as the
+    # per-row *_unavailable maps, never reached this file, because it read only round
+    # directories. So to80.py classified places as "never worked" or "document not obtained"
+    # whose documents had been read end to end -- Cyprus, Saudi Arabia and Libya on the gold row,
+    # most of the managers row's "never worked" list. gaps.json is the record the map itself
+    # renders from, so it is read too, under round "gaps". The classifier joins every entry for a
+    # place and tests CLOSED before BLOCKED, so a confirmed blank still wins over an older
+    # "needs a hand check" note for the same place.
+    GAPS_ROWS = {"gold_unavailable": "gold_custodians", "managers_unavailable": "reserve_managers",
+                 "auditors_unavailable": "external_auditors", "cases_unavailable": "corruption_cases",
+                 "revolving_door_unavailable": "revolving_door",
+                 "events_unavailable": "governor_removals"}
+    _gp = os.path.join(CB, "agents", "gaps.json")
+    ngaps = 0
+    if os.path.exists(_gp):
+        _g = json.load(open(_gp, encoding="utf-8"))
+        for key, row in GAPS_ROWS.items():
+            for iso, v in (_g.get(key) or {}).items():
+                iso = (iso or "").strip().upper()
+                if not re.fullmatch(r"[A-Z]{3}", iso):
+                    continue
+                text = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+                if text.strip():
+                    store[iso][row].append({"round": "gaps", "read": text.strip()})
+                    ngaps += 1
+    print(f"{ngaps} further entries read from gaps.json's *_unavailable maps")
 
     out = {k: dict(v) for k, v in sorted(store.items())}
     if "--print" in argv:

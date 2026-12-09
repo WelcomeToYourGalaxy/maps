@@ -93,9 +93,9 @@ same commit as the work it did.
   - Links: `{n, cb | tn, rel, role, detail, src_t, src_u}`.
   - Popups turn each link into a plain sentence (`SAY` / `sayLink` / `srcItem` in `app.js`). Add a `SAY` entry for any new `role` string.
 
-## Where it stands (77 rounds in, 18 November 2026)
+## Where it stands (78 rounds in, 1 December 2026)
 
-1,726 outside parties and 2,537 ties. One writeup for every box, 1,944 of them. 20 patterns
+1,727 outside parties and 2,539 ties. One writeup for every box, 1,944 of them. 20 patterns
 and 14 suspected patterns.
 
 The party count is lower than the tie count implies, and deliberately: round 60 folded 28 duplicate
@@ -116,9 +116,9 @@ ignores" below.
 | Governor removals and pressure | 279 | 183 | 89% | 95% |
 | External auditors | 216 | 178 | 86% | 93% |
 | Banknote printers | 187 | 169 | 82% | 88% |
-| Outside reserve managers | 107 | 81 | 39% | 42% |
-| Gold custodians | 105 | 64 | 31% | 33% |
-| Swap lines | 279 | 91 | 44% | 47% |
+| Outside reserve managers | 108 | 82 | 40% | 43% |
+| Gold custodians | 106 | 65 | 32% | 34% |
+| Swap lines | 286 | 95 | 46% | 49% |
 | Named shareholders | 228 | 9 | 4% | 5% |
 | Sovereign wealth fund managers | 103 | 1 | — | — |
 
@@ -402,8 +402,10 @@ will name. There is also no rate to project from: no round has yet worked this r
 and 103 of its 142 distinct firms, all from a single published mandate list. They manage the Government
 Pension Fund Global, a SOVEREIGN WEALTH FUND rather than foreign exchange reserves, unlike every other
 block on the row, so the row was conflating two instruments. They now sit on `manages its sovereign
-wealth fund`, with their own sentence in `app.js`. Nothing was dropped. What remains on this row is 107
-ties at 40 firms across 81 places. The second problem is unchanged and cannot be split away: And it is a disclosure artefact: a bank with equally many
+wealth fund`, with their own sentence in `app.js`. Nothing was dropped. What remains on this row is 108
+ties at 41 parties across 82 places, the newest being a Bank for International Settlements tie for the
+Philippines: BSP Note 8 for 31 December 2024 names the BIS Investment Pool and gives PHP56.096 billion,
+which meets the test settled at round 68 on the BCEAO and Slovakia BISIP precedents. The second problem is unchanged and cannot be split away: And it is a disclosure artefact: a bank with equally many
 external managers that publishes nothing scores zero. The completeness chart counts places, not
 ties, which avoids the worst of it. Whether to move the Norway block to its own
 sovereign-wealth-fund relation is an open decision for the owner. All of this is in
@@ -449,6 +451,8 @@ Netherlands through the Fed's 1962-1998 network, Estonia and Latvia through the 
 through the ECB's 2020 line. For the other eleven none was found, and the Cleveland Fed and NBER
 record the FOMC REFUSING Ireland's request as too small in trade and financial dealings, and
 Venezuela's as not compliant with IMF Article VIII. The figures follow the map's own convention.
+
+**Round 78 added three places: Oman, Iran, and Paraguay and Uruguay through FLAR.** Oman came from the PBoC's new five-year line of 2 November 2026. Iran had no record of any kind: the Bank of Russia line of July 2024 rests on Iranian statements alone, since the Bank of Russia's own release on the meeting does not mention a swap, and the Turkish line of October 2017 (TRY 5 billion through Bank Melli and Ziraat) is filed with status unknown, because the only claim that it was cancelled is a news report. Paraguay and Uruguay had been held off FLAR only because the Costa Rica page used as the source does not name them; the Central Bank of Chile's February 2022 release on its own entry names both, and Chile is filed from the same release. FLAR passes the test the Arab Monetary Fund failed, because its credits go to member central banks, not to governments. **check_about.py now also checks the in-force figure**, which had drifted by one without being caught.
 
 ### A new merge script, because this row had none
 

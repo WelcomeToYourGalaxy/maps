@@ -1,0 +1,48 @@
+{
+ "records": [
+  {
+   "provider_cb": "People's Bank of China",
+   "provider_iso3": "CHN",
+   "counterparty_cb": "Central Bank of Oman",
+   "counterparty_iso3": "OMN",
+   "kind": "swap",
+   "currencies": "CNY/OMR",
+   "amount": "CNY 30 billion / OMR 1.5 billion",
+   "amount_usd_bn": 4.47,
+   "signed_or_renewed": "2026-11-02",
+   "expires": "5 years from signing",
+   "status": "active",
+   "source_title": "China, Oman sign currency swap agreement to deepen financial cooperation (Xinhua, 3 November 2026, relaying the People's Bank of China)",
+   "source_url": "https://english.news.cn/20261103/b6ac9b68e0164e3abe0f3f7d73a2d7f8/c.html",
+   "two_way": true,
+   "weak_source": true,
+   "note": "The first swap line of any kind on the map for Oman. Xinhua reports the PBOC as saying the agreement was signed on Monday 2 November 2026, is worth 30 billion yuan (about 4.47 billion US dollars) or 1.5 billion Omani rials, and is valid for five years; it was signed by PBOC Governor Pan Gongsheng and CBO Governor Ahmed bin Jaafar Al Musalmi during the Sultan of Oman's state visit, alongside a memorandum on digital payments and central bank digital currency. Marked weak_source because the record rests on the state news agency's report of the PBOC's statement; the PBOC's own English page was not found by search and should replace this source when it is. The USD figure is Xinhua's conversion, not the agreement's."
+  },
+  {
+   "provider_cb": "Japan Ministry of Finance (Bank of Japan as agent)",
+   "provider_iso3": "JPN",
+   "counterparty_cb": "Bank of Korea",
+   "counterparty_iso3": "KOR",
+   "kind": "swap",
+   "currencies": "USD (against KRW/JPY)",
+   "amount": "up to USD 10 billion",
+   "amount_usd_bn": 10,
+   "signed_or_renewed": "2026-12-01",
+   "expires": "November 2029",
+   "status": "active",
+   "source_title": "Seoul, Tokyo formally sign 3-year extension of $10 bil. currency swap deal (The Korea Times, 1 December 2026)",
+   "source_url": "https://www.koreatimes.co.kr/foreignaffairs/20261201/seoul-tokyo-formally-sign-3-year-extension-of-10-bil-currency-swap-deal",
+   "two_way": true,
+   "weak_source": true,
+   "note": "Extension of the third Japan-Korea Bilateral Swap Arrangement signed 1 December 2023. The Bank of Korea and the Bank of Japan signed the extension on 1 December 2026, size unchanged at USD 10 billion, running through November 2029, following the finance ministers' agreement in Bangkok on 15 October 2026. Newspaper source, so weak_source; the Japan Ministry of Finance joint statement for this date should replace it when published, as the 2023 record's does."
+  }
+ ],
+ "status_updates": [
+  {
+   "counterparty_iso3": "KOR",
+   "provider": "Japan Ministry of Finance",
+   "match_signed_or_renewed": "2023-12-01",
+   "new_status": "superseded — extended on 1 December 2026 through November 2029, which is the record filed for that date"
+  }
+ ]
+}
