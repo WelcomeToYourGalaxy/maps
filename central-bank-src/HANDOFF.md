@@ -312,6 +312,8 @@ held on the custody relation because the counterparty does hold the gold and bec
 would be an editorial decision the owner has reserved — but if this row means storage alone, they do
 not belong on it.** Flagged, not decided.
 
+**Round 78 settled the unnamed half of this question.** When a bank says its gold is lent to foreign banks as deposits and names none of them, it goes in the third state ('abroad, no institution named'), with an entry wording that says deposit, not storage. That was already the practice for Albania (current accounts at foreign correspondent banks) and Tajikistan (accounts at foreign banks); Peru (term deposits, Nota 6) and North Macedonia (sight and term deposits at correspondent banks, notes 2Ѓ and 20 of the 2024 statements the owner supplied) now join them. The named half is still open: Honduras is filed on the custody relation and Bolivia's six named gold-account banks are not.
+
 **And the "held abroad, holder undisclosed" state now has four candidates, not two.** Round 75 added
 Albania, whose Note 10 puts the entire holding "in current accounts with foreign correspondent
 banks", and Mozambique, whose NOTA 8 carries the whole holding on a row reading "No estrangeiro" —
