@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 15.1 points against the goal of 5.0. Run `python3 shape.py` for every figure,
+Shape deviation 11.6 points against the goal of 5.0 (after round 33, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,48 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 33, 1–9 December 2026 — 104 merged, deviation 13.9 -> 11.6
+
+**Hard caps on both axes worked.** Every agent got numeric caps; nothing overshot. 107 records
+written, 3 failed cold review, 104 merged. Closed 2.3 points, about 22 milli-points per record,
+against round 32's 5. Keep the caps; recompute them from `shape.py` before every round
+(room per class = mid%/100 x (held + N) - held).
+
+**Five rulings the round produced (owner-delegated, 1 December). They are in BRIEF-R34 and should go
+into BRIEF5 next time it is edited:**
+1. The payer must be outside the institution. Soldiers paying their own army's medical commission
+   fail ruling 1; civilian draft evaders paying a TCC or commission pass.
+2. Open pressure from outside is not control inside. A student wing's ultimatum that a college gives
+   in to fails; the wing must run a function inside (allocating seats, a committee, posts).
+3. Police hired privately by the payer fail limb 3 unless an act of the force is shown (Transwolff).
+4. Officers selling the force's own arms, ammunition or seized goods to a NAMED outside group pass
+   (Depuración Azul, Barueri). Soldiers selling ammunition to a named insurgent group are
+   `movement -> security`.
+5. Sting-shaped cases fail unless an earlier, separate scheme with the outside payer is documented.
+
+**The commonest reviewer fault: title and `inside` claiming more than `d`** (8 of 11 records in the
+Andes file). A prosecution allegation stated as a court finding. Write `d` first, then the title
+and `inside` from it. Readers in this round also caught "at least 80" turned into "80" twice.
+
+**Fault rates (source-check):** 28% Taiwan/Bangladesh, 28% (21% substantive) Ukraine/Mexico, 43%
+Romania/Indonesia/Balkans, 60% Andes, 70% Italy. **Zero central claims failed in 104.** Italy's rate
+is the outcome chain again: criminal verdicts diverged from the dissolution in most cases, and two
+acquittals (Crucoli 2023, Pachino 2025) were missed by the author. Readers overruled checkers five
+times with better evidence (a Balkan Insight denial the checker could not fetch was in the author's
+cache; a CNN Brasil "trying to reach the defence" line was real but overstated).
+
+**Held records updated with later outcomes (all verified):** Siret 66 officers (High Court 95/2015,
+final), Moravița 41 officers (High Court 106/2016, final), Iguala mayor (60 years, Nov 2026, y set to
+2014), Ecuandureo officers bound over, Depuración Azul (sentences April 2026), plus the 1 December
+stale fixes (Bardejov, Roma Energy, Redl, Guardavalle retired, Albemarle split).
+
+**New free routes:** Gazzetta Ufficiale dissolution decrees with full reports (2018–2021); Romanian
+DNA releases ids 1–9000 crawled to `work/r33/scratch_ro_border/old.jsonl`; justiceinmexico.org and
+mexiconewsdaily wp-json; antaranews and detik search (full text); lawphil month indexes;
+Balkan wp-json sites (gradski.me, detektor.ba, reporter.al, krik.rs, insajderi.com). Dead or
+refusing: zdg.md, ipn.md, diicot.ro, fgr.org.mx (TLS), Colombian national outlets, Peru's La
+República and Ojo Público.
 
 ## TWO OWNER-DELEGATED RULINGS, 1 December 2026 — deviation 14.5 -> 13.8 with no new research
 
