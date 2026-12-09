@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 10.8 points against the goal of 5.0 (after round 34, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 10.5 points against the goal of 5.0 (after round 35, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,36 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 35, 9 December 2026 — 115 merged (Italy batch pending), deviation 10.7 -> 10.5
+
+**A cap-sizing error, small but instructive.** Caps were computed at N=150; about 115 merged. `corp`
+had only 80 of room at 150, agents wrote close to it, and at 115 that pushed `corp` 0.2 OVER target,
+so those records composed the deviation instead of diluting it. **Compute caps at the number you
+expect to MERGE (recent rounds: 110–125), not the number you hope to write.** `corp` is now at target;
+round 36 should give it little or no room.
+
+**`inf: state` unbarred for one scope:** 10 Taiwan records of Chinese recruitment of serving officers.
+One failed limb 1: a payer named only as "a Chinese national" is not a state party unless a court or
+prosecutor attributes him to a state body.
+
+**New free routes:** judgment.judicial.gov.tw search and full text (scripts in work/r35/tools_tw/);
+the Dutch court search `uitspraken.rechtspraak.nl/api/zoek` (full judgments with appeal chains;
+"douanier omkoping" alone returns 39); Prensa Libre, La Hora, The Citizen wp-json; the Interior
+Ministry's Doc. LXXXVIII reports list every Italian dissolution 2010–2024 with court outcomes (cheaper
+than the Gazzetta Ufficiale sommari, which dropped half their connections this round).
+
+**The shared web-search budget ran out mid-round.** Agents that relied on WebSearch for later outcomes
+stalled; agents on free routes did not. Plan around free routes.
+
+**Held records fixed:** six later outcomes (three Rotterdam customs verdicts, a Seville Guardia Civil
+lieutenant's reduced sentence, a Norwegian police chief's denial, a Taiwan Presidential Office spy
+case retried); one duplicate pair merged (Mark 1 Restoration/Amtrak, held twice).
+
+**Measured:** US DOJ feeds (agency, company, military) remain rich and are capped by `corp` room, not
+by cases; the Romanian DNA court cell holds about 145 named, unheld judges and prosecutors; foreign
+bribery of named state companies and Pemex insiders are thin; Sweden, Denmark, the Philippines,
+Kenya and Jamaica have no free feed that names a body.
 
 ## ROUND 34, 9 December 2026 — 125 merged, deviation 11.6 -> 10.8
 
