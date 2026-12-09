@@ -638,6 +638,169 @@ def build_poland():
     gate("register name against the Polish label", agree, checked, 0.95)
     return b
 
+# ---------------------------------------------------------------- United States
+
+US_URL = "https://www2.census.gov/programs-surveys/gus/datasets/2022/govt_units_2022.ZIP"
+US_SITE = re.compile(r"^(https?://)?[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}(/\S*)?$", re.I)
+US_NAME_FLOOR = 0.95
+
+def build_usa():
+    """The Census Bureau's Government Units Listing from the 2022 Census of
+    Governments: every county, municipality and township government in the
+    United States (38,736 general-purpose governments), each with its
+    mailing address and, for about four in ten, the web address the
+    government gave the Bureau.
+
+    Joined on the FIPS codes the listing prints and Wikidata carries: state
+    plus place or county-subdivision code is P774 ("01-03076"), state plus
+    county is P882 ("01001"). Checked against the English label.
+
+    The listing is a census, taken every five years, so it is the oldest
+    source in this build. Where Wikidata already holds a website for the
+    government this record leaves `u` out, so the page shows the value that
+    is read live and this file fills only what is blank. The mailing
+    address is kept for every row: Wikidata holds almost none."""
+    import zipfile, openpyxl
+    z = zipfile.ZipFile(io.BytesIO(get(US_URL)))
+    name = [n for n in z.namelist() if n.lower().endswith(".xlsx")][0]
+    ws = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True)["General Purpose"]
+    it = ws.iter_rows(values_only=True)
+    head = [str(x).strip() for x in next(it)]
+    rows = [dict(zip(head, ["" if v is None else str(v).strip() for v in r])) for r in it]
+    rows = [r for r in rows if r.get("IS_ACTIVE") == "Y"]
+    print(f"    {len(rows):,} active general-purpose governments in the listing")
+
+    wd = {}
+    for prop, key in (("P774", "place"), ("P882", "county")):
+        for r in sparql(f"""SELECT ?x ?c ?w ?lab WHERE {{
+                ?x wdt:{prop} ?c . FILTER NOT EXISTS {{ ?x wdt:P576 ?d }}
+                OPTIONAL {{ ?x wdt:P856 ?w }}
+                OPTIONAL {{ ?x rdfs:label ?lab . FILTER(LANG(?lab)='en') }} }}"""):
+            qid = r["x"]["value"].rsplit("/", 1)[-1]
+            e = wd.setdefault(qid, {"place": set(), "county": set(), "lab": "", "w": False})
+            e[key].add(r["c"]["value"].strip())
+            if "w" in r: e["w"] = True
+            if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    by_place, amb1 = index_by_code(wd, "place")
+    by_county, amb2 = index_by_code(wd, "county")
+    print(f"    {len(by_place):,} usable place codes and {len(by_county):,} county codes on Wikidata")
+
+    b = Build("USA", "Census Bureau, Government Units Listing, 2022 Census of Governments")
+    b.dropped_ambig_code = amb1 + amb2
+    agree = checked = filled = 0
+    for r in rows:
+        typ = r["UNIT_TYPE"][:1]
+        st = r["FIPS_STATE"].zfill(2)
+        if typ == "1":
+            qid = by_county.get(st + r["FIPS_COUNTY"].zfill(3))
+        else:
+            qid = by_place.get(st + "-" + r["FIPS_PLACE"].zfill(5))
+        if not qid: b.dropped_nocode += 1; continue
+        rec = {}
+        site = r["WEB_ADDRESS"].strip().rstrip(".")
+        if site and US_SITE.match(site) and "@" not in site and not wd[qid]["w"]:
+            rec["u"] = site if site.lower().startswith(("http://", "https://")) else "https://" + site
+        line = " ".join(x for x in [r["ADDRESS1"], r["ADDRESS2"]] if x)
+        zipc = r["ZIP"].zfill(5) if r["ZIP"] else ""
+        if zipc and r["ZIP4"]: zipc += "-" + r["ZIP4"].zfill(4)
+        town = " ".join(x for x in [r["CITY"].title() + ("," if r["CITY"] else ""), r["STATE"], zipc] if x)
+        if line or town:
+            rec["o"] = ", ".join(x for x in [line.title(), town] if x)
+        if not rec: b.dropped_nocontact += 1; continue
+        nm = re.sub(r"^(city and county|city|town|village|borough|township|county|charter township|municipality|plantation|parish|consolidated government|unified government|metropolitan government|urban county government) (of )?", "", fold(r["UNIT_NAME"]))
+        nm = re.sub(r" (city|town|village|borough|township|county|parish|plantation|charter township)$", "", nm)
+        lab = fold(wd[qid]["lab"])
+        if lab and nm:
+            checked += 1
+            if nm in lab or lab in nm or nm.replace(" ", "") in lab.replace(" ", ""): agree += 1
+        if "u" in rec: filled += 1
+        b.put(qid, rec)
+    gate("listing name against the English label", agree, checked, US_NAME_FLOOR)
+    print(f"    {filled:,} websites for governments Wikidata holds none for")
+    return b
+
+# ---------------------------------------------------------------- OpenStreetMap
+
+OSM_EP = "https://qlever.dev/api/osm-planet"
+OSM_Q = """PREFIX k: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?wd ?site ?csite ?mail ?cmail ?tel ?ctel WHERE {
+  ?r k:boundary "administrative" ; k:wikidata ?wd .
+  OPTIONAL { ?r k:website ?site }
+  OPTIONAL { ?r <https://www.openstreetmap.org/wiki/Key:contact:website> ?csite }
+  OPTIONAL { ?r k:email ?mail }
+  OPTIONAL { ?r <https://www.openstreetmap.org/wiki/Key:contact:email> ?cmail }
+  OPTIONAL { ?r k:phone ?tel }
+  OPTIONAL { ?r <https://www.openstreetmap.org/wiki/Key:contact:phone> ?ctel }
+  FILTER(BOUND(?site) || BOUND(?csite) || BOUND(?mail) || BOUND(?cmail) || BOUND(?tel) || BOUND(?ctel))
+}"""
+WDQS = "https://query.wikidata.org/sparql"
+
+def _post(ep, q, timeout=280):
+    body = urllib.parse.urlencode({"query": q}).encode()
+    rq = urllib.request.Request(ep, data=body, headers={
+        "Accept": "application/sparql-results+json", "User-Agent": UA,
+        "Content-Type": "application/x-www-form-urlencoded"})
+    for att in range(3):
+        try:
+            with urllib.request.urlopen(rq, timeout=timeout) as r:
+                return json.loads(r.read())["results"]["bindings"]
+        except Exception:
+            if att == 2: raise
+            time.sleep(5 * (att + 1))
+
+def build_osm():
+    """Worldwide, not a country: the website, email and telephone that
+    OpenStreetMap's mappers have put on an administrative boundary, for
+    the boundaries that also name their own Wikidata item. That tag is the
+    join, so nothing is matched by name or by position.
+
+    It is the weakest source in this file and is treated as one:
+    - only items Wikidata itself classes as a live administrative
+      territorial entity are kept;
+    - a field is written only where Wikidata holds nothing for it, so the
+      value read live always stands where there is one;
+    - an item given two different values for a field gets none for it;
+    - a register record for the same item replaces this one outright
+      (`write_shards` writes this build first)."""
+    got = {}
+    for r in _post(OSM_EP, OSM_Q):
+        q = r["wd"]["value"].strip()
+        if not re.fullmatch(r"Q\d+", q): continue
+        e = got.setdefault(q, {"u": set(), "e": set(), "p": set()})
+        for k, f in (("site", "u"), ("csite", "u"), ("mail", "e"), ("cmail", "e"), ("tel", "p"), ("ctel", "p")):
+            if k in r and r[k]["value"].strip(): e[f].add(r[k]["value"].strip())
+    print(f"    {len(got):,} Wikidata ids named on a boundary that carries a contact tag")
+    ids, st = sorted(got), {}
+    for i in range(0, len(ids), 400):
+        q = PRE + """SELECT ?x (SAMPLE(?i) AS ?iso) (COUNT(DISTINCT ?w) AS ?nw) (COUNT(DISTINCT ?e) AS ?ne) (COUNT(DISTINCT ?t) AS ?nt) WHERE {
+          VALUES ?x { %s } ?x wdt:P31/wdt:P279* wd:Q56061 . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+          OPTIONAL { ?x wdt:P17 ?c . ?c wdt:P298 ?i } OPTIONAL { ?x wdt:P856 ?w }
+          OPTIONAL { ?x wdt:P968 ?e } OPTIONAL { ?x wdt:P1329 ?t } } GROUP BY ?x""" % " ".join("wd:" + x for x in ids[i:i+400])
+        for r in _post(WDQS, q, 90):
+            st[r["x"]["value"].rsplit("/", 1)[-1]] = (r.get("iso", {}).get("value"),
+                int(r["nw"]["value"]), int(r["ne"]["value"]), int(r["nt"]["value"]))
+        time.sleep(1)
+    print(f"    {len(st):,} of them are live administrative entities on Wikidata")
+    b = Build("OSM", "OpenStreetMap contributors (ODbL), tags on the boundary that names this Wikidata item")
+    b.world = set()
+    for q, e in got.items():
+        if q not in st: b.dropped_nocode += 1; continue
+        iso, nw, ne, nt = st[q]
+        if not iso: b.dropped_nocode += 1; continue
+        rec = {}
+        sites = {x.split()[0].rstrip("/") for x in e["u"] if US_SITE.match(x.split()[0]) and "@" not in x}
+        if not nw and len({re.sub(r"^https?://(www\.)?", "", x.lower()) for x in sites}) == 1:
+            u = sorted(sites)[-1]
+            rec["u"] = u if u.lower().startswith(("http://", "https://")) else "https://" + u
+        mails = {x.lower() for x in e["e"] if re.fullmatch(r"[^@\s;,]+@[^@\s;,]+\.[a-z]{2,}", x, re.I)}
+        if not ne and len(mails) == 1: rec["e"] = sorted(mails)
+        if not nt and len(e["p"]) == 1 and re.fullmatch(r"\+[\d ()\-./]{6,24}", next(iter(e["p"]))):
+            rec["p"] = next(iter(e["p"]))
+        if not rec: b.dropped_nocontact += 1; continue
+        b.world.add(iso)
+        b.put(q, rec)
+    return b
+
 # ---------------------------------------------------------------- registry
 
 COUNTRIES = {
@@ -645,6 +808,8 @@ COUNTRIES = {
     "ESP": ("Spain", build_spain),
     "CAN": ("Canada — Quebec only", build_quebec),
     "POL": ("Poland", build_poland),
+    "USA": ("United States", build_usa),
+    "OSM": ("worldwide — OpenStreetMap boundary tags", build_osm),
 }
 
 FIELDS = {
@@ -676,9 +841,13 @@ def write_shards(builds, out, merge=False):
             if os.path.exists(p):
                 keep = {q: r for q, r in json.load(open(p)).items() if r.get("src") not in redo}
                 if keep: shards[k] = keep
-    for b in builds:
+    # the OpenStreetMap fill goes in first and only where nothing else is:
+    # a register's record for the same government replaces it
+    for b in sorted(builds, key=lambda b: b.iso3 != "OSM"):
         for qid, rec in b.rec.items():
-            shards.setdefault(int(qid[1:]) % SHARDS, {})[qid] = rec
+            sh = shards.setdefault(int(qid[1:]) % SHARDS, {})
+            if b.iso3 == "OSM" and qid in sh: continue
+            sh[qid] = rec
     # Shards are keyed by the id alone, so two countries share a shard file
     # happily and the loader needs no per-country logic. Every shard is
     # rewritten, including the ones that came out empty, or a country removed
@@ -690,9 +859,12 @@ def write_shards(builds, out, merge=False):
             json.dump(data, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
     regs = dict(old_idx.get("registers", {})); regs.update({b.iso3: b.src for b in builds})
     counts = dict(old_idx.get("counts", {})); counts.update({b.iso3: b.report() for b in builds})
+    world = sorted(set(old_idx.get("world", [])) if not any(b.iso3 == "OSM" for b in builds)
+                   else set().union(*[getattr(b, "world", set()) for b in builds]))
     idx = {"built": time.strftime("%Y-%m-%d"),
            "shards": SHARDS,
-           "countries": sorted(regs),
+           "countries": sorted(k for k in regs if k != "OSM"),
+           "world": world,
            "registers": regs,
            "counts": counts,
            "fields": FIELDS,

@@ -8184,7 +8184,7 @@ async function loadMuni(q){
   if(!idx || !idx.countries) return null;
   MUNI_REG=idx;
   const iso=(STACK[0]&&STACK[0].iso3)||null;
-  if(!iso || idx.countries.indexOf(iso)<0) return null;   /* no register here */
+  if(!iso || (idx.countries.indexOf(iso)<0 && (idx.world||[]).indexOf(iso)<0)) return null;   /* no register here, and nothing from the worldwide fill */
   if(MUNI_WANT[q]) return null;
   MUNI_WANT[q]=1;
   const k=parseInt(q.slice(1),10)%(idx.shards||512);
@@ -8217,6 +8217,10 @@ function muniAt(i){ const q=STACK[i]&&STACK[i].q; return (q&&MUNI[q])||null; }
 const asList=v=> v==null ? [] : (Array.isArray(v)?v:[v]);
 function regName(){
   const iso=(STACK[0]&&STACK[0].iso3)||'';
+  /* a record from the worldwide fill names its own source: it is not the
+     country's register even where the country has one */
+  const li=muniLevel(), lr=li>=0?muniAt(li):null;
+  if(lr && /^OpenStreetMap/.test(lr.src||'')) return 'OpenStreetMap, from the tags on this place’s boundary';
   return (MUNI_REG&&MUNI_REG.registers&&MUNI_REG.registers[iso]) || 'its national register';
 }
 

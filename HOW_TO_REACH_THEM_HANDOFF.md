@@ -192,6 +192,71 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 000000. Round twenty-eight: websites, towards every government having one
+
+The goal set for this round and the ones after it: **a website for every
+country, every region and every municipality.** 57,670 records in `muni/`
+now, up from 18,297.
+
+- **United States** (`build_usa`): the Census Bureau's Government Units
+  Listing, 2022 Census of Governments — every county, municipality and
+  township government. Joined on FIPS: state + place/county-subdivision is
+  `P774`, state + county is `P882`. 36,846 of 38,640 joined; the name check
+  against the English label agrees on 99.77%. Every record carries the
+  government's mailing address (`o`); **4,001 carry a website for a
+  government Wikidata holds none for.** The listing is a five-yearly
+  census, so `u` is written only where Wikidata is blank and the live
+  value stands everywhere else. 1,794 rows have no code on Wikidata.
+- **Worldwide** (`build_osm`): website, email and telephone tags on
+  OpenStreetMap administrative boundaries that name their own Wikidata
+  item, read from QLever's planet index in one query (the Overpass wall of
+  rounds seven and thirteen does not apply). 16,669 ids; 16,109 are live
+  administrative entities; a field is written only where Wikidata has
+  none and only when the boundary gives one value: 3,098 records across 62
+  countries, 2,525 of them with a website. `index.json` lists those
+  countries under `world`, and the page's `loadMuni` reads a shard for a
+  country in either list. A register record for the same government
+  replaces the OpenStreetMap one whole, so 573 of those records, which
+  fell on a government already in a register, were not written — merging
+  them field by field would need a source per field, which the record
+  format does not have. **Written: 2,525 records, 1,988 with a website.**
+  Websites added this round for governments that had none: 5,989.
+- `regName()` names OpenStreetMap as the source for those records.
+- The monthly `muni-refresh.yml` builds both with no change.
+
+### Not measured this round
+
+`tools/completeness.py` was started and cut off, and it spent QLever's
+budget of 600 seconds of query time an hour, which then refused every
+census query for the rest of the round. **The layer chart below is the
+round twenty-four one and is stale**; the ledger row for this round
+carries the shard counts and no Wikidata figures. Round twenty-nine starts
+with `completeness.py --record 29`, run on its own with nothing else
+querying QLever beside it. `completeness.py` also still counts Wikidata
+alone: it should count a government as having a website when either
+Wikidata or its `muni/` record has one, which is what the reader sees.
+
+### Where the website gap is, and the rounds it takes
+
+Last measured: countries 83%, first-level divisions 48%, municipalities
+54%. 100% is not reachable for every level: a government with no website
+has none to record, and Wikidata's class of first-level divisions holds
+about 800 items with no country at all.
+
+| Round | Work | Websites it can add |
+| --- | --- | ---: |
+| 29 | Measure. Countries and regions by hand from each government's own portal list (34 countries, the regions of the larger federations) | ~35 + several hundred |
+| 30 | France, the Netherlands, Norway, Finland, Brazil rebuilt from the registers rounds four to twenty recorded | ~6,000 beyond Wikidata |
+| 31 | The website of a government's council or executive (`P194`, `P208` → `P856`) where the place itself has none, read live | unmeasured |
+| 32–33 | Town-hall objects in OpenStreetMap inside a boundary reached by `P402` | unmeasured; the boundary tags alone gave 1,988 |
+| 34 | Germany's state portals, Russia (run from the MacBook), Vietnam | up to ~25,000, mostly Russia |
+
+Six to seven rounds to reach what is published. Expect municipalities to
+finish near 70–75% rather than 100%: Russia (20,283 at 8%) and Vietnam
+(9,673 at 0%) hold most of what remains and publish little.
+
+---
+
 ## 00000. Round twenty-seven: cleaning what is not an office
 
 - `classifyRows` now drops, before classifying: records whose kind is not
