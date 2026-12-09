@@ -192,6 +192,35 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 00000. Round twenty-seven: cleaning what is not an office
+
+- `classifyRows` now drops, before classifying: records whose kind is not
+  a body (`RX_NOTBODY`: Wikidata properties, legal forms, heritage
+  listings, films, compacts, pandemic orders, school grades, programmes,
+  companies, places…) unless the name or kind itself names a body
+  (`RX_BODYWORD`, multilingual); names that say what they are
+  (`RX_NOTBODY_L`: "… Compact", "… order", "… ID"); and the place's own
+  government filed as one of its offices ("City of …", "State of …"
+  recorded as the government of that place — `RX_SELFGOV_*`), which the
+  chart already is. Anything left unclassified must name itself as a
+  body to stay; the group is "Other offices", no longer "Unsorted".
+  Armed forces and broadcasters stay on the diagram, off the map
+  (`RX_MILMEDIA`). Descriptions such as "agency during the New Deal" count
+  as defunct.
+- Kinds too general to say anything (`GENERIC_CLS`: position,
+  organization, public office…) are not named on office pages ("The
+  record classes it as position" read as a slip) and get no "What a …
+  does" paragraph.
+- No success rating per method anywhere: the band pill and the bold band
+  sentence are gone; the "How well it works" section keeps its evidence
+  text and source line. `BANDS`/`rateBand` remain only to order methods.
+- The level question's explanation and the About paragraph on the
+  evidence are the user's wording (9 December). The officeholder
+  paragraph keeps the OpenSanctions credit its licence requires.
+- A box with nothing under it, clicked in the diagram, moves the map to
+  it (`govPick`); clicked again, the map goes back to where it was before
+  the first pick (`govUnpick`, `GOV.camBack`).
+
 ## 0000. Round twenty-six: speed, and a chart that can be read
 
 - The chart is drawn one box at a time, top to bottom (`flowchart TD`):

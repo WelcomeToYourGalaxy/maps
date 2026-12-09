@@ -1202,6 +1202,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 #govres .none{padding:8px;font-size:11px;color:var(--faint)}
 #govcv .node.found rect,#govcv .node.found path{stroke:#c9d8cd!important;stroke-width:2.4px!important;stroke-dasharray:5 3!important}
 #govcv .cluster rect{rx:10px}
+#govcv .node.picked rect,#govcv .node.picked path{stroke:#e7e4dc!important;stroke-width:2.6px!important}
 #govcv .cluster-label .nodeLabel,#govcv .cluster-label span{color:#9aa39b!important;font-size:10.5px}
 #govvp{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:none;
   background-color:#0e1411;
@@ -1411,7 +1412,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <p>Office titles are relatively stable; the people holding them change. Names come from two places. The <a href="https://www.opensanctions.org/datasets/peps/" target="_blank" rel="noopener">OpenSanctions</a> collection of politically exposed persons (CC BY-NC 4.0) gathers about 230 official and public lists — parliaments, mayors’ registers, cabinet and court lists — and the map shows only holders it marks as current, rebuilt every week. Where it has none, the map falls back to Wikidata, whose records of current officeholders may be out of date, sometimes by years. Treat names shown on the map as leads and verify them against an official government source before making contact.</p>
     <p>Coverage is uneven. Some countries have extensive records, while others have limited information, particularly at municipal level. A blank means no office was found in the dataset, not that no such office exists.</p>
     <p>Office records come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, the same source used by <a href="https://www.govdirectory.org/" target="_blank" rel="noopener">govdirectory.org</a>. Administrative boundaries come from <a href="https://github.com/WelcomeToYourGalaxy/cgaz-boundaries" target="_blank" rel="noopener">cgaz-boundaries</a>; place and local-building data come from OpenStreetMap.</p>
-    <p>Effectiveness ratings for the contact methods are carried over from the leverage chart in this repository, along with the datasets used to support them. Where no reliable measurement is available, the map says so rather than assigning an estimated success rate.</p>
+    <p>The evidence in each contact method’s “How well it works” section is carried over from the leverage chart in this repository, along with the datasets used to support it. Where no reliable measurement is available, the section says so rather than assigning an estimated success rate.</p>
     <p>Wikidata records the names of national legislatures but often lacks their contact details and procedural documents. For national chambers, the map therefore uses <a href="https://data.ipu.org/" target="_blank" rel="noopener">IPU Parline</a>, the Inter-Parliamentary Union’s database of national parliaments. It includes contact information and links to parliamentary rules of procedure, which explain how bills are introduced and considered. Parline information is supplied by the parliaments themselves. It is used here under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>.</p>
     <h4 class="asub">The magnifying circles</h4>
     <p>The circles along the left side of the map magnify the different levels of government covering the place you searched.</p>
@@ -4101,7 +4102,35 @@ function buckets(){ return classifyRows(CUR && CUR.core, CUR && CUR.items); }
    its Wikidata class. "Historical" is left out on purpose: it is in
    the name of plenty of sitting bodies and in the class of plenty
    more. */
-const RX_DEFUNCT=/\b(former|formerly|erstwhile|abolished|defunct|disestablished|dissolved|discontinued|obsolete|no longer (exists|in existence|in use))\b/i;
+const RX_DEFUNCT=/\b(former|formerly|erstwhile|abolished|defunct|disestablished|dissolved|discontinued|obsolete|no longer (exists|in existence|in use)|during the (new deal|war|[a-z]+ (dynasty|era|period|occupation|regime)))\b/i;
+/* Records that a place's own records carry but that are not offices or
+   bodies at all, found by their kind: a Wikidata property, a legal form
+   a company can take, a heritage listing, a film, an order issued in a
+   pandemic, a school grade, a programme, a compact between states. They
+   were reaching the panel and the diagram as agencies or as "other". */
+const RX_NOTBODY = /\b(wikidata property|legal form|type of legal entity|type of business entity|business entity|heritage designation|interstate compact|compact|film|animated|television|tv station|radio station|specialty channel|broadcaster|beauty contest|pageant|educational (year|stage)|school grade|academic degree|crime|death index|resident register|type of park|order of succession|line of succession|strategy|accounting principles|rights by country|political party|presidential primary|primary election|stay-at-home order|lockdown|motion|legal act|legal status|transfer payment|government program(me)?|social (health care|security) program|business|company|enterprise|corporation|tax credit|identifier|database|website|census-designated|administrative territorial entity|human settlement|city|town|village|county seat|neighbo(u)?rhood|lottery)\b/i;
+/* ...and a record of a body is still let through when its own name or
+   description says it is one, because Wikidata sometimes files a real
+   agency under an odd kind: an independent agency of the United States
+   recorded as a "database". */
+const RX_BODYWORD = /\b(agency|commission|commissioner|board|council|department|ministry|minister|office|officer|authority|bureau|committee|court|tribunal|administration|directorate|inspectorate|attorney|controller|comptroller|auditor|treasurer|superintendent|secretary|clerk|registrar|governor|mayor|director|overseer|ombudsman|parliament|assembly|senate|legislat\w*|government organi[sz]ation|public body|service|prefect|prefecture|préfet|préfecture|keeper|chancellor|inspector|procurator|prosecutor|police|gendarmerie|guard|chamber|institute|agence|agencia|agenzia|autorité|autoridad|autorità|ministère|ministerio|ministero|ministerium|conseil|consejo|consiglio|comité|comisión|commissione|kommission|direction|dirección|direzione|cour|corte|tribunale|behörde|amt|rat|kammer|instituto|istituto)s?\b/i;
+/* the place's own government filed as one of its offices: "City of …",
+   "County of …", "State of …", recorded as the government of the place
+   it is. It is the chart itself, not a box in it. */
+const RX_SELFGOV_D = /^(the )?(government|administration|executive) of\b/i;
+const RX_SELFGOV_C = /\b(municipal|county|city|state|provincial|regional|local|national|federal|town|village|district) government\b|^executive branch$/i;
+const RX_SELFGOV_L = /^(the )?(city|county|state|town|village|municipality|province|commonwealth|borough|district|government|republic|kingdom|federation) of\b/i;
+/* named as what it is, whatever its kind says: "… Compact", "… stay-at-home
+   order", "… Program", "… ID" */
+const RX_NOTBODY_L = /\b(compact|order|program|programme|index|identifier|locid|id)$/i;
+/* not lawmaking and not civil government: armed forces, broadcasters
+   kept on the diagram, off the map */
+const RX_MILMEDIA = /\b(military|air force|army|navy|naval|marine corps|armed forces|major command|uniformed service|coast guard|national guard|channel|broadcast\w*)\b/i;
+/* Kinds too general to tell a reader anything — "position",
+   "organization", "public office" — and which read as a slip when a page
+   says "the record classes it as position". Not named, and no
+   paragraph about what such a kind does. */
+const GENERIC_CLS = /^(position|political position|public office|office|post|role|organi[sz]ation|entity|legal person|juridical person|occupation|profession|social group|group of humans|institution|body|public body|government organi[sz]ation|government|class|type|legislator|official|public official|civil servant|public servant)$/i;
 function isDefunct(desc, classes){
   if(desc && RX_DEFUNCT.test(String(desc))) return true;
   return (classes||[]).some(c=>RX_DEFUNCT.test(String(c)));
@@ -4150,8 +4179,19 @@ function classifyRows(core, items){
        election" would otherwise be read as an elections office. */
     if(RX_DOC_CLS.test(cls)||RX_DOC_CLS.test(label)||
        RX_SYMBOL.test(cls)||RX_SYMBOL.test(label)) return;
+    const desc0=(m.row.itemDescription && m.row.itemDescription.value) || '';
+    /* not a body at all, unless its own name says it is one */
+    if(RX_NOTBODY.test(cls) && !RX_BODYWORD.test(label+' '+cls)) return;
+    if(RX_NOTBODY_L.test(label.trim())) return;
+    if(!cls && !RX_BODYWORD.test(label) && RX_NOTBODY.test(desc0)) return;
+    /* the place's own government, which the chart already is */
+    if((RX_SELFGOV_D.test(desc0) || RX_SELFGOV_C.test(cls)) &&
+       (RX_SELFGOV_L.test(label) || (typeof STACK!=='undefined' && STACK.some(st=>st && st.label &&
+          label.toLowerCase().replace(/^(the )?(city|county|state|town|village|municipality|province) of /,'')===String(st.label).toLowerCase())))) return;
     const c=classifyOffice(label,m.classes);
     if(c.br==='other' && RX_DOC.test(label)) return;
+    /* what nothing recognised has to name itself as a body to stay */
+    if(c.br==='other' && !RX_BODYWORD.test(label+' '+m.classes.filter(x=>!GENERIC_CLS.test(x)).join(' '))) return;
     const o={id:qid(m.row.item.value), label:officeLabel(label), cls:m.classes[0]||'',
       kind:c.br+'/'+c.k, br:c.br, what:c.what, how:c.how, row:m.row,
       /* Wikidata's own one-line description of this office, which is
@@ -4171,7 +4211,7 @@ function classifyRows(core, items){
        given every office recognised here, before the map's own filter;
        `onmap` says which of them the map and the panel carry. */
     o.law = LAWKINDS.has(o.kind);
-    o.onmap = MAPKINDS.has(o.kind);
+    o.onmap = MAPKINDS.has(o.kind) && !RX_MILMEDIA.test(label+' '+cls);
     o.theme = themeOf(label+' '+cls);
     all.push(o);
     if(!o.onmap) return;
@@ -4195,7 +4235,7 @@ const KINDLABEL={
   'leg/chamber':'Chambers','leg/member':'Members','leg/presiding':'Presiding Officers','leg/committee':'Committees',
   'exec/head':'Head of Government','exec/minister':'Departments','exec/legal':'Law Officers','exec/clerk':'Clerks and Registrars','exec/envoy':'Envoys',
   'jud/court':'Courts','jud/judge':'Judges','jud/defender':'Defenders and Ombudsmen',
-  'ag/agency':'Agencies','ag/audit':'Audit and Oversight','ag/police':'Police','other/other':'Unsorted'};
+  'ag/agency':'Agencies','ag/audit':'Audit and Oversight','ag/police':'Police','other/other':'Other offices'};
 
 /* every kind is drawn, in the order it is worth approaching */
 const KINDORDER={
@@ -5447,10 +5487,13 @@ function drawLevelQ(){
     ? 'Is the rule for the '+words.join(', ')+', or '+allOfThem(words.length)+'?'
     : 'Which level should the rule be made at?';
   return qframe(q,
-    'A rule made by the '+(words[0]||'local')+' government applies in that place and nowhere '+
-    'else. A rule made by the '+(words[words.length-1]||'national')+' government applies '+
-    'everywhere inside it, that place included. Each one is made by a different set of people, '+
-    'so your answer here decides who all the later answers are about.', opts);
+    'A rule made by a municipal government generally applies within that municipality. A rule made by a '+
+    'regional or state government applies within its jurisdiction, while national legislation generally '+
+    'applies throughout the country, subject to its territorial and constitutional arrangements.</p>'+
+    '<p class="qsub">The level of government matters because each has authority over different subjects. '+
+    'Before contacting an office, establish which level has the legal power to make the change you want. '+
+    'A municipality may control local planning or services, for example, while national law governs '+
+    'matters reserved to the central government.', opts);
 }
 function pickLevel(i){
   LEAFLVL=i;
@@ -6132,8 +6175,6 @@ function routeTile(rt, i, when, notes, o){
     '<button type="button" class="rhead" aria-expanded="false" '+
       'onclick="toggleRoute(\'rr'+i+'\',this)">'+
     '<div class="rmain"><div class="rnm">'+esc(rt.nm)+
-      '<span class="rpill"><i style="background:'+rateColor(R)+'"></i>'+
-        esc(BANDS[rateBand(R)].label)+'</span>'+
       '<span class="rct">'+esc(rt.cost)+'</span></div>'+
     (when ? '<div class="rwhen">'+esc(when)+'</div>' : '')+'</div>'+
     '<div class="rtog">+</div></button><div class="rbody">'+
@@ -6157,10 +6198,11 @@ function routeTile(rt, i, when, notes, o){
        `fail` text in ROUTES is written to run on from the ranking
        rather than to restate it, so the whole thing reads as one
        passage. `failt` is still in ROUTES and is no longer read. */
-    '<div class="fld fail"><dt>How well it works, and what it produces'+
+    '<div class="fld fail"><dt>How well it works'+
       ((R&&R.ev)?'<span class="ev">'+esc(EVNAME[R.ev]||R.ev)+'</span>':'')+'</dt><dd>'+
-      (R ? '<b>'+esc(BANDS[rateBand(R)].label)+'.</b> '+esc(BANDS[rateBand(R)].note)+' '
-         : (rt.nomeasure ? '<b>Not measured.</b> '+esc(rt.nomeasure)+' ' : ''))+
+      /* no rating of its own: the bands ("works more often than most",
+         "not measured") are gone map-wide; the evidence is the text */
+      (!R && rt.nomeasure ? esc(rt.nomeasure)+' ' : '')+
       esc(rt.fail)+
       ((R&&R.src) ? '<div class="srcline">Measured by: '+esc(R.src)+
           (R.y0?' ('+R.y0+(R.y1&&R.y1!==R.y0?'&ndash;'+R.y1:'')+')':'')+'</div>' : '')+
@@ -6843,6 +6885,7 @@ async function wdBodyText(id){
   let cl='', clDesc='', clWiki='', clId='';
   for(const q of classes){
     const e=second[q]; if(!e) continue;
+    if(GENERIC_CLS.test((wdLabel(e)||'').trim())) continue;
     if(!cl){ cl=wdLabel(e); clDesc=wdDesc(e); clWiki=wdSite(e); clId=q; }
     if(wdSite(e)){ cl=wdLabel(e); clDesc=wdDesc(e); clWiki=wdSite(e); clId=q; break; }
   }
@@ -6910,7 +6953,8 @@ async function entFactsText(id){
   rows.forEach(r=>{ const v=r.found&&r.found.value; const m=v&&/^(-?\d{1,4})-/.exec(v);
     if(m && !year) year=String(+m[1]); });
   const bits=[];
-  if(cls.length) bits.push('The record classes it as '+joinAnd(cls.map(lcFirst))+'.');
+  const clsN=cls.filter(x=>!GENERIC_CLS.test(String(x).trim()));
+  if(clsN.length) bits.push('The record classes it as '+joinAnd(clsN.map(lcFirst))+'.');
   const belong = parent[0] ? 'part of '+parent[0] : (part[0] ? 'part of '+part[0] : '');
   if(belong) bits.push(capFirst(belong)+'.');
   if(jur.length) bits.push('Its authority is recorded as covering '+joinAnd(jur)+'.');
@@ -7024,7 +7068,7 @@ function entxHtml(id){
              '<div class="entxs">'+esc(ENTX_SRC.record)+'</div>';
   const ke = e.ck ? ENTX[e.ck] : null;
   const ct = (ke && ke.t) || '';
-  if(ct || (e.cl && e.clDesc)){
+  if((ct || (e.cl && e.clDesc)) && !(e.cl && GENERIC_CLS.test(String(e.cl).trim()))){
     h+='<div class="entxk"><dt>What a '+esc(lcFirst(e.cl||'body of this kind'))+' does</dt>'+
        '<dd>'+glossy(ct || capFirst(e.clDesc)+'.')+
        '<i>This describes the kind of body, not this one in particular. '+
@@ -10175,7 +10219,7 @@ async function govLoad(){
          if(r.ok) d=await r.json(); }
     catch(e){ console.warn('government diagram: '+q+' did not load', e); }
     GOV.data=d; GOV.dataQ=q; GOV.open=new Set(); GOV.shown={}; GOV.view=null; GOV.litSig=''; GOV.touched=false;
-    GOV.focus=null; GOV.found=null; GOV.sig='';
+    GOV.focus=null; GOV.found=null; GOV.sig=''; GOV.sel=null; GOV.camBack=null;
     return d;
   })();
   GOV.loading={q:q,p:p};
@@ -10932,6 +10976,27 @@ function govFlyOffice(o){
   const e=GOV_OFF[o.id], n=e && GOV.T && GOV.T[e.k];
   if(n && n.c) govFlyTo(n.c[0], n.c[1], n.c[2]?10:13);
 }
+/* A box with nothing under it, clicked: the map goes to it. Clicked
+   again, the box is let go and the map goes back to where it was before
+   the first box was picked, however many were picked in between. */
+function govCam(){ try{ return {center:map.getCenter(), zoom:map.getZoom(), bearing:map.getBearing(), pitch:map.getPitch()}; }catch(e){ return null; } }
+function govPick(k){
+  const old=GOV.sel && govNodeEl(GOV.sel); if(old) old.classList.remove('picked');
+  if(!GOV.camBack) GOV.camBack=govCam();
+  GOV.sel=k; const el=govNodeEl(k); if(el) el.classList.add('picked');
+  const n=GOV.T[k];
+  const off=n.o || govOfficeFor(n);
+  if(off && PINS[off.id]){ const p=PINS[off.id];
+    try{ map.stop(); map.easeTo({center:[p.lng,p.lat], zoom:Math.max(14, map.getZoom()), duration:800}); }catch(e){} }
+  else if(n.c) govFlyTo(n.c[0], n.c[1], n.c[2]?11:14);
+}
+function govUnpick(){
+  if(!GOV.sel) return;
+  const el=govNodeEl(GOV.sel); if(el) el.classList.remove('picked');
+  GOV.sel=null;
+  if(GOV.camBack){ const c=GOV.camBack; GOV.camBack=null;
+    try{ map.stop(); map.easeTo({center:c.center, zoom:c.zoom, bearing:c.bearing, pitch:c.pitch, duration:800}); }catch(e){} }
+}
 function govFlyNode(n){
   if(!n) return;
   const off=n.o || govOfficeFor(n);
@@ -10943,13 +11008,19 @@ function govFlyNode(n){
 function govClick(k){
   const T=GOV.T, n=T&&T[k]; if(!n) return;
   if(n.t==='more'){ const p=n.par; GOV.shown[p]=(GOV.shown[p]||GOV_PAGE)+GOV_PAGE*2; govDraw(); return; }
-  if(n.t==='body' || n.t==='office') govFlyNode(n);
   GOV.found=null;
   /* into a box that has boxes under it; back up to one above */
   if(k!==GOV.drawnFocus && n.kids && n.kids.length){ GOV.focus=k; govDraw(); govInfo(k); return; }
   if(k!==GOV.drawnFocus && (n.t==='root' || n.t==='level')){ GOV.focus=k; govDraw(); govInfo(k); return; }
-  const off=n.o || govOfficeFor(n);
-  if(off){ govOpenOffice(off.id); return; }
+  /* a box to stop at: picked, or let go if it already was */
+  if(GOV.sel===k){ govUnpick(); govInfo(k); return; }
+  if(n.t==='body' || n.t==='office'){
+    govPick(k);
+    const off=n.o || govOfficeFor(n);
+    /* the office page opens after the camera has started, so its own
+       framing does not undo the move */
+    if(off){ govOpenOffice(off.id); setTimeout(()=>{ if(GOV.sel===k) govPick(k); }, 60); }
+  }
   govInfo(k);
 }
 /* The trail above the chart: every box from the country down to the
@@ -11027,6 +11098,7 @@ function govApplyLit(){
   cv.querySelectorAll('g.node.lit,g.node.found').forEach(e=>e.classList.remove('lit','litpulse','found'));
   GOV.lit.forEach(k=>{ const el=govNodeEl(k); if(el) el.classList.add('lit'); });
   if(GOV.found){ const el=govNodeEl(GOV.found); if(el) el.classList.add('found'); }
+  if(GOV.sel){ const el=govNodeEl(GOV.sel); if(el) el.classList.add('picked'); }
 }
 async function govFollow(){
   const T=GOV.T; if(!T) return;
