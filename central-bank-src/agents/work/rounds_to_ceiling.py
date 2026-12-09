@@ -32,8 +32,10 @@ WORKED = {
                            "the four first entries of the abroad-undisclosed state"),
         ("r77", 56, 60, 1, "round-77 section: 56% end of round, 60 of 108, after El Salvador was "
                            "filed on verification"),
-        ("r78", 60, 61, 1, "round-78: Pakistan, gold held with the Reserve Bank of India per SBP "
-                           "policy note 4.4; PNG, PER and OMN read and found not to convert"),
+        ("r78", 60, 62, 1, "round-78: Pakistan, gold held with the Reserve Bank of India per SBP "
+                           "policy note 4.4; North Macedonia from owner-supplied audited 2024 statements "
+                           "(gold in deposits at unnamed correspondent banks); PNG and OMN read and found not to convert"),
+        ("r78b", 62, 63, 1, "round-78: Peru counted in the third state on the Albania precedent; a counting decision on a document already read, not a research rate"),
     ],
     "Outside reserve managers": [
         ("r67", 76, 79, 1, "HANDOFF: 'Round 67 added Morocco, Kazakhstan and South Korea'"),
