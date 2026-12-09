@@ -152,3 +152,9 @@ The 1978 FLAR records say Paraguay and Uruguay are members but were not filed be
 
 - **North Macedonia.** nbrm.mk refuses this environment, so the owner opened the site by hand and supplied the audited 2024 statements (Macedonian, 91 pages, Grant Thornton Skopje, 3 March 2025). Note 2Ѓ defines monetary gold as gold deposits in correspondent banks plus bars in the bank's own vault. Note 20: sight gold deposits MKD 15.56bn, term gold deposits MKD 18.45bn at 0.1–0.55%, vault MKD 0.06bn; 221,617 oz in all. No bank is named. Filed in gold_abroad_undisclosed. The auditor record now covers the 2024 statements too. Nothing for the managers row: the statements do not mention outside managers, and the existing RAMP tie stands.
 - **Peru.** Its gold abroad is term deposits at unnamed foreign banks. Counted in the third state on the Albania and Tajikistan precedent, which already counts gold in accounts at unnamed foreign banks. Recorded in rounds_to_ceiling as a counting decision, kept out of the research rate.
+
+## Gold: Kuwait and Algeria read from owner-supplied documents (no change, 63 of 108)
+
+- **Kuwait**: CBK Annual Report FY 2025/26, audited statements at 31 March 2026. Note 2 values gold at KD 12.5/oz (1978 decree) and gives fair value KD 3.55bn; no location, no institution. Confirmed blank.
+- **Algeria**: Banque d'Algérie Rapport annuel 2024 (economic report, not audited accounts). No custody wording. The balance-of-payments table shows a "Swap d'or" liability of USD 0.554bn in 2024 with no counterparty named; noted as a lead only.
+- Both leave the "open" list, so the gold ceiling falls from 68 to 66 of 108.
