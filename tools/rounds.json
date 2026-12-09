@@ -100,5 +100,24 @@
    "NO",
    "NL"
   ]
+ },
+ {
+  "round": 28,
+  "date": "2026-12-09",
+  "shards": 57670,
+  "registers": 5,
+  "per_register": {
+   "ITA": 7889,
+   "ESP": 6891,
+   "CAN": 1106,
+   "POL": 2413,
+   "USA": 36846,
+   "OSM": 3098
+  },
+  "websites_added_where_wikidata_had_none": {
+   "USA": 4001,
+   "OSM": 1988
+  },
+  "note": "Wikidata layer figures not remeasured this round: the query service's hourly budget was spent. Run completeness.py --record at the start of round 29."
  }
 ]

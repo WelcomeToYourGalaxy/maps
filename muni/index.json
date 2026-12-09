@@ -1,17 +1,84 @@
 {
- "built": "2026-12-01",
+ "built": "2026-12-09",
  "shards": 512,
  "countries": [
   "CAN",
   "ESP",
   "ITA",
-  "POL"
+  "POL",
+  "USA"
+ ],
+ "world": [
+  "AFG",
+  "ALB",
+  "ARG",
+  "AUS",
+  "AUT",
+  "BEL",
+  "BFA",
+  "BGD",
+  "BIH",
+  "BLR",
+  "BOL",
+  "BRA",
+  "CAN",
+  "CHE",
+  "CHN",
+  "COL",
+  "CZE",
+  "DEU",
+  "EGY",
+  "ESP",
+  "EST",
+  "FIN",
+  "FRA",
+  "FRO",
+  "GBR",
+  "GRC",
+  "IDN",
+  "IMN",
+  "IND",
+  "IRL",
+  "IRN",
+  "ISR",
+  "ITA",
+  "JPN",
+  "KAZ",
+  "KOR",
+  "LTU",
+  "MAR",
+  "MCO",
+  "MDA",
+  "MEX",
+  "NIC",
+  "NZL",
+  "PHL",
+  "POL",
+  "PRT",
+  "PRY",
+  "RUS",
+  "RWA",
+  "SAU",
+  "SRB",
+  "SVK",
+  "SVN",
+  "SWE",
+  "TGO",
+  "THA",
+  "TUR",
+  "TWN",
+  "UKR",
+  "USA",
+  "UZB",
+  "VEN"
  ],
  "registers": {
   "ITA": "IPA",
   "ESP": "DIR3 and the Registro de Entidades Locales",
   "CAN": "Répertoire des municipalités du Québec",
-  "POL": "Baza teleadresowa jednostek samorządu terytorialnego (dane.gov.pl, 16 March 2026)"
+  "POL": "Baza teleadresowa jednostek samorządu terytorialnego (dane.gov.pl, 16 March 2026)",
+  "USA": "Census Bureau, Government Units Listing, 2022 Census of Governments",
+  "OSM": "OpenStreetMap contributors (ODbL), tags on the boundary that names this Wikidata item"
  },
  "counts": {
   "ITA": {
@@ -69,6 +136,31 @@
     "p": 2413,
     "o": 2413,
     "src": 2413
+   }
+  },
+  "USA": {
+   "shipped": 36846,
+   "refused_code_maps_to_two_items": 70,
+   "refused_item_claimed_twice": 0,
+   "no_shared_code": 1794,
+   "register_publishes_no_contact": 0,
+   "fields": {
+    "o": 36846,
+    "src": 36846,
+    "u": 4001
+   }
+  },
+  "OSM": {
+   "shipped": 3098,
+   "refused_code_maps_to_two_items": 0,
+   "refused_item_claimed_twice": 0,
+   "no_shared_code": 607,
+   "register_publishes_no_contact": 12964,
+   "fields": {
+    "u": 2525,
+    "src": 3098,
+    "p": 558,
+    "e": 338
    }
   }
  },
