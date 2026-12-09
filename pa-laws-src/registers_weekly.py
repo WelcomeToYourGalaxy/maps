@@ -433,9 +433,40 @@ def austria():
     return {"name": "Austria, Parliament open data: government bills and motions of this legislative period and the last, by title", "words": words, "rows": rows}
 
 
+def germany():
+    # The Bundestag's documentation service (DIP) answers only with a key,
+    # given on application and kept out of the code: the weekly job passes
+    # it in DIP_API_KEY. Unlike the other registers this one matches the
+    # Bundestag's own subject words, not the title, because a German bill
+    # title welds the subject into one long word ("Bundesnaturschutzgesetz")
+    # and a title search misses it. Law-making and motions only, this
+    # electoral term and the last.
+    key = os.environ.get("DIP_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("DIP_API_KEY is not set")
+    words = ["Naturschutz", "Nationalpark", "Naturpark", "Landschaftsschutz", "Artenschutz", "Jagdrecht", "Waldschutz", "Wald", "Forstwirtschaft",
+             "Bundesforst", "Moor", "Grünland", "Bodenschutz", "Bodenversiegelung", "Flächennutzung", "Meeresschutz", "Küstenschutz", "Wattenmeer",
+             "Gewässerschutz", "Umweltschutz"]
+    seen, rows = set(), []
+    for w in words:
+        q = ("https://search.dip.bundestag.de/api/v1/vorgang?format=json&f.wahlperiode=21&f.wahlperiode=20"
+             "&f.vorgangstyp=Gesetzgebung&f.vorgangstyp=Antrag&f.deskriptor=" + urllib.parse.quote(w))
+        req = urllib.request.Request(q, headers=dict(UA, Authorization="ApiKey " + key))
+        with urllib.request.urlopen(req, timeout=90) as r:
+            j = json.loads(r.read())
+        for v in j.get("documents", []):
+            if v["id"] in seen:
+                continue
+            seen.add(v["id"])
+            rows.append([v.get("titel") or "", "https://dip.bundestag.de/vorgang/-/" + v["id"], (v.get("datum") or "")[:10],
+                         " · ".join(x for x in [v.get("vorgangstyp") or "", v.get("beratungsstand") or ""] if x)])
+        time.sleep(1)
+    return {"name": "Germany, Bundestag DIP: bills and motions of this electoral term and the last, by the Bundestag's own subject words", "words": words, "rows": rows}
+
+
 READERS = {"GBR": [uk_bills, scotland], "CAN": [canada], "NOR": [norway], "CHL": [chile], "DNK": [denmark], "AUS": [australia], "EUU": [european_parliament],
            "POL": [poland], "EST": [estonia], "ISL": [iceland], "ZAF": [south_africa], "TWN": [taiwan], "ISR": [israel], "ESP": [spain], "ITA": [italy], "BRA": [brazil_senate],
-           "FRA": [france], "FIN": [finland], "AUT": [austria]}
+           "FRA": [france], "FIN": [finland], "AUT": [austria], "DEU": [germany]}
 
 
 def collect(prev=None):

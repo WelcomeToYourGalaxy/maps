@@ -39,6 +39,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: press copy from Google News
+        # The Bundestag's DIP register answers only with a key. It is kept as
+        # the repository secret DIP_API_KEY; without it Germany's register
+        # fails and last week's copy is kept.
+        env:
+          DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
         run: python3 pa-laws-src/press_by_country.py pa-laws
       - name: commit the copy
         run: |
