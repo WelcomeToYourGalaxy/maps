@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 11.6 points against the goal of 5.0 (after round 33, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 10.8 points against the goal of 5.0 (after round 34, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,40 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 34, 9 December 2026 — 111 merged, deviation 11.6 -> 10.8
+
+**The remaining distance is now dilution, not composition.** Every permitted class is within about
+0.6 of its target; the deviation is almost entirely the four over-represented classes (exec +2.3,
+intl +1.3, finance +0.9, lodge +0.9), and they shrink only as the map grows. Each well-placed record
+now closes about 3 milli-points (round 33: 22). **Arithmetic:** those four hold 397 cases; with them
+frozen, deviation reaches 5.0 at about 5,700 cases — roughly 1,700 more, or about 13 rounds of 130.
+Keep the caps: the permitted classes are now close enough to target that an uncapped seam pushes one
+over within a round.
+
+**`inf: state` has fallen back to target (9.9% vs 10%)** and can be unbarred with a hard cap.
+
+**Round 34's commonest faults:** first-instance or jury-only convictions coded `established` (16
+recodes across Indonesia, movement and US files); title or `inside` claiming more than `d` again;
+"jailed" for pre-trial detention; a seat taken from the author's own knowledge; and a later outcome
+sitting in the author's own scratch but left out of `d` (twice).
+
+**Two new limb measurements:** a Romanian police chief convicted of incompatible dealings, not
+bribery, had lent money TO the firms (failed limb 2); and a DNA conviction release ordering the money
+returned to the payer means the payer reported it — the sting shape.
+
+**Seams measured:** foreign bribery of NAMED state companies is nearly exhausted (about 10 unheld
+strands across 940 Stanford FCPA summaries and 16,573 DOJ releases). US domestic bribery in the DOJ
+feed is rich; the binding cost is the duplicate check. Gülen-movement cases that pass (a conviction
+for an act, not membership) cluster in about a dozen "kumpas" trials, mostly held now. South Asian
+party student wings outside Bangladesh mostly work by pressure from outside and fail ruling 2.
+
+**Held records updated:** Tacitus/Gritzbach (seven São Paulo civil police convicted 2 Dec 2026,
+first instance); Indonesian palm-oil judges (the paying lawyer and a Wilmar official convicted).
+
+**Open coding questions for the owner** (left as they are): the FARC is coded `crime` in two held
+records and `movement` elsewhere; VA medical centres are `company` but one VA construction record is
+`cabinet`.
 
 ## ROUND 33, 1–9 December 2026 — 104 merged, deviation 13.9 -> 11.6
 
