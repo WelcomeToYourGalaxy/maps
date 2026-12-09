@@ -15,7 +15,7 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
-## ROUND 34, 9 December 2026 — 111 merged, deviation 11.6 -> 10.8
+## ROUND 34, 9 December 2026 — 125 merged, deviation 11.6 -> 10.8
 
 **The remaining distance is now dilution, not composition.** Every permitted class is within about
 0.6 of its target; the deviation is almost entirely the four over-represented classes (exec +2.3,
@@ -41,6 +41,14 @@ strands across 940 Stanford FCPA summaries and 16,573 DOJ releases). US domestic
 feed is rich; the binding cost is the duplicate check. Gülen-movement cases that pass (a conviction
 for an act, not membership) cluster in about a dozen "kumpas" trials, mostly held now. South Asian
 party student wings outside Bangladesh mostly work by pressure from outside and fail ruling 2.
+
+**Secondary summaries are not sources.** The foreign-bribery agent built 14 records largely from the
+Stanford FCPA Clearinghouse summaries; the source-checker read the primary filings (informations,
+DPAs, NPAs, declination letters, appeal opinions) and found faults in **all 14** (38 in total, no
+central claim failed): sums Stanford had added up, Stanford's own phrasing quoted as the agreement's,
+a wrong appellate history, a missing Canadian prosecution, a DPA said to have run its term that was
+dismissed early. A summary is a finding aid; the `url` and every figure must come from the primary
+document. Added as a 14-record addendum to round 34.
 
 **Held records updated:** Tacitus/Gritzbach (seven São Paulo civil police convicted 2 Dec 2026,
 first instance); Indonesian palm-oil judges (the paying lawyer and a Wilmar official convicted).
