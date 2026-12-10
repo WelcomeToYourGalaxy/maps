@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 10.5 points against the goal of 5.0 (after round 35, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 9.8 points against the goal of 5.0 (after round 36, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,36 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 36, 9 December 2026 — 79 merged, deviation 10.3 -> 9.8
+
+**Built entirely on free routes** after the shared web-search budget ran out in round 35: the DOJ
+press-release API and two downloaded DOJ corpora (`work/r35/scratch_us_military/rel.jsonl`,
+`work/r36/scratch_us_corp_mix/corpus.json` — 5,072 bribe/kickback/honest-services releases), the Dutch
+court search, Taiwan's judgment site, the Romanian DNA crawl (now complete to date; ids 9000–10084 are
+in `work/r35/scratch_ro_dna3/D.pkl`), the Gazzetta Ufficiale and Doc. LXXXVIII, Colombian newspaper
+sitemaps (2.3 million URLs, slug-grepped), and the SAnews sitemap for South Africa.
+
+**Smaller yield, same discipline.** 88 written, 9 failed review: four Eskom fuel-theft records whose
+"syndicate" was only the co-accused (Eskom's "syndicates" line is boilerplate, not a finding — no
+outside group, no limb 1), a Thousand Talents applicant whose selection came after the theft (state
+money attracting a defector is not the state inside), a Hidroelectrica abuse-of-office case where no
+outside party was convicted of anything that placed it in the decision, a La Tagua "infiltration" that
+rested on the army saying it was investigating, and two more. **An open conflict for the owner:** a
+held round-31 NNPC record ("Vessel's officers and an NNPC inspector charged over 13m litres of petrol")
+has the same shape as the failed Eskom records.
+
+**Coding conventions settled this round:** a named VA medical centre is `company`; a VA department
+contracting officer is `cabinet`. A US border agent whose release names no station sits at the Border
+Patrol's Washington seat and `d` says so. A council that fell by resignation and was later put under
+commissioners for mafia interference is described that way, not as "dissolved" on the later date.
+
+**Seams measured:** US border/prison cases mostly fail as stings, lone payers or officers' own
+schemes; the gang-ring prison cases are held. Foreign-state economic espionage in the DOJ feed is
+thin (46 releases; the clean ones are held). The Romanian DNA court cell has about two clean cases
+left. Colombia's armed-group insider cases are plentiful but almost never reach a reported verdict.
+Taiwan police-protection cases are deep (8+ banked). Schiphol cases with named organisations are the
+richest unheld Dutch seam ("marechaussee Schiphol cocaïne criminele organisatie", 151 hits).
 
 ## ROUND 35, 9 December 2026 — 115 merged (Italy batch pending), deviation 10.7 -> 10.5
 
