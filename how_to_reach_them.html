@@ -684,6 +684,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .crumb a{color:var(--accent-hi);cursor:pointer;text-decoration:none}
 .crumb a:hover{text-decoration:underline}
 .crumb .up{color:var(--faint)}
+.crumb a.lsite{font-size:.82em;color:var(--faint);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.crumb a.lsite:hover{color:inherit}
 .rtog{color:var(--faint);font-size:15px;flex:none;line-height:1;transition:transform .16s}
 .route.open .rtog{transform:rotate(45deg)}
 @media(max-width:760px){
@@ -3967,10 +3969,22 @@ function paintTrail(){
      different place. One place is searched and the levels above it come
      with it, so the chain is here to say where this place sits and
      nothing else. */
+  /* A level above carries a small link to its own government's site,
+     where one is known: the Wikidata value read for that level, else the
+     record in muni/ (a register, a fill, or the hand-read list). It goes to
+     the site in a new tab and never re-opens the panel on that level. The
+     searched place's own site is the "Official site" link beside the title. */
   el.innerHTML = STACK.map((s,i)=> i===STACK.length-1
     ? '<span class="now">'+esc(s.label)+'</span>'
-    : '<span class="up">'+esc(s.label)+'</span>'
+    : '<span class="up">'+esc(s.label)+'</span>'+levelSiteLink(s)
   ).join('<span class="sep">&rsaquo;</span>');
+}
+const LEVELSITE={};
+function levelSiteLink(s){
+  const u=(s&&s.q)&&(LEVELSITE[s.q]||(MUNI[s.q]&&MUNI[s.q].u));
+  if(!u || !/^https?:\/\//i.test(u)) return '';
+  return ' <a class="lsite" href="'+esc(u)+'" target="_blank" rel="noopener" '+
+         'title="'+esc((s.label||'')+' — its government’s own website')+'">site \u2197</a>';
 }
 function jumpTo(i){ while(STACK.length-1>i) STACK.pop();
   const top=STACK[i]; setAdmData([]);
@@ -8068,7 +8082,11 @@ async function loadChainPins(){
     CHAIN_DONE[lv.q]=1;
     let core=[], items=[];
     await Promise.all([
-      chainSlot(()=>sparql(qCore(lv.q), 'core:'+lv.q)).then(r=>{ core=r||[]; }).catch(()=>{}),
+      chainSlot(()=>sparql(qCore(lv.q), 'core:'+lv.q)).then(r=>{ core=r||[];
+        /* the level's own website, for the link beside its name in the chain */
+        const sr=core.find(x=>x.kind&&x.kind.value==='self'&&x.site);
+        if(sr && !LEVELSITE[lv.q]){ LEVELSITE[lv.q]=sr.site.value; paintTrail(); }
+      }).catch(()=>{}),
       chainSlot(()=>sparql(qJuris(lv.q), 'juris:'+lv.q)).then(r=>{ items=r||[]; }).catch(()=>{}),
     ]);
     if(gen!==CHAIN_GEN) return;
@@ -8193,6 +8211,7 @@ async function loadMuni(q){
   const k=parseInt(q.slice(1),10)%(idx.shards||512);
   const sh=await muniShard(k);
   MUNI[q]=sh[q]||null;
+  if(MUNI[q] && MUNI[q].u){ try{ paintTrail(); }catch(e){ console.warn('trail:', e&&e.message); } }
   /* A record arriving repaints the panel so the place's own line can carry
      it — but only when the walkthrough is what is on screen. `render` sets
      `jrn-on` on the body and the two bespoke pages (`openGov`, `openLocal`)
@@ -8222,12 +8241,16 @@ const asList=v=> v==null ? [] : (Array.isArray(v)?v:[v]);
    own source in `src`; the two worldwide fills are described rather than
    named, because neither is a register. */
 function fillKind(src){
-  return /^OpenStreetMap/.test(src||'') ? 'osm' : /^Wikidata/.test(src||'') ? 'wdg' : '';
+  return /town hall inside/.test(src||'') ? 'oth'
+       : /^OpenStreetMap/.test(src||'') ? 'osm' : /^Wikidata/.test(src||'') ? 'wdg'
+       : /^Read by hand/.test(src||'') ? 'hand' : '';
 }
 function regName(r){
   const iso=(STACK[0]&&STACK[0].iso3)||'';
   if(!r){ const li=muniLevel(); r=li>=0?muniAt(li):null; }
   const k=fillKind(r&&r.src);
+  if(k==='oth') return 'OpenStreetMap, from the town hall that stands inside this place’s boundary';
+  if(k==='hand') return 'the government’s own portal, read and checked by hand';
   if(k==='osm') return 'OpenStreetMap, from the tags on this place’s boundary';
   if(k==='wdg') return 'Wikidata, where it is recorded on the entry for this place’s government';
   return (r&&r.src) || (MUNI_REG&&MUNI_REG.registers&&MUNI_REG.registers[iso]) || 'its national register';
@@ -8317,6 +8340,10 @@ function openGov(i){
         'because the two registers publish no reference number in common. '
       : fillKind(r.src)==='wdg'
       ? 'which links that government to this place by name. '
+      : fillKind(r.src)==='oth'
+      ? 'matched to this place because the town hall stands inside its boundary. '
+      : fillKind(r.src)==='hand'
+      ? 'opened and checked to be this government’s own site. '
       : 'matched to this place on a reference number both sides publish. ')+
     'Nothing here is composed: every line is a field the '+(fillKind(r.src)?'source':'register')+' holds. '+
     (cn.length? 'The names come from the same file, and a seat can change before it '+

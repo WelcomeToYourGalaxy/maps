@@ -10,12 +10,14 @@ buildings in 2° cells, §11), and `tools/completeness.py` and
 (§0).
 
 `muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
-builds them, hold **99,544 records from eleven sources** as of round
-twenty-nine: nine registers (Italy, Spain, Quebec, Poland, the United
-States, France, the Netherlands, Norway, Brazil) and two worldwide fills
-(OpenStreetMap boundary tags; the website of a place's own government body
-on Wikidata). Finland is the one register of the original eight not rebuilt
-(§0000000).
+builds them, hold **99,964 records from thirteen sources** as of round
+thirty: nine registers (Italy, Spain, Quebec, Poland, the United States,
+France, the Netherlands, Norway, Brazil), three worldwide fills
+(OpenStreetMap boundary tags; the town hall inside a municipality's
+boundary; the website of a place's own government body on Wikidata), and
+`tools/hand_sites.json`, the countries and regions whose site was read by
+hand from the government's own portal. Finland is the one register of the
+original eight not rebuilt (§0000000).
 
 The map answers one question: who can a member of the public contact to make a
 law, where they live, at every level of government above them — and what can
@@ -140,6 +142,9 @@ it and read it before surveying anything.
 | Hungary `data.gov.hu`, KSH Helységnévtár | round twenty-four | data.gov.hu still unreachable; **www.ksh.hu answers** | find the Helységnévtár file on ksh.hu; key coverage is 99% |
 | Receita Federal bulk CNPJ files | round twenty | paths not discoverable | the mirror works; find the real paths locally |
 | Geofabrik, overpass-api.de, private.coffee | round twenty-four | unreachable here | a country extract downloaded locally |
+| Marshall Islands government portal | round thirty | **the old address is squatted** | `rmigovernment.org`, still listed by US directories, now serves a betting site. The Office of the President publishes only a Facebook page. Nothing to record until it has a site. |
+| `gob.pe`, `presidence.td`, `gob.mx`, `gov.ge`, `pcm.gov.lb`, `naurugov.nr` from the fetcher | round thirty | refuse automated fetching | confirmed from pages each site serves in search results; open them from an ordinary browser to recheck |
+| A local web server for the browser check | round thirty | refused in this sandbox | run the Playwright check from the MacBook (`python3 -m http.server`) |
 | QLever (`qlever.dev`) from this sandbox | round twenty-nine | allowance shared with other users; often spent | use WDQS first here; fine from GitHub Actions |
 | Finland PRH open data | round twenty-nine | no company form for a municipality | another source for Finnish municipalities |
 | overpass.kumi.systems, planet.openstreetmap.org | round twenty-four | **both answer** | the `P402` town-hall route, country by country through kumi |
@@ -190,6 +195,139 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 00000000. Round thirty: websites for countries, regions and municipalities
+
+The goal set for this round, in the user's words: add a website only, for
+countries, regions and municipalities. Nothing else was touched.
+
+### Measured (step 1 and step 4)
+
+| Layer | Units | Website | Email | Telephone | Street address | Lawmaking body |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Countries | 205 | 204 (100%) [84%] | 1 (0%) | 1 (0%) | 0 (0%) | 203 (99%) |
+| First-level divisions | 5,221 | 2,579 (49%) [48%] | 234 (4%) [4%] | 183 (4%) [3%] | 46 (1%) [1%] | 813 (16%) |
+| Municipalities | 193,627 | 108,085 (56%) [53%] | 66,745 (34%) [24%] | 46,217 (24%) [20%] | 78,026 (40%) [2%] | 2,159 (1%) |
+
+At the start of the round: countries 180, regions 2,534, municipalities
+107,336. The two lawmaking-body counts were refused by QLever (429) and
+are left out, as the script allows.
+
+| Country | Municipalities | Website | Email | Telephone | Street | Without a website |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RUS | 20,341 | 8% | 0% | 0% | 0% | 18,697 |
+| VNM | 11,775 | 0% | 0% | 0% | 0% | 11,759 |
+| FRA | 35,036 | 67% | 99% | 99% | 99% | 11,438 |
+| USA | 23,570 | 69% | 0% | 0% | 94% | 7,415 |
+| DEU | 13,776 | 82% | 0% | 2% | 1% | 2,485 |
+| BRA | 5,591 | 67% | 0% | 51% | 100% | 1,856 |
+| MDG | 1,733 | 0% | 0% | 0% | 0% | 1,730 |
+| ESP | 8,392 | 80% | 82% | 2% | 0% | 1,712 |
+| MEX | 2,464 | 33% | 0% | 0% | 0% | 1,662 |
+| KHM | 1,651 | 0% | 0% | 0% | 0% | 1,651 |
+| DZA | 1,558 | 1% | 0% | 0% | 0% | 1,537 |
+| EST | 1,238 | 7% | 0% | 0% | 0% | 1,154 |
+| UKR | 2,304 | 51% | 0% | 0% | 0% | 1,140 |
+| ARG | 1,613 | 39% | 0% | 0% | 0% | 991 |
+| CAN | 3,591 | 75% | 31% | 31% | 31% | 912 |
+| CHE | 1,391 | 36% | 0% | 0% | 1% | 889 |
+
+### Shipped (step 3)
+
+| Source | Joined on | Websites |
+| --- | --- | ---: |
+| Countries, read by hand (`HND`) | the country's own Wikidata item | 24 |
+| Regions, read by hand (`HND`) | the region's own Wikidata item | 44 |
+| The town hall inside a municipality's boundary (`OTH`) | the boundary's `wikidata` tag, plus a point inside a polygon | 1,066 offered: 352 new records, 395 lent to a register record with no website |
+
+**Countries.** The 25 without a site were each opened at the government's
+own portal: a head-of-government or cabinet office where there is no
+single portal (Japan's Kantei, Iraq's Council of Ministers, DR Congo's
+Primature), the national portal where there is one (gov.pl, gob.mx,
+usa.gov, jordan.gov.jo). Six would not answer the fetcher and were
+confirmed from pages the site itself serves. Libya gets the Government of
+National Unity's site and the list says a rival government sits in the
+east. **The Marshall Islands is the one left**: see the closed-doors table.
+
+**Regions.** Most of the 2,687 region items without a site are not
+governments that could have one: DR Congo's 191 are mostly territories,
+Slovenia's 46 are city districts, Vietnam's 51 are provinces abolished
+decades ago, the Philippines' 21 are administrative regions with no
+government, and 815 items have no country at all. The ones that are real
+were taken from official lists: all 19 of Uruguay's departmental
+governments from the Congress of Intendants' own page, 23 of Peru's
+regional governments from the Congress of Peru's list of state links
+(each written at its site's root; one, Pasco, opened and current, the rest
+not opened one by one, which the list says), and France's two regional
+councils from their own pages.
+
+**Municipalities.** `build_townhall` asks QLever's planet index for every
+town hall with a website standing inside an administrative boundary that
+names its Wikidata item (QLever's `spatialSearch` service with
+`payload all`; without `payload` the town hall's own fields do not come
+back). Measured: 22,177 such town halls fall inside a municipality, and
+Wikidata already has a site for 18,718 of those municipalities, so this
+route reaches hundreds of places, not the tens of thousands the plan
+hoped for. The gates are in its docstring: deepest municipal boundary
+only; no town hall that says it belongs to a district or county; one host
+per municipality; and a check the join never touches, the place's name in
+the host or the town hall's name (234 failed it, among them a gardening
+cooperative tagged as a town hall). An encyclopedia page is refused as a
+site. Facebook pages and directory pages are kept: that is what the town
+hall publishes.
+
+### A fault fixed: a first `--merge` of a new source wiped every website
+
+`write_shards` builds `redo` from the old index's register names, and a
+source merged for the first time looks itself up and gets nothing. That
+empty value went into `redo`, and the line that strips a lent website
+(`r.get("us") in redo`) then matched every record with no `us`: the
+first `--merge OTH` stripped 39,700 register websites, and the build then
+reported them as "lent" by the town halls. The chart caught it (website
+records 40,548 → 839). `muni/` was restored from git, the empty value is
+now kept out of `redo`, and both new sources were rebuilt. **After any
+`--merge`, check the `u` count in the chart's shard line has not fallen.**
+
+### Page changes
+
+- The chain under the title gives each level above the searched place a
+  small "site ↗" link to that government's own site, where one is known:
+  the level's Wikidata value as read for it, else its `muni/` record. It
+  opens the site in a new tab and does not open the level's page. Until
+  now a country's or region's site was shown only when that place was the
+  one searched, which is almost never. **Not checked in a browser**: a
+  local web server was refused here. The logic was tested in Node. Check
+  on the MacBook that a long chain (country › state › county › city) still
+  fits on one line at 1080px, since §1 measured that area with no slack.
+- `fillKind` and `regName` name the two new sources: the town hall inside
+  the boundary, and the government's own portal read by hand.
+- `muni-refresh.yml` also runs when `tools/hand_sites.json` changes. The
+  monthly build runs every entry in `COUNTRIES`, so both new sources are
+  in it with no other change.
+
+### Not done, in order
+
+| Round | Work | Websites it can add |
+| --- | --- | ---: |
+| 31 | Regions that are real governments with no site, country by country from an official list: Algeria's 58 wilayas, Cambodia's 25 provinces, Iran's provinces, Ghana's regions, the Dominican Republic's provinces, Guatemala, Honduras. Each needs the national list found and read. | a few hundred |
+| 32 | Germany's state portals (2,485), Switzerland (889), Argentina, Mexico, Ukraine: one survey worker each for the four questions in §0. | a few thousand |
+| 33 | Russia from the MacBook (the municipal register behind Rosstat), Vietnam's post-2025 communes from the provincial portals. | up to ~25,000 |
+
+### The ledger
+
+| Round | Date | Sources | Records in the shards | Municipal website | email | telephone | street |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 22 | 2026-11-17 | 2 | 8,995 | 54% | 25% | 20% | 2% |
+| 23 | 2026-11-17 | 3 | 15,886 | 54% | 25% | 20% | 2% |
+| 24 | 2026-11-20 | 4 | 18,297 | 54% | 25% | 20% | 2% |
+| 28 | 2026-12-09 | 5 | 57,670 | — | — | — | — |
+| 29 | 2026-12-09 | 11 | 99,544 | 56% | 34% | 24% | 40% |
+| 30 | 2026-12-09 | 13 | 99,964 | 56% | 34% | 24% | 40% |
+
+The municipal website figure rounds to 56% both rounds: 107,336 then
+108,085.
 
 ---
 
