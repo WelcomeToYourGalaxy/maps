@@ -23,6 +23,8 @@ SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "Kuhnlein and Turner, T
 
 
 PAGE_EDITS = [
+    ("From an animal found already dead by accident or natural causes, not killed, trapped or farmed.", "From an animal found already dead, not killed, trapped or farmed."),
+    ("They pass only from an animal that died by accident or natural causes. Nothing killed", "They pass only from an animal found already dead. Nothing killed"),
     (", since those methods work by keeping some microbes and killing the rest.", "."),
     # lists are shown whole: no "Show the other N in this subcategory" button
     ("const full=state.open.has(k); let ee=ent, rest=0;", "const full=true; let ee=ent, rest=0;"),

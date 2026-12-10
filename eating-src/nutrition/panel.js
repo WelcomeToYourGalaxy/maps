@@ -548,6 +548,78 @@ document.addEventListener("mouseover", function (e) {
   document.addEventListener("click", function () { setTimeout(upd, 0); setTimeout(upd, 400); }); upd();
 })();
 // ---------- page furniture ----------
+// A draggable line between the foods on the map and the full list below it.
+(function () {
+  var fb = document.getElementById("foodbox"), sl = document.getElementById("sellist"); if (!fb || !sl) return;
+  var st = document.createElement("style");
+  st.textContent = "#selSplit{flex:1 1 100%;height:9px;margin:-2px 0 2px;cursor:ns-resize;position:relative;touch-action:none}" +
+    "#selSplit::before{content:'';position:absolute;left:38%;right:38%;top:3px;height:3px;border-radius:2px;background:#2b4762}#selSplit:hover::before,#selSplit.drag::before{background:#8fc0dd}" +
+    "#foodbox[hidden]+#selSplit,#foodbox.shut+#selSplit{display:none}.mapb.watb{margin-left:0;display:inline-block}.mapb.watb.on{background:#2f5f86;border-color:#8fc0dd;color:#fff}";
+  document.head.appendChild(st);
+  var h = document.createElement("div"); h.id = "selSplit"; h.dataset.tip = "Drag|Drag up or down to give more room to the foods on the map or to the full list below. Double-click to reset.";
+  fb.parentNode.insertBefore(h, fb.nextSibling);
+  var y0 = 0, h0 = 0;
+  h.addEventListener("pointerdown", function (e) { e.preventDefault(); h.setPointerCapture(e.pointerId); y0 = e.clientY; h0 = sl.getBoundingClientRect().height; h.classList.add("drag"); });
+  h.addEventListener("pointermove", function (e) {
+    if (!h.classList.contains("drag")) return;
+    var room = window.innerHeight * 0.75, px = Math.max(40, Math.min(room, h0 + e.clientY - y0));
+    sl.style.maxHeight = px + "px";
+  });
+  var end = function () { h.classList.remove("drag"); };
+  h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+  h.addEventListener("dblclick", function () { sl.style.maxHeight = ""; });
+})();
+
+// Not-alive foods on the map: fresh water (every lake, river, stream, pond and drinking-water point in
+// OpenStreetMap, drawn down to the closest zoom) for Water, and the sea for Sea salt.
+(function () {
+  if (typeof map === "undefined") return;
+  var SRC = "https://tiles.openfreemap.org/planet", on = { fresh: false, sea: false };
+  var LAYERS = {
+    fresh: [
+      { id: "wat-fresh", type: "fill", "source-layer": "water", filter: ["match", ["get", "class"], ["lake", "river", "pond"], true, false], paint: { "fill-color": "#7cb8dc", "fill-opacity": 0.85 } },
+      { id: "wat-way", type: "line", "source-layer": "waterway", paint: { "line-color": "#7cb8dc", "line-opacity": 0.9,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 3, ["match", ["get", "class"], "river", 0.7, 0.25], 10, ["match", ["get", "class"], "river", 2, 0.9], 16, ["match", ["get", "class"], "river", 6, 2.5]] } },
+      { id: "wat-tap", type: "circle", "source-layer": "poi", minzoom: 11, filter: ["==", ["get", "class"], "drinking_water"],
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2, 16, 5], "circle-color": "#cfe6f3", "circle-stroke-color": "#2f6f99", "circle-stroke-width": 1 } }],
+    sea: [{ id: "wat-sea", type: "fill", "source-layer": "water", filter: ["==", ["get", "class"], "ocean"], paint: { "fill-color": "#4a86b3", "fill-opacity": 0.6 } }]
+  };
+  var NOTE = { fresh: "<b>Fresh water</b>Every lake, river, stream, pond and drinking-water tap mapped in OpenStreetMap, in pale blue, down to street level. Water from the open ground may need making safe before drinking.",
+    sea: "<b>The sea</b>Sea salt can be made from any sea water, shown in blue. Salt is left behind as the water dries off in the sun or over a fire." };
+  var key = document.createElement("div"); key.id = "watKey"; key.hidden = true;
+  key.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;max-width:300px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf";
+  document.getElementById("map").parentNode.appendChild(key);
+  function ensure() {
+    if (!map.getSource("wat")) map.addSource("wat", { type: "vector", url: SRC, maxzoom: 14 });
+    Object.keys(LAYERS).forEach(function (k) { LAYERS[k].forEach(function (L) {
+      if (!map.getLayer(L.id)) map.addLayer(Object.assign({ source: "wat", layout: { visibility: on[k] ? "visible" : "none" } }, L));
+      else { map.setLayoutProperty(L.id, "visibility", on[k] ? "visible" : "none"); map.moveLayer(L.id); }
+    }); });
+  }
+  function paintKey() {
+    var ks = Object.keys(on).filter(function (k) { return on[k]; });
+    key.hidden = !ks.length;
+    key.innerHTML = ks.map(function (k) { return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
+      '<button class="mapb" type="button" id="watOff" style="margin:0">Take off the map</button>';
+  }
+  function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); }
+  key.addEventListener("click", function (e) { if (e.target.id === "watOff") { setOn("fresh", false); setOn("sea", false); } });
+  map.on("styledata", function () { if (on.fresh || on.sea) try { ensure(); } catch (e) {} });
+  var WHICH = { "Water": "fresh", "Sea salt": "sea", "Fleur de sel": "sea", "Sel gris": "sea", "Solar sea salt": "sea" };
+  function mark() {
+    document.querySelectorAll(".row .c1 .nm").forEach(function (nm) {
+      var k = WHICH[nm.textContent.trim()]; if (!k) return;
+      var c1 = nm.parentNode, b = c1.querySelector(".watb");
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "mapb watb"; b.dataset.wat = k; c1.appendChild(b); }
+      b.textContent = on[k] ? "On map" : "Map"; b.classList.toggle("on", on[k]);
+      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : "Map|Shows the sea, which sea salt can be made from.";
+    });
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".watb"); if (!b) return; e.stopPropagation(); setOn(b.dataset.wat, !on[b.dataset.wat]); }, true);
+  var lst = document.getElementById("lst"), t = 0;
+  if (lst) new MutationObserver(function () { if (!t) t = requestAnimationFrame(function () { t = 0; mark(); }); }).observe(lst, { childList: true, subtree: true });
+  window.nutWater = setOn;
+})();
 // Stars behind the globe and around the flat map. The map draws nothing outside the Earth, so whatever is behind it shows.
 (function () {
   var m = document.getElementById("map"); if (!m) return;
