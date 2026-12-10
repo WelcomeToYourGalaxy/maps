@@ -2215,11 +2215,34 @@ $n("info").appendChild(sec);
 var sec2 = document.createElement("section"); sec2.className = "hpanel"; sec2.id = "hp10"; sec2.hidden = true;
 sec2.innerHTML = '<h2>Helpers and Pairings</h2><div class="inner nutp">' + N.helpers + "</div>";
 $n("info").appendChild(sec2);
+var sec3 = document.createElement("section"); sec3.className = "hpanel"; sec3.id = "hp11"; sec3.hidden = true;
+sec3.innerHTML = '<h2>Asking Them: AI and Animal and Plant Communication</h2><div class="inner nutp">' +
+'<p><b>Where it stands.</b> No technology can yet ask a nonhuman a question and get its answer back. Current tools read signals: a call that goes with distress, or the electric signal a plant gives off when it is thirsty or cut. A signal read this way is evidence about how that being is doing. It is not its opinion, and nothing shows that it relates to us the way we relate to it.</p>' +
+'<p><b>Open to anyone now.</b> An open animal-sound model answers plain-language questions about a recording. It names the species, sorts the call type and estimates life stage. It learned mostly from birds. A handheld plant sensor clips to a plant with two probes and reads its electric signals for water and stress.</p>' +
+'<p><b>In research only.</b></p><ul>' +
+'<li><b>Hoofed animals.</b> A model sorted calls from seven species into positive or negative feeling with 89.49% accuracy. For cows, no system yet translates calls into human language.</li>' +
+'<li><b>Zebra finches.</b> Eleven core calls and their meanings have been worked out. A sound model now exchanges calls with live birds in real time.</li>' +
+'<li><b>Sperm whales.</b> Two vowel-like sounds have been found in their clicks. What each one means is still unknown.</li>' +
+'<li><b>Dolphins.</b> A model trained on wild dolphin recordings produces new dolphin-like sound sequences. Field researchers run it on phones.</li>' +
+'<li><b>Plants.</b> Stressed plants give off clicks between 20 and 100 kHz, above human hearing. Software told plant species and stress types apart more than 70% of the time. Female moths choosing where to lay eggs treat the clicks of dried-out plants as a cue.</li></ul>' +
+'<p><b>Held privately.</b></p><ul>' +
+'<li><b>Pig barns.</b> A commercial system listens for coughs in kept pigs and alerts the farmer. Its stated aims include production efficiency.</li>' +
+'<li><b>Crops.</b> One company holds a private record of more than 1.2 million plant-days of electrical signals, and sells growers alerts for drought, nutrient shortage and pests before symptoms show.</li>' +
+'<li>No evidence of secret government or military translation programs was found, so none is claimed here.</li></ul>' +
+'<p><b>Coming.</b> A US$10 million grand prize waits for the first team to show independent two-way communication. Its founders say that goal is still out of reach.</p>' +
+'<p><b>How to use this for a food question.</b></p><ol>' +
+'<li>Check whether the being gives a readable distress signal when the food is taken, such as a cut, a pull, or a disturbed nest.</li>' +
+'<li>If it does, treat that as a no.</li>' +
+'<li>If no tool can read that being yet, the question stays open. Open is not a yes.</li></ol>' +
+'<p>Readers should not assume that nonhumans relate to them the same way they relate to each other.</p>' +
+'</div>';
+$n("info").appendChild(sec3);
 function topBtn(id, p, text) { var b = document.createElement("button"); b.className = "hbtn"; b.id = id; b.type = "button"; b.dataset.p = p; b.setAttribute("aria-expanded", "false"); b.textContent = text; return b; }
-var nb = topBtn("nutBtn", "9", "Nutrition and Full-Day Combos"), hb = topBtn("helpBtn", "10", "Helpers and Pairings");
-var wb = $n("whyBtn"), tb = document.createElement("div"); tb.id = "topbtns"; wb.parentNode.insertBefore(tb, wb); tb.appendChild(wb); tb.appendChild(nb); tb.appendChild(hb);
+var nb = topBtn("nutBtn", "9", "Nutrition and Full-Day Combos"), hb = topBtn("helpBtn", "10", "Helpers and Pairings"), ab = topBtn("askBtn", "11", "Asking Them");
+var wb = $n("whyBtn"), tb = document.createElement("div"); tb.id = "topbtns"; wb.parentNode.insertBefore(tb, wb); tb.appendChild(wb); tb.appendChild(nb); tb.appendChild(hb); tb.appendChild(ab);
 nb.addEventListener("click", function () { showInfo("9"); if (!$n("hp9").hidden) lede(); });
 hb.addEventListener("click", function () { showInfo("10"); });
+ab.addEventListener("click", function () { showInfo("11"); });
 $n("nuTargets").innerHTML = TCODES.slice().sort(function (a, b) { return LAB[a][0].localeCompare(LAB[b][0]); }).map(function (c) { return '<label><input type="checkbox" data-t="' + c + '" checked> ' + LAB[c][0] + "</label>"; }).join("");
 
 function readOpt() {
@@ -2457,6 +2480,7 @@ window.nutTips = function () {
   var T2 = {
     "#whyBtn": "What Passes, What Fails, and Why|Opens the rules of this page and the reasons foods were left off.",
     "#nutBtn": "Nutrition and Full-Day Combos|Opens the calculator that builds sets of foods covering a day's needs from what is found in a place.",
+    "#askBtn": "Asking Them|Opens what current AI can and cannot learn from animal and plant signals, and how to use that for a food question.",
     "#helpBtn": "Helpers and Pairings|Opens the list of foods that raise or lower what the body takes up from other foods.",
     "#recBtn": "Recipes|Opens every recipe on this page. Each dish is made only from foods on it.",
     '.hbtn[data-p="4"]': "Completeness|What the list covers and where it is thin.",
