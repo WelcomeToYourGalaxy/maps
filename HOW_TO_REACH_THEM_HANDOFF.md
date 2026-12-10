@@ -334,7 +334,11 @@ and the whole build stopped with nothing committed. One source being down
 took every other source with it. The main loop now catches a source that
 raises or falls under its gate, keeps the records it last shipped (the run
 becomes a `--merge` of the sources that did build) and names it at the end
-of the log. Certificate checking stays on. **Look at the newest
+of the log. Certificate checking stays on. The run after that built nine
+sources (Spain kept; OpenStreetMap kept, its query answered 403 to the
+GitHub runner) and then failed at the last step, because `main` had moved
+during the ten-minute build and a plain `git push` was refused; the commit
+step now rebases and retries. **Look at the newest
 `municipal registers` run before starting a round**:
 `gh run list --workflow muni-refresh.yml -L 3`.
 
