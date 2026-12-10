@@ -93,3 +93,10 @@ details.rcard[open]>summary::before{content:"\2212"}
 details.rcard[open]>summary{margin-bottom:5px}
 details.rcard{padding:6px 11px;margin:5px 0}
 .rsum{color:var(--muted);font-size:12px;margin-left:auto}
+
+details.hzc{border-top:1px solid var(--line)}
+details.hzc>summary{cursor:pointer;padding:6px 2px}details.hzc>summary span{color:var(--muted);font-size:12.5px}
+.hzr{padding:6px 2px 7px 14px;border-top:1px dotted var(--line)}
+.hzh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px}.hzh i{color:var(--muted);font-size:13px}.hzh .hzp{color:var(--muted);font-size:12.5px}.hzh .pill{margin-left:auto;font-size:11px;padding:0 6px}
+.hzw{color:var(--no);font-size:13px;margin-top:2px}.hzn{font-size:13px;margin-top:2px}.hzn b{font-weight:600}
+.row .hzx{display:block;margin-top:3px;font-size:13px}.row .hzx b{font-weight:600}

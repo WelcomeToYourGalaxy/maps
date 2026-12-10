@@ -148,6 +148,15 @@ def season_data():
     return out
 
 
+def hazard_data(html):
+    """What the plant hazard notes name, for the plants on the page (hazards/hazards.json, made by hazards/make_hazards.py)."""
+    fp = os.path.join(HERE, "hazards", "hazards.json")
+    if not os.path.exists(fp):
+        return {}
+    have = {" ".join(str(r[1]).split()[:2]) for r in page_rows(html) if len(r) > 1 and r[1]}
+    return {k: v for k, v in json.load(open(fp)).items() if k in have}
+
+
 def rock_data():
     """World grid of limestone-type rock, salt-bearing rock and clay-rich soil (minerals/rocks.png)."""
     import base64
@@ -196,7 +205,7 @@ def main():
          "A": [[rows_.index(a["row"]), a["name"], a["latin"], groups_.index(a["group"]), subs_.index(a["sub"]), a["use"], a["note"], a["n"]] for a in an]}
     data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
             "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
-            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D, "Z": zone_data(html), "S": season_data(), "ROCK": rock_data(), "MIN": json.load(open(os.path.join(HERE, "minerals", "minerals.json"))) if os.path.exists(os.path.join(HERE, "minerals", "minerals.json")) else {},
+            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D, "Z": zone_data(html), "S": season_data(), "H": hazard_data(html), "ROCK": rock_data(), "MIN": json.load(open(os.path.join(HERE, "minerals", "minerals.json"))) if os.path.exists(os.path.join(HERE, "minerals", "minerals.json")) else {},
             "static": open(os.path.join(ND, "static.html"), encoding="utf8").read(),
             "helpers": open(os.path.join(ND, "helpers.html"), encoding="utf8").read()}
     data["T"]["ref"] = targets.get("reference", {})
