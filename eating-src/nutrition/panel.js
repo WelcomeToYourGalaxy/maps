@@ -74,13 +74,14 @@ function bar(pct, limPct, kind, top) {
 
 // ---------- one food's figures ----------
 function basis(p) { return p.b === "dry" ? "100 g dried" : "100 g"; }
-window.nutRow = function (it) {
+window.nutRow = function (it) { return (window.zoneRow ? window.zoneRow(it) : "") + nutRow0(it); };
+function nutRow0(it) {
   if (it.nu === undefined || it.nu < 0) return "";
   var p = N.P[it.nu], n = Object.keys(p.v).length, head;
   if (n) head = "Nutrition per " + basis(p) + ": " + (p.v.kcal !== undefined ? fmt(p.v.kcal) + " kcal, " : "") + n + " figures on record";
   else head = "Nutrition: ranges on record, weight basis not stated";
   return '<details class="nud" data-nu="' + it.i + '"><summary>' + head + '</summary><div class="nub"></div></details>';
-};
+}
 function foodTable(p) {
   var h = "";
   var rows = N.codes.filter(function (c) { return p.v[c] !== undefined; });
@@ -208,7 +209,7 @@ function solve(o, weights) {
   return { foods: chosen, tot: tot, cover: cover, short: short, complete: !short.length, n: n, pool: foods.map(function (f) { return f.pi; }), weight: chosen.reduce(function (s, ch) { return s + ch.g; }, 0) };
 }
 window.nutSolve = solve; window.nutOpt = opt; window.nutData = N; window.nutCells = cells;
-window.nutApi = { N: N, LAB: LAB, esc: esc_, binom: binom, opt: opt, inScope: inScope, TCODES: TCODES, target: target, weight: weight, solve: solve, fmt: fmt };
+window.nutApi = { startPick: function (f) { startPick(f); }, cellCount: function () { return cells.size; }, N: N, LAB: LAB, esc: esc_, binom: binom, opt: opt, inScope: inScope, TCODES: TCODES, target: target, weight: weight, solve: solve, fmt: fmt };
 
 // ---------- the panels ----------
 var REGN = typeof REG !== "undefined" ? REG : {};
@@ -227,8 +228,8 @@ sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">'
   '<label><span id="nuKgLab">Body weight (kg)</span><input id="nuKg" type="number" min="30" max="400" step="1" value="' + opt.kg + '"></label>' +
   '<label>Animal found (sets the figures used for meat, organs, fat, roe and eggs)<select id="nuAnimal"><option value="">Not known: use the middle figure of every wild animal measured</option></select></label>' +
   '<div class="nchk"><span>Use foods marked</span><label><input type="checkbox" id="nuE" checked> Green light</label><label><input type="checkbox" id="nuS" checked> Situational green light</label><label><input type="checkbox" id="nuQ"> Your call</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuKept"> Plants slavery: also count plants that are there only because people plant and tend them</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show the next least unethical foods that hold it</label></div>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuNext" checked> If a target cannot be reached, show the next least unethical foods that hold it</label><label><input type="checkbox" id="nuHaz"> Leave out foods with a safety warning</label></div>' +
+  '<div class="nchk"><label><input type="checkbox" id="nuLim" checked> Keep every nutrient under its safe upper limit</label></div>' +
   '<details class="ntg nmore"><summary>More settings (all optional)</summary><div class="nform nsub">' +
   '<label>Weights in<select id="nuUnits"><option value="m">kilograms and grams</option><option value="u">pounds and ounces</option></select></label>' +
   '<label><span><input type="checkbox" id="nuCapOn" checked> Most of any one food (g)</span><input id="nuCap" type="number" min="50" max="5000" step="50" value="500"></label>' +
@@ -251,7 +252,7 @@ var nb = topBtn("nutBtn", "9", "Nutrition and Full-Day Combos"), hb = topBtn("he
 var wb = $n("whyBtn"), tb = document.createElement("div"); tb.id = "topbtns"; wb.parentNode.insertBefore(tb, wb); tb.appendChild(wb); tb.appendChild(nb); tb.appendChild(hb);
 nb.addEventListener("click", function () { showInfo("9"); if (!$n("hp9").hidden) lede(); });
 hb.addEventListener("click", function () { showInfo("10"); });
-$n("nuTargets").innerHTML = TCODES.map(function (c) { return '<label><input type="checkbox" data-t="' + c + '" checked> ' + LAB[c][0] + "</label>"; }).join("");
+$n("nuTargets").innerHTML = TCODES.slice().sort(function (a, b) { return LAB[a][0].localeCompare(LAB[b][0]); }).map(function (c) { return '<label><input type="checkbox" data-t="' + c + '" checked> ' + LAB[c][0] + "</label>"; }).join("");
 
 function readOpt() {
   var num = function (id, lo, hi, d) { var v = +$n(id).value; return isFinite(v) && v >= lo && v <= hi ? v : d; };
@@ -259,7 +260,7 @@ function readOpt() {
   var u = $n("nuUnits").value;
   if (u !== opt.units) { var cur = +$n("nuKg").value || 0; $n("nuKg").value = Math.round(u === "u" ? cur * 2.20462 : cur / 2.20462); opt.units = u; $n("nuKgLab").textContent = u === "u" ? "Body weight (lb)" : "Body weight (kg)"; }
   var w = +$n("nuKg").value; if (opt.units === "u") w = w / 2.20462; opt.kg = isFinite(w) && w >= 30 && w <= 180 ? w : T.kg;
-  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = !$n("nuKept").checked; opt.capOn = $n("nuCapOn").checked; opt.dayOn = $n("nuDayOn").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000);
+  opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = true; opt.capOn = $n("nuCapOn").checked; opt.dayOn = $n("nuDayOn").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000);
   opt.block = $n("nuBlockOn").checked ? num("nuBlock", 0, 90, 0) : 0; opt.sugarMax = $n("nuSugarOn").checked ? num("nuSugar", 1, 500, 0) : 0; opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
   opt.off = {}; $n("nuTargets").querySelectorAll("input").forEach(function (i) { if (!i.checked) opt.off[i.dataset.t] = 1; });
 }
@@ -268,7 +269,7 @@ function lede() {
   $n("nutLede").innerHTML = "<b>" + linked.length.toLocaleString() + "</b> of the " + items.length.toLocaleString() + " foods on this page have nutrition figures on record. Open any of them in the foods box to see its figures. <b>" + counted.length.toLocaleString() + "</b> of them can be used in the sums here. The others have no figures for energy, or for the protein, fat and carbohydrate that energy is worked out from, so there is no way to tell when enough of them has been eaten." +
     "<br><br>Choose your local area and press Build a combo. The calculator looks for a set of foods, with an amount of each, that covers every daily target at once. Press Another combo to get a different set that also works. There are far more working sets than could be listed, which is why they are drawn one at a time." +
     (opt.scope === "?" ? " <b>No place is chosen yet.</b>" : " With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" + (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + ".") +
-    "<br><br>A local area counts a plant only where it is native or lives wild without humans needed. Tick Plants slavery to add plants that are there because people plant and tend them. Mushrooms, seaweeds and animal foods are counted wherever they have been recorded. Whole world, squares and the foods box count every food recorded there, planted or not.";
+    "<br><br>A local area counts a plant only where it is native or lives wild without humans needed. Plants that are there only because people plant and tend them are left out; if a target cannot be reached, the next least unethical foods below list them under Plants slavery. Mushrooms, seaweeds and animal foods are counted wherever they have been recorded. Whole world, squares and the foods box count every food recorded there, planted or not.";
   var so = $n("nuScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + cells.size + ")";
 }
 var used = {}, lastR = null;
@@ -288,12 +289,18 @@ function nameOf(g) {
 function nextBest(short) {
   if (!N.fallback || !N.fallback.length) return "";
   var h = '<h3>Next least unethical foods for the missing nutrients</h3><p>These are the next least unethical foods available if the foods above do not give you every nutrient, or if some of the foods in a combo cannot be found even though they occur in your region. None of them is on this page. They are grouped by the kind of harm involved, in no order: ' + N.fallback.map(function (t) { return t.name.toLowerCase(); }).join(", ") + '. For each missing nutrient, each group that holds any of it is shown with its richest foods per 100 g.</p>';
+  // Plants slavery: foods on this page that are in the chosen place only because people plant and tend them.
+  var wildPi = {}; pool(opt).forEach(function (g) { wildPi[g.pi] = 1; });
+  var keptOnly = pool(Object.assign({}, opt, { wild: false })).filter(function (g) { return !wildPi[g.pi]; }), kept = {};
+  short.forEach(function (s) { kept[s.c] = keptOnly.filter(function (g) { return g.p.v[s.c] > 0; }).sort(function (a, b) { return b.p.v[s.c] - a.p.v[s.c]; }).slice(0, 5).map(function (g) { return [g.its[0].n, g.p.v[s.c]]; }); });
   short.forEach(function (s) {
     h += "<h4>" + LAB[s.c][0] + "</h4>";
     var any = false;
     N.fallback.forEach(function (t) {
-      if (!t.top[s.c] && t.name !== "Plants slavery") return; any = true;
-      h += '<details class="ngrp"><summary>' + t.name + '</summary><p class="nnote">' + t.why + "</p>" + (t.top[s.c] ? '<ol class="nlist">' + t.top[s.c].map(function (x) { return "<li>" + esc_(x[0]) + ": " + fmt(x[1]) + " " + LAB[s.c][1] + "</li>"; }).join("") + "</ol>" : "") + "</details>";
+      var top = t.top[s.c];
+      if (t.name === "Plants slavery") top = kept[s.c];
+      if (!top || !top.length) return; any = true;
+      h += '<details class="ngrp"><summary>' + t.name + '</summary><p class="nnote">' + t.why + "</p>" + '<ol class="nlist">' + top.map(function (x) { return "<li>" + esc_(x[0]) + ": " + fmt(x[1]) + " " + LAB[s.c][1] + "</li>"; }).join("") + "</ol></details>";
     });
     if (!any) h += '<p class="nnote">No food in any of these groups has a figure on record for it.</p>';
   });
@@ -438,11 +445,12 @@ function drawCells() {
 }
 function pickText() { $n("nutPickTxt").textContent = "Click squares on the map to add or remove them. " + cells.size + " picked."; }
 var pickFrom = "calc";
-function startPick(from) { pickFrom = from === "filter" ? "filter" : "calc"; picking = true; showInfo(null); pb.hidden = false; pickText(); drawCells(); }
+function startPick(from) { pickFrom = from === "filter" || from === "recipes" ? from : "calc"; picking = true; showInfo(null); pb.hidden = false; pickText(); drawCells(); }
 $n("nuPick").addEventListener("click", function () { startPick("calc"); });
 $n("nutPickClear").addEventListener("click", function () { cells.clear(); drawCells(); pickText(); });
 $n("nutPickDone").addEventListener("click", function () {
   picking = false; pb.hidden = true;
+  if (pickFrom === "recipes") { showInfo("11"); if (window.recApi && window.recApi.place) window.recApi.place(cells.size ? "S" : ""); return; }
   if (pickFrom === "filter") { fx.cells = cells.size > 0; var fp = $n("fPick"); if (fp) fp.textContent = cells.size ? "Map squares: " + cells.size + " picked (change)" : "Pick squares on the map"; render(); return; }
   $n("nuScope").value = cells.size ? "S" : "?"; showInfo("9"); lede();
 });
@@ -505,17 +513,16 @@ window.nutTips = function () {
     "#nuCapOn": "Use this cap|Untick to ignore it.", "#nuDayOn": "Use this cap|Untick to ignore it.", "#nuSugarOn": "Use a sugar ceiling|Tick to keep the day's sugar under the figure in the box.", "#nuBlockOn": "Count a sugar-slowing food|Tick to take the share in the box off the sugar the body absorbs.", ".nmore > summary": "More settings|Opens the optional settings: units, amount caps and the two sugar settings.",
     "#nuHaz": "Safety warnings|Leaves out every food that carries a warning.",
     "#nuAnimal": "Animal found|The page's animal foods are parts of any animal found dead. Pick the animal, or its group, and its own measured figures are used in place of the middle figure across all animals.",
-    "#nuKept": "Plants slavery|Adds plants that are in the place only because people plant and tend them.",
     "#nuLim": "Upper limits|Keeps each nutrient under the amount held to be safe every day. Untick to see combos without that guard.",
-    "#nuNext": "Foods outside the rules|When a target cannot be met, lists foods that are not on this page and hold the missing nutrient, grouped by the kind of harm involved.",
+    "#nuNext": "Next least unethical foods|If a target cannot be reached, lists the foods that hold it, grouped by the harm each involves, in no order: microscopic slavery (yeast and fermented foods), plants slavery (planted and tended plants), an animal kept (milk, eggs), a cut the plant survives (leaves, shoots), seeds (nuts, grains, pulses), a whole plant killed (roots, bulbs, tubers) and an animal killed (fish, shellfish, meat).",
     "#nuE": "Green light|Use foods that pass as normally eaten.", "#nuS": "Situational green light|Use foods that pass in one situation, such as fallen flowers or animals found dead.", "#nuQ": "Your call|Use foods whose verdict is left to you.",
     ".ntg > summary": "Targets|Opens the list of nutrients the combo must cover. Untick any you get another way.",
     "#nuGo": "Build a combo|Works out the lightest set of foods that covers every ticked target.", "#nuAgain": "Another combo|Draws a different set that also works.", "#nuBack": "Put back|Returns the foods you pressed Leave out on.",
     "#nuDish": "Sort into dishes|Sorts the foods and amounts of this combo into dishes for one day.", "#nuRichGo": "Richest foods|Lists the five foods with the most of each nutrient among those in play.",
-    "#rcScope": "Where|The place whose foods the dishes may use.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
+    "#rcScope": "Where|Everywhere lists every recipe. A place, or squares picked on the map, marks which dishes can be made from the foods found there.", "#rcPick": "Mark the place|Click squares on the map to choose the area. Press Use these squares when done.", "#rcOnly": "Only these|Hides the dishes that need a food not found in the place chosen.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
     "#rcFirst": "Put first|Choose whether familiar dishes or the most nourishing ones come first.",
     "#rcE": "Green light|Use foods that pass as normally eaten.", "#rcS": "Situational green light|Use foods that pass in one situation.", "#rcQ": "Your call|Use foods whose verdict is left to you.",
-    "#rcRaw": "Raw only|Hides every dish that needs heat.", "#rcKept": "Plants slavery|Adds plants that are in the place only because people plant and tend them.",
+    "#rcRaw": "Raw only|Hides every dish that needs heat.", 
     "#rcMiss": "Missing ingredients|Also shows known dishes that lack one or more ingredients here, and names what is missing.", "#rcHaz": "Safety warnings|Leaves out dishes that use a food with a warning.",
     "#rcGo": "Show recipes|Lists the dishes that can be made with these settings.", "#rcMore": "More untested mixes|Adds another batch of rule-built mixes."
   };
@@ -548,6 +555,101 @@ document.addEventListener("mouseover", function (e) {
   document.addEventListener("click", function () { setTimeout(upd, 0); setTimeout(upd, 400); }); upd();
 })();
 // ---------- page furniture ----------
+// Plant hardiness zones: the world layer, and each plant's own zones on demand.
+(function () {
+  var Z = N.Z; if (!Z || typeof map === "undefined") return;
+  var W = 1440, H = 720, val = null, ready = [];
+  var img = new Image();
+  img.onload = function () { var c = document.createElement("canvas"); c.width = W; c.height = H; var g = c.getContext("2d"); g.drawImage(img, 0, 0); val = g.getImageData(0, 0, W, H).data; ready.forEach(function (f) { f(); }); ready = []; };
+  img.src = "data:image/png;base64," + Z.png;
+  // Zone colours: cold blue through teal and green to plum. No yellow or orange.
+  var COL = ["#2b3a6b", "#2f4f86", "#33659c", "#3a7ba8", "#4590a8", "#53a1a1", "#62ab92", "#78b083", "#90ad7c", "#a49a86", "#a88596", "#9a6d93", "#7f5584"];
+  function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  var RGB = COL.map(hex), mode = "all";
+  // Map tiles drawn on the spot from the zone grid, so the layer works on the globe and the flat map alike.
+  function tile(md, z, x, y) {
+    var S = 256, n = Math.pow(2, z), px = new Uint8ClampedArray(S * S * 4), lo = 0, hi = 0;
+    if (md !== "all") { var q = md.split("-"); lo = +q[1]; hi = +q[2]; }
+    for (var j = 0; j < S; j++) {
+      var my = Math.PI * (1 - 2 * (y * S + j + 0.5) / (S * n)), lat = Math.atan(Math.sinh(my)) * 180 / Math.PI, r = Math.min(H - 1, Math.max(0, Math.floor((90 - lat) / 0.25)));
+      for (var i = 0; i < S; i++) {
+        var lon = (x * S + i + 0.5) / (S * n) * 360 - 180, c = Math.min(W - 1, Math.max(0, Math.floor((lon + 180) / 0.25))), v = val[(r * W + c) * 4]; if (!v) continue;
+        var o = (j * S + i) * 4;
+        if (md === "all") { var k = RGB[Math.floor((v - 1) / 2)]; px[o] = k[0]; px[o + 1] = k[1]; px[o + 2] = k[2]; px[o + 3] = 255; }
+        else if (v >= lo && v <= hi) { px[o] = 191; px[o + 1] = 227; px[o + 2] = 242; px[o + 3] = 255; }
+      }
+    }
+    var cv = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(S, S) : Object.assign(document.createElement("canvas"), { width: S, height: S });
+    cv.getContext("2d").putImageData(new ImageData(px, S, S), 0, 0);
+    if (cv.convertToBlob) return cv.convertToBlob({ type: "image/png" }).then(function (b) { return b.arrayBuffer(); });
+    return new Promise(function (res) { cv.toBlob(function (b) { b.arrayBuffer().then(res); }, "image/png"); });
+  }
+  try {
+    maplibregl.addProtocol("zonetile", function (p) {
+      var m = /^zonetile:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
+      var go = function () { return tile(m[1], +m[2], +m[3], +m[4]).then(function (d) { return { data: d }; }); };
+      return val ? go() : new Promise(function (res) { ready.push(function () { go().then(res); }); });
+    });
+  } catch (e) {}
+  function setLayer(md, opacity) {
+    try {
+      if (map.getLayer("zones")) map.removeLayer("zones"); if (map.getSource("zones")) map.removeSource("zones");
+      if (!md) return;
+      map.addSource("zones", { type: "raster", tiles: ["zonetile://" + md + "/{z}/{x}/{y}"], tileSize: 256, maxzoom: 7 });
+      map.addLayer({ id: "zones", type: "raster", source: "zones", paint: { "raster-opacity": opacity, "raster-resampling": "nearest", "raster-fade-duration": 0 } });
+    } catch (e) {}
+  }
+  var on = false, food = null, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
+  key.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf";
+  document.getElementById("map").parentNode.appendChild(key);
+  var ABOUT = "A zone is set by the coldest night of the year, averaged over 1991 to 2020. Zone 1 is colder than −46 °C (−50 °F); each zone after it is 10 °F (about 5.6 °C) warmer, up to zone 13, above 16 °C (60 °F). A plant's zones are where it can live through the winter; it does not mean it grows there now.";
+  function paintKey() {
+    var h = "";
+    if (food) {
+      var z = Z.f[food.b];
+      h += '<b style="display:block;color:#f0ece4">' + esc_(food.n) + ": zones " + z[0] + (z[1] > z[0] ? "–" + z[1] : "") + "</b>" + (z[3] === "k" ? "Killed by cold below about " + z[4] + " \u00b0C (" + Math.round(z[4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + z[0] + " up. " : "Shown in pale blue where the coldest night of the year falls in these zones. ") + ABOUT;
+    } else if (on) {
+      h += '<b style="display:block;color:#f0ece4">Plant hardiness zones</b><div style="display:flex;gap:2px;margin:5px 0">' + COL.map(function (c, i) { return '<span style="flex:1;text-align:center;background:' + c + ';color:#eef;font-size:11px;padding:1px 0">' + (i + 1) + "</span>"; }).join("") + "</div>" + ABOUT;
+    }
+    key.hidden = !h; if (h) key.innerHTML = h + '<p style="margin:6px 0 0"><button class="mapb" type="button" id="zoneOff" style="margin:0">Take off the map</button></p>';
+  }
+  function zoneLow(z) { var f = -60 + (z - 1) * 10, c = (f - 32) * 5 / 9; return Math.round(c) + " °C (" + f + " °F)"; }
+  function show() {
+    if (food) { var z = Z.f[food.b]; setLayer("f-" + (2 * z[0] - 1) + "-" + 2 * z[1], 0.62); }
+    else setLayer(on ? "all" : null, 0.55);
+    paintKey(); mark();
+  }
+  // A switch for the world layer, in the Basemap and globe box.
+  var tr = document.querySelector("#tr .kbody");
+  if (tr) { var l = document.createElement("label"); l.style.cssText = "display:flex;gap:6px;align-items:center;flex:1 1 100%;margin-top:6px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. Each food with a known range has a Zones button that shows only its own zones."; tr.appendChild(l); tr.style.flexWrap = "wrap";
+    document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; food = null; show(); }); }
+  key.addEventListener("click", function (e) { if (e.target.id === "zoneOff") { on = false; food = null; var c = document.getElementById("zoneAll"); if (c) c.checked = false; show(); } });
+  function mark() { document.querySelectorAll(".zoneb").forEach(function (b) { var o = food && b.dataset.b === food.b; b.classList.toggle("on", !!o); b.textContent = o ? "Zones on map" : "Show these zones"; }); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".zoneb"); if (!b) return; e.stopPropagation();
+    food = food && food.b === b.dataset.b ? null : { b: b.dataset.b, n: b.dataset.n }; show();
+  }, true);
+  window.zoneRow = function (it) {
+    var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
+    var ann = /annual/i.test(z[2]) && !/perennial/i.test(z[2]);
+    var txt = z[3] === "k" ? "Hardiness zones " + z[0] + " and warmer" : "Hardiness zones " + z[0] + (z[1] > z[0] ? "–" + z[1] : "");
+    return '<div class="zrow"><span data-tip="Hardiness zones|Where the coldest winter night lets this plant live through the winter.' + (ann ? " It is an annual, which lives one season, so these are the zones it can be grown in." : "") + '">' + txt + (ann ? " (an annual)" : "") + '</span> <button class="mapb zoneb" type="button" data-b="' + esc_(b) + '" data-n="' + esc_(it.n) + '" data-tip="Zones on the map|Shades the places whose coldest winter night falls in this plant&#39;s zones.">Show these zones</button></div>';
+  };
+  map.on("styledata", function () { if (map.getLayer("zones")) try { map.moveLayer("zones"); } catch (e) {} });
+  if (typeof render === "function") render();
+})();
+// Keep the open explainer box inside the window whatever the browser zoom: it scrolls inside itself instead.
+(function () {
+  var info = document.getElementById("info"); if (!info) return;
+  function fit() {
+    if (info.hidden || getComputedStyle(info).display === "none") return;
+    var top = info.getBoundingClientRect().top;
+    info.style.maxHeight = Math.max(160, window.innerHeight - Math.max(0, top) - 12) + "px"; info.style.overflowY = "auto";
+  }
+  new MutationObserver(function () { requestAnimationFrame(fit); }).observe(info, { attributes: true, childList: true, subtree: false });
+  window.addEventListener("resize", fit); document.addEventListener("click", function () { setTimeout(fit, 30); });
+  fit();
+})();
 // A draggable line between the foods on the map and the full list below it.
 (function () {
   var fb = document.getElementById("foodbox"), sl = document.getElementById("sellist"); if (!fb || !sl) return;
@@ -574,7 +676,8 @@ document.addEventListener("mouseover", function (e) {
 // OpenStreetMap, drawn down to the closest zoom) for Water, and the sea for Sea salt.
 (function () {
   if (typeof map === "undefined") return;
-  var SRC = "https://tiles.openfreemap.org/planet", on = { fresh: false, sea: false };
+  var SRC = "https://tiles.openfreemap.org/planet", on = { fresh: false, sea: false }, MIN = N.MIN || {};
+  Object.keys(MIN).forEach(function (f) { on["m:" + f] = false; });
   var LAYERS = {
     fresh: [
       { id: "wat-fresh", type: "fill", "source-layer": "water", filter: ["match", ["get", "class"], ["lake", "river", "pond"], true, false], paint: { "fill-color": "#7cb8dc", "fill-opacity": 0.85 } },
@@ -590,6 +693,13 @@ document.addEventListener("mouseover", function (e) {
   key.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;max-width:300px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf";
   document.getElementById("map").parentNode.appendChild(key);
   function ensure() {
+    Object.keys(MIN).forEach(function (f, i) {
+      var id = "min" + i, k = "m:" + f;
+      if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: { type: "FeatureCollection", features: MIN[f].map(function (c) { return { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } }; }) } });
+      if (!map.getLayer(id)) map.addLayer({ id: id, type: "circle", source: id, layout: { visibility: on[k] ? "visible" : "none" },
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.2, 8, 4, 14, 6], "circle-color": "#e3ddd0", "circle-stroke-color": "#3b3a45", "circle-stroke-width": 0.8, "circle-opacity": 0.9 } });
+      else { map.setLayoutProperty(id, "visibility", on[k] ? "visible" : "none"); map.moveLayer(id); }
+    });
     if (!map.getSource("wat")) map.addSource("wat", { type: "vector", url: SRC, maxzoom: 14 });
     Object.keys(LAYERS).forEach(function (k) { LAYERS[k].forEach(function (L) {
       if (!map.getLayer(L.id)) map.addLayer(Object.assign({ source: "wat", layout: { visibility: on[k] ? "visible" : "none" } }, L));
@@ -599,20 +709,20 @@ document.addEventListener("mouseover", function (e) {
   function paintKey() {
     var ks = Object.keys(on).filter(function (k) { return on[k]; });
     key.hidden = !ks.length;
-    key.innerHTML = ks.map(function (k) { return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
+    key.innerHTML = ks.map(function (k) { if (k.slice(0, 2) === "m:") { var f = k.slice(2); return '<p style="margin:0 0 6px"><b style="display:block;color:#f0ece4">' + esc_(f) + "</b>" + MIN[f].length.toLocaleString() + " known deposits where it " + (f === "Slaked lime (cal)" ? "can be made from limestone" : "is found in the ground") + ", as pale dots. The record is thorough for the United States and thin elsewhere, so most places outside it are missing.</p>"; } return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
       '<button class="mapb" type="button" id="watOff" style="margin:0">Take off the map</button>';
   }
   function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); }
-  key.addEventListener("click", function (e) { if (e.target.id === "watOff") { setOn("fresh", false); setOn("sea", false); } });
+  key.addEventListener("click", function (e) { if (e.target.id === "watOff") Object.keys(on).forEach(function (k) { setOn(k, false); }); });
   map.on("styledata", function () { if (on.fresh || on.sea) try { ensure(); } catch (e) {} });
   var WHICH = { "Water": "fresh", "Sea salt": "sea", "Fleur de sel": "sea", "Sel gris": "sea", "Solar sea salt": "sea" };
   function mark() {
     document.querySelectorAll(".row .c1 .nm").forEach(function (nm) {
-      var k = WHICH[nm.textContent.trim()]; if (!k) return;
+      var t = nm.textContent.trim(), k = WHICH[t] || (MIN[t] ? "m:" + t : ""); if (!k) return;
       var c1 = nm.parentNode, b = c1.querySelector(".watb");
       if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "mapb watb"; b.dataset.wat = k; c1.appendChild(b); }
       b.textContent = on[k] ? "On map" : "Map"; b.classList.toggle("on", on[k]);
-      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : "Map|Shows the sea, which sea salt can be made from.";
+      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : k === "sea" ? "Map|Shows the sea, which sea salt can be made from." : "Map|Shows the known deposits where it is found in the ground.";
     });
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".watb"); if (!b) return; e.stopPropagation(); setOn(b.dataset.wat, !on[b.dataset.wat]); }, true);

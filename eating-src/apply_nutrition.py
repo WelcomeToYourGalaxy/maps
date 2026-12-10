@@ -120,6 +120,18 @@ def profiles(ref):
     return out, prov
 
 
+def zone_data(html):
+    """World hardiness zones (zones/zones.png) and each plant's zone range (zones/food_zones.json), for the plants
+    on the page. Both are made by the scripts in zones/."""
+    import base64
+    zp, fp = os.path.join(HERE, "zones", "zones.png"), os.path.join(HERE, "zones", "food_zones.json")
+    if not os.path.exists(zp):
+        return None
+    have = {" ".join(str(r[1]).split()[:2]) for r in page_rows(html) if len(r) > 1 and r[1]}
+    fz = json.load(open(fp)) if os.path.exists(fp) else {}
+    return {"png": base64.b64encode(open(zp, "rb").read()).decode(), "f": {b: v for b, v in fz.items() if b in have}}
+
+
 def page_rows(html):
     i = html.index("[", html.index("const DATA"))
     rows, _ = json.JSONDecoder().raw_decode(html, i)
@@ -161,7 +173,7 @@ def main():
          "A": [[rows_.index(a["row"]), a["name"], a["latin"], groups_.index(a["group"]), subs_.index(a["sub"]), a["use"], a["note"], a["n"]] for a in an]}
     data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
             "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
-            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D,
+            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D, "Z": zone_data(html), "MIN": json.load(open(os.path.join(HERE, "minerals", "minerals.json"))) if os.path.exists(os.path.join(HERE, "minerals", "minerals.json")) else {},
             "static": open(os.path.join(ND, "static.html"), encoding="utf8").read(),
             "helpers": open(os.path.join(ND, "helpers.html"), encoding="utf8").read()}
     data["T"]["ref"] = targets.get("reference", {})
