@@ -119,5 +119,35 @@
    "OSM": 1988
   },
   "note": "Wikidata layer figures not remeasured this round: the query service's hourly budget was spent. Run completeness.py --record at the start of round 29."
+ },
+ {
+  "round": 29,
+  "date": "2026-12-09",
+  "shards": 99544,
+  "registers": 11,
+  "per_register": {
+   "ITA": 7889,
+   "ESP": 6891,
+   "CAN": 1106,
+   "POL": 2413,
+   "USA": 36846,
+   "OSM": 3098,
+   "FRA": 34847,
+   "NLD": 341,
+   "NOR": 357,
+   "BRA": 5568,
+   "WDG": 980
+  },
+  "municipalities": 193627,
+  "website": 102806,
+  "website_shown": 107549,
+  "email": 47087,
+  "email_shown": 66745,
+  "telephone": 38365,
+  "telephone_shown": 46217,
+  "street": 3723,
+  "street_shown": 78026,
+  "websites_in_shards": 40817,
+  "websites_lent_to_register_records": 332
  }
 ]

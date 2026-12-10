@@ -9,14 +9,13 @@ buildings in 2° cells, §11), and `tools/completeness.py` and
 `tools/keycheck.py`, which are the two measurements every round starts with
 (§0).
 
-`muni/` (the municipal register shards, 513 files) and `tools/build_muni.py`,
-which builds them, are now here and deployed — **three registers of the eight
-rounds four to twenty-one describe**. Nothing of that earlier work survived:
-the page had no reference to `muni/` and `muni/index.json` 404ed on the live
-site, so the shards, the builder and the loader were all written again from
-the register endpoints and join keys this file records. Italy, Spain and Quebec are
-rebuilt and shipping; France, Norway, the Netherlands, Finland and Brazil
-are not, and each is one entry in `COUNTRIES` away (§0b).
+`muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
+builds them, hold **99,544 records from eleven sources** as of round
+twenty-nine: nine registers (Italy, Spain, Quebec, Poland, the United
+States, France, the Netherlands, Norway, Brazil) and two worldwide fills
+(OpenStreetMap boundary tags; the website of a place's own government body
+on Wikidata). Finland is the one register of the original eight not rebuilt
+(§0000000).
 
 The map answers one question: who can a member of the public contact to make a
 law, where they live, at every level of government above them — and what can
@@ -141,6 +140,8 @@ it and read it before surveying anything.
 | Hungary `data.gov.hu`, KSH Helységnévtár | round twenty-four | data.gov.hu still unreachable; **www.ksh.hu answers** | find the Helységnévtár file on ksh.hu; key coverage is 99% |
 | Receita Federal bulk CNPJ files | round twenty | paths not discoverable | the mirror works; find the real paths locally |
 | Geofabrik, overpass-api.de, private.coffee | round twenty-four | unreachable here | a country extract downloaded locally |
+| QLever (`qlever.dev`) from this sandbox | round twenty-nine | allowance shared with other users; often spent | use WDQS first here; fine from GitHub Actions |
+| Finland PRH open data | round twenty-nine | no company form for a municipality | another source for Finnish municipalities |
 | overpass.kumi.systems, planet.openstreetmap.org | round twenty-four | **both answer** | the `P402` town-hall route, country by country through kumi |
 | Rosstat | round twelve | self-signed certificate | locally, with OKTMO on 98% of items |
 | Bulgaria IISDA | round seventeen | **publishes no contacts at all** | nothing. It holds post titles. Closed. |
@@ -189,6 +190,169 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 0000000. Round twenty-nine: four more registers, a second fill, and a chart that counts them
+
+**99,544 records in `muni/`, up from 57,670.** 40,817 of them carry a
+website.
+
+### Measured (step 1), with a rewritten `completeness.py`
+
+| Layer | Units | Website | Email | Telephone | Street address | Lawmaking body |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Countries | 205 | 180 (88%) [84%] | 1 (0%) | 1 (0%) | 0 (0%) | 203 (99%) |
+| First-level divisions | 5,221 | 2,534 (49%) [48%] | 234 (4%) [4%] | 183 (4%) [3%] | 46 (1%) [1%] | 813 (16%) |
+| Municipalities | 193,627 | 107,549 (56%) [53%] | 66,745 (34%) [24%] | 46,217 (24%) [20%] | 78,026 (40%) [2%] | 2,159 (1%) |
+
+Each cell is what the page shows — Wikidata read live, or the record in
+`muni/`. The figure in square brackets is Wikidata alone. Until this round
+only the bracketed figure was printed, which is why the ledger sat at 54%,
+25%, 20%, 2% through five rounds of shipped records.
+
+- The script asked one COUNT per layer per field, twenty-odd queries. It
+  now asks **one query a layer** (every live item with one value of each
+  field) and counts here, and tries Wikidata's own service first: that
+  answered the 193,627-row municipal census in 13 seconds.
+- **QLever's 600-seconds-an-hour allowance is shared.** The refusal names
+  the client as a pool (`auto-…`, `label-dumper-swarm`), not this session,
+  so the allowance can be spent by other people on the same network before
+  a round starts. That is what cut round twenty-eight's chart off. From
+  this sandbox, use WDQS first; from GitHub Actions QLever is fine.
+- The two "jurisdictions with a lawmaking body" counts walk a very large
+  class and are now optional: the chart prints without them when refused.
+- The per-country table is ordered by municipalities still without a
+  website, which is the list to work from:
+
+| Country | Municipalities | Website | Email | Telephone | Street | Without a website |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RUS | 20,346 | 8% | 0% | 0% | 0% | 18,741 |
+| VNM | 11,775 | 0% | 0% | 0% | 0% | 11,760 |
+| FRA | 35,036 | 67% | 99% | 99% | 99% | 11,562 |
+| USA | 23,570 | 69% | 0% | 0% | 94% | 7,339 |
+| DEU | 13,776 | 82% | 0% | 2% | 1% | 2,490 |
+| BRA | 5,591 | 66% | 0% | 51% | 100% | 1,928 |
+| ESP | 8,392 | 78% | 82% | 2% | 0% | 1,814 |
+| MDG | 1,733 | 0% | 0% | 0% | 0% | 1,730 |
+| MEX | 2,464 | 32% | 0% | 0% | 0% | 1,677 |
+| KHM | 1,651 | 0% | 0% | 0% | 0% | 1,651 |
+| DZA | 1,558 | 1% | 0% | 0% | 0% | 1,539 |
+| UKR | 2,301 | 49% | 0% | 0% | 0% | 1,169 |
+| EST | 1,238 | 7% | 0% | 0% | 0% | 1,154 |
+| ARG | 1,613 | 30% | 0% | 0% | 0% | 1,131 |
+| CAN | 3,591 | 75% | 31% | 31% | 31% | 913 |
+| CHE | 1,391 | 36% | 0% | 0% | 1% | 890 |
+
+80,661 municipalities with a country have no website; Russia and Vietnam
+are 30,501 of them.
+
+### Shipped (step 3)
+
+| Source | Joined on | Records | Website | Email | Telephone | Address | Name check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| France — annuaire de l'administration (DILA), live | INSEE code, `P374`, live communes only (`P31 Q484170`) | 34,847 | 21,684 | 34,476 | 34,817 | 34,847 | 99.61% |
+| Netherlands — Register van Overheidsorganisaties, daily | CBS code inside the register's own `gm` id, `P382` | 341 | 341 | 323 | 341 | 341 | 99.12% |
+| Norway — Enhetsregisteret, form KOMM, live | municipality number of the seat, `P2504` | 357 | 338 | 354 | 349 | 357 | 100% |
+| Brazil — SICONFI then the revenue register (Minha Receita mirror) | IBGE code, `P1585`; legal form must be 1244, a municipality | 5,568 | 0 | 0 | 2,830 | 5,568 | 99.75% |
+| Worldwide — a place's own government body (`build_wdgov`, key `WDG`) | a Wikidata statement, five conditions below | 980 offered, 800 written | all | — | — | — | per record |
+
+- **France.** A row listing several INSEE codes is a merged commune's town
+  hall naming the communes it absorbed; it joins only when exactly one of
+  its codes is a live commune. Where a commune has several rows (annexes,
+  district town halls) the row named for the commune alone is taken if
+  there is exactly one; 20 communes had no such single row and were left
+  out. 134 rows had no live commune on their code. The annuaire holds no
+  website for 13,163 town halls, and most of France's 11,562 are those:
+  small communes that have none.
+- **Netherlands.** The export keeps municipalities merged away, with an end
+  date at the organisation's own level (not inside `classificaties`, `raad`,
+  `adressen`, `contact`, which carry end dates of their own). `NL_INNER`
+  strips those blocks before the test. The first attempt tested the wrong
+  place and dropped 14 current municipalities; removing the test shipped 21
+  abolished ones.
+- **Brazil.** 5,570 lookups, six at a time, about four minutes. As round
+  twenty found, the revenue register holds no municipal email or website.
+- **Finland is not rebuilt.** The PRH open-data API (`avoindata.prh.fi`
+  v3) has no company form for a municipality and ignores an unknown one,
+  returning all 831,669 companies. Whatever round twenty used is not
+  recorded. 572 municipalities, 73% with a website already.
+- **`build_wdgov`**: a place with no website on Wikidata whose executive
+  body (`P208`) or a government with authority over it (`P1001`) has one.
+  It is a typed statement, not a code, so every record must pass all of:
+  the body is a kind of government (`P31/P279* Q7188`) with no end date;
+  the place is a live country or administrative entity; the place's name
+  is inside the body's name in the same language; the body is linked to
+  that one place only; every body linked to the place gives the same host.
+  1,343 candidates, 980 kept (279 failed the name test — one was a
+  philharmonic society recorded as an island's executive). Most are UK
+  parish councils, Peruvian municipalities, and eight countries.
+  **The addresses are as typed on Wikidata and are not fetched to see
+  whether they answer**; at least one in a sample of thirty had a typing
+  error in it.
+
+### A website can now be lent to a register's record
+
+Round twenty-eight threw away 573 OpenStreetMap records that fell on a
+government already in a register, because a record has one `src`. Spain's
+and Brazil's registers publish no website and the US listing has one for
+four in ten, so those were the records that most needed one. `write_shards`
+now adds a fill's `u` to a record that has none and writes **`us`**, the
+source of that one field. 332 records carry it (301 from OpenStreetMap, 31
+from the government-body fill). The page prints it under the website:
+"The register publishes no website for this government. This one is from
+…". `index.json` gained `world_by`, the countries each fill reaches, so
+`--merge OSM` does not forget the other fill's.
+
+Order in a full build: registers, then OpenStreetMap, then the
+government-body fill; a fill writes a record only where there is none.
+
+### Page changes
+
+- **A fault fixed: a town was shown a higher level's contacts as its own.**
+  `render` took the record of the deepest level that had one
+  (`muniLevel()`), so a place with no record was given its county's — and
+  since round twenty-eight possibly its state's or country's — website,
+  email and telephone on its own title line. It now reads `MUNI[CUR.q]`
+  and nothing else.
+- `regName(r)` takes the record and names that record's own `src`. It
+  used to look the register up by country, which named the national
+  register over an OpenStreetMap record and the wrong one for a level
+  above. `fillKind(src)` says which fill a record is from; the note on
+  `openGov` no longer claims "a reference number both sides publish" for
+  a government-body record.
+- Checked in a browser: a French commune searched by name opens with the
+  annuaire's email, telephone, postal address and site on its title line,
+  no page errors; `regName` returns the right words for a register
+  record, a lent website and a government-body record.
+
+### Not done, in order
+
+| Round | Work | Websites it can add |
+| --- | --- | ---: |
+| 30 | The 25 countries still without a site: Wikidata has two bodies with different hosts for some (the United States is one), none for the rest. Each needs its portal read from the government's own page, not recalled. Then regions: 2,687 without, 815 of them items with no country at all, the rest thin everywhere (DR Congo 191, Algeria 61, Vietnam 51). | ~25 + a few hundred |
+| 31–32 | Town-hall objects in OpenStreetMap (`amenity=townhall` with a website) inside a boundary that names its Wikidata item. QLever's planet index answered the boundary-tag query in 2 seconds this round; the spatial join is the unknown. | unmeasured |
+| 33 | Germany's state portals (2,490), Switzerland (890), Argentina, Mexico, Ukraine: one survey worker each for the four questions in §0. | a few thousand |
+| 34 | Russia from the MacBook, Vietnam. | up to ~25,000 |
+
+**Paris is not in the French build**: its item is not typed as a commune
+directly. Worth one line next round.
+
+### The ledger
+
+| Round | Date | Sources | Records in the shards | Municipal website | email | telephone | street |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 22 | 2026-11-17 | 2 | 8,995 | 54% | 25% | 20% | 2% |
+| 23 | 2026-11-17 | 3 | 15,886 | 54% | 25% | 20% | 2% |
+| 24 | 2026-11-20 | 4 | 18,297 | 54% | 25% | 20% | 2% |
+| 28 | 2026-12-09 | 5 | 57,670 | — | — | — | — |
+| 29 | 2026-12-09 | 11 | 99,544 | 56% | 34% | 24% | 40% |
+
+Rounds 22–24 are Wikidata alone; 29 counts the register records as well
+(Wikidata alone that day: 53%, 24%, 20%, 2%).
+
+The diagram layer was not touched this round; its figures are the ones in
+§00 as rebuilt weekly by `govtree-refresh.yml`.
 
 ---
 

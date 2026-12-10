@@ -5820,7 +5820,10 @@ function render(){
      own record of itself, so it wins on a field it carries and is silent on
      a field it does not: an absent field in a register is not a statement
      that there is no email. */
-  const mi=muniLevel(), mr=mi>=0?muniAt(mi):null;
+  /* The record of the place that is open, and no other level's. This read
+     the deepest level that had a record, so a town with none was given its
+     county's or its country's website, email and telephone as its own. */
+  const mr=(CUR&&CUR.q&&MUNI[CUR.q])||null;
   if(mr){
     if(mr.u) sites.clear(), sites.add(mr.u);
     if(mr.e){ emails.clear(); asList(mr.e).forEach(x=>emails.add(x)); }
@@ -5837,7 +5840,7 @@ function render(){
   const selfEl=$('#mself');
   if(selfEl) selfEl.innerHTML=
     (SELFCH.length ? '<span class="msl">'+SELFCH.map(x=>x[0]).join(' \u00b7 ')+'</span>' : '')+
-    (mr ? regBlockHTML(mr, STACK[mi]) : '');
+    (mr ? regBlockHTML(mr, STACK.find(x=>x&&x.q===CUR.q)||CUR) : '');
   /* nothing beside the name: the row goes to one column, so the
      breadcrumb and the counts under it use the width of the box */
   const trowEl=$('#mtitlerow');
@@ -8215,13 +8218,19 @@ function muniLevel(){
 }
 function muniAt(i){ const q=STACK[i]&&STACK[i].q; return (q&&MUNI[q])||null; }
 const asList=v=> v==null ? [] : (Array.isArray(v)?v:[v]);
-function regName(){
+/* Where a record came from, in words. Every record carries the name of its
+   own source in `src`; the two worldwide fills are described rather than
+   named, because neither is a register. */
+function fillKind(src){
+  return /^OpenStreetMap/.test(src||'') ? 'osm' : /^Wikidata/.test(src||'') ? 'wdg' : '';
+}
+function regName(r){
   const iso=(STACK[0]&&STACK[0].iso3)||'';
-  /* a record from the worldwide fill names its own source: it is not the
-     country's register even where the country has one */
-  const li=muniLevel(), lr=li>=0?muniAt(li):null;
-  if(lr && /^OpenStreetMap/.test(lr.src||'')) return 'OpenStreetMap, from the tags on this place’s boundary';
-  return (MUNI_REG&&MUNI_REG.registers&&MUNI_REG.registers[iso]) || 'its national register';
+  if(!r){ const li=muniLevel(); r=li>=0?muniAt(li):null; }
+  const k=fillKind(r&&r.src);
+  if(k==='osm') return 'OpenStreetMap, from the tags on this place’s boundary';
+  if(k==='wdg') return 'Wikidata, where it is recorded on the entry for this place’s government';
+  return (r&&r.src) || (MUNI_REG&&MUNI_REG.registers&&MUNI_REG.registers[iso]) || 'its national register';
 }
 
 /* The place's own government, everything its register publishes about it,
@@ -8262,7 +8271,11 @@ function openGov(i){
   const names=a=>a.map(x=>'<a href="'+esc(findLink(x+' '+st.label+' council'))+
     '" target="_blank" rel="noopener">'+esc(x)+'</a>').join(' &middot; ');
   let h='';
-  if(r.u) h+=fld('Website','<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.u)+'</a>');
+  if(r.u) h+=fld('Website','<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.u)+'</a>'+
+    /* a website lent by another source says so: the register this record
+       is from publishes none */
+    (r.us ? '<div class="staleq">The register publishes no website for this government. '+
+            'This one is from '+esc(regName({src:r.us}))+'.</div>' : ''));
   if(r.e) h+=fld(asList(r.e).length>1?'Email addresses':'Email', mails(asList(r.e))+
     /* Round fifteen's rule: a row that got in on a name says so, so a
        reader checking an address can see what ties it to the place. */
@@ -8295,15 +8308,17 @@ function openGov(i){
   $('#mbody').innerHTML =
     (LEAF?trail():'<button type="button" class="lpback" onclick="backToDiagram()">‹ Back</button>')+
     '<div class="note">These are the details '+esc(st.label)+'’s own government '+
-    'publishes about itself, from '+esc(regName())+', '+
+    'publishes about itself, from '+esc(regName(r))+', '+
     /* Spain is the one country here matched on a name rather than on a
        code both registers publish, so the sentence cannot claim a
        reference number for it. */
     (r.j==='name'
       ? 'matched to this place on its official name inside its province, '+
         'because the two registers publish no reference number in common. '
+      : fillKind(r.src)==='wdg'
+      ? 'which links that government to this place by name. '
       : 'matched to this place on a reference number both sides publish. ')+
-    'Nothing here is composed: every line is a field the register holds. '+
+    'Nothing here is composed: every line is a field the '+(fillKind(r.src)?'source':'register')+' holds. '+
     (cn.length? 'The names come from the same file, and a seat can change before it '+
                 'is next rebuilt. No register here publishes an address for an '+
                 'individual member, so the council itself is the route and its own '+
