@@ -158,3 +158,16 @@ foods on the map and the full list. Each dish in `dishes.json` has a type `t` (`
 Recipes box is grouped by type. Cooked dishes flag foods with small swallowed seeds: cooking kills them, so they
 must come out first; foods whose seeds are spread through the flesh (`HARDSEED` in recipes.js) get a stronger
 warning. Common figs are exempt because their seeds are empty shells. `PAGE_EDITS` also carries the found-dead wording.
+
+## Hardiness zones and mineral deposits (added)
+
+`zones/make_zones.py tnn.nc` turns the World Bank CCKP ERA5 "tnn" layer (coldest night of each year, averaged
+1991-2020, `wbg-cckp.s3.amazonaws.com/data/era5-x0.25/tnn/...annual-mean...1991-2020.nc`) into `zones/zones.png`:
+one grey pixel per 0.25 degrees, value = USDA half zone (1 = 1a ... 26 = 13b), 0 = sea (global-land-mask).
+`zones/make_food_zones.py pfaf_*.json EcoCrop_DB.csv` gives each plant a zone range: the "Hardiness" column of
+Plants for a Future's genus search lists (pfaf.org/user/DatabaseSearhResult.aspx?LatinName=<genus>), else FAO
+EcoCrop's killing temperature at rest (KTMPR, github.com/OpenCLIM/ecocrop) as "this zone and warmer".
+The page draws the zone layer as tiles made in the browser (protocol `zonetile://`), so it works on the globe.
+`minerals/make_minerals.py mrds.csv` takes salt, soda, limestone and clay deposits from the USGS Mineral Resources
+Data System (mrds-csv.zip); Map buttons on those rows show them. The record is mostly United States.
+Water's Map button shows OpenStreetMap fresh water (OpenFreeMap tiles); the sea salts show the sea.

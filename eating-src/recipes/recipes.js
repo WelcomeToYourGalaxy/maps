@@ -15,7 +15,6 @@ items.forEach(function (it) {
   (byBin[b] = byBin[b] || []).push(it);
 });
 var ro = { st: { E: true, S: true, Q: false }, raw: false, kind: "both", first: "taste", missing: false };
-function scopeOpt() { return Object.assign({}, api.opt, { scope: $n("rcScope").value, wild: !$n("rcKept").checked, st: ro.st }); }
 function here(it, o) { return o.st[it.st] && api.inScope(it, o); }
 
 // ---------- what part a food can play in a dish ----------
@@ -150,17 +149,27 @@ function ruleCard(t) {
   return h + '<ol class="rsteps">' + t.s.map(function (s) { return "<li>" + esc_(s) + "</li>"; }).join("") + '</ol><p class="nnote">Any food on this page that fits each line can fill it. Nobody has vouched for how a given mix tastes.</p></div>';
 }
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
-sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div id="rcOut"></div></div>';
+sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div class="nform"><label>Where<select id="rcScope"></select></label>' +
+  '<label>Or mark the place on the map<button class="btn mini" id="rcPick" type="button">Pick squares on the map</button></label>' +
+  '<div class="nchk" id="rcOnlyWrap" hidden><label><input type="checkbox" id="rcOnly" checked> Only show the dishes that can be made from what is found there</label></div></div><div id="rcOut"></div></div>';
 $n("info").appendChild(sec);
 var b = document.createElement("button"); b.className = "hbtn"; b.id = "recBtn"; b.type = "button"; b.dataset.p = "11"; b.setAttribute("aria-expanded", "false"); b.textContent = "Recipes";
 $n("topbtns").appendChild(b);
 var built = false;
+$n("rcScope").innerHTML = '<option value="">Everywhere: every recipe</option>' + $n("nuScope").innerHTML.replace(/<option value="\?"[^>]*>[^<]*<\/option>/, "").replace(/<option value="S"[^>]*>[^<]*<\/option>/, '<option value="S">Squares picked on the map</option>');
+$n("rcScope").value = "";
+$n("rcScope").addEventListener("change", function () { if (this.value === "S" && !api.cellCount()) { api.startPick("recipes"); return; } all(); });
+$n("rcPick").addEventListener("click", function () { api.startPick("recipes"); });
+$n("rcOnly").addEventListener("change", function () { all(); });
 function all() {
-  var o = Object.assign({}, api.opt, { scope: "", wild: false, st: { E: true, S: true, Q: true } });
-  var ks = known(o).map(card), types = R.types || [];
-  var h = "<p>Every recipe on this page: " + ks.length + " known dishes and " + R.templates.length + " mixes built by rule, sorted by type. Known dishes are ones people already make, with anything outside the rules left out. Each card lists its foods, the verdict of each food, and what the dish covers of a day\'s needs.</p>" +
+  var where = $n("rcScope").value, o = Object.assign({}, api.opt, { scope: where, wild: true, st: { E: true, S: true, Q: true } });
+  var ks = known(o).map(card), types = R.types || [], can = ks.filter(function (d) { return !d.miss.length; });
+  $n("rcOnlyWrap").hidden = !where;
+  var placeLine = where ? "<p><b>" + can.length + " of the " + ks.length + " known dishes</b> can be made from what is found in the place chosen, counting only plants that live there without humans needed." + ($n("rcOnly").checked ? " Only those are shown below; untick the box above to see the rest, each marked with what is missing." : " The others are marked with what is missing there.") + "</p>" : "";
+  if (where && $n("rcOnly").checked) ks = can;
+  var h = "<p>Every recipe on this page: " + R.dishes.length + " known dishes and " + R.templates.length + " mixes built by rule, sorted by type. Known dishes are ones people already make, with anything outside the rules left out. Each card lists its foods, the verdict of each food, and what the dish covers of a day\'s needs.</p>" +
     "<p>Raw dishes follow each fruit\'s own verdict: small seeds that are normally swallowed may stay in where that fruit\'s verdict allows it, and every other seed, stone and pip comes out. Cooking kills seeds, so in a cooked dish every live seed comes out first, and each cooked dish says where that is hard to do. No dish uses onion, garlic, leaves, grains, nuts or spice seeds, because taking them cuts or ends a plant. No dish is fermented.</p>" +
-    "<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>";
+    "<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>" + placeLine;
   var by = {}; types.forEach(function (t) { by[t] = []; });
   ks.forEach(function (d) { (by[d.t] = by[d.t] || []).push({ n: d.n, raw: d.k === "raw", html: d.html }); });
   R.templates.forEach(function (t) { (by[t.t] = by[t.t] || []).push({ n: t.n, raw: t.k === "raw", html: ruleCard(t), rule: true }); });
@@ -174,6 +183,7 @@ function all() {
 }
 $n("rcOut").addEventListener("click", function (e) { var a = e.target.closest(".rjump a"); if (!a) return; e.preventDefault(); var t = $n(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ block: "start" }); });
 b.addEventListener("click", function () { if (!built) all(); showInfo("11"); });
-window.recApi = { known: known, mixes: mixes, card: card, ro: ro, dishes: dishes };
+function place(v) { $n("rcScope").value = v; var so = $n("rcScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + api.cellCount() + ")"; all(); }
+window.recApi = { place: place, known: known, mixes: mixes, card: card, ro: ro, dishes: dishes };
 if (window.nutTips) window.nutTips();
 })();
