@@ -45,11 +45,49 @@ items.forEach(function (it) { it.nu = link(it); });
 var AREAS = N.areas || {}, WILD = N.W || {}, PLANT = "ABCDEFGHIJN", areasOfC = {}, areasOfR = {};
 Object.keys(AREAS).forEach(function (a) { AREAS[a][2].forEach(function (c) { (areasOfC[c] = areasOfC[c] || []).push(a); var r = N.reg[c]; if (r) (areasOfR[r] = areasOfR[r] || {})[a] = 1; }); });
 items.forEach(function (it) { var w = WILD[binom(it.s)]; it.wa = w ? new Set((w[0] + "," + w[1]).split(",").filter(Boolean)) : null; });
+// ---------- ratings worked out from the map records ----------
+// Availability and "who it can feed" are worked out here for every food with records on the map, so a food
+// added to the page later is rated by the same rule. Foods with no records keep the figures typed on their row.
+var SEAS = N.S || {}, MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function seasonOf(it) {
+  var kind = "ABCDEFG".indexOf(it.c) >= 0 ? "fr" : "HIJ".indexOf(it.c) >= 0 ? "fl" : it.c === "K" ? "mu" : ""; if (!kind) return null;
+  var g = /^([A-Z][a-z-]{2,})\s+spp?\.?$/.exec(it.s || ""), s = SEAS[(binom(it.s) || (g && g[1]) || "") + "|" + kind]; if (!s) return null;
+  var ms = []; for (var m = 0; m < 12; m++) if (s[0] >> m & 1) ms.push(m);
+  return { n: ms.length, ms: ms, hemi: s[2], kind: kind };
+}
+function monthText(ms) {   // runs of months: "Jul to Sep", "Nov to Feb" across the new year, "Feb to Aug, Oct to Nov"
+  if (ms.length === 12) return "all year";
+  var has = function (m) { return ms.indexOf((m + 12) % 12) >= 0; }, out = [];
+  ms.forEach(function (m) { if (has(m - 1)) return; var e = m; while (has(e + 1) && (e + 1) % 12 !== m) e++; out.push(e === m ? MONTHS[m] : MONTHS[m] + " to " + MONTHS[e % 12]); });
+  return out.join(", ");
+}
+var FEED_NEED = [[3, 1], [4, 2], [5, 3], [6, 4]];   // points for strong and for possible: one person, family, community, beyond
+items.forEach(function (it) {
+  if (!it.rt || "ABCDEFGHIJKLM".indexOf(it.c) < 0) return;
+  var S = it.ce.length; if (!S) return;
+  var parts = {}; it.cl.forEach(function (c) { var r = N.reg[c]; if (r) parts[r] = 1; });
+  var P = Object.keys(parts).length, find = it.st === "S";
+  var av = find ? 1 : S >= 100 && P >= 3 ? 3 : S >= 25 ? 2 : 1;
+  it.avw = S.toLocaleString() + (S === 1 ? " map square" : " map squares") + " in " + P + (P === 1 ? " part" : " parts") + " of the world" + (find ? "; set to one because it has to be found" : "");
+  var w = [], pts = 0, a;
+  a = S >= 300 ? 3 : S >= 100 ? 2 : S >= 25 ? 1 : 0; pts += a; w.push("recorded in " + S.toLocaleString() + (S === 1 ? " map square" : " map squares") + " (" + a + ")");
+  var se = seasonOf(it);
+  if (se && se.n) { a = se.n >= 6 ? 2 : se.n >= 3 ? 1 : 0; pts += a; w.push((se.kind === "fl" ? "in flower " : se.kind === "mu" ? "found " : "in fruit ") + (se.n === 12 ? "all year" : se.n + (se.n === 1 ? " month" : " months") + " of the year, " + monthText(se.ms) + (se.hemi === "S" ? " south of the equator" : " north of the equator")) + " (" + a + ")"); }
+  else w.push("season not known (0)");
+  var prep = (it.prep || "").split(", "), dry = prep.indexOf("dried") >= 0, meal = prep.indexOf("flour or meal") >= 0;
+  a = dry || meal ? 1 : 0; pts += a; w.push(a ? "keeps when " + (dry && meal ? "dried or ground to meal" : dry ? "dried" : "ground to meal") + " (1)" : "not on record as dried or ground to meal (0)");
+  var p = it.nu >= 0 ? N.P[it.nu] : null, kc = p && p.b !== "dry" ? p.v.kcal : undefined;
+  if (kc !== undefined) { a = kc >= 100 ? 1 : kc < 30 ? -1 : 0; pts += a; w.push(fmt(kc) + " kcal per 100 g (" + (a > 0 ? "1" : a < 0 ? "\u22121" : "0") + ")"); }
+  else w.push("energy not on record (0)");
+  var f = FEED_NEED.map(function (n, i) { return find ? (i === 0 && pts >= 1 ? 2 : 1) : pts >= n[0] ? 3 : pts >= n[1] ? 2 : 1; });
+  it.rt = av + it.rt[1] + f.join("") + it.rt[6];
+  it.fw = "<b>" + (pts < 0 ? "\u2212" + -pts : pts) + " of 7 points:</b> " + w.join("; ") + "." + (find ? " It has to be found (washed up, dropped or already dead), so it is set no higher than possible for one person." : "");
+});
 var linked = items.filter(function (it) { return it.nu >= 0; });
 var counted = linked.filter(function (it) { return N.P[it.nu].v.kcal !== undefined; });
 
 // ---------- settings, targets, units ----------
-var opt = { kcal: T.energy, kg: T.kg, units: "m", st: { E: true, S: true, Q: false }, scope: "?", nohaz: false, wild: true, limits: true, next: true, capOn: true, dayOn: true, cap: 500, day: 4000, block: 0, off: {}, out: {} };
+var opt = { kcal: T.energy, kg: T.kg, units: "m", st: { E: true, S: true, Q: false }, scope: "?", nohaz: false, wild: true, limits: true, next: true, capOn: true, dayOn: true, cap: 500, day: 4000, off: {}, out: {} };
 var cells = new Set();
 function target(code) { if (code === "kcal") return opt.kcal; if (T.min[code] !== undefined) return T.min[code]; if (T.perkg[code] !== undefined) return T.perkg[code] * opt.kg; return null; }
 var TCODES = Object.keys(T.min).concat(Object.keys(T.perkg));
@@ -74,7 +112,7 @@ function bar(pct, limPct, kind, top) {
 
 // ---------- one food's figures ----------
 function basis(p) { return p.b === "dry" ? "100 g dried" : "100 g"; }
-window.nutRow = function (it) { return (window.zoneRow ? window.zoneRow(it) : "") + nutRow0(it); };
+window.nutRow = function (it) { return nutRow0(it); };
 function nutRow0(it) {
   if (it.nu === undefined || it.nu < 0) return "";
   var p = N.P[it.nu], n = Object.keys(p.v).length, head;
@@ -184,11 +222,10 @@ function solve(o, weights) {
   var maxs = [["kcal", o.kcal * 1.1]]; if (o.limits) Object.keys(T.max).forEach(function (c) { maxs.push([c, T.max[c]]); });
   // Aim 1% past each target and 1% inside each limit, so that rounding to whole grams cannot tip a combo under.
   var ns = mins.length, nv = n + ns, UP = 1.01, DOWN = 0.99, A = [], ty = [], b = [], k, j, row;
-  // Energy the body takes up: the food's energy, less any share of its sugar the viewer says a helper blocks.
-  var val = function (f, code) { var v = f.p.v[code] || 0; return code === "kcal" ? Math.max(0, v - 4 * (f.p.v.sugar || 0) * (o.block || 0) / 100) : v; };
+  var val = function (f, code) { return f.p.v[code] || 0; };
   for (k = 0; k < ns; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], mins[k][0]) / (mins[k][1] * UP); row[n + k] = 1; A.push(row); ty.push(1); b.push(1); }
   for (k = 0; k < maxs.length; k++) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = val(foods[j], maxs[k][0]) / (maxs[k][1] * DOWN); A.push(row); ty.push(-1); b.push(1); }
-  if (o.sugarMax > 0) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = (foods[j].p.v.sugar || 0) * (1 - (o.block || 0) / 100) / (o.sugarMax * DOWN); A.push(row); ty.push(-1); b.push(1); }
+  if (o.sugarMax > 0) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = (foods[j].p.v.sugar || 0) / (o.sugarMax * DOWN); A.push(row); ty.push(-1); b.push(1); }
   if (o.dayOn) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = 100 / o.day; A.push(row); ty.push(-1); b.push(1); }
   if (o.capOn) for (j = 0; j < n; j++) { row = new Float64Array(nv); row[j] = 100 / o.cap; A.push(row); ty.push(-1); b.push(1); }
   var wj = function (q) { return (weights ? weights[foods[q].pi] || 1 : 1) / 40; };
@@ -235,7 +272,6 @@ sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">'
   '<label><span><input type="checkbox" id="nuCapOn" checked> Most of any one food (g)</span><input id="nuCap" type="number" min="50" max="5000" step="50" value="500"></label>' +
   '<label><span><input type="checkbox" id="nuDayOn" checked> Most food in a day (g)</span><input id="nuDay" type="number" min="1500" max="12000" step="100" value="4000"></label>' +
   '<label><span><input type="checkbox" id="nuSugarOn"> Most sugar in a day (g)</span><input id="nuSugar" type="number" min="1" max="500" step="5" value="55"><span class="nnote">No official ceiling exists for sugar inside whole fruit; 25 to 50 g are the ceilings set for added sugar and juice.</span></label>' +
-  '<label><span><input type="checkbox" id="nuBlockOn"> Sugar kept from being absorbed by a sugar-slowing food, such as tea of fallen mulberry leaves (%)</span><input id="nuBlock" type="number" min="0" max="90" step="5" value="20"><span class="nnote">No measured figure exists; this is your own estimate. See Helpers and Pairings.</span></label>' +
   '</div></details>' +
   '<details class="ntg"><summary>Targets to reach (untick any you cover another way, such as vitamin D from sunlight)</summary><div id="nuTargets"></div></details>' +
   '<div class="nbtns"><button class="btn" id="nuGo" type="button">Build a combo</button><button class="btn" id="nuAgain" type="button">Another combo</button><button class="btn mini" id="nuBack" type="button" hidden>Put back the foods I left out</button></div>' +
@@ -261,7 +297,7 @@ function readOpt() {
   if (u !== opt.units) { var cur = +$n("nuKg").value || 0; $n("nuKg").value = Math.round(u === "u" ? cur * 2.20462 : cur / 2.20462); opt.units = u; $n("nuKgLab").textContent = u === "u" ? "Body weight (lb)" : "Body weight (kg)"; }
   var w = +$n("nuKg").value; if (opt.units === "u") w = w / 2.20462; opt.kg = isFinite(w) && w >= 30 && w <= 180 ? w : T.kg;
   opt.st = { E: $n("nuE").checked, S: $n("nuS").checked, Q: $n("nuQ").checked }; opt.nohaz = $n("nuHaz").checked; opt.wild = true; opt.capOn = $n("nuCapOn").checked; opt.dayOn = $n("nuDayOn").checked; opt.cap = num("nuCap", 50, 5000, 500); opt.day = num("nuDay", 1500, 12000, 4000);
-  opt.block = $n("nuBlockOn").checked ? num("nuBlock", 0, 90, 0) : 0; opt.sugarMax = $n("nuSugarOn").checked ? num("nuSugar", 1, 500, 0) : 0; opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
+  opt.sugarMax = $n("nuSugarOn").checked ? num("nuSugar", 1, 500, 0) : 0; opt.limits = $n("nuLim").checked; opt.next = $n("nuNext").checked;
   opt.off = {}; $n("nuTargets").querySelectorAll("input").forEach(function (i) { if (!i.checked) opt.off[i.dataset.t] = 1; });
 }
 function lede() {
@@ -344,8 +380,8 @@ function show(r) {
   // Rows that have a limit or a reference amount but no target to reach.
   if (T.max.ret) { var rp = 100 * r.tot.ret / T.max.ret; h += "<tr><td>" + LAB.ret[0] + "</td><td>" + fmt(r.tot.ret) + " µg</td><td>none: a limit only (" + fmt(T.max.ret) + " µg)</td><td>" + pctText(rp) + " of the limit</td><td>100%</td><td>" + bar(rp, 100, "lim", top) + "</td></tr>"; }
   Object.keys(T.ref || {}).forEach(function (c) {
-    var v = c === "sugar" ? r.tot.sugar * (1 - (opt.block || 0) / 100) : r.tot[c], p = 100 * v / T.ref[c];
-    h += "<tr><td>" + LAB[c][0] + (c === "sugar" && opt.block ? " absorbed" : "") + "</td><td>" + fmt(v) + " g</td><td>" + fmt(T.ref[c]) + (c === "sugar" ? " (a label reference for all sugars, fruit sugar included; not a limit)" : " (a label reference, not a need)") + "</td><td>" + pctText(p) + "</td><td>" + (c === "sugar" && opt.sugarMax ? pctText(100 * opt.sugarMax / T.ref[c]) + " (your ceiling)" : "none set") + "</td><td>" + bar(p, c === "sugar" && opt.sugarMax ? 100 * opt.sugarMax / T.ref[c] : null, "ref", top) + "</td></tr>"; });
+    var v = r.tot[c], p = 100 * v / T.ref[c];
+    h += "<tr><td>" + LAB[c][0] + "</td><td>" + fmt(v) + " g</td><td>" + fmt(T.ref[c]) + (c === "sugar" ? " (a label reference for all sugars, fruit sugar included; not a limit)" : " (a label reference, not a need)") + "</td><td>" + pctText(p) + "</td><td>" + (c === "sugar" && opt.sugarMax ? pctText(100 * opt.sugarMax / T.ref[c]) + " (your ceiling)" : "none set") + "</td><td>" + bar(p, c === "sugar" && opt.sugarMax ? 100 * opt.sugarMax / T.ref[c] : null, "ref", top) + "</td></tr>"; });
   h += "</tbody></table>";
   if (swing) h += '<p class="nnote"><b>Animal not chosen.</b> ' + anF.map(function (ch) { return esc_(ch.f.its[0].n); }).join(", ") + ' in this combo ' + (anF.length === 1 ? "uses" : "use") + ' the middle figure of all the wild animals measured. The second line in the Reached column shows where each total would land with the lowest and the highest animal measured. Choose the animal under "Animal found" above and the combo is worked out again from that animal\'s own figures.</p>';
   var off = Object.keys(opt.off); if (off.length) h += '<p class="nnote">Left unticked and not counted: ' + off.map(function (c) { return LAB[c][0]; }).join(", ") + ".</p>";
@@ -493,7 +529,7 @@ window.nutTips = function () {
     "#recBtn": "Recipes|Opens every recipe on this page. Each dish is made only from foods on it.",
     '.hbtn[data-p="4"]': "Completeness|What the list covers and where it is thin.",
     '.hbtn[data-p="1"]': "Verdicts|How green light, situational green light and your call were decided.",
-    '.hbtn[data-p="2"]': "Ratings|How availability, growing and microbe cost were scored.",
+    '.hbtn[data-p="2"]': "Ratings|How availability, who a food can feed and microbe cost were scored.",
     "#worldBtn": "Whole world|Zooms the map back out to show the whole world.",
     ".maplibregl-ctrl-zoom-in": "Zoom in|Brings the map closer.", ".maplibregl-ctrl-zoom-out": "Zoom out|Pulls the map back.",
     "#mproj [data-proj=globe]": "Round|Shows the map as a globe.", "#mproj [data-proj=mercator]": "Flat|Shows the map as a flat sheet.",
@@ -508,9 +544,8 @@ window.nutTips = function () {
     "#nuKg": "Body weight|Used to set the targets for the protein building blocks, which scale with body weight.",
     "#nuCap": "Most of any one food|No single food may exceed this amount, so a combo is not built on a huge pile of one thing.",
     "#nuDay": "Most food in a day|The whole combo may not weigh more than this.",
-    "#nuBlock": "Sugar a helper blocks|Your own estimate of the share of sugar a helper, such as a tea of fallen mulberry leaves, keeps from being absorbed. It lowers the energy counted from sugar, so more fruit fits.",
     "#nuSugar": "Sugar ceiling|An optional top limit on sugar for the day. Leave blank for none.",
-    "#nuCapOn": "Use this cap|Untick to ignore it.", "#nuDayOn": "Use this cap|Untick to ignore it.", "#nuSugarOn": "Use a sugar ceiling|Tick to keep the day's sugar under the figure in the box.", "#nuBlockOn": "Count a sugar-slowing food|Tick to take the share in the box off the sugar the body absorbs.", ".nmore > summary": "More settings|Opens the optional settings: units, amount caps and the two sugar settings.",
+    "#nuCapOn": "Use this cap|Untick to ignore it.", "#nuDayOn": "Use this cap|Untick to ignore it.", "#nuSugarOn": "Use a sugar ceiling|Tick to keep the day's sugar under the figure in the box.", ".nmore > summary": "More settings|Opens the optional settings: units, amount caps and the sugar ceiling.",
     "#nuHaz": "Safety warnings|Leaves out every food that carries a warning.",
     "#nuAnimal": "Animal found|The page's animal foods are parts of any animal found dead. Pick the animal, or its group, and its own measured figures are used in place of the middle figure across all animals.",
     "#nuLim": "Upper limits|Keeps each nutrient under the amount held to be safe every day. Untick to see combos without that guard.",
@@ -542,19 +577,22 @@ document.addEventListener("mouseout", function (e) {
 
 // The verdict box beside each food: hovering shows the reason written for that food.
 document.addEventListener("mouseover", function (e) {
-  var pl = e.target.closest && e.target.closest(".row > .pill"); if (!pl || pl.dataset.tip) return;
-  var row = pl.parentNode, note = row.querySelector(".note"), dg = row.querySelector(".dg"), k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
+  var pl = e.target.closest && e.target.closest(".row > summary > .pill"); if (!pl || pl.dataset.tip) return;
+  var row = pl.closest(".row"), note = row.querySelector(".note"), dg = row.querySelector(".dg"), k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
   var why = ((note && note.textContent.trim()) || "") + (dg ? " " + dg.textContent.trim() : "");
   if (!why && typeof TILETIP !== "undefined" && TILETIP[k]) why = TILETIP[k];
   pl.dataset.tip = pl.textContent.trim() + "|" + esc_(why || "No reason is written for this food.");
 }, true);
-// "+ Add" only makes sense once one food is being shown on the map by itself.
-(function () {
-  var st = document.createElement("style"); st.textContent = ".row .addb{display:none}body.selon .row .addb{display:inline-block}"; document.head.appendChild(st);
-  var upd = function () { document.body.classList.toggle("selon", state.sel.length > 0); };
-  document.addEventListener("click", function () { setTimeout(upd, 0); setTimeout(upd, 400); }); upd();
-})();
 // ---------- page furniture ----------
+// The map keys (zones, water, ground) stack in one corner so they never sit on top of each other.
+function keyHost() {
+  var h = document.getElementById("mapKeys");
+  if (!h) { h = document.createElement("div"); h.id = "mapKeys"; h.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;pointer-events:none"; document.getElementById("map").parentNode.appendChild(h);
+    var st = document.createElement("style"); st.textContent = "#mapKeys>div{pointer-events:auto}"; document.head.appendChild(st);
+    var fitK = function () { var k = document.getElementById("key"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60; h.style.maxHeight = Math.max(110, window.innerHeight - 56 - top - 10) + "px"; };
+    window.addEventListener("resize", fitK); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK(); }
+  return h;
+}
 // Plant hardiness zones: the world layer, and each plant's own zones on demand.
 (function () {
   var Z = N.Z; if (!Z || typeof map === "undefined") return;
@@ -565,17 +603,18 @@ document.addEventListener("mouseover", function (e) {
   // Zone colours: cold blue through teal and green to plum. No yellow or orange.
   var COL = ["#2b3a6b", "#2f4f86", "#33659c", "#3a7ba8", "#4590a8", "#53a1a1", "#62ab92", "#78b083", "#90ad7c", "#a49a86", "#a88596", "#9a6d93", "#7f5584"];
   function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
-  var RGB = COL.map(hex), mode = "all";
+  var RGB = COL.map(hex), mode = "all", zoff = {};
   // Map tiles drawn on the spot from the zone grid, so the layer works on the globe and the flat map alike.
   function tile(md, z, x, y) {
     var S = 256, n = Math.pow(2, z), px = new Uint8ClampedArray(S * S * 4), lo = 0, hi = 0;
-    if (md !== "all") { var q = md.split("-"); lo = +q[1]; hi = +q[2]; }
+    var all = md === "all" || md.charAt(0) === "z", mask = md.charAt(0) === "z" ? +md.slice(2) : 8191;
+    if (!all) { var q = md.split("-"); lo = +q[1]; hi = +q[2]; }
     for (var j = 0; j < S; j++) {
       var my = Math.PI * (1 - 2 * (y * S + j + 0.5) / (S * n)), lat = Math.atan(Math.sinh(my)) * 180 / Math.PI, r = Math.min(H - 1, Math.max(0, Math.floor((90 - lat) / 0.25)));
       for (var i = 0; i < S; i++) {
         var lon = (x * S + i + 0.5) / (S * n) * 360 - 180, c = Math.min(W - 1, Math.max(0, Math.floor((lon + 180) / 0.25))), v = val[(r * W + c) * 4]; if (!v) continue;
         var o = (j * S + i) * 4;
-        if (md === "all") { var k = RGB[Math.floor((v - 1) / 2)]; px[o] = k[0]; px[o + 1] = k[1]; px[o + 2] = k[2]; px[o + 3] = 255; }
+        if (all) { var zi = Math.floor((v - 1) / 2); if (!(mask >> zi & 1)) continue; var k = RGB[zi]; px[o] = k[0]; px[o + 1] = k[1]; px[o + 2] = k[2]; px[o + 3] = 255; }
         else if (v >= lo && v <= hi) { px[o] = 191; px[o + 1] = 227; px[o + 2] = 242; px[o + 3] = 255; }
       }
     }
@@ -600,8 +639,8 @@ document.addEventListener("mouseover", function (e) {
     } catch (e) {}
   }
   var on = false, food = null, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
-  key.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf";
-  document.getElementById("map").parentNode.appendChild(key);
+  key.style.cssText = "max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
+  keyHost().appendChild(key);
   var ABOUT = "A zone is set by the coldest night of the year, averaged over 1991 to 2020. Zone 1 is colder than −46 °C (−50 °F); each zone after it is 10 °F (about 5.6 °C) warmer, up to zone 13, above 16 °C (60 °F). A plant's zones are where it can live through the winter; it does not mean it grows there now.";
   function paintKey() {
     var h = "";
@@ -609,31 +648,36 @@ document.addEventListener("mouseover", function (e) {
       var z = Z.f[food.b];
       h += '<b style="display:block;color:#f0ece4">' + esc_(food.n) + ": zones " + z[0] + (z[1] > z[0] ? "–" + z[1] : "") + "</b>" + (z[3] === "k" ? "Killed by cold below about " + z[4] + " \u00b0C (" + Math.round(z[4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + z[0] + " up. " : "Shown in pale blue where the coldest night of the year falls in these zones. ") + ABOUT;
     } else if (on) {
-      h += '<b style="display:block;color:#f0ece4">Plant hardiness zones</b><div style="display:flex;gap:2px;margin:5px 0">' + COL.map(function (c, i) { return '<span style="flex:1;text-align:center;background:' + c + ';color:#eef;font-size:11px;padding:1px 0">' + (i + 1) + "</span>"; }).join("") + "</div>" + ABOUT;
+      h += '<b style="display:block;color:#f0ece4">Plant hardiness zones</b><div style="display:flex;gap:2px;margin:5px 0">' + COL.map(function (c, i) { var off = zoff[i + 1]; return '<button type="button" class="zsw" data-z="' + (i + 1) + '" aria-pressed="' + !off + '" data-tip="Zone ' + (i + 1) + "|Coldest night of the year " + (i === 0 ? "colder than " + zoneLow(2) : i === 12 ? "warmer than " + zoneLow(13) : "between " + zoneLow(i + 1) + " and " + zoneLow(i + 2)) + '. Click to take this zone off the map, or to put it back." style="flex:1;text-align:center;cursor:pointer;font:inherit;font-size:11px;padding:1px 0;border-radius:2px;border:1px solid ' + (off ? "#3a4a5c" : c) + ";background:" + (off ? "transparent" : c) + ";color:" + (off ? "#77808c" : "#eef") + '">' + (i + 1) + "</button>"; }).join("") + '</div><p style="margin:0 0 5px">Click a number to take that zone off the map or put it back. <button class="mapb" type="button" id="zoneEvery" style="margin:0 0 0 4px" data-tip="All zones|Shows all thirteen zones.">All</button> <button class="mapb" type="button" id="zoneNone" style="margin:0" data-tip="No zones|Clears every zone, so you can switch on only the ones you want.">None</button></p>' + ABOUT;
     }
     key.hidden = !h; if (h) key.innerHTML = h + '<p style="margin:6px 0 0"><button class="mapb" type="button" id="zoneOff" style="margin:0">Take off the map</button></p>';
   }
   function zoneLow(z) { var f = -60 + (z - 1) * 10, c = (f - 32) * 5 / 9; return Math.round(c) + " °C (" + f + " °F)"; }
   function show() {
     if (food) { var z = Z.f[food.b]; setLayer("f-" + (2 * z[0] - 1) + "-" + 2 * z[1], 0.62); }
-    else setLayer(on ? "all" : null, 0.55);
+    else { var mk = 0; for (var zz = 1; zz <= 13; zz++) if (!zoff[zz]) mk |= 1 << (zz - 1); setLayer(on ? (mk === 8191 ? "all" : "z-" + mk) : null, 0.55); }
     paintKey(); mark();
   }
   // A switch for the world layer, in the Basemap and globe box.
   var tr = document.querySelector("#tr .kbody");
-  if (tr) { var l = document.createElement("label"); l.style.cssText = "display:flex;gap:6px;align-items:center;flex:1 1 100%;margin-top:6px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. Each food with a known range has a Zones button that shows only its own zones."; tr.appendChild(l); tr.style.flexWrap = "wrap";
+  if (tr) { var l = document.createElement("label"); l.style.cssText = "display:flex;gap:6px;align-items:center;flex:1 1 100%;margin-top:6px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; tr.appendChild(l); tr.style.flexWrap = "wrap";
     document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; food = null; show(); }); }
-  key.addEventListener("click", function (e) { if (e.target.id === "zoneOff") { on = false; food = null; var c = document.getElementById("zoneAll"); if (c) c.checked = false; show(); } });
+  key.addEventListener("click", function (e) {
+    var sw = e.target.closest && e.target.closest(".zsw");
+    if (sw) { var zn = +sw.dataset.z; if (zoff[zn]) delete zoff[zn]; else zoff[zn] = 1; if (typeof hideTip === "function") hideTip(); show(); return; }
+    if (e.target.id === "zoneEvery") { zoff = {}; show(); return; }
+    if (e.target.id === "zoneNone") { for (var q = 1; q <= 13; q++) zoff[q] = 1; show(); return; }
+    if (e.target.id === "zoneOff") { on = false; food = null; var c = document.getElementById("zoneAll"); if (c) c.checked = false; show(); } });
   function mark() { document.querySelectorAll(".zoneb").forEach(function (b) { var o = food && b.dataset.b === food.b; b.classList.toggle("on", !!o); b.textContent = o ? "Zones on map" : "Show these zones"; }); }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".zoneb"); if (!b) return; e.stopPropagation();
+    var b = e.target.closest && e.target.closest(".zoneb"); if (!b) return; e.stopPropagation(); e.preventDefault();
     food = food && food.b === b.dataset.b ? null : { b: b.dataset.b, n: b.dataset.n }; show();
   }, true);
   window.zoneRow = function (it) {
     var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
     var ann = /annual/i.test(z[2]) && !/perennial/i.test(z[2]);
     var txt = z[3] === "k" ? "Hardiness zones " + z[0] + " and warmer" : "Hardiness zones " + z[0] + (z[1] > z[0] ? "–" + z[1] : "");
-    return '<div class="zrow"><span data-tip="Hardiness zones|Where the coldest winter night lets this plant live through the winter.' + (ann ? " It is an annual, which lives one season, so these are the zones it can be grown in." : "") + '">' + txt + (ann ? " (an annual)" : "") + '</span> <button class="mapb zoneb" type="button" data-b="' + esc_(b) + '" data-n="' + esc_(it.n) + '" data-tip="Zones on the map|Shades the places whose coldest winter night falls in this plant&#39;s zones.">Show these zones</button></div>';
+    return '<span class="zrow"><span data-tip="Hardiness zones|Where the coldest winter night lets this plant live through the winter.' + (ann ? " It is an annual, which lives one season, so these are the zones it can be propagated in." : "") + '">' + txt + (ann ? " (an annual)" : "") + '</span> <button class="mapb zoneb" type="button" data-b="' + esc_(b) + '" data-n="' + esc_(it.n) + '" data-tip="Zones on the map|Shades the places whose coldest winter night falls in this plant&#39;s zones.">Show these zones</button></span>';
   };
   map.on("styledata", function () { if (map.getLayer("zones")) try { map.moveLayer("zones"); } catch (e) {} });
   if (typeof render === "function") render();
@@ -678,6 +722,36 @@ document.addEventListener("mouseover", function (e) {
   if (typeof map === "undefined") return;
   var SRC = "https://tiles.openfreemap.org/planet", on = { fresh: false, sea: false }, MIN = N.MIN || {};
   Object.keys(MIN).forEach(function (f) { on["m:" + f] = false; });
+  // World areas for three of the not-alive foods, drawn from one small grid (1/8 degree a pixel):
+  // bit 1 limestone-type rock, bit 2 salt-bearing rock, bit 4 clay-rich soil.
+  var ROCKBIT = { "Slaked lime (cal)": 1, "Rock salt": 2, "Edible clay": 4 }, ROCKCOL = { 1: [176, 122, 152], 2: [244, 241, 232], 4: [125, 79, 58] }, rockVal = null, rockWait = [];
+  if (N.ROCK) {
+    var rimg = new Image();
+    rimg.onload = function () { var c = document.createElement("canvas"); c.width = 2880; c.height = 1440; var g = c.getContext("2d"); g.drawImage(rimg, 0, 0); rockVal = g.getImageData(0, 0, 2880, 1440).data; rockWait.forEach(function (f) { f(); }); rockWait = []; };
+    rimg.src = "data:image/png;base64," + N.ROCK;
+    var rockTile = function (bit, z, x, y) {
+      var S = 256, n = Math.pow(2, z), px = new Uint8ClampedArray(S * S * 4), col = ROCKCOL[bit];
+      for (var j = 0; j < S; j++) {
+        var my = Math.PI * (1 - 2 * (y * S + j + 0.5) / (S * n)), lat = Math.atan(Math.sinh(my)) * 180 / Math.PI, r = Math.min(1439, Math.max(0, Math.floor((90 - lat) * 8)));
+        for (var i = 0; i < S; i++) {
+          var lon = (x * S + i + 0.5) / (S * n) * 360 - 180, c = Math.min(2879, Math.max(0, Math.floor((lon + 180) * 8)));
+          if (!(rockVal[(r * 2880 + c) * 4] & bit)) continue;
+          var o = (j * S + i) * 4; px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = 255;
+        }
+      }
+      var cv = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(S, S) : Object.assign(document.createElement("canvas"), { width: S, height: S });
+      cv.getContext("2d").putImageData(new ImageData(px, S, S), 0, 0);
+      if (cv.convertToBlob) return cv.convertToBlob({ type: "image/png" }).then(function (b) { return b.arrayBuffer(); });
+      return new Promise(function (res) { cv.toBlob(function (b) { b.arrayBuffer().then(res); }, "image/png"); });
+    };
+    try {
+      maplibregl.addProtocol("rocktile", function (p) {
+        var m = /^rocktile:\/\/(\d+)\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
+        var go = function () { return rockTile(+m[1], +m[2], +m[3], +m[4]).then(function (d) { return { data: d }; }); };
+        return rockVal ? go() : new Promise(function (res) { rockWait.push(function () { go().then(res); }); });
+      });
+    } catch (e) {}
+  }
   var LAYERS = {
     fresh: [
       { id: "wat-fresh", type: "fill", "source-layer": "water", filter: ["match", ["get", "class"], ["lake", "river", "pond"], true, false], paint: { "fill-color": "#7cb8dc", "fill-opacity": 0.85 } },
@@ -690,11 +764,16 @@ document.addEventListener("mouseover", function (e) {
   var NOTE = { fresh: "<b>Fresh water</b>Every lake, river, stream, pond and drinking-water tap mapped in OpenStreetMap, in pale blue, down to street level. Water from the open ground may need making safe before drinking.",
     sea: "<b>The sea</b>Sea salt can be made from any sea water, shown in blue. Salt is left behind as the water dries off in the sun or over a fire." };
   var key = document.createElement("div"); key.id = "watKey"; key.hidden = true;
-  key.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;max-width:300px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf";
-  document.getElementById("map").parentNode.appendChild(key);
+  key.style.cssText = "max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
+  keyHost().appendChild(key);
   function ensure() {
     Object.keys(MIN).forEach(function (f, i) {
-      var id = "min" + i, k = "m:" + f;
+      var id = "min" + i, k = "m:" + f, bit = N.ROCK && ROCKBIT[f], rid = "rock" + bit;
+      if (bit) {
+        if (on[k] && !map.getSource(rid)) map.addSource(rid, { type: "raster", tiles: ["rocktile://" + bit + "/{z}/{x}/{y}"], tileSize: 256, maxzoom: 7 });
+        if (on[k] && !map.getLayer(rid)) map.addLayer({ id: rid, type: "raster", source: rid, paint: { "raster-opacity": 0.8, "raster-resampling": "nearest", "raster-fade-duration": 0 } });
+        else if (map.getLayer(rid)) { map.setLayoutProperty(rid, "visibility", on[k] ? "visible" : "none"); if (on[k]) map.moveLayer(rid); }
+      }
       if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: { type: "FeatureCollection", features: MIN[f].map(function (c) { return { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } }; }) } });
       if (!map.getLayer(id)) map.addLayer({ id: id, type: "circle", source: id, layout: { visibility: on[k] ? "visible" : "none" },
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.2, 8, 4, 14, 6], "circle-color": "#e3ddd0", "circle-stroke-color": "#3b3a45", "circle-stroke-width": 0.8, "circle-opacity": 0.9 } });
@@ -709,23 +788,29 @@ document.addEventListener("mouseover", function (e) {
   function paintKey() {
     var ks = Object.keys(on).filter(function (k) { return on[k]; });
     key.hidden = !ks.length;
-    key.innerHTML = ks.map(function (k) { if (k.slice(0, 2) === "m:") { var f = k.slice(2); return '<p style="margin:0 0 6px"><b style="display:block;color:#f0ece4">' + esc_(f) + "</b>" + MIN[f].length.toLocaleString() + " known deposits where it " + (f === "Slaked lime (cal)" ? "can be made from limestone" : "is found in the ground") + ", as pale dots. The record is thorough for the United States and thin elsewhere, so most places outside it are missing.</p>"; } return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
+    var MTXT = {
+      "Slaked lime (cal)": ["Slaked lime is made by burning limestone and wetting it.", "Shaded plum: limestone and chalk at the surface, across the whole world.", "known limestone deposits and quarries"],
+      "Rock salt": ["", "Shaded white: rock left by dried-up seas, across the whole world. It holds rock salt, and gypsum too, so not every shaded place has salt.", "known rock salt deposits, salt mines, salt flats and salt lakes"],
+      "Edible clay": ["", "Shaded brown: soil that is at least 35% clay just below the surface, across the whole world. This is clay-rich soil of any kind, not only the clays people eat.", "known clay deposits and pits"],
+      "Baking soda and natron": ["", "", "known deposits and soda lakes. No world map of where soda minerals lie was found, so there is no shading"]
+    };
+    key.innerHTML = ks.map(function (k) { if (k.slice(0, 2) === "m:") { var f = k.slice(2), t = MTXT[f] || ["", "", "known deposits"]; return '<p style="margin:0 0 6px"><b style="display:block;color:#f0ece4">' + esc_(f) + "</b>" + (t[0] ? t[0] + " " : "") + (N.ROCK && t[1] ? t[1] + " " : "") + "Dots: " + MIN[f].length.toLocaleString() + " " + t[2] + ". The dots are a partial record" + (MIN[f].filter(function (c) { return c[0] > -170 && c[0] < -65 && c[1] > 18 && c[1] < 72; }).length * 2 > MIN[f].length ? ", fullest for the United States" : "") + (N.ROCK && t[1] ? "; the shading is the worldwide picture" : "") + ".</p>"; } return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
       '<button class="mapb" type="button" id="watOff" style="margin:0">Take off the map</button>';
   }
   function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); }
   key.addEventListener("click", function (e) { if (e.target.id === "watOff") Object.keys(on).forEach(function (k) { setOn(k, false); }); });
-  map.on("styledata", function () { if (on.fresh || on.sea) try { ensure(); } catch (e) {} });
+  map.on("styledata", function () { if (Object.keys(on).some(function (k) { return on[k]; })) try { ensure(); } catch (e) {} });
   var WHICH = { "Water": "fresh", "Sea salt": "sea", "Fleur de sel": "sea", "Sel gris": "sea", "Solar sea salt": "sea" };
   function mark() {
     document.querySelectorAll(".row .c1 .nm").forEach(function (nm) {
       var t = nm.textContent.trim(), k = WHICH[t] || (MIN[t] ? "m:" + t : ""); if (!k) return;
-      var c1 = nm.parentNode, b = c1.querySelector(".watb");
+      var row = nm.closest(".row"), c1 = (row && row.querySelector(".fbtn")) || nm.parentNode, b = c1.querySelector(".watb");
       if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "mapb watb"; b.dataset.wat = k; c1.appendChild(b); }
       b.textContent = on[k] ? "On map" : "Map"; b.classList.toggle("on", on[k]);
-      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : k === "sea" ? "Map|Shows the sea, which sea salt can be made from." : "Map|Shows the known deposits where it is found in the ground.";
+      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : k === "sea" ? "Map|Shows the sea, which sea salt can be made from." : "Map|Shows where it lies in the ground across the world, with dots on the known deposits.";
     });
   }
-  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".watb"); if (!b) return; e.stopPropagation(); setOn(b.dataset.wat, !on[b.dataset.wat]); }, true);
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".watb"); if (!b) return; e.stopPropagation(); e.preventDefault(); setOn(b.dataset.wat, !on[b.dataset.wat]); }, true);
   var lst = document.getElementById("lst"), t = 0;
   if (lst) new MutationObserver(function () { if (!t) t = requestAnimationFrame(function () { t = 0; mark(); }); }).observe(lst, { childList: true, subtree: true });
   window.nutWater = setOn;
