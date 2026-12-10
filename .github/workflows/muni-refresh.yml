@@ -12,6 +12,7 @@ on:
   push:
     paths:
       - "tools/build_muni.py"
+      - "tools/hand_sites.json"
       - "tools/check_muni_build.py"
       - ".github/workflows/muni-refresh.yml"
 

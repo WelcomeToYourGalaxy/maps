@@ -1060,6 +1060,133 @@ def build_osm():
         b.put(q, rec)
     return b
 
+# ---------------------------------------------------------------- read by hand
+
+def build_hand():
+    """Countries and regions whose site no other source here reaches, each
+    read by hand from the government's own portal and listed with the date
+    it was checked in `tools/hand_sites.json`. Nothing is recalled: a site
+    goes in that file only after it has been opened, or confirmed from pages
+    the site itself serves. A place that has since been given a website on
+    Wikidata is skipped, so the live value stands."""
+    rows = json.load(open(os.path.join(HERE, "hand_sites.json")))
+    ids = sorted(k for k in rows if re.fullmatch(r"Q\d+", k))
+    st = {}
+    for i in range(0, len(ids), 300):
+        q = PRE + """SELECT ?x (SAMPLE(?i) AS ?iso) (COUNT(?w) AS ?nw) WHERE { VALUES ?x { %s }
+          FILTER NOT EXISTS { ?x wdt:P576 ?d }
+          { ?x wdt:P298 ?i } UNION { ?x wdt:P17 ?c . ?c wdt:P298 ?i } OPTIONAL { ?x wdt:P856 ?w } } GROUP BY ?x""" % " ".join("wd:" + x for x in ids[i:i+300])
+        for r in _post(WDQS, q, 90):
+            st[r["x"]["value"].rsplit("/", 1)[-1]] = (r["iso"]["value"], int(r["nw"]["value"]))
+    b = Build("HND", "Read by hand from the government's own portal")
+    b.world = set()
+    for q in ids:
+        if q not in st: b.dropped_nocode += 1; continue
+        iso, nw = st[q]
+        if nw: b.dropped_nocontact += 1; continue
+        b.world.add(iso)
+        b.put(q, {"u": rows[q]["u"]})
+    return b
+
+# ---------------------------------------------------------------- the town hall inside the boundary
+
+OTH_Q = """PREFIX ok: <https://osm2rdf.cs.uni-freiburg.de/rdf/key#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX sj: <https://qlever.cs.uni-freiburg.de/spatialSearch/>
+SELECT ?q ?th ?w ?tn ?tt WHERE {
+  ?b osmkey:boundary "administrative" ; osmkey:admin_level %d ; ok:wikidata ?q ; geo:hasGeometry/geo:asWKT ?bg .
+  SERVICE sj: { _:c sj:algorithm sj:libspatialjoin ; sj:left ?bg ; sj:right ?tg ;
+                    sj:joinType sj:contains ; sj:payload sj:all .
+    { ?th osmkey:amenity "townhall" ; osmkey:website ?w ; geo:hasGeometry/geo:asWKT ?tg .
+      OPTIONAL { ?th osmkey:name ?tn } OPTIONAL { ?th <https://www.openstreetmap.org/wiki/Key:townhall:type> ?tt } } } }"""
+# a town hall that says it belongs to a level above the municipality
+OTH_HIGH_TYPE = {"district", "county", "province", "annex", "ward", "suburb",
+                 "arrondissement", "borough", "regional"}
+OTH_HIGH_NAME = re.compile(r"район|rayon|district|county|kreis|comarca|provinc|okrug|округ|област|"
+                           r"oblast|regional|région|departament", re.I)
+# words in a place's name that say what it is rather than which one it is
+OTH_GENERIC = {"municipality", "municipio", "commune", "gemeinde", "city", "town", "village",
+               "rural", "urban", "settlement", "township", "selskoe", "gorodskoe",
+               "posselenije", "poselenie", "comuna", "municipal", "county", "borough"}
+
+def build_townhall():
+    """Worldwide. The website on the town hall (`amenity=townhall`) that
+    stands inside a municipality's boundary, for municipalities with no
+    website on Wikidata. The boundary names its own Wikidata item, and
+    QLever's planet index does the containment test, so the join is a
+    published id plus a point inside a polygon: nothing is matched by name.
+
+    Round thirty measured it: 22,177 town halls with a website stand inside
+    a municipality's boundary, and Wikidata already holds a site for 18,718
+    of those municipalities, so this reaches several hundred places rather
+    than tens of thousands.
+
+    Every record has to pass all of these:
+    - the town hall goes to the deepest boundary around it whose item
+      Wikidata classes as a municipality (Q15284), so a district's
+      boundary never takes the town hall of a town inside it;
+    - the municipality is live and has no website on Wikidata;
+    - the town hall does not say it belongs to a level above (`townhall:type`
+      district, county, annex…, or a name such as "district administration");
+    - every such town hall inside the municipality gives the same host;
+    - the check, which the join never touches: a word of the place's own
+      name, four letters or more, is in the host or in the town hall's name.
+      Round thirty: 762 kept, 242 failed it — a gardening cooperative tagged
+      as a town hall was one."""
+    rows = []
+    for lvl in (4, 5, 6, 7, 8, 9, 10):
+        for r in _post(OSM_EP, OTH_Q % lvl, 900):
+            rows.append({"lvl": lvl, **{k: r[k]["value"] for k in r}})
+        time.sleep(1)
+    print(f"    {len(rows):,} pairs of a boundary and a town hall with a website inside it")
+    qs = sorted({r["q"].rsplit("/", 1)[-1] for r in rows})
+    info = {}
+    for i in range(0, len(qs), 250):
+        q = PRE + """SELECT ?x (SAMPLE(?m_) AS ?m) (SAMPLE(?i_) AS ?iso) (SAMPLE(?w_) AS ?w) (SAMPLE(?d_) AS ?d)
+          (GROUP_CONCAT(DISTINCT ?l_; separator="\u0001") AS ?ls) WHERE { VALUES ?x { %s }
+          OPTIONAL { ?x wdt:P31/wdt:P279* wd:Q15284 . BIND(1 AS ?m_) }
+          OPTIONAL { ?x wdt:P17 ?c . ?c wdt:P298 ?i_ } OPTIONAL { ?x wdt:P856 ?w_ } OPTIONAL { ?x wdt:P576 ?d_ }
+          OPTIONAL { ?x rdfs:label ?l_ } } GROUP BY ?x""" % " ".join("wd:" + x for x in qs[i:i+250])
+        for r in _post(WDQS, q, 120):
+            info[r["x"]["value"].rsplit("/", 1)[-1]] = {
+                "m": "m" in r, "iso": r.get("iso", {}).get("value", ""),
+                "w": "w" in r, "d": "d" in r, "ls": r.get("ls", {}).get("value", "").split("\u0001")}
+        time.sleep(1)
+    deepest = {}
+    for r in rows:
+        q = r["q"].rsplit("/", 1)[-1]
+        if not info.get(q, {}).get("m"): continue
+        deepest.setdefault(r["th"], []).append((r["lvl"], q, r))
+    at = {}
+    for th, c in deepest.items():
+        lv = max(x[0] for x in c)
+        here = {x[1] for x in c if x[0] == lv}
+        if len(here) != 1: continue
+        at.setdefault(here.pop(), []).append(next(x[2] for x in c if x[0] == lv))
+    host = lambda u: re.sub(r"^(https?://)?(www\.)?", "", u.strip().lower()).split("/")[0]
+    b = Build("OTH", "OpenStreetMap contributors (ODbL), the website on the town hall inside this place's boundary")
+    b.world = set()
+    unnamed = 0
+    for q, ths in at.items():
+        i = info[q]
+        if i["d"] or i["w"] or not i["iso"]: b.dropped_nocode += 1; continue
+        ths = [r for r in ths if r.get("tt", "") not in OTH_HIGH_TYPE and not OTH_HIGH_NAME.search(r.get("tn", ""))]
+        if not ths: b.dropped_nocontact += 1; continue
+        if len({host(r["w"]) for r in ths}) != 1: b.dropped_ambig_item += 1; continue
+        u = sorted({r["w"].strip() for r in ths}, key=len)[0]
+        if not re.match(r"https?://", u, re.I): u = "https://" + u.lstrip("/")
+        # an encyclopedia article about the place is not its government's site
+        if re.search(r"(^|\.)(wikipedia|wikidata|wikimedia)\.org$", host(u)): b.dropped_nocontact += 1; continue
+        toks = {t for l in i["ls"] for t in fold(l).split() if len(t) >= 4} - OTH_GENERIC
+        h = fold(host(u)).replace(" ", ""); names = " ".join(fold(r.get("tn", "")) for r in ths)
+        if not any(t in h or t in names or (len(t) >= 6 and t[:5] in h) for t in toks):
+            unnamed += 1; continue
+        b.world.add(i["iso"])
+        b.put(q, {"u": u})
+    print(f"    {len(b.rec):,} kept; {unnamed:,} left out because neither the host nor the town hall carries the place's name")
+    return b
+
 # ---------------------------------------------------------------- a government body's own site
 
 WDG_LANGS = '"en","es","fr","pt","de","it","nl","ru","pl","tr","id"'
@@ -1146,6 +1273,8 @@ COUNTRIES = {
     "BRA": ("Brazil", build_brazil),
     "WDG": ("worldwide — the website of a place's own government body", build_wdgov),
     "OSM": ("worldwide — OpenStreetMap boundary tags", build_osm),
+    "HND": ("worldwide — countries and regions, read by hand from each government's portal", build_hand),
+    "OTH": ("worldwide — the website on the town hall inside a municipality's boundary", build_townhall),
 }
 
 FIELDS = {
@@ -1163,7 +1292,7 @@ FIELDS = {
     "src": "which register the record came from",
 }
 
-FILLS = ("OSM", "WDG")      # highest first; anything else is a register
+FILLS = ("HND", "OSM", "OTH", "WDG")      # highest first; anything else is a register
 COUNTRIES_SRC = {}          # source key -> the `src` string its records carry
 
 def write_shards(builds, out, merge=False):
@@ -1176,7 +1305,12 @@ def write_shards(builds, out, merge=False):
         # and replace only the ones built this run, recognised by the
         # source name each record carries in `src`
         old_idx = json.load(open(os.path.join(out, "index.json")))
-        redo = set(old_idx.get("registers", {}).get(b.iso3) for b in builds) | set(b.src for b in builds)
+        # A source merged for the first time has no entry in the old index,
+        # and the empty value that lookup gives must not join the set: every
+        # record with no `us` would match it and lose its website. Round
+        # thirty's first --merge of a new source did exactly that to 39,700
+        # register websites before the chart caught it.
+        redo = {x for x in (old_idx.get("registers", {}).get(b.iso3) for b in builds) if x} | {b.src for b in builds}
         for k in range(SHARDS):
             p = os.path.join(out, f"{k}.json")
             if os.path.exists(p):
@@ -1202,7 +1336,8 @@ def write_shards(builds, out, merge=False):
             if was and "u" in was and "u" not in rec and (is_fill(was) or was.get("us")):
                 rec = dict(rec, u=was["u"], us=was.get("us") or was["src"])
             sh[qid] = rec
-    # Then the two worldwide fills, OpenStreetMap before the government-body
+    # Then the worldwide fills: the hand-read list, OpenStreetMap's boundary
+    # tags, its town halls, then the government-body
     # one. A fill writes a record only where there is none, and otherwise
     # adds its website to a record that has no website.
     for b in sorted((b for b in builds if b.iso3 in FILLS), key=lambda b: FILLS.index(b.iso3)):
