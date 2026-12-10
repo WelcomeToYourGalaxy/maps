@@ -168,6 +168,44 @@ one grey pixel per 0.25 degrees, value = USDA half zone (1 = 1a ... 26 = 13b), 0
 Plants for a Future's genus search lists (pfaf.org/user/DatabaseSearhResult.aspx?LatinName=<genus>), else FAO
 EcoCrop's killing temperature at rest (KTMPR, github.com/OpenCLIM/ecocrop) as "this zone and warmer".
 The page draws the zone layer as tiles made in the browser (protocol `zonetile://`), so it works on the globe.
-`minerals/make_minerals.py mrds.csv` takes salt, soda, limestone and clay deposits from the USGS Mineral Resources
-Data System (mrds-csv.zip); Map buttons on those rows show them. The record is mostly United States.
+`minerals/make_minerals.py` (see the next section) makes the dots and shaded areas behind the Map buttons on rock salt,
+baking soda, slaked lime and edible clay.
 Water's Map button shows OpenStreetMap fresh water (OpenFreeMap tiles); the sea salts show the sea.
+
+## Ratings from the records, food bars, zone switches, world ground layers (changed)
+
+The page no longer shows an "ease and speed of growing" rating. The second digit of each row's seven-digit rating
+string is still there, because other sessions add rows in that shape, but nothing reads it.
+
+`panel.js` now works out two ratings itself when the page loads, for every food with records on the map, so a food
+added later is rated by the same rule (foods with no records keep the digits typed on their row):
+- Availability: 3 = recorded in 100 or more map squares in three or more of the six parts of the world
+  (`regions.json`); 2 = 25 or more squares; 1 = fewer. A situational food is always 1.
+- Who it can feed: points (up to 7) from map squares (300+ = 3, 100+ = 2, 25+ = 1), months in season (6+ = 2,
+  3 to 5 = 1), keeps when dried or ground to meal (1), and energy per 100 g (100 kcal or more = 1, under 30 = minus 1).
+  Strong takes 3, 4, 5, 6 points for one person, family, community, beyond; possible takes 1, 2, 3, 4.
+  A situational food is never above possible for one person. Each food's own points are listed under
+  "Who it can feed" on its row. Records per square were tried as a measure of how common a food is and dropped:
+  they follow how many people use the recording apps, not how many plants there are.
+  Not counted, because no worldwide figures were found: yield per plant, and what animals take first.
+
+`seasons/make_seasons.py PAGE` fetches the months: iNaturalist observations annotated "fruits or seeds" (fruit
+categories) or "flowers" (flower, pollen and nectar categories), and GBIF records by month for mushrooms, each for the
+half of the world (north or south of the equator) where the food has more map squares. It writes `seasons/seasons.json`
+and skips names already there, so it can be stopped and run again. It takes about an hour from empty. `apply_nutrition.py`
+embeds it as `N.S`: a month counts when it holds at least half the records of the busiest month; names with fewer
+than 40 dated records are left out and show "season not known". Run it again after new foods are added.
+
+Each food in the list is now a closed bar (name, Latin name and part, verdict, Map and + Add buttons) that opens to
+its details; "Open foods" in the menu opens them all. "+ Add" is always shown. The hardiness-zone line sits beside the
+region line. The zone key on the map has one button per zone to switch it off or on, plus All and None.
+
+`minerals/make_minerals.py mrds.csv minfac.csv whymap_karst__v1_poly.shp clay_15-30cm_mean_5000.tif` now joins:
+USGS MRDS deposits (mostly United States), USGS mineral operations outside the United States (minfac), Wikidata places
+typed as salt mine, salt pan, salt dome, salt deposit, salt lake, soda lake or limestone quarry (`--wikidata` refreshes
+`wikidata_sites.json`), and two world layers written to `minerals/rocks.png` (1/8 degree a pixel; bit 1 limestone-type
+rock and bit 2 salt-bearing rock from the World Karst Aquifer Map, BGR/IAH/KIT/UNESCO 2017; bit 4 soil that is 35% clay
+or more at 15 to 30 cm from SoilGrids 2.0). The page draws the grid as shaded areas under the dots (`rocktile://`).
+No world layer was found for soda minerals, so baking soda and natron has dots only.
+
+The calculator's "share of sugar a helper blocks" setting and its paragraph in Helpers and Pairings are gone.

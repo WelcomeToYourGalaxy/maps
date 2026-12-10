@@ -132,6 +132,29 @@ def zone_data(html):
     return {"png": base64.b64encode(open(zp, "rb").read()).decode(), "f": {b: v for b, v in fz.items() if b in have}}
 
 
+def season_data():
+    """Months each food is in season (seasons/seasons.json, made by seasons/make_seasons.py), cut down to what the
+    page shows: {"Name|kind": [month bits, records counted, "N" or "S"]}. A month counts when it holds at least half
+    as many records as the busiest month. Names with fewer than 40 dated records are left out as not known."""
+    fp = os.path.join(HERE, "seasons", "seasons.json")
+    if not os.path.exists(fp):
+        return {}
+    out = {}
+    for k, (n, c, hemi, _kind) in json.load(open(fp)).items():
+        if n < 40:
+            continue
+        pk = max(c)
+        out[k] = [sum(1 << i for i, x in enumerate(c) if x * 2 >= pk), n, hemi]
+    return out
+
+
+def rock_data():
+    """World grid of limestone-type rock, salt-bearing rock and clay-rich soil (minerals/rocks.png)."""
+    import base64
+    fp = os.path.join(HERE, "minerals", "rocks.png")
+    return base64.b64encode(open(fp, "rb").read()).decode() if os.path.exists(fp) else ""
+
+
 def page_rows(html):
     i = html.index("[", html.index("const DATA"))
     rows, _ = json.JSONDecoder().raw_decode(html, i)
@@ -173,7 +196,7 @@ def main():
          "A": [[rows_.index(a["row"]), a["name"], a["latin"], groups_.index(a["group"]), subs_.index(a["sub"]), a["use"], a["note"], a["n"]] for a in an]}
     data = {"codes": [n["code"] for n in ref["nutrients"]], "labels": {n["code"]: [n["label"], n["unit"]] for n in ref["nutrients"]},
             "T": {"energy": targets["energy_kcal"], "kg": targets["body_kg"], "min": targets["min"], "perkg": targets["min_per_kg"], "max": targets["max"]},
-            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D, "Z": zone_data(html), "MIN": json.load(open(os.path.join(HERE, "minerals", "minerals.json"))) if os.path.exists(os.path.join(HERE, "minerals", "minerals.json")) else {},
+            "reg": regions, "P": P, "M": M, "fallback": ref.get("fallback", []), "D": D, "Z": zone_data(html), "S": season_data(), "ROCK": rock_data(), "MIN": json.load(open(os.path.join(HERE, "minerals", "minerals.json"))) if os.path.exists(os.path.join(HERE, "minerals", "minerals.json")) else {},
             "static": open(os.path.join(ND, "static.html"), encoding="utf8").read(),
             "helpers": open(os.path.join(ND, "helpers.html"), encoding="utf8").read()}
     data["T"]["ref"] = targets.get("reference", {})
