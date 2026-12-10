@@ -1,0 +1,40 @@
+{
+ "records": [
+  {
+   "provider_cb": "European Central Bank",
+   "provider_iso3": "EMU",
+   "counterparty_cb": "Central Bank of Montenegro",
+   "counterparty_iso3": "MNE",
+   "kind": "repo",
+   "currencies": "EUR against euro collateral",
+   "amount": "up to EUR 250 million",
+   "amount_usd_bn": null,
+   "signed_or_renewed": "2025-01-23",
+   "expires": "2027-01-31",
+   "status": "active",
+   "two_way": false,
+   "source_title": "Central Bank of Montenegro — 'The ECB agrees to extend the EUREP Line with CBCG until 31 January 2027' (press release, 7 February 2025)",
+   "source_url": "https://www.cbcg.me/en/public-relations/news/press-releases/the-ecb-agrees-to-extend-the-eurep-line-with-cbcg-until-31-january-2027?id=2702",
+   "weak_source": false,
+   "note": "The first liquidity line of any kind on the map for Montenegro. The Central Bank of Montenegro's release says the ECB's Governing Council extended its EUREP repo line until 31 January 2027, with a maximum borrowable amount of up to EUR 250 million. The line was first set up in June 2020 (CBCG media release of 25 June 2020) and extended in December 2020 to March 2022. The ECB's own record of decisions of 21 February 2025 dates the extension to 23 January 2025 and lists the Central Bank of Montenegro among eight non-euro area central banks with repo lines. A repo line lends euros against euro collateral; it is not a currency swap, and is filed as 'repo' like the ECB's other lines. Montenegro uses the euro without being in the euro area, which is why its central bank cannot create euros itself."
+  },
+  {
+   "provider_cb": "Bangladesh Bank",
+   "provider_iso3": "BGD",
+   "counterparty_cb": "Central Bank of Sri Lanka",
+   "counterparty_iso3": "LKA",
+   "kind": "swap",
+   "currencies": "USD/LKR",
+   "amount": "USD 200 million",
+   "amount_usd_bn": 0.2,
+   "signed_or_renewed": "2021-08",
+   "expires": "3 months, with two possible rollovers of the same length",
+   "status": "unknown — drawn in full in August and September 2021; the Central Bank of Sri Lanka's 2022 accounts still carry an amount due to Bangladesh Bank under the agreement, and no notice of final repayment was read this round",
+   "two_way": false,
+   "source_title": "Central Bank of Sri Lanka — 'Sri Lanka receives Special Drawing Rights (SDR) Allocation of International Monetary Fund (IMF) and the Initial Disbursements under the Currency Swap Arrangement with the Bangladesh Bank' (press release, August 2021)",
+   "source_url": "https://www.cbsl.gov.lk/en/news/sri-lanka-receives-sdr-and-initial-disbursement-of-currency-swap-agreement-with-bangladesh",
+   "weak_source": false,
+   "note": "The first swap record of any kind on the map for Bangladesh, and here Bangladesh is the lender. The Central Bank of Sri Lanka's release says a foreign currency swap facility from the Bangladesh Bank totalling USD 200 million was agreed, for three months with the possibility of rolling over twice, disbursed in three tranches of USD 50 million, 100 million and 50 million, the first two already received. The CBSL's Annual Report 2021 confirms the proceeds arrived in August and September 2021, and its 2022 financial statements carry an 'Amount due to the Bangladesh Bank under the Bilateral Currency Swap Agreement'. The date filed is the month of the first drawings; the signing date is not in the release. Sri Lanka gave rupees and received dollars, so the line ran one way in practice."
+  }
+ ]
+}
