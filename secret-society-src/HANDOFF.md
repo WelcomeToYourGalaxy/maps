@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 9.8 points against the goal of 5.0 (after round 36, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 9.4 points against the goal of 5.0 (after round 37, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,51 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 37, 9 December 2026 — 68 merged, deviation 9.8 -> 9.4
+
+**Nine scopes, 69 written, 1 failed review, 0 dropped at source-check.** The fail: a Brazilian deputy
+whose only tie to the church that benefited from his tax amendment was being the founder's son (a
+family tie is not the outside party placing or directing someone). Source-check fault rates were
+37–40% per group, unchanged from earlier rounds; no central claim failed.
+
+**Coding decisions made this round (owner may reverse):**
+- The AUC paramilitaries stay `inf: crime`, matching the `auc` org and every held AUC record. Five
+  Colombian records written as movement were recoded. ELN, FARC dissidents and Shining Path stay movement.
+- Israeli settler organisations (Elad, Ateret Cohanim) are `movement`, not `faith`. The held Sasson-report
+  record is coded faith and is now the outlier.
+- Aruba and the Dutch Caribbean are coded `Netherlands` (the held Setar convention).
+- A Treasury designation alone caps `lik` at probable (ruling 5), as before.
+
+**Faults worth briefing next round:**
+- A denial in the author's own scratch, aimed at the record's central claim, left out (Kataib Hezbollah).
+- An opinion piece cited as a news report (Raseef22).
+- "No response" lines added where the source says nothing either way; the rule is to say nothing.
+- Titles of indictment-only records stating the charge as fact.
+- "Convicted of corruption" without saying for what, or blurring it with an acquittal on the mafia count.
+- Taiwan convictions for a bribe *without* breach of duty described as if duty was breached.
+- A department capital used as a body's seat with no source (pin moved to the named municipality).
+- Reviewer fixes that push `d` past 130 words; readers had to cut afterwards.
+
+**Held record updated:** Chun Jae-soo (Korea, Unification Church) — the joint investigation closed the
+case on 10 April 2026 without charging him (limitation period, insufficient evidence); the church
+officials were cleared too. `lik` set to contested. The three Rotterdam customs records the Schiphol
+agent flagged as stale were already updated in round 35.
+
+**Seams measured:**
+- Taiwan police protection is deep: 25+ unheld strands from three-term CNA queries; the cap binds, not supply.
+- Dutch Schiphol: the 151-hit query is mostly company staff (crime -> company). For customs officers
+  the term "douanebeambte" (not "douaneambtenaar") finds the old Haarlem/Amsterdam cases.
+- Banks (`money`): SEC/DOJ princeling cases are held or anonymised. Vietnam's OceanBank trials were
+  the one productive route; PVEP and PVTrans are blocked only on a sourced head-office city.
+- Korea Unification Church: mined out; every strand ended with no official charged.
+- `state -> legis`: the Stasi Records Agency's 2013 report to the Bundestag (bundestag.de blob 194612)
+  still has Josef Braun and Otto Graf unwritten. The DOJ feed is nearly exhausted for agency insiders.
+- Middle East movements: Treasury releases rarely name a state body; NIRIJ, Reuters investigations and
+  Asharq al-Awsat's 2026 "economic offices" series work. Treasury sm0100–0999 need unpadded IDs.
+- US company-type bodies in the DOJ title feed are close to exhausted; the blocker is a missing conduct
+  year. The DC Inspector General's activity reports give date ranges the releases leave out.
+- Italy dissolutions: Sicilian decrees backed by intercepts convert; Campanian ones mostly collapsed at trial.
 
 ## ROUND 36, 9 December 2026 — 79 merged, deviation 10.3 -> 9.8
 
