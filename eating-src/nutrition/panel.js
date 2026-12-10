@@ -789,12 +789,12 @@ function keyHost() {
     var ks = Object.keys(on).filter(function (k) { return on[k]; });
     key.hidden = !ks.length;
     var MTXT = {
-      "Slaked lime (cal)": ["Slaked lime is made by burning limestone and wetting it.", "Shaded plum: limestone and chalk at the surface, across the whole world.", "known limestone deposits and quarries"],
-      "Rock salt": ["", "Shaded white: rock left by dried-up seas, across the whole world. It holds rock salt, and gypsum too, so not every shaded place has salt.", "known rock salt deposits, salt mines, salt flats and salt lakes"],
-      "Edible clay": ["", "Shaded brown: soil that is at least 35% clay just below the surface, across the whole world. This is clay-rich soil of any kind, not only the clays people eat.", "known clay deposits and pits"],
-      "Baking soda and natron": ["", "", "known deposits and soda lakes. No world map of where soda minerals lie was found, so there is no shading"]
+      "Slaked lime (cal)": ["Slaked lime is made by burning limestone and wetting it.", "Shaded plum: limestone and chalk at the surface, across the whole world.", "places where limestone, chalk or calcite (the mineral limestone is made of) has been recorded, and limestone quarries"],
+      "Rock salt": ["", "Shaded white: rock left by dried-up seas, across the whole world. It holds rock salt, and gypsum too, so not every shaded place has salt.", "places where rock salt (halite) has been recorded, including salt mines, salt flats and salt lakes"],
+      "Edible clay": ["", "Shaded brown: soil that is at least 35% clay just below the surface, across the whole world. This is clay-rich soil of any kind, not only the clays people eat.", "places where clay, or a clay mineral such as kaolinite, has been recorded"],
+      "Baking soda and natron": ["", "", "places where natron, trona or a related soda mineral has been recorded, including soda lakes. No world map of where soda minerals lie was found, so there is no shading"]
     };
-    key.innerHTML = ks.map(function (k) { if (k.slice(0, 2) === "m:") { var f = k.slice(2), t = MTXT[f] || ["", "", "known deposits"]; return '<p style="margin:0 0 6px"><b style="display:block;color:#f0ece4">' + esc_(f) + "</b>" + (t[0] ? t[0] + " " : "") + (N.ROCK && t[1] ? t[1] + " " : "") + "Dots: " + MIN[f].length.toLocaleString() + " " + t[2] + ". The dots are a partial record" + (MIN[f].filter(function (c) { return c[0] > -170 && c[0] < -65 && c[1] > 18 && c[1] < 72; }).length * 2 > MIN[f].length ? ", fullest for the United States" : "") + (N.ROCK && t[1] ? "; the shading is the worldwide picture" : "") + ".</p>"; } return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
+    key.innerHTML = ks.map(function (k) { if (k.slice(0, 2) === "m:") { var f = k.slice(2), t = MTXT[f] || ["", "", "places where it has been recorded"]; return '<p style="margin:0 0 6px"><b style="display:block;color:#f0ece4">' + esc_(f) + "</b>" + (t[0] ? t[0] + " " : "") + (N.ROCK && t[1] ? t[1] + " " : "") + "Dots: " + MIN[f].length.toLocaleString() + " " + t[2] + ". The dots are a partial record" + (MIN[f].filter(function (c) { return c[0] > -170 && c[0] < -65 && c[1] > 18 && c[1] < 72; }).length * 2 > MIN[f].length ? ", fullest for the United States" : "") + (N.ROCK && t[1] ? "; the shading is the worldwide picture" : "") + ".</p>"; } return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
       '<button class="mapb" type="button" id="watOff" style="margin:0">Take off the map</button>';
   }
   function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); }
@@ -807,7 +807,7 @@ function keyHost() {
       var row = nm.closest(".row"), c1 = (row && row.querySelector(".fbtn")) || nm.parentNode, b = c1.querySelector(".watb");
       if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "mapb watb"; b.dataset.wat = k; c1.appendChild(b); }
       b.textContent = on[k] ? "On map" : "Map"; b.classList.toggle("on", on[k]);
-      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : k === "sea" ? "Map|Shows the sea, which sea salt can be made from." : "Map|Shows where it lies in the ground across the world, with dots on the known deposits.";
+      b.dataset.tip = k === "fresh" ? "Map|Shows every lake, river, stream, pond and drinking-water tap on the map, down to street level." : k === "sea" ? "Map|Shows the sea, which sea salt can be made from." : "Map|Shows where it lies in the ground across the world, with dots on the places it has been recorded.";
     });
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".watb"); if (!b) return; e.stopPropagation(); e.preventDefault(); setOn(b.dataset.wat, !on[b.dataset.wat]); }, true);
