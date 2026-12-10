@@ -77,7 +77,7 @@ with pdfplumber.open(sys.argv[1]) as pdf:
             if not cur:
                 continue
             for w in r:
-                if first <= w["x0"] and w["x1"] < refx and re.match(r"^X[,;]?$", w["text"]):
+                if first <= w["x0"] and w["x1"] < refx and re.match(r"^X", w["text"]):
                     cx = (w["x0"] + w["x1"]) / 2 - shift
                     c = min(cols, key=lambda c: abs(c[0] - cx))
                     if abs(c[0] - cx) < 22:

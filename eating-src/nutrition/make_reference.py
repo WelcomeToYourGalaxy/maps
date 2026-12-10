@@ -482,6 +482,60 @@ def asean_entries():
              "desc": "; ".join(sorted(label[(sp, cls)])), "n": {c: sig(statistics.mean(v)) for c, v in d.items()}} for (sp, cls), d in pool.items()]
 
 
+# Norwegian table names -> Latin, by hand. Only names that point to one species are listed; mixtures
+# ("king boletus, yellow boletus"), hybrids (strawberries) and names that could be several species are left out.
+NOR_NAMES = {"Cloudberries, raw": ("Rubus chamaemorus", "fruit"), "Lingonberries, cowberries, raw": ("Vaccinium vitis-idaea", "fruit"),
+             "Crowberries, raw": ("Empetrum nigrum", "fruit"), "Blueberries, raw": ("Vaccinium myrtillus", "fruit"),
+             "Blueberries, American, raw": ("Vaccinium corymbosum", "fruit"), "Bog blueberries, raw": ("Vaccinium uliginosum", "fruit"),
+             "Rowan-berries, raw": ("Sorbus aucuparia", "fruit"), "Sea buckthorn, raw": ("Hippophae rhamnoides", "fruit"),
+             "Elderberries, raw": ("Sambucus nigra", "fruit"), "Black chokeberries, raw": ("Aronia melanocarpa", "fruit"),
+             "Blackcurrants, raw": ("Ribes nigrum", "fruit"), "Redcurrants, raw": ("Ribes rubrum", "fruit"), "Gooseberries, raw": ("Ribes uva-crispa", "fruit"),
+             "Raspberries, raw": ("Rubus idaeus", "fruit"), "Mushroom, chantherelle, raw": ("Cantharellus cibarius", "mush"),
+             "Mushroom, trumpet chanterelle, funnel chanterelle, raw": ("Craterellus tubaeformis", "mush"),
+             "Mushroom, oyster, raw": ("Pleurotus ostreatus", "mush"), "Mushroom, shiitake, raw": ("Lentinula edodes", "mush"),
+             "Mushroom, common, raw": ("Agaricus bisporus", "mush")}
+NOR_COLS = {"Kilokalorier (kcal)": "kcal", "Water (g)": "water", "Fat (g)": "fat", "C18:2n-6 (linoleic acid) (g)": "la",
+            "C18:3n-3 (alpha-linolenic acid) (g)": "ala", "Carbohydrate (g)": "carb", "Sugar, total (g)": "sugar", "Dietary fibre (g)": "fiber",
+            "Protein (g)": "prot", "Vitamin A (RAE) (RAE)": "vita", "Retinol (µg)": "ret", "Vitamin D (µg)": "vitd", "Vitamin E (mg-ATE)": "vite",
+            "Vitamin B1 (thiamin) (mg)": "b1", "Vitamin B2 (riboflavin) (mg)": "b2", "Vitamin B3 (niacin) (mg)": "b3", "Vitamin B6 (pyridoxine) (mg)": "b6",
+            "Vitamin B9 (folate) (µg)": "fol", "Vitamin B12 (cobalamin) (µg)": "b12", "Vitamin C (askorbic acid) (mg)": "vitc", "Calcium (Ca) (mg)": "ca",
+            "Iron (Fe) (mg)": "fe", "Sodium (Na) (mg)": "na", "Potassium (K) (mg)": "k", "Magnesium (Mg) (mg)": "mg", "Zinc (Zn) (mg)": "zn",
+            "Selenium (Se) (µg)": "se", "Copper (Cu) (mg)": "cu", "Phosphorus (P) (mg)": "p", "Iodine (I) (µg)": "iod"}
+
+
+def norway_entries():
+    """The Norwegian Food Composition Table 2026 (Mattilsynet), <raw>/norway/mvt2026.xlsx. The table names no Latin
+    names, so foods are tied to species by NOR_NAMES above. Every cell carries a source code: figures marked as
+    estimated (20, 321a), borrowed or imputed from a similar food (30, 71, MI0232), worked out from cooking losses (87b)
+    or missing (10) are left out, and so are figures below the
+    limit of measurement (60a-c). A natural zero (50) is kept as zero."""
+    import openpyxl
+    p = os.path.join(RAW, "norway", "mvt2026.xlsx")
+    if not os.path.exists(p):
+        return []
+    wb = openpyxl.load_workbook(p, read_only=True)
+    val = list(wb["Foods (all nutrients)"].iter_rows(values_only=True))
+    src = {r[0]: r for r in wb["Sources (all nutrients)"].iter_rows(values_only=True) if r and r[0]}
+    head = [str(h) for h in val[0]]
+    out = []
+    for r in val[1:]:
+        if not r or r[1] not in NOR_NAMES:
+            continue
+        sp, cls = NOR_NAMES[r[1]]
+        sr, n = src.get(r[0]), {}
+        for h, c in NOR_COLS.items():
+            i = head.index(h)
+            code = str(sr[i] or "") if sr else ""
+            if code in ("10", "20", "30", "71", "87b", "321a", "MI0232") or code.startswith("60"):
+                continue
+            v = num(str(r[i]).replace(",", ".")) if r[i] not in (None, "") else None
+            if v is not None:
+                n[c] = sig(v)
+        out.append({"id": f"nor:{r[0]}", "src": "Norwegian Food Composition Table 2026", "name": sp, "cls": cls, "raw": True,
+                    "desc": r[1][0].lower() + r[1][1:], "n": n})
+    return out
+
+
 def cofid_entries():
     """UK Composition of Foods. It gives no Latin names, so only the foods hand-linked in cofid_names.csv are read."""
     import openpyxl
@@ -1034,7 +1088,7 @@ def gbif_keys(entries):
 
 
 def main():
-    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + asean_entries() + checked_entries() + kalac_entries() + duke_entries()
+    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + asean_entries() + norway_entries() + checked_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
     tafi_entries()
     ufish_animals()
