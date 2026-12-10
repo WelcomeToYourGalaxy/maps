@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 9.0 points against the goal of 5.0 (after round 39, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 8.8 points against the goal of 5.0 (after round 40, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,38 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 40, 9 December 2026 — 39 merged, deviation 9.0 -> 8.8
+
+**Nine scopes, 42 written, 3 failed review.** Fails: a Rio councillor's pact with a militia chief whose
+only act inside the council was a ceremonial medal (and the inquiry named him a militia leader — the
+politician-as-member shape); a Nova Iguaçu councillor charged as a militia's political arm with no act
+of the council shown; an Erie diocese priest who "interceded … with the State Police" with no police act
+following (deference). Source-check fault rates 19–56% (median about 50%); no central claim failed.
+
+**Yield is falling: 39 merged, the lowest of the session.** Most scopes came in under cap with the cause
+measured as supply, not caps: Petrobras (6 of 9; conduct years and later outcomes block the rest),
+Zondo (5 of 9; the report is worked out), Romanian DNA abuse-of-office (5 of 7; seam close to used up),
+Mexico police (3 of 7; each record costs 3–5 searches), party machines in SOEs (3 of 9; most candidates
+held or collapsed), Italy 2013 (3 of 5).
+
+**New seams opened:** Rio militias (the Alerj CPI report, 2008, with page markers in
+work/r40/scratch_brazil_milicia/cpi_p.txt; post-2020 cases via CNN Brasil wp-json stop at the charge);
+Tunisia's IVD and Taiwan's CIPAS (ruling parties treated by the commission as separate from the state);
+the Solomon Islands TRC; Maryland AG report material via press reprints (the report returns 403).
+
+**Conventions settled:**
+- A ruling party passes as an outside `movement` only where the commission's finding treats it as
+  separate from the state and acting for itself (Tunisia's RCD, Taiwan's KMT branches).
+- The body is coded from what decided the matter, not the person's job title (Kirschenbaum's coalition
+  funds were a Knesset allocation: `legis`).
+- A documented attempt by a serving general to carry a bribe offer passes limbs 2–3 (Barragán), coded
+  `security` because the minister was never reached.
+- bishop-accountability.org mirror copies of grand jury and AG reports are acceptable sources.
+
+**Held-record outcome updates banked** in work/r40/leads_out_*.md: a Romanian CNAIR Timișoara
+party-influence case ended by limitation (Dec 2025, not final); South Africa's Kwinana charged (Nov 2024),
+JM Aviation's Aires plea (US), Mashaba/Mabunda prosecutions; Colima police convictions (Milenio, unread).
 
 ## ROUND 39, 9 December 2026 — 58 merged, deviation 9.2 -> 9.0
 
