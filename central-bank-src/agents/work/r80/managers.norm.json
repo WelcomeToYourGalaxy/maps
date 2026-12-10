@@ -1,0 +1,42 @@
+{
+ "records": [
+  {
+   "entity": "World Bank Treasury Reserve Advisory and Management Partnership (RAMP)",
+   "entity_type": "international body",
+   "entity_hq_city": "Washington",
+   "entity_hq_iso3": "USA",
+   "relation": "manages its reserves or programmes",
+   "cb_iso3": "IDN",
+   "name_as_stated": "WB RAMP – US MBS",
+   "as_of": "2019",
+   "source_title": "Bank Indonesia, 'Engaging External Fund Managers' (slide presentation, slides sourced to Bank Indonesia, hosted on the Asian Development Bank's event platform), slide 4 'Evolution of External Fund Manager Partnership'",
+   "source_url": "https://airdrive.eventsair.com/eventsairseasiaprod/production-adb-public/d549b2a0e7d74fb2aa198d43493a51e4",
+   "quote": "Bank Indonesia has been collaborating with a variety of external fund managers",
+   "summary": "Bank Indonesia's own slides on its external fund managers list a World Bank RAMP mandate in US mortgage-backed securities, started in 2019.",
+   "detail": "A Bank Indonesia slide presentation titled 'Engaging External Fund Managers', hosted on the Asian Development Bank's event platform, says the bank has been collaborating with a variety of external fund managers, with the current emphasis on mandates in spread products. Its timeline slide lists commercial mandates begun in 2002, 2011, 2012, 2013 and 2019 (government bonds, emerging-market local and dollar debt, corporates, mortgage-backed securities and another product) and, under 'International Financial Cooperation', three arrangements dated 2005, 2019 and 2020: the BIS Asian Bond Fund 2, 'WB RAMP – US MBS' and the BIS's BISIP G3 green bond fund. The years are read off the slide's columns in order. The slides give no amounts and name no commercial manager. No BIS manager tie is filed, because the project's test for a BIS pool needs a figure. This rests on the bank's own presentation, not its audited accounts, which were not readable past their first notes.",
+   "verbatim_unverified": false
+  }
+ ],
+ "blanks": [
+  {
+   "iso3": "TWN",
+   "read": "Confirmed blank. Central Bank of the Republic of China (Taiwan) Annual Report 2025, 'Foreign Exchange Reserve Management and Foreign Currency Liquidity of the Bank', read in full: 'The Bank manages its foreign exchange reserves...'; names no outside manager.",
+   "source_url": "https://www.cbc.gov.tw/dl-225821-d2da34b6f2a041be96d7a0b049ea945b.html"
+  },
+  {
+   "iso3": "TUN",
+   "read": "Confirmed blank. Banque Centrale de Tunisie, Rapport annuel 2024, Chapitre 2 'Gestion des reserves internationales', read in full (copy on chaexpert.com): performance, duration and KRD only; names no outside manager and no Banque mondiale or BRI mandate.",
+   "source_url": "https://chaexpert.com/documents/BCT%20RAPPORT%20ANNUEL%202024_fr.pdf"
+  },
+  {
+   "iso3": "SAU",
+   "read": "Not reached. SAMA's annual-reports page lists Sixtieth_Annual_Report-EN.pdf (link read in Chrome), but sama.gov.sa does not answer curl and WebFetch returned a server error. Needs a hand check.",
+   "source_url": "https://www.sama.gov.sa/en-US/Publications/EconomicReports/AnnualReport/Sixtieth_Annual_Report-EN.pdf"
+  },
+  {
+   "iso3": "EGY",
+   "read": "Not reached. cbe.org.eg's publications page lists a 'Financial Statements' category but exposes no file link to the browser tools; no CBE statements PDF found by search. Needs a hand check.",
+   "source_url": "https://www.cbe.org.eg/en/news-publications/publications"
+  }
+ ]
+}
