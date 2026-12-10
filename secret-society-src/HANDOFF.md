@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 9.4 points against the goal of 5.0 (after round 37, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 9.2 points against the goal of 5.0 (after round 38, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,55 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 38, 9 December 2026 — 53 merged, deviation 9.4 -> 9.2
+
+**Ten scopes, 55 written, 2 failed review.** Fails: a Peoples Temple record whose House staff report
+found "privileged status" in Guyana's customs but no payment, recruit or placement (and said the deputy
+prime minister's support was "not ... for illegal reasons"); a Kenyan warder convicted of aiding a
+terror convicts' escape, where nothing showed al-Shabaab reaching him from outside. Source-check fault
+rates fell to 22–27% in two groups but were 50% in the state/faith/movement group, mostly titles and
+`inside` lines claiming more than `d`.
+
+**Target was `bk: company`; it moved only from 28.3% to 28.4%.** Private-company insiders for drug rings
+(crime -> company) are thin in free feeds: Dutch rulings describe an organisation outside the insider in
+only ~6 Schiphol investigations (all written now); US releases mostly say "co-conspirators" or anonymise
+the bank. State-company seams (Vietnam, Indonesia) yield 4–7 a round and are near mined out in held data.
+
+**ANTARA (Indonesia) forbids automated crawling for AI.** Do not fetch or cite antaranews.com. Other
+outlets that reprint ANTARA wire copy with credit (Hukumonline, Katadata) may be cited as themselves.
+Four Indonesian candidates were dropped because only ANTARA carried a needed fact; they are banked.
+
+**Coding decisions (owner may reverse):** Shas/Deri diverting Interior Ministry money is `movement`
+(party machine), not `faith`. Admission by every defendant makes a first-instance conviction
+`established` (Taoyuan permits), per the existing lik convention.
+
+**Held records corrected:** Karl Wienand — the record said he "admitted paying" Steiner in 1973; the
+Stasi Records Agency's 2013 report says Steiner made that claim and Wienand denied it all his life.
+Fixed, and the court's finding that his intelligence work began only in 1976 (after he left the
+Bundestag) is now in `undone`. **Open for the owner:** Wienand's `y` is 1996, the conviction year,
+not a conduct year. Also: the 2019 ECT terminal-pass case now has its verdict (10 months each), and the
+Taiwan Ting Hsiao-hu ring has its July 2026 Supreme Court outcome (three final, three retried).
+Agents reading only `d` keep reporting the Rotterdam customs records as stale; their verdicts are in
+`undone`.
+
+**Faults worth briefing next round:** titles and `inside` lines that claim more than `d` (7 of 12
+recodes in one group); Taiwan bribes "for acts within duties" left unstated; a qualifier dropped (an
+advisory jury verdict, a settlement written as damages, planning papers written as fact); a year with no
+source; a cited court judgment with no outcome; the act credited to the wrong party (a foreign cartel
+for what its local organiser did).
+
+**Seams measured:**
+- The Stasi Records Agency's 2013 report (Table 15, pp. 107–123) names ~30 West German sources with
+  posts; Olbrich/Lüneburg, Goliath, Broszey, Willner, Nase are banked. Outcomes are the limit.
+- Italy: 2012 dissolution decrees are untouched (15 in one April–June window, 2 held); scanned reports
+  OCR cleanly with tesseract's Italian pack.
+- IDF soldiers recruited by Hezbollah, tried in military courts, were unheld; Ynet/JTA read by curl.
+- Truth commissions: Peru CVR universities now worked (four records); South Africa TRC Inkatha strands
+  written; Tunisia's Truth and Dignity Commission and Taiwan's KMT party branches in state firms untested.
+- Free routes added: Vietnamese search `sggp.org.vn/tim-kiem/?q=` and `dantri.com.vn/tim-kiem/<q>.htm`;
+  Vietstock profile pages give state companies' head offices; Liguria Notizie and Il Risveglio wp-json
+  carry Italian appeal chains.
 
 ## ROUND 37, 9 December 2026 — 68 merged, deviation 9.8 -> 9.4
 
@@ -199,7 +248,7 @@ stale fixes (Bardejov, Roma Energy, Redl, Guardavalle retired, Albemarle split).
 
 **New free routes:** Gazzetta Ufficiale dissolution decrees with full reports (2018–2021); Romanian
 DNA releases ids 1–9000 crawled to `work/r33/scratch_ro_border/old.jsonl`; justiceinmexico.org and
-mexiconewsdaily wp-json; antaranews and detik search (full text); lawphil month indexes;
+mexiconewsdaily wp-json; detik search (full text; ANTARA forbids AI crawling — do not use it); lawphil month indexes;
 Balkan wp-json sites (gradski.me, detektor.ba, reporter.al, krik.rs, insajderi.com). Dead or
 refusing: zdg.md, ipn.md, diicot.ro, fgr.org.mx (TLS), Colombian national outlets, Peru's La
 República and Ojo Público.
