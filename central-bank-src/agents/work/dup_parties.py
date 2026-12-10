@@ -193,6 +193,11 @@ GENERIC = {
     'private', 'privada', 'global', 'world', 'universal', 'unified',
     'metropolitan', 'provincial', 'regional', 'district', 'county', 'city',
     'municipal', 'village', 'community', 'secretary', 'secretario',
+    # A seat of government is an address, not an identity. Round 81: the token test paired the
+    # White House National Economic Council with the White House Council of Economic Advisers,
+    # two separate bodies in the Executive Office of the President, on 'white' and 'house'.
+    # 'house' also covers parliamentary houses and clearing houses, which are never one party.
+    'white', 'house',
 }
 
 

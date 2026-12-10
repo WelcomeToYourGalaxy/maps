@@ -191,7 +191,7 @@
    },
    {
     "round": "gaps",
-    "read": "Central Banking award profile 'Reserve manager: Central Bank of the UAE' (centralbanking.com/awards/7933491): says leading external asset managers were expected to start handling part of the portfolio in 2022, the first time the CBUAE approved outside partners, but names none. centralbank.ae reserve-management page returns 403 to plain curl."
+    "read": "Central Banking award profile 'Reserve manager: Central Bank of the UAE' (centralbanking.com/awards/7933491): says leading external asset managers were expected to start handling part of the portfolio in 2022, the first time the CBUAE approved outside partners, but names none. centralbank.ae reserve-management page returns 403 to plain curl.  ||  Round 81: the bank's own reserve-management page now carries the statement, so ARE counts on the undisclosed state."
    }
   ],
   "external_auditors": [
@@ -2456,10 +2456,6 @@
    {
     "round": "r70",
     "read": "Not re-tested this round; round 69's negative stands and is exemplary for this row. Central Bank of Iraq Financial Statements 31 December 2025 and 31 December 2024 were both downloaded and grepped whole, accounting-policy notes included. 'External manager', 'externally managed' and 'fund manager' do not occur. The only outside names sit in the two tables the brief excludes - the credit-rating table of financial assets at amortised cost (ADB, AIIB, BIS, Bank of England, CADES, EBRD, EIB, IBRD, IsDB, JPMorgan Chase, KfW, MUFG, Norges Bank, PBoC, US Treasury, with Fitch/Moody's/S&P columns) and the concentration-risk table of counterparties by IQD exposure. Those are issuers and counterparties with rating columns, which the warning in my brief says is not a mandate. Nothing to add. | confirmed blank"
-   },
-   {
-    "round": "gaps",
-    "read": "Round 70 (confirmed blank): Not re-tested this round; round 69's negative stands and is exemplary for this row. Central Bank of Iraq Financial Statements 31 December 2025 and 31 December 2024 were both downloaded and grepped whole, accounting-policy notes included. 'External manager', 'externally managed' and 'fund manager' do not occur. The only outside names sit in the two tables the brief excludes - the credit-rating table of financial assets at amortised cost (ADB, AIIB, BIS, Bank of England, CADES, EBRD, EIB, IBRD, IsDB, JPMorgan Chase, KfW, MUFG, Norges Bank, PBoC, US Treasury, with Fitch/Moody's/S&P columns) and the concentration-risk table of counterparties by IQD exposure. Those are issuers and counterparties with rating columns, which the warning in my brief says is not a mandate. Nothing to add."
    }
   ],
   "governor_removals": [
@@ -3693,7 +3689,7 @@
    },
    {
     "round": "gaps",
-    "read": "Central Bank of Nigeria Reserve Management page (cbn.gov.ng/intops) and CBN Annual Report 2022: both describe the CBN itself as managing Nigeria's external reserves under section 2(c) of the CBN Act 2007; no external manager named.  ||  Round 69 (vein closed): Already closed: the CBN reserve-management page and the CBN Annual Report 2022 both describe the CBN itself as managing the reserves under section 2(c) of the CBN Act 2007. Not re-read. No different document opened. Next document: CBN Annual Report 2024 financial statements, the note on external reserves and the accounting-policy note, plus the quarterly 'Reserve Management' reports the CBN has at times tabled with the National Assembly."
+    "read": "Central Bank of Nigeria Reserve Management page (cbn.gov.ng/intops) and CBN Annual Report 2022: both describe the CBN itself as managing Nigeria's external reserves under section 2(c) of the CBN Act 2007; no external manager named.  ||  Round 69 (vein closed): Already closed: the CBN reserve-management page and the CBN Annual Report 2022 both describe the CBN itself as managing the reserves under section 2(c) of the CBN Act 2007. Not re-read. No different document opened. Next document: CBN Annual Report 2024 financial statements, the note on external reserves and the accounting-policy note, plus the quarterly 'Reserve Management' reports the CBN has at times tabled with the National Assembly.  ||  Round 81: moved to managers_external_undisclosed on the CBN Annual Report 2009 (Asset Managers approved and reviewed) and the 2011 statements (reserve on fund managers' investments); no manager named."
    }
   ],
   "revolving_door": [
@@ -4076,8 +4072,12 @@
   ],
   "reserve_managers": [
    {
+    "round": "r81",
+    "read": "Confirmed blank, internal. Central Banking interview with Juliusz Jabłecki of Narodowy Bank Polski (centralbanking.com node 7963578): the bank built its equity exposure itself, first through index futures and then through ETFs, says 'that was all internal', and gives the time an external manager would take as the reason it did not appoint one. Corporate bonds were also managed internally. An ETF is never a tie on this row. | https://www.centralbanking.com/es-la/node/7963578"
+   },
+   {
     "round": "gaps",
-    "read": "Round 66: {\"iso3\": \"POL\", \"country\": \"Poland\", \"document_and_section\": \"Narodowy Bank Polski, 'Foreign exchange reserve management' page on nbp.pl (the bank's own standing description of how the reserves are run)\", \"what_it_said\": \"The page describes NBP investing the reserves itself and names no external manager. The only outside parties are the banks holding short-term deposits — 'A fraction of the reserves are maintained in the form of short-term deposits at banks with a high credit standing' — and the international institutions and government agencies that issue the securities NBP buys. A depositary and an issuer are not managers. NBP's annual-report FX reserve chapter remains unread — see leads_not_opened.\"}"
+    "read": "Round 66: {\"iso3\": \"POL\", \"country\": \"Poland\", \"document_and_section\": \"Narodowy Bank Polski, 'Foreign exchange reserve management' page on nbp.pl (the bank's own standing description of how the reserves are run)\", \"what_it_said\": \"The page describes NBP investing the reserves itself and names no external manager. The only outside parties are the banks holding short-term deposits — 'A fraction of the reserves are maintained in the form of short-term deposits at banks with a high credit standing' — and the international institutions and government agencies that issue the securities NBP buys. A depositary and an issuer are not managers. NBP's annual-report FX reserve chapter remains unread — see leads_not_opened.\"}  ||  Round 81 (confirmed blank, internal): Central Banking interview with Juliusz Jabłecki of Narodowy Bank Polski (https://www.centralbanking.com/es-la/node/7963578): the bank built its equity exposure itself, first through index futures and then through ETFs, says that was all internal, and names the time an external manager would take as the reason it did not use one. Corporate bonds were managed internally too. ETFs are never a tie on this row."
    }
   ]
  },
@@ -4403,7 +4403,7 @@
    },
    {
     "round": "gaps",
-    "read": "Round 68 (not reached): Only one page opened: MAS Annual Report 2021/22 'Reserve Management' (mas.gov.sg/publications/annual-report/2022/annual-report-2021-2022/macroeconomic-and-financial-stability/reserve-management), which says the Official Foreign Reserves are invested in cash, bonds and equities and that the MAS Board approves the investment universe, and contains no sentence about external fund managers and no firm. That is too thin to call a blank. Next documents: the full MAS Annual Report PDF for a recent year (the financial statements and the 'Central Bank Operations' chapter), and the Ministry of Finance page 'Who manages the reserves?' (mof.gov.sg/policies/reserves/who-manages-the-reserves).  ||  Round 69 (confirmed blank): Ministry of Finance Singapore, 'Who manages the reserves?' (https://www.mof.gov.sg/policies/reserves/who-manages-the-reserves), read in full - the document r68 named as the next one to open. It states in-house management of the central bank's reserves: 'The Monetary Authority of Singapore (MAS), as the central bank of Singapore, manages the Official Foreign Reserves (OFR) of Singapore.' The page does name an outside fund manager, but for the Government's assets and not for the OFR: 'GIC Private Limited (GIC) is a professional fund manager that manages Government assets', and nowhere does the page say GIC manages the MAS Official Foreign Reserves. Temasek is described as owning its own assets, not as managing Government assets on the Government's behalf. Taken with the r68 reading of the MAS Annual Report 2021/22 'Reserve Management' page, which says the OFR are invested in cash, bonds and equities under an investment universe approved by the MAS Board and names no external fund manager, the row is a documented negative for Singapore. Not filed as a GIC record, because filing GIC against the MAS would be exactly the upgrade the brief forbids - a manager of Government assets is not a manager of the central bank's reserves. Not yet read: the full MAS Annual Report PDF financial statements, which could still carry a figure for externally managed funds."
+    "read": "Round 68 (not reached): Only one page opened: MAS Annual Report 2021/22 'Reserve Management' (mas.gov.sg/publications/annual-report/2022/annual-report-2021-2022/macroeconomic-and-financial-stability/reserve-management), which says the Official Foreign Reserves are invested in cash, bonds and equities and that the MAS Board approves the investment universe, and contains no sentence about external fund managers and no firm. That is too thin to call a blank. Next documents: the full MAS Annual Report PDF for a recent year (the financial statements and the 'Central Bank Operations' chapter), and the Ministry of Finance page 'Who manages the reserves?' (mof.gov.sg/policies/reserves/who-manages-the-reserves).  ||  Round 69 (confirmed blank): Ministry of Finance Singapore, 'Who manages the reserves?' (https://www.mof.gov.sg/policies/reserves/who-manages-the-reserves), read in full - the document r68 named as the next one to open. It states in-house management of the central bank's reserves: 'The Monetary Authority of Singapore (MAS), as the central bank of Singapore, manages the Official Foreign Reserves (OFR) of Singapore.' The page does name an outside fund manager, but for the Government's assets and not for the OFR: 'GIC Private Limited (GIC) is a professional fund manager that manages Government assets', and nowhere does the page say GIC manages the MAS Official Foreign Reserves. Temasek is described as owning its own assets, not as managing Government assets on the Government's behalf. Taken with the r68 reading of the MAS Annual Report 2021/22 'Reserve Management' page, which says the OFR are invested in cash, bonds and equities under an investment universe approved by the MAS Board and names no external fund manager, the row is a documented negative for Singapore. Not filed as a GIC record, because filing GIC against the MAS would be exactly the upgrade the brief forbids - a manager of Government assets is not a manager of the central bank's reserves. Not yet read: the full MAS Annual Report PDF financial statements, which could still carry a figure for externally managed funds.  ||  Round 81: moved to managers_external_undisclosed on MAS Sustainability Report 2021/22 (five externally managed GIP mandates, US$1.8 billion from the OFR, no manager named)."
    }
   ],
   "gold_custodians": [
@@ -5363,12 +5363,6 @@
     "round": "gaps",
     "read": "National Bank of Ukraine consolidated financial statements 2024 (full PDF read): the gold note says only 'gold held in foreign banks' and 'Short-term deposits in gold'; no institution named. Confirmed blank."
    }
-  ],
-  "reserve_managers": [
-   {
-    "round": "gaps",
-    "read": "Round 66: {\"iso3\": \"UKR\", \"country\": \"Ukraine\", \"document_and_section\": \"National Bank of Ukraine Annual Report 2023 — international cooperation section\", \"what_it_said\": \"The only asset-management name in the document is 'J.P. Morgan Emerging Markets Credit Conference', listed among events NBU staff attended alongside a CNB/IMF conference and the Rebuild Ukraine Business Conference. Attending a conference is not a management mandate. No external reserve manager appears in the report.\"}"
-   }
   ]
  },
  "URY": {
@@ -5426,12 +5420,6 @@
    {
     "round": "gaps",
     "read": "Central Bank of Uzbekistan Annual Report 2025 (full PDF read): gold is covered at length as a share of reserves and as purchases from domestic producers, but no custodian or storage location is named. Confirmed blank."
-   }
-  ],
-  "reserve_managers": [
-   {
-    "round": "gaps",
-    "read": "Round 66: {\"iso3\": \"UZB\", \"country\": \"Uzbekistan\", \"document_and_section\": \"Central Bank of Uzbekistan Annual Report 2025 — international cooperation section and the chapters citing external data\", \"what_it_said\": \"Every World Bank reference is either a data source for forecasts and commodity prices, the joint IMF–World Bank FSAP assessment, or technical-assistance missions on the payments and regulatory framework. The BIS appears only as the developer of a standard. No external reserve manager, RAMP account or named firm appears.\"}"
    }
   ],
   "external_auditors": [

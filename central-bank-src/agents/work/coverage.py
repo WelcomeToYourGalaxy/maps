@@ -169,6 +169,10 @@ print(f"  the other {len(_p_rec - _p_live)} hold only cleared cases (acquitted, 
 # this row; both are printed here so the figure in about.html can be checked against either.
 LISTED = expand({r['iso3'] for r in ev['gold']['rows'] if r.get('iso3')}) & places
 GOLDP = expand({r['iso3'] for r in ev['gold']['rows'] if r.get('iso3') and r.get('tonnes')}) & places
+# Round 81: a bank whose OWN accounts carry monetary gold holds gold even where the WGC table lags
+# (Zambia). See gaps['gold_holders_own_accounts_note']. Keep mk_have.py's GOLD_HOLDERS in step.
+_own_gold = set((gaps.get('gold_holders_own_accounts') or {}).keys()) & places
+GOLDP |= _own_gold
 _gdp = cats['Gold custodians'][0] & places
 print(f"\nGold custodians, measured against the banks that hold gold rather than every place:")
 print(f"  {len(_gdp & GOLDP)} of the {len(GOLDP)} places with a holding above zero = "
@@ -185,7 +189,7 @@ print(f"\n  {len(_abroad)} further places say in their own audited accounts that
       f"ABROAD and name no institution: {' '.join(sorted(_abroad))}")
 print(f"  counting those, {len(_known)} of the {len(GOLDP)} places that hold gold either name a "
       f"custodian or state that they will not = {100*len(_known)/len(GOLDP):.0f}%")
-print(f"  {len(_gdp - LISTED)} further places have a custodian but no gold holding of their own "
+print(f"  {len(_gdp - LISTED - GOLDP)} further places have a custodian but no gold holding of their own "
       f"(the BCEAO members, whose gold is pooled at the union rather than apportioned)")
 
 # The same third state on the outside-reserve-managers row, adopted at round 78. See
