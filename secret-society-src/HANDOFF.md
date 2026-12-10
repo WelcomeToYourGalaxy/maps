@@ -6,7 +6,7 @@ Repo: WelcomeToYourGalaxy/maps. Build output: `infiltration.html` (repo root). S
 ## What the map is
 A MapLibre globe of documented cases where an outside party (foreign state or spy service, organised crime, company/industry, bank, lodge/secret society, religious movement, elite network, political or armed movement, lender) got its people, money or control INSIDE a government body, an international body or a company, and decisions there served it.
 
-Shape deviation 9.2 points against the goal of 5.0 (after round 38, 9 December 2026). Run `python3 shape.py` for every figure,
+Shape deviation 9.0 points against the goal of 5.0 (after round 39, 9 December 2026). Run `python3 shape.py` for every figure,
 and `python3 findheld.py` for a held count. The numbers that used to sit here are gone on purpose:
 the note below says why, and round 31 proved it again when a per-scope held file built from the
 wrong spelling of a country name told an agent the map held zero cases of a country it holds 28 of.
@@ -14,6 +14,49 @@ wrong spelling of a country name told an agent the map held zero cases of a coun
 and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN THIS FILE: one of
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
+
+## ROUND 39, 9 December 2026 — 58 merged, deviation 9.2 -> 9.0
+
+**Nine scopes, 59 written, 1 failed review.** The fail: a 1991 Dublin case where the Garda deferred to
+the Church's own trial — the archdiocese only phoned and sent a Church judge; deference is not the
+Church inside. Source-check fault rates 39–47% (about 29% without nits); no central claim failed.
+
+**`bk: company` moved 28.4% -> 28.8%**, the best gain in three rounds, from official findings about
+state-owned companies: Petrobras (12, Lava Jato judgments one contractor/contract/director each — not
+duplicates of the held "Clube" cartel roll-up), South Africa's Zondo Commission (10, read from the gov.za
+PDFs; statecapture.org.za returns 403), Romania's DNA (8, final abuse-of-office convictions where the
+firm's administrators were convicted of complicity), Ukraine's HACC (6).
+
+**Conventions settled this round:**
+- An annulled conviction with a surviving plea is `established` only if `d` shows the plea admits this
+  conduct; otherwise `probable`. Where both payer's and official's cases ended without a merits finding,
+  `lik: contested` (Vantage/Zelada).
+- Fire services are `security` (held NYFD and Yekibastuz convention).
+- A seat sourced to a procurement registry (Prozorro) at city level is acceptable.
+- Regional sites that reprint a national paper are cited as the paper (Tribuna do Sertão -> O Globo).
+- A presidential adviser acting for a firm is not `exec`; the body reached decides the cell.
+
+**Seams measured:**
+- Petrobras is cap-bound, not supply-bound: Andrade Gutierrez, four more Transpetro charges, Multitek and
+  the Sete Brasil shipyards remain. The cost is checking each case's 2023–25 Supreme Court annulments.
+- Zondo: Transnet chapters 2–5, 7–8, 10 and the PRASA volume are unread (image PDFs; OCR works).
+- Romanian DNA: the bribery seam is mined out; final abuse-of-office convictions with the company side
+  convicted still yield (39 releases listed in work/r39/scratch_ro_dna_company/abuse_out.txt).
+- Ukraine: first.vaks.gov.ua publications and Slovo i Dilo by curl; nabu.gov.ua blocks curl.
+- Pennsylvania grand jury reports (bishops' "secret archive" notes of deals with police and DAs) are the
+  productive faith -> security/court seam; the Irish inquiries are mined out.
+- Italy 2012 decrees mostly collapsed in court (6 of ~14); 2013 decrees with final ineligibility rulings
+  (Polizzi Generosa, Montebello Jonico, Taurianova, Ardore) are the cleanest next picks.
+- Israel: Hezbollah recruits in the IDF are not a seam — every post-2020 serving-soldier case has an
+  Iranian handler (`state`); only the two held cases name Hezbollah.
+- Stasi report: outcomes are the limit (most sources fled in 1979 or 1990).
+
+**Held-record outcome updates found but not yet applied** are listed in
+`work/r39/held_update_notes.md` (al-Hayeb commutation; Romanian Brasov heating and Rovinari finals;
+Petrobras Clube/Duque, Eletronuclear, Jurong; South Africa Koko/Kusile, Nulane, Estina, McKinsey/Trillian,
+Agrizzi, and a December 2026 Tegeta fraud conviction; Ukraine Odesa Port Plant, VOG Aero Jet 2016 (also
+coded y 2017 for a 2016 event), transformer case; a Taiwan arcade case). A dedicated outcome-sweep round
+would clear these.
 
 ## ROUND 38, 9 December 2026 — 53 merged, deviation 9.4 -> 9.2
 
