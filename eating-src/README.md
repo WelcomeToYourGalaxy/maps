@@ -139,3 +139,13 @@ all counted animals from all sources (`part_entries()`), same-Latin lines reduce
 flower and mushroom rows, raw only. The Recipes box now lists every recipe (known dishes A-Z, raw then cooked, then
 the mixes by rule); the place-based recipe finder is gone, and the calculator's "Sort this combo into dishes" button
 is unchanged. `panel.js` paints a fixed star field behind the map (the map draws nothing outside the Earth).
+
+## Norwegian table (added)
+
+`norway_entries()` reads the Norwegian Food Composition Table 2026 (`<raw>/norway/mvt2026.xlsx`, downloaded from
+Mattilsynet). It has no Latin names, so `NOR_NAMES` ties 19 raw berries and mushrooms to one species each by hand.
+Each cell's source code is checked: estimated, imputed, borrowed-from-a-similar-food, cooking-loss and
+below-measurement figures are dropped; natural zeros are kept. It comes after the other tables in `SRC_ORDER`, so it
+fills only nutrients they lack. The Finnish (Fineli) and Danish (Frida) downloads are still refused from this workspace.
+`make_mushroom_minerals.py` stays out of use: its X-mark reading misplaces marks (it gave Boletus edulis calcium as
+both "under the lowest" and "over the highest" range) and the book's figures are dried-weight ranges anyway.

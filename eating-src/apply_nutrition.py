@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ND = os.path.join(HERE, "nutrition")
 START, END = "<!-- NUTRITION:START -->", "<!-- NUTRITION:END -->"
 SRC_ORDER = ["USDA SR Legacy", "Canadian Nutrient File", "Kuhnlein and Turner, Traditional Plant Foods of Canadian Indigenous Peoples", "FAO/INFOODS West African Food Composition Table 2019",
-             "FAO/INFOODS BioFoodComp 4.0", "FAO/INFOODS AnFooD 2.0", "ASEAN Food Composition Database 2014", "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
+             "FAO/INFOODS BioFoodComp 4.0", "FAO/INFOODS AnFooD 2.0", "ASEAN Food Composition Database 2014", "Norwegian Food Composition Table 2026", "McCance and Widdowson's Composition of Foods Integrated Dataset 2021",
              "Kalač 2016, Edible Mushrooms: Chemical Composition and Nutritional Value", "Passages checked by hand",
              "Dr. Duke's Phytochemical and Ethnobotanical Databases"]
 
