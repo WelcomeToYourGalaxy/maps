@@ -57,8 +57,8 @@ function nutrition(parts) {
 }
 function card(d) {
   var nu = nutrition(d.parts), top = nu.cov.filter(function (x) { return x.pct >= 20; }).sort(function (a, b) { return b.pct - a.pct; }).slice(0, 8);
-  var h = '<div class="rcard"><div class="rhead"><b>' + esc_(d.n) + '</b><span class="pill ' + (d.k === "raw" ? "E" : "S") + '">' + (d.k === "raw" ? "Raw" : "Cooked") + "</span>" +
-    (d.known ? "" : '<span class="pill Q">Untested mix</span>') + (d.miss.length ? '<span class="pill X">Missing here: ' + esc_(d.miss.join(", ")) + "</span>" : "") + "</div>";
+  var h = '<details class="rcard"' + (d.open ? " open" : "") + '><summary class="rhead"><b>' + esc_(d.n) + '</b><span class="pill ' + (d.k === "raw" ? "E" : "S") + '">' + (d.k === "raw" ? "Raw" : "Cooked") + "</span>" +
+    (d.known ? "" : '<span class="pill Q">Untested mix</span>') + (d.miss.length ? '<span class="pill X">Missing here: ' + esc_(d.miss.join(", ")) + "</span>" : "") + '<span class="rsum">' + d.parts.length + (d.parts.length === 1 ? " food, " : " foods, ") + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal</span></summary>";
   h += '<ul class="rlist">' + d.parts.map(function (p) {
     if (!p.it) return "<li>" + esc_(p.label) + ", " + api.weight(p.g) + " <i>(not on this page)</i></li>";
     return "<li>" + esc_(p.it.n) + (p.it.p && p.it.p.toLowerCase() !== p.it.n.toLowerCase() ? ' <span class="npart">' + esc_(p.it.p) + "</span>" : "") + ", " + api.weight(p.g) + (p.opt ? " (can be left out)" : "") +
@@ -77,7 +77,7 @@ function card(d) {
   h += '<p class="nnote"><b>' + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal.</b> Across all daily targets it covers " + Math.round(nu.avg) + "% on average." +
     (top.length ? " Most covered: " + top.map(function (x) { return LAB[x.c][0] + " " + Math.round(x.pct) + "%"; }).join(", ") + "." : "") +
     (nu.blank.length ? " No figures on record for: " + esc_(nu.blank.join(", ")) + ", so the real totals are higher." : "") +
-    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost." : "") + "</p></div>";
+    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost." : "") + "</p></details>";
   d.avg = nu.avg; d.html = h; return d;
 }
 
@@ -135,7 +135,7 @@ function dishes(r) {
     for (var w = 0; w < want.length && !put; w++) if (buckets[want[w]] && buckets[want[w]].length) { buckets[want[w]].push(pt); put = true; }
     if (!put) buckets[buckets.length - 1].push(pt); });
   var h = '<p class="nnote">The foods and amounts of the combo above, sorted into dishes for one day.</p>';
-  groups.forEach(function (g, i) { if (buckets[i].length) h += card({ n: g[0], k: g[1], s: g[2], parts: buckets[i], miss: [], known: true }).html; });
+  groups.forEach(function (g, i) { if (buckets[i].length) h += card({ n: g[0], k: g[1], s: g[2], parts: buckets[i], miss: [], known: true, open: true }).html; });
   return h;
 }
 
@@ -144,9 +144,9 @@ var ROLE = { sweet: "a raw sweet fruit", sour: "a sour fruit such as lemon, lime
   fat: "a rich fruit such as avocado or olive", salt: "salt", water: "water", oil: "a fruit oil", mush: "a mushroom", cook: "a fruit eaten cooked as a vegetable, such as squash or eggplant",
   bake: "a fruit for baking", sweetener: "honey or a syrup", seaweed: "a seaweed" };
 function ruleCard(t) {
-  var h = '<div class="rcard"><div class="rhead"><b>' + esc_(t.n) + '</b><span class="pill ' + (t.k === "raw" ? "E" : "S") + '">' + (t.k === "raw" ? "Raw" : "Cooked") + '</span><span class="pill Q">Mix by rule</span></div>';
+  var h = '<details class="rcard"><summary class="rhead"><b>' + esc_(t.n) + '</b><span class="pill ' + (t.k === "raw" ? "E" : "S") + '">' + (t.k === "raw" ? "Raw" : "Cooked") + '</span><span class="pill Q">Mix by rule</span><span class="rsum">' + t.r.length + " parts</span></summary>";
   h += '<ul class="rlist">' + t.r.map(function (x) { return "<li>" + ROLE[x[0]] + ", " + api.weight(x[1]) + "</li>"; }).join("") + "</ul>";
-  return h + '<ol class="rsteps">' + t.s.map(function (s) { return "<li>" + esc_(s) + "</li>"; }).join("") + '</ol><p class="nnote">Any food on this page that fits each line can fill it. Nobody has vouched for how a given mix tastes.</p></div>';
+  return h + '<ol class="rsteps">' + t.s.map(function (s) { return "<li>" + esc_(s) + "</li>"; }).join("") + '</ol><p class="nnote">Any food on this page that fits each line can fill it. Nobody has vouched for how a given mix tastes.</p></details>';
 }
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
 sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div class="nform"><label>Where<select id="rcScope"></select></label>' +
@@ -167,21 +167,23 @@ function all() {
   $n("rcOnlyWrap").hidden = !where;
   var placeLine = where ? "<p><b>" + can.length + " of the " + ks.length + " known dishes</b> can be made from what is found in the place chosen, counting only plants that live there without humans needed." + ($n("rcOnly").checked ? " Only those are shown below; untick the box above to see the rest, each marked with what is missing." : " The others are marked with what is missing there.") + "</p>" : "";
   if (where && $n("rcOnly").checked) ks = can;
-  var h = "<p>Every recipe on this page: " + R.dishes.length + " known dishes and " + R.templates.length + " mixes built by rule, sorted by type. Known dishes are ones people already make, with anything outside the rules left out. Each card lists its foods, the verdict of each food, and what the dish covers of a day\'s needs.</p>" +
+  var h = "<p>Every recipe on this page: " + R.dishes.length + " known dishes and " + R.templates.length + " mixes built by rule, sorted by type. Known dishes are ones people already make, with anything outside the rules left out. Click a recipe\'s name to open it: it lists its foods, the verdict of each food, the steps, and what the dish covers of a day\'s needs.</p>" +
     "<p>Raw dishes follow each fruit\'s own verdict: small seeds that are normally swallowed may stay in where that fruit\'s verdict allows it, and every other seed, stone and pip comes out. Cooking kills seeds, so in a cooked dish every live seed comes out first, and each cooked dish says where that is hard to do. No dish uses onion, garlic, leaves, grains, nuts or spice seeds, because taking them cuts or ends a plant. No dish is fermented.</p>" +
     "<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>" + placeLine;
   var by = {}; types.forEach(function (t) { by[t] = []; });
   ks.forEach(function (d) { (by[d.t] = by[d.t] || []).push({ n: d.n, raw: d.k === "raw", html: d.html }); });
   R.templates.forEach(function (t) { (by[t.t] = by[t.t] || []).push({ n: t.n, raw: t.k === "raw", html: ruleCard(t), rule: true }); });
   var order = types.concat(Object.keys(by).filter(function (t) { return types.indexOf(t) < 0; }));
-  h += '<p class="rjump">Jump to: ' + order.filter(function (t) { return by[t].length; }).map(function (t, i) { return '<a href="#rcT' + i + '">' + esc_(t) + " (" + by[t].length + ")</a>"; }).join(" · ") + "</p>";
+  h += '<p class="rjump"><button class="btn mini" id="rcAll" type="button" data-tip="All recipes|Opens or closes every recipe at once. Click a recipe\'s name to open or close just that one.">Open all recipes</button> Jump to: ' + order.filter(function (t) { return by[t].length; }).map(function (t, i) { return '<a href="#rcT' + i + '">' + esc_(t) + " (" + by[t].length + ")</a>"; }).join(" · ") + "</p>";
   order.filter(function (t) { return by[t].length; }).forEach(function (t, i) {
     by[t].sort(function (a, c) { return ((a.rule ? 1 : 0) - (c.rule ? 1 : 0)) || ((c.raw ? 1 : 0) - (a.raw ? 1 : 0)) || a.n.localeCompare(c.n); });
     h += '<h3 id="rcT' + i + '">' + esc_(t) + "</h3>" + by[t].map(function (d) { return d.html; }).join("");
   });
   $n("rcOut").innerHTML = h; built = true;
 }
-$n("rcOut").addEventListener("click", function (e) { var a = e.target.closest(".rjump a"); if (!a) return; e.preventDefault(); var t = $n(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ block: "start" }); });
+$n("rcOut").addEventListener("click", function (e) {
+  if (e.target.id === "rcAll") { var op = e.target.textContent.indexOf("Open") === 0; $n("rcOut").querySelectorAll("details.rcard").forEach(function (d) { d.open = op; }); e.target.textContent = op ? "Close all recipes" : "Open all recipes"; return; }
+  var a = e.target.closest(".rjump a"); if (!a) return; e.preventDefault(); var t = $n(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ block: "start" }); });
 b.addEventListener("click", function () { if (!built) all(); showInfo("11"); });
 function place(v) { $n("rcScope").value = v; var so = $n("rcScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + api.cellCount() + ")"; all(); }
 window.recApi = { place: place, known: known, mixes: mixes, card: card, ro: ro, dishes: dishes };

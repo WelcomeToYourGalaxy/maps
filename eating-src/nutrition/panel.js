@@ -638,7 +638,7 @@ function keyHost() {
       map.addLayer({ id: "zones", type: "raster", source: "zones", paint: { "raster-opacity": opacity, "raster-resampling": "nearest", "raster-fade-duration": 0 } });
     } catch (e) {}
   }
-  var on = false, food = null, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
+  var on = false, food = null, zfold = false, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
   key.style.cssText = "max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
   keyHost().appendChild(key);
   var ABOUT = "A zone is set by the coldest night of the year, averaged over 1991 to 2020. Zone 1 is colder than −46 °C (−50 °F); each zone after it is 10 °F (about 5.6 °C) warmer, up to zone 13, above 16 °C (60 °F). A plant's zones are where it can live through the winter; it does not mean it grows there now.";
@@ -650,7 +650,10 @@ function keyHost() {
     } else if (on) {
       h += '<b style="display:block;color:#f0ece4">Plant hardiness zones</b><div style="display:flex;gap:2px;margin:5px 0">' + COL.map(function (c, i) { var off = zoff[i + 1]; return '<button type="button" class="zsw" data-z="' + (i + 1) + '" aria-pressed="' + !off + '" data-tip="Zone ' + (i + 1) + "|Coldest night of the year " + (i === 0 ? "colder than " + zoneLow(2) : i === 12 ? "warmer than " + zoneLow(13) : "between " + zoneLow(i + 1) + " and " + zoneLow(i + 2)) + '. Click to take this zone off the map, or to put it back." style="flex:1;text-align:center;cursor:pointer;font:inherit;font-size:11px;padding:1px 0;border-radius:2px;border:1px solid ' + (off ? "#3a4a5c" : c) + ";background:" + (off ? "transparent" : c) + ";color:" + (off ? "#77808c" : "#eef") + '">' + (i + 1) + "</button>"; }).join("") + '</div><p style="margin:0 0 5px">Click a number to take that zone off the map or put it back. <button class="mapb" type="button" id="zoneEvery" style="margin:0 0 0 4px" data-tip="All zones|Shows all thirteen zones.">All</button> <button class="mapb" type="button" id="zoneNone" style="margin:0" data-tip="No zones|Clears every zone, so you can switch on only the ones you want.">None</button></p>' + ABOUT;
     }
-    key.hidden = !h; if (h) key.innerHTML = h + '<p style="margin:6px 0 0"><button class="mapb" type="button" id="zoneOff" style="margin:0">Take off the map</button></p>';
+    key.hidden = !h; if (!h) return;
+    var m = /^<b style="display:block;color:#f0ece4">([\s\S]*?)<\/b>([\s\S]*)$/.exec(h);
+    key.innerHTML = '<div class="kkh"><b>' + m[1] + '</b><button class="tog" type="button" id="zoneFold" data-tip="Fold|Folds this box down, or opens it again. The zones stay on the map.">' + (zfold ? "+" : "\u2212") + "</button></div>" +
+      (zfold ? "" : m[2] + '<p style="margin:6px 0 0"><button class="mapb" type="button" id="zoneOff" style="margin:0">Take off the map</button></p>');
   }
   function zoneLow(z) { var f = -60 + (z - 1) * 10, c = (f - 32) * 5 / 9; return Math.round(c) + " °C (" + f + " °F)"; }
   function show() {
@@ -665,6 +668,7 @@ function keyHost() {
   key.addEventListener("click", function (e) {
     var sw = e.target.closest && e.target.closest(".zsw");
     if (sw) { var zn = +sw.dataset.z; if (zoff[zn]) delete zoff[zn]; else zoff[zn] = 1; if (typeof hideTip === "function") hideTip(); show(); return; }
+    if (e.target.id === "zoneFold") { zfold = !zfold; if (typeof hideTip === "function") hideTip(); paintKey(); return; }
     if (e.target.id === "zoneEvery") { zoff = {}; show(); return; }
     if (e.target.id === "zoneNone") { for (var q = 1; q <= 13; q++) zoff[q] = 1; show(); return; }
     if (e.target.id === "zoneOff") { on = false; food = null; var c = document.getElementById("zoneAll"); if (c) c.checked = false; show(); } });
@@ -698,17 +702,17 @@ function keyHost() {
 (function () {
   var fb = document.getElementById("foodbox"), sl = document.getElementById("sellist"); if (!fb || !sl) return;
   var st = document.createElement("style");
-  st.textContent = "#selSplit{flex:1 1 100%;height:9px;margin:-2px 0 2px;cursor:ns-resize;position:relative;touch-action:none}" +
+  st.textContent = "#selSplit{flex:none;height:9px;margin:0 10px 1px;cursor:ns-resize;position:relative;touch-action:none}" +
     "#selSplit::before{content:'';position:absolute;left:38%;right:38%;top:3px;height:3px;border-radius:2px;background:#2b4762}#selSplit:hover::before,#selSplit.drag::before{background:#8fc0dd}" +
-    "#foodbox[hidden]+#selSplit,#foodbox.shut+#selSplit{display:none}.mapb.watb{margin-left:0;display:inline-block}.mapb.watb.on{background:#2f5f86;border-color:#8fc0dd;color:#fff}";
+    "#selSplit:has(+#foodbox[hidden]),#selSplit:has(+#foodbox.shut){display:none}.mapb.watb{margin-left:0;display:inline-block}.mapb.watb.on{background:#2f5f86;border-color:#8fc0dd;color:#fff}";
   document.head.appendChild(st);
-  var h = document.createElement("div"); h.id = "selSplit"; h.dataset.tip = "Drag|Drag up or down to give more room to the foods on the map or to the full list below. Double-click to reset.";
-  fb.parentNode.insertBefore(h, fb.nextSibling);
+  var h = document.createElement("div"); h.id = "selSplit"; h.dataset.tip = "Drag|Drag up or down to give more room to the foods on the map or to the full list above. Double-click to reset.";
+  fb.parentNode.insertBefore(h, fb);
   var y0 = 0, h0 = 0;
   h.addEventListener("pointerdown", function (e) { e.preventDefault(); h.setPointerCapture(e.pointerId); y0 = e.clientY; h0 = sl.getBoundingClientRect().height; h.classList.add("drag"); });
   h.addEventListener("pointermove", function (e) {
     if (!h.classList.contains("drag")) return;
-    var room = window.innerHeight * 0.75, px = Math.max(40, Math.min(room, h0 + e.clientY - y0));
+    var room = window.innerHeight * 0.75, px = Math.max(40, Math.min(room, h0 - (e.clientY - y0)));
     sl.style.maxHeight = px + "px";
   });
   var end = function () { h.classList.remove("drag"); };
@@ -724,6 +728,7 @@ function keyHost() {
   Object.keys(MIN).forEach(function (f) { on["m:" + f] = false; });
   // World areas for three of the not-alive foods, drawn from one small grid (1/8 degree a pixel):
   // bit 1 limestone-type rock, bit 2 salt-bearing rock, bit 4 clay-rich soil.
+  var DOTC = { "Rock salt": "#f2efe6", "Slaked lime (cal)": "#d6adc6", "Edible clay": "#c99c80", "Baking soda and natron": "#9cc2c4" }, wfold = false;
   var ROCKBIT = { "Slaked lime (cal)": 1, "Rock salt": 2, "Edible clay": 4 }, ROCKCOL = { 1: [176, 122, 152], 2: [244, 241, 232], 4: [125, 79, 58] }, rockVal = null, rockWait = [];
   if (N.ROCK) {
     var rimg = new Image();
@@ -776,7 +781,7 @@ function keyHost() {
       }
       if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: { type: "FeatureCollection", features: MIN[f].map(function (c) { return { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } }; }) } });
       if (!map.getLayer(id)) map.addLayer({ id: id, type: "circle", source: id, layout: { visibility: on[k] ? "visible" : "none" },
-        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.2, 8, 4, 14, 6], "circle-color": "#e3ddd0", "circle-stroke-color": "#3b3a45", "circle-stroke-width": 0.8, "circle-opacity": 0.9 } });
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.2, 8, 4, 14, 6], "circle-color": DOTC[f] || "#e3ddd0", "circle-stroke-color": "#3b3a45", "circle-stroke-width": 0.8, "circle-opacity": 0.9 } });
       else { map.setLayoutProperty(id, "visibility", on[k] ? "visible" : "none"); map.moveLayer(id); }
     });
     if (!map.getSource("wat")) map.addSource("wat", { type: "vector", url: SRC, maxzoom: 14 });
@@ -794,11 +799,29 @@ function keyHost() {
       "Edible clay": ["", "Shaded brown: soil that is at least 35% clay just below the surface, across the whole world. This is clay-rich soil of any kind, not only the clays people eat.", "places where clay, or a clay mineral such as kaolinite, has been recorded"],
       "Baking soda and natron": ["", "", "places where natron, trona or a related soda mineral has been recorded, including soda lakes. No world map of where soda minerals lie was found, so there is no shading"]
     };
-    key.innerHTML = ks.map(function (k) { if (k.slice(0, 2) === "m:") { var f = k.slice(2), t = MTXT[f] || ["", "", "places where it has been recorded"]; return '<p style="margin:0 0 6px"><b style="display:block;color:#f0ece4">' + esc_(f) + "</b>" + (t[0] ? t[0] + " " : "") + (N.ROCK && t[1] ? t[1] + " " : "") + "Dots: " + MIN[f].length.toLocaleString() + " " + t[2] + ". The dots are a partial record" + (MIN[f].filter(function (c) { return c[0] > -170 && c[0] < -65 && c[1] > 18 && c[1] < 72; }).length * 2 > MIN[f].length ? ", fullest for the United States" : "") + (N.ROCK && t[1] ? "; the shading is the worldwide picture" : "") + ".</p>"; } return '<p style="margin:0 0 6px">' + NOTE[k].replace("<b>", '<b style="display:block;color:#f0ece4">') + "</p>"; }).join("") +
-      '<button class="mapb" type="button" id="watOff" style="margin:0">Take off the map</button>';
+    var NM = { fresh: "Fresh water", sea: "The sea" };
+    var desc = function (k) {
+      if (k.slice(0, 2) !== "m:") return NOTE[k].replace(/^<b>[^<]*<\/b>/, "");
+      var f = k.slice(2), t = MTXT[f] || ["", "", "places where it has been recorded"];
+      var us = MIN[f].filter(function (c) { return c[0] > -170 && c[0] < -65 && c[1] > 18 && c[1] < 72; }).length * 2 > MIN[f].length;
+      return (t[0] ? t[0] + " " : "") + (N.ROCK && t[1] ? t[1] + " " : "") + "Dots: " + MIN[f].length.toLocaleString() + " " + t[2] + ". The dots are a partial record" + (us ? ", fullest for the United States" : "") + (N.ROCK && t[1] ? "; the shading is the worldwide picture" : "") + ".";
+    };
+    var sw = function (k) {
+      if (k === "fresh") return "background:#7cb8dc"; if (k === "sea") return "background:#4a86b3";
+      var f = k.slice(2), bit = ROCKBIT[f], dot = DOTC[f] || "#e3ddd0";
+      return bit && N.ROCK ? "background:radial-gradient(circle," + dot + " 0 3px,#3b3a45 3.2px 4px,rgb(" + ROCKCOL[bit].join(",") + ") 4.2px)" : "background:radial-gradient(circle," + dot + " 0 3.5px,#3b3a45 3.7px 4.5px,transparent 4.7px)";
+    };
+    key.innerHTML = '<div class="kkh"><b>Not-alive foods on the map (' + ks.length + ')</b><button class="tog" type="button" id="watFold" data-tip="Fold|Folds this box down, or opens it again. Everything in it stays on the map.">' + (wfold ? "+" : "\u2212") + "</button></div>" +
+      (wfold ? "" : ks.map(function (k) { return '<div class="kki"><span class="kks" style="' + sw(k) + '"></span><b>' + esc_(NM[k] || k.slice(2)) + '</b><button class="selx" type="button" data-off="' + esc_(k) + '" data-tip="Take off|Takes only this one off the map.">\u00d7</button></div><p class="kkp">' + desc(k) + "</p>"; }).join("") +
+      (ks.length > 1 ? '<button class="mapb" type="button" id="watOff" style="margin:2px 0 0">Take all off the map</button>' : ""));
   }
   function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); }
-  key.addEventListener("click", function (e) { if (e.target.id === "watOff") Object.keys(on).forEach(function (k) { setOn(k, false); }); });
+  key.addEventListener("click", function (e) {
+    var x = e.target.closest && e.target.closest("[data-off]"); if (typeof hideTip === "function") hideTip();
+    if (x) { setOn(x.dataset.off, false); return; }
+    if (e.target.id === "watFold") { wfold = !wfold; paintKey(); return; }
+    if (e.target.id === "watOff") Object.keys(on).forEach(function (k) { setOn(k, false); });
+  });
   map.on("styledata", function () { if (Object.keys(on).some(function (k) { return on[k]; })) try { ensure(); } catch (e) {} });
   var WHICH = { "Water": "fresh", "Sea salt": "sea", "Fleur de sel": "sea", "Sel gris": "sea", "Solar sea salt": "sea" };
   function mark() {
