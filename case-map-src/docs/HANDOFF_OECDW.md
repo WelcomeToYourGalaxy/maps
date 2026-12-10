@@ -401,72 +401,209 @@ them**; round 47 had to backfill it. A round that converts a lead marks the lead
 
 ---
 
-## Round 48's desk work, done 20 Nov 2026 — and the one thing that stops the round closing
+## Round 48, run 20 Nov to 9 Dec 2026 — the measured round
 
-The desk work in *Running one round, step 1* is done and sits in `rounds/`. No research was run, so
-there is no conversion figure to report yet.
+Six writers, six checkers, one reconciliation checker. **55 events, 88 leads.**
 
-**What is built.** `docs/BRIEF48.md` and `docs/CHECK48.md`, written to this file's rules and carrying
-the corrected `ap` definition, the slug-based `cx` convention and the supplier question below.
-`dedupe_oecdw2.py` re-run against today's 1,189 cases: **0 probable duplicates**,
-387 open leads checked. Six batch files, `rounds/r48_batch_1.json` to `_6.json`, built from
-`oecdw_wide_plan.json` and not from the lead file, each carrying the full lead record for every lead
-in the event, every event's leads kept together, and each event labelled
-`these_leads_are_one_event`. **530 deciding sentences pre-extracted** from the outcome texts and
-tagged with why each was picked — the contact point's own finding, a date, the respondent's stated
-role, whether it was accepted — with the full text kept alongside so no writer is working from the
-selection alone.
-
-**Round 48 is 53 events and 83 leads, not 57 and 90.** Two single-lead events left the queue as
-converted (the Bandayi/Mege pair). Two more are already decided by the precedent chain and are
-staged in `rounds/r48_precedent_drops.json` to be recorded as drops, not researched:
-
-| Event | Leads | Precedent |
+| | Events | Leads |
 | --- | --- | --- |
-| `cluster:adhrb-vs-beta-d3-ltd` | 4 — Beta D3, Delta 3 (UK), Formula One Management, Formula One World Championship | licensor; the four Formula One entities this file already names |
-| `ecchr-et-al-vs-tuv-rheinland-ag` | 1 | certifier; carries a CONFIRM step, since the class rule is what disqualifies it and nobody has read this complaint's own record of the respondent's role |
+| New cases | 8 | 13 |
+| Attached to a case already on the map | 11 | 14 |
+| Dropped by a writer or checker | 34 | 56 |
+| Dropped on precedent before the batches were cut | 2 | 5 |
+| Unresolved | 0 | 0 |
 
-The batches run 8–9 events and 13–14 leads each, which is even on leads rather than on events.
+### The conversion rate, which this round existed to measure
 
-**Nine more Bahrain leads want a precedent decision before any research.** Beyond the Formula One
-four, round 48 holds tear-gas suppliers (`adhrb-vs-condor-non-lethal-technologies`,
-`adhrb-vs-sae-alsetex-etienne-lacroix-group`, `bahrain-watch-et-al-vs-dae-kwang`) and surveillance
-vendors (`privacy-international-et-al-vs-gamma-international`,
-`privacy-international-et-al-vs-trovicor`). On the chain as written a supplier fails test 1. That
-is a drop a writer should record in the first pass rather than research, but it is a decision this
-file has not made, so it is flagged and not taken.
+**On genuinely new ground: 15% per event and 15% per lead.** Counting attachments to cases already on
+the map: **35% per event, 31% per lead.**
 
-**One lead needs settling, and it is not bookkeeping.** `amnesty-international-and-friends-of-the-earth-vs-shell`
-is marked `already_on_map: ogoni-shell-niger-delta`, but after the re-key no case names it: the link
-on that case carries the subtitle of the *other* complaint of the pair, `...-vs-shell-2`, 'Human
-Rights and Environmental violations by Shell Nigeria'. The base complaint is 'Misleading disclosure
-by Shell on oil spills in Nigeria', which on test 2 is a disclosure failure rather than harm. So
-either the case rests on both complaints and a link is missing, or the lead was marked in error and
-belongs back in the queue. The lead carries an `r48_flag` saying so. **It was not guessed either
-way.**
+So the answer to this file's open question is that **the per-event rate is not systematically higher
+than the per-lead rate.** On new ground the two are identical. The gap only appears once attachments
+count, and it runs the way this file predicted — 35% against 31% — because the clusters that
+converted carried several leads each. Within a single batch it goes either way: batch 3's big
+clusters all failed, so clustering saved research without lifting the rate, while batch 4's two
+converting events were both clusters.
 
-### The rendered check cannot run in a cloud session, and the round cannot close without it
+Round 46's 29% per lead sits almost exactly on this round's 31% per lead *with attachments*, which
+supports what batch 2's writer suspected: round 46 was counting already-mapped events as conversions
+and never separated them. **Do not read 29% as a new-ground rate.** `ceiling.py` should not be
+rewritten until round 49 reports, and when it is, the number to use is 15%, not 29%.
 
-`coverage_chart.py --rendered` was not run, and **no coverage figure here has been re-verified
-against the page.** `test_map.js` loads `http://localhost:8766/globalization.html` through Playwright
-and needs two things this session does not have: a Chromium binary (`playwright install chromium`
-fetches nothing through the proxy) and a local HTTP server. Writing the chart from figures computed
-over the data is the exact error round 37 made, so it was not done.
+### What this does to the row the five rounds exist to move
 
-What *was* verified, at the data level: `build.py` clean, `loan-condition cases matched 173 of 173`,
-26.0 MB, 29 patterns, 1,189 cases and 3,004 complaint records before and after, 362 `ncp` keys
-unique and slug-shaped, all 115 named complaints resolving to a record, and no non-string value left
-in any `cp`.
+**OECD Watch complaints named in a case went from 116 to 143**, of 503. Eight new cases produced 27
+newly named complaints, because an attachment and a multi-lead cluster each name several. Cases 1,189
+→ 1,197. Complaint records 3,004 → 3,010. Every one of the 143 named complaints resolves to a record
+of its own, and `ncp` records carrying a case reference went from 107 to 134.
 
-**So the last step of every one of these five rounds has to run somewhere with a browser** — the
-owner's own machine, where the chain in *Running one round, step 5* works as written. A cloud session
-can do the desk work, the writing, the checking and the merge, and cannot close the round.
+Open leads: **387 → 360.** 27 converted, 61 dropped, all 88 recorded in `docs/leads_oecdwatch.json`
+under an `r48` key in the round that touched them.
 
-### One more trap for the host list
+### The checkers: 142 corrections, 0 cuts
 
-`ncp:workers-assistance-center-et-al-vs-il_kyoung-co-ltd` — a real OECD Watch slug with an
-**underscore** in it. The first version of the `merge.py` assertion rejected it. Slugs are
-`[a-z0-9_-]+`, not `[a-z0-9-]+`.
+Not one card was cut, against round 46's 3 of 13. The reason is that the corrections were almost
+entirely one family — **a claim reaching past the document cited for it** — rather than cases that
+fail a test. Worth knowing for the remaining rounds: a writer who reads the right documents and
+overstates them produces a correctable card, and a writer who reads the wrong documents produces a
+cut. This round had the first kind.
+
+Two corrections were a worse family and are the only outright fabrications: **figures produced by
+arithmetic no document contains** — a per-user cost from dividing one figure by another, and a span
+of years out by one. Both read as sourced. Both briefs now say to recompute any ratio, difference or
+span and cut it if no document gives it.
+
+Three findings that cost a card each elsewhere and were caught here:
+- **An outside source that is not outside.** The Krakatau POSCO card rests test 2 on a Mongabay
+  report of respiratory infections rising 665 → 1,065. The complaint's own allegations carry the same
+  figure, and both trace to health-centre records obtained by the complainants. A news report that
+  relays the complainants' data is not independent of the complaint. **This is sharper than the rule
+  as written in this file and applies to every round left.**
+- **A judgment cited as exculpatory that convicts.** The Nitta Gelatin card led with two courts
+  finding the pollution allegations unsupported. The same Tribunal judgment finds at paragraph 140
+  that before the digesters were commissioned the company could not have treated the entire effluent
+  to the prescribed parameters, and gives its directions to remedy "the injury caused to the
+  environment". The writer had underrated its own case; the checker made it, with 26 corrections.
+- **Wikipedia on a published card, twice, with opposite outcomes.** Xolobeni carried a 56%
+  shareholding, a 2015 attack and a 2018 judgment on Wikipedia; all three replacements verified
+  against the court record, Mining Weekly and Amnesty, so those citations can go. Shell Dock Sud's
+  replacements do **not** cover the 1993 coke plant, the co-occupant companies or the coordinates, so
+  those citations must stay. Both are handed on as reshaped; do not strip either without the research.
+
+### New classes the precedent chain should name
+
+Nine came out of this round. Three pass test 1 and six fail it, and the failures are not all failures
+for the same reason, which is why they want naming separately.
+
+**Pass:**
+- **A state export credit agency acting only as guarantor.** Teghut is the clean instance: EKF stood
+  behind a US$62m PensionDanmark credit and carried the loss, without lending. The insurer logic
+  applies and it sits above the line.
+- **A state energy-security body holding equity through a joint venture.** JOGMEC, half of MEPMOZ,
+  behaves as a co-owner, not a lender. The chain has no entry for it.
+- **A guarantor generally**, by the same reasoning — the chain names lender and insurer and stops.
+
+**Fail, each for its own reason:**
+- **A seller of goods to a state that then uses them to harm its own population** — execution drugs,
+  tear gas, surveillance systems. Disposed of under *supplier*, but it wants its own line, because
+  the pull is the severity of the harm rather than any ambiguity about the role, and because a contact
+  point's willingness to accept such a complaint reads as support for test 1 when it is not. Eight
+  leads this round.
+- **A government service contractor on a state facility** (G4S at Guantánamo). Now dispatched to
+  three separate writers across three rounds. Naming it would stop the fourth.
+- **A cargo handler or port authority**, below buyer. Paid a handling fee to move someone else's
+  cargo; no stake in the producing country, nothing insured, no condition set. Three leads.
+- **A paid technical adviser whose advice is the alleged harm** (Pöyry). Covered by *consultant*, but
+  the Finnish contact point's final statement is the cleanest statement in this register of why
+  business-relationship reach is wider than test 1: it confirmed consulting firms are covered and then
+  found no breach.
+- **A platform or service provider whose service was used by the party that caused the harm**
+  (Facebook). Below even a buyer: no capital, no stake, nothing lent or insured, a free service and
+  advertising revenue. And the register invites the opposite reading — it reports the UN fact-finding
+  mission as having found Facebook's role causal, where paragraph 74 says the role of social media was
+  significant and then that the extent to which it led to real-world violence "must be independently
+  and thoroughly examined". It declines the finding.
+- **An ESG index or benchmark provider**, which is a ratings agency. Four MSCI/S&P/FTSE complaints
+  read as investment-adjacent and could be mistaken for the owner or lender rung. Already added to
+  BRIEF48's chain.
+- **Formal foreign incorporation without operational or strategic decision-making is not an owner.**
+  Three leads turned on this and three independent reads agreed. The Luxembourg contact point's
+  assessment of 21 November 2019 finds Pharmeg a non-operative legal construct with no operational
+  activity, no strategic decision-making and no workforce, whose main shareholders are the managers
+  active in Congo; the ULiège thesis adds that Roche divested in 1998 to two of its own former
+  employees. **So test 1 reads foreign ownership substantively, not formally** — it asks for a foreign
+  owner *tied to what happened*, and nothing about what happened was decided, funded or staffed
+  outside Congo. Name it beside the buyer precedent, not under it: a buyer is in the wrong place on
+  the chain, a letterbox holding is in the right place with nothing in it. **The caution that must go
+  with it:** a holding that genuinely raised third-party capital still passes. Pharmeg falls because
+  its capital-raising produced no outside investor.
+
+### Hosts, and the blocked-host list was wrong twice more
+
+`oecdwatch.org` is **inconsistent, not closed** — curl got 200 where WebFetch gave
+PROVENANCE_REQUIRED, and WebFetch served where curl hit Cloudflare, same host same day. Try both
+before recording a refusal. Through WebFetch it serves the prose and returns **every metadata field
+blank**, so a checker working only that way concludes the pages name no companies: use the harvested
+lead in the batch file.
+
+Two routes this file told writers were closed and are not:
+- A contact point instance that 403s at `mneguidelines.oecd.org/database/instances/<id>.htm` often
+  serves at `www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/<id>.html`.
+- A Strasbourg judgment needs no mirror: `hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=<itemid>`.
+  HUDOC's metadata carries no finality date, which is where this round's invented "final 11 January
+  2019" came from.
+
+Refused and recorded: `businessconduct.dk` 522, and `web.archive.org` blocked both ways, so the
+Danish NCP's own statement was never read — the card attributes that conclusion to the register, not
+to the statement. `mining.com` 403 to both. `wrm.org.uy` and `landmatrix.org` served challenges.
+`eco-business.com` PROVENANCE_REQUIRED — and the article behind it turned out to be a different case,
+so POSCO's answer to this complaint is still not found. `mozambiquelng.co.mz` moved its uploads from
+`/wp-content/uploads/` to `/app/uploads/`. `mongabay.co.id` needs curl on the no-www host **with no
+user-agent string**; a browser agent is Cloudflare-blocked. WebFetch caps quoted material at about
+125 characters, so exact wording needs the PDF.
+
+### Four items handed on as reshaped, for a second reviewer before they merge
+
+1. **Xolobeni** — removing the superseded Wikipedia text and sources. The research is done and
+   verified; the job is the removal, with `merge_textfix.py`.
+2. **Shell Dock Sud** — the same, except the replacements do not cover three facts. Research first.
+3. **Nitta Gelatin's funders.** The card says "no lender and no loan condition", while the annual
+   report already cited on it lists an external commercial borrowing from the Japanese parent, a
+   secured term loan from the Kerala State Industrial Development Corporation and an SBI term loan
+   with a first charge over the plant. Whether those belong in `lenders` changes who the funders of
+   the case are. The corporation's managing director also sits on the company's board and convenes
+   the clearance board that issued the plant's no-objection certificate over the downstream
+   panchayat's refusal, and `lk` has no key for a domestic state development corporation.
+4. **The Cesar cluster.** Seven complaints rightly dropped as cases, about a displacement the map
+   already carries at `cesar-coal-hatillo-plan-bonito-resettlement` and
+   `drummond-la-loma-union-killings`, with no links emitted — so seven register records leave no
+   trace. Checker 6 recommends linking them and cites the map's own precedent: a certification body
+   is already linked at `mitr-phol-oddar-meanchey` and a service contractor at
+   `manus-g4s-reza-barati`. `cx` is the record of grievance routes taken about an operation, not a
+   claim about the funding chain. The same question covers Andritz and Pöyry against
+   `xayaburi-dam-thai-banks`, whose `cx` and `cp` are both empty.
+
+### Pipeline changes this round made
+
+- `merge.py`: `companies_add` on extend, mirroring `lenders_add`; a `COLLISION` print where an
+  incoming record shares a key but disagrees; an assertion that `ncp` keys are slug-shaped
+  (`[a-z0-9_-]+` — one real slug contains an underscore).
+- `merge_ct.py`: a verified type now replaces the `research` placeholder, which it previously
+  refused, so Batang's `safeguard` landed. Any other existing `ct` is still left alone. Research
+  placeholders: 83 → 82.
+- **`merge.py` resolves paths relative to `case-map-src/`; `merge_whole.py` and `merge_ct.py` resolve
+  them relative to the working directory.** Both forms are in step 5 below and it is not a typo.
+- **An extend only appends** (`c[k] = old + ' ' + new`), and `sources_add` only adds. The mechanism
+  for removal is `merge_textfix.py`, which no brief had ever mentioned. Both briefs now specify it.
+- `extend` and `complaint_links` are read from the **top level** of a round file. The reconciliation
+  file carried them nested inside `parts[]`; merged as written, all three extends and all three links
+  would have been skipped silently and the script would have printed `extended 0`.
+
+### The rendered check still has not run, and this round is not closed without it
+
+`coverage_chart.py --rendered` has not been run and **no coverage figure above has been checked
+against the page.** `test_map.js` needs a Chromium binary and a local HTTP server; this environment
+refuses the server and `playwright install chromium` fetches nothing through the proxy. Writing the
+chart from figures computed over the data is round 37's error, so it was not done. The figures above
+are computed from `base.html` and `globalization.html` and agree with each other.
+
+What did verify: `build.py` clean, `loan-condition cases matched 173 of 173`, 26.0 MB, 29 patterns,
+1,197 cases and 3,010 complaint records in both the source and the built file, all 368 `ncp` keys
+unique and slug-shaped, all 143 named complaints resolving to a record, no non-string value in any
+`cp`. **Run step 5 on a machine with a browser before merging the branch to the live file.**
+
+### What round 49 should do differently
+
+1. **Search the existing map before researching every event** — it is step one of BRIEF48 now, and it
+   is there because the one writer who skipped it produced two duplicate cases, one of which nobody
+   else had flagged.
+2. **Round 46's drops were never recorded**, so 15 of its 19 sat in the queue and were re-dispatched
+   into round 48. Two writers independently re-decided a lead round 46 had already settled, and one
+   reached the same verdict, which is corroboration bought at the price of a research slot. Before
+   cutting round 49's batches, read `rounds/r46_out_*.json` for `drops` and mark them.
+3. **The verdict vocabulary is `case`, `already_on_map`, `drop`, `unresolved`.** Writers used `case`
+   for attachments and the reconciliation file used `same_event`, which made the first count of this
+   round wrong by four.
 
 ---
 

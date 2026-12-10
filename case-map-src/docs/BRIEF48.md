@@ -195,6 +195,13 @@ exactly, and say so in `pt`. Acceptance is recorded in `st`, and nowhere else.
 `h` is whether **harm on the ground** is recorded, by the complaint or by the case. It is not
 acceptance either. A disclosure or due-diligence shortfall with no harm recorded is `false`.
 
+**To set `h` on a record that already exists**, which the earlier briefs never documented though
+`merge.py` has always supported it, put a `complaint_h` list inside an `extend` record:
+`"complaint_h": [{"k": "ncp:<slug>", "h": true}]`. `merge.py` applies these in their own loop before
+the case-extend loop, so it does not depend on the case existing. Most records in this register
+stand at `h: false` with an empty `cs` — a complaint whose status is "rejected" or "no resolution"
+can still record harm, and the flag is about the harm, never the status.
+
 ## Quotes and sourcing
 
 Every figure, date, name and quote comes from a document you opened.
@@ -215,6 +222,16 @@ plain language, no rhetorical flourish.
 Several hosts in this register return `PROVENANCE_REQUIRED`. That is an unanswered permission prompt,
 not a host refusal, and a message does not answer it. **Never work around a refusal by altering a URL
 or spoofing an agent.** Record it and move on.
+
+**Two routes this file got wrong, and the blocked-host list has now been wrong eleven times.**
+- A **contact point instance** that 403s at `mneguidelines.oecd.org/database/instances/<id>.htm` often
+  serves through WebFetch at `www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/<id>.html`,
+  carrying the contact point's conclusion, the status, the examination dates and the URL of the
+  statement itself. Try it before recording that an instance cannot be read.
+- A **European Court of Human Rights judgment** needs no mirror. HUDOC answers unauthenticated at
+  `hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=<itemid>` for the text and
+  `app/query/results` for the metadata. Note HUDOC's metadata carries **no finality date** — round 48
+  produced one ("final 11 January 2019") that is in neither the judgment nor the metadata.
 
 **`oecdwatch.org` is inconsistent, not closed.** Round 48 saw plain curl return 200 where WebFetch
 gave PROVENANCE_REQUIRED, and WebFetch serve the page where curl got a Cloudflare interstitial — on
