@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Where the not-alive foods can be found in the ground, worldwide.
 
-    python3 make_minerals.py mrds.csv minfac.csv whymap_karst__v1_poly.shp clay_15-30cm_mean_5000.tif
+    python3 make_minerals.py mrds.csv minfac.csv whymap_karst__v1_poly.shp clay_15-30cm_mean_5000.tif \
+        [--med MED_export.csv] [--ores "Mineral ores round the world.csv"] [--rocks complete.csv]
 
-Five sources, joined:
+Sources, joined:
   mrds.csv    USGS Mineral Resources Data System (mrdata.usgs.gov/mrds, mrds-csv.zip). Known deposits; mostly United States.
   minfac.csv  USGS Mineral Facilities and Operations outside the United States (mrdata.usgs.gov/mineral-operations,
               minfac-csv.zip). Mines, quarries and salt works in every other country.
@@ -14,6 +15,13 @@ Five sources, joined:
   the .tif    SoilGrids 2.0 (ISRIC), clay share of the soil 15 to 30 cm down, 5 km grid
               (files.isric.org/soilgrids/latest/data_aggregated/5000m/clay/). Soil that is 35% clay or more counts
               as clay-rich. This is clay-rich soil of any kind, not only kaolin or bentonite.
+  --med       Mineral Evolution Database export (rruff.info/Evolution, MED_export.csv, tab-separated). Every locality where
+              one of the minerals below is listed as found at that place itself (MED_minerals_at_loc), with its
+              coordinates. Localities with no coordinates (0,0) are skipped. Its localities come from mindat.org (to 2019).
+  --ores      "Mineral ores round the world.csv", a reduced copy of USGS MRDS; read like mrds.csv, duplicates drop out.
+  --rocks     Global whole-rock geochemical database (Gard et al. 2019, ESSD 11:1553, complete.csv). Samples whose
+              rock name is a limestone, chalk, marl, travertine or calcrete; a clay, claystone, kaolin or bentonite;
+              an evaporite or halite; or trona.
               Needs: pip install pyshp pillow numpy rasterio
 
 A point counts for a food when its commodity (or, in mrds, a mineral named in its ore) matches:
@@ -79,19 +87,33 @@ def rocks(shp, clay=None):
     print("rocks.png: limestone-type pixels", int((grid & 1).sum()), "salt-bearing pixels", int(((grid & 2) > 0).sum()))
 
 
+# Minerals that stand for each food in the mineral locality database.
+MED_MIN = {"Rock salt": {"Halite"}, "Baking soda and natron": {"Natron", "Trona", "Nahcolite", "Thermonatrite"},
+           "Slaked lime (cal)": {"Calcite", "Aragonite"},
+           "Edible clay": {"Kaolinite", "Halloysite", "Dickite", "Nacrite", "Montmorillonite", "Beidellite", "Nontronite", "Saponite",
+                           "Illite", "Palygorskite", "Sepiolite"}}
+ROCK_NAME = {"Slaked lime (cal)": r"\blimestone|\bchalk\b|\bmarl|travertine|calcrete", "Edible clay": r"\bclay|claystone|kaolin|bentonite",
+             "Rock salt": r"\bevaporites?\b|\bhalite\b|rock salt", "Baking soda and natron": r"\btrona\b|\bnatron\b"}
+
+
+def opt(name):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+
+
 def main():
     if "--wikidata" in sys.argv: wikidata(); return
-    mrds, minfac, shp = sys.argv[1:4]; clay = sys.argv[4] if len(sys.argv) > 4 else None
+    pos = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and not sys.argv[i - 1].startswith("--")]
+    mrds, minfac, shp = pos[:3]; clay = pos[3] if len(pos) > 3 else None
     out = collections.defaultdict(set); land = collections.defaultdict(collections.Counter)
-    for r in csv.DictReader(open(mrds, encoding="utf8", errors="replace")):
+    for r in [x for f in [mrds, opt("--ores")] if f for x in csv.DictReader(open(f, encoding="utf8", errors="replace"))]:
         try: la, lo = float(r["latitude"]), float(r["longitude"])
         except ValueError: continue
-        com = " | ".join(r[k] for k in ("commod1", "commod2", "commod3")).lower(); ore = (r["ore"] or "").lower()
+        com = " | ".join((r.get(k) or "") for k in ("commod1", "commod2", "commod3")).lower(); ore = (r.get("ore") or "").lower()
         for food, pat in TESTS.items():
             txt = com + " | " + (ore if food != "Slaked lime (cal)" else "")
             if food == "Slaked lime (cal)": txt = re.sub(r"\blime\b", "", txt) if "limestone" not in txt and "high calcium" not in txt else txt
             if re.search(pat, txt) and not (food == "Rock salt" and "sodium sulfate" in com and "halite" not in txt and "salt" not in com.replace("sodium sulfate", "")):
-                out[food].add((round(lo, 3), round(la, 3))); land[food][r["country"]] += 1
+                out[food].add((round(lo, 3), round(la, 3))); land[food][r.get("country") or "?"] += 1
     for r in csv.DictReader(open(minfac, encoding="latin-1")):
         try: la, lo = float(r["latitude"]), float(r["longitude"])
         except ValueError: continue
@@ -104,6 +126,26 @@ def main():
         if nm not in WD: continue
         food = WD[nm][1]
         for lo, la, co in rows: out[food].add((lo, la)); land[food]["wikidata " + (co or "?")] += 1
+    if opt("--med"):
+        csv.field_size_limit(10 ** 9)
+        for r in csv.DictReader(open(opt("--med"), encoding="utf8", errors="replace"), delimiter="\t"):
+            at = set((r["MED_minerals_at_loc"] or "").split(","))
+            if not at: continue
+            try: la, lo = map(float, r["gps"].split(","))
+            except ValueError: continue
+            if la == 0 and lo == 0: continue
+            for food, ms in MED_MIN.items():
+                if at & ms: out[food].add((round(lo, 3), round(la, 3))); land[food]["mineral localities"] += 1
+    if opt("--rocks"):
+        csv.field_size_limit(10 ** 9)
+        for r in csv.DictReader(open(opt("--rocks"), encoding="utf8", errors="replace")):
+            nm = (r.get("rock_name") or "").lower()
+            if not nm: continue
+            for food, pat in ROCK_NAME.items():
+                if re.search(pat, nm):
+                    try: la, lo = float(r["latitude"]), float(r["longitude"])
+                    except ValueError: continue
+                    out[food].add((round(lo, 3), round(la, 3))); land[food]["rock samples"] += 1
     res = {f: sorted(map(list, v)) for f, v in out.items()}
     json.dump(res, open(os.path.join(HERE, "minerals.json"), "w"), separators=(",", ":"))
     for f in res: print(f, len(res[f]), "places;", land[f].most_common(8))

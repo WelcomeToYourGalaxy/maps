@@ -209,3 +209,12 @@ or more at 15 to 30 cm from SoilGrids 2.0). The page draws the grid as shaded ar
 No world layer was found for soda minerals, so baking soda and natron has dots only.
 
 The calculator's "share of sugar a helper blocks" setting and its paragraph in Helpers and Pairings are gone.
+
+## More mineral places (added)
+
+`make_minerals.py` now also takes `--med MED_export.csv` (Mineral Evolution Database: localities where halite, a soda
+mineral, calcite or aragonite, or a clay mineral is listed at the place itself; its localities come from mindat.org to 2019),
+`--ores "Mineral ores round the world.csv"` (a reduced copy of USGS MRDS; adds nothing new over mrds.csv but is read anyway)
+and `--rocks complete.csv` (Global whole-rock geochemical database, Gard et al. 2019: samples named limestone, chalk, marl,
+travertine, calcrete, clay, claystone, kaolin, bentonite, evaporite, halite or trona). The mineral lists are `MED_MIN` and
+`ROCK_NAME` in the script. Foods with no map records now say on their row that their ratings were set by hand.
