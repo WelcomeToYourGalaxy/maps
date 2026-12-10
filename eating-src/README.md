@@ -149,3 +149,12 @@ below-measurement figures are dropped; natural zeros are kept. It comes after th
 fills only nutrients they lack. The Finnish (Fineli) and Danish (Frida) downloads are still refused from this workspace.
 `make_mushroom_minerals.py` stays out of use: its X-mark reading misplaces marks (it gave Boletus edulis calcium as
 both "under the lowest" and "over the highest" range) and the book's figures are dried-weight ranges anyway.
+
+## Water on the map, drag line, recipe types (added)
+
+`panel.js` adds a Map button to Water (every lake, river, stream, pond and drinking-water tap from OpenFreeMap's
+OpenStreetMap tiles, drawn to street level) and to the sea salts (the sea). A draggable line sits between the
+foods on the map and the full list. Each dish in `dishes.json` has a type `t` (`types` lists their order); the
+Recipes box is grouped by type. Cooked dishes flag foods with small swallowed seeds: cooking kills them, so they
+must come out first; foods whose seeds are spread through the flesh (`HARDSEED` in recipes.js) get a stronger
+warning. Common figs are exempt because their seeds are empty shells. `PAGE_EDITS` also carries the found-dead wording.

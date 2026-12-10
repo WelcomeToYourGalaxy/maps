@@ -65,6 +65,15 @@ function card(d) {
     return "<li>" + esc_(p.it.n) + (p.it.p && p.it.p.toLowerCase() !== p.it.n.toLowerCase() ? ' <span class="npart">' + esc_(p.it.p) + "</span>" : "") + ", " + api.weight(p.g) + (p.opt ? " (can be left out)" : "") +
       ' <span class="pill ' + p.it.st + '">' + ST[p.it.st][0] + "</span>" + (p.it.st !== "E" && p.it.note ? '<span class="ncond">' + esc_(p.it.note) + "</span>" : "") + (p.it.haz ? '<span class="ncond haz">Warning: ' + esc_(p.it.haz) + "</span>" : "") + "</li>";
   }).join("") + "</ul>";
+  // Cooking kills seeds. In a cooked dish every live seed has to come out first; say so, and say when that is hard.
+  if (d.k === "cooked") {
+    var seedy = d.parts.filter(function (p) { return p.it && p.it.sd === "SM" && p.it.dg !== "Z"; });
+    var hard = seedy.filter(function (p) { return HARDSEED.test(p.it.n); }), easy = seedy.filter(function (p) { return !HARDSEED.test(p.it.n); });
+    var nm = function (a) { var w = a.map(function (p) { return esc_(p.it.n.toLowerCase()); }); return w.length > 1 ? w.slice(0, -1).join(", ") + " and " + w[w.length - 1] : w[0]; };
+    if (hard.length) h += '<p class="rcond"><b>Only if every seed is taken out first.</b> Cooking kills the seeds of ' + nm(hard) + ", and they sit spread through the flesh, so taking them all out is hard. If they cannot all come out, " +
+      (hard.some(function (p) { return p.g >= Math.max.apply(null, d.parts.map(function (q) { return q.g; })); }) ? "do not make this dish." : "leave " + nm(hard) + " out of the dish.") + "</p>";
+    if (easy.length) h += '<p class="nnote">Take the seeds out of ' + nm(easy) + " before cooking: cooking kills them.</p>";
+  }
   h += '<ol class="rsteps">' + d.s.map(function (s) { return "<li>" + esc_(s) + "</li>"; }).join("") + "</ol>";
   h += '<p class="nnote"><b>' + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal.</b> Across all daily targets it covers " + Math.round(nu.avg) + "% on average." +
     (top.length ? " Most covered: " + top.map(function (x) { return LAB[x.c][0] + " " + Math.round(x.pct) + "%"; }).join(", ") + "." : "") +
@@ -73,12 +82,14 @@ function card(d) {
   d.avg = nu.avg; d.html = h; return d;
 }
 
+// Fruits whose small seeds are spread through the flesh rather than held in a core or cavity.
+var HARDSEED = /eggplant|aubergine|okra|luffa|tamarillo|kiwi|guava|\bfig\b|strawberr|gooseberr|passion|prickly pear|dragon fruit|pitaya|raspberr|blackberr|blueberr|cranberr|currant|tomatillo|pomegranate/i;
 // ---------- known dishes ----------
 function known(o) {
   return R.dishes.map(function (d) {
     var parts = [], miss = [];
     d.i.forEach(function (x) { var f = find(x[0], o); if (!f.ok && x[2]) return; if (!f.ok) miss.push(f.it ? f.it.n : f.label); parts.push({ it: f.it, g: x[1], opt: !!x[2], label: f.label }); });
-    return { n: d.n, k: d.k, s: d.s, parts: parts, miss: miss, known: true };
+    return { n: d.n, k: d.k, s: d.s, t: d.t, parts: parts, miss: miss, known: true };
   });
 }
 // ---------- untested mixes: fill each template's roles from the foods found here ----------
@@ -139,22 +150,26 @@ function ruleCard(t) {
   return h + '<ol class="rsteps">' + t.s.map(function (s) { return "<li>" + esc_(s) + "</li>"; }).join("") + '</ol><p class="nnote">Any food on this page that fits each line can fill it. Nobody has vouched for how a given mix tastes.</p></div>';
 }
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
-sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div id="rcOut"></div>' +
-  '<p class="nnote">Seeds, stones and pips come out of every dish, as the rules of this page require. No dish uses onion, garlic, leaves, grains, nuts or spice seeds, because taking them cuts or ends a plant. No dish is fermented.</p></div>';
+sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div id="rcOut"></div></div>';
 $n("info").appendChild(sec);
 var b = document.createElement("button"); b.className = "hbtn"; b.id = "recBtn"; b.type = "button"; b.dataset.p = "11"; b.setAttribute("aria-expanded", "false"); b.textContent = "Recipes";
 $n("topbtns").appendChild(b);
 var built = false;
 function all() {
   var o = Object.assign({}, api.opt, { scope: "", wild: false, st: { E: true, S: true, Q: true } });
-  var ks = known(o).map(card).sort(function (a, c) { return a.n.localeCompare(c.n); });
-  var raw = ks.filter(function (d) { return d.k === "raw"; }), ck = ks.filter(function (d) { return d.k !== "raw"; });
-  var h = "<p>Every recipe on this page: " + ks.length + " known dishes and " + R.templates.length + " mixes built by rule. Known dishes are ones people already make, with anything outside the rules left out. Each card lists its foods, the verdict of each food, and what the dish covers of a day\'s needs.</p>" +
-    '<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>' +
-    '<p class="rjump">Jump to: <a href="#rcRaw">Raw dishes (' + raw.length + ')</a> · <a href="#rcCooked">Cooked dishes (' + ck.length + ')</a> · <a href="#rcRule">Mixes by rule (' + R.templates.length + ")</a></p>";
-  h += '<h3 id="rcRaw">Raw dishes</h3>' + raw.map(function (d) { return d.html; }).join("");
-  h += '<h3 id="rcCooked">Cooked dishes</h3>' + ck.map(function (d) { return d.html; }).join("");
-  h += '<h3 id="rcRule">Mixes by rule</h3>' + R.templates.map(ruleCard).join("");
+  var ks = known(o).map(card), types = R.types || [];
+  var h = "<p>Every recipe on this page: " + ks.length + " known dishes and " + R.templates.length + " mixes built by rule, sorted by type. Known dishes are ones people already make, with anything outside the rules left out. Each card lists its foods, the verdict of each food, and what the dish covers of a day\'s needs.</p>" +
+    "<p>Raw dishes follow each fruit\'s own verdict: small seeds that are normally swallowed may stay in where that fruit\'s verdict allows it, and every other seed, stone and pip comes out. Cooking kills seeds, so in a cooked dish every live seed comes out first, and each cooked dish says where that is hard to do. No dish uses onion, garlic, leaves, grains, nuts or spice seeds, because taking them cuts or ends a plant. No dish is fermented.</p>" +
+    "<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>";
+  var by = {}; types.forEach(function (t) { by[t] = []; });
+  ks.forEach(function (d) { (by[d.t] = by[d.t] || []).push({ n: d.n, raw: d.k === "raw", html: d.html }); });
+  R.templates.forEach(function (t) { (by[t.t] = by[t.t] || []).push({ n: t.n, raw: t.k === "raw", html: ruleCard(t), rule: true }); });
+  var order = types.concat(Object.keys(by).filter(function (t) { return types.indexOf(t) < 0; }));
+  h += '<p class="rjump">Jump to: ' + order.filter(function (t) { return by[t].length; }).map(function (t, i) { return '<a href="#rcT' + i + '">' + esc_(t) + " (" + by[t].length + ")</a>"; }).join(" · ") + "</p>";
+  order.filter(function (t) { return by[t].length; }).forEach(function (t, i) {
+    by[t].sort(function (a, c) { return ((a.rule ? 1 : 0) - (c.rule ? 1 : 0)) || ((c.raw ? 1 : 0) - (a.raw ? 1 : 0)) || a.n.localeCompare(c.n); });
+    h += '<h3 id="rcT' + i + '">' + esc_(t) + "</h3>" + by[t].map(function (d) { return d.html; }).join("");
+  });
   $n("rcOut").innerHTML = h; built = true;
 }
 $n("rcOut").addEventListener("click", function (e) { var a = e.target.closest(".rjump a"); if (!a) return; e.preventDefault(); var t = $n(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ block: "start" }); });
