@@ -1624,6 +1624,10 @@
     "read": "No Central Bank of Egypt document opened, for the second round running, and the reason now looks structural rather than a search failure. Three searches this round and last, including one restricted to cbe.org.eg and one on 'Notes to the financial statements', returned no CBE annual report and no CBE audited financial statements anywhere - every statements PDF returned belongs to an Egyptian commercial bank (Credit Agricole Egypt on ca-egypt.com, Export Development Bank on eg-bank.com, EG Bank, First Bank) and every CBE item is either a monthly External Position bulletin, a monthly Reserve Money M0 release, or press coverage of the CBE's monthly balance sheet. The CBE appears to publish a monthly statement of financial position without notes, and press reports of its FY2023/24 profit describe figures from that statement rather than from a note set. Next document: the CBE's Economic Research annual report listing on cbe.org.eg reached through WebFetch on the site's own publications page (no search returned a cbe.org.eg URL this round, so it needs a search that does), or failing that the IMF Egypt Article IV safeguards-assessment discussion. Genuinely untested rather than closed. | not reached"
    },
    {
+    "round": "r80",
+    "read": "Not reached. cbe.org.eg's publications page lists a 'Financial Statements' category but exposes no file link to the browser tools; no CBE statements PDF found by search. Needs a hand check. | https://www.cbe.org.eg/en/news-publications/publications"
+   },
+   {
     "round": "gaps",
     "read": "Round 70 (not reached): No Central Bank of Egypt document opened, for the second round running, and the reason now looks structural rather than a search failure. Three searches this round and last, including one restricted to cbe.org.eg and one on 'Notes to the financial statements', returned no CBE annual report and no CBE audited financial statements anywhere - every statements PDF returned belongs to an Egyptian commercial bank (Credit Agricole Egypt on ca-egypt.com, Export Development Bank on eg-bank.com, EG Bank, First Bank) and every CBE item is either a monthly External Position bulletin, a monthly Reserve Money M0 release, or press coverage of the CBE's monthly balance sheet. The CBE appears to publish a monthly statement of financial position without notes, and press reports of its FY2023/24 profit describe figures from that statement rather than from a note set. Next document: the CBE's Economic Research annual report listing on cbe.org.eg reached through WebFetch on the site's own publications page (no search returned a cbe.org.eg URL this round, so it needs a search that does), or failing that the IMF Egypt Article IV safeguards-assessment discussion. Genuinely untested rather than closed."
    }
@@ -2358,10 +2362,6 @@
    {
     "round": "r68",
     "read": "Not worked, on purpose. The task records that the only known Indonesian lead — Bank Indonesia holding units in a BIS green bond fund — rests on a paywalled source, and this project does not file from a paywalled source, so that lead is a blank by rule. No unpaywalled Bank Indonesia document was opened this round. Next step: Bank Indonesia's audited financial statements (laporan keuangan tahunan) note on foreign exchange reserve assets, grepped for 'dikelola' and 'manajer eksternal'. | not reached"
-   },
-   {
-    "round": "gaps",
-    "read": "Round 68 (not reached): Not worked, on purpose. The task records that the only known Indonesian lead — Bank Indonesia holding units in a BIS green bond fund — rests on a paywalled source, and this project does not file from a paywalled source, so that lead is a blank by rule. No unpaywalled Bank Indonesia document was opened this round. Next step: Bank Indonesia's audited financial statements (laporan keuangan tahunan) note on foreign exchange reserve assets, grepped for 'dikelola' and 'manajer eksternal'."
    }
   ],
   "gold_custodians": [
@@ -4304,6 +4304,10 @@
     "read": "SAMA's own annual report was never opened this round; the budget went on the countries whose statements download cleanly. One search was spent on the trade-press route and it confirms the existing position rather than breaking it: the items returned are a Bloomberg-derived story headlined 'Saudi Central Bank Said to Pull Money From at Least Two Managers' and secondary rewrites of it (webpronews, whalesbook), none of which names a manager, and the only named mandate in the results — 'BlackRock wins $5bn Saudi SWF mandate' (alternativeswatch.com, April 2024) and a BlackRock Saudi infrastructure-fund mandate (salaamgateway) — are the Public Investment Fund, a sovereign wealth fund and not the central bank, so neither can be filed here. The map's existing confirmed-but-unnamed SAMA statement is untouched. NEXT: SAMA Annual Report and the separate SAMA audited financial statements from sama.gov.sa, grepped for 'external' and the firm list; and, since the trade-press route has now failed twice, treat a named firm in SAMA's own statements as the only acceptable source. | not reached"
    },
    {
+    "round": "r80",
+    "read": "Not reached. SAMA's annual-reports page lists Sixtieth_Annual_Report-EN.pdf (link read in Chrome), but sama.gov.sa does not answer curl and WebFetch returned a server error. Needs a hand check. | https://www.sama.gov.sa/en-US/Publications/EconomicReports/AnnualReport/Sixtieth_Annual_Report-EN.pdf"
+   },
+   {
     "round": "gaps",
     "read": "Round 68 (not reached): Never opened — no document for this country was fetched this round. Next document: Saudi Central Bank (SAMA) annual report; SAMA's reserve-management mandates are reported in trade press but not in its own documents, and trade press alone is a weak source.  ||  Round 69 (not reached): SAMA's own annual report was never opened this round; the budget went on the countries whose statements download cleanly. One search was spent on the trade-press route and it confirms the existing position rather than breaking it: the items returned are a Bloomberg-derived story headlined 'Saudi Central Bank Said to Pull Money From at Least Two Managers' and secondary rewrites of it (webpronews, whalesbook), none of which names a manager, and the only named mandate in the results — 'BlackRock wins $5bn Saudi SWF mandate' (alternativeswatch.com, April 2024) and a BlackRock Saudi infrastructure-fund mandate (salaamgateway) — are the Public Investment Fund, a sovereign wealth fund and not the central bank, so neither can be filed here. The map's existing confirmed-but-unnamed SAMA statement is untouched. NEXT: SAMA Annual Report and the separate SAMA audited financial statements from sama.gov.sa, grepped for 'external' and the firm list; and, since the trade-press route has now failed twice, treat a named firm in SAMA's own statements as the only acceptable source."
    }
@@ -5232,8 +5236,12 @@
   ],
   "reserve_managers": [
    {
+    "round": "r80",
+    "read": "Confirmed blank. Banque Centrale de Tunisie, Rapport annuel 2024, Chapitre 2 'Gestion des reserves internationales', read in full (copy on chaexpert.com): performance, duration and KRD only; names no outside manager and no Banque mondiale or BRI mandate. | https://chaexpert.com/documents/BCT%20RAPPORT%20ANNUEL%202024_fr.pdf"
+   },
+   {
     "round": "gaps",
-    "read": "Round 67: Banque Centrale de Tunisie, Rapport Annuel 2025 (published July 2026) and Rapport Annuel 2024, full French texts. Greps for 'gestion déléguée', 'mandats de gestion', 'gestionnaire externe', 'délégation', 'Banque mondiale' and 'BRI' return only the abbreviation list and macroeconomic citations of World Bank commodity-price data and BIS material; nothing on anyone managing the BCT's reserves. Caveat: the copies I could read are mirrors on leaders.com.tn and chaexpert.com, because bct.gov.tn's document index returned 404 and I could not find the official PDF path."
+    "read": "Round 80 (confirmed blank): BCT Rapport annuel 2024, Chapitre 2 read in full (chaexpert.com copy); no outside manager named."
    }
   ]
  },
@@ -5286,8 +5294,12 @@
     "read": "Never opened — no document for this country was fetched this round. Next document: Central Bank of the Republic of China (Taiwan) Annual Report, English edition, chapter on foreign exchange reserve management plus the audited accounts. | not reached"
    },
    {
+    "round": "r80",
+    "read": "Confirmed blank. Central Bank of the Republic of China (Taiwan) Annual Report 2025, 'Foreign Exchange Reserve Management and Foreign Currency Liquidity of the Bank', read in full: 'The Bank manages its foreign exchange reserves...'; names no outside manager. | https://www.cbc.gov.tw/dl-225821-d2da34b6f2a041be96d7a0b049ea945b.html"
+   },
+   {
     "round": "gaps",
-    "read": "Round 68 (not reached): Never opened — no document for this country was fetched this round. Next document: Central Bank of the Republic of China (Taiwan) Annual Report, English edition, chapter on foreign exchange reserve management plus the audited accounts."
+    "read": "Round 80 (confirmed blank): CBC Annual Report 2025, reserve management section read in full; the Bank manages its reserves and names no outside manager."
    }
   ],
   "corruption_cases": [
