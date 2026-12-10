@@ -719,6 +719,265 @@ def build_usa():
     print(f"    {filled:,} websites for governments Wikidata holds none for")
     return b
 
+# ---------------------------------------------------------------- France
+
+FR_URL = ("https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/"
+          "api-lannuaire-administration/exports/json?where=pivot%20like%20%22mairie%22"
+          "&select=nom,pivot,site_internet,adresse_courriel,telephone,adresse")
+
+def _intl(tel, cc, digits):
+    """A national number written with its trunk zero, as `+cc …`. Anything
+    of another shape (a short code, an extension) is left as printed."""
+    d = re.sub(r"\D", "", tel or "")
+    if len(d) == digits and d.startswith("0"):
+        return "+%s %s" % (cc, d[1:])
+    return (tel or "").strip()
+
+def build_france():
+    """The annuaire de l'administration (DILA, service-public.fr), read live:
+    one row per town hall, each with the commune's INSEE code, which Wikidata
+    carries as P374. Only items that are a commune of France today (P31
+    Q484170, no end date) are offered a row, so a delegated commune that
+    kept its old code cannot take its successor's town hall.
+
+    A row that lists several INSEE codes is the town hall of a merged
+    commune listing the communes it absorbed; it joins only when exactly one
+    of those codes is a live commune. Where one commune has several rows
+    (annexes, district town halls), the row named for the commune alone is
+    taken if there is exactly one, and otherwise none is."""
+    rows = json.loads(get(FR_URL, 600))
+    print(f"    {len(rows):,} town-hall rows in the annuaire")
+    wd = {}
+    for r in sparql("""SELECT ?x ?c ?lab WHERE {
+            ?x wdt:P374 ?c ; wdt:P31 wd:Q484170 . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+            OPTIONAL { ?x rdfs:label ?lab . FILTER(LANG(?lab)='fr') } }"""):
+        qid = r["x"]["value"].rsplit("/", 1)[-1]
+        e = wd.setdefault(qid, {"c": set(), "lab": ""})
+        e["c"].add(r["c"]["value"].strip())
+        if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    by, amb = index_by_code(wd, "c")
+    print(f"    {len(by):,} live communes with a usable INSEE code on Wikidata")
+
+    per = {}
+    nocode = 0
+    for r in rows:
+        codes = set()
+        for pv in json.loads(r.get("pivot") or "[]"):
+            if pv.get("type_service_local") == "mairie":
+                codes |= {c for c in pv.get("code_insee_commune") or [] if c in by}
+        if len(codes) != 1: nocode += 1; continue
+        per.setdefault(next(iter(codes)), []).append(r)
+
+    b = Build("FRA", "Annuaire de l'administration (DILA, service-public.fr)")
+    b.dropped_ambig_code = amb
+    b.dropped_nocode = nocode
+    agree = checked = 0
+    aside = re.compile(r"annexe|délégu|quartier|arrondissement|secteur", re.I)
+    for code, rs in per.items():
+        if len(rs) > 1:
+            rs = [r for r in rs if r["nom"].count(" - ") == 1 and not aside.search(r["nom"])]
+            if len(rs) != 1: b.dropped_ambig_item += 1; continue
+        r, qid, rec = rs[0], by[code], {}
+        sites = [x.get("valeur", "").strip() for x in json.loads(r.get("site_internet") or "[]")]
+        sites = [x for x in sites if x.lower().startswith(("http://", "https://"))]
+        if sites: rec["u"] = sites[0]
+        mails = [m.strip() for m in re.split(r"[\s;,]+", r.get("adresse_courriel") or "")
+                 if re.fullmatch(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}", m.strip())]
+        if mails: rec["e"] = mails
+        tels = [x.get("valeur", "") for x in json.loads(r.get("telephone") or "[]") if x.get("valeur")]
+        if tels: rec["p"] = _intl(tels[0], "33", 10)
+        ads = json.loads(r.get("adresse") or "[]")
+        ad = next((a for a in ads if a.get("type_adresse") == "Adresse"), ads[0] if ads else None)
+        if ad:
+            town = " ".join(x for x in [ad.get("code_postal"), ad.get("nom_commune")] if x)
+            line = ", ".join(x for x in [ad.get("complement1"), ad.get("numero_voie"), town] if x)
+            if line: rec["o"] = line
+        if not rec: b.dropped_nocontact += 1; continue
+        nm = fold(r["nom"].split(" - ", 1)[-1].split(" - ")[0]); lab = fold(wd[qid]["lab"])
+        if nm and lab:
+            checked += 1
+            if nm == lab or nm in lab or lab in nm: agree += 1
+        b.put(qid, rec)
+    gate("town hall's commune name against the French label", agree, checked, 0.97)
+    return b
+
+# ---------------------------------------------------------------- Netherlands
+
+NL_URL = "https://organisaties.overheid.nl/archive/exportOO.xml"
+# the blocks inside an entry that carry end dates of their own; an end date
+# outside them is the organisation's
+NL_INNER = re.compile(r"<p:(classificaties|raad|adressen|contact|woo|functies|medewerkers)>.*?</p:\1>", re.S)
+
+def build_netherlands():
+    """The Register van Overheidsorganisaties (organisaties.overheid.nl),
+    daily export. Every municipality in it carries its own identifier,
+    `gm` and the four-digit CBS municipality code, which Wikidata holds as
+    P382. The export keeps municipalities that have been merged away,
+    each with an end date of its own; those are left out."""
+    xml = get(NL_URL, 600).decode("utf-8")
+    orgs = [o for o in re.findall(r"<p:organisatie .*?</p:organisatie>", xml, flags=re.S)
+            if "<p:type>Gemeente</p:type>" in o and "<p:eindDatum>" not in NL_INNER.sub("", o)]
+    print(f"    {len(orgs):,} current municipalities in the register")
+    wd = {}
+    for r in sparql("""SELECT ?x ?c ?lab WHERE {
+            ?x wdt:P382 ?c . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+            OPTIONAL { ?x rdfs:label ?lab . FILTER(LANG(?lab)='nl') } }"""):
+        qid = r["x"]["value"].rsplit("/", 1)[-1]
+        e = wd.setdefault(qid, {"c": set(), "lab": ""})
+        e["c"].add(r["c"]["value"].strip().zfill(4))
+        if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    by, amb = index_by_code(wd, "c")
+    un = lambda t: (t or "").replace("&amp;", "&").strip()
+    def first(o, tag):
+        m = re.search(r"<p:%s>([^<]*)</p:%s>" % (tag, tag), o)
+        return un(m.group(1)) if m else ""
+    b = Build("NLD", "Register van Overheidsorganisaties (organisaties.overheid.nl)")
+    b.dropped_ambig_code = amb
+    agree = checked = 0
+    for o in orgs:
+        m = re.search(r'resourceIdentifierTOOI="[^"]*/gemeente/gm(\d{4})"', o[:600])
+        qid = by.get(m.group(1)) if m else None
+        if not qid: b.dropped_nocode += 1; continue
+        rec = {}
+        contact = (re.search(r"<p:contact>.*?</p:contact>", o, flags=re.S) or [""])[0] if "<p:contact>" in o else ""
+        u = first(contact, "url")
+        if u.lower().startswith(("http://", "https://")): rec["u"] = u
+        mails = [un(x) for x in re.findall(r"<p:email>([^<]*)</p:email>", contact) if "@" in x]
+        if mails: rec["e"] = list(dict.fromkeys(mails))
+        tel = first(contact, "nummer")
+        if tel: rec["p"] = _intl(tel, "31", 10)
+        for ad in re.findall(r"<p:adres>.*?</p:adres>", o, flags=re.S):
+            typ = first(ad, "adresType")
+            if typ == "Bezoekadres" and "o" not in rec:
+                street = " ".join(x for x in [first(ad, "openbareRuimte"), first(ad, "huisnummer"), first(ad, "toevoeging")] if x)
+                town = " ".join(x for x in [first(ad, "postcode"), first(ad, "woonplaats").title()] if x)
+                if street or town: rec["o"] = ", ".join(x for x in [street, town] if x)
+        if not rec: b.dropped_nocontact += 1; continue
+        nm = re.sub(r"^gemeente ", "", fold(first(o, "naam"))); lab = fold(wd[qid]["lab"])
+        if nm and lab:
+            checked += 1
+            if nm == lab or nm in lab or lab in nm: agree += 1
+        b.put(qid, rec)
+    gate("register name against the Dutch label", agree, checked, 0.95)
+    return b
+
+# ---------------------------------------------------------------- Norway
+
+NO_URL = "https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=KOMM&size=1000"
+
+def build_norway():
+    """Brønnøysund's register of legal entities, the ones whose form is
+    KOMM (municipality), read live. Each gives the municipality number of
+    its own seat, which Wikidata holds as P2504."""
+    ents = json.loads(get(NO_URL))["_embedded"]["enheter"]
+    print(f"    {len(ents):,} municipalities in the register")
+    wd = {}
+    for r in sparql("""SELECT ?x ?c ?lab WHERE {
+            ?x wdt:P2504 ?c ; wdt:P31/wdt:P279* wd:Q755707 . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+            OPTIONAL { ?x rdfs:label ?lab . FILTER(LANG(?lab)='nb') } }"""):
+        qid = r["x"]["value"].rsplit("/", 1)[-1]
+        e = wd.setdefault(qid, {"c": set(), "lab": ""})
+        e["c"].add(r["c"]["value"].strip().zfill(4))
+        if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    by, amb = index_by_code(wd, "c")
+    b = Build("NOR", "Enhetsregisteret (Brønnøysundregistrene)")
+    b.dropped_ambig_code = amb
+    agree = checked = 0
+    for x in ents:
+        if x.get("slettedato") or x.get("konkurs"): continue
+        ad = x.get("forretningsadresse") or {}
+        qid = by.get(str(ad.get("kommunenummer") or "").zfill(4))
+        if not qid: b.dropped_nocode += 1; continue
+        rec = {}
+        u = (x.get("hjemmeside") or "").strip()
+        if u and US_SITE.match(u):
+            rec["u"] = u if u.lower().startswith(("http://", "https://")) else "https://" + u
+        if "@" in (x.get("epostadresse") or ""): rec["e"] = [x["epostadresse"].strip()]
+        tel = x.get("telefon") or x.get("mobil") or ""
+        d = re.sub(r"\D", "", tel)
+        if len(d) == 8: rec["p"] = "+47 " + d
+        elif tel: rec["p"] = tel.strip()
+        street = ", ".join(a for a in ad.get("adresse") or [] if a)
+        town = " ".join(a for a in [ad.get("postnummer"), (ad.get("poststed") or "").title()] if a)
+        if street or town: rec["o"] = ", ".join(a for a in [street, town] if a)
+        if not rec: b.dropped_nocontact += 1; continue
+        nm = re.sub(r" kommune$", "", fold(x.get("navn"))); lab = re.sub(r" kommune$", "", fold(wd[qid]["lab"]))
+        if nm and lab:
+            checked += 1
+            if nm == lab or nm in lab or lab in nm: agree += 1
+        b.put(qid, rec)
+    gate("register name against the Norwegian label", agree, checked, 0.95)
+    return b
+
+# ---------------------------------------------------------------- Brazil
+
+BR_ENTES = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes"
+BR_CNPJ = "https://minhareceita.org/"
+BR_GATE_FLOOR = 0.97
+
+def build_brazil():
+    """Two public sources in a row. The Treasury's SICONFI list of every
+    government gives each municipality's IBGE code (P1585 on Wikidata) next
+    to the tax number of the municipality itself; the federal revenue
+    register of legal entities, read through the Minha Receita mirror,
+    gives that entity's registered street address and telephone. The
+    revenue register holds almost no municipal email and no website.
+
+    Checked twice: the Treasury's name against the Portuguese label, and
+    the revenue record's legal form, which must be a municipality's."""
+    from concurrent.futures import ThreadPoolExecutor
+    ents = [e for e in json.loads(get(BR_ENTES))["items"] if e.get("esfera") == "M" and e.get("cnpj")]
+    print(f"    {len(ents):,} municipalities in the Treasury's list")
+    wd = {}
+    for r in sparql("""SELECT ?x ?c ?lab WHERE {
+            ?x wdt:P1585 ?c . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+            OPTIONAL { ?x rdfs:label ?lab . FILTER(LANG(?lab)='pt') } }"""):
+        qid = r["x"]["value"].rsplit("/", 1)[-1]
+        e = wd.setdefault(qid, {"c": set(), "lab": ""})
+        e["c"].add(r["c"]["value"].strip())
+        if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    by, amb = index_by_code(wd, "c")
+    def fetch(e):
+        for att in range(4):
+            try:
+                return e, json.loads(get(BR_CNPJ + re.sub(r"\D", "", e["cnpj"]).zfill(14), 40))
+            except Exception:
+                time.sleep(2 * (att + 1))
+        return e, None
+    with ThreadPoolExecutor(6) as ex:
+        got = list(ex.map(fetch, ents))
+    b = Build("BRA", "SICONFI (Tesouro Nacional) and the Cadastro Nacional da Pessoa Jurídica (Receita Federal)")
+    b.dropped_ambig_code = amb
+    agree = checked = failed = 0
+    for e, c in got:
+        qid = by.get(str(e["cod_ibge"]))
+        if not qid: b.dropped_nocode += 1; continue
+        if not c: failed += 1; b.dropped_nocontact += 1; continue
+        # 1244 is the revenue register's legal form for a municipality
+        if int(c.get("codigo_natureza_juridica") or 0) != 1244: b.dropped_nocontact += 1; continue
+        rec = {}
+        street = " ".join(x for x in [c.get("descricao_tipo_de_logradouro"), c.get("logradouro")] if x).title()
+        num = (c.get("numero") or "").strip()
+        if num and num.upper() not in ("S/N", "SN"): street += ", " + num
+        cep = re.sub(r"\D", "", c.get("cep") or "")
+        town = " ".join(x for x in [(c.get("municipio") or "").title(), "-", c.get("uf")] if x)
+        if c.get("logradouro"):
+            rec["o"] = ", ".join(x for x in [street, (c.get("bairro") or "").title(), town,
+                                             (cep[:5] + "-" + cep[5:]) if len(cep) == 8 else ""] if x)
+        tel = re.sub(r"\D", "", c.get("ddd_telefone_1") or "")
+        if len(tel) in (10, 11): rec["p"] = "+55 %s %s" % (tel[:2], tel[2:])
+        if re.fullmatch(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}", (c.get("email") or "").strip()):
+            rec["e"] = [c["email"].strip().lower()]
+        if not rec: b.dropped_nocontact += 1; continue
+        nm, lab = fold(e["ente"]), fold(wd[qid]["lab"])
+        if nm and lab:
+            checked += 1
+            if nm == lab or nm in lab or lab in nm: agree += 1
+        b.put(qid, rec)
+    if failed: print(f"    {failed:,} revenue lookups did not answer")
+    gate("Treasury name against the Portuguese label", agree, checked, BR_GATE_FLOOR)
+    return b
+
 # ---------------------------------------------------------------- OpenStreetMap
 
 OSM_EP = "https://qlever.dev/api/osm-planet"
@@ -801,6 +1060,78 @@ def build_osm():
         b.put(q, rec)
     return b
 
+# ---------------------------------------------------------------- a government body's own site
+
+WDG_LANGS = '"en","es","fr","pt","de","it","nl","ru","pl","tr","id"'
+WDG_Q = ["""SELECT ?x ?g ?u ?xl ?gl WHERE {
+  ?x wdt:P208 ?g . ?g wdt:P31/wdt:P279* wd:Q7188 ; wdt:P856 ?u .
+  FILTER NOT EXISTS { ?g wdt:P576 ?d } FILTER NOT EXISTS { ?x wdt:P856 ?w } FILTER NOT EXISTS { ?x wdt:P576 ?d2 }
+  OPTIONAL { ?g rdfs:label ?gl . FILTER(LANG(?gl) IN (%s)) }
+  OPTIONAL { ?x rdfs:label ?xl . FILTER(LANG(?xl) IN (%s)) } }""" % (WDG_LANGS, WDG_LANGS),
+         """SELECT ?x ?g ?u ?xl ?gl WHERE {
+  ?g wdt:P31/wdt:P279* wd:Q7188 ; wdt:P1001 ?x ; wdt:P856 ?u .
+  FILTER NOT EXISTS { ?g wdt:P576 ?d } FILTER NOT EXISTS { ?x wdt:P856 ?w } FILTER NOT EXISTS { ?x wdt:P576 ?d2 }
+  OPTIONAL { ?g rdfs:label ?gl . FILTER(LANG(?gl) IN (%s)) }
+  OPTIONAL { ?x rdfs:label ?xl . FILTER(LANG(?xl) IN (%s)) } }""" % (WDG_LANGS, WDG_LANGS)]
+
+def build_wdgov():
+    """Worldwide. A country, region or municipality with no website of its
+    own on Wikidata, whose government — the body Wikidata records as its
+    executive (P208), or a government recorded as having authority over it
+    (P1001) — does have one. A place's government portal is the place's
+    site; Wikidata has simply put it on the other item.
+
+    The link is a statement somebody typed, not a code, so each one has to
+    pass all of these or it is left out:
+    - the body is a kind of government (P31/P279* Q7188) with no end date;
+    - the place is a live country or administrative territorial entity;
+    - the place's own name is inside the body's name, in the same language
+      ("Napier" in "Napier City Council");
+    - the body is linked to this one place and no other;
+    - every body linked to the place gives the same site.
+    Only `u` is written, and a register or OpenStreetMap record for the
+    same place replaces this one."""
+    cand, owner = {}, {}
+    for q in WDG_Q:
+        for r in _post(WDQS, PRE + q, 120):
+            x = r["x"]["value"].rsplit("/", 1)[-1]; g = r["g"]["value"].rsplit("/", 1)[-1]
+            if x == g: continue
+            e = cand.setdefault(x, {}).setdefault(g, {"u": set(), "xl": {}, "gl": {}})
+            e["u"].add(r["u"]["value"].strip())
+            for k in ("xl", "gl"):
+                if k in r: e[k][r[k].get("xml:lang", "")] = r[k]["value"]
+            owner.setdefault(g, set()).add(x)
+        time.sleep(1)
+    print(f"    {len(cand):,} places with no website whose government body records one")
+    ids, st = sorted(cand), {}
+    for i in range(0, len(ids), 300):
+        q = PRE + """SELECT ?x (SAMPLE(?i) AS ?iso) WHERE { VALUES ?x { %s }
+          { ?x wdt:P31/wdt:P279* wd:Q56061 . ?x wdt:P17 ?c . ?c wdt:P298 ?i }
+          UNION { ?x wdt:P31/wdt:P279* wd:Q6256 ; wdt:P298 ?i } } GROUP BY ?x""" % " ".join("wd:" + x for x in ids[i:i+300])
+        for r in _post(WDQS, q, 90):
+            st[r["x"]["value"].rsplit("/", 1)[-1]] = r["iso"]["value"]
+        time.sleep(1)
+    b = Build("WDG", "Wikidata, the official website recorded for this place's own government body")
+    b.world = set()
+    named = unnamed = 0
+    host = lambda u: re.sub(r"^https?://(www\.)?", "", u.lower()).split("/")[0]
+    for x, bodies in cand.items():
+        if x not in st: b.dropped_nocode += 1; continue
+        if any(len(owner[g]) > 1 for g in bodies): b.dropped_ambig_code += 1; continue
+        urls = {u for e in bodies.values() for u in e["u"] if u.lower().startswith(("http://", "https://"))}
+        if len({host(u) for u in urls}) != 1: b.dropped_ambig_item += 1; continue
+        ok = False
+        for e in bodies.values():
+            for lang, xl in e["xl"].items():
+                a, c = fold(xl), fold(e["gl"].get(lang, ""))
+                if len(a) >= 3 and c and re.search(r"(^| )" + re.escape(a) + r"( |$)", c): ok = True
+        if not ok: unnamed += 1; b.dropped_nocontact += 1; continue
+        named += 1
+        b.world.add(st[x])
+        b.put(x, {"u": sorted(urls, key=len)[0]})
+    print(f"    {named:,} kept; {unnamed:,} left out because the body's name does not carry the place's")
+    return b
+
 # ---------------------------------------------------------------- registry
 
 COUNTRIES = {
@@ -809,6 +1140,11 @@ COUNTRIES = {
     "CAN": ("Canada — Quebec only", build_quebec),
     "POL": ("Poland", build_poland),
     "USA": ("United States", build_usa),
+    "FRA": ("France", build_france),
+    "NLD": ("Netherlands", build_netherlands),
+    "NOR": ("Norway", build_norway),
+    "BRA": ("Brazil", build_brazil),
+    "WDG": ("worldwide — the website of a place's own government body", build_wdgov),
     "OSM": ("worldwide — OpenStreetMap boundary tags", build_osm),
 }
 
@@ -823,31 +1159,61 @@ FIELDS = {
     "cn": "the councillors, by name",
     "of": "other named post-holders, as [title, name]",
     "j": "how the row was joined, where it was not a shared code",
+    "us": "where the website came from, when it is not from the record's own source",
     "src": "which register the record came from",
 }
+
+FILLS = ("OSM", "WDG")      # highest first; anything else is a register
+COUNTRIES_SRC = {}          # source key -> the `src` string its records carry
 
 def write_shards(builds, out, merge=False):
     os.makedirs(out, exist_ok=True)
     shards = {}
     old_idx = {}
+    is_fill = lambda rec: any(str(rec.get("src", "")) == COUNTRIES_SRC.get(f) for f in FILLS)
     if merge and os.path.exists(os.path.join(out, "index.json")):
-        # --merge: keep every other country's records exactly as shipped
-        # and replace only the countries built this run, recognised by the
-        # register name each record carries in `src`
+        # --merge: keep every other source's records exactly as shipped
+        # and replace only the ones built this run, recognised by the
+        # source name each record carries in `src`
         old_idx = json.load(open(os.path.join(out, "index.json")))
         redo = set(old_idx.get("registers", {}).get(b.iso3) for b in builds) | set(b.src for b in builds)
         for k in range(SHARDS):
             p = os.path.join(out, f"{k}.json")
             if os.path.exists(p):
-                keep = {q: r for q, r in json.load(open(p)).items() if r.get("src") not in redo}
+                keep = {}
+                for q, r in json.load(open(p)).items():
+                    if r.get("src") in redo: continue
+                    if r.get("us") in redo:          # a website lent by a fill that is being rebuilt
+                        r.pop("u", None); r.pop("us", None)
+                    keep[q] = r
                 if keep: shards[k] = keep
-    # the OpenStreetMap fill goes in first and only where nothing else is:
-    # a register's record for the same government replaces it
-    for b in sorted(builds, key=lambda b: b.iso3 != "OSM"):
+    for b in builds:
+        COUNTRIES_SRC[b.iso3] = b.src
+    for f, name in (old_idx.get("registers") or {}).items():
+        COUNTRIES_SRC.setdefault(f, name)
+    # Registers first. A register's record replaces a fill's whole, except
+    # that a website the fill held is kept when the register publishes none,
+    # and `us` says where that one field came from.
+    for b in builds:
+        if b.iso3 in FILLS: continue
         for qid, rec in b.rec.items():
             sh = shards.setdefault(int(qid[1:]) % SHARDS, {})
-            if b.iso3 == "OSM" and qid in sh: continue
+            was = sh.get(qid)
+            if was and "u" in was and "u" not in rec and (is_fill(was) or was.get("us")):
+                rec = dict(rec, u=was["u"], us=was.get("us") or was["src"])
             sh[qid] = rec
+    # Then the two worldwide fills, OpenStreetMap before the government-body
+    # one. A fill writes a record only where there is none, and otherwise
+    # adds its website to a record that has no website.
+    for b in sorted((b for b in builds if b.iso3 in FILLS), key=lambda b: FILLS.index(b.iso3)):
+        for qid, rec in b.rec.items():
+            sh = shards.setdefault(int(qid[1:]) % SHARDS, {})
+            have = sh.get(qid)
+            if have is None:
+                sh[qid] = rec
+            elif "u" not in have and "u" in rec:
+                have["u"], have["us"] = rec["u"], b.src
+                b.lent = getattr(b, "lent", 0) + 1
     # Shards are keyed by the id alone, so two countries share a shard file
     # happily and the loader needs no per-country logic. Every shard is
     # rewritten, including the ones that came out empty, or a country removed
@@ -859,12 +1225,17 @@ def write_shards(builds, out, merge=False):
             json.dump(data, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
     regs = dict(old_idx.get("registers", {})); regs.update({b.iso3: b.src for b in builds})
     counts = dict(old_idx.get("counts", {})); counts.update({b.iso3: b.report() for b in builds})
-    world = sorted(set(old_idx.get("world", [])) if not any(b.iso3 == "OSM" for b in builds)
-                   else set().union(*[getattr(b, "world", set()) for b in builds]))
+    # which countries each fill reaches, kept per fill so that rebuilding
+    # one with --merge does not forget the other's
+    wby = dict(old_idx.get("world_by") or ({"OSM": old_idx["world"]} if old_idx.get("world") else {}))
+    for b in builds:
+        if b.iso3 in FILLS: wby[b.iso3] = sorted(getattr(b, "world", set()))
+    world = sorted(set().union(*wby.values())) if wby else []
     idx = {"built": time.strftime("%Y-%m-%d"),
            "shards": SHARDS,
-           "countries": sorted(k for k in regs if k != "OSM"),
+           "countries": sorted(k for k in regs if k not in FILLS),
            "world": world,
+           "world_by": wby,
            "registers": regs,
            "counts": counts,
            "fields": FIELDS,
@@ -900,6 +1271,9 @@ if __name__ == "__main__":
               sorted(r["fields"].items(), key=lambda kv: -kv[1]) if k != "src"))
         builds.append(b)
     shards, idx = write_shards(builds, out, merge)
+    for b in builds:
+        if getattr(b, "lent", 0):
+            print(f"{b.iso3}: {b.lent:,} websites added to another source's record that had none")
     tot = sum(len(v) for v in shards.values())
     big = max((len(json.dumps(v)) for v in shards.values()), default=0)
     print(f"\nwrote {out}: {tot:,} records, largest shard {big/1024:.0f} KB")

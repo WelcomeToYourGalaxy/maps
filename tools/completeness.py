@@ -33,13 +33,12 @@ import json, os, sys, time, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-ENDPOINTS = ["https://qlever.dev/api/wikidata",
-             "https://qlever.cs.uni-freiburg.de/api/wikidata",
-             "https://query.wikidata.org/sparql"]
+ENDPOINTS = ["https://query.wikidata.org/sparql",
+             "https://qlever.dev/api/wikidata"]
 PRE = ("PREFIX wdt: <http://www.wikidata.org/prop/direct/> "
        "PREFIX wd: <http://www.wikidata.org/entity/> ")
 
-def ask(q, tries=3):
+def ask(q, tries=2):
     body = urllib.parse.urlencode({"query": PRE + q}).encode()
     last = ""
     for ep in ENDPOINTS:
@@ -61,75 +60,106 @@ def one(q):
     b = ask(q)
     return int(b[0]["n"]["value"]) if b else 0
 
-# the layers, each by the class the boundary files and the panel actually use
 # The layers, each by the class the chain actually resolves to. The
 # second-level row that was here measured nothing and is gone: no country
 # types its counties as "second-level administrative division" — they are
 # counties, powiats, comarcas, each its own class — so that tier is counted
 # by the body that makes its law instead, under the table.
 LAYERS = [
-    ("Countries",             "wd:Q6256",     "; wdt:P298 ?iso3"),
-    ("First-level divisions", "wd:Q10864048", ""),
-    ("Municipalities",        "wd:Q15284",    ""),
+    ("Countries",             "wd:Q6256",     True),
+    ("First-level divisions", "wd:Q10864048", False),
+    ("Municipalities",        "wd:Q15284",    False),
 ]
-# the fields the panel draws, in the order a reader uses them
-FIELDS = [("Website", "P856"), ("Email", "P968"), ("Telephone", "P1329"),
-          ("Street address", "P6375"), ("Lawmaking body", "P194")]
+# the fields the panel draws, in the order a reader uses them, each with
+# the keys of a muni/ record that fill the same field for the reader
+FIELDS = [("Website", "w", ("u",)), ("Email", "e", ("e", "c")),
+          ("Telephone", "p", ("p",)), ("Street address", "a", ("o", "a")),
+          ("Lawmaking body", "b", ())]
 
-def live(cls, extra=""):
-    """Undissolved instances of a class, optionally carrying one property.
-    The extra triple goes in the pattern and not after the FILTER: a `;`
-    following a FILTER is a syntax error, which is what the first version of
-    this did and why every endpoint answered 400."""
-    return ("?x wdt:P31/wdt:P279* %s %s . "
-            "FILTER NOT EXISTS { ?x wdt:P576 ?d } " % (cls, extra))
+# One query a layer: every live item with one value of each field, counted
+# here. The first version asked one COUNT per layer per field, twenty-odd
+# queries, and in round twenty-eight that spent a whole hour's allowance at
+# QLever (which is shared with other users of the same network) before the
+# chart was half drawn.
+CENSUS = """SELECT ?x (SAMPLE(?o_) AS ?own) (SAMPLE(?i_) AS ?iso) (SAMPLE(?w_) AS ?w)
+  (SAMPLE(?e_) AS ?e) (SAMPLE(?p_) AS ?p) (SAMPLE(?a_) AS ?a) (SAMPLE(?b_) AS ?b) WHERE {
+  ?x wdt:P31/wdt:P279* %s . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+  OPTIONAL { ?x wdt:P298 ?o_ } OPTIONAL { ?x wdt:P17 ?c . ?c wdt:P298 ?i_ }
+  OPTIONAL { ?x wdt:P856 ?w_ } OPTIONAL { ?x wdt:P968 ?e_ } OPTIONAL { ?x wdt:P1329 ?p_ }
+  OPTIONAL { ?x wdt:P6375 ?a_ } OPTIONAL { ?x wdt:P194 ?b_ } } GROUP BY ?x"""
+
+_census = {}
+def census(cls, own):
+    """qid -> {iso, w, e, p, a, b} for a layer. Countries are the items that
+    carry an ISO code of their own, which is what leaves out the empires."""
+    if cls not in _census:
+        out = {}
+        for r in ask(CENSUS % cls):
+            if own and "own" not in r:
+                continue
+            q = r["x"]["value"].rsplit("/", 1)[-1]
+            out[q] = {"iso": (r.get("own") or r.get("iso") or {}).get("value", "")}
+            for k in "wepab":
+                out[q][k] = k in r
+        _census[cls] = out
+    return _census[cls]
+
+_shard = None
+def shard_records():
+    """Every record in muni/, by Wikidata id; empty when the folder is not
+    in the checkout."""
+    global _shard
+    if _shard is None:
+        import glob
+        _shard = {}
+        for f in glob.glob(os.path.join(ROOT, "muni", "[0-9]*.json")):
+            _shard.update(json.load(open(f)))
+    return _shard
+
+def has(q, row, wk, mk, shards=True):
+    return row[wk] or (shards and any(k in shard_records().get(q, {}) for k in mk))
 
 def layer_table(quick=False):
+    """Two figures a cell: what a reader of the page is shown (Wikidata read
+    live, or the register record in muni/), and in brackets what Wikidata
+    holds alone. Until round twenty-nine only the second was printed, so a
+    round that shipped forty thousand register records moved nothing here."""
     rows = []
-    for name, cls, keep in LAYERS:
-        tot = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { " + live(cls, keep) + "}")
-        got = {}
-        for fname, p in FIELDS:
-            got[fname] = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { "
-                             + live(cls, keep + "; wdt:%s ?v" % p) + "}")
-        rows.append((name, tot, got))
-    out = ["| Layer | Units | " + " | ".join(f for f, _ in FIELDS) + " |",
+    out = ["| Layer | Units | " + " | ".join(f for f, _, _ in FIELDS) + " |",
            "| --- | ---: | " + " | ".join("---:" for _ in FIELDS) + " |"]
-    for name, tot, got in rows:
-        cells = []
-        for fname, _ in FIELDS:
-            n = got[fname]
-            cells.append(f"{n:,} ({0 if not tot else round(100*n/tot)}%)")
+    for name, cls, own in LAYERS:
+        c = census(cls, own)
+        tot, got, cells = len(c), {}, []
+        for fname, wk, mk in FIELDS:
+            shown = sum(1 for q, r in c.items() if has(q, r, wk, mk))
+            alone = sum(1 for r in c.values() if r[wk])
+            got[fname] = (shown, alone)
+            pc = lambda n: 0 if not tot else round(100 * n / tot)
+            cells.append(f"{shown:,} ({pc(shown)}%)" + ("" if shown == alone else f" [{pc(alone)}%]"))
+        rows.append((name, tot, got))
         out.append(f"| {name} | {tot:,} | " + " | ".join(cells) + " |")
+    out.append("\nEach cell is what the page shows: Wikidata or the register record. "
+               "A figure in square brackets is Wikidata alone, where the two differ.")
     return "\n".join(out), rows
 
-PER_COUNTRY = """
-SELECT ?iso (COUNT(DISTINCT ?x) AS ?n)
-            (COUNT(DISTINCT ?xw) AS ?w) (COUNT(DISTINCT ?xe) AS ?e)
-            (COUNT(DISTINCT ?xp) AS ?p) (COUNT(DISTINCT ?xa) AS ?a) WHERE {
-  ?x wdt:P31/wdt:P279* wd:Q15284 ; wdt:P17 ?c .
-  ?c wdt:P298 ?iso .
-  FILTER NOT EXISTS { ?x wdt:P576 ?d }
-  OPTIONAL { ?x wdt:P856  ?vw . BIND(?x AS ?xw) }
-  OPTIONAL { ?x wdt:P968  ?ve . BIND(?x AS ?xe) }
-  OPTIONAL { ?x wdt:P1329 ?vp . BIND(?x AS ?xp) }
-  OPTIONAL { ?x wdt:P6375 ?va . BIND(?x AS ?xa) }
-} GROUP BY ?iso ORDER BY DESC(?n) LIMIT 40
-"""
-
-def country_table():
-    b = ask(PER_COUNTRY)
-    out = ["| Country | Municipalities | Website | Email | Telephone | Street |",
-           "| --- | ---: | ---: | ---: | ---: | ---: |"]
-    tot = 0
-    for r in b:
-        n = int(r["n"]["value"]); tot += n
-        def pc(k):
-            v = int(r[k]["value"])
-            return f"{round(100*v/n)}%" if n else "—"
-        out.append(f"| {r['iso']['value']} | {n:,} | {pc('w')} | {pc('e')} | "
-                   f"{pc('p')} | {pc('a')} |")
-    out.append(f"\nThose {len(b)} countries hold {tot:,} municipalities.")
+def country_table(top=40):
+    c = census("wd:Q15284", False)
+    per = {}
+    for q, r in c.items():
+        if not r["iso"]: continue
+        t = per.setdefault(r["iso"], {"n": 0, "w": 0, "e": 0, "p": 0, "a": 0, "w0": 0})
+        t["n"] += 1; t["w0"] += r["w"]
+        for _, wk, mk in FIELDS[:4]:
+            t[wk] += bool(has(q, r, wk, mk))
+    out = ["| Country | Municipalities | Website | Email | Telephone | Street | Without a website |",
+           "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    order = sorted(per.items(), key=lambda kv: -(kv[1]["n"] - kv[1]["w"]))[:top]
+    for iso, t in order:
+        pc = lambda k: f"{round(100*t[k]/t['n'])}%"
+        out.append(f"| {iso} | {t['n']:,} | {pc('w')} | {pc('e')} | {pc('p')} | {pc('a')} | {t['n']-t['w']:,} |")
+    gap = sum(t["n"] - t["w"] for t in per.values())
+    out.append(f"\nOrdered by how many municipalities still have no website. Those {len(order)} "
+               f"countries hold {sum(t['n']-t['w'] for _, t in order):,} of the {gap:,} without one.")
     return "\n".join(out)
 
 def shards():
@@ -141,32 +171,26 @@ def shards():
                 "cannot be counted here. If the shards exist only on a local "
                 "machine they are not deployed: the page fetches them from "
                 "this repo.")
-    # `import os` here would make `os` local to this whole function and the
-    # path join above would raise before the import ran, which the except
-    # then reported as "not in this checkout" while the shards sat there.
-    import glob
     recs, fields = 0, {}
-    for f in glob.glob(os.path.join(ROOT, "muni", "[0-9]*.json")):
-        for q, v in json.load(open(f)).items():
-            recs += 1
-            for k in v:
-                fields[k] = fields.get(k, 0) + 1
+    for q, v in shard_records().items():
+        recs += 1
+        for k in v:
+            fields[k] = fields.get(k, 0) + 1
     line = ", ".join(f"{k} {v:,}" for k, v in sorted(fields.items(),
                      key=lambda kv: -kv[1]))
     return (f"Shards: {recs:,} records across "
-            f"{len(idx.get('countries', idx) or [])} registers. Fields: {line}")
+            f"{len(idx.get('registers', idx) or [])} sources. Fields: {line}")
 
 LEDGER = os.path.join(HERE, "rounds.json")
 
 def municipal_fields():
-    """The three columns the municipal rounds are about, measured."""
-    cls, keep = "wd:Q15284", ""
-    tot = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { " + live(cls, keep) + "}")
-    out = {"municipalities": tot}
-    for fname, pid in [("website", "P856"), ("email", "P968"),
-                       ("telephone", "P1329"), ("street", "P6375")]:
-        out[fname] = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { "
-                         + live(cls, "; wdt:%s ?v" % pid) + "}")
+    """The municipal columns for the ledger: Wikidata alone, and as shown
+    on the page with the register records counted."""
+    c = census("wd:Q15284", False)
+    out = {"municipalities": len(c)}
+    for name, (fname, wk, mk) in zip(("website", "email", "telephone", "street"), FIELDS):
+        out[name] = sum(1 for r in c.values() if r[wk])
+        out[name + "_shown"] = sum(1 for q, r in c.items() if has(q, r, wk, mk))
     return out
 
 def shard_counts():
@@ -183,8 +207,10 @@ def record(n):
     except Exception:
         led = []
     per, tot = shard_counts()
+    # what is on disk, not the sum of what each source offered: a fill's
+    # record that fell on a register's is counted by its source and not written
     row = {"round": int(n), "date": time.strftime("%Y-%m-%d"),
-           "shards": tot, "registers": len(per), "per_register": per}
+           "shards": len(shard_records()) or tot, "registers": len(per), "per_register": per}
     row.update(municipal_fields())
     led = [r for r in led if r.get("round") != int(n)] + [row]
     led.sort(key=lambda r: r["round"])
@@ -201,7 +227,7 @@ def history():
            "| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for r in led:
         m = r.get("municipalities") or 0
-        pc = lambda k: (f"{round(100*r.get(k,0)/m)}%" if m else "—")
+        pc = lambda k: (f"{round(100*r.get(k + '_shown', r.get(k, 0))/m)}%" if m else "—")
         out.append(f"| {r['round']} | {r['date']} | {r.get('registers',0)} | "
                    f"{r.get('shards',0):,} | {pc('website')} | {pc('email')} | "
                    f"{pc('telephone')} | {pc('street')} |")
@@ -211,9 +237,9 @@ def history():
         n = led2[-1]["round"] - led2[0]["round"]
         if n > 0:
             out.append(f"\nAcross those {n} rounds the shards grew by {d:,} "
-                       f"records, {round(d/n):,} a round. The municipal "
-                       f"percentages are Wikidata alone and move slowly; the "
-                       f"shards are what a round adds.")
+                       f"records, {round(d/n):,} a round. From round 29 the "
+                       f"percentages count the register records as well as "
+                       f"Wikidata; before it they are Wikidata alone.")
     return "\n".join(out)
 
 if __name__ == "__main__":
@@ -234,15 +260,20 @@ if __name__ == "__main__":
     print(t)
     # The county tier, counted the way round eleven rebuilt it: a territory
     # or a government with a legislature, rather than anything carrying P194.
-    terr = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { "
-               "?x wdt:P31/wdt:P279* wd:Q56061 ; wdt:P194 ?b . "
-               "FILTER NOT EXISTS { ?x wdt:P576 ?d } }")
-    govs = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { "
-               "?x wdt:P31/wdt:P279* wd:Q7188 ; wdt:P194 ?b . "
-               "FILTER NOT EXISTS { ?x wdt:P576 ?d } }")
-    print(f"\nJurisdictions of any level with a lawmaking body recorded: "
-          f"{terr:,} territories and {govs:,} governments (the SUBLEG universe; "
-          f"round eleven exhausted this source).")
+    # These two walk a very large class and are the first thing a busy
+    # endpoint refuses; the chart above does not depend on them.
+    try:
+        terr = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { "
+                   "?x wdt:P31/wdt:P279* wd:Q56061 ; wdt:P194 ?b . "
+                   "FILTER NOT EXISTS { ?x wdt:P576 ?d } }")
+        govs = one("SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { "
+                   "?x wdt:P31/wdt:P279* wd:Q7188 ; wdt:P194 ?b . "
+                   "FILTER NOT EXISTS { ?x wdt:P576 ?d } }")
+        print(f"\nJurisdictions of any level with a lawmaking body recorded: "
+              f"{terr:,} territories and {govs:,} governments (the SUBLEG universe; "
+              f"round eleven exhausted this source).")
+    except SystemExit as e:
+        print(f"\nJurisdictions with a lawmaking body: not counted this run ({str(e)[:90]}).")
     print(f"\n{shards()}\n")
     if not quick:
         print("### Municipalities by country, worst gaps first to work from\n")
