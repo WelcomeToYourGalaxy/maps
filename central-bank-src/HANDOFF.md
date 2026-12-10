@@ -93,9 +93,9 @@ same commit as the work it did.
   - Links: `{n, cb | tn, rel, role, detail, src_t, src_u}`.
   - Popups turn each link into a plain sentence (`SAY` / `sayLink` / `srcItem` in `app.js`). Add a `SAY` entry for any new `role` string.
 
-## Where it stands (78 rounds in, 1 December 2026)
+## Where it stands (81 rounds in, 9 December 2026)
 
-1,727 outside parties and 2,547 ties. One writeup for every box, 1,944 of them. 20 patterns
+1,727 outside parties and 2,550 ties. One writeup for every box, 1,944 of them. 20 patterns
 and 14 suspected patterns.
 
 The party count is lower than the tie count implies, and deliberately: round 60 folded 28 duplicate
@@ -116,13 +116,13 @@ ignores" below.
 | Governor removals and pressure | 279 | 183 | 89% | 95% |
 | External auditors | 216 | 178 | 86% | 93% |
 | Banknote printers | 187 | 169 | 82% | 88% |
-| Outside reserve managers | 114 | 87 | 42% | 45% |
+| Outside reserve managers | 117 | 90 | 44% | 47% |
 | Gold custodians | 108 | 66 | 32% | 34% |
 | Swap lines | 288 | 97 | 47% | 51% |
 | Named shareholders | 228 | 9 | 4% | 5% |
 | Sovereign wealth fund managers | 103 | 1 | — | — |
 
-**The last row is Norway only, split off this row's neighbour at round 77.** The three rows whose 'of 192' column is meaningless — named shareholders, outside reserve managers and gold custodians — carry their own denominators in the completeness chart and in their sections below: 9, about 144, and 108.
+**The last row is Norway only, split off this row's neighbour at round 77.** The three rows whose 'of 192' column is meaningless — named shareholders, outside reserve managers and gold custodians — carry their own denominators in the completeness chart and in their sections below: 9, about 144, and 109 (108 until round 81, when Zambia was counted on its own accounts).
 
 **The comparison is reported as PERCENTAGES, not counts — the owner asked for that at round 71, and
 `coverage.py --since` prints it.** Records and places are relative change; coverage is in percentage

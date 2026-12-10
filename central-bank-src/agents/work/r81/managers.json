@@ -1,0 +1,59 @@
+{
+ "records": [
+  {
+   "entity": "World Bank Treasury Reserve Advisory and Management Partnership (RAMP)",
+   "entity_type": "international body",
+   "entity_hq_city": "Washington",
+   "entity_hq_iso3": "USA",
+   "relation": "manages its reserves or programmes",
+   "cb_iso3": "IRQ",
+   "name_as_stated": "البرنامج الاستشاري لإدارة الاحتياطيّات (RAMP) التّابع للبنك الدولي",
+   "as_of": "2019-09-03",
+   "source_title": "Central Bank of Iraq, Media Office, 'The Central Bank establishes a banking relationship with the World Bank's RAMP programme' (3 September 2019)",
+   "source_url": "https://cbi.iq/news/view/1259",
+   "quote": "إنشاء علاقة مصرفيّة مع البرنامج الاستشاري لإدارة الاحتياطيّات ( RAMP ) التّابع للبنك الدولي",
+   "summary": "The Central Bank of Iraq announced in September 2019 that it was opening a banking relationship with the World Bank's reserve programme RAMP, including investment in bonds the World Bank issues.",
+   "detail": "A notice from the Central Bank of Iraq's Media Office dated 3 September 2019 says the bank is going ahead with a banking relationship with the World Bank's Reserve Advisory and Management Programme (RAMP), and that the relationship includes investing in bonds the World Bank issues. It says the bank's Investments and External Transfers Department prepared a plan for cooperation with the World Bank on reserve management and on investment in dollar-denominated bonds of not less than 300 million dollars. The notice does not say that the World Bank manages a portfolio for the bank; it records a RAMP relationship, which is what this row files for other members. The bank's audited statements for 2024 and 2025, read at round 69, name no manager.",
+   "verbatim_unverified": false
+  },
+  {
+   "entity": "World Bank Treasury Reserve Advisory and Management Partnership (RAMP)",
+   "entity_type": "international body",
+   "entity_hq_city": "Washington",
+   "entity_hq_iso3": "USA",
+   "relation": "manages its reserves or programmes",
+   "cb_iso3": "UZB",
+   "name_as_stated": "Reserve Advisory and Management Partnership (RAMP)",
+   "as_of": "2026-09-18",
+   "source_title": "Central Bank of the Republic of Uzbekistan, press release 'Central Bank and World Bank Group Discuss Cooperation in International Reserve Management' (18 September 2026)",
+   "source_url": "https://cbu.uz/en/press_center/releases/4557151/",
+   "quote": "The Central Bank has cooperated with the World Bank under the Reserve Advisory and Management Partnership (RAMP) since 2020.",
+   "summary": "Uzbekistan's central bank says it has worked with the World Bank under the RAMP reserve programme since 2020 and is considering three more years of it.",
+   "detail": "A press release from the Central Bank of the Republic of Uzbekistan dated 18 September 2026, issued after a meeting with the World Bank Group at the International Public Assets Management Forum, says the bank has cooperated with the World Bank under the Reserve Advisory and Management Partnership since 2020, that the partnership extends beyond asset management, and that the two sides considered continuing it for a further three years. It names no amount under management. The bank's Annual Report 2025, read at round 66, mentions no external manager; this is the bank's own later statement of the RAMP tie.",
+   "verbatim_unverified": false
+  },
+  {
+   "entity": "World Bank Treasury",
+   "entity_type": "international body",
+   "entity_hq_city": "Washington",
+   "entity_hq_iso3": "USA",
+   "relation": "manages its reserves or programmes",
+   "cb_iso3": "UKR",
+   "name_as_stated": "Всемирный банк",
+   "as_of": "2018-01-22",
+   "source_title": "PRIME news agency, 'НБУ: Сумма обязательств Украины перед МВФ составляет $12,1 млрд' (22 January 2018), quoting National Bank of Ukraine deputy governor Oleh Churiy",
+   "source_url": "https://1prime.ru/20180122/828367281.html",
+   "quote": "Часть золотовалютных резервов передана в управление Всемирного банка в размере до 1 миллиарда долларов",
+   "summary": "A National Bank of Ukraine deputy governor said in January 2018 that up to one billion dollars of Ukraine's reserves had been handed to the World Bank to manage.",
+   "detail": "On 22 January 2018 Oleh Churiy, deputy governor of the National Bank of Ukraine, said at a press briefing that part of Ukraine's gold and foreign exchange reserves, up to one billion dollars, had been passed to the World Bank to manage. The PRIME agency carried his words; Interfax-Ukraine reported the same statement the same day. Reports of the briefing describe the World Bank as a manager of other countries' reserves and say the arrangement also brought training and advice. No source found names the programme, so this is filed against the World Bank Treasury rather than RAMP, as Mauritania's 2014 agreement is. The bank's own Annual Report 2023 names no manager; the source here is press coverage of the bank's own official.",
+   "verbatim_unverified": false
+  }
+ ],
+ "blanks": [
+  {
+   "iso3": "POL",
+   "read": "Confirmed blank, internal. Central Banking interview with Juliusz Jabłecki of Narodowy Bank Polski (centralbanking.com node 7963578): the bank built its equity exposure itself, first through index futures and then through ETFs, says 'that was all internal', and gives the time an external manager would take as the reason it did not appoint one. Corporate bonds were also managed internally. An ETF is never a tie on this row.",
+   "source_url": "https://www.centralbanking.com/es-la/node/7963578"
+  }
+ ]
+}

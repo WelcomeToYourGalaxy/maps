@@ -70,6 +70,8 @@ def main(outdir):
     gaps = load("agents/gaps.json")
     ev = load("agents/events_gold.json")
     GOLD_HOLDERS = {r["iso3"] for r in ev["gold"]["rows"] if r.get("iso3") and r.get("tonnes")}
+    # Round 81: banks whose own accounts carry gold the WGC table lacks (Zambia). Same set as coverage.py.
+    GOLD_HOLDERS |= set((gaps.get("gold_holders_own_accounts") or {}).keys())
     for _u in list(GOLD_HOLDERS):
         GOLD_HOLDERS |= set(UM.get("ECB" if _u == "EMU" else _u, []))
 
