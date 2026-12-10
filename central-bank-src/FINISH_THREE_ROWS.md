@@ -2,8 +2,8 @@
 
 A working brief for the central bank capture map's three priority rows only. It supersedes
 `FINISH_TWO_ROWS.md` (round 77). For the build, the other six rows and the general rules, read
-`HANDOFF.md`. Written at round 80, 9 December 2026. Every figure came from a script; rerun the
-scripts before trusting it.
+`HANDOFF.md`. Written at round 80, 9 December 2026, and updated at round 81 the same day. Every
+figure came from a script; rerun the scripts before trusting it.
 
 ```
 python3 agents/work/coverage.py
@@ -16,11 +16,13 @@ python3 agents/work/rounds_to_ceiling.py
 ## 1. Where the three rows stand
 
 ```
-                          start of 9 Dec      end of round 80
-Outside reserve managers  100 of 144 = 69%    105 of 144 = 73%   87 name a manager, 18 withhold the name
-Gold custodians            61 of 108 = 56%     61 of 108 = 56%   Zambia filed, but outside the 108
-Swap lines                 95 of 192 = 49%     97 of 192 = 51%
+                          start of 9 Dec      end of round 80     end of round 81
+Outside reserve managers  100 of 144 = 69%    105 of 144 = 73%    111 of 144 = 77%   90 name a manager, 21 withhold the name
+Gold custodians            61 of 108 = 56%     61 of 108 = 56%     63 of 109 = 58%   Zambia counted; Peru on the abroad state
+Swap lines                 95 of 192 = 49%     97 of 192 = 51%     97 of 192 = 51%   not worked at round 81
 ```
+
+**Round 81 met the managers target (76%).** See `agents/work/r81/ROUND81.md` and section 6 below.
 
 Owner's targets: managers 76%, gold 100%, swap lines 80% or above (set 17 and 20 November 2026).
 Gold cannot reach its target on any method this project has. The other two are explained below.
@@ -112,13 +114,19 @@ Other notes:
 - The BIS investment-pool test stands: a BIS manager tie needs the fund, the manager and a figure.
   RAMP ties have been filed without amounts when the bank's own document names the programme.
 
-## 4. Open owner decisions
+## 4. Owner decisions, settled at round 81 (delegated: "use your best guess")
 
-1. **Zambia gold:** count it as a holder (62 of 109) or leave the dataset as is. Not done.
-2. **Peru gold:** gold deposited at unnamed foreign banks earning interest — custody, lending, or an
-   excluded foreign-bank account? Unfiled since round 78.
-3. **`dup_parties.py`** flags the White House National Economic Council against the Council of
-   Economic Advisers. They are different bodies; the script's name test needs a stoplist entry.
+1. **Zambia gold: counted.** The bank's own audited accounts outrank a third-party table that lags
+   them. `gaps.json['gold_holders_own_accounts']` carries ZMB; `coverage.py` and `mk_have.py` add it
+   to the places that hold gold. The World Gold Council table in `events_gold.json` is untouched and
+   no tonnage is invented. Rwanda stays out: "approved for its reserves" is not a holding.
+2. **Peru gold: the abroad-undisclosed state, not a custody tie and not excluded.** The bars are
+   physically abroad and the holder is withheld, which is the third state's test, and Ukraine's
+   entry ("Gold in foreign banks generating interest") is the same arrangement. The Bolivia rule
+   (gold in accounts for yield is not custody) stops a NAMED bank becoming a custody tie; with no
+   bank named there is no tie to stop. The vault coins could still be filed as an own-vault tie.
+3. **`dup_parties.py`: done.** 'white' and 'house' are in GENERIC; the run drops exactly that one
+   pair (359 groups to 358).
 
 ## 5. Each round, in order
 
@@ -131,3 +139,35 @@ party touched → `build_final.py` → `fix_record_index.py` → `audit_data.py`
 data keys → commit source and built page → push a branch and open a pull request.
 
 Report each round as percentages with a start-of-day column (owner's standing request).
+
+## 6. Round 81 on the managers row: what worked
+
+Six places moved, none of them from the open list in section 2. All six came from places already
+marked "tested, source silent", by reading a DIFFERENT document from the one earlier rounds read:
+
+- **The bank's own press release, not its accounts.** Iraq (CBI media office, 3 September 2019: a
+  banking relationship with RAMP) and Uzbekistan (CBU release, 18 September 2026: RAMP since 2020).
+  Both banks' annual reports and statements had been read and were silent.
+- **The bank's own web page or side report.** The UAE (reserve-management page: External Fund
+  Management Policy, mandates awarded to asset managers) moved from the uncounted trade-press entry
+  to counted. Singapore (MAS Sustainability Report 2021/22: five externally managed mandates, US$1.8
+  billion from the reserves) reverses round 69's blank, which rested on the Finance Ministry's page.
+- **An older annual report.** Nigeria's 2009 report (five more Asset Managers approved) and 2011
+  statements (reserve on fund managers' investments). Round 66 read only the 2022 report.
+- **Press quoting the bank's own official.** Ukraine: deputy governor Churiy, January 2018, up to
+  one billion dollars handed to the World Bank to manage. Filed against World Bank Treasury, not
+  RAMP, because no source names the programme.
+
+Confirmed blank: Poland (equities built internally through futures and ETFs, per its own official).
+Leads not converted: Saudi Arabia (Bloomberg, June 2026, says SAMA pulled money from at least two
+managers and quotes a SAMA spokesperson on "mandates"; firms unnamed, and a spokesperson quoted in
+the press is not the bank's own document — and the 58th annual report's reserve section, read
+through the fetch tool's summary only, describes in-house staff managing the reserves); Oman (the CBO's own page says a portion "may be earmarked"
+for external fund managers, which is permission, not a statement that it happens); Malaysia (its
+reserves template counts "investment in BIS-ABF" inside a larger figure, which fails the BIS test);
+Vanuatu (a 2019 "Funds managers'" fee line, but the 2024 report says the bank manages the reserves);
+Macao (external managers run the Fiscal Reserve, a government fund, not the exchange reserves).
+
+**The method for the next round:** for each "tested, source silent" place, search the bank's own
+press releases and web pages for RAMP, "external fund manager" and "mandate", and read annual
+reports from 2005 to 2015, when many programmes were announced, before calling the place closed.
