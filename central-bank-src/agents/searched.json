@@ -1500,10 +1500,6 @@
    {
     "round": "r70",
     "read": "Not reached. A third Spanish-language search for the BCRD estados financieros auditados 2024 with 'activos de reserva' returned NOTHING from bancentral.gov.do except two more untitled repositoriocultural.bancentral.gov.do/bitstreams/<uuid>/download links, which cannot be told apart without downloading each; every other hit is Banreservas (a commercial bank), the Superintendencia de Bancos (sb.gob.do) or Banco de la Republica de Colombia. Next document: the BCRD 'Estados Financieros Auditados' 2024 from the bancentral.gov.do transparency section (seccion de transparencia / estados financieros, NOT the cultural repository), note on 'activos de reserva', grepped for 'administradores externos', 'gestores externos', 'Banco Mundial', 'BID' and 'RAMP'. Note that Honduras converted this round off exactly that kind of note, and the BCH wording ('Portafolio de Inversion Administrado por Banco Mundial') is the phrase to grep for in Spanish-language statements generally. | not reached"
-   },
-   {
-    "round": "gaps",
-    "read": "Round 70 (not reached): Not reached. A third Spanish-language search for the BCRD estados financieros auditados 2024 with 'activos de reserva' returned NOTHING from bancentral.gov.do except two more untitled repositoriocultural.bancentral.gov.do/bitstreams/<uuid>/download links, which cannot be told apart without downloading each; every other hit is Banreservas (a commercial bank), the Superintendencia de Bancos (sb.gob.do) or Banco de la Republica de Colombia. Next document: the BCRD 'Estados Financieros Auditados' 2024 from the bancentral.gov.do transparency section (seccion de transparencia / estados financieros, NOT the cultural repository), note on 'activos de reserva', grepped for 'administradores externos', 'gestores externos', 'Banco Mundial', 'BID' and 'RAMP'. Note that Honduras converted this round off exactly that kind of note, and the BCH wording ('Portafolio de Inversion Administrado por Banco Mundial') is the phrase to grep for in Spanish-language statements generally."
    }
   ],
   "corruption_cases": [
@@ -1536,8 +1532,12 @@
     "read": "Banco Central de la Republica Dominicana, Memoria 2024, whose 'Estados financieros auditados' section begins at page 117 (https://repositoriocultural.bancentral.gov.do/bitstreams/508e334b-631b-4aa2-b02b-eb47b887d9d5/download, 39,247,877 bytes, downloaded on a retry after two earlier 500s and grepped in full). Accounting policy note 3.1, 'Oro', read in full: gold reserves are valued at the previous day's close by reference to the London and United Kingdom spot price, with fair-value changes through profit or loss - a price source, not a location. Gold then appears only as a figure in the foreign-currency asset table (note 4), in the cash-equivalents reconciliation at RD$2,907,076,697 for 2024, and in the maturity table (note 30). Note 32.1 on international reserves does say that the FX portfolio is invested and held in custody abroad, but it lists what it covers - term and demand deposits, government bonds and other high-credit-quality assets - and gold is not among them, so that sentence cannot be used for gold. 'Custodi*', 'deposita*', 'boveda', 'Banco de Inglaterra', 'Reserva Federal' and 'Pagos Internacionales' were grepped across the whole document and none of the hits concerns the gold holding. | confirmed blank"
    },
    {
+    "round": "r79",
+    "read": "Confirmed blank. Banco Central de la Republica Dominicana, Estados financieros al 31 de diciembre de 2025: gold US$79,917,697; note 3.1 valuation only; names no holder and gives no location. | https://cdn.bancentral.gov.do/documents/institucional/documents/estados_financieros2025.pdf?v=1796863177988"
+   },
+   {
     "round": "gaps",
-    "read": "Banco Central de la Republica Dominicana: search returned Banreservas (a commercial bank) and untitled repository bitstreams, not the BCRD's own financial statements. Not reached this round."
+    "read": "Round 79 (confirmed blank): Banco Central de la Republica Dominicana, Estados financieros al 31 de diciembre de 2025, read as text. Gold is carried at US$79,917,697 (RD$5,026,647,304); note 3.1 is valuation only; names no holder and gives no location."
    }
   ],
   "governor_removals": [
@@ -1562,6 +1562,10 @@
     "read": "No Algerian document opened, for the second round running, and the host position is now worse than 'blocked to one tool'. www.bank-of-algeria.dz/rapports-annuels/ is robots-disallowed to WebFetch, and a curl of that listing page was refused outright in this environment this round, so neither tool reached it. Two searches, one in French for the rapport annuel plus 'gestion des reserves de change' and 'gestionnaires externes' and one restricted to bank-of-algeria.dz with filetype:pdf, returned no PDF on the bank's own host at all - only press coverage (radioalgerie, TSA, Maghreb Emergent), two university theses from univ-bejaia.dz on 'La gestion des reserves de change en Algerie', and the bank's own procurement notices. Next document, in order: (1) the 2015 AACB symposium paper by the Banque d'Algerie, https://aacb.org/sites/default/files/ALGERIE%20-%20ACBA%20symposium%2013%20%20august%202015%20Central%20Bank%20and%20financial%20crisis.pdf, which a search returned and which is on an open host; (2) the IMF Algeria Article IV French staff report cr18168f, also search-returned; (3) the univ-bejaia thesis as a weak source that may cite the bank's own disclosure of mandates. Not opened for lack of budget, not for lack of a URL. | not reached"
    },
    {
+    "round": "r79",
+    "read": "Not reached. Banque d'Algerie Rapport annuel 2024 is located at the URL given and opens only in a real browser's PDF viewer; the host does not answer curl or WebFetch (robots.txt unreachable). Not read page by page this round. Needs a hand check of the reserves management chapter. | https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf"
+   },
+   {
     "round": "gaps",
     "read": "Round 70 (not reached): No Algerian document opened, for the second round running, and the host position is now worse than 'blocked to one tool'. www.bank-of-algeria.dz/rapports-annuels/ is robots-disallowed to WebFetch, and a curl of that listing page was refused outright in this environment this round, so neither tool reached it. Two searches, one in French for the rapport annuel plus 'gestion des reserves de change' and 'gestionnaires externes' and one restricted to bank-of-algeria.dz with filetype:pdf, returned no PDF on the bank's own host at all - only press coverage (radioalgerie, TSA, Maghreb Emergent), two university theses from univ-bejaia.dz on 'La gestion des reserves de change en Algerie', and the bank's own procurement notices. Next document, in order: (1) the 2015 AACB symposium paper by the Banque d'Algerie, https://aacb.org/sites/default/files/ALGERIE%20-%20ACBA%20symposium%2013%20%20august%202015%20Central%20Bank%20and%20financial%20crisis.pdf, which a search returned and which is on an open host; (2) the IMF Algeria Article IV French staff report cr18168f, also search-returned; (3) the univ-bejaia thesis as a weak source that may cite the bank's own disclosure of mandates. Not opened for lack of budget, not for lack of a URL."
    }
@@ -1580,6 +1584,10 @@
    {
     "round": "r77",
     "read": "DZA: no call was spent on Algeria, deliberately. Three earlier rounds on two different rows have established that www.bank-of-algeria.dz is dark to both tools in this environment — robots-disallowed to WebFetch and failing TLS or returning HTTP 000 with zero bytes to curl, on the rapports-annuels listing and on individual PDF paths alike — and no search has ever returned a PDF on the bank's own host. Spending this round's calls on a fourth attempt would have cost the places that were actually serving documents. The gold note has never been read. Next route: the IMF Algeria Article IV staff report's reserves discussion, or an off-host mirror of the Banque d'Algérie rapport annuel."
+   },
+   {
+    "round": "r79",
+    "read": "Not reached. Banque d'Algerie Rapport annuel 2024 is located at the URL given and opens only in a real browser's PDF viewer; the host does not answer curl or WebFetch. Needs a hand check of the gold passage. | https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf"
    },
    {
     "round": "gaps",
@@ -2024,8 +2032,12 @@
     "read": "Central Bank of The Gambia: a search for the annual report returned nineteen cbg.gm/downloads-file/<uuid> links whose titles are the UUIDs themselves, so there is no way to tell an annual report from a monetary-policy release without spending a fetch per file. Nothing was opened, so the Gambia is untested. Next step for a later round: fetch the cbg.gm publications index page itself to map UUIDs to titles before downloading anything. | not reached"
    },
    {
+    "round": "r79",
+    "read": "Confirmed blank. Central Bank of The Gambia Annual Report 2024, read in full as text: no external manager named, no fund manager, RAMP or BIS pool mention anywhere in the report. | https://www.cbg.gm/downloads-file/4ddc97a8-fb6d-11f0-8725-02e599c15748"
+   },
+   {
     "round": "gaps",
-    "read": "Round 67: Central Bank of The Gambia Annual Report and Financial Statements for 2013, 2015, 2016, 2017, 2019, 2020, 2021 and 2022, plus the separate Annual Reports for 2020, 2022 and 2023 (all from cbg.gm/downloads-file/). Crown Agents appears, but only as a banker: it is in the 'Bankers' list on the directors'/corporate-information page alongside the Bank of England, the IMF, the Federal Reserve Bank of New York, Banque de France, the BIS, Standard Chartered, UBAF, Deutsche Bundesbank and Banco Santander, and in the credit-quality tables for 'Fixed term investment USD - Current' and '- Non Current' with carrying amount, maximum exposure, denomination, collateral and credit-rating columns. Those are counterparty and deposit rows, not a management mandate, so under the no-upgrade rule nothing is filed. No 'external manager', 'fund manager' or RAMP mention appears in any of the eleven documents."
+    "read": "Round 67: Central Bank of The Gambia Annual Report and Financial Statements for 2013, 2015, 2016, 2017, 2019, 2020, 2021 and 2022, plus the separate Annual Reports for 2020, 2022 and 2023 (all from cbg.gm/downloads-file/). Crown Agents appears, but only as a banker: it is in the 'Bankers' list on the directors'/corporate-information page alongside the Bank of England, the IMF, the Federal Reserve Bank of New York, Banque de France, the BIS, Standard Chartered, UBAF, Deutsche Bundesbank and Banco Santander, and in the credit-quality tables for 'Fixed term investment USD - Current' and '- Non Current' with carrying amount, maximum exposure, denomination, collateral and credit-rating columns. Those are counterparty and deposit rows, not a management mandate, so under the no-upgrade rule nothing is filed. No 'external manager', 'fund manager' or RAMP mention appears in any of the eleven documents. || Round 79 (confirmed blank): Annual Report 2024 read in full; no external manager named, no RAMP or BIS pool mention."
    }
   ],
   "gold_custodians": [
@@ -2156,6 +2168,10 @@
    {
     "round": "r70",
     "read": "The Bank of Guyana's own Annual Report 2024 was identified but could not be opened: https://www.bankofguyana.org.gy/bog/images/research/Reports/ANNREP2024.pdf returns a 12 KB JavaScript interstitial ('One moment, please... Please wait while your request is being verified') to curl on three attempts, and WebFetch on the same URL returns only that loading screen, so the PDF itself was never retrieved. This is the document round 66 had not read - round 66 read the Ministry of Finance's Natural Resource Fund Annual Report instead, where RAMP appeared only as 'a three-day BOG/Reserve Advisory and Management Partnership (RAMP) Workshop', which is training and not management. So the Bank of Guyana's own audited statements remain untested. Next document: the same ANNREP2024.pdf retried later or through a mirror, or the Bank of Guyana Half Year Report 2024 and Quarterly Bulletin December 2024, both of which search returned on the same blocked host. | not reached"
+   },
+   {
+    "round": "r79",
+    "read": "Not reached. bankofguyana.org.gy serves a 'One moment, please' verification page to curl and to WebFetch for both ANNREP2024.pdf and BOG_Annual_Report_2025.pdf. Needs a hand check. | https://www.bankofguyana.org.gy/bog/images/research/Reports/BOG_Annual_Report_2025.pdf"
    },
    {
     "round": "gaps",
@@ -2788,6 +2804,10 @@
     "read": "Central Bank of Kuwait, 'Annual Report 2011/2012' (cbk.gov.kw/en/images/annual-reports-2011-2012-10204_v20_tcm10-10204.pdf, 200 KB, 1,945 lines, includes the audited financial statements) downloaded and grepped in full on extern, manager/managers/managed, RAMP, Crown Agents, BlackRock, Amundi, PIMCO, UBS, Wellington, State Street, Nomura and Franklin. The only 'managed' hits are the statement headings 'Accounts Managed by the CBK on Behalf of the Government of the State of Kuwait' — the CBK managing for others, the reverse of this row — plus external borrowings and internal/external CBK mail in an IT-project list. No outside manager is named. ALSO TRIED: the combined press-economic-and-annual-report 2018/19 PDF (press-economic-report-and-annual-report-18-19-143907_v10_tcm10-143907.pdf, 388 KB) downloaded but extracts only 158 lines of text, i.e. it is substantially an image scan and would need OCR. NEXT: the CBK 53rd Annual Report for FY2024/2025, announced at cbk.gov.kw press release 202510130945, and the 51st (FY2022/2023) report; and OCR of the 2018/19 file. Note for the next round that the Kuwait Investment Authority, which does use many outside managers, is a separate sovereign fund and not this row. | vein closed"
    },
    {
+    "round": "r79",
+    "read": "Confirmed blank. Central Bank of Kuwait Annual Report 2023/24 (Arabic), read in full as text: the only outside parties are auditors; no external manager named. | https://www.cbk.gov.kw/en/redirects/download?compId=169504&esIndex=reports"
+   },
+   {
     "round": "gaps",
     "read": "Round 68 (not reached): Never opened — no document for this country was fetched this round. Next document: Central Bank of Kuwait annual report financial statements note on foreign investments (the Kuwait Investment Authority is a separate body and not this row).  ||  Round 69 (vein closed): Central Bank of Kuwait, 'Annual Report 2011/2012' (cbk.gov.kw/en/images/annual-reports-2011-2012-10204_v20_tcm10-10204.pdf, 200 KB, 1,945 lines, includes the audited financial statements) downloaded and grepped in full on extern, manager/managers/managed, RAMP, Crown Agents, BlackRock, Amundi, PIMCO, UBS, Wellington, State Street, Nomura and Franklin. The only 'managed' hits are the statement headings 'Accounts Managed by the CBK on Behalf of the Government of the State of Kuwait' — the CBK managing for others, the reverse of this row — plus external borrowings and internal/external CBK mail in an IT-project list. No outside manager is named. ALSO TRIED: the combined press-economic-and-annual-report 2018/19 PDF (press-economic-report-and-annual-report-18-19-143907_v10_tcm10-143907.pdf, 388 KB) downloaded but extracts only 158 lines of text, i.e. it is substantially an image scan and would need OCR. NEXT: the CBK 53rd Annual Report for FY2024/2025, announced at cbk.gov.kw press release 202510130945, and the 51st (FY2022/2023) report; and OCR of the 2018/19 file. Note for the next round that the Kuwait Investment Authority, which does use many outside managers, is a separate sovereign fund and not this row."
    }
@@ -2826,8 +2846,12 @@
     "read": "Not reached. The Central Bank of Kuwait annual-reports page lists English reports for 2023/2024 (download?compId=169504) and 2022/2023 (compId=163342), but the link is a direct file download: WebFetch returned a server error and the browser treated it as a download, not a page. Needs a hand check. | https://www.cbk.gov.kw/en/statistics-and-publication/annual-publications/annual-reports"
    },
    {
+    "round": "r79",
+    "read": "Confirmed blank. Central Bank of Kuwait Annual Report 2023/24 (Arabic, 96 pages) downloaded directly and read in full as text. Gold appears on the balance sheet at KWD 31,742,161 and in the accounting policy only: valued at KWD 12.500 an ounce under the Amiri decree of 4 July 1978, fair value KWD 1,738,382,230 at 31 March 2024. Valuation only; names no holder and gives no location. | https://www.cbk.gov.kw/en/redirects/download?compId=169504&esIndex=reports"
+   },
+   {
     "round": "gaps",
-    "read": "Central Bank of Kuwait: recorded in BullionStar's survey as not replying to a storage-location request; no gold-custody note found in its publications."
+    "read": "Round 79 (confirmed blank): Central Bank of Kuwait Annual Report 2023/24 (Arabic, 96 pages), downloaded directly and read in full. Gold is on the balance sheet at KWD 31,742,161 and in the accounting policy only: valued at KWD 12.500 an ounce under the Amiri decree of 4 July 1978, fair value KWD 1,738,382,230 at 31 March 2024. Valuation only; names no holder and gives no location. Earlier: recorded in BullionStar's survey as not replying to a storage-location request."
    }
   ]
  },
@@ -3328,6 +3352,10 @@
    {
     "round": "r78",
     "read": "centralbankmalta.org/ar-2025 serves a Cloudflare challenge to the real browser driven by the extension, not only to scripts; the check did not clear and was not worked around. Part III Financial Statements not reached. Needs a hand check by a person. | https://www.centralbankmalta.org/ar-2025"
+   },
+   {
+    "round": "r79",
+    "read": "Not reached. centralbankmalta.org served the Cloudflare 'Just a moment' check to the real browser again on 9 December 2026 and it did not clear. Needs a hand check. | https://www.centralbankmalta.org/annual-reports"
    },
    {
     "round": "gaps",
@@ -4110,8 +4138,12 @@
     "read": "Never opened — no document for this country was fetched this round. Next document: Palestine Monetary Authority annual report and audited financial statements, note on foreign investments — searches returned only third-party hosts, so the PMA's own site (pma.ps) is the next stop; a strong candidate because the PMA publishes detailed English statements. | not reached"
    },
    {
+    "round": "r79",
+    "read": "Confirmed blank for this document. Palestine Monetary Authority Annual Report 2024 (Arabic, 120 pages, linked from pma.ps/annual-reports): an economic review with no financial statements and no notes; names no manager of the PMA's foreign assets. The PMA's audited statements were not found on the new site. | https://fayupjvyvxedvgathafk.supabase.co/storage/v1/object/public/cms-uploads/documents/1770636577840-13vuzzkuoap.pdf"
+   },
+   {
     "round": "gaps",
-    "read": "Round 68 (not reached): Never opened — no document for this country was fetched this round. Next document: Palestine Monetary Authority annual report and audited financial statements, note on foreign investments — searches returned only third-party hosts, so the PMA's own site (pma.ps) is the next stop; a strong candidate because the PMA publishes detailed English statements."
+    "read": "Round 79 (confirmed blank for this document): Palestine Monetary Authority Annual Report 2024 (Arabic, 120 pages, linked from pma.ps/annual-reports) is an economic review with no financial statements and no notes; names no manager of the PMA's foreign assets. The PMA's audited statements were not found on its rebuilt site."
    }
   ],
   "revolving_door": [
@@ -4232,10 +4264,6 @@
    {
     "round": "r70",
     "read": "Not reached; the filename is still the whole obstacle and six probes failed. bnr.rw/documents/ serves PDFs to plain curl, so this round probed the six most plausible annual-report filenames directly - Annual_Report_2024.pdf, BNR_Annual_Report_2024.pdf, Annual_Report_2023.pdf, Annual_Report.pdf, BNR_Annual_Report_2023_2024.pdf, Annual_Report_2024_2025.pdf - and every one returned HTTP 404 with the same 162-byte body. A fresh search restricted to the bnr.rw/documents path again returned only Monetary Policy and Financial Stability Statement files (MPFSS_Report_March_2025.pdf, MPFSS_March_2024_Final_Booklet.pdf, Monetary_Policy_Report_Aug2024.pdf, Monetary_Policy_Report_Nov2024.pdf) and Rwandan COMMERCIAL bank statements; no BNR annual report or audited financial statements filename exists in any index reachable from here. The World Bank RAMP hypothesis for Rwanda remains untested. Next step, and it must not be another guess: get the filename from the Office of the Auditor General of Rwanda (oag.gov.rw) tabling of the BNR accounts or from a Rwandan parliamentary committee report, or render bnr.rw/index.php?id=82 in a browser tool; then curl and grep it. | not reached"
-   },
-   {
-    "round": "gaps",
-    "read": "Round 70 (not reached): Not reached; the filename is still the whole obstacle and six probes failed. bnr.rw/documents/ serves PDFs to plain curl, so this round probed the six most plausible annual-report filenames directly - Annual_Report_2024.pdf, BNR_Annual_Report_2024.pdf, Annual_Report_2023.pdf, Annual_Report.pdf, BNR_Annual_Report_2023_2024.pdf, Annual_Report_2024_2025.pdf - and every one returned HTTP 404 with the same 162-byte body. A fresh search restricted to the bnr.rw/documents path again returned only Monetary Policy and Financial Stability Statement files (MPFSS_Report_March_2025.pdf, MPFSS_March_2024_Final_Booklet.pdf, Monetary_Policy_Report_Aug2024.pdf, Monetary_Policy_Report_Nov2024.pdf) and Rwandan COMMERCIAL bank statements; no BNR annual report or audited financial statements filename exists in any index reachable from here. The World Bank RAMP hypothesis for Rwanda remains untested. Next step, and it must not be another guess: get the filename from the Office of the Auditor General of Rwanda (oag.gov.rw) tabling of the BNR accounts or from a Rwandan parliamentary committee report, or render bnr.rw/index.php?id=82 in a browser tool; then curl and grep it."
    }
   ],
   "corruption_cases": [
@@ -4914,6 +4942,10 @@
     "read": "TJK: no call was spent on Tajikistan, but the curator should look again at what round 69 already read, because the row's rules have changed since. That round read Note 13 'Золото и прочие драгоценные металлы' of the National Bank of Tajikistan's audited consolidated statements at 31 December 2025 line by line, from the NBT's own financial-reports listing at https://nbt.tj/ru/about/finansovye-otchety.php, and recorded verbatim that the note itemises monetary gold by where the metal is: gold bars in the vault, gold in accounts at foreign banks ('Золото на счетах в иностранных банках', 3,854,498 thousand somoni) and gold at foreign refineries ('Золото на иностранных аффинажных заводах', 728,717 thousand), naming no bank and no refinery. Round 69 filed that as a confirmed blank, which was correct under the rules it had. Under this round's rules it is a textbook instance of gold stated to be abroad with no institution named, and the gold-at-foreign-refineries line is physical metal rather than an account. I have not reopened the document, so I am not filing it as a reclassification of someone else's reading; I am flagging that it can be reclassified from round 69's own verbatim quotes without spending a fetch, and that the same note's vault lines are a candidate home-custody record if the curator will accept 'in the vault' in the NBT's own accounts as the NBT's own vault."
    },
    {
+    "round": "r79",
+    "read": "National Bank of Tajikistan consolidated statements 2025, Note 13: monetary gold in vaults TJS 10,844,724 thousand, gold in accounts with foreign banks TJS 3,862,985 thousand, gold at foreign refineries TJS 3,854,498 thousand; names no foreign bank and no refinery. Consistent with the abroad-undisclosed state already filed. | https://nbt.tj/upload/iblock/d37/vq30zijxw2f48ptg13xs7oui0yo737qe/Consolidated_Financial_Statements_for_the_year_31_12_2025_2.pdf"
+   },
+   {
     "round": "gaps",
     "read": "Round 68 (not reached): Not opened this round. Next document to open: National Bank of Tajikistan annual report and audited financial statements (nbt.tj), Russian or Tajik edition, grepping for 'золото' / 'монетарное золото' and 'хранении'. Tajikistan is a gold producer whose central bank buys domestic output, so its statements have a real chance of placing the metal, and the accounting-policy note rather than the gold note is where comparable Central Asian banks have disclosed it.  ||  Round 69 (confirmed blank): The best lead of the twelve and it is now read in full. National Bank of Tajikistan audited consolidated financial statements as at 31 December 2025 (Russian), 3,368,828-byte PDF extracting 299,820 characters, reached from the NBT's own financial-reports listing at https://nbt.tj/ru/about/finansovye-otchety.php. Note 13 'Золото и прочие драгоценные металлы' (gold and other precious metals) was read line by line together with the accounting-policy note that precedes it by some 1,600 lines. The note does break the holding down by WHERE the metal is, which is more than most banks on this row publish, and it still names nobody: monetary gold is itemised as 'Монетарное золото на счетах в иностранных банках и в хранилище' 10,844,724 thousand somoni, 'Золотые слитки в хранилище' (gold bars in the vault) 3,862,985, 'Золото на счетах в иностранных банках' (gold in accounts at foreign banks) 3,854,498, 'Золото на иностранных аффинажных заводах' (gold at foreign refineries) 728,717 and 'Золотые мерные слитки в хранилище' (gold measure-bars in the vault), total monetary gold 19,290,924 thousand somoni against 8,211,440 a year earlier; non-monetary gold in bars in the vault is a further 13,642,465. No foreign bank is named, no refinery is named, and 'в хранилище' is a vault with neither a name nor a city, which the row's rules refuse. The gold held at foreign banks is held in ACCOUNTS, which this row excludes outright. The accounting-policy note repeats the same three unnamed categories. The valuation paragraph names only the London Bullion Market Association morning quotation as the price source, which is a price and not a custodian. Also checked, per the brief's point 4: the credit-risk concentration and credit-rating tables (lines 3444-3469 and 5216-6790 of the extract) rate and concentrate loans to banks and to the Government and funds placed with foreign banks, and name no counterparty on the gold line at all. Note 12.1 'Средства, размещенные в иностранных банках' is the trap the brief warns about - it tabulates cash and deposits, not metal. Source: https://nbt.tj/ru/about/finansovye-otchety.php, file /upload/iblock/273/.../Консолидированная_финансовая_отчетность_на 31_12_2025_2.pdf. Host note for the next round: the 2023 auditor-report link printed on the NBT HOMEPAGE carries a stale iblock hash (/upload/iblock/789/...) and resets the connection on every retry; the listing page above carries the live hashes (2023 is /upload/iblock/e46/...), and FinState_2024.pdf and reports back to 2009 are listed there too."
    }
@@ -4922,10 +4954,6 @@
    {
     "round": "r68",
     "read": "Never opened — no document for this country was fetched this round. Next document: National Bank of Tajikistan annual report and audited financial statements (nbt.tj); untested rather than closed, and a plausible World Bank RAMP case. | not reached"
-   },
-   {
-    "round": "gaps",
-    "read": "Round 68 (not reached): Never opened — no document for this country was fetched this round. Next document: National Bank of Tajikistan annual report and audited financial statements (nbt.tj); untested rather than closed, and a plausible World Bank RAMP case."
    }
   ],
   "corruption_cases": [
@@ -5668,10 +5696,6 @@
    {
     "round": "r70",
     "read": "Not reached; a third search has now failed to surface any Bank of Zambia document. The search phrased for the audited statements' own wording ('external fund managers', reserves, financial statements) returned only Zambian commercial banks (AB Bank Zambia, Stanbic, Zanaco, ZICB), IMF country reports (1zmbea2022001, 1zmbea2024001) and a centralbanking.com stub for the Bank of Zambia Annual Report 2005 behind a paywall; boz.zm remains an Angular app serving no document links. Zambia is a named RAMP participant, so the lead stays live and only a readable copy is missing. Next documents: parliament.gov.zm for the Annual Report tabled in the National Assembly, and the centralbanking.com official-record entry as a last resort for a direct PDF path; the IMF country reports were not greped this round and are a cheap secondary check for the words 'external fund managers'. | not reached"
-   },
-   {
-    "round": "gaps",
-    "read": "Round 70 (not reached): Not reached; a third search has now failed to surface any Bank of Zambia document. The search phrased for the audited statements' own wording ('external fund managers', reserves, financial statements) returned only Zambian commercial banks (AB Bank Zambia, Stanbic, Zanaco, ZICB), IMF country reports (1zmbea2022001, 1zmbea2024001) and a centralbanking.com stub for the Bank of Zambia Annual Report 2005 behind a paywall; boz.zm remains an Angular app serving no document links. Zambia is a named RAMP participant, so the lead stays live and only a readable copy is missing. Next documents: parliament.gov.zm for the Annual Report tabled in the National Assembly, and the centralbanking.com official-record entry as a last resort for a direct PDF path; the IMF country reports were not greped this round and are a cheap secondary check for the words 'external fund managers'."
    }
   ],
   "corruption_cases": [
@@ -5698,12 +5722,6 @@
    {
     "round": "r77",
     "read": "ZMB: not reached. have_print_sibling.json already carries Landqart AG as the substrate supplier for the new kwacha series, which per the assignment does not count on the printer row; no Bank of Zambia document was opened this round. | not reached"
-   }
-  ],
-  "gold_custodians": [
-   {
-    "round": "gaps",
-    "read": "Bank of Zambia: boz.zm serves only a 9.9 kB JavaScript shell to plain curl on both its root and its annual-reports path, and no BoZ annual report or financial statements PDF was returned by search (results were Zambian commercial banks). Needs a hand check."
    }
   ]
  },
