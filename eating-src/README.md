@@ -131,3 +131,11 @@ blanked figures 100 times off their column's median is gone: it wrongly flagged 
 (about 400 mg) was right. `WM_FIX` in `make_reference.py` now lists each changed cell by hand, with the reason, and
 every change is written into the row's note with the printed figure. Each animal-part profile is now the median over
 all counted animals from all sources (`part_entries()`), same-Latin lines reduced to one first.
+
+## ASEAN table, recipes box, stars (added)
+
+`asean_entries()` reads the ASEAN Food Composition Database (2014) from `<raw>/asean/asean.txt`
+(`pdftotext -layout` of the PDF). Only rows that come out as exactly 22 figures are used. Fruit, fruit-vegetable,
+flower and mushroom rows, raw only. The Recipes box now lists every recipe (known dishes A-Z, raw then cooked, then
+the mixes by rule); the place-based recipe finder is gone, and the calculator's "Sort this combo into dishes" button
+is unchanged. `panel.js` paints a fixed star field behind the map (the map draws nothing outside the Earth).

@@ -129,40 +129,36 @@ function dishes(r) {
   return h;
 }
 
-// ---------- the panel ----------
+// ---------- the panel: every recipe on the page ----------
+var ROLE = { sweet: "a raw sweet fruit", sour: "a sour fruit such as lemon, lime or tamarind", salad: "a fruit eaten raw as a vegetable, such as tomato or cucumber",
+  fat: "a rich fruit such as avocado or olive", salt: "salt", water: "water", oil: "a fruit oil", mush: "a mushroom", cook: "a fruit eaten cooked as a vegetable, such as squash or eggplant",
+  bake: "a fruit for baking", sweetener: "honey or a syrup", seaweed: "a seaweed" };
+function ruleCard(t) {
+  var h = '<div class="rcard"><div class="rhead"><b>' + esc_(t.n) + '</b><span class="pill ' + (t.k === "raw" ? "E" : "S") + '">' + (t.k === "raw" ? "Raw" : "Cooked") + '</span><span class="pill Q">Mix by rule</span></div>';
+  h += '<ul class="rlist">' + t.r.map(function (x) { return "<li>" + ROLE[x[0]] + ", " + api.weight(x[1]) + "</li>"; }).join("") + "</ul>";
+  return h + '<ol class="rsteps">' + t.s.map(function (s) { return "<li>" + esc_(s) + "</li>"; }).join("") + '</ol><p class="nnote">Any food on this page that fits each line can fill it. Nobody has vouched for how a given mix tastes.</p></div>';
+}
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
-sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><p>Dishes made only from foods on this page. <b>Known dishes</b> are ones people already make, with anything outside the rules left out. <b>Untested mixes</b> are put together by rule from whatever is found where you are: nobody has vouched for how they taste. Every dish shows what it covers of a day\'s needs.</p>' +
-  '<div class="nform"><label>Where<select id="rcScope"></select></label>' +
-  '<label>Show<select id="rcKind"><option value="both">Known dishes and untested mixes</option><option value="known">Known dishes only</option><option value="mix">Untested mixes only</option></select></label>' +
-  '<label>Put first<select id="rcFirst"><option value="taste">Taste: known dishes first, mixes drawn at random</option><option value="nutrients">Nutrients: the dishes that cover most, mixes drawn from the richest foods</option></select></label>' +
-  '<div class="nchk"><span>Use foods marked</span><label><input type="checkbox" id="rcE" checked> Green light</label><label><input type="checkbox" id="rcS" checked> Situational green light</label><label><input type="checkbox" id="rcQ"> Your call</label></div>' +
-  '<div class="nchk"><label><input type="checkbox" id="rcRaw"> Raw dishes only</label><label><input type="checkbox" id="rcKept"> Plants slavery: also count plants that are there only because people plant and tend them</label><label><input type="checkbox" id="rcMiss"> Also show known dishes with an ingredient missing here</label><label><input type="checkbox" id="rcHaz"> Leave out foods with a safety warning</label></div>' +
-  '<div class="nbtns"><button class="btn" id="rcGo" type="button">Show recipes</button><button class="btn" id="rcMore" type="button">More untested mixes</button></div></div><div id="rcOut"></div>' +
+sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div id="rcOut"></div>' +
   '<p class="nnote">Seeds, stones and pips come out of every dish, as the rules of this page require. No dish uses onion, garlic, leaves, grains, nuts or spice seeds, because taking them cuts or ends a plant. No dish is fermented.</p></div>';
 $n("info").appendChild(sec);
 var b = document.createElement("button"); b.className = "hbtn"; b.id = "recBtn"; b.type = "button"; b.dataset.p = "11"; b.setAttribute("aria-expanded", "false"); b.textContent = "Recipes";
 $n("topbtns").appendChild(b);
-$n("rcScope").innerHTML = $n("nuScope").innerHTML.replace(/<option value="S">[^<]*<\/option>/, '<option value="S">Squares picked on the map</option>');
-b.addEventListener("click", function () { $n("rcScope").value = $n("nuScope").value; showInfo("11"); });
-function read() { ro.st = { E: $n("rcE").checked, S: $n("rcS").checked, Q: $n("rcQ").checked }; ro.raw = $n("rcRaw").checked; ro.kind = $n("rcKind").value; ro.first = $n("rcFirst").value; ro.missing = $n("rcMiss").checked; ro.nohaz = $n("rcHaz").checked; }
-function go(moreOnly) {
-  read(); var o = scopeOpt(), out = $n("rcOut");
-  if (o.scope === "?") { out.innerHTML = '<p class="nwarn">Choose a place in the Where list first.</p>'; return; }
-  var h = "";
-  if (ro.kind !== "mix" && !moreOnly) {
-    var ks = known(o).filter(function (d) { return (!ro.raw || d.k === "raw") && (ro.missing || !d.miss.length) && !(ro.nohaz && d.parts.some(function (p) { return p.it && p.it.haz; })); }).map(card);
-    var can = ks.filter(function (d) { return !d.miss.length; });
-    if (ro.first === "nutrients") ks.sort(function (a, c) { return (a.miss.length - c.miss.length) || (c.avg - a.avg); }); else ks.sort(function (a, c) { return a.miss.length - c.miss.length; });
-    h += "<h3>Known dishes</h3><p>" + can.length + " of the " + R.dishes.length + " known dishes can be made from what is found here.</p>" + ks.map(function (d) { return d.html; }).join("");
-  }
-  if (ro.kind !== "known") {
-    var ms = mixes(o, 2).map(card); if (ro.first === "nutrients") ms.sort(function (a, c) { return c.avg - a.avg; });
-    h += "<h3>Untested mixes</h3>" + (ms.length ? ms.map(function (d) { return d.html; }).join("") : '<p class="nnote">Too few foods are found here to fill any mix.</p>');
-  }
-  if (moreOnly) out.insertAdjacentHTML("beforeend", h); else out.innerHTML = h;
+var built = false;
+function all() {
+  var o = Object.assign({}, api.opt, { scope: "", wild: false, st: { E: true, S: true, Q: true } });
+  var ks = known(o).map(card).sort(function (a, c) { return a.n.localeCompare(c.n); });
+  var raw = ks.filter(function (d) { return d.k === "raw"; }), ck = ks.filter(function (d) { return d.k !== "raw"; });
+  var h = "<p>Every recipe on this page: " + ks.length + " known dishes and " + R.templates.length + " mixes built by rule. Known dishes are ones people already make, with anything outside the rules left out. Each card lists its foods, the verdict of each food, and what the dish covers of a day\'s needs.</p>" +
+    '<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>' +
+    '<p class="rjump">Jump to: <a href="#rcRaw">Raw dishes (' + raw.length + ')</a> · <a href="#rcCooked">Cooked dishes (' + ck.length + ')</a> · <a href="#rcRule">Mixes by rule (' + R.templates.length + ")</a></p>";
+  h += '<h3 id="rcRaw">Raw dishes</h3>' + raw.map(function (d) { return d.html; }).join("");
+  h += '<h3 id="rcCooked">Cooked dishes</h3>' + ck.map(function (d) { return d.html; }).join("");
+  h += '<h3 id="rcRule">Mixes by rule</h3>' + R.templates.map(ruleCard).join("");
+  $n("rcOut").innerHTML = h; built = true;
 }
-$n("rcGo").addEventListener("click", function () { go(false); });
-$n("rcMore").addEventListener("click", function () { $n("rcKind").value === "known" ? go(false) : go(true); });
+$n("rcOut").addEventListener("click", function (e) { var a = e.target.closest(".rjump a"); if (!a) return; e.preventDefault(); var t = $n(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ block: "start" }); });
+b.addEventListener("click", function () { if (!built) all(); showInfo("11"); });
 window.recApi = { known: known, mixes: mixes, card: card, ro: ro, dishes: dishes };
 if (window.nutTips) window.nutTips();
 })();
