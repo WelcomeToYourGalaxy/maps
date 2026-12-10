@@ -290,7 +290,7 @@ seq("swaps", "Reach beyond its borders", "Swap lines with other central banks", 
   src: "Central bank announcements and reports (links in each box)." });
 
 /* ---------- state ---------- */
-const S = { netMin: 1, netCb: "", sideOpen: {}, mainLayer: "all", hov: null, names: true, net: false, netRel: new Set(), ent: null, layer: "all", year: 2023, latest: true, alleged: true, sel: null, swaps: false, anchors: false, q: "" };
+const S = { netMin: 1, netCb: "", sideOpen: { "Who owns, pays and pressures central banks": true }, mainLayer: "all", hov: null, names: true, net: true, netRel: new Set(REL.map((r) => r[0])), netDraw: true, netFill: false, fillOn: true, preDraw: true, preFill: false, ent: null, layer: "all", year: 2023, latest: true, alleged: true, sel: null, swaps: false, anchors: false, q: "" };
 const layer = () => L.find((l) => l.id === S.layer);
 function val(p) { const l = layer(); return l.get(p, S.year); }
 // Values and ranges are cached per layer, year and "latest" setting; nothing else changes them.
@@ -413,12 +413,17 @@ function addLayers(geo) {
   map.addLayer({ id: "l-hub", type: "circle", source: "hubs", paint: { "circle-radius": 4.5, "circle-color": ["get", "col"], "circle-stroke-color": "#f0ece4", "circle-stroke-width": 1.2, "circle-pitch-alignment": "map" } });
   IDS.push("c-fill", "c-line", "c-grp", "c-dots", "l-dash", "l-solid", "l-hub", "c-hovto", "c-sel"); order();
   addNetLayers();
-  const hit = (pt) => { const f = map.queryRenderedFeatures([[pt.x - 3, pt.y - 3], [pt.x + 3, pt.y + 3]], { layers: ["c-dots", "c-fill"] }); return f.length ? f[0].properties.iso3 : null; };
+  const hit = (pt) => { if (!S.fillOn) return null; const f = map.queryRenderedFeatures([[pt.x - 3, pt.y - 3], [pt.x + 3, pt.y + 3]], { layers: ["c-dots", "c-fill"] }); return f.length ? f[0].properties.iso3 : null; };
   // What is under the pointer: a party's diamond first (8 px around it), then a tie line (6 px band), then a country.
   const under = (pt) => {
     if (layer().pat && map.getLayer("pat-end")) {
       const f = map.queryRenderedFeatures([[pt.x - 6, pt.y - 6], [pt.x + 6, pt.y + 6]], { layers: ["pat-end"] });
       if (f.length) return { pat: f[0].properties.name };
+    }
+    // the end point of a swap or anchor line, when the pointer is right on it: these sit on capitals, under the stacks of parties there
+    if ((S.swaps || S.anchors) && map.getLayer("l-hub")) {
+      const f = map.queryRenderedFeatures([[pt.x - 4, pt.y - 4], [pt.x + 4, pt.y + 4]], { layers: ["l-hub"] });
+      if (f.length) return { hub: [...new Set(f.map((x) => x.properties.h))] };
     }
     if (S.net && map.getLayer("net-node")) {
       const f = map.queryRenderedFeatures([[pt.x - 8, pt.y - 8], [pt.x + 8, pt.y + 8]], { layers: ["net-node"] });
@@ -429,6 +434,18 @@ function addLayers(geo) {
       const f = map.queryRenderedFeatures([[pt.x - 7, pt.y - 7], [pt.x + 7, pt.y + 7]], { layers: ["net-ghost"] });
       if (f.length) { let best = f[0], bd = 1e9; f.forEach((x) => { const p = map.project(x.geometry.coordinates), d = Math.hypot(p.x - pt.x, p.y - pt.y); if (d < bd) { bd = d; best = x; } }); return { node: best.properties.i, stack: [...new Set(f.map((x) => x.properties.i))], off: true }; }
     }
+    // the end points of swap and anchor lines, then the lines themselves
+    if ((S.swaps || S.anchors) && map.getLayer("l-hub")) {
+      const f = map.queryRenderedFeatures([[pt.x - 7, pt.y - 7], [pt.x + 7, pt.y + 7]], { layers: ["l-hub"] });
+      if (f.length) return { hub: [...new Set(f.map((x) => x.properties.h))] };
+      const g = map.queryRenderedFeatures([[pt.x - 4, pt.y - 4], [pt.x + 4, pt.y + 4]], { layers: ["l-solid", "l-dash"] });
+      if (g.length) return { line: g[0].properties };
+    }
+    // a lit tie line of the party or country that is open; the faint ones stay out of the way of the countries
+    if (S.net && (S.ent != null || S.sel != null) && map.getLayer("net-line")) {
+      const f = map.queryRenderedFeatures([[pt.x - 4, pt.y - 4], [pt.x + 4, pt.y + 4]], { layers: ["net-line", "net-dot", "net-dash"] }).filter((x) => x.properties.o > 0.5);
+      if (f.length) { const q = f[0].properties; return { tie: { n: q.n, tn: q.tn, cb: q.cb } }; }
+    }
     const k = hit(pt); return k && P[k] ? { ctry: k } : {};
   };
   map.on("click", (e) => {
@@ -436,7 +453,10 @@ function addLayers(geo) {
     if (u.pat) { patPointBox(u.pat); return; }
     if (u.stack && u.stack.length > 1) { stackBox(u.stack); return; }
     if (u.node != null) { selectEntity(u.node); return; }
-    if (u.ctry) select(u.ctry, false);
+    if (u.hub) { hubBox(u.hub); return; }
+    if (u.line) { if (u.line.t === "sw") swapBox(u.line.i); else anchorBox(u.line.c, u.line.iss); return; }
+    if (u.tie) { tieBox(u.tie.n, u.tie.tn, u.tie.cb); return; }
+    if (u.ctry) select(u.ctry, true);
   });
   let rafPending = null;
   const kindNames = (s) => String(s || "").split(",").filter(Boolean).map((k) => (REL_SHORT[k] || k).split(":")[0].toLowerCase()).join(", ");
@@ -466,6 +486,9 @@ function addLayers(geo) {
       map.getCanvas().style.cursor = "pointer";
       tip("<b>" + esc(nd.name) + "</b> · tied to " + c + " central bank" + (c === 1 ? "" : "s") + (top ? "<br><span class=m>" + esc(RELMEAN[top[0]].split(". ")[0]) + ".</span>" : "") + "<br><span class=m>Click for details.</span>", x, y); return;
     }
+    if (u.hub) { map.getCanvas().style.cursor = "pointer"; tip(u.hub.map(hubTip).join("<br>") + "<br><span class=m>Click for the list.</span>", x, y); return; }
+    if (u.line) { map.getCanvas().style.cursor = "pointer"; tip((u.line.t === "sw" ? swapTip(u.line.i) : anchorTip(u.line.c, u.line.iss)) + "<br><span class=m>Click for details.</span>", x, y); return; }
+    if (u.tie) { map.getCanvas().style.cursor = "pointer"; const ls = tieLinks(u.tie.n, u.tie.tn, u.tie.cb); tip("<b>" + esc(NET.nodes[u.tie.n].name) + "</b> and " + esc(u.tie.tn >= 0 ? NET.nodes[u.tie.tn].name : cbName(u.tie.cb)) + "<br><span class=m>" + ls.length + " documented tie" + (ls.length === 1 ? "" : "s") + ". Click for the sources.</span>", x, y); return; }
     map.getCanvas().style.cursor = u.ctry ? "pointer" : "";
     if (!u.ctry) { tip(null); return; }
     const l = layer(), r = l.get(P[u.ctry], S.year);
@@ -512,13 +535,13 @@ const HUB2 = { RUB: [37.62, 55.75], NOK: [10.75, 59.91], MEX: [-99.13, 19.43] },
 function anchorsOf(a) { if (a === "n.a." || a === "Freely_falling" || a === "SDR") return []; return String(a).split(/[-+]/).map((x) => x.replace(/^[0-9.]+/, "")).filter(Boolean); }
 function drawLinks() {
   const feats = [], hubs = new Map(); LK = new Map();
-  if (S.swaps) D.SW.forEach((s) => {
+  if (S.swaps) D.SW.forEach((s, si) => {
     if (!swLive(s)) return;
     const a = ptOf(s.provider_iso3 === "EMU" ? "ECB" : s.provider_iso3), b = ptOf(s.counterparty_iso3 === "EMU" ? "ECB" : s.counterparty_iso3);
     if (!a || !b) return;
     const col = provColor(s.provider_iso3 === "EMU" ? "ECB" : s.provider_iso3);
     const on = S.sel && (S.sel === s.provider_iso3 || S.sel === s.counterparty_iso3 || (P[S.sel] && P[S.sel].u === "ECB" && (s.provider_iso3 === "EMU" || s.counterparty_iso3 === "EMU")));
-    const ft = { type: "Feature", properties: { col, w: on ? 2.2 : 1.1, dash: false }, geometry: { type: "LineString", coordinates: gc(a, b, 48) } };
+    const ft = { type: "Feature", properties: { col, w: on ? 2.2 : 1.1, dash: false, t: "sw", i: si }, geometry: { type: "LineString", coordinates: gc(a, b, 48) } };
     feats.push(ft); lk(s.provider_iso3, ft, s.counterparty_iso3); lk(s.counterparty_iso3, ft, s.provider_iso3);
     hubs.set(s.provider_iso3, col);
   });
@@ -529,13 +552,13 @@ function drawLinks() {
       const issIso = ISSUER2[iss] || (CUR[iss] && CUR[iss].iss); if (issIso === k || (iss === "EUR" && p.u === "ECB")) return;
       const col = iss === "USD" ? CATC[0] : iss === "EUR" ? CATC[1] : CATC[2];
       const floats = p.f != null && p.f >= 12;
-      const ft = { type: "Feature", properties: { col, w: S.sel === k ? 2.2 : 1, dash: floats }, geometry: { type: "LineString", coordinates: gc(h, p.pt, 40) } };
+      const ft = { type: "Feature", properties: { col, w: S.sel === k ? 2.2 : 1, dash: floats, t: "an", c: k, iss }, geometry: { type: "LineString", coordinates: gc(h, p.pt, 40) } };
       feats.push(ft); hubs.set(iss, col); lk(k, ft, issIso); if (issIso) lk(issIso, ft, k);
     });
   });
   LKREADY = true;
   map.getSource("links").setData({ type: "FeatureCollection", features: feats });
-  map.getSource("hubs").setData({ type: "FeatureCollection", features: [...hubs].map(([k, col]) => ({ type: "Feature", properties: { col }, geometry: { type: "Point", coordinates: ptOf(k === "EMU" ? "ECB" : k) || D.HUB[k] } })).filter((f) => f.geometry.coordinates) });
+  map.getSource("hubs").setData({ type: "FeatureCollection", features: [...hubs].map(([k, col]) => ({ type: "Feature", properties: { col, h: k }, geometry: { type: "Point", coordinates: ptOf(k === "EMU" ? "ECB" : k) || D.HUB[k] } })).filter((f) => f.geometry.coordinates) });
 }
 
 
@@ -731,6 +754,7 @@ function entityBox(n) {
   if (D.WR && D.WR["n:" + nd.name]) h.push('<div class="wr">' + esc(D.WR["n:" + nd.name]) + '</div>');
   const others = [...new Set(ls.filter((l) => l.tn != null).map((l) => otherName(l, n)))];
   h.push('<p><span class="big">' + cbs.length + '</span> central bank' + (cbs.length === 1 ? '' : 's') + (others.length ? ' and ' + others.length + ' other part' + (others.length === 1 ? 'y' : 'ies') : '') + ' tied to it.</p>');
+  if (cbs.length) h.push('<p class="note">Open a central bank\u2019s box: ' + cbs.slice().sort((a, b) => cbName(a).localeCompare(cbName(b))).map(cbLink).join(", ") + '</p>');
   kinds.forEach((r) => {
     const g = ls.filter((l) => l.rel === r[0]);
     const names = [...new Set(g.map((l) => otherName(l, n)))];
@@ -744,8 +768,9 @@ function entityBox(n) {
 const DET = { moved: false, sized: false };
 function openDet() {
   const el = $("#det"); el.classList.add("open");
-  if (!DET.sized) { el.style.height = "auto"; el.style.maxHeight = "min(58vh, 620px)"; }
-  if (!DET.moved) { const r = el.getBoundingClientRect(); el.style.left = Math.max(8, (innerWidth - r.width) / 2) + "px"; el.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, innerHeight / 2 + 70 - r.height / 2)) + "px"; }
+  if (!DET.sized) { el.style.height = "auto"; el.style.maxHeight = "min(58vh, 680px)"; }
+  navBtns();
+  if (!DET.moved) { const r = el.getBoundingClientRect(), fb = freeBox(); el.style.left = (fb.fw >= r.width + 16 ? fb.L + (fb.fw - r.width) / 2 : Math.max(8, (innerWidth - r.width) / 2)) + "px"; el.style.top = Math.max(8, innerHeight - r.height - 40) + "px"; }
 }
 function makeResizable(el, onStart) {
   ["n", "e", "s", "w", "ne", "nw", "se", "sw"].forEach((d) => {
@@ -784,13 +809,13 @@ function patPointBox(name) {
   tip(null); S.sel = null; const pt = layer().pat, ls = (pt.links || []).filter((k) => k.from === name || k.to === name);
   const i = NET.nodes.findIndex((x) => x.name === name);
   $("#detBody").innerHTML = '<div class="hp-k">' + esc(pt.title) + '</div><h3>' + esc(name) + '</h3><div class="hp-h hp-rel">Its connections in this pattern</div><ul class="says">' + ls.map((k) => '<li>' + esc(k.from) + ' → ' + esc(k.to) + (k.label ? ': ' + esc(k.label) : '') + (k.years ? ' <span class="note">' + esc(k.years) + '</span>' : '') + '</li>').join("") + '</ul>' + (i >= 0 ? '<p><a href="#" class="ent" data-n="' + i + '">See everything tied to ' + esc(name) + ' on the map</a></p>' : '') + '<p class="note">The full text of this pattern is open under its row in the box at right.</p>';
-  openDet(); wireEnt();
+  openDet(); wireBox(); pushView({ t: "p", name, id: S.layer });
 }
 function stackBox(ids) {
   tip(null); S.sel = null;
   const rows = ids.slice().sort((a, b) => NET.nodes[a].name.localeCompare(NET.nodes[b].name));
   $("#detBody").innerHTML = '<div class="hp-k">Parties at this spot</div><h3>' + rows.length + ' parties</h3><p class="note">Pick one to see its ties.</p><ul class="says">' + rows.map((n) => '<li><a href="#" class="ent" data-n="' + n + '">' + esc(NET.nodes[n].name) + '</a>' + (NET.nodes[n].city ? ' <span class="note">' + esc(NET.nodes[n].city) + '</span>' : '') + '</li>').join("") + '</ul>';
-  openDet(); wireEnt();
+  openDet(); wireBox(); pushView({ t: "s", ids: ids.slice() });
 }
 function wireEnt() { $("#detBody").querySelectorAll(".ent").forEach((a) => { if (a.dataset.w) return; a.dataset.w = "1"; a.addEventListener("click", (e) => { e.preventDefault(); selectEntity(+a.dataset.n); }); }); }
 function drawSel() {
@@ -803,11 +828,166 @@ function selectEntity(n) {
   S.netMin = S.netMin || 1;
   if (!S.net || !netVis().vis.has(n)) {
     const rels = new Set(S.net ? S.netRel : []); linksOfNode(n).forEach((l) => rels.add(l.rel));
-    S.netRel = rels; S.netMin = 1; S.netCb = ""; NETVIS = null; setNet(true); clearCache(); S.layer = netColorLayer(); syncSelect(); markSide(); drawLegend();
+    if (isPat(S.layer)) S.layer = S.mainLayer || "all"; S.netRel = rels; S.netMin = 1; S.netCb = ""; S.netDraw = true; NETVIS = null; syncNet(); clearCache(); syncSelect(); buildSide(); drawLegend();
   }
-  tip(null); S.ent = n; S.sel = null; entityBox(n); drawSel(); openDet(); $("#detBody").scrollTop = 0;
+  tip(null); S.ent = n; S.sel = null; entityBox(n); drawSel(); openDet(); $("#detBody").scrollTop = 0; wireBox(); pushView({ t: "e", n });
   paint(); drawList(); drawCharts();
-  const nd = NET.nodes[n]; if (nd.ll) { if (map.getZoom() < 2) map.setZoom(2); const r = $("#det").getBoundingClientRect(), H = map.getContainer().clientHeight, fb = freeBox(); map.easeTo({ center: nd.ll, padding: { left: fb.L, right: fb.R, top: 10, bottom: Math.max(0, Math.min(H - 120, H - r.top + 10)) }, duration: 700 }); }
+  const nd = NET.nodes[n]; if (nd.ll) { const r = $("#det").getBoundingClientRect(), H = map.getContainer().clientHeight, fb = freeBox(); map.flyTo({ center: nd.ll, zoom: Math.max(map.getZoom(), 5), padding: { left: fb.L, right: fb.R, top: 10, bottom: Math.max(0, Math.min(H - 120, H - r.top + 10)) }, duration: 1000 }); }
+}
+/* ---------- the details box: back and forward through every box opened ---------- */
+const HIST = { list: [], i: -1, nav: false };
+function pushView(v) {
+  if (HIST.nav) return;
+  if (HIST.list[HIST.i] && JSON.stringify(HIST.list[HIST.i]) === JSON.stringify(v)) return;
+  HIST.list = HIST.list.slice(0, HIST.i + 1); HIST.list.push(v);
+  if (HIST.list.length > 100) HIST.list.shift();
+  HIST.i = HIST.list.length - 1; navBtns();
+}
+function navBtns() { const b = $("#detBack"), f = $("#detFwd"); if (b) b.disabled = HIST.i <= 0; if (f) f.disabled = HIST.i >= HIST.list.length - 1; }
+function showView(v) {
+  if (v.t === "c") select(v.k, true);
+  else if (v.t === "e") selectEntity(v.n);
+  else if (v.t === "s") stackBox(v.ids);
+  else if (v.t === "p") { if (S.layer !== v.id) choosePattern(v.id); patPointBox(v.name); }
+  else if (v.t === "sw") swapBox(v.i);
+  else if (v.t === "an") anchorBox(v.k, v.iss);
+  else if (v.t === "hub") hubBox(v.h);
+  else if (v.t === "tie") tieBox(v.n, v.tn, v.cb);
+}
+function goView(d) {
+  const j = HIST.i + d; if (j < 0 || j >= HIST.list.length) return;
+  HIST.i = j; HIST.nav = true;
+  try { showView(HIST.list[j]); } finally { HIST.nav = false; }
+  navBtns();
+}
+// A link inside a box that opens another box, so the back button can return to this one.
+const goLink = (v, text) => '<a href="#" data-go="' + esc(JSON.stringify(v)) + '">' + esc(text) + '</a>';
+const ctryLink = (k, text) => P[k] ? goLink({ t: "c", k }, text || P[k].n) : esc(text || k);
+const cbLink = (cb) => P[cb] ? goLink({ t: "c", k: cb }, cbName(cb)) : esc(cbName(cb));
+function wireBox() {
+  wireEnt();
+  $("#detBody").querySelectorAll("a[data-go]").forEach((a) => { if (a.dataset.w) return; a.dataset.w = "1"; a.addEventListener("click", (e) => { e.preventDefault(); showView(JSON.parse(a.dataset.go)); }); });
+}
+// Opens a box that belongs to no country or party: nothing on the map stays selected under it.
+function lineBox(html, view) {
+  tip(null); S.sel = null; S.ent = null;
+  $("#detBody").innerHTML = html; openDet(); $("#detBody").scrollTop = 0; wireBox(); pushView(view);
+  drawSel(); paint(); drawList();
+}
+
+/* ---------- boxes for swap lines, anchor ties, their end points, and single tie lines ---------- */
+const swSide = (iso, cbn) => iso === "EMU" ? { bank: "European Central Bank", k: null, place: "Euro area" } : { bank: cbn || (P[iso] && P[iso].cb) || iso, k: P[iso] ? iso : null, place: P[iso] ? P[iso].n : iso };
+const curName = (c) => (CUR[c] && CUR[c].name) || { USD: "US dollar", EUR: "Euro", MEX: "Mexican peso", RUB: "Russian ruble", NOK: "Norwegian krone" }[c] || c;
+const IRR_FINE = { 1: "No currency of its own, or in a currency union", 2: "Pre-announced peg or currency board", 3: "Pre-announced band no wider than ±2%", 4: "Peg in practice", 5: "Pre-announced crawling peg", 6: "Pre-announced crawling band no wider than ±2%", 7: "Crawling peg in practice", 8: "Crawling band no wider than ±2% in practice", 9: "Pre-announced crawling band wider than ±2%", 10: "Crawling band no wider than ±5% in practice", 11: "Moving band no wider than ±2%", 12: "Managed float", 13: "Free float", 14: "Freely falling", 15: "Dual market, parallel-market figures missing" };
+const SW_ABOUT = "A swap line lets one central bank borrow another’s currency on demand, handing over its own as security, and swap back later. The lending bank picks who gets one.";
+const AN_ABOUT = "A country whose currency is fixed to, or held in a band around, another currency has to follow the interest-rate moves of the bank that issues it, so a decision taken there changes borrowing costs here. A country that floats is only measured against it.";
+function swapTip(i) { const s = D.SW[i], a = swSide(s.provider_iso3, s.provider_cb), b = swSide(s.counterparty_iso3, s.counterparty_cb); return "<b>Swap line</b>: " + esc(a.bank) + " → " + esc(b.bank) + (s.two_way ? " (both ways)" : "") + "<br><span class=m>" + esc(s.amount || "amount not stated") + "</span>"; }
+function swapBox(i) {
+  const s = D.SW[i], a = swSide(s.provider_iso3, s.provider_cb), b = swSide(s.counterparty_iso3, s.counterparty_cb), rows = [];
+  rows.push(["Lent by", esc(a.bank) + (a.k ? " (" + ctryLink(a.k) + ")" : "")]);
+  rows.push(["Lent to", esc(b.bank) + (b.k ? " (" + ctryLink(b.k) + ")" : "")]);
+  if (s.currencies) rows.push(["Currencies", esc(s.currencies)]);
+  rows.push(["Both ways", s.two_way ? "Yes" : "No, or not stated"]);
+  rows.push(["Amount", esc(s.amount || "Not stated")]);
+  if (s.signed_or_renewed) rows.push(["Signed or renewed", esc(s.signed_or_renewed)]);
+  if (s.expires) rows.push(["Runs to", esc(s.expires)]);
+  rows.push(["In force", s.status === "active" ? "Yes" : esc(s.status)]);
+  const others = D.SW.filter((x, j) => j !== i && swLive(x) && x.provider_iso3 === s.provider_iso3).length;
+  lineBox('<div class="hp-k">Swap line between central banks</div><h3>' + esc(a.bank) + ' → ' + esc(b.bank) + '</h3>' +
+    '<table class="kv wrap">' + rows.map((x) => '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>').join("") + '</table>' +
+    (s.note ? '<p>' + esc(s.note) + '</p>' : '') +
+    '<p class="note">Source: ' + link(s.source_title, s.source_url) + '</p>' +
+    '<p class="ldesc">' + esc(SW_ABOUT) + '</p>' +
+    (others ? '<p>' + goLink({ t: "hub", h: [s.provider_iso3] }, "Every swap line in force lent by the " + a.bank.replace(/^the /i, "") + " (" + (others + 1) + ")") + '</p>' : ''),
+    { t: "sw", i });
+}
+function anchorTip(k, iss) { const p = P[k], fl = p.f != null && p.f >= 12; return "<b>" + esc(p.n) + "</b>: currency " + (fl ? "floats, measured against the " : "tied to the ") + esc(curName(iss)) + (p.f != null && IRR_FINE[p.f] ? "<br><span class=m>" + esc(IRR_FINE[p.f]) + "</span>" : ""); }
+function anchorBox(k, iss) {
+  const p = P[k], fl = p.f != null && p.f >= 12, issIso = ISSUER2[iss] || (CUR[iss] && CUR[iss].iss), reg = L.find((x) => x.id === "reg"), rows = [];
+  const all = anchorsOf(p.a);
+  rows.push(["Central bank", esc(p.cb || "Not named")]);
+  rows.push(["Anchor or reference, Dec 2025", all.map((c) => esc(curName(c))).join(", ") + (all.length > 1 ? ' <span class="note">(' + esc(p.a) + ')</span>' : '')]);
+  if (p.f != null) rows.push(["How it behaves", esc(IRR_FINE[p.f] || String(p.f))]);
+  if (p.f != null && reg) { const r = reg.get(p); rows.push(["Broad class", esc(r && r.v != null ? (reg.classes.find((c) => c[0] === r.v) || [0, reg.other])[1] : reg.other)]); }
+  rows.push(["Issued by", issIso === "EMU" ? "European Central Bank" : (issIso && P[issIso] ? esc(P[issIso].cb || "") + " (" + ctryLink(issIso) + ")" : esc(issIso || "Not stated"))]);
+  const tiedN = ISOS.filter((x) => P[x].a && anchorsOf(P[x].a).includes(iss)).length;
+  lineBox('<div class="hp-k">Tie to an anchor currency</div><h3>' + esc(p.n) + ' → ' + esc(curName(iss)) + '</h3>' +
+    '<p class="hp-sub">' + (fl ? 'Its currency floats; its exchange rate is measured against the ' : 'Its currency is pegged to, or held in a band around, the ') + esc(curName(iss)) + '.</p>' +
+    '<table class="kv wrap">' + rows.map((x) => '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>').join("") + '</table>' +
+    '<p class="ldesc">' + esc(AN_ABOUT) + '</p>' +
+    '<p>' + ctryLink(k, "Open the box for " + p.n) + (tiedN > 1 ? ' · ' + goLink({ t: "hub", h: [iss] }, "Every place tied to the " + curName(iss) + " (" + tiedN + ")") : '') + '</p>' +
+    (reg && reg.src ? '<p class="note">Source: ' + esc(reg.src) + '</p>' : ''),
+    { t: "an", k, iss });
+}
+const hubSwaps = (h) => D.SW.map((s, i) => [s, i]).filter(([s]) => swLive(s) && s.provider_iso3 === h);
+const hubTied = (h) => ISOS.filter((x) => P[x].a && anchorsOf(P[x].a).includes(h) && P[x].pt);
+function hubTip(h) {
+  const sw = S.swaps ? hubSwaps(h) : [], an = S.anchors ? hubTied(h) : [], out = [];
+  if (sw.length) out.push("<b>" + esc(swSide(h, sw[0][0].provider_cb).bank) + "</b>: lends through " + sw.length + " swap line" + (sw.length === 1 ? "" : "s") + " in force");
+  if (an.length) out.push("<b>" + esc(curName(h)) + "</b>: " + an.length + " place" + (an.length === 1 ? "" : "s") + " tied to it");
+  return out.join("<br>") || "<b>" + esc(h) + "</b>";
+}
+function hubBox(hs) {
+  const h = [];
+  hs.forEach((x) => {
+    const sw = hubSwaps(x), an = hubTied(x);
+    if (sw.length) {
+      const bank = swSide(x, sw[0][0].provider_cb).bank;
+      h.push('<div class="hp-k">Swap lines in force</div><h3>Lent by the ' + esc(bank.replace(/^the /i, "")) + '</h3><p>' + sw.length + ' swap line' + (sw.length === 1 ? '' : 's') + ' in force. Click one for its terms and source.</p>');
+      h.push('<ul class="says">' + sw.map(([s, i]) => { const b = swSide(s.counterparty_iso3, s.counterparty_cb); return '<li>' + goLink({ t: "sw", i }, b.bank) + (b.k ? ' <span class="note">' + esc(b.place) + '</span>' : '') + ': ' + esc(s.amount || "amount not stated") + (s.two_way ? ', both ways' : '') + '</li>'; }).join("") + '</ul>');
+    }
+    if (an.length) {
+      const pegged = an.filter((k) => !(P[k].f != null && P[k].f >= 12)), floats = an.filter((k) => P[k].f != null && P[k].f >= 12);
+      h.push('<div class="hp-k">Anchor currency</div><h3>Tied to the ' + esc(curName(x)) + '</h3><p>' + an.length + ' place' + (an.length === 1 ? '' : 's') + ' measure their currency against it, December 2025.</p>');
+      const li = (k) => '<li>' + ctryLink(k) + ' <span class="note">' + goLink({ t: "an", k, iss: x }, IRR_FINE[P[k].f] || "how it is tied") + '</span></li>';
+      if (pegged.length) h.push('<div class="hp-h">Pegged or held in a band (' + pegged.length + ')</div><ul class="says">' + pegged.sort((a, b) => P[a].n.localeCompare(P[b].n)).map(li).join("") + '</ul>');
+      if (floats.length) h.push('<div class="hp-h">Floating, measured against it (' + floats.length + ')</div><ul class="says">' + floats.sort((a, b) => P[a].n.localeCompare(P[b].n)).map(li).join("") + '</ul>');
+    }
+  });
+  if (!h.length) h.push('<p class="note">Nothing drawn at this point with the lines switched on now.</p>');
+  lineBox(h.join(""), { t: "hub", h: hs });
+}
+function tieLinks(n, tn, cb) { return NET.links.filter((l) => l.n === n && (tn != null && tn >= 0 ? l.tn === tn : l.tn == null && l.cb === cb)); }
+function tieBox(n, tn, cb) {
+  const nd = NET.nodes[n], ls = tieLinks(n, tn, cb), far = tn != null && tn >= 0 ? NET.nodes[tn].name : cbName(cb);
+  const farLink = tn != null && tn >= 0 ? goLink({ t: "e", n: tn }, far) : cbLink(cb);
+  tip(null); S.sel = null; S.ent = n;
+  $("#detBody").innerHTML = '<div class="hp-k">Documented ties between two parties</div><h3>' + esc(nd.name) + ' and ' + esc(far) + '</h3>' +
+    '<p>' + ls.length + ' documented tie' + (ls.length === 1 ? '' : 's') + '. Open ' + goLink({ t: "e", n }, nd.name) + ' or ' + farLink + ' for everything else tied to either.</p>' +
+    '<ul class="says">' + ls.map((l) => srcItem(l, null)).join("") + '</ul>';
+  openDet(); $("#detBody").scrollTop = 0; wireBox(); pushView({ t: "tie", n, tn: tn != null && tn >= 0 ? tn : -1, cb: cb || "" });
+  drawSel(); paint(); drawList();
+}
+
+/* ---------- moving the map to what was opened ---------- */
+// The country's main landmass and the islands near it, so a far-off territory does not zoom the map out to half the world.
+const BOUNDS = new Map();
+function countryBounds(k) {
+  if (BOUNDS.has(k)) return BOUNDS.get(k);
+  const polys = [];
+  (GEOBY.get(k) || []).forEach((f) => {
+    const g = f.geometry; if (!g) return;
+    const ps = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+    ps.forEach((p) => {
+      const ring = p[0]; if (!ring || ring.length < 3) return;
+      let a = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (let i = 0; i < ring.length; i++) { const [x, y] = ring[i], [x2, y2] = ring[(i + 1) % ring.length]; a += x * y2 - x2 * y; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      polys.push({ a: Math.abs(a) / 2, b: [x0, y0, x1, y1], c: [(x0 + x1) / 2, (y0 + y1) / 2] });
+    });
+  });
+  let out = null;
+  if (polys.length) {
+    polys.sort((p, q) => q.a - p.a); const m = polys[0]; out = m.b.slice();
+    polys.slice(1).forEach((p) => { if (Math.abs(p.c[0] - m.c[0]) < 25 && Math.abs(p.c[1] - m.c[1]) < 12 && p.a > m.a * 0.002) { out[0] = Math.min(out[0], p.b[0]); out[1] = Math.min(out[1], p.b[1]); out[2] = Math.max(out[2], p.b[2]); out[3] = Math.max(out[3], p.b[3]); } });
+  }
+  BOUNDS.set(k, out); return out;
+}
+const mercY = (lat) => { const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+// The zoom that fits the country in the open space left by the panels and the box, never closer than city level.
+function fitZoom(b, padding) {
+  const el = map.getContainer(), W = el.clientWidth - padding.left - padding.right - 40, H = el.clientHeight - padding.top - padding.bottom - 30;
+  const dx = Math.max(0.3, b[2] - b[0]) / 360, dy = Math.max(0.0008, mercY(b[1]) - mercY(b[3]));
+  return Math.max(1, Math.min(6.2, Math.log2(Math.min(Math.max(80, W) / (512 * dx), Math.max(80, H) / (512 * dy)))));
 }
 function countryNet(k) {
   const ls = linksOfCountry(k); if (!ls.length && k !== "USA") return "";
@@ -819,7 +999,7 @@ function countryNet(k) {
     h.push('<ul class="says">' + g.map((l) => srcItem(l, null)).join("") + (r[0] === "own" && k === "USA" ? '<li>' + esc(USA_OWN.trim()) + '</li>' : '') + '</ul>');
   });
   if (k === "USA" && NET.hist && NET.hist.length) h.push('<details><summary>Who owned the New York Fed at its founding, and its ties to London</summary><ul>' + NET.hist.map((x) => '<li>' + (x.kind === "confirmed" ? '<b>Confirmed:</b> ' : '<b>Claim per author, not confirmed by primary records:</b> ') + esc(x.claim) + ' <span class="note">' + link(x.source_title, x.source_url) + '</span></li>').join("") + '</ul></details>');
-  h.push('<p class="note">Click a name to see everything tied to it on the map (this turns on "All documented ties" in the box at right).</p>');
+  h.push('<p class="note">Click a name to see everything tied to it on the map (this switches its kinds of tie back on in the box at right, if they are off).</p>');
   return h.join("");
 }
 function drawNetWin(w) {
@@ -844,7 +1024,7 @@ function paint() {
   m.push(NODATA);
   setP("c-fill", "fill-color", m);
   setP("c-dots", "circle-color", m);
-  const plain = S.layer === "none";
+  const plain = S.layer === "none" || !S.fillOn;
   setP("c-fill", "fill-opacity", plain ? 0 : ["interpolate", ["linear"], ["zoom"], 0, 0.82, 5, 0.7, 8, 0.45]);
   setP("c-dots", "circle-opacity", plain ? 0 : 1); setP("c-dots", "circle-stroke-opacity", plain ? 0 : 1);
   setP("c-line", "line-opacity", plain ? 0.25 : 0.8);
@@ -862,21 +1042,31 @@ const ALLREL = () => new Set(REL.map((r) => r[0]));
 const REL_SHORT = { own: "Who owns it: shareholders and governance seats", corrupt: "Paid, bribed, or got money, favors or leaks from it", people: "Shares its people: revolving door, board seats, forum members", inst: "Belongs to the same institutions: BIS, Financial Stability Board", control: "Pressured, fired, prosecuted or froze its money", service: "Other ties: named in a case, prints its money, audits or manages funds", account: "Investigated, charged or tried its officials" };
 function clearCache() { CACHE_V.clear(); CACHE_D.clear(); NETVIS = null; }
 function setNet(on) { S.net = !!on; if (!S.net && S.ent != null) { S.ent = null; $("#det").classList.remove("open"); } }
+const isPat = (id) => { const l = L.find((x) => x.id === id); return !!l && (l.group === "Patterns behind the scenes" || l.group === "Suspected patterns"); };
+// Two switches under the ticks: one draws the parties and their tie lines, the other colors the countries by the ticked ties.
+// Either works without the other; with the color switch off, the countries keep the color chosen at left.
+function syncNet() {
+  setNet(S.netDraw && S.netRel.size > 0);
+  if (S.netFill && S.netRel.size) S.layer = netColorLayer();
+  else if (S.layer === "tiesSel" || S.layer === "own") S.layer = S.mainLayer || "all";
+}
+// Ticking a kind or switching either one on while a pattern is open closes the pattern, so what was asked for shows.
+function leavePattern() { if (isPat(S.layer)) { S.layer = S.mainLayer || "all"; S.netDraw = true; buildSide(); } }
 // What colors the countries while kinds are ticked: the owner type when only ownership is ticked, otherwise the count of ticked ties.
 function netColorLayer() { return S.netRel.size === 1 && S.netRel.has("own") ? "own" : "tiesSel"; }
 function applyNet() {
   clearCache();
-  if (S.netRel.size) { setNet(true); S.layer = netColorLayer(); }
-  else { setNet(false); if (S.layer === "tiesSel" || S.layer === "own") S.layer = S.mainLayer || "all"; }
-  syncSelect(); update();
+  syncNet(); syncSelect(); update();
 }
 let netTimer = 0;
 function applySoon() { markSide(); clearTimeout(netTimer); netTimer = setTimeout(applyNet, 30); }
-function toggleKind(k) { if (S.netRel.has(k)) S.netRel.delete(k); else S.netRel.add(k); NETVIS = null; applySoon(); }
-function setKinds(set) { S.netRel = set; if (!set.size) { S.netMin = 1; S.netCb = ""; } NETVIS = null; applySoon(); }
+function toggleKind(k) { leavePattern(); if (S.netRel.has(k)) S.netRel.delete(k); else S.netRel.add(k); NETVIS = null; applySoon(); }
+function setKinds(set) { leavePattern(); S.netRel = set; if (!set.size) { S.netMin = 1; S.netCb = ""; } NETVIS = null; applySoon(); }
 function choosePattern(id) {
-  S.netRel = new Set(); setNet(false); clearCache();
-  S.layer = S.layer === id ? (S.mainLayer || "all") : id;
+  // a pattern draws its own lines, so the parties and ties step aside while it is open and come back when it closes
+  if (S.layer === id) { S.layer = S.mainLayer || "all"; S.netDraw = S.preDraw; S.netFill = S.preFill; syncNet(); }
+  else { if (!isPat(S.layer)) { S.preDraw = S.netDraw; S.preFill = S.netFill; } S.netDraw = false; S.netFill = false; S.layer = id; setNet(false); }
+  clearCache();
   syncSelect(); const sc = $("#side").scrollTop; buildSide(); $("#side").scrollTop = sc; update();
   const open = $("#sideBody .srow.on[data-pat]"); if (open) open.scrollIntoView({ block: "start", behavior: "smooth" });
 }
@@ -885,19 +1075,24 @@ function showAllTies() { if (!S.net) setKinds(ALLREL()); }
 const relSw = (kind) => '<span class="sw ' + (RELDASH[kind] ? 'dash" style="border-top-style:' + (RELDASH[kind] === "dot" ? "dotted" : "dashed") + ';border-color:' : 'ln" style="background:') + RELC(kind) + '"></span>';
 function sideKey() {
   if (!S.netRel.size) return '<p class="note" style="margin:4px 0 2px">Nothing ticked: no parties are drawn.</p>';
+  if (!S.netDraw && !S.netFill) return '<p class="note" style="margin:4px 0 2px">Both switches above are off, so the ticked kinds show nothing on the map.</p>';
   const l = L.find((x) => x.id === S.layer), own = S.layer === "own";
   let h = '<div class="skey">';
-  if (own) h += '<p class="ldesc"><b>Countries</b> are colored by the type of owners their central bank has (key at left).</p>';
+  if (!S.netFill) h += '';
+  else if (own) h += '<p class="ldesc"><b>Countries</b> are colored by the type of owners their central bank has (key at left).</p>';
   else { const d = dom(l), r = ramp(); h += '<p class="ldesc"><b>Countries</b> are shaded by how many ties of the ticked kinds their central bank has: from ' + fmt(d[0], 0) + ' (dark) to ' + fmt(d[1], 0) + ' (light). Dark grey: none found.</p><div class="ramp">' + r.map((c) => '<span style="background:' + c + '"></span>').join("") + '</div>'; }
+  if (!S.netDraw) return h + '</div>';
   h += '<p class="ldesc" style="margin-top:6px"><b>Diamonds</b> are the outside parties at their head offices, colored by their main kind of tie; larger ones are tied to more central banks. Each stays on its spot at every zoom. Parties in one city sit a few kilometers apart, so zoom in to separate them, or click a stack to pick from a list.</p>';
-  h += '<p class="ldesc"><b>Lines</b> join each party to each central bank it is tied to, one line per pair, colored by the main kind of tie between them. Point at a diamond to light up its ties, and at a country to light up where its lines go. Click for what they mean.</p>';
+  h += '<p class="ldesc"><b>Lines</b> join each party to each central bank it is tied to, one line per pair, colored by the main kind of tie between them. Point at a diamond to light up its ties, and at a country to light up where its lines go. Click a diamond or a country, then click one of its lit lines for the sources behind it.</p>';
   h += '<p class="ldesc"><b>Faint grey diamonds</b> are the parties the ticks and the filter leave out. They are small and dim so the ticked kinds stand out, but they are still there to click: clicking one switches its kinds of tie back on and opens it.</p></div>';
   return h;
 }
 function buildSide() {
   const open = (g) => !!S.sideOpen[g];
   const counts = {}; NET.links.forEach((x) => { counts[x.rel] = (counts[x.rel] || 0) + 1; });
-  const ans = '<p class="ldesc">The outside people, companies, governments and bodies that central banks have answered to or dealt with: their shareholders, those who bribed them or were paid by them, firms that hired their officials, governments that pressured them or froze their money, and others. Tick one or more kinds of tie. The countries are colored by them and the parties and ties are drawn on the map. A tie is not by itself an accusation.</p>' +
+  const ans = '<p class="ldesc">The outside people, companies, governments and bodies that central banks have answered to or dealt with: their shareholders, those who bribed them or were paid by them, firms that hired their officials, governments that pressured them or froze their money, and others. Tick one or more kinds of tie, then use the two switches to choose what they show. A tie is not by itself an accusation.</p>' +
+    '<label class="srow sw2' + (S.netDraw ? ' on' : '') + '"><input type="checkbox" id="netDraw"' + (S.netDraw ? ' checked' : '') + '><span>Show the parties and their tie lines on the map</span></label>' +
+    '<label class="srow sw2' + (S.netFill ? ' on' : '') + '"><input type="checkbox" id="netFill"' + (S.netFill ? ' checked' : '') + '><span>Color the countries by these ties <span class="note">(otherwise they keep the color chosen at left)</span></span></label>' +
     '<div id="sideKey">' + sideKey() + '</div>' +
     '<div class="sbtns" style="margin-top:8px"><button type="button" class="btn" data-k="all">Tick all</button><button type="button" class="btn" data-k="none">Clear</button></div>' +
     REL.map((r) => '<label class="srow' + (S.netRel.has(r[0]) ? ' on' : '') + '" title="' + esc(REL_DESC[r[0]]) + '"><input type="checkbox" data-kind="' + r[0] + '"' + (S.netRel.has(r[0]) ? ' checked' : '') + '>' + relSw(r[0]) + '<span>' + esc(REL_SHORT[r[0]]) + '</span><span class="n">' + (counts[r[0]] || 0) + '</span></label>').join("") +
@@ -914,6 +1109,9 @@ function buildSide() {
   $("#sideBody").innerHTML = SIDE_GROUPS.map((g) => '<div class="sgrp' + (open(g) ? '' : ' min') + '" data-g="' + esc(g) + '"><button type="button" class="shead" aria-expanded="' + open(g) + '">' + esc(g) + '<span class="arr">' + (open(g) ? "▴" : "▾") + '</span></button><div class="sbody">' + body[g] + '</div></div>').join("");
   $("#sideBody").querySelectorAll(".shead").forEach((b) => b.addEventListener("click", () => { const g = b.parentNode.dataset.g; S.sideOpen[g] = !S.sideOpen[g]; buildSide(); }));
   $("#sideBody").querySelectorAll("[data-kind]").forEach((c) => c.addEventListener("change", () => toggleKind(c.dataset.kind)));
+  const nd = $("#netDraw"), nf = $("#netFill");
+  if (nd) nd.addEventListener("change", () => { if (nd.checked) leavePattern(); S.netDraw = nd.checked; if (S.netDraw && !S.netRel.size) S.netRel = ALLREL(); NETVIS = null; applySoon(); });
+  if (nf) nf.addEventListener("change", () => { if (nf.checked) { leavePattern(); if (isPat(S.layer)) S.layer = S.mainLayer || "all"; } S.netFill = nf.checked; if (S.netFill && !S.netRel.size) S.netRel = ALLREL(); NETVIS = null; applySoon(); });
   const nm = $("#netMin"), nc = $("#netCb");
   if (nm) nm.addEventListener("input", () => { if (!S.netRel.size) S.netRel = ALLREL(); S.netMin = +nm.value; NETVIS = null; applySoon(); });
   if (nc) { nc.value = S.netCb; nc.addEventListener("change", () => { if (!S.netRel.size) S.netRel = ALLREL(); S.netCb = nc.value; NETVIS = null; applySoon(); }); }
@@ -936,6 +1134,7 @@ function syncNetFilter() {
 function markSide() {
   syncNetFilter();
   $("#sideBody").querySelectorAll("[data-kind]").forEach((c) => { c.checked = S.netRel.has(c.dataset.kind); c.parentNode.classList.toggle("on", c.checked); });
+  [["#netDraw", S.netDraw], ["#netFill", S.netFill]].forEach(([id, v]) => { const c = $(id); if (c) { c.checked = v; c.parentNode.classList.toggle("on", v); } });
   $("#sideBody").querySelectorAll("[data-pat]").forEach((b) => b.classList.toggle("on", b.dataset.pat === S.layer));
   const k = $("#sideKey"); if (k) k.innerHTML = sideKey();
 }
@@ -946,7 +1145,7 @@ function indexItems() {
   if (IDX) return IDX;
   const o = [], where = (k) => P[k] ? P[k].n : (k === "EMU" ? "Euro area" : (D.UM[k] ? k : k));
   const firstPlace = (k) => P[k] ? k : (D.UM[k] && D.UM[k][0]) || (k === "EMU" ? D.UM.ECB[0] : null);
-  L.forEach((l) => { if (l.group === "Patterns behind the scenes") o.push({ n: l.label, t: "Pattern", s: l.desc, go: () => openPattern(l.id) }); else if (l.group === "Suspected patterns") o.push({ n: l.label, t: "Suspected pattern", s: l.desc, go: () => openPattern(l.id) }); else if (l.id !== "tiesSel" && !SIDE_GROUPS.includes(l.group)) o.push({ n: l.label.trim(), t: "Map color", s: l.desc, go: () => { S.layer = S.mainLayer = l.id; S.netRel = new Set(); setNet(false); clearCache(); syncSelect(); update(); } }); });
+  L.forEach((l) => { if (l.group === "Patterns behind the scenes") o.push({ n: l.label, t: "Pattern", s: l.desc, go: () => openPattern(l.id) }); else if (l.group === "Suspected patterns") o.push({ n: l.label, t: "Suspected pattern", s: l.desc, go: () => openPattern(l.id) }); else if (l.id !== "tiesSel" && !SIDE_GROUPS.includes(l.group)) o.push({ n: l.label.trim(), t: "Map color", s: l.desc, go: () => { if (isPat(S.layer)) S.netDraw = S.preDraw; S.layer = S.mainLayer = l.id; S.netFill = false; syncNet(); clearCache(); syncSelect(); buildSide(); update(); } }); });
   CHARTS.forEach((c) => o.push({ n: c[1], t: "Chart", s: "", go: () => openWin(c[0]) }));
   ISOS.forEach((k) => { if (P[k].cb) o.push({ n: P[k].cb, t: "Central bank", s: P[k].n, sub: P[k].n, go: () => select(k, true) }); });
   NET.nodes.forEach((nd, i) => { o.push({ n: nd.name, t: "Party", sub: [nd.city, P[nd.iso3] ? P[nd.iso3].n : ""].filter(Boolean).join(", "), s: nd.type || "", go: () => selectEntity(i) }); });
@@ -974,6 +1173,8 @@ function buildKey() {
   $("#keyBody").innerHTML =
     '<div class="psec" style="margin-top:0">Color the countries by</div>' +
     '<select id="layer" aria-label="What to color the countries by">' + groups.map((g) => '<optgroup label="' + esc(g) + '">' + L.filter((l) => l.group === g).map((l) => '<option value="' + l.id + '">' + esc(l.label.trim()) + '</option>').join("") + '</optgroup>').join("") + '<option value="" disabled hidden>Chosen in the box at right</option></select>' +
+    '<div class="lrow"><label class="chk"><input type="checkbox" id="fillOn"' + (S.fillOn ? ' checked' : '') + '> Show the country colors</label><button type="button" class="ib" data-i="fillI" title="What is this?" aria-label="About the country colors">i</button></div>' +
+    '<div class="ipop" id="fillI">Turn this off to clear the colors from the countries so the diamonds, lines and their end points underneath are easier to see and click. While it is off, clicking a country does nothing; open a country from Find a place below, or from a link in any box.</div>' +
     '<div id="ldesc"></div><div id="legend"></div><div id="yrs"></div>' +
     '<div class="psec">Lines</div>' +
     '<div class="lrow"><label class="chk"><input type="checkbox" id="swOn"> Swap lines between central banks</label><button type="button" class="ib" data-i="swI" title="What is this?" aria-label="About swap lines">i</button></div>' +
@@ -983,7 +1184,8 @@ function buildKey() {
     '<div class="psec">Find a place</div><input id="find" type="search" placeholder="Country or central bank"><div id="plist" class="scroll"></div>' +
     '<div class="psec">Index</div><input id="idxq" type="search" placeholder="Search parties, people, cases, patterns"><div id="ibar"></div><div id="ilist" class="scroll"></div>';
   $("#layer").value = sideLayer(S.layer) ? "" : S.layer;
-  $("#layer").addEventListener("change", (e) => { S.layer = S.mainLayer = e.target.value; S.netRel = new Set(); setNet(false); clearCache(); update(); });
+  $("#layer").addEventListener("change", (e) => { if (isPat(S.layer)) S.netDraw = S.preDraw; S.layer = S.mainLayer = e.target.value; S.netFill = false; syncNet(); clearCache(); if ($("#sideBody")) buildSide(); update(); });
+  $("#fillOn").addEventListener("change", (e) => { S.fillOn = e.target.checked; tip(null); hoverCountry(null); update(); });
   $("#swOn").addEventListener("change", (e) => { S.swaps = e.target.checked; update(); });
   $("#anOn").addEventListener("change", (e) => { S.anchors = e.target.checked; update(); });
   $("#keyBody").querySelectorAll(".ib").forEach((b) => b.addEventListener("click", () => { const el = $("#" + b.dataset.i); el.classList.toggle("open"); b.classList.toggle("on", el.classList.contains("open")); }));
@@ -1228,16 +1430,17 @@ function detail(k) {
   h.push(countryNet(k));
   h.push('<div class="hp-src">Sources are listed under About and sources. Figures are as each source publishes them; nothing has been dropped or adjusted.</div>');
   $("#detBody").innerHTML = h.join("");
-  $("#detBody").querySelectorAll("a.ent").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); selectEntity(+a.dataset.n); }));
+  wireBox();
 }
 function select(k, fly) {
-  S.ent = null; S.sel = k; drawSel(); detail(k); openDet(); $("#detBody").scrollTop = 0;
+  S.ent = null; S.sel = k; drawSel(); detail(k); openDet(); $("#detBody").scrollTop = 0; pushView({ t: "c", k });
   paint(); drawList(); drawCharts();
   const pi = $('#plist .pi[data-k="' + k + '"]'); if (pi && fly) { const pl = $("#plist"); pl.scrollTop = pi.offsetTop - pl.offsetTop - pl.clientHeight / 2; }
   // the box sits in the middle of the map, so the country is moved into the open space above it
   if (P[k].pt) { const r = $("#det").getBoundingClientRect(), H = map.getContainer().clientHeight, fb = freeBox();
     const padding = { left: fb.L, right: fb.R, top: 10, bottom: Math.max(0, Math.min(H - 120, H - r.top + 10)) };
-    if (fly) map.flyTo({ center: P[k].pt, zoom: Math.max(map.getZoom(), proj === "globe" ? 2.4 : 3), padding, duration: 1000 });
+    const b = countryBounds(k);
+    if (fly) map.flyTo(b ? { center: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], zoom: fitZoom(b, padding), padding, duration: 1100 } : { center: P[k].pt, zoom: 6, padding, duration: 1100 });
     else map.easeTo({ center: P[k].pt, padding, duration: 700 }); }
 }
 function deselect() { S.sel = null; S.ent = null; $("#det").classList.remove("open"); drawSel(); paint(); drawList(); drawCharts(); map.easeTo({ padding: homePadding(), duration: 500 }); }
@@ -1367,6 +1570,8 @@ function init() {
   buildKey(); buildTr(); buildDock(); buildSide(); stars();
   fetch(BOUND_URL).then((r) => r.json()).then((geo) => { addLayers(geo); ready = true; update(); }).catch((e) => { console.warn("boundaries", e); });
   $("#detX").addEventListener("click", deselect);
+  $("#detBack").addEventListener("click", () => goView(-1));
+  $("#detFwd").addEventListener("click", () => goView(1));
   $("#worldBtn").addEventListener("click", wholeWorld);
   $("#centerBtn").addEventListener("click", recenter);
   $("#zIn").addEventListener("click", () => map.zoomIn({ duration: 300 }));
