@@ -1,0 +1,60 @@
+{
+ "records": [
+  {
+   "entity": "Bank of England",
+   "entity_type": "state body",
+   "entity_hq_city": "London",
+   "entity_hq_iso3": "GBR",
+   "relation": "holds its gold reserves in custody",
+   "cb_iso3": "ZMB",
+   "name_as_stated": "Bank of England",
+   "as_of": "2025-12-31",
+   "year": 2025,
+   "source_title": "Bank of Zambia, Annual Report 2025, financial statements for the year ended 31 December 2025, accounting policy 'Monetary gold and non-refined gold'",
+   "source_url": "https://www.boz.zm/sites/default/files/2026-06/Bank%20of%20Zambia%20Annual%20Report_2025.pdf",
+   "quote": "The Bank holds non-interest gold account with the Bank for International Settlements, BIS Basle, while gold custody is held at the Bank of England.",
+   "summary": "The Bank of Zambia's accounts for 2025 say the gold it counts in its reserves is held in custody at the Bank of England.",
+   "detail": "The accounting policy on monetary gold in the Bank of Zambia's financial statements for the year ended 31 December 2025 says the Bank holds gold for strategic purposes to add to its foreign reserves, that it holds a non-interest gold account with the Bank for International Settlements in Basel, and that gold custody is held at the Bank of England. The policy adds that locally bought unrefined gold is carried as inventory and becomes monetary gold only when refined ounces are credited to the account at the BIS. No tonnage held in London is given in the policy note.",
+   "evidence_note": "Zambia was listed among places holding no gold; the Bank of Zambia has bought domestic gold since 2020 and its own accounts now carry monetary gold."
+  },
+  {
+   "entity": "Bank for International Settlements",
+   "entity_type": "international body",
+   "entity_hq_city": "Basel",
+   "entity_hq_iso3": "CHE",
+   "relation": "holds its gold reserves in custody",
+   "cb_iso3": "ZMB",
+   "name_as_stated": "Bank for International Settlements, BIS Basle",
+   "as_of": "2025-12-31",
+   "year": 2025,
+   "source_title": "Bank of Zambia, Annual Report 2025, financial statements for the year ended 31 December 2025, accounting policy 'Monetary gold and non-refined gold'",
+   "source_url": "https://www.boz.zm/sites/default/files/2026-06/Bank%20of%20Zambia%20Annual%20Report_2025.pdf",
+   "quote": "The Bank holds non-interest gold account with the Bank for International Settlements, BIS Basle, while gold custody is held at the Bank of England.",
+   "summary": "The Bank of Zambia's 2025 accounts say it holds its monetary gold through a gold account at the Bank for International Settlements.",
+   "detail": "The accounting policy on monetary gold in the Bank of Zambia's financial statements for the year ended 31 December 2025 says the Bank holds a non-interest gold account with the Bank for International Settlements in Basel, while gold custody is held at the Bank of England. Gold counts as monetary gold in the accounts once refined ounces are credited to that BIS account. The note does not give the quantity on the account.",
+   "evidence_note": "Same sentence as the Bank of England record: the BIS keeps the account, the Bank of England holds the metal."
+  }
+ ],
+ "blanks": [
+  {
+   "iso3": "KWT",
+   "read": "Confirmed blank. Central Bank of Kuwait Annual Report 2023/24 (Arabic, 96 pages) downloaded directly and read in full as text. Gold appears on the balance sheet at KWD 31,742,161 and in the accounting policy only: valued at KWD 12.500 an ounce under the Amiri decree of 4 July 1978, fair value KWD 1,738,382,230 at 31 March 2024. Valuation only; names no holder and gives no location.",
+   "source_url": "https://www.cbk.gov.kw/en/redirects/download?compId=169504&esIndex=reports"
+  },
+  {
+   "iso3": "DZA",
+   "read": "Not reached. Banque d'Algerie Rapport annuel 2024 is located at the URL given and opens only in a real browser's PDF viewer; the host does not answer curl or WebFetch. Needs a hand check of the gold passage.",
+   "source_url": "https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf"
+  },
+  {
+   "iso3": "MLT",
+   "read": "Not reached. centralbankmalta.org served the Cloudflare 'Just a moment' check to the real browser again on 9 December 2026 and it did not clear. Needs a hand check.",
+   "source_url": "https://www.centralbankmalta.org/annual-reports"
+  },
+  {
+   "iso3": "TJK",
+   "read": "National Bank of Tajikistan consolidated statements 2025, Note 13: monetary gold in vaults TJS 10,844,724 thousand, gold in accounts with foreign banks TJS 3,862,985 thousand, gold at foreign refineries TJS 3,854,498 thousand; names no foreign bank and no refinery. Consistent with the abroad-undisclosed state already filed.",
+   "source_url": "https://nbt.tj/upload/iblock/d37/vq30zijxw2f48ptg13xs7oui0yo737qe/Consolidated_Financial_Statements_for_the_year_31_12_2025_2.pdf"
+  }
+ ]
+}
