@@ -482,7 +482,7 @@ window.nutTips = function () {
     "#whyBtn": "What Passes, What Fails, and Why|Opens the rules of this page and the reasons foods were left off.",
     "#nutBtn": "Nutrition and Full-Day Combos|Opens the calculator that builds sets of foods covering a day's needs from what is found in a place.",
     "#helpBtn": "Helpers and Pairings|Opens the list of foods that raise or lower what the body takes up from other foods.",
-    "#recBtn": "Recipes|Opens dishes made only from foods on this page, for the place you choose.",
+    "#recBtn": "Recipes|Opens every recipe on this page. Each dish is made only from foods on it.",
     '.hbtn[data-p="4"]': "Completeness|What the list covers and where it is thin.",
     '.hbtn[data-p="1"]': "Verdicts|How green light, situational green light and your call were decided.",
     '.hbtn[data-p="2"]': "Ratings|How availability, growing and microbe cost were scored.",
@@ -548,6 +548,19 @@ document.addEventListener("mouseover", function (e) {
   document.addEventListener("click", function () { setTimeout(upd, 0); setTimeout(upd, 400); }); upd();
 })();
 // ---------- page furniture ----------
+// Stars behind the globe and around the flat map. The map draws nothing outside the Earth, so whatever is behind it shows.
+(function () {
+  var m = document.getElementById("map"); if (!m) return;
+  var S = 700, c = document.createElement("canvas"); c.width = c.height = S; var g = c.getContext("2d"), seed = 7;
+  var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (var k = 0; k < 560; k++) {
+    var x = rnd() * S, y = rnd() * S, big = rnd(), r = big > 0.985 ? 1.5 : big > 0.92 ? 1.05 : 0.7, a = 0.3 + rnd() * (big > 0.92 ? 0.65 : 0.45);
+    var tint = rnd(), col = tint < 0.18 ? "196,214,236" : tint < 0.24 ? "236,228,222" : "232,236,242";
+    g.fillStyle = "rgba(" + col + "," + a.toFixed(2) + ")"; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+    if (r > 1) { g.fillStyle = "rgba(" + col + ",0.12)"; g.beginPath(); g.arc(x, y, r * 2.6, 0, 6.2832); g.fill(); }
+  }
+  m.style.backgroundImage = "url(" + c.toDataURL("image/png") + ")"; m.style.backgroundSize = S + "px " + S + "px";
+})();
 var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.guide);
 (function () {
   var lst = $n("lst"), head = lst && lst.querySelector(".khead .psec"), st = $n("status");

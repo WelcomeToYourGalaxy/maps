@@ -422,6 +422,66 @@ def checked_entries():
              "desc": e["desc"], "n": e["n"]} for e in json.load(open(p, encoding="utf8"))["entries"]]
 
 
+ASEAN_COL = {1: "kcal", 2: "water", 3: "prot", 4: "fat", 5: "carb", 6: "fiber", 8: "ca", 9: "p", 10: "na", 11: "k", 12: "fe",
+             13: "cu", 14: "zn", 15: "ret", 17: "vita", 18: "b1", 19: "b2", 20: "b3", 21: "vitc"}
+
+
+def asean_entries():
+    """ASEAN Food Composition Database, electronic version 1 (2014), read from the text of its PDF (asean/asean.txt,
+    made with `pdftotext -layout`). Each food's row of 22 figures is tied to the food code printed next to it, and the
+    code to its English and Latin names from the list at the back. Rows that did not come out as exactly 22 figures
+    are skipped rather than guessed. Figures in brackets are the table's own calculated values and are kept;
+    '-' and 'tr' (trace) stay blank. Column order checked against the printed headings and against vitamin A
+    (retinol plus a twelfth of beta-carotene) on several rows."""
+    p = os.path.join(RAW, "asean", "asean.txt")
+    if not os.path.exists(p):
+        return []
+    L = open(p, encoding="utf8").read().split("\n")
+    tok = re.compile(r"^(-|tr|\(?\d+(?:\.\d+)?\)?)$")
+    nums, codes, names = [], {}, {}
+    for i, l in enumerate(L):
+        m = re.match(r"^(AA[A-Z]\d+)\b", l)
+        if m:
+            codes.setdefault(i, m.group(1))
+        m = re.match(r"^(AA[A-Z]\d+)\s{2,}(.+?)\s{2,}(\S.+)$", l)
+        if m:
+            names[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+        run = []
+        for x in l.split():
+            run = run + [x] if tok.match(x) else []
+        if len(run) >= 18:
+            nums.append((i, run))
+    used, rows = set(), {}
+    for i, run in nums:
+        j = next((i + d for d in (0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5) if i + d in codes and i + d not in used), None)
+        if j is not None:
+            used.add(j)
+            if len(run) == 22:
+                rows[codes[j]] = run
+    pool = collections.defaultdict(lambda: collections.defaultdict(list))
+    label = collections.defaultdict(set)
+    for code, run in rows.items():
+        if code not in names or code[2] not in "DE":
+            continue
+        eng, latin = names[code]
+        if not eng or re.match(r"^[A-Z]{2,4}\d", eng) or re.match(r"^[A-Z]{2,4}\d", latin):
+            continue                                   # the name list did not split cleanly on this line
+        latin = latin.replace("Salonum ", "Solanum ")  # misprint in the table
+        cls, raw = classify("0900" if code[2] == "E" else "1100", eng)
+        if not cls or not raw or re.search(r"\b(dried|dry|canned|brine|young coconut|coconut|seeds?|kernel|raisins?|cotyledon)\b", eng.lower()):
+            continue
+        sp = binomial(latin)
+        if not sp:
+            continue
+        label[(sp, cls)].add(eng)
+        for k, c in ASEAN_COL.items():
+            v = run[k].strip("()")
+            if re.match(r"^\d", v):
+                pool[(sp, cls)][c].append(float(v))
+    return [{"id": f"asean:{sp}:{cls}", "src": "ASEAN Food Composition Database 2014", "name": sp, "cls": cls, "raw": True,
+             "desc": "; ".join(sorted(label[(sp, cls)])), "n": {c: sig(statistics.mean(v)) for c, v in d.items()}} for (sp, cls), d in pool.items()]
+
+
 def cofid_entries():
     """UK Composition of Foods. It gives no Latin names, so only the foods hand-linked in cofid_names.csv are read."""
     import openpyxl
@@ -687,6 +747,8 @@ def tafi_entries():
                 row = "Unfertilised wild eggs"
             elif "fish" in kind and part in ("eggs", "roe"):
                 row = "Roe and eggs found inside the body"
+            elif "fish" in kind and part in ("soft roe", "milt"):
+                row = "Milt"
             else:
                 row = next((k for k, v in TAFI_PARTS.items() if part in v), None)
             if not row:
@@ -919,7 +981,8 @@ def part_entries():
         names = sorted({g[0]["name"].split(",")[0] for g in by.values()})
         what = "insect" if row in INSECT_ROWS else "wild animal"
         out.append({"id": "part:" + row, "src": "Animal measurements", "name": "", "cls": None, "bin": None, "raw": True,
-                    "desc": f"raw, the middle figure among {len(by)} kinds of {what} ({', '.join(names[:4])} and others)", "n": n})
+                    "desc": (f"raw, measured in one kind of {what} ({names[0]})" if len(by) == 1 else
+                             f"raw, the middle figure among {len(by)} kinds of {what} ({', '.join(names[:4])}{' and others' if len(names) > 4 else ''})"), "n": n})
     return out
 
 
@@ -971,7 +1034,7 @@ def gbif_keys(entries):
 
 
 def main():
-    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + checked_entries() + kalac_entries() + duke_entries()
+    entries = usda_entries() + cnf_entries() + kuhnlein_entries() + wafct_entries() + biofoodcomp_entries() + biofoodcomp_entries("anfood2.xlsx", "FAO/INFOODS AnFooD 2.0", "anf") + cofid_entries() + asean_entries() + checked_entries() + kalac_entries() + duke_entries()
     IOD_ALL.update(iodine_by_ndb())
     tafi_entries()
     ufish_animals()
