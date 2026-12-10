@@ -228,3 +228,19 @@ the foods list with its own fold button. The density squares can be hidden. "Ope
 In `panel.js` the not-alive key and the zone key fold down without taking anything off the map, and each not-alive layer
 has its own colour swatch and take-off button. In `recipes.js` every recipe is a closed row with its foods and energy;
 the dishes sorted out of a combo open by default.
+
+## No map limit, stacked zones, Safety Warnings (added)
+
+Any number of foods and groups can be on the map at once; colours after the first eight are spread round the wheel,
+skipping orange and yellow. Not-alive groups (the Not alive category, Water and minerals, its food types) have a
+"+ Map" button that turns on their water, sea and ground layers. Several plants' hardiness zones can be shown together,
+shaded darker where more of them overlap. The rule-built recipes in `recipes/dishes.json` now have names of their own
+instead of repeating their type.
+
+`hazards/fetch_pfaf.py PAGE RAWDIR` fetches the "Known Hazards" note from Plants For A Future for every plant on the page
+that carries a warning (the raw notes stay out of the repo). `hazards/make_hazards.py RAWDIR/pfaf_hazards.json` writes
+`hazards/hazards.json`: for each plant, the harmful substance or effect each note names, the parts it is tied to and the
+conditions given (raw, unripe, in large amounts, known only in related plants, and so on), picked out by keyword. No
+sentence is copied. `apply_nutrition.py` embeds it as `N.H`; each food with a warning shows the result under its warning,
+and the "Safety Warnings" top button lists every food with a warning, searchable, grouped by subcategory.
+Two rows carried a bare 1 as their warning; the page shows them the standard hazard line.

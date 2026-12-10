@@ -83,6 +83,13 @@ items.forEach(function (it) {
   it.rt = av + it.rt[1] + f.join("") + it.rt[6];
   it.fw = "<b>" + (pts < 0 ? "\u2212" + -pts : pts) + " of 7 points:</b> " + w.join("; ") + "." + (find ? " It has to be found (washed up, dropped or already dead), so it is set no higher than possible for one person." : "");
 });
+// ---------- what the plant hazard notes name ----------
+var HZ = N.H || {};
+function andList(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || ""; }
+items.forEach(function (it) {
+  var h = it.haz && HZ[binom(it.s)]; if (!h) return;
+  it.hzx = h.map(function (x) { return x[0] + (x[1].length ? " in the " + andList(x[1]) : "") + (x[2].length ? " (" + x[2].join(", ") + ")" : ""); }).join("; ");
+});
 var linked = items.filter(function (it) { return it.nu >= 0; });
 var counted = linked.filter(function (it) { return N.P[it.nu].v.kcal !== undefined; });
 
@@ -583,6 +590,37 @@ document.addEventListener("mouseover", function (e) {
   if (!why && typeof TILETIP !== "undefined" && TILETIP[k]) why = TILETIP[k];
   pl.dataset.tip = pl.textContent.trim() + "|" + esc_(why || "No reason is written for this food.");
 }, true);
+// ---------- Safety Warnings: every food that carries a warning ----------
+(function () {
+  var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp12"; sec.hidden = true;
+  var withW = items.filter(function (it) { return it.haz; });
+  sec.innerHTML = '<h2>Safety Warnings</h2><div class="inner nutp"><p>' + withW.length.toLocaleString() + " of the " + items.length.toLocaleString() + " foods on this page carry a warning. Each is listed here with its warning, and for " +
+    withW.filter(function (it) { return it.hzx; }).length.toLocaleString() + " plants, what their hazard notes name: the harmful substance or effect, the parts it is in, and when it applies. Those were picked out of the notes by keyword, so read them as pointers and check before relying on them. A warning often concerns a part that is not eaten, such as the seeds or leaves; it is listed so you know what to keep out. A food with no warning here is not shown to be safe.</p>" +
+    '<div class="nform"><label>Search<input type="search" id="hzQ" placeholder="A food, a Latin name, or a word such as cyanide or seeds"></label></div><div id="hzOut"></div></div>';
+  $n("info").appendChild(sec);
+  var b = document.createElement("button"); b.className = "hbtn"; b.id = "warnBtn"; b.type = "button"; b.dataset.p = "12"; b.setAttribute("aria-expanded", "false"); b.textContent = "Safety Warnings";
+  b.dataset.tip = "Safety Warnings|Opens a list of every food on this page that carries a warning, with what each warning is about.";
+  $n("topbtns").appendChild(b);
+  var built = false;
+  function draw() {
+    var q = ($n("hzQ").value || "").trim().toLowerCase(), by = {};
+    withW.forEach(function (it) {
+      if (q && !q.split(/\s+/).every(function (w) { return (it.n + " " + it.s + " " + it.p + " " + it.haz + " " + (it.hzx || "")).toLowerCase().indexOf(w) >= 0; })) return;
+      (by[it.c] = by[it.c] || []).push(it);
+    });
+    var ks = Object.keys(CATS).filter(function (k) { return by[k]; });
+    $n("hzOut").innerHTML = ks.length ? ks.map(function (k) {
+      var g = by[k].sort(function (a, c) { return a.n.localeCompare(c.n); });
+      return '<details class="hzc"' + (q ? " open" : "") + '><summary><b>' + esc_(CATS[k][0]) + "</b> <span>" + g.length.toLocaleString() + (g.length === 1 ? " food" : " foods") + "</span></summary>" + g.map(function (it) {
+        return '<div class="hzr"><div class="hzh"><b>' + esc_(it.n) + "</b>" + (it.s && it.s !== it.n ? "<i>" + esc_(it.s) + "</i>" : "") + (it.p && it.p.toLowerCase() !== it.n.toLowerCase() ? '<span class="hzp">' + esc_(it.p) + "</span>" : "") +
+          '<span class="pill ' + it.st + '">' + ST[it.st][0] + "</span></div>" +
+          '<div class="hzw">Warning: ' + esc_(it.haz) + "</div>" + (it.hzx ? '<div class="hzn"><b>Named in its hazard notes:</b> ' + esc_(it.hzx) + ".</div>" : "") + "</div>";
+      }).join("") + "</details>";
+    }).join("") : "<p>Nothing matches.</p>";
+  }
+  b.addEventListener("click", function () { if (!built) { draw(); built = true; } showInfo("12"); });
+  $n("hzQ").addEventListener("input", draw);
+})();
 // ---------- page furniture ----------
 // The map keys (zones, water, ground) stack in one corner so they never sit on top of each other.
 function keyHost() {
@@ -608,14 +646,15 @@ function keyHost() {
   function tile(md, z, x, y) {
     var S = 256, n = Math.pow(2, z), px = new Uint8ClampedArray(S * S * 4), lo = 0, hi = 0;
     var all = md === "all" || md.charAt(0) === "z", mask = md.charAt(0) === "z" ? +md.slice(2) : 8191;
-    if (!all) { var q = md.split("-"); lo = +q[1]; hi = +q[2]; }
+    var rs = all ? [] : md.slice(2).split("_").map(function (x) { var q = x.split("."); return [+q[0], +q[1]]; }), nr = rs.length;
     for (var j = 0; j < S; j++) {
       var my = Math.PI * (1 - 2 * (y * S + j + 0.5) / (S * n)), lat = Math.atan(Math.sinh(my)) * 180 / Math.PI, r = Math.min(H - 1, Math.max(0, Math.floor((90 - lat) / 0.25)));
       for (var i = 0; i < S; i++) {
         var lon = (x * S + i + 0.5) / (S * n) * 360 - 180, c = Math.min(W - 1, Math.max(0, Math.floor((lon + 180) / 0.25))), v = val[(r * W + c) * 4]; if (!v) continue;
         var o = (j * S + i) * 4;
         if (all) { var zi = Math.floor((v - 1) / 2); if (!(mask >> zi & 1)) continue; var k = RGB[zi]; px[o] = k[0]; px[o + 1] = k[1]; px[o + 2] = k[2]; px[o + 3] = 255; }
-        else if (v >= lo && v <= hi) { px[o] = 191; px[o + 1] = 227; px[o + 2] = 242; px[o + 3] = 255; }
+        else { var cnt = 0; for (var q2 = 0; q2 < nr; q2++) if (v >= rs[q2][0] && v <= rs[q2][1]) cnt++;
+          if (cnt) { var t = nr === 1 ? 0 : (cnt - 1) / (nr - 1); px[o] = Math.round(191 - 120 * t); px[o + 1] = Math.round(227 - 110 * t); px[o + 2] = Math.round(242 - 60 * t); px[o + 3] = 255; } }
       }
     }
     var cv = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(S, S) : Object.assign(document.createElement("canvas"), { width: S, height: S });
@@ -638,15 +677,18 @@ function keyHost() {
       map.addLayer({ id: "zones", type: "raster", source: "zones", paint: { "raster-opacity": opacity, "raster-resampling": "nearest", "raster-fade-duration": 0 } });
     } catch (e) {}
   }
-  var on = false, food = null, zfold = false, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
+  var on = false, foods = [], zfold = false, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
   key.style.cssText = "max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
   keyHost().appendChild(key);
   var ABOUT = "A zone is set by the coldest night of the year, averaged over 1991 to 2020. Zone 1 is colder than −46 °C (−50 °F); each zone after it is 10 °F (about 5.6 °C) warmer, up to zone 13, above 16 °C (60 °F). A plant's zones are where it can live through the winter; it does not mean it grows there now.";
   function paintKey() {
     var h = "";
-    if (food) {
-      var z = Z.f[food.b];
-      h += '<b style="display:block;color:#f0ece4">' + esc_(food.n) + ": zones " + z[0] + (z[1] > z[0] ? "–" + z[1] : "") + "</b>" + (z[3] === "k" ? "Killed by cold below about " + z[4] + " \u00b0C (" + Math.round(z[4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + z[0] + " up. " : "Shown in pale blue where the coldest night of the year falls in these zones. ") + ABOUT;
+    var zt = function (z) { return z[3] === "k" ? z[0] + " and warmer" : z[0] + (z[1] > z[0] ? "\u2013" + z[1] : ""); };
+    if (foods.length) {
+      h += '<b style="display:block;color:#f0ece4">' + (foods.length === 1 ? esc_(foods[0].n) + ": zones " + zt(Z.f[foods[0].b]) : "Zones of " + foods.length + " plants") + "</b>" +
+        (foods.length > 1 ? foods.map(function (f) { return '<div class="kki"><b>' + esc_(f.n) + '</b><span style="color:#a3a1b4">zones ' + zt(Z.f[f.b]) + '</span><button class="selx" type="button" data-zb="' + esc_(f.b) + '" data-tip="Take off|Takes only this plant\u2019s zones off the map.">\u00d7</button></div>'; }).join("") +
+          '<div style="display:flex;align-items:center;gap:6px;margin:7px 0 4px">Fewer<span style="flex:1;height:9px;border-radius:2px;background:linear-gradient(90deg,rgb(191,227,242),rgb(71,117,182))"></span>More overlap</div>Shaded where the coldest night of the year falls in these plants\u2019 zones, darker where more of them overlap. Press Show these zones on another plant to add it. '
+        : (Z.f[foods[0].b][3] === "k" ? "Killed by cold below about " + Z.f[foods[0].b][4] + " \u00b0C (" + Math.round(Z.f[foods[0].b][4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + Z.f[foods[0].b][0] + " up. " : "Shown in pale blue where the coldest night of the year falls in these zones. ") + "Press Show these zones on another plant to add it beside this one. ") + ABOUT;
     } else if (on) {
       h += '<b style="display:block;color:#f0ece4">Plant hardiness zones</b><div style="display:flex;gap:2px;margin:5px 0">' + COL.map(function (c, i) { var off = zoff[i + 1]; return '<button type="button" class="zsw" data-z="' + (i + 1) + '" aria-pressed="' + !off + '" data-tip="Zone ' + (i + 1) + "|Coldest night of the year " + (i === 0 ? "colder than " + zoneLow(2) : i === 12 ? "warmer than " + zoneLow(13) : "between " + zoneLow(i + 1) + " and " + zoneLow(i + 2)) + '. Click to take this zone off the map, or to put it back." style="flex:1;text-align:center;cursor:pointer;font:inherit;font-size:11px;padding:1px 0;border-radius:2px;border:1px solid ' + (off ? "#3a4a5c" : c) + ";background:" + (off ? "transparent" : c) + ";color:" + (off ? "#77808c" : "#eef") + '">' + (i + 1) + "</button>"; }).join("") + '</div><p style="margin:0 0 5px">Click a number to take that zone off the map or put it back. <button class="mapb" type="button" id="zoneEvery" style="margin:0 0 0 4px" data-tip="All zones|Shows all thirteen zones.">All</button> <button class="mapb" type="button" id="zoneNone" style="margin:0" data-tip="No zones|Clears every zone, so you can switch on only the ones you want.">None</button></p>' + ABOUT;
     }
@@ -657,25 +699,28 @@ function keyHost() {
   }
   function zoneLow(z) { var f = -60 + (z - 1) * 10, c = (f - 32) * 5 / 9; return Math.round(c) + " °C (" + f + " °F)"; }
   function show() {
-    if (food) { var z = Z.f[food.b]; setLayer("f-" + (2 * z[0] - 1) + "-" + 2 * z[1], 0.62); }
+    if (foods.length) setLayer("f-" + foods.map(function (f) { var z = Z.f[f.b]; return (2 * z[0] - 1) + "." + 2 * z[1]; }).join("_"), 0.68);
     else { var mk = 0; for (var zz = 1; zz <= 13; zz++) if (!zoff[zz]) mk |= 1 << (zz - 1); setLayer(on ? (mk === 8191 ? "all" : "z-" + mk) : null, 0.55); }
     paintKey(); mark();
   }
   // A switch for the world layer, in the Basemap and globe box.
   var tr = document.querySelector("#tr .kbody");
   if (tr) { var l = document.createElement("label"); l.style.cssText = "display:flex;gap:6px;align-items:center;flex:1 1 100%;margin-top:6px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; tr.appendChild(l); tr.style.flexWrap = "wrap";
-    document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; food = null; show(); }); }
+    document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; if (on) foods = []; show(); }); }
   key.addEventListener("click", function (e) {
     var sw = e.target.closest && e.target.closest(".zsw");
     if (sw) { var zn = +sw.dataset.z; if (zoff[zn]) delete zoff[zn]; else zoff[zn] = 1; if (typeof hideTip === "function") hideTip(); show(); return; }
+    var zb = e.target.closest && e.target.closest("[data-zb]");
+    if (zb) { foods = foods.filter(function (f) { return f.b !== zb.dataset.zb; }); if (typeof hideTip === "function") hideTip(); show(); return; }
     if (e.target.id === "zoneFold") { zfold = !zfold; if (typeof hideTip === "function") hideTip(); paintKey(); return; }
     if (e.target.id === "zoneEvery") { zoff = {}; show(); return; }
     if (e.target.id === "zoneNone") { for (var q = 1; q <= 13; q++) zoff[q] = 1; show(); return; }
-    if (e.target.id === "zoneOff") { on = false; food = null; var c = document.getElementById("zoneAll"); if (c) c.checked = false; show(); } });
-  function mark() { document.querySelectorAll(".zoneb").forEach(function (b) { var o = food && b.dataset.b === food.b; b.classList.toggle("on", !!o); b.textContent = o ? "Zones on map" : "Show these zones"; }); }
+    if (e.target.id === "zoneOff") { on = false; foods = []; var c = document.getElementById("zoneAll"); if (c) c.checked = false; show(); } });
+  function mark() { document.querySelectorAll(".zoneb").forEach(function (b) { var o = foods.some(function (f) { return f.b === b.dataset.b; }); b.classList.toggle("on", !!o); b.textContent = o ? "Zones on map" : "Show these zones"; }); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".zoneb"); if (!b) return; e.stopPropagation(); e.preventDefault();
-    food = food && food.b === b.dataset.b ? null : { b: b.dataset.b, n: b.dataset.n }; show();
+    if (foods.some(function (f) { return f.b === b.dataset.b; })) foods = foods.filter(function (f) { return f.b !== b.dataset.b; }); else foods.push({ b: b.dataset.b, n: b.dataset.n });
+    show();
   }, true);
   window.zoneRow = function (it) {
     var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
@@ -815,7 +860,7 @@ function keyHost() {
       (wfold ? "" : ks.map(function (k) { return '<div class="kki"><span class="kks" style="' + sw(k) + '"></span><b>' + esc_(NM[k] || k.slice(2)) + '</b><button class="selx" type="button" data-off="' + esc_(k) + '" data-tip="Take off|Takes only this one off the map.">\u00d7</button></div><p class="kkp">' + desc(k) + "</p>"; }).join("") +
       (ks.length > 1 ? '<button class="mapb" type="button" id="watOff" style="margin:2px 0 0">Take all off the map</button>' : ""));
   }
-  function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); }
+  function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); if (window.onWaterChange) window.onWaterChange(); }
   key.addEventListener("click", function (e) {
     var x = e.target.closest && e.target.closest("[data-off]"); if (typeof hideTip === "function") hideTip();
     if (x) { setOn(x.dataset.off, false); return; }
@@ -837,6 +882,9 @@ function keyHost() {
   var lst = document.getElementById("lst"), t = 0;
   if (lst) new MutationObserver(function () { if (!t) t = requestAnimationFrame(function () { t = 0; mark(); }); }).observe(lst, { childList: true, subtree: true });
   window.nutWater = setOn;
+  window.nutWaterKeyOf = function (name) { return WHICH[name] || (MIN[name] ? "m:" + name : ""); };
+  window.nutWaterIs = function (k) { return !!on[k]; };
+  if (typeof render === "function") render();
 })();
 // Stars behind the globe and around the flat map. The map draws nothing outside the Earth, so whatever is behind it shows.
 (function () {
