@@ -326,6 +326,18 @@ government-body fill; a fill writes a record only where there is none.
   no page errors; `regName` returns the right words for a register
   record, a lent website and a government-body record.
 
+### The monthly rebuild had been failing
+
+Round twenty-eight's push started `muni-refresh.yml` and it failed in 75
+seconds: Spain's register served an expired certificate, `get()` raised,
+and the whole build stopped with nothing committed. One source being down
+took every other source with it. The main loop now catches a source that
+raises or falls under its gate, keeps the records it last shipped (the run
+becomes a `--merge` of the sources that did build) and names it at the end
+of the log. Certificate checking stays on. **Look at the newest
+`municipal registers` run before starting a round**:
+`gh run list --workflow muni-refresh.yml -L 3`.
+
 ### Not done, in order
 
 | Round | Work | Websites it can add |

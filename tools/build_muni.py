@@ -1254,13 +1254,23 @@ if __name__ == "__main__":
     merge = "--merge" in args
     if merge: args.remove("--merge")
     want = [a.upper() for a in args] or list(COUNTRIES)
-    builds = []
+    builds, failed = [], []
     for iso in want:
         if iso not in COUNTRIES:
             raise SystemExit(f"no builder for {iso}; have {sorted(COUNTRIES)}")
         name, fn = COUNTRIES[iso]
         print(f"\n== {iso} — {name}")
-        b = fn()
+        # One source being down must not stop the rest. Spain's register
+        # served an expired certificate on 9 December 2026 and the whole
+        # monthly build died on it. A source that fails, or falls under its
+        # own gate, keeps the records it last shipped (the run turns into a
+        # --merge of the ones that did build) and is named at the end.
+        try:
+            b = fn()
+        except (Exception, SystemExit) as e:
+            failed.append(iso)
+            print(f"    NOT REBUILT, last shipped records kept: {str(e)[:300]}")
+            continue
         r = b.report()
         print(f"    shipped {r['shipped']:,}; "
               f"no shared code {r['no_shared_code']:,}; "
@@ -1270,7 +1280,11 @@ if __name__ == "__main__":
         print("    fields: " + ", ".join(f"{k} {v:,}" for k, v in
               sorted(r["fields"].items(), key=lambda kv: -kv[1]) if k != "src"))
         builds.append(b)
-    shards, idx = write_shards(builds, out, merge)
+    if not builds:
+        raise SystemExit("nothing built: " + ", ".join(failed))
+    shards, idx = write_shards(builds, out, merge or bool(failed))
+    if failed:
+        print("\nnot rebuilt this run, kept as last shipped: " + ", ".join(failed))
     for b in builds:
         if getattr(b, "lent", 0):
             print(f"{b.iso3}: {b.lent:,} websites added to another source's record that had none")
