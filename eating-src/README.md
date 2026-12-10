@@ -218,3 +218,13 @@ mineral, calcite or aragonite, or a clay mineral is listed at the place itself; 
 and `--rocks complete.csv` (Global whole-rock geochemical database, Gard et al. 2019: samples named limestone, chalk, marl,
 travertine, calcrete, clay, claystone, kaolin, bentonite, evaporite, halite or trona). The mineral lists are `MED_MIN` and
 `ROCK_NAME` in the script. Foods with no map records now say on their row that their ratings were set by hand.
+
+## Groups on the map, key boxes, recipe rows (added)
+
+The page's own script (outside the nutrition block) now lets whole groups go on the map: "+ Map" on any category,
+subcategory or food type, and "Show all listed foods on the map". A group is drawn in one colour from the occurrence map
+service, its species split into requests of 250, and it follows the filters that are on. The "On the map" list sits under
+the foods list with its own fold button. The density squares can be hidden. "Open foods" opens every group as well.
+In `panel.js` the not-alive key and the zone key fold down without taking anything off the map, and each not-alive layer
+has its own colour swatch and take-off button. In `recipes.js` every recipe is a closed row with its foods and energy;
+the dishes sorted out of a combo open by default.
