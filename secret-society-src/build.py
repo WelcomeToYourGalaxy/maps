@@ -16,7 +16,7 @@ The page is app_template.html: the MapLibre globe shell shared with the other We
 Your Galaxy maps (the Culprits basemaps in basemaps.js, the same cards, key and sky), with
 this map's data, plate and About page written in. about.py writes the About page.
 """
-import json
+import json, collections
 import math, re, base64, os, sys, hashlib
 
 # build.py is sometimes run with -I, which drops its own directory from the import path.
@@ -146,6 +146,27 @@ def load(name, default=None):
     return json.load(open(p))
 
 
+def count_filter(f, cases):
+    """How many cases fall inside a register's scope, as its filter defines it."""
+    n = 0
+    for c in cases:
+        if f.get('c') and c.get('c') not in f['c']:
+            continue
+        if any(f.get(k) and c.get(k) not in f[k] for k in ('inf', 'bk', 'tgt', 'lik', 'status')):
+            continue
+        y = c.get('y') or 0
+        if f.get('y0') and y < f['y0']:
+            continue
+        if f.get('y1') and y > f['y1']:
+            continue
+        if f.get('kw'):
+            hay = ' '.join(str(c.get(x) or '') for x in ('n', 'd', 'rank', 'who', 'org', 'city')).lower()
+            if not any(w.lower() in hay for w in f['kw']):
+                continue
+        n += 1
+    return n
+
+
 def coverage(cases):
     """How much of the subject this map shows.
 
@@ -167,27 +188,7 @@ def coverage(cases):
             out['on_map'] = None
             regs.append(out)
             continue
-        n = 0
-        for c in cases:
-            if f.get('c') and c.get('c') not in f['c']:
-                continue
-            bad = False
-            for k in ('inf', 'bk', 'tgt', 'lik', 'status'):
-                if f.get(k) and c.get(k) not in f[k]:
-                    bad = True
-                    break
-            if bad:
-                continue
-            y = c.get('y') or 0
-            if f.get('y0') and y < f['y0']:
-                continue
-            if f.get('y1') and y > f['y1']:
-                continue
-            if f.get('kw'):
-                hay = ' '.join(str(c.get(x) or '') for x in ('n', 'd', 'rank', 'who', 'org', 'city')).lower()
-                if not any(w.lower() in hay for w in f['kw']):
-                    continue
-            n += 1
+        n = count_filter(f, cases)
         out['on_map'] = n
         if r.get('total'):
             out['share'] = round(100.0 * n / r['total'], 1)
@@ -201,21 +202,103 @@ def coverage(cases):
         head = next((b for b in bm if b.get('headline')), None)
         if head:
             out['head'] = {'on_map': head['on_map'], 'total': head['tested'], 'name': head['name']}
-        # The share for major cases only, and the one figure here that is measured
-        # rather than judged. Every item on a published list of named cases was
-        # looked for in the case file, so this is a count, not an estimate. Items
-        # the list's publisher put outside this map's subject are not counted
-        # against it (that is `tested`, not `total`), and the mechanism lists are
-        # left out because they count kinds of behaviour, not cases.
+        # Major cases. Each list names its cases one by one, and every item was looked
+        # for. Two shares come out of that. `now` is what the map holds of those lists
+        # today, which research aimed at their gaps has pushed up; it describes those
+        # lists and nothing else. `blind` is what the map already held when each list
+        # was first checked, before any of that research, which makes it a fair sample
+        # of major cases on lists nobody has checked, and is the figure shown. Items the
+        # publisher never named, and items researched and found to fail the test, are
+        # not cases this map could hold, so neither share counts them.
         case_bm = [r for r in bm if (r.get('kind') or 'case') == 'case']
+        q = sum(r.get('qualifying') or 0 for r in case_bm)
         on = sum(r.get('on_map') or 0 for r in case_bm)
-        te = sum(r.get('tested') or 0 for r in case_bm)
-        if te:
-            out['major'] = {'on': on, 'tested': te, 'pct': int(round(100.0 * on / te)),
-                            'lists': len(case_bm)}
+        fl = sum((r.get('first') or {}).get('on') or 0 for r in case_bm if r.get('first'))
+        qf = sum(r.get('qualifying') or 0 for r in case_bm if r.get('first'))
+        if q and qf:
+            split = {}
+            for k in ('anglo', 'other'):
+                sel = [r for r in case_bm if r.get('rooted') == k and r.get('first')]
+                a, b = sum(r['first']['on'] for r in sel), sum(r['qualifying'] for r in sel)
+                if b:
+                    split[k] = {'on': a, 'of': b, 'pct': int(round(100.0 * a / b))}
+            out['major'] = {'on': on, 'tested': q, 'pct_now': int(round(100.0 * on / q)),
+                            'blind_on': fl, 'blind_of': qf,
+                            'pct': int(round(100.0 * fl / qf)),
+                            'about': int(5 * round(20.0 * fl / qf)),
+                            'lists': len(case_bm), 'split': split,
+                            'unnamed': sum(r.get('unnamed') or 0 for r in case_bm),
+                            'fails': sum(r.get('fails') or 0 for r in case_bm)}
+    # The rest of the published record: national counts of one kind of case each.
+    nat = cov.get('national') or {}
+    rows = []
+    for smp in nat.get('samples', []):
+        r = {k: v for k, v in smp.items() if k != 'filter'}
+        r['on'] = count_filter(smp['filter'], cases) if smp.get('filter') else smp.get('on', 0)
+        r['pct'] = round(100.0 * r['on'] / smp['total'], 1) if smp.get('total') else None
+        rows.append(r)
+    if rows:
+        ps = sorted(r['pct'] for r in rows if r['pct'] is not None)
+        m = len(ps)
+        med = ps[m // 2] if m % 2 else (ps[m // 2 - 1] + ps[m // 2]) / 2.0
+        out['national'] = {'what': nat.get('what', ''), 'left_out': nat.get('left_out', ''),
+                           'samples': rows, 'median': med, 'lo': ps[0], 'hi': ps[-1],
+                           'about': max(5, int(5 * round(med / 5.0)))}
     return out
 
 
+
+
+def global_summary(cases, field, cov, pats):
+    """The top-centre summary box: one writeup of the whole map.
+
+    The prose lives in data/global_summary.json. The figures in braces are
+    filled in here, so they follow the case file and the coverage checks as
+    the map grows. Shares of the world come from the field estimate, never
+    from the map's own counts, which describe only what has surfaced.
+    """
+    g = load('global_summary.json', {})
+    if not g.get('sections'):
+        return {}
+    n = len(cases) or 1
+    pc = lambda k: int(round(100.0 * k / n))
+    yrs = [c.get('y') or 0 for c in cases]
+    st = collections.Counter(c.get('status') for c in cases)
+    conds = load('conditions.json', {})
+    rows, alias = conds.get('rows', {}), conds.get('alias', {})
+    key = lambda c: alias.get(c, c)
+    severe = {k for k, v in rows.items() if v.get('sea', 0) >= 7.5}
+    weak = {k for k, v in rows.items() if v.get('sea', 0) >= 8 and v.get('res', 10) < 4}
+    by_c = collections.Counter(c['c'] for c in cases)
+    fi, fb = field.get('inf', {}), field.get('bk', {})
+    mid = lambda d, k: (d.get(k) or {}).get('mid', 0)
+    r5 = lambda v: int(5 * round(v / 5.0)) if v >= 5 else int(round(v))
+    mj, nt = cov.get('major') or {}, cov.get('national') or {}
+    v = {
+        'cases': format(len(cases), ','), 'countries': len(by_c),
+        'since2000': pc(sum(1 for y in yrs if y >= 2000)), 'since2015': pc(sum(1 for y in yrs if y >= 2015)),
+        'est': pc(sum(1 for c in cases if c.get('lik') == 'established')),
+        'conv': pc(st['convicted']), 'charged': pc(st['indicted']), 'inv': pc(st['investigation']),
+        'undone': pc(st['acquitted'] + st['annulled']),
+        'now': format(sum(1 for c in cases if c.get('rel') == 'now'), ','),
+        'f_corp': r5(mid(fi, 'corp')), 'f_crime': r5(mid(fi, 'crime')), 'f_state': r5(mid(fi, 'state')),
+        'f_small': r5(sum(mid(fi, k) for k in ('faith', 'money', 'lodge', 'elite', 'lender'))),
+        'f_company': r5(mid(fb, 'company')), 'f_security': r5(mid(fb, 'security')),
+        'f_two': r5(mid(fb, 'company') + mid(fb, 'security')),
+        'f_cabinet': r5(mid(fb, 'cabinet')), 'f_legis': r5(mid(fb, 'legis')), 'f_court': r5(mid(fb, 'court')),
+        'f_finance': r5(mid(fb, 'finance')), 'f_exec': r5(mid(fb, 'exec')),
+        'severe_n': len(severe), 'severe_weak': len(weak),
+        'severe_share': pc(sum(1 for c in cases if key(c['c']) in severe)),
+        'us': by_c.get('United States', 0), 'it': by_c.get('Italy', 0), 'ro': by_c.get('Romania', 0),
+        'major_about': mj.get('about', '?'), 'nat_about': nt.get('about', '?'),
+    }
+    fill = lambda t: re.sub(r'\{(\w+)\}', lambda m: str(v[m.group(1)]), t)
+    titles = {p['id']: p['title'] for p in pats}
+    out = {'title': g['title'], 'sub': fill(g.get('sub', '')), 'foot': fill(g.get('foot', '')), 'sections': []}
+    for sec in g['sections']:
+        out['sections'].append({'h': sec.get('h', ''), 'p': [fill(x) for x in sec.get('p', [])],
+                                'pats': [[k, titles[k]] for k in sec.get('pats', []) if k in titles]})
+    return out
 
 
 def hypotheses(h, cases):
@@ -267,7 +350,7 @@ def bench_rollcall(rows):
     """
     gaps = [(r.get('name') or '', m.get('label', ''))
             for r in rows if r.get('kind') == 'case'
-            for m in r.get('miss', []) if not m.get('oos')]
+            for m in r.get('miss', []) if not m.get('oos') and not m.get('out')]
     if not gaps:
         print('benchmarks: every item inside the test is matched to a case')
         return
@@ -295,10 +378,18 @@ def benchmarks(cov, cases):
         if not items:
             continue
         on, oos, miss, stale = 0, 0, [], []
+        unnamed = fails = 0
         for it in items:
             if it.get('oos'):
                 oos += 1
                 miss.append({'label': it.get('label', ''), 'note': it.get('note', ''), 'oos': True})
+                continue
+            if it.get('out') and not (it.get('case') and it['case'] in live):
+                if it['out'] == 'unnamed':
+                    unnamed += 1
+                else:
+                    fails += 1
+                miss.append({'label': it.get('label', ''), 'note': it.get('note', ''), 'out': it['out']})
                 continue
             ttl = it.get('case')
             if ttl and ttl in live:
@@ -311,8 +402,10 @@ def benchmarks(cov, cases):
         r['total'] = len(items)
         r['oos'] = oos
         r['tested'] = len(items) - oos
+        r['qualifying'] = r['tested'] - unnamed - fails
+        r['unnamed'], r['fails'] = unnamed, fails
         r['on_map'] = on
-        r['share'] = round(100.0 * on / r['tested'], 1) if r['tested'] else None
+        r['share'] = round(100.0 * on / r['qualifying'], 1) if r['qualifying'] else None
         r['miss'] = miss
         if stale:
             r['stale'] = stale
@@ -502,6 +595,7 @@ def main():
     _hyp = load('hypotheses.json', {})
     data['hyp'] = hypotheses(_hyp, case_out)
     data['iso'] = load('iso3.json', {})
+    data['gsum'] = global_summary(case_out, data['field'], data['coverage'], data['patterns'])
     data['gloss'] = load('glossary.json', {})
     import about
     html = open(os.path.join(HERE, 'app_template.html')).read()

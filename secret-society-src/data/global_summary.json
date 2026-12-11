@@ -1,0 +1,81 @@
+{
+ "_what": "The global summary box at the top centre of the map: one writeup of the whole map. Figures in {braces} are filled in from the case file, the field estimate, the crime index and the coverage checks each time the map is built, so they move with the data. Shares of the world come from field_estimate.json, never from the map's own case counts.",
+ "title": "How outside interests get inside the world's institutions",
+ "sub": "Everything on this map put together. Shares of the world are estimates built from surveys, enforcement records and indexes that cover every country; they are not counts of the cases on this map. Where the map's own records are counted, the text says so. Each pattern named below opens its own box.",
+ "sections": [
+  {
+   "h": "What is being measured",
+   "p": [
+    "This map follows one thing: an outside party getting its people, its money or its control inside a public body or a company, so that decisions there serve it. The outside party can be a company, a crime group, another country's government or spy service, an armed or political movement, a church, a lodge, a banking family, a private forum or a lender. The map holds {cases} documented cases in {countries} countries. {since2000} per cent of them began in 2000 or later and {since2015} per cent in 2015 or later, because the map is built to show where things stand now. {est} per cent rest on a court verdict, an official inquiry, a settlement, a government designation or an admission; most of the others rest on charges or an open investigation."
+   ]
+  },
+  {
+   "h": "Who gets inside",
+   "p": [
+    "Companies are the largest group, at about {f_corp} per cent of all infiltration by this map's estimate, and organised crime is second, at about {f_crime} per cent. Foreign governments and armed or political movements are about {f_state} per cent each. Churches, banking families, lodges, private forums and lenders together come to about {f_small} per cent: they draw the most attention and account for the least.",
+    "Each wants something different from the same offices. A company wants a contract, a licence, a rule written its way, or an inspection that does not happen. A crime group wants no arrest, no extradition, warning before a raid and safe passage through a port or a border post. A government wants information and votes, so it recruits soldiers, officials and engineers in other countries and pays politicians there. A movement wants posts and money for its own people, so it places them in ministries, state companies and security forces.",
+    "The estimate has one large doubt. Most of the evidence behind it measures corruption, and much corruption has no outside party. If one-off kickbacks between companies and officials were left out, organised crime could draw level with companies."
+   ],
+   "pats": [
+    "kickbacks_contracts_laws",
+    "industry_capture",
+    "crime_inside_state",
+    "spies_recruited_today",
+    "militias_extremists_inside"
+   ]
+  },
+  {
+   "h": "Where they get in",
+   "p": [
+    "Two kinds of body take about {f_two} per cent between them: companies, most of them state-owned, at about {f_company} per cent, and the police, armed forces, customs, border posts, prisons and intelligence services at about {f_security}. Ministries and agencies take about {f_cabinet} per cent, and parliaments, parties and local councils about {f_legis}. Courts and prosecutors are about {f_court} per cent, central banks and regulators about {f_finance}, and heads of state or government about {f_exec}.",
+    "Heads of state are few in number and large in money. In the OECD's analysis of foreign bribery cases, heads of state and ministers were bribed in 5 per cent of cases and received 11 per cent of the money, while staff of state-owned companies were bribed in 27 per cent and customs officials in 11 per cent. In surveys across 119 countries and territories, police and elected officials were the two groups most often seen as corrupt, each named by 36 per cent of people.",
+    "So most infiltration is not at the top. It is in the offices people actually deal with: the police station, the border post, the procurement desk, a hospital's buying office, the state electricity or oil company. Each case is small. Together they decide what crosses borders, what public money buys, and whether a law is applied to the people who pay."
+   ],
+   "pats": [
+    "bought_off_checks",
+    "crime_inside_companies"
+   ]
+  },
+  {
+   "h": "Where the room is",
+   "p": [
+    "The Global Organized Crime Index scores all 193 UN member states on the same questions, including how far people inside the state act for criminal interests. {severe_n} countries score 7.5 or more out of 10 on that measure, and {severe_weak} of them pair a score of 8 or more with weak courts, police and watchdogs. The highest scores are in North Korea, Syria, Eritrea, Iran, Lebanon and Libya.",
+    "The map's cases do not follow the index, and the reason is publication, not conduct. The most cases come from the United States ({us}), Italy ({it}) and Romania ({ro}), where prosecutors publish their case files and Italian law produces a public decree for every council dissolved for mafia infiltration. The United States and Romania both score 4.5 on the index, well below the severe level. The {severe_n} countries with severe scores hold {severe_share} per cent of the map's cases, roughly their share of the world's countries, though the index rates the problem far worse there. A thin country on this map is more often one that does not publish than one where nothing is happening."
+   ]
+  },
+  {
+   "h": "What crosses borders",
+   "p": [
+    "Most infiltration is local: a company or a crime group buying officials in its own country. The part that crosses borders is narrower, and the map shows four main currents. Some governments run people inside other countries' institutions, recruiting soldiers, officials and engineers and paying politicians; China, Russia, Iran through its allied armed groups, and Turkey in its pursuit of the Gülen movement are the most documented. Large firms pay officials abroad for contracts, which enforcement has followed since the United States banned foreign bribery in 1977. Cocaine moving from the Andes through Central America, Mexico and West Africa into European ports gets through only where traffickers have bought customs, port and police staff along the way. And foreign money reaches lawmakers in Europe's parliaments and officials in international bodies.",
+    "None of this adds up to one network running many governments, and nothing on the map supports that. Where one organisation is documented inside several countries at once, it is a spy service, a trafficking chain or a company's sales operation, each with its own aims."
+   ],
+   "pats": [
+    "china_long_arm",
+    "russia_networks",
+    "armed_allies",
+    "turkey_long_arm",
+    "corporate_bribery",
+    "foreign_state_nets",
+    "buying_parliaments",
+    "bought_inside_intl_bodies"
+   ]
+  },
+  {
+   "h": "How it comes out, and what follows",
+   "p": [
+    "It comes to light through a prosecutor's case, a parliamentary or official inquiry, a leaked ledger, a raid that turns up a membership list, or a government admitting what it had denied. Of the map's cases, {conv} per cent have ended in a conviction so far, {charged} per cent are at the charge stage, {inv} per cent are under investigation and {undone} per cent ended in an acquittal or an annulled conviction. {now} are still going on: the people are in office, the trial is running or the arrangement is in force.",
+    "Exposure does not always end it. A repeated sequence runs from exposure to a purge to a reversal: courts annul the convictions, the people removed come back, or the purge is turned on critics who had nothing to do with the original case."
+   ],
+   "pats": [
+    "exposure_cycle"
+   ]
+  },
+  {
+   "h": "How much of this the map shows",
+   "p": [
+    "About {major_about} per cent of the major cases other people have listed by name, measured on lists checked before any research was aimed at them, and about {nat_about} per cent of the wider published record below that level. Places that publish nothing are not in either figure, and nor are episodes recorded only once in a single local court file or paper. The About page sets out how both were measured."
+   ]
+  }
+ ],
+ "foot": "Shares of the world come from the map's estimate of the field, sourced line by line on the About page. Counts of the map's own cases are taken from its records each time it is built."
+}
