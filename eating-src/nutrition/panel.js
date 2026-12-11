@@ -290,9 +290,9 @@ $n("info").appendChild(sec);
 var sec2 = document.createElement("section"); sec2.className = "hpanel"; sec2.id = "hp10"; sec2.hidden = true;
 sec2.innerHTML = '<h2>Helpers and Pairings</h2><div class="inner nutp">' + N.helpers + "</div>";
 $n("info").appendChild(sec2);
-var sec3 = document.createElement("section"); sec3.className = "hpanel"; sec3.id = "hp11"; sec3.hidden = true;
+var sec3 = document.createElement("section"); sec3.className = "hpanel"; sec3.id = "hp13"; sec3.hidden = true;
 sec3.innerHTML = '<h2>Asking Them: AI and Animal and Plant Communication</h2><div class="inner nutp">' +
-'<p><b>Where it stands.</b> No technology can yet ask a nonhuman a question and get its answer back. Current tools read signals: a call that goes with distress, or the electric signal a plant gives off when it is thirsty or cut. A signal read this way is evidence about how that being is doing. It is not its opinion, and nothing shows that it relates to us the way we relate to it.</p>' +
+'<p><b>Where it stands.</b> No technology can yet ask a nonhuman a question and get its answer back. Current tools read signals: a call that goes with distress, or the electric signal a plant gives off when it is thirsty or cut.</p>' +
 '<p><b>Open to anyone now.</b> An open animal-sound model answers plain-language questions about a recording. It names the species, sorts the call type and estimates life stage. It learned mostly from birds. A handheld plant sensor clips to a plant with two probes and reads its electric signals for water and stress.</p>' +
 '<p><b>In research only.</b></p><ul>' +
 '<li><b>Hoofed animals.</b> A model sorted calls from seven species into positive or negative feeling with 89.49% accuracy. For cows, no system yet translates calls into human language.</li>' +
@@ -309,15 +309,14 @@ sec3.innerHTML = '<h2>Asking Them: AI and Animal and Plant Communication</h2><di
 '<li>Check whether the being gives a readable distress signal when the food is taken, such as a cut, a pull, or a disturbed nest.</li>' +
 '<li>If it does, treat that as a no.</li>' +
 '<li>If no tool can read that being yet, the question stays open. Open is not a yes.</li></ol>' +
-'<p>Readers should not assume that nonhumans relate to them the same way they relate to each other.</p>' +
 '</div>';
 $n("info").appendChild(sec3);
 function topBtn(id, p, text) { var b = document.createElement("button"); b.className = "hbtn"; b.id = id; b.type = "button"; b.dataset.p = p; b.setAttribute("aria-expanded", "false"); b.textContent = text; return b; }
-var nb = topBtn("nutBtn", "9", "Nutrition and Full-Day Combos"), hb = topBtn("helpBtn", "10", "Helpers and Pairings"), ab = topBtn("askBtn", "11", "Asking Them");
+var nb = topBtn("nutBtn", "9", "Nutrition and Full-Day Combos"), hb = topBtn("helpBtn", "10", "Helpers and Pairings"), ab = topBtn("askBtn", "13", "Asking Them");
 var wb = $n("whyBtn"), tb = document.createElement("div"); tb.id = "topbtns"; wb.parentNode.insertBefore(tb, wb); tb.appendChild(wb); tb.appendChild(nb); tb.appendChild(hb); tb.appendChild(ab);
 nb.addEventListener("click", function () { showInfo("9"); if (!$n("hp9").hidden) lede(); });
 hb.addEventListener("click", function () { showInfo("10"); });
-ab.addEventListener("click", function () { showInfo("11"); });
+ab.addEventListener("click", function () { showInfo("13"); });
 $n("nuTargets").innerHTML = TCODES.slice().sort(function (a, b) { return LAB[a][0].localeCompare(LAB[b][0]); }).map(function (c) { return '<label><input type="checkbox" data-t="' + c + '" checked> ' + LAB[c][0] + "</label>"; }).join("");
 
 function readOpt() {
@@ -652,8 +651,42 @@ function keyHost() {
   if (!h) { h = document.createElement("div"); h.id = "mapKeys"; h.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;pointer-events:none"; document.getElementById("map").parentNode.appendChild(h);
     var st = document.createElement("style"); st.textContent = "#mapKeys>div{pointer-events:auto}"; document.head.appendChild(st);
     var fitK = function () { var k = document.getElementById("key"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60; h.style.maxHeight = Math.max(110, window.innerHeight - 56 - top - 10) + "px"; };
-    window.addEventListener("resize", fitK); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK(); }
+    window.addEventListener("resize", fitK); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
+    var st2 = document.createElement("style");
+    st2.textContent = "#mapKeys .kki,#mapKeys .kkw{cursor:grab;user-select:none;-webkit-user-select:none}#mapKeys .kkh{cursor:grab;user-select:none;-webkit-user-select:none}" +
+      "#mapKeys .kgrip{flex:none;color:#7f8a99;font-size:13px;line-height:1;cursor:grab}#mapKeys .kdrag{opacity:.55;outline:1px dashed #8fc0dd;outline-offset:2px}";
+    document.head.appendChild(st2);
+    kSortable(h, "div:not([hidden])", ".kkh", function () { restackKeys(); });
+  }
   return h;
+}
+// Drag a row (or a whole box by its title) up or down to change the order. sel picks the rows; handle, if given, is where a drag may start.
+function kSortable(box, sel, handle, done) {
+  box.addEventListener("pointerdown", function (e) {
+    if (e.button) return; if (e.target.closest("button,input,select,a,label")) return;
+    var it = e.target; while (it && it.parentNode !== box) it = it.parentNode;
+    if (!it || !it.matches || !it.matches(sel)) return; if (handle && !e.target.closest(handle)) return;
+    e.preventDefault(); e.stopPropagation();
+    var moved = false;
+    var mv = function (ev) {
+      var sib = [].filter.call(box.children, function (x) { return x !== it && x.matches(sel); }), before = null;
+      for (var q = 0; q < sib.length; q++) { var r = sib[q].getBoundingClientRect(); if (ev.clientY < r.top + r.height / 2) { before = sib[q]; break; } }
+      if (!moved) { moved = true; it.classList.add("kdrag"); if (typeof hideTip === "function") hideTip(); }
+      if (before) { if (it.nextSibling !== before) box.insertBefore(it, before); }
+      else if (sib.length) { var last = sib[sib.length - 1]; if (last.nextSibling !== it) last.after(it); }
+    };
+    var up = function () { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); it.classList.remove("kdrag");
+      if (moved) done([].filter.call(box.children, function (x) { return x.matches(sel); })); };
+    document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+  });
+}
+// The box and row nearest the top of the bottom-left corner are drawn on top of the map.
+function restackKeys() {
+  try {
+    var h = document.getElementById("mapKeys"); if (!h || typeof map === "undefined") return; var ids = [];
+    [].forEach.call(h.children, function (b) { if (!b.hidden && b._layers) ids = ids.concat(b._layers()); });
+    for (var i = ids.length - 1; i >= 0; i--) if (map.getLayer(ids[i])) map.moveLayer(ids[i]);
+  } catch (e) {}
 }
 // Plant hardiness zones: the world layer, and each plant's own zones on demand.
 (function () {
@@ -666,19 +699,23 @@ function keyHost() {
   var COL = ["#2b3a6b", "#2f4f86", "#33659c", "#3a7ba8", "#4590a8", "#53a1a1", "#62ab92", "#78b083", "#90ad7c", "#a49a86", "#a88596", "#9a6d93", "#7f5584"];
   function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   var RGB = COL.map(hex), mode = "all", zoff = {};
+  // One colour per plant whose zones are on the map, all different. Earthy and muted; no yellow, orange or neon.
+  var PAL = ["#4f7cac", "#a35d6a", "#5f8f6e", "#8b5a8c", "#3f8f8f", "#6b6fb0", "#7d4f5e", "#7a9a5a", "#2f5d7c", "#b07f9e", "#4b6b4b", "#9aa7c7", "#6e4e7e", "#7fb0b5", "#5a5f73", "#c29a9a", "#3d4a7a", "#8f9a8a"], PRGB = PAL.map(hex);
+  function freeCol() { for (var q = 0; q < PAL.length; q++) if (!foods.some(function (f) { return f.ci === q; })) return q; return foods.length % PAL.length; }
   // Map tiles drawn on the spot from the zone grid, so the layer works on the globe and the flat map alike.
   function tile(md, z, x, y) {
     var S = 256, n = Math.pow(2, z), px = new Uint8ClampedArray(S * S * 4), lo = 0, hi = 0;
     var all = md === "all" || md.charAt(0) === "z", mask = md.charAt(0) === "z" ? +md.slice(2) : 8191;
-    var rs = all ? [] : md.slice(2).split("_").map(function (x) { var q = x.split("."); return [+q[0], +q[1]]; }), nr = rs.length;
+    var rs = all ? [] : md.slice(2).split("_").map(function (x) { var q = x.split("."); return [+q[0], +q[1], +(q[2] || 0)]; }), nr = rs.length, hit = [];
     for (var j = 0; j < S; j++) {
       var my = Math.PI * (1 - 2 * (y * S + j + 0.5) / (S * n)), lat = Math.atan(Math.sinh(my)) * 180 / Math.PI, r = Math.min(H - 1, Math.max(0, Math.floor((90 - lat) / 0.25)));
       for (var i = 0; i < S; i++) {
         var lon = (x * S + i + 0.5) / (S * n) * 360 - 180, c = Math.min(W - 1, Math.max(0, Math.floor((lon + 180) / 0.25))), v = val[(r * W + c) * 4]; if (!v) continue;
         var o = (j * S + i) * 4;
         if (all) { var zi = Math.floor((v - 1) / 2); if (!(mask >> zi & 1)) continue; var k = RGB[zi]; px[o] = k[0]; px[o + 1] = k[1]; px[o + 2] = k[2]; px[o + 3] = 255; }
-        else { var cnt = 0; for (var q2 = 0; q2 < nr; q2++) if (v >= rs[q2][0] && v <= rs[q2][1]) cnt++;
-          if (cnt) { var t = nr === 1 ? 0 : (cnt - 1) / (nr - 1); px[o] = Math.round(191 - 120 * t); px[o + 1] = Math.round(227 - 110 * t); px[o + 2] = Math.round(242 - 60 * t); px[o + 3] = 255; } }
+        else { var cnt = 0; for (var q2 = 0; q2 < nr; q2++) if (v >= rs[q2][0] && v <= rs[q2][1]) hit[cnt++] = rs[q2][2];
+          // One plant: its own colour. Two or more: diagonal stripes of each of their colours.
+          if (cnt) { var pc = PRGB[hit[cnt === 1 ? 0 : Math.floor(((x * S + i) + (y * S + j)) / 7) % cnt] % PRGB.length]; px[o] = pc[0]; px[o + 1] = pc[1]; px[o + 2] = pc[2]; px[o + 3] = 255; } }
       }
     }
     var cv = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(S, S) : Object.assign(document.createElement("canvas"), { width: S, height: S });
@@ -709,28 +746,31 @@ function keyHost() {
     var h = "";
     var zt = function (z) { return z[3] === "k" ? z[0] + " and warmer" : z[0] + (z[1] > z[0] ? "\u2013" + z[1] : ""); };
     if (foods.length) {
-      h += '<b style="display:block;color:#f0ece4">' + (foods.length === 1 ? esc_(foods[0].n) + ": zones " + zt(Z.f[foods[0].b]) : "Zones of " + foods.length + " plants") + "</b>" +
-        (foods.length > 1 ? foods.map(function (f) { return '<div class="kki"><b>' + esc_(f.n) + '</b><span style="color:#a3a1b4">zones ' + zt(Z.f[f.b]) + '</span><button class="selx" type="button" data-zb="' + esc_(f.b) + '" data-tip="Take off|Takes only this plant\u2019s zones off the map.">\u00d7</button></div>'; }).join("") +
-          '<div style="display:flex;align-items:center;gap:6px;margin:7px 0 4px">Fewer<span style="flex:1;height:9px;border-radius:2px;background:linear-gradient(90deg,rgb(191,227,242),rgb(71,117,182))"></span>More overlap</div>Shaded where the coldest night of the year falls in these plants\u2019 zones, darker where more of them overlap. Press Show these zones on another plant to add it. '
-        : (Z.f[foods[0].b][3] === "k" ? "Killed by cold below about " + Z.f[foods[0].b][4] + " \u00b0C (" + Math.round(Z.f[foods[0].b][4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + Z.f[foods[0].b][0] + " up. " : "Shown in pale blue where the coldest night of the year falls in these zones. ") + "Press Show these zones on another plant to add it beside this one. ") + ABOUT;
+      var swz = function (f) { return '<span class="kks" style="display:inline-block;vertical-align:-2px;background:' + PAL[f.ci % PAL.length] + '"></span>'; };
+      h += '<b style="display:block;color:#f0ece4">' + (foods.length === 1 ? swz(foods[0]) + " " + esc_(foods[0].n) + ": zones " + zt(Z.f[foods[0].b]) : "Zones of " + foods.length + " plants") + "</b>" +
+        (foods.length > 1 ? foods.map(function (f) { return '<div class="kki" data-k="' + esc_(f.b) + '" data-tip="Drag|Drag this plant up or down to change the order of the list."><span class="kgrip">\u2807</span>' + swz(f) + '<b>' + esc_(f.n) + '</b><span style="color:#a3a1b4">zones ' + zt(Z.f[f.b]) + '</span><button class="selx" type="button" data-zb="' + esc_(f.b) + '" data-tip="Take off|Takes only this plant\u2019s zones off the map.">\u00d7</button></div>'; }).join("") +
+          '<p style="margin:7px 0 0">Each plant has its own colour, shaded where the coldest night of the year falls in its zones. Where the zones of two or more plants overlap, their colours are shown as stripes. Drag a plant up or down to reorder the list. Press Show these zones on another plant to add it. '
+        : (Z.f[foods[0].b][3] === "k" ? "Killed by cold below about " + Z.f[foods[0].b][4] + " \u00b0C (" + Math.round(Z.f[foods[0].b][4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + Z.f[foods[0].b][0] + " up. " : "Shaded in the colour beside its name where the coldest night of the year falls in these zones. ") + "Press Show these zones on another plant to add it beside this one. ") + ABOUT;
     } else if (on) {
       h += '<b style="display:block;color:#f0ece4">Plant hardiness zones</b><div style="display:flex;gap:2px;margin:5px 0">' + COL.map(function (c, i) { var off = zoff[i + 1]; return '<button type="button" class="zsw" data-z="' + (i + 1) + '" aria-pressed="' + !off + '" data-tip="Zone ' + (i + 1) + "|Coldest night of the year " + (i === 0 ? "colder than " + zoneLow(2) : i === 12 ? "warmer than " + zoneLow(13) : "between " + zoneLow(i + 1) + " and " + zoneLow(i + 2)) + '. Click to take this zone off the map, or to put it back." style="flex:1;text-align:center;cursor:pointer;font:inherit;font-size:11px;padding:1px 0;border-radius:2px;border:1px solid ' + (off ? "#3a4a5c" : c) + ";background:" + (off ? "transparent" : c) + ";color:" + (off ? "#77808c" : "#eef") + '">' + (i + 1) + "</button>"; }).join("") + '</div><p style="margin:0 0 5px">Click a number to take that zone off the map or put it back. <button class="mapb" type="button" id="zoneEvery" style="margin:0 0 0 4px" data-tip="All zones|Shows all thirteen zones.">All</button> <button class="mapb" type="button" id="zoneNone" style="margin:0" data-tip="No zones|Clears every zone, so you can switch on only the ones you want.">None</button></p>' + ABOUT;
     }
     key.hidden = !h; if (!h) return;
     var m = /^<b style="display:block;color:#f0ece4">([\s\S]*?)<\/b>([\s\S]*)$/.exec(h);
-    key.innerHTML = '<div class="kkh"><b>' + m[1] + '</b><button class="tog" type="button" id="zoneFold" data-tip="Fold|Folds this box down, or opens it again. The zones stay on the map.">' + (zfold ? "+" : "\u2212") + "</button></div>" +
+    key.innerHTML = '<div class="kkh" data-tip="Drag|Drag this box by its title up or down to change the order of the boxes here. The box higher up is drawn on top of the map."><b>' + m[1] + '</b><button class="tog" type="button" id="zoneFold" data-tip="Fold|Folds this box down, or opens it again. The zones stay on the map.">' + (zfold ? "+" : "\u2212") + "</button></div>" +
       (zfold ? "" : m[2] + '<p style="margin:6px 0 0"><button class="mapb" type="button" id="zoneOff" style="margin:0">Take off the map</button></p>');
   }
   function zoneLow(z) { var f = -60 + (z - 1) * 10, c = (f - 32) * 5 / 9; return Math.round(c) + " °C (" + f + " °F)"; }
   function show() {
-    if (foods.length) setLayer("f-" + foods.map(function (f) { var z = Z.f[f.b]; return (2 * z[0] - 1) + "." + 2 * z[1]; }).join("_"), 0.68);
+    if (foods.length) setLayer("f-" + foods.map(function (f) { var z = Z.f[f.b]; return (2 * z[0] - 1) + "." + 2 * z[1] + "." + f.ci; }).join("_"), 0.68);
     else { var mk = 0; for (var zz = 1; zz <= 13; zz++) if (!zoff[zz]) mk |= 1 << (zz - 1); setLayer(on ? (mk === 8191 ? "all" : "z-" + mk) : null, 0.55); }
-    paintKey(); mark();
+    paintKey(); mark(); restackKeys();
   }
   // A switch for the world layer, in the Basemap and globe box.
-  var tr = document.querySelector("#tr .kbody");
-  if (tr) { var l = document.createElement("label"); l.style.cssText = "display:flex;gap:6px;align-items:center;flex:1 1 100%;margin-top:6px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; tr.appendChild(l); tr.style.flexWrap = "wrap";
+  var lw = document.getElementById("legwrap");
+  if (lw) { var l = document.createElement("label"); l.id = "zoneSw"; l.style.cssText = "display:flex;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; lw.parentNode.insertBefore(l, lw.nextSibling);
     document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; if (on) foods = []; show(); }); }
+  key._layers = function () { return ["zones"]; };
+  kSortable(key, ".kki", null, function (rows) { var ord = rows.map(function (r) { return r.dataset.k; }); foods.sort(function (a, b) { return ord.indexOf(a.b) - ord.indexOf(b.b); }); paintKey(); });
   key.addEventListener("click", function (e) {
     var sw = e.target.closest && e.target.closest(".zsw");
     if (sw) { var zn = +sw.dataset.z; if (zoff[zn]) delete zoff[zn]; else zoff[zn] = 1; if (typeof hideTip === "function") hideTip(); show(); return; }
@@ -743,7 +783,7 @@ function keyHost() {
   function mark() { document.querySelectorAll(".zoneb").forEach(function (b) { var o = foods.some(function (f) { return f.b === b.dataset.b; }); b.classList.toggle("on", !!o); b.textContent = o ? "Zones on map" : "Show these zones"; }); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".zoneb"); if (!b) return; e.stopPropagation(); e.preventDefault();
-    if (foods.some(function (f) { return f.b === b.dataset.b; })) foods = foods.filter(function (f) { return f.b !== b.dataset.b; }); else foods.push({ b: b.dataset.b, n: b.dataset.n });
+    if (foods.some(function (f) { return f.b === b.dataset.b; })) foods = foods.filter(function (f) { return f.b !== b.dataset.b; }); else foods.push({ b: b.dataset.b, n: b.dataset.n, ci: freeCol() });
     show();
   }, true);
   window.zoneRow = function (it) {
@@ -752,7 +792,7 @@ function keyHost() {
     var txt = z[3] === "k" ? "Hardiness zones " + z[0] + " and warmer" : "Hardiness zones " + z[0] + (z[1] > z[0] ? "–" + z[1] : "");
     return '<span class="zrow"><span data-tip="Hardiness zones|Where the coldest winter night lets this plant live through the winter.' + (ann ? " It is an annual, which lives one season, so these are the zones it can be propagated in." : "") + '">' + txt + (ann ? " (an annual)" : "") + '</span> <button class="mapb zoneb" type="button" data-b="' + esc_(b) + '" data-n="' + esc_(it.n) + '" data-tip="Zones on the map|Shades the places whose coldest winter night falls in this plant&#39;s zones.">Show these zones</button></span>';
   };
-  map.on("styledata", function () { if (map.getLayer("zones")) try { map.moveLayer("zones"); } catch (e) {} });
+  map.on("styledata", function () { if (map.getLayer("zones")) try { map.moveLayer("zones"); restackKeys(); } catch (e) {} });
   if (typeof render === "function") render();
 })();
 // Keep the open explainer box inside the window whatever the browser zoom: it scrolls inside itself instead.
@@ -795,6 +835,7 @@ function keyHost() {
   if (typeof map === "undefined") return;
   var SRC = "https://tiles.openfreemap.org/planet", on = { fresh: false, sea: false }, MIN = N.MIN || {};
   Object.keys(MIN).forEach(function (f) { on["m:" + f] = false; });
+  var ord = [];
   // World areas for three of the not-alive foods, drawn from one small grid (1/8 degree a pixel):
   // bit 1 limestone-type rock, bit 2 salt-bearing rock, bit 4 clay-rich soil.
   var DOTC = { "Rock salt": "#f2efe6", "Slaked lime (cal)": "#d6adc6", "Edible clay": "#c99c80", "Baking soda and natron": "#9cc2c4" }, wfold = false;
@@ -860,7 +901,7 @@ function keyHost() {
     }); });
   }
   function paintKey() {
-    var ks = Object.keys(on).filter(function (k) { return on[k]; });
+    var ks = ord.filter(function (k) { return on[k]; });
     key.hidden = !ks.length;
     var MTXT = {
       "Slaked lime (cal)": ["Slaked lime is made by burning limestone and wetting it.", "Shaded plum: limestone and chalk at the surface, across the whole world.", "places where limestone, chalk or calcite (the mineral limestone is made of) has been recorded, and limestone quarries"],
@@ -880,18 +921,23 @@ function keyHost() {
       var f = k.slice(2), bit = ROCKBIT[f], dot = DOTC[f] || "#e3ddd0";
       return bit && N.ROCK ? "background:radial-gradient(circle," + dot + " 0 3px,#3b3a45 3.2px 4px,rgb(" + ROCKCOL[bit].join(",") + ") 4.2px)" : "background:radial-gradient(circle," + dot + " 0 3.5px,#3b3a45 3.7px 4.5px,transparent 4.7px)";
     };
-    key.innerHTML = '<div class="kkh"><b>Not-alive foods on the map (' + ks.length + ')</b><button class="tog" type="button" id="watFold" data-tip="Fold|Folds this box down, or opens it again. Everything in it stays on the map.">' + (wfold ? "+" : "\u2212") + "</button></div>" +
-      (wfold ? "" : ks.map(function (k) { return '<div class="kki"><span class="kks" style="' + sw(k) + '"></span><b>' + esc_(NM[k] || k.slice(2)) + '</b><button class="selx" type="button" data-off="' + esc_(k) + '" data-tip="Take off|Takes only this one off the map.">\u00d7</button></div><p class="kkp">' + desc(k) + "</p>"; }).join("") +
+    key.innerHTML = '<div class="kkh" data-tip="Drag|Drag this box by its title up or down to change the order of the boxes here. The box higher up is drawn on top of the map."><b>Not-alive foods on the map (' + ks.length + ')</b><button class="tog" type="button" id="watFold" data-tip="Fold|Folds this box down, or opens it again. Everything in it stays on the map.">' + (wfold ? "+" : "\u2212") + "</button></div>" +
+      (wfold ? "" : ks.map(function (k) { return '<div class="kkw" data-k="' + esc_(k) + '" data-tip="Drag|Drag this up or down to change the order. The one higher in the list is drawn on top of the map."><div class="kki"><span class="kgrip">\u2807</span><span class="kks" style="' + sw(k) + '"></span><b>' + esc_(NM[k] || k.slice(2)) + '</b><button class="selx" type="button" data-off="' + esc_(k) + '" data-tip="Take off|Takes only this one off the map.">\u00d7</button></div><p class="kkp">' + desc(k) + "</p></div>"; }).join("") +
       (ks.length > 1 ? '<button class="mapb" type="button" id="watOff" style="margin:2px 0 0">Take all off the map</button>' : ""));
   }
-  function setOn(k, v) { on[k] = v; try { ensure(); } catch (e) {} paintKey(); mark(); if (window.onWaterChange) window.onWaterChange(); }
+  function setOn(k, v) { on[k] = v; ord = ord.filter(function (x) { return x !== k; }); if (v) ord.unshift(k); try { ensure(); } catch (e) {} paintKey(); mark(); restackKeys(); if (window.onWaterChange) window.onWaterChange(); }
+  var MKEYS = Object.keys(MIN);
+  key._layers = function () { var ids = []; ord.forEach(function (k) { if (!on[k]) return;
+    if (LAYERS[k]) LAYERS[k].slice().reverse().forEach(function (L) { ids.push(L.id); });
+    else { var f = k.slice(2); ids.push("min" + MKEYS.indexOf(f)); if (ROCKBIT[f]) ids.push("rock" + ROCKBIT[f]); } }); return ids; };
+  kSortable(key, ".kkw", null, function (rows) { ord = rows.map(function (r) { return r.dataset.k; }).concat(ord.filter(function (k) { return !on[k]; })); paintKey(); restackKeys(); });
   key.addEventListener("click", function (e) {
     var x = e.target.closest && e.target.closest("[data-off]"); if (typeof hideTip === "function") hideTip();
     if (x) { setOn(x.dataset.off, false); return; }
     if (e.target.id === "watFold") { wfold = !wfold; paintKey(); return; }
     if (e.target.id === "watOff") Object.keys(on).forEach(function (k) { setOn(k, false); });
   });
-  map.on("styledata", function () { if (Object.keys(on).some(function (k) { return on[k]; })) try { ensure(); } catch (e) {} });
+  map.on("styledata", function () { if (Object.keys(on).some(function (k) { return on[k]; })) try { ensure(); restackKeys(); } catch (e) {} });
   var WHICH = { "Water": "fresh", "Sea salt": "sea", "Fleur de sel": "sea", "Sel gris": "sea", "Solar sea salt": "sea" };
   function mark() {
     document.querySelectorAll(".row .c1 .nm").forEach(function (nm) {

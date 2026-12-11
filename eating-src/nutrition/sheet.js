@@ -98,5 +98,8 @@ window.addEventListener("resize", function () { if (!el.hidden) paint(); });
 var b = document.createElement("button"); b.className = "hbtn"; b.id = "sheetBtn"; b.type = "button"; b.textContent = "All Nutrition Figures";
 b.title = "Opens a sortable table of every food on this page with every nutrition figure on record, including the foods that have none";
 $("topbtns").appendChild(b);
+// The top buttons in reading order.
+(function () { var tb = $("topbtns"); if (!tb) return; var put = function () { ["whyBtn", "nutBtn", "sheetBtn", "helpBtn", "recBtn", "warnBtn", "askBtn"].forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode === tb) tb.appendChild(e); }); };
+  put(); setTimeout(put, 0); })();
 b.addEventListener("click", function () { el.hidden = false; build(); apply(); });
 })();
