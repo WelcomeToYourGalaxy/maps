@@ -278,6 +278,31 @@ not the region's).
   the address follows the national rule and was opened, and the
   "nothing here is composed" sentence is not shown on them.
 
+### Fixes asked for after the round
+
+- The title row is one column. The register's record sat in a second
+  column, which held the name, the site links, the chain and the counts
+  to 240px and stacked each on its own line.
+- The basemap's points of interest (shops, cafes, schools, bus stops)
+  are off on this map: they had nothing behind a click and read as
+  offices. `placeLayers()` returns nothing here.
+- Police, fire stations, prisons and diplomatic posts are skipped when
+  `contacts/` loads (`LOCAL_SKIP`), and fire, rescue and ambulance
+  services among the Wikidata offices stay off the map (`RX_EMERG`), as
+  the police already did.
+- Office text: the user asked for the generated definitions to go. The
+  "What a city council does" block (the kind's encyclopaedia article,
+  which for a US council was the German Stadtrat's) and the "Assembled
+  from the statements…" line are gone. The description is not repeated
+  under the title line, "The record classes it as" is gone, and the
+  record's facts are one line (`factsLine`) that leaves out anything the
+  title already says. A post ("position of the council") no longer gets
+  "— the body that writes and passes the law here".
+- "Where to do this": the official file is shown only for the office's
+  own level (`portalRows`), so a city board no longer points at the
+  national register of federal rules, and the repeat block "Where this
+  is done in" under it is gone.
+
 ### Closed doors added
 
 | Source | Round | What was found |
