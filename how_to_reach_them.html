@@ -210,11 +210,16 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 #sopen.on{opacity:1}
 #toprow #sopen:not(.on){opacity:.55}
 #mtop{padding:17px 20px 0;border-bottom:1px solid var(--line);flex:none;position:relative}
-#mtitlerow{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);column-gap:20px;align-items:start}
+/* One column. The register's record sat in a second column beside the
+   name, which held the name, its site links, the chain of levels and the
+   counts to 240px and stacked every one of them on its own line; the
+   record is one or two short lines and reads as well under the chain. */
+#mtitlerow{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
 #mleft{min-width:0}
 #mlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;margin-top:6px}
 #mtitle{font-family:'Marcellus',serif;font-size:22px;line-height:1.22}
-#mself{min-width:0;padding:4px 96px 0 0;font-size:11.5px;line-height:1.5;color:var(--faint);padding-top:2px}
+#mself{min-width:0;padding:2px 0 10px;font-size:11.5px;line-height:1.5;color:var(--faint)}
+#mtitle{padding-right:150px}
 #mself a{color:var(--accent-hi);text-decoration:none}
 #mself a:hover{text-decoration:underline}
 /* The right-hand column holds the place's own emails, numbers and
@@ -229,8 +234,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
    which sit 14px from the top and are 28px tall; the breadcrumb and the
    counts below them clear that line and take the full width */
 #mtitlerow.noself #mtitle{padding-right:150px}
-#mtitlerow.noself #crumbs{padding-right:0}
-#mself .msl{display:block}
+#mtitlerow #crumbs{padding-right:0}
+#mself .msl{display:inline;margin-right:14px}
 #mself .msl b{color:var(--dim);font-weight:600;margin-right:4px}
 #mself details summary{cursor:pointer;color:var(--accent-hi);display:inline}
 #msite{font-size:13px;line-height:1.2;color:var(--accent-hi);text-decoration:underline;
@@ -2175,6 +2180,10 @@ function nameLayers(k) {
 }
 // OpenStreetMap's points of interest, on every basemap, from zoom 14 (Culprits round 166p).
 function placeLayers() {
+  /* Off on this map: these are shops, cafes, schools and bus stops from
+     the shared basemap, drawn as small dots with nothing behind a click,
+     and among the office markers they read as offices that will not open. */
+  return [];
   const colour = ["match", ["get", "class"],
     ["restaurant", "fast_food", "cafe", "bar", "beer", "ice_cream", "bakery", "alcohol_shop"], "#5FA8B4",
     ["shop", "grocery", "clothing_store", "convenience", "supermarket", "jewelry", "hairdresser", "laundry", "furniture", "hardware", "mobile_phone",
@@ -4139,6 +4148,11 @@ const RX_SELFGOV_L = /^(the )?(city|county|state|town|village|municipality|provi
 const RX_NOTBODY_L = /\b(compact|order|program|programme|index|identifier|locid|id)$/i;
 /* not lawmaking and not civil government: armed forces, broadcasters
    kept on the diagram, off the map */
+/* Fire, rescue and ambulance services: they carry out the law and have no
+   part in writing it, so like the police they stay on the government
+   diagram and off the map. Their titles end in "department" or "service",
+   which the agency rule takes, so they were on the map as agencies. */
+const RX_EMERG = /\b(fire (and rescue |& rescue )?(department|service|brigade|authority|district|protection district|bureau)|fire rescue|fire[- ]?fighters?|fire marshal|ambulance|emergency medical services?|rescue service)\b/i;
 const RX_MILMEDIA = /\b(military|air force|army|navy|naval|marine corps|armed forces|major command|uniformed service|coast guard|national guard|channel|broadcast\w*)\b/i;
 /* Kinds too general to tell a reader anything — "position",
    "organization", "public office" — and which read as a slip when a page
@@ -4225,7 +4239,7 @@ function classifyRows(core, items){
        given every office recognised here, before the map's own filter;
        `onmap` says which of them the map and the panel carry. */
     o.law = LAWKINDS.has(o.kind);
-    o.onmap = MAPKINDS.has(o.kind) && !RX_MILMEDIA.test(label+' '+cls);
+    o.onmap = MAPKINDS.has(o.kind) && !RX_MILMEDIA.test(label+' '+cls) && !RX_EMERG.test(label+' '+cls);
     o.theme = themeOf(label+' '+cls);
     all.push(o);
     if(!o.onmap) return;
@@ -5995,14 +6009,22 @@ const KINDQ={
    national process rather than something this office runs */
 const DOPORTAL={ comment:'directives:regulations', rulemaking:'directives:regulations',
   lobby:'access:register' };
-function portalRow(routeId){
-  const tag=DOPORTAL[routeId]; if(!tag) return null;
+/* The official file for this method at the office's own level, and only
+   there. A city board's petition for a rule was being sent to the
+   national register of federal rules, then the same national links were
+   listed again in a block of their own under it. Now a national office
+   gets the national file, a state office the state's where the link set
+   holds one, and a municipal office none: it takes these itself, and its
+   own site is the row that follows. */
+function portalRows(routeId, o){
+  const tag=DOPORTAL[routeId]; if(!tag) return [];
   const sets=lawLinkSets();
-  for(const s of sets){
-    for(const r of (s.rows||[])) if((r.t||[]).indexOf(tag)>=0)
-      return {lbl:'The national file for this', u:r.u, tx:r.n};
-  }
-  return null;
+  if(!sets.length) return [];
+  const lv=o?lvlOf(o):null;
+  const at=(lv==null) ? sets.find(x=>x.nat) : sets.find(x=>x.idx===lv);
+  if(!at) return [];
+  return (at.rows||[]).filter(r=>(r.t||[]).indexOf(tag)>=0).map(r=>
+    ({lbl:(at.nat?'National file':'Filed in '+at.where), u:r.u, tx:r.n}));
 }
 
 /* WHERE A METHOD IS ACTUALLY FILED, WHICH IS OFTEN NOT THE OFFICE.
@@ -6158,7 +6180,7 @@ function doQ(tpl, o){
 }
 function doThisAt(rt, o){
   const rows=[];
-  const p=portalRow(rt.id); if(p) rows.push(p);
+  portalRows(rt.id, o).forEach(p=>rows.push(p));
   const away=DOELSE[rt.id];
   if(away){
     /* Filed with a body other than this office, so this office's own
@@ -6169,10 +6191,9 @@ function doThisAt(rt, o){
     if(rt.id==='email' && mail) rows.unshift({lbl:'Write to', u:'mailto:'+mail, tx:mail});
     if(rt.id==='call'  && tel)  rows.unshift({lbl:'Ring', u:'tel:'+tel.replace(/[^+0-9]/g,''), tx:tel});
     if(site) rows.push({lbl:'This office’s own site', u:site, tx:hostOf(site), stale:true});
-    if(o) rows.push({lbl:'Find the page for it on that site',
+    if(o) rows.push({lbl:'Search for the page',
       u:findLink(doQ('{office} {place} '+(DOWORDS[rt.id]||'contact'), o)),
-      tx:'the site’s front page is rarely the page you need — this looks for the '+
-         '“'+(DOWORDS[rt.id]||'contact')+'” page on it'});
+      tx:'its “'+(DOWORDS[rt.id]||'contact')+'” page'});
     else rows.push({lbl:'Find where this is filed',
       u:findLink(doQ(rt.nm+' {place} how to file', o)),
       tx:'searched for this place, since no office on the map holds it'});
@@ -6181,8 +6202,7 @@ function doThisAt(rt, o){
   return '<div class="fld doat"><dt>Where to do this</dt><dd>'+
     rows.map(r=>'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+
       '<b>'+esc(r.lbl)+'</b> '+esc(r.tx)+'</a>'+
-      (r.stale?'<i class="staleq">the recorded address, which goes out of date — '+
-        'if it does not open, use the search under it</i>':'')).join('')+
+      (r.stale?'<i class="staleq">recorded address; if it does not open, use the search</i>':'')).join('')+
     '</dd></div>';
 }
 
@@ -6227,7 +6247,6 @@ function routeTile(rt, i, when, notes, o){
     (notes||[]).map(nt=>'<div class="pgnote"><dt>'+esc(nt[1])+'</dt><dd>'+esc(nt[2])+
        '</dd></div>').join('')+
     doThisAt(rt, o)+
-    lawLinksForRoute(rt.id)+
     '</div></div>';
 }
 
@@ -6485,8 +6504,9 @@ function lawLinkSets(){
   for(let i=0;i<STACK.length;i++){ if(STACK[i].iso3){ iso=STACK[i].iso3; nat=STACK[i]; break; } }
   const e=iso?LAWLINKS[iso]:null;
   if(!e) return out;
-  if(e.n && e.n.length) out.push({where:(nat&&nat.label)||iso, rows:e.n});
-  if(e.s) STACK.forEach(st=>{ if(st.label && e.s[st.label]) out.push({where:st.label, rows:e.s[st.label]}); });
+  const ni=STACK.indexOf(nat);
+  if(e.n && e.n.length) out.push({where:(nat&&nat.label)||iso, rows:e.n, idx:ni, nat:true});
+  if(e.s) STACK.forEach((st,i)=>{ if(i!==ni && st.label && e.s[st.label]) out.push({where:st.label, rows:e.s[st.label], idx:i}); });
   return out;
 }
 /* which tags belong to which of this page's methods */
@@ -6565,6 +6585,10 @@ function mergeSub(o){
   let w=String(o.what||'').replace(/\s+/g,' ').trim().replace(/[.;,]+$/,'');
   if(RX_NOROLE.test(w)) w='';
   if(!d && !w) return '';
+  /* The kind's line describes a body. Where the record says this is a
+     post in one ("position of the city council"), adding "— the body
+     that writes and passes the law here" calls a seat a council. */
+  if(/^(position|post|office|title|public office|political office|elected office|seat)\b/i.test(d)) w='';
   if(!d) return capFirst(w)+'.';
   if(!w) return capFirst(d)+'.';
   const dl=d.toLowerCase(), wl=w.toLowerCase();
@@ -6906,20 +6930,31 @@ async function wdBodyText(id){
     if(!cl){ cl=wdLabel(e); clDesc=wdDesc(e); clWiki=wdSite(e); clId=q; }
     if(wdSite(e)){ cl=wdLabel(e); clDesc=wdDesc(e); clWiki=wdSite(e); clId=q; break; }
   }
+  const parent=named('parent'), part=named('part');
+  const f={part:parent[0]||part[0]||'', jur:named('jur'), field:named('field'),
+           year:wdClaimYear(me,'P571'), hq:named('hq')[0]||''};
+  return {d:wdDesc(me), cl:cl, f:f};
+}
+
+/* The record's own statements about a body, as one short line, with
+   anything the title and the line under it already say left out. The
+   council's page read "Governing body of the City of X" on the title
+   line, then the same sentence again, then "Part of City of X. Its
+   authority is recorded as covering X." — four lines saying where it is.
+   The holder is not here: the post-holder line under it names them. */
+function factsLine(f, ctx){
+  if(!f) return '';
+  const said=String(ctx||'').toLowerCase();
+  const fresh=x=>x && said.indexOf(String(x).toLowerCase())<0;
   const bits=[];
-  const parent=named('parent'), part=named('part'), jur=named('jur'),
-        field=named('field'), hq=named('hq'), holder=named('holder');
-  if(cl) bits.push('The record classes it as '+lcFirst(cl)+'.');
-  const belong = parent[0] ? 'part of '+parent[0] : (part[0] ? 'part of '+part[0] : '');
-  if(belong) bits.push(capFirst(belong)+'.');
-  if(jur.length) bits.push('Its authority is recorded as covering '+joinAnd(jur)+'.');
-  if(field.length) bits.push('The subject it is recorded as working on is '+joinAnd(field.map(lcFirst))+'.');
-  const year=wdClaimYear(me,'P571');
-  if(year) bits.push('Set up in '+year+'.');
-  if(hq.length) bits.push('Based in '+hq[0]+'.');
-  if(holder.length) bits.push('The post is recorded as held by '+holder[0]+'.');
-  return {d:wdDesc(me), cl:cl, clDesc:clDesc, clWiki:clWiki, clId:clId,
-          r:(bits.length>=2 ? bits.join(' ') : '')};
+  if(fresh(f.part)) bits.push('Part of '+f.part+'.');
+  const jur=(f.jur||[]).filter(fresh);
+  if(jur.length) bits.push('Covers '+joinAnd(jur)+'.');
+  const field=(f.field||[]).filter(fresh);
+  if(field.length) bits.push('Works on '+joinAnd(field.map(lcFirst))+'.');
+  if(f.year) bits.push('Set up in '+f.year+'.');
+  if(fresh(f.hq)) bits.push('Based in '+f.hq+'.');
+  return bits.join(' ');
 }
 
 /* Where there is no article: the body's own recorded statements, in
@@ -6957,8 +6992,8 @@ function joinAnd(a){
 async function entFactsText(id){
   let rows;
   try{ rows=await sparql(qEntFacts(id), 'facts:'+id); }
-  catch(e){ console.warn('record lookup failed for '+id+':', e && e.message); return ''; }
-  if(!rows || !rows.length) return '';
+  catch(e){ console.warn('record lookup failed for '+id+':', e && e.message); return null; }
+  if(!rows || !rows.length) return null;
   const cls=listOf(rows,'clsLabel',2),
         parent=listOf(rows,'parentLabel',1),
         part=listOf(rows,'partLabel',1),
@@ -6969,19 +7004,7 @@ async function entFactsText(id){
   let year='';
   rows.forEach(r=>{ const v=r.found&&r.found.value; const m=v&&/^(-?\d{1,4})-/.exec(v);
     if(m && !year) year=String(+m[1]); });
-  const bits=[];
-  const clsN=cls.filter(x=>!GENERIC_CLS.test(String(x).trim()));
-  if(clsN.length) bits.push('The record classes it as '+joinAnd(clsN.map(lcFirst))+'.');
-  const belong = parent[0] ? 'part of '+parent[0] : (part[0] ? 'part of '+part[0] : '');
-  if(belong) bits.push(capFirst(belong)+'.');
-  if(jur.length) bits.push('Its authority is recorded as covering '+joinAnd(jur)+'.');
-  if(field.length) bits.push('The subject it is recorded as working on is '+joinAnd(field.map(lcFirst))+'.');
-  if(year) bits.push('Set up in '+year+'.');
-  if(hq.length) bits.push('Based in '+hq[0]+'.');
-  if(holder.length) bits.push('The post is recorded as held by '+holder[0]+'.');
-  /* One or two statements is a line the reader already has above. It is
-     worth drawing only where the record actually says something. */
-  return bits.length>=3 ? bits.join(' ') : '';
+  return {part:parent[0]||part[0]||'', jur:jur, field:field, year:year, hq:hq[0]||''};
 }
 
 /* The text for one body, with both sources tried in order. Returns
@@ -7028,16 +7051,15 @@ async function entDetail(o){
        where it will be, and the draw reads it there rather than a copy
        of it, so an article arriving for one office shows up on every
        other office of the same kind as well. */
-    const ck = got.clId ? 'kind:'+got.clId : '';
-    ENTX[o.id]={t:'', src:'none', pend:0,
-                d:got.d, cl:got.cl, clDesc:got.clDesc, r:got.r, ck:ck};
-    if(ck && got.clWiki && !ENTX[ck]) wantEntText({id:ck, wiki:got.clWiki});
+    ENTX[o.id]={t:'', src:'none', pend:0, d:got.d, cl:got.cl, f:got.f,
+                said:(o.label||'')+' \n '+(o.desc||'')};
     entxArrived();
     return ENTX[o.id];
   }
   /* the read API could not be reached: the query service, as before */
-  const t=await entFactsText(o.id);
-  ENTX[o.id]={t:'', src:'none', pend:0, r:t};
+  const f=await entFactsText(o.id);
+  ENTX[o.id]={t:'', src:'none', pend:0, f:f, said:(o.label||'')+' \n '+(o.desc||'')};
+  const t=factsLine(f, ENTX[o.id].said);
   /* The same repaint the Wikipedia batch does on arrival: whichever of
      the popup and the office page is open gets the text. Without it a
      body with no encyclopaedia entry showed its record only on a
@@ -7056,18 +7078,21 @@ function entxArrived(){
      and its record statements in other fields, and keying this on the
      article alone left those drawn only on a second opening. */
   try{ if(SEL){ const e=ENTX[SEL.id];
-    if(e && (e.t || e.d || e.ck || e.r)){ const el=document.getElementById('entx');
+    if(e && (e.t || e.d || e.f)){ const el=document.getElementById('entx');
       if(el) el.innerHTML=entxHtml(SEL.id); } } }catch(e){}
 }
 
-const ENTX_SRC={wikipedia:'From this body’s entry on Wikipedia, quoted and cut to its first sentences.',
-                record:'Assembled from the statements on this body’s own public record — each sentence quotes one of them.'};
-/* Whichever of the four things about this body could be found, in the
-   order a reader needs them: its article if it has one, otherwise the
-   one-line description written on its record, then what a body of its
-   kind does, then the record's own statements. The kind block says in
-   its heading that it is about the kind, because a reader who takes it
-   for a description of this body has been misled by it. */
+const ENTX_SRC={wikipedia:'From this body’s entry on Wikipedia, quoted and cut to its first sentences.'};
+/* What is known about this body beyond its name: its own article if it
+   has one, otherwise its one-line description (only where the title line
+   is not already showing it) and one line of the record's statements.
+
+   Two blocks came off map-wide. "What a city council does" was the
+   opening of the encyclopaedia article for the kind of body, and the
+   kind is often recorded under a foreign concept — a US city council
+   was shown the article on the German Stadtrat. And the record's
+   statements were introduced by a sentence saying they were assembled
+   from the record, which was longer than some of the statements. */
 function entxHtml(id){
   const e=ENTX[id];
   if(!e) return '';
@@ -7075,22 +7100,13 @@ function entxHtml(id){
   if(e.t)
     return '<div class="entxt">'+glossy(e.t)+'</div>'+
            '<div class="entxs">'+esc(ENTX_SRC.wikipedia)+'</div>';
-  /* The order is this body, then its kind: the description and the
-     record's statements are about the office in front of the reader,
-     and the paragraph about the kind is background behind them. Put
-     above them it was read as the description of the office. */
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const said=e.said||'';
   let h='';
-  if(e.d) h+='<div class="entxt">'+glossy(capFirst(e.d).replace(/\.*$/,'')+'.')+'</div>';
-  if(e.r) h+='<div class="entxt">'+glossy(e.r)+'</div>'+
-             '<div class="entxs">'+esc(ENTX_SRC.record)+'</div>';
-  const ke = e.ck ? ENTX[e.ck] : null;
-  const ct = (ke && ke.t) || '';
-  if((ct || (e.cl && e.clDesc)) && !(e.cl && GENERIC_CLS.test(String(e.cl).trim()))){
-    h+='<div class="entxk"><dt>What a '+esc(lcFirst(e.cl||'body of this kind'))+' does</dt>'+
-       '<dd>'+glossy(ct || capFirst(e.clDesc)+'.')+
-       '<i>This describes the kind of body, not this one in particular. '+
-       'The record says it is one; what it does differs from place to place.</i></dd></div>';
-  }
+  if(e.d && norm(said).indexOf(norm(e.d))<0)
+    h+='<div class="entxt">'+glossy(capFirst(e.d).replace(/\.*$/,'')+'.')+'</div>';
+  const line=factsLine(e.f, said+' '+(e.d||''));
+  if(line) h+='<div class="entxt">'+glossy(line)+'</div>';
   return h;
 }
 
@@ -7911,9 +7927,10 @@ function markerGo(){
    global. `contacts/index.json` lists the cells that exist and names
    the fields.
 
-   Nothing is filtered out by kind: town halls, government offices,
-   ministries, police, fire stations, prisons and diplomatic posts are
-   all carried, each tagged, and the panel says which it is. These sit
+   Town halls, government offices and ministries are drawn. Police,
+   fire stations, prisons and diplomatic posts are in the files too and
+   are skipped on load (`LOCAL_SKIP`): none of them has a part in making
+   a law. These sit
    at the municipality's own level and are coloured with it.
 
    They are buildings, not offices with powers, so they do not enter the
@@ -7933,10 +7950,6 @@ const SHOWKINDS=[
   ['t','Town halls'],
   ['g','Government offices'],
   ['m','Ministries and departments'],
-  ['p','Police'],
-  ['f','Fire stations'],
-  ['r','Prisons'],
-  ['d','Diplomatic posts'],
 ];
 let SHOW={}; SHOWKINDS.forEach(k=>{ if(k[0]) SHOW[k[0]]=true; });
 
@@ -7974,6 +7987,7 @@ const CONTACTS_DIR='contacts/';
 const KINDNAME={t:'Town hall', g:'Government office', m:'Ministry or department',
   p:'Police', f:'Fire station', r:'Prison', d:'Diplomatic post'};
 let CELLCACHE={}, LOCAL={}, CELLINDEX=null;
+const LOCAL_SKIP=new Set(['p','f','r','d']);
 
 async function cellIndex(){
   if(CELLINDEX) return CELLINDEX;
@@ -8010,6 +8024,9 @@ async function loadLocalContacts(feature, lvlIdx){
       const lat=r[0], lng=r[1];
       if(lng<b[0]||lng>b[2]||lat<b[1]||lat>b[3]) return;
       if(!inGeom([lng,lat], feature.geometry)) return;
+      /* Police, fire stations, prisons and diplomatic posts have no part
+         in making a law, which is all this map is about. */
+      if(LOCAL_SKIP.has(r[3])) return;
       const id='L:'+k+':'+i;
       if(PINS[id]) return;
       LOCAL[id]={name:r[2], kind:r[3], site:r[4]||'', phone:r[5]||'',
