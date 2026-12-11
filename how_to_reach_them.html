@@ -8243,7 +8243,9 @@ const asList=v=> v==null ? [] : (Array.isArray(v)?v:[v]);
 function fillKind(src){
   return /town hall inside/.test(src||'') ? 'oth'
        : /^OpenStreetMap/.test(src||'') ? 'osm' : /^Wikidata/.test(src||'') ? 'wdg'
-       : /^Read by hand/.test(src||'') ? 'hand' : '';
+       : /^Read by hand/.test(src||'') ? 'hand'
+       : /^the official register of \.gov domains/.test(src||'') ? 'gov'
+       : /municipal web address rule/.test(src||'') ? 'brd' : '';
 }
 function regName(r){
   const iso=(STACK[0]&&STACK[0].iso3)||'';
@@ -8253,6 +8255,8 @@ function regName(r){
   if(k==='hand') return 'the government’s own portal, read and checked by hand';
   if(k==='osm') return 'OpenStreetMap, from the tags on this place’s boundary';
   if(k==='wdg') return 'Wikidata, where it is recorded on the entry for this place’s government';
+  if(k==='gov') return 'the US government’s official register of .gov web addresses';
+  if(k==='brd') return 'the web address Brazil gives every municipality (its name, then its state, then .gov.br), opened and checked';
   return (r&&r.src) || (MUNI_REG&&MUNI_REG.registers&&MUNI_REG.registers[iso]) || 'its national register';
 }
 
@@ -8344,8 +8348,14 @@ function openGov(i){
       ? 'matched to this place because the town hall stands inside its boundary. '
       : fillKind(r.src)==='hand'
       ? 'opened and checked to be this government’s own site. '
+      : fillKind(r.src)==='gov'
+      ? 'matched to this place on its exact name in its state, because the .gov register publishes no reference number. '
+      : fillKind(r.src)==='brd'
+      ? 'kept only because the page at that address was opened and names this municipality’s prefeitura. '
       : 'matched to this place on a reference number both sides publish. ')+
-    'Nothing here is composed: every line is a field the '+(fillKind(r.src)?'source':'register')+' holds. '+
+    (fillKind(r.src)==='brd'
+      ? 'The address follows the national naming rule rather than a list, so it is opened again at every monthly rebuild and dropped if it stops answering. '
+      : 'Nothing here is composed: every line is a field the '+(fillKind(r.src)?'source':'register')+' holds. ')+
     (cn.length? 'The names come from the same file, and a seat can change before it '+
                 'is next rebuilt. No register here publishes an address for an '+
                 'individual member, so the council itself is the route and its own '+

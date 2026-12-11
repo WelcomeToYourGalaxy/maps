@@ -2,6 +2,7 @@
  "built": "2026-12-10",
  "shards": 512,
  "countries": [
+  "ARG",
   "BRA",
   "CAN",
   "ESP",
@@ -15,6 +16,7 @@
  "world": [
   "AFG",
   "AGO",
+  "AIA",
   "ALB",
   "AND",
   "ARG",
@@ -46,6 +48,7 @@
   "FIN",
   "FRA",
   "FRO",
+  "FSM",
   "GBR",
   "GEO",
   "GHA",
@@ -56,6 +59,7 @@
   "IDN",
   "IMN",
   "IND",
+  "IOT",
   "IRL",
   "IRN",
   "IRQ",
@@ -64,6 +68,8 @@
   "JOR",
   "JPN",
   "KAZ",
+  "KEN",
+  "KGZ",
   "KHM",
   "KOR",
   "LBN",
@@ -75,13 +81,17 @@
   "MDA",
   "MDG",
   "MEX",
+  "MNE",
   "MRT",
+  "MSR",
   "MYS",
+  "NGA",
   "NIC",
   "NRU",
   "NZL",
   "PER",
   "PHL",
+  "PNG",
   "POL",
   "PRK",
   "PRT",
@@ -90,6 +100,7 @@
   "RUS",
   "RWA",
   "SAU",
+  "SHN",
   "SOM",
   "SRB",
   "SSD",
@@ -97,6 +108,7 @@
   "SVN",
   "SWE",
   "SYR",
+  "TCA",
   "TCD",
   "TGO",
   "THA",
@@ -213,34 +225,54 @@
   ],
   "HND": [
    "AGO",
+   "AIA",
    "BIH",
    "BOL",
    "CAF",
    "COD",
    "DZA",
+   "ESP",
+   "ETH",
    "FRA",
    "FRO",
+   "FSM",
+   "GBR",
    "GEO",
    "GHA",
+   "IDN",
+   "IOT",
+   "IRL",
    "IRQ",
    "JOR",
    "JPN",
+   "KEN",
+   "KGZ",
    "KHM",
    "LBN",
    "LBR",
    "LBY",
+   "MDA",
    "MDG",
    "MEX",
+   "MNE",
    "MRT",
+   "MSR",
+   "NGA",
    "NRU",
    "PER",
+   "PHL",
+   "PNG",
    "POL",
+   "PRY",
    "ROU",
+   "SHN",
    "SSD",
    "SVK",
+   "TCA",
    "TCD",
    "TJK",
    "TUN",
+   "TUR",
    "TUV",
    "TZA",
    "URY",
@@ -287,6 +319,9 @@
   ],
   "GOV": [
    "USA"
+  ],
+  "BRD": [
+   "BRA"
   ]
  },
  "registers": {
@@ -303,7 +338,9 @@
   "WDG": "Wikidata, the official website recorded for this place's own government body",
   "HND": "Read by hand from the government's own portal",
   "OTH": "OpenStreetMap contributors (ODbL), the website on the town hall inside this place's boundary",
-  "GOV": "the official register of .gov domains (CISA, dotgov-data)"
+  "GOV": "the official register of .gov domains (CISA, dotgov-data)",
+  "ARG": "REFEGLO, the Ministry of the Interior's federal register of local governments",
+  "BRD": "Brazil's municipal web address rule (name.state.gov.br), opened and checked"
  },
  "counts": {
   "ITA": {
@@ -457,14 +494,14 @@
    }
   },
   "HND": {
-   "shipped": 122,
+   "shipped": 176,
    "refused_code_maps_to_two_items": 0,
    "refused_item_claimed_twice": 0,
    "no_shared_code": 0,
    "register_publishes_no_contact": 0,
    "fields": {
-    "u": 122,
-    "src": 122
+    "u": 176,
+    "src": 176
    }
   },
   "OTH": {
@@ -488,6 +525,28 @@
     "u": 1152,
     "src": 1152
    }
+  },
+  "ARG": {
+   "shipped": 779,
+   "refused_code_maps_to_two_items": 5,
+   "refused_item_claimed_twice": 21,
+   "no_shared_code": 54,
+   "register_publishes_no_contact": 538,
+   "fields": {
+    "u": 779,
+    "src": 779
+   }
+  },
+  "BRD": {
+   "shipped": 1483,
+   "refused_code_maps_to_two_items": 1,
+   "refused_item_claimed_twice": 0,
+   "no_shared_code": 0,
+   "register_publishes_no_contact": 4088,
+   "fields": {
+    "u": 1483,
+    "src": 1483
+   }
   }
  },
  "fields": {
@@ -504,5 +563,5 @@
   "us": "where the website came from, when it is not from the record's own source",
   "src": "which register the record came from"
  },
- "note": "Keyed by Wikidata id. shard = int(qid[1:]) % 512. A record states what its register publishes; nothing here is derived from a name or a pattern."
+ "note": "Keyed by Wikidata id. shard = int(qid[1:]) % 512. A record states what its source publishes. Two sources are joined on a name (j=name, and GOV); one, BRD, builds Brazil's fixed municipal address from the name and keeps it only after opening the page and finding the municipality named there."
 }

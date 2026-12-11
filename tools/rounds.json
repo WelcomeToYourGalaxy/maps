@@ -178,5 +178,18 @@
   "countries": 205,
   "countries_website": 204,
   "note": "Measured by a WDQS script (QLever refused this sandbox all round with 429), not completeness.py. '_live' leaves out items typed as a former administrative unit, which completeness.py now does too."
+ },
+ {
+  "round": 32,
+  "date": "2026-12-11",
+  "shards": 100725,
+  "registers": 17,
+  "municipalities_live": 183211,
+  "website_shown_live": 109590,
+  "regions_live": 4412,
+  "regions_website_live": 2664,
+  "countries": 205,
+  "countries_website": 204,
+  "note": "Regions measured by a WDQS script (QLever 429 all round). The town census timed out on WDQS, so the town figure is round 31's measured 107,460 plus the 2,130 town websites this round added to places that had none (ARG 653, BRD 1,477), not a fresh census. Rerun completeness.py --record from the MacBook or Actions."
  }
 ]
