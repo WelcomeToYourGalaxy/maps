@@ -719,6 +719,87 @@ def build_usa():
     print(f"    {filled:,} websites for governments Wikidata holds none for")
     return b
 
+# ---------------------------------------------------------------- United States, the .gov register
+
+DOTGOV_URL = "https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv"
+_US_PRE = re.compile(r"^(the )?(city and county|city|town|village|borough|township|county|charter township|"
+                     r"municipality|plantation|parish|consolidated government|unified government|"
+                     r"metropolitan government|urban county government|incorporated village|"
+                     r"corporation|government) (of )?")
+_US_SUF = re.compile(r" (city|town|village|borough|township|county|parish|plantation|charter township|"
+                     r"government|municipality)$")
+
+def _us_name(s):
+    s = fold(re.sub(r",.*$", "", s))
+    for _ in range(2):
+        s = _US_SUF.sub("", _US_PRE.sub("", s)).strip()
+    return s
+
+def build_dotgov():
+    """United States. The web address in the official register of .gov
+    domains (CISA's dotgov-data, published daily), for county, city, town,
+    village, borough and township governments the Census listing reaches
+    and that have no website on Wikidata or in the listing itself.
+
+    The .gov register names the organisation and its state but carries no
+    FIPS code, so this is the one join in this file made on a name. It is
+    held to exact equality and refused wherever it could be wrong:
+    - only rows of type City or County with no sub-organisation (a police
+      department's or a library's domain names a sub-organisation);
+    - the organisation's name, with "City of", "Township" and the like
+      taken off, must equal the Census listing's name taken down the same
+      way, in the same state, and county with county only;
+    - a name held by two governments of the same kind in one state (Ohio
+      has many Springfield Townships) is refused outright;
+    - where the organisation holds several domains, only one whose host
+      carries the place's name is kept, and if there are two, none is."""
+    import zipfile, openpyxl, csv as _csv
+    z = zipfile.ZipFile(io.BytesIO(get(US_URL)))
+    name = [n for n in z.namelist() if n.lower().endswith(".xlsx")][0]
+    ws = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True)["General Purpose"]
+    it = ws.iter_rows(values_only=True)
+    head = [str(x).strip() for x in next(it)]
+    rows = [dict(zip(head, ["" if v is None else str(v).strip() for v in r])) for r in it]
+    rows = [r for r in rows if r.get("IS_ACTIVE") == "Y"]
+    wd = {}
+    for prop, key in (("P774", "place"), ("P882", "county")):
+        for r in sparql(f"""SELECT ?x ?c ?w WHERE {{
+                ?x wdt:{prop} ?c . FILTER NOT EXISTS {{ ?x wdt:P576 ?d }} OPTIONAL {{ ?x wdt:P856 ?w }} }}"""):
+            qid = r["x"]["value"].rsplit("/", 1)[-1]
+            e = wd.setdefault(qid, {"place": set(), "county": set(), "w": False})
+            e[key].add(r["c"]["value"].strip())
+            if "w" in r: e["w"] = True
+    by_place, _ = index_by_code(wd, "place")
+    by_county, _ = index_by_code(wd, "county")
+    gov = {}                                   # (state, kind, name) -> [qid or None, listing site]
+    for r in rows:
+        kind = "county" if r["UNIT_TYPE"][:1] == "1" else "muni"
+        st = r["FIPS_STATE"].zfill(2)
+        qid = by_county.get(st + r["FIPS_COUNTY"].zfill(3)) if kind == "county" \
+              else by_place.get(st + "-" + r["FIPS_PLACE"].zfill(5))
+        k = (r["STATE"].upper(), kind, _us_name(r["UNIT_NAME"]))
+        gov.setdefault(k, []).append((qid, bool(r["WEB_ADDRESS"].strip())))
+    reg = {}
+    for r in _csv.DictReader(io.StringIO(get(DOTGOV_URL).decode("utf-8", "replace"))):
+        if r["Domain type"] not in ("City", "County") or r["Suborganization name"].strip(): continue
+        kind = "county" if r["Domain type"] == "County" else "muni"
+        reg.setdefault((r["State"].upper(), kind, _us_name(r["Organization name"])), set()).add(r["Domain name"].lower())
+    print(f"    {sum(len(v) for v in reg.values()):,} city and county .gov domains under {len(reg):,} names")
+    b = Build("GOV", "the official register of .gov domains (CISA, dotgov-data)")
+    b.world = {"USA"}
+    for k, doms in reg.items():
+        if not k[2] or k not in gov: b.dropped_nocode += 1; continue
+        if len(gov[k]) != 1: b.dropped_ambig_code += 1; continue
+        qid, listed = gov[k][0]
+        if not qid: b.dropped_nocode += 1; continue
+        if wd[qid]["w"] or listed: b.dropped_nocontact += 1; continue
+        if len(doms) > 1:
+            nm = k[2].replace(" ", "")
+            doms = {d for d in doms if nm and nm in d.replace("-", "")}
+            if len(doms) != 1: b.dropped_ambig_item += 1; continue
+        b.put(qid, {"u": "https://" + next(iter(doms))})
+    return b
+
 # ---------------------------------------------------------------- France
 
 FR_URL = ("https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/"
@@ -1274,6 +1355,7 @@ COUNTRIES = {
     "WDG": ("worldwide — the website of a place's own government body", build_wdgov),
     "OSM": ("worldwide — OpenStreetMap boundary tags", build_osm),
     "HND": ("worldwide — countries and regions, read by hand from each government's portal", build_hand),
+    "GOV": ("United States — the official register of .gov domains", build_dotgov),
     "OTH": ("worldwide — the website on the town hall inside a municipality's boundary", build_townhall),
 }
 
@@ -1292,7 +1374,7 @@ FIELDS = {
     "src": "which register the record came from",
 }
 
-FILLS = ("HND", "OSM", "OTH", "WDG")      # highest first; anything else is a register
+FILLS = ("HND", "GOV", "OSM", "OTH", "WDG")      # highest first; anything else is a register
 COUNTRIES_SRC = {}          # source key -> the `src` string its records carry
 
 def write_shards(builds, out, merge=False):
