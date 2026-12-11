@@ -244,3 +244,11 @@ conditions given (raw, unripe, in large amounts, known only in related plants, a
 sentence is copied. `apply_nutrition.py` embeds it as `N.H`; each food with a warning shows the result under its warning,
 and the "Safety Warnings" top button lists every food with a warning, searchable, grouped by subcategory.
 Two rows carried a bare 1 as their warning; the page shows them the standard hazard line.
+
+## Recipe order, animal search (added)
+
+`recipes.js` counts, for each dish, how many of the essential nutrients (every daily target) it holds any of, from the
+figures on record, and shows it on the dish's bar. The Recipes box has an Order menu: by type with the most-covered
+dishes first inside each type (the default), or all dishes together, most covered first. Mixes by rule have no fixed
+foods and come last. The calculator's "Animal found" is now a search box with a list of matches (animals, narrower
+groups and broad groups; the hidden `#nuAnimal` select still holds the choice).
