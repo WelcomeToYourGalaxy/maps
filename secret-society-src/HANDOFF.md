@@ -15,6 +15,42 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 10 December 2026, later — named-on-a-list layer, a new pattern, five freed cases, round 41
+
+**"Named on a list" layer (owner approved).** `data/lists.json`, drawn as hollow rings at each listed
+person's town (106 places), with a box per place, a searchable whole-list view, and a link from the P2
+organisation box. **Not cases**: nothing here touches cases, coverage or shape. Only P2 exists: 967 rows
+from the reprint "Gli iscritti alla P2" (Progetto San Francesco, 2020), against 962 reported. The
+reprint's own biographical comments were stripped; only title, name, city, card number and the entry's
+notes (dormant, deceased, moved lodge, group leader, file) are kept. Towns placed from GeoNames
+(cities5000 plus the IT dump); foreign entries listed only by country sit at that capital; 11 rows
+(no town, or ambiguous "San Vito") are list-only. The caution text (authentic but incomplete; 235 of
+671 heard denied; four magistrates found not members; Gelli's "members, sympathisers and friends") is
+sourced in the file. Other lists stay out: no public name list exists for the Stasi sources or the
+freemason police returns, and Turkey's decree lists would repeat an untested accusation.
+
+**New pattern `buyers_inside_state_firms`** — "Suppliers paying the buyers inside state companies and
+hospitals": every `corp → company` case except five purely private banks (`case_exclude`). 882 cases,
+97 countries. Pattern coverage of the map rose from 83.5% to 90.8%; the patterns box now shows the live
+share under its title. Remaining orphans are mostly `crime → company` (airport, port and bank staff for
+drug networks) that `crime_inside_companies` does not catch.
+
+**Round 41: the freed leads, +5.** Written under ruling 23: Leuseni customs (Moldova, 2013),
+Kotor police chief's assistant and the Kavač clan (2020), Madagascar finance minister and rosewood
+traders (`possible`, OCCRP 2018), the Arena clan and the Isola Capo Rizzuto Misericordia/CARA
+(Jonny, 2017; 2025 appeal), the Moccia clan inside Max Petroli (Petrol-mafie, 2021). **Not written,
+with reasons:** Bacolod clerk and Honduran judge (no outside party — not a small fact); Venezuelan
+pranes (overlaps the Tocorón record); Zimbabwe CAAZ CCTV (same smuggling case as the 2020 record);
+Santo Tomás de los Plátanos (inside the held Enjambre roll-up); Apele Române/Bratanovici (the held
+2019 "100,000 lei" record is the same case); Propaggine/Alvaro (the Rome locale's own front companies
+are not an institution reached; the arrested Reggio-area mayor is an unresearched lead). The Petrobras
+records round 40 held back were never listed by name, and the round-40 work folder is gone; they
+need rediscovering from the Lava Jato judgments.
+
+**Global summary box not showing live:** the GitHub Pages deploys for this repo were timing out or
+being cancelled by the next push (run 48723111916 failed on a timeout). The box was in the pushed
+file. It now also shows on narrow screens (title only below 1180px; bottom-centre below 820px).
+
 ## 10 December 2026 — coverage re-measured, global summary box, ruling 23 (owner)
 
 **Coverage figures rebuilt (owner asked for a more accurate method).** The line now reads "Shows about
