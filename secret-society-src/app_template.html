@@ -627,11 +627,13 @@ function buildKey() {
 }
 const COV = D.coverage || {};
 function covLine() {
-  const o = COV.overall, h = COV.head, b = COV.benchmarks;
+  const o = COV.overall, h = COV.head, b = COV.benchmarks, m = COV.major;
   if (!o || !o.hi) return "";
-  let t = "No one has counted all infiltration, and no one can: these arrangements exist so that no register can be compiled. This share is a judgement. " + (o.basis || "");
-  if (h && b) t += " Where someone else has published a list of cases and named them one by one, every item on it has been looked for here. On " + h.name.replace(/ \(page.*$/, "") + ", a ranked list of the largest foreign-bribery enforcement actions, this map holds " + h.on_map + " of " + h.total + ". The About page gives all " + b.length + " lists, each with what it covers, what the map shows of it, and which items it does not.";
-  return '<br><span class="cov">Shows roughly ' + o.lo + '–' + o.hi + '% of the subject</span>' + QM(t);
+  let t = "No one has counted all infiltration, and no one can: it is kept hidden, so most of it never reaches a court, an inquiry or a newspaper. The first figure is therefore a judgement. " + (o.basis || "");
+  if (m) t += " The second figure is a count, not a judgement. Where someone else has published a list of cases and named them one by one, every item on it has been looked for here: across " + m.lists + " such lists, this map holds " + m.on + " of the " + m.tested + " named cases that fall inside its subject. Big cases are documented in several languages and written about for years, so they are the easiest to find; the gap between the two figures is mostly small, local episodes that only one court or one local paper ever recorded.";
+  if (h) t += " On " + h.name.replace(/ \(page.*$/, "") + ", a ranked list of the largest foreign-bribery enforcement actions, this map holds " + h.on_map + " of " + h.total + ".";
+  if (b) t += " The About page gives all " + b.length + " lists, each with what it covers, what the map shows of it, and which items it does not.";
+  return '<br><span class="cov">Shows roughly ' + o.lo + '–' + o.hi + '% of all cases' + (m ? ', and ' + m.pct + '% of the major cases others have listed' : '') + '</span>' + QM(t);
 }
 const FIELD = D.field || {};
 const fieldPct = (v) => v >= 5 ? (Math.round(v / 5) * 5) + "%" : v >= 1 ? Math.round(v) + "%" : "<1%";

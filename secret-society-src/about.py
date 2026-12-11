@@ -78,7 +78,26 @@ def about(data):
     if cov.get('overall'):
         o = cov['overall']
         a('<h2>How much of the subject this map shows</h2>')
-        a('<p>Roughly <b>%s to %s per cent</b>. That is a judgement, not a measurement, and it will stay one. %s</p>' % (o.get('lo'), o.get('hi'), H.escape(o.get('basis') or '')))
+        a('<p>Two figures, because the answer depends on which cases are being counted.</p>')
+        a('<p><b>All cases: roughly %s to %s per cent.</b> That is a judgement, not a measurement, and it will stay one. %s</p>'
+          % (o.get('lo'), o.get('hi'), H.escape(o.get('basis') or '')))
+        mj = cov.get('major')
+        if mj:
+            a('<p><b>Major cases only: %s per cent</b> (%s of %s). That one is counted, not judged. '
+              'Other people have published %s lists that name the big cases one by one &mdash; the largest foreign-bribery '
+              'settlements, the arms-trade case files, a state-capture inquiry\'s volumes &mdash; and every item on them was '
+              'looked for in the case file, with the result set out list by list further down this page. Items a '
+              'publisher included that fall outside this map\'s subject are not counted against it. Of the %s named '
+              'cases the map does not show, most are either ones the publisher never named, so there is nothing to '
+              'match them to, or ones that were researched and then ruled out because no outside party was shown '
+              'inside an institution.</p>'
+              % (mj.get('pct'), mj.get('on'), mj.get('tested'), mj.get('lists'),
+                 (mj.get('tested') or 0) - (mj.get('on') or 0)))
+            a('<p>The gap between the two figures is the shape of what is missing. A big case is prosecuted in several '
+              'countries, written about for years and often listed by someone, so it is hard to miss. A small one '
+              '&mdash; a single procurement officer, one town council, one police station &mdash; exists in a single court '
+              'file or one local newspaper, in whatever language that court works in, and there are far more of those '
+              'than of the big ones.</p>')
         if cov.get('registers'):
             a('<p>Parts of the subject have been counted, though, by the body that dealt with them: a parliament counts the councils dissolved for mafia infiltration, a security agency counts the people it prosecuted for spying, an inquiry counts everyone it told prosecutors to charge. Each row below is one of those counts, with the total its publisher states and a link to the page it was read on. Beside it is the number of cases this map carries inside the same scope, worked out from the case file each time the map is built, and the share that makes.</p>')
             a('<p class="warn">The share is not a score to drive up. Most of these registers count people, companies or decrees rather than episodes: Turkey dismissed 125,678 public servants by decree, and one case on this map covers the purge; Italy has dissolved 298 local administrations, and one case covers 402 of them. A low share can mean the map is thin there, or it can mean one case stands for the whole register. The scope and what each one counts are given so the two can be told apart. Nothing is calculated across the rows: a count of people and a count of enforcement actions do not add up to anything.</p>')

@@ -201,6 +201,18 @@ def coverage(cases):
         head = next((b for b in bm if b.get('headline')), None)
         if head:
             out['head'] = {'on_map': head['on_map'], 'total': head['tested'], 'name': head['name']}
+        # The share for major cases only, and the one figure here that is measured
+        # rather than judged. Every item on a published list of named cases was
+        # looked for in the case file, so this is a count, not an estimate. Items
+        # the list's publisher put outside this map's subject are not counted
+        # against it (that is `tested`, not `total`), and the mechanism lists are
+        # left out because they count kinds of behaviour, not cases.
+        case_bm = [r for r in bm if (r.get('kind') or 'case') == 'case']
+        on = sum(r.get('on_map') or 0 for r in case_bm)
+        te = sum(r.get('tested') or 0 for r in case_bm)
+        if te:
+            out['major'] = {'on': on, 'tested': te, 'pct': int(round(100.0 * on / te)),
+                            'lists': len(case_bm)}
     return out
 
 
