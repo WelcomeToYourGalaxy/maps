@@ -81,9 +81,15 @@ FIELDS = [("Website", "w", ("u",)), ("Email", "e", ("e", "c")),
 # queries, and in round twenty-eight that spent a whole hour's allowance at
 # QLever (which is shared with other users of the same network) before the
 # chart was half drawn.
+# Round thirty-one: an item typed as a former administrative unit
+# (Q19953632 and below: "former municipality" and the like) is left out. It
+# has no government, so no website can exist for it, and 9,327 of the
+# municipalities counted as "without a website" were such items: 1,844 of
+# Germany's 2,485, 1,152 of Estonia's, 879 of Switzerland's.
 CENSUS = """SELECT ?x (SAMPLE(?o_) AS ?own) (SAMPLE(?i_) AS ?iso) (SAMPLE(?w_) AS ?w)
   (SAMPLE(?e_) AS ?e) (SAMPLE(?p_) AS ?p) (SAMPLE(?a_) AS ?a) (SAMPLE(?b_) AS ?b) WHERE {
   ?x wdt:P31/wdt:P279* %s . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+  FILTER NOT EXISTS { ?x wdt:P31/wdt:P279* wd:Q19953632 }
   OPTIONAL { ?x wdt:P298 ?o_ } OPTIONAL { ?x wdt:P17 ?c . ?c wdt:P298 ?i_ }
   OPTIONAL { ?x wdt:P856 ?w_ } OPTIONAL { ?x wdt:P968 ?e_ } OPTIONAL { ?x wdt:P1329 ?p_ }
   OPTIONAL { ?x wdt:P6375 ?a_ } OPTIONAL { ?x wdt:P194 ?b_ } } GROUP BY ?x"""
