@@ -275,6 +275,9 @@
    "VEN",
    "VNM",
    "ZAF"
+  ],
+  "GOV": [
+   "USA"
   ]
  },
  "registers": {
@@ -290,7 +293,8 @@
   "BRA": "SICONFI (Tesouro Nacional) and the Cadastro Nacional da Pessoa Jurídica (Receita Federal)",
   "WDG": "Wikidata, the official website recorded for this place's own government body",
   "HND": "Read by hand from the government's own portal",
-  "OTH": "OpenStreetMap contributors (ODbL), the website on the town hall inside this place's boundary"
+  "OTH": "OpenStreetMap contributors (ODbL), the website on the town hall inside this place's boundary",
+  "GOV": "the official register of .gov domains (CISA, dotgov-data)"
  },
  "counts": {
   "ITA": {
@@ -463,6 +467,17 @@
    "fields": {
     "u": 1066,
     "src": 1066
+   }
+  },
+  "GOV": {
+   "shipped": 1152,
+   "refused_code_maps_to_two_items": 1197,
+   "refused_item_claimed_twice": 4,
+   "no_shared_code": 3006,
+   "register_publishes_no_contact": 6533,
+   "fields": {
+    "u": 1152,
+    "src": 1152
    }
   }
  },
