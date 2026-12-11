@@ -10,8 +10,8 @@ buildings in 2° cells, §11), and `tools/completeness.py` and
 (§0).
 
 `muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
-builds them, hold **99,964 records from thirteen sources** as of round
-thirty: nine registers (Italy, Spain, Quebec, Poland, the United States,
+builds them, hold **100,018 records from fourteen sources** as of round
+thirty-one: nine registers (Italy, Spain, Quebec, Poland, the United States,
 France, the Netherlands, Norway, Brazil), three worldwide fills
 (OpenStreetMap boundary tags; the town hall inside a municipality's
 boundary; the website of a place's own government body on Wikidata), and
@@ -195,6 +195,90 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 000000000. Round thirty-one: region and town websites
+
+The goal, in the user's words: finish the region and town websites only,
+nothing else (no telephone, address or email work).
+
+**Round thirty had never reached the repo.** Its session could not push,
+and the sandbox it ran in was gone. It was reapplied from that session's
+transcript and pushed first (068e56c), with the same figures.
+
+### Measured
+
+QLever answered 429 to every request from this sandbox for the whole
+round, so `completeness.py --record 31` could not run. The figures below
+come from Wikidata's own service with one query per layer, counting a site
+on Wikidata or in `muni/`, and were written to `tools/rounds.json` by hand.
+
+| Layer | Units | With a website | Units, former units left out | With a website |
+| --- | ---: | ---: | ---: | ---: |
+| Countries | 205 | 204 (99.5%) | 204 | 203 |
+| Regions | 5,221 | 2,633 (50.4%) | 4,412 | 2,610 (59.2%) |
+| Towns | 193,629 | 108,551 (56.1%) | 183,211 | 107,460 (58.7%) |
+
+**The chart now leaves out former units.** `completeness.py` skips any item
+typed as a former administrative unit (`Q19953632` and below). Measured
+before the change: 9,327 of the towns "without a website" were such items,
+among them 1,844 of Germany's 2,485, 1,152 of Estonia's and 879 of
+Switzerland's. Germany's real gap is about 630, not 2,485. A place with no
+government cannot have a government website, so counting them made the
+gap look larger than the work left.
+
+### Shipped
+
+| Source | Layer | Websites |
+| --- | --- | ---: |
+| `GOV`, the official register of .gov domains (CISA `dotgov-data`, daily) | US counties, cities, towns, villages, townships | 1,152 |
+| `HND`, the hand list | regions: Cambodia 19, Angola 10, Tanzania 10, Algeria 7, Iraq 5, Tunisia 2, Ghana 1 | 54 |
+
+**`GOV`** is the one join in `build_muni.py` made on a name, because the
+.gov register prints no FIPS code. It is held to exact equality of the
+name with "City of", "Township" and the like taken off, in the same state,
+county with county only; a name two governments of one kind share in a
+state is refused (1,197 such names), and so is an organisation holding two
+domains that both carry its name. Domains with a sub-organisation (a
+police department, a library) are skipped. A sample of 25 read right.
+
+**Regions.** Each candidate address was opened by a script that kept it
+only if the page named the region and a government (`HND` entries say
+"opened by script"), or, where the site refuses scripts (Cambodia's
+provincial sites, Tanzania's, whose pages are drawn by script), confirmed
+from pages the site itself serves in search results. Rejected on the way:
+Jordan's candidates (each was the governorate capital's municipality, not
+the governorate), Médenine's default server page, Ben Arous and Béja
+(no name on the page), Kampong Thom, Preah Sihanouk and Preah Vihear
+(nothing confirmed).
+
+### Closed doors added
+
+| Source | Round | What was found |
+| --- | --- | --- |
+| Brazil, `repositorio.dados.gov.br/sgd/dominios` | 31 | lists only second-level `gov.br` domains (federal). Municipal sites are `<city>.<uf>.gov.br`, which it does not hold |
+| Mexico, INAFED (`inafed.gob.mx`, `snim`) | 31 | no answer from this sandbox |
+| QLever from this sandbox | 31 | 429 all round; the chart needs it for the town census |
+
+### What is left, and why
+
+Of the 75,751 live towns without a website, Russia (about 18,500),
+Vietnam (11,759, mostly communes merged away in 2025 that Wikidata has not
+yet closed), France (11,434, communes the national directory lists with no
+site) and the US (about 6,200, mostly townships) hold 48,000. The rest are
+spread thin: Brazil 1,855, Madagascar 1,730, Mexico 1,662, Cambodia
+1,646, Algeria 1,533, Spain 1,463, Ukraine 1,271. Regions: 1,802 live
+regions have none; most are in countries whose regions are run by the
+national government and publish no site of their own (Dominican Republic,
+Guatemala, Honduras, Nicaragua, El Salvador, Senegal, Panama).
+
+| Next | Work |
+| --- | --- |
+| 32 | Run `completeness.py --record 32` from the MacBook or Actions, where QLever answers |
+| 32 | Russia's municipal register from the MacBook (Rosstat refuses this sandbox) |
+| 33 | Vietnam: close the merged communes on Wikidata, then the 2025 communes from provincial portals |
+| 33 | Iran's 17 provinces (ostandari sites) and Algeria's remaining 50 wilayas, by search per province |
 
 ---
 
