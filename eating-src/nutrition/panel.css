@@ -111,3 +111,24 @@ details.hzc>summary{cursor:pointer;padding:6px 2px}details.hzc>summary span{colo
 .nutp .nanit:hover,.nutp .nanit.act{background:var(--line)}
 .nutp .nanit.on{font-weight:600}
 .nutp .nanmore{padding:4px 8px;color:var(--muted);font-size:12px}
+/* Picked squares: a bar that stays until they are cleared */
+#nutPicked{position:absolute;z-index:950;bottom:18px;left:calc(424px + (100% - 988px)/2);transform:translateX(-50%);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(760px,calc(100% - 24px));background:#08101a;border:1px solid #8fc0dd;border-radius:6px;padding:7px 10px;font-size:13px;color:#e8e6e1;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#nutPicked[hidden]{display:none}
+#nutPicked .nclr{font-weight:600;border-color:#8fc0dd}
+@media (max-width:1100px){#nutPicked{position:fixed;left:8px;right:8px;bottom:8px;transform:none}}
+/* Combos side by side */
+.nutp .ngridw{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:6px}
+.nutp .ngrid{margin:0;min-width:100%}
+.nutp .ngrid th,.nutp .ngrid td{white-space:nowrap;vertical-align:top}
+.nutp .ngrid td:first-child,.nutp .ngrid th:first-child{position:sticky;left:0;background:var(--panel);z-index:1;white-space:normal;min-width:170px}
+.nutp .ngrid .ncsel{background:rgba(143,192,221,.13)}
+.nutp .ngrid tfoot td{border-top:1px solid var(--line);font-size:12.5px;white-space:normal;min-width:84px}
+.nutp .ncol{font:inherit;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:5px;padding:2px 8px;cursor:pointer}
+.nutp .ncsel .ncol{border-color:#8fc0dd;background:rgba(143,192,221,.2)}
+/* Recipes: looking-for filter and every nutrient per dish */
+.nutp #rcWant{display:flex;flex-wrap:wrap;gap:3px 14px;padding:6px 0}
+.nutp #rcWant label{white-space:nowrap;color:var(--ink)}
+.nutp #rcWantBox{grid-column:1 / -1}
+.nutp .rwant{flex-basis:100%;font-size:12.5px;color:var(--muted);padding-left:18px}
+.nutp .rall{margin-top:8px}
+.nutp .rall td:last-child{text-align:center}

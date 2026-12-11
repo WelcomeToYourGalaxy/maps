@@ -45,6 +45,9 @@ items.forEach(function (it) { it.nu = link(it); });
 var AREAS = N.areas || {}, WILD = N.W || {}, PLANT = "ABCDEFGHIJN", areasOfC = {}, areasOfR = {};
 Object.keys(AREAS).forEach(function (a) { AREAS[a][2].forEach(function (c) { (areasOfC[c] = areasOfC[c] || []).push(a); var r = N.reg[c]; if (r) (areasOfR[r] = areasOfR[r] || {})[a] = 1; }); });
 items.forEach(function (it) { var w = WILD[binom(it.s)]; it.wa = w ? new Set((w[0] + "," + w[1]).split(",").filter(Boolean)) : null; });
+// Which local areas each map square lies in (from make_cell_areas.py), so picked squares can be held to the same test.
+var cellArea = {}; Object.keys(N.CA || {}).forEach(function (a) { N.CA[a].split(",").forEach(function (x) { var k = parseInt(x, 16); (cellArea[k] = cellArea[k] || []).push(a); }); });
+function areasOfCells() { var s = {}; cells.forEach(function (k) { (cellArea[k] || []).forEach(function (a) { s[a] = 1; }); }); return Object.keys(s); }
 // ---------- ratings worked out from the map records ----------
 // Availability and "who it can feed" are worked out here for every food with records on the map, so a food
 // added to the page later is rated by the same rule. Foods with no records keep the figures typed on their row.
@@ -197,19 +200,24 @@ function simplex(c, A, types, b) {
 // ---------- which foods are in play ----------
 function hasAny(set, list) { for (var q = 0; q < list.length; q++) if (set.has(list[q])) return true; return false; }
 function inScope(it, o) {
-  var scope = o.scope;
-  if (!scope) return true;
+  var scope = o.scope, plant = PLANT.indexOf(it.c) >= 0;
   if (scope === "?") return false;
-  if (scope === "F") return match(it);
+  // Whole world: a plant counts if it lives wild without humans needed anywhere.
+  if (!scope) return !plant || !o.wild || (!!it.wa && it.wa.size > 0);
   if (EVERYWHERE.indexOf(it.c) >= 0 && !it.cl.length) return true;
-  if (scope === "S") { for (var q = 0; q < it.ce.length; q++) if (cells.has(it.ce[q])) return true; return false; }
+  if (scope === "S") {
+    var inSq = false; for (var q = 0; q < it.ce.length; q++) if (cells.has(it.ce[q])) { inSq = true; break; }
+    // Squares: recorded there, and for a plant, also living wild in a local area the squares lie in.
+    if (!inSq || !plant || !o.wild) return inSq;
+    return !!it.wa && hasAny(it.wa, areasOfCells());
+  }
   var code = scope.slice(2), rec, wildAreas;
   if (scope[0] === "A") { var cs = AREAS[code] ? AREAS[code][2] : []; rec = it.cl.some(function (c) { return cs.indexOf(c) >= 0; }); wildAreas = [code]; }
   else if (scope[0] === "C") { rec = it.cl.indexOf(code) >= 0; wildAreas = areasOfC[code] || []; }
   else { rec = it.r === code || it.r === "WW" || it.cl.some(function (c) { return N.reg[c] === code; }); wildAreas = Object.keys(areasOfR[code] || {}); }
   // Fungi, seaweeds and animal foods are counted where they have been recorded. A plant is counted where it
-  // is native or lives wild after being introduced; a planted one only for the wider choices (whole world, squares, foods box).
-  if (PLANT.indexOf(it.c) < 0) return rec;
+  // is native or lives wild after being introduced; a planted one only for the Plants slavery list (wild: false).
+  if (!plant) return rec;
   var wildHere = !!it.wa && hasAny(it.wa, wildAreas);
   return o.wild ? wildHere : (wildHere || rec);
 }
@@ -236,15 +244,18 @@ function solve(o, weights) {
   if (o.dayOn) { row = new Float64Array(nv); for (j = 0; j < n; j++) row[j] = 100 / o.day; A.push(row); ty.push(-1); b.push(1); }
   if (o.capOn) for (j = 0; j < n; j++) { row = new Float64Array(nv); row[j] = 100 / o.cap; A.push(row); ty.push(-1); b.push(1); }
   var wj = function (q) { return (weights ? weights[foods[q].pi] || 1 : 1) / 40; };
-  // Step 1: find the smallest total shortfall. Step 2, if nothing is short: the combo with the least total weight that meets every target.
+  // Step 1: find the smallest total shortfall.
   var c = new Float64Array(nv); for (j = 0; j < n; j++) c[j] = wj(j) * 1e-5; for (k = 0; k < ns; k++) c[n + k] = 1;
   var x = simplex(c, A, ty, b); if (!x) return { foods: [], fail: true };
   if (window.nutDebug) window.nutLast = { A: A.map(function (r) { return Array.from(r); }), ty: ty, b: b, c: Array.from(c), x: Array.from(x) };
   var gap = 0; for (k = 0; k < ns; k++) gap += x[n + k];
-  if (gap < 1e-6) {
-    var A2 = A.map(function (rw) { return rw.subarray(0, n); }), c2 = new Float64Array(n); for (j = 0; j < n; j++) c2[j] = wj(j);
-    var x2 = simplex(c2, A2, ty, b); if (x2) x = x2;
-  }
+  // Step 2: keep every target at least as well reached as step 1 managed, and use the least food (by weight, steered
+  // by the weights). When something is short this still runs, holding the short targets at what step 1 reached,
+  // so that different sets can be drawn even where no set reaches everything.
+  var A2 = A.map(function (rw) { return rw.subarray(0, n); }), c2 = new Float64Array(n); for (j = 0; j < n; j++) c2[j] = wj(j);
+  // The first set holds them exactly; later sets may fall up to 5% further short on them, which is what lets them differ.
+  var b2 = b.slice(); if (gap >= 1e-6) for (k = 0; k < ns; k++) if (x[n + k] > 1e-9) b2[k] = Math.max(0, (1 - x[n + k]) * (weights ? 0.95 : 1) - 1e-7);
+  var x2 = simplex(c2, A2, ty, b2); if (x2) x = x2;
   var chosen = []; for (var q = 0; q < n; q++) { var g = x[q] * 100; g = g < 20 ? Math.round(g * 10) / 10 : Math.round(g); if (g >= 0.1) chosen.push({ f: foods[q], g: g }); }
   chosen.sort(function (a, b2) { return b2.g - a.g; });
   var tot = {}; N.codes.forEach(function (cd) { var s = 0; chosen.forEach(function (ch) { s += val(ch.f, cd) * ch.g / 100; }); tot[cd] = s; });
@@ -253,7 +264,7 @@ function solve(o, weights) {
   return { foods: chosen, tot: tot, cover: cover, short: short, complete: !short.length, n: n, pool: foods.map(function (f) { return f.pi; }), weight: chosen.reduce(function (s, ch) { return s + ch.g; }, 0) };
 }
 window.nutSolve = solve; window.nutOpt = opt; window.nutData = N; window.nutCells = cells;
-window.nutApi = { startPick: function (f) { startPick(f); }, cellCount: function () { return cells.size; }, N: N, LAB: LAB, esc: esc_, binom: binom, opt: opt, inScope: inScope, TCODES: TCODES, target: target, weight: weight, solve: solve, fmt: fmt };
+window.nutApi = { startPick: function (f) { startPick(f); }, cellCount: function () { return cells.size; }, N: N, LAB: LAB, esc: esc_, binom: binom, opt: opt, inScope: inScope, TCODES: TCODES, target: target, weight: weight, solve: solve, fmt: fmt, bar: function (a, b, c, d) { return bar(a, b, c, d); }, pctText: function (x) { return pctText(x); }, T: T };
 
 // ---------- the panels ----------
 var REGN = typeof REG !== "undefined" ? REG : {};
@@ -266,7 +277,7 @@ var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = 
 sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">' +
   '<p id="nutLede"></p>' +
   '<div class="nform">' +
-  '<label>Place the foods come from<select id="nuScope"><option value="?">Choose your local area</option>' + areaOpts + '<optgroup label="Wider"><option value="">Whole world</option><option value="S">Squares picked on the map</option><option value="F">Only the foods showing in the foods box (follows its filters)</option></optgroup><optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Country">' + ccOpts + "</optgroup></select></label>" +
+  '<label>Place the foods come from<select id="nuScope"><option value="?">Choose your local area</option><optgroup label="Map or whole world"><option value="S">Squares picked on the map</option><option value="">Whole world</option></optgroup>' + areaOpts + '<optgroup label="Part of the world">' + regOpts + '</optgroup><optgroup label="Country">' + ccOpts + "</optgroup></select></label>" +
   '<label>Or mark the place on the map<button class="btn mini" id="nuPick" type="button">Pick squares on the map</button></label>' +
   '<label>Daily Calorie Goal (kcal)<input id="nuKcal" type="number" min="1200" max="4000" step="50" value="' + opt.kcal + '"></label>' +
   '<label><span id="nuKgLab">Body weight (kg)</span><input id="nuKg" type="number" min="30" max="400" step="1" value="' + opt.kg + '"></label>' +
@@ -281,9 +292,9 @@ sec.innerHTML = '<h2>Nutrition and Full-Day Combos</h2><div class="inner nutp">'
   '<label><span><input type="checkbox" id="nuSugarOn"> Most sugar in a day (g)</span><input id="nuSugar" type="number" min="1" max="500" step="5" value="55"><span class="nnote">No official ceiling exists for sugar inside whole fruit; 25 to 50 g are the ceilings set for added sugar and juice.</span></label>' +
   '</div></details>' +
   '<details class="ntg"><summary>Targets to reach (untick any you cover another way, such as vitamin D from sunlight)</summary><div id="nuTargets"></div></details>' +
-  '<div class="nbtns"><button class="btn" id="nuGo" type="button">Build a combo</button><button class="btn" id="nuAgain" type="button">Another combo</button><button class="btn mini" id="nuBack" type="button" hidden>Put back the foods I left out</button></div>' +
+  '<div class="nbtns"><button class="btn" id="nuGo" type="button">Build combos</button><button class="btn" id="nuAgain" type="button">More combos</button><button class="btn mini" id="nuBack" type="button" hidden>Put back the foods I left out</button></div>' +
   "</div>" +
-  '<div id="nuOut"></div>' +
+  '<div id="nuGrid"></div><div id="nuOut"></div>' +
   '<h3>Richest foods for each target</h3><p>The five foods with the most of each nutrient per 100 g, among the foods in play above.</p><div id="nuRich"><button class="btn mini" id="nuRichGo" type="button">Show the list</button></div><div id="nuNextOut"></div>' +
   N.static + "</div>";
 $n("info").appendChild(sec);
@@ -332,19 +343,52 @@ function readOpt() {
 function lede() {
   readOpt(); var inplay = pool(opt).length;
   $n("nutLede").innerHTML = "<b>" + linked.length.toLocaleString() + "</b> of the " + items.length.toLocaleString() + " foods on this page have nutrition figures on record. Open any of them in the foods box to see its figures. <b>" + counted.length.toLocaleString() + "</b> of them can be used in the sums here. The others have no figures for energy, or for the protein, fat and carbohydrate that energy is worked out from, so there is no way to tell when enough of them has been eaten." +
-    "<br><br>Choose your local area and press Build a combo. The calculator looks for a set of foods, with an amount of each, that covers every daily target at once. Press Another combo to get a different set that also works. There are far more working sets than could be listed, which is why they are drawn one at a time." +
+    "<br><br>Choose your local area and press Build combos. The calculator works out several different sets of foods, with an amount of each, where every set covers every daily target. They are shown side by side in one table: each column is one set. Press More combos to add more columns. Click a column's name to see that set's full figures below the table." +
     (opt.scope === "?" ? " <b>No place is chosen yet.</b>" : " With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" + (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + ".") +
-    "<br><br>A local area counts a plant only where it is native or lives wild without humans needed. Plants that are there only because people plant and tend them are left out; if a target cannot be reached, the next least unethical foods below list them under Plants slavery.<br><br>Three of the place choices do not make that check: Whole world, Squares picked on the map, and Only the foods showing in the foods box. They use every food recorded in that place, including plants that are there only because people planted them.";
+    "<br><br>Whatever place is chosen, a plant is counted only where it lives without humans needed: native there, or living wild there after arriving. Plants that are there only because people plant and tend them are left out. With squares picked on the map, a plant has to be recorded in those squares and also live wild in the local area they lie in. With Whole world, a plant has to live wild somewhere. If a target cannot be reached, the next least unethical foods below list the planted ones under Plants slavery.";
   var so = $n("nuScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + cells.size + ")";
 }
-var used = {}, lastR = null;
-function build(again) {
+var used = {}, lastR = null, combos = [], pickC = 0, SETS = 6;
+// Several different sets at once: the first is the plain answer, each one after it is steered away from the foods
+// already used, so the columns differ. Sets that come out the same as an earlier one are dropped.
+function build(more) {
   readOpt(); lede();
-  var w = null;
-  if (again) { w = {}; N.P.forEach(function (_, pi) { w[pi] = 1 + 3 * Math.random() + 4 * (used[pi] || 0); }); }
-  else used = {};
-  var r = solve(opt, w); show(r);
-  if (r.foods) r.foods.forEach(function (ch) { used[ch.f.pi] = (used[ch.f.pi] || 0) + 1; });
+  if (!more) { used = {}; combos = []; pickC = 0; }
+  var want = combos.length + SETS, tries = 0, seen = {};
+  combos.forEach(function (r) { seen[key(r)] = 1; });
+  while (combos.length < want && tries < SETS * 3) {
+    tries++;
+    var w = null;
+    if (combos.length) { w = {}; N.P.forEach(function (_, pi) { w[pi] = 1 + 3 * Math.random() + 4 * (used[pi] || 0); }); }
+    var r = solve(opt, w);
+    if (!r.foods || !r.foods.length) { if (!combos.length) { $n("nuGrid").innerHTML = ""; show(r); return; } break; }
+    r.foods.forEach(function (ch) { used[ch.f.pi] = (used[ch.f.pi] || 0) + 1; });
+    var k = key(r); if (seen[k]) continue; seen[k] = 1; combos.push(r);
+  }
+  grid(); show(combos[pickC]);
+}
+function key(r) { return r.foods.map(function (ch) { return ch.f.pi + ":" + Math.round(ch.g); }).sort().join(","); }
+function grid() {
+  var g = $n("nuGrid"); if (!combos.length) { g.innerHTML = ""; return; }
+  var rows = {}, order = [];
+  combos.forEach(function (r, ci) { r.foods.forEach(function (ch) { var pi = ch.f.pi; if (!rows[pi]) { rows[pi] = { f: ch.f, g: {} }; order.push(pi); } rows[pi].g[ci] = ch.g; }); });
+  // Foods found in the most sets first, then by name.
+  order.sort(function (a, b) { return Object.keys(rows[b].g).length - Object.keys(rows[a].g).length || rows[a].f.its[0].n.localeCompare(rows[b].f.its[0].n); });
+  var cls = function (ci) { return ci === pickC ? ' class="ncsel"' : ""; };
+  var h = '<p class="nnote">Each column is one set of foods that covers the targets. Read down a column for its foods and amounts; a dash means that set does not use the food. Foods used in the most sets are listed first. Click a column\'s name to see its full figures below.</p><div class="ngridw"><table class="ntab ngrid"><thead><tr><th>Food</th>' +
+    combos.map(function (r, ci) { return "<th" + cls(ci) + '><button class="ncol" type="button" data-c="' + ci + '" data-tip="Set ' + (ci + 1) + '|Shows this set\'s full figures below the table: every nutrient, how much of its target it reaches, and its upper limit.">Set ' + (ci + 1) + "</button></th>"; }).join("") + "</tr></thead><tbody>";
+  order.forEach(function (pi) {
+    var row = rows[pi], it = row.f.its[0];
+    h += '<tr><td><b>' + esc_(it.n) + "</b>" + (it.p ? ' <span class="npart">' + esc_(it.p) + "</span>" : "") + "</td>" +
+      combos.map(function (r, ci) { var v = row.g[ci]; return "<td" + cls(ci) + ">" + (v ? weight(v) + (row.f.p.b === "dry" ? " dried" : "") : "–") + "</td>"; }).join("") + "</tr>";
+  });
+  h += "</tbody><tfoot>" +
+    "<tr><td>Total weight</td>" + combos.map(function (r, ci) { return "<td" + cls(ci) + ">" + weight(r.weight) + "</td>"; }).join("") + "</tr>" +
+    "<tr><td>Energy</td>" + combos.map(function (r, ci) { return "<td" + cls(ci) + ">" + Math.round(r.tot.kcal).toLocaleString() + " kcal</td>"; }).join("") + "</tr>" +
+    "<tr><td>Number of foods</td>" + combos.map(function (r, ci) { return "<td" + cls(ci) + ">" + r.foods.length + "</td>"; }).join("") + "</tr>" +
+    "<tr><td>Targets</td>" + combos.map(function (r, ci) { return "<td" + cls(ci) + ">" + (r.complete ? "all reached" : "short on " + r.short.map(function (x) { return LAB[x.c][0]; }).join(", ")) + "</td>"; }).join("") + "</tr>" +
+    "</tfoot></table></div>";
+  g.innerHTML = h;
 }
 function nameOf(g) {
   var it = g.its[0], more = g.its.length - 1;
@@ -371,14 +415,15 @@ function nextBest(short) {
   });
   return h;
 }
+function setName(r) { var i = combos.indexOf(r); return i >= 0 ? "Set " + (i + 1) : "This set"; }
 function show(r) {
   var o = $n("nuOut");
   if (opt.scope === "?") { o.innerHTML = '<p class="nwarn">Choose a place in the Where list first.</p>'; return; }
   if (r.none) { o.innerHTML = '<p class="nwarn">No food that can be counted is in play here. Widen the place, or tick more kinds of food.</p>'; return; }
   if (r.fail) { o.innerHTML = '<p class="nwarn">The sums did not settle with these settings.</p>'; return; }
   var h = "";
-  if (r.complete) h += '<p class="nok"><b>This combo covers every ticked target for one day.</b> ' + r.foods.length + " foods, " + weight(r.weight) + " in all, " + Math.round(r.tot.kcal).toLocaleString() + " kcal.</p>";
-  else h += '<p class="nwarn"><b>No combo here covers every ticked target.</b> This is the closest. It falls short on:</p><ul class="nlist">' + r.short.map(function (s) { return "<li>" + LAB[s.c][0] + ": " + Math.round(s.pct) + "% reached. " + s.have + " of the " + r.n + " foods in play have a figure for it.</li>"; }).join("") + "</ul>";
+  if (r.complete) h += '<p class="nok"><b>' + setName(r) + ' covers every ticked target.</b> ' + r.foods.length + " foods, " + weight(r.weight) + " in all, " + Math.round(r.tot.kcal).toLocaleString() + " kcal.</p>";
+  else h += '<p class="nwarn"><b>No set here covers every ticked target.</b> ' + setName(r) + ' is among the closest. It falls short on:</p><ul class="nlist">' + r.short.map(function (s) { return "<li>" + LAB[s.c][0] + ": " + Math.round(s.pct) + "% reached. " + s.have + " of the " + r.n + " foods in play have a figure for it.</li>"; }).join("") + "</ul>";
   h += '<table class="ntab ncombo"><thead><tr><th>Food</th><th>Amount</th><th>kcal</th><th></th></tr></thead><tbody>';
   r.foods.forEach(function (ch) {
     var it = ch.f.its[0];
@@ -420,6 +465,10 @@ function show(r) {
   o.innerHTML = h; lastR = r; $n("nuBack").hidden = !Object.keys(opt.out).length;
 }
 $n("nuGo").addEventListener("click", function () { build(false); });
+$n("nuGrid").addEventListener("click", function (e) {
+  var b = e.target.closest(".ncol"); if (!b) return; pickC = +b.dataset.c; grid(); show(combos[pickC]);
+  var o = $n("nuOut"); if (o.scrollIntoView) o.scrollIntoView({ block: "start", behavior: "smooth" });
+});
 // ---------- animal foods: which animal the figures are for ----------
 // N.D lists every animal measured for each animal-part row. With no animal chosen a row shows the middle figure
 // across all of them. Choosing a group or one animal swaps in that group's or that animal's own figures.
@@ -503,6 +552,7 @@ function spread(p) {
     setAnimal(sel.value);
     document.querySelectorAll(".nud").forEach(function (d) { delete d.dataset.done; if (d.open) d.querySelector(".nub").innerHTML = foodTable(N.P[items[+d.dataset.nu].nu]); });
     if (typeof render === "function") render();
+    if (combos.length) build(false);
   });
 })();
 window.nutApi.D = D; window.nutApi.basis = basis;
@@ -528,6 +578,28 @@ function rich() {
 var picking = false, pb = document.createElement("div"); pb.id = "nutPick"; pb.hidden = true;
 pb.innerHTML = '<span id="nutPickTxt"></span><button class="btn mini" id="nutPickDone" type="button">Use these squares</button><button class="btn mini" id="nutPickClear" type="button">Clear</button>';
 document.body.appendChild(pb);
+// After squares are picked, this bar stays on the map until they are cleared, so the map can always go back to normal.
+var pkd = document.createElement("div"); pkd.id = "nutPicked"; pkd.hidden = true;
+pkd.innerHTML = '<span id="nutPickedTxt"></span><button class="btn mini" id="nutPickedEdit" type="button" data-tip="Change the squares|Click squares on the map to add or remove them.">Change squares</button>' +
+  '<button class="btn mini nclr" id="nutPickedClear" type="button" data-tip="Clear the squares|Takes away every picked square. The map, the foods box, the calculator and the recipes go back to using no squares.">Clear squares: map back to normal</button>';
+document.body.appendChild(pkd);
+function pickedBar() {
+  var by = [];
+  if ($n("nuScope") && $n("nuScope").value === "S") by.push("the calculator");
+  if ($n("rcScope") && $n("rcScope").value === "S") by.push("the recipes");
+  if (typeof fx !== "undefined" && fx.cells) by.push("the foods box");
+  pkd.hidden = picking || !cells.size;
+  $n("nutPickedTxt").textContent = cells.size + (cells.size === 1 ? " square" : " squares") + " picked" + (by.length ? ", used by " + by.join(" and ").replace(/ and (?=.* and )/, ", ") : "") + ".";
+}
+function clearPicked() {
+  cells.clear(); drawCells(); pickText();
+  if ($n("nuScope").value === "S") { $n("nuScope").value = "?"; combos = []; $n("nuGrid").innerHTML = ""; $n("nuOut").innerHTML = ""; $n("nuNextOut").innerHTML = ""; lede(); }
+  if ($n("rcScope") && $n("rcScope").value === "S" && window.recApi) window.recApi.place("");
+  if (fx.cells) { fx.cells = false; var fp = $n("fPick"); if (fp) fp.textContent = "Pick squares on the map"; }
+  if (typeof hideTip === "function") hideTip();
+  if (typeof render === "function") render();
+  pickedBar();
+}
 function drawCells() {
   try {
     if (typeof map === "undefined" || !map.getSource("hot")) return;
@@ -537,11 +609,16 @@ function drawCells() {
 }
 function pickText() { $n("nutPickTxt").textContent = "Click squares on the map to add or remove them. " + cells.size + " picked."; }
 var pickFrom = "calc";
-function startPick(from) { pickFrom = from === "filter" || from === "recipes" ? from : "calc"; picking = true; showInfo(null); pb.hidden = false; pickText(); drawCells(); }
+function startPick(from) { pickFrom = from === "filter" || from === "recipes" ? from : "calc"; picking = true; showInfo(null); pb.hidden = false; pickText(); drawCells(); pickedBar(); }
+$n("nutPickedClear").addEventListener("click", clearPicked);
+$n("nuScope").addEventListener("change", pickedBar); window.nutApi.pickedBar = pickedBar;
+// The foods box Reset stops the squares being used there; update the bar to match.
+document.addEventListener("click", function (e) { if (e.target.id === "reset") setTimeout(pickedBar, 0); });
+$n("nutPickedEdit").addEventListener("click", function () { startPick(pickFrom); });
 $n("nuPick").addEventListener("click", function () { startPick("calc"); });
 $n("nutPickClear").addEventListener("click", function () { cells.clear(); drawCells(); pickText(); });
 $n("nutPickDone").addEventListener("click", function () {
-  picking = false; pb.hidden = true;
+  picking = false; pb.hidden = true; setTimeout(pickedBar, 0);
   if (pickFrom === "recipes") { showInfo("11"); if (window.recApi && window.recApi.place) window.recApi.place(cells.size ? "S" : ""); return; }
   if (pickFrom === "filter") { fx.cells = cells.size > 0; var fp = $n("fPick"); if (fp) fp.textContent = cells.size ? "Map squares: " + cells.size + " picked (change)" : "Pick squares on the map"; render(); return; }
   $n("nuScope").value = cells.size ? "S" : "?"; showInfo("9"); lede();
@@ -595,7 +672,7 @@ window.nutTips = function () {
     "#infoClose": "Close|Closes this box and shows the map again.",
     "#maplegend": "Key|Darker squares hold more of the foods shown.",
     "#nuScope": "Place the foods come from|The place whose foods are used. A local area counts only plants that live there without humans needed.",
-    "#nuPick": "Mark the place on the map|Closes this box so you can click squares on the map. Only foods recorded in those squares are then used.",
+    "#nuPick": "Mark the place on the map|Closes this box so you can click squares on the map. Only foods recorded in those squares are then used, and plants only if they also live wild in the local area the squares lie in.",
     "#nuKcal": "Daily Calorie Goal|The calories the combo must reach. It may run up to a tenth over.",
     "#nuUnits": "Weights in|Shows amounts in grams and kilograms, or in ounces and pounds.",
     "#nuKg": "Body weight|Used to set the targets for the protein building blocks, which scale with body weight.",
@@ -609,9 +686,9 @@ window.nutTips = function () {
     "#nuNext": "Next least unethical foods|If a target cannot be reached, lists the foods that hold it, grouped by the harm each involves, in no order: microscopic slavery (yeast and fermented foods), plants slavery (planted and tended plants), an animal kept (milk, eggs), a cut the plant survives (leaves, shoots), seeds (nuts, grains, pulses), a whole plant killed (roots, bulbs, tubers) and an animal killed (fish, shellfish, meat).",
     "#nuE": "Green light|Use foods that pass as normally eaten.", "#nuS": "Situational green light|Use foods that pass in one situation, such as fallen flowers or animals found dead.", "#nuQ": "Your call|Use foods whose verdict is left to you.",
     ".ntg > summary": "Targets|Opens the list of nutrients the combo must cover. Untick any you get another way.",
-    "#nuGo": "Build a combo|Works out a set of foods, and how much of each, that covers every ticked target with as little food in total as possible.", "#nuAgain": "Another combo|Draws a different set that also works.", "#nuBack": "Put back|Returns the foods you pressed Leave out on.",
+    "#nuGo": "Build combos|Works out " + SETS + " different sets of foods, with how much of each, where every set covers every ticked target with as little food in total as possible. They appear side by side in one table.", "#nuAgain": "More combos|Adds " + SETS + " more sets as new columns in the table, each steered away from the foods the earlier sets used.", "#nuBack": "Put back|Returns the foods you pressed Leave out on.",
     "#nuDish": "Sort into dishes|Sorts the foods and amounts of this combo into dishes for one day.", "#nuRichGo": "Richest foods|Lists the five foods with the most of each nutrient among those in play.",
-    "#rcScope": "Where|Everywhere lists every recipe. A place, or squares picked on the map, marks which dishes can be made from the foods found there.", "#rcPick": "Mark the place|Click squares on the map to choose the area. Press Use these squares when done.", "#rcOrder": "Order|Sorts the recipes by how many of the essential nutrients each holds any of: dishes with all of them first, then the rest in falling order. Keep them grouped by type (salads, soups and so on) or list them all together.", "#rcOnly": "Only these|Hides the dishes that need a food not found in the place chosen.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
+    "#rcScope": "Where|Everywhere lists every recipe. A place, or squares picked on the map, marks which dishes can be made from the foods found there.", "#rcPick": "Mark the place|Click squares on the map to choose the area. Press Use these squares when done.", "#rcWantSum": "Looking for|Tick the nutrients you want most. The list then shows only the dishes holding some of them, richest first, with each dish\'s share of each. Inside any recipe, the All essential nutrients drop-down has a Look for tick on every row.", "#rcOrder": "Order|Sorts the recipes by how many of the essential nutrients each holds any of: dishes with all of them first, then the rest in falling order. Keep them grouped by type (salads, soups and so on) or list them all together.", "#rcOnly": "Only these|Hides the dishes that need a food not found in the place chosen.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
     "#rcFirst": "Put first|Choose whether familiar dishes or the most nourishing ones come first.",
     "#rcE": "Green light|Use foods that pass as normally eaten.", "#rcS": "Situational green light|Use foods that pass in one situation.", "#rcQ": "Your call|Use foods whose verdict is left to you.",
     "#rcRaw": "Raw only|Hides every dish that needs heat.", 
