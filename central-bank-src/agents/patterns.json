@@ -14,7 +14,10 @@
     {
      "iso3": "GBR",
      "role": "London partner",
-     "note": "Bank of England, HSBC Holdings plc (parent of the 6.1% New York Fed holder), Morgan Grenfell and Brown Shipley."
+     "note": "Bank of England, HSBC Holdings plc (parent of the 6.1% New York Fed holder), Morgan Grenfell and Brown Shipley.",
+     "also": [
+      "foreign parent of a holder"
+     ]
     },
     {
      "iso3": "DEU",
@@ -1742,42 +1745,66 @@
     {
      "iso3": "EMU",
      "role": "Fed standing line",
-     "note": "European Central Bank: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 350 billion / EUR 45 billion)."
+     "note": "European Central Bank: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 350 billion / EUR 45 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "GBR",
      "role": "Fed standing line",
-     "note": "Bank of England: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 350 billion / GBP 40 billion)."
+     "note": "Bank of England: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 350 billion / GBP 40 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "JPN",
      "role": "Fed standing line",
-     "note": "Bank of Japan: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 200 billion / JPY 3.4 trillion)."
+     "note": "Bank of Japan: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 200 billion / JPY 3.4 trillion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "CHE",
      "role": "Fed standing line",
-     "note": "Swiss National Bank: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 150 billion / CHF 17 billion)."
+     "note": "Swiss National Bank: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 150 billion / CHF 17 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "CAN",
      "role": "Fed standing line",
-     "note": "Bank of Canada: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 200 billion)."
+     "note": "Bank of Canada: Fed swap line made standing on 31 Oct 2013. It also has a PBoC line (CNY 200 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "AUS",
      "role": "Fed temporary line only",
-     "note": "Reserve Bank of Australia: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 220 billion / AUD 46 billion)."
+     "note": "Reserve Bank of Australia: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 220 billion / AUD 46 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "BRA",
      "role": "Fed temporary line only",
-     "note": "Banco Central do Brasil: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 190 billion / BRL 157 billion)."
+     "note": "Banco Central do Brasil: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 190 billion / BRL 157 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "KOR",
      "role": "Fed temporary line only",
-     "note": "Bank of Korea: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 400 billion / KRW 70 trillion)."
+     "note": "Bank of Korea: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 400 billion / KRW 70 trillion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "MEX",
@@ -1787,7 +1814,10 @@
     {
      "iso3": "SGP",
      "role": "Fed temporary line only",
-     "note": "Monetary Authority of Singapore: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 300 billion / SGD 65 billion)."
+     "note": "Monetary Authority of Singapore: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 300 billion / SGD 65 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "SWE",
@@ -1807,7 +1837,10 @@
     {
      "iso3": "NZL",
      "role": "Fed temporary line only",
-     "note": "Reserve Bank of New Zealand: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 25 billion)."
+     "note": "Reserve Bank of New Zealand: Fed lines in 2008-2010 and 2020-2021, now expired. It also has a PBoC line (CNY 25 billion).",
+     "also": [
+      "PBoC swap partner"
+     ]
     },
     {
      "iso3": "HKG",
@@ -2718,7 +2751,10 @@
     {
      "iso3": "POL",
      "role": "1989 first mover",
-     "note": "Garriga codes a CBI-raising reform in 1989 (and again 1997)."
+     "note": "Garriga codes a CBI-raising reform in 1989 (and again 1997).",
+     "also": [
+      "post-socialist new law"
+     ]
     },
     {
      "iso3": "ZAF",
@@ -3653,7 +3689,10 @@
     {
      "iso3": "ARG",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1980-1982; fiscal cost 55.1% of GDP. Also a crisis starting 1995 (1994-95 wave)."
+     "note": "Systemic banking crisis 1980-1982; fiscal cost 55.1% of GDP. Also a crisis starting 1995 (1994-95 wave).",
+     "also": [
+      "1994-95 wave"
+     ]
     },
     {
      "iso3": "TCD",
@@ -3668,17 +3707,26 @@
     {
      "iso3": "COL",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1982-1982; fiscal cost 5.0% of GDP. Also a crisis starting 1998 (1997-98 wave)."
+     "note": "Systemic banking crisis 1982-1982; fiscal cost 5.0% of GDP. Also a crisis starting 1998 (1997-98 wave).",
+     "also": [
+      "1997-98 wave"
+     ]
     },
     {
      "iso3": "COD",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1983-1983; fiscal cost not given. Also a crisis starting 1994 (1994-95 wave)."
+     "note": "Systemic banking crisis 1983-1983; fiscal cost not given. Also a crisis starting 1994 (1994-95 wave).",
+     "also": [
+      "1994-95 wave"
+     ]
     },
     {
      "iso3": "ECU",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1982-1986; fiscal cost not given. Also a crisis starting 1998 (1997-98 wave)."
+     "note": "Systemic banking crisis 1982-1986; fiscal cost not given. Also a crisis starting 1998 (1997-98 wave).",
+     "also": [
+      "1997-98 wave"
+     ]
     },
     {
      "iso3": "EGY",
@@ -3708,7 +3756,10 @@
     {
      "iso3": "MEX",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1981-1985; fiscal cost not given. Also a crisis starting 1994 (1994-95 wave)."
+     "note": "Systemic banking crisis 1981-1985; fiscal cost not given. Also a crisis starting 1994 (1994-95 wave).",
+     "also": [
+      "1994-95 wave"
+     ]
     },
     {
      "iso3": "MAR",
@@ -3728,12 +3779,18 @@
     {
      "iso3": "PHL",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1983-1986; fiscal cost 3.0% of GDP. Also a crisis starting 1997 (1997-98 wave)."
+     "note": "Systemic banking crisis 1983-1986; fiscal cost 3.0% of GDP. Also a crisis starting 1997 (1997-98 wave).",
+     "also": [
+      "1997-98 wave"
+     ]
     },
     {
      "iso3": "THA",
      "role": "1980-83 wave",
-     "note": "Systemic banking crisis 1983-1983; fiscal cost 0.7% of GDP. Also a crisis starting 1997 (1997-98 wave)."
+     "note": "Systemic banking crisis 1983-1983; fiscal cost 0.7% of GDP. Also a crisis starting 1997 (1997-98 wave).",
+     "also": [
+      "1997-98 wave"
+     ]
     },
     {
      "iso3": "TUR",
@@ -3818,7 +3875,10 @@
     {
      "iso3": "LVA",
      "role": "1994-95 wave",
-     "note": "Systemic banking crisis 1995-1996; fiscal cost 3.0% of GDP. Also a crisis starting 2008 (2007-08 wave)."
+     "note": "Systemic banking crisis 1995-1996; fiscal cost 3.0% of GDP. Also a crisis starting 2008 (2007-08 wave).",
+     "also": [
+      "2007-08 wave"
+     ]
     },
     {
      "iso3": "LTU",
@@ -3888,7 +3948,10 @@
     {
      "iso3": "RUS",
      "role": "1997-98 wave",
-     "note": "Systemic banking crisis 1998-1998; fiscal cost 6.0% of GDP. Also a crisis starting 2008 (2007-08 wave)."
+     "note": "Systemic banking crisis 1998-1998; fiscal cost 6.0% of GDP. Also a crisis starting 2008 (2007-08 wave).",
+     "also": [
+      "2007-08 wave"
+     ]
     },
     {
      "iso3": "SVK",
@@ -3898,7 +3961,10 @@
     {
      "iso3": "UKR",
      "role": "1997-98 wave",
-     "note": "Systemic banking crisis 1998-1999; fiscal cost 0.0% of GDP. Also a crisis starting 2008 (2007-08 wave)."
+     "note": "Systemic banking crisis 1998-1999; fiscal cost 0.0% of GDP. Also a crisis starting 2008 (2007-08 wave).",
+     "also": [
+      "2007-08 wave"
+     ]
     },
     {
      "iso3": "VNM",
@@ -5603,7 +5669,10 @@
     {
      "iso3": "LBN",
      "role": "Big Four sign-off in a scandal",
-     "note": "EY and Deloitte signed BdL's 2018 accounts with qualifications while a $6.82bn 'seigniorage' asset was booked."
+     "note": "EY and Deloitte signed BdL's 2018 accounts with qualifications while a $6.82bn 'seigniorage' asset was booked.",
+     "also": [
+      "Big Four auditor"
+     ]
     }
    ],
    "links": [
