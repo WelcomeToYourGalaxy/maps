@@ -235,6 +235,7 @@ def main():
         data["W"] = {n: dist[i] for n, i in sorted(idx.items())}
         areas = load("areas.json")
         data["areas"] = {k: [v[0], v[1], ["GB" if c == "UK" else c for c in v[2]]] for k, v in areas.items()}
+        data["CA"] = load("cell_areas.json")   # map squares -> local areas, from make_cell_areas.py
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     block = (START + "\n<style id=\"nutrition-style\">\n" + open(os.path.join(ND, "panel.css"), encoding="utf8").read() + "</style>\n"
              "<script id=\"nutrition-data\" type=\"application/json\">" + blob + "</script>\n"

@@ -48,6 +48,9 @@ function find(ref, o) {
   }
   return { it: first, ok: false, label: alts[0].replace(/^=/, "") };
 }
+// How well a dish covers the nutrients looked for: the average share of their targets, each counted up to 100%.
+function wantScore(nu) { var w = wantList(); if (!w.length) return 0; var s = 0; nu.cov.forEach(function (x) { if (want[x.c]) s += Math.min(100, x.pct); }); return s / w.length; }
+function wantLine(nu) { var w = wantList(); if (!w.length) return ""; return '<span class="rwant">' + nu.cov.filter(function (x) { return want[x.c]; }).map(function (x) { return LAB[x.c][0] + " " + (x.pct > 0 ? api.pctText(x.pct) : "none"); }).join(" · ") + "</span>"; }
 function nutrition(parts) {
   var tot = {}, blank = [];
   parts.forEach(function (p) { if (!p.it) return; var v = prof(p.it); if (v.kcal === undefined && "O".indexOf(p.it.c) < 0) blank.push(p.it.n); Object.keys(v).forEach(function (c) { tot[c] = (tot[c] || 0) + v[c] * p.g / 100; }); });
@@ -57,10 +60,25 @@ function nutrition(parts) {
   var has = cov.filter(function (x) { return x.pct > 0; }).length;
   return { tot: tot, cov: cov, avg: avg, blank: blank, has: has };
 }
+// Nutrients the viewer is looking for (the "Looking for" filter). Empty: no filter.
+var want = {};
+function wantList() { return api.TCODES.filter(function (c) { return want[c]; }); }
+// Every essential nutrient in one dish: amount, daily target, share of the target.
+function allTable(nu) {
+  var by = {}; nu.cov.forEach(function (x) { by[x.c] = x; });
+  var codes = api.TCODES.slice().sort(function (a, b) { return LAB[a][0].localeCompare(LAB[b][0]); });
+  var top = 100; nu.cov.forEach(function (x) { top = Math.max(top, x.pct); });
+  var h = '<details class="nsp rall"><summary>All ' + codes.length + ' essential nutrients in this dish</summary><p class="nnote">Tick <b>Look for</b> on any row this dish is low in, and the list of recipes is filtered to the dishes richest in it.</p><table class="ntab"><thead><tr><th>Nutrient</th><th>Amount</th><th>Daily target</th><th>Reached</th><th></th><th>Look for</th></tr></thead><tbody>';
+  codes.forEach(function (c) {
+    var x = by[c], t = api.target(c), v = nu.tot[c];
+    h += "<tr><td>" + LAB[c][0] + "</td><td>" + (v > 0 ? api.fmt(v) + " " + LAB[c][1] : '<span class="nnote">no figure on record</span>') + "</td><td>" + (t ? api.fmt(t) + " " + LAB[c][1] : "") + "</td><td>" + (v > 0 && t ? api.pctText(x.pct) : "") + "</td><td>" + (v > 0 && t ? api.bar(x.pct, null, null, top) : "") + '</td><td><input type="checkbox" class="rcw" data-c="' + c + '"' + (want[c] ? " checked" : "") + ' aria-label="Look for dishes rich in ' + LAB[c][0] + '"></td></tr>';
+  });
+  return h + "</tbody></table></details>";
+}
 function card(d) {
   var nu = nutrition(d.parts), top = nu.cov.filter(function (x) { return x.pct >= 20; }).sort(function (a, b) { return b.pct - a.pct; }).slice(0, 8);
   var h = '<details class="rcard"' + (d.open ? " open" : "") + '><summary class="rhead"><b>' + esc_(d.n) + '</b><span class="pill ' + (d.k === "raw" ? "E" : "S") + '">' + (d.k === "raw" ? "Raw" : "Cooked") + "</span>" +
-    (d.known ? "" : '<span class="pill Q">Untested mix</span>') + (d.miss.length ? '<span class="pill X">Missing here: ' + esc_(d.miss.join(", ")) + "</span>" : "") + '<span class="rsum">' + d.parts.length + (d.parts.length === 1 ? " food, " : " foods, ") + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal, " + nu.has + " of " + nu.cov.length + " nutrients</span></summary>";
+    (d.known ? "" : '<span class="pill Q">Untested mix</span>') + (d.miss.length ? '<span class="pill X">Missing here: ' + esc_(d.miss.join(", ")) + "</span>" : "") + '<span class="rsum">' + d.parts.length + (d.parts.length === 1 ? " food, " : " foods, ") + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal, " + nu.has + " of " + nu.cov.length + " nutrients</span>" + wantLine(nu) + "</summary>";
   h += '<ul class="rlist">' + d.parts.map(function (p) {
     if (!p.it) return "<li>" + esc_(p.label) + ", " + api.weight(p.g) + " <i>(not on this page)</i></li>";
     return "<li>" + esc_(p.it.n) + (p.it.p && p.it.p.toLowerCase() !== p.it.n.toLowerCase() ? ' <span class="npart">' + esc_(p.it.p) + "</span>" : "") + ", " + api.weight(p.g) + (p.opt ? " (can be left out)" : "") +
@@ -79,8 +97,8 @@ function card(d) {
   h += '<p class="nnote"><b>' + Math.round(nu.tot.kcal || 0).toLocaleString() + " kcal.</b> It holds some of " + nu.has + " of the " + nu.cov.length + " essential nutrients" + (nu.has < nu.cov.length ? " (none on record for: " + nu.cov.filter(function (x) { return !(x.pct > 0); }).map(function (x) { return LAB[x.c][0]; }).join(", ") + ")" : "") + ". Across all daily targets it covers " + Math.round(nu.avg) + "% on average." +
     (top.length ? " Most covered: " + top.map(function (x) { return LAB[x.c][0] + " " + Math.round(x.pct) + "%"; }).join(", ") + "." : "") +
     (nu.blank.length ? " No figures on record for: " + esc_(nu.blank.join(", ")) + ", so the real totals are higher." : "") +
-    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost." : "") + "</p></details>";
-  d.avg = nu.avg; d.has = nu.has; d.html = h; return d;
+    (d.k === "cooked" ? " Cooking kills the microbes on the food, which raises its microbe cost." : "") + "</p>" + allTable(nu) + "</details>";
+  d.avg = nu.avg; d.has = nu.has; d.score = wantScore(nu); d.html = h; return d;
 }
 
 // Fruits whose small seeds are spread through the flesh rather than held in a core or cavity.
@@ -153,6 +171,7 @@ function ruleCard(t) {
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
 sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div class="nform"><label>Where<select id="rcScope"></select></label>' +
   '<label>Or mark the place on the map<button class="btn mini" id="rcPick" type="button">Pick squares on the map</button></label>' +
+  '<details class="ntg" id="rcWantBox"><summary id="rcWantSum">Looking for: any nutrient (tick one or more to filter)</summary><p class="nnote">Tick the nutrients you most want. Only dishes that hold some of them are shown, richest first, and each dish shows its share of each one. <button class="btn mini" id="rcWantClear" type="button">Clear</button></p><div id="rcWant"></div></details>' +
   '<label>Order<select id="rcOrder"><option value="t">By type, most nutrients first within each</option><option value="n">Most nutrients first, all types together</option></select></label>' +
   '<div class="nchk" id="rcOnlyWrap" hidden><label><input type="checkbox" id="rcOnly" checked> Only show the dishes that can be made from what is found there</label></div></div><div id="rcOut"></div></div>';
 $n("info").appendChild(sec);
@@ -165,27 +184,44 @@ $n("rcScope").addEventListener("change", function () { if (this.value === "S" &&
 $n("rcPick").addEventListener("click", function () { api.startPick("recipes"); });
 $n("rcOnly").addEventListener("change", function () { all(); });
 $n("rcOrder").addEventListener("change", function () { all(); });
+$n("rcWant").innerHTML = api.TCODES.slice().sort(function (a, b) { return LAB[a][0].localeCompare(LAB[b][0]); }).map(function (c) { return '<label><input type="checkbox" data-c="' + c + '"> ' + LAB[c][0] + "</label>"; }).join("");
+function setWant(c, on) {
+  if (on) want[c] = 1; else delete want[c];
+  $n("rcWant").querySelectorAll("input").forEach(function (i) { i.checked = !!want[i.dataset.c]; });
+  var w = wantList(); $n("rcWantSum").textContent = w.length ? "Looking for: " + w.map(function (c) { return LAB[c][0]; }).join(", ") : "Looking for: any nutrient (tick one or more to filter)";
+  // Keep open whatever recipes were open.
+  var open = {}; $n("rcOut").querySelectorAll("details.rcard[open]").forEach(function (d) { open[d.querySelector("summary b").textContent] = 1; });
+  all();
+  $n("rcOut").querySelectorAll("details.rcard").forEach(function (d) { if (open[d.querySelector("summary b").textContent]) d.open = true; });
+}
+$n("rcWant").addEventListener("change", function (e) { if (e.target.dataset.c) setWant(e.target.dataset.c, e.target.checked); });
+$n("rcWantClear").addEventListener("click", function () { want = {}; setWant("", false); });
+$n("rcOut").addEventListener("change", function (e) { if (e.target.classList.contains("rcw")) setWant(e.target.dataset.c, e.target.checked); });
+api.pickedBar && $n("rcScope").addEventListener("change", function () { setTimeout(api.pickedBar, 0); });
 function all() {
   var where = $n("rcScope").value, o = Object.assign({}, api.opt, { scope: where, wild: true, st: { E: true, S: true, Q: true } });
   var ks = known(o).map(card), types = R.types || [], can = ks.filter(function (d) { return !d.miss.length; });
   $n("rcOnlyWrap").hidden = !where;
   var placeLine = where ? "<p><b>" + can.length + " of the " + ks.length + " known dishes</b> can be made from what is found in the place chosen, counting only plants that live there without humans needed." + ($n("rcOnly").checked ? " Only those are shown below; untick the box above to see the rest, each marked with what is missing." : " The others are marked with what is missing there.") + "</p>" : "";
   if (where && $n("rcOnly").checked) ks = can;
-  var h = "<p>Every recipe on this page: " + R.dishes.length + " known dishes and " + R.templates.length + " mixes built by rule" + ($n("rcOrder").value === "n" ? "." : ", sorted by type.") + " Known dishes are ones people already make, with anything outside the rules left out. Click a recipe\'s name to open it: it lists its foods, the verdict of each food, the steps, and what the dish covers of a day\'s needs.</p>" +
+  var looking = wantList().length;
+  if (looking) ks = ks.filter(function (d) { return d.score > 0; });
+  var h = "<p>Every recipe on this page: " + R.dishes.length + " known dishes and " + R.templates.length + " mixes built by rule" + ($n("rcOrder").value === "n" || looking ? "." : ", sorted by type.") + " Known dishes are ones people already make, with anything outside the rules left out. Click a recipe\'s name to open it: it lists its foods, the verdict of each food, the steps, and what the dish covers of a day\'s needs.</p>" +
     "<p>Raw dishes follow each fruit\'s own verdict: small seeds that are normally swallowed may stay in where that fruit\'s verdict allows it, and every other seed, stone and pip comes out. Cooking kills seeds, so in a cooked dish every live seed comes out first, and each cooked dish says where that is hard to do. No dish uses onion, garlic, leaves, grains, nuts or spice seeds, because taking them cuts or ends a plant. No dish is fermented.</p>" +
     "<p>After a combo is built, a “Sort this combo into dishes” button appears under it.</p>" +
     "<p>Each recipe’s bar shows how many of the " + api.TCODES.length + " essential nutrients it holds any of, going by the figures on record. Dishes that hold all of them come first, then the rest in falling order. Mixes by rule have no fixed foods, so they have no figures and come last.</p>" + placeLine;
   var by = {}; types.forEach(function (t) { by[t] = []; });
-  var rank = function (a, c) { return ((a.rule ? 1 : 0) - (c.rule ? 1 : 0)) || ((c.has || 0) - (a.has || 0)) || ((c.avg || 0) - (a.avg || 0)) || a.n.localeCompare(c.n); };
-  if ($n("rcOrder").value === "n") {
-    var flat = ks.map(function (d) { return { n: d.n, has: d.has, avg: d.avg, html: d.html }; }).sort(rank);
+  var rank = function (a, c) { return ((a.rule ? 1 : 0) - (c.rule ? 1 : 0)) || (looking ? (c.score || 0) - (a.score || 0) : 0) || ((c.has || 0) - (a.has || 0)) || ((c.avg || 0) - (a.avg || 0)) || a.n.localeCompare(c.n); };
+  if (looking) h += "<p><b>Looking for " + wantList().map(function (c) { return LAB[c][0]; }).join(", ") + ":</b> " + ks.length + (ks.length === 1 ? " dish holds" : " dishes hold") + " some. They are listed all together, richest first, while this filter is on. Mixes by rule have no fixed foods, so they are left out while this filter is on.</p>";
+  if ($n("rcOrder").value === "n" || looking) {
+    var flat = ks.map(function (d) { return { n: d.n, has: d.has, avg: d.avg, score: d.score, html: d.html }; }).sort(rank);
     h += '<p class="rjump"><button class="btn mini" id="rcAll" type="button" data-tip="All recipes|Opens or closes every recipe at once. Click a recipe\'s name to open or close just that one.">Open all recipes</button></p>' +
-      "<h3>Known dishes, most nutrients first</h3>" + flat.map(function (d) { return d.html; }).join("") +
-      "<h3>Mixes by rule</h3>" + R.templates.map(ruleCard).join("");
+      "<h3>Known dishes, " + (looking ? "richest in what you are looking for first" : "most nutrients first") + "</h3>" + flat.map(function (d) { return d.html; }).join("") +
+      (looking ? "" : "<h3>Mixes by rule</h3>" + R.templates.map(ruleCard).join(""));
     $n("rcOut").innerHTML = h; built = true; return;
   }
-  ks.forEach(function (d) { (by[d.t] = by[d.t] || []).push({ n: d.n, raw: d.k === "raw", has: d.has, avg: d.avg, html: d.html }); });
-  R.templates.forEach(function (t) { (by[t.t] = by[t.t] || []).push({ n: t.n, raw: t.k === "raw", html: ruleCard(t), rule: true }); });
+  ks.forEach(function (d) { (by[d.t] = by[d.t] || []).push({ n: d.n, raw: d.k === "raw", has: d.has, avg: d.avg, score: d.score, html: d.html }); });
+  if (!looking) R.templates.forEach(function (t) { (by[t.t] = by[t.t] || []).push({ n: t.n, raw: t.k === "raw", html: ruleCard(t), rule: true }); });
   var order = types.concat(Object.keys(by).filter(function (t) { return types.indexOf(t) < 0; }));
   h += '<p class="rjump"><button class="btn mini" id="rcAll" type="button" data-tip="All recipes|Opens or closes every recipe at once. Click a recipe\'s name to open or close just that one.">Open all recipes</button> Jump to: ' + order.filter(function (t) { return by[t].length; }).map(function (t, i) { return '<a href="#rcT' + i + '">' + esc_(t) + " (" + by[t].length + ")</a>"; }).join(" · ") + "</p>";
   order.filter(function (t) { return by[t].length; }).forEach(function (t, i) {

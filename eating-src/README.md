@@ -252,3 +252,16 @@ figures on record, and shows it on the dish's bar. The Recipes box has an Order 
 dishes first inside each type (the default), or all dishes together, most covered first. Mixes by rule have no fixed
 foods and come last. The calculator's "Animal found" is now a search box with a list of matches (animals, narrower
 groups and broad groups; the hidden `#nuAnimal` select still holds the choice).
+
+## Combos side by side, squares held to the wild test, recipe nutrient filter (added)
+
+- Build combos works out 6 different sets at once and shows them as columns of one table (`grid()` in `panel.js`);
+  More combos adds 6 more. Where no set reaches every target, the first set holds the short targets at the best
+  reachable level and later sets may fall up to 5% further short, so they can differ.
+- Squares picked on the map count a plant only if it is recorded in them and lives wild in a local area they lie in.
+  `nutrition/make_cell_areas.py` writes `cell_areas.json` (which Kew/TDWG level-3 areas each map square touches) from
+  `level3.geojson` in github.com/tdwg/wgsrpd; `apply_nutrition.py` embeds it as `CA`. Whole world counts a plant
+  if it lives wild anywhere. The "Only the foods showing in the foods box" place choice was removed.
+- A bar at the bottom of the map stays while squares are picked, with Change squares and Clear squares.
+- Recipes: every dish has an "All essential nutrients" drop-down (amount, target, share, Look for tick), and a
+  "Looking for" filter shows only dishes holding the ticked nutrients, richest first.
