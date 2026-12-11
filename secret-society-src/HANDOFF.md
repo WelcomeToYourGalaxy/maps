@@ -15,6 +15,57 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 10 December 2026 — coverage re-measured, global summary box, ruling 23 (owner)
+
+**Coverage figures rebuilt (owner asked for a more accurate method).** The line now reads "Shows about
+10% of published cases and 75% of major ones", both computed in `build.py` from `data/coverage.json`.
+Both exclude places that publish nothing and episodes recorded only once in a local court file or paper
+(owner's instruction).
+- *Major (75%)*: the blind first-look share. Each benchmark item now carries `first` (what the map held
+  when the list was first checked, read from git history by comparing each covering case's title/url
+  with `cases.json` at the list's first commit) and `out: unnamed|fails` for items that can never be
+  matched or failed the test (32 items; no longer counted against the map). Blind: 170 of 231 (74%);
+  82% on US/UK enforcement lists, 66% on the rest. The old 85%/97% "now" share is inflated by research
+  aimed at those lists' gaps and is kept only as `pct_now`. **A new list must get `first` filled at the
+  moment it is added, before any gap is worked.** Transparency International's "25 scandals" list was
+  added blind on 10 December: 10 of 10 in-test items already held, 15 outside the test.
+- *Published (10%)*: median of six national counts in `coverage.json` → `national.samples` (Italy
+  dissolutions to 2018, Colombian parapolítica convictions, US espionage convictions, Estonian
+  convictions, Taiwan 2024 prosecutions, Spain's political-corruption case list). Range 3–19%. Spain's
+  in-test total (68 of 136) is estimated from a 30-entry random sample: refine it if Spain is worked.
+  Registers whose items are not cases (membership lists, decrees) or whose units cannot be matched are
+  listed in `national.left_out` and excluded.
+
+**Global summary box** (top centre, opens in the detail box), like the central bank map's: prose in
+`data/global_summary.json`, figures in `{braces}` filled by `global_summary()` in `build.py`. World
+shares come from `field_estimate.json` only, never from the map's counts. Edit the prose there.
+
+**Patterns box note** added: "These patterns aim to cover the major currents of infiltration worldwide."
+Measured before adding it: 83.5% of the map's cases sit in at least one pattern; every `inf` class ≥72%
+and every `bk` class ≥64%. The largest uncovered block is `corp → company` (328 cases, mostly bribes to
+staff of state-owned companies and public hospitals), then `crime → company` (114). A pattern for the
+first would lift coverage most; it overlaps the open "network operating through a state company's own
+paperwork" decision.
+
+**Ruling 23 (owner): a missing small fact no longer blocks a record** — BRIEF5 rule 5b. Small: conduct
+year, later outcome, exact seat, a sum, an individual's name where the body and kind of payer are named.
+Still blocking: the outside party, the body, the act, and a source carrying them. Leads freed in
+`data/candidates.json` (read before writing; not all will pass the test): round9-a13_gaps-bd9409725de1,
+round9-a5_balkans-be03635d0549, round9-a6_latam-38e0d922b7b8, round9-a7_ports-3b36a72d2fa4,
+round9-b3_courts_asia-7aca53fa9375, round9-c1_brazil_legis-26d42c60db46,
+round9-c3_courts_sasia-6f0fbeb01c3e, round10-d3_corp_company-295f6c583972,
+round10-d4_ukraine_ee-c2845513ca14; plus the three Italian cases in round 12's notes (Petrol-mafie/Max
+Petroli, Propaggine/Alvaro, Misericordia di Isola Capo Rizzuto) and the Petrobras records round 40 held
+back for conduct years and later outcomes.
+
+**Names on membership and dismissal lists** (owner asked about bulk adding): each name fails the test
+on its own, because no act from a post is shown for that person. The only honest bulk route is a separate
+"named on a list" layer, not counted as cases, stating only what the list says. Of the four big lists,
+only P2 (962 names, published by the Italian parliament) is public by name. The Stasi West German
+sources are not published as a name list, the freemason police returns withheld names, and Turkey's
+decree dismissals are a government accusation the Venice Commission found carried no per-person
+evidence — publishing those names as infiltrators would repeat it. Not built; awaiting the owner.
+
 ## ROUND 40, 9 December 2026 — 39 merged, deviation 9.0 -> 8.8
 
 **Nine scopes, 42 written, 3 failed review.** Fails: a Rio councillor's pact with a militia chief whose

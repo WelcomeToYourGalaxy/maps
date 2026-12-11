@@ -78,26 +78,46 @@ def about(data):
     if cov.get('overall'):
         o = cov['overall']
         a('<h2>How much of the subject this map shows</h2>')
-        a('<p>Two figures, because the answer depends on which cases are being counted.</p>')
-        a('<p><b>All cases: roughly %s to %s per cent.</b> That is a judgement, not a measurement, and it will stay one. %s</p>'
-          % (o.get('lo'), o.get('hi'), H.escape(o.get('basis') or '')))
-        mj = cov.get('major')
+        mj, nt = cov.get('major'), cov.get('national')
+        a('<p>Two figures, both measured against what has been published, in places that publish. Two things are left out of both '
+          'on purpose. Places whose courts and press publish nothing leave nothing to check against, so a share of them cannot be '
+          'measured. And an episode recorded only once &mdash; a single procurement officer, one town council, one police station, '
+          'in one court file or one local paper &mdash; is far more common than a big case and far harder to find, so counting it '
+          'would make the figure a guess again.</p>')
+        if nt:
+            a('<p><b>Published cases: about %s per cent.</b> %s Six such counts are used. The share inside each runs from %s to %s per cent, '
+              'and the middle of them, %s per cent, is the figure shown. The lowest is Spain, whose cases are recorded in Spanish and which '
+              'the research rounds have barely reached; the highest is Italy, where the dissolution decrees have been worked through on purpose. '
+              'Counts of people rather than cases understate the map a little, because one case can cover a ring of several.</p>'
+              % (nt.get('about'), H.escape(nt.get('what') or ''), round(nt.get('lo')), round(nt.get('hi')), round(nt.get('median'))))
+            a('<table class="cov"><tr><th>National count</th><th>Total</th><th>On this map</th><th>Share</th></tr>')
+            for r in nt.get('samples', []):
+                sub = 'Counts %s. Published by %s.' % (H.escape(r.get('units') or ''), H.escape(r.get('pub') or ''))
+                if r.get('note'):
+                    sub += ' Note: %s.' % H.escape(r['note'])
+                a('<tr><td>%s<br><span class="mute">%s</span></td><td>%s</td><td>%s</td><td>%s%%</td></tr>'
+                  % (H.escape(r['name']), sub, r.get('total'), r.get('on'), r.get('pct')))
+            a('</table>')
+            if nt.get('left_out'):
+                a('<p class="mute">Left out of this figure: %s</p>' % H.escape(nt['left_out']))
         if mj:
-            a('<p><b>Major cases only: %s per cent</b> (%s of %s). That one is counted, not judged. '
-              'Other people have published %s lists that name the big cases one by one &mdash; the largest foreign-bribery '
-              'settlements, the arms-trade case files, a state-capture inquiry\'s volumes &mdash; and every item on them was '
-              'looked for in the case file, with the result set out list by list further down this page. Items a '
-              'publisher included that fall outside this map\'s subject are not counted against it. Of the %s named '
-              'cases the map does not show, most are either ones the publisher never named, so there is nothing to '
-              'match them to, or ones that were researched and then ruled out because no outside party was shown '
-              'inside an institution.</p>'
-              % (mj.get('pct'), mj.get('on'), mj.get('tested'), mj.get('lists'),
-                 (mj.get('tested') or 0) - (mj.get('on') or 0)))
+            sp = mj.get('split') or {}
+            a('<p><b>Major cases: about %s per cent.</b> Other people have published %s lists that name the big cases one by one '
+              '&mdash; the largest foreign-bribery settlements, the arms-trade case files, national settlement registers in France, '
+              'Brazil, the Netherlands, Germany and Switzerland, and Transparency International\'s own choice of the most famous scandals. '
+              'When each list was first checked, before any research was aimed at it, the map already held %s of their %s cases, %s per cent%s. '
+              'Research on those lists\' gaps has since taken the map to %s of the same %s, %s per cent. That higher share is true of those '
+              'lists and of nothing else: research aimed at a list fills that list, so it cannot say how much of the lists nobody has checked '
+              'the map holds. The first share can, which is why it is the one shown. Not counted: %s cases the publisher never named, so there '
+              'is nothing to match them to, and %s that were researched and found not to be infiltration, because no outside party was '
+              'shown inside an institution.</p>'
+              % (mj.get('about'), mj.get('lists'), mj.get('blind_on'), mj.get('blind_of'), mj.get('pct'),
+                 (' (%s per cent on American and British enforcement lists, %s per cent on lists from other countries)'
+                  % (sp['anglo']['pct'], sp['other']['pct'])) if sp.get('anglo') and sp.get('other') else '',
+                 mj.get('on'), mj.get('tested'), mj.get('pct_now'), mj.get('unnamed'), mj.get('fails')))
             a('<p>The gap between the two figures is the shape of what is missing. A big case is prosecuted in several '
-              'countries, written about for years and often listed by someone, so it is hard to miss. A small one '
-              '&mdash; a single procurement officer, one town council, one police station &mdash; exists in a single court '
-              'file or one local newspaper, in whatever language that court works in, and there are far more of those '
-              'than of the big ones.</p>')
+              'countries, written about for years and often listed by someone, so it is hard to miss. The published record below '
+              'that level is much larger, mostly in the language of the court that heard it, and that is where the map is thin.</p>')
         if cov.get('registers'):
             a('<p>Parts of the subject have been counted, though, by the body that dealt with them: a parliament counts the councils dissolved for mafia infiltration, a security agency counts the people it prosecuted for spying, an inquiry counts everyone it told prosecutors to charge. Each row below is one of those counts, with the total its publisher states and a link to the page it was read on. Beside it is the number of cases this map carries inside the same scope, worked out from the case file each time the map is built, and the share that makes.</p>')
             a('<p class="warn">The share is not a score to drive up. Most of these registers count people, companies or decrees rather than episodes: Turkey dismissed 125,678 public servants by decree, and one case on this map covers the purge; Italy has dissolved 298 local administrations, and one case covers 402 of them. A low share can mean the map is thin there, or it can mean one case stands for the whole register. The scope and what each one counts are given so the two can be told apart. Nothing is calculated across the rows: a count of people and a count of enforcement actions do not add up to anything.</p>')
