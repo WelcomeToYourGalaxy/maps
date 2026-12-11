@@ -26,6 +26,8 @@ by_url = {t: collections.defaultdict(list) for t in ARR}
 for t, a in ARR.items():
     for i, r in enumerate(a):
         by_url[t][r.get("source_url")].append(i)
+        # round 83: a record merged from a duplicate keeps the duplicate's source in more_src
+        for m in r.get("more_src", []): by_url[t][m.get("u")].append(i)
 
 fixed = unresolved = ok = 0
 problems = []
@@ -34,7 +36,7 @@ for l in par["links"]:
     a = ARR.get(t)
     if a is None or i is None:
         continue
-    if 0 <= i < len(a) and a[i].get("source_url") == url:
+    if 0 <= i < len(a) and (a[i].get("source_url") == url or url in [m.get("u") for m in a[i].get("more_src", [])]):
         ok += 1
         continue
     cands = by_url[t].get(url, [])

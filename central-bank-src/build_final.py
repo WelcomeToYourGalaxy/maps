@@ -291,7 +291,9 @@ PRESS = {k: v["band"] for k, v in (PF.get("countries") or {}).items()}
 PRESSMETA = {"bands": PF.get("bands", {}), "source_title": PF.get("source_title", ""), "source_url": PF.get("source_url", "")}
 # Round 82: one writeup for the whole globe, opened from the box at the top of the map.
 GSUM = json.load(open("/root/cb/agents/global_summary.json", encoding="utf-8")) if os.path.exists("/root/cb/agents/global_summary.json") else None
-D = {"XSHAPE": XSHAPE, "GSUM": GSUM, "WR": WR, "PAT": PAT, "SUS": SUS, "NET": NET, "CC": CC, "RD": RD, "P": P, "U": U, "UM": UM, "CUR": CUR, "SW": SW, "EV": EV, "ARR": ARR, "REG": REG, "QL": QL, "HUB": HUB, "META": META, "ABOUT": ABOUT, "PRESS": PRESS, "PRESSM": PRESSMETA}
+# Round 83: how complete each row is, shown under the title (agents/coverage_now.json, from coverage.py)
+COV = json.load(open("/root/cb/agents/coverage_now.json", encoding="utf-8")) if os.path.exists("/root/cb/agents/coverage_now.json") else None
+D = {"COV": COV, "XSHAPE": XSHAPE, "GSUM": GSUM, "WR": WR, "PAT": PAT, "SUS": SUS, "NET": NET, "CC": CC, "RD": RD, "P": P, "U": U, "UM": UM, "CUR": CUR, "SW": SW, "EV": EV, "ARR": ARR, "REG": REG, "QL": QL, "HUB": HUB, "META": META, "ABOUT": ABOUT, "PRESS": PRESS, "PRESSM": PRESSMETA}
 data_js = "const D = " + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";"
 tpl = open("/root/cb/template.html").read()
 out = tpl.replace("/*__PLATE__*/", open("/root/cb/plate.js").read()).replace("/*__DATA__*/", data_js) \

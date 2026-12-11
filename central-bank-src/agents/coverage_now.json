@@ -1,0 +1,15 @@
+{
+ "as_of": "10 December 2026",
+ "note": "Round 83. How much of each row the map has filled, as a share of the central banks that could hold such a record at all (192 central banks that can be researched, or the narrower group named on the row). Taken from agents/work/coverage.py; rerun it and update these figures whenever records are added.",
+ "rows": [
+  ["Governor removals and pressure", 95, "183 of 192 central banks"],
+  ["External auditors", 93, "178 of 192"],
+  ["Corruption cases", 91, "175 of 192"],
+  ["Revolving door", 90, "172 of 192"],
+  ["Banknote printers", 88, "169 of 192"],
+  ["Outside reserve managers", 62, "90 of about 144 that use them"],
+  ["Gold custodians", 51, "56 of 109 that hold gold"],
+  ["Swap lines", 51, "97 of 192"],
+  ["Named shareholders", 100, "9 of 9 that have outside shareholders"]
+ ]
+}

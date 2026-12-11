@@ -1969,19 +1969,6 @@
    "iso3": "LBY",
    "country": "Libya",
    "central_bank": "Central Bank of Libya",
-   "category": "conflict of interest",
-   "years": "2020",
-   "people": "Saddek Elkaber (governor)",
-   "summary": "Global Witness reported that most Libyan letters of credit enter the international system through ABC International Bank in London, a commercial bank indirectly owned by the central bank and chaired by Governor Saddek Elkaber. It called this a clear conflict of interest, given his authority over letters of credit and anti-money-laundering rules. It built a database of nearly $2.5bn of letters of credit over 13 weeks in 2020 and said sources described mispricing, laundering and procurement fraud; the page reports no official finding of fraud.",
-   "status": "alleged",
-   "source_title": "Global Witness reveals fraudulent Libyan Letters of Credit money entering international financial system via London (Global Witness)",
-   "source_url": "https://globalwitness.org/en/press-releases/global-witness-reveals-fraudulent-libyan-letters-credit-money-entering-international-financial-system-london",
-   "weak_source": false
-  },
-  {
-   "iso3": "LBY",
-   "country": "Libya",
-   "central_bank": "Central Bank of Libya",
    "category": "theft or fraud",
    "years": "2022",
    "people": "Ali al-Hibri (deputy governor); Saddek Elkaber (governor, complainant)",
@@ -2173,19 +2160,6 @@
    "status": "convicted",
    "source_title": "\"Rare Coins Are Valuable\"... Former Bank of Korea Employee Sentenced for Embezzling Coins (Asia Economy)",
    "source_url": "https://www.asiae.co.kr/en/article/2023060719550716759",
-   "weak_source": false
-  },
-  {
-   "iso3": "NZL",
-   "country": "New Zealand",
-   "central_bank": "Reserve Bank of New Zealand",
-   "category": "leaked decisions",
-   "years": "2016",
-   "people": "news media staff (unnamed), not Reserve Bank staff",
-   "summary": "Information on the March Official Cash Rate cut was shared from the bank's media lock-up on 10 March and passed to an economics blogger before the official release. An independent investigation by Deloitte's forensic unit traced the leak to a Newshub Mediaworks reporter. The Reserve Bank ended embargoed lock-ups for news media and analysts.",
-   "status": "official finding",
-   "source_title": "Reserve Bank takes action after investigation confirms leak (Reserve Bank of New Zealand)",
-   "source_url": "https://www.rbnz.govt.nz/news-and-events/news/2016/04/reserve-bank-takes-action-after-investigation-confirms-leak",
    "weak_source": false
   },
   {
@@ -2464,19 +2438,6 @@
    "weak_source": false
   },
   {
-   "iso3": "IRN",
-   "country": "Iran",
-   "central_bank": "Central Bank of the Islamic Republic of Iran",
-   "category": "money laundering",
-   "years": "2020",
-   "people": "Three Future Bank officials (unnamed)",
-   "summary": "Asharq Al-Awsat reported in November 2020 that Bahrain's High Criminal Court fined the Central Bank of Iran and other Iran-owned banks, including Future Bank, BD 1 million each, and jailed three Future Bank officials for five years. Prosecutors said the Central Bank of Iran planned to launder billions of dollars through Future Bank, which handled suspicious SWIFT transfers favoring Iranian entities, mainly the central bank, without reporting them.",
-   "status": "convicted",
-   "source_title": "Bahraini Court Fines Central Bank of Iran in Money Laundering Case (Asharq Al-Awsat)",
-   "source_url": "https://english.aawsat.com/home/article/2608601/bahraini-court-fines-central-bank-iran-money-laundering-case",
-   "weak_source": false
-  },
-  {
    "iso3": "CIV",
    "country": "Côte d'Ivoire",
    "central_bank": "BCEAO (Abidjan)",
@@ -2589,13 +2550,22 @@
    "country": "Iran",
    "central_bank": "Central Bank of Iran",
    "category": "money laundering conviction upheld",
-   "years": "2021",
+   "years": "2020-2021",
    "people": "Central Bank of Iran (as a convicted party); six unnamed Future Bank officials; Wael Bualai (Bahrain attorney general)",
-   "summary": "Each convicted party, including the Central Bank of Iran, was fined one million Bahraini dinars; five Future Bank officials received 10-year prison sentences and a sixth five years. The court upheld confiscation of remittances estimated at $184 million, 967 million euros, 53 million dirhams and 235 billion Iranian riyals. The report was updated 2 November 2021.",
+   "summary": "Asharq Al-Awsat reported in November 2020 that Bahrain's High Criminal Court fined the Central Bank of Iran and other Iran-owned banks, including Future Bank, BD 1 million each, and jailed three Future Bank officials for five years. Prosecutors said the Central Bank of Iran planned to launder billions of dollars through Future Bank, which handled suspicious SWIFT transfers favoring Iranian entities, mainly the central bank, without reporting them. On appeal: Each convicted party, including the Central Bank of Iran, was fined one million Bahraini dinars; five Future Bank officials received 10-year prison sentences and a sixth five years. The court upheld confiscation of remittances estimated at $184 million, 967 million euros, 53 million dirhams and 235 billion Iranian riyals. The report was updated 2 November 2021.",
    "status": "convicted",
    "source_title": "Bahrain top court upholds money laundering conviction against Central Bank of Iran (Gulf News)",
    "source_url": "https://gulfnews.com/amp/world/gulf/bahrain/bahrain-top-court-upholds-money-laundering-conviction-against-central-bank-of-iran-1.83377872",
-   "weak_source": false
+   "weak_source": false,
+   "more_src": [
+    {
+     "t": "Bahraini Court Fines Central Bank of Iran in Money Laundering Case (Asharq Al-Awsat)",
+     "u": "https://english.aawsat.com/home/article/2608601/bahraini-court-fines-central-bank-iran-money-laundering-case"
+    }
+   ],
+   "merged_from": [
+    "the Bahraini money-laundering conviction of the Central Bank of Iran, filed once at first instance and once when it was upheld"
+   ]
   },
   {
    "iso3": "EST",
@@ -2662,19 +2632,6 @@
    "status": "official finding",
    "source_title": "Colman report knocks T&T Central Bank in Clico, HCU fiasco (Stabroek News)",
    "source_url": "https://stabroeknews.com/2016/06/23/news/regional/colman-report-knocks-tt-central-bank-clico-hcu-fiasco",
-   "weak_source": false
-  },
-  {
-   "iso3": "SWZ",
-   "country": "Eswatini",
-   "central_bank": "Central Bank of Eswatini",
-   "category": "licensing decision overridden by political pressure",
-   "years": "2017-2022",
-   "people": "Majozi Sithole (governor); Martin Dlamini (finance minister); Manqoba Khumalo (minister of commerce, industry and trade)",
-   "summary": "The Central Bank of Eswatini rejected Farmers Bank's commercial banking licence application in late 2017, then granted it after a royal command in September 2018. Governor Majozi Sithole said he was given a royal command to attend a 14 July 2017 meeting about the bank, and in May 2018 finance minister Martin Dlamini told the central bank the king had ordered an investigation into its reluctance to license it. The central bank revoked the licence on 5 October 2020 over the unexplained source of the seed capital, commerce minister Manqoba Khumalo ruled in December 2020 that the bank should keep it, and the central bank reinstated it in January 2021 while objecting to procedural improprieties.",
-   "status": "official finding",
-   "source_title": "The central bank in a tiny African country tried to block a suspicious banking venture. Then the king's allies intervened. (ICIJ, Swazi Secrets)",
-   "source_url": "https://www.icij.org/investigations/swazi-secrets/eswatini-farmers-bank-rijkenberg-belumbu/",
    "weak_source": false
   },
   {
@@ -2874,7 +2831,16 @@
    "status": "alleged",
    "source_title": "Discredited (Global Witness)",
    "source_url": "https://www.globalwitness.org/en/campaigns/natural-resource-governance/discredited/",
-   "weak_source": false
+   "weak_source": false,
+   "more_src": [
+    {
+     "t": "Global Witness reveals fraudulent Libyan Letters of Credit money entering international financial system via London (Global Witness)",
+     "u": "https://globalwitness.org/en/press-releases/global-witness-reveals-fraudulent-libyan-letters-credit-money-entering-international-financial-system-london"
+    }
+   ],
+   "merged_from": [
+    "the same Global Witness investigation of the governor's London chairmanship, filed from its press release and its report"
+   ]
   },
   {
    "iso3": "URY",
@@ -2978,7 +2944,16 @@
    "status": "official finding",
    "source_title": "Swazi Secrets part 3: How to capture a bank (Financial Mail / amaBhungane and Finance Uncovered)",
    "source_url": "https://fm.co.za/features/2024-04-17-swazi-secrets-part-3-how-to-capture-a-bank/",
-   "weak_source": false
+   "weak_source": false,
+   "more_src": [
+    {
+     "t": "The central bank in a tiny African country tried to block a suspicious banking venture. Then the king's allies intervened. (ICIJ, Swazi Secrets)",
+     "u": "https://www.icij.org/investigations/swazi-secrets/eswatini-farmers-bank-rijkenberg-belumbu/"
+    }
+   ],
+   "merged_from": [
+    "the Farmers Bank licence, filed once from ICIJ and once from Financial Mail"
+   ]
   },
   {
    "iso3": "THA",
@@ -3052,11 +3027,20 @@
    "category": "leak of a policy decision",
    "years": "2016",
    "people": "A Mediaworks journalist in the RBNZ media lockup (unnamed); Michael Reddell (former RBNZ employee who runs a blog); Graeme Wheeler (governor)",
-   "summary": "Deloitte, engaged by the Reserve Bank of New Zealand on 11 March 2016 and reporting on 12 April 2016, found the source of the leak of the 10 March 2016 Official Cash Rate decision was a Mediaworks employee. A Mediaworks journalist in the media lockup emailed a draft story out of the lockup room without RBNZ approval shortly before 8am; another Mediaworks employee who overheard colleagues discussing the rate drop emailed Michael Reddell at 8.04am, ahead of the 9am announcement, and Reddell did not notify the RBNZ until 9.08am. Mediaworks self-reported on 5 April 2016. Deloitte judged the Minister of Finance's office unlikely to be the source.",
+   "summary": "Deloitte, engaged by the Reserve Bank of New Zealand on 11 March 2016 and reporting on 12 April 2016, found the source of the leak of the 10 March 2016 Official Cash Rate decision was a Mediaworks employee. A Mediaworks journalist in the media lockup emailed a draft story out of the lockup room without RBNZ approval shortly before 8am; another Mediaworks employee who overheard colleagues discussing the rate drop emailed Michael Reddell at 8.04am, ahead of the 9am announcement, and Reddell did not notify the RBNZ until 9.08am. Mediaworks self-reported on 5 April 2016. Deloitte judged the Minister of Finance's office unlikely to be the source. The Reserve Bank then ended embargoed lock-ups for news media and analysts.",
    "status": "official finding",
    "source_title": "Report on the investigation into the OCR leak (Deloitte, for the Reserve Bank of New Zealand)",
    "source_url": "https://www.interest.co.nz/sites/default/files/embedded_images/OCR%20leak%20report.pdf",
-   "weak_source": false
+   "weak_source": false,
+   "more_src": [
+    {
+     "t": "Reserve Bank takes action after investigation confirms leak (Reserve Bank of New Zealand)",
+     "u": "https://www.rbnz.govt.nz/news-and-events/news/2016/04/reserve-bank-takes-action-after-investigation-confirms-leak"
+    }
+   ],
+   "merged_from": [
+    "the March 2016 cash-rate leak, filed once from the bank's statement and once from Deloitte's report"
+   ]
   },
   {
    "iso3": "MAC",
@@ -5043,19 +5027,6 @@
    "move": "from Fed chairman to senior adviser at Deutsche Bank"
   },
   {
-   "iso3": "USA",
-   "country": "United States",
-   "central_bank": "Federal Reserve",
-   "years": "1984-2008",
-   "people": "Roger W. Ferguson Jr. (Fed vice chairman, October 1999 to April 2006)",
-   "summary": "Ferguson's Federal Reserve History biography states he became a partner at McKinsey & Company in 1984, was appointed Fed vice chairman on October 5, 1999 and resigned from the Board on April 28, 2006. It states he became chairman of Swiss Re America Holding Corporation and a member of Swiss Re's executive board, and in 2008 became president and chief executive of TIAA-CREF. No ethics finding is recorded.",
-   "status": "career move, no finding",
-   "source_title": "Roger W. Ferguson, Jr. (Federal Reserve History)",
-   "source_url": "https://www.federalreservehistory.org/people/roger-w-ferguson-jr",
-   "weak_source": false,
-   "move": "from McKinsey partner (until 1987), later Fed vice chairman, then Swiss Re executive board and TIAA-CREF chief executive"
-  },
-  {
    "iso3": "EMU",
    "country": "Euro area",
    "central_bank": "European Central Bank",
@@ -6781,7 +6752,11 @@
    "source_title": "Roger W. Ferguson Jr. (Federal Reserve History)",
    "source_url": "https://www.federalreservehistory.org/people/roger-w-ferguson-jr",
    "weak_source": false,
-   "move": "Board of Governors vice chairmanship to Swiss Re America Holding Corporation chairman, then CEO of TIAA-CREF"
+   "move": "Board of Governors vice chairmanship to Swiss Re America Holding Corporation chairman, then CEO of TIAA-CREF",
+   "more_src": [],
+   "merged_from": [
+    "Roger Ferguson's move to Swiss Re and TIAA-CREF, filed twice from the same Federal Reserve History page"
+   ]
   },
   {
    "iso3": "USA",
@@ -7109,19 +7084,6 @@
    "source_url": "https://www.montevideo.com.uy/Noticias/-Compromiso-de-mantener-inflacion-baja--Guillermo-Tolosa-confirmo-que-presidira-el-BCU-uc909828",
    "weak_source": false,
    "move": "from economist at the IMF; consultant at Oxford Economics at International Monetary Fund; Oxford Economics to President (president-designate at the time of the article)"
-  },
-  {
-   "iso3": "ALB",
-   "country": "Albania",
-   "central_bank": "Bank of Albania",
-   "years": "since 5 February 2015; re-elected for a second term on 24 February 2022",
-   "people": "Gent Sejko (Governor and Chairman of the Supervisory Council, since 5 February 2015; re-elected for a second term on 24 February 2022)",
-   "summary": "The Bank of Albania's own page for its Governor says Gent Sejko has been Governor and Chairman of the Supervisory Council since 5 February 2015, and was re-elected for a second term on 24 February 2022. The same page says that immediately before that appointment he was Deputy General Manager of Societe Generale Albania, a commercial bank, without giving years. It also lists earlier senior posts at the National Commercial Bank, the American Bank of Albania and Raiffeisen Bank, and advisory or managerial roles at international auditing firms operating in Albania, again without years.",
-   "status": "career move, no finding",
-   "source_title": "Mr. Gent Sejko, Governor of the Bank of Albania",
-   "source_url": "https://bankofalbania.org/About_the_Bank/Organizational_Structure/BoA_Supervisory_Council/Mr_Gent_Sejko_Governor_of_the_Bank_of_Albania.html",
-   "weak_source": false,
-   "move": "from Deputy General Manager at Societe Generale Albania to Governor and Chairman of the Supervisory Council"
   },
   {
    "iso3": "MDA",
@@ -7487,7 +7449,11 @@
    "source_title": "Ibrahim L. Stevens (Africa Finance and Trade Initiative, George Washington University)",
    "source_url": "https://africafinancetrade.gwu.edu/node/281",
    "weak_source": false,
-   "public_move": true
+   "public_move": true,
+   "more_src": [],
+   "merged_from": [
+    "Ibrahim Stevens's Bank of England secondment, filed twice from the same GWU profile"
+   ]
   },
   {
    "iso3": "BLZ",
@@ -7700,20 +7666,6 @@
    "public_move": true
   },
   {
-   "iso3": "SLE",
-   "country": "Sierra Leone",
-   "central_bank": "Bank of Sierra Leone",
-   "years": "2008-2023",
-   "people": "Dr Ibrahim L. Stevens (Governor; previously Deputy Governor and Director of Research)",
-   "move": "from about a decade at the Bank of England, on secondment, to Director of Research at the Bank of Sierra Leone 2008-2010 ; from the London School of Economics International Growth Centre and macroeconomic advisory work for Rwanda's Ministry of Finance to Deputy Governor of the Bank of Sierra Leone in July 2014",
-   "summary": "The George Washington University Africa Finance and Trade profile of Dr Ibrahim L. Stevens states that he spent about a decade at the Bank of England working on financial stability and monetary analysis and as senior adviser at its Centre for Central Banking Studies, served as Director of Research at the Bank of Sierra Leone from 2008 to 2010 on secondment from the Bank of England, was Country Programme Director at the London School of Economics International Growth Centre, macroeconomic adviser to Rwanda's Ministry of Finance and Economic Development and head of a German International Cooperation funded project, was appointed Deputy Governor in July 2014 and reappointed for a second five-year term in 2019, became First Deputy Governor under the Bank of Sierra Leone Act 2019 and has been Governor since November 2023; every outside employer named is a central bank, a ministry, a university programme or a donor agency, so no private firm is involved and this is recorded as a public move.",
-   "status": "career move, no finding",
-   "source_title": "Ibrahim L. Stevens - GWU Africa Finance and Trade Initiative",
-   "source_url": "https://africafinancetrade.gwu.edu/node/281",
-   "weak_source": false,
-   "public_move": true
-  },
-  {
    "iso3": "ALB",
    "country": "Albania",
    "central_bank": "Bank of Albania",
@@ -7725,7 +7677,16 @@
    "source_title": "Mr. Gent Sejko, Governor of the Bank of Albania",
    "source_url": "https://www.bankofalbania.org/About_the_Bank/Organizational_Structure/BoA_Supervisory_Council/Mr_Gent_Sejko_Governor_of_the_Bank_of_Albania.html",
    "weak_source": false,
-   "public_move": false
+   "public_move": false,
+   "more_src": [
+    {
+     "t": "Mr. Gent Sejko, Governor of the Bank of Albania",
+     "u": "https://bankofalbania.org/About_the_Bank/Organizational_Structure/BoA_Supervisory_Council/Mr_Gent_Sejko_Governor_of_the_Bank_of_Albania.html"
+    }
+   ],
+   "merged_from": [
+    "Gent Sejko's move from Societe Generale Albania, filed twice from the Bank of Albania's own page"
+   ]
   },
   {
    "iso3": "GUY",

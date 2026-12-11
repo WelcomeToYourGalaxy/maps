@@ -120,15 +120,6 @@
   {
    "iso3": "LBY",
    "country": "Libya",
-   "date": "2024-08-18",
-   "kind": "dismissal",
-   "summary": "The Tripoli-based Presidential Council issued a decree replacing Central Bank of Libya governor Sadiq al-Kabir, in post since October 2011, with former deputy governor Mohamed Abdul Salam al-Shukri.",
-   "source_title": "Libya's presidential council replaces central bank governor (Arise News, 19 Aug 2024)",
-   "source_url": "https://arise.tv/libyas-presidential-council-replaces-central-bank-governor"
-  },
-  {
-   "iso3": "LBY",
-   "country": "Libya",
    "date": "2024-08-26",
    "kind": "seizure",
    "summary": "Prime Minister Abdul Hamid Dbeibah's government sent a delegation to take over the governor's office; al-Kabir said he and other senior staff fled the country because of militia threats, and banking operations were suspended.",
@@ -827,7 +818,16 @@
    "kind": "resignation under pressure",
    "summary": "Dorin Dragutanu announced his resignation as governor of the National Bank of Moldova after criticism for failing to prevent about $1 billion disappearing from three Moldovan banks in 2014. He said he was resigning because of pressure from some politicians and denied responsibility, saying he had repeatedly warned authorities. President Nicolae Timofti and Prime Minister Valeriu Strelet had both said he should be removed.",
    "source_title": "Moldovan Central Bank Governor Resigns (RFE/RL)",
-   "source_url": "https://www.rferl.org/a/27260660.html"
+   "source_url": "https://www.rferl.org/a/27260660.html",
+   "more_src": [
+    {
+     "t": "Moldova's central bank governor quits after protest over $1.5 bln which disappeared from banks (Fox News / Associated Press)",
+     "u": "https://www.foxnews.com/world/moldovas-central-bank-governor-quits-after-protest-over-1-5-bln-which-disappeared-from-banks"
+    }
+   ],
+   "merged_from": [
+    "Dorin Dragutanu's resignation on 21 September 2015, filed twice from two news reports"
+   ]
   },
   {
    "iso3": "KGZ",
@@ -987,17 +987,16 @@
    "summary": "The Associated Press, carried by ABC News, reported that Libya's Tripoli-based presidential council, allied with Prime Minister Abdul Hamid Dbeibah's government, issued a decree firing Sadiq al-Kabir as governor of the Central Bank of Libya. Al-Kabir had led the bank since October 2011. The council named Mohamed Abdul Salam al-Shukri, an economist and former deputy governor, to replace him. The report says the decree was issued late on a Sunday and gives no official reason for the firing. The dispute was over who has the authority to appoint the governor: the east-based House of Representatives and the Supreme Council of State, both of which are mandated to appoint central bank governors under the constitutional document, called the firing illegitimate.",
    "source_title": "Libya's powerful central bank governor is fired as country's deep divisions persist (ABC News / Associated Press)",
    "source_url": "https://abcnews.go.com/International/wireStory/libyas-powerful-central-bank-governor-fired-countrys-deep-112941340",
-   "weak_source": false
-  },
-  {
-   "iso3": "MDA",
-   "country": "Moldova",
-   "date": "2015-09-21",
-   "kind": "resignation under pressure",
-   "summary": "The Associated Press, carried by Fox News, reported that Dorin Dragutanu stepped down as governor of the National Bank of Moldova on Monday 21 September 2015, after weeks of street protests over $1.5 billion that disappeared from three Moldovan banks. Protesters had been camping in a Chisinau square since 6 September and demanded an investigation into the money, which vanished before a parliamentary election the previous November. The report says Dragutanu accused politicians of interfering in the bank's internal affairs and said they had tried to discredit the central bank.",
-   "source_title": "Moldova's central bank governor quits after protest over $1.5 bln which disappeared from banks (Fox News / Associated Press)",
-   "source_url": "https://www.foxnews.com/world/moldovas-central-bank-governor-quits-after-protest-over-1-5-bln-which-disappeared-from-banks",
-   "weak_source": false
+   "weak_source": false,
+   "more_src": [
+    {
+     "t": "Libya's presidential council replaces central bank governor (Arise News, 19 Aug 2024)",
+     "u": "https://arise.tv/libyas-presidential-council-replaces-central-bank-governor"
+    }
+   ],
+   "merged_from": [
+    "the August 2024 decree firing Sadiq al-Kabir, filed twice from two news reports"
+   ]
   },
   {
    "iso3": "CAN",

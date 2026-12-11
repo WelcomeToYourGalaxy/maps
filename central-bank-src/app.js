@@ -9,13 +9,18 @@ const ISOS = Object.keys(P).sort((a, b) => P[a].n.localeCompare(P[b].n));
 
 /* ---------- colors ---------- */
 // Each basemap: [accent, accent-hi, page], and a five-step ramp from that basemap's own tones (low = dark, high = light).
-const UI = { night: ["#5600DC", "#a99cff", "#06071a"], satellite: ["#3f6e69", "#9fc9c1", "#0b1017"], atlas: ["#4b6075", "#b9c8d8", "#0b1017"], hell: ["#82303a", "#e0a3a5", "#1e080b"], outlines: ["#38586b", "#a9c2d6", "#0b1017"] };
+// Round 83: the owner asked for the gold palette of their Made to Need Money map. Every basemap now
+// takes the same gold-on-black interface and a gold ramp for the countries (low = dark bronze,
+// high = pale gold), each step a touch warmer or cooler to sit on its basemap, as that map's own
+// marker palette does. The blank shades and "no figure" grey stay cool so they never read as a value.
+const GOLD_UI = ["#8a6d3b", "#d2b277", "#0a0a0a"];
+const UI = { night: GOLD_UI, satellite: GOLD_UI, atlas: GOLD_UI, hell: GOLD_UI, outlines: GOLD_UI };
 const RAMPS = {
-  night:     ["#2b2452", "#45398a", "#6d5fbb", "#a195e0", "#ddd6fa"],
-  outlines:  ["#20364a", "#31546f", "#4d7a9c", "#86aac8", "#cddfee"],
-  satellite: ["#1d3836", "#2c5753", "#477d77", "#7fafa7", "#c6e2dc"],
-  atlas:     ["#23304a", "#384c6f", "#587198", "#8fa6c6", "#d2ddec"],
-  hell:      ["#3a1519", "#5c2229", "#883a43", "#ba6f76", "#ecc3c5"],
+  night:     ["#3d3020", "#6b5433", "#9b7b4c", "#c79c4e", "#e9d7ae"],
+  outlines:  ["#3b2f20", "#685232", "#97784b", "#c3984a", "#e5d3aa"],
+  satellite: ["#3c3120", "#695433", "#9a7b4f", "#c09444", "#e5d2a8"],
+  atlas:     ["#3a2f1f", "#665131", "#93744a", "#c0933e", "#e3d0a6"],
+  hell:      ["#3a2a1c", "#66492e", "#9a7a54", "#bd9348", "#e0cda2"],
 };
 // Four main category colors, checked for color-blind separation as a set. Patterns can have up to
 // eight roles, so four further muted colors follow; nothing in a pattern folds into grey any more.
@@ -404,7 +409,7 @@ function addLayers(geo) {
   map.addLayer({ id: "c-fill", type: "fill", source: "ctry", filter: ["!=", ["get", "iso3"], ""], paint: { "fill-color": NODATA, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.82, 5, 0.7, 8, 0.45] } });
   stripeImg([]);
   map.addLayer({ id: "c-stripe", type: "fill", source: "ctry", filter: ["in", ["get", "iso3"], ["literal", []]], paint: { "fill-pattern": "st-blank", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.9, 5, 0.75, 8, 0.5] } });
-  map.addLayer({ id: "c-line", type: "line", source: "ctry", paint: { "line-color": "#05061a", "line-width": 0.5, "line-opacity": 0.8 } });
+  map.addLayer({ id: "c-line", type: "line", source: "ctry", paint: { "line-color": "#0a0a0a", "line-width": 0.5, "line-opacity": 0.8 } });
   map.addLayer({ id: "c-grp", type: "line", source: "ctry", filter: ["in", ["get", "iso3"], ["literal", []]], paint: { "line-color": "#f0ece4", "line-width": 0.8, "line-opacity": 0.55, "line-dasharray": [2, 2] } });
   map.addSource("hov-ctry", { type: "geojson", data: { type: "FeatureCollection", features: [] }, maxzoom: 6, tolerance: 1, buffer: 8 });
   map.addLayer({ id: "c-hovto", type: "line", source: "hov-ctry", paint: { "line-color": "#f0ece4", "line-width": 1.3, "line-opacity": 0.85 } });
@@ -412,7 +417,7 @@ function addLayers(geo) {
   // places too small for the shapes file get a dot
   const dots = ISOS.filter((k) => !SHAPED.has(k) && P[k].pt).map((k) => ({ type: "Feature", properties: { iso3: k }, geometry: { type: "Point", coordinates: P[k].pt } }));
   map.addSource("dots", { type: "geojson", data: { type: "FeatureCollection", features: dots } });
-  map.addLayer({ id: "c-dots", type: "circle", source: "dots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 7.5], "circle-color": NODATA, "circle-stroke-color": "#05061a", "circle-stroke-width": 0.8, "circle-pitch-alignment": "map" } });
+  map.addLayer({ id: "c-dots", type: "circle", source: "dots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 6, 7.5], "circle-color": NODATA, "circle-stroke-color": "#0a0a0a", "circle-stroke-width": 0.8, "circle-pitch-alignment": "map" } });
   map.addSource("links", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "l-solid", type: "line", source: "links", filter: ["!", ["get", "dash"]], layout: { "line-cap": "round" }, paint: { "line-color": ["get", "col"], "line-width": ["get", "w"], "line-opacity": 0.8 } });
   map.addLayer({ id: "l-dash", type: "line", source: "links", filter: ["get", "dash"], paint: { "line-color": ["get", "col"], "line-width": 0.9, "line-opacity": 0.6, "line-dasharray": [2, 2] } });
@@ -632,8 +637,12 @@ function sayLink(l) {
 function srcItem(l, head) {
   let d = (l.detail || "").trim().replace(/Rank (\d+) on list\./, (m, r) => "Number " + r + " on the bank's list of shareholders.").replace(/\bpct computed from/, "Percentage worked out from").replace(/\(([0-9]{4}-[0-9]{2}-[0-9]{2})\)/, "(as of $1)"); if (d && !/[.!?)"']$/.test(d)) d += ".";
   const sent = esc(sayLink(l)), pn = esc(NET.nodes[l.n].name);
-  return '<li>Source says: ' + (head ? esc(head.replace(/\.$/, "")) + '. ' + sent : sent.replace(pn, '<b>' + pn + '</b>')) + (d ? ' ' + esc(d) : '') + ' <span class="note">' + link(l.src_t || "source", l.src_u) + '</span></li>';
+  return '<li>Source says: ' + (head ? esc(head.replace(/\.$/, "")) + '. ' + sent : sent.replace(pn, '<b>' + pn + '</b>')) + (d ? ' ' + esc(d) : '') + ' <span class="note">' + link(l.src_t || "source", l.src_u) + (l.more || []).map((m) => ' · ' + link(m.t, m.u)).join("") + '</span></li>';
 }
+// Round 83: a section of a box that lists many entries opens as one row, pulled up, so the box
+// reads as a short list of what is there; each row drops down to its entries.
+const foldBox = (head, body, open) => '<details class="fold"' + (open ? ' open' : '') + '><summary>' + head + '</summary>' + body + '</details>';
+const moreSrc = (r) => (r.more_src || []).map((m) => ' · ' + link(m.t, m.u)).join("");
 const linksOfCountry = (k) => { const a = BYCB.get(k) || []; const u = P[k] && P[k].u; if (!u) return a; return a.concat(BYCB.get(u) || [], u === "ECB" ? (BYCB.get("EMU") || []) : []); };
 function addNetLayers() {
   const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d");
@@ -652,9 +661,9 @@ function addNetLayers() {
   // parties whose kind of tie is switched off, or which the connection filter leaves out: faint, small, still clickable
   map.addSource("net-ghosts", { type: "geojson", data: { type: "FeatureCollection", features: [] }, maxzoom: 12, buffer: 32 });
   map.addLayer({ id: "net-ghost", type: "symbol", source: "net-ghosts", layout: { "icon-image": "diamond", "icon-size": 0.44, "icon-allow-overlap": true, "icon-ignore-placement": true },
-    paint: { "icon-color": "#8c8782", "icon-opacity": 0.4, "icon-halo-color": "#05061a", "icon-halo-width": 0.6 } });
+    paint: { "icon-color": "#8c8782", "icon-opacity": 0.4, "icon-halo-color": "#0a0a0a", "icon-halo-width": 0.6 } });
   map.addLayer({ id: "net-node", type: "symbol", source: "net-nodes", layout: { "icon-image": "diamond", "icon-size": ["get", "s"], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["get", "k"] },
-    paint: { "icon-color": ["get", "col"], "icon-opacity": ["get", "o"], "icon-halo-color": "#05061a", "icon-halo-width": 0.7 } });
+    paint: { "icon-color": ["get", "col"], "icon-opacity": ["get", "o"], "icon-halo-color": "#0a0a0a", "icon-halo-width": 0.7 } });
   map.addLayer({ id: "net-node-hot", type: "symbol", source: "hot-nodes", layout: { "icon-image": "diamond", "icon-size": ["*", 1.35, ["get", "s"]], "icon-allow-overlap": true, "icon-ignore-placement": true },
     paint: { "icon-color": ["get", "col"], "icon-halo-color": "#f0ece4", "icon-halo-width": 1.2 } });
   map.addSource("sel-node", { type: "geojson", data: { type: "FeatureCollection", features: [] }, maxzoom: 12 });
@@ -680,7 +689,7 @@ function drawPattern() {
     map.addSource("pat-lines", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addLayer({ id: "pat-line", type: "line", source: "pat-lines", layout: { "line-cap": "round" }, paint: { "line-color": "#f0ece4", "line-width": 1.6, "line-opacity": 0.8 } });
     map.addSource("pat-ends", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-    map.addLayer({ id: "pat-end", type: "circle", source: "pat-ends", paint: { "circle-radius": 5, "circle-color": ["coalesce", ["get", "col"], "#f0ece4"], "circle-stroke-color": "#05061a", "circle-stroke-width": 1, "circle-pitch-alignment": "map" } });
+    map.addLayer({ id: "pat-end", type: "circle", source: "pat-ends", paint: { "circle-radius": 5, "circle-color": ["coalesce", ["get", "col"], "#f0ece4"], "circle-stroke-color": "#0a0a0a", "circle-stroke-width": 1, "circle-pitch-alignment": "map" } });
     IDS.push("pat-line", "pat-end"); order();
   }
   const l = layer(), pt = l.pat, lf = [], ef = [];
@@ -763,21 +772,23 @@ function entityBox(n) {
   if (D.WR && D.WR["n:" + nd.name]) h.push('<div class="wr">' + lx(D.WR["n:" + nd.name], { t: "e", n }) + '</div>');
   const others = [...new Set(ls.filter((l) => l.tn != null).map((l) => otherName(l, n)))];
   h.push('<p><span class="big">' + cbs.length + '</span> central bank' + (cbs.length === 1 ? '' : 's') + (others.length ? ' and ' + others.length + ' other part' + (others.length === 1 ? 'y' : 'ies') : '') + ' tied to it.</p>');
-  if (cbs.length) h.push('<p class="note">Open a central bank\u2019s box: ' + cbs.slice().sort((a, b) => cbName(a).localeCompare(cbName(b))).map(cbLink).join(", ") + '</p>');
+  if (cbs.length) { const so = cbs.slice().sort((a, b) => cbName(a).localeCompare(cbName(b)));
+    if (so.length <= 4) h.push('<p class="note">Open a central bank\u2019s box: ' + so.map(cbLink).join(", ") + '</p>');
+    else h.push(foldBox('<span class="ft">The central banks tied to it<span class="fn">' + so.slice(0, 4).map((x) => esc(cbName(x))).join(", ") + ' and ' + (so.length - 4) + ' more</span></span><span class="fc">' + so.length + '</span>', '<p class="note">Open a central bank\u2019s box: ' + so.map(cbLink).join(", ") + '</p>')); }
   kinds.forEach((r) => {
     const g = ls.filter((l) => l.rel === r[0]);
     const names = [...new Set(g.map((l) => otherName(l, n)))];
     const usa = r[0] === "own" && g.some((l) => l.cb === "USA");
-    h.push('<div class="hp-h hp-rel"><span class="sw" style="display:inline-block;background:' + RELC(r[0]) + ';margin-right:6px"></span>' + esc(r[1]) + ' (' + (names.length > 12 ? names.slice(0, 12).map(esc).join(", ") + " and " + (names.length - 12) + " more" : names.map(esc).join(", ")) + ')</div>');
-    h.push('<ul class="says">' + g.map((l) => srcItem(l, otherName(l, n))).join("") + (usa ? '<li>' + esc(USA_OWN.trim()) + '</li>' : '') + '</ul>');
+    h.push(foldBox('<span class="sw" style="background:' + RELC(r[0]) + '"></span><span class="ft">' + esc(r[1]) + '<span class="fn">' + (names.length > 5 ? names.slice(0, 5).map(esc).join(", ") + " and " + (names.length - 5) + " more" : names.map(esc).join(", ")) + '</span></span><span class="fc">' + g.length + '</span>',
+      '<ul class="says">' + g.map((l) => srcItem(l, otherName(l, n))).join("") + (usa ? '<li>' + esc(USA_OWN.trim()) + '</li>' : '') + '</ul>'));
   });
   $("#detBody").innerHTML = h.join("");
 }
 // The details box: opens centered, can be dragged by its top edge and resized from its corner, and keeps what you set.
 const DET = { moved: false, sized: false };
-function openDet(mid) {
+function openDet(mid, low) {
   const el = $("#det"); el.classList.add("open"); el.classList.toggle("mid", !!mid);
-  if (!DET.sized) { el.style.height = "auto"; el.style.maxHeight = mid ? "min(80vh, 860px)" : "min(58vh, 680px)"; }
+  if (!DET.sized) { el.style.height = "auto"; el.style.maxHeight = low ? PAT_BOX_H : mid ? "min(80vh, 860px)" : "min(58vh, 680px)"; }
   navBtns();
   if (!DET.moved) { const r = el.getBoundingClientRect(), fb = freeBox(); el.style.left = (fb.fw >= r.width + 16 ? fb.L + (fb.fw - r.width) / 2 : Math.max(8, (innerWidth - r.width) / 2)) + "px"; el.style.top = (mid ? Math.max(8, (innerHeight - r.height) / 2) : Math.max(8, innerHeight - r.height - 40)) + "px"; }
 }
@@ -801,6 +812,31 @@ function makeResizable(el, onStart) {
     });
   });
 }
+// The key at left and the box at right are docked to the edge of the screen, so they resize from
+// their free corner and edges only: the key from its right and bottom, the box at right from its
+// left and bottom. Round 83: the owner asked for every box to be adjustable by dragging a corner.
+function makeDockResizable(el, anchor) {
+  const ds = anchor === "left" ? ["e", "s", "se"] : ["w", "s", "sw"];
+  ds.forEach((d) => {
+    const h = document.createElement("i"); h.className = "rz rz-" + d; el.appendChild(h);
+    h.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const r = el.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY;
+      const mv = (m) => {
+        const dx = m.clientX - x0, dy = m.clientY - y0;
+        if (d.includes("e")) el.style.width = Math.max(240, Math.min(innerWidth * 0.6, r.width + dx)) + "px";
+        if (d.includes("w")) { el.style.width = Math.max(240, Math.min(innerWidth * 0.6, r.width - dx)) + "px"; el.style.alignSelf = "flex-end"; }
+        if (d.includes("s")) { el.style.height = Math.max(120, Math.min(innerHeight - r.top - 12, r.height + dy)) + "px"; el.style.maxHeight = "none"; el.style.flex = "none"; }
+      };
+      const up = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); try { if (ready) { recenter(); } } catch (x) {} };
+      window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+    });
+  });
+  // these two boxes scroll themselves, so the grips are held in place against the scroll
+  const hs = [...el.querySelectorAll(":scope > .rz")];
+  el.addEventListener("scroll", () => hs.forEach((h) => { h.style.transform = "translate(" + el.scrollLeft + "px," + el.scrollTop + "px)"; }), { passive: true });
+}
+setTimeout(() => { makeDockResizable($("#key"), "left"); makeDockResizable($("#side"), "right"); }, 0);
 function wireDet() {
   const el = $("#det");
   makeResizable(el, () => { DET.sized = true; DET.moved = true; });
@@ -828,14 +864,12 @@ function patBox(id) {
   const rs = ISOS.map((k) => [k, l.get(P[k], S.year)]), h = [];
   h.push('<div class="hp-k">' + (l.sus ? 'Suspected pattern' : 'Pattern behind the scenes') + '</div><h3>' + esc(pt.title) + '</h3>');
   if (l.sus) h.push('<p class="note">Suspected, not established. What is documented and where the evidence stops are set out below.</p>');
-  h.push('<div class="pkey">' + l.classes.map((c, i) => { const n = rs.filter(([, r]) => rolesOf(r).includes(c[0])).length, info = infoOf(l, c); return '<div class="lg"><span class="sw" style="background:' + CATC[i] + '"></span><span class="lgt">' + esc(c[1]) + (info ? '<br><span class="note">' + esc(info) + '</span>' : '') + '</span><span class="n">' + n + '</span></div>'; }).join(""));
-  const mm = rs.filter(([, r]) => rolesOf(r).length > 1);
-  if (mm.length) h.push('<div class="lg"><span class="sw" style="background:' + stripeCss([0, 1]) + '"></span><span class="lgt">Striped on the map: holds more than one of these roles, in each of their colors (' + mm.map(([k]) => esc(P[k].n)).join(", ") + ')</span><span class="n">' + mm.length + '</span></div>');
-  h.push('</div>');
+  const inIt = rs.filter(([, r]) => rolesOf(r).length).length;
+  h.push('<p class="pnow">The map behind this box now shows this pattern alone: ' + inIt + ' place' + (inIt === 1 ? '' : 's') + ' colored by the role each holds in it' + ((pt.links || []).length ? ', and the lines between them' : '') + '. The key to the colors is in the box at left. Drag a corner of this box to make it smaller, or close it, to see more of the map.</p>');
   if (l.sus) h.push(susExtra(pt)); else h.push('<p class="ldesc">' + lx(l.desc) + '</p>' + patExtra(pt));
   const cs = (pt.countries || []).slice().sort((a, b) => (P[a.iso3] ? P[a.iso3].n : a.iso3).localeCompare(P[b.iso3] ? P[b.iso3].n : b.iso3));
   if (cs.length) h.push('<div class="psec">Where it shows on the map</div><ul class="says">' + cs.map((c) => { const ro = [c.role, ...(c.also || [])]; return '<li>' + (P[c.iso3] ? ctryLink(c.iso3) : esc(c.iso3 === "EMU" ? "Euro area (European Central Bank)" : c.iso3)) + ' · ' + ro.map((r) => { const i = l.classes.findIndex((x) => x[0] === r); return '<span class="sw" style="display:inline-block;margin:0 4px 0 2px;background:' + (i < 0 ? OTHER : CATC[i]) + '"></span>' + esc(r); }).join("; ") + (c.note ? '. <span class="note">' + lx(c.note, P[c.iso3] ? { t: "c", k: c.iso3 } : null) + '</span>' : '') + '</li>'; }).join("") + '</ul>');
-  $("#detBody").innerHTML = h.join(""); openDet(true); $("#detBody").scrollTop = 0; wireBox(); wireIb(); pushView({ t: "pat", id });
+  $("#detBody").innerHTML = h.join(""); openDet(false, true); $("#detBody").scrollTop = 0; wireBox(); wireIb(); pushView({ t: "pat", id });
   paint(); drawList();
 }
 // The global summary: one writeup that puts the whole map together.
@@ -1065,8 +1099,8 @@ function countryNet(k) {
   REL.forEach((r) => {
     const g = ls.filter((l) => l.rel === r[0]); if (!g.length) return;
     const names = [...new Set(g.map((l) => l.n))];
-    h.push('<p class="hp-rel" style="margin-top:8px"><span class="sw" style="display:inline-block;background:' + RELC(r[0]) + ';margin-right:6px"></span><b>' + esc(r[1]) + '</b> (' + names.slice(0, 14).map((n) => '<a href="#" class="ent" data-n="' + n + '">' + esc(NET.nodes[n].name) + '</a>').join(", ") + (names.length > 14 ? " and " + (names.length - 14) + " more" : "") + ')</p>');
-    h.push('<ul class="says">' + g.map((l) => srcItem(l, null)).join("") + (r[0] === "own" && k === "USA" ? '<li>' + esc(USA_OWN.trim()) + '</li>' : '') + '</ul>');
+    h.push(foldBox('<span class="sw" style="background:' + RELC(r[0]) + '"></span><span class="ft">' + esc(r[1]) + '<span class="fn">' + names.slice(0, 5).map((n) => esc(NET.nodes[n].name)).join(", ") + (names.length > 5 ? " and " + (names.length - 5) + " more" : "") + '</span></span><span class="fc">' + g.length + '</span>',
+      '<p class="note" style="margin:4px 0">' + names.map((n) => '<a href="#" class="ent" data-n="' + n + '">' + esc(NET.nodes[n].name) + '</a>').join(", ") + '</p><ul class="says">' + g.map((l) => srcItem(l, null)).join("") + (r[0] === "own" && k === "USA" ? '<li>' + esc(USA_OWN.trim()) + '</li>' : '') + '</ul>'));
   });
   if (k === "USA" && NET.hist && NET.hist.length) h.push('<details><summary>Who owned the New York Fed at its founding, and its ties to London</summary><ul>' + NET.hist.map((x) => '<li>' + (x.kind === "confirmed" ? '<b>Confirmed:</b> ' : '<b>Claim per author, not confirmed by primary records:</b> ') + esc(x.claim) + ' <span class="note">' + link(x.source_title, x.source_url) + '</span></li>').join("") + '</ul></details>');
   h.push('<p class="note">Click a name to see everything tied to it on the map (this switches its kinds of tie back on in the box at right, if they are off).</p>');
@@ -1111,7 +1145,7 @@ function paint() {
   setF("c-stripe", ["in", ["get", "iso3"], ["literal", multi.map((x) => x[0])]]);
   setP("c-stripe", "fill-pattern", multi.length ? ["match", ["get", "iso3"], ...multi.flatMap(([k, idx]) => [k, stripeImg(idx)]), "st-blank"] : "st-blank");
   setP("c-stripe", "fill-opacity", multi.length && S.fillOn ? ["interpolate", ["linear"], ["zoom"], 0, 0.9, 5, 0.75, 8, 0.5] : 0);
-  setP("c-dots", "circle-stroke-color", multi.length ? ["match", ["get", "iso3"], ...multi.flatMap(([k, idx]) => [k, CATC[idx[1]]]), "#05061a"] : "#05061a");
+  setP("c-dots", "circle-stroke-color", multi.length ? ["match", ["get", "iso3"], ...multi.flatMap(([k, idx]) => [k, CATC[idx[1]]]), "#0a0a0a"] : "#0a0a0a");
   setP("c-dots", "circle-stroke-width", multi.length ? ["match", ["get", "iso3"], ...multi.map((x) => x[0]).flatMap((k) => [k, 2.6]), 0.8] : 0.8);
   const plain = S.layer === "none" || !S.fillOn;
   setP("c-fill", "fill-opacity", plain ? 0 : ["interpolate", ["linear"], ["zoom"], 0, 0.82, 5, 0.7, 8, 0.45]);
@@ -1246,7 +1280,28 @@ function indexItems() {
   o.sort((a, b) => a.f.localeCompare(b.f));
   IDX = o; return o;
 }
-function openPattern(id) { S.sideOpen[id.indexOf("sus_") === 0 ? "Suspected patterns" : "Patterns behind the scenes"] = true; if (S.layer !== id) choosePattern(id); else buildSide(); patBox(id); }
+// Round 83: the box used to open at once over the middle of the screen, so a reader could not see
+// that the map behind it had changed to the pattern. Now the box closes, the map turns to the
+// pattern and moves the whole world into the space above where the box will sit, and only then
+// does the box open, low and shorter, with the map still in view above it.
+const PAT_BOX_H = "min(44vh, 470px)";
+let PAT_T = 0;
+function openPattern(id) {
+  S.sideOpen[id.indexOf("sus_") === 0 ? "Suspected patterns" : "Patterns behind the scenes"] = true;
+  if (S.layer !== id) choosePattern(id); else buildSide();
+  const el = $("#det"); el.classList.remove("open"); tip(null);
+  clearTimeout(PAT_T);
+  let wait = 250;
+  try {
+    const fb = freeBox(), boxH = DET.sized ? el.getBoundingClientRect().height || innerHeight * 0.44 : Math.min(innerHeight * 0.44, 470), bottom = Math.max(0, boxH + 40);
+    const avail = Math.max(200, Math.min(fb.H - bottom - 20, fb.fw - 20));
+    const padding = { left: fb.L, right: fb.R, top: 8, bottom };
+    if (proj === "globe") map.flyTo({ center: [12, 20], zoom: Math.max(0.2, Math.log2(0.86 * avail * Math.PI / 512)), padding, duration: 900 });
+    else map.flyTo({ center: [10, 22], zoom: Math.max(0, Math.log2(Math.min(fb.fw - 20, avail * 1.55) / 512)), padding, duration: 900 });
+    wait = 1250;
+  } catch (e) {}
+  PAT_T = setTimeout(() => { if (S.layer === id) patBox(id); }, wait);
+}
 // A pattern's row at right: opens its box; clicking the row of the pattern already open closes it.
 function patRow(id) { if (S.layer === id) { choosePattern(id); const cur = HIST.list[HIST.i]; if (cur && cur.t === "pat") $("#detX").click(); } else openPattern(id); }
 function drawIndex() {
@@ -1306,7 +1361,7 @@ function patExtra(pt) {
   if (pt.implications) h.push('<div class="psec">What this means</div><p class="ldesc">' + lx(pt.implications) + '</p>');
   if (pt.series && pt.series.length) {
     const s = pt.series, mx = Math.max(...s.map((x) => x.value), 1), W = 300, H = 70, bw = W / s.length;
-    h.push('<div class="psec">' + esc(s[0].label || "Count per year") + '</div><svg viewBox="0 0 ' + W + ' ' + (H + 14) + '" style="width:100%;display:block">' + s.map((x, i) => '<rect x="' + (i * bw + 0.5).toFixed(1) + '" y="' + (H - H * x.value / mx).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + (H * x.value / mx).toFixed(1) + '" rx="1" fill="var(--accent-hi)"><title>' + x.year + ': ' + x.value + '</title></rect>').join("") + '<text x="0" y="' + (H + 12) + '" fill="#a3a1b4" font-size="10">' + s[0].year + '</text><text x="' + W + '" y="' + (H + 12) + '" text-anchor="end" fill="#a3a1b4" font-size="10">' + s[s.length - 1].year + '</text></svg>' + (pt.series_note ? '<p class="lsrc">' + esc(pt.series_note) + '</p>' : ''));
+    h.push('<div class="psec">' + esc(s[0].label || "Count per year") + '</div><svg viewBox="0 0 ' + W + ' ' + (H + 14) + '" style="width:100%;display:block">' + s.map((x, i) => '<rect x="' + (i * bw + 0.5).toFixed(1) + '" y="' + (H - H * x.value / mx).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + (H * x.value / mx).toFixed(1) + '" rx="1" fill="var(--accent-hi)"><title>' + x.year + ': ' + x.value + '</title></rect>').join("") + '<text x="0" y="' + (H + 12) + '" fill="#a99a78" font-size="10">' + s[0].year + '</text><text x="' + W + '" y="' + (H + 12) + '" text-anchor="end" fill="#a99a78" font-size="10">' + s[s.length - 1].year + '</text></svg>' + (pt.series_note ? '<p class="lsrc">' + esc(pt.series_note) + '</p>' : ''));
   }
   if (pt.links && pt.links.length) h.push('<div class="psec">Connections drawn</div>' + pt.links.map((k) => '<div class="lg" style="display:block">' + lx(k.from) + ' → ' + lx(k.to) + (k.label ? ': ' + lx(k.label) : '') + (k.years ? ' <span class="n">' + esc(k.years) + '</span>' : '') + '</div>').join(""));
   if (pt.timeline && pt.timeline.length) h.push('<div class="psec">Timeline</div>' + pt.timeline.slice().sort((x, y) => x.year - y.year).map((t) => '<div class="lg" style="display:block"><b>' + t.year + '</b> ' + lx(t.event) + (t.source_url ? ' <a href="' + esc(t.source_url) + '" target="_blank" rel="noopener">source</a>' : '') + '</div>').join(""));
@@ -1403,7 +1458,7 @@ function spark(series, lo, hi, label) {
   const W = 300, H = 52, X = (y) => 4 + (W - 8) * (y - y0) / Math.max(1, y1 - y0), Y = (v) => H - 12 - (H - 18) * (v - lo) / (hi - lo);
   let g = '<line x1="4" x2="' + (W - 4) + '" y1="' + Y(lo) + '" y2="' + Y(lo) + '" class="gl" stroke="rgba(255,255,255,.12)"/>';
   s.forEach((x) => { let d = "", pen = false; x.s.slice(1).forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(x.s[0] + i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; }); g += '<path d="' + d + '" fill="none" stroke="' + x.c + '" stroke-width="1.6" stroke-linejoin="round"/>'; });
-  g += '<text x="4" y="' + (H - 1) + '" fill="#a3a1b4" font-size="10">' + y0 + '</text><text x="' + (W - 4) + '" y="' + (H - 1) + '" text-anchor="end" fill="#a3a1b4" font-size="10">' + y1 + '</text>';
+  g += '<text x="4" y="' + (H - 1) + '" fill="#a99a78" font-size="10">' + y0 + '</text><text x="' + (W - 4) + '" y="' + (H - 1) + '" text-anchor="end" fill="#a99a78" font-size="10">' + y1 + '</text>';
   return '<div class="spk"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + g + '</svg></div>' + (label ? '<p class="note">' + label + '</p>' : "");
 }
 const link = (t, u) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t || u) + '</a>' : esc(t);
@@ -1442,11 +1497,13 @@ function detail(k) {
   if (p.aml) crow.push(['Money-laundering risk, Basel AML 2025', fmt(p.aml.v, 2) + ' of 10 (rank ' + p.aml.rank + ' of 177, 1 = riskiest) ' + dirTag("worse", "more risk")]);
   if (p.fsi) crow.push(['Financial secrecy, FSI 2025', fmt(p.fsi.score, 1) + ' of 100 · rank ' + p.fsi.rank + ' of 141 (1 = biggest supplier of secrecy) · ' + fmt(p.fsi.share, 2) + '% of world secrecy ' + dirTag("worse", "more secrecy")]);
   if (crow.length) h.push('<table class="kv">' + crow.map((x) => '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>').join("") + '</table>');
-  if (p.cpi) h.push(spark([{ s: p.cpi.s, c: "#c9c3ee" }], 0, 100, "Corruption Perceptions Index, 2012–2025, 0 to 100 (higher is better: cleaner)"));
-  if (ccs.length) h.push('<p style="margin-top:8px"><b>' + ccs.length + '</b> documented case' + (ccs.length > 1 ? 's' : '') + ' at the central bank' + (p.u === "ECB" && ccs.some((c) => c.iso3 === "EMU") ? ' (including the ECB)' : '') + ':</p><ul>' + ccs.map((c) => '<li><b>' + esc(c.years) + '</b> · ' + esc(c.category) + ' · <i>' + esc(c.status) + '</i>. ' + lx(c.summary, { t: "c", k }) + ' <span class="note">' + link(c.source_title, c.source_url) + (c.weak_source ? ' (Wikipedia)' : '') + (c.update_url ? ' · ' + link(c.update_title, c.update_url) : '') + '</span></li>').join("") + '</ul>');
+  if (p.cpi) h.push(spark([{ s: p.cpi.s, c: "#e3d0a6" }], 0, 100, "Corruption Perceptions Index, 2012–2025, 0 to 100 (higher is better: cleaner)"));
+  if (ccs.length) h.push(foldBox('<span class="ft"><b>' + ccs.length + '</b> documented case' + (ccs.length > 1 ? 's' : '') + ' at the central bank' + (p.u === "ECB" && ccs.some((c) => c.iso3 === "EMU") ? ' (including the ECB)' : '') + '<span class="fn">' + esc([...new Set(ccs.map((c) => c.category))].slice(0, 3).join("; ")) + (new Set(ccs.map((c) => c.category)).size > 3 ? '; and more' : '') + '</span></span><span class="fc">' + ccs.length + '</span>',
+    '<ul>' + ccs.map((c) => '<li><b>' + esc(c.years) + '</b> · ' + esc(c.category) + ' · <i>' + esc(c.status) + '</i>. ' + lx(c.summary, { t: "c", k }) + ' <span class="note">' + link(c.source_title, c.source_url) + (c.weak_source ? ' (Wikipedia)' : '') + (c.update_url ? ' · ' + link(c.update_title, c.update_url) : '') + moreSrc(c) + '</span></li>').join("") + '</ul>'));
   if (!ccs.length) h.push('<p class="note">No documented case at the central bank was found. That is not proof none happened.' + pressNote(k) + '</p>');
-  if (rds.length) h.push('<p style="margin-top:8px"><b>' + rds.length + '</b> documented career move' + (rds.length > 1 ? 's' : '') + ' between the bank and private finance, the IMF or the World Bank' + (p.u === "ECB" ? ' (including the ECB)' : '') + ':</p><ul>' + rds.slice().sort((a, b) => String(a.people).localeCompare(String(b.people))).map((c) => '<li><b>' + esc(c.people) + '</b>: ' + lx(c.move || '', { t: "c", k }) + '. ' + lx(c.summary, { t: "c", k }) + ' <span class="note">' + link(c.source_title, c.source_url) + (c.weak_source ? ' (Wikipedia)' : '') + '</span></li>').join("") + '</ul>');
-  if (rds.length) h.push('<details><summary>' + rds.length + ' move' + (rds.length > 1 ? 's' : '') + ' between the bank and private finance or politics</summary><ul>' + rds.map((c) => '<li>' + esc(c.people || "") + ': ' + esc(c.move || "") + '. ' + esc(c.summary || "") + ' <span class="note">' + link(c.source_title, c.source_url) + '</span></li>').join("") + '</ul></details>');
+  if (rds.length) { const who = [...new Set(rds.map((c) => String(c.people || "").split(/[(;,]/)[0].trim()).filter(Boolean))];
+    h.push(foldBox('<span class="ft"><b>' + rds.length + '</b> documented career move' + (rds.length > 1 ? 's' : '') + ' between the bank and private finance, the IMF, the World Bank or politics' + (p.u === "ECB" ? ' (including the ECB)' : '') + '<span class="fn">' + esc(who.slice(0, 4).join(", ")) + (who.length > 4 ? ' and ' + (who.length - 4) + ' more' : '') + '</span></span><span class="fc">' + rds.length + '</span>',
+    '<ul>' + rds.slice().sort((a, b) => String(a.people).localeCompare(String(b.people))).map((c) => '<li><b>' + esc(c.people) + '</b>: ' + lx(c.move || '', { t: "c", k }) + '. ' + lx(c.summary, { t: "c", k }) + ' <span class="note">' + link(c.source_title, c.source_url) + (c.weak_source ? ' (Wikipedia)' : '') + moreSrc(c) + '</span></li>').join("") + '</ul>')); }
   const cr = (p.crises || []).slice().sort((a, b) => b.start - a.start);
   if (cr.length) h.push('<details><summary>' + cr.length + ' systemic banking crisis' + (cr.length > 1 ? 'es' : '') + ' since 1970</summary><table class="kv"><tr><th>Years</th><td>Public cost · central bank lending to banks</td></tr>' + cr.map((c) => '<tr><th>' + c.start + '–' + (c.end || '') + (c.border ? ' (borderline)' : '') + '</th><td>' + (c.fis == null ? 'cost not given' : fmt(c.fis, 1) + '% of GDP') + ' · ' + (c.liq == null ? '–' : fmt(c.liq, 1) + '% of deposits') + '</td></tr>').join("") + '</table></details>');
   // law
@@ -1465,13 +1522,13 @@ function detail(k) {
     h.push('<details><summary>All 42 rules, each scored 0 (government holds the power) to 1 (bank holds it); higher is better</summary><table class="kv">' + rows + '</table></details>');
   }
   if (g) h.push('<p style="margin-top:8px"><span class="big">' + fmt(g.w, 3) + '</span> of 1 on the Cukierman method (Garriga)' + rankOf("cwn", k) + ' <span class="note">· ' + g.y + (g.cr ? ' · bank created ' + g.cr : '') + ' · ' + g.nref + ' reforms since 1970 (' + g.up + ' raised, ' + g.down + ' lowered independence)</span> ' + dirTag("better", "more independence in law") + '</p>' + bars(DIM4, g.d, 1, (v) => fmt(v, 2)));
-  if (p.rs || p.gs) h.push(spark([p.rs && { s: p.rs, c: "#c9c3ee" }, p.gs && { s: p.gs, c: "#7fb0a8" }], 0, 1, (p.rs ? '<span style="color:#c9c3ee">— Romelli</span> ' : '') + (p.gs ? '<span style="color:#7fb0a8">— Garriga</span>' : '') + ', 0 to 1 (higher is better)'));
+  if (p.rs || p.gs) h.push(spark([p.rs && { s: p.rs, c: "#e3d0a6" }, p.gs && { s: p.gs, c: "#7fb0a8" }], 0, 1, (p.rs ? '<span style="color:#e3d0a6">— Romelli</span> ' : '') + (p.gs ? '<span style="color:#7fb0a8">— Garriga</span>' : '') + ', 0 to 1 (higher is better)'));
   if (!r && !g) h.push('<p class="note">Neither index codes this place' + (u && (u.r) ? '; ' + esc(CB_NAMES[p.u]) + ' scores ' + fmt(u.r.i, 3) + ' on Romelli\'s index.' : '.') + '</p>');
   if (u && u.r && p.u === "ECB") h.push('<p class="note">The European Central Bank itself scores ' + fmt(u.r.i, 3) + ' on Romelli\'s index (' + u.r.y + ').</p>');
   // openness
   const t = own(p, "t");
   h.push('<div class="hp-h">What it tells the public</div>');
-  if (t) h.push('<p><span class="big">' + fmt(t.o.ti, 1) + '</span> of 15' + rankOf("ti", k) + ' <span class="note">· ' + t.o.y + (t.via ? ' · ' + esc(CB_NAMES[t.via]) + '\'s score' : '') + '</span> ' + dirTag("better", "the bank tells the public more") + '</p>' + bars(DIM5, t.o.d, 3, (v) => fmt(v, 1)) + spark([{ s: (t.via ? u.ts : p.ts), c: "#c9c3ee" }], 0, 15, "Transparency, 0 to 15 (higher is better)"));
+  if (t) h.push('<p><span class="big">' + fmt(t.o.ti, 1) + '</span> of 15' + rankOf("ti", k) + ' <span class="note">· ' + t.o.y + (t.via ? ' · ' + esc(CB_NAMES[t.via]) + '\'s score' : '') + '</span> ' + dirTag("better", "the bank tells the public more") + '</p>' + bars(DIM5, t.o.d, 3, (v) => fmt(v, 1)) + spark([{ s: (t.via ? u.ts : p.ts), c: "#e3d0a6" }], 0, 15, "Transparency, 0 to 15 (higher is better)"));
   else h.push('<p class="note">Not scored.</p>');
   // pressure
   h.push('<div class="hp-h">Pressure in practice</div>');
@@ -1479,7 +1536,9 @@ function detail(k) {
   if (pr) { const o = pr.o; h.push('<p>Government pressure reported in <b>' + o.n + '</b> of ' + o.q + ' quarters, 2010–2018' + (pr.via ? ' (' + esc(CB_NAMES[pr.via]) + ')' : '') + ' ' + dirTag("worse", "more quarters of pressure") + '.' + (o.n ? ' Pressing to cut rates or ease: ' + o.ease + '; to tighten: ' + o.tight + '. Threats to replace leaders: ' + o.rep + '; to change the law: ' + o.leg + '; demands to print money: ' + o.print + '; in election periods: ' + o.elec + '.' : '') + '</p>'); }
   else h.push('<p class="note">Not covered by Binder\'s 2010–2018 survey.</p>');
   const ev = (p.ev || []).map((i) => D.EV[i]).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  if (ev.length) h.push('<ul>' + ev.map((e) => '<li><b>' + esc(e.date) + '</b> · ' + esc(e.kind) + '. ' + lx(e.summary, { t: "c", k }) + ' <span class="note">' + link(e.source_title, e.source_url) + '</span></li>').join("") + '</ul>');
+  if (ev.length) { const kinds = [...new Set(ev.map((e) => e.kind))];
+    h.push(foldBox('<span class="ft"><b>' + ev.length + '</b> documented move' + (ev.length > 1 ? 's' : '') + ' against the bank or its officials<span class="fn">' + esc(kinds.slice(0, 4).join(", ")) + (kinds.length > 4 ? ' and more' : '') + (ev[0].date ? ' · latest ' + esc(ev[0].date) : '') + '</span></span><span class="fc">' + ev.length + '</span>',
+    '<ul>' + ev.map((e) => '<li><b>' + esc(e.date) + '</b> · ' + esc(e.kind) + '. ' + lx(e.summary, { t: "c", k }) + ' <span class="note">' + link(e.source_title, e.source_url) + moreSrc(e) + '</span></li>').join("") + '</ul>')); }
   // ownership and arrangements
   if (p.own || (p.arr && p.arr.length) || p.f != null || p.a) {
     h.push('<div class="hp-h">Ownership and outside control</div>');
@@ -1515,7 +1574,7 @@ function detail(k) {
   const sw = (p.sw || []).map((i) => D.SW[i]);
   if (sw.length) {
     const nm = (iso) => iso === "EMU" ? "European Central Bank" : (P[iso] ? P[iso].n : iso);
-    h.push('<details' + (sw.length < 6 ? ' open' : '') + '><summary>' + sw.length + ' swap line' + (sw.length > 1 ? 's' : '') + (p.u === "ECB" && !(p.sw_own) ? ' (through the European Central Bank)' : '') + '</summary><ul>' + sw.map((s) => '<li>' + esc(nm(s.provider_iso3)) + ' → ' + esc(nm(s.counterparty_iso3)) + (s.two_way ? ' (both ways)' : '') + ': ' + esc(s.amount || "amount not stated") + (s.signed_or_renewed ? ', ' + esc(s.signed_or_renewed) : '') + (s.expires ? ', to ' + esc(s.expires) : '') + (s.status !== "active" ? ' [' + esc(s.status === "unknown" ? "whether it is in force is not known" : s.status) + ']' : '') + (s.note ? ' ' + esc(s.note) : '') + ' <span class="note">' + link(s.source_title, s.source_url) + '</span></li>').join("") + '</ul></details>');
+    h.push('<details class="fold"><summary><span class="ft"><b>' + sw.length + '</b> swap line' + (sw.length > 1 ? 's' : '') + (p.u === "ECB" && !(p.sw_own) ? ' (through the European Central Bank)' : '') + '<span class="fn">' + esc([...new Set(sw.map((s) => s.provider_iso3 === k ? s.counterparty_iso3 : s.provider_iso3))].slice(0, 5).map((x) => x === "EMU" ? "European Central Bank" : (P[x] ? P[x].n : x)).join(", ")) + '</span></span><span class="fc">' + sw.length + '</span></summary><ul>' + sw.map((s) => '<li>' + esc(nm(s.provider_iso3)) + ' → ' + esc(nm(s.counterparty_iso3)) + (s.two_way ? ' (both ways)' : '') + ': ' + esc(s.amount || "amount not stated") + (s.signed_or_renewed ? ', ' + esc(s.signed_or_renewed) : '') + (s.expires ? ', to ' + esc(s.expires) : '') + (s.status !== "active" ? ' [' + esc(s.status === "unknown" ? "whether it is in force is not known" : s.status) + ']' : '') + (s.note ? ' ' + esc(s.note) : '') + ' <span class="note">' + link(s.source_title, s.source_url) + '</span></li>').join("") + '</ul></details>');
   }
   if (!rows.length && !sw.length) h.push('<p class="note">No reach figures published for this place.</p>');
   h.push(countryNet(k));
@@ -1628,7 +1687,7 @@ function drawTime(w) {
   const y0 = 1970, y1 = 2023, X = (y) => m.l + (Wd - m.l - m.r) * (y - y0) / (y1 - y0), Y = (v) => m.t + (Ht - m.t - m.b) * (1 - v);
   const med = (sk) => { const out = []; for (let y = y0; y <= y1; y++) { const vs = ISOS.map((k) => atYear(P[k][sk], y)).filter((v) => v != null).sort((a, b) => a - b); out.push(vs.length ? vs[(vs.length - 1) >> 1] : null); } return out; };
   const path = (arr) => arr.map((v, i) => v == null ? "" : (i && arr[i - 1] != null ? "L" : "M") + X(y0 + i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
-  const ser = [["Median, Romelli", med("rs"), "#c9c3ee", 2], ["Median, Garriga", med("gs"), "#7fb0a8", 2]];
+  const ser = [["Median, Romelli", med("rs"), "#e3d0a6", 2], ["Median, Garriga", med("gs"), "#7fb0a8", 2]];
   if (S.sel) { const p = P[S.sel]; const pick = (sk) => { const a = []; for (let y = y0; y <= y1; y++) a.push(atYear(p[sk], y)); return a; }; if (p.rs) ser.push([p.n + ", Romelli", pick("rs"), "#f0ece4", 2.4]); if (p.gs) ser.push([p.n + ", Garriga", pick("gs"), "#a9cfe6", 2.4]); }
   let g = "";
   [0, .25, .5, .75, 1].forEach((v) => { g += '<line class="gl" x1="' + m.l + '" x2="' + (Wd - m.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (m.l - 6) + '" y="' + (Y(v) + 3) + '" text-anchor="end">' + v + '</text>'; });
@@ -1684,4 +1743,11 @@ document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if
 btn.addEventListener("click", toggle);
 $("#infoClose").addEventListener("click", () => toggle(false));
 btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+// Round 83: how much of each row the map has filled, in one small chart under the title.
+(function coverageStrip() {
+  const c = D.COV, el = document.getElementById("cov"); if (!c || !el) return;
+  el.innerHTML = '<div class="covh">How complete each row is <button type="button" class="ib" title="What these figures mean">i</button></div><div class="ipop">' + esc(c.note.replace(/^Round \d+\. /, "").replace(/ Taken from.*$/, "")) + ' As of ' + esc(c.as_of) + '. A row below 100% has places where nothing was found yet; a blank on the map is not proof of nothing.</div>' +
+    c.rows.map((r) => '<div class="covr" title="' + esc(r[0] + ": " + r[2]) + '"><span class="covl">' + esc(r[0]) + '</span><span class="covb"><i style="width:' + r[1] + '%"></i></span><span class="covn">' + r[1] + '%</span>' + (/of 192/.test(r[2]) ? '' : '<span class="covd">' + esc(r[2]) + '</span>') + '</div>').join("");
+  const b = el.querySelector(".ib"); b.addEventListener("click", () => { b.classList.toggle("on"); el.querySelector(".ipop").classList.toggle("open"); });
+})();
 })();
