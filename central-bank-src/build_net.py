@@ -223,6 +223,60 @@ for l in links:
     if k in seen: continue
     seen.add(k); L2.append(l)
 links = L2
+# Round 83: fold near-duplicate ties into one. The owner found the Bank of England's box listing
+# Ibrahim Stevens's secondment to Sierra Leone twice, once from each of two records that said the
+# same thing. The exact-match pass above cannot see that, because the two details are worded
+# differently. Within one party, one far end and one kind of tie, two ties are the same tie when
+# they name the same person (career moves), when one auditor is filed twice against one bank, when
+# they rest on the same page and overlap in wording, or when their wording overlaps heavily (one
+# episode filed as both a case and an event, as the owner settled on 14 November). The fuller
+# detail is kept; any other source moves to `more`, and a second, different move by the same
+# person is kept as a sentence after the first, so nothing documented is dropped.
+def _person(d):
+    s = re.sub(r"^(Dr\.?|Mr\.?|Mrs\.?|Ms\.?|Prof\.?|Professor|Sir|Dame|Lord|H\.?E\.?)\s+", "", (d or "").strip())
+    s = re.split(r"[\(:,;]", s)[0]
+    return re.sub(r"[^a-z ]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip()
+def _words(s): return set(re.findall(r"[a-z]{4,}", (s or "").lower()))
+def _jac(a, b):
+    A, B = _words(a), _words(b); return len(A & B) / max(1, len(A | B))
+def _same(a, b):
+    if a["kind"] == "revolving_door" and b["kind"] == "revolving_door":
+        pa, pb = _person(a["detail"]), _person(b["detail"])
+        return bool(pa) and len(pa.split()) >= 2 and pa == pb
+    if a["role"] == "Audits its accounts" and b["role"] == "Audits its accounts": return True
+    j = _jac(a["detail"], b["detail"])
+    if a["src_u"] and a["src_u"] == b["src_u"] and a["kind"] == b["kind"] == "network": return True
+    # one episode filed on both case and removal layers reads as the same tie in a party's box
+    if {a["kind"], b["kind"]} == {"case", "event"}: return j >= 0.33
+    if a["src_u"] and a["src_u"] == b["src_u"]: return j >= 0.45
+    return j >= 0.42
+_grp, _order = {}, []
+for l in links:
+    k = (l["n"], l["cb"], l.get("tn"), l["rel"], l["role"])
+    if k not in _grp: _grp[k] = []; _order.append(k)
+    _grp[k].append(l)
+L3, FOLDED = [], 0
+for k in _order:
+    out = []
+    for l in _grp[k]:
+        hit = next((m for m in out if any(_same(x, l) for x in m)), None)
+        if hit is None: out.append([l])
+        else: hit.append(l)
+    for m in out:
+        if len(m) == 1: L3.append(m[0]); continue
+        FOLDED += len(m) - 1
+        m.sort(key=lambda x: -len(x["detail"] or ""))
+        top = dict(m[0]); more = []
+        for x in m[1:]:
+            if x["src_u"] and x["src_u"] != top["src_u"] and x["src_u"] not in [y["u"] for y in more]: more.append({"t": x["src_t"] or "source", "u": x["src_u"]})
+            # a different move by the same person: keep it, after the first
+            if x["kind"] == "revolving_door" and _jac(x["detail"], top["detail"]) < 0.5:
+                mv = (x["detail"] or "").split(": ", 1)[-1].strip().rstrip(".")
+                if mv and mv.lower()[:60] not in (top["detail"] or "").lower(): top["detail"] = (top["detail"] or "").rstrip().rstrip(".") + ". Also on record: " + mv
+        if more: top["more"] = more
+        L3.append(top)
+print("near-duplicate ties folded:", FOLDED)
+links = L3
 # researched head offices
 for nd in nodes:
     h = HQF.get(nd["name"])
