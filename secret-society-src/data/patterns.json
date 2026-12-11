@@ -2588,6 +2588,47 @@
   "root": false
  },
  {
+  "id": "buyers_inside_state_firms",
+  "title": "Suppliers paying the buyers inside state companies and hospitals",
+  "kind": "capture",
+  "orgs": [],
+  "case_inf": [
+   "corp"
+  ],
+  "case_bk": [
+   "company"
+  ],
+  "case_exclude": "ICICI|Yes Bank|HSBC|Bank of East Asia|Vostochny",
+  "no_hq": true,
+  "role_by": {
+   "field": "lik",
+   "map": {
+    "established": "Proven",
+    "probable": "Charged or probable",
+    "possible": "Suspected",
+    "contested": "Disputed"
+   }
+  },
+  "summary": "Much of what a state spends never passes through a ministry. It goes through the companies the state owns, its oil, power, rail, port, water, telecoms and transit companies and its banks, and through public hospitals and health insurers. Each has its own buyers, engineers and branch managers, and suppliers pay them. This is the largest single group of cases on the map, in nearly a hundred countries, most of them since 2015.\n\nWhat is bought is small and specific. A procurement officer writes a tender's technical requirements around one supplier's product, or passes on rivals' prices. A plant manager signs for deliveries that were short or never arrived. A hospital department head keeps ordering one company's implants, tests or equipment at several times the market price. A state bank's branch manager pays out loans against forged work orders. A director holds back a supplier's invoice until a cut is paid, commonly 5 to 10 per cent of the contract. Most of the cases come from countries whose prosecutors publish each charge, such as Romania, India, Indonesia and Vietnam, where state banks, power companies and hospitals appear again and again.\n\nThe same arrangement reaches the top of the largest state companies. In Brazil, builders and suppliers paid directors of Petrobras for contracts worth billions; in South Africa, contractors and consultants paid executives of Transnet, Eskom and the rail agency PRASA. Foreign firms do it too: in the foreign bribery cases the OECD analysed, staff of state-owned companies were the officials bribed in 27 per cent, more than any other group. For the people these bodies serve, the bribe ends up in the price of electricity and medicine, in equipment that fails early, and in bad loans the public covers later.",
+  "uncertain": "Nearly half of these cases rest on a charge or an open investigation rather than a verdict. The pattern takes in every case on the map where a company paid staff of a company owned or run by the state, a state bank or a public health body; a few of these firms are partly in private hands, and five cases about purely private banks are left out.",
+  "implications": "",
+  "roles": [],
+  "countries": [],
+  "links": [],
+  "timeline": [],
+  "view": [
+   [
+    -45,
+    -120
+   ],
+   [
+    62,
+    150
+   ]
+  ],
+  "root": false
+ },
+ {
   "id": "bought_inside_intl_bodies",
   "title": "Votes and posts bought inside international bodies",
   "kind": "capture",

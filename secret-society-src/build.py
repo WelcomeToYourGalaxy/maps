@@ -595,6 +595,7 @@ def main():
     _hyp = load('hypotheses.json', {})
     data['hyp'] = hypotheses(_hyp, case_out)
     data['iso'] = load('iso3.json', {})
+    data['lists'] = load('lists.json', {}).get('lists', [])
     data['gsum'] = global_summary(case_out, data['field'], data['coverage'], data['patterns'])
     data['gloss'] = load('glossary.json', {})
     import about
