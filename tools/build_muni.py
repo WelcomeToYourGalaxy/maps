@@ -16,7 +16,11 @@ conditions in the handoff's round-fifteen section are all met.
 The rules the whole file turns on, and none of them is negotiable:
 
 1. **Never derive an address.** A record states one or there is none. No
-   guessing `cityname.gov`, no appending `/contact`.
+   guessing `cityname.gov`, no appending `/contact`. The one exception is
+   `BRD` (round thirty-two): Brazil fixes every municipality's address as
+   `<name>.<state>.gov.br`, so that address is built from the name, opened,
+   and kept only if the page it serves names a prefeitura of that
+   municipality. Nothing is kept that was not opened, and the page says so.
 2. **Refuse an ambiguous join in both directions.** A code that maps to two
    live Wikidata items is dropped and counted; so is a Wikidata id claimed
    by two register rows, which is the one `put()` was missing until round
@@ -800,6 +804,171 @@ def build_dotgov():
         b.put(qid, {"u": "https://" + next(iter(doms))})
     return b
 
+# ---------------------------------------------------------------- Argentina
+
+AR_PKG = "https://datos.gob.ar/api/3/action/package_show?id=otros-refeglo---registro-federal-gobiernos-locales"
+AR_CSV = "https://infra.datos.gob.ar/catalog/otros/dataset/14/distribution/14.1/download/datos-refeglo-25-04-2025.csv"
+AR_GEOREF = "https://apis.datos.gob.ar/georef/api/v2.0/%s.json"
+AR_NAME_FLOOR = 0.95
+AR_NONE = {"", "-", "s/d", "sin dato", "sin datos"}
+
+def build_argentina():
+    """Argentina. The website column of REFEGLO, the Ministry of the
+    Interior's federal register of every local government (municipios,
+    comunas, juntas de gobierno), keyed by the INDEC local-government code.
+
+    Wikidata carries no local-government code for Argentina, but 87% of its
+    municipality items (Q15284 and below; the settlements are left out, or
+    every village would claim its municipality's site) carry a BAHRA id
+    (P13052), the national settlement code. The national geographic service (Georef, datos.gob.ar) publishes,
+    for every BAHRA settlement, the local government it belongs to, under
+    the same INDEC code REFEGLO uses. So the join is code to code to code:
+    item → BAHRA id → Georef settlement → local-government code → REFEGLO.
+    Refused: an item whose settlements point at two governments, and a
+    government reached from two items. Checked against a field the join
+    never touches: REFEGLO's name against the Spanish label.
+
+    Only the website is taken (the register also prints a telephone and a
+    postal address; this round's brief was websites only). A record is
+    written only where Wikidata holds no website for the place."""
+    try:
+        res = json.loads(get(AR_PKG, 60))["result"]["resources"]
+        url = next(r["url"] for r in res if (r.get("format") or "").upper() == "CSV")
+    except Exception:
+        url = AR_CSV
+    t = get(url).decode("latin-1")
+    rows = list(csv.DictReader(io.StringIO(t), delimiter=";" if t.count(";") > t.count(",") else ","))
+    reg = {r["cod_gl_res144_indec"].strip().zfill(6): r for r in rows if r.get("cod_gl_res144_indec", "").strip()}
+    print(f"    {len(reg):,} local governments in REFEGLO ({url.rsplit('/', 1)[-1]})")
+    gl = {}
+    for kind in ("asentamientos", "localidades"):
+        for a in json.loads(get(AR_GEOREF % kind))[kind]:
+            g = (a.get("gobierno_local") or {}).get("id")
+            if g: gl.setdefault(a["id"], set()).add(g)
+    print(f"    {len(gl):,} settlements with a local government in Georef")
+    wd = {}
+    for r in sparql("""SELECT ?x ?b ?w ?lab WHERE {
+            ?x wdt:P31/wdt:P279* wd:Q15284 ; wdt:P17 wd:Q414 ; wdt:P13052 ?b .
+            FILTER NOT EXISTS { ?x wdt:P576 ?d }
+            OPTIONAL { ?x wdt:P856 ?w }
+            OPTIONAL { ?x rdfs:label ?lab . FILTER(LANG(?lab)='es') } }"""):
+        qid = r["x"]["value"].rsplit("/", 1)[-1]
+        e = wd.setdefault(qid, {"b": set(), "w": False, "lab": ""})
+        e["b"].add(r["b"]["value"].strip())
+        if "w" in r: e["w"] = True
+        if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    q2g = {}
+    b = Build("ARG", "REFEGLO, the Ministry of the Interior's federal register of local governments")
+    for qid, e in wd.items():
+        gs = set().union(*[gl.get(x, set()) for x in e["b"]])
+        if len(gs) == 1: q2g[qid] = next(iter(gs))
+        elif gs: b.dropped_ambig_code += 1
+        else: b.dropped_nocode += 1
+    owners = {}
+    for qid, g in q2g.items(): owners.setdefault(g, []).append(qid)
+    norm = lambda s: re.sub(r" +", " ", re.sub(r"[^a-z0-9 ]", " ", fold(s))).strip()
+    agree = checked = 0
+    for g, qs in owners.items():
+        if len(qs) > 1: b.dropped_ambig_item += len(qs); continue
+        qid, row = qs[0], reg.get(g)
+        if not row: b.dropped_nocode += 1; continue
+        a, n = norm(wd[qid]["lab"]), norm(row["nombre_del_gobierno_local"])
+        if not (a and n): b.dropped_nocode += 1; continue
+        checked += 1
+        if not (a == n or re.search(r"(^| )" + re.escape(a) + r"( |$)", n)
+                or re.search(r"(^| )" + re.escape(n) + r"( |$)", a)):
+            b.dropped_nocode += 1; continue
+        agree += 1
+        s = row["sitio_web"].strip().rstrip(".")
+        if s.lower() in AR_NONE or "no tiene" in s.lower() or " " in s or "." not in s or "@" in s:
+            b.dropped_nocontact += 1; continue
+        if wd[qid]["w"]: b.dropped_nocontact += 1; continue
+        b.put(qid, {"u": s if s.lower().startswith(("http://", "https://")) else "https://" + s})
+    gate("REFEGLO name against the Spanish label", agree, checked, AR_NAME_FLOOR)
+    return b
+
+# ---------------------------------------------------------------- Brazil, the municipal domain rule
+
+BR_UF = {"11": "ro", "12": "ac", "13": "am", "14": "rr", "15": "pa", "16": "ap", "17": "to",
+         "21": "ma", "22": "pi", "23": "ce", "24": "rn", "25": "pb", "26": "pe", "27": "al",
+         "28": "se", "29": "ba", "31": "mg", "32": "es", "33": "rj", "35": "sp", "41": "pr",
+         "42": "sc", "43": "rs", "50": "ms", "51": "mt", "52": "go", "53": "df"}
+
+def _br_open(u):
+    import ssl, html as _html
+    for ctx in (ssl.create_default_context(), ssl._create_unverified_context()):
+        try:
+            rq = urllib.request.Request(u, headers={"Accept": "text/html,*/*",
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                              "Chrome/120 Safari/537.36"})
+            with urllib.request.urlopen(rq, timeout=15, context=ctx) as r:
+                b = r.read(500000)
+                return r.status, _html.unescape(b.decode(r.headers.get_content_charset() or "utf-8", "replace"))
+        except urllib.error.URLError as e:
+            if "CERTIFICATE" in str(e) or "SSL" in str(e): continue
+            return None, str(e)
+        except Exception as e:
+            return None, str(e)
+    return None, "ssl"
+
+def build_brdomain():
+    """Brazil. Every municipality's web address is fixed by the country's
+    domain rules as `<name>.<state>.gov.br` (the name without spaces or
+    accents, the state's two letters). For each municipality Wikidata holds
+    no website for, that address is built from its Portuguese label and
+    opened. It is kept only if the page answers and names both a prefeitura
+    (or "município de") and this municipality. The join to Wikidata is the
+    IBGE code (P1585); a code on two items, or an item with two codes, is
+    refused. Rebuilt monthly, so an address that stops answering drops out.
+
+    This is the one source in this file whose address is built rather than
+    read (rule 1 above). A sample of 25 kept pages read right in round
+    thirty-two; the ones left out were pages that did not name the town
+    (a transparency portal, a hosting company, a redirect to a search
+    engine) or answered nothing."""
+    from concurrent.futures import ThreadPoolExecutor
+    wd, codes = {}, {}
+    for r in sparql("""SELECT ?x ?c ?w ?lab WHERE {
+            ?x wdt:P1585 ?c . FILTER NOT EXISTS { ?x wdt:P576 ?d }
+            OPTIONAL { ?x wdt:P856 ?w }
+            OPTIONAL { ?x rdfs:label ?lab . FILTER(LANG(?lab)='pt') } }"""):
+        qid = r["x"]["value"].rsplit("/", 1)[-1]
+        e = wd.setdefault(qid, {"c": set(), "w": False, "lab": ""})
+        e["c"].add(r["c"]["value"].strip())
+        if "w" in r: e["w"] = True
+        if "lab" in r and not e["lab"]: e["lab"] = r["lab"]["value"]
+    for qid, e in wd.items():
+        for c in e["c"]: codes.setdefault(c, set()).add(qid)
+    b = Build("BRD", "Brazil's municipal web address rule (name.state.gov.br), opened and checked")
+    b.world = {"BRA"}
+    todo = []
+    for qid, e in wd.items():
+        if len(e["c"]) != 1: b.dropped_ambig_item += 1; continue
+        c = next(iter(e["c"]))
+        if len(codes[c]) != 1 or len(c) != 7: b.dropped_ambig_code += 1; continue
+        if e["w"]: b.dropped_nocontact += 1; continue
+        uf, nm = BR_UF.get(c[:2]), re.sub(r"[^a-z0-9]", "", fold(e["lab"]))
+        if not (uf and nm): b.dropped_nocode += 1; continue
+        todo.append((qid, f"{nm}.{uf}.gov.br", fold(e["lab"])))
+    print(f"    {len(todo):,} municipalities with no website on Wikidata to open")
+    def probe(t):
+        qid, host, name = t
+        for u in (f"https://www.{host}/", f"https://{host}/", f"http://www.{host}/"):
+            st, page = _br_open(u)
+            if st != 200:
+                if "Name or service not known" in page or "No address associated" in page: break
+                continue
+            low = re.sub(r"\s+", " ", fold(page))
+            if name in low and ("prefeitura" in low or "municipio de" in low):
+                return qid, u
+            break
+        return qid, None
+    with ThreadPoolExecutor(16) as ex:
+        for qid, u in ex.map(probe, todo):
+            if u: b.put(qid, {"u": u})
+            else: b.dropped_nocontact += 1
+    return b
+
 # ---------------------------------------------------------------- France
 
 FR_URL = ("https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/"
@@ -1352,11 +1521,13 @@ COUNTRIES = {
     "NLD": ("Netherlands", build_netherlands),
     "NOR": ("Norway", build_norway),
     "BRA": ("Brazil", build_brazil),
+    "ARG": ("Argentina", build_argentina),
     "WDG": ("worldwide — the website of a place's own government body", build_wdgov),
     "OSM": ("worldwide — OpenStreetMap boundary tags", build_osm),
     "HND": ("worldwide — countries and regions, read by hand from each government's portal", build_hand),
     "GOV": ("United States — the official register of .gov domains", build_dotgov),
     "OTH": ("worldwide — the website on the town hall inside a municipality's boundary", build_townhall),
+    "BRD": ("Brazil — the municipal web address rule, each address opened and checked", build_brdomain),
 }
 
 FIELDS = {
@@ -1374,7 +1545,7 @@ FIELDS = {
     "src": "which register the record came from",
 }
 
-FILLS = ("HND", "GOV", "OSM", "OTH", "WDG")      # highest first; anything else is a register
+FILLS = ("HND", "GOV", "OSM", "OTH", "WDG", "BRD")      # highest first; anything else is a register
 COUNTRIES_SRC = {}          # source key -> the `src` string its records carry
 
 def write_shards(builds, out, merge=False):
@@ -1457,8 +1628,10 @@ def write_shards(builds, out, merge=False):
            "counts": counts,
            "fields": FIELDS,
            "note": "Keyed by Wikidata id. shard = int(qid[1:]) % 512. "
-                   "A record states what its register publishes; nothing here "
-                   "is derived from a name or a pattern."}
+                   "A record states what its source publishes. Two sources are "
+                   "joined on a name (j=name, and GOV); one, BRD, builds Brazil's "
+                   "fixed municipal address from the name and keeps it only after "
+                   "opening the page and finding the municipality named there."}
     json.dump(idx, open(os.path.join(out, "index.json"), "w"),
               indent=1, ensure_ascii=False)
     return shards, idx

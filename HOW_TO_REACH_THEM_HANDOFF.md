@@ -10,11 +10,13 @@ buildings in 2° cells, §11), and `tools/completeness.py` and
 (§0).
 
 `muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
-builds them, hold **100,018 records from fourteen sources** as of round
-thirty-one: nine registers (Italy, Spain, Quebec, Poland, the United States,
-France, the Netherlands, Norway, Brazil), three worldwide fills
+builds them, hold **100,725 records from sixteen sources** as of round
+thirty-two: ten registers (Italy, Spain, Quebec, Poland, the United States,
+France, the Netherlands, Norway, Brazil, Argentina), three worldwide fills
 (OpenStreetMap boundary tags; the town hall inside a municipality's
-boundary; the website of a place's own government body on Wikidata), and
+boundary; the website of a place's own government body on Wikidata),
+the US .gov register (`GOV`), Brazil's municipal address rule (`BRD`,
+the one source whose address is built and then opened), and
 `tools/hand_sites.json`, the countries and regions whose site was read by
 hand from the government's own portal. Finland is the one register of the
 original eight not rebuilt (§0000000).
@@ -195,6 +197,105 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 0000000000. Round thirty-two: region and town websites, continued
+
+The goal, in the user's words: keep adding region and town websites, and
+only websites (no telephone, address or other fields).
+
+### Measured
+
+QLever answered 429 all round again. Regions were counted on Wikidata's
+own service, one query for every live unit and one for those with a site,
+plus `muni/`. The town census timed out there twice (the whole layer, then
+country by country), so the town row is round thirty-one's census plus the
+websites this round added to towns that had none, and says so.
+
+| Layer | Live units | With a website, round 31 | Round 32 |
+| --- | ---: | ---: | ---: |
+| Countries | 204 | 203 | 203 (not touched) |
+| Regions | 4,412 | 2,610 (59.2%) | 2,664 (60.4%), measured |
+| Towns | 183,211 | 107,460 (58.7%) | 109,590 (59.8%), round 31 + 2,130 added |
+
+Records with a website in `muni/`: 42,253 → 44,437. Records: 100,018 → 100,725.
+
+### Shipped
+
+| Source | Layer | Websites |
+| --- | --- | ---: |
+| `ARG`, REFEGLO, the Ministry of the Interior's register of local governments | Argentine municipios and comunas | 779 (653 where there was none; 126 replace an OpenStreetMap boundary tag) |
+| `BRD`, Brazil's municipal address rule, every address opened | Brazilian municipalities | 1,483 (1,477 lent to the Brazil register's records, which carry no website) |
+| `HND`, the hand list | regions in 17 countries | 54 |
+
+**`ARG`** joins code to code to code, with no name in the join: the
+municipality item's BAHRA id (P13052) → the Georef settlement of that id →
+the INDEC local-government code Georef gives it → that code's row in
+REFEGLO. Only items typed as municipalities are used; the first build took
+every settlement and refused 10,604 rows as ambiguous, because a village
+and its municipality reached the same government. Gate: REFEGLO's name
+against the Spanish label, 1,317 of 1,361 (96.8%, floor 95%). The 44 that
+failed are left out, and they are the right ones to leave out (Saldán
+reaching "Córdoba", El Toro reaching "Susques"). REFEGLO also prints a
+telephone and a postal address; neither was taken, per the brief. Some
+sites are Facebook pages: that is what the government gave the register.
+
+**`BRD`** is the one source in `build_muni.py` that builds an address
+rather than reading it, and rule 1 at the top of the file now says so.
+Brazil fixes every municipality's address as `<name>.<state>.gov.br`. For
+each municipality with no website on Wikidata (1,932) the address is built
+from the Portuguese label and opened; it is kept only if the page answers
+and names both the municipality and a prefeitura (or "município de").
+1,483 passed. Left out: pages that name neither (transparency portals, a
+hosting company's page, redirects to a search engine, "Index of /"), and
+pages that shorten the name ("Prefeitura Municipal de Santa Maria" for
+Santa Maria do Tocantins). A sample of 25 read right. It runs every month
+with the rest, so an address that stops answering drops out; this adds
+about ten minutes, and the workflow's limit went from 45 to 75 minutes.
+The page says, on these records, that the address follows the naming rule
+and was opened.
+
+**Regions.** Each candidate opened by script and kept only if the page
+named the place and a government:
+Montenegro 13 municipalities (its first level), Papua New Guinea 9
+provincial governments, the UK's Wales, Montserrat, Turks and Caicos,
+Anguilla, St Helena and the British Indian Ocean Territory, Turkey 4
+governorships, Paraguay 5 departmental governments, Kyrgyzstan 2, Indonesia
+2, Ethiopia 2, Moldova 2 district councils, the Federated States of
+Micronesia 2, and one each for the Valencian Community, Kano State, Nandi
+County, Galway City, Phnom Penh, Khatlon and Maguindanao del Sur. Left
+out: Pljevlja (the server sends nothing back), Gusinje ("coming soon"),
+Taraclia (the address is the town's, not the district's), Chuuk (the
+address is a political campaign), Issyk-Kul (a district administration,
+not the region's).
+
+### Page changes
+
+- `fillKind` and `regName` name two more sources. `GOV` records had been
+  falling through to "matched on a reference number both sides publish",
+  which was wrong: it is a name join, and now says so. `BRD` records say
+  the address follows the national rule and was opened, and the
+  "nothing here is composed" sentence is not shown on them.
+
+### Closed doors added
+
+| Source | Round | What was found |
+| --- | --- | --- |
+| Iran's provincial governorates (`ostan-*.ir`, `ostandari.*.ir`) | 32 | no answer from this sandbox or from the fetcher; search returns only news. One, Razavi Khorasan, is on Wikidata as an organ of state (Q115624944) |
+| Algeria's wilayas, Saudi Arabia's emirates, Iraq's governorates | 32 | the same: unreachable here and from the fetcher. Algeria's Interior ministry (`interieur.gov.dz`) too |
+| Ethiopia's other regional states, Kazakhstan's `gov.kz` akimat pages | 32 | unreachable or drawn by script (gov.kz answers 429) |
+| Ukraine, a register of hromada websites keyed by KATOTTH (P9435, 83% of items) | 32 | none found on data.gov.ua |
+| Wikidata's own service for the town census | 32 | times out; QLever 429 |
+
+### Not done, in order
+
+| Next | Work |
+| --- | --- |
+| 33 | `completeness.py --record 33` from the MacBook or Actions, to replace the town estimate above with a census |
+| 33 | Iran, Algeria, Saudi Arabia, Iraq from the MacBook: the candidate addresses are easy to find there and simply unreachable here |
+| 33 | Mexico: another national list; INAFED does not answer here |
+| 34 | Russia (Rosstat) and Vietnam, as in round thirty-one |
 
 ---
 
