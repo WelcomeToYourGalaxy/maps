@@ -343,9 +343,8 @@ function readOpt() {
 function lede() {
   readOpt(); var inplay = pool(opt).length;
   $n("nutLede").innerHTML = "<b>" + linked.length.toLocaleString() + "</b> of the " + items.length.toLocaleString() + " foods on this page have nutrition figures on record. Open any of them in the foods box to see its figures. <b>" + counted.length.toLocaleString() + "</b> of them can be used in the sums here. The others have no figures for energy, or for the protein, fat and carbohydrate that energy is worked out from, so there is no way to tell when enough of them has been eaten." +
-    "<br><br>Choose your local area and press Build combos. The calculator works out several different sets of foods, with an amount of each, where every set covers every daily target. They are shown side by side in one table: each column is one set. Press More combos to add more columns. Click a column's name to see that set's full figures below the table." +
-    (opt.scope === "?" ? " <b>No place is chosen yet.</b>" : " With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" + (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + ".") +
-    "<br><br>Whatever place is chosen, a plant is counted only where it lives without humans needed: native there, or living wild there after arriving. Plants that are there only because people plant and tend them are left out. With squares picked on the map, a plant has to be recorded in those squares and also live wild in the local area they lie in. With Whole world, a plant has to live wild somewhere. If a target cannot be reached, the next least unethical foods below list the planted ones under Plants slavery.";
+    "<br><br>Choose your local area and press Build combos. The results come in two parts. The first is a table of all the sets side by side: each column is one set of foods, with how much of each, worked out to cover every daily target, or to come as close as the foods in the place allow. The second, below it, shows one set at a time in full: its foods, then every nutrient it gives and how much of each target it reaches. Click a set's name in the table, or use the buttons at the top of the second part, to choose which set it shows. More combos adds more sets to the table." +
+    (opt.scope === "?" ? " <b>No place is chosen yet.</b>" : " With the settings below, <b>" + inplay.toLocaleString() + "</b> different foods can be drawn on" + (opt.scope === "S" ? ", from " + cells.size + (cells.size === 1 ? " square" : " squares") + " picked on the map" : "") + ".");
   var so = $n("nuScope").querySelector('option[value="S"]'); if (so) so.textContent = "Squares picked on the map (" + cells.size + ")";
 }
 var used = {}, lastR = null, combos = [], pickC = 0, SETS = 6;
@@ -375,7 +374,7 @@ function grid() {
   // Foods found in the most sets first, then by name.
   order.sort(function (a, b) { return Object.keys(rows[b].g).length - Object.keys(rows[a].g).length || rows[a].f.its[0].n.localeCompare(rows[b].f.its[0].n); });
   var cls = function (ci) { return ci === pickC ? ' class="ncsel"' : ""; };
-  var h = '<p class="nnote">Each column is one set of foods that covers the targets. Read down a column for its foods and amounts; a dash means that set does not use the food. Foods used in the most sets are listed first. Click a column\'s name to see its full figures below.</p><div class="ngridw"><table class="ntab ngrid"><thead><tr><th>Food</th>' +
+  var h = '<h3 class="nparth">All sets side by side</h3><p class="nnote">Every set at once. Each column is one set of foods; read down it for the foods and how much of each. A dash means that set does not use the food. Foods used in the most sets are listed first, and each set\'s totals are at the bottom. Click a set\'s name to show it in full below.</p><div class="ngridw"><table class="ntab ngrid"><thead><tr><th>Food</th>' +
     combos.map(function (r, ci) { return "<th" + cls(ci) + '><button class="ncol" type="button" data-c="' + ci + '" data-tip="Set ' + (ci + 1) + '|Shows this set\'s full figures below the table: every nutrient, how much of its target it reaches, and its upper limit.">Set ' + (ci + 1) + "</button></th>"; }).join("") + "</tr></thead><tbody>";
   order.forEach(function (pi) {
     var row = rows[pi], it = row.f.its[0];
@@ -397,7 +396,7 @@ function nameOf(g) {
 }
 function nextBest(short) {
   if (!N.fallback || !N.fallback.length) return "";
-  var h = '<h3>Next least unethical foods for the missing nutrients</h3><p>These are the next least unethical foods available if the foods above do not give you every nutrient, or if some of the foods in a combo cannot be found even though they occur in your region. None of them is on this page. They are grouped by the kind of harm involved, in no order: ' + N.fallback.map(function (t) { return t.name.toLowerCase(); }).join(", ") + '. For each missing nutrient, each group that holds any of it is shown with its richest foods per 100 g.</p>';
+  var h = '<h3>Next least unethical foods for the missing nutrients</h3><p>These are the next least unethical foods available if the foods above do not give you every nutrient, or if some of the foods in a combo cannot be found even though they occur in your region. They are grouped by the kind of harm involved, in no order: ' + N.fallback.map(function (t) { return t.name.toLowerCase(); }).join(", ") + '.</p><p>Plants slavery is the one group taken from this page. Whatever place is chosen, the sets above count a plant only where it lives without humans needed: native there, or living wild there after arriving. With squares picked on the map, the plant also has to be recorded in those squares; with Whole world, it has to live wild somewhere. Plants that are in the place only because people plant and tend them are left out of the sets and listed under Plants slavery instead. The other groups are foods that are not on this page.</p><p>For each missing nutrient, each group that holds any of it is shown with its richest foods per 100 g.</p>';
   // Plants slavery: foods on this page that are in the chosen place only because people plant and tend them.
   var wildPi = {}; pool(opt).forEach(function (g) { wildPi[g.pi] = 1; });
   var keptOnly = pool(Object.assign({}, opt, { wild: false })).filter(function (g) { return !wildPi[g.pi]; }), kept = {};
@@ -421,7 +420,10 @@ function show(r) {
   if (opt.scope === "?") { o.innerHTML = '<p class="nwarn">Choose a place in the Where list first.</p>'; return; }
   if (r.none) { o.innerHTML = '<p class="nwarn">No food that can be counted is in play here. Widen the place, or tick more kinds of food.</p>'; return; }
   if (r.fail) { o.innerHTML = '<p class="nwarn">The sums did not settle with these settings.</p>'; return; }
-  var h = "";
+  var h = "", ci = combos.indexOf(r);
+  if (ci >= 0) h += '<h3 class="nparth">One set at a time: ' + setName(r) + " of " + combos.length + '</h3><p class="nsetnav"><button class="btn mini nsetp" type="button" data-c="' + (ci - 1) + '"' + (ci === 0 ? " disabled" : "") + '>Previous set</button>' +
+    combos.map(function (x, k) { return '<button class="ncol' + (k === ci ? " on" : "") + '" type="button" data-c="' + k + '">' + (k + 1) + "</button>"; }).join("") +
+    '<button class="btn mini nsetp" type="button" data-c="' + (ci + 1) + '"' + (ci === combos.length - 1 ? " disabled" : "") + '>Next set</button></p><p class="nnote">The foods in this set, then every nutrient they give and how much of each target they reach. The table above shows all the sets together; these buttons switch which one is shown here.</p>';
   if (r.complete) h += '<p class="nok"><b>' + setName(r) + ' covers every ticked target.</b> ' + r.foods.length + " foods, " + weight(r.weight) + " in all, " + Math.round(r.tot.kcal).toLocaleString() + " kcal.</p>";
   else h += '<p class="nwarn"><b>No set here covers every ticked target.</b> ' + setName(r) + ' is among the closest. It falls short on:</p><ul class="nlist">' + r.short.map(function (s) { return "<li>" + LAB[s.c][0] + ": " + Math.round(s.pct) + "% reached. " + s.have + " of the " + r.n + " foods in play have a figure for it.</li>"; }).join("") + "</ul>";
   h += '<table class="ntab ncombo"><thead><tr><th>Food</th><th>Amount</th><th>kcal</th><th></th></tr></thead><tbody>';
@@ -465,10 +467,12 @@ function show(r) {
   o.innerHTML = h; lastR = r; $n("nuBack").hidden = !Object.keys(opt.out).length;
 }
 $n("nuGo").addEventListener("click", function () { build(false); });
-$n("nuGrid").addEventListener("click", function (e) {
-  var b = e.target.closest(".ncol"); if (!b) return; pickC = +b.dataset.c; grid(); show(combos[pickC]);
-  var o = $n("nuOut"); if (o.scrollIntoView) o.scrollIntoView({ block: "start", behavior: "smooth" });
-});
+function pickSet(k, jump) {
+  if (!(k >= 0 && k < combos.length)) return; pickC = k; grid(); show(combos[pickC]);
+  var o = $n("nuOut"); if (jump && o.scrollIntoView) o.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+$n("nuGrid").addEventListener("click", function (e) { var b = e.target.closest(".ncol"); if (b) pickSet(+b.dataset.c, true); });
+$n("nuOut").addEventListener("click", function (e) { var b = e.target.closest(".ncol, .nsetp"); if (b && !b.disabled) pickSet(+b.dataset.c, false); });
 // ---------- animal foods: which animal the figures are for ----------
 // N.D lists every animal measured for each animal-part row. With no animal chosen a row shows the middle figure
 // across all of them. Choosing a group or one animal swaps in that group's or that animal's own figures.
@@ -688,7 +692,7 @@ window.nutTips = function () {
     ".ntg > summary": "Targets|Opens the list of nutrients the combo must cover. Untick any you get another way.",
     "#nuGo": "Build combos|Works out " + SETS + " different sets of foods, with how much of each, where every set covers every ticked target with as little food in total as possible. They appear side by side in one table.", "#nuAgain": "More combos|Adds " + SETS + " more sets as new columns in the table, each steered away from the foods the earlier sets used.", "#nuBack": "Put back|Returns the foods you pressed Leave out on.",
     "#nuDish": "Sort into dishes|Sorts the foods and amounts of this combo into dishes for one day.", "#nuRichGo": "Richest foods|Lists the five foods with the most of each nutrient among those in play.",
-    "#rcScope": "Where|Everywhere lists every recipe. A place, or squares picked on the map, marks which dishes can be made from the foods found there.", "#rcPick": "Mark the place|Click squares on the map to choose the area. Press Use these squares when done.", "#rcWantSum": "Looking for|Tick the nutrients you want most. The list then shows only the dishes holding some of them, richest first, with each dish\'s share of each. Inside any recipe, the All essential nutrients drop-down has a Look for tick on every row.", "#rcOrder": "Order|Sorts the recipes by how many of the essential nutrients each holds any of: dishes with all of them first, then the rest in falling order. Keep them grouped by type (salads, soups and so on) or list them all together.", "#rcOnly": "Only these|Hides the dishes that need a food not found in the place chosen.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
+    "#rcScope": "Where|Everywhere lists every recipe. A place, or squares picked on the map, marks which dishes can be made from the foods found there.", "#rcPick": "Mark the place|Click squares on the map to choose the area. Press Use these squares when done.", "#rcWantSum": "Filter by nutrient|Tick the nutrients you want most. The list then shows only the dishes holding some of them, richest first, with each dish\'s share of each. Open a recipe\'s All essential nutrients drop-down to see what it is low in.", "#rcOrder": "Order|Sorts the recipes by how many of the essential nutrients each holds any of: dishes with all of them first, then the rest in falling order. Keep them grouped by type (salads, soups and so on) or list them all together.", "#rcOnly": "Only these|Hides the dishes that need a food not found in the place chosen.", "#rcKind": "Show|Known dishes are ones people already make. Untested mixes are put together by rule.",
     "#rcFirst": "Put first|Choose whether familiar dishes or the most nourishing ones come first.",
     "#rcE": "Green light|Use foods that pass as normally eaten.", "#rcS": "Situational green light|Use foods that pass in one situation.", "#rcQ": "Your call|Use foods whose verdict is left to you.",
     "#rcRaw": "Raw only|Hides every dish that needs heat.", 

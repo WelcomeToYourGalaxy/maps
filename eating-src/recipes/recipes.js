@@ -60,7 +60,7 @@ function nutrition(parts) {
   var has = cov.filter(function (x) { return x.pct > 0; }).length;
   return { tot: tot, cov: cov, avg: avg, blank: blank, has: has };
 }
-// Nutrients the viewer is looking for (the "Looking for" filter). Empty: no filter.
+// Nutrients the viewer is looking for (the "Filter by nutrient" ticks). Empty: no filter.
 var want = {};
 function wantList() { return api.TCODES.filter(function (c) { return want[c]; }); }
 // Every essential nutrient in one dish: amount, daily target, share of the target.
@@ -68,10 +68,10 @@ function allTable(nu) {
   var by = {}; nu.cov.forEach(function (x) { by[x.c] = x; });
   var codes = api.TCODES.slice().sort(function (a, b) { return LAB[a][0].localeCompare(LAB[b][0]); });
   var top = 100; nu.cov.forEach(function (x) { top = Math.max(top, x.pct); });
-  var h = '<details class="nsp rall"><summary>All ' + codes.length + ' essential nutrients in this dish</summary><p class="nnote">Tick <b>Look for</b> on any row this dish is low in, and the list of recipes is filtered to the dishes richest in it.</p><table class="ntab"><thead><tr><th>Nutrient</th><th>Amount</th><th>Daily target</th><th>Reached</th><th></th><th>Look for</th></tr></thead><tbody>';
+  var h = '<details class="nsp rall"><summary>All ' + codes.length + ' essential nutrients in this dish</summary><table class="ntab"><thead><tr><th>Nutrient</th><th>Amount</th><th>Daily target</th><th>Reached</th><th></th></tr></thead><tbody>';
   codes.forEach(function (c) {
     var x = by[c], t = api.target(c), v = nu.tot[c];
-    h += "<tr><td>" + LAB[c][0] + "</td><td>" + (v > 0 ? api.fmt(v) + " " + LAB[c][1] : '<span class="nnote">no figure on record</span>') + "</td><td>" + (t ? api.fmt(t) + " " + LAB[c][1] : "") + "</td><td>" + (v > 0 && t ? api.pctText(x.pct) : "") + "</td><td>" + (v > 0 && t ? api.bar(x.pct, null, null, top) : "") + '</td><td><input type="checkbox" class="rcw" data-c="' + c + '"' + (want[c] ? " checked" : "") + ' aria-label="Look for dishes rich in ' + LAB[c][0] + '"></td></tr>';
+    h += "<tr><td>" + LAB[c][0] + "</td><td>" + (v > 0 ? api.fmt(v) + " " + LAB[c][1] : '<span class="nnote">no figure on record</span>') + "</td><td>" + (t ? api.fmt(t) + " " + LAB[c][1] : "") + "</td><td>" + (v > 0 && t ? api.pctText(x.pct) : "") + "</td><td>" + (v > 0 && t ? api.bar(x.pct, null, null, top) : "") + "</td></tr>";
   });
   return h + "</tbody></table></details>";
 }
@@ -171,8 +171,8 @@ function ruleCard(t) {
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
 sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div class="nform"><label>Where<select id="rcScope"></select></label>' +
   '<label>Or mark the place on the map<button class="btn mini" id="rcPick" type="button">Pick squares on the map</button></label>' +
-  '<details class="ntg" id="rcWantBox"><summary id="rcWantSum">Looking for: any nutrient (tick one or more to filter)</summary><p class="nnote">Tick the nutrients you most want. Only dishes that hold some of them are shown, richest first, and each dish shows its share of each one. <button class="btn mini" id="rcWantClear" type="button">Clear</button></p><div id="rcWant"></div></details>' +
-  '<label>Order<select id="rcOrder"><option value="t">By type, most nutrients first within each</option><option value="n">Most nutrients first, all types together</option></select></label>' +
+  '<details class="ntg" id="rcWantBox" open><summary id="rcWantSum">Filter by nutrient: any (tick one or more)</summary><p class="nnote">Tick the nutrients you want most, for example the ones a dish you like is low in. Only dishes that hold some of them are then shown, richest first, and each dish shows its share of each one. <button class="btn mini" id="rcWantClear" type="button">Clear the ticks</button></p><div id="rcWant"></div></details>' +
+  '<label>Order<select id="rcOrder"><option value="t">By type</option><option value="n">All types together</option></select></label>' +
   '<div class="nchk" id="rcOnlyWrap" hidden><label><input type="checkbox" id="rcOnly" checked> Only show the dishes that can be made from what is found there</label></div></div><div id="rcOut"></div></div>';
 $n("info").appendChild(sec);
 var b = document.createElement("button"); b.className = "hbtn"; b.id = "recBtn"; b.type = "button"; b.dataset.p = "11"; b.setAttribute("aria-expanded", "false"); b.textContent = "Recipes";
@@ -188,7 +188,7 @@ $n("rcWant").innerHTML = api.TCODES.slice().sort(function (a, b) { return LAB[a]
 function setWant(c, on) {
   if (on) want[c] = 1; else delete want[c];
   $n("rcWant").querySelectorAll("input").forEach(function (i) { i.checked = !!want[i.dataset.c]; });
-  var w = wantList(); $n("rcWantSum").textContent = w.length ? "Looking for: " + w.map(function (c) { return LAB[c][0]; }).join(", ") : "Looking for: any nutrient (tick one or more to filter)";
+  var w = wantList(); $n("rcWantSum").textContent = w.length ? "Filter by nutrient: " + w.map(function (c) { return LAB[c][0]; }).join(", ") : "Filter by nutrient: any (tick one or more)";
   // Keep open whatever recipes were open.
   var open = {}; $n("rcOut").querySelectorAll("details.rcard[open]").forEach(function (d) { open[d.querySelector("summary b").textContent] = 1; });
   all();
@@ -196,7 +196,6 @@ function setWant(c, on) {
 }
 $n("rcWant").addEventListener("change", function (e) { if (e.target.dataset.c) setWant(e.target.dataset.c, e.target.checked); });
 $n("rcWantClear").addEventListener("click", function () { want = {}; setWant("", false); });
-$n("rcOut").addEventListener("change", function (e) { if (e.target.classList.contains("rcw")) setWant(e.target.dataset.c, e.target.checked); });
 api.pickedBar && $n("rcScope").addEventListener("change", function () { setTimeout(api.pickedBar, 0); });
 function all() {
   var where = $n("rcScope").value, o = Object.assign({}, api.opt, { scope: where, wild: true, st: { E: true, S: true, Q: true } });
@@ -212,11 +211,11 @@ function all() {
     "<p>Each recipe’s bar shows how many of the " + api.TCODES.length + " essential nutrients it holds any of, going by the figures on record. Dishes that hold all of them come first, then the rest in falling order. Mixes by rule have no fixed foods, so they have no figures and come last.</p>" + placeLine;
   var by = {}; types.forEach(function (t) { by[t] = []; });
   var rank = function (a, c) { return ((a.rule ? 1 : 0) - (c.rule ? 1 : 0)) || (looking ? (c.score || 0) - (a.score || 0) : 0) || ((c.has || 0) - (a.has || 0)) || ((c.avg || 0) - (a.avg || 0)) || a.n.localeCompare(c.n); };
-  if (looking) h += "<p><b>Looking for " + wantList().map(function (c) { return LAB[c][0]; }).join(", ") + ":</b> " + ks.length + (ks.length === 1 ? " dish holds" : " dishes hold") + " some. They are listed all together, richest first, while this filter is on. Mixes by rule have no fixed foods, so they are left out while this filter is on.</p>";
+  if (looking) h += "<p><b>Filtered by " + wantList().map(function (c) { return LAB[c][0]; }).join(", ") + ":</b> " + ks.length + (ks.length === 1 ? " dish holds" : " dishes hold") + " some. They are listed all together, richest first, while this filter is on. Mixes by rule have no fixed foods, so they are left out while this filter is on.</p>";
   if ($n("rcOrder").value === "n" || looking) {
     var flat = ks.map(function (d) { return { n: d.n, has: d.has, avg: d.avg, score: d.score, html: d.html }; }).sort(rank);
     h += '<p class="rjump"><button class="btn mini" id="rcAll" type="button" data-tip="All recipes|Opens or closes every recipe at once. Click a recipe\'s name to open or close just that one.">Open all recipes</button></p>' +
-      "<h3>Known dishes, " + (looking ? "richest in what you are looking for first" : "most nutrients first") + "</h3>" + flat.map(function (d) { return d.html; }).join("") +
+      "<h3>Known dishes, " + (looking ? "richest in the ticked nutrients first" : "most nutrients first") + "</h3>" + flat.map(function (d) { return d.html; }).join("") +
       (looking ? "" : "<h3>Mixes by rule</h3>" + R.templates.map(ruleCard).join(""));
     $n("rcOut").innerHTML = h; built = true; return;
   }

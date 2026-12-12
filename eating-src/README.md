@@ -263,5 +263,8 @@ groups and broad groups; the hidden `#nuAnimal` select still holds the choice).
   `level3.geojson` in github.com/tdwg/wgsrpd; `apply_nutrition.py` embeds it as `CA`. Whole world counts a plant
   if it lives wild anywhere. The "Only the foods showing in the foods box" place choice was removed.
 - A bar at the bottom of the map stays while squares are picked, with Change squares and Clear squares.
-- Recipes: every dish has an "All essential nutrients" drop-down (amount, target, share, Look for tick), and a
-  "Looking for" filter shows only dishes holding the ticked nutrients, richest first.
+- Recipes: every dish has an "All essential nutrients" drop-down (amount, target, share), and the "Filter by nutrient"
+  ticks at the top show only dishes holding the ticked nutrients, richest first.
+- Calculator results come in two labelled parts: "All sets side by side" (the table) and "One set at a time"
+  (one set in full, with Previous / numbered / Next set buttons).
+- The boxes opened from the top buttons have Back and Forward buttons (main page script: boxHist in showInfo).
