@@ -132,3 +132,9 @@ details.hzc>summary{cursor:pointer;padding:6px 2px}details.hzc>summary span{colo
 .nutp .rwant{flex-basis:100%;font-size:12.5px;color:var(--muted);padding-left:18px}
 .nutp .rall{margin-top:8px}
 .nutp .rall td:last-child{text-align:center}
+/* The two parts of the results: all sets in a table, then one set in full */
+.nutp .nparth{margin:16px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.nutp .nsetnav{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0}
+.nutp .nsetnav .ncol{min-width:30px}
+.nutp .nsetnav .ncol.on{border-color:#8fc0dd;background:rgba(143,192,221,.2)}
+.nutp .nsetp[disabled]{opacity:.4;cursor:default}
