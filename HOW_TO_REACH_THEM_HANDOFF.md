@@ -200,6 +200,121 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 00000000000. Round thirty-three: every country's own government, and five fixes
+
+**Asked:** the overview ("Government powers are commonly divided among
+legislative, executive and judicial institutions...") and the office and
+method texts were the same everywhere and wrong in many countries. Saudi
+Arabia was told its laws are made by an elected legislature. Fix them per
+country, worldwide. Also: centre the map on the jurisdiction, fix Beijing
+sticking on "Resolving the offices", confirm search works in other
+languages, add a browse-everything option, and retitle the diagram.
+
+**`govprofile.json` (root), built by `tools/build_govprofile.py`.** One
+record per country (202), each listing its sources:
+
+- the CIA World Factbook government entry (public domain; mirror at
+  github.com/factbook/factbook.json, current to early 2026): structure,
+  how seats are filled, heads, parties, voting, courts, divisions;
+- the country's constitution as tagged by the Constitute Project (188 in
+  force): veto and override, citizens' initiative, referendum, judicial
+  review, ombudsman, petition. **A tag is used only as positive evidence.**
+  A missing tag is never written as "has no veto". The override thresholds
+  ("two thirds") are printed only for the 22 countries whose clause was
+  read (`FRAC_OK` in `compose.py`). Clauses that are not the head of
+  state's veto are excluded (`NOVETO`: Ethiopia, Kiribati, Slovenia,
+  Cyprus, Australia, Norway, Iceland).
+- `parline.json` for chamber names, and `tools/govprofile/upper_houses.json`
+  for how each second chamber is filled. Its `src` field is `cons` where
+  the constitution's clause says so and `known` where nothing is tagged.
+- official rosters, in `compose.py`, for the memberships that decide which
+  complaint route is open: Council of Europe (46), EU (27), OECD (38) plus
+  the 13 other Guidelines adherents, the Inter-American Commission, the
+  African Commission, ECOWAS (12, after Mali, Burkina Faso and Niger left)
+  and the EAC. The Factbook's own list is stale for some of these (it
+  still shows Russia in the Council of Europe and the UK in the EU), so it
+  is used only for the development banks and the ILO.
+- `tools/govprofile/hand_profiles.py`: hand texts for 48 countries the
+  general wording gets wrong, plus named corrections. These cover absolute
+  monarchies, monarchies where the King holds real power, one-party
+  states, military and transitional governments (including the 2025
+  coups in Madagascar and Guinea-Bissau, Mali's dissolved parties and
+  Niger's 2025 charter, all as the Factbook records them), Iran,
+  Afghanistan, Switzerland, Bosnia, Bangladesh, and the Dutch and New
+  Zealand associated states. Corrections where the Factbook is out of
+  date: Georgia and Togo are parliamentary, Tunisia and Kyrgyzstan
+  presidential, Barbados a republic, and in Gambia and Zimbabwe the
+  president leads the government. UK, New Zealand and Netherlands courts
+  cannot strike down an Act of Parliament.
+
+**On the page:** "Some Context" became "How [country]'s government works",
+drawn from the profile with its sources linked. `lawStage(k)`,
+`kindWhen(k)` and `ctryWhat(o,w)` rewrite the office-type lines and the
+national office subtitles. `routeHere(rt,o)` adds one country sentence to
+each method's "Who can use it", and marks a method "Not open in X at
+present" where it cannot be used: no elections, no parties, no legislature
+sitting, no regional court, not a UN or ILO member, or an appointed or
+hereditary seat. Nothing is filtered out. The general texts were corrected
+too: "only a member can introduce a bill", "the head of government signs",
+"for a ballot measure this office is the entire route", the US cost chips
+and the Rule 14a-8 and APA wording.
+
+**Rebuild:** `python3 tools/build_govprofile.py` (fetches about 60 MB into
+`tools/govprofile/.cache`, which is not committed). `--no-fetch` rebuilds
+from the cache. A rebuild with the same inputs reproduces the committed
+file exactly.
+
+**Other fixes this round**
+
+- **Centring.** `fitToPins` now fits the selected jurisdiction's own outline into the strip
+  between the bubbles and the panel, with half the diagram's height kept
+  clear. It fits again once the bubbles arrive, unless the reader has moved
+  the map (`LASTFIT`, `USERMOVED`). Measured: Pas-de-Calais centred at x
+  483 against a strip from 188 to 782.
+- **Beijing.** It loads in about 7 seconds when Wikidata answers. The
+  hang was Wikidata being slow: three tries of up to 58 seconds each, with
+  a silent spinner. After 10 seconds the panel now says so and offers "Try
+  again now" (`retryJuris`, which drops the stuck request).
+- **Search in other languages.** Photon indexes every `name:xx`, so 北京,
+  München and Москва already find the right place. Nothing changed.
+- **Browse.** "Or browse every country and region on the map" sits under
+  the search box (`startBrowse`). Country, then region, then each level
+  below, then OpenStreetMap municipalities. Nothing opens in the panel until
+  the lowest place, which opens exactly as a search result does. This
+  supersedes the search-only rule.
+- **Diagram title.** "How the government of X is organised", with the
+  full sentence on hover. The branch captions follow the profile
+  (`govBrSub`).
+
+**Completeness, this round's layer (government profiles)**
+
+| Field | Countries |
+| --- | ---: |
+| Own overview | 202 of 202 (100%) |
+| of which written by hand | 48 |
+| Constitution clauses as evidence | 188 of 202 (93%) |
+| Legislature named, or stated as not sitting | 193 of 202 (96%) |
+| How seats are filled | 193 of 202 (96%) |
+| Second chamber: how it is filled | 78 of 82 bicameral |
+| Head of state or government | 201 of 202 |
+| Veto rule (positive evidence only) | 61 of 202 (30%) |
+| Citizens' initiative (positive evidence only) | 32 of 202 (16%) |
+| Courts | 190 of 202 (94%) |
+| Regional divisions | 195 of 202 (97%) |
+| Regional human rights body named | 132 of 202 (65%); the rest have none |
+| OECD contact point, yes or no | 202 of 202 |
+
+Website coverage did not change this round; see round thirty-two.
+
+**Next:** (1) read the veto and initiative clauses for the countries where
+nothing is tagged (Brazil, Korea and Poland all have a veto) and widen
+`FRAC_OK`. (2) Subnational heads: whether governors and mayors are
+elected or appointed, per country. The profile describes only the
+national level, so `ctryWhat` applies at level 0 only. (3) Kazakhstan's
+2026 change to its parliament, once a source is reachable. (4) The
+Wikidata classifier files Saudi Arabia's Council of Senior Scholars as a
+legislature member.
+
 ## 0000000000. Round thirty-two: region and town websites, continued
 
 The goal, in the user's words: keep adding region and town websites, and
