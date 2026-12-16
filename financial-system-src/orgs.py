@@ -3,18 +3,26 @@
 # Coordinates: the 29 designated banks carry their own; the rest are placed at their headquarters city by build.py (city-level accuracy).
 TYPES = [
  ["gsib", "Banks designated too big to fail", "The 29 banks on the Financial Stability Board's 2025 list of global systemically important banks."],
+ ["bank", "Other banks and co-operatives", "Large commercial banks not on the list, and banks owned by their customers."],
  ["ins", "Insurers & reinsurers", "Firms that collect premiums now and pay claims later, and invest the money in between."],
- ["pen", "Pension & state funds", "Funds that hold retirement savings or a government's reserves and hand most of the investing to others."],
+ ["pen", "Pension funds", "Funds that hold workers' retirement savings and hand most of the investing to others."],
+ ["swf", "State funds", "Funds that invest a government's savings or reserves."],
  ["am", "Asset managers", "Firms that invest other people's savings for a yearly fee."],
+ ["hedge", "Hedge funds", "Funds that trade with borrowed money for wealthy clients and institutions."],
  ["pe", "Private equity & private credit", "Firms that buy whole companies or lend to them directly, outside the public markets."],
- ["trade", "Brokers, market makers & hedge funds", "Firms that pass on orders, stand ready to buy and sell, or trade with borrowed money."],
- ["exch", "Exchange groups", "Companies that own the markets where shares, bonds and contracts are traded."],
- ["ccp", "Clearing houses", "Bodies that step into the middle of a trade and guarantee it until it settles."],
+ ["ccp", "Clearing houses", "Bodies that step into a trade and guarantee it until it settles."],
  ["csd", "Depositories & custodians", "The record-keepers of who owns which security, and the banks that hold securities for investors."],
- ["pay", "Payment systems & card networks", "The systems that carry payment instructions and move the money between banks."],
- ["rate", "Raters, index makers, auditors & credit bureaus", "Firms that grade borrowers, decide what goes into an index, sign off accounts or score individuals."],
- ["std", "International rule-writers", "Committees and associations that write the standards national regulators and firms adopt."],
- ["reg", "National regulators", "Public bodies that license and supervise financial firms in one country or bloc."],
+ ["pay", "Payment systems, card networks & transfer firms", "The systems that carry payment instructions and move money between banks, and the firms that send money abroad."],
+ ["rate", "Rating agencies & auditors", "Firms that grade borrowers or sign off companies' accounts."],
+ ["bureau", "Credit bureaus", "Firms that keep records of how individuals repay and sell scores to lenders."],
+ ["std", "International rule-writers", "Committees, foundations and associations that write the standards national regulators and firms adopt."],
+ ["lobby", "Lobby groups", "Associations that speak for banks and other financial firms to lawmakers and regulators."],
+ ["reg", "National regulators & deposit insurers", "Public bodies that license and supervise financial firms, and the schemes that repay savers when a bank fails."],
+ ["dev", "Public development banks", "Banks owned by governments to lend for projects and policies."],
+ ["islamic", "Islamic finance", "Banks and standard-setters that finance without charging interest."],
+ ["micro", "Microfinance", "Lenders that make small loans to people ordinary banks turn away."],
+ ["digital", "Crypto, stablecoins & digital currencies", "Issuers of private digital tokens, and central banks that issue digital money."],
+ ["sm", "Exchanges, brokers & index makers", "The bodies of the stock market. They are covered on the stock market map and shown here for completeness."],
  ["haven", "Secrecy jurisdictions", "Every jurisdiction ranked by the Financial Secrecy Index 2025, each with its secrecy score."],
 ]
 O = []
@@ -81,15 +89,15 @@ o("manulife", "Manulife", "ins", CA, "Toronto", "CA", "https://www.manulife.com/
 o("lgim", "Legal & General", "ins", UK, "London", "GB", "https://group.legalandgeneral.com/", "A British insurer that is also one of the largest managers of British pension money.")
 
 # --- pension and state funds
-o("gpif", "Government Pension Investment Fund", "pen", JP, "Tokyo", "JP", "https://www.gpif.go.jp/en/", "Japan's public pension reserve and the largest pension fund in the world. Outside firms manage most of its money for a fee.")
-o("nbim", "Norges Bank Investment Management", "pen", "Norway", "Oslo", "NO", "https://www.nbim.no/", "Manages Norway's Government Pension Fund Global, built from oil income. It owns a small slice of nearly every large listed company in the world.")
-o("nps", "National Pension Service", "pen", "Korea, Rep.", "Jeonju", "KR", "https://www.nps.or.kr/", "South Korea's public pension fund, one of the three largest pension funds in the world.")
+o("gpif", "Government Pension Investment Fund", "swf", JP, "Tokyo", "JP", "https://www.gpif.go.jp/en/", "Japan's public pension reserve and the largest pension fund in the world. Outside firms manage most of its money for a fee.")
+o("nbim", "Norges Bank Investment Management", "swf", "Norway", "Oslo", "NO", "https://www.nbim.no/", "Manages Norway's Government Pension Fund Global, built from oil income. It owns a small slice of nearly every large listed company in the world.")
+o("nps", "National Pension Service", "swf", "Korea, Rep.", "Jeonju", "KR", "https://www.nps.or.kr/", "South Korea's public pension fund, one of the three largest pension funds in the world.")
 o("tsp", "Federal Retirement Thrift Investment Board", "pen", US, "Washington", "US", "https://www.frtib.gov/", "Runs the retirement savings plan of United States federal workers and soldiers. Its index funds are run by outside asset managers.")
 o("abp", "ABP", "pen", NL, "Heerlen", "NL", "https://www.abp.nl/", "The pension fund of Dutch government and education workers, the largest pension fund in Europe.")
 o("calpers", "CalPERS", "pen", US, "Sacramento", "US", "https://www.calpers.ca.gov/", "The pension fund of California's public workers, the largest public pension fund in the United States and a large investor in private equity funds.")
 o("cpp", "CPP Investments", "pen", CA, "Toronto", "CA", "https://www.cppinvestments.com/", "Invests the reserves of the Canada Pension Plan, much of it in private companies, property and infrastructure.")
-o("cpf", "Central Provident Fund Board", "pen", "Singapore", "Singapore", "SG", "https://www.cpf.gov.sg/", "Singapore's compulsory savings scheme for retirement, housing and health care.")
-o("nssf", "National Council for Social Security Fund", "pen", CN, "Beijing", "CN", "http://www.ssf.gov.cn/", "China's national pension reserve fund.")
+o("cpf", "Central Provident Fund Board", "swf", "Singapore", "Singapore", "SG", "https://www.cpf.gov.sg/", "Singapore's compulsory savings scheme for retirement, housing and health care.")
+o("nssf", "National Council for Social Security Fund", "swf", CN, "Beijing", "CN", "http://www.ssf.gov.cn/", "China's national pension reserve fund.")
 o("aussuper", "AustralianSuper", "pen", "Australia", "Melbourne", "AU", "https://www.australiansuper.com/", "The largest of Australia's superannuation funds, the compulsory retirement savings funds every Australian employer pays into.")
 o("epfo", "Employees' Provident Fund Organisation", "pen", "India", "New Delhi", "IN", "https://www.epfindia.gov.in/", "India's compulsory retirement savings scheme for salaried workers.")
 
@@ -117,38 +125,38 @@ o("tpg", "TPG", "pe", US, "Fort Worth", "US", "https://www.tpg.com/", "An Americ
 o("blueowl", "Blue Owl Capital", "pe", US, "New York City", "US", "https://www.blueowl.com/", "A private credit firm that lends directly to companies owned by private equity funds.")
 
 # --- brokers, market makers and hedge funds
-o("citadelsec", "Citadel Securities", "trade", US, "Miami", "US", "https://www.citadelsecurities.com/", "A market maker: it stands ready to buy from sellers and sell to buyers, and keeps the small gap between the two prices. Retail brokers send it many of their customers' orders.")
-o("virtu", "Virtu Financial", "trade", US, "New York City", "US", "https://www.virtu.com/", "A market maker that trades by computer on exchanges around the world.")
-o("janestreet", "Jane Street", "trade", US, "New York City", "US", "https://www.janestreet.com/", "A trading firm and one of the main market makers in exchange-traded funds.")
-o("schwab", "Charles Schwab", "trade", US, "Westlake", "US", "https://www.schwab.com/", "The largest retail broker in the United States. It also holds its customers' spare cash in its own bank.", ll=[32.9912, -97.1950])
-o("ibkr", "Interactive Brokers", "trade", US, "Greenwich", "US", "https://www.interactivebrokers.com/", "An electronic broker that gives customers in many countries access to markets worldwide.", ll=[41.0262, -73.6282])
-o("robinhood", "Robinhood", "trade", US, "Menlo Park", "US", "https://robinhood.com/", "A phone-app broker that charges no commission. It is paid by the market makers to which it sends its customers' orders.")
-o("nomura", "Nomura", "trade", JP, "Tokyo", "JP", "https://www.nomura.com/", "The largest Japanese securities firm, both a broker and an investment bank.")
-o("bridgewater", "Bridgewater Associates", "trade", US, "Westport", "US", "https://www.bridgewater.com/", "One of the largest hedge funds, managing money for pension funds and state funds.", ll=[41.1415, -73.3579])
-o("tpicap", "TP ICAP", "trade", UK, "London", "GB", "https://tpicap.com/", "The largest interdealer broker: it arranges trades between banks in bonds, currencies and derivatives.")
+o("citadelsec", "Citadel Securities", "sm", US, "Miami", "US", "https://www.citadelsecurities.com/", "A market maker: it stands ready to buy from sellers and sell to buyers, and keeps the small gap between the two prices. Retail brokers send it many of their customers' orders.")
+o("virtu", "Virtu Financial", "sm", US, "New York City", "US", "https://www.virtu.com/", "A market maker that trades by computer on exchanges around the world.")
+o("janestreet", "Jane Street", "sm", US, "New York City", "US", "https://www.janestreet.com/", "A trading firm and one of the main market makers in exchange-traded funds.")
+o("schwab", "Charles Schwab", "sm", US, "Westlake", "US", "https://www.schwab.com/", "The largest retail broker in the United States. It also holds its customers' spare cash in its own bank.", ll=[32.9912, -97.1950])
+o("ibkr", "Interactive Brokers", "sm", US, "Greenwich", "US", "https://www.interactivebrokers.com/", "An electronic broker that gives customers in many countries access to markets worldwide.", ll=[41.0262, -73.6282])
+o("robinhood", "Robinhood", "sm", US, "Menlo Park", "US", "https://robinhood.com/", "A phone-app broker that charges no commission. It is paid by the market makers to which it sends its customers' orders.")
+o("nomura", "Nomura", "sm", JP, "Tokyo", "JP", "https://www.nomura.com/", "The largest Japanese securities firm, both a broker and an investment bank.")
+o("bridgewater", "Bridgewater Associates", "hedge", US, "Westport", "US", "https://www.bridgewater.com/", "One of the largest hedge funds, managing money for pension funds and state funds.", ll=[41.1415, -73.3579])
+o("tpicap", "TP ICAP", "sm", UK, "London", "GB", "https://tpicap.com/", "The largest interdealer broker: it arranges trades between banks in bonds, currencies and derivatives.")
 
 # --- exchange groups
-o("ice", "Intercontinental Exchange", "exch", US, "Atlanta", "US", "https://www.ice.com/", "Owns the New York Stock Exchange, energy and commodity markets and several clearing houses. Like most large exchanges it is a company run for profit, listed on its own market.")
-o("nasdaq", "Nasdaq", "exch", US, "New York City", "US", "https://www.nasdaq.com/", "Owns the Nasdaq stock market in New York and the main exchanges of the Nordic and Baltic countries, and sells trading and clearing technology to other exchanges.")
-o("cme", "CME Group", "exch", US, "Chicago", "US", "https://www.cmegroup.com/", "The largest futures exchange group. It owns the Chicago markets for interest rate, currency, farm and energy contracts, and the clearing house that guarantees them.")
-o("lseg", "London Stock Exchange Group", "exch", UK, "London", "GB", "https://www.lseg.com/", "Owns the London Stock Exchange, a majority of the clearing house LCH, the index maker FTSE Russell and a large market-data business.")
-o("dboerse", "Deutsche Börse", "exch", DE, "Eschborn", "DE", "https://www.deutsche-boerse.com/", "Owns the Frankfurt Stock Exchange, the derivatives market Eurex, the clearing house Eurex Clearing and the depository Clearstream.", ll=[50.1436, 8.5700])
-o("euronext", "Euronext", "exch", NL, "Amsterdam", "NL", "https://www.euronext.com/", "Owns the stock exchanges of Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris, with its own clearing house and depositories.")
-o("hkex", "Hong Kong Exchanges and Clearing", "exch", CN, "Hong Kong", "HK", "https://www.hkex.com.hk/", "Owns the Hong Kong stock and futures markets and their clearing houses, and the London Metal Exchange.")
-o("jpx", "Japan Exchange Group", "exch", JP, "Tokyo", "JP", "https://www.jpx.co.jp/english/", "Owns the Tokyo Stock Exchange, the Osaka derivatives market and the clearing house JSCC.")
-o("sse", "Shanghai Stock Exchange", "exch", CN, "Shanghai", "CN", "http://english.sse.com.cn/", "The larger of mainland China's two main stock exchanges, supervised directly by the securities regulator.")
-o("szse", "Shenzhen Stock Exchange", "exch", CN, "Shenzhen", "CN", "https://www.szse.cn/English/", "Mainland China's second main stock exchange.")
-o("nseindia", "National Stock Exchange of India", "exch", "India", "Mumbai", "IN", "https://www.nseindia.com/", "India's largest stock exchange and one of the busiest derivatives markets in the world by number of contracts.")
-o("b3", "B3", "exch", "Brazil", "São Paulo", "BR", "https://www.b3.com.br/", "Brazil's only stock exchange, which is also its futures market, clearing house and depository.")
-o("six", "SIX Group", "exch", CH, "Zürich", "CH", "https://www.six-group.com/", "Owned by Swiss banks. It runs the Swiss and Spanish stock exchanges, a clearing house, the Swiss depository and the Swiss interbank payment system.")
-o("cboe", "Cboe Global Markets", "exch", US, "Chicago", "US", "https://www.cboe.com/", "Owns the largest American options exchange and stock markets in the United States and Europe.")
-o("asx", "ASX", "exch", "Australia", "Sydney", "AU", "https://www.asx.com.au/", "Australia's main stock exchange, which also clears and settles the trades made on it.")
-o("jse", "Johannesburg Stock Exchange", "exch", "South Africa", "Johannesburg", "ZA", "https://www.jse.co.za/", "The largest stock exchange in Africa.")
-o("tadawul", "Saudi Tadawul Group", "exch", "Saudi Arabia", "Riyadh", "SA", "https://www.tadawulgroup.sa/", "Owns the Saudi stock exchange, the largest in the Middle East, with its clearing house and depository.")
-o("tmx", "TMX Group", "exch", CA, "Toronto", "CA", "https://www.tmx.com/", "Owns the Toronto Stock Exchange, the Montreal derivatives market and Canada's clearing houses and depository.")
-o("sgx", "Singapore Exchange", "exch", "Singapore", "Singapore", "SG", "https://www.sgx.com/", "Singapore's stock and derivatives exchange, with its own clearing house and depository.")
-o("krx", "Korea Exchange", "exch", "Korea, Rep.", "Busan", "KR", "https://global.krx.co.kr/", "South Korea's stock and derivatives exchange, which also clears the trades made on it.")
-o("lme", "London Metal Exchange", "exch", UK, "London", "GB", "https://www.lme.com/", "The main world market for copper, aluminium, nickel and other industrial metals, owned by Hong Kong Exchanges and Clearing. On 8 March 2022 it cancelled a day of nickel trades after the price ran out of control.", cite="Wikipedia, London Metal Exchange (court and regulator outcomes)")
+o("ice", "Intercontinental Exchange", "sm", US, "Atlanta", "US", "https://www.ice.com/", "Owns the New York Stock Exchange, energy and commodity markets and several clearing houses. Like most large exchanges it is a company run for profit, listed on its own market.")
+o("nasdaq", "Nasdaq", "sm", US, "New York City", "US", "https://www.nasdaq.com/", "Owns the Nasdaq stock market in New York and the main exchanges of the Nordic and Baltic countries, and sells trading and clearing technology to other exchanges.")
+o("cme", "CME Group", "sm", US, "Chicago", "US", "https://www.cmegroup.com/", "The largest futures exchange group. It owns the Chicago markets for interest rate, currency, farm and energy contracts, and the clearing house that guarantees them.")
+o("lseg", "London Stock Exchange Group", "sm", UK, "London", "GB", "https://www.lseg.com/", "Owns the London Stock Exchange, a majority of the clearing house LCH, the index maker FTSE Russell and a large market-data business.")
+o("dboerse", "Deutsche Börse", "sm", DE, "Eschborn", "DE", "https://www.deutsche-boerse.com/", "Owns the Frankfurt Stock Exchange, the derivatives market Eurex, the clearing house Eurex Clearing and the depository Clearstream.", ll=[50.1436, 8.5700])
+o("euronext", "Euronext", "sm", NL, "Amsterdam", "NL", "https://www.euronext.com/", "Owns the stock exchanges of Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris, with its own clearing house and depositories.")
+o("hkex", "Hong Kong Exchanges and Clearing", "sm", CN, "Hong Kong", "HK", "https://www.hkex.com.hk/", "Owns the Hong Kong stock and futures markets and their clearing houses, and the London Metal Exchange.")
+o("jpx", "Japan Exchange Group", "sm", JP, "Tokyo", "JP", "https://www.jpx.co.jp/english/", "Owns the Tokyo Stock Exchange, the Osaka derivatives market and the clearing house JSCC.")
+o("sse", "Shanghai Stock Exchange", "sm", CN, "Shanghai", "CN", "http://english.sse.com.cn/", "The larger of mainland China's two main stock exchanges, supervised directly by the securities regulator.")
+o("szse", "Shenzhen Stock Exchange", "sm", CN, "Shenzhen", "CN", "https://www.szse.cn/English/", "Mainland China's second main stock exchange.")
+o("nseindia", "National Stock Exchange of India", "sm", "India", "Mumbai", "IN", "https://www.nseindia.com/", "India's largest stock exchange and one of the busiest derivatives markets in the world by number of contracts.")
+o("b3", "B3", "sm", "Brazil", "São Paulo", "BR", "https://www.b3.com.br/", "Brazil's only stock exchange, which is also its futures market, clearing house and depository.")
+o("six", "SIX Group", "sm", CH, "Zürich", "CH", "https://www.six-group.com/", "Owned by Swiss banks. It runs the Swiss and Spanish stock exchanges, a clearing house, the Swiss depository and the Swiss interbank payment system.")
+o("cboe", "Cboe Global Markets", "sm", US, "Chicago", "US", "https://www.cboe.com/", "Owns the largest American options exchange and stock markets in the United States and Europe.")
+o("asx", "ASX", "sm", "Australia", "Sydney", "AU", "https://www.asx.com.au/", "Australia's main stock exchange, which also clears and settles the trades made on it.")
+o("jse", "Johannesburg Stock Exchange", "sm", "South Africa", "Johannesburg", "ZA", "https://www.jse.co.za/", "The largest stock exchange in Africa.")
+o("tadawul", "Saudi Tadawul Group", "sm", "Saudi Arabia", "Riyadh", "SA", "https://www.tadawulgroup.sa/", "Owns the Saudi stock exchange, the largest in the Middle East, with its clearing house and depository.")
+o("tmx", "TMX Group", "sm", CA, "Toronto", "CA", "https://www.tmx.com/", "Owns the Toronto Stock Exchange, the Montreal derivatives market and Canada's clearing houses and depository.")
+o("sgx", "Singapore Exchange", "sm", "Singapore", "Singapore", "SG", "https://www.sgx.com/", "Singapore's stock and derivatives exchange, with its own clearing house and depository.")
+o("krx", "Korea Exchange", "sm", "Korea, Rep.", "Busan", "KR", "https://global.krx.co.kr/", "South Korea's stock and derivatives exchange, which also clears the trades made on it.")
+o("lme", "London Metal Exchange", "sm", UK, "London", "GB", "https://www.lme.com/", "The main world market for copper, aluminium, nickel and other industrial metals, owned by Hong Kong Exchanges and Clearing. On 8 March 2022 it cancelled a day of nickel trades after the price ran out of control.", cite="Wikipedia, London Metal Exchange (court and regulator outcomes)")
 
 # --- clearing houses
 o("lch", "LCH", "ccp", UK, "London", "GB", "https://www.lch.com/", "A clearing house majority-owned by London Stock Exchange Group. Its SwapClear service says it handles roughly 90 per cent of the cleared market in interest rate swaps and regularly clears more than 9 trillion dollars of them a day.", cite="LCH, SwapClear volumes")
@@ -217,15 +225,15 @@ o("fitch", "Fitch Ratings", "rate", US, "New York City", "US", "https://www.fitc
 o("dbrs", "Morningstar DBRS", "rate", CA, "Toronto", "CA", "https://dbrs.morningstar.com/", "The largest rating agency after the big three, owned by the fund-research company Morningstar.", sm=1)
 o("dagong", "Dagong Global Credit Rating", "rate", CN, "Beijing", "CN", "https://www.dagongcredit.com/", "A Chinese rating agency.", sm=1)
 o("jcr", "Japan Credit Rating Agency", "rate", JP, "Tokyo", "JP", "https://www.jcr.co.jp/en/", "A Japanese rating agency registered in the United States.", sm=1)
-o("msci", "MSCI", "rate", US, "New York City", "US", "https://www.msci.com/", "An index maker. Its lists decide which countries count as developed, emerging or frontier markets, and funds that follow those lists must buy or sell accordingly.")
-o("bloomberg", "Bloomberg", "rate", US, "New York City", "US", "https://www.bloomberg.com/", "Sells the data terminal found on most trading desks and runs the main bond indexes.")
+o("msci", "MSCI", "sm", US, "New York City", "US", "https://www.msci.com/", "An index maker. Its lists decide which countries count as developed, emerging or frontier markets, and funds that follow those lists must buy or sell accordingly.")
+o("bloomberg", "Bloomberg", "sm", US, "New York City", "US", "https://www.bloomberg.com/", "Sells the data terminal found on most trading desks and runs the main bond indexes.")
 o("deloitte", "Deloitte", "rate", UK, "London", "GB", "https://www.deloitte.com/", "One of the four accounting networks that audit nearly all large listed companies and banks.")
 o("pwc", "PwC", "rate", UK, "London", "GB", "https://www.pwc.com/", "One of the four accounting networks that audit nearly all large listed companies and banks.")
 o("ey", "EY", "rate", UK, "London", "GB", "https://www.ey.com/", "One of the four accounting networks that audit nearly all large listed companies and banks.")
 o("kpmg", "KPMG", "rate", NL, "Amstelveen", "NL", "https://kpmg.com/", "One of the four accounting networks that audit nearly all large listed companies and banks.", ll=[52.3030, 4.8620])
-o("experian", "Experian", "rate", "Ireland", "Dublin", "IE", "https://www.experianplc.com/", "A credit bureau: it collects records of how individuals repay and sells lenders a score for each person.")
-o("equifax", "Equifax", "rate", US, "Atlanta", "US", "https://www.equifax.com/", "A credit bureau.")
-o("transunion", "TransUnion", "rate", US, "Chicago", "US", "https://www.transunion.com/", "A credit bureau.")
+o("experian", "Experian", "bureau", "Ireland", "Dublin", "IE", "https://www.experianplc.com/", "A credit bureau: it collects records of how individuals repay and sells lenders a score for each person.")
+o("equifax", "Equifax", "bureau", US, "Atlanta", "US", "https://www.equifax.com/", "A credit bureau.")
+o("transunion", "TransUnion", "bureau", US, "Chicago", "US", "https://www.transunion.com/", "A credit bureau.")
 
 # --- international rule-writers
 o("bcbs", "Basel Committee on Banking Supervision", "std", CH, "Basel", "CH", "https://www.bis.org/bcbs/", "A committee of central banks and bank supervisors that writes the world's rulebook on how much of its own money a bank must hold. Its charter says its decisions have no legal force; members adopt them in national law.", cite="Basel Committee charter")
@@ -240,7 +248,7 @@ o("isda", "International Swaps and Derivatives Association", "std", US, "New Yor
 o("icma", "International Capital Market Association", "std", CH, "Zürich", "CH", "https://www.icmagroup.org/", "A trade association of bond dealers and investors. It wrote the standard contract used for repo outside the United States.", sm=1)
 o("fatf", "Financial Action Task Force", "std", FR, "Paris", "FR", "https://www.fatf-gafi.org/", "A body of governments that sets the rules banks must follow to check customers and report suspicious payments, and lists the countries that fall short.")
 o("gleif", "Global Legal Entity Identifier Foundation", "std", CH, "Basel", "CH", "https://www.gleif.org/", "Keeps the public register that gives every firm in a financial transaction a 20-character code and records who owns whom.", sm=1)
-o("iif", "Institute of International Finance", "std", US, "Washington", "US", "https://www.iif.com/", "The lobby group of the world's largest banks, insurers and funds. It speaks for them when the international rules are drafted.")
+o("iif", "Institute of International Finance", "lobby", US, "Washington", "US", "https://www.iif.com/", "The lobby group of the world's largest banks, insurers and funds. It speaks for them when the international rules are drafted.")
 
 # --- national regulators
 o("sec", "Securities and Exchange Commission", "reg", US, "Washington", "US", "https://www.sec.gov/", "The United States regulator of share and bond markets, brokers, funds and rating agencies.")
@@ -273,6 +281,67 @@ o("cnbv", "Comisión Nacional Bancaria y de Valores", "reg", "Mexico", "Mexico C
 o("fsca", "Financial Sector Conduct Authority", "reg", "South Africa", "Pretoria", "ZA", "https://www.fsca.co.za/", "South Africa's regulator of how financial firms treat customers and markets.")
 o("fsckr", "Financial Services Commission", "reg", "Korea, Rep.", "Seoul", "KR", "https://www.fsc.go.kr/eng/", "South Korea's regulator of banks, insurers and markets.")
 o("ojk", "Otoritas Jasa Keuangan", "reg", "Indonesia", "Jakarta", "ID", "https://www.ojk.go.id/", "Indonesia's regulator of banks, insurers and markets.")
+
+# --- added for the diagram
+o("rabobank", "Rabobank", "bank", NL, "Utrecht", "NL", "https://www.rabobank.com/", "A Dutch co-operative bank owned by its members, and one of the largest lenders to farming in the world.")
+o("desjardins", "Desjardins Group", "bank", CA, "Lévis", "CA", "https://www.desjardins.com/", "The largest federation of credit unions in North America, based in Quebec.")
+o("navyfed", "Navy Federal Credit Union", "bank", US, "Vienna", "US", "https://www.navyfederal.org/", "The largest credit union in the United States, owned by its members, who are military staff, veterans and their families.")
+o("woccu", "World Council of Credit Unions", "lobby", US, "Madison", "US", "https://www.woccu.org/", "The global association of credit unions. It counted 412.7 million members of 67,137 credit unions in 101 countries at the end of 2024.", cite="World Council of Credit Unions, 2024 Statistical Report")
+o("scotiabank", "Scotiabank", "bank", CA, "Toronto", "CA", "https://www.scotiabank.com/", "One of Canada's Big Five banks, with large operations in Latin America.")
+o("bmo", "Bank of Montreal", "bank", CA, "Montréal", "CA", "https://www.bmo.com/", "One of Canada's Big Five banks.")
+o("cibc", "CIBC", "bank", CA, "Toronto", "CA", "https://www.cibc.com/", "One of Canada's Big Five banks.")
+o("hannoverre", "Hannover Re", "ins", DE, "Hanover", "DE", "https://www.hannover-re.com/", "One of the largest reinsurers in the world.")
+o("scor", "SCOR", "ins", FR, "Paris", "FR", "https://www.scor.com/", "A French reinsurer, among the largest in the world.")
+o("adia", "Abu Dhabi Investment Authority", "swf", "United Arab Emirates", "Abu Dhabi", "AE", "https://www.adia.ae/", "Invests the oil income of the emirate of Abu Dhabi, one of the largest state funds in the world.")
+o("cic", "China Investment Corporation", "swf", CN, "Beijing", "CN", "http://www.china-inv.cn/", "China's main state fund for investing foreign reserves abroad.")
+o("pif", "Public Investment Fund", "swf", "Saudi Arabia", "Riyadh", "SA", "https://www.pif.gov.sa/", "Saudi Arabia's state fund, which invests the kingdom's money at home and abroad.")
+o("gic", "GIC", "swf", "Singapore", "Singapore", "SG", "https://www.gic.com.sg/", "Manages Singapore's foreign reserves.")
+o("temasek", "Temasek", "swf", "Singapore", "Singapore", "SG", "https://www.temasek.com.sg/", "A state investment company owned by the government of Singapore.")
+o("kia", "Kuwait Investment Authority", "swf", "Kuwait", "Kuwait City", "KW", "https://www.kia.gov.kw/", "The oldest state fund, set up in 1953 to invest Kuwait's oil income.")
+o("qia", "Qatar Investment Authority", "swf", "Qatar", "Doha", "QA", "https://www.qia.qa/", "Qatar's state fund.")
+o("citadel", "Citadel", "hedge", US, "Miami", "US", "https://www.citadel.com/", "One of the largest hedge funds, separate from the market maker Citadel Securities but founded by the same man.")
+o("millennium", "Millennium Management", "hedge", US, "New York City", "US", "https://www.mlp.com/", "A hedge fund that spreads its money across hundreds of trading teams.")
+o("man", "Man Group", "hedge", UK, "London", "GB", "https://www.man.com/", "One of the largest listed hedge fund managers, based in London.")
+o("elliott", "Elliott Management", "hedge", US, "West Palm Beach", "US", "https://www.elliottmgmt.com/", "A hedge fund that buys stakes in companies or in governments' defaulted bonds and presses for payment or change.")
+o("federated", "Federated Hermes", "am", US, "Pittsburgh", "US", "https://www.federatedhermes.com/", "One of the largest managers of money market funds in the United States.")
+o("schufa", "SCHUFA", "bureau", DE, "Wiesbaden", "DE", "https://www.schufa.de/", "Germany's main credit bureau, owned mostly by banks and retailers.")
+o("crif", "CRIF", "bureau", "Italy", "Bologna", "IT", "https://www.crif.com/", "An Italian credit bureau operating in many countries.")
+o("fico", "FICO", "bureau", US, "Bozeman", "US", "https://www.fico.com/", "The company whose score, built on the bureaus' files, most American lenders use to price loans.")
+o("aba", "American Bankers Association", "lobby", US, "Washington", "US", "https://www.aba.com/", "The largest trade association of banks in the United States.")
+o("bpi", "Bank Policy Institute", "lobby", US, "Washington", "US", "https://bpi.com/", "The lobby group of the largest American banks.")
+o("sifma", "SIFMA", "lobby", US, "New York City", "US", "https://www.sifma.org/", "The trade association of American securities dealers, banks and asset managers.")
+o("ukfinance", "UK Finance", "lobby", UK, "London", "GB", "https://www.ukfinance.org.uk/", "The trade association of the banking and finance industry in Britain.")
+o("afme", "Association for Financial Markets in Europe", "lobby", UK, "London", "GB", "https://www.afme.eu/", "The lobby group of the large banks and dealers active in European markets.")
+o("ebf", "European Banking Federation", "lobby", "Belgium", "Brussels", "BE", "https://www.ebf.eu/", "The association of national banking associations in Europe.")
+o("dicj", "Deposit Insurance Corporation of Japan", "reg", JP, "Tokyo", "JP", "https://www.dic.go.jp/english/", "Japan's deposit insurer.")
+o("cdic", "Canada Deposit Insurance Corporation", "reg", CA, "Ottawa", "CA", "https://www.cdic.ca/", "Canada's deposit insurer.")
+o("fscs", "Financial Services Compensation Scheme", "reg", UK, "London", "GB", "https://www.fscs.org.uk/", "Britain's scheme for repaying customers of failed banks, insurers and investment firms.")
+o("kdic", "Korea Deposit Insurance Corporation", "reg", "Korea, Rep.", "Seoul", "KR", "https://www.kdic.or.kr/", "South Korea's deposit insurer.")
+o("kfw", "KfW", "dev", DE, "Frankfurt am Main", "DE", "https://www.kfw.de/", "Germany's state development bank, which lends for housing, small businesses, energy and projects abroad.")
+o("cdb", "China Development Bank", "dev", CN, "Beijing", "CN", "https://www.cdb.com.cn/English/", "China's largest development bank, which lends for infrastructure at home and abroad.")
+o("bndes", "BNDES", "dev", "Brazil", "Rio de Janeiro", "BR", "https://www.bndes.gov.br/", "Brazil's national development bank.")
+o("eib", "European Investment Bank", "dev", "Luxembourg", "Luxembourg", "LU", "https://www.eib.org/", "The lending bank of the European Union, owned by its member states.")
+o("cdc", "Caisse des Dépôts", "dev", FR, "Paris", "FR", "https://www.caissedesdepots.fr/", "A French public financial institution that invests state-held savings and lends to local governments.")
+o("jbic", "Japan Bank for International Cooperation", "dev", JP, "Tokyo", "JP", "https://www.jbic.go.jp/en/", "Japan's state lender for projects and exports abroad.")
+o("aiib", "Asian Infrastructure Investment Bank", "dev", CN, "Beijing", "CN", "https://www.aiib.org/", "A development bank set up in 2016 under China's lead and owned by its member governments.")
+o("aaoifi", "AAOIFI", "islamic", "Bahrain", "Manama", "BH", "https://aaoifi.com/", "Writes the accounting and religious-compliance standards used by Islamic banks in many countries.")
+o("ifsb", "Islamic Financial Services Board", "islamic", "Malaysia", "Kuala Lumpur", "MY", "https://www.ifsb.org/", "The standard-setter for supervising Islamic banks, insurers and markets. It counted 3.88 trillion dollars of Islamic financial assets in 2024.", cite="Islamic Financial Services Board, Stability Report 2025")
+o("alrajhi", "Al Rajhi Bank", "islamic", "Saudi Arabia", "Riyadh", "SA", "https://www.alrajhibank.com.sa/", "One of the largest Islamic banks in the world.")
+o("kfh", "Kuwait Finance House", "islamic", "Kuwait", "Kuwait City", "KW", "https://www.kfh.com/", "A large Islamic bank based in Kuwait.")
+o("dib", "Dubai Islamic Bank", "islamic", "United Arab Emirates", "Dubai", "AE", "https://www.dib.ae/", "One of the first modern Islamic banks, founded in 1975.")
+o("maybankis", "Maybank Islamic", "islamic", "Malaysia", "Kuala Lumpur", "MY", "https://www.maybank2u.com.my/", "The Islamic arm of Malaysia's largest bank.")
+o("grameen", "Grameen Bank", "micro", "Bangladesh", "Dhaka", "BD", "https://grameenbank.org/", "The microfinance bank founded by Muhammad Yunus, which made small group loans to poor women its model.")
+o("brac", "BRAC", "micro", "Bangladesh", "Dhaka", "BD", "https://www.brac.net/", "A Bangladeshi development organisation that runs one of the largest microfinance programmes in the world.")
+o("bandhan", "Bandhan Bank", "micro", "India", "Kolkata", "IN", "https://bandhan.bank.in/", "Began as a microfinance lender and became a commercial bank in 2015.")
+o("compartamos", "Compartamos Banco", "micro", "Mexico", "Mexico City", "MX", "https://www.compartamos.com.mx/", "A Mexican microfinance bank that drew criticism after its 2007 share sale revealed interest rates near 100 per cent a year.")
+o("circle", "Circle", "digital", US, "New York City", "US", "https://www.circle.com/", "Issues USDC, the second-largest stablecoin.")
+o("tether", "Tether", "digital", "El Salvador", "San Salvador", "SV", "https://tether.to/", "Issues USDT, the largest stablecoin. At the end of 2025 it was among the largest holders of United States Treasury bills.")
+o("coinbase", "Coinbase", "digital", US, "San Francisco", "US", "https://www.coinbase.com/", "The largest crypto exchange based in the United States. It describes itself as having no headquarters; it is placed at its former head office.")
+o("pbocdci", "Digital Currency Institute (People's Bank of China)", "digital", CN, "Beijing", "CN", "http://www.pbc.gov.cn/", "The People's Bank of China institute that built the digital yuan, the largest central bank digital currency trial.")
+o("cbbahamas", "Central Bank of The Bahamas", "digital", "Bahamas", "Nassau", "BS", "https://www.centralbankbahamas.com/", "Issued the Sand Dollar in 2020, the first central bank digital currency available to a whole country.")
+o("cbn", "Central Bank of Nigeria", "digital", "Nigeria", "Abuja", "NG", "https://www.cbn.gov.ng/", "Launched the eNaira, a central bank digital currency, in 2021.")
+o("boj_jm", "Bank of Jamaica", "digital", "Jamaica", "Kingston", "JM", "https://boj.org.jm/", "Launched JAM-DEX, a central bank digital currency, in 2022.")
+o("moneygram", "MoneyGram", "pay", US, "Dallas", "US", "https://www.moneygram.com/", "One of the largest money transfer companies used by migrants sending money home.")
 
 # who owns or controls whom (key -> [(other key, relation)])
 LINKS = {
