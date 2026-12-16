@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Documented records: the evidence the story rests on. One source each. Each is placed at the body that published it or the place it concerns.
-from story_b import *
+from story_c import *
 R = {}
 def r(k, n, c, lat, lng, y, status, d, inside, cite, url, org=""):
     R[k] = dict(n=n, c=c, lat=lat, lng=lng, y=y, status=status, d=d, inside=inside, cite=cite, url=url, org=org, who="")
@@ -82,6 +82,51 @@ r("sipc", "Investor protection covers a failed broker, not a fallen price", "Uni
   "Nothing compensates an investor for a crash itself.",
   "SIPC, What SIPC Protects", SIPC, "sipc")
 
+r("gras", "Ten banks paid 1.4 billion dollars over conflicted research", "United States", 40.7060, -74.0120, 2003, "official",
+  "In April 2003 American regulators settled with ten investment banks over research that analysts had published while their banks sought business from the companies concerned. The banks paid about 1.4 billion dollars in total. The settlement, approved by a court on 31 October 2003, required them to separate research from investment banking, to stop paying analysts according to banking business, and to reform how flotation shares are allocated. The analysts Jack Grubman and Henry Blodget were barred from the industry for life and paid 15 million and 4 million dollars.",
+  "The forecasts that move share prices came from banks paid by the companies being forecast.",
+  "US Securities and Exchange Commission, Litigation Release 18438; CNN Money, 28 April 2003", GRAS, "sec")
+r("covid2020", "The central bank set out to buy company bonds as shares fell a third", "United States", 38.8935, -77.0450, 2020, "official",
+  "On 23 March 2020, the day the S&P 500 reached its low after falling 34 per cent from 19 February, the Federal Reserve announced that it would buy investment-grade corporate bonds and exchange-traded funds holding such bonds on the open market. Reuters reported that the index closed at a record high on 18 August 2020, ending the shortest fall of that size in its history.",
+  "A new kind of central bank buying ended the fastest fall in the market's history.",
+  "Federal Reserve Board, press release of 23 March 2020; Reuters via Investing.com, 18 August 2020", SMCCF, "fed")
+r("dfa", "The richest tenth of American households holds 88 per cent of household shares", "United States", 38.8920, -77.0440, 2026, "official",
+  "The Federal Reserve's Distributional Financial Accounts for the second quarter of 2026 show the shares of corporate equities and mutual fund shares held by households, outside workplace pension accounts: the top 0.1 per cent hold 25.0 per cent, the top 1 per cent 50.9 per cent, the top 10 per cent 88.1 per cent, and the bottom half 0.6 per cent. In the third quarter of 1989 the top 0.1 per cent held 14.6 per cent and the top 1 per cent 42.8 per cent.",
+  "A rise in share prices is mostly a rise in the wealth of the richest tenth.",
+  "Federal Reserve Board, Distributional Financial Accounts", DFA, "fed")
+r("oecd", "Who owns the world's 41,000 listed companies", "France", 48.8616, 2.2696, 2017, "study",
+  "A study for the OECD counted about 41,000 listed companies worth more than 80 trillion dollars at the end of 2017. Institutional investors held 41 per cent of their value, the public sector 14 per cent, private corporations 11 per cent and strategic individuals 7 per cent. In half of the companies the three largest shareholders owned more than half the shares. The United States had 10 per cent of the companies and 36 per cent of the value.",
+  "In much of the world, listed companies are controlled by a few large holders.",
+  "De La Cruz, Medina and Tang, Owners of the World's Listed Companies (OECD, 2019)", OECD2)
+r("bigthree", "Three fund managers are the largest shareholder in 88 per cent of S&P 500 companies", "Netherlands", 52.3630, 4.8640, 2017, "study",
+  "Jan Fichtner, Eelke Heemskerk and Javier Garcia-Bernardo of the University of Amsterdam found that BlackRock, Vanguard and State Street, taken together, were the largest shareholder in 88 per cent of S&P 500 companies and in 40 per cent of all listed American companies, that they generally voted with management except in director elections, and that they used private engagement with companies.",
+  "The votes attached to most American shares are cast by three firms.",
+  "Fichtner, Heemskerk and Garcia-Bernardo, Business and Politics 19 (2017)", FICHT, "blackrock")
+r("epi", "Chief executives were paid 281 times a typical worker in 2024", "United States", 38.9040, -77.0300, 2024, "study",
+  "The Economic Policy Institute calculates that chief executives of the 350 largest American companies were paid an average of 22.98 million dollars in 2024, counting shares and options at their realised value: 281 times the pay of a typical worker, against 21 times in 1965. Their realised pay rose 1,094 per cent from 1978 to 2024, against 26 per cent for typical workers.",
+  "Pay in shares has carried executive pay far ahead of workers' pay.",
+  "Economic Policy Institute, September 2025", EPI)
+r("propublica", "The 25 richest Americans paid 3.4 per cent of their wealth gains in income tax", "United States", 40.7120, -74.0080, 2021, "reported",
+  "ProPublica compared the federal income tax paid by the 25 richest Americans from 2014 to 2018, 13.6 billion dollars, with the growth in their wealth over those years as estimated by Forbes, 401 billion dollars, and called the ratio of 3.4 per cent their true tax rate. It described how such wealth, held mostly as shares, is used by borrowing against it rather than selling.",
+  "A fortune held as shares can grow for years without being taxed.",
+  "ProPublica, The Secret IRS Files (8 June 2021)", PROP)
+r("jackson", "Executives sold five times as much stock after buyback announcements", "United States", 38.8995, -77.0070, 2018, "official",
+  "Commissioner Robert Jackson of the Securities and Exchange Commission presented a staff study of 385 buybacks announced in 2017 and early 2018. The share of companies whose executives sold shares more than doubled after a buyback announcement, and in the eight days after an announcement executives sold more than 500,000 dollars of shares a day on average, five times the daily average beforehand.",
+  "Executives sell their own shares while the company's money is buying.",
+  "Commissioner Robert J. Jackson Jr., speech of 11 June 2018", JACK, "sec")
+r("jpm", "A bank paid a record 920 million dollars for placing orders it meant to cancel", "United States", 40.7550, -73.9760, 2020, "official",
+  "The Commodity Futures Trading Commission announced on 29 September 2020 that JPMorgan would pay a record 920.2 million dollars for spoofing and manipulation spanning at least eight years, involving hundreds of thousands of orders for precious metals and American government bond futures that its traders intended to cancel before execution. The Department of Justice entered into a deferred prosecution agreement with the bank.",
+  "Manipulating an order book was settled by payment, without a conviction of the bank.",
+  "Commodity Futures Trading Commission, Release 8260-20", CFTCJPM, "jpmorgan")
+r("chague", "97 per cent of persistent day traders in Brazil lost money", "Brazil", -23.5590, -46.7310, 2019, "study",
+  "Fernando Chague, Rodrigo De-Losso and Bruno Giovannetti studied all individuals who began day trading Brazilian equity index futures between 2013 and 2015 and persisted for at least 300 days. Of these, 97 per cent lost money, and only 1.1 per cent earned more than the Brazilian minimum wage.",
+  "Day trading transferred small traders' money to the other side of their trades.",
+  "Chague, De-Losso and Giovannetti, Day Trading for a Living? (SSRN 3423101)", CHAGUE)
+r("ebri", "Workplace pensions shifted the market's risk onto workers", "United States", 38.9050, -77.0350, 2017, "study",
+  "The Employee Benefit Research Institute found that 38 per cent of American private-sector wage and salary workers took part in a defined benefit pension plan in 1979 and 11 per cent in 2017, while participation in defined contribution plans, whose value depends on the investments in the worker's account, rose from 17 to 46 per cent.",
+  "Workers' retirement now rides on share prices.",
+  "Employee Benefit Research Institute, 6 June 2019", EBRI)
+
 GLOSS = {
  "dividends": "Payments a company makes to its shareholders out of profit, so much per share, when its directors decide to pay.",
  "dividend": "A payment a company makes to its shareholders out of profit, so much per share, when its directors decide to pay.",
@@ -118,4 +163,19 @@ GLOSS = {
  "demutualisation": "Turning an exchange owned by its member brokers into a company with shareholders.",
  "price discovery": "The process by which trading among many buyers and sellers arrives at a price that reflects what they know.",
  "central counterparty": "Another name for a clearing house: the buyer to every seller and the seller to every buyer.",
+ "tick size": "The smallest step by which a share's price may move, such as one cent.",
+ "gross spread": "The fee underwriters take at a flotation, as a share of the money raised.",
+ "lock-up": "An agreement by a company's insiders not to sell their shares for a set period after it floats, usually 180 days.",
+ "tender offer": "A public offer to buy all or part of a company's shares, usually at a price above the market's.",
+ "dual-class structure": "A company with two classes of share, one carrying more votes per share than the other.",
+ "payment for order flow": "Money a trading firm pays a broker for the right to fill the broker's customers' orders.",
+ "Dark pools": "Private trading venues where orders are not shown to the public before they are filled.",
+ "spoofing": "Placing orders with the intention of cancelling them before they trade, to mislead other traders about supply or demand.",
+ "Spoofing": "Placing orders with the intention of cancelling them before they trade, to mislead other traders about supply or demand.",
+ "defined benefit": "A pension that pays a set amount, usually for life; the employer carries the investment risk.",
+ "defined contribution plan": "A pension that depends on how the investments in the worker's own account perform; the worker carries the risk.",
+ "structured product": "A package assembled by a bank from a loan, a bet on prices or on companies not failing, and a rate of interest, sold under one name.",
+ "convertible security": "A bond or preferred share that can be swapped for a set number of the company's ordinary shares.",
+ "lock-ups": "Agreements by a company's insiders not to sell their shares for a set period after it floats, usually 180 days.",
+ "free float": "The part of a company's shares that is available to trade and not locked up by controlling owners.",
 }
