@@ -1,0 +1,19 @@
+# shadow_banks.html — The Banks That Aren't
+
+Source for `shadow_banks.html`, a story map of shadow banking (non-bank financial intermediation), built on the shared story-map engine as it stands in `real_estate.html`.
+
+- `story_a.py`, `story_b.py`, `story_c.py` — parts, chapters and slides (chapters 1–7, 8–15 and 16–23); every figure is tied to the link in `src`
+- `essays.py` — the reference library: 13 long essays, each with its sources and the chapters it draws on
+- `orgs.py` — the directory of bodies, each at its head-office city, and the coordinates of every place the story names
+- `records.py` — the documented records, each with its one-line summary, detail and source
+- `gloss.py` — the hover glossary and the chain diagram's groups (the diagram box is hidden in this engine version)
+- `pages.py` — title, About and Method text; counts are filled in by the build
+- `lib.py` — helpers for writing chapters and slides
+- `build.py` — assembles everything into `shadow_banks.html` (paths inside are those of the build machine and need adjusting): `python3 build.py <template real_estate.html> <output>`
+- `make_plate.py`, `plate.webp`, `cinzel.ttf` — the Atlas basemap plate with this map's cartouche (Cinzel, SIL Open Font License)
+- `notes.md` — checked facts and their source links
+- `data/series.json` — the country series, made by `tools/make_series.py` from: the Financial Stability Board's `2026-Underlying-data-for-dashboard.xlsx` (15 December 2026); Bank for International Settlements total credit (`bis_tc_all.csv`, `bis_tc_bank.csv`); World Bank Data360 (`wb_raw.json`, `wb_findex.json`)
+- `data/wd_dots.json`, `data/wd_extra.json` — Wikidata query results for the dots, 15 and 16 December 2026
+- `tools/` — the download and processing scripts
+
+Engine changes made in `build.py`: the data block and its name; title, lede, About and Method; the wording of the key, the chapter list, the library box and the map credits for this subject; the land-deals layer of the template is emptied and its key row removed; the Atlas plate carries this map's cartouche.
