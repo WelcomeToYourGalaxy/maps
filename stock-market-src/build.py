@@ -3,12 +3,12 @@
 Run:  python3 build.py   (paths below are those of the build machine and need adjusting)"""
 import json, re, sys, os, base64, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import story_b as S, orgs as OG, records as RC, pages as PG, exchanges as EXC
+import story_c as S, orgs as OG, records as RC, pages as PG, exchanges as EXC, essays as ES, diagram as DGM
 
 REPO = "/home/claude/maps/"; TEMPLATE = REPO + "religion.html"
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/out/stock_market.html"
-BUILT = "27 November 2026"
+BUILT = "15 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -30,6 +30,42 @@ SER = {
  "trad": wbser("trad", "Value of shares traded in a year, per cent of GDP", "%", [5, 25, 100]),
  "turn": wbser("turn", "Turnover ratio: shares traded in a year as a percentage of market value", "%", [10, 40, 100]),
 }
+# ---------------------------------------------------------------- country series from other sources (named on each slide)
+def iso(n): assert n in CTY, n; return CTY[n]["iso"]
+def labser(label, labs, src, srcname, rows, breaks, shift=0, none="Not covered by these sources"):
+    v, tip = {}, {}
+    for n, val, yr, t in rows:
+        v[iso(n)] = [val, yr]
+        if t: tip[iso(n)] = t
+    return {"label": label, "unit": "", "breaks": breaks, "labs": labs, "shift": shift, "src": src, "srcname": srcname, "v": v, "tip": tip, "none": none}
+RI = json.load(open(DATA + "ritter_intl.json"))
+assert len(RI) == 55 and [k for k, x in RI.items() if x["r"] < 0] == ["Bulgaria"]
+SER_IPO = {"label": "Average first-day return of flotations", "unit": "%", "breaks": [15, 30, 60], "src": S.RITINT,
+           "srcname": "Loughran, Ritter and Rydqvist, Initial Public Offerings: International Insights (updated 30 March 2026)",
+           "v": {iso(n): [x["r"], x["y1"]] for n, x in RI.items() if n != "Hong Kong"},
+           "tip": {iso(n): "%s flotations, %d to %d" % (format(x["n"], ","), x["y0"], x["y1"]) for n, x in RI.items() if n != "Hong Kong"}, "none": "Not in the table"}
+assert (RI["China"]["r"], RI["United States"]["r"], RI["United Kingdom"]["r"], RI["Germany"]["r"], RI["Japan"]["r"], RI["India"]["r"], RI["Saudi Arabia"]["r"], RI["Russia"]["r"]) == (159.3, 17.7, 15.5, 21.3, 48.7, 80.4, 102.3, 2.6)
+DM = ["Australia", "Austria", "Belgium", "Canada", "Denmark", "Finland", "France", "Germany", "Ireland", "Israel", "Italy", "Japan", "Netherlands", "New Zealand", "Norway", "Portugal", "Singapore", "Spain", "Sweden", "Switzerland", "United Kingdom", "United States"]
+EM = ["Brazil", "Chile", "China", "Colombia", "Czech Republic", "Egypt", "Greece", "Hungary", "India", "Indonesia", "Korea, Rep.", "Kuwait", "Malaysia", "Mexico", "Peru", "Philippines", "Poland", "Qatar", "Saudi Arabia", "South Africa", "Taiwan", "Thailand", "Turkiye", "United Arab Emirates"]
+FM = ["Bahrain", "Bangladesh", "Benin", "Burkina Faso", "Croatia", "Estonia", "Guinea-Bissau", "Iceland", "Cote d'Ivoire", "Jordan", "Kazakhstan", "Kenya", "Latvia", "Lithuania", "Mauritius", "Morocco", "Mali", "Niger", "Oman", "Pakistan", "Romania", "Senegal", "Serbia", "Slovenia", "Sri Lanka", "Togo", "Tunisia", "Vietnam"]
+assert len(DM) + 1 == 23 and len(EM) == 24 and len(FM) == 28   # Hong Kong, the 23rd developed market, is not drawn separately
+SER_MSCI = labser("MSCI market class, 30 November 2026", ["Frontier market", "Emerging market", "Developed market"], S.MSCIFM, "MSCI, ACWI and Frontier Markets IMI Index factsheet (30 November 2026)",
+                  [(n, 3, 2026, "") for n in DM] + [(n, 2, 2026, "moves to developed in May 2027" if n == "Greece" else "") for n in EM] + [(n, 1, 2026, "") for n in FM], [1.5, 2.5], shift=1, none="Not in MSCI's three classes")
+SSB = [("Italy", "short sales banned in 85 shares from 13 March 2020, then a wider ban from 18 March to 18 May"), ("Spain", "short sales banned in 69 shares from 13 March 2020, then a wider ban from 17 March to 18 May"),
+       ("France", "ban from 18 March to 18 May 2020"), ("Belgium", "ban from 18 March to 18 May 2020"), ("Austria", "ban from 18 March to 18 May 2020"), ("Greece", "ban from 18 March to 18 May 2020"),
+       ("Indonesia", "exchange-wide ban from 2 March 2020"), ("Malaysia", "ban from 24 March to 31 December 2020"),
+       ("Korea, Rep.", "ban from 13 March 2020 into 2021; banned again entirely from November 2023 to 31 March 2025")]
+SER_SS = labser("Short selling in 2020", [None, "Banned or restricted short selling in 2020"], S.ESMASS, "European Securities and Markets Authority; Yale School of Management; S&P Global Market Intelligence", [(n, 1, 2020, t) for n, t in SSB], [0.5], shift=1)
+PLM = [("China", 10, "10 per cent for most shares, 5 per cent for shares under special supervision, 20 per cent on the ChiNext board since 2020"), ("Taiwan", 10, "10 per cent since 1 June 2015, raised from 7"),
+       ("Korea, Rep.", 30, "30 per cent since 15 June 2015, raised from 15"), ("Thailand", 30, "30 per cent since the end of 1997, raised from 10"), ("Malaysia", 30, "30 per cent"),
+       ("Japan", 20, "set by price band, from about 14 to 30 per cent of the share price")]
+SER_PL = labser("Daily price limit", ["10 per cent", "Set by price band", "30 per cent"], S.KRX, "Korea Exchange; SAGE Open (2025); NBER Working Paper 24014", [(n, v, 2026, t) for n, v, t in PLM], [15, 25], shift=1, none="No limit stated in these sources")
+SER_PF = labser("Payment for order flow", [None, "Banned"], S.PFOFEU, "PwC Legal; The TRADE", [("United Kingdom", 1, 2026, "banned since 2012; the regulator was reviewing the ban in 2026")] + [(n, 1, 2026, "banned under the EU's revised trading rules; national exceptions ended on 30 June 2026" + (" (Germany's on 1 July)" if n == "Germany" else "")) for n in S.EU27], [0.5], shift=2)
+SER_CP = labser("Investor compensation scheme", [None, "Pays out up to a set limit if an investment firm fails"], S.SIPC, "SIPC; FSCS; CIPF; Directive 97/9/EC",
+                [("United States", 1, 2026, "SIPC: up to 500,000 dollars, of which up to 250,000 in cash"), ("United Kingdom", 1, 2026, "FSCS: up to 85,000 pounds per person per firm"),
+                 ("Canada", 1, 2026, "CIPF: generally up to 1 million Canadian dollars for ordinary accounts combined")] +
+                [(n, 1, 2026, "a scheme covering at least 20,000 euros per investor, as an EU directive of 1997 requires; some countries set more") for n in S.EU27], [0.5], shift=2)
+SER.update(ipo1=SER_IPO, msci=SER_MSCI, ssban=SER_SS, plimit=SER_PL, pfof=SER_PF, comp=SER_CP)
 def cnt(k, f): return sum(1 for v in SER[k]["v"].values() if f(v[0]))
 V = lambda k, i: SER[k]["v"][i][0]
 # figures quoted in the text, checked against the data
@@ -101,12 +137,20 @@ for o in OG.OTHER:
 for q in PLAY:
     assert q["c"] in CTY, q["c"]
     q["own"] = []; q["prec"] = "city"; q["links"] = OG.LINKS.get(q["k"], []); q["flows"] = []; q["r"] = CTY[q["c"]]["r"]
+seen = {}
+for p in PLAY:
+    key = (round(p["lat"], 4), round(p["lng"], 4))
+    if key in seen: seen[key] += 1; p["lat"] = round(p["lat"] + 0.00035 * seen[key], 5); p["lng"] = round(p["lng"] + 0.00045 * seen[key], 5)
+    else: seen[key] = 0
 PBY = {p["k"]: p for p in PLAY}; assert len(PBY) == len(PLAY)
 for k in OG.TOP: PBY[k]["top"] = 1
 for k, ls in OG.LINKS.items():
     for k2, _ in ls: assert k2 in PBY and k in PBY, (k, k2)
 TK = {t[0] for t in OG.TYPES}
 for p in PLAY: assert p["t"] in TK
+
+# ---------------------------------------------------------------- the bird's-eye diagram
+DIA, DIA_OF = DGM.build(PLAY)
 
 # ---------------------------------------------------------------- records
 EXK = list(RC.R.keys()); EX = []
@@ -128,7 +172,7 @@ FLOWS = []; used_ex = set(); used_pl = set()
 for fl in S.FLOWS:
     fl = dict(fl)
     for k in TXT: fl[k] = f(fl[k])
-    steps = []; xs, ys = [], []; fcty = {}; fpl = []; fex = []; regs = set()
+    steps = []; xs, ys = [], []; fcty = {}; fpl = []; fex = []; regs = set(); fdg = []
     for s in fl["steps"]:
         s = dict(s); s["t"] = f(s["t"]); assert "%(" not in s["t"]
         for c in s["add"]: assert c in CTY, c
@@ -156,7 +200,12 @@ for fl in S.FLOWS:
                 for pt in a_: xs.append(pt[0]); ys.append(pt[1])
             for p in s["pins"]: xs.append(p[0]); ys.append(p[1])
             for c in s["add"]: regs.add(CTY[c]["r"])
-        steps.append({"y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
+        for d in s["dg"]: assert d in DIA_OF, (s["cap"], d)
+        assert s["dg"], ("slide without diagram boxes", s["cap"])
+        cS = sum(1 for d in s["dg"] if DIA_OF[d] == "S"); dgc = "S" if cS > len(s["dg"]) - cS else "W"
+        for d in s["dg"]:
+            if d not in fdg: fdg.append(d)
+        steps.append({"dg": s["dg"], "dgc": dgc, "y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
                       "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": s["pins"], "pl": [] if s["data"] else s["pl"], "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
         assert bool(s["reg"]) == s["t"].startswith("Regional Example: ") == s["cap"].startswith("Regional Example: "), s["cap"]
         for c, r in s["add"].items(): fcty[c] = r
@@ -168,7 +217,7 @@ for fl in S.FLOWS:
     if not steps: regs.update(r["k"] for r in REG)
     order = [r["k"] for r in REG]
     FLOWS.append({"id": fl["id"], "part": fl["part"], "scope": fl["scope"], "title": fl["title"], "kick": fl["kick"], "sum": fl["sum"], "out": fl["out"], "roles": fl["roles"], "steps": steps,
-                  "players": fpl, "src": fl["src"], "rec": fl["rec"], "bridge": fl["bridge"], "cty": fcty, "ex": fex, "bb": bb, "regs": [k for k in order if k in regs]})
+                  "players": fpl, "src": fl["src"], "rec": fl["rec"], "bridge": fl["bridge"], "cty": fcty, "ex": fex, "bb": bb, "dg": fdg, "regs": [k for k in order if k in regs]})
     for k in fpl: PBY[k]["flows"].append(fl["id"])
     for c, r in fcty.items(): CTY[c]["flows"].append([fl["id"], r])
 assert used_ex == set(EXK), ("records not used in any slide", set(EXK) - used_ex)
@@ -177,18 +226,27 @@ for p in PLAY: CTY[p["c"]]["players"].append(p["k"])
 for i, r_ in enumerate(EX): CTY[r_["c"]]["ex"].append(i)
 ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
 
-DATA_OUT = {"meta": {"built": "2026-11-27", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
+ESS = []
+for i, m in enumerate(ES.ESSAYS):
+    for fid in m["flows"]: assert fid in ids, fid
+    for k in m["ents"]: assert k in PBY, k
+    for k in m["cases"]: assert k in EXI, k
+    ESS.append({"id": m["id"], "i": i, "title": m["title"], "scale": m["scale"], "summary": m["summary"], "why": m["why"], "flows": m["flows"], "ents": m["ents"],
+                "cases": [EXI[k] for k in m["cases"]], "src": [list(x) for x in m["src"]]})
+ess_words = sum(len(re.sub(r"<[^>]+>", " ", m["summary"]).split()) for m in ESS)
+print(len(ESS), "essays", ess_words, "essay words", min(len(re.sub(r"<[^>]+>", " ", m["summary"]).split()) for m in ESS), "shortest")
+DATA_OUT = {"meta": {"built": "2026-12-15", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER,
-            "pts": [[p["ll"][0], p["ll"][1], p["n"], p["h"], p["s"]] for p in PTS], "pow": {"total": len(PTS), "file": ""}}
+            "pts": [[p["ll"][0], p["ll"][1], p["n"], p["h"], p["s"]] for p in PTS], "pow": {"total": len(PTS), "file": ""}, "ess": ESS, "dia": DIA}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(PTS), "exchanges", words, "story words")
-alltext = json.dumps(FLOWS, ensure_ascii=False) + PG.ABOUT + PG.METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False)
-for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat"]:
+alltext = json.dumps([{k: v for k, v in x.items() if k != "src"} for x in FLOWS], ensure_ascii=False) + PG.ABOUT + PG.METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps([{k: v for k, v in m.items() if k != "src"} for m in ESS], ensure_ascii=False) + json.dumps(DIA, ensure_ascii=False)
+for bad in ["dearer", " dear ", " dear,", "middlemen", "middleman", "spiral", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", " I ", "I built", " my "]:
     assert bad not in alltext.replace("%(", ""), (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
 
 # ---------------------------------------------------------------- the page
-PN = dict(N); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), small=sum(1 for p in PLAY if p["sm"]), built=BUILT)
+PN = dict(N); PN.update(essays=len(ESS), parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), small=sum(1 for p in PLAY if p["sm"]), built=BUILT)
 N["orgs"] = len(PLAY)
 for x in FLOWS:
     for s in x["steps"]: s["t"] = s["t"]
@@ -235,19 +293,19 @@ a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_I
 h = h[:a] + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + h[b:]
 sub("""/* The Business of Belief: who runs organised religion, who holds its money, what governments use it for.""", """/* The Going Price: how the stock market works, part by part.""")
 sub("""It starts with what every major religion has in common and how that was built, then works down: who commands, how governments enforce it, what they get back, where the money goes, and what happens to the member.""",
-    """It starts with the whole picture, then goes inside: the products, how a company lists, how one trade travels, how a price is formed and pushed, and what happens in a crash.""")
+    """It starts with the whole picture, then goes inside: the products, how a company lists, how one trade travels, how a price is formed and pushed, and what happens in a crash. It ends with who gains.""")
 sub("The major organisations in organised religion, good or bad, and the courts, inquiries and researchers the story rests on, each in its headquarters city.",
-    "The bodies that operate the stock market: exchange groups, index providers, clearing houses, regulators and central banks, each in its headquarters city.")
+    "The bodies that operate the stock market: exchange groups, index providers, clearing houses, regulators and central banks, investment banks and fund managers.")
 sub("Being on this map says only that this body is a significant part of organised religion, or of the record about it, not that it has done anything wrong.",
     "Being on this map says only that this body is a working part of the stock market, or of the record about it, not that it has done anything wrong.")
 sub("Ticked, the map hides the smaller bodies that are here only because the story names them, such as a single ministry or a local campaign group, and leaves every large one.",
     "Ticked, the map hides the smaller bodies that are here mainly because the story names them, such as a single broker or a mid-sized exchange, and leaves every large one.")
 sub("""Show only the bodies most responsible <span""", """Show only the bodies at the centre <span""")
 sub("""Bodies that direct a very large membership from one centre, hold a government\\'s power over a religion, link such bodies across borders, or pay and lobby for their aims, whether or not the story names them.""",
-    """The exchange groups that hold most of the world\\'s listed value, the three index providers, the American clearing house, and the regulators and central banks that stand behind them.""")
+    """The exchange groups that hold most of the world\\'s listed value, the three index providers, the three largest fund managers, the American clearing house, and the regulators and central banks that stand behind them.""")
 sub("""The Story, From the Top of the System Down</div>""", """The Story, From the Whole Picture to the Parts</div>""")
 sub("""It starts with a short overview, then works down: how governments enforce belief and choose the leaders, what those in power get back, where the money goes, and what happens to the member.""",
-    """It starts with the whole picture, then goes inside: the products, how a company lists, how one trade travels, how a price is formed and pushed, and what happens in a crash.""")
+    """It starts with the whole picture, then goes inside: the products, how a company lists, how one trade travels, how a price is formed and pushed, and what happens in a crash. It ends with who gains.""")
 sub("""<span class="sw dot" style="background:' + P.sch[0] + '"></span>Stock exchanges <span""", """<span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Stock exchanges <span""")
 sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, schools: 1, ex: 2, "ex-story": 2 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
     map.getCanvas().style.cursor = fs.length ? "pointer" : "";""")
@@ -261,6 +319,7 @@ sub("""  while (x2 - x1 > 180) x2 -= 360; while (x2 - x1 < -180) x2 += 360;
 # dead code from the template's own data layer is removed, so none of its wording stays in this file
 m = re.search(r"  if \(D\.ba && D\.ba\.n\) h \+= .*?</div>';\n", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
 m = re.search(r"(else )?if \(f\.layer\.id === \"ba\"\) tip\(.*?oe\.clientX, oe\.clientY\);\s*", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
+exec(open(HERE + "engine.py", encoding="utf-8").read())
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h), "bytes")
