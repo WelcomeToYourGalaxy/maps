@@ -283,6 +283,9 @@ table.kv2 td{border-bottom:1px solid rgba(255,255,255,.07);padding:3px 6px 3px 0
 #tl .ticks b.on{background:var(--accent-hi)}
 #playBig{position:absolute;z-index:860;left:50%;bottom:28px;transform:translateX(-50%);font:16px 'Marcellus',serif;padding:12px 26px;border-radius:8px;border:1px solid var(--accent-hi);background:var(--accent);color:var(--ink);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #playBig[hidden]{display:none}
+#rdStart{position:absolute;z-index:860;left:50%;bottom:84px;transform:translateX(-50%);font:14px 'Marcellus',serif;padding:9px 20px;border-radius:8px;border:1px solid var(--accent-hi);background:var(--card,rgba(20,20,20,.85));color:var(--ink);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
+#rdStart[hidden]{display:none}
+.no-speech #rdStart,.no-speech #tlRd,.no-speech #tlSex{display:none!important}
 .typ,.tier{display:flex;align-items:center;gap:7px;padding:3px 4px;border-radius:4px;cursor:pointer;font-size:12.5px}
 .typ:hover,.tier:hover{background:rgba(255,255,255,.06)}
 .typ.off,.tier.off{opacity:.38}
@@ -353,6 +356,7 @@ details.srcs{margin-top:14px}
 <button id="reopen" type="button" hidden>Show the text</button>
 <div id="tl" class="card"></div>
 <button id="playBig" type="button">&#9654;&nbsp; Play the story</button>
+<button id="rdStart" type="button" title="Read the story aloud, one chapter and slide after another">&#128266;&nbsp; Read aloud</button>
 
 <div id="rcol">
   <div class="btnrow"><div id="storyBtn" class="card" role="button" tabindex="0">About this map</div><div id="infoBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
@@ -1875,6 +1879,7 @@ function buildTL() {
     '<button type="button" data-tl="play" id="tlPlay" class="big" title="Play or pause (space)">&#9654;</button><button type="button" data-tl="next" title="Next step (right arrow)">&#9654;&#9654;</button>' +
     '<button type="button" data-tl="np" title="Next chapter">&#9197;</button>' +
     '<select id="tlSpeed" title="Speed">' + [0.5, 0.75, 1, 1.5, 2].map((v) => '<option value="' + v + '"' + (v === TL.speed ? " selected" : "") + ">" + v + "×</option>").join("") + "</select>" +
+    '<button type="button" data-tl="rd" id="tlRd" title="Read the story aloud, one step after another">&#128266; Read</button><button type="button" data-tl="rdsex" id="tlSex" title="Change the reading voice">Female voice</button>' +
     '<button type="button" data-tl="stop" title="Leave the story and explore the map">Explore</button>' +
     '<span class="tl-pos" id="tlPos"></span></div>' +
     '<div class="bar">' + PARTS.map((p) => '<span data-part="' + p.i + '" style="flex-grow:' + (p.last - p.first + 1) + '" title="' + esc("Chapter " + (p.i + 1) + ": " + p.t) + '"><i></i></span>').join("") + "</div>" +
@@ -1889,6 +1894,8 @@ function buildTL() {
     else if (a === "pp") { const p = PARTS[STEPS[TL.g].pi]; goStep(TL.g > p.first ? p.first : PARTS[Math.max(0, p.i - 1)].first, TL.playing); }
     else if (a === "np") { const p = PARTS[STEPS[TL.g].pi]; if (p.i + 1 < PARTS.length) goStep(PARTS[p.i + 1].first, TL.playing); }
     else if (a === "stop") stopStory();
+    else if (a === "rd") rdStart();
+    else if (a === "rdsex") { RD.sex = RD.sex === "f" ? "m" : "f"; rdUi(); if (RD.on) rdSpeak(); }
   };
   $("#tlSpeed").onchange = (e) => { TL.speed = +e.target.value; };
   t.classList.add("on");
@@ -1949,6 +1956,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 function playTL() {
+  if (RD.on) rdStop();
   if (TL.g < 0) return startStory(0);
   if (TL.t >= STEPS.length - 1 + 0.9) { TL.t = 0; }
   TL.free = false; TL.playing = true; TL.last = performance.now();
@@ -1957,7 +1965,7 @@ function playTL() {
   requestAnimationFrame(frame);
 }
 function pauseTL() { TL.playing = false; const b = $("#tlPlay"); if (b) b.innerHTML = "&#9654;"; }
-function goStep(g, play) { pauseTL(); try { map.stop(); } catch (e) {} TL.free = false; TL.t = g; enterStep(g, 1600); paintArcs(g, 1); drawTL(); if (play) playTL(); }
+function goStep(g, play) { pauseTL(); try { map.stop(); } catch (e) {} TL.free = false; TL.t = g; enterStep(g, 1600); paintArcs(g, 1); drawTL(); if (play) playTL(); else if (RD.on) rdSpeak(); }
 function stepBy(d) { goStep(Math.max(0, Math.min(STEPS.length - 1, (TL.g < 0 ? 0 : TL.g) + d)), false); }
 function foldKey(on) { const k = $("#key"); k.classList.toggle("min", on); $("#toggleKey").textContent = on ? "+" : "−"; }
 function setProj(p) { if (proj === p) return; proj = p; try { map.setProjection({ type: p }); } catch (e) {} freeFlat(); buildTr(); }
@@ -1965,10 +1973,11 @@ function startStory(g) {
   // the story is told on the flat map so that the whole world, and every shaded country, is in view at once
   if (TL.g < 0) { TL.prevProj = proj; TL.projUser = false; TL.trWasMin = $("#tr").classList.contains("min"); $("#tr").classList.add("min"); $("#toggleTr").textContent = "+"; }
   if (!TL.projUser) setProj("mercator");
-  foldKey(true); $("#playBig").hidden = true; if (!$("#tl").classList.contains("on")) buildTL();
+  foldKey(true); $("#playBig").hidden = true; $("#rdStart").hidden = true; if (!$("#tl").classList.contains("on")) buildTL();
   goStep(g || 0, true);
 }
 function stopStory() {
+  rdStop(); $("#rdStart").hidden = false;
   pauseTL(); TL.g = -1; TL.t = 0; TL.back = null; clearStoryMap();
   if (!TL.projUser && TL.prevProj) setProj(TL.prevProj);
   if (!TL.trWasMin) { $("#tr").classList.remove("min"); $("#toggleTr").textContent = "−"; }
@@ -1976,6 +1985,56 @@ function stopStory() {
   paintPlayers(); paintRecs(); buildKey(); setTimeout(wholeWorld, 50);
 }
 map.on("dragstart", () => { if (TL.g >= 0 && !TL.playing) TL.free = true; });
+
+/* ---------- reading the story aloud, with the voices built into the reader's browser ---------- */
+const RD = { on: false, sex: "f", tok: 0 };
+const RD_F = /female|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|zira|jenny|aria|sonia|libby|serena|allison|ava\b|kate|catherine|emma|amy|joanna|salli|kendra|kimberly|ivy|google us english|google uk english female|michelle|natasha|clara|veena|sara/i;
+const RD_M = /\bmale\b|daniel|alex\b|fred|david|mark\b|george|guy\b|ryan|tom\b|oliver|aaron|arthur|james|brian|matthew|joey|justin|russell|thomas|google uk english male|gordon|rishi|lee\b|christopher|eric\b|roger|william/i;
+if (!("speechSynthesis" in window)) document.documentElement.classList.add("no-speech");
+function rdVoice() {
+  const all = speechSynthesis.getVoices(), en = all.filter((v) => /^en/i.test(v.lang)), pool = en.length ? en : all;
+  const want = RD.sex === "f" ? RD_F : RD_M, not = RD.sex === "f" ? RD_M : RD_F;
+  return pool.find((v) => want.test(v.name) && !(RD.sex === "f" && /\bmale\b/i.test(v.name) && !/female/i.test(v.name))) || pool.find((v) => !not.test(v.name)) || pool[0] || null;
+}
+function rdPlain(h) { const t = document.createElement("div"); t.innerHTML = String(h || "").replace(/<br\s*\/?>/gi, " "); return t.textContent.replace(/×/g, "close button").replace(/\s+/g, " ").trim(); }
+function rdText() {
+  const s = STEPS[TL.g]; if (!s) return "";
+  const p = PARTS[s.pi];
+  if (s.kind === "intro") return "Chapter " + (p.i + 1) + ". " + rdPlain(p.t) + ". " + rdPlain((p.intro || []).join(" ")) + (p.recap ? " " + rdPlain(p.recap) : "") + (p.road ? " " + rdPlain(p.road) : "");
+  return rdPlain(s.cap) + ". " + rdPlain(s.t);
+}
+function rdUi() {
+  const a = $("#rdStart"); if (a) a.innerHTML = RD.on ? "&#9632;&nbsp; Stop reading" : "&#128266;&nbsp; Read aloud";
+  const b = $("#tlRd"); if (b) b.innerHTML = RD.on ? "&#9632; Stop" : "&#128266; Read";
+  const c = $("#tlSex"); if (c) c.textContent = RD.sex === "f" ? "Female voice" : "Male voice";
+}
+function rdNext() { if (!RD.on) return; if (TL.g + 1 < STEPS.length) goStep(TL.g + 1, false); else rdStop(); }
+function rdSpeak() {
+  if (!RD.on) return; const txt = rdText(); if (!txt) return;
+  if (TL.playing) pauseTL();
+  const tok = ++RD.tok; speechSynthesis.cancel();
+  const parts = txt.replace(/([.!?]["')\]]?)\s+(?=[A-Z"'(])/g, "$1\u0001").split("\u0001").filter((x) => x.trim()); const v = rdVoice(); let i = 0;
+  const say = () => {
+    if (tok !== RD.tok || !RD.on) return;
+    if (i >= parts.length) { setTimeout(() => { if (tok === RD.tok) rdNext(); }, 700); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++].trim()); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = Math.max(0.8, Math.min(1.4, 0.98 * TL.speed));
+    if (v && !(RD.sex === "f" ? RD_F : RD_M).test(v.name)) u.pitch = RD.sex === "f" ? 1.2 : 0.75;
+    u.onend = say; u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") say(); };
+    speechSynthesis.speak(u);
+  };
+  setTimeout(say, 350);
+}
+function rdStop() { RD.on = false; RD.tok++; try { speechSynthesis.cancel(); } catch (e) {} rdUi(); }
+function rdStart() {
+  if (RD.on) { rdStop(); return; }
+  if (!("speechSynthesis" in window)) return;
+  if (TL.g < 0) { startStory(0); pauseTL(); }
+  RD.on = true; rdUi(); rdSpeak();
+}
+document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#rdStart")) rdStart(); });
+window.addEventListener("beforeunload", () => { try { speechSynthesis.cancel(); } catch (e) {} });
+
 
 /* ---------- the key panel ---------- */
 const IDX = { tab: "pl", letter: "" };
