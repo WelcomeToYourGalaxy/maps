@@ -104,7 +104,7 @@ for f in FL:
             elif st["w"]: m = NOTE_W
             else:
                 m = "On this slide the countries the slide names are shaded; each labelled point is a place or body the text names, and the ringed organisations are those the slide mentions or draws on." + (" The line joins the places the slide connects." if arcs else "") + " Nothing else is drawn."
-        steps.append({"y": st["y"], "p": st["p"], "ll": ll, "z": z, "cap": st["cap"], "t": st["t"], "w": st["w"], "nosrc": False, "reg": st["reg"], "m": m, "plt": None, "add": st["add"], "arcs": arcs, "an": an, "pins": pins, "pl": st["pl"], "ex": exi, "src": st["src"], "net": None, "data": ({"k": st["data"]} if st["data"] else None), **({"top": 1} if st["top"] else {})})
+        steps.append({"y": st["y"], "p": st["p"], "ll": ll, "z": z, "cap": st["cap"], "t": st["t"], "w": 1 if (st["w"] or st["ov"]) else 0, "ov": st["ov"], "nosrc": False, "reg": st["reg"], "m": m, "plt": None, "add": st["add"], "arcs": arcs, "an": an, "pins": pins, "pl": st["pl"], "ex": exi, "src": st["src"], "net": None, "data": ({"k": st["data"]} if st["data"] else None), **({"top": 1} if st["top"] else {})})
     if pts:
         xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; bb = [min(xs) - 4, min(ys) - 4, max(xs) + 4, max(ys) + 4]
     else: bb = [-150, -40, 160, 65]
@@ -169,7 +169,7 @@ EA = {"DEU", "FRA", "ITA", "ESP", "NLD", "BEL", "IRL", "LUX"}   # euro area memb
 cov = {i for i in usd if i in stdc or i in EA}
 print("top10", [(ISO2N[i], usd[i][0]) for i in top10], "missing regulator:", [ISO2N[i] for i in top10 if i not in cov], "| of 28 missing:", [ISO2N[i] for i in usd if i not in cov])
 ST = dict(nparts=len(story_a.PARTS), nch=len(FLOWS), nsl=len(steps_all), nreg=len(reg_steps), nregus=usuk, norg=len(PLAY), ndots=format(len(PTS), ","), nsm=sum(p["sm"] for p in PLAY), ntop=sum(p["top"] for p in PLAY),
-          ness=len(ESS), nex=len(EX), nw=sum(1 for s_ in steps_all if s_["w"] and not s_.get("top")), nser=sum(1 for s_ in steps_all if s_["data"]), nbis=len(SER["bis_nbshare"]["v"]), nmf=len(SER["wb_mf"]["v"]), npf=len(SER["wb_pf"]["v"]), nins=len(SER["wb_ins"]["v"]), nfx=len(SER["fx_informal"]["v"]),
+          ness=len(ESS), nex=len(EX), nw=sum(1 for s_ in steps_all if s_["w"] and not s_.get("top") and not s_.get("ov")), nser=sum(1 for s_ in steps_all if s_["data"]), nbis=len(SER["bis_nbshare"]["v"]), nmf=len(SER["wb_mf"]["v"]), npf=len(SER["wb_pf"]["v"]), nins=len(SER["wb_ins"]["v"]), nfx=len(SER["fx_informal"]["v"]),
           dotkinds="; ".join("%s %d" % (k, kc[k]) for k in PTK if kc[k]), typerows=typerows, toppct=round(100 * sum(p["top"] for p in PLAY) / len(PLAY)), regrows=regrows,
           top10=", ".join(("the " if ISO2N[i] in ("United States", "United Kingdom", "Cayman Islands", "Netherlands") else "") + ISO2N[i] for i in top10), top10pct=round(100 * sum(usd[i][0] for i in top10) / tot29), nreg28=len(cov), reg28pct=round(100 * len(cov) / len(usd)))
 print({k: v for k, v in ST.items() if k not in ("typerows", "regrows")})
