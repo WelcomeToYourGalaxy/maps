@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # The hierarchy diagram: every kind of body the story walks through, top to bottom, with a short line on what each does for the rest.
 # A node with "ext" belongs to another map and is drawn shaded, linking there; the story has no slide for it.
+# A node with "out" is drawn shaded, without a link: the map leaves that subject aside.
+# "hl" names the highlighted circles on a data slide about the node, where "the <name> in the directory" would read badly.
 TIERS = [
  ["t1", "International rule-writers", "Write the standards each country is expected to adopt"],
  ["t2", "National lawmakers and regulators", "Turn those standards into law and enforce it"],
@@ -14,9 +16,8 @@ TIERS = [
  ["t10", "The public", "Supplies the money and carries the cost"],
 ]
 SM = "https://welcometoyourgalaxy.github.io/maps/stock_market.html"
-CB = "https://welcometoyourgalaxy.github.io/maps/made_to_need_money.html"
 NODES = [
- dict(id="cb", t="t1", n="Central banks and the IMF", s="Create the money banks lend and rescue them; covered on the Made to Need Money map", ext=CB, o=[]),
+ dict(id="cb", t="t1", n="Central banks and the IMF", s="Issue the currency, lend to banks in trouble and to governments; left aside on this map", out=True, o=[]),
  dict(id="fsb", t="t1", n="Financial Stability Board", s="Coordinates the rule-writers below for the G20 governments", o=["fsb"]),
  dict(id="bcbs", t="t1", n="Basel Committee", s="Sets how much of their own money banks must hold", o=["bcbs"]),
  dict(id="sect", t="t1", n="Committees for markets, insurers and payments", s="Set the equivalent rules for those three industries", o=["iosco", "iais", "cpmi"]),
@@ -32,7 +33,7 @@ NODES = [
  dict(id="bureau", t="t3", n="Credit bureaus and scores", s="Grade individuals so lenders can set the price of their loans", o=["experian", "equifax", "transunion", "fico", "schufa", "crif"]),
  dict(id="idx", t="t3", n="Index makers", s="Choose the lists that index funds must buy; covered on the stock market map", ext=SM, o=["msci", "bloomberg"]),
  dict(id="gsib", t="t4", n="Banks too big to fail", s="The 29 banks whose failure the rules treat as a danger to the whole system", o=[]),
- dict(id="ib", t="t4", n="Investment banking", s="Designs and sells new bonds and shares for companies and governments", o=["gs", "ms", "jpm", "bofa", "citi", "barclays", "deutsche", "ubs", "nomura"]),
+ dict(id="ib", t="t4", n="Investment banking", s="Designs and sells new bonds and shares for companies and governments", hl="the largest investment banks in the directory", o=["gs", "ms", "jpm", "bofa", "citi", "barclays", "deutsche", "ubs", "nomura"]),
  dict(id="dealer", t="t4", n="Dealers and derivatives", s="Trade with clients from the banks' own books, and write contracts on rates, currencies and default", o=["jpm", "gs", "citi", "bofa", "ms", "bnp", "deutsche", "barclays", "hsbc"]),
  dict(id="swift", t="t5", n="Swift", s="Carries the payment instructions between more than 11,500 institutions", o=["swift"]),
  dict(id="rtgs", t="t5", n="Settlement systems", s="Move money between banks' accounts for good", o=["fedwire", "tch", "t2", "chaps", "bojnet"]),
@@ -41,7 +42,7 @@ NODES = [
  dict(id="cards", t="t5", n="Card networks", s="Link the shopper's bank to the shop's bank, for a fee on every sale", o=["visa", "mastercard", "unionpay", "amex", "jcb"]),
  dict(id="alt", t="t5", n="Instant and rival systems", s="National and phone-based routes that bypass the older systems", o=["cips", "spfs", "npci", "pix", "mpesa", "ant", "tenpay"]),
  dict(id="mto", t="t5", n="Money transfer firms", s="Carry migrants' wages home, for the highest fees in payments", o=["westernunion", "moneygram", "wise"]),
- dict(id="exch", t="t6", n="Exchanges, brokers and high-speed traders", s="Match buyers and sellers of shares; covered on the stock market map", ext=SM, o=[]),
+ dict(id="exch", t="t6", n="Exchanges, brokers and high-speed traders", s="Bring buyers and sellers together and agree the trade", o=["ice", "nasdaq", "cme", "lseg", "dboerse", "euronext", "hkex", "jpx", "sse", "szse", "nseindia", "krx", "tmx", "b3", "jse", "asx", "sgx", "six", "tadawul", "cboe", "schwab", "ibkr", "robinhood", "citadelsec", "virtu", "janestreet", "tpicap"]),
  dict(id="ccp", t="t6", n="Clearing houses", s="Stand between buyer and seller and guarantee each trade until it settles", o=["lch", "lchsa", "iceclear", "iceclearcredit", "eurexclearing", "occ", "jscc", "dtcc"]),
  dict(id="csd", t="t6", n="Central securities depositories", s="Keep the master record of who owns each security", o=["dtcc", "euroclear", "clearstream", "csdc", "jasdec", "nsdl", "ksd", "strate", "nsdru"]),
  dict(id="cust", t="t6", n="Custodians and securities lending", s="Hold securities for investors, and lend them out for a fee", o=["bny", "statestreet", "jpm", "citi", "northerntrust", "bbh", "caceis"]),

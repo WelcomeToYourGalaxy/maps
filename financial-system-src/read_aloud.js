@@ -14,7 +14,7 @@ function rdEssay() {
 }
 function rdText() {
   const m = rdEssay();
-  if (m) return "Reference library. " + m.title + ". " + (m.scale ? "The evidence: " + m.scale + ". " : "") + rdPlain(m.summary) + (m.why ? " What the evidence does not show, and the other side. " + rdPlain(m.why) : "");
+  if (m) return "Reference library. " + m.title + ". " + (m.scale ? "The evidence: " + m.scale + ". " : "") + rdPlain(m.summary) + (m.why && $("#det details.why[open]") ? " What the evidence does not show, and the other side. " + rdPlain(m.why) : "");
   const f = STORY.f; if (!f) return "";
   if (TL.phase === "intro" || TL.seg < 0) return "Chapter " + (f.i + 1) + ". " + f.title + ". " + rdPlain(f.sum) + (f.steps.length && f.bridge ? " " + rdPlain(f.bridge) : "");
   const s = STORY.steps[TL.seg]; return s ? rdPlain(s.cap) + ". " + rdPlain(s.t) : "";
