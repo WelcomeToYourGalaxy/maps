@@ -45,7 +45,7 @@ So the two flags that cover 30 per cent of world shipping are managed from offic
 """, reg=True, p="Monrovia, Majuro and Virginia", y="1920s to today", at=(-45, 22), z=1.9, arcs=[("Dulles", "Monrovia"), ("Reston", "Panama City")], pins=[("Monrovia", "Liberia"), ("Dulles", "Liberian register, Dulles"), ("Reston", "Marshall Islands register, Reston"), ("Panama City", "Panama"), ("Majuro", "Marshall Islands")],
     add={"Liberia": 0, "Panama": 0, "Marshall Islands": 0, "United States": 0}, src=W + "Flag_of_convenience", ex=["stettinius"], pl=["liscr", "iri", "panamamar"]),
   S("The Crew", """
-A seafarer on a ship under an open register works under the labour law of a country he has probably never seen, for an owner whose name he may not know. If he is not paid, he must work out which company in which country to sue.
+Seafarers on a ship under an open register work under the labour law of a country they have probably never seen, for an owner whose name they may not know. If they are not paid, they must work out which company in which country to sue.
 
 The International Transport Workers' Federation, the world body of transport unions, lists more than 40 flags as flags of convenience. In 2025 its inspectors boarded more than 9,000 such ships and recovered more than 45 million dollars in wages that crews were owed and had not been paid.
 
@@ -96,7 +96,7 @@ Britain's largest bookmakers moved their internet arms to Gibraltar in the 2000s
 
 In the Philippines, offshore gambling firms serving customers in China were licensed from 2016. Police raids on their compounds found workers held against their will and forced to run online frauds. The government banned the whole industry in 2024.
 
-A gambler who is cheated by a site licensed offshore, or who cannot stop, has no regulator in his own country to turn to. The limits his country places on gambling do not apply.
+Gamblers who are cheated by a site licensed offshore, or who cannot stop, have no regulator in their own country to turn to. The limits their country places on gambling do not apply.
 """, p="Antigua, Curaçao, Gibraltar, Malta, the Isle of Man and the Philippines", y="1994 to 2024", at=(-20, 30), z=1.9, pins=[("St John's", "Antigua, 1994"), ("Willemstad", "Curaçao"), ("Gibraltar", "Gibraltar"), ("Valletta", "Malta"), ("Douglas", "Isle of Man"), ("Manila", "Philippines, banned 2024")],
     add={"Antigua and Barbuda": 0, "Malta": 0, "Philippines": 0}, src=W + "Online_gambling", ex=["antiguabet", "pogo"], pl=["mga", "curacaogcb", "pagcor"]),
   S("The Coin Exchanges", """
@@ -118,7 +118,7 @@ The same placing is done by businesses and people the reader will know.
 
 <b>Payments and services.</b> Many internet firms bill customers in the whole European Union from Ireland or Luxembourg, so that advertising bought by a shop in Italy is, in law, a sale made in Dublin.
 
-<b>Image rights.</b> A famous athlete is paid by sponsors for the use of his name and face. If he sells those rights to a company he owns in a low-tax place, the sponsors pay the company. Spanish courts convicted the footballers Lionel Messi in 2016 and Cristiano Ronaldo in 2019 of tax fraud for arrangements of this kind, using companies in Belize, Uruguay and the British Virgin Islands. Both paid fines and received suspended sentences.
+<b>Image rights.</b> A famous athlete is paid by sponsors for the use of their name and face. If those rights are sold to a company the athlete owns in a low-tax place, the sponsors pay the company. Spanish courts convicted the footballers Lionel Messi in 2016 and Cristiano Ronaldo in 2019 of tax fraud for arrangements of this kind, using companies in Belize, Uruguay and the British Virgin Islands. Both paid fines and received suspended sentences.
 
 <b>Royalties.</b> The rock band U2 moved the company that collects its songwriting income from Ireland to the Netherlands in 2006, when Ireland limited its tax exemption for artists.
 
@@ -415,7 +415,7 @@ The source of the Panama Papers has never been identified, and has said that bei
   S("The Journalists", """
 <b>Daphne Caruana Galizia</b> was Malta's best-known investigative journalist. She used the Panama Papers to show that two of the most senior figures in the Maltese government had set up companies in Panama days after taking office, and she reported on the sale of Maltese passports. On 16 October 2017 she was killed by a bomb placed under her car. A businessman who owned a secret company in Dubai, which she had been investigating, was charged with ordering the murder. A public inquiry concluded in 2021 that the Maltese state bore responsibility, having created an atmosphere in which those who wanted her dead could expect to go unpunished.
 
-<b>Ján Kuciak</b>, a reporter in Slovakia, was investigating tax fraud by businessmen connected to the governing party. He and his fiancée were shot dead at home in February 2018.
+<b>Ján Kuciak</b>, a reporter in Slovakia, was investigating tax fraud by business figures connected to the governing party. He and his fiancée were shot dead at home in February 2018.
 
 Other restraints are legal. Switzerland's banking law makes it a crime, punishable by up to three years in prison, to reveal information about a bank's customers. In 2015 the law was widened to cover anyone who passes such information on, which includes journalists. When records from Credit Suisse leaked in 2022, news organisations from 39 countries worked on them. No Swiss newspaper took part.
 
@@ -445,7 +445,7 @@ A system is partly defined by what it punishes. In the offshore world the risk h
 
 # =====================================================================================  CLOSING
 FLOWS.append(F("chain", 6, "The Whole Machine in One View",
- "Every chapter in a few lines, one dollar followed from start to finish, and the bodies that carry the most weight.",
+ "Every chapter in a few lines, and the bodies that carry the most weight.",
  """
 <b>What offshore is.</b> Offshore means being treated by the law as somewhere other than where you are. It is sold by places that offer low tax, secrecy, light rules and courts that ignore other courts. It is built from a shell company, a hired name, a trust and a foreign account, stacked across several countries. The largest sellers are the United States, Switzerland, Singapore, Hong Kong and a network of territories under the British flag. The laws were often drafted by the firms that use them.
 
@@ -459,16 +459,9 @@ FLOWS.append(F("chain", 6, "The Whole Machine in One View",
 
 <b>Who pays.</b> Governments lose 583 billion dollars a year. The tax falls instead on wages and spending. The centres keep about 15 cents of each dollar lost. The rules are written by the countries that gain, and the people who revealed all this were prosecuted.
 """,
- "The first slide follows one dollar of profit and one dollar of stolen money through the whole system. The second leaves on the map only the bodies that carry the most weight.",
+ "The slide that follows leaves on the map only the bodies that carry the most weight in the system, wherever they sit.",
  "Offshore is one system: built from a few legal parts, sold by rich countries and their territories, used by the largest companies and fortunes, and paid for by everyone else.",
  [
-  S("One Dollar, Followed", """
-<b>A dollar of profit.</b> A shopper in France pays 100 dollars for a phone. The company that made it earns 30 dollars of profit on the sale. The French sales subsidiary pays 28 of those dollars to a sister company in Ireland as a fee for using the brand. France taxes the 2 dollars that remain. Ireland taxes the 28 at a low rate reduced further by allowances. The profit, now taxed at a few per cent, sits in the group. It raises the share price. The largest shareholders hold their shares through a trust and sell none, so no income tax falls due. The French government collects sales tax from the shopper and income tax from the shop assistant.
-
-<b>A dollar of public money.</b> A minister in a poor country awards a contract at twice its fair price. The contractor pays half the excess to a company in the British Virgin Islands, formed by a law firm in Dubai, with a hired director. The company's account is at a bank in Switzerland. The money buys a flat in London through a second company. The country borrows to pay for the contract. When the loan cannot be repaid, a fund in the Cayman Islands buys the debt cheaply and sues for all of it.
-
-In both cases every step is carried out by a licensed professional in a rich country. In both, the cost is carried by people who appear nowhere in the chain.
-""", w=1),
   S("The Bodies With the Most Weight", """
 The directory holds the bodies named in this story and the largest of each kind. This last slide leaves only those that carry the most weight in the system, whether or not a chapter examined them.
 

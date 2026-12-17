@@ -14,4 +14,6 @@ Source for `offshore.html`, built on the shared story-map engine (taken from `re
 - `data/haven_ll.json` — capital-city coordinates for the jurisdictions of the Financial Secrecy Index
 - `plate.webp` — the Atlas basemap plate with this map's cartouche (Cinzel, SIL Open Font License)
 
+Round-two changes (16 December 2026): the ring layer is on when the map opens; the place-names switch moved from the key into the basemap box; an expanding ring is drawn only where the camera sits on a named place, so no ring blinks in open water on slides that span two continents; a starfield sits behind the globe and the flat map; the closing chapter's worked "One Dollar, Followed" slide was removed; read aloud follows an open reference-library essay and returns to the story when it is closed; the slide panel has an "On the map" button that leaves only the note on what is drawn, and "Show the slide text" brings the text back; generic actors in the prose are no longer "he".
+
 Engine changes made in `build.py`: the dots layer of the template is not used; the rings show where the entities in the leaked files were registered, sized by their number, with a white edge so that they read on every basemap, and are raised above the country shading on the slide that uses them; category legends skip an empty class; all template wording is replaced.

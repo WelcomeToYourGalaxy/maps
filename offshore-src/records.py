@@ -448,7 +448,7 @@ GLOSS = {
  "private banks": "Banks, or divisions of banks, that serve only rich customers.",
  "commodity": "A raw material traded in bulk, such as oil, copper, gold or wheat.",
  "commodities": "Raw materials traded in bulk, such as oil, copper, gold or wheat.",
- "letter of wishes": "A private note from the person who set up a trust telling the trustee how he would like the property used.",
+ "letter of wishes": "A private note from the person who set up a trust telling the trustee how they would like the property used.",
  "power of attorney": "A document giving one person the right to act and sign for another.",
  "premium": "The price paid for insurance.",
  "stock exchange": "A market where shares in companies are bought and sold.",

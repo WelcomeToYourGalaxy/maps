@@ -97,9 +97,9 @@ Maria can also sell the flat without the land register changing at all. She sell
   S("The Nominee: A Name for Hire", """
 A company must have directors, who sign for it, and shareholders, who own it. In many offshore centres these names are filed with the government even where the public cannot see them. So the next part of the kit is a person who lends a name.
 
-A <b>nominee director</b> is someone paid a yearly fee to appear as the director of a company he does not run. On the day he is appointed he signs two more papers. One is a letter of resignation with the date left blank. The other is a power of attorney handing every decision to the real owner. The owner keeps both in a drawer.
+A <b>nominee director</b> is someone paid a yearly fee to appear as the director of a company they do not run. On the day they are appointed they sign two more papers. One is a letter of resignation with the date left blank. The other is a power of attorney handing every decision to the real owner. The owner keeps both in a drawer.
 
-A <b>nominee shareholder</b> does the same for the shares, and signs a paper saying he holds them for someone else.
+A <b>nominee shareholder</b> does the same for the shares, and signs a paper saying the shares are held for someone else.
 
 The leaks described on the last slide of this chapter found single individuals listed as directors of thousands of companies each. They knew nothing about the businesses and were not expected to.
 
@@ -108,7 +108,7 @@ An older tool did the same job with no name at all. A <b>bearer share</b> is a s
   S("The Trust: Giving It Away and Keeping It", """
 A trust is an agreement with three roles. The <b>settlor</b> hands over property. The <b>trustee</b> becomes its legal owner and must manage it for someone else. The <b>beneficiaries</b> are the people it is managed for.
 
-The useful point is the middle step. Once the property is in the trust, the settlor no longer owns it. A creditor, a tax office or a court that comes for the settlor's assets finds that the assets are not his. Yet the settlor can write a private note, called a letter of wishes, telling the trustee what to do, and can name himself or his children as beneficiaries. In practice he has given the property away and kept the use of it.
+The useful point is the middle step. Once the property is in the trust, the settlor no longer owns it. A creditor, a tax office or a court that comes for the settlor's assets finds that the assets belong to someone else. Yet the settlor can write a private note, called a letter of wishes, telling the trustee what to do, and can name themselves or their children as beneficiaries. In practice the property has been given away and its use kept.
 
 Trusts are not usually registered anywhere. There is often no public record that one exists.
 
