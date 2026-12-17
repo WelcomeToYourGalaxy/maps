@@ -22,7 +22,7 @@ TYPES = [
  ["islamic", "Islamic finance", "Banks and standard-setters that finance without charging interest."],
  ["micro", "Microfinance", "Lenders that make small loans to people ordinary banks turn away."],
  ["digital", "Crypto, stablecoins & digital currencies", "Issuers of private digital tokens, and central banks that issue digital money."],
- ["sm", "Exchanges, brokers & index makers", "The bodies of the stock market. They are covered on the stock market map and shown here for completeness."],
+ ["sm", "Exchanges, brokers & index makers", "The bodies of the stock market: the exchanges where trades are agreed, the brokers that pass on investors' orders, the trading firms that buy and sell all day, and the index makers. One slide describes them; the stock market map covers them in full."],
  ["haven", "Secrecy jurisdictions", "Every jurisdiction ranked by the Financial Secrecy Index 2025, each with its secrecy score."],
 ]
 O = []
@@ -35,7 +35,7 @@ GS_NOTE = " It is one of the 29 banks on the Financial Stability Board's 2025 li
 
 # --- the 29 designated banks (coordinates given)
 G = [
- ("jpm", "JPMorgan Chase", US, "New York", 40.7559, -73.9756, "https://www.jpmorganchase.com/", "The largest bank in the United States. It is a high-street bank, an investment bank, one of the four largest custodians and the fifth-largest asset manager in the world, with 4.0 trillion dollars under management at the end of 2024."),
+ ("jpm", "JPMorgan Chase", US, "New York", 40.7559, -73.9756, "https://www.jpmorganchase.com/", "The largest bank in the United States, and present in nearly every layer of the system. It is a member of the dealers' association that writes the derivatives contract, and of the lobby groups that comment on every rule. It is the largest bank on the too-big-to-fail list. It underwrites bonds and shares and is one of the largest dealers in derivatives. It is a dollar correspondent for banks abroad, an owner of the CHIPS settlement system and a member of the clearing houses and the depository. It is one of the four custodians that together hold about 180 trillion dollars of other investors' securities, and a large lender in repo. It is the largest commercial bank in the United States, and its asset management arm, with 4.0 trillion dollars at the end of 2024, is the fifth-largest in the world. Such a firm sees its customers' orders, holds their collateral, lends to their competitors and advises their rivals, and relies on internal walls to keep each part from using what the others know."),
  ("citi", "Citigroup", US, "New York", 40.7205, -74.0118, "https://www.citigroup.com/", "A New York bank with branches or licences in more countries than any other American bank. It is one of the four largest custodians and a main correspondent bank for banks abroad."),
  ("bofa", "Bank of America", US, "Charlotte", 35.2272, -80.8431, "https://www.bankofamerica.com/", "One of the four largest American banks, with a retail bank, an investment bank and the Merrill brokerage under one roof."),
  ("gs", "Goldman Sachs", US, "New York", 40.7147, -74.0145, "https://www.goldmansachs.com/", "An investment bank that arranges share and bond sales, advises on takeovers and trades for clients. It also managed 3.1 trillion dollars of other people's money at the end of 2024."),

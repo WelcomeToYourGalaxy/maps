@@ -145,7 +145,7 @@ window.DG = (function () {
     let c = "flowchart TB\n";
     G.tiers.forEach((t) => {
       const ns = G.nodes.filter((n) => n.t === t[0]);
-      c += "  " + t[0] + '["<div class=dgtt>' + q(t[1]) + "</div>" + ns.map((n) => "<div class=dge data-n=" + n.id + (n.ext ? " data-x=1" : "") + "><b>" + q(n.n) + (n.ext ? " ↗" : "") + "</b><span class=dgs>" + q(n.s) + "</span></div>").join("") + '"]\n';
+      c += "  " + t[0] + '["<div class=dgtt>' + q(t[1]) + "</div>" + ns.map((n) => "<div class=dge data-n=" + n.id + (n.ext || n.out ? " data-x=1" : "") + "><b>" + q(n.n) + (n.ext ? " ↗" : "") + "</b><span class=dgs>" + q(n.s) + "</span></div>").join("") + '"]\n';
       c += "  class " + t[0] + " tier\n";
     });
     G.edges.forEach((e) => { c += "  " + e[0] + (e[2] ? ' -->|"' + q(e[2]) + '"| ' : " --> ") + e[1] + "\n"; });
@@ -154,17 +154,19 @@ window.DG = (function () {
   }
   function nodeEl(id) { const el = body(); return el ? el.querySelector('[data-n="' + id + '"]') : null; }
   function go(n) {
+    if (n.out) return;
     if (n.ext) { window.open(n.ext, "_blank", "noopener"); return; }
     if (n.go) openFlow(n.go[0], true, false, false, n.go[1]);
   }
   function wire() {
     G.nodes.forEach((n) => { const g = nodeEl(n.id); if (!g) return;
       g.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); go(n); });
-      g.setAttribute("title", n.ext ? "Opens a separate map in a new tab" : "Go to its slide"); });
+      if (n.out) g.style.cursor = "default";
+      g.setAttribute("title", n.out ? "Not covered on this map" : n.ext ? "Opens a separate map in a new tab" : "Go to its slide"); });
   }
   function fallback() {
     body().innerHTML = G.tiers.map((t) => '<div class="dgt"><div class="dgtt">' + esc(t[1]) + '</div>' +
-      G.nodes.filter((n) => n.t === t[0]).map((n) => '<div class="dge" data-n="' + n.id + '"' + (n.ext ? ' data-x="1"' : '') + '><b>' + esc(n.n) + (n.ext ? " ↗" : "") + '</b><span class="dgs">' + esc(n.s) + '</span></div>').join("") + '</div>').join('<div class="dga">↓</div>');
+      G.nodes.filter((n) => n.t === t[0]).map((n) => '<div class="dge" data-n="' + n.id + '"' + (n.ext || n.out ? ' data-x="1"' : '') + '><b>' + esc(n.n) + (n.ext ? " ↗" : "") + '</b><span class="dgs">' + esc(n.s) + '</span></div>').join("") + '</div>').join('<div class="dga">↓</div>');
     wire(); ready = true; light(cur);
   }
   async function render() {
@@ -230,7 +232,7 @@ sub('''  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays
 
 # ---- markup, styles and the diagram library
 sub('''<div id="rcol">''', '''<div id="dg" class="card"><div class="dgh"><span class="psec">The hierarchy, top to bottom</span><button id="dgMin" class="tog" type="button" title="Fold the diagram away or open it">−</button></div>
-<div class="dgd">Every kind of body in the story, with what it does for the rest. The one each slide is about lights up. Click a box to go to its slide; shaded boxes open other maps.</div><div id="dgBody" class="scroll"></div></div>
+<div class="dgd">Every kind of body in the story, with what it does for the rest. The one each slide is about lights up. Click a box to go to its slide. Shaded boxes are left aside on this map; the one with an arrow opens the stock market map.</div><div id="dgBody" class="scroll"></div></div>
 <div id="rcol">''')
 sub('''<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>''', '''<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>''')
@@ -294,3 +296,6 @@ sub('@media (max-width:820px){#dg{display:none}}',
     '#rdBtn.on{text-decoration:underline}\n'
     '#rd .seg{display:flex}\n'
     '#rd .seg .btn{padding:3px 8px;font-size:12px}')
+
+# ---- round 3
+exec(open(HERE + "patch_round3.py", encoding="utf-8").read())

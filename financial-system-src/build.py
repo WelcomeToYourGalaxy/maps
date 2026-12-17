@@ -10,7 +10,7 @@ import geonamescache
 REPO = "/home/claude/maps/"
 TEMPLATE = REPO + "religion.html"
 OUT = HERE + "out/financial_system.html"
-BUILT = "15 December 2026"
+BUILT = "17 December 2026"
 
 base = json.load(open(HERE + "data/base.json"))
 CTY = {n: {"iso": v["iso"], "r": v["r"], "flows": [], "players": [], "ex": []} for n, v in base["cty"].items()}
@@ -163,6 +163,7 @@ def nice(c): return NICE.get(c, c)
 def join(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 NIDX = {n["id"]: i for i, n in enumerate(ND.NODES)}; NBY = {n["id"]: n for n in ND.NODES}
 FLOWS = []; used_ex = set(); ndata = 0; nreg = 0; last_node = -1
+LOOK_ACROSS = ("misconduct", "power", "whole")  # chapters that look across the layers instead of walking down them
 for fl in S.FLOWS:
     fl = dict(fl)
     for k in TXT: fl[k] = f(fl[k])
@@ -174,7 +175,7 @@ for fl in S.FLOWS:
         for c in s_["add"]: assert c in CTY, c
         for k in s_["pl"]: assert k in PBY, k
         for d in s_["dg"]: assert d in NIDX and not NBY[d].get("ext"), d
-        if s_["dg"] and fl["id"] != "whole":
+        if s_["dg"] and fl["id"] not in LOOK_ACROSS:
             assert NIDX[s_["dg"][0]] >= last_node, ("the story must walk the diagram downwards", s_["cap"]); last_node = NIDX[s_["dg"][0]]
         if s_["data"] and not s_["pl"] and s_["dg"]: s_["pl"] = [k for k in (GSIBK if s_["dg"][0] == "gsib" else NBY[s_["dg"][0]]["o"]) if k in PBY]
         exi = [EXI[k] for k in s_["ex"]]; used_ex.update(s_["ex"])
@@ -184,7 +185,7 @@ for fl in S.FLOWS:
             m = s_["note"] or ("Every country with a published figure is shaded, in four bands shown in the key; countries left clear have no published figure. Nothing is left out. Hovering over a country shows its figure and the year it is for. Source: " + ser["srcname"] + ".")
             if s_["data"]["k"] == "crises": m = "Every country is shaded by the number of systemic banking crises the database lists for it between 1970 and 2025, leaving aside episodes the authors mark as borderline. The palest tone means none is listed. Source: " + ser["srcname"] + "."
             regs.update(r["k"] for r in REG)
-            if s_["pl"]: m += " Highlighted circles: " + ("the five banks named in the text" if s_["data"]["k"] == "conc5" else "the " + NBY[s_["dg"][0]]["n"].lower() + " in the directory") + ", each at its headquarters; other organisations are hidden."
+            if s_["pl"]: m += " Highlighted circles: " + ("the five banks named in the text" if s_["data"]["k"] == "conc5" else NBY[s_["dg"][0]].get("hl", "the " + NBY[s_["dg"][0]]["n"].lower() + " in the directory")) + ", each at its headquarters; other organisations are hidden."
         else:
             bits = []
             for ri, role in enumerate(fl["roles"]):
@@ -237,9 +238,9 @@ for fi, fl in enumerate(FLOWS):
 DGN = []
 for n in ND.NODES:
     o = GSIBK if n["id"] == "gsib" else [k for k in n["o"] if k in PBY]
-    assert n.get("ext") or n["id"] in first, ("diagram node with no slide", n["id"])
+    assert n.get("ext") or n.get("out") or n["id"] in first, ("diagram node with no slide", n["id"])
     if n["id"] == "exch": o = [p["k"] for p in PLAY if p["t"] == "sm"]
-    DGN.append({"id": n["id"], "t": n["t"], "n": n["n"], "s": n["s"], "ext": n.get("ext", ""), "o": o, "go": list(first[n["id"]][:2]) if n["id"] in first else None})
+    DGN.append({"id": n["id"], "t": n["t"], "n": n["n"], "s": n["s"], "ext": n.get("ext", ""), "out": bool(n.get("out")), "o": o, "go": list(first[n["id"]][:2]) if n["id"] in first else None})
 DG = {"tiers": ND.TIERS, "nodes": DGN, "edges": ND.EDGES}
 MECHS = []
 for e_ in ES.E:
@@ -274,8 +275,9 @@ print("dots", len(PTS), dict(zip([k[0] for k in KN], kc)))
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"] + " " + x["out"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "organisations", len(EX), "records", len(SER), "country series", words, "story words")
+_prose = re.sub(r'https?://[^"]+', "", json.dumps(FLOWS, ensure_ascii=False))  # the word list is for the prose, not for source addresses
 for bad in BAD + ["%("]:
-    assert bad not in json.dumps(FLOWS, ensure_ascii=False), bad
+    assert bad not in _prose, bad
     assert bad == "%(" or bad not in " " + PG.ABOUT + PG.METHOD + PG.LEDE + " ", bad
 
 # ---------------------------------------------------------------- the page
