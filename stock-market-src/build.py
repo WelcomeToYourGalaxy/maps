@@ -3,12 +3,12 @@
 Run:  python3 build.py   (paths below are those of the build machine and need adjusting)"""
 import json, re, sys, os, base64, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import story_c as S, orgs as OG, records as RC, pages as PG, exchanges as EXC, essays as ES, diagram as DGM
+import story_c as S, orgs as OG, records as RC, pages as PG, exchanges as EXC, essays as ES, thread as THD
 
 REPO = "/home/claude/maps/"; TEMPLATE = REPO + "religion.html"
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/out/stock_market.html"
-BUILT = "15 December 2026"
+BUILT = "16 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -149,8 +149,6 @@ for k, ls in OG.LINKS.items():
 TK = {t[0] for t in OG.TYPES}
 for p in PLAY: assert p["t"] in TK
 
-# ---------------------------------------------------------------- the bird's-eye diagram
-DIA, DIA_OF = DGM.build(PLAY)
 
 # ---------------------------------------------------------------- records
 EXK = list(RC.R.keys()); EX = []
@@ -200,12 +198,9 @@ for fl in S.FLOWS:
                 for pt in a_: xs.append(pt[0]); ys.append(pt[1])
             for p in s["pins"]: xs.append(p[0]); ys.append(p[1])
             for c in s["add"]: regs.add(CTY[c]["r"])
-        for d in s["dg"]: assert d in DIA_OF, (s["cap"], d)
-        assert s["dg"], ("slide without diagram boxes", s["cap"])
-        cS = sum(1 for d in s["dg"] if DIA_OF[d] == "S"); dgc = "S" if cS > len(s["dg"]) - cS else "W"
-        for d in s["dg"]:
-            if d not in fdg: fdg.append(d)
-        steps.append({"dg": s["dg"], "dgc": dgc, "y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
+        # sea: the camera's centre is not a place the slide names (open water or the midpoint between several places, or a wide view), so no ring or label is drawn there
+        sea = int(any(x in s["p"] for x in ("Atlantic", "Pacific", "Ocean", " and ")) or s["p"].startswith("Every"))
+        steps.append({"sea": sea, "y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
                       "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": s["pins"], "pl": [] if s["data"] else s["pl"], "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
         assert bool(s["reg"]) == s["t"].startswith("Regional Example: ") == s["cap"].startswith("Regional Example: "), s["cap"]
         for c, r in s["add"].items(): fcty[c] = r
@@ -217,7 +212,7 @@ for fl in S.FLOWS:
     if not steps: regs.update(r["k"] for r in REG)
     order = [r["k"] for r in REG]
     FLOWS.append({"id": fl["id"], "part": fl["part"], "scope": fl["scope"], "title": fl["title"], "kick": fl["kick"], "sum": fl["sum"], "out": fl["out"], "roles": fl["roles"], "steps": steps,
-                  "players": fpl, "src": fl["src"], "rec": fl["rec"], "bridge": fl["bridge"], "cty": fcty, "ex": fex, "bb": bb, "dg": fdg, "regs": [k for k in order if k in regs]})
+                  "players": fpl, "src": fl["src"], "rec": fl["rec"], "bridge": fl["bridge"], "cty": fcty, "ex": fex, "bb": bb, "regs": [k for k in order if k in regs]})
     for k in fpl: PBY[k]["flows"].append(fl["id"])
     for c, r in fcty.items(): CTY[c]["flows"].append([fl["id"], r])
 assert used_ex == set(EXK), ("records not used in any slide", set(EXK) - used_ex)
@@ -225,6 +220,7 @@ assert used_pl == set(PBY), ("bodies not named in any slide", set(PBY) - used_pl
 for p in PLAY: CTY[p["c"]]["players"].append(p["k"])
 for i, r_ in enumerate(EX): CTY[r_["c"]]["ex"].append(i)
 ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
+THR = THD.build(PLAY, ids)
 
 ESS = []
 for i, m in enumerate(ES.ESSAYS):
@@ -235,13 +231,13 @@ for i, m in enumerate(ES.ESSAYS):
                 "cases": [EXI[k] for k in m["cases"]], "src": [list(x) for x in m["src"]]})
 ess_words = sum(len(re.sub(r"<[^>]+>", " ", m["summary"]).split()) for m in ESS)
 print(len(ESS), "essays", ess_words, "essay words", min(len(re.sub(r"<[^>]+>", " ", m["summary"]).split()) for m in ESS), "shortest")
-DATA_OUT = {"meta": {"built": "2026-12-15", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
+DATA_OUT = {"meta": {"built": "2026-12-16", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER,
-            "pts": [[p["ll"][0], p["ll"][1], p["n"], p["h"], p["s"]] for p in PTS], "pow": {"total": len(PTS), "file": ""}, "ess": ESS, "dia": DIA}
+            "pts": [[p["ll"][0], p["ll"][1], p["n"], p["h"], p["s"]] for p in PTS], "pow": {"total": len(PTS), "file": ""}, "ess": ESS, "thr": THR}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(PTS), "exchanges", words, "story words")
-alltext = json.dumps([{k: v for k, v in x.items() if k != "src"} for x in FLOWS], ensure_ascii=False) + PG.ABOUT + PG.METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps([{k: v for k, v in m.items() if k != "src"} for m in ESS], ensure_ascii=False) + json.dumps(DIA, ensure_ascii=False)
+alltext = json.dumps([{k: v for k, v in x.items() if k != "src"} for x in FLOWS], ensure_ascii=False) + PG.ABOUT + PG.METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps([{k: v for k, v in m.items() if k != "src"} for m in ESS], ensure_ascii=False) + json.dumps(THR, ensure_ascii=False)
 for bad in ["dearer", " dear ", " dear,", "middlemen", "middleman", "spiral", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", " I ", "I built", " my "]:
     assert bad not in alltext.replace("%(", ""), (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
 
@@ -293,7 +289,7 @@ a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_I
 h = h[:a] + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + h[b:]
 sub("""/* The Business of Belief: who runs organised religion, who holds its money, what governments use it for.""", """/* The Going Price: how the stock market works, part by part.""")
 sub("""It starts with what every major religion has in common and how that was built, then works down: who commands, how governments enforce it, what they get back, where the money goes, and what happens to the member.""",
-    """It starts with the whole picture, then goes inside: the products, how a company lists, how one trade travels, how a price is formed and pushed, and what happens in a crash. It ends with who gains.""")
+    """It starts with the whole picture, then goes inside: how a company lists, what its shares pay and what is built on them, how one trade travels, how a price is formed and pushed, and what happens in a crash. Those parts are the technical run-through. It ends, less technically, with who gains.""")
 sub("The major organisations in organised religion, good or bad, and the courts, inquiries and researchers the story rests on, each in its headquarters city.",
     "The bodies that operate the stock market: exchange groups, index providers, clearing houses, regulators and central banks, investment banks and fund managers.")
 sub("Being on this map says only that this body is a significant part of organised religion, or of the record about it, not that it has done anything wrong.",
@@ -305,7 +301,7 @@ sub("""Bodies that direct a very large membership from one centre, hold a govern
     """The exchange groups that hold most of the world\\'s listed value, the three index providers, the three largest fund managers, the American clearing house, and the regulators and central banks that stand behind them.""")
 sub("""The Story, From the Top of the System Down</div>""", """The Story, From the Whole Picture to the Parts</div>""")
 sub("""It starts with a short overview, then works down: how governments enforce belief and choose the leaders, what those in power get back, where the money goes, and what happens to the member.""",
-    """It starts with the whole picture, then goes inside: the products, how a company lists, how one trade travels, how a price is formed and pushed, and what happens in a crash. It ends with who gains.""")
+    """It starts with the whole picture, then goes inside: how a company lists, what its shares pay and what is built on them, how one trade travels, how a price is formed and pushed, and what happens in a crash. Those parts are the technical run-through. It ends, less technically, with who gains.""")
 sub("""<span class="sw dot" style="background:' + P.sch[0] + '"></span>Stock exchanges <span""", """<span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Stock exchanges <span""")
 sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, schools: 1, ex: 2, "ex-story": 2 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
     map.getCanvas().style.cursor = fs.length ? "pointer" : "";""")
