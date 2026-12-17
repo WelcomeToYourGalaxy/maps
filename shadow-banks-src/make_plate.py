@@ -22,8 +22,8 @@ cx = (24 + 198) / 2
 def centred(text, f, y, sp):
     w = sum(d.textlength(c, font=f) for c in text) + sp * (len(text) - 1); x = cx - w / 2
     for c in text: d.text((x, y), c, font=f, fill=ink); x += d.textlength(c, font=f) + sp
-centred('THE BANKS', font(19), 1017, 1.4)
+centred('BANKING', font(21), 1015, 1.8)
 d.line([(cx - 52, 1052), (cx + 52, 1052)], fill=ink, width=2)
-centred("THAT AREN'T", font(17), 1063, 1.0)
+centred('IN THE DARK', font(17), 1063, 1.0)
 img.save(sys.argv[3], 'WEBP', quality=90, method=6)
 bg = Image.new('RGBA', img.size, (20, 30, 30, 255)); bg.alpha_composite(img); bg.convert('RGB').crop((0, 940, 300, 1160)).resize((600, 440)).save('/tmp/cart1.png')
