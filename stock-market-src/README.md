@@ -2,10 +2,10 @@
 
 Source for `stock_market.html`, built on the shared story-map engine (taken from `religion.html`), with the design of `environmental_law.html`.
 
-- `story_a.py`, `story_b.py`, `story_c.py` — parts, chapters and slides (parts 1–3, 4–7 and 8); every figure is tied to the link in `src`; `dg` names the diagram boxes each slide lights
+- `story_a.py`, `story_b.py`, `story_c.py` — parts, chapters and slides (parts 1–3, 4–7 and 8); every figure is tied to the link in `src`; the chapter order is set at the end of `story_c.py` (the `dg` values are left over from the removed diagram and are unused)
 - `essays.py` — the reference library: 13 long essays, each with its sources, chapters, bodies and records
-- `diagram.py` — the two charts of the bird's-eye diagram (the structure, and how it works)
-- `engine.py` — the round 2 changes to the shared engine, run by `build.py`
+- `thread.py` — "How the Parts Connect": the line of stops at the bottom left, the chapters that light each stop and the bodies it rings on the map
+- `engine.py` — the round 2 and 3 changes to the shared engine, run by `build.py` (read aloud, the connecting line, no ring in open water, starfield, record subtitles)
 - `exchanges.py` — the stock exchanges layer: 138 exchanges joined from the two lists in `data/`, each placed in its headquarters city
 - `orgs.py` — the directory of bodies, each at its head office (exchange entries are written from the exchange data)
 - `records.py` — documented records and the hover glossary
