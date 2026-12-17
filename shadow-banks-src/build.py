@@ -195,7 +195,7 @@ h = h[:a] + pages.about(ST) + "\n" + h[b:]
 a = h.index('<div id="info" class="card scroll">') + len('<div id="info" class="card scroll">'); b = h.index('</div>\n<button id="infoClose"')
 h = h[:a] + pages.method(ST) + "\n" + h[b:]
 # engine wording
-rep("/* The House Always Wins: how real estate works, who is paid at each step, who owns the result and who is left outside.", "/* The Banks That Aren't: how shadow banking works, who owns it, how it stays outside the rules, who rescues it and who pays.")
+rep("/* The House Always Wins: how real estate works, who is paid at each step, who owns the result and who is left outside.", "/* Banking in the Dark: how shadow banking works, who owns it, how it stays outside the rules, who rescues it and who pays.")
 rep('''attribution: 'Property bodies: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Land deals: <a href="https://landmatrix.org/" target="_blank" rel="noopener">Land Matrix</a> (CC BY 4.0)' ''', '''attribution: 'Fund and lending firms: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0)' ''')
 rep('''esc(GIGA.total.toLocaleString("en") + " property bodies from Wikidata · " + D.ba.total.toLocaleString("en") + " land deals from Land Matrix")''', '''esc(GIGA.total.toLocaleString("en") + " fund and lending firms from Wikidata")''')
 rep("It starts with what a roof now costs and who is shut out, then shows why the price only goes up, who collects, who wrote the rules that way and what is kept out of sight. Click a chapter to start there.", pages.KEY_STORY)
@@ -215,7 +215,85 @@ if os.path.exists(plate):
     a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_IMG = "data:image/webp;base64,'); b = h.index('"', a)
     h = h[:a] + base64.b64encode(open(plate, "rb").read()).decode() + h[b:]
 else: print("NO PLATE: cartouche still carries the template's title")
-for bad in ["real estate", "Real estate", "property industry", "Land Matrix", "House Always", "roof", "REALESTATE", "landlord", "housing"]:
+# ---------------------------------------------------------------- engine changes of round two (the same as on the offshore map)
+def rep2(old_s, new_s, count=1):
+    global h
+    assert h.count(old_s) == count, (h.count(old_s), old_s[:90])
+    h = h.replace(old_s, new_s)
+# ---------------------------------------------------------------- the starfield behind the map
+import random as _rnd
+_r = _rnd.Random(11)
+_sv = ['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#040a12"/>']
+for _i in range(340):
+    _x, _y = round(_r.uniform(0, 1600), 1), round(_r.uniform(0, 1000), 1)
+    _rr = round(_r.choice([0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.3, 1.6]) * (1.5 if _r.random() < 0.05 else 1), 2)
+    _o = round(_r.uniform(0.18, 0.5) + (0.3 if _rr > 1.2 else 0), 2)
+    _c = _r.choice(["#e9eef4", "#e9eef4", "#dfe8f2", "#f0ece2", "#cdd9e6"])
+    _sv.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="%s"/>' % (_x, _y, _rr, _c, min(_o, 0.82)))
+_sv.append("</svg>")
+STARS = "data:image/svg+xml;base64," + base64.b64encode("".join(_sv).encode()).decode()
+
+# ---- the place-names switch moves from the key into the basemap box
+rep2("""h += '<label class="chk"><input type="checkbox" id="tNames"' + (NAMES ? " checked" : "") + '><span class="sw" style="background:transparent"></span>Place names on the map</label>' +
+    '<div class="desc">Untick to hide country, city and sea names on every basemap.</div>';
+  $("#legBody").innerHTML = h;""", """$("#legBody").innerHTML = h;""")
+rep2("""  $("#tNames").addEventListener("change", (e) => { NAMES = e.target.checked; if (NAMES) BM.set(BM.current()); else applyNames(); });
+  $$("#legBody .fc")""", """  $$("#legBody .fc")""")
+rep2("""'<div class="psec">View</div><div class="seg"><button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button></div>';""",
+    """'<div class="psec">View</div><div class="seg"><button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button></div>' +
+    '<label class="chk" style="margin-top:12px"><input type="checkbox" id="tNames"' + (NAMES ? " checked" : "") + '><span class="sw" style="background:transparent"></span>Place names on the map</label>' +
+    '<div class="desc">Untick to hide country, city and sea names on every basemap.</div>';
+  $("#tNames").addEventListener("change", (e) => { NAMES = e.target.checked; if (NAMES) BM.set(BM.current()); else applyNames(); });""")
+
+# ---- no expanding ring in open water: it is drawn only where the camera sits on a named place
+rep2("""map.getSource("pulse").setData(FC(s.data || s.net || s.w ? [] : [ptF(s.ll)]));""",
+    """const atPlace = !s.pins.length || s.pins.some((p) => Math.abs(p[0] - s.ll[0]) < 1.2 && Math.abs(p[1] - s.ll[1]) < 1.2);
+  map.getSource("pulse").setData(FC(s.data || s.net || s.w || !atPlace ? [] : [ptF(s.ll)]));""")
+
+# ---- with the slide text hidden, the note on what is drawn stays, and each box opens the other
+rep2("""if (TL.textOff) { el.innerHTML = '<button type="button" class="btn" id="slideOpen" style="width:100%">Show the slide text</button>'; el.classList.add("on"); el.classList.add("mini");""",
+    """if (TL.textOff) { el.innerHTML = (s && s.m ? '<div class="sl-h"><span>Chapter ' + (f.i + 1) + ' · slide ' + (k + 1) + ' of ' + n + '</span></div><div class="sl-m" style="margin-top:4px;border-top:0;padding-top:0"><b>On the map.</b> ' + esc(s.m) + '</div>' : '') + '<button type="button" class="btn" id="slideOpen" style="width:100%;margin-top:8px">Show the slide text</button>'; el.classList.add("on"); el.classList.add("mini");""")
+rep2("""'</span><button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>'""",
+    """'</span><button type="button" class="tog" id="slideMini" title="Show only the note on what the map is drawing">On the map</button><button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>'""")
+rep2("""$("#slideX").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });""",
+    """$("#slideX").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });
+  $("#slideMini").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });""")
+
+# ---- read aloud follows an open essay, and returns to the story when it is closed
+rep2("""function rdText() {
+  const f = STORY.f; if (!f) return "";""",
+    """function rdEssay() {
+  const sel = S.sel; if (!sel || sel[0] !== "m" || !$("#det").classList.contains("open")) return null;
+  return ESSAYS.find((x) => x.id === sel[1]) || null;
+}
+function rdText() {
+  const m = rdEssay(); if (m) return "Reference library. " + m.title + ". " + rdPlain(m.kick) + " " + rdPlain(m.html);
+  const f = STORY.f; if (!f) return "";""")
+rep2("""function rdNext() {
+  const f = STORY.f; if (!RD.on || !f) return;""",
+    """function rdNext() {
+  if (rdEssay()) { rdStop(); return; }
+  const f = STORY.f; if (!RD.on || !f) return;""")
+rep2("""    if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();""",
+    """    if (rdEssay()) rdSpeak(); else if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();""")
+rep2("""  show('<div class="hp">' + h + '</div>', ["m", id]);
+  map.getSource("plinks").setData(FC([]));""",
+    """  show('<div class="hp">' + h + '</div>', ["m", id]);
+  map.getSource("plinks").setData(FC([]));
+  if (RD.on) setTimeout(rdSpeak, 120);""")
+rep2("""function closeDet() { $("#det").classList.remove("open"); S.sel = null;""",
+    """function closeDet() { const wasEssay = !!rdEssay(); $("#det").classList.remove("open"); S.sel = null;
+  if (wasEssay && RD.on) { if (STORY.f) setTimeout(rdSpeak, 120); else rdStop(); }""")
+
+# ---- the library box
+rep2("""'<div class="desc"><b style="font-weight:400;color:#f0ece4">Not part of the story, and not needed to follow it.</b> Each essay""",
+    """'<div class="desc">Each essay""")
+
+# ---- stars behind the globe and the flat map
+rep2("#map{position:absolute;inset:0;background:#040a12}", "#map{position:absolute;inset:0;background:#040a12 url(\"" + STARS + "\") center/cover no-repeat}")
+rep2("#rcol:has(#slide.mini){width:230px}", "#rcol:has(#slide.mini){width:min(340px,calc(100vw - 24px))}")
+
+for bad in ["real estate", "Real estate", "property industry", "Land Matrix", "House Always", "REALESTATE", "Not part of the story"]:
     # the plate image is base64 and cannot contain these words by chance in a way that matters
     idx = [m.start() for m in re.finditer(bad, h)]
     idx = [i for i in idx if not (h.rfind("PLATE_IMG", 0, i) > h.rfind("</script>", 0, i))]

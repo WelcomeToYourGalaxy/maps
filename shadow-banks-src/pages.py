@@ -1,34 +1,34 @@
 # Title, About and Method text. Counts are filled in by build.py from the data, so the pages cannot drift from the map.
-TITLE = "The Banks That Aren't"
+TITLE = "Banking in the Dark"
 FILE = "shadow_banks.html"
-LEDE = "More than half of the world's financial assets are held by firms that lend like banks and are not banks: how they work, who owns them, how they keep the rules away, who rescues them and who pays."
-KEY_STORY = "It starts with how much money now sits outside the banks and who was rescued, then shows how the business works, who owns it, how the rules are kept away, who pays, and where the money goes dark. Click a chapter to start there."
+LEDE = "More than half of the world's financial money is held by firms that act like banks and are not banks: how they work, who owns them, how they avoid the rules, who rescues them and who pays."
+KEY_STORY = "It starts with how much money now sits outside the banks and who was rescued, then shows how the business works, who owns it, how it avoids the rules, who pays, and where criminal money and crypto come in. Click a chapter to start there."
 
 def about(S):
     return """
 <h2>About This Map</h2>
 
-<p class="big">A bank takes in money that people expect to get back and lends it out for years. A shadow bank does the same without being a bank. At the end of 2025 firms outside the banks held 298.1 trillion dollars, 52.5 per cent of the world's financial assets. This map shows what they are, how they work, who owns them, how they stay outside the rules, who rescues them and who pays.</p>
+<p class="big">A bank takes in money that people expect to get back and lends it out for years. A shadow bank does the same without being a bank. At the end of 2025 firms outside the banks held 298.1 trillion dollars, 52.5 per cent of all the money and investments held by the world's financial firms. This map shows what they are, how they work, who owns them, how they stay outside the rules, who rescues them and who pays.</p>
 
-<p>It is written for a reader who has never been taught any of this. It does not begin with definitions. Each working part, such as the money market fund, the overnight repo loan, the sliced bond and the leveraged buyout, is explained with small numbers at the point in the story where it is used.</p>
+<p>It is written for a reader who has never been taught any of this. It uses everyday words, gives the trade name for a thing only after saying what the thing is, and works through small sums in round numbers.</p>
 
 <p>The map is about shadow banking as a system. It does not rate individual firms or advise on where to keep savings. The term covers very different things, from a pension fund to an unlicensed moneylender, and the story says at each point which is meant.</p>
 
 
 <h3>One Story in %(nparts)d Parts</h3>
 
-<p>The story has %(nch)d chapters and %(nsl)d slides. Part 1 is the rescue: how much money sits outside the banks, the run of 2008 and the four rescues since 1998. Part 2 is the trick: what a bank owes for its protection, how the same work is split among firms that owe nothing, how borrowed money multiplies a bet, and why the banks pay for it. Part 3 is the owners: the asset managers, the private lenders, the insurers they bought and the pension money behind all of it. Part 4 is the escape: offshore registration, tax, the rules that were removed or struck down, and why the system cannot now be closed. Part 5 is the bill: the borrower at the bottom, the company bought with debt, and the savers of China, India and Europe. Part 6 is the dark end: underground banking, the missing laundering checks and crypto. The last chapter puts the chain in one view.</p>
+<p>The story has %(nch)d chapters and %(nsl)d slides. Part 1 is the rescue: how much money sits outside the banks, the rush to withdraw in 2008 and the four rescues since 1998. Part 2 is the trick: what a bank pays for its protection, how the same work is split among firms that pay nothing, how borrowed money multiplies a bet, and why the banks lend the money. Part 3 is the owners: the giant fund managers, the private lenders, the insurers they bought and the pension money behind all of it. Part 4 is the escape: registration on islands, tax, the rules that were removed or struck down, and why the system cannot now be shut. Part 5 is the bill: the borrower at the bottom, the company bought with debt, and the savers of China, India and Europe. Part 6 is the dark end: underground banking, the missing checks for criminal money and crypto. The last chapter puts the chain in one view.</p>
 
 <p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left. Each chapter opens with a box holding a one-line recap of the chapter before, the new chapter's introduction and a passage on what its slides show and why each matters. The box fades as the slides begin, and each slide's text appears in the panel on the right.</p>
 
-<p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Words with a dotted underline are defined when you hover over them. Any box can be closed with its ×.</p>
+<p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Pressing <i>On the map</i> at the top of a slide leaves only the note saying what the map is drawing, and <i>Show the slide text</i> brings the text back. Words with a dotted underline are defined when you hover over them. Any box can be closed with its ×.</p>
 
 <p>Slides marked <i>Regional Example</i> show one country's case of a wider pattern. There are %(nreg)d of them, and %(nregus)d are from the United States or Britain, because those are the countries where courts, regulators and auditors have published the most detailed accounts. Slides that compare countries shade every country the source reports on, in the bands shown in the key, and hovering over a country gives its figure and year.</p>
 
 
 <h3>Hearing the Story Read Aloud</h3>
 
-<p>The <i>Read aloud</i> control at the top of the screen reads each chapter introduction and each slide in turn, and moves to the next when it finishes. <i>Female</i> and <i>Male</i> choose the voice. The voices are the ones built into the reader's own browser and device, so they differ from one computer or phone to another, and a device with only one English voice will use it for both. Pressing the control again stops the reading.</p>
+<p>The <i>Read aloud</i> control at the top of the screen reads each chapter introduction and each slide in turn, and moves to the next when it finishes. With an essay from the reference library open, it reads the essay instead, and returns to the story when the essay is closed. <i>Female</i> and <i>Male</i> choose the voice. The voices are the ones built into the reader's own browser and device, so they differ from one computer or phone to another, and a device with only one English voice will use it for both. Pressing the control again stops the reading.</p>
 
 
 <h3>What Is Drawn on Each Slide, and Why</h3>
@@ -42,7 +42,7 @@ def about(S):
 
 <p><b>The dots</b> are %(ndots)s hedge funds, private equity firms, asset managers, investment companies, trust companies, pawnbrokers and microfinance organisations recorded in Wikidata, the open database behind Wikipedia. Zoom in to separate them and hover for the name, kind and country.</p>
 
-<p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d bodies of the closing slide. A further switch hides place names on every basemap.</p>
+<p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d bodies of the closing slide. Place names are switched on and off in the basemap box on the right, below the choice of basemap and of globe or flat map.</p>
 
 
 <h3>The Index, the Story and the Reference Library</h3>
@@ -63,7 +63,7 @@ def method(S):
     return """
 <h2>What the Map Shows</h2>
 
-<p>The map has three layers: the story, the directory of organisations and the dots from Wikidata. Documented records appear inside the story as evidence and can be opened on their own. The map was built on 16 December 2026.</p>
+<p>The map has three layers: the story, the directory of organisations and the dots from Wikidata. Documented records appear inside the story as evidence and can be opened on their own. The map was built on 16 December 2026 and its text was rewritten in plainer language the same day; the figures and sources did not change.</p>
 
 
 <h2>What Is Meant by Shadow Banking</h2>
@@ -84,7 +84,7 @@ def method(S):
 
 <p><b>Facts cited to Wikipedia articles</b>, which in turn cite the original documents: the Reserve Primary Fund and the 2008 guarantee of money market funds; AIG; structured investment vehicles; Northern Rock; Long-Term Capital Management; the September 2019 repo episode; Archegos; BlackRock; private credit, First Brands and Tricolor; carried interest; the Commodity Futures Modernization Act; payday lending and Wonga; Toys "R" Us; shadow banking in China, Evergrande, Zhongzhi and peer-to-peer lending; IL&FS; Greensill; hawala; S.A.C. Capital; Terra, Celsius, Three Arrows Capital, FTX and Tether; the September 2022 mini-budget; and the general history and size estimates of the shadow banking system.</p>
 
-<p><b>Worked examples.</b> %(nw)d slides are built on round numbers: the 100 dollars placed in a bank and in a fund, the bank of 100 savers, the three protections, the thousand car loans and their slices, the bet with borrowed money, the loan under two rulebooks, two and twenty, the manager's tax, the payday loan, the buyout and the 100 dollars followed down the chain. These are arithmetic made to show a rule. They describe no real person or firm, and each slide's note says so. The slide on repo also opens with a made-up loan before it gives published figures. The capital figures in them are illustrative; real requirements differ by bank, country and loan.</p>
+<p><b>Worked examples.</b> %(nw)d slides are built on round numbers: the 100 dollars placed in a bank and in a fund, the bank of 100 savers, the three protections, the thousand car loans and their slices, the bet with borrowed money, the loan under two rulebooks, two and twenty, the manager's tax, the payday loan and the buyout. These are arithmetic made to show a rule. They describe no real person or firm, and each slide's note says so. The slide on the overnight loan also opens with a made-up loan before it gives published figures. The capital figures in them are illustrative; real requirements differ by bank, country and loan.</p>
 
 <p><b>Statements from general knowledge.</b> Some statements carry no figure and no separate link because they are widely documented: that American deposits have been insured since 1933, now up to 250,000 dollars; that Moody's, S&P and Fitch grade nearly all bonds and are paid by issuers; that BlackRock, Vanguard and State Street are the largest managers of index funds; that the Federal Reserve bought government bonds on a record scale in March 2020 and that its company bond programme held funds managed by BlackRock; that UBS took over Credit Suisse in 2023 with the support of the Swiss National Bank; that Apollo founded Athene in 2009 and completed its purchase in 2022, and that KKR, Carlyle and Brookfield own or part-own insurers and reinsurers; the populations of Bermuda, the Cayman Islands and Luxembourg; that the Cayman Islands levy no tax on income or gains, and how funds there are paired with American funds; that interest is deductible from taxable profit; that candidates of both parties promised in 2016 to end the carried interest rule; that the Financial Stability Oversight Council's 2019 guidance favoured reviewing activities over naming firms; that anti-money-laundering rules for fund advisers were also proposed in 2015; that American banks, brokers and casinos must run such checks; that First Brands is based in Cleveland; that Kenya led the adoption of mobile money; that the owners of Toys "R" Us collected fees and that its staff were at first offered no severance; that Evergrande sold wealth products to its own staff; that China issued new asset management rules in 2018; that other Indian non-bank lenders failed after IL&FS; that Point72 reopened to outside investors; that the founder of FTX was convicted; that Voyager Digital filed for bankruptcy in July 2022; that one bank settles the main American tri-party repo market; and that Citadel moved its head office to Miami. Readers who rely on any of these should check them against a primary source.</p>
 
