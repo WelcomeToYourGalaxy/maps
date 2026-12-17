@@ -17,7 +17,7 @@ ESSAYS = [
    "<b>At the bottom</b> are borrowers with poor credit or no bank. A payday loan at 15 dollars per 100 for two weeks is a 391 per cent loan, and four in five borrowers roll it over. Britain's Wonga advertised 5,853 per cent. Two phone lenders in Kenya were found charging up to 876 per cent. These loans are financed from the top of the same system: the American car lender Tricolor lent to buyers with poor credit on credit lines from some of the world's largest banks.",
    "<b>When it breaks,</b> the order of rescue runs the same way. In 2008 the banks that had bought protection from AIG were paid through a 182.3 billion dollar public commitment. In 2022 the Bank of England steadied the funds used by pension schemes, and the schemes that had sold at the bottom kept their losses. The 358,000 former customers of Wonga with claims received 4.3 per cent of what they were owed.",
    "No conspiracy is needed to produce this. A system that gives its freest products to the rich, pays its managers a share of gains and none of losses, raises its money from pension savers and lends at the highest rates to those with fewest choices will move money upward as a matter of routine."),
-  flows=["pension", "tax", "borrower", "credit", "rescued", "lobby"],
+  flows=["pension", "lobby", "borrower", "credit", "rescued"],
   src=[FSB, ("Carried interest", W + "Carried_interest"), ("Payday loan", W + "Payday_loan"), ("Wonga.com", W + "Wonga.com")]),
 
  dict(id="heads", title="Heads They Win, Tails the Public Pays",
@@ -33,7 +33,7 @@ ESSAYS = [
    "Defenders point out that several of these made a profit for the public, and they did: 22.7 billion dollars on AIG, 1.2 billion in fees on the money fund guarantee, a gain on the British bonds. That is true and beside the point. The value of a guarantee lies in having it, not in whether it is called. A firm that lenders expect to be rescued can borrow more cheaply and in greater amounts than its risks justify. It did not pay for that advantage. A bank does, every year.",
    "The advantage also grows with size. The system now holds 52.5 per cent of the world's financial assets, and its failure would take pension funds and governments' borrowing with it. So the rescue is more certain each year, and the lending more generous, and the sector grew 9.7 per cent in 2025 against the banks' 4.8.",
    "Economists call this moral hazard. In plain terms: the gains belong to the managers and investors, and losses beyond a certain size belong to everyone. A firm in that position is being rational when it takes more risk."),
-  flows=["rescued", "run", "toobig", "chain"],
+  flows=["rescued", "chain"],
   src=[FSB, ("Long-Term Capital Management", W + "Long-Term_Capital_Management"), ("Money market fund", W + "Money_market_fund"), ("Bank of England, Asset Purchase Facility Quarterly Report 2022 Q4", "https://www.bankofengland.co.uk/asset-purchase-facility/2022/2022-q4")]),
 
  dict(id="dodge", title="The Rule Dodge: How the Banks Built Their Own Shadow",
@@ -46,7 +46,7 @@ ESSAYS = [
    "On paper each bank is safer. Its direct lending to risky companies has fallen. But the risky loans still exist and the banks still finance them, at one remove and behind a thinner cushion. If enough of the loans fail to use up the investors' money in the funds, the losses reach the banks.",
    "The collapse of First Brands in 2025 showed the weakness. Its debts of more than 10 billion dollars were spread among lenders who each saw one part. In 2021 the banks behind Archegos each held a contract and none knew of the others; they lost more than 10 billion dollars in a week.",
    "The reforms after 2008 made the banks stronger and left the perimeter where it was. Lending walked across it."),
-  flows=["dodge", "run", "chain", "credit", "leverage"],
+  flows=["credit", "rescued", "chain"],
   src=[("Federal Reserve Bank of Boston, Bank lending to non-bank financial intermediaries (2026)", "https://www.bostonfed.org/news-and-events/news/2026/11/bank-loans-nbfi-private-credit.aspx".replace("private-credit.aspx", "private-equity-private-credit.aspx")), ("Structured investment vehicle", W + "Structured_investment_vehicle"), ("Federal Deposit Insurance Corporation, Bank Lending to Nondepository Financial Institutions", "https://www.fdic.gov/analysis/2026-02/bank-lending-nondepository-financial-institutions")]),
 
  dict(id="concentration", title="A Few Firms at Every Link",
@@ -61,7 +61,7 @@ ESSAYS = [
    "<b>The places.</b> More than half of large hedge funds' assets reported to the American regulator are registered in the Cayman Islands. Funds sold across Europe are registered in Luxembourg and Ireland. American life insurers' promises are held in Bermuda.",
    "Concentration matters here for three reasons. The first is that a problem at one firm is a problem for the system: this is the meaning of the word systemic, and it is why BlackRock was hired by the Treasury in 2009 and by the Federal Reserve in 2020, there being few others of the size needed. The second is conflict of interest. A firm that owns an insurer, manages its money and arranges the loans it buys is on every side of the deal. The third is political. A dozen firms with common interests and three well-funded trade bodies are easier to organise than the millions of savers whose money they hold.",
    "The council that can name a firm as a danger to the system named four between 2013 and 2014, none of them an asset manager, and has named none since 2018."),
-  flows=["giants", "credit", "insurers", "dodge", "offshore", "whole"],
+  flows=["giants", "credit", "world", "whole"],
   src=[("BlackRock", W + "BlackRock"), FSB, ("Private credit", W + "Private_credit")]),
 
  dict(id="homework", title="Marking Their Own Homework",
@@ -75,7 +75,7 @@ ESSAYS = [
    "<b>Who is exposed.</b> The investors are pension funds and insurers, and increasingly individuals, who supply about 24 per cent of the money. Funds sold to individuals allow withdrawals each quarter up to a cap. In 2026 requests passed the caps at several funds and payments were restricted.",
    "The claim made for private credit is that it is safer than bank lending because it is funded with patient money. That was true while the money was patient and the loans were honestly valued. The first condition is being relaxed to find new investors, and the second cannot be checked from outside.",
    "A rule that would have required private funds to send investors a quarterly statement of fees and performance, and to be audited each year, was struck down in June 2024 on the application of six industry bodies."),
-  flows=["credit", "toobig", "lobby", "giants"],
+  flows=["credit", "rescued", "lobby", "giants"],
   src=[FSBPC, ("First Brands Group", W + "First_Brands_Group"), ("Tricolor Holdings", W + "Tricolor_Holdings"), ("Morrison Foerster, Fifth Circuit Vacates SEC Private Fund Adviser Rules", "https://www.mofo.com/resources/insights/240612-fifth-circuit-vacates-sec-private-fund-adviser-rules")]),
 
  dict(id="pensionfees", title="Your Retirement, Their Fees",
@@ -89,7 +89,7 @@ ESSAYS = [
    "<b>The circle.</b> Buyout firms use pension money to buy companies with debt. A fifth of large companies bought this way went bankrupt within ten years in one study, against 2 per cent of similar companies. Staff lose jobs and, sometimes, the pensions those jobs carried. The same firms have bought life insurers and now invest annuity holders' money in loans they arrange themselves, with the promises held in Bermuda.",
    "<b>The information.</b> In 2023 the American securities regulator adopted rules that would have given investors in private funds, which mostly means pension funds, a statement every quarter of fees, expenses and performance. Six industry bodies sued. A court struck the rules down in June 2024 before they took effect.",
    "A saver cannot see any of this from a pension statement. The statement shows a balance. It does not show that the balance includes loans valued by the lender, in funds registered offshore, managed for a fee that is paid either way."),
-  flows=["pension", "rescued", "insurers", "buyout", "lobby"],
+  flows=["pension", "rescued", "giants", "buyout", "lobby"],
   src=[FSB, ("Bank of England, Financial stability buy/sell tools: a gilt market case study", "https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study"), ("Carried interest", W + "Carried_interest")]),
 
  dict(id="insurance", title="The Quiet Takeover of Life Insurance",
@@ -102,7 +102,7 @@ ESSAYS = [
    "<b>Bermuda.</b> An insurer can pass its obligations to a reinsurer. In Bermuda the capital required against a given set of assets is lower. The Monetary Fund's staff found reinsurers there holding about 20 per cent of their portfolios in assets that are hard to sell, against about 5 per cent at large life insurers elsewhere. American life insurers had passed on 2.4 trillion dollars of obligations by 2024, and the offshore part, mostly in Bermuda and often within the same group, had more than doubled in five years to over 1.1 trillion.",
    "<b>The concern.</b> American state insurance regulators have listed their worries about owners of this kind. The Bank for International Settlements and the Monetary Fund have published warnings. Their point is that life insurance was the part of finance least open to a run, and it has been joined to the part that is hardest to value.",
    "The firms reply that they earn better returns than the sleepy insurers they replaced, and that annuity buyers get better rates as a result. Both may be true in good years. The test of an insurer is whether it can pay in 2050, and that now depends on loans made in the 2020s to companies bought with debt."),
-  flows=["insurers", "credit", "offshore", "pension"],
+  flows=["giants", "credit", "world", "pension"],
   src=[("International Monetary Fund, Private Equity and Life Insurers (2023)", "https://imf.org/-/media/Files/Publications/gfs-notes/2023/English/GFSNEA2023001.ashx"), ("Congressional Research Service, Private Investments and Insurance Companies", "https://www.everycrsreport.com/reports/IF13319.html"), ("Bank for International Settlements, Shifting landscapes: life insurance and financial stability", "https://www.bis.org/publications/qr-202409/shifting-landscapes-life-insurance-and-financial-stability")]),
 
  dict(id="offshore", title="Registered Where No One Is Looking",
@@ -114,7 +114,7 @@ ESSAYS = [
    "<b>Why it matters to people who will never own a hedge fund.</b> First, tax. Income passes from a borrower to an investor through a chain in which no link is taxed, and many final investors are themselves exempt. The public budgets that fund the rescues described in this map collect little from the business rescued. Second, sight. The repeated finding of the stability bodies is that they cannot see how much funds have borrowed or from whom. Part of the reason is that the entity that borrowed is a company in a territory of fewer than 100,000 people. Third, accountability. Three Arrows Capital was run from Singapore and liquidated by a court in the British Virgin Islands, and its founders did not cooperate. FTX was run from the Bahamas and incorporated in Antigua and Barbuda. Tether's parent is registered in the British Virgin Islands. The vehicles the banks used before 2008 were usually offshore. American life insurers' promises are reinsured in Bermuda.",
    "<b>A caution.</b> Offshore centres are not where most shadow banking is done. The United States alone holds 105.8 trillion of the 298 trillion dollars. And the centres are not lawless: they have regulators, and they answer to international standards. The point is narrower. They compete for registrations, and what they compete on is asking for less.",
    "Most of the leading centres are British territories or members of the European Union. The decision to allow them to operate this way is made in London, Brussels and Washington, where the managers are."),
-  flows=["offshore", "tax", "insurers", "crypto", "dirty"],
+  flows=["world", "lobby", "giants", "savings", "dirty"],
   src=[FSB, ("Securities and Exchange Commission, Private Fund Statistics", "https://www.sec.gov/data-research/data-visualizations/private-fund-statistics"), ("Three Arrows Capital", W + "Three_Arrows_Capital")]),
 
  dict(id="taxes", title="The Lightest-Taxed Business in Finance",
@@ -129,7 +129,7 @@ ESSAYS = [
    "In Britain the equivalent treatment came from a 1987 agreement between the tax authority and the industry's own trade body, and for years the rate was 10 per cent against 40 per cent on income.",
    "The larger cost is not the 12 billion. It is that an industry whose losses are, at the limit, covered by the public pays less toward the public budget at every level than a shop, a factory or its own employees. The offshore registrations of the last essay complete the picture.",
    "None of this breaks the law. It is the law, kept as it is by people with the means to keep it."),
-  flows=["tax", "buyout", "offshore", "pension"],
+  flows=["lobby", "buyout", "world", "pension"],
   src=[("Carried interest", W + "Carried_interest"), ("Private credit", W + "Private_credit")]),
 
  dict(id="lobbying", title="Who Wrote the Exemptions",
@@ -143,7 +143,7 @@ ESSAYS = [
    "<b>2007 to 2022: tax.</b> Every bill to tax managers' profit shares as income has failed.",
    "<b>The method.</b> The industry is represented by a small number of trade bodies: the Managed Funds Association, the American Investment Council, the Investment Company Institute and, in swaps, the dealers' own association. They do not need to win public arguments. They need to win in a committee, a comment period or a courtroom, on subjects few voters follow. Their members can offer former officials careers, and in Britain the lender Greensill gave a former prime minister shares that might have been worth 70 million pounds to press its case with ministers.",
    "<b>The pattern.</b> None of these outcomes was hidden. Each was reported at the time. Each was defended as sparing sophisticated investors from needless rules. And each left the public as the insurer of last resort for an industry that had argued, successfully, that it needed no supervision."),
-  flows=["lobby", "tax", "dirty", "europe", "toobig"],
+  flows=["lobby", "dirty", "savings", "rescued"],
   src=[("Commodity Futures Modernization Act of 2000", W + "Commodity_Futures_Modernization_Act_of_2000"), ("Congressional Research Service, IN10982", "https://sgp.fas.org/crs/misc/IN10982.pdf"), ("FinCEN, Final Rule to Postpone Effective Date of Investment Adviser Rule to 2028", "https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-postpone-effective-date-investment-adviser-rule-2028"), ("Greensill Capital", W + "Greensill_Capital")]),
 
  dict(id="buyouts", title="Loaded With Debt: What Buyouts Do to Companies and Jobs",
@@ -157,7 +157,7 @@ ESSAYS = [
    "<b>The link to this map.</b> In 2024, 77 per cent of the debt for buyouts worldwide came from private lenders and 23 per cent from banks. The lender and the buyer are often two parts of the same group of firms. The money in both comes from pension funds. The lending is valued by the lender. When a borrower struggles, unpaid interest can be added to the loan, which delays the reckoning and enlarges it.",
    "<b>The argument for buyouts</b> is that debt disciplines managers and that new owners improve neglected companies. Some do. But the structure pays the buyer well when the company grows and costs the buyer little when it fails, while the staff, the suppliers and the landlord have no such protection. People who cannot spread their risk are bearing the most concentrated risk in the deal.",
    "The managers' gain on a successful buyout is taxed at 23.8 per cent."),
-  flows=["buyout", "credit", "tax", "pension"],
+  flows=["buyout", "credit", "lobby", "pension"],
   src=[("Institutional Investor, LBOs Make (More) Companies Go Bankrupt, Research Shows (2019)", "https://www.institutionalinvestor.com/article/2bswdyzrxjjh0cc1n1lvk/corner-office/lbos-make-more-companies-go-bankrupt-research-shows"), ("Toys \"R\" Us", W + "Toys_%22R%22_Us"), ("Americans for Financial Reform (2021)", "https://ourfinancialsecurity.org/resources/private-equity-drives-retailers-into-bankruptcy-destroying-jobs-and-livelihoods/")]),
 
  dict(id="bottom", title="The Poor Pay More, and Savers Are Not Told",
@@ -170,7 +170,7 @@ ESSAYS = [
    "<b>The common feature</b> is a product that looks like something safe. The payday loan looks like a small fee. The wealth product looks like a deposit. The money market fund looks like a bank account. The lending app looks like help. In each case the resemblance is the selling point, and the difference, that there is no insurance, no cap and no supervisor, is in the small print or nowhere.",
    "World Bank surveys show how many people have no alternative. In Nigeria 79 per cent of adults borrowed in the past year and 9 per cent did so from a bank, similar institution or mobile money account.",
    "A rule that treats a pension fund trustee, a retired saver in Wuhan and a borrower in Nairobi as equally able to look after themselves is a rule written for the convenience of the seller."),
-  flows=["borrower", "china", "emerging", "europe", "chain"],
+  flows=["borrower", "savings", "chain"],
   src=[("Payday loan", W + "Payday_loan"), ("Shadow banking in China", W + "Shadow_banking_in_China"), ("Government Accountability Office, GAO-26-107436", "https://files.gao.gov/reports/GAO-26-107436/index.html"), ("World Bank, Global Findex Database", "https://www.worldbank.org/en/publication/globalfindex")]),
 
  dict(id="dirtymoney", title="Dirty Money, Crypto and the Missing Checks",
@@ -183,6 +183,6 @@ ESSAYS = [
    "<b>Inside information.</b> Light supervision also helps insiders. The hedge fund S.A.C. Capital pleaded guilty to insider trading in 2013 and paid about 1.8 billion dollars. It continued under another name and managed 45.7 billion dollars in 2026.",
    "These are different things: a legal industry with a missing rule, an illegal trade, a new technology and a crime. What joins them is that each moves or holds money outside the one place where questions must be asked. As banks have been pressed to ask more, the business has moved to where nobody asks.",
    "The missing rule for private funds is the easiest of the four to fix. It has been ready since 2024."),
-  flows=["dirty", "crypto", "offshore", "lobby"],
+  flows=["dirty", "savings", "world", "lobby"],
   src=[("FinCEN, Advisory and Financial Trend Analysis on Chinese Money Laundering Networks (2025)", "https://www.fincen.gov/news/news-releases/fincen-issues-advisory-and-financial-trend-analysis-chinese-money-laundering"), ("Hawala", W + "Hawala"), ("Tether (cryptocurrency)", W + "Tether_(cryptocurrency)"), ("S.A.C. Capital Advisors", W + "S.A.C._Capital_Advisors")]),
 ]
