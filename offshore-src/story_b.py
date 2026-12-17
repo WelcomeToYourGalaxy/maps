@@ -74,11 +74,11 @@ Four ways out remain.
 FLOWS.append(F("trusts", 2, "Fortunes No Court Can Reach",
  "A trust takes a fortune out of its owner's name. That defeats inheritance tax, and it also defeats people who are owed money: creditors, victims and former wives and husbands.",
  """
-Chapter 2 explained how a trust works: property is handed to a trustee, the person who gave it no longer owns it, and he can still direct its use. This chapter is about what that is used for once the amounts are large.
+Chapter 2 explained how a trust works: property is handed to a trustee, the person who gave it no longer owns it, and can still direct its use. This chapter is about what that is used for once the amounts are large.
 
 The first use is to pass wealth down a family without tax. Most rich countries tax large inheritances. A fortune in a trust is not inherited, because it belongs to the trustee before the death and after it. If the law lets the trust continue for ever, the fortune can pass through any number of generations untaxed.
 
-The second use is less often discussed. It is to put assets beyond the reach of anyone with a claim on them. A doctor who expects to be sued, a businessman about to go bankrupt, a husband about to be divorced, or a company's owners who expect it to be held liable for harm, can move what they own into a trust in a place whose courts will not help the other side. The debt is still owed. There is nothing left to collect it from.
+The second use is less often discussed. It is to put assets beyond the reach of anyone with a claim on them. A doctor who expects to be sued, a business owner about to go bankrupt, a spouse about to be divorced, or a company's owners who expect it to be held liable for harm, can move what they own into a trust in a place whose courts will not help the other side. The debt is still owed. There is nothing left to collect it from.
 
 In this second use the people who lose are not governments. They are private individuals who won in court.
 """,
@@ -191,11 +191,11 @@ A private jet or a large yacht is registered, like a ship, in a country of the o
 
 The Isle of Man opened an aircraft register in 2007. Its letter is M. More than a thousand private jets have been placed on it, although the island has one small airport. Aruba, Bermuda, the Cayman Islands and San Marino run similar registers.
 
-The Paradise Papers, leaked in 2017, showed one use. European Union countries charge a sales tax of about 20 per cent on an imported aircraft. A scheme run by an offshore law firm and a large accounting firm brought jets into the European Union through the Isle of Man. The owner's own offshore company leased the jet to another of his companies, which made it a business and so entitled to a full refund of the tax. The island refunded more than 790 million pounds on 231 jets in this way. One refund, of 3.3 million pounds, went to the racing driver Lewis Hamilton.
+The Paradise Papers, leaked in 2017, showed one use. European Union countries charge a sales tax of about 20 per cent on an imported aircraft. A scheme run by an offshore law firm and a large accounting firm brought jets into the European Union through the Isle of Man. The owner's own offshore company leased the jet to a second company owned by the same person, which made it a business and so entitled to a full refund of the tax. The island refunded more than 790 million pounds on 231 jets in this way. One refund, of 3.3 million pounds, went to the racing driver Lewis Hamilton.
 
 Most of the world's largest yachts fly the flag of the Cayman Islands or the Marshall Islands and are owned by a company in another offshore centre.
 
-After Russia's invasion of Ukraine in 2022, governments tried to seize the yachts of sanctioned Russian businessmen. In case after case they could not prove who the owner was.
+After Russia's invasion of Ukraine in 2022, governments tried to seize the yachts of sanctioned Russian business figures. In case after case they could not prove who the owner was.
 """, p="The Isle of Man and the Cayman Islands", y="2007 to 2022", at=(-35, 42), z=2.7, pins=[("Douglas", "Isle of Man aircraft register"), ("George Town", "Cayman Islands yacht register"), ("Majuro", "Marshall Islands")],
     src="https://www.icij.org/investigations/paradise-papers/", ex=["jets", "paradise"], pl=["appleby", "ey", "iomreg"]),
   S("Property: The Largest Thing Nobody Reports", """
@@ -217,11 +217,11 @@ A reader who wonders why homes in such cities cost what they do has one part of 
 
 # =====================================================================================  PART 4
 FLOWS.append(F("klepto", 3, "Stolen Countries",
- "A ruler who robs his own treasury cannot keep the money at home. Offshore is where it goes, and the banks that take it are in the rich world.",
+ "A ruler who robs the national treasury cannot keep the money at home. Offshore is where it goes, and the banks that take it are in the rich world.",
  """
 The first two routes were about not paying. This part is about money that should not exist in private hands at all: money taken from public treasuries, paid as bribes, or earned from crime.
 
-Such money has a problem that honest money does not. It cannot be explained. A president on a salary of 100,000 dollars a year cannot own a 30 million dollar house in his own name. A minister cannot deposit a bribe in the bank next to the ministry. The money has to be given a new owner and a new story, in a place where no one will ask.
+Such money has a problem that honest money does not. It cannot be explained. A president on a salary of 100,000 dollars a year cannot own a 30 million dollar house in their own name. A minister cannot deposit a bribe in the bank next to the ministry. The money has to be given a new owner and a new story, in a place where no one will ask.
 
 So large-scale theft of public money is not really a local crime. It needs a company formed in one country, a bank in another and usually property in a third. The thief supplies the money. Everything else is supplied by firms in London, Zurich, New York, Dubai and Singapore.
 
@@ -252,7 +252,7 @@ The money left through shell companies. One was registered in the Seychelles. An
 
 About 681 million dollars reached the personal bank account of Malaysia's prime minister, Najib Razak. Other money bought a 250 million dollar yacht, paintings by Monet and Van Gogh, a share of a New York hotel, jewellery, and the financing of a Hollywood film about financial fraud.
 
-Najib lost an election in 2018 and was later imprisoned. Goldman Sachs paid more than 2.9 billion dollars in penalties in 2020. Singapore closed the local branches of two Swiss banks. The businessman at the centre of the scheme held a passport bought from Saint Kitts and Nevis and has not been found.
+Najib lost an election in 2018 and was later imprisoned. Goldman Sachs paid more than 2.9 billion dollars in penalties in 2020. Singapore closed the local branches of two Swiss banks. The financier at the centre of the scheme held a passport bought from Saint Kitts and Nevis and has not been found.
 """, reg=True, p="Kuala Lumpur, the Seychelles, Singapore, Switzerland and the United States", y="2009 to 2020", at=(40, 20), z=1.6,
     arcs=[("Kuala Lumpur", "Victoria"), ("Victoria", "Singapore"), ("Singapore", "Zurich"), ("Zurich", "New York"), ("New York", "Los Angeles")],
     pins=[("Kuala Lumpur", "1MDB, Kuala Lumpur"), ("Victoria", "Shell company, Seychelles"), ("Singapore", "Private banks, Singapore"), ("Zurich", "Private banks, Switzerland"), ("New York", "Property, New York"), ("Los Angeles", "Film, Los Angeles")],
@@ -305,7 +305,7 @@ Journalists use the word laundromat for a ready-made network of shell companies 
  "Laundering moves criminal money through chains of shell companies and ordinary banks. In the largest cases the banks had been warned.",
  [
   S("Layering, With Numbers", """
-An official in Country R has taken 10 million dollars in bribes. It is in an account at a small local bank, in the name of a company owned on paper by his driver.
+An official in Country R has taken 10 million dollars in bribes. It is in an account at a small local bank, in the name of a company owned on paper by the official's driver.
 
 <b>Step one.</b> The driver's company signs a contract to buy 10 million dollars of building materials from Alpha Ltd, a shell company registered in Britain whose listed owners are two more companies in the Seychelles. No materials exist. The money moves to Alpha's account at a bank in a Baltic country.
 
@@ -317,7 +317,7 @@ The official now controls property and shares in a rich country. If a bank asks 
 
 The fees are small. The three companies cost a few thousand dollars. A network that launders for others typically charges a few per cent of the amount.
 
-To undo it, a prosecutor in Country R would need help from Britain, the Seychelles, the Baltic country, the British Virgin Islands and Cyprus, and would need his own government to want the case brought.
+To undo it, a prosecutor in Country R would need help from Britain, the Seychelles, the Baltic country, the British Virgin Islands and Cyprus, and would need their own government to want the case brought.
 """, w=1),
   S("Regional Example: One Branch in Estonia", """
 Danske Bank is the largest bank in Denmark, a country that regularly appears at the top of rankings of the least corrupt. In 2007 it bought a bank that had a branch in Tallinn, the capital of Estonia.
@@ -365,11 +365,11 @@ FLOWS.append(F("bribe", 3, "Bribes, Sanctions and Smuggling",
  """
 The last two chapters followed money after a crime. This one is about crimes that cannot be committed at all without an offshore structure.
 
-A company that wants to bribe a minister cannot pay him from its own account. The payment would be in its books and its auditors would see it. It needs a second set of accounts that are not officially its own, and a company to receive the money that is not officially the minister's.
+A company that wants to bribe a minister cannot pay the minister from its own account. The payment would be in its books and its auditors would see it. It needs a second set of accounts that are not officially its own, and a company to receive the money that is not officially the minister's.
 
 A country under sanctions cannot sell its oil under its own name, or buy weapons. It needs ships and trading firms that appear to belong to someone else.
 
-A smuggler of arms, drugs, timber or wildlife needs planes and ships that cannot be traced to him, and a way to be paid.
+A smuggler of arms, drugs, timber or wildlife needs planes and ships that cannot be traced back, and a way to be paid.
 
 In each case the tools are the ones this map has already described. The only thing that changes is the cargo.
 """,
@@ -480,7 +480,7 @@ Hong Kong has the most, 4,911. Britain has 2,111, the United States 1,550, Switz
 
 The well-known island centres are far down the list. The firms that sell offshore structures are not on the islands. They are in the financial districts of rich economies, close to their customers, and they order from the islands as a shop orders from a warehouse.
 
-This changes the answer to a question often asked about offshore, which is how large countries could ever control what small sovereign islands do. Most of the trade passes through firms that large countries already license. A lawyer in London or a banker in New York who sets up a structure for a client is subject to the law of the place where he sits.
+This changes the answer to a question often asked about offshore, which is how large countries could ever control what small sovereign islands do. Most of the trade passes through firms that large countries already license. Lawyers in London and bankers in New York who set up structures for clients are subject to the law of the place where they sit.
 
 In most rich countries lawyers and accountants are still under lighter rules against money laundering than banks are, or are supervised only by their own professional bodies.
 """, y="2013 to 2021", p="Every country and territory in the database", data="icij_i", src=ICIJDB, ex=["icijdb"], pl=["icij", "trident", "asiaciti", "alcogal"]),

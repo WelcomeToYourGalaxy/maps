@@ -275,14 +275,14 @@ ABOUT = """
 
 <p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left. Each chapter opens with a box holding a one-line recap of the chapter before, the new chapter's introduction and a passage on what its slides show and why each matters. The box fades as the slides begin, and each slide's text appears in the panel on the right.</p>
 
-<p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Words with a dotted underline are defined when you hover over them. Any box can be closed with its ×.</p>
+<p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Pressing <i>On the map</i> at the top of a slide leaves only the note saying what the map is drawing, and <i>Show the slide text</i> brings the text back. Words with a dotted underline are defined when you hover over them. Any box can be closed with its ×.</p>
 
 <p>Slides marked <i>Regional Example</i> show one country's case of a wider pattern. There are %(nreg)d of them. Slides that compare countries shade every country and territory the source reports on, in the bands shown in the key, and hovering over a country gives its figure and year.</p>
 
 
 <h3>Hearing the Story Read Aloud</h3>
 
-<p>The <i>Read aloud</i> control at the top of the screen reads each chapter introduction and each slide in turn, and moves to the next when it finishes. <i>Female</i> and <i>Male</i> choose the voice. The voices are the ones built into the reader's own browser and device, so they differ from one computer or phone to another, and a device with only one English voice will use it for both. Pressing the control again stops the reading.</p>
+<p>The <i>Read aloud</i> control at the top of the screen reads each chapter introduction and each slide in turn, and moves to the next when it finishes. With an essay from the reference library open, it reads the essay instead, and returns to the story when the essay is closed. <i>Female</i> and <i>Male</i> choose the voice. The voices are the ones built into the reader's own browser and device, so they differ from one computer or phone to another, and a device with only one English voice will use it for both. Pressing the control again stops the reading.</p>
 
 
 <h3>What Is Drawn on Each Slide, and Why</h3>
@@ -298,7 +298,7 @@ ABOUT = """
 
 <p><b>The diamonds</b> are the %(nex)d documented records, each at the place it concerns.</p>
 
-<p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d bodies of the closing slide. A further switch hides place names on every basemap.</p>
+<p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d bodies of the closing slide. The rings are on when the map opens and can be switched off here. Place names are switched on and off in the basemap box on the right, below the choice of basemap and of globe or flat map.</p>
 
 
 <h3>The Index, the Story and the Reference Library</h3>
@@ -340,7 +340,7 @@ METHOD = """
 
 <p><b>Figures taken at one remove.</b> The number of businesses at 1209 North Orange Street, Google's 2017 transfer, the size of the Luxembourg leak, the Danske Bank, Russian and Azerbaijani laundering totals, the 1MDB and Purdue amounts, the Transparency International list of 2004 and the count of ships under sanctions are quoted from Wikipedia articles and news reports as cited on each record, which in turn cite court filings, company accounts and official reports.</p>
 
-<p><b>Worked examples.</b> %(nwork)d slides use round numbers: the island's registration fees, the shell company and the flat, the hired director, the coffee company's three subsidiaries, the dividend and the treaty, the layering of a bribe, and the two dollars followed through the whole system. These are arithmetic made to show a rule. They describe no real person or firm, and each slide's note says so. One further slide draws a made-up structure across four real places to show how the parts are stacked, and its note says so.</p>
+<p><b>Worked examples.</b> %(nwork)d slides use round numbers: the island's registration fees, the shell company and the flat, the hired director, the coffee company's three subsidiaries, the dividend and the treaty, and the layering of a bribe. These are arithmetic made to show a rule. They describe no real person or firm, and each slide's note says so. One further slide draws a made-up structure across four real places to show how the parts are stacked, and its note says so.</p>
 
 <p><b>Statements from general knowledge.</b> Some statements carry no separate link because they are widely documented: the early company laws of New Jersey and Delaware, the Liechtenstein and Luxembourg laws of the 1920s and the British court case of 1929; that the British Virgin Islands has about 30,000 residents and several hundred thousand active companies; that the Isle of Man aircraft register holds more than a thousand aircraft; the penalties paid by Credit Suisse, Julius Baer, Siemens and Glencore; the sums returned to the Philippines from the Marcos accounts; the terms of the world minimum tax of 2021; the membership of the European Union's list of tax havens after its review of October 2025 and of the anti-laundering blacklist in 2026; the collapse of the Cypriot banks in 2013 and the history of Nauru's bank licences; the convictions of Lionel Messi and Cristiano Ronaldo; the cases of Ján Kuciak and Rudolf Elmer; the offshore camps of Australia and the British and Italian schemes; and that value added tax is charged in more than 170 countries. Readers who rely on any of these should check them against a primary source.</p>
 
@@ -438,6 +438,19 @@ open(HERE + "plate.webp", "wb").write(buf.getvalue())
 bg = Image.new("RGBA", img.size, (20, 30, 30, 255)); bg.alpha_composite(img); bg.convert("RGB").crop((0, 960, 260, 1140)).resize((520, 360)).save("/tmp/check_cart.png")
 h = h[:pa] + base64.b64encode(buf.getvalue()).decode() + h[pb:]
 
+# ---------------------------------------------------------------- the starfield behind the map
+import random as _rnd
+_r = _rnd.Random(11)
+_sv = ['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#040a12"/>']
+for _i in range(340):
+    _x, _y = round(_r.uniform(0, 1600), 1), round(_r.uniform(0, 1000), 1)
+    _rr = round(_r.choice([0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.3, 1.6]) * (1.5 if _r.random() < 0.05 else 1), 2)
+    _o = round(_r.uniform(0.18, 0.5) + (0.3 if _rr > 1.2 else 0), 2)
+    _c = _r.choice(["#e9eef4", "#e9eef4", "#dfe8f2", "#f0ece2", "#cdd9e6"])
+    _sv.append('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="%s"/>' % (_x, _y, _rr, _c, min(_o, 0.82)))
+_sv.append("</svg>")
+STARS = "data:image/svg+xml;base64," + base64.b64encode("".join(_sv).encode()).decode()
+
 # ---------------------------------------------------------------- assemble
 DATA_OUT = {"meta": {"built": BUILT_ISO, "title": TITLE}, "types": TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAYERS, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
             "series": SER, "storyser": sorted(used_ser), "pts": [], "ptk": [], "pow": None, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": []}
@@ -477,6 +490,73 @@ resub(r"Each essay takes one of the main criticisms made of the property industr
 rep("""ser.cats.map((c, i) => '<span>""", """ser.cats.map((c, i) => !c ? "" : '<span>""")
 resub(r"Property bodies: <a href=\"https://www\.wikidata\.org/\" target=\"_blank\" rel=\"noopener\">Wikidata</a> \(CC0\) · Land deals: <a href=\"https://landmatrix\.org/\" target=\"_blank\" rel=\"noopener\">Land Matrix</a> \(CC BY 4\.0\)", "")
 h = h.replace(" property bodies from Wikidata · ", " ").replace(" land deals from Land Matrix", "").replace("Property companies and housing bodies, from Wikidata", "Points")
+# ---- rings on by default
+rep("""One story in ' + PARTS.length + ' parts. It starts with what a roof now costs and who is shut out, then shows why the price only goes up, who collects, who wrote the rules that way and what is kept out of sight. Click a chapter to start there.""",
+    """One story in ' + PARTS.length + ' parts. It starts with what offshore is and how it is built, then follows the companies, the fortunes and the criminals that use it, the other trades that moved there, and who pays for it. Click a chapter to start there.""")
+rep('esc(ser.none || "Not in the study")', 'esc(ser.none || "No figure published")')
+rep("S = { flows: true, players: true, schools: true, ex: false, off: {}",
+    "S = { flows: true, players: true, schools: true, ba: true, ex: false, off: {}")
+
+# ---- the place-names switch moves from the key into the basemap box
+rep("""h += '<label class="chk"><input type="checkbox" id="tNames"' + (NAMES ? " checked" : "") + '><span class="sw" style="background:transparent"></span>Place names on the map</label>' +
+    '<div class="desc">Untick to hide country, city and sea names on every basemap.</div>';
+  $("#legBody").innerHTML = h;""", """$("#legBody").innerHTML = h;""")
+rep("""  $("#tNames").addEventListener("change", (e) => { NAMES = e.target.checked; if (NAMES) BM.set(BM.current()); else applyNames(); });
+  $$("#legBody .fc")""", """  $$("#legBody .fc")""")
+rep("""'<div class="psec">View</div><div class="seg"><button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button></div>';""",
+    """'<div class="psec">View</div><div class="seg"><button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button></div>' +
+    '<label class="chk" style="margin-top:12px"><input type="checkbox" id="tNames"' + (NAMES ? " checked" : "") + '><span class="sw" style="background:transparent"></span>Place names on the map</label>' +
+    '<div class="desc">Untick to hide country, city and sea names on every basemap.</div>';
+  $("#tNames").addEventListener("change", (e) => { NAMES = e.target.checked; if (NAMES) BM.set(BM.current()); else applyNames(); });""")
+
+# ---- no expanding ring in open water: it is drawn only where the camera sits on a named place
+rep("""map.getSource("pulse").setData(FC(s.data || s.net || s.w ? [] : [ptF(s.ll)]));""",
+    """const atPlace = !s.pins.length || s.pins.some((p) => Math.abs(p[0] - s.ll[0]) < 1.2 && Math.abs(p[1] - s.ll[1]) < 1.2);
+  map.getSource("pulse").setData(FC(s.data || s.net || s.w || !atPlace ? [] : [ptF(s.ll)]));""")
+
+# ---- with the slide text hidden, the note on what is drawn stays, and each box opens the other
+rep("""if (TL.textOff) { el.innerHTML = '<button type="button" class="btn" id="slideOpen" style="width:100%">Show the slide text</button>'; el.classList.add("on"); el.classList.add("mini");""",
+    """if (TL.textOff) { el.innerHTML = (s && s.m ? '<div class="sl-h"><span>Chapter ' + (f.i + 1) + ' · slide ' + (k + 1) + ' of ' + n + '</span></div><div class="sl-m" style="margin-top:4px;border-top:0;padding-top:0"><b>On the map.</b> ' + esc(s.m) + '</div>' : '') + '<button type="button" class="btn" id="slideOpen" style="width:100%;margin-top:8px">Show the slide text</button>'; el.classList.add("on"); el.classList.add("mini");""")
+rep("""'</span><button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>'""",
+    """'</span><button type="button" class="tog" id="slideMini" title="Show only the note on what the map is drawing">On the map</button><button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>'""")
+rep("""$("#slideX").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });""",
+    """$("#slideX").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });
+  $("#slideMini").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });""")
+
+# ---- read aloud follows an open essay, and returns to the story when it is closed
+rep("""function rdText() {
+  const f = STORY.f; if (!f) return "";""",
+    """function rdEssay() {
+  const sel = S.sel; if (!sel || sel[0] !== "m" || !$("#det").classList.contains("open")) return null;
+  return ESSAYS.find((x) => x.id === sel[1]) || null;
+}
+function rdText() {
+  const m = rdEssay(); if (m) return "Reference library. " + m.title + ". " + rdPlain(m.kick) + " " + rdPlain(m.html);
+  const f = STORY.f; if (!f) return "";""")
+rep("""function rdNext() {
+  const f = STORY.f; if (!RD.on || !f) return;""",
+    """function rdNext() {
+  if (rdEssay()) { rdStop(); return; }
+  const f = STORY.f; if (!RD.on || !f) return;""")
+rep("""    if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();""",
+    """    if (rdEssay()) rdSpeak(); else if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();""")
+rep("""  show('<div class="hp">' + h + '</div>', ["m", id]);
+  map.getSource("plinks").setData(FC([]));""",
+    """  show('<div class="hp">' + h + '</div>', ["m", id]);
+  map.getSource("plinks").setData(FC([]));
+  if (RD.on) setTimeout(rdSpeak, 120);""")
+rep("""function closeDet() { $("#det").classList.remove("open"); S.sel = null;""",
+    """function closeDet() { const wasEssay = !!rdEssay(); $("#det").classList.remove("open"); S.sel = null;
+  if (wasEssay && RD.on) { if (STORY.f) setTimeout(rdSpeak, 120); else rdStop(); }""")
+
+# ---- the library box
+rep("""'<div class="desc"><b style="font-weight:400;color:#f0ece4">Not part of the story, and not needed to follow it.</b> Each essay""",
+    """'<div class="desc">Each essay""")
+
+# ---- stars behind the globe and the flat map
+rep("#map{position:absolute;inset:0;background:#040a12}", "#map{position:absolute;inset:0;background:#040a12 url(\"" + STARS + "\") center/cover no-repeat}")
+rep("#rcol:has(#slide.mini){width:230px}", "#rcol:has(#slide.mini){width:min(340px,calc(100vw - 24px))}")
+
 h = re.sub(r"Property companies, developers, property trusts, housing associations and cooperatives, mortgage banks and estate agencies recorded in Wikidata, each at its own location or headquarters\. Zoom in to separate them and hover for the name, kind and country\. Wikidata records some countries in far more detail than others\.", "", h)
 h = h.replace("Unnamed property body", "Unnamed").replace("'Source: Wikidata</span>'", "'</span>'")
 rep('"circle-color": P.ln, "circle-opacity": 0.16,\n             "circle-stroke-color": P.ln, "circle-stroke-width": 0.9, "circle-stroke-opacity": 0.75,', '"circle-color": P.ln, "circle-opacity": 0.3,\n             "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5, "circle-stroke-opacity": 0.95,')
