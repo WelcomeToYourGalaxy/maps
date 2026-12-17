@@ -265,3 +265,32 @@ sub('''#ttip{z-index:5000!important}''', '''#ttip{z-index:5000!important}
 .bts{margin:10px 0;padding:9px 11px;border-left:3px solid var(--accent);background:rgba(255,255,255,.035);border-radius:0 5px 5px 0}
 .bts p{margin:0 0 7px;font-size:13px;color:#e2dfe8;line-height:1.55}
 @media (max-width:820px){#dg{display:none}}''')
+
+# ---- reading the story aloud (as on shadow_banks.html): the browser's own voices read each chapter
+# introduction, each slide and each reference essay in turn. Pressing Play, or the reader's own stop,
+# ends reading; closing an essay goes back to the story.
+RD_JS = open(HERE + "read_aloud.js", encoding="utf-8").read()
+sub('function init() {', RD_JS + 'function init() {')
+sub('chapBox("intro"); drawTL(); TL.free = false; fitFlow(f);',
+    'chapBox("intro"); drawTL(); TL.free = false; fitFlow(f); if (RD.on) setTimeout(rdSpeak, 0);')
+sub('TL.t = k; enterSeg(k, 1500); paintStory(k, 1);',
+    'TL.t = k; enterSeg(k, 1500); paintStory(k, 1); if (RD.on) setTimeout(rdSpeak, 0);')
+sub('  if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", ents]]);',
+    '  if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", ents]]);\n  if (RD.on) setTimeout(rdSpeak, 0);')
+sub('function closeDet() { $("#det").classList.remove("open"); S.sel = null; map.getSource("plinks").setData(FC([])); if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", []]]); paintOverview(); }',
+    'function closeDet() { const wasE = !!(S.sel && S.sel[0] === "m"); $("#det").classList.remove("open"); S.sel = null; map.getSource("plinks").setData(FC([])); if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", []]]); paintOverview(); if (wasE && RD.on) { if (STORY.f) setTimeout(rdSpeak, 120); else setTimeout(() => { if (!STORY.f && RD.on) rdStop(); }, 0); } }')
+sub('function playTL() {', 'function playTL() {\n  if (RD.on) rdStop();')
+sub('wireOverlays(); navDraw(); if (window.DG) DG.start();', 'wireOverlays(); wireRD(); navDraw(); if (window.DG) DG.start();')
+sub('<div id="infoBtn" class="card" role="button" tabindex="0">Method and sources</div></div>',
+    '<div id="infoBtn" class="card" role="button" tabindex="0">Method and sources</div></div>\n'
+    '<div id="rd" class="card"><button type="button" id="rdBtn" title="Read the story aloud, one chapter and slide after another">&#128266;&nbsp; Read aloud</button>'
+    '<span class="seg"><button type="button" class="btn on" data-rd="f">Female</button><button type="button" class="btn" data-rd="m">Male</button></span></div>')
+sub('@media (max-width:820px){#dg{display:none}}',
+    '@media (max-width:820px){#dg{display:none}}\n'
+    '#rd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:6px 8px;box-sizing:border-box;align-self:flex-end}\n'
+    '#rd.none{display:none}\n'
+    '#rdBtn{font:inherit;font-size:13px;background:none;border:0;color:inherit;cursor:pointer;padding:2px 4px;white-space:nowrap}\n'
+    '#rdBtn:hover,#rdBtn.on{color:#fff}\n'
+    '#rdBtn.on{text-decoration:underline}\n'
+    '#rd .seg{display:flex}\n'
+    '#rd .seg .btn{padding:3px 8px;font-size:12px}')

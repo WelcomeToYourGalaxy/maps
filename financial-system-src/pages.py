@@ -16,7 +16,7 @@ ABOUT = """
 
 <p>The story has %(chapters)s chapters and %(slides)s slides, and it walks down the hierarchy one kind of body at a time. Part 1 covers who writes and enforces the rules: the international committees, national lawmakers and regulators, and the private graders. Part 2 covers the largest banks and the systems they run for payments and for securities. Part 3 covers where the savings go: the firms that take money in, the firms that manage it, and the forms of finance beside the main system. Part 4 covers the public at the bottom, as savers, borrowers, people left outside and taxpayers, and ends with the whole structure at once.</p>
 
-<p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left, or click a box in the diagram to go to its slide. Each chapter opens with a box holding its introduction. The box fades as the slides begin, and each slide's text appears in the panel on the right.</p>
+<p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left, or click a box in the diagram to go to its slide. Each chapter opens with a box holding its introduction. The box fades as the slides begin, and each slide's text appears in the panel on the right. The Read aloud control under the map reads the chapter introductions, the slides and the reference essays in turn, with the voices built into the reader's own browser; Female and Male choose the voice.</p>
 
 <p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Any box can be closed with its ×.</p>
 

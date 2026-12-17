@@ -41,6 +41,13 @@
 .bts{margin:10px 0;padding:9px 11px;border-left:3px solid var(--accent);background:rgba(255,255,255,.035);border-radius:0 5px 5px 0}
 .bts p{margin:0 0 7px;font-size:13px;color:#e2dfe8;line-height:1.55}
 @media (max-width:820px){#dg{display:none}}
+#rd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:6px 8px;box-sizing:border-box;align-self:flex-end}
+#rd.none{display:none}
+#rdBtn{font:inherit;font-size:13px;background:none;border:0;color:inherit;cursor:pointer;padding:2px 4px;white-space:nowrap}
+#rdBtn:hover,#rdBtn.on{color:#fff}
+#rdBtn.on{text-decoration:underline}
+#rd .seg{display:flex}
+#rd .seg .btn{padding:3px 8px;font-size:12px}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 'Marcellus','Georgia',serif;overflow:hidden}
 #map{position:absolute;inset:0;background:#040a12}
 .card{position:absolute;z-index:800;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
@@ -481,6 +488,7 @@ label.chk.sub2{font-size:12px;margin-top:4px}
 <div class="dgd">Every kind of body in the story, with what it does for the rest. The one each slide is about lights up. Click a box to go to its slide; shaded boxes open other maps.</div><div id="dgBody" class="scroll"></div></div>
 <div id="rcol">
   <div class="btnrow"><div id="storyBtn" class="card" role="button" tabindex="0">About this map</div><div id="infoBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
+<div id="rd" class="card"><button type="button" id="rdBtn" title="Read the story aloud, one chapter and slide after another">&#128266;&nbsp; Read aloud</button><span class="seg"><button type="button" class="btn on" data-rd="f">Female</button><button type="button" class="btn" data-rd="m">Male</button></span></div>
   <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Pull the basemap box up or down">−</button><div class="body" id="trBody"></div></div>
   <div id="slide" class="card"></div>
   <div id="legBox" class="card"><div class="bh"><span class="psec">On the map</span><button id="toggleLeg" class="tog" type="button">−</button></div><div id="legBody" class="scroll"></div></div>
@@ -505,7 +513,7 @@ label.chk.sub2{font-size:12px;margin-top:4px}
 
 <p>The story has 12 chapters and 62 slides, and it walks down the hierarchy one kind of body at a time. Part 1 covers who writes and enforces the rules: the international committees, national lawmakers and regulators, and the private graders. Part 2 covers the largest banks and the systems they run for payments and for securities. Part 3 covers where the savings go: the firms that take money in, the firms that manage it, and the forms of finance beside the main system. Part 4 covers the public at the bottom, as savers, borrowers, people left outside and taxpayers, and ends with the whole structure at once.</p>
 
-<p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left, or click a box in the diagram to go to its slide. Each chapter opens with a box holding its introduction. The box fades as the slides begin, and each slide's text appears in the panel on the right.</p>
+<p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left, or click a box in the diagram to go to its slide. Each chapter opens with a box holding its introduction. The box fades as the slides begin, and each slide's text appears in the panel on the right. The Read aloud control under the map reads the chapter introductions, the slides and the reference essays in turn, with the voices built into the reader's own browser; Female and Male choose the voice.</p>
 
 <p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Any box can be closed with its ×.</p>
 
@@ -1959,7 +1967,7 @@ function show(html, sel) {
   $("#detBody").innerHTML = html; $("#det").classList.add("open"); $("#det").scrollTop = 0;
   glossify($("#detBody")); wireCard($("#detBody")); navDraw(); paintOverview();
 }
-function closeDet() { $("#det").classList.remove("open"); S.sel = null; map.getSource("plinks").setData(FC([])); if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", []]]); paintOverview(); }
+function closeDet() { const wasE = !!(S.sel && S.sel[0] === "m"); $("#det").classList.remove("open"); S.sel = null; map.getSource("plinks").setData(FC([])); if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", []]]); paintOverview(); if (wasE && RD.on) { if (STORY.f) setTimeout(rdSpeak, 120); else setTimeout(() => { if (!STORY.f && RD.on) rdStop(); }, 0); } }
 function wireCard(root) {
   $$("[data-flow]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFlow(a.dataset.flow, true, true); }));
   $$("[data-pl]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openPlayer(a.dataset.pl, true); }));
@@ -2027,6 +2035,7 @@ function openEssay(id, fly) {
     m.cases.map((i) => '<div class="rec stk" data-ex="' + i + '"><div class="rh"><b>' + esc(EX[i].n) + '</b><span class="n">' + EX[i].y + '</span></div></div>').join("");
   show('<div class="hp">' + h + '</div>', ["m", id]);
   if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", ents]]);
+  if (RD.on) setTimeout(rdSpeak, 0);
 }
 
 /* ---------- place names on the basemap ---------- */
@@ -2236,7 +2245,7 @@ function showIntro() {
   TL.textOff = false; { const b0 = $("#tlText"); if (b0) b0.classList.remove("off"); }
   const f = STORY.f; TL.phase = "intro"; TL.seg = -1; TL.t = 0; clearTimeout(STORY.timer);
   clearStepArt(); map.getSource("arcsPast").setData(FC([])); lightCountries({}, -1);
-  chapBox("intro"); drawTL(); TL.free = false; fitFlow(f);
+  chapBox("intro"); drawTL(); TL.free = false; fitFlow(f); if (RD.on) setTimeout(rdSpeak, 0);
   if (!f.steps.length) { const nx = FLOWS[f.i + 1]; if (TL.playing && nx) STORY.timer = setTimeout(() => { if (STORY.f === f && TL.playing) openFlow(nx.id, true, true); }, readMs(f.sum)); else { TL.playing = false; setPlayIcon(); } return; }
   if (TL.playing) STORY.timer = setTimeout(() => { if (STORY.f === f && TL.phase === "intro" && TL.playing) beginSlides(); }, readMs(f.sum + " " + f.bridge + " " + (FLOWS[f.i - 1] ? FLOWS[f.i - 1].rec : "")));
 }
@@ -2449,6 +2458,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 function playTL() {
+  if (RD.on) rdStop();
   if (!STORY.f) { openFlow(FLOWS[0].id, true, true); return; }
   TL.playing = true; TL.free = false; setPlayIcon();
   const f = STORY.f;
@@ -2463,7 +2473,7 @@ function pauseTL() { TL.playing = false; clearTimeout(STORY.timer); setPlayIcon(
 function stopTL() { pauseTL(); try { map.stop(); } catch (e) {} }
 function showStep(k) {
   pauseTL(); try { map.stop(); } catch (e) {} TL.free = false; TL.phase = "steps";
-  TL.t = k; enterSeg(k, 1500); paintStory(k, 1);
+  TL.t = k; enterSeg(k, 1500); paintStory(k, 1); if (RD.on) setTimeout(rdSpeak, 0);
 }
 let pulseT0 = performance.now();
 function pulse() {
@@ -2561,8 +2571,64 @@ function wireOverlays() {
   glossify($("#story")); glossify($("#info"));
 }
 
+/* ---------- reading the story aloud, with the voices built into the reader's browser ---------- */
+const RD = { on: false, sex: "f", tok: 0 };
+const RD_F = /female|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|zira|jenny|aria|sonia|libby|serena|allison|ava\b|kate|catherine|emma|amy|joanna|salli|kendra|kimberly|ivy|google us english|google uk english female|michelle|natasha|clara|veena|sara/i;
+const RD_M = /\bmale\b|daniel|alex\b|fred|david|mark\b|george|guy\b|ryan|tom\b|oliver|aaron|arthur|james|brian|matthew|joey|justin|russell|thomas|google uk english male|gordon|rishi|lee\b|christopher|eric\b|roger|william/i;
+function rdVoice() {
+  const all = speechSynthesis.getVoices(), en = all.filter((v) => /^en/i.test(v.lang)), pool = en.length ? en : all;
+  const want = RD.sex === "f" ? RD_F : RD_M, not = RD.sex === "f" ? RD_M : RD_F;
+  return pool.find((v) => want.test(v.name) && !(RD.sex === "f" && /\bmale\b/i.test(v.name) && !/female/i.test(v.name))) || pool.find((v) => !not.test(v.name)) || pool[0] || null;
+}
+function rdPlain(h) { const t = document.createElement("div"); t.innerHTML = String(h || "").replace(/<br\s*\/?>/gi, " "); return t.textContent.replace(/×/g, "close button").replace(/\s+/g, " ").trim(); }
+function rdEssay() {
+  const sel = S.sel; if (!sel || sel[0] !== "m" || !$("#det").classList.contains("open")) return null;
+  return MBY[sel[1]] || null;
+}
+function rdText() {
+  const m = rdEssay();
+  if (m) return "Reference library. " + m.title + ". " + (m.scale ? "The evidence: " + m.scale + ". " : "") + rdPlain(m.summary) + (m.why ? " What the evidence does not show, and the other side. " + rdPlain(m.why) : "");
+  const f = STORY.f; if (!f) return "";
+  if (TL.phase === "intro" || TL.seg < 0) return "Chapter " + (f.i + 1) + ". " + f.title + ". " + rdPlain(f.sum) + (f.steps.length && f.bridge ? " " + rdPlain(f.bridge) : "");
+  const s = STORY.steps[TL.seg]; return s ? rdPlain(s.cap) + ". " + rdPlain(s.t) : "";
+}
+function rdNext() {
+  if (rdEssay()) { rdStop(); return; }
+  const f = STORY.f; if (!RD.on || !f) return;
+  if (TL.phase === "intro" || TL.seg < 0) { if (f.steps.length) { hideChap(); showStep(0); return; } }
+  else if (TL.seg + 1 < STORY.steps.length) { showStep(TL.seg + 1); return; }
+  const nx = FLOWS[f.i + 1]; if (nx) openFlow(nx.id, true, false); else rdStop();
+}
+function rdSpeak() {
+  if (!RD.on) return; const txt = rdText(); if (!txt) return;
+  if (TL.playing) pauseTL();
+  const tok = ++RD.tok; speechSynthesis.cancel();
+  const parts = txt.replace(/([.!?]["')\]]?)\s+(?=[A-Z"'(])/g, "$1\u0001").split("\u0001").filter((x) => x.trim()); const v = rdVoice(); let i = 0;
+  const say = () => {
+    if (tok !== RD.tok || !RD.on) return;
+    if (i >= parts.length) { setTimeout(() => { if (tok === RD.tok) rdNext(); }, 700); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++].trim()); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = Math.max(0.8, Math.min(1.4, 0.98 * (STORY.speed || 1)));
+    if (v && !(RD.sex === "f" ? RD_F : RD_M).test(v.name)) u.pitch = RD.sex === "f" ? 1.2 : 0.75;
+    u.onend = say; u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") say(); };
+    speechSynthesis.speak(u);
+  };
+  setTimeout(say, 350);
+}
+function rdStop() { RD.on = false; RD.tok++; try { speechSynthesis.cancel(); } catch (e) {} const b = $("#rdBtn"); if (b) { b.classList.remove("on"); b.innerHTML = "&#128266;&nbsp; Read aloud"; } }
+function wireRD() {
+  if (!("speechSynthesis" in window)) { $("#rd").classList.add("none"); return; }
+  try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+  $("#rdBtn").addEventListener("click", () => {
+    if (RD.on) { rdStop(); return; }
+    RD.on = true; $("#rdBtn").classList.add("on"); $("#rdBtn").innerHTML = "&#9632;&nbsp; Stop reading";
+    if (rdEssay()) rdSpeak(); else if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();
+  });
+  $$("#rd [data-rd]").forEach((b) => b.addEventListener("click", () => { RD.sex = b.dataset.rd; $$("#rd [data-rd]").forEach((x) => x.classList.toggle("on", x === b)); if (RD.on) rdSpeak(); }));
+  window.addEventListener("beforeunload", () => { try { speechSynthesis.cancel(); } catch (e) {} });
+}
 function init() {
-  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); navDraw(); if (window.DG) DG.start();
+  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); wireRD(); navDraw(); if (window.DG) DG.start();
   ready = true; restyle(); requestAnimationFrame(pulse);
   map.jumpTo({ center: [14, 22], zoom: startZoom() });
   map.on("movestart", () => { if (proj === "mercator") freeFlat(); });
