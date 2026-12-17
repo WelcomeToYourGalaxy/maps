@@ -8,7 +8,7 @@ import story_c as S, orgs as OG, records as RC, pages as PG, exchanges as EXC, e
 REPO = "/home/claude/maps/"; TEMPLATE = REPO + "religion.html"
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/out/stock_market.html"
-BUILT = "16 December 2026"
+BUILT = "17 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -231,7 +231,7 @@ for i, m in enumerate(ES.ESSAYS):
                 "cases": [EXI[k] for k in m["cases"]], "src": [list(x) for x in m["src"]]})
 ess_words = sum(len(re.sub(r"<[^>]+>", " ", m["summary"]).split()) for m in ESS)
 print(len(ESS), "essays", ess_words, "essay words", min(len(re.sub(r"<[^>]+>", " ", m["summary"]).split()) for m in ESS), "shortest")
-DATA_OUT = {"meta": {"built": "2026-12-16", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
+DATA_OUT = {"meta": {"built": "2026-12-17", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER,
             "pts": [[p["ll"][0], p["ll"][1], p["n"], p["h"], p["s"]] for p in PTS], "pow": {"total": len(PTS), "file": ""}, "ess": ESS, "thr": THR}
 nslides = sum(len(x["steps"]) for x in FLOWS)
