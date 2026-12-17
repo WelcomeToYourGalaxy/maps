@@ -276,3 +276,82 @@ function init() {""")
 # the toggles of the title box and the timeline move the diagram with them
 sub("""  $("#toggleKey").addEventListener("click", () => { const k = $("#key"); k.classList.toggle("min"); $("#toggleKey").textContent = k.classList.contains("min") ? "+" : "−"; });""",
     """  $("#toggleKey").addEventListener("click", () => { const k = $("#key"); k.classList.toggle("min"); $("#toggleKey").textContent = k.classList.contains("min") ? "+" : "−"; requestAnimationFrame(diaPlace); });""")
+
+# 9. read aloud, as on shadow_banks.html: chapter by chapter, slide by slide, essay by essay; Female or Male voice from the browser's own voices
+RD_CSS = r"""#rd{position:fixed;z-index:960;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 8px}
+#rd #rdBtn{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+#rd #rdBtn.on{background:var(--accent);border-color:var(--accent-hi);color:#fff}
+#rd .seg .btn{font-size:12px;padding:4px 9px}
+#rd.none{display:none}
+@media (max-width:1180px){#rd{top:58px}}
+@media (max-width:820px){#rd{top:auto;bottom:74px}}
+"""
+sub("</style>", RD_CSS + "</style>")
+sub('<div id="tlc" class="card"></div>', '<div id="rd" class="card"><button type="button" id="rdBtn" title="Read the story aloud, one chapter and slide after another">&#128266;&nbsp; Read aloud</button><span class="seg"><button type="button" class="btn on" data-rd="f">Female</button><button type="button" class="btn" data-rd="m">Male</button></span></div>\n<div id="tlc" class="card"></div>')
+
+RD_JS = r"""/* ---------- reading the story aloud, with the voices built into the reader's browser ---------- */
+const RD = { on: false, sex: "f", tok: 0 };
+const RD_F = /female|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|zira|jenny|aria|sonia|libby|serena|allison|ava\b|kate|catherine|emma|amy|joanna|salli|kendra|kimberly|ivy|google us english|google uk english female|michelle|natasha|clara|veena|sara/i;
+const RD_M = /\bmale\b|daniel|alex\b|fred|david|mark\b|george|guy\b|ryan|tom\b|oliver|aaron|arthur|james|brian|matthew|joey|justin|russell|thomas|google uk english male|gordon|rishi|lee\b|christopher|eric\b|roger|william/i;
+function rdVoice() {
+  const all = speechSynthesis.getVoices(), en = all.filter((v) => /^en/i.test(v.lang)), pool = en.length ? en : all;
+  const want = RD.sex === "f" ? RD_F : RD_M, not = RD.sex === "f" ? RD_M : RD_F;
+  return pool.find((v) => want.test(v.name) && !(RD.sex === "f" && /\bmale\b/i.test(v.name) && !/female/i.test(v.name))) || pool.find((v) => !not.test(v.name)) || pool[0] || null;
+}
+function rdPlain(h) { const t = document.createElement("div"); t.innerHTML = String(h || "").replace(/<br\s*\/?>/gi, " "); return t.textContent.replace(/×/g, "close button").replace(/\s+/g, " ").trim(); }
+function rdEssay() {
+  const sel = S.sel; if (!sel || sel[0] !== "m" || !$("#det").classList.contains("open")) return null;
+  return EBY[sel[1]] || null;
+}
+function rdText() {
+  const m = rdEssay(); if (m) return "Reference library. " + m.title + ". " + (m.scale ? rdPlain(m.scale) + ". " : "") + rdPlain(m.summary) + (m.why ? " " + rdPlain(m.why) : "");
+  const f = STORY.f; if (!f) return "";
+  if (TL.phase === "intro" || TL.seg < 0) return "Chapter " + (f.i + 1) + ". " + f.title + ". " + rdPlain(f.sum) + (f.steps.length && f.bridge ? " " + rdPlain(f.bridge) : "");
+  const s = STORY.steps[TL.seg]; return s ? rdPlain(s.cap) + ". " + rdPlain(s.t) : "";
+}
+function rdNext() {
+  if (rdEssay()) { rdStop(); return; }
+  const f = STORY.f; if (!RD.on || !f) return;
+  if (TL.phase === "intro" || TL.seg < 0) { if (f.steps.length) { hideChap(); showStep(0); return; } }
+  else if (TL.seg + 1 < STORY.steps.length) { showStep(TL.seg + 1); return; }
+  const nx = FLOWS[f.i + 1]; if (nx) openFlow(nx.id, true, false); else rdStop();
+}
+function rdSpeak() {
+  if (!RD.on) return; const txt = rdText(); if (!txt) return;
+  if (TL.playing) pauseTL();
+  const tok = ++RD.tok; speechSynthesis.cancel();
+  const parts = txt.replace(/([.!?]["')\]]?)\s+(?=[A-Z"'(])/g, "$1\u0001").split("\u0001").filter((x) => x.trim()); const v = rdVoice(); let i = 0;
+  const say = () => {
+    if (tok !== RD.tok || !RD.on) return;
+    if (i >= parts.length) { setTimeout(() => { if (tok === RD.tok) rdNext(); }, 700); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++].trim()); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = Math.max(0.8, Math.min(1.4, 0.98 * (STORY.speed || 1)));
+    if (v && !(RD.sex === "f" ? RD_F : RD_M).test(v.name)) u.pitch = RD.sex === "f" ? 1.2 : 0.75;
+    u.onend = say; u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") say(); };
+    speechSynthesis.speak(u);
+  };
+  setTimeout(say, 350);
+}
+function rdStop() { RD.on = false; RD.tok++; try { speechSynthesis.cancel(); } catch (e) {} const b = $("#rdBtn"); if (b) { b.classList.remove("on"); b.innerHTML = "&#128266;&nbsp; Read aloud"; } }
+function wireRD() {
+  if (!("speechSynthesis" in window)) { $("#rd").classList.add("none"); return; }
+  try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+  $("#rdBtn").addEventListener("click", () => {
+    if (RD.on) { rdStop(); return; }
+    RD.on = true; $("#rdBtn").classList.add("on"); $("#rdBtn").innerHTML = "&#9632;&nbsp; Stop reading";
+    if (rdEssay()) rdSpeak(); else if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();
+  });
+  $$("#rd [data-rd]").forEach((b) => b.addEventListener("click", () => { RD.sex = b.dataset.rd; $$("#rd [data-rd]").forEach((x) => x.classList.toggle("on", x === b)); if (RD.on) rdSpeak(); }));
+  window.addEventListener("beforeunload", () => { try { speechSynthesis.cancel(); } catch (e) {} });
+}
+"""
+sub("function init() {\n  addLayers();", RD_JS + "function init() {\n  addLayers();")
+sub("navDraw(); diaInit();", "navDraw(); diaInit(); wireRD();")
+# hooks: stop when a chapter or card closes, speak when a chapter intro, a slide or an essay opens
+sub("function closeDet() { $(\"#det\").classList.remove(\"open\"); S.sel = null;",
+    "function closeDet() { const wasEssay = !!rdEssay(); $(\"#det\").classList.remove(\"open\"); S.sel = null; if (wasEssay && RD.on) { if (STORY.f) setTimeout(rdSpeak, 120); else rdStop(); }")
+sub("function closeFlow() {\n  pauseTL();", "function closeFlow() {\n  if (RD.on) rdStop(); pauseTL();")
+sub("chapBox(\"intro\"); diaShow(f.dg, null); drawTL(); TL.free = false; fitFlow(f);", "chapBox(\"intro\"); diaShow(f.dg, null); drawTL(); TL.free = false; fitFlow(f); if (RD.on) setTimeout(rdSpeak, 0);")
+sub("TL.seg = k; const s = STORY.steps[k]; lastPaint = \"\";", "TL.seg = k; const s = STORY.steps[k]; lastPaint = \"\"; if (RD.on) setTimeout(rdSpeak, 0);")
+sub("  if (!STORY.f) hiFilter([\"in\", [\"get\", \"k\"], [\"literal\", m.ents]]);\n}\nfunction navDraw() {",
+    "  if (!STORY.f) hiFilter([\"in\", [\"get\", \"k\"], [\"literal\", m.ents]]);\n  if (RD.on) setTimeout(rdSpeak, 120);\n}\nfunction navDraw() {")
