@@ -1,0 +1,57 @@
+# The story: 8 parts and 17 chapters, told from the top rung of the ladder down. Text is in story_a.py and story_b.py.
+# DG holds the two charts that follow the slides: the ladder (who decides what for whom) and the path of the money.
+import story_a, story_b
+PARTS = story_a.PARTS
+C = story_a.C + story_b.C
+
+DG = {
+ "m": {"title": "The Ladder", "sub": "Five rungs, from the world bodies down to the street. Each box says what that body does for the rest. Click a box to ring its organisations on the map.",
+  "bands": [[-0.3, "Rung 1: world bodies"], [2.0, "Rung 2: national governments"], [4.3, "Rung 3: the havens"], [5.6, "Rung 4: the firms"], [9.9, "Rung 5: the street"]],
+  "nodes": [
+   ["l_basel", "Basel Committee", "Writes the strict rulebook, for banks only", 0, 0, ["bcbs", "bis"]],
+   ["l_fsb", "Financial Stability Board", "Counts shadow banks and advises; can order no one", 1, 0, ["fsb"]],
+   ["l_others", "Other world bodies", "Warn, and set standards no one must follow", 0.5, 1, ["iosco", "fatf", "imf", "worldbank"]],
+   ["l_law", "Lawmakers and courts", "Decide which firms count as banks", 0, 2.3, ["congress", "fifthcircuit", "hmtreasury", "ustreasury", "dol"]],
+   ["l_reg", "Regulators", "Oversee funds under far lighter rules", 1, 2.3, ["sec", "fsoc", "cftc", "fincen", "cfpb", "ofr", "fdic", "fca", "bafin", "nfra", "naic"]],
+   ["l_lobby", "Trade bodies", "Lobby and sue against each new rule", 0, 3.3, ["mfa", "aic", "ici", "lsta", "isda", "bvca", "aima"]],
+   ["l_cb", "Central banks", "Create the money for a rescue", 1, 3.3, ["fed", "nyfed", "boe", "ecb", "boj", "pboc", "rbi", "cbk", "boc", "snb"]],
+   ["l_isl", "Island registers", "Sell funds an address beyond home rules", 0, 4.6, ["cima", "bma"]],
+   ["l_eu", "Luxembourg and Ireland", "Register the funds sold across Europe", 1, 4.6, ["cssf", "cbi", "dnb"]],
+   ["l_am", "Asset managers", "Gather the savings; a few hold most of them", 0, 5.9, ["blackrock", "vanguard", "statestreet", "fidelity", "jpmam", "pimco", "amundi", "lgim", "insight"]],
+   ["l_bank", "Banks", "Lend to all the others; hold insured deposits", 1, 5.9, ["jpm", "goldman", "morganstanley", "bofa", "citi", "ubs", "nomura", "jefferies", "icbc"]],
+   ["l_pe", "Buyout firms and private lenders", "Buy companies and lend; value their own loans", 0, 6.9, ["apollo", "blackstone", "kkr", "ares", "carlyle", "brookfield", "bain", "blueowl", "athene"]],
+   ["l_hf", "Hedge funds", "Bet with money borrowed from banks", 1, 6.9, ["citadel", "millennium", "bridgewater", "man", "deshaw", "elliott", "archegos", "ltcm", "sac"]],
+   ["l_mmf", "Money market funds", "Hold cash like a bank account, uninsured", 0, 7.9, ["fidelity", "vanguard", "jpmam", "reserve"]],
+   ["l_rate", "Rating agencies", "Grade what is sold; paid by the seller", 1, 7.9, ["moodys", "sp", "fitch"]],
+   ["l_cry", "Crypto firms", "Rebuilt each kind with tokens and no rules", 0.5, 8.9, ["tether", "circle", "ftx", "celsius", "terraform", "threearrows"]],
+   ["l_street", "Street lenders", "Home, car, payday and phone loans", 0, 10.2, ["rocket", "mrcooper", "uwm", "wonga", "tricolor", "ant", "klarna", "bajaj", "zhongrong", "ilfs"]],
+   ["l_under", "Underground bankers", "Move money with no bank and no record", 1, 10.2, []],
+   ["l_saver", "Savers", "Supply the money and bear the losses", 0, 11.2, ["calpers", "cpp", "abp", "gpif", "lic", "metlife", "prudential"]],
+   ["l_borrower", "Borrowers", "Pay the highest rates", 1, 11.2, []],
+   ["l_worker", "Workers", "Their employer carries the buyout debt", 0, 12.2, ["toysrus"]],
+   ["l_tax", "Taxpayers", "Stand behind every rescue", 1, 12.2, []],
+  ],
+  "edges": [["l_basel", "l_others"], ["l_fsb", "l_others"], ["l_others", "l_law"], ["l_others", "l_reg"], ["l_law", "l_lobby"], ["l_reg", "l_cb"], ["l_lobby", "l_isl"], ["l_cb", "l_eu"],
+            ["l_isl", "l_am"], ["l_eu", "l_bank"], ["l_am", "l_pe"], ["l_bank", "l_hf"], ["l_bank", "l_pe"], ["l_pe", "l_mmf"], ["l_hf", "l_rate"], ["l_mmf", "l_cry"], ["l_rate", "l_cry"],
+            ["l_cry", "l_street"], ["l_cry", "l_under"], ["l_street", "l_saver"], ["l_street", "l_borrower"], ["l_saver", "l_worker"], ["l_borrower", "l_tax"]]},
+ "a": {"title": "The Money's Path", "sub": "One saver's money, step by step, from the pay packet to a gain, a loss or a rescue.",
+  "bands": [[4.0, "What the fund does with it"], [7.3, "How it ends"]],
+  "nodes": [
+   ["a_pay", "A pay packet", "Part is set aside for a pension or savings", 0.5, 0],
+   ["a_pool", "Pension fund or insurer", "Pools millions of small sums", 0.5, 1],
+   ["a_mgr", "Manager", "Invests the pool for a yearly fee and a share of profit", 0.5, 2],
+   ["a_bank", "Bank loan", "Borrowed money is added, so each bet is larger", 0, 3],
+   ["a_fund", "Fund", "A legal box, often registered on an island", 1, 3],
+   ["a_buy", "Buyout", "Buys a company and puts the debt on it", 0, 4.3],
+   ["a_loan", "Private loan", "Lent to a company, valued by the lender", 1, 4.3],
+   ["a_bet", "Market bet", "Shares and bonds bought with borrowed money", 0, 5.3],
+   ["a_bundle", "Bundled loans", "Loans bought, bundled and sold on as bonds", 1, 5.3],
+   ["a_street", "Street loan", "Home, car, payday and phone loans", 0.5, 6.3],
+   ["a_gain", "Gain", "The manager's share comes out first", 0, 7.6],
+   ["a_loss", "Loss", "Falls on the savers, then on the banks", 1, 7.6],
+   ["a_run", "Run", "Everyone asks for cash on the same day", 0, 8.6],
+   ["a_rescue", "Rescue", "The central bank steps in with public money", 1, 8.6],
+  ],
+  "edges": [["a_pay", "a_pool"], ["a_pool", "a_mgr"], ["a_mgr", "a_fund"], ["a_bank", "a_fund"], ["a_fund", "a_buy"], ["a_fund", "a_loan"], ["a_buy", "a_bet"], ["a_loan", "a_bundle"], ["a_bet", "a_street"], ["a_bundle", "a_street"],
+            ["a_street", "a_gain"], ["a_street", "a_loss"], ["a_loss", "a_run"], ["a_run", "a_rescue"]]},
+}
