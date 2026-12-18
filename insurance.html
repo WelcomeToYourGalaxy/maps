@@ -446,6 +446,16 @@ label.chk.sub2{font-size:12px;margin-top:4px}
 @media (max-width:1180px){#rd{top:58px}}
 @media (max-width:820px){#rd{top:auto;bottom:74px}}
 </style>
+<style id="vtab-css">
+/* the slide box switches between the slide text and the note on what the map is drawing */
+#slide .sl-h .vtabs{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:4px;overflow:hidden;text-transform:none;letter-spacing:0;margin-top:-1px}
+#slide .vtab{font:inherit;font-size:11.5px;line-height:1.55;background:none;border:0;color:var(--ink);padding:1px 9px;cursor:pointer;white-space:nowrap}
+#slide .vtab+.vtab{border-left:1px solid var(--line)}
+#slide .vtab.on{background:var(--accent);color:#fff;cursor:default}
+#slide .vtab:not(.on):hover{background:rgba(255,255,255,.07)}
+#slide.mapview .sl-b{display:none}
+#slide.mapview .sl-m{margin-top:6px;padding-top:0;border-top:0;font-size:12.6px;color:var(--ink)}
+</style>
 </head>
 <body>
 <div id="map"></div>
@@ -1961,7 +1971,19 @@ function show(html, sel) {
   $("#detBody").innerHTML = html; $("#det").classList.add("open"); $("#det").scrollTop = 0;
   glossify($("#detBody")); wireCard($("#detBody")); navDraw(); paintOverview();
 }
-function closeDet() { const wasEssay = typeof rdEssay === "function" && !!rdEssay(); $("#det").classList.remove("open"); S.sel = null;
+let RESTORE = false;
+/* after a card closes during the story, the slide's own map comes back: its shading, rings, labels and lines */
+function restoreStep() {
+  if (!STORY.f) return;
+  if (TL.phase === "steps" && TL.seg >= 0 && STORY.steps[TL.seg]) { RESTORE = true; try { enterSeg(TL.seg, 0); } finally { RESTORE = false; } }
+  else if (TL.phase === "intro") clearStepArt();
+}
+function closeDet() { const was = $("#det").classList.contains("open"); closeDet0(); if (was) restoreStep(); }
+function vtabs() {
+  return '<span class="vtabs"><button type="button" class="vtab' + (TL.view !== "map" ? " on" : "") + '" data-view="text" title="Show the slide text">Slide text</button>' +
+    '<button type="button" class="vtab' + (TL.view === "map" ? " on" : "") + '" data-view="map" title="Show what the map is drawing on this slide">On the map</button></span>';
+}
+function closeDet0() { const wasEssay = typeof rdEssay === "function" && !!rdEssay(); $("#det").classList.remove("open"); S.sel = null;
   if (wasEssay && RD.on) { if (STORY.f) setTimeout(rdSpeak, 120); else rdStop(); } map.getSource("plinks").setData(FC([])); if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", []]]); paintOverview(); }
 function wireCard(root) {
   $$("[data-flow]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFlow(a.dataset.flow, true, true); }));
@@ -2283,7 +2305,7 @@ function paintStory(k, f) {
   map.getSource("arcsPast").setData(FC(past)); map.getSource("arcsNow").setData(FC(now)); map.getSource("heads").setData(FC(heads));
 }
 function enterSeg(k, ms) {
-  TL.seg = k; const s = STORY.steps[k]; lastPaint = ""; if (RD.on) setTimeout(rdSpeak, 0);
+  TL.seg = k; const s = STORY.steps[k]; lastPaint = ""; if (RD.on && !RESTORE) setTimeout(rdSpeak, 0);
   if (!!s.top !== TOPSTEP) { TOPSTEP = !!s.top; setPlayers(); }
   setDotBig(!!s.dots);
   STEPDATA.net = s.net ? s.net.k : null;
@@ -2298,8 +2320,8 @@ function enterSeg(k, ms) {
   map.getSource("pulse").setData(FC(s.data || s.net || s.w || !centreIsPlace ? [] : [ptF(s.ll)]));
   map.setFilter("ex-story", ["in", ["get", "i"], ["literal", s.ex]]);
   map.setFilter("players-hi", ["in", ["get", "k"], ["literal", s.pl]]);
-  showSlide(k); drawTL(); paintStory(k, 0);
-  glideTo(k, ms != null ? ms : Math.min(2800, segDur(k) * 0.3));
+  if (!RESTORE) showSlide(k); drawTL(); paintStory(k, RESTORE ? 1 : 0);
+  if (!RESTORE) glideTo(k, ms != null ? ms : Math.min(2800, segDur(k) * 0.3));
 }
 function showSlide(k) {
   const s = STORY.steps[k], n = STORY.steps.length, f = STORY.f, el = $("#slide");
@@ -2311,7 +2333,7 @@ function showSlide(k) {
   const where = [s.y, s.p].filter(Boolean).map(esc).join(" · ");
   const roles = (!s.data && !s.net && Object.keys(litUpTo(k)).length) ? '<div class="roles">' + f.roles.map((r, i) => '<span><i class="sw" style="background:' + P.role[i % P.role.length] + '"></i>' + esc(r) + '</span>').join("") + '</div>' : '';
   el.style.setProperty("--fc", flowCol(f));
-  el.innerHTML = '<div class="sl-h"><span>Chapter ' + (f.i + 1) + ' · Slide ' + (k + 1) + ' of ' + n + (where ? ' · ' + where : '') + '</span><button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>' +
+  el.innerHTML = '<div class="sl-h"><span>Chapter ' + (f.i + 1) + ' · Slide ' + (k + 1) + ' of ' + n + (where ? ' · ' + where : '') + '</span>' + vtabs() + '<button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>' +
     '<div class="sl-t">' + esc(s.cap) + '</div><div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>") + '</div>' +
     (ser ? legendHtml(ser) : '') + roles +
     (s.m ? '<div class="sl-m"><b>On the map.</b> ' + esc(s.m) + '</div>' : '') +
@@ -2319,6 +2341,8 @@ function showSlide(k) {
     '<div class="sl-src">' + (exs ? 'Record: ' + exs + '<br>' : '') + (s.src ? 'Source: <a href="' + esc(s.src) + '" target="_blank" rel="noopener">' + esc(ser ? ser.srcname : host(s.src)) + '</a>' : '') + '</div>';
   el.classList.remove("in"); el.classList.add("on"); void el.offsetWidth; el.classList.add("in"); el.scrollTop = 0;
   glossify(el.querySelector(".sl-b")); wireCard(el);
+  el.classList.toggle("mapview", TL.view === "map");
+  $$(".vtab", el).forEach((b) => b.addEventListener("click", () => { TL.view = b.dataset.view; el.classList.toggle("mapview", TL.view === "map"); $$(".vtab", el).forEach((x) => x.classList.toggle("on", x === b)); el.scrollTop = 0; }));
   $("#slideX").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });
 }
 function moveCam(o) {
