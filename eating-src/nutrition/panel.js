@@ -770,13 +770,11 @@ function keyHost() {
   var h = document.getElementById("mapKeys");
   if (!h) { h = document.createElement("div"); h.id = "mapKeys"; h.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;pointer-events:none"; document.getElementById("map").parentNode.appendChild(h);
     var st = document.createElement("style"); st.textContent = "#mapKeys>div{pointer-events:auto}"; document.head.appendChild(st);
-    var fitK = function () { var k = document.getElementById("key"), sq = document.getElementById("sqbox"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60;
-      var wide = window.innerWidth > 1100, bot = sq && wide ? sq.offsetHeight + 12 + 8 : 56, room = window.innerHeight - bot - top - 10;
-      // Too little room above the Map layers box: the key boxes sit beside it instead.
-      if (sq && wide && room < 220) { var tb = document.getElementById("topbtns"), tt = tb ? tb.getBoundingClientRect().bottom + 10 : 170;
-        h.style.left = (sq.offsetLeft + sq.offsetWidth + 10) + "px"; h.style.bottom = "12px"; h.style.maxHeight = Math.max(110, window.innerHeight - 12 - tt) + "px"; }
-      else { h.style.left = "12px"; h.style.bottom = bot + "px"; h.style.maxHeight = Math.max(110, room) + "px"; } };
-    window.addEventListener("resize", fitK); if (window.ResizeObserver && document.getElementById("sqbox")) new ResizeObserver(fitK).observe(document.getElementById("sqbox")); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
+    // The key boxes sit beside the left column, along the bottom of the map.
+    var fitK = function () { var c = document.getElementById("lcol"), tb = document.getElementById("topbtns");
+      if (c && window.innerWidth > 1100) { var tt = tb ? tb.getBoundingClientRect().bottom + 10 : 170; h.style.left = (c.getBoundingClientRect().right + 10) + "px"; h.style.bottom = "12px"; h.style.maxHeight = Math.max(110, window.innerHeight - 12 - tt) + "px"; }
+      else { h.style.left = "12px"; h.style.bottom = "56px"; h.style.maxHeight = "46vh"; } };
+    window.addEventListener("resize", fitK); if (window.ResizeObserver && document.getElementById("lcol")) new ResizeObserver(fitK).observe(document.getElementById("lcol")); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
     var st2 = document.createElement("style");
     st2.textContent = "#mapKeys .kki,#mapKeys .kkw{cursor:grab;user-select:none;-webkit-user-select:none}#mapKeys .kkh{cursor:grab;user-select:none;-webkit-user-select:none}" +
       "#mapKeys .kgrip{flex:none;color:#8a8170;font-size:13px;line-height:1;cursor:grab}#mapKeys .kdrag{opacity:.55;outline:1px dashed #c9a85c;outline-offset:2px}";
@@ -1116,9 +1114,14 @@ var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.gu
     var hb = document.querySelectorAll("#key .hbtns .hbtn");
     if (hb.length && hb[0].clientWidth) { var fs = 19; hb.forEach(function (b) { b.style.setProperty("font-size", fs + "px", "important"); });
       while (fs > 11 && [].some.call(hb, function (b) { return b.scrollWidth > b.clientWidth; })) { fs -= 0.5; hb.forEach(function (b) { b.style.setProperty("font-size", fs + "px", "important"); }); } }
-    var tbn = $n("topbtns"), inf = $n("info"); if (tbn && inf && window.innerWidth > 1100) inf.style.top = (tbn.offsetTop + tbn.offsetHeight + 8) + "px";
+    var tbn = $n("topbtns"), inf = $n("info");
+    if (tbn) { var tbs = tbn.querySelectorAll(".hbtn"); tbs.forEach(function (b) { b.style.removeProperty("font-size"); b.style.removeProperty("padding"); });
+      if (tbs.length && window.innerWidth > 1100) { var tf = parseFloat(getComputedStyle(tbs[0]).fontSize), rh = tbs[0].offsetHeight;
+        while (tf > 12 && tbn.offsetHeight > rh * 2 + 10) { tf -= 0.5; tbs.forEach(function (b) { b.style.setProperty("font-size", tf + "px", "important"); b.style.setProperty("padding", Math.round(tf * .42) + "px " + Math.round(tf * .55) + "px", "important"); }); rh = tbs[0].offsetHeight; } } }
+    if (tbn && inf && window.innerWidth > 1100) inf.style.top = (tbn.offsetTop + tbn.offsetHeight + 8) + "px";
   };
   fit(); window.addEventListener("resize", fit); setTimeout(fit, 1500);
+  if (window.ResizeObserver && $n("rcol")) { var rcw = 0; new ResizeObserver(function () { var w = $n("rcol").offsetWidth; if (w !== rcw) { rcw = w; fit(); } }).observe($n("rcol")); }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('.tog[data-fold="key"]')) setTimeout(fit, 30); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   new MutationObserver(function () { document.querySelectorAll("#foodbox h2").forEach(function (e) { delete e.dataset.hfix; }); }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: false });
