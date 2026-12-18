@@ -7216,6 +7216,44 @@
               "source_type": "study",
               "flows": [],
               "accessed": "2026-12-18"
+            },
+            {
+              "name": "Central Bank of Ireland mortgage arrears and repossession figures, end of 2016",
+              "year": 2017,
+              "country": "IRL",
+              "place": "Dublin, Ireland (Central Bank of Ireland; national figures)",
+              "lat": 53.3494,
+              "lon": -6.2606,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank (reporting on mortgage lenders)",
+              "what_happened": "At the end of December 2016, 77,493 home mortgage accounts in Ireland were behind on payments, 11% of all such accounts, and 54,269 were more than 90 days behind. Lenders took possession of 455 homes in the last three months of 2016: 112 by court order and 343 given up or abandoned by the owner. The release gives the counts and does not state causes.",
+              "outcome": "official statistics published (no legal action)",
+              "flows": [],
+              "source_title": "Residential Mortgage Arrears and Repossessions Statistics: Q4 2016 (Central Bank of Ireland, 16 March 2017)",
+              "source_url": "https://www.centralbank.ie/news/article/mortgage-arrears-and-repossessions-statistics-q4-2016",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Spanish court statistics on mortgage foreclosures and evictions, 2025",
+              "year": 2026,
+              "country": "ESP",
+              "place": "Madrid, Spain (General Council of the Judiciary; national figures)",
+              "lat": 40.4168,
+              "lon": -3.7035,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "courts (figures from the judiciary's governing council)",
+              "what_happened": "Spain's courts recorded 31,416 new mortgage foreclosure cases in 2025, up 35.6% on 2024. Cataluña had the most (9,370), then Andalucía (6,466), Comunidad Valenciana (3,530) and Madrid (2,889). Of the evictions carried out, 4,346 (17%) followed a mortgage foreclosure and 18,317 (71.7%) followed rental cases. The release does not say why foreclosures rose.",
+              "outcome": "official court statistics published (no legal action)",
+              "flows": [],
+              "source_title": "Las ejecuciones hipotecarias y los concursos registrados en los órganos judiciales crecieron en 2025 un 30 % respecto al año anterior (CGPJ, 20 March 2026)",
+              "source_url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Consejo-General-del-Poder-Judicial/En-Portada/Las-ejecuciones-hipotecarias-y-los-concursos-registrados-en-los-organos-judiciales-crecieron-en-2025-un-30---respecto-al-ano-anterior",
+              "source_type": "court",
+              "accessed": "2026-12-18"
             }
           ],
           "signs": [
@@ -7376,6 +7414,44 @@
               "source_type": "government",
               "flows": [],
               "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. Countrywide (fair lending settlement)",
+              "year": 2011,
+              "country": "USA",
+              "place": "Los Angeles, California (US District Court for the Central District of California)",
+              "lat": 34.0537,
+              "lon": -118.2428,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "mortgage lender (owned by a national bank)",
+              "what_happened": "The Justice Department's complaint alleged that from 2004 through 2008 Countrywide charged more than 200,000 African-American and Hispanic borrowers higher fees and interest rates than similar white borrowers, and steered thousands into subprime loans. The department said subprime terms left borrowers 'at a much higher risk of foreclosure'. The settlement provides $335 million for those borrowers.",
+              "outcome": "settlement filed, 'subject to court approval'; the release describes allegations and does not say the company admitted them",
+              "flows": [],
+              "source_title": "Justice Department Reaches $335 Million Settlement to Resolve Allegations of Lending Discrimination by Countrywide Financial Corporation",
+              "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-reaches-335-million-settlement-resolve-allegations-lending-discrimination",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "City of Baltimore v. Wells Fargo (city lawsuit settled)",
+              "year": 2012,
+              "country": "USA",
+              "place": "Baltimore, Maryland",
+              "lat": 39.2909,
+              "lon": -76.6108,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "national bank (sued by a city government)",
+              "what_happened": "Baltimore sued Wells Fargo in 2008 over 'subprime lending practices targeted at minority neighborhoods in Baltimore'. In July 2012 the city agreed to dismiss the suit. The bank agreed to provide $4.5 million for a lending assistance program, $3 million for 'local priority housing and foreclosure-related initiatives', and to lend $425 million for home buying in the city over five years.",
+              "outcome": "settlement announced; the city will dismiss its 2008 lawsuit. The release does not say the bank admitted the claims",
+              "flows": [],
+              "source_title": "Mayor Rawlings-Blake, Department of Justice Announce Settlement with Wells Fargo to Resolve Fair Lending Claims (City of Baltimore, 12 July 2012)",
+              "source_url": "https://mayor.baltimorecity.gov/node/1379",
+              "source_type": "government",
+              "accessed": "2026-12-18"
             }
           ],
           "signs": [
@@ -7450,6 +7526,25 @@
               "source_type": "regulator",
               "flows": [],
               "accessed": "2026-12-18"
+            },
+            {
+              "name": "Central Bank of Ireland enforcement action against Bank of Ireland",
+              "year": 2022,
+              "country": "IRL",
+              "place": "Dublin, Ireland",
+              "lat": 53.3494,
+              "lon": -6.2606,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "retail bank",
+              "what_happened": "The regulator said the bank's failings affected almost 16,000 tracker mortgage accounts between August 2004 and June 2022 and led to the loss of 50 properties, including 25 family homes. The bank had already paid more than 186.4 million euros to affected customers. The fine was first set at 143.6 million euros and cut by 30% under a settlement scheme.",
+              "outcome": "reprimanded and fined a record 100.5 million euros; the bank 'has admitted in full to 81 separate regulatory breaches'",
+              "flows": [],
+              "source_title": "Record €100m fine for BoI over tracker failings (Law Society Gazette, September 2022)",
+              "source_url": "https://www.lawsociety.ie/gazette/top-stories/2022/september/record-100m-fine-for-boi-over-tracker-failings/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
             }
           ],
           "signs": [
@@ -7513,6 +7608,105 @@
             "Sale prices close to market value point away from this reason; transfers for $1 or for only the tax owed point toward it",
             "A court ruling, audit or regulator finding that names who planned it would confirm it; without one it stays a suspicion"
           ]
+        },
+        {
+          "id": "B032-r9",
+          "short": "Investors bought the overdue loans in bulk",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Investors bought many overdue home loans at auction, and repossess homes to get money back from the loans they bought.",
+          "how_it_works": "A lender or a government insurer can sell overdue loans in batches instead of handling each one. In the United States, the Federal Housing Administration (FHA) insures home loans. From 2010 to 2016 it auctioned about 111,000 defaulted loans to private buyers, to limit its own losses. The buyer then decides whether to change the loan or repossess. The US Government Accountability Office found that sold loans were more likely to end in foreclosure than similar loans that were not sold, though loans sold in 2016 did better. When a batch holds many loans from one area, one buyer's choices show up across that area.",
+          "cases": [
+            {
+              "name": "GAO review of FHA's Distressed Asset Stabilization Program",
+              "year": 2019,
+              "country": "USA",
+              "place": "Washington, D.C. (Federal Housing Administration; national program)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "government mortgage insurer and private loan purchasers",
+              "what_happened": "In fiscal years 2010 to 2016 the FHA auctioned about 111,000 defaulted loans to private purchasers. The auditors found sold loans 'were more likely to experience foreclosure than comparable unsold defaulted loans', while some purchasers' loans had better chances of avoiding foreclosure and loans sold in 2016 were less likely to be foreclosed than unsold ones. About 3% of the loans sold were not eligible for sale.",
+              "outcome": "audit report published with recommendations (no legal action)",
+              "flows": [],
+              "source_title": "Federal Housing Administration: Improved Procedures and Assessment Could Increase Efficiency and Effectiveness of Loan Sales (GAO-19-228)",
+              "source_url": "https://www.gao.gov/products/gao-19-228",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Letters say the loan was sold or transferred to a company the owner never dealt with",
+            "The new loan owner is an investment fund or trust, not a bank",
+            "Many neighbours got the same kind of transfer letter around the same time",
+            "The original loans were government-insured"
+          ]
+        },
+        {
+          "id": "B032-r10",
+          "short": "Tax bills based on too-high home values (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some homeowners and researchers say a city valued homes too high for tax, so owners could not pay the bills and the county took the homes.",
+          "how_it_works": "Property tax is based on what officials say a home is worth. If that figure is too high, the bill is too high, and unpaid bills can end in tax foreclosure. In Detroit, a law professor's analysis reported that from 2009 to 2015 between 55% and 85% of properties were assessed at more than 50% of fair market value, the limit she cites from Michigan's constitution. Homeowners sued Wayne County. In 2017 the Michigan Court of Appeals ruled only that the Michigan Tax Tribunal was the place for such a claim, so no court ruled on the over-valuing claim in that case. In a separate case about late 2017 assessment notices, the City of Detroit said in 2026 that the late mailing did not give many owners enough notice of how to appeal.",
+          "cases": [
+            {
+              "name": "Detroit homeowners' tax foreclosure lawsuit against Wayne County",
+              "year": 2017,
+              "country": "USA",
+              "place": "Detroit, Michigan",
+              "lat": 42.3316,
+              "lon": -83.0466,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "county and city tax authorities",
+              "what_happened": "The ACLU, the NAACP Legal Defense Fund and a law firm sued for Detroit homeowners, alleging that homes were over-assessed and owners were pushed into tax foreclosure, hitting African-American owners hardest. The Michigan Court of Appeals agreed with the lower court that 'the Michigan Tax Tribunal has exclusive jurisdiction in that matter'. A law professor not in the case said: 'The case was never heard on the merits.'",
+              "outcome": "appeals court affirmed the dismissal for lack of jurisdiction; no finding on whether homes were over-assessed",
+              "flows": [],
+              "source_title": "Court of Appeals rules against ACLU in Detroit tax foreclosure case (Michigan Public, 22 September 2017)",
+              "source_url": "https://www.michiganpublic.org/news/2017-09-22/court-of-appeals-rules-against-aclu-in-detroit-tax-foreclosure-case",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "City of Detroit statement on the late 2017 assessment notices lawsuit",
+              "year": 2026,
+              "country": "USA",
+              "place": "Detroit, Michigan",
+              "lat": 42.3316,
+              "lon": -83.0466,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city government",
+              "what_happened": "Detroit reappraised over 260,000 homes in 2016. It mailed the 2017 assessment notices on 14 February 2017, four days before the deadline to appeal. The city's release says a federal appeals court let a due process lawsuit go ahead, and the city acknowledges the late mailing did not give many homeowners adequate notice of their appeal options. This case is about notice of appeal rights, not about over-assessment in 2010-2016 or about foreclosures.",
+              "outcome": "the city announced the lawsuit was resolved; the release gives no settlement amount",
+              "flows": [],
+              "source_title": "Assessment Suit Settlement Press Release (City of Detroit, 20 February 2026)",
+              "source_url": "https://detroitmi.gov/sites/detroitmi.localhost/files/2026-03/Assessment%20Suit%20Settlement%20Press%20Release.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The taxable value on the bill is far above what similar homes nearby sell for",
+            "The notices come from the county treasurer, not a bank",
+            "Low-priced homes are taxed at a higher share of their value than expensive ones",
+            "Assessment notices arrive too late to appeal"
+          ],
+          "rules_out": [
+            "Compare the assessed value on tax bills with recent sale prices of similar homes: values in line with the legal limit point away from this reason",
+            "A tax tribunal or court ruling that homes were over-assessed would confirm it; the 2017 appeals ruling was only about which body hears the claim",
+            "If foreclosed owners had not appealed and were also behind for other reasons, such as lost income, ordinary causes may explain it",
+            "Check whether the city has since reappraised homes and whether bills fell afterwards"
+          ]
         }
       ],
       "related": [
@@ -7560,7 +7754,10 @@
         "house flippers keep calling my parents",
         "are we buy houses people scammers",
         "why would someone want to buy our house off-market",
-        "lowball offer on my nan's house"
+        "lowball offer on my nan's house",
+        "estate agent letter says buyer wants a house on our road",
+        "real estate agent keeps leaving notes in our letterbox",
+        "why are investors buying houses in my neighborhood to rent"
       ],
       "actors": [
         "house flippers",
@@ -7572,7 +7769,10 @@
         "land developers and investor groups",
         "consumer protection regulators",
         "state attorneys general",
-        "city councils"
+        "city councils",
+        "private home buyers",
+        "real estate agents seeking listings",
+        "single-family rental investors"
       ],
       "typical_branches": [
         "agency-regulator",
@@ -7671,6 +7871,25 @@
               "source_title": "The Ugly Truth Behind 'We Buy Ugly Houses' (ProPublica)",
               "source_url": "https://www.propublica.org/article/ugly-truth-behind-we-buy-ugly-houses",
               "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Unlicensed 'wholesalers' making cash offers in Vancouver",
+              "year": 2016,
+              "country": "CAN",
+              "place": "Vancouver, British Columbia",
+              "lat": 49.2609,
+              "lon": -123.114,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "unlicensed property wholesalers",
+              "what_happened": "A news report described unlicensed wholesalers making unsolicited cash offers to homeowners, promising a sale in 24 hours with no fees. The wholesaler then assigned the contract to an investor and collected a fee of about 10 per cent. British Columbia's superintendent of real estate said: 'You should be wary of that type of approach.'",
+              "outcome": "no charges or fines reported; the superintendent said her office had shut down some individuals and that its investigations depend on complaints",
+              "source_title": "Controversial real estate sales tactic causes concern in Vancouver (Global News)",
+              "source_url": "https://globalnews.ca/news/2568926/controversial-real-estate-sales-tactic-causes-concern-in-vancouver",
+              "source_type": "news report",
               "flows": [],
               "accessed": "2026-12-18"
             }
@@ -7910,6 +8129,44 @@
               "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements",
               "source_type": "government",
               "accessed": "2026-12-18"
+            },
+            {
+              "name": "Pennsylvania Attorney General v. MV Realty",
+              "year": 2026,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania (Philadelphia Court of Common Pleas)",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "real estate brokerage",
+              "what_happened": "The state sued in 2022, alleging the company misled consumers about its Homeowner Benefit Program and placed mortgage liens on homes without owners' knowledge. Owners got a one-time payment for 40-year exclusive listing rights, with an early termination fee of 3 percent of the home's value. More than 1,300 mortgages were recorded in Pennsylvania.",
+              "outcome": "settlement announced April 16, 2026 as a Consent Petition for Final Judgment, 'pending approval of the Court': all agreements null and void, $645,595 in partial restitution, a $1,663,000 civil penalty, and a permanent bar on buying or selling Pennsylvania residential real estate",
+              "source_title": "Attorney General Sunday Secures Settlement with MV Realty Over Misleading Homeowner Benefit Program; Company to Terminate All Pennsylvania Mortgages",
+              "source_url": "https://www.attorneygeneral.gov/taking-action/attorney-general-sunday-secures-settlement-with-mv-realty-over-misleading-homeowner-benefit-program-company-to-terminate-all-pennsylvania-mortgages/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Minnesota Attorney General v. MV Realty",
+              "year": 2025,
+              "country": "USA",
+              "place": "Minnesota (consent judgment filed in Ramsey County)",
+              "lat": 45.9897,
+              "lon": -94.6113,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "real estate brokerage",
+              "what_happened": "The attorney general said owners took cash up front and signed 40-year agreements, binding on heirs, with a fee of 3% of the home's value for using another agent. The office said the pitch was verbal and owners first saw the dense contract when a notary arrived for signing. The company then recorded notices on property titles.",
+              "outcome": "consent judgment filed March 25, 2025: the company must rescind agreements still in effect and have them declared null and void, is permanently banned from doing business in Minnesota, and must pay restitution to eligible people; one officer must pay $10,000",
+              "source_title": "Attorney General Ellison wins relief for Minnesotans deceived by MV Realty",
+              "source_url": "https://www.ag.state.mn.us/Office/Communications/2025/03/25_MVRealty.asp",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
             }
           ],
           "signs": [
@@ -7961,6 +8218,193 @@
             "Points to inside knowledge: public records show the purchases began shortly before a rezoning or public project was announced and the buyer is linked to someone who knew",
             "Rules it out: the same letter goes to whole ZIP codes or cities, which fits ordinary mass marketing by flippers and wholesalers",
             "Rules it out: an official review ends with no finding, or the buyer's identity and funding are disclosed and match its stated purpose"
+          ]
+        },
+        {
+          "id": "B033-r9",
+          "short": "Too few homes listed for sale",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Buyers and agents cannot find enough homes on the market in the area they want, so they ask owners directly whether they would sell.",
+          "how_it_works": "When few homes are advertised, a buyer who wants one street or estate may write to every house on it. In north Dublin a couple wrote to every house on one street, got two replies and bought one of the homes. Agents do the same to find sellers, because they earn nothing without homes to sell. In 2022 Guardian Australia reported agents sending handwritten notes and knocking on doors to 'hunt for sellers'; one owner in Shepparton, Victoria, got three similar notes.",
+          "cases": [
+            {
+              "name": "Dublin house-hunters writing to every home on a street",
+              "year": 2013,
+              "country": "IRL",
+              "place": "Dublin, Ireland",
+              "lat": 53.3494,
+              "lon": -6.2606,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "private home buyers",
+              "what_happened": "The Irish Times property editor wrote that supply was 'still restricted' in the area where she was looking, and that friends suggested dropping letters to houses there. She described a north Dublin couple who wrote to every house on one street, got two responses and bought one of the properties. Another buyer wrote to a landlord in their estate after being outbid elsewhere.",
+              "outcome": "newspaper column published; no legal action involved",
+              "source_title": "Is a letter-drop the answer to finding the right house? (The Irish Times)",
+              "source_url": "https://www.irishtimes.com/life-and-style/homes-and-property/is-a-letter-drop-the-answer-to-finding-the-right-house-1.1402991",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Australian agents sending notes and door-knocking to find sellers",
+              "year": 2022,
+              "country": "AUS",
+              "place": "Shepparton, Victoria",
+              "lat": -36.3832,
+              "lon": 145.3989,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "real estate agents",
+              "what_happened": "Guardian Australia reported that 'amid falling house prices and interest rate rises, agents are turning to increasingly frenzied measures to hunt for sellers', including handwritten notes and door-knocking. A homeowner in Shepparton said that when she got a third similar note it felt 'creepy'.",
+              "outcome": "news report published; no legal action involved",
+              "source_title": "Handwritten notes, door-knocking, recipes: real estate agents turn desperate across Australia (Guardian Australia, reposted by inkl)",
+              "source_url": "https://inkl.com/news/handwritten-notes-door-knocking-recipes-real-estate-agents-turn-desperate-across-australia",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Few 'for sale' signs or listings in your area compared with normal",
+            "The letter comes from a named family or a named local estate agent",
+            "The letter says a buyer wants this particular street or school area",
+            "It asks whether you might sell, without naming a price or pushing a contract"
+          ]
+        },
+        {
+          "id": "B033-r10",
+          "short": "Investors collecting homes in chosen neighbourhoods",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The buyer is an investor that wants more homes in particular neighbourhoods, often to rent them out, and those neighbourhoods fit what it is looking for.",
+          "how_it_works": "Investors pick areas where homes are cheap compared with the rent they can charge. A 2022 report on Philadelphia, Jacksonville and Richmond found investors bought between 19.3% and about a quarter of homes sold, most of all in neighbourhoods with low prices and high vacancy, and said they 'may target low-information homeowners with offers of quick cash without inspections'. In metro Atlanta, a newspaper analysis found owners of 50 or more homes had gathered more than 65,000 houses in 11 counties since 2012, including nearly 8% of homes in one ZIP code against 0.2% in the one next to it. A US government review said large investors began by bulk-buying foreclosed homes and later moved to smaller purchases, mostly in Sunbelt cities.",
+          "cases": [
+            {
+              "name": "Report on investor home purchases in Philadelphia, Jacksonville and Richmond",
+              "year": 2022,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania (one of three cities studied)",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "investors buying single-family homes",
+              "what_happened": "Researchers from Drexel University's Nowak Lab, Reinvestment Fund and Accelerator for America found investor purchases in 2020-2021 'ranged from 19.3% of sales in Richmond, VA to about a quarter of all sales in Philadelphia'. In the most distressed neighbourhoods, 'more than 1 in 5 homes sold go from homeowners to investors'. The report said investors 'may target low-information homeowners with offers of quick cash without inspections' and that technology lets them target neighbourhoods from other cities.",
+              "outcome": "report published September 2022 (observational study, no legal action)",
+              "source_title": "Investor Home Purchases and the Rising Threat to Owners and Renters: Tales from 3 Cities (Nowak Metro Finance Lab, Drexel University)",
+              "source_url": "https://drexel.edu/nowak-lab/publications/reports/investor-home-purchases/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Atlanta Journal-Constitution analysis of investor purchases by ZIP code",
+              "year": 2023,
+              "country": "USA",
+              "place": "Atlanta, Georgia (11-county metro area)",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "large single-family rental investors",
+              "what_happened": "Reporters found bulk buyers owning 50 or more homes 'have accumulated more than 65,000 single-family homes in 11 counties since 2012'. Wall Street firms acquired nearly 8% of homes in ZIP code 30032, where the median value was about $170,000, against 0.2% in neighbouring 30033. The article describes cash offers on homes already listed for sale; it does not describe letters or calls to owners who had not listed.",
+              "outcome": "investigation published; the National Rental Home Council said its members' activity has 'zero to do with the race or ethnicity' of residents in the areas where they buy",
+              "source_title": "American Dream For Rent: Investors zero in on Black neighborhoods (The Atlanta Journal-Constitution)",
+              "source_url": "https://www.ajc.com/news/american-dream-for-rent-investors-zero-in-on-black-neighborhoods/IHOIGEISJND67BA4GJF33UO7UU/",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "GAO review of institutional investment in single-family rental homes",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "institutional investors",
+              "what_happened": "The US Government Accountability Office said no investor owned 1,000 or more single-family rentals in late 2011, and that by 2015 institutional investors together owned an estimated 170,000-300,000 homes. They were concentrated in southern states, especially Sunbelt cities. They first bought foreclosed homes in bulk, then shifted to smaller purchases, mergers and building homes to rent. The summary does not mention unsolicited offers to owners.",
+              "outcome": "report published (GAO-24-106643); it said studies found investors may have helped raise home prices and rents, and that effects on homeownership and tenants were unclear",
+              "source_title": "Rental Housing: Information on Institutional Investment in Single-Family Homes (GAO-24-106643)",
+              "source_url": "https://www.gao.gov/products/gao-24-106643",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Offers arrive mostly in neighbourhoods with lower prices than nearby areas",
+            "Homes that sell on your street come back as rentals instead of being lived in by the buyer",
+            "Property records show the same company names, often LLCs, buying many homes nearby",
+            "The buyer offers cash and says it does not need an inspection"
+          ]
+        },
+        {
+          "id": "B033-r11",
+          "short": "Repeated contact until some owners give in",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Brokers and home-buying companies only earn when an owner sells, so some keep contacting the same owners again and again.",
+          "how_it_works": "One letter is easy to ignore. Repeated mail, calls and visits wear some owners down, and regulators have treated that as a harm in itself. New York State lets its Department of State set up 'cease and desist zones' to address 'aggressive real estate solicitation'; inside a zone, brokers and companies that regularly buy homes may not solicit any owner on the state's list, by mail, in person or by items left at the home. In British Columbia, the real estate regulator said it had complaints about marketing 'that appear to target vulnerable consumers', including 'unsolicited and intrusive phone calls or visits'.",
+          "cases": [
+            {
+              "name": "New York State cease and desist zone in Brooklyn",
+              "year": 2023,
+              "country": "USA",
+              "place": "Brooklyn (Kings County, Community Board 17), New York",
+              "lat": 40.6526,
+              "lon": -73.9497,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "real estate brokers and home-buying companies",
+              "what_happened": "A notice published in the State Register on June 28, 2023 set up a zone in part of Brooklyn. The rule 'prohibits the solicitation of a real estate listing from any homeowner whose name appears' on the Department of State's list. Solicitation covers attempts to buy, rent or get a listing, and investment and management companies that regularly buy properties are covered.",
+              "outcome": "zone in effect; the page does not state penalties",
+              "source_title": "Cease and Desist Zones (New York Department of State)",
+              "source_url": "https://dos.ny.gov/cease-and-desist-zones",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "British Columbia regulator notice on aggressive real estate marketing",
+              "year": 2017,
+              "country": "CAN",
+              "place": "British Columbia",
+              "lat": 55.0013,
+              "lon": -125.0024,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "licensed real estate agents",
+              "what_happened": "The Real Estate Council of British Columbia said it had received complaints 'about advertising and marketing techniques that appear to target vulnerable consumers'. It described 'unwelcome flyers, or unsolicited and intrusive phone calls or visits from a real estate agent' and told owners how to complain.",
+              "outcome": "consumer notice published November 14, 2017; it lists possible penalties for agents (a fine, suspension, reprimand or licence cancellation) and reports no specific action",
+              "source_title": "Consumer Notice: Aggressive Marketing - Be Aware, Be Protected (BC Financial Services Authority)",
+              "source_url": "https://www.bcfsa.ca/about-us/news/consumer-alert/consumer-notice-aggressive-marketing-be-aware-be-protected",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The same company or agent contacts you many times after you said no",
+            "Contact comes several ways at once: post, texts, calls and visits",
+            "Many neighbours, especially older ones, report the same thing",
+            "Your area has a do-not-solicit or cease-and-desist list that owners can join"
           ]
         }
       ],
@@ -8022,7 +8466,9 @@
         "outside buyer of an heir's share",
         "long-term occupier",
         "former government official",
-        "court"
+        "court",
+        "investor or developer",
+        "national ministry running a land records programme"
       ],
       "typical_branches": [
         "agency-regulator",
@@ -8111,6 +8557,25 @@
               "source_url": "https://www.gov.uk/squatting-law/squatters-rights-to-property",
               "source_type": "government",
               "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Reels family land on Silver Dollar Road",
+              "year": 2019,
+              "country": "USA",
+              "place": "Carteret County, North Carolina",
+              "lat": 34.8497,
+              "lon": -76.5931,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "relative claiming long occupation, then a development company",
+              "what_happened": "A 65-acre tract passed to the heirs of Mitchell Reels, who died in 1970 without a will. In 1978 a relative claimed the riverfront through adverse possession under North Carolina's Torrens Act and was granted a little over 13 acres. He sold to developers, and Adams Creek Associates bought the plot in 1986. The family missed the one-year window to appeal by about two years.",
+              "outcome": "judges ruled the family had waited too long to contest the Torrens decision; two brothers who stayed on the land were found in civil contempt and jailed in March 2011, and were released in February 2019",
+              "flows": [],
+              "source_title": "Kicked Off the Land: Why So Many Black Families Are Losing Their Property (ProPublica, with The New Yorker)",
+              "source_url": "https://features.propublica.org/black-land-loss/heirs-property-rights-why-black-families-lose-land-south",
+              "source_type": "investigative report",
               "accessed": "2026-12-18"
             }
           ],
@@ -8253,6 +8718,25 @@
               "source_url": "https://hmlandregistry.blog.gov.uk/2025/09/17/the-true-picture-of-property-fraud-in-england-and-wales",
               "source_type": "government",
               "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. Macangelo Tillman",
+              "year": 2025,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "individual fraudster",
+              "what_happened": "Federal prosecutors said Tillman had false deeds recorded with the city for properties that were due to go to sheriff's sales, moving ownership to himself or associates. Some homes were rented out and others were sold to buyers who did not know how they had been obtained. The victims were the City of Philadelphia and 11 homeowners or their heirs. The FBI and the Philadelphia Office of the Inspector General investigated.",
+              "outcome": "pleaded guilty to five counts of wire fraud in March 2025; sentenced to 72 months in prison, three years of supervised release and more than $150,000 in restitution",
+              "flows": [],
+              "source_title": "City Man Who Fraudulently Obtained Titles to Multiple Philadelphia Properties Sentenced (US Attorney's Office, Eastern District of Pennsylvania)",
+              "source_url": "https://www.justice.gov/usao-edpa/pr/city-man-who-fraudulently-obtained-titles-multiple-philadelphia-properties-sentenced",
+              "source_type": "government",
               "accessed": "2026-12-18"
             }
           ],
@@ -8451,6 +8935,167 @@
             "Ruled out if the sale papers were signed by a real co-owner, an executor or someone holding a valid power of attorney",
             "Travel records showing the owner was abroad on the signing date support the suspicion but do not prove who did it"
           ]
+        },
+        {
+          "id": "B034-r10",
+          "short": "Government wants land that can be borrowed against",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government is giving every plot a formal record so that land can be used for bank loans, sold more easily and planned around, which rewrites old or informal records.",
+          "how_it_works": "India's SVAMITVA scheme maps the lived-in parts of villages by drone and gives owners a property card. The government lists the aims as a 'Record of Rights' for owners, letting them turn property into money, helping them get bank loans, fewer disputes and better village planning. By January 2025 drones had flown over 3,17,715 villages (in Indian numbering, about 318,000) and the government valued the surveyed land at Rs 132 lakh crore. A second programme has computerised about 95% of rural land records. When millions of records are created or moved onto computers at once, the name on a new record may not match what a family expected.",
+          "cases": [
+            {
+              "name": "SVAMITVA village property cards",
+              "year": 2025,
+              "country": "IND",
+              "place": "India",
+              "lat": 22.3511,
+              "lon": 78.6677,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national ministry",
+              "what_happened": "The Ministry of Panchayati Raj said 65 lakh (6.5 million) property cards were handed out on 18 January 2025 in more than 50,000 villages across 10 states and 2 union territories. Drone surveys were done in 3,17,715 of 3,46,187 notified villages (92%), and nearly 2.25 crore (22.5 million) cards had been prepared. Stated aims include helping owners get bank loans and reducing property disputes.",
+              "outcome": "government programme in progress (official fact sheet, no legal action)",
+              "flows": [],
+              "source_title": "Empowering Rural India with Legal Land Ownership (Ministry of Panchayati Raj, via Press Information Bureau)",
+              "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jan/doc2025118486901.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Digital India Land Records Modernization Programme",
+              "year": 2024,
+              "country": "IND",
+              "place": "India",
+              "lat": 22.3511,
+              "lon": 78.6677,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national ministry",
+              "what_happened": "The Ministry of Rural Development said about 95% of rural land records had been computerised, covering over 6.26 lakh (626,000) villages, and 68.02% of cadastral maps had been digitised. Each land parcel gets a 14-digit ID number, in use in 29 states and union territories. The stated goal is 'a modern and transparent land records management system' that cuts disputes and prevents fraudulent transactions.",
+              "outcome": "government programme extended until 2025-26 (official press release, no legal action)",
+              "flows": [],
+              "source_title": "95% of Land Records in Rural India Digitized (Ministry of Rural Development, Press Information Bureau)",
+              "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2068408",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Drones or survey teams mapped the village or neighbourhood",
+            "Owners were given new property cards or plot ID numbers",
+            "Records moved from paper books to an online portal",
+            "Many households got new documents at the same time"
+          ],
+          "rules_out": [
+            "The land or revenue office can say whether your area was covered by a digitisation or property card programme, and when",
+            "If only your plot changed and no programme was running, this reason does not fit"
+          ]
+        },
+        {
+          "id": "B034-r11",
+          "short": "Investor bought one share to get the whole plot",
+          "band": 2,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A company or speculator bought one relative's share of family land because owning any share lets it ask a court to order the whole plot sold.",
+          "how_it_works": "When land is passed down without a will, every heir owns a share of the whole. ProPublica reported that 'just one heir or speculator, no matter how minute his share, can force the sale of an entire plot through the courts'. Buying one share can cost far less than buying the land outright. In one family's case a firm asked a court for a sale in 2008; the 170 acres sold for $1.4 million in 2016 and one heir received $30,000. In another, a company bought four heirs' interests in an 18-acre Virginia farm in 2015 and filed for partition while the other heirs still held 61%.",
+          "cases": [
+            {
+              "name": "ProPublica investigation of partition sales of heirs' property",
+              "year": 2019,
+              "country": "USA",
+              "place": "Carteret County, North Carolina",
+              "lat": 34.8497,
+              "lon": -76.5931,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "speculators and development firms",
+              "what_happened": "Reporters found that 42% of partition cases in Carteret County over the previous decade involved Black families, although Black residents are about 6% of the population. The report describes a firm that petitioned for the sale of one family's 170 acres in 2008; the land sold for $1.4 million in 2016 and heir Billy Freeman received $30,000.",
+              "outcome": "investigative report published (the sales described were ordered by courts under partition law)",
+              "flows": [],
+              "source_title": "Kicked Off the Land: Why So Many Black Families Are Losing Their Property (ProPublica, with The New Yorker)",
+              "source_url": "https://features.propublica.org/black-land-loss/heirs-property-rights-why-black-families-lose-land-south",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A company or stranger recently bought the share of one cousin, aunt or uncle",
+            "The buyer then filed a court case asking for the land to be divided or sold",
+            "The land is near water, a growing town or new development",
+            "Relatives were offered small sums for their shares"
+          ],
+          "rules_out": [
+            "Deed records will show whether an outsider bought a relative's share shortly before a partition case was filed",
+            "If the partition case was filed by a family member who wants to keep the land, this reason does not fit"
+          ]
+        },
+        {
+          "id": "B034-r12",
+          "short": "A mistake or old entry in the official record",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The land registry made a mistake or left something out when it wrote or copied the record, and nobody meant to change who owns the land.",
+          "how_it_works": "Registries handle millions of records, and some entries or maps end up wrong. In England and Wales, HM Land Registry paid £1,623,932 on 745 compensation claims in 2024-25. Of those, 119 claims were for errors in or omissions from register entries and 62 were about the extent of registered titles, against 4 for fraud and forgery. The registry says anyone can ask for an error to be corrected and that it treats such requests as a priority, with an estimated 20 working days when it can make the correction.",
+          "cases": [
+            {
+              "name": "HM Land Registry compensation claims by cause, 2024-25",
+              "year": 2025,
+              "country": "GBR",
+              "place": "England, United Kingdom",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national land registry",
+              "what_happened": "HM Land Registry's annual report shows it paid £1,623,932 for 745 indemnity claims in 2024-25. There were 119 claims for errors in or omissions from register entries, 62 about the extent of registered titles, 224 for lost documents or administrative errors and 4 for fraud and forgery.",
+              "outcome": "annual report and accounts published (compensation paid under the registry's statutory indemnity scheme; no legal action)",
+              "flows": [],
+              "source_title": "HM Land Registry Annual Report and Accounts 2024 to 2025: Appendices (Appendix D, indemnity fund)",
+              "source_url": "https://www.gov.uk/government/publications/hm-land-registry-annual-report-and-accounts-2024-to-2025/appendices",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "HM Land Registry guidance on reporting an error",
+              "year": 2026,
+              "country": "GBR",
+              "place": "England, United Kingdom",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national land registry",
+              "what_happened": "The registry's guidance tells people how to report 'something wrong with an entry in the register, title plan or copy document'. It says 'Anyone can ask for an error to be corrected', that it treats all such requests as a priority, and that the estimated time is 20 working days when it can correct the error.",
+              "outcome": "official guidance (not a court case)",
+              "flows": [],
+              "source_title": "HM Land Registry: how to report an error (GOV.UK)",
+              "source_url": "https://www.gov.uk/guidance/hm-land-registry-how-to-report-an-error",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The change is small, such as a misspelt name, a wrong plot number or a boundary line drawn slightly off",
+            "The wrong entry appeared after the record was copied, digitised or updated for another reason",
+            "No sale, loan or new occupier has appeared on the land",
+            "The registry accepts the problem and offers a correction process"
+          ],
+          "rules_out": [
+            "Ask the registry for the history of the entry; a mistake shows no sale deed or application behind the change",
+            "A recorded transfer with a signature the family says is not theirs points to fraud, not a mistake"
+          ]
         }
       ],
       "related": [
@@ -8464,19 +9109,925 @@
       "id": "B035",
       "number": 35,
       "domain": "B",
+      "draft_number": 35,
       "title": "Public land sold or leased to companies",
       "question": "Why is public land being sold or leased to companies?",
-      "draft_number": 35,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Land owned by the public, such as city lots, forest and range land, old airports or military sites, is sold or leased to private companies for building, mining, drilling, grazing or logging. Reasons range from raising money for schools to bribes paid to the official in charge.",
+      "search_phrases": [
+        "why is the government selling public land",
+        "why is public land being leased to companies",
+        "why are they selling the park land to a developer",
+        "why is the city selling land to a company",
+        "why did the council sell off land",
+        "council selling land to developers",
+        "why is crown land being sold",
+        "why are oil companies allowed to drill on public land",
+        "why can ranchers graze cattle on public land so cheap",
+        "who gets the money from public land leases",
+        "government sold land for $1",
+        "city gave land to a company for free",
+        "why is a data center being built on public land",
+        "why is a mine allowed on national forest land",
+        "public land sell off",
+        "state land sold to private company",
+        "school trust land lease what is it",
+        "why is the old airport being sold to a developer",
+        "why is the old army base being sold",
+        "land swap between government and mining company",
+        "is it legal to sell public land",
+        "did someone get paid off to sell public land",
+        "public land sold cheap to a politician's friend",
+        "land grabbing by government officials",
+        "privatisation of public land why",
+        "why is the government flogging off land",
+        "why are they logging in the state forest",
+        "sacred land given to mining company why"
+      ],
+      "actors": [
+        "national land agency",
+        "state land board",
+        "city or county council",
+        "state development agency",
+        "privatisation fund",
+        "minister or senior official",
+        "oil, gas, coal or mining company",
+        "rancher or grazing permit holder",
+        "property developer",
+        "agribusiness company",
+        "auditor",
+        "court"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "legislative",
+        "judicial"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "city-municipal"
+      ],
+      "reasons": [
+        {
+          "id": "B035-r1",
+          "short": "Lease income pays for schools and budgets",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government leases the land because the rent and royalties pay for schools and other public services.",
+          "how_it_works": "Some public land is held in trust for schools. Companies pay to drill, mine or graze on it, and the money goes into a fund. In North Dakota, oil and gas royalties on state-owned mineral acres reached $522.5 million in the year ending June 30, 2023, and nearly $500 million was going to K-12 schools from the Common Schools Trust Fund over two years. The state says this eases pressure on property taxes.",
+          "cases": [
+            {
+              "name": "North Dakota trust lands oil and gas royalties",
+              "year": 2023,
+              "country": "USA",
+              "place": "North Dakota",
+              "lat": 47.6201,
+              "lon": -100.5407,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state land board",
+              "what_happened": "The state Land Board reported a record $522.5 million in oil and gas royalties on state-owned mineral acres for the year ending June 30, 2023, up from $457 million the year before. Nearly $500 million was being distributed to K-12 schools from the Common Schools Trust Fund in the two-year budget period.",
+              "outcome": "record royalty revenue reported (no legal action)",
+              "flows": [],
+              "source_title": "State-Owned Trust Lands Generate Record $522M in Oil and Gas Royalty Revenues in Fiscal Year Ending June 30, 2023",
+              "source_url": "https://www.land.nd.gov/news/state-owned-trust-lands-generate-record-522m-oil-and-gas-royalty-revenues-fiscal-year-ending",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The land is labelled trust land, school land or state land",
+            "A land board or land office publishes yearly figures on lease income",
+            "Leases are sold at public auctions with posted results",
+            "School budgets list money from a land trust fund"
+          ]
+        },
+        {
+          "id": "B035-r2",
+          "short": "Unused land sold for cash and new homes",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government sells land it no longer uses so it can spend the money on services and get homes built on the site.",
+          "how_it_works": "Governments own old offices, depots, bases and empty lots. The UK government valued its land and property at 179 billion pounds in 2016-17. It set a target to raise 5 billion pounds from surplus land and property between 2015 and 2020, and to release land for at least 160,000 homes in England in the same years. Its stated reason is that it sells assets that no longer serve a public purpose, or that private owners could use more efficiently.",
+          "cases": [
+            {
+              "name": "UK government land disposal strategy and Public Land for Housing Programme",
+              "year": 2019,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.265,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "central government departments",
+              "what_happened": "The National Audit Office investigated the government's plan to raise 5 billion pounds from surplus public land and property across the UK between 2015 and 2020, and to release land for at least 160,000 homes in England over the same period.",
+              "outcome": "investigation report published 2 May 2019 (no legal action)",
+              "flows": [],
+              "source_title": "Investigation into the government's land disposal strategy and programmes (National Audit Office, HC 2138)",
+              "source_url": "https://www.nao.org.uk/reports/investigation-into-the-governments-land-disposal-strategy/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The site has been empty or closed for years",
+            "Officials call the land surplus",
+            "The sale is announced with a number of homes planned for the site",
+            "The sale is part of a published programme with money targets"
+          ]
+        },
+        {
+          "id": "B035-r3",
+          "short": "Cheap or large land deals to attract investment",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government sells land, sometimes far below its value, because it wants a company to invest and create jobs there.",
+          "how_it_works": "Officials treat the land as a tool to bring in building projects. Greece's privatisation fund sold the old Athens airport site for 915 million euros to a developer that must invest about 5 billion euros in the first period, and the fund says the project will create 70,000 jobs when finished. In New York State, a development agency sold seven properties for a total of $3 after buying them for $1.36 million. The state auditor said the agency cited job creation but gave no number or type of jobs.",
+          "cases": [
+            {
+              "name": "Sale of the former Hellinikon airport site",
+              "year": 2021,
+              "country": "GRC",
+              "place": "Hellinikon (Elliniko), Attica",
+              "lat": 37.8926,
+              "lon": 23.7471,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "state privatisation fund",
+              "what_happened": "Greece's asset development fund (HRADF) sold the company holding the 6.2 million square metre former airport site and nearby coast to a subsidiary of Lamda Development for 915 million euros. The first 300 million euros was paid at financial closing on 25 June 2021. The fund says total investment will be 8 billion euros, with about 10,000 jobs during construction and 70,000 when complete.",
+              "outcome": "financial closing completed on 25 June 2021 (no legal action)",
+              "flows": [],
+              "source_title": "Hellinikon (Growthfund / HRADF project page)",
+              "source_url": "https://growthfund.gr/en/project/hellinikon/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "New York State audit of Empire State Development property sales",
+              "year": 2024,
+              "country": "USA",
+              "place": "Niagara Falls, New York",
+              "lat": 43.0848,
+              "lon": -79.0702,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "state development agency",
+              "what_happened": "The State Comptroller audited 14 property disposals from April 2019 to May 2023. Ten were sold or transferred below market value. A Niagara subsidiary sold seven properties for a total of $3 after buying them for $1.36 million.",
+              "outcome": "audit found the 10 below-market deals generally complied with the law, but the seven Niagara disposals lacked detail on expected economic benefits compared to value received",
+              "flows": [],
+              "source_title": "DiNapoli Audit: ESD Needs to Increase Transparency of Its Real Estate Holdings and Sales of Properties Below Fair Market Value",
+              "source_url": "https://www.osc.ny.gov/press/releases/2024/08/dinapoli-audit-esd-needs-increase-transparency-its-real-estate-holdings-and-sales-properties-below",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The sale price is far below what the government paid or what nearby land sells for",
+            "Officials talk about jobs and investment more than the price",
+            "The buyer has to promise to build or invest by a set date",
+            "A development agency or privatisation fund handles the sale, not the usual land office"
+          ]
+        },
+        {
+          "id": "B035-r4",
+          "short": "Old rules keep prices low for ranching and mining",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government leases the land cheaply because old laws and weak pricing methods set the fees, and industries that depend on them resist change.",
+          "how_it_works": "US federal grazing fees follow a 1978 formula with a floor set in 1986. In 2019 the fee was $1.35 per animal per month, while private land in 16 western states averaged $23.40 in 2017. In 2017 the Bureau of Land Management collected $18.3 million in grazing fees and spent $32.4 million running the grazing programme. For coal, the US Government Accountability Office found that most lease sales since 1990 had a single bidder and that the agency did not always record why it accepted bids below its own estimate. Ranchers answer that federal land is poorer, shared with other users, and lacks water and fences.",
+          "cases": [
+            {
+              "name": "US federal grazing fees compared with private and state rates",
+              "year": 2019,
+              "country": "USA",
+              "place": "United States (western federal rangeland)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national land agencies",
+              "what_happened": "A Congressional Research Service report said the 2019 federal grazing fee was $1.35 per animal unit month, the lowest the rules allow. Private land averaged $23.40 in 2017, and state land fees in 2018 ran from $3.50 to $100. In 2017 the Bureau of Land Management collected $18.3 million in fees against $32.4 million spent on grazing administration.",
+              "outcome": "report to Congress published (no legal action); a proposed extra fee of $2.50 was not enacted",
+              "flows": [],
+              "source_title": "Grazing Fees: Overview and Issues (Congressional Research Service RS21232, March 4, 2019)",
+              "source_url": "https://www.everycrsreport.com/files/20190304_RS21232_857bd5ff6396490cc9c2595a9f0a533d0a69816e.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "GAO review of federal coal leasing",
+              "year": 2013,
+              "country": "USA",
+              "place": "Wyoming (one of nine states with federal coal leasing reviewed)",
+              "lat": 43.17,
+              "lon": -107.5685,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national land agency",
+              "what_happened": "The Government Accountability Office found the Bureau of Land Management had leased 107 coal tracts since January 1990 and that most sales drew a single bidder. Some offices used only one method to estimate value, did not consistently document why they accepted bids below the presale estimate, and had no independent review.",
+              "outcome": "GAO made recommendations; the Interior Department concurred and the recommendations were marked implemented by late 2014",
+              "flows": [],
+              "source_title": "Coal Leasing: BLM Could Enhance Appraisal Process, More Explicitly Consider Coal Exports, and Provide More Public Information (GAO-14-140)",
+              "source_url": "https://www.gao.gov/products/gao-14-140",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The fee is set by a formula written decades ago",
+            "The same fee on private land nearby is many times higher",
+            "Lease auctions have only one bidder",
+            "The programme costs more to run than it collects",
+            "The agency does not publish how it worked out the land's value"
+          ]
+        },
+        {
+          "id": "B035-r5",
+          "short": "Big mining or farm project put ahead of local people",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government hands over the land because leaders want a large mine or plantation, and they give it more weight than the people who use or value the land.",
+          "how_it_works": "A law or a government grant moves the land to a company. In Arizona, a rider attached to a 2014 defense bill required the Forest Service to transfer 2,422 acres to Resolution Copper, including 740 acres of the Oak Flat Historic District, which tribal members consider sacred. In Cambodia, a UN human rights expert reported in 2012 that communities often did not know a concession had been granted near them or which company held it.",
+          "cases": [
+            {
+              "name": "Oak Flat land exchange with Resolution Copper",
+              "year": 2026,
+              "country": "USA",
+              "place": "Oak Flat, Tonto National Forest, Arizona",
+              "lat": 33.309,
+              "lon": -111.0487,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national forest agency and mining joint venture",
+              "what_happened": "The Forest Service transferred 2,422 acres of Tonto National Forest to Resolution Copper, a joint venture of Rio Tinto and BHP, in March 2026. The swap came from a rider attached to the 2014 National Defense Authorization Act. Tribal members consider the land sacred, and the swap led to years of court cases that reached the Supreme Court.",
+              "outcome": "land transfer completed after years of litigation",
+              "flows": [],
+              "source_title": "Feds complete swap of Apache holy site to copper miners (E&E News)",
+              "source_url": "https://www.eenews.net/articles/feds-complete-swap-of-apache-holy-site-to-copper-miners/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "UN expert's review of Cambodia's economic land concessions",
+              "year": 2012,
+              "country": "KHM",
+              "place": "Cambodia",
+              "lat": 12.5433,
+              "lon": 104.8145,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government and concession companies",
+              "what_happened": "After a week-long visit, UN Special Rapporteur Surya Subedi said he heard 'distressing testimonies' about how land concessions affected local people and nature. He said communities often did not know when a concession was granted or who the company was. That week the prime minister postponed granting new economic land concessions.",
+              "outcome": "the Special Rapporteur called for more transparency and a review of all existing concessions (no legal finding)",
+              "flows": [],
+              "source_title": "Cambodia needs more transparency in dealing with economic concessions - UN expert",
+              "source_url": "https://news.un.org/en/story/2012/05/410652-cambodia-needs-more-transparency-dealing-economic-concessions-un",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The handover is written into a law about something else",
+            "People living on or using the land say nobody told them",
+            "Indigenous or local groups say the land is sacred or theirs by custom",
+            "The company is not named in public notices",
+            "Court cases over the handover run for years"
+          ]
+        },
+        {
+          "id": "B035-r6",
+          "short": "Official takes a bribe or hides a personal stake",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The official in charge pushes the lease because the company paid the official, or because the official's family secretly gains from it.",
+          "how_it_works": "One person with power over leases can steer them without open bidding. In the Teapot Dome case, the US Interior Secretary leased naval oil reserves in secret talks and received $100,000 in cash from one oil man and $198,000 in bonds from another. It was caught when senators asked how he became rich so quickly and an oil man admitted the payment under oath. In Sydney, a state politician lobbied a senior public servant about leases at Circular Quay without saying his family had a stake in businesses there.",
+          "cases": [
+            {
+              "name": "Teapot Dome and Elk Hills oil leases (United States v. Fall)",
+              "year": 1929,
+              "country": "USA",
+              "place": "Teapot Dome, Wyoming (Naval Reserve No. 3)",
+              "lat": 43.17,
+              "lon": -107.5685,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "cabinet minister and oil companies",
+              "what_happened": "Interior Secretary Albert Fall leased the Teapot Dome reserve in Wyoming to Harry Sinclair's Mammoth Oil in April 1922 after secret talks with no other bidders, and leased Elk Hills in California to Edward Doheny's company. Fall received $100,000 in cash from Doheny and $198,000 in Liberty Bonds from Sinclair. The Supreme Court held both leases invalid in 1927.",
+              "outcome": "Fall was convicted on October 25, 1929 of accepting a bribe from Doheny and sentenced to one year in prison and a $100,000 fine; Doheny was acquitted of bribery; Sinclair was acquitted of conspiracy and convicted of contempt",
+              "flows": [],
+              "source_title": "The Teapot Dome Scandal Trials (Federal Judicial Center)",
+              "source_url": "https://www.fjc.gov/sites/default/files/trials/Teapot%20Dome_0.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Eddie Obeid and the Circular Quay leases",
+              "year": 2016,
+              "country": "AUS",
+              "place": "Circular Quay, Sydney",
+              "lat": -33.8614,
+              "lon": 151.2107,
+              "place_precision": "address",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "state politician",
+              "what_happened": "Former New South Wales minister Eddie Obeid lobbied a senior public servant about lucrative Circular Quay leases without disclosing his family's stake in two businesses there.",
+              "outcome": "found guilty of misconduct in public office; the NSW Supreme Court imposed a maximum of five years in prison, with a minimum of three (an appeal was pending when reported)",
+              "flows": [],
+              "source_title": "Former NSW minister Eddie Obeid sentenced to jail for misconduct (SBS News)",
+              "source_url": "https://www.sbs.com.au/news/former-nsw-minister-eddie-obeid-sentenced-to-jail-for-misconduct",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The lease was agreed in private with no other bidders",
+            "The official who approved it suddenly has new money, property or loans",
+            "A relative or friend of the official owns part of the business that gains",
+            "The official presses staff about one deal without saying why"
+          ]
+        },
+        {
+          "id": "B035-r7",
+          "short": "Leases rushed out by cutting public review",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The government wants leases issued fast, so the agency cuts short the public's legal chance to comment or object.",
+          "how_it_works": "Laws give the public time to comment on and protest lease sales. In 2018 the US Bureau of Land Management sold oil and gas leases with a 10-day comment and protest period. Environmental groups sued, and a federal judge said the administration had illegally curtailed public comment. The judge cancelled leases worth more than $125 million on over 1,300 square miles in Nevada, Utah and Wyoming and ordered a 30-day period for future sales on sage grouse land.",
+          "cases": [
+            {
+              "name": "Western Watersheds Project challenge to 2018 oil and gas lease sales",
+              "year": 2020,
+              "country": "USA",
+              "place": "Boise, Idaho (US District Court)",
+              "lat": 43.6166,
+              "lon": -116.2009,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "national land agency",
+              "what_happened": "US Magistrate Judge Ronald Bush cancelled more than $125 million in oil and gas leases the Bureau of Land Management issued in 2018 on over 1,300 square miles of sage grouse land in Nevada, Utah and Wyoming. He said leaving them in place would encourage approval of potentially illegal projects in the hope they would be 'too massive to unwind'.",
+              "outcome": "judge said the administration illegally curtailed public comment and cancelled the leases; the Justice Department was reviewing the ruling when reported",
+              "flows": [],
+              "source_title": "Judge cancels oil and gas leases on some sage grouse lands (PBS NewsHour / Associated Press)",
+              "source_url": "https://www.pbs.org/newshour/nation/judge-cancels-oil-and-gas-leases-on-some-sage-grouse-lands",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The time to comment or object is much shorter than it used to be",
+            "Many lease sales are held close together",
+            "Notices are hard to find or appear just before the sale",
+            "A court case says the agency skipped steps the law requires"
+          ]
+        },
+        {
+          "id": "B035-r8",
+          "short": "Land as a reward for political allies (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "People suspect the land went to a buyer with political connections as a favour or reward, not because the deal was good for the public.",
+          "how_it_works": "This suspicion is often impossible to check from outside, because the price, the buyer and the reasons are not public. It has been borne out before. In the 1920s, senators who asked how a US Interior Secretary got rich so quickly were proved right when he was convicted of taking a bribe. In Kenya, an official commission reported in 2004 that land had been an instrument of political patronage and that public land went to politically well-connected persons, especially around elections. A commission finding is not a court verdict. In most cases a low price has ordinary causes, such as poor land or a single bidder.",
+          "cases": [
+            {
+              "name": "Ndung'u Commission on illegal and irregular allocation of public land",
+              "year": 2004,
+              "country": "KEN",
+              "place": "Nairobi",
+              "lat": -1.289,
+              "lon": 36.8173,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "commission of inquiry",
+              "what_happened": "A commission appointed by Kenya's government in 2003 reported that public land, including forests, parks and land set aside for public use, had gone to politically well-connected persons, especially before and after elections. It listed 551 plots in Nairobi to be revoked and recommended that all titles for illegally acquired land be cancelled.",
+              "outcome": "commission findings and recommendations, not court verdicts; a 2008 review said the report had not been formally implemented, though the anti-corruption commission had recovered 37 title deeds and filed about 214 cases",
+              "flows": [],
+              "source_title": "Mission Impossible? Implementing the Ndung'u Report (Africa Centre for Open Governance)",
+              "source_url": "https://africog.org//wp-content/uploads/2009/06/mission_impossible_ndungu_report1.pdf",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "US Senate investigation of the Teapot Dome lease (suspicion later proven)",
+              "year": 1922,
+              "country": "USA",
+              "place": "Washington, DC (US Senate)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "senate committee",
+              "what_happened": "After a newspaper reported that the Interior Secretary had leased the Teapot Dome naval oil reserve to a private oil company without competitive bidding, the Senate opened an investigation in April 1922. The Senate's history page gives its central question as how Interior Secretary Albert Fall got so rich so quickly.",
+              "outcome": "Fall became the first former cabinet officer to go to prison",
+              "flows": [],
+              "source_title": "Senate Investigates the \"Teapot Dome\" Scandal (US Senate Historical Office)",
+              "source_url": "https://www.senate.gov/about/powers-procedures/investigations/senate-investigates-the-teapot-dome-scandal.htm",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a company linked to a politician, a donor or an official's relative",
+            "The deal was made shortly before or after an election",
+            "There was no auction or open bidding",
+            "The price or the buyer's name is kept from the public",
+            "The land was set aside for a school, park or forest before it changed hands"
+          ],
+          "rules_out": [
+            "Confirms: a court verdict, audit or official inquiry that names the favour or payment",
+            "Confirms: records showing the buyer got the land without bidding while others were turned away",
+            "Rules out: an open auction with several bidders and published results",
+            "Rules out: an independent valuation showing the price matched the land's value",
+            "Rules out: the buyer has no link to the officials who decided the sale",
+            "A low price alone proves nothing; poor land, clean-up costs or a single bidder can explain it"
+          ]
+        }
+      ],
+      "related": [
+        "M197",
+        "B036",
+        "B028",
+        "I132",
+        "A014"
+      ]
     },
     {
       "id": "B036",
       "number": 36,
       "domain": "B",
+      "draft_number": 36,
       "title": "Wetlands, forest or open space rezoned for building",
       "question": "Why are wetlands, forest or open space being rezoned for building?",
-      "draft_number": 36,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A marsh, wood, field, green belt or other open land is reclassified so that houses, warehouses or other buildings can go up. Readers want to know why a council or government would allow that.",
+      "search_phrases": [
+        "why are they building on the green belt",
+        "why is the council letting them build on the fields",
+        "why are they building houses on the marsh",
+        "why is the wetland being rezoned",
+        "why is the forest near me being cut down for houses",
+        "why are they allowed to build on protected land",
+        "open space rezoned for housing",
+        "farmland turned into housing estate why",
+        "why is the greenbelt being developed",
+        "who decided to build on the woods",
+        "why are they paving over the swamp",
+        "warehouse being built on farm fields near me",
+        "why did the city rezone the park land",
+        "what is grey belt land",
+        "can they build on a floodplain",
+        "why is the bush being cleared for a subdivision",
+        "why are they building on the paddocks",
+        "why did the province open the greenbelt",
+        "how can developers build on wetlands",
+        "why is our village getting hundreds of new houses on fields",
+        "they're bulldozing the woods behind my house why",
+        "green space sold to developers",
+        "why would a council approve building on a nature reserve",
+        "rezoning agricultural land to residential why",
+        "is it legal to build on wetlands",
+        "why is the open land near my school becoming a warehouse"
+      ],
+      "actors": [
+        "local council or planning board",
+        "national or state housing ministry",
+        "landowner",
+        "housebuilder or developer",
+        "environmental regulator",
+        "court",
+        "auditor or ethics commissioner",
+        "environmental group"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative",
+        "agency-regulator",
+        "judicial"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "B036-r1",
+          "short": "Meeting a government housing target",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The council has been given a number of homes to plan for, and it does not have enough already-built-on land to fit them.",
+          "how_it_works": "National or regional governments set housing targets and councils must show where the homes will go. In England, rules published in December 2024 set a combined target of 370,000 homes a year and require councils to review their green belt boundaries to meet it. Previously built-on 'brownfield' land comes first, then lower-quality green belt land called 'grey belt'. Ontario gave its regions shares of a 1.5 million homes target in October 2022.",
+          "cases": [
+            {
+              "name": "England's 2024 planning rules: green belt reviews and 'grey belt'",
+              "year": 2024,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national housing ministry",
+              "what_happened": "The UK government published updated planning rules with a combined target of 370,000 homes a year for councils, toward 1.5 million homes in five years. The rules require councils to review green belt boundaries to meet targets, using brownfield land first and lower-quality 'grey belt' land second. Builders on green belt land must provide things like nurseries, GP surgeries, transport and more affordable housing.",
+              "outcome": "updated National Planning Policy Framework published 12 December 2024; areas had to commit to timetables for new plans within 12 weeks",
+              "source_title": "Planning overhaul to reach 1.5 million new homes (UK government press release)",
+              "source_url": "https://www.gov.uk/government/news/planning-overhaul-to-reach-15-million-new-homes",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The council says it must meet a housing number set by the national or regional government",
+            "The land is being changed through a published local plan with a public consultation",
+            "Official papers say brownfield sites were looked at first",
+            "The plan requires affordable homes, schools or clinics with the new housing"
+          ]
+        },
+        {
+          "id": "B036-r2",
+          "short": "More homes bring the council more money",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "New homes and businesses bring a council more tax income and sometimes extra grants, so it has a money reason to say yes.",
+          "how_it_works": "Each new home pays local tax every year. Some governments add a reward on top. England's New Homes Bonus, announced in 2010, matched the council tax raised from each new home for the first six years, with an extra 350 pounds a year for each affordable home. The government said the aim was to give councils an incentive to accept new housing and set aside almost 1 billion pounds for it.",
+          "cases": [
+            {
+              "name": "England's New Homes Bonus",
+              "year": 2010,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national housing ministry",
+              "what_happened": "The UK government proposed matching the council tax raised from new homes for six years, plus 350 pounds per affordable home each year. Councils and communities could spend the money on tax discounts, services or local facilities. The housing minister said communities that 'go for growth' would 'reap the benefits of development'.",
+              "outcome": "proposals published for consultation on 12 November 2010; 946 million pounds set aside over the Spending Review period",
+              "source_title": "Rewards for homes with the New Homes Bonus (UK government news story)",
+              "source_url": "https://www.gov.uk/government/news/rewards-for-homes-with-the-new-homes-bonus",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Council budget papers count on income from the new homes or business park",
+            "Councillors talk about a growth grant, bonus or new tax base",
+            "The council is short of money and has few other ways to raise it",
+            "The site is planned for many homes or large commercial buildings"
+          ]
+        },
+        {
+          "id": "B036-r3",
+          "short": "Permission makes the land worth far more",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Landowners and builders ask for the change because open land becomes worth many times more once building is allowed.",
+          "how_it_works": "Official UK figures for 2014 put average farmland in England at 21,000 pounds per hectare and housing land outside London, with planning consent assumed, at 1,958,000 pounds per hectare. That gap gives owners a strong reason to keep asking for a change and to pay planners and lawyers to argue for it. In Ontario, the Auditor General said owners of 15 sites taken out of the Greenbelt could see their land rise in value by more than 8.3 billion Canadian dollars.",
+          "cases": [
+            {
+              "name": "UK government land value estimates",
+              "year": 2015,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government department and valuation agency",
+              "what_happened": "The Department for Communities and Local Government published average land values as of 1 January 2014, supplied by the Valuation Office Agency. Farmland in England averaged 21,000 pounds per hectare, industrial land 482,000 pounds, and housing land outside London 1,958,000 pounds. The housing figure assumes full planning consent is in place and no affordable housing is required.",
+              "outcome": "official estimates published February 2015 (no legal action)",
+              "source_title": "Land value estimates for policy appraisal (Department for Communities and Local Government, February 2015)",
+              "source_url": "https://assets.publishing.service.gov.uk/media/5a8061eeed915d74e622e221/February_2015_Land_value_publication_FINAL.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Ontario Auditor General: value gain from Greenbelt removals",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Toronto, Ontario (provincial government; the sites are in the Greenbelt around the Toronto region)",
+              "lat": 43.6535,
+              "lon": -79.3839,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial housing ministry and landowners",
+              "what_happened": "Ontario approved removing 15 sites, about 7,400 acres, from the protected Greenbelt in December 2022. The Auditor General reported that the owners 'could ultimately see more than an $8.3 billion increase to the value of their properties'. About 83% of the removed area was prime farmland, and almost 1,000 acres were wetlands and woodlands.",
+              "outcome": "special report released August 9, 2023; the auditor said the government 'favoured certain developers/landowners'",
+              "source_title": "Auditor General of Ontario news release: Special Report on Changes to the Greenbelt",
+              "source_url": "https://www.auditor.on.ca/en/content/news/specials_newsreleases/newsrelease_Greenbelt_EN.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The request to rezone came from the landowner or a builder, not the council",
+            "A developer or land company bought or took an option on the field years before",
+            "The owner has asked for the same change several times",
+            "Planning consultants and lawyers speak for the owner at hearings"
+          ]
+        },
+        {
+          "id": "B036-r4",
+          "short": "Builders can pay to replace the wetland elsewhere",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The rules let a builder make up for a lost wetland by paying for one restored somewhere else, which makes a permit easier to grant.",
+          "how_it_works": "In the United States, a 'mitigation bank' restores or protects wetlands or streams in one place and sells credits. A builder who needs a federal permit to fill a wetland can buy credits instead of building a replacement wetland. The EPA says banks can shorten permit processing times and that the bank takes over responsibility for the replacement site. The number of approved banks grew from 46 in 1992 to 450 in 2005.",
+          "cases": [
+            {
+              "name": "US wetland mitigation banks under Clean Water Act Section 404",
+              "year": 2008,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "environmental regulator and army engineers",
+              "what_happened": "In 2008 the EPA and the Army Corps of Engineers revised the rules on making up for wetland losses and said they prefer mitigation banks when suitable credits are available. Permit holders buy credits, and the bank takes on design, building, monitoring and long-term protection of the replacement site. A Corps count found 450 approved banks in 2005, and a database listed over 1,800 bank sites by August 2013.",
+              "outcome": "regulations revised in 2008 (a lawful, regulated system; no legal action)",
+              "source_title": "Mitigation Banks under CWA Section 404 (US EPA)",
+              "source_url": "https://www.epa.gov/node/91797",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The permit papers mention 'credits', 'offsets', 'mitigation' or 'no net loss'",
+            "The replacement wetland or woodland is in a different place from the one being lost",
+            "The builder is paying a bank or fund instead of restoring land on site",
+            "Officials say the project causes no overall loss of habitat"
+          ]
+        },
+        {
+          "id": "B036-r5",
+          "short": "Protection rules were narrowed",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A law or court ruling took the land out of protection, so the owner can now build with fewer permits.",
+          "how_it_works": "Land is only protected if a rule covers it. In 2023 the US Supreme Court ruled that the Clean Water Act covers only wetlands with a 'continuous surface connection' to lasting bodies of water. Wetlands separated from those waters fall outside the Act. Environmental groups said more than half of the country's 118 million acres of wetlands were threatened by the ruling; a Harvard Law Review article said the data behind that figure cannot support it.",
+          "cases": [
+            {
+              "name": "Sackett v. Environmental Protection Agency",
+              "year": 2023,
+              "country": "USA",
+              "place": "Near Priest Lake, Bonner County, Idaho",
+              "lat": 48.6095,
+              "lon": -116.8785,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "landowners and national environmental regulator",
+              "what_happened": "In 2004 a couple bought land near Priest Lake in Idaho and began filling wetlands on it. The EPA said this broke the Clean Water Act. The Supreme Court held that the Act covers only wetlands with a 'continuous surface connection' to relatively permanent waters, and all nine justices agreed the couple's wetlands were not covered.",
+              "outcome": "the Court ruled for the landowners; wetlands separated from covered waters are outside the Clean Water Act",
+              "source_title": "Sackett v. EPA (Harvard Law Review, vol. 137, leading case comment)",
+              "source_url": "https://harvardlawreview.org/print/vol-137/sackett-v-epa/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A recent law, court ruling or policy changed which land counts as protected",
+            "Officials say the wetland or wood 'does not qualify' under the new definition",
+            "Permits that used to be needed are no longer asked for",
+            "Maps of protected areas were redrawn shortly before the building plan appeared"
+          ]
+        },
+        {
+          "id": "B036-r6",
+          "short": "Approved against environmental law, later struck down",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Officials wanted the project and approved it without following the laws that protect the land, and a court later ruled the approval unlawful.",
+          "how_it_works": "A council or agency can grant a permit that the law does not allow, for example by skipping a required sign-off from an environmental body. These cases were caught when another public body or an environmental group went to court. In Kerala, India, the Supreme Court said a local council's permits for waterfront apartment towers were 'illegal and void' and ordered the buildings removed. Spain's Supreme Court ruled that the site of a large beach hotel was protected land. A US court found that federal agencies broke the Endangered Species Act when they handed wetland permits to Florida.",
+          "cases": [
+            {
+              "name": "Kerala State Coastal Zone Management Authority v. State of Kerala and Maradu Municipality",
+              "year": 2019,
+              "country": "IND",
+              "place": "Maradu, Kerala",
+              "lat": 9.9398,
+              "lon": 76.3286,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "local council (panchayat) and apartment builders",
+              "what_happened": "A local council gave building permissions for structures within 200 metres of the high tide line, a 'No Development Zone' under India's coastal rules, without the agreement of the coastal authority. The coastal authority appealed. The Supreme Court noted that unchecked construction had made recent flood damage in Kerala worse.",
+              "outcome": "the Court held that the 'permission granted by the Panchayat was illegal and void' and ordered all the structures removed within one month",
+              "source_title": "Supreme Court of India order of 8 May 2019, Civil Appeal Nos. 4784-4785 of 2019",
+              "source_url": "https://api.sci.gov.in/supremecourt/2015/41911/41911_2015_Order_08-May-2019.pdf",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Spain's Supreme Court on the El Algarrobico hotel site",
+              "year": 2016,
+              "country": "ESP",
+              "place": "Carboneras, Almería",
+              "lat": 36.9969,
+              "lon": -1.8947,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "regional government, environmental group and hotel site",
+              "what_happened": "Greenpeace Spain and the regional government of Andalusia appealed against a 2014 regional court judgment about the land under the El Algarrobico hotel. The Supreme Court's administrative chamber upheld their appeals.",
+              "outcome": "the Court declared the zone where the hotel stands 'un área ambientalmente protegida y no un área urbanizable' (an environmentally protected area and not a buildable one)",
+              "source_title": "El Supremo declara que la zona donde se ubica 'El Algarrobico' (Almería) es un área protegida y no urbanizable (Poder Judicial España)",
+              "source_url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/El-Supremo-declara-que-la-zona-donde-se-ubica--El-Algarrobico---Almeria--es-un-area-protegida-y-no-urbanizable-",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Court ruling on Florida's takeover of federal wetland permits",
+              "year": 2024,
+              "country": "USA",
+              "place": "Collier County, Florida (pending projects in eastern Collier and Lee counties)",
+              "lat": 26.088,
+              "lon": -81.3795,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "national environmental regulator, wildlife agency and state government",
+              "what_happened": "Environmental groups sued in January 2021 over the transfer of federal wetland permit power to Florida. Florida was about to issue state permits for large building projects in wetlands near the Florida Panther National Wildlife Refuge. The federal wildlife agency had estimated the projects would kill 7 to 26 panthers a year in vehicle collisions.",
+              "outcome": "on February 16, 2024 the US District Court for the District of Columbia found that the EPA and the US Fish and Wildlife Service violated the Endangered Species Act; other claims were still pending (as reported by the groups' lawyers)",
+              "source_title": "Federal Court Strikes Down EPA Approval of Florida Wetlands Program (Earthjustice press release)",
+              "source_url": "https://earthjustice.org/press/2024/federal-court-strikes-down-epa-approval-of-florida-wetlands-program",
+              "source_type": "law firm summary",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "An environmental agency or expert objected and the approval went ahead anyway",
+            "A required environmental study or sign-off is missing from the file",
+            "Building starts inside a marked no-build or protected zone",
+            "A court case against the permit has been filed by a public body or an environmental group"
+          ]
+        },
+        {
+          "id": "B036-r7",
+          "short": "An official favoured relatives or chosen developers",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "An official used the decision to help a family member or particular developers instead of following the proper process.",
+          "how_it_works": "The person who signs off a land change can gain from it directly or through people close to them. In Zarra, Spain, a mayor agreed with his son, who owned a building firm, to put about 50 homes on rural land, and licences were granted over the objections of the town's architect. Spain's Supreme Court sentenced the mayor to two years in prison. In Ontario, the Integrity Commissioner found that the housing minister broke the Members' Integrity Act by failing to oversee how his chief of staff picked Greenbelt sites. The Spanish case ended in a criminal court and the Ontario case came out through an official ethics inquiry.",
+          "cases": [
+            {
+              "name": "Mayor of Zarra convicted over homes on rural land",
+              "year": 2018,
+              "country": "ESP",
+              "place": "Zarra, Valencia",
+              "lat": 39.0915,
+              "lon": -1.0752,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "mayor and a family-owned building firm",
+              "what_happened": "The mayor of Zarra agreed with his son, sole partner of a building firm, to build about 50 homes on non-buildable rural land. Licences were granted from April 2003 despite the legal objections of the municipal architect, and at least 25 buildings went up.",
+              "outcome": "the Supreme Court's criminal chamber sentenced the mayor to two years in prison and eight years' disqualification from public office for planning prevarication and cooperating in a crime against land-use planning; his son's 14-month sentence was upheld",
+              "source_title": "El Tribunal Supremo condena a dos años de prisión al alcalde de Zarra (Valencia) por delitos de prevaricación y contra la ordenación del territorio (Poder Judicial España)",
+              "source_url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/El-Tribunal-Supremo-condena-a-dos-anos-de-prision-al-alcalde-de-Zarra--Valencia--por-delitos-prevaricacion-y-contra-la-ordenacion-del-territorio",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Ontario Integrity Commissioner report on Minister Steve Clark and the Greenbelt",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Toronto, Ontario (Legislative Assembly of Ontario)",
+              "lat": 43.6535,
+              "lon": -79.3839,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "provincial housing minister and chief of staff",
+              "what_happened": "The Integrity Commissioner found that the housing minister misread his instructions on the Greenbelt and 'did not question or properly oversee' his chief of staff's process for choosing which land to remove. The Commissioner said this 'led to some developers being alerted to a potential change in the government's Greenbelt policy'.",
+              "outcome": "the Commissioner found the minister 'contravened sections 2 and 3(2)' of the Members' Integrity Act 'by failing to oversee the process' and recommended that he 'be reprimanded'; the Legislative Assembly may approve or reject the recommendation",
+              "source_title": "Integrity Commissioner releases report re: Minister Clark (Office of the Integrity Commissioner of Ontario)",
+              "source_url": "https://oico.on.ca/en/blog/news/integrity-commissioner-releases-report-re-minister-clark",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A relative or business partner of a decision-maker owns the land or the building firm",
+            "Staff planners or the council's architect objected in writing and were overruled",
+            "A few owners with access to officials got their sites approved while many other requests were ignored",
+            "An auditor, ethics office or prosecutor has opened an inquiry into the decision"
+          ]
+        },
+        {
+          "id": "B036-r8",
+          "short": "Insiders tipped off before the change (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "People suspect that some landowners or builders learned about the change early from officials and positioned themselves to profit.",
+          "how_it_works": "Because permission can multiply land values, knowing about a change before the public is worth a lot. This suspicion is usually unproven. It has a documented basis in Ontario: the Auditor General found that 14 of the 15 Greenbelt sites approved for removal were put forward by the housing minister's chief of staff, and that 92% of the land was on five sites involving three developers. The Integrity Commissioner found that the process 'led to some developers being alerted to a potential change' in policy. These reports do not say that a crime was committed.",
+          "cases": [
+            {
+              "name": "Ontario Auditor General: how Greenbelt sites were chosen",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Toronto, Ontario (provincial government; the sites are in the Greenbelt around the Toronto region)",
+              "lat": 43.6535,
+              "lon": -79.3839,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial housing ministry, political staff and developers",
+              "what_happened": "Of 22 sites considered for removal from the Greenbelt, 21 came from the housing minister's chief of staff and one from public service staff. About 92% of the land removed (6,800 acres) was on five sites involving three developers. The auditor said the government's housing target 'did not require removing land from the Greenbelt'.",
+              "outcome": "the Auditor General reported 'preferential treatment to certain developers with direct access to the Chief of Staff' (an audit finding, not a court ruling)",
+              "source_title": "Auditor General of Ontario news release: Special Report on Changes to the Greenbelt",
+              "source_url": "https://www.auditor.on.ca/en/content/news/specials_newsreleases/newsrelease_Greenbelt_EN.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Land in the area changed hands not long before the rezoning was announced",
+            "A small number of owners hold most of the land being released",
+            "The sites were picked by political staff, not by the planning department",
+            "The same owners met or lobbied the officials who made the decision"
+          ],
+          "rules_out": [
+            "Land registry records show when the land was bought: a purchase many years earlier, or after the public announcement, points away from a tip-off",
+            "A purchase shortly before a change that was not yet public points toward one, but does not prove it",
+            "Lobbying registers, meeting diaries and released emails can show whether the owner met decision-makers before the announcement",
+            "A finding by an auditor, ethics office, prosecutor or court confirms it; a completed inquiry that finds no advance contact rules it out",
+            "If the site was chosen through a public call for sites with published scoring, a secret tip-off is less likely"
+          ]
+        }
+      ],
+      "related": [
+        "B024",
+        "B035",
+        "O238",
+        "B025",
+        "I137"
+      ]
     }
   ]
 }
