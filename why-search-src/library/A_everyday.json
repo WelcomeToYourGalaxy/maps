@@ -472,7 +472,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A005",
+        "B021",
+        "B024",
+        "D055",
+        "A002"
+      ]
     },
     {
       "id": "A002",
@@ -987,7 +993,12 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "A001",
+        "A003",
+        "F092",
+        "C037"
+      ],
       "effects": [
         {
           "effect": "Unsafe products reached more than 400 stores from one warehouse",
@@ -1608,7 +1619,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A004",
+        "H128",
+        "A002",
+        "F092"
+      ]
     },
     {
       "id": "A004",
@@ -2147,7 +2163,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A003",
+        "Q265",
+        "F099",
+        "F090"
+      ]
     },
     {
       "id": "A005",
@@ -2653,7 +2674,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "F103",
+        "F092",
+        "A001",
+        "C051"
+      ]
     },
     {
       "id": "A006",
@@ -3161,7 +3187,13 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "O237",
+        "O238",
+        "M206",
+        "A007",
+        "A015"
+      ],
       "effects": [
         {
           "effect": "More traffic pollution near warehouses",
@@ -3692,7 +3724,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A006",
+        "O237",
+        "C040",
+        "B030"
+      ]
     },
     {
       "id": "A008",
@@ -4138,7 +4175,12 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "A009",
+        "O246",
+        "M205",
+        "G106"
+      ],
       "effects": [
         {
           "effect": "People with access to plate data sometimes use it for personal reasons, such as following a partner.",
@@ -4670,7 +4712,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A008",
+        "N229",
+        "N225",
+        "A010"
+      ]
     },
     {
       "id": "A010",
@@ -5128,7 +5175,7 @@
               "actor_type": "city police department; national justice department",
               "what_happened": "After an investigation opened on August 5, 2021, the Justice Department announced on June 13, 2024 that Phoenix and its police 'unlawfully detain, cite, and arrest people experiencing homelessness and unlawfully dispose of their belongings.' On May 21, 2025 the department's Civil Rights Division said it would close the investigation and retract the findings.",
               "outcome": "the department found 'reasonable cause to believe' there was 'a pattern or practice' of violations (2024); it later closed the investigation and retracted the findings (2025)",
-              "source_title": "Justice Department Finds Civil Rights Violations by Phoenix Police Department and City of Phoenix (archived); retraction: https://www.justice.gov/opa/pr/us-department-justices-civil-rights-division-dismisses-biden-era-police-investigations-and",
+              "source_title": "Justice Department Finds Civil Rights Violations by Phoenix Police Department and City of Phoenix (archived release, 13 June 2024; findings retracted by the Civil Rights Division on 21 May 2025)",
               "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-finds-civil-rights-violations-phoenix-police-department-and-city-phoenix",
               "source_type": "government",
               "flows": [],
@@ -5189,7 +5236,12 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "A009",
+        "O244",
+        "O249",
+        "B022"
+      ],
       "effects": [
         {
           "effect": "People who are moved again and again can lose contact with health care, and a modelling study estimates more deaths.",
@@ -5640,7 +5692,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A012",
+        "M197",
+        "L194",
+        "A015"
+      ]
     },
     {
       "id": "A012",
@@ -6103,7 +6160,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A011",
+        "A014",
+        "B031",
+        "I149",
+        "N225"
+      ]
     },
     {
       "id": "A013",
@@ -6620,7 +6683,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A014",
+        "O243",
+        "B035",
+        "O241"
+      ]
     },
     {
       "id": "A014",
@@ -7112,7 +7180,12 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "A013",
+        "A012",
+        "B035",
+        "M197"
+      ],
       "effects": [
         {
           "effect": "Closures fall more often on poorer areas.",
@@ -7657,7 +7730,13 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "B030",
+        "A006",
+        "I137",
+        "B025",
+        "M214"
+      ],
       "effects": [
         {
           "effect": "Neighbourhoods next to a new freeway in a city centre tend to grow more slowly afterwards.",
@@ -7690,25 +7769,1677 @@
       "id": "A016",
       "number": 16,
       "domain": "A",
-      "title": "A stadium or arena proposed with public money",
       "draft_number": 16,
-      "status": "stub"
+      "title": "A stadium or arena proposed with public money",
+      "status": "built",
+      "plain_summary": "Your city, county or state wants to spend public money on a stadium or arena for a pro team or a big event. Documented reasons run from jobs and keeping the team, to outbidding other places, to officials who broke the law to push a deal through.",
+      "search_phrases": [
+        "why is my city paying for a stadium",
+        "why are taxpayers paying for a billionaire's stadium",
+        "why does the government pay for sports stadiums",
+        "why is my state giving money to an NFL team",
+        "stadium tax vote what is it for",
+        "why are we voting on a sales tax for an arena",
+        "why do cities build stadiums for teams",
+        "team says it will move if we don't build a stadium",
+        "why is the council funding a new football ground",
+        "why is public money going to a new stadium UK",
+        "who really pays for a new stadium",
+        "is a new stadium good for the economy",
+        "do stadiums actually bring jobs",
+        "why do politicians love stadiums",
+        "stadium deal sus",
+        "is the stadium deal a scam",
+        "why is my town building an arena nobody asked for",
+        "why are they spending millions on a stadium instead of schools",
+        "why build new stadiums for the Olympics",
+        "why does hosting the World Cup need new stadiums",
+        "what are stadium bonds",
+        "why do teams get tax breaks for stadiums",
+        "stadium subsidy explained",
+        "is the mayor getting paid for the stadium deal",
+        "why is the footy stadium getting government money",
+        "why do owners not pay for their own stadium"
+      ],
+      "actors": [
+        "mayor or city council",
+        "county government",
+        "governor or state legislature",
+        "team owner",
+        "sports league",
+        "stadium authority",
+        "construction companies",
+        "local business groups",
+        "event organizers (Olympics, World Cup)",
+        "voters and taxpayers",
+        "prosecutors and auditors"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A016-r1",
+          "short": "Jobs, visitors and keeping the team",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Leaders say the stadium will bring construction jobs and visitor spending, and will keep the team in town.",
+          "how_it_works": "The government pays part of the building cost and the team signs a long lease in return. New York State and Erie County put $850 million into a $1.4 billion Buffalo Bills stadium for a 30-year lease, and the governor's office said it would create about 10,000 construction jobs. Oklahoma City agreed to spend at least $900 million on an arena, and the Thunder committed to stay 25 years. Leaders also talk about pride: the Oklahoma City mayor said the city \"is and shall remain a Big League City.\"",
+          "cases": [
+            {
+              "name": "New York State and Erie County deal for a new Buffalo Bills stadium",
+              "year": 2022,
+              "country": "USA",
+              "place": "Orchard Park, Erie County, New York",
+              "lat": 42.767,
+              "lon": -78.7436,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state governor and county executive",
+              "what_happened": "The governor announced a $1.4 billion stadium with $600 million from the state, $250 million from Erie County and $550 million from the NFL and the Bills. The release said public money was 60.7% of the cost, the project would create about 10,000 construction jobs, and the Bills \"will stay in Buffalo for another 30 years.\"",
+              "outcome": "agreement announced; the state share was a proposal in the state budget",
+              "flows": [
+                {
+                  "from_place": "Albany, New York (state government)",
+                  "from_lat": 42.6512,
+                  "from_lon": -73.755,
+                  "to_place": "Orchard Park, New York",
+                  "to_lat": 42.767,
+                  "to_lon": -78.7436,
+                  "what_moved": "money",
+                  "amount": "$600 million (state share)",
+                  "source_url": "https://www.governor.ny.gov/news/governor-hochul-announces-joint-public-private-agreement-ensure-buffalo-bills-remain-new-york"
+                }
+              ],
+              "source_title": "Governor Hochul Announces Joint Public-Private Agreement to Ensure Buffalo Bills Remain in New York State",
+              "source_url": "https://www.governor.ny.gov/news/governor-hochul-announces-joint-public-private-agreement-ensure-buffalo-bills-remain-new-york",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Oklahoma City vote on a new downtown arena",
+              "year": 2023,
+              "country": "USA",
+              "place": "Oklahoma City, Oklahoma",
+              "lat": 35.473,
+              "lon": -97.5171,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city government and voters",
+              "what_happened": "Voters approved a 72-month, one-cent sales tax for a new arena on December 12, 2023. The city agreed to spend at least $900 million, the Thunder's owners put in $50 million, and the team committed to play there for 25 years.",
+              "outcome": "voters approved the tax; results were unofficial until certified",
+              "flows": [],
+              "source_title": "OKC voters approve new downtown arena",
+              "source_url": "https://content.govdelivery.com/accounts/OKOKC/bulletins/37fb1d0",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Official statements list job numbers and yearly visitor spending",
+            "The deal comes with a lease that keeps the team for 25 or 30 years",
+            "Leaders talk about the city's image or being a \"big league\" city",
+            "The plan is put to a public vote or a budget vote with the costs published"
+          ]
+        },
+        {
+          "id": "A016-r2",
+          "short": "A big event needs venues",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The place has won the right to host an event such as the Olympics and has to build the venues for it.",
+          "how_it_works": "Hosting comes with a list of venues that must be ready by a fixed date. Queensland's 2025 plan for the Brisbane 2032 Games set out a A$7.1 billion venue program, including a new Brisbane Stadium at Victoria Park and a National Aquatic Centre. Leaders present the buildings as something that stays after the event; the Premier promised \"a lasting legacy.\"",
+          "cases": [
+            {
+              "name": "Queensland's 2032 Olympic and Paralympic Games delivery plan",
+              "year": 2025,
+              "country": "AUS",
+              "place": "Brisbane, Queensland",
+              "lat": -27.469,
+              "lon": 153.0235,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state premier and ministers",
+              "what_happened": "The Queensland Government announced a new Brisbane Stadium at Victoria Park, a new National Aquatic Centre and upgrades to other venues for the 2032 Games. It put the venue capital works program at $7.1 billion and said hosting was \"a once-in-a-generation opportunity.\"",
+              "outcome": "plan announced by the state government",
+              "flows": [],
+              "source_title": "Delivering 2032 and Beyond: Let the Games begin (Queensland Government media statement)",
+              "source_url": "https://statements.qld.gov.au/statements/102237",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The city or country has been named host of an Olympics, World Cup or similar event",
+            "There is a fixed deadline tied to the event date",
+            "Several venues are announced together, with transport projects",
+            "Leaders use the word \"legacy\" for what stays after the event"
+          ]
+        },
+        {
+          "id": "A016-r3",
+          "short": "Outbidding other places for a team",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Leaders offer public money to win a team from somewhere else, or to stop another place from taking theirs.",
+          "how_it_works": "Leagues limit how many teams exist, so there are more cities that want a team than teams. Economists who reviewed the research describe leagues as \"natural monopoly cartels\" and say cities bid against each other. Nevada approved up to $380 million in public financing for a $1.5 billion Las Vegas ballpark for the A's. Kansas approved a $3 billion Chiefs stadium that is 60% publicly funded, partly from a fund named Attracting Professional Sports to Kansas.",
+          "cases": [
+            {
+              "name": "Nevada Senate Bill 1: public financing for an A's ballpark in Las Vegas",
+              "year": 2023,
+              "country": "USA",
+              "place": "Las Vegas, Nevada",
+              "lat": 36.1674,
+              "lon": -115.1484,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state legislature and governor",
+              "what_happened": "After a seven-day special session, Nevada lawmakers passed and the governor signed a bill giving up to $380 million in public financing for a proposed $1.5 billion, 30,000-seat ballpark. It included up to $180 million in transferable state tax credits and an estimated $120 million in Clark County bonds. The governor called it \"an incredible opportunity to bring the A's to Nevada.\"",
+              "outcome": "bill signed into law; the team still needed approval from other MLB owners to relocate",
+              "flows": [],
+              "source_title": "Lombardo signs A's baseball stadium funding bill; relocation hurdles remain",
+              "source_url": "https://thenevadaindependent.com/article/lombardo-signs-as-baseball-stadium-funding-bill-relocation-hurdles-remain",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Kansas agreement for a Chiefs domed stadium",
+              "year": 2025,
+              "country": "USA",
+              "place": "Wyandotte County, Kansas",
+              "lat": 39.109,
+              "lon": -94.7676,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state governor and legislative leaders",
+              "what_happened": "The Kansas governor's office announced an agreement for a $3 billion domed stadium in Wyandotte County, set to open for the 2031 NFL season, plus a team headquarters in Olathe. The release said the project is 60% public and 40% private, with the public share from STAR bonds and the Attracting Professional Sports to Kansas Fund. It claimed over 20,000 construction jobs.",
+              "outcome": "agreement approved by the Legislative Coordinating Council",
+              "flows": [],
+              "source_title": "Kansas Office of the Governor news release, December 22, 2025 (Chiefs stadium agreement)",
+              "source_url": "https://content.govdelivery.com/accounts/KSOG/bulletins/40117d7",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "News reports mention another city or state making an offer for the same team",
+            "The team has not ruled out moving",
+            "A law or fund is created to attract or keep pro teams",
+            "Lawmakers are called into a special session with a short deadline"
+          ]
+        },
+        {
+          "id": "A016-r4",
+          "short": "Tax-free bonds shift part of the cost",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Borrowing through tax-exempt government bonds moves part of the stadium's cost onto federal taxpayers across the country.",
+          "how_it_works": "In the United States, interest on municipal bonds is exempt from federal income tax, so the federal government gives up tax it would otherwise collect. A Brookings study looked at 45 pro stadiums built or majorly renovated since 2000 and found 36 were financed with tax-exempt bonds. It put the federal subsidy at $3.2 billion and the total federal revenue loss at $3.7 billion. That part of the bill is paid by people who live nowhere near the stadium.",
+          "cases": [
+            {
+              "name": "Brookings study of tax-exempt bonds used for pro stadiums",
+              "year": 2016,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "think tank researchers studying federal tax law",
+              "what_happened": "Researchers found 36 of 45 stadiums built or majorly renovated since 2000 used tax-exempt municipal bonds, costing the federal government $3.7 billion in lost revenue. The largest was Yankee Stadium, where about $1.7 billion of the roughly $2.5 billion cost was financed with tax-exempt New York City bonds, a federal subsidy of about $431 million.",
+              "outcome": "study published (research, no legal action)",
+              "flows": [],
+              "source_title": "Why the federal government should stop spending billions on private sports stadiums",
+              "source_url": "https://www.brookings.edu/articles/why-the-federal-government-should-stop-spending-billions-on-private-sports-stadiums/",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The plan says the city, county or a stadium authority will issue bonds",
+            "Documents describe the bonds as tax-exempt or municipal",
+            "Repayment is tied to a sales, hotel or car-rental tax",
+            "The stadium is owned by a public body and leased to the team"
+          ]
+        },
+        {
+          "id": "A016-r5",
+          "short": "A visible project leaders can take credit for",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A stadium is a large, visible project that elected leaders can point to as their own achievement.",
+          "how_it_works": "A review of more than 130 studies asked why governments keep paying for stadiums. One answer the authors give is that politicians \"may also view stadiums as visible public projects for which they can take credit.\" They also describe local groups of business leaders, officials and media that push for stadiums, and consultant reports paid for by supporters that the authors call \"deeply flawed.\"",
+          "cases": [
+            {
+              "name": "Bradbury, Coates and Humphreys survey of research on stadium subsidies",
+              "year": 2023,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university economists",
+              "what_happened": "Three economists reviewed over 130 studies from more than 30 years. They wrote that politicians may see stadiums as visible projects to take credit for, and that pro-stadium coalitions of business leaders, officials and media are \"the primary drivers of stadium subsidies.\"",
+              "outcome": "survey published in the Journal of Economic Surveys (research, no legal action)",
+              "flows": [],
+              "source_title": "The Impact of Professional Sports Franchises and Venues on Local Economies: A Comprehensive Survey (author manuscript, January 2023)",
+              "source_url": "https://campus.kennesaw.edu/colleges-departments/coles/centers/markets-economic-opportunity/docs/bradbury-coates-humphreys-01-30-2023.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Leaders appear at announcements, groundbreakings and ribbon cuttings",
+            "The deal is timed around an election or the end of a term",
+            "Job and spending figures come from a report paid for by the team or its backers",
+            "Local business groups and media campaign for the plan together"
+          ]
+        },
+        {
+          "id": "A016-r6",
+          "short": "Owners want the public to carry the cost",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Team owners and their allies push for public funding because they keep the gains while the cost is spread across all taxpayers.",
+          "how_it_works": "The gains from a stadium go to a small group, and each taxpayer pays only a little. The economists' review says that because of this \"it is often not cost-effective to organize a political coalition to combat proposed subsidies.\" The public can keep paying after the team is gone. In St. Louis, a public authority issued $132.91 million in bonds in 1991 for a dome. The Rams left for Los Angeles in 2016, and the state, county and city payments ran until 2022.",
+          "cases": [
+            {
+              "name": "Public debt on the St. Louis dome after the Rams left",
+              "year": 2019,
+              "country": "USA",
+              "place": "St. Louis, Missouri",
+              "lat": 38.6254,
+              "lon": -90.19,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state, county and city governments",
+              "what_happened": "A fact check found the state of Missouri still owed $47.45 million on the dome in 2018, two years after the Rams moved to Los Angeles. St. Louis County and the City of St. Louis were each paying $5 million a year for principal and interest plus $1 million for maintenance, with payments ending in fiscal 2022.",
+              "outcome": "fact check rated a senator's claim of $60 million owed \"Mostly False\" because the figure was too high; the debt itself was confirmed",
+              "flows": [],
+              "source_title": "How much debt does Missouri still owe on the formerly named Edward Jones Dome?",
+              "source_url": "https://www.politifact.com/factchecks/2019/apr/16/denny-hoskins/how-much-debt-does-missouri-still-owe-formerly-nam",
+              "source_type": "fact check",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The public pays most of the building cost but the team keeps ticket, naming and parking income",
+            "The public owns the building and pays for repairs",
+            "Bond payments run longer than the team's promise to stay",
+            "The team owner or league asks for public money before saying what they will pay"
+          ]
+        },
+        {
+          "id": "A016-r7",
+          "short": "Rigged building contracts for favoured companies",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Officials steer the building work to chosen companies, and courts have convicted some for doing so.",
+          "how_it_works": "Stadium building contracts are worth large sums, and the officials who run the bidding can decide who wins. In Rio de Janeiro, a federal court convicted a former governor of forming a cartel and rigging the 2010 bidding for the Maracanã stadium renovation. It ordered R$29.5 million repaid to the state for the Maracanã part. The case came out through testimony from former executives of a construction company who had signed plea-bargain agreements.",
+          "cases": [
+            {
+              "name": "Conviction of former Rio governor Sérgio Cabral over the Maracanã renovation bidding",
+              "year": 2018,
+              "country": "BRA",
+              "place": "Rio de Janeiro",
+              "lat": -22.911,
+              "lon": -43.2094,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "former state governor and state secretaries",
+              "what_happened": "The 7th Federal Criminal Court of Rio de Janeiro convicted the former governor of cartel formation and bid rigging in the Maracanã stadium renovation and a separate public works program. He was sentenced to 12 years and 10 months. Two former state secretaries got 11 years and 6 months each, and eight other defendants were acquitted.",
+              "outcome": "convicted and sentenced; his lawyer said he would appeal",
+              "flows": [],
+              "source_title": "Cabral é condenado por fraudar licitação da reforma do Maracanã (Consultor Jurídico)",
+              "source_url": "https://www.conjur.com.br/2018-set-13/cabral-condenado-fraudar-licitacao-reforma-maracana//?print=1",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The same few companies win the big contracts",
+            "Bidding rules are written so that only certain companies qualify",
+            "Building costs rise well above the first estimate",
+            "Prosecutors or auditors open an investigation into the contracts"
+          ]
+        },
+        {
+          "id": "A016-r8",
+          "short": "Official secretly helps the team and breaks rules",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "An official wants the deal to go the team's way and breaks the law to get it done.",
+          "how_it_works": "In Anaheim, the mayor was on the city's team negotiating the sale of Angel Stadium to the Angels. Federal prosecutors said he passed confidential city information, including an appraisal range, to people working for the team, and was secretly recorded saying he expected a $1 million campaign contribution from the Angels afterwards. He later deleted emails and lied to the FBI. Separately, the state housing department issued a Notice of Violation saying the sale did not follow the Surplus Land Act.",
+          "cases": [
+            {
+              "name": "United States v. Harry Sidhu (former mayor of Anaheim)",
+              "year": 2023,
+              "country": "USA",
+              "place": "Anaheim, California",
+              "lat": 33.8348,
+              "lon": -117.9117,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "city mayor",
+              "what_happened": "Federal prosecutors said the former mayor gave confidential city negotiating information to the Angels' side during the stadium sale, deleted emails to obstruct the FBI, and falsely told agents he expected \"nothing\" from the team. He had been recorded saying he expected a $1 million campaign contribution.",
+              "outcome": "agreed to plead guilty to obstruction of justice, wire fraud and two counts of making false statements",
+              "flows": [],
+              "source_title": "Former Mayor of Anaheim Agrees to Plead Guilty to Federal Charges Stemming from Attempted Sale of Angel Stadium",
+              "source_url": "https://www.justice.gov/usao-cdca/pr/former-mayor-anaheim-agrees-plead-guilty-federal-charges-stemming-attempted-sale-angel",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "California housing department action against Anaheim over the Angel Stadium sale",
+              "year": 2022,
+              "country": "USA",
+              "place": "Anaheim, California",
+              "lat": 33.8348,
+              "lon": -117.9117,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "city government",
+              "what_happened": "California's housing department issued Anaheim a Notice of Violation on December 8, 2021, over the proposed stadium sale and the Surplus Land Act. In April 2022 the department and the Attorney General announced a judgment setting aside about $96 million for affordable housing in Anaheim, roughly equal to the fine under the Act, plus $27 million for affordable housing on the stadium site.",
+              "outcome": "stipulated judgment prepared for filing; it would take effect only if the city council and the court accepted it",
+              "flows": [],
+              "source_title": "HCD and California Attorney General Announce Court Mandated Judgment with the City of Anaheim",
+              "source_url": "https://www.hcd.ca.gov/about-hcd/newsroom/hcd-and-california-attorney-general-announce-court-mandated-judgment-city-of-anaheim",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Negotiations happen in closed sessions with few records released",
+            "Appraisals or sale terms are kept from the public",
+            "A state agency says a required legal step was skipped",
+            "Prosecutors announce charges or a plea involving an official who worked on the deal"
+          ]
+        },
+        {
+          "id": "A016-r9",
+          "short": "Officials paid for their support (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that officials back a stadium deal or an event bid because they expect money or a favour for themselves.",
+          "how_it_works": "This is a suspicion, and for most deals there is no evidence of it. It has a documented basis in a few cases. In Anaheim, a mayor was recorded saying he expected a $1 million campaign contribution from the team after the stadium sale, and he agreed to plead guilty to obstruction, wire fraud and false statements (see the case under the illegal reason). In 2020, a US indictment alleged bribes \"in connection with\" FIFA's choice of World Cup hosts, including Russia 2018 and Qatar 2022. Those charges are allegations.",
+          "cases": [
+            {
+              "name": "US superseding indictment in the FIFA case (allegations about World Cup host selection)",
+              "year": 2020,
+              "country": "USA",
+              "place": "Brooklyn, New York (US District Court, Eastern District of New York)",
+              "lat": 40.6526,
+              "lon": -73.9497,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "international sports officials and media executives",
+              "what_happened": "Federal prosecutors unsealed an indictment on April 6, 2020 charging three media executives and a sports marketing company with wire fraud, money laundering and related offenses. The release said other schemes in the indictment involved bribes in connection with FIFA's selection of World Cup hosts, including Russia 2018 and Qatar 2022. The release names no official or amount for those host votes.",
+              "outcome": "indicted; \"The charges in the indictment are allegations, and the defendants are presumed innocent unless and until proven guilty.\"",
+              "flows": [],
+              "source_title": "Three Media Executives and Sports Marketing Company Indicted in FIFA Case",
+              "source_url": "https://www.justice.gov/usao-edny/pr/three-media-executives-and-sports-marketing-company-indicted-fifa-case",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "An official who backed the deal gets large campaign donations from the team or its partners",
+            "An official takes a job or contract with the team soon after leaving office",
+            "The deal was pushed through fast with terms kept secret",
+            "A watchdog, journalist or prosecutor has made a specific, documented allegation"
+          ],
+          "rules_out": [
+            "Confirms it: a guilty plea, conviction or court finding that names a payment or favour tied to the deal",
+            "Points toward it: recordings, emails or bank records showing an official expected something in return",
+            "Points away from it: public campaign finance records show no money from the team, owner or builders to the officials who voted",
+            "Points away from it: the deal went through open meetings, a public vote and an independent appraisal",
+            "Does not confirm it: a donation alone, or an indictment that has not led to a conviction"
+          ]
+        }
+      ],
+      "related": [
+        "M206",
+        "S309",
+        "T316",
+        "M215",
+        "O237"
+      ],
+      "effects": [
+        {
+          "effect": "Stadiums usually bring little measurable gain to the local economy",
+          "how_it_works": "This is a result of stadium deals, not a motive for them. The review of over 130 studies found the research consensus is that stadiums have \"little to no tangible economic impacts\" and that subsidies usually exceed any benefits. The authors note the median public share of costs fell from nearly 100% in the 1970s to about 50% in the 2010s, but say this \"does not represent a reduced taxpayer burden.\"",
+          "cases": [
+            {
+              "name": "Bradbury, Coates and Humphreys survey of research on stadium subsidies",
+              "year": 2023,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university economists",
+              "what_happened": "The authors concluded that \"stadiums do not confer large positive economic or social benefits on host communities\" and that large public subsidies are not justified by the evidence.",
+              "outcome": "survey published in the Journal of Economic Surveys (research, no legal action)",
+              "flows": [],
+              "source_title": "The Impact of Professional Sports Franchises and Venues on Local Economies: A Comprehensive Survey (author manuscript, January 2023)",
+              "source_url": "https://campus.kennesaw.edu/colleges-departments/coles/centers/markets-economic-opportunity/docs/bradbury-coates-humphreys-01-30-2023.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "A017",
       "number": 17,
       "domain": "A",
-      "title": "Street names, statues or landmarks changed",
       "draft_number": 17,
-      "status": "stub"
+      "title": "Street names, statues or landmarks changed",
+      "status": "built",
+      "plain_summary": "A street, school, square or city gets a new name, or a statue or monument is taken down, moved or put up. The reasons run from honouring a local person or fixing confusing addresses to marking a change of values, raising money, erasing a group's history, or acting outside the law.",
+      "search_phrases": [
+        "why did they rename my street",
+        "why is my school getting a new name",
+        "why are they taking down the statue",
+        "why was the statue removed",
+        "why are statues being taken down",
+        "why did they change the name of the city",
+        "why is the town square renamed",
+        "why do governments rename places",
+        "street name changed for no reason",
+        "our road got a new name and new address",
+        "why did my address change",
+        "statue gone overnight",
+        "they pulled down the statue in the park",
+        "why are confederate statues being removed",
+        "why did the army base change its name back",
+        "why is the station named after a company",
+        "why is the stadium named after a sponsor",
+        "who decides street names",
+        "can the council rename my street without asking",
+        "is it legal to take down a monument",
+        "is it illegal to pull down a statue",
+        "why did they put up a new statue",
+        "why so many new monuments in my city",
+        "why are colonial names being changed",
+        "why are old Soviet statues removed",
+        "why was my village renamed",
+        "renaming streets waste of money?",
+        "why is the high street called something else now",
+        "why did they change the name of the airport",
+        "name change is just a distraction?"
+      ],
+      "actors": [
+        "city or county council",
+        "mayor or city government",
+        "national minister or ministry",
+        "national parliament",
+        "state or provincial government",
+        "defence ministry or army",
+        "public transit agency",
+        "company buying naming rights",
+        "court",
+        "protest group",
+        "geographic names board",
+        "regional governor appointed by the national government"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative",
+        "judicial",
+        "agency-regulator"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A017-r1",
+          "short": "Honouring a local person",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A council wants to honour a person from the area, so it puts that person's name on a road, park or building.",
+          "how_it_works": "A councillor or resident proposes the name and the council votes on it. In Burnie, Tasmania, the council backed a proposal in January 2023 to name a road in Burnie Park after a soldier who was born and raised in the town. The state naming office first said the name did not meet its guidelines, and the council went ahead on its own. A sign or ceremony usually follows.",
+          "cases": [
+            {
+              "name": "Corporal Cameron Baird VC MG Drive, Burnie Park",
+              "year": 2023,
+              "country": "AUS",
+              "place": "Burnie, Tasmania",
+              "lat": -41.0524,
+              "lon": 145.9064,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "legislative",
+              "actor_type": "city council",
+              "what_happened": "Burnie City Council decided to name an unnamed internal road in Burnie Park after Corporal Cameron Baird VC MG. The council said he was 'Burnie born and raised' and 'made the ultimate sacrifice for his mates and for his country'. Placenames Tasmania had first said the name did not comply with its guidelines.",
+              "outcome": "the council 'decided that we will proceed with officially naming the internal road at Burnie Park'",
+              "flows": [],
+              "source_title": "Corporal Cameron Baird VC MG Drive (Burnie City Council news)",
+              "source_url": "https://www.burnie.tas.gov.au/Council/News/2025/Corporal-Cameron-Baird-VC-MG-Drive",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The new name belongs to a person who grew up, worked or died in the area",
+            "The council announces a ceremony, plaque or sign with the family present",
+            "The road or park had no name, or a plain one, before",
+            "The vote was unanimous or had little opposition"
+          ]
+        },
+        {
+          "id": "A017-r2",
+          "short": "Fixing duplicate names for emergency crews",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Two or more roads have the same or similar names, and the government renames some so ambulances, fire crews and post can find the right one.",
+          "how_it_works": "Larimer County, Colorado, says that when streets share a name, 'emergency services are not sure where to go', and a caller in distress may give only a street name. The county says phone location for emergency calls can be off by about 30 to 500 metres, so dispatchers rely on the address database. It adopted naming rules in 2006 and is now going through duplicate, similar-sounding and unnamed roads in phases. Residents get 45 days to pick a new name, and the postal service keeps the old address on file for one year.",
+          "cases": [
+            {
+              "name": "Larimer County road name and address changes",
+              "year": 2006,
+              "country": "USA",
+              "place": "Larimer County, Colorado",
+              "lat": 40.681,
+              "lon": -105.4727,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "executive",
+              "actor_type": "county addressing office",
+              "what_happened": "The county is identifying 'duplicate, similar sounding, out-of-compliance street naming and unnamed private drives' and renaming them. Its examples of confusing names include Tranquil and Tranquility, Hideaway and Hide-A-Way, and many roads starting with 'Hidden' or containing 'Bear'. Rules were adopted in 2006; the page gives no count of roads affected.",
+              "outcome": "renaming is being done 'in phases, not all at once' (county programme, no legal action)",
+              "flows": [],
+              "source_title": "Road Name and Address Changes (Larimer County)",
+              "source_url": "https://www.larimer.gov/it/gis/addressing/road-name-and-address-changes",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Another road nearby has the same or a very similar name",
+            "The letter about the change comes from an addressing, mapping or emergency services office",
+            "Residents are asked to choose the new name themselves",
+            "House numbers change along with the street name",
+            "A private driveway serving several homes gets its own name"
+          ]
+        },
+        {
+          "id": "A017-r3",
+          "short": "Monument is damaged or unsafe",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The statue is damaged or could hurt someone, so the city moves it to storage for safety or repair.",
+          "how_it_works": "City staff inspect the monument and move it if pieces could fall or if it is likely to be damaged further. In Louisville, Kentucky, the city removed a marble statue of King Louis XVI in September 2020, citing 'public safety concerns'. It had spray paint, surface wear from cleaning, and breaks on the arms and feet. The statue went to a city storage site, and its future was to be decided after a conservation check.",
+          "cases": [
+            {
+              "name": "Removal of the King Louis XVI statue, Louisville",
+              "year": 2020,
+              "country": "USA",
+              "place": "Louisville, Kentucky",
+              "lat": 38.2542,
+              "lon": -85.7594,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city government",
+              "what_happened": "Crews removed the marble statue from the corner of Jefferson and 6th streets on September 3, 2020. City officials cited 'public safety concerns' because the statue was damaged, with spray paint vandalism and breakage on the arms and feet. The statue was a 1967 gift from Louisville's sister city, Montpellier, France.",
+              "outcome": "moved to a city storage facility; future to be decided after a conservation assessment",
+              "flows": [],
+              "source_title": "King Louis XVI statue being removed amid safety concerns (Louisville Metro Government bulletin)",
+              "source_url": "https://content.govdelivery.com/accounts/KYLOUISVILLE/bulletins/29d2a7c",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Visible cracks, missing parts, paint or fencing around the monument before it went",
+            "The city says the removal is for a conservation or safety check",
+            "The statue goes to storage or a workshop, not to be destroyed",
+            "The plinth or site is left in place"
+          ]
+        },
+        {
+          "id": "A017-r4",
+          "short": "Showing a change in public values",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The people in power want public names and statues to match the values or identity they stand for, so they remove the old ones or bring old ones back.",
+          "how_it_works": "Names and statues are chosen by whoever holds power at the time, and a new government can change them by vote, order or official notice. New Orleans' council voted 6-1 to declare four Confederate monuments nuisances, saying they 'did not reflect the diversity, values or full history of the City', and they came down in 2017. South Africa's minister changed Port Elizabeth to Gqeberha in 2021 as part of a programme to 'transform the heritage landscape'. In the United States, nine Army bases were renamed in 2023 under a law passed by Congress, and in 2025 a new administration put the old names back with different namesakes. Uttar Pradesh's government renamed Allahabad as Prayagraj in 2018, giving a religious reason.",
+          "cases": [
+            {
+              "name": "New Orleans removes four Confederate monuments",
+              "year": 2017,
+              "country": "USA",
+              "place": "New Orleans, Louisiana",
+              "lat": 29.9575,
+              "lon": -90.0629,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city council and mayor",
+              "what_happened": "The City Council voted 6-1 for an ordinance, signed by the mayor in December 2015, that declared four monuments nuisances because they 'did not reflect the diversity, values or full history of the City'. The Liberty Place monument, and statues of Jefferson Davis, P.G.T. Beauregard and Robert E. Lee, were removed in April and May 2017.",
+              "outcome": "a US District Court on March 8, 2017 'affirmed the City's right' to remove the statue; statues stored pending placement",
+              "flows": [],
+              "source_title": "City of New Orleans press release on removal of the Robert E. Lee statue, May 18, 2017",
+              "source_url": "https://content.govdelivery.com/accounts/LANOLA/bulletins/19b9ef7",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Port Elizabeth renamed Gqeberha",
+              "year": 2021,
+              "country": "ZAF",
+              "place": "Gqeberha (formerly Port Elizabeth), Eastern Cape",
+              "lat": -33.9619,
+              "lon": 25.6187,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national culture minister",
+              "what_happened": "A Government Gazette of 23 February 2021 changed six names, including Port Elizabeth to Gqeberha, Uitenhage to Kariega and King William's Town to Qonce. The minister said the changes were part of a programme to transform the heritage landscape and that place names 'reflect the identity and cultural heritage of the people of South Africa'.",
+              "outcome": "names gazetted under the South African Geographical Names Council Act 118 of 1998; objections could be lodged within 30 days",
+              "flows": [],
+              "source_title": "Sport, Arts and Culture on transformation of our heritage landscape",
+              "source_url": "https://www.gov.za/news/media-statements/sport-arts-and-culture-transformation-our-heritage-landscape-25-feb-2021",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "US Army bases renamed in 2023 and renamed again in 2025",
+              "year": 2025,
+              "country": "USA",
+              "place": "Fort Bragg, North Carolina",
+              "lat": 35.1403,
+              "lon": -79.1541,
+              "place_precision": "address",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "defence department",
+              "what_happened": "A 2021 defence law set up a Naming Commission, and nine Army bases named after Confederates were renamed in 2023. In February 2025 the Defense Secretary changed Fort Liberty back to Fort Bragg, now named for a World War II paratrooper, Roland L. Bragg. Fort Benning followed in March 2025 and seven more bases on June 10, 2025, each with a new namesake sharing the old surname.",
+              "outcome": "names changed by department memo; proposals in Congress to block funding for the reversals did not appear in the final law signed December 18, 2025",
+              "flows": [],
+              "source_title": "Confederate Names and Military Installations: Fact Sheet (Congressional Research Service R48894)",
+              "source_url": "https://www.everycrsreport.com/reports/R48894.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Allahabad renamed Prayagraj",
+              "year": 2018,
+              "country": "IND",
+              "place": "Prayagraj (formerly Allahabad), Uttar Pradesh",
+              "lat": 25.4381,
+              "lon": 81.8338,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state chief minister",
+              "what_happened": "The Uttar Pradesh chief minister said the renaming was approved on October 13, 2018, ahead of a major Hindu festival in the city. He said Prayag is where Lord Brahma performed the first yagna. The Congress party called it 'an attempt to play around with the history of the nation' and a former chief minister said it 'mocks tradition and belief'.",
+              "outcome": "proposal approved; opposition parties criticised it (no legal finding)",
+              "flows": [],
+              "source_title": "Uttar Pradesh: Opposition parties criticise BJP government's plan to rename Allahabad as Prayagraj",
+              "source_url": "https://scroll.in/latest/898337/uttar-pradesh-opposition-parties-criticise-bjp-governments-plan-to-rename-allahabad-as-prayagraj",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The change comes soon after an election or a change of government",
+            "The old name or statue honours a former ruler, regime or side in a war",
+            "Officials talk about values, identity, heritage or history when they explain it",
+            "Several names or statues are changed in one batch",
+            "A later government reverses the change"
+          ]
+        },
+        {
+          "id": "A017-r5",
+          "short": "Selling naming rights for money",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A public body sells the name of a station or venue to a company to raise money.",
+          "how_it_works": "The company pays for its brand to appear on signs, maps and announcements for a set number of years. Philadelphia's transit agency, SEPTA, renamed Pattison Station as AT&T Station in 2010 for about $5 million over five years, of which SEPTA netted about $3 million. In 2018 the same stop became NRG Station for about $5.3 million, with 85% going to SEPTA and 15% to its advertising agency. When a deal ends, the name can change again.",
+          "cases": [
+            {
+              "name": "SEPTA renames a subway station for NRG Energy",
+              "year": 2018,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "school-special district",
+              "branch": "agency-regulator",
+              "actor_type": "public transit agency",
+              "what_happened": "The Broad Street Line stop at the sports complex, once Pattison Station and then AT&T Station, became NRG Station. NRG paid about $5.3 million, with 85% going to SEPTA and 15% to its advertising agency. SEPTA's chairman said of naming rights, 'we'd like to do some more of them'.",
+              "outcome": "naming rights deal approved (commercial agreement, no legal action)",
+              "flows": [],
+              "source_title": "SEPTA drops AT&T, renames ex-Pattison Station for NRG Energy",
+              "source_url": "https://whyy.org/articles/septa-drops-at-t-renames-ex-pattison-station-for-nrg-energy",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The new name is a company or brand, not a person or place",
+            "The company's logo and colours appear on the signs",
+            "The name has changed before when a contract ended",
+            "The agency announces a dollar figure and a number of years"
+          ]
+        },
+        {
+          "id": "A017-r6",
+          "short": "National law orders old regime names removed",
+          "band": 3,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A national law requires every town to remove names and monuments of a former regime, whether or not each town asked for it.",
+          "how_it_works": "Parliament passes a law banning symbols of a past regime and sets a deadline, and towns must rename streets and remove statues. In Ukraine, the Institute of National Memory reported that in 2016 alone 987 cities and villages, 25 districts and 51,493 streets were renamed, and 1,320 Lenin monuments and 1,069 monuments to other communist figures were removed. The report said the changes 'are irreversible', and that Parliament mostly approved names that local communities proposed. Residents and businesses then have to live with new addresses.",
+          "cases": [
+            {
+              "name": "Ukraine's decommunisation renamings in 2016",
+              "year": 2016,
+              "country": "UKR",
+              "place": "Ukraine",
+              "lat": 49.4872,
+              "lon": 31.2718,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national parliament and memory institute",
+              "what_happened": "Under Ukraine's decommunisation law, 987 cities and villages (32 of them cities), 25 districts and 51,493 streets were renamed in 2016. 1,320 Lenin monuments and 1,069 monuments to other communist figures were removed.",
+              "outcome": "the Institute of National Memory reported that the changes 'are irreversible' (law carried out, no legal action reported)",
+              "flows": [],
+              "source_title": "Decommunization reform: 25 districts and 987 populated areas in Ukraine renamed in 2016",
+              "source_url": "https://www.ukrinform.net/rubric-society/2147127-decommunization-reform-25-districts-and-987-populated-areas-in-ukraine-renamed-in-2016.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many towns change names in the same year",
+            "The removed names all link to one former regime or ruling party",
+            "Local officials point to a national law and a deadline",
+            "Parliament or a regional governor, not the town council, signs off the new name"
+          ]
+        },
+        {
+          "id": "A017-r7",
+          "short": "Erasing a minority's culture from the map",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A government wants to remove signs of a minority's religion, history or culture, so it replaces their place names with ones that carry the ruling party's message.",
+          "how_it_works": "Human Rights Watch checked about 25,000 village names in Xinjiang, China, from 2009 to 2023. About 3,600 had changed, and about 630 of those changes removed words tied to Uyghur religion, history or culture, mostly in 2017 and 2018. A village called Aq Meschit ('white mosque') became Unity, and Qutpidin Mazar became Rose Flower. The report cites a 2017 Xinjiang regulation against 'abnormal' names, so the changes had a legal basis inside China while the cost fell on the people whose names were removed.",
+          "cases": [
+            {
+              "name": "Hundreds of Uyghur village names changed in Xinjiang",
+              "year": 2024,
+              "country": "CHN",
+              "place": "Xinjiang Uyghur Autonomous Region (mainly Kashgar, Aksu and Hotan prefectures)",
+              "lat": 42.4805,
+              "lon": 85.4633,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "regional authorities",
+              "what_happened": "Human Rights Watch found that about 630 villages had names changed to remove references to Uyghur religion, history or culture, with 230 changes in 2018 and 172 in 2017. Examples include Hoja Eriq ('Sufi teacher's creek') becoming Willow in 2018 and Dutar, named after a musical instrument, becoming Red Flag in 2022.",
+              "outcome": "report published by a rights group, which calls it part of a government effort to erase Uyghur cultural and religious expression; the page reports no government response and no legal action",
+              "flows": [],
+              "source_title": "China: Hundreds of Uyghur Village Names Change (Human Rights Watch)",
+              "source_url": "https://www.hrw.org/news/2024/06/18/china-hundreds-uyghur-village-names-change",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The old name was in a minority language or named a mosque, church, shrine or local hero",
+            "The new name is a general word such as Unity, Harmony or Red Flag",
+            "Many villages in one region are renamed within a year or two",
+            "Residents were not asked, or cannot safely object",
+            "Other limits on the same group's language or religion arrive at the same time"
+          ]
+        },
+        {
+          "id": "A017-r8",
+          "short": "Getting around a law that blocks removal",
+          "band": 3,
+          "tone": "neutral",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "A higher government's law stops a city from removing a monument, so the city uses a workaround such as selling the land.",
+          "how_it_works": "Some states have laws that protect monuments on public property and require a state board's permission to move them. In Memphis, Tennessee, the state Historical Commission refused the city's requests in October 2016 and October 2017. On December 20, 2017 the city sold one park and an easement on another to a non-profit for $1,000 each, and the statues were removed the same day. One park had been appraised at $950,000. The city argued the land was no longer public property, so the state law no longer applied.",
+          "cases": [
+            {
+              "name": "Memphis sells two parks and Confederate statues are removed",
+              "year": 2017,
+              "country": "USA",
+              "place": "Memphis, Tennessee",
+              "lat": 35.146,
+              "lon": -90.0518,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "city council and non-profit buyer",
+              "what_happened": "After the Tennessee Historical Commission denied waivers, Memphis sold Health Sciences Park and an easement for Memphis Park to Memphis Greenspace, Inc. for $1,000 each on December 20, 2017. Statues of Nathan Bedford Forrest, Jefferson Davis and James Harvey Mathes were removed that day. Health Sciences Park had been appraised at $950,000.",
+              "outcome": "the state Comptroller reported the city 'appears to have had authority' to sell the parks below market value but did not follow all documentation steps in its own code; the Heritage Protection Act question was left to pending litigation",
+              "flows": [],
+              "source_title": "Review of the City of Memphis's sale of two parks (Tennessee Comptroller of the Treasury, 2018)",
+              "source_url": "https://www.comptroller.tn.gov/content/dam/cot/la/documents/other-reports/18MemphisParkSale.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A state or national board has already refused permission to remove the monument",
+            "The land under the statue changes owner shortly before the removal",
+            "The sale price is far below the land's value",
+            "The removal happens at night or within hours of a vote"
+          ]
+        },
+        {
+          "id": "A017-r9",
+          "short": "Acting outside what the law allowed",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Officials or protesters wanted a name or statue changed quickly and went beyond their legal powers, and a court later said so.",
+          "how_it_works": "Renaming and removal follow rules about who decides and on what grounds. In Warsaw, a regional governor ordered eleven streets renamed, and in May 2018 an administrative court repealed the order, saying the change was against the law. In Madrid, a court ruled that Spain's historical memory law did not apply to one man whose street had been renamed in 2017, and his name was put back in August 2021. When protesters pull a statue down themselves, they can be prosecuted: two people were found guilty after a Confederate statue was toppled at a North Carolina university in 2018. These cases came to light through court challenges by opponents and through video of the event.",
+          "cases": [
+            {
+              "name": "Court repeals governor's renaming of eleven Warsaw streets",
+              "year": 2018,
+              "country": "POL",
+              "place": "Warsaw, Poland",
+              "lat": 52.2334,
+              "lon": 21.0711,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "regional governor appointed by the national government",
+              "what_happened": "The Mazowieckie regional governor ordered eleven Warsaw street names changed, including renaming People's Army Avenue after the late president Lech Kaczyński. The Voivodeship Administrative Court repealed the order on 29 May 2018.",
+              "outcome": "'According to the court, the change of names was against the law'; the source does not say whether the ruling was final",
+              "flows": [],
+              "source_title": "Warsaw: decision to name a street with Lech Kaczyński's name repealed (TVN24 News in English)",
+              "source_url": "https://tvn24.pl/tvn24-news-in-english/warsaw-decision-to-name-a-street-with-lech-kaczynskis-name-repealed-ra841015-ls2580353",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Madrid street renaming reversed after court ruling",
+              "year": 2021,
+              "country": "ESP",
+              "place": "Madrid, Spain",
+              "lat": 40.4168,
+              "lon": -3.7035,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "judicial",
+              "actor_type": "city government",
+              "what_happened": "In 2017 a left-led Madrid council renamed a street honouring José Millán Astray after the teacher Justa Freire, using the 2007 historical memory law. After an appeal by far-right groups, a court ruled that Millán Astray had not played a direct role in the coup or in repression under Franco, so the law did not apply to him. The conservative city government restored his name in August 2021.",
+              "outcome": "a court ruled the historical memory law did not apply; the original name was restored",
+              "flows": [],
+              "source_title": "Street names signal bitter dispute over Spain's historical memory (The Irish Times)",
+              "source_url": "https://www.irishtimes.com/news/world/europe/street-names-signal-bitter-dispute-over-spain-s-historical-memory-1.4657040",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Two found guilty over toppling of 'Silent Sam' statue",
+              "year": 2019,
+              "country": "USA",
+              "place": "Chapel Hill, North Carolina",
+              "lat": 35.9132,
+              "lon": -79.0558,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "protesters",
+              "what_happened": "A Confederate statue on the University of North Carolina campus was pulled down in August 2018. On April 25, 2019 a judge found two of four defendants guilty and sentenced them to 24 hours in jail plus probation. Charges against the other two were dropped because the judge could not identify them in the video.",
+              "outcome": "two defendants found guilty of 'damaging property, rioting, and disorderly conduct'; charges against two others dismissed",
+              "flows": [],
+              "source_title": "2 of 4 Silent Sam defendants found guilty of tearing down statue (ABC11)",
+              "source_url": "https://abc11.com/amp/post/2-of-4-silent-sam-defendants-found-guilty-of-tearing-down-statue/5270442/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The change was ordered by a body that does not normally name local streets",
+            "Opponents have filed a court challenge",
+            "A statue came down during a protest, not by city crews",
+            "A court orders the old name back or the signs are swapped again",
+            "Police ask for video of the event"
+          ],
+          "rules_out": [
+            "A court ruling or official notice confirming the body had the power to make the change points away from this reason",
+            "A council vote with public notice and a consultation period points away from it"
+          ]
+        },
+        {
+          "id": "A017-r10",
+          "short": "Distracting from other problems (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Critics suspect a government renames places to pull attention away from issues it would rather not discuss.",
+          "how_it_works": "A renaming is cheap to announce and fills the news. In November 2018, after Uttar Pradesh renamed Allahabad as Prayagraj and Faizabad as Ayodhya, a minister from a party allied to the state government called the renaming campaign a 'drama' meant to divert attention from real issues. This is one politician's claim about motive. The source reports no finding that it was true, and the government gave a religious reason for the Allahabad change.",
+          "cases": [
+            {
+              "name": "Allied minister calls Uttar Pradesh renamings a 'drama'",
+              "year": 2018,
+              "country": "IND",
+              "place": "Uttar Pradesh, India",
+              "lat": 27.1303,
+              "lon": 80.8597,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state government and coalition minister",
+              "what_happened": "On November 10, 2018, Om Prakash Rajbhar, a state minister and head of a party allied to the ruling BJP, said the campaign to rename cities was a 'drama' to divert attention from real issues. He asked, 'By changing the names of districts and cities, will the poor get rich, the marginalised get justice.'",
+              "outcome": "allegation by a politician, reported by a news agency; no investigation or finding reported",
+              "flows": [],
+              "source_title": "BJP's ally in UP slams campaign to rename cities (IANS via Business Standard)",
+              "source_url": "https://www.business-standard.com/article/news-ians/bjp-s-ally-in-up-slams-campaign-to-rename-cities-118111000677_1.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The renaming is announced during a week of bad news for the government",
+            "Officials hold large events about the name while avoiding questions on other topics",
+            "Even allies of the government say the timing is odd",
+            "No one had been campaigning for the change beforehand"
+          ],
+          "rules_out": [
+            "A long public record of the proposal (petitions, committee reports, earlier votes) from before the bad news points away from this",
+            "A stated reason that matches the timing, such as a festival or anniversary, points away from it",
+            "Motive of this kind is rarely provable; leaked messages or testimony from officials saying the timing was chosen to shift attention would support it",
+            "A claim from a political rival alone does not confirm it"
+          ]
+        },
+        {
+          "id": "A017-r11",
+          "short": "New monuments as a route for public money (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Critics suspect that a wave of new statues and monuments is built partly so that public money can be steered through overpriced contracts.",
+          "how_it_works": "Large monument programmes involve many contracts with artists, foundries and builders, and prices for one-off artworks are hard to compare. In North Macedonia, the 'Skopje 2014' revamp was announced at about 80 million euros and later put at over 600 million euros. Audits ordered by a district mayor who opposed the project reportedly showed contracts that listed one price and cost several times that. A Special Prosecution Office opened a pre-trial probe in 2016. The source reports suspicions and an investigation, not a court finding.",
+          "cases": [
+            {
+              "name": "Special Prosecution probe into the 'Skopje 2014' monuments project",
+              "year": 2016,
+              "country": "MKD",
+              "place": "Skopje, North Macedonia",
+              "lat": 41.9961,
+              "lon": 21.4317,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "national government and special prosecutor",
+              "what_happened": "The project planned over 40 monuments and about 20 buildings in the capital, including an Alexander the Great statue with an official cost of 8.3 million euros. It was announced at about 80 million euros and the cost rose to over 600 million. The mayor of the Centar district testified to the Special Prosecution Office on July 26, 2016, after audits reportedly raised suspicions of abuse of power.",
+              "outcome": "the Special Prosecution Office said the case 'is in the pre-trial procedure'; no outcome reported in the source",
+              "flows": [],
+              "source_title": "Macedonia's special prosecutor investigates Skopje 2014 revamp (bne IntelliNews)",
+              "source_url": "https://www.intellinews.com/macedonia-s-special-prosecutor-investigates-skopje-2014-revamp-102839/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The final cost is many times the figure first announced",
+            "Many statues go up in a short time with little public debate",
+            "The same few firms or artists win most contracts",
+            "Contract prices are not published, or audits find paid amounts above contract prices"
+          ],
+          "rules_out": [
+            "Published contracts, open tenders and audits that match the amounts paid point away from this",
+            "A prosecutor closing the case without charges, or a court acquittal, points away from it",
+            "A conviction or a court order to repay money would confirm it for that case",
+            "A cost overrun alone does not show wrongdoing; building projects often cost more than planned"
+          ]
+        }
+      ],
+      "related": [
+        "T316",
+        "L192",
+        "O237",
+        "A018"
+      ]
     },
     {
       "id": "A018",
       "number": 18,
       "domain": "A",
-      "title": "Billboards or ads suddenly appearing for a cause or candidate",
       "draft_number": 18,
-      "status": "stub"
+      "title": "Billboards or ads suddenly appearing for a cause or candidate",
+      "status": "built",
+      "plain_summary": "Billboards, posters, mailers or online ads for a candidate, ballot measure or cause suddenly appear everywhere, often from a group you have never heard of. The reasons run from an election being close to hidden funders, and in some past cases to bribery or broken election rules.",
+      "search_phrases": [
+        "why are there suddenly billboards for a candidate everywhere",
+        "who pays for political billboards",
+        "why am i seeing so many political ads",
+        "who is behind this ad campaign",
+        "why are there posters for a cause all over my town",
+        "group i've never heard of running political ads",
+        "why do i keep getting political mailers",
+        "why is my letterbox full of election leaflets",
+        "who funds ballot measure ads",
+        "why are there so many yes on prop ads",
+        "what is a super pac ad",
+        "paid for by group i cant find online",
+        "what is dark money ads",
+        "why is the government advertising so much before the election",
+        "why are there so many adverts for a referendum",
+        "who paid for this billboard",
+        "sus political ads from random group",
+        "why is my feed full of political ads all of a sudden",
+        "why are there hoardings of politicians everywhere",
+        "is this ad campaign astroturf",
+        "are foreign countries paying for political ads",
+        "why did ads for one issue pop up overnight",
+        "who is funding these flyers",
+        "why are campaign signs and ads everywhere right now",
+        "why is a company paying for political ads",
+        "unauthorised election pamphlets who made them",
+        "why are there corflutes and billboards for one candidate everywhere"
+      ],
+      "actors": [
+        "candidate campaign",
+        "political party",
+        "super PAC or other outside spending group",
+        "company or industry group",
+        "nonprofit that does not name its donors",
+        "government department or ministry",
+        "public health agency or charity",
+        "election regulator",
+        "prosecutor",
+        "foreign organisation (alleged)"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "A018-r1",
+          "short": "An election is close and campaigns advertise most then",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A vote is only days or weeks away, and candidates and their supporters buy most of their ads right before people decide.",
+          "how_it_works": "Campaigns save much of their money for the last stretch, when more voters are paying attention and early voting has begun. Researchers at the Wesleyan Media Project counted about 106,000 presidential TV ad airings in a single week (October 21 to 27, 2024), with just under $180 million spent on presidential TV and radio ads that week. Across the whole 2023-24 cycle they identified nearly $4.5 billion in TV and radio advertising in federal and governor races.",
+          "cases": [
+            {
+              "name": "Wesleyan Media Project count of ads in the last weeks of the 2024 US election",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers tracking campaign ads",
+              "what_happened": "Researchers counted 52,621 TV airings for ads supporting Harris and 53,287 for ads supporting Trump between October 21 and 27, 2024. They put TV and radio spending by all presidential sponsors that week at just under $180 million, and identified nearly $4.5 billion in TV and radio advertising in federal and governor campaigns over the cycle.",
+              "outcome": "research release published (ad tracking data, no legal action)",
+              "source_title": "More Than $4.5 Billion in Ad Spending This Cycle (Wesleyan Media Project release, October 31, 2024)",
+              "source_url": "https://www.mediaproject.wesleyan.edu/releases-103124/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "An election, referendum or primary is a few weeks away",
+            "The ad names a candidate or party and says who paid for it",
+            "Ads for the other side appear at about the same time",
+            "The ads stop right after voting day"
+          ]
+        },
+        {
+          "id": "A018-r2",
+          "short": "A public health or charity campaign has launched",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A health agency or charity has started a planned campaign on a set date, so its ads appear in many places at once.",
+          "how_it_works": "Public campaigns are booked in advance for a fixed period and bought across many kinds of media together. On March 15, 2012, the US Centers for Disease Control and Prevention launched a 12-week national campaign on the dangers of tobacco use. Its ads ran on television, radio, newspapers, magazines, the Internet, billboards, bus stops and movie theaters, which is why they seemed to show up everywhere at once.",
+          "cases": [
+            {
+              "name": "CDC 'Tips from Former Smokers' national campaign launch",
+              "year": 2012,
+              "country": "USA",
+              "place": "United States (national campaign)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national public health agency",
+              "what_happened": "On March 15, 2012, CDC launched a 12-week national education campaign on the dangers of tobacco use. The ads profiled people living with smoking-related illnesses and ran on television, radio, newspapers, magazines, the Internet, billboards, bus stops and movie theaters.",
+              "outcome": "campaign launched and announced in the agency's weekly report (no legal action)",
+              "source_title": "Announcements: CDC Launches National Tobacco Education Campaign (MMWR, March 16, 2012)",
+              "source_url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6110a7.htm?s_cid=mm6110a7_e",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The ad carries the logo of a health agency, ministry or well-known charity",
+            "It gives a helpline number or official website",
+            "The message is about health or safety, not about how to vote",
+            "The agency announced the campaign and its start date publicly"
+          ]
+        },
+        {
+          "id": "A018-r3",
+          "short": "Outside groups can legally spend without limits",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A group that is separate from the candidate wants to help one side win, and the law lets it spend as much as it likes on its own ads.",
+          "how_it_works": "On January 21, 2010, the US Supreme Court ruled in Citizens United v. FEC, overruling earlier decisions that had allowed bans on corporations paying for their own election ads. The ban on corporations giving money directly to candidates stayed, and the Court kept the rules that such ads must be reported and carry a disclaimer. In the 2023-24 cycle, outside groups sponsored 35 percent of all federal election TV spots, and six groups alone aired between about 41,000 and 99,000 spots each from September 1 to October 27, 2024.",
+          "cases": [
+            {
+              "name": "Citizens United v. Federal Election Commission",
+              "year": 2010,
+              "country": "USA",
+              "place": "Washington, D.C. (US Supreme Court)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "nonprofit corporation challenging election ad rules",
+              "what_happened": "The Supreme Court overruled an earlier case that had allowed bans on independent election spending by corporations. It upheld the reporting and disclaimer requirements for such ads, and its ruling did not affect the ban on corporate contributions to candidates.",
+              "outcome": "Supreme Court ruled on January 21, 2010; reporting and disclaimer requirements upheld",
+              "source_title": "Citizens United v. FEC (FEC court case summary)",
+              "source_url": "https://www.fec.gov/legal-resources/court-cases/citizens-united-v-fec/",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Outside groups' share of 2023-24 US federal election ads",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "super PACs and other outside groups",
+              "what_happened": "Researchers found outside groups sponsored 35 percent of all federal election TV spots in the 2023-24 cycle. From September 1 to October 27, 2024, outside groups aired 685,349 spots, led by WinSenate (98,965) and the Congressional Leadership Fund (81,736). The researchers noted that most outside group ads in those seven weeks came from groups that disclose only part of their donors.",
+              "outcome": "research release published (ad tracking data, no legal action)",
+              "source_title": "More Than $4.5 Billion in Ad Spending This Cycle (Wesleyan Media Project release, October 31, 2024)",
+              "source_url": "https://www.mediaproject.wesleyan.edu/releases-103124/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The small print says 'paid for by' a group, not the candidate",
+            "The group's name sounds general, such as a 'fund' or 'PAC'",
+            "The ad says it is not authorized by any candidate",
+            "The group appears in the election regulator's public spending records"
+          ]
+        },
+        {
+          "id": "A018-r4",
+          "short": "Companies fund a ballot measure that affects them",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A company or industry will gain or lose a lot of money depending on how a public vote goes, so it pays for a large campaign.",
+          "how_it_works": "When a law is decided by voters, there is often no cap on what a business can spend to persuade them. In California in 2020, the campaign for Proposition 22 received $202.9 million, with Uber, DoorDash, Lyft, Instacart and Postmates as top donors, against $19.7 million for opponents. The measure defined app-based drivers as independent contractors and passed 58% to 42%. In Arizona, the utility APS spent nearly $40 million in 2018 to defeat a citizens' initiative on renewable energy.",
+          "cases": [
+            {
+              "name": "California Proposition 22 campaign",
+              "year": 2020,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "not government",
+              "actor_type": "ride-hailing and delivery app companies",
+              "what_happened": "Supporters of Proposition 22 received $202.9 million in contributions, with Uber, DoorDash, Lyft, Instacart and Postmates as top donors. Opponents received $19.7 million, with unions as top donors. The measure defined app-based rideshare and delivery drivers as independent contractors and overrode Assembly Bill 5.",
+              "outcome": "California voters approved Proposition 22 by a vote of 58% to 42% (unofficial election night results)",
+              "source_title": "California voters approve Prop 22 to define rideshare drivers as independent contractors (Ballotpedia News)",
+              "source_url": "https://news.ballotpedia.org/2020/11/04/california-voters-approve-prop-22-define-rideshare-drivers-as-independent-contractors/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Arizona Public Service spending against a 2018 renewable energy initiative",
+              "year": 2018,
+              "country": "USA",
+              "place": "Arizona",
+              "lat": 34.3953,
+              "lon": -111.7633,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "not government",
+              "actor_type": "electric utility",
+              "what_happened": "The Associated Press reported that the utility APS spent nearly $40 million in 2018 to defeat a citizens' initiative on renewable energy, spending the company had already acknowledged.",
+              "outcome": "spending acknowledged by the company; no legal finding reported for this spending",
+              "source_title": "APS Finally Comes Clean About Political Spending (AP, via KNAU)",
+              "source_url": "https://www.knau.org/post/aps-finally-comes-clean-about-political-spending",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The ads are about a numbered proposition, measure or referendum question",
+            "One side has far more ads than the other",
+            "Public campaign finance records show a few companies gave most of the money",
+            "The measure would change the rules for the industry that is paying"
+          ]
+        },
+        {
+          "id": "A018-r5",
+          "short": "A government sells its policy to another region's voters",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A government wants public support for one of its projects, including from people who live somewhere else and could block it.",
+          "how_it_works": "Governments can buy ads like anyone else, and sometimes they aim them at people outside their own area. In 2018 the government of Alberta, Canada, ran a campaign for the Trans Mountain pipeline that started on April 30. By May 10 it had spent $1.3 million, with $700,000 going to billboards in the neighbouring province of British Columbia. The premier called it a necessary investment in the battle for hearts and minds.",
+          "cases": [
+            {
+              "name": "Alberta government billboards for the Trans Mountain pipeline in British Columbia",
+              "year": 2018,
+              "country": "CAN",
+              "place": "British Columbia (billboards paid for by the Alberta government)",
+              "lat": 55.0013,
+              "lon": -125.0024,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial government",
+              "what_happened": "The Alberta government ran an ad campaign from April 30, 2018 to make the case for the Trans Mountain pipeline. It had spent $1.3 million by May 10, with $700,000 going towards billboards in British Columbia, plus social media, radio and TV. One billboard read: 'Trans Mountain Pipeline means more money for roads, schools and hospitals.'",
+              "outcome": "campaign ran as announced by the government (no legal action reported)",
+              "flows": [
+                {
+                  "from_place": "Alberta",
+                  "from_lat": 55.0013,
+                  "from_lon": -115.0021,
+                  "to_place": "British Columbia",
+                  "to_lat": 55.0013,
+                  "to_lon": -125.0024,
+                  "what_moved": "money",
+                  "amount": "$700,000 going towards billboards in British Columbia",
+                  "source_url": "https://www.cbc.ca/lite/story/1.4657256"
+                }
+              ],
+              "source_title": "Alberta launching ad campaign to win 'hearts and minds' on Trans Mountain project (CBC News)",
+              "source_url": "https://www.cbc.ca/lite/story/1.4657256",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The small print names a government from another province, state or country",
+            "The ads argue for one project, such as a pipeline, road or trade deal",
+            "A decision on that project is being argued over where you live",
+            "The government announced the campaign in a news release"
+          ]
+        },
+        {
+          "id": "A018-r6",
+          "short": "A government promotes itself with public money",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The people in power want voters to see their work in a good light before an election, and the public budget pays for the ads.",
+          "how_it_works": "Governments are allowed to advertise their programs, and the line between information and self-promotion is hard to police. Australia's national auditor found that government campaign media spending increased in the lead up to the last six federal elections, with $92.1 million spent on media placement in the six months before the May 2019 election. It found one $11 million campaign phase went ahead without documenting whether it was a proper use of public resources. In India, two groups asked the Supreme Court to restrain governments from using public funds for political advertising, and a court-appointed committee said ads should avoid glorifying political personalities.",
+          "cases": [
+            {
+              "name": "Australian National Audit Office audit of government advertising, June 2015 to April 2019",
+              "year": 2019,
+              "country": "AUS",
+              "place": "Australia (national government campaigns)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national government departments",
+              "what_happened": "The auditor found campaign media spending increased in the lead up to the last six federal elections; $92.1 million went on media placement in the six months before the 18 May 2019 election. For the 'Powering Forward' energy campaign, a phase costing $11 million proceeded 'without documenting whether this represented a proper use of public resources'.",
+              "outcome": "audit report published; it found the advertising framework 'has not achieved its primary purpose of building confidence' and said there would be merit in revisiting it",
+              "source_title": "Government Advertising: June 2015 to April 2019 (ANAO performance audit)",
+              "source_url": "https://anao.gov.au/work/performance-audit/government-advertising-june-2015-to-april-2019",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Common Cause v. Union of India (government advertising)",
+              "year": 2014,
+              "country": "IND",
+              "place": "India (Supreme Court of India)",
+              "lat": 22.3511,
+              "lon": 78.6677,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "central and state governments",
+              "what_happened": "The groups Common Cause and the Centre for Public Interest Litigation asked the Supreme Court to restrain the central and state governments from using public funds for political advertising. A committee set up by the Court recommended in October 2014 that advertisements 'should avoid glorification of political personalities'.",
+              "outcome": "on April 23, 2014 the Court composed a three-member committee to suggest guidelines (the source lists the final decision as pending)",
+              "source_title": "Common Cause v. Union of India (Columbia Global Freedom of Expression case summary)",
+              "source_url": "https://globalfreedomofexpression.columbia.edu/cases/common-cause-v-union-of-india/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The ad carries a government crest or 'authorised by the government' line",
+            "It praises results or shows leaders' faces more than it tells you how to use a service",
+            "An election is due within a few months",
+            "Opposition politicians or an auditor are questioning the cost"
+          ]
+        },
+        {
+          "id": "A018-r7",
+          "short": "A funder wants influence without its name on the ads",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "A company or donor wants to shape an election or decision but expects the public would react badly if they knew who was paying.",
+          "how_it_works": "Some kinds of groups do not have to name their donors, so the ad shows only the group's name. In Arizona, the electricity company APS and its parent gave a combined $12.8 million to 15 political groups in 2014, including groups that spent $3.2 million in the races for the commission that regulates the company's prices. The company confirmed this only in 2019, after commissioners demanded its records. The FBI and the US Attorney's Office opened an investigation tied to the spending; the article reports no charges.",
+          "cases": [
+            {
+              "name": "Arizona Public Service and the 2014 Arizona Corporation Commission elections",
+              "year": 2019,
+              "country": "USA",
+              "place": "Arizona",
+              "lat": 34.3953,
+              "lon": -111.7633,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "electric utility and its parent company",
+              "what_happened": "APS and its parent Pinnacle West gave a combined $12.8 million to 15 political groups in 2014. In filings with the Arizona Corporation Commission, the utility acknowledged it gave money to groups that spent $3.2 million in the 2014 races for seats on that commission, which regulates it. The filings came after a newly elected commissioner joined others to demand records.",
+              "outcome": "spending acknowledged in filings with the commission; the FBI and U.S. Attorney's Office launched an investigation tied to the spending (no charges reported in the article)",
+              "source_title": "APS Finally Comes Clean About Political Spending (AP, via KNAU)",
+              "source_url": "https://www.knau.org/post/aps-finally-comes-clean-about-political-spending",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The group named on the ad was created recently and has no members you can find",
+            "Its name is neutral or friendly and gives no hint of an industry",
+            "Public records show spending but not donors",
+            "The ads target the officials who regulate one industry",
+            "Journalists or regulators are asking who funds the group"
+          ]
+        },
+        {
+          "id": "A018-r8",
+          "short": "The ads are part of a bribery deal",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A company secretly pays for a politician's rise and for campaigns defending a law, and gets that law in return.",
+          "how_it_works": "In Ohio, energy companies paid nearly $61 million into Generation Now, a nonprofit controlled by House Speaker Larry Householder, in exchange for passing and protecting House Bill 6, a billion-dollar bailout of nuclear plants. In their 2020 indictment release, prosecutors alleged the group spent more than one million dollars in fall 2018 alone on negative ads and backed about 21 state candidates; the group later worked to defeat a referendum against the law. The Justice Department said the group 'exploited the lack of transparency' in this kind of nonprofit. The case was built with an FBI investigation, recorded conversations, more than 1,000 exhibits and 25 witnesses at trial.",
+          "cases": [
+            {
+              "name": "United States v. Householder (Generation Now and Ohio House Bill 6)",
+              "year": 2023,
+              "country": "USA",
+              "place": "Cincinnati, Ohio (federal court)",
+              "lat": 39.1013,
+              "lon": -84.5127,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "state house speaker and political nonprofit",
+              "what_happened": "A jury found that former Ohio House Speaker Larry Householder led a conspiracy in which energy companies paid nearly $61 million into his nonprofit, Generation Now, to pass and uphold House Bill 6. Millions were spent on his bid to become Speaker and on candidates who would back him, and the group worked to defeat a referendum that would have overturned the law.",
+              "outcome": "convicted by a jury of racketeering conspiracy in March; sentenced to 20 years in prison on June 29, 2023",
+              "source_title": "Former Ohio House Speaker sentenced to 20 years in prison for leading racketeering conspiracy involving $60 million in bribes (US Attorney, Southern District of Ohio) (the 2018 ad spending detail is an allegation from the July 30, 2020 indictment release)",
+              "source_url": "https://www.justice.gov/usao-sdoh/pr/former-ohio-house-speaker-sentenced-20-years-prison-leading-racketeering-conspiracy",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. FirstEnergy Corp. (deferred prosecution agreement)",
+              "year": 2021,
+              "country": "USA",
+              "place": "Akron, Ohio (company headquarters)",
+              "lat": 41.0831,
+              "lon": -81.5185,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "public utility holding company",
+              "what_happened": "FirstEnergy admitted it conspired with public officials to pay them millions in exchange for official action, including paying an elected state official through that official's nonprofit to pursue nuclear legislation. It admitted using nonprofit groups, including one it controlled, to hide the nature, source and control of the payments.",
+              "outcome": "charged federally with conspiring to commit honest services wire fraud; agreed to pay a $230 million monetary penalty under a deferred prosecution agreement",
+              "source_title": "FirstEnergy charged federally, agrees to terms of deferred prosecution settlement (US Attorney, Southern District of Ohio)",
+              "source_url": "https://www.justice.gov/usao-sdoh/pr/firstenergy-charged-federally-agrees-terms-deferred-prosecution-settlement",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Heavy ads from a new group defend one law that helps one company",
+            "The same group also backs the politicians who passed that law",
+            "The group does not say where its money comes from",
+            "Prosecutors, auditors or reporters are investigating the law's passage"
+          ]
+        },
+        {
+          "id": "A018-r9",
+          "short": "Getting round spending limits, donor bans or labelling rules",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A campaign or person wants more ads, money from a banned source, or anonymity, and breaks election rules to get it.",
+          "how_it_works": "Election law sets spending caps, bans some donors and requires ads to say who authorised them. In the UK, the Electoral Commission found that BeLeave spent more than £675,000 with the ad firm Aggregate IQ under a common plan with Vote Leave, which took Vote Leave almost £500,000 over its £7 million limit; it was caught after evidence of payments made shortly before the 2016 referendum. In the US, the regulator reached penalties of $550,000 and $390,000 in a case about foreign nationals and a super PAC. In Australia, about 47,000 pamphlets with no authorisation statement led to a $30,000 penalty after voters complained.",
+          "cases": [
+            {
+              "name": "Electoral Commission investigation of Vote Leave",
+              "year": 2018,
+              "country": "GBR",
+              "place": "United Kingdom (2016 EU referendum campaign)",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "official referendum campaign group",
+              "what_happened": "The Electoral Commission found Vote Leave spent £7,449,079.34 against a legal limit of £7 million, counting more than £675,000 that the group BeLeave spent with Aggregate IQ under a common plan with Vote Leave. Vote Leave refused to be interviewed, and the Commission used its legal powers to get evidence.",
+              "outcome": "fined £61,000 and referred to the police; Vote Leave paid the fine in March 2019 and withdrew its appeal. A separate £20,000 fine on BeLeave's founder Darren Grimes was withdrawn after he won his appeal in July 2019.",
+              "source_title": "Vote Leave fined and referred to the police for breaking electoral law (Electoral Commission)",
+              "source_url": "https://www.electoralcommission.org.uk/media-centre/vote-leave-fined-and-referred-police-breaking-electoral-law",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FEC Matter Under Review 7122 (foreign nationals and the super PAC Right to Rise USA)",
+              "year": 2019,
+              "country": "USA",
+              "place": "United States (Federal Election Commission)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "super PAC and a corporate donor",
+              "what_happened": "After a complaint filed in August 2016, the Federal Election Commission handled a case listed under 'Foreign Nationals' against American Pacific International Capital, Inc. and three people, and against the super PAC Right to Rise USA. The first group agreed to $550,000 and the super PAC to $390,000.",
+              "outcome": "reason to believe finding; conciliation agreements (pre probable cause) with civil penalties of $550,000 and $390,000",
+              "source_title": "MUR #7122 (FEC enforcement case page)",
+              "source_url": "https://www.fec.gov/data/legal/matter-under-review/7122/",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Australian Electoral Commission v. Davis (unauthorised pamphlets in Wentworth)",
+              "year": 2026,
+              "country": "AUS",
+              "place": "Wentworth electorate, Sydney",
+              "lat": -33.8698,
+              "lon": 151.2083,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "individual distributing election pamphlets",
+              "what_happened": "About 47,000 pamphlets strongly opposing the Member for Wentworth were distributed during the 2025 federal election with no authorisation statement. The AEC got complaints on 21 April 2025, the day before early voting began, investigated and identified the man who created them. It said there was no evidence he was linked to any party or candidate.",
+              "outcome": "the Federal Court ordered him to pay a penalty of $30,000, following an agreement between the parties; he also agreed to pay $15,000 toward the AEC's legal costs",
+              "source_title": "AEC Statement: Federal Court decision - unauthorised pamphlets in Wentworth",
+              "source_url": "https://www.aec.gov.au/media/2026/05-28.htm",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The ad or leaflet has no 'paid for by' or 'authorised by' line",
+            "Several groups use the same ad firm, designs or messages at the same time",
+            "Large spending appears in the last days before the vote",
+            "The election regulator has opened an investigation or asked for records"
+          ]
+        },
+        {
+          "id": "A018-r10",
+          "short": "A foreign state is secretly behind the ads (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that ads which look local are paid for by a foreign government that wants to sway the vote or stir up conflict.",
+          "how_it_works": "This suspicion has a documented basis as an allegation. In February 2018 a US grand jury indicted 13 Russian individuals and three Russian companies, including the Internet Research Agency of St. Petersburg. The indictment alleged they posed as politically active Americans, bought political ads on social media and paid real Americans to stage rallies, with hundreds of staff and a budget of millions of dollars a year. The Justice Department release calls these allegations and says everyone charged is presumed innocent. Most sudden ad campaigns have a local, traceable funder, as the cases above show.",
+          "cases": [
+            {
+              "name": "United States v. Internet Research Agency and others (indictment)",
+              "year": 2018,
+              "country": "RUS",
+              "place": "St. Petersburg, Russia (where the agency was based)",
+              "lat": 59.9607,
+              "lon": 30.1587,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "foreign company accused of running online influence operations",
+              "what_happened": "A grand jury in the District of Columbia indicted 13 Russian individuals and three Russian companies. The indictment alleged they posed as politically active Americans, used stolen or made-up American identities, bought political advertisements on social media and paid real Americans to stage rallies.",
+              "outcome": "indicted on February 16, 2018; the release describes the charges as allegations and says the defendants are presumed innocent unless proven guilty",
+              "source_title": "Grand Jury Indicts Thirteen Russian Individuals and Three Russian Companies for Scheme to Interfere in the United States Political System (US Department of Justice)",
+              "source_url": "https://www.justice.gov/opa/pr/grand-jury-indicts-thirteen-russian-individuals-and-three-russian-companies-scheme-interfere",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The group behind the ad has no address, staff or history you can find",
+            "Online ads come from accounts that pose as local people but post at odd hours or in odd wording",
+            "Similar accounts push both sides of a heated issue",
+            "A platform, regulator or prosecutor has publicly named the accounts as foreign-run"
+          ],
+          "rules_out": [
+            "Ruled out if the ad's 'paid for by' line matches a group registered with the election regulator and its donors are listed there",
+            "Ruled out if a local company, party or union confirms it paid, or public spending records show it",
+            "Confirmed only by a finding from a court, regulator or platform investigation that names the foreign source; an indictment or news claim alone is an allegation",
+            "A new or unfamiliar group name by itself proves nothing: most such groups turn out to have local funders"
+          ]
+        }
+      ],
+      "related": [
+        "J151",
+        "J152",
+        "M212",
+        "G109",
+        "K177"
+      ]
     }
   ]
 }

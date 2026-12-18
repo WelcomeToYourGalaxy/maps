@@ -48,3 +48,12 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - No sidebar. The page follows how_to_reach_them.html: dark panels, search box up front in the middle with a short explanation, then boxes over the middle of the map, with back/forward, close, Whole world, Cases and zoom buttons. This replaces the side-panel layout described above.
 - Atlas cartouche text set to WHY / SEARCH.
 - Fonts (DM Sans, Marcellus) load from Google Fonts, as how_to_reach_them.html does.
+
+### Round 3: situations 1-18 (A. Everyday)
+- All 18 built: 159 reasons, 248 cases, every situation has all five bands. Research ran in subagents under the same brief; each case rests on a page that was opened.
+- Spot-checked against the live source pages (all matched): Householder sentencing (A018), Vote Leave fine (A018), Stonehenge A303 ruling (A015), Toronto Ombudsman (A010), Kennedy v. Zanesville (A012), Denbighshire school ruling (A013).
+- Band placements made on source wording: settlements, voluntary agreements and letters with no finding of a violation sit in band 3 (I-45 Houston, Lowndes County, Oakland); retracted findings sit in band 5 (Phoenix). The Conseil d'Etat identity-check case stays in band 4 because the court found discrimination, though it refused to order changes.
+- Known thin spots: A003 phone shops, A012 bid-rigging and A014 Newark bribery are loose fits to the exact situation and say so in their text; several band 5 reasons rest on labelled allegations only. Some sources are secondary (news or law-firm reports of a ruling).
+- Records: no records files added this round. The 13 existing country files only cover the three samples; records for domain A and for 16 newly appearing countries are still to do.
+- 152 unverified leads from this round are in _meta.json unverified[].
+- `related` filled for A001-A018; 14 search test questions added for domain A.

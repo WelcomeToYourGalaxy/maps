@@ -577,6 +577,12 @@
       "date": "2026-12-18",
       "status": "Page rebuilt to follow how_to_reach_them.html: full-screen map, search box in the middle to start, answers and cases as boxes over the middle of the map, back and forward buttons, Whole world and Cases buttons, About box. Atlas cartouche reads WHY SEARCH (atlas-plate-why-search.webp).",
       "next": "Round 3: situations 1-18 (A. Everyday)."
+    },
+    {
+      "round": 3,
+      "date": "2026-12-18",
+      "status": "Round 3 done: situations 1-18 (A. Everyday) built, 159 reasons and 248 cases placed on the map, all five bands in every situation; six sources spot-checked against the live pages and matched. Leads that could not be opened are in unverified[].",
+      "next": "Round 4: situations 19-36 (B. Housing and land); 19 is already built as a sample."
     }
   ],
   "unverified": [
@@ -1389,6 +1395,186 @@
       "round": 3,
       "name": "Sentence of Kevin James Bollman (second I-35E defendant)",
       "why": "The release opened says only that sentencing was scheduled for October 30, 2017."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Tokyo 2020 test-event bid-rigging convictions (Dentsu and others)",
+      "why": "Found in search results only; the page could not be opened because the shared WebFetch budget ran out. Also about contractors rigging bids, which is not a motive for leaders."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Kansas and Missouri bidding against each other for the Chiefs; Jackson County April 2024 sales tax vote",
+      "why": "The Kansas governor's release that was opened does not mention Missouri or the 2024 vote; a news source could not be opened (budget)."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Oakland's competing offer to keep the A's",
+      "why": "Not on the Nevada Independent page opened; no other source opened."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Tennessee Titans stadium deal 2023",
+      "why": "Not searched or opened; other band 1 cases used."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Hamilton County (Cincinnati) stadium debt",
+      "why": "Not opened (budget)."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Harry Sidhu's later guilty plea and sentence; Angel Stadium sale price",
+      "why": "The DOJ release opened is from August 2023 and says only that he agreed to plead guilty; it gives no sale price. Later events were not opened."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Other Lava Jato World Cup stadium cases and the R$ bribe percentage in the Maracanã case",
+      "why": "The article opened gives no bribe percentage; other cases not opened."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Brisbane Stadium seat count (63,000) and any earlier promise of no new stadiums",
+      "why": "Not stated in the Queensland Government statement opened."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Oklahoma City arena vote percentage",
+      "why": "Not stated in the city bulletin opened."
+    },
+    {
+      "situation": "A016",
+      "round": 3,
+      "name": "Claim that tax-exempt bonds give cities a lower interest rate",
+      "why": "The Brookings article page as read states the federal tax exemption and revenue loss but the lower-rate link was not confirmed in its wording, so it is not stated in the output."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Turkey's renaming of Kurdish, Armenian and other village names (academic study, European Journal of Turkish Studies)",
+      "why": "The journal page (journals.openedition.org/ejts/2243) returned a bot-check screen, not the article; no other source was opened, so the case was dropped."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Bristol Colston statue toppling and the 2022 jury acquittal",
+      "why": "Seen only in search results; no page opened because the shared page-open budget ran out."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Richmond, Virginia monument removals 2020-21",
+      "why": "Not opened; page-open budget ran out."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Poland's 2016-17 decommunisation law and Spain's Democratic Memory law (texts of the laws)",
+      "why": "The law texts were not opened. Only a news report on one Warsaw court ruling and one on Madrid were opened; neither names the legal provisions in detail."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "South African court rulings on Pretoria/Tshwane street names",
+      "why": "Not opened; page-open budget ran out."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "US state monument protection laws other than Tennessee's, and court rulings on them",
+      "why": "Only the Tennessee Comptroller's Memphis report was opened; later Tennessee court rulings on the Memphis sale appeared in search results but were not opened."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Madrid: name of the court and the Blue Division street ruling",
+      "why": "The Irish Times report opened does not name the court or the second street; Spanish-language reports were found in search but not opened."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Renaming to reward a donor",
+      "why": "No source was found and opened for a documented allegation or proven case."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Naming Commission cost estimate for renaming Army bases",
+      "why": "The Congressional Research Service fact sheet opened gives no cost figure."
+    },
+    {
+      "situation": "A017",
+      "round": 3,
+      "name": "Larimer County case year",
+      "why": "The county page gives 2006 as the year the naming rules were adopted and no start date for the current renaming phases; 2006 is used as the case year."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Foreign-government funded ad campaigns that are registered and legal (e.g. under the US Foreign Agents Registration Act)",
+      "why": "Search found only general FARA pages and filings; no specific ad campaign source was opened within the page budget, so no reason was written."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Industry-paid astroturf ad campaigns (regulator or investigative source)",
+      "why": "No source tying a specific astroturf case to ads was opened. Entergy New Orleans (2018, $5 million council fine) was found in search but concerns paid actors at council meetings, not ads, and its page was not opened."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Florida 'ghost candidate' case (Frank Artiles convicted 2024)",
+      "why": "Source opened (Florida Trib / Floodlight) confirms the conviction but does not mention mailers or ads, so the case was not used."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Commissioner of Canada Elections findings on third-party advertising",
+      "why": "Search results found; no page opened within the page budget."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "OpenSecrets or FEC totals for super PAC and dark money spending",
+      "why": "Not opened; the outside-group share used instead comes from the Wesleyan Media Project release."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Company-by-company amounts for Proposition 22 and the campaign committee name",
+      "why": "The Ballotpedia page opened gives only the $202.9 million total and the top donors' names."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Names of the groups Arizona Public Service funded in 2014",
+      "why": "The AP article opened does not name them; it also does not say whether the spending was legal, so the reason is marked grey."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Later court history of the Internet Research Agency indictment",
+      "why": "Only the 2018 Justice Department release was opened; what happened to the charges afterwards was not verified."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "India Supreme Court 2015 final ruling restricting politicians' photographs in government ads",
+      "why": "The Columbia summary opened covers only the April 2014 order and the committee; the 2015 judgment page was not opened."
+    },
+    {
+      "situation": "A018",
+      "round": 3,
+      "name": "Ohio 'Generation Now' ad spending detail",
+      "why": "The figure (more than one million dollars on negative ads in fall 2018, about 21 candidates) comes from the July 2020 indictment release, where it is an allegation from an affidavit; the 2023 sentencing release confirms the conviction but does not repeat the ad figure."
     }
   ],
   "public_name": "Why Search"
