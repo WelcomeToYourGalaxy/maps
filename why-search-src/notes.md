@@ -43,3 +43,8 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Typed text sets the pickers ("in Ireland", "mayor", "school board"). "my town" does not set a level, because housing and shop questions use it too.
 - Stubs can be found by title and are marked "not built yet".
 - Not checked here: the look of the basemap tiles, because this build machine cannot reach the tile hosts. Markers, flows, panel and phone layout were checked in a headless browser.
+
+### Round 2b: layout change asked by Commander
+- No sidebar. The page follows how_to_reach_them.html: dark panels, search box up front in the middle with a short explanation, then boxes over the middle of the map, with back/forward, close, Whole world, Cases and zoom buttons. This replaces the side-panel layout described above.
+- Atlas cartouche text set to WHY / SEARCH.
+- Fonts (DM Sans, Marcellus) load from Google Fonts, as how_to_reach_them.html does.
