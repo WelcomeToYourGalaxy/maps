@@ -3101,7 +3101,7 @@
    "url": "https://www.bundestag.de/resource/blob/189722/5478b596f369b177d6fa8b27f155dab5/Bestaendeuebersicht.pdf",
    "asof": "2026-12-18 (holdings list of 14 February 2025, entries 3301 to 3347)",
    "scope": "Every committee of inquiry the German federal parliament set up from 1949 to 2025, as listed in its archive's holdings guide, each with its mandate.",
-   "limits": "A parliament's own choice of what to investigate, weighted to the 1950s and to scandals the opposition could pursue. Of the 47, 27 are outside this map's test, 9 fail it and 1 names no outside party. Of the 10 that qualify, 5 were on the map when it was checked blind on 18 December 2026. The 14 times the defence committee sat as a committee of inquiry are not on this list.",
+   "limits": "A parliament's own choice of what to investigate, weighted to the 1950s and to scandals the opposition could pursue. Of the 47, 27 are outside this map's test, 10 fail it (HS 30 was found to fail only after research, in round 42) and 1 names no outside party. Of the 10 that qualified at the blind check on 18 December 2026, 5 were on the map. The 14 times the defence committee sat as a committee of inquiry are not on this list.",
    "total": 47,
    "kind": "case",
    "rooted": "other",
@@ -3135,7 +3135,8 @@
     },
     {
      "label": "Hauptstadtfrage (Spiegel-Ausschuss, 1950)",
-     "note": "payments to MPs over the Bonn or Frankfurt vote; not on the map at first check"
+     "note": "not on the map at first check; added in round 42; the committee could not establish a link to the vote, so the record is possible",
+     "case": "Business donors' money reached Bavarian Party MPs near the capital vote"
     },
     {
      "label": "Dokumentendiebstahl im Bundeskanzleramt (1951)",
@@ -3144,7 +3145,8 @@
     },
     {
      "label": "Missstände in der Bundesverwaltung (Platow-Ausschuss, 1951)",
-     "note": "ministry staff's ties to Robert Platow's news service; not on the map at first check"
+     "note": "not on the map at first check; added in round 42",
+     "case": "Platow's business newsletter paid Bonn ministry staff for official secrets"
     },
     {
      "label": "Personalpolitik im Auswärtigen Dienst (1951)",
@@ -3183,7 +3185,8 @@
     },
     {
      "label": "Schützenpanzer HS 30 (1967)",
-     "note": "irregularities in the HS 30 armoured-vehicle contract; not on the map at first check"
+     "note": "the committee and Bonn prosecutors found no payment to officials, politicians or parties; its finding was a lack of care in choosing the firm",
+     "out": "fails"
     },
     {
      "label": "Staatsschutz und Spionageabwehr (1968)",
@@ -3267,7 +3270,8 @@
     },
     {
      "label": "Parteispenden (1999)",
-     "note": "payments to members and officials of the Kohl governments and party officers; not on the map at first check"
+     "note": "not on the map at first check; added in round 42",
+     "case": "Lobbyist Schreiber paid Germany's defence state secretary over Saudi tanks"
     },
     {
      "label": "Wahlbetrug (2002)",
@@ -3311,7 +3315,8 @@
     },
     {
      "label": "Cum-Ex-Geschäfte (2016)",
-     "note": "how the tax-refund trades arose and the federal response, including the banks' part in drafting the law; not on the map at first check"
+     "note": "not on the map at first check; added in round 42",
+     "case": "Banks' lobby wrote the wording of Germany's 2007 tax rule that fed cum-ex"
     },
     {
      "label": "Abgas (2016)",
@@ -3434,7 +3439,8 @@
     },
     {
      "label": "Ricostruzione dopo il terremoto in Campania e Basilicata (X)",
-     "note": "the Irpinia reconstruction money; not on the map at first check"
+     "note": "not on the map at first check; added in round 42, from the 1993 Antimafia report's chapter on the earthquake Camorra",
+     "case": "Gionta clan and builders paid Torre Annunziata's council for school works"
     },
     {
      "label": "Attuazione della politica di cooperazione con i paesi in via di sviluppo (XII)",
@@ -3537,7 +3543,8 @@
     },
     {
      "label": "ダグラス・グラマン事件 (Douglas-Grumman, 1979)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 42",
+     "case": "Nissho Iwai's ¥500m reached LDP's Matsuno over Japan's F-4 purchase"
     },
     {
      "label": "リクルート事件 (Recruit, 1988)",
@@ -3550,7 +3557,8 @@
     },
     {
      "label": "ゼネコン汚職事件 (general contractors, 1993)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 42; the Ibaraki and Miyagi governors and Kishiro Nakamura's FTC case were added with it",
+     "case": "Seven general contractors paid Sendai's mayor ¥140m over city public works"
     }
    ]
   },
@@ -3579,11 +3587,13 @@
     },
     {
      "label": "昭電疑獄 (Showa Denko, 1948)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 42",
+     "case": "Showa Denko's bribes reached Japan's cabinet over state recovery loans"
     },
     {
      "label": "造船疑獄 (shipbuilding, 1954)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 42",
+     "case": "Shipping and shipbuilding firms paid Liberal leaders over subsidised ships"
     },
     {
      "label": "ロッキード事件 (Lockheed, 1976)",

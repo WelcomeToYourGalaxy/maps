@@ -15,6 +15,43 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 18 December 2026, evening — round 42 finished: four non-English lists blind, 12 gaps written
+
+**Blind share: 189 of 267, 71%** (was 177 of 243, 73%). US/UK lists 80%, all others **63%** (was 66%).
+The headline fell again because the new lists are non-English and mostly pre-1990, which is where the
+map is thin. That is the measurement working, not a setback.
+
+**Lists added blind (first written and committed in 1747906 before any gap research):**
+- *Bundestag committees of inquiry since 1949* (Parlamentsarchiv holdings guide, entries 3301-3347):
+  47 items, 10 qualified, **5 held**. Research then found HS 30 fails (the committee and Bonn prosecutors
+  found no payment to anyone), so it now counts 5 of 9.
+- *Italian Chamber inquiry commissions, I-XVII* (inchieste.camera.it; the shell gets a 403 there, WebFetch
+  works): 30 items, 5 qualify, **2 held** (Sindona, P2). Antimafia, terrorism and waste are standing
+  inquiries and are marked `unnamed`.
+- *Japan Ministry of Justice famous special-prosecutor cases*: 5 items, all qualify, **2 held**.
+- *nippon.com history of the Tokyo special prosecutors* (2020): 6 items, 5 qualify, **3 held**.
+
+**12 records written (batch r42-lists2):** Showa Denko (1948 cabinet fall), the 1954 shipbuilding scandal,
+Douglas-Grumman/Matsuno, the 1993 zenekon cases as four records (Sendai mayor, Ibaraki and Miyagi
+governors, Kishiro Nakamura and the FTC), Platow's newsletter inside the Bonn ministries, the 1950
+capital-vote payments (`possible`: the committee could not tie the money to the vote), Pfahls and
+Schreiber (Parteispenden), the banks' association's wording in the 2007 cum-ex tax rule, and the
+Gionta clan inside Torre Annunziata's council (Antimafia report 1993, for the Irpinia reconstruction item).
+Japan and Germany writeups refreshed.
+
+**Gaps still open on these lists (research next round):** 撚糸工連事件 (1986, textile federation and Diet
+members; no source found yet in English or on courts.go.jp by search), Italy's development-aid kickbacks
+(XII legislature commission; parlamento.it PDF 00001069 is the lead), Fiumicino airport construction
+(III legislature; not yet tested against the test).
+
+**Not done this round, and why.** The round used no research agents, so it wrote 12 records, not 60-80.
+Japanese and English Wikipedia list pages return url_not_found through WebFetch and are rate-limited from
+the shell; do not plan a list on them. Shape (not steered): 9.3.
+
+**Next lists worth checking blind (rounds 43-46):** South Korea's major corruption cases, France's
+Fifth Republic affairs, Latin America's military-era cases, Cold War espionage in France, Italy and Japan,
+African post-independence states.
+
 ## 18 December 2026, later — THE GOAL HAS CHANGED: major-case coverage, at most five rounds
 
 **Owner's instruction, superseding the shape goal (deviation 5.0) as the long-term target:** raise the
