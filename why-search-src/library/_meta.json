@@ -783,6 +783,108 @@
       "round": 3,
       "name": "Austin study poverty share",
       "why": "The article's abstract says 36.5% of vape-shop tracts were poverty areas and its results section says 37.5%; the figure was left out."
+    },
+    {
+      "situation": "A004",
+      "round": 3,
+      "name": "IRS figure that income with little or no information reporting is misreported at about 55%",
+      "why": "The IRS and GAO pages opened did not state this rate, so it was left out."
+    },
+    {
+      "situation": "A004",
+      "round": 3,
+      "name": "UK Environmental Audit Committee 'Hand car washes' report (HC 981, November 2018)",
+      "why": "Only the publication index page could be opened; the findings were not on it, so no figures from the report are used."
+    },
+    {
+      "situation": "A004",
+      "round": 3,
+      "name": "AUSTRAC case study: three to six years' jail for convicted money launderers",
+      "why": "The page failed to load."
+    },
+    {
+      "situation": "A004",
+      "round": 3,
+      "name": "United States v. Brannan (Victoria, Texas, about $590,000 laundered)",
+      "why": "Opened, but the source does not tie the laundering to a cash-only business, so it was not used."
+    },
+    {
+      "situation": "A004",
+      "round": 3,
+      "name": "NCA Operation Machinize first release: caveat that most barbershops are legitimate",
+      "why": "The April 2025 release contains no such caveat; the 'majority of shops ... not considered suspicious' quote comes from the November 2025 Machinize 2 release."
+    },
+    {
+      "situation": "A005",
+      "round": 3,
+      "name": "House of Commons Library briefing 'Statistics on access to cash, bank branches and ATMs' (CBP-8570)",
+      "why": "Opened; the page says UK bank and building society branches fell by 40% between 2012 and 2022 (smallest fall Northern Ireland -13%, largest South West -45%) but gives no reason for closures, so it was not used as a case for a why."
+    },
+    {
+      "situation": "A005",
+      "round": 3,
+      "name": "BB&T-SunTrust merger (Federal Reserve approval, November 19, 2019)",
+      "why": "Opened the Fed press release; it says BB&T must divest 30 branches and more than $2.4 billion in deposits. Divesting is a sale, not a closure, and the page says nothing about closing overlapping branches, so not used."
+    },
+    {
+      "situation": "A005",
+      "round": 3,
+      "name": "Claim that Huntington-TCF closures were due to overlapping branches",
+      "why": "The S&P article opened gives 198 closures as part of the acquisition and cites in-store branches and foot traffic; it does not mention overlap or distance. The case is worded only as the source words it."
+    },
+    {
+      "situation": "A005",
+      "round": 3,
+      "name": "Trustmark National Bank redlining settlement (Memphis, 2021)",
+      "why": "Not opened, to stay within the page budget."
+    },
+    {
+      "situation": "A005",
+      "round": 3,
+      "name": "Australian Government response to the Senate bank closures report (tabled 23 June 2026)",
+      "why": "Opened the Treasury page; it gives only counts (agrees in principle with 2, notes 5, does not support 1 of 8 recommendations) and no detail of which, so not used as a case."
+    },
+    {
+      "situation": "A005",
+      "round": 3,
+      "name": "Suspicion that banks close branches to push customers into higher-fee products",
+      "why": "No source opened documents this allegation; not included as a reason."
+    },
+    {
+      "situation": "A006",
+      "round": 3,
+      "name": "Dutch national policy letter 'Grip op grootschalige bedrijfsvestigingen' (3 April 2023)",
+      "why": "The rijksoverheid.nl page opened only as a title page; the letter's text is in a PDF that was not read, so its content is not used."
+    },
+    {
+      "situation": "A006",
+      "round": 3,
+      "name": "Town-by-town subsidy amounts, code names and nondisclosure agreements in the Illinois Answers Project / WBEZ Amazon investigation",
+      "why": "Only the article summary could be read (full text behind a sign-up gate); only the summary figures are used."
+    },
+    {
+      "situation": "A006",
+      "round": 3,
+      "name": "South Coast AQMD warehouse indirect source rule (Rule 2305, 2021) and California AB 98 (2024)",
+      "why": "Not opened within the page budget; not used."
+    },
+    {
+      "situation": "A006",
+      "round": 3,
+      "name": "Publication years of the BuzzFeed News article (given as 2014) and the Star Tribune Shakopee article (given as 2015)",
+      "why": "The fetched text did not state the publication date; years are inferred from events described and should be checked."
+    },
+    {
+      "situation": "A006",
+      "round": 3,
+      "name": "A bribery conviction tied to a real warehouse project",
+      "why": "Search found only the Moreno Valley undercover sting, where the 'buyer' was an FBI operative; no conviction for a bribe paid for an actual warehouse approval was verified."
+    },
+    {
+      "situation": "A006",
+      "round": 3,
+      "name": "Later court rulings on the revised World Logistics Center (2020 approval, appeal found moot, later settlement)",
+      "why": "Only press releases from a plaintiff group were read; the court documents themselves were not opened."
     }
   ],
   "public_name": "Why Search"
