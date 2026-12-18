@@ -171,7 +171,7 @@ function ruleCard(t) {
 var sec = document.createElement("section"); sec.className = "hpanel"; sec.id = "hp11"; sec.hidden = true;
 sec.innerHTML = '<h2>Recipes</h2><div class="inner nutp"><div class="nform"><label>Where<select id="rcScope"></select></label>' +
   '<label>Or mark the place on the map<button class="btn mini" id="rcPick" type="button">Pick squares on the map</button></label>' +
-  '<details class="ntg" id="rcWantBox" open><summary id="rcWantSum">Filter by nutrient: any (tick one or more)</summary><p class="nnote">Tick the nutrients you want most, for example the ones a dish you like is low in. Only dishes that hold some of them are then shown, richest first, and each dish shows its share of each one. <button class="btn mini" id="rcWantClear" type="button">Clear the ticks</button></p><div id="rcWant"></div></details>' +
+  '<details class="ntg" id="rcWantBox"><summary id="rcWantSum">Filter by nutrient: any (tick one or more)</summary><p class="nnote">Tick the nutrients you want most, for example the ones a dish you like is low in. Only dishes that hold some of them are then shown, richest first, and each dish shows its share of each one. <button class="btn mini" id="rcWantClear" type="button">Clear the ticks</button></p><div id="rcWant"></div></details>' +
   '<label>Order<select id="rcOrder"><option value="t">By type</option><option value="n">All types together</option></select></label>' +
   '<div class="nchk" id="rcOnlyWrap" hidden><label><input type="checkbox" id="rcOnly" checked> Only show the dishes that can be made from what is found there</label></div></div><div id="rcOut"></div></div>';
 $n("info").appendChild(sec);
