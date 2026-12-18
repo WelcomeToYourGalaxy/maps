@@ -336,6 +336,18 @@ details.srcs{margin-top:14px}
 .chips span.fly b:hover{color:#fff}
 .chips span.fly.on{border-color:var(--accent-hi);background:var(--accent);color:#fff}
 </style>
+<style id="vtab-css">
+/* the slide box switches between the slide text and the note on what the map is drawing */
+#dock .s-top{display:flex;gap:10px;align-items:flex-start;padding-right:26px}
+#dock .s-top .s-y{flex:1;padding-right:0}
+#dock .vtabs{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:-2px}
+#dock .vtab{font:inherit;font-size:11.5px;line-height:1.55;background:none;border:0;color:var(--ink);padding:1px 9px;cursor:pointer;white-space:nowrap}
+#dock .vtab+.vtab{border-left:1px solid var(--line)}
+#dock .vtab.on{background:var(--accent);color:#fff;cursor:default}
+#dock .vtab:not(.on):hover{background:rgba(255,255,255,.07)}
+#dock.mapview .s-t{display:none}
+#dock.mapview .s-m{font-size:12.8px;color:var(--ink)}
+</style>
 </head>
 <body>
 <div id="sky"><canvas id="skyc"></canvas></div>
@@ -1819,7 +1831,9 @@ function slideHtml(s) {
   const exs = (s.ex || []).filter((i) => REC[i]).map((i) => '<span class="lk" data-rec="' + i + '">' + esc(REC[i].n.length > 58 ? REC[i].n.slice(0, 56) + "…" : REC[i].n) + "</span>");
   const ser = s.data && D.series[s.data];
   return '<button type="button" class="bx" data-x="1" title="Close this box">&times;</button>' +
-    '<div class="s-y">Chapter ' + (p.i + 1) + " · " + esc(p.t) + " · " + (s.si + 1) + " of " + p.steps.length + "</div>" +
+    '<div class="s-top"><div class="s-y">Chapter ' + (p.i + 1) + " · " + esc(p.t) + " · " + (s.si + 1) + " of " + p.steps.length + "</div>" +
+    '<span class="vtabs"><button type="button" class="vtab' + (TL.view !== "map" ? " on" : "") + '" data-view="text" title="Show the slide text">Slide text</button>' +
+    '<button type="button" class="vtab' + (TL.view === "map" ? " on" : "") + '" data-view="map" title="Show what the map is drawing on this slide">On the map</button></span></div>' +
     '<div class="s-h">' + esc(s.cap) + "</div>" + '<div class="s-t">' + [s.link, s.t].filter(Boolean).join(" ").split(/\n\n/).map((x) => "<p>" + esc(x) + "</p>").join("") + "</div>" +
     (ser ? '<div class="lg"><b>' + esc(ser.name) + "</b>" + ser.lab.map((l, i) => '<span><i style="background:' + SEQ[(ser.ci || [0, 1, 2, 3, 4])[i]] + '"></i>' + esc(l) + "</span>").join("") + "</div>" : "") +
     (s.key ? '<div class="lg"><b>Key to the shaded countries</b>' + s.key.map((k) => '<span><i style="background:' + P.r[k[0] % P.r.length] + ';opacity:' + Math.min(1, P.fo + 0.3) + '"></i>' + esc(k[1]) + "</span>").join("") + "</div>" : "") +
@@ -1837,7 +1851,7 @@ function navRow(s) {
 }
 function showDock(s) {
   const el = $("#dock");
-  el.innerHTML = slideHtml(s); glossify($(".s-t", el)); el.scrollTop = 0; showBox(el);
+  el.innerHTML = slideHtml(s); glossify($(".s-t", el)); el.scrollTop = 0; el.classList.toggle("mapview", TL.view === "map"); showBox(el);
 }
 function showChapBox(p) {
   const el = $("#chap");
@@ -1857,6 +1871,8 @@ function showChapBox(p) {
 }
 function wireBoxes() {
   [$("#dock"), $("#chap")].forEach((el) => el.addEventListener("click", (e) => {
+    const vt = e.target.closest("[data-view]");
+    if (vt) { TL.view = vt.dataset.view; el.classList.toggle("mapview", TL.view === "map"); $$(".vtab", el).forEach((x) => x.classList.toggle("on", x === vt)); el.scrollTop = 0; placeLabels(); return; }
     if (e.target.closest("[data-x]")) { TL.closed = true; hideBox(el); $("#veil").classList.remove("on"); $("#reopen").hidden = false; setTimeout(() => { if (TL.g >= 0) glide(TL.g, 500); placeLabels(); }, 540); return; }
     if (e.target.closest("[data-next]")) { const was = TL.playing; goStep(Math.min(STEPS.length - 1, TL.g + 1), was); return; }
     if (e.target.closest("[data-prev]")) { goStep(Math.max(0, TL.g - 1), false); return; }
