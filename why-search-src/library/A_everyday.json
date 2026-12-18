@@ -3194,28 +3194,1483 @@
       "id": "A007",
       "number": 7,
       "domain": "A",
-      "title": "A cell tower, data center or power line going up",
       "draft_number": 7,
-      "status": "stub",
       "merged_from_draft": [
         122
-      ]
+      ],
+      "title": "A cell tower, data center or power line going up",
+      "status": "built",
+      "plain_summary": "A phone mast, a huge windowless data center or a line of new pylons is being built near where you live. The reasons run from more people using more data and power, to tax breaks and rent, to approvals that a court later found broke the rules.",
+      "search_phrases": [
+        "why is a cell tower being built near my house",
+        "why are they building a data center in my town",
+        "why is there a new phone mast on my street",
+        "why are they putting up giant pylons near us",
+        "new 5g tower by my school",
+        "who decided to put a cell tower here",
+        "can a town say no to a cell tower",
+        "mobile mast going up no one asked us",
+        "why do data centers get tax breaks",
+        "data center tax breaks cheap power",
+        "why is a data centre being built in my village",
+        "who pays for the power lines for data centers",
+        "will a data center make my electric bill go up",
+        "why are data centers so big and secret",
+        "data center nda town council",
+        "why is my school getting a cell tower",
+        "does the school get paid for the phone tower",
+        "huge power line through our fields why",
+        "new substation near my house",
+        "why are they building so many data centers for ai",
+        "telecom mast planning permission why no vote",
+        "big tech server farm in my neighbourhood",
+        "why does the data center need so much water and power",
+        "transmission line going up behind my house",
+        "cell phone tower disguised as tree why here"
+      ],
+      "actors": [
+        "mobile network operator",
+        "tower company",
+        "data center company",
+        "electric utility or grid company",
+        "landowner (school district, church, farmer)",
+        "city or county council",
+        "state or national government",
+        "energy or telecom regulator",
+        "court",
+        "neighbors and residents' groups"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative",
+        "agency-regulator",
+        "judicial"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "county-district",
+        "city-municipal",
+        "school-special district"
+      ],
+      "reasons": [
+        {
+          "id": "A007-r1",
+          "short": "Phone companies must fill coverage gaps",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Phone companies are building the mast because people there have weak or no signal and the companies have promised, or are required, to cover the area.",
+          "how_it_works": "A mast only reaches so far, so places with no signal need new ones. In the UK, the four mobile operators and the government agreed a £1 billion plan in 2020 to reach 95% coverage of the country by the end of 2025. The promises are written into the operators' licences, and the regulator Ofcom can fine a company up to 10% of gross revenue for missing its target.",
+          "cases": [
+            {
+              "name": "UK Shared Rural Network deal",
+              "year": 2020,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government and four mobile network operators",
+              "what_happened": "EE, O2, Three and Vodafone agreed to invest £532 million to close almost all areas where only some networks work, and the government put in more than £500 million for areas with no signal at all. The plan uses new and existing masts and guarantees coverage for 280,000 premises and 16,000 km of roads.",
+              "outcome": "deal agreed; coverage commitments are legally binding and attached to the operators' spectrum licences",
+              "flows": [],
+              "source_title": "Shared Rural Network (UK government press release)",
+              "source_url": "https://www.gov.uk/government/news/shared-rural-network",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Phone signal in the area is weak or drops out",
+            "The planning notice names a mobile operator and mentions coverage",
+            "The mast is shared by several networks",
+            "A government or regulator coverage map shows your area as a gap"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r2",
+          "short": "Cloud and AI need more data centers",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Companies are building the data center because streaming, cloud storage and AI need far more computers than existing buildings can hold.",
+          "how_it_works": "Every video, app and AI answer runs on computers in a data center. A US government lab report found data centers used 58 TWh of electricity in 2014 and 176 TWh in 2023, about 4.4% of all US electricity. It estimated 325 to 580 TWh by 2028, or 6.7% to 12% of the total. In Ireland, the energy regulator says data centers went from 5% of national electricity demand in 2015 to 22% in 2024.",
+          "cases": [
+            {
+              "name": "2024 United States Data Center Energy Usage Report",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national energy department and national laboratory",
+              "what_happened": "Lawrence Berkeley National Laboratory found that US data centers used about 4.4% of the country's electricity in 2023 and could use 6.7% to 12% by 2028. The Department of Energy named AI as one of the things pushing electricity demand up.",
+              "outcome": "report released by the Department of Energy on December 20, 2024 (a study, no legal action)",
+              "flows": [],
+              "source_title": "DOE Releases New Report Evaluating Increase in Electricity Demand from Data Centers",
+              "source_url": "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The builder is a cloud, AI or 'colocation' company",
+            "Other data centers already stand nearby",
+            "The site comes with its own electrical substation",
+            "News reports mention rising electricity demand in your region"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r3",
+          "short": "Moving new wind and solar power",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Grid companies are building the line because new wind and solar farms are far from the towns that use the power, and the old wires cannot carry it all.",
+          "how_it_works": "Wind farms are built where it is windy, often at sea or in remote areas. Without a big enough line, the grid has to pay wind farms to switch off on windy days. Britain's energy regulator approved £2 billion for a 196 km cable from Scotland to England that can carry 2 GW, enough for around two million homes. The regulator said it would save over £870 million a year in such switch-off payments.",
+          "cases": [
+            {
+              "name": "Ofgem approval of Eastern Green Link 1",
+              "year": 2024,
+              "country": "GBR",
+              "place": "Torness, East Lothian, Scotland (northern end of the link)",
+              "lat": 55.9664,
+              "lon": -2.4111,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "energy regulator and two grid companies",
+              "what_happened": "The regulator Ofgem awarded a £2 billion funding package for a high-voltage link from Torness in Scotland to Hawthorn Pit in County Durham, to be built by SP Energy Networks and National Grid Electricity Transmission. It is 196 km long, with 176 km under the sea and 20 km underground, and is meant to carry North Sea wind power south.",
+              "outcome": "funding package awarded by the regulator (announced 15 November 2024)",
+              "flows": [],
+              "source_title": "Race for clean power surges ahead as new electricity superhighway greenlit (Ofgem press release)",
+              "source_url": "https://www.ofgem.gov.uk/press-release/race-clean-power-surges-ahead-new-electricity-superhighway-greenlit",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The project papers name a wind or solar farm the line will connect",
+            "The line runs from a coast or remote area toward cities",
+            "A national regulator, not only the local council, approved the money",
+            "The builder is the regulated grid company, not a single private customer"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r4",
+          "short": "Cheap power, land, fibre and tax breaks",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "NLD",
+              "status": "restricted: in 2022 the cabinet approved a draft decree under which municipalities may not allow new hyperscale data centers, except in two named areas",
+              "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2022/06/10/kabinet-beperkt-mogelijkheid-tot-vestiging-hyperscale-datacentra"
+            },
+            {
+              "country": "IRL",
+              "status": "allowed with conditions: since a December 2025 regulator decision, new data centers must provide generation or storage matching their demand and meet at least 80% of yearly demand from additional renewable projects",
+              "source_url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/"
+            }
+          ],
+          "reason": "The company picked this spot because power, land and fast internet lines are cheap and easy to get there, and because the state or town offers tax breaks.",
+          "how_it_works": "A data center can go almost anywhere, so companies compare places on cost. Virginia's legislative audit office found Northern Virginia won the industry through a strong fibre network, cheap and reliable power, available land and a 2010 sales tax exemption. That exemption saved data center companies $928.6 million in one year, and about 90% of the industry uses it. Counties compete too: data centers supplied 31% of Loudoun County's local revenue. Some countries now steer where they can go, as the Netherlands and Ireland have done.",
+          "cases": [
+            {
+              "name": "JLARC study: Data Centers in Virginia",
+              "year": 2024,
+              "country": "USA",
+              "place": "Loudoun County, Virginia",
+              "lat": 39.0985,
+              "lon": -77.6705,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state legislative audit commission",
+              "what_happened": "The audit office of Virginia's legislature found that data centers and their tenants saved $928.6 million in sales taxes in fiscal year 2023, with the state's share about $683 million. Companies ranked the exemption among their top factors for choosing a site, next to power, land and workforce. Loudoun, Prince William and Fairfax counties hold about 80% of the state's industry.",
+              "outcome": "report published with recommendations to the legislature (an audit study, no legal action)",
+              "flows": [],
+              "source_title": "Data Centers in Virginia (JLARC Report 598)",
+              "source_url": "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Dutch cabinet limits where hyperscale data centers may be built",
+              "year": 2022,
+              "country": "NLD",
+              "place": "Netherlands",
+              "lat": 52.2499,
+              "lon": 5.5416,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government",
+              "what_happened": "The cabinet approved a draft decree saying municipalities may not allow new hyperscale data centers in their zoning plans. Two areas at the edge of the country were excepted, in Het Hogeland and Hollands Kroon, because they have space, already host such centers and are near where offshore wind power comes ashore.",
+              "outcome": "draft decree approved by the cabinet and sent to both chambers of parliament (10 June 2022)",
+              "flows": [],
+              "source_title": "Kabinet beperkt mogelijkheid tot vestiging hyperscale datacentra",
+              "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2022/06/10/kabinet-beperkt-mogelijkheid-tot-vestiging-hyperscale-datacentra",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Irish regulator's connection policy for data centers",
+              "year": 2025,
+              "country": "IRL",
+              "place": "Ireland",
+              "lat": 52.8652,
+              "lon": -7.9795,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "energy regulator",
+              "what_happened": "Ireland's energy regulator, the CRU, said data centers grew from 5% of national electricity demand in 2015 to 22% in 2024. It decided that new data centers must provide generation or storage, on site or nearby, to match the power they ask for. Grid operators must also consider whether the site is in a constrained part of the grid.",
+              "outcome": "decision published by the regulator on 12 December 2025",
+              "flows": [],
+              "source_title": "The CRU Publishes its Decision on New Electricity Connection Policy for Data Centres",
+              "source_url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Your state or country has a sales tax exemption or other tax break for data centers",
+            "The site sits next to big power lines, a substation or major fibre routes",
+            "Local leaders talk about the tax money the project will bring",
+            "Several data center companies are building in the same county"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r5",
+          "short": "Rent paid to the landowner",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The tower is on that exact piece of land because the owner, such as a school district, earns rent or a share of the income from it.",
+          "how_it_works": "Phone companies need a spot to stand a tower on, and they pay for it. Schools, churches and farms have open land in the middle of neighborhoods, so they are common hosts. In Fairfax County, Virginia, the school system has 36 monopoles at 30 sites. On newer leases it keeps 45% of the rent from privately owned towers, and the school that hosts the tower gets 15% of the school system's share.",
+          "cases": [
+            {
+              "name": "Fairfax County Public Schools monopole program",
+              "year": 2021,
+              "country": "USA",
+              "place": "Fairfax County, Virginia",
+              "lat": 38.8156,
+              "lon": -77.2837,
+              "place_precision": "region",
+              "level": "school-special district",
+              "branch": "executive",
+              "actor_type": "public school system",
+              "what_happened": "The school system lists 36 monopoles at 30 sites, the first from 1997 and the latest at Herndon High in 2021. For privately owned towers it keeps 40% of the rent on leases from before 2012 and 45% on later ones. The hosting school gets 15% of the school system's share plus one-time fees, and the rest pays for technology projects.",
+              "outcome": "ongoing lease program described on the school system's own website (no legal action)",
+              "flows": [],
+              "source_title": "Monopoles in FCPS",
+              "source_url": "https://www.fcps.edu/office-chief-facilities-services-and-capital-programs/monopoles-fcps",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The tower stands on school, church, farm or city-owned land",
+            "School board or council minutes mention a lease with a tower or phone company",
+            "The budget lists income from 'monopoles' or 'antenna leases'",
+            "The owner of the land is not the company whose name is on the tower"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r6",
+          "short": "Laws that limit a town's power to refuse",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The tower is going up even though neighbors objected, because national law limits the reasons a town can use to say no.",
+          "how_it_works": "In the US, the Telecommunications Act says a town may not regulate tower siting 'on the basis of the environmental effects of radio frequency emissions' if the tower meets federal limits. So health worries about the signal cannot be the legal reason for a refusal. A town that refuses must also give its reasons in writing, promptly, or a phone company can win in court. In Roswell, Georgia, the city council voted unanimously against a 108-foot tower, and the company took the case to the Supreme Court and won on that point.",
+          "cases": [
+            {
+              "name": "T-Mobile South, LLC v. City of Roswell",
+              "year": 2015,
+              "country": "USA",
+              "place": "Roswell, Georgia",
+              "lat": 34.0233,
+              "lon": -84.36,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "mobile network operator and city council",
+              "what_happened": "T-Mobile applied in 2010 to build a 108-foot tower shaped like a pine tree on 2.8 acres of vacant residential land. After a two-hour public hearing the city council voted unanimously to deny it, but the detailed minutes giving the reasons came out 26 days later. The Supreme Court held that localities must provide their reasons in writing at essentially the same time as the denial.",
+              "outcome": "the Supreme Court found the city did not comply with the law and reversed and remanded",
+              "flows": [],
+              "source_title": "T-Mobile South, LLC v. City of Roswell, 574 U.S. 293 (2015)",
+              "source_url": "https://www.law.cornell.edu/supremecourt/text/13-975",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Council members say their 'hands are tied' by national law",
+            "Residents are told that health concerns about the signal cannot be considered",
+            "The company's lawyer mentions deadlines or a possible lawsuit",
+            "The tower was approved after an earlier refusal was challenged"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r7",
+          "short": "Utilities profit and spread the cost",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The power company wants to build the line because it earns a set profit on everything it builds, and the bill for it can be spread across all customers, not only the data center.",
+          "how_it_works": "Regulated utilities earn an approved rate of return on new lines and plants, so more building means more profit. A Harvard Law School paper reviewed nearly 50 regulatory proceedings and found that rate rules and confidential contracts can shift data centers' energy costs onto the public. One example: a regional grid operator approved $5 billion of transmission projects in 2023, citing data center growth mainly in Virginia, and the larger Virginia utility puts more than half of its transmission costs into household rates. Virginia's audit office estimated a typical household could pay $14 to $37 more per month by 2040.",
+          "cases": [
+            {
+              "name": "Harvard Electricity Law Initiative paper: Extracting Profits from the Public",
+              "year": 2025,
+              "country": "USA",
+              "place": "Virginia",
+              "lat": 37.1232,
+              "lon": -78.4928,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "electric utilities, regional grid operator and state utility regulators",
+              "what_happened": "The paper says grid operator PJM approved $5 billion of transmission projects in December 2023, citing 'unprecedented data center load growth', and assigned about half the cost to Virginia utilities and about 10% to Maryland utilities. In Maryland, utilities put an average of 66% of transmission costs on residential customers. In one 2024 Virginia case, a utility asked to build a $23 million project for a single large data center, with about half the cost billed to residential ratepayers.",
+              "outcome": "research paper published March 5, 2025 (a study, no legal finding)",
+              "flows": [],
+              "source_title": "Extracting Profits from the Public: How Utility Ratepayers Are Paying for Big Tech's Power",
+              "source_url": "https://eelp.law.harvard.edu/wp-content/uploads/2025/03/Harvard-ELI-Extracting-Profits-from-the-Public.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The new line or substation mainly serves one large customer",
+            "The utility asks regulators to add the cost to everyone's rates",
+            "The contract between the utility and the data center is confidential",
+            "Consumer advocates or regulator staff question whether the project is needed"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A007-r8",
+          "short": "Approval that skipped required steps",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The project got its permit because officials approved it without a step the law requires, such as proper public notice or a full environmental check, and a court later said so.",
+          "how_it_works": "Big projects need permits, and permits have rules: public hearings announced in advance, and studies of effects on water and nature. When officials rush or leave something out, the approval can be struck down. These cases were caught because neighbors and local groups sued. In Chile, an environmental court found a data center's approval unlawful for lacking evidence about effects on an aquifer. In Virginia, a judge found the county's hearing notice for a 2,100-acre, 37-data-center project did not comply with state or county code, and an appeals court agreed in 2026.",
+          "cases": [
+            {
+              "name": "Second Environmental Court ruling on the Cerrillos Data Center",
+              "year": 2024,
+              "country": "CHL",
+              "place": "Cerrillos, Santiago",
+              "lat": -33.5023,
+              "lon": -70.7158,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "data center developer and environmental assessment agency",
+              "what_happened": "Chile's Second Environmental Court partly upheld a claim against the environmental approval of the Cerrillos Data Center project. It said the approval was unlawful because it lacked the evidence needed to show there would be no significant effects on the Santiago Central aquifer. The court ordered the assessment agency to go back and consider the effects of climate change on water.",
+              "outcome": "the court partially upheld the claim, found the approval 'incurren en ilegalidad' and ordered the evaluation procedure sent back",
+              "flows": [],
+              "source_title": "Segundo Tribunal Ambiental ordena incorporar efectos del cambio climático en la evaluación ambiental del proyecto Cerrillos Data Center",
+              "source_url": "https://www.diarioconstitucional.cl/2024/02/27/segundo-tribunal-ambiental-ordena-incorporar-efectos-del-cambio-climatico-en-la-evaluacion-ambiental-del-proyecto-cerrillos-data-center/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Oak Valley residents v. Prince William Board of County Supervisors (Digital Gateway rezoning)",
+              "year": 2025,
+              "country": "USA",
+              "place": "Prince William County, Virginia",
+              "lat": 38.739,
+              "lon": -77.5537,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "county board of supervisors and data center developers",
+              "what_happened": "In December 2023 the county board approved Digital Gateway, about 2,100 acres and 37 data centers near Manassas National Battlefield. Twelve neighbors sued, saying the newspaper ads for the hearing ran at the wrong times and the application papers were not public when the first ad ran. The circuit court judge ruled for the residents.",
+              "outcome": "the judge wrote: 'This Court finds that the advertised notice provided by the County did not comply with either the State or County code'; the ruling effectively voids the project for now",
+              "flows": [],
+              "source_title": "Judge voids Digital Gateway rezoning in Prince William County",
+              "source_url": "https://wtop.com/prince-william-county/2025/08/judge-voids-digital-gateway-rezoning-in-prince-william-county/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Virginia Court of Appeals ruling on the Prince William data center rezoning",
+              "year": 2026,
+              "country": "USA",
+              "place": "Prince William County, Virginia",
+              "lat": 38.739,
+              "lon": -77.5537,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "county board of supervisors and data center developers",
+              "what_happened": "The developers and the county board appealed the 2025 ruling against the rezoning of more than 2,000 acres for 37 data centers and 14 substations. The Court of Appeals agreed with the lower court that the board sped up approval without giving the public a fair chance to weigh in.",
+              "outcome": "the Court of Appeals 'agreed with a lower court'; the report said the board and developers could still appeal to the Virginia Supreme Court",
+              "flows": [],
+              "source_title": "Va. Court of Appeals stops major data center development in Prince William County",
+              "source_url": "https://virginiamercury.com/2026/04/08/va-court-of-appeals-stops-major-data-center-development-in-prince-william-county/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The vote happened fast, late at night or with very short notice",
+            "Hearing notices were hard to find or appeared late",
+            "The environmental study leaves out water use or was never released",
+            "Residents' groups or a homeowners association have filed a lawsuit"
+          ],
+          "rules_out": [
+            "A court ruling that cancels or sends back the permit confirms it",
+            "A court ruling that upholds the permit, or no legal challenge at all, points away from it"
+          ]
+        },
+        {
+          "id": "A007-r9",
+          "short": "A secret deal behind the approval (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some residents suspect the project was approved because officials made a deal with the company in private before the public knew anything.",
+          "how_it_works": "The documented part is the secrecy: data center companies often ask officials to sign non-disclosure agreements (NDAs) while a deal is discussed. A Virginia study found NDAs in at least 25 of 31 data center projects surveyed, and records requests found at least 54 NDAs signed by Louisiana elected officials since early 2024. NDAs are legal, and companies say stock-market rules require them. Secrecy alone does not show that anyone was paid off or broke the law. It does mean residents learn about tax breaks and sites after the main decisions.",
+          "cases": [
+            {
+              "name": "NDAs around the Applied Digital data center in Boyce, Louisiana",
+              "year": 2026,
+              "country": "USA",
+              "place": "Boyce, Rapides Parish, Louisiana",
+              "lat": 31.3905,
+              "lon": -92.6693,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "executive",
+              "actor_type": "data center company, state senators and local development district",
+              "what_happened": "A 300-acre, $3.6 billion data center campus was planned in a town of about 1,000 people, with a state sales tax break on equipment. At least five state senators, the parish assessor and every member of the local development district had signed NDAs. Residents allege the project was kept secret until it was too late to stop construction.",
+              "outcome": "allegation by residents; no finding of wrongdoing reported. An official said 'NDAs are not illegal', and bills to ban such NDAs were introduced in Michigan, Oklahoma, Kentucky and Ohio",
+              "flows": [],
+              "source_title": "NDAs are hiding data center deals, drawing ire from locals and attention from lawmakers",
+              "source_url": "https://www.opb.org/article/2026/08/27/ndas-are-hiding-data-center-deals-drawing-ire-from-locals-and-attention-from-lawmakers/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The project had a code name and the real company was named late",
+            "Officials say they cannot answer questions because of an NDA",
+            "The first public meeting came after land was bought or building began",
+            "Studies or contracts are not released when residents ask"
+          ],
+          "rules_out": [
+            "Confirmed only if a court, prosecutor or auditor finds bribery, a conflict of interest or a broken open-meetings law; an NDA by itself is not that",
+            "Points away: the deal, tax break terms and studies are published before the vote, as one Louisiana parish did by posting its executed deal on its website",
+            "Points away: public records show normal hearings, recorded votes and no payments to the officials involved",
+            "Check whether your state or country bans NDAs for such projects; Pennsylvania's governor banned them for agencies he oversees"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "A008",
       "number": 8,
       "domain": "A",
-      "title": "License-plate readers or street cameras installed",
       "draft_number": 8,
-      "status": "stub"
+      "title": "License-plate readers or street cameras installed",
+      "status": "built",
+      "plain_summary": "New cameras have appeared on poles, traffic lights or neighborhood entrances. Some record video, some read every passing license plate, and a few scan faces.",
+      "search_phrases": [
+        "why are there new cameras on every pole",
+        "what are Flock cameras for",
+        "what is that black camera with a solar panel on a pole",
+        "why are there cameras at every intersection now",
+        "license plate reader cameras in my neighborhood",
+        "are the cameras on traffic lights recording me",
+        "why is my town putting up license plate cameras",
+        "what do ALPR cameras do",
+        "what do ANPR cameras do",
+        "number plate cameras on my road why",
+        "why are there so many CCTV cameras in my town",
+        "who can see license plate camera data",
+        "do the police track my car with cameras",
+        "are Flock cameras legal",
+        "why are there ULEZ cameras on my street",
+        "speed cameras near my school why",
+        "are speed cameras just to make money",
+        "who pays for the cameras on the street",
+        "how long do plate cameras keep pictures",
+        "new camera at the entrance to our subdivision",
+        "why is there a camera pointing at the road outside my estate",
+        "are street cameras spying on us",
+        "cops tracking protesters with cameras",
+        "do cameras share my plate with immigration",
+        "facial recognition cameras in the city centre",
+        "why are councils installing more CCTV",
+        "sus camera on a pole near my house",
+        "can a cop look up where my car has been"
+      ],
+      "actors": [
+        "city council",
+        "police department",
+        "sheriff's office",
+        "transport authority",
+        "state grant agency",
+        "camera vendor",
+        "federal agency",
+        "court",
+        "state auditor",
+        "privacy or civil liberties group"
+      ],
+      "typical_branches": [
+        "police-prosecution",
+        "executive",
+        "agency-regulator",
+        "judicial"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A008-r1",
+          "short": "Deterring and solving crime",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Police and councils install cameras because they expect them to cut crime, mainly theft from and of vehicles.",
+          "how_it_works": "Cameras raise the risk of being caught, and plate readers can flag a stolen or wanted car as it passes. The UK College of Policing sums up a review of 76 studies that found crime about 13% lower in places with CCTV than in comparison places. The effect was largest in car parks (37% lower) and for vehicle crime (14% lower). There was no significant overall effect on violent crime, and no significant overall effect in town or city centres.",
+          "cases": [
+            {
+              "name": "College of Policing crime reduction toolkit: CCTV",
+              "year": 2009,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national policing standards body",
+              "what_happened": "The College of Policing summarized evidence reviews on CCTV. The main review (Welsh and Farrington, 2009) covered 76 studies and found crime about 13% lower with CCTV, 37% lower in car parks and 14% lower for vehicle crime, with no significant overall effect on violent crime. Schemes with active real-time monitoring showed a 15% decrease, while unmonitored schemes showed no significant effect.",
+              "outcome": "evidence summary published; it says CCTV has reduced crime overall, though three of the 76 studies reported a significant increase",
+              "flows": [],
+              "source_title": "CCTV (College of Policing crime reduction toolkit)",
+              "source_url": "https://production.copweb.aws.college.police.uk/research/crime-reduction-toolkit/cctv",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The cameras are in car parks, shopping streets or places with a history of car break-ins",
+            "Signs say the area is monitored, and someone watches the feed live",
+            "The council or police announced the cameras together with better lighting or fencing",
+            "Police reports mention camera footage or plate hits when a stolen car is found"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r2",
+          "short": "Slowing drivers near schools",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A city installs cameras to catch speeding automatically so that drivers slow down, often around schools.",
+          "how_it_works": "The camera photographs the plate of a car going over the limit and the owner gets a notice by mail. In New York City, a $50 notice goes to drivers going more than 10 mph over the limit near a school camera. The city comptroller's audit found the average number of daily notices per fixed camera site fell from 123 in 2014 to fewer than 10 in 2022, which suggests drivers slowed down at those sites.",
+          "cases": [
+            {
+              "name": "New York City Comptroller audit of the speed camera program",
+              "year": 2024,
+              "country": "USA",
+              "place": "New York City, New York",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city transportation department",
+              "what_happened": "The city was authorized to run speed cameras in 750 school speed zones, 24 hours a day. An audit found average daily notices per fixed camera site fell from 123 in 2014 to fewer than 10 in 2022. It also found that from January to June 2023 the system rejected 1,076,182 incidents (22%) because plates were fake or covered, a potential loss of $54 million in six months.",
+              "outcome": "audit published; the Comptroller said speed cameras reduce speeding and crashes",
+              "flows": [],
+              "source_title": "Comptroller Lander's Audit Finds Speed Cameras Reduce Speeding, Crashes, but Illegally Obscured License Plates Cheat NYC out of $100 Million/Yr",
+              "source_url": "https://comptroller.nyc.gov/newsroom/comptroller-landers-audit-finds-speed-cameras-reduce-speeding-crashes-but-illegally-obscured-license-plates-cheat-nyc-out-of-100-million-yr/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The cameras sit near a school, a crossing or a road with a posted speed limit sign",
+            "A sign warns of photo enforcement",
+            "The city publishes how many notices each camera site sends",
+            "The number of tickets at a site drops over the years"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r3",
+          "short": "Charging vehicles in a clean-air zone",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A city installs plate-reading cameras so it can run a road charging zone meant to cut pollution and traffic.",
+          "how_it_works": "Cameras at the edge of and inside the zone read each plate and check whether the vehicle has to pay. For the London-wide Ultra Low Emission Zone, the Mayor's 2022 decision said Transport for London must install enough cameras to operate and enforce the scheme, about 2,750 plate-reading cameras and about 3,000 signs. The Mayor's transport strategy says road charging is meant to address toxic air pollution, the climate emergency and traffic congestion.",
+          "cases": [
+            {
+              "name": "London-wide Ultra Low Emission Zone camera works (Mayoral Decision MD3064)",
+              "year": 2022,
+              "country": "GBR",
+              "place": "London, England",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "mayor and city transport authority",
+              "what_happened": "The Mayor of London approved guidance for installing about 2,750 plate-reading enforcement cameras and about 3,000 traffic signs for the London-wide zone, which started on 29 August 2023. Transport for London designs and installs them, with borough councils asked to consent.",
+              "outcome": "guidance approved by the Mayor on 5 December 2022",
+              "flows": [],
+              "source_title": "MD3064 Statutory Mayoral Guidance: London-wide ULEZ 2023 signage and camera works",
+              "source_url": "https://www.london.gov.uk/who-we-are/governance-and-spending/promoting-good-governance/decision-making/mayoral-decisions/md3064-statutory-mayoral-guidance-london-wide-ulez-2023-signage-and-camera-works",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "New road signs name a charging or low-emission zone",
+            "Cameras appear at the edge of the zone and on main roads inside it",
+            "The transport authority's website lets you check your plate and pay",
+            "The cameras went up shortly before a start date the city announced"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r4",
+          "short": "Outside grant money pays for them",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A town installs cameras because a state or federal grant covers the cost, so the cameras cost the local budget little or nothing.",
+          "how_it_works": "A higher level of government sets up a fund for a problem such as car theft, and police departments apply to it for cameras. In Texas, lawmakers added $1 to car insurance policies in 2023 to fight catalytic converter theft. A Texas Tribune analysis found at least $30 million of that money paid for at least 3,200 cameras from one vendor, Flock. Networks in Laredo (165 cameras) and El Paso (150) were paid for entirely by grants.",
+          "cases": [
+            {
+              "name": "Texas $1 insurance fee and Motor Vehicle Crime Prevention Authority camera grants",
+              "year": 2026,
+              "country": "USA",
+              "place": "Texas",
+              "lat": 31.2639,
+              "lon": -98.5456,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "state grant authority",
+              "what_happened": "The Texas Tribune found at least $30 million from a $1 car insurance fee went toward Flock cameras: at least 95 grants for about 2,000 cameras for local police, and $15.9 million to the state Department of Public Safety for almost 1,200 cameras. Dallas got almost $1.7 million for 201 cameras. The authority's chair said he hoped to 'cover the entire state'; the bill's author said she did not have Flock in mind.",
+              "outcome": "the Governor's office said it is pausing all state funding for local Flock camera grants",
+              "flows": [],
+              "source_title": "Lawmakers added $1 to Texans' car insurance policies. That money paid for thousands of Flock cameras",
+              "source_url": "https://www.texastribune.org/2026/08/28/texas-flock-cameras-auto-insurance-fee-mvcpa-grants/",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Council minutes say a grant covers the cameras",
+            "Many nearby towns got the same brand of camera in the same year",
+            "The cameras are leased by subscription, and the grant covers only the first years",
+            "A state agency announces awards for 'vehicle crime' or 'public safety technology'"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r5",
+          "short": "Building a shared record of every car",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "DEU",
+              "status": "restricted: the Federal Constitutional Court held that reading and checking plates interferes with basic rights even with no match, and found Bavaria's rules partially unconstitutional",
+              "source_url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2019/bvg19-008.html"
+            },
+            {
+              "country": "USA",
+              "status": "legal: a federal judge ruled in January 2026 that Norfolk, Virginia's 176 plate cameras were not, at present, a rights violation",
+              "source_url": "https://whro.org/business-growth/2026-02-11/a-federal-judge-ruled-norfolks-flock-surveillance-cameras-dont-invade-peoples-privacy-yet"
+            }
+          ],
+          "reason": "Police install plate readers to keep a searchable record of where all cars have been, and to pool it with many other agencies, in case it is useful later.",
+          "how_it_works": "The cameras photograph every passing car, not only wanted ones, and the pictures are stored and shared. The California State Auditor found Los Angeles police held about 320 million images, and 99.9% were of vehicles not on any wanted list when photographed. Sacramento's sheriff shared images with over a thousand entities nationwide, and the agencies could not show they had checked whether those receivers had a right to the images. In Germany, the Constitutional Court ruled in 2018 that plate checks must serve interests of considerable weight and that plates may only be checked against data relevant to the specific danger.",
+          "cases": [
+            {
+              "name": "California State Auditor report 2019-118 on automated license plate readers",
+              "year": 2020,
+              "country": "USA",
+              "place": "Los Angeles, California",
+              "lat": 34.0537,
+              "lon": -118.2428,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "state auditor reviewing four police and sheriff agencies",
+              "what_happened": "The auditor reviewed Fresno and Los Angeles police and the Marin and Sacramento county sheriffs. Los Angeles stored about 320 million images, of which about 400,000 (0.1%) matched a wanted list, and kept them at least five years with no written policy. Fresno and Marin shared images with hundreds of entities, and Sacramento with over a thousand.",
+              "outcome": "audit found none of the four agencies had a usage and privacy policy covering all requirements of state law, and that they did little to no auditing of searches",
+              "flows": [],
+              "source_title": "Automated License Plate Readers: Report 2019-118 (Summary)",
+              "source_url": "https://information.auditor.ca.gov/reports/2019-118/summary.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "German Federal Constitutional Court order on Bavarian plate recognition (1 BvR 142/15)",
+              "year": 2018,
+              "country": "DEU",
+              "place": "Bavaria, Germany",
+              "lat": 48.9468,
+              "lon": 11.4039,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "state police law reviewed by the constitutional court",
+              "what_happened": "The court held that recording and checking plates interferes with the right to informational self-determination 'irrespective of whether the measure yields a match'. It said the Bavarian rules were not limited to protecting interests of considerable weight, allowed statewide sweeps without a clear link to the border, and did not require police to document why each check was ordered.",
+              "outcome": "provisions found partially unconstitutional; they could continue to apply for a transitional period, but no longer than 31 December 2019",
+              "flows": [],
+              "source_title": "Automatic number plate recognition pursuant to the Bavarian Police Act is partially unconstitutional (Press Release No. 8/2019)",
+              "source_url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2019/bvg19-008.html",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The cameras point at the road and photograph every car, day and night",
+            "The police policy allows keeping plate pictures for months or years",
+            "The department's sharing list names hundreds of other agencies",
+            "No public report says how often searches are audited",
+            "The pictures are stored on a vendor's servers, not the city's"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r6",
+          "short": "A bribed official pushed the contract",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Cameras went up because a camera company paid an official who helped it win and grow the city contract.",
+          "how_it_works": "A camera contract can be worth millions, and a few officials have a say in who gets it. In Chicago, a city transportation official helped Redflex win millions of dollars in contracts for hundreds of red-light cameras. In return he got hundreds of thousands of dollars in cash through a go-between, plus meals, golf, hotels and flights. Federal prosecutors brought the case; the official was convicted by a jury, and the company's chief executive and the go-between pleaded guilty.",
+          "cases": [
+            {
+              "name": "United States v. John Bills (Chicago red-light camera contracts)",
+              "year": 2016,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "city transportation official and camera company executive",
+              "what_happened": "A former assistant transportation commissioner for Chicago helped Redflex win millions of dollars in contracts for hundreds of red-light cameras while taking cash and gifts. A jury convicted him on all counts, including mail fraud, wire fraud, extortion and bribery. Redflex's chief executive pleaded guilty to one count of conspiracy to commit bribery.",
+              "outcome": "sentenced to ten years in federal prison and ordered to pay restitution in the amount of $2,032,959.50",
+              "flows": [],
+              "source_title": "Former City of Chicago Transportation Official Sentenced to Ten Years for Corruption in Awarding Red-Light Camera Contracts",
+              "source_url": "https://www.justice.gov/usao-ndil/pr/former-city-chicago-transportation-official-sentenced-ten-years-corruption-awarding-red",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "One company keeps winning the contract, and it keeps growing without open bidding",
+            "An official who scored the bids later works for or is paid by the vendor",
+            "A city inspector general, auditor or prosecutor is looking at the contract",
+            "News reports describe gifts or trips paid for by the camera company"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r7",
+          "short": "Collecting or sharing beyond the law",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Some camera systems are set up to feed data to agencies, or to scan people, in ways the law does not allow.",
+          "how_it_works": "A camera network is worth more to its users the more agencies can search it, and that can run past legal limits. In Illinois, a 2023 law bars sharing plate data with police investigating out-of-state abortions or undocumented immigrants. A 2025 audit by the Secretary of State found US Customs and Border Protection had accessed Illinois plate data through a vendor pilot with no sharing restrictions in place. In Wales, a court found police face-scanning cameras, which may have scanned about 500,000 faces, had no clear rules on where they could be used or who could be on a watchlist.",
+          "cases": [
+            {
+              "name": "Illinois Secretary of State audit of Flock Safety data sharing",
+              "year": 2025,
+              "country": "USA",
+              "place": "Illinois",
+              "lat": 40.0797,
+              "lon": -89.4337,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "camera vendor and federal border agency",
+              "what_happened": "An audit covering 12 local police agencies found US Customs and Border Protection accessed Illinois license plate data. The vendor, Flock, had no data-sharing restrictions in place and was running a pilot with the agency. The Secretary of State said the agency was not shown to be seeking immigration-related information.",
+              "outcome": "the Secretary of State called it 'a clear violation of the state law' and said he ordered the company to shut off access; Flock paused its pilots with federal agencies; the investigation was described as ongoing",
+              "flows": [],
+              "source_title": "Giannoulias audit shows Illinois license plate data shared with US Customs, violating state law (roundup of AP and local coverage)",
+              "source_url": "https://capitolfax.com/2025/08/26/giannoulias-audit-shows-illinois-license-plate-data-shared-with-us-customs-violating-state-law",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "R (Bridges) v Chief Constable of South Wales Police",
+              "year": 2020,
+              "country": "GBR",
+              "place": "Cardiff, Wales",
+              "lat": 51.4817,
+              "lon": -3.1792,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "police force using live facial recognition cameras",
+              "what_happened": "South Wales Police used live face-scanning cameras about 50 times between May 2017 and April 2019, including on a Cardiff shopping street and outside an arena. The Court of Appeal found there was 'no clear guidance on where AFR Locate could be used and who could be put on a watchlist', that the data protection assessment was deficient, and that police had not taken reasonable steps to check the software for race or sex bias.",
+              "outcome": "appeal succeeded on three of five grounds and the Court granted a declaration; South Wales Police confirmed they would not appeal",
+              "flows": [],
+              "source_title": "R (Bridges) v Chief Constable of South Wales Police [2020] EWCA Civ 1058: Press Summary",
+              "source_url": "https://www.judiciary.uk/wp-content/uploads/2022/07/R-Bridges-v-CC-South-Wales-ors-Press-Summary-1.pdf",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Search logs show out-of-state or federal agencies looking up local plates",
+            "The local police cannot say who else can search their cameras",
+            "A state official, auditor or privacy regulator has opened a review",
+            "The cameras scan faces, and no published rule says who goes on the watchlist",
+            "Towns nearby are ending contracts with the same vendor"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A008-r8",
+          "short": "Tracking protesters or everyone (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect the cameras are really there to watch protesters or to track everyone's movements all the time.",
+          "how_it_works": "There is a documented basis for part of this. The Electronic Frontier Foundation got search logs through public records requests and found more than 50 agencies ran hundreds of plate searches whose stated reason mentioned protests, between December 2024 and October 2025. That shows cameras already in place were used around protests; it does not show that protests were the reason the cameras were bought. On the 'everyone, all the time' claim, a US federal judge found in January 2026 that Norfolk's 176 cameras took snapshots with gaps and did not track people continuously, while warning that this could change as cameras multiply.",
+          "cases": [
+            {
+              "name": "EFF analysis of Flock search logs tied to protests",
+              "year": 2025,
+              "country": "USA",
+              "place": "Tulsa, Oklahoma (one of the agencies named)",
+              "lat": 36.1314,
+              "lon": -95.9372,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "police-prosecution",
+              "actor_type": "local, state and federal law enforcement agencies",
+              "what_happened": "A privacy group analyzed logs of over 12 million searches by more than 3,900 agencies. It reported that more than 50 agencies ran hundreds of searches tied to protests such as 50501, Hands Off and No Kings, including at least 38 by Tulsa police. The group says most of these searches listed no crime, and that the logs show searches, not what officers did with the results.",
+              "outcome": "allegation by an advocacy group based on public records; no court or regulator finding. Flock said it will require officers to select a specific crime under investigation",
+              "flows": [],
+              "source_title": "How Cops Are Using Flock Safety's ALPR Network to Surveil Protesters and Activists",
+              "source_url": "https://www.eff.org/deeplinks/2025/11/how-cops-are-using-flock-safetys-alpr-network-surveil-protesters-and-activists",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Schmidt v. City of Norfolk (challenge to 176 Flock cameras)",
+              "year": 2026,
+              "country": "USA",
+              "place": "Norfolk, Virginia",
+              "lat": 36.8469,
+              "lon": -76.2853,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city police camera network challenged by two residents",
+              "what_happened": "Two residents sued, saying the city's 176 plate cameras, which keep photos for 21 days, tracked their movements. The judge found their cars were photographed hundreds of times, but the photos were miles and 40 to 50 minutes apart and did not rebuild whole routines.",
+              "outcome": "the judge ruled for the city, writing that such surveillance could become too intrusive at some point but 'the answer is: not today'; the residents plan to appeal",
+              "flows": [],
+              "source_title": "A federal judge ruled Norfolk's Flock surveillance cameras don't invade people's privacy, yet",
+              "source_url": "https://whro.org/business-growth/2026-02-11/a-federal-judge-ruled-norfolks-flock-surveillance-cameras-dont-invade-peoples-privacy-yet",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Cameras appear around a square or building where protests are held, shortly before an event",
+            "Public search logs list reasons such as 'protest' with no crime named",
+            "Many searches give vague reasons such as 'investigation'",
+            "The number of cameras keeps growing until most routes through town pass one"
+          ],
+          "rules_out": [
+            "Would support it: council or police records that give watching protests as a purpose for buying the cameras",
+            "Would support it: search logs, obtained by public records request, showing protest-related searches by the local department",
+            "Would support it: a court or regulator finding that the network tracks people's whole movements",
+            "Would rule it out: purchase records, grant terms and camera locations that match a stated purpose such as car theft or a charging zone, plus audited logs where every search names a crime",
+            "Would rule it out: few cameras with short storage times, so that photos of one car are far apart, as the Norfolk judge found"
+          ]
+        }
+      ],
+      "related": [],
+      "effects": [
+        {
+          "effect": "People with access to plate data sometimes use it for personal reasons, such as following a partner.",
+          "how_it_works": "Any officer with a login can search where a car has been. In one Kansas case the misuse came to light after the victim told a friend she feared being tracked and the friend asked a police officer about a protection order.",
+          "cases": [
+            {
+              "name": "State of Kansas v. Victor Heiar",
+              "year": 2023,
+              "country": "USA",
+              "place": "Wichita, Kansas (Sedgwick County District Court)",
+              "lat": 37.6889,
+              "lon": -97.3361,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "police-prosecution",
+              "actor_type": "former police lieutenant",
+              "what_happened": "A former Kechi police lieutenant used the Flock license plate reader system, taking advantage of his position, to monitor his estranged wife's location.",
+              "outcome": "pled guilty to computer crime and stalking, both misdemeanors; sentenced to a controlling term of 24 months in jail, with probation for 18 months",
+              "flows": [],
+              "source_title": "Heiar sentenced (Sedgwick County District Attorney news release)",
+              "source_url": "https://www.sedgwickcounty.org/media/63863/heiar-sentenced-news-release.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "A009",
       "number": 9,
       "domain": "A",
-      "title": "Suddenly more police patrols in one area",
       "draft_number": 9,
-      "status": "stub"
+      "title": "Suddenly more police patrols in one area",
+      "status": "built",
+      "plain_summary": "You notice many more police officers, cars or foot patrols in one neighborhood than before. The reasons run from a crime hot spot or new patrol funding to businesses paying for officers, software picking the area, and policies that courts later found broke the law.",
+      "search_phrases": [
+        "why are there suddenly so many cops in my neighborhood",
+        "why are there so many police in my area",
+        "why are police everywhere on my street",
+        "why is there a cop car parked on my block every day",
+        "more police patrols in my neighbourhood",
+        "why are there loads of police round here",
+        "why is there so much police presence today",
+        "why are the feds in my city",
+        "why are there so many police in my estate",
+        "police keep driving past my house",
+        "why do cops keep stopping people on my block",
+        "why are there police on every corner downtown",
+        "why is the national guard in my city",
+        "why are there so many bobbies on the high street",
+        "what is hot spot policing",
+        "what is a police hotspot patrol",
+        "why are 12 always in my hood",
+        "why are police only in poor neighborhoods",
+        "why are there more police in black neighborhoods",
+        "who pays for extra police patrols",
+        "can a business pay for police officers",
+        "what is predictive policing",
+        "why is there a police van outside the shops every night",
+        "why are the gendarmes checking IDs in my area",
+        "why are police clearing people before a big event",
+        "extra police before the Olympics why",
+        "why did the police start patrolling here all of a sudden",
+        "increased police presence what does it mean"
+      ],
+      "actors": [
+        "city police department",
+        "county sheriff's office",
+        "national interior or home ministry",
+        "police oversight body or inspector general",
+        "business improvement district",
+        "city council",
+        "national government and military reserve forces",
+        "courts",
+        "civil rights groups and charities",
+        "residents"
+      ],
+      "typical_branches": [
+        "police-prosecution",
+        "executive",
+        "judicial",
+        "agency-regulator"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A009-r1",
+          "short": "Crime is clustered in a few small spots",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Police put extra patrols in a small area because a lot of reported crime happens there and research says focused patrols can lower it.",
+          "how_it_works": "Police map where crime reports cluster, often down to a few streets or corners, and send officers there more often. A 2019 review of 65 studies with 78 tests found that 62 of the tests reported noteworthy drops in crime and disorder. The review also found that crime did not inevitably move to the next street, and that nearby areas sometimes got safer too. The overall effect was small but statistically significant.",
+          "cases": [
+            {
+              "name": "Campbell systematic review of hot spots policing (Braga, Turchan, Papachristos and Hureau)",
+              "year": 2019,
+              "country": "USA",
+              "place": "United States (51 of the 65 studies were done there)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers pooled 65 studies of police focusing on small high-crime places: 51 in the United States, 4 in the UK, 4 in Sweden and 6 elsewhere. 62 of the 78 tests reported noteworthy reductions in crime and disorder, and 16 did not. The authors concluded that focusing on these places 'does not inevitably lead to crime displacement'.",
+              "outcome": "systematic review published in Campbell Systematic Reviews (no legal action)",
+              "flows": [],
+              "source_title": "Hot spots policing of small geographic areas effects on crime (Campbell Systematic Reviews, 2019)",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356500",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The extra patrols follow a recent serious incident or a run of break-ins, robberies or fights nearby",
+            "Officers keep returning to the same few corners, parks or shop fronts instead of the whole district",
+            "The local police force has announced a 'hot spot' or 'targeted patrol' plan for named streets",
+            "Patrols are heaviest at the times when most incidents were reported, such as weekend nights"
+          ],
+          "rules_out": [
+            "Published local crime figures showing a recent rise in your area would support this reason",
+            "If the force names no crime problem and local figures are flat, look at the other reasons"
+          ]
+        },
+        {
+          "id": "A009-r2",
+          "short": "New government money for hotspot patrols",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A government gave police forces new money that must be spent on visible patrols in chosen areas.",
+          "how_it_works": "Patrols cost officer hours, so a new grant can make them appear almost overnight. In February 2024 the UK government announced £66 million for England and Wales, with each of the 43 police force areas getting at least £1 million. It said the money would let each force deploy uniformed patrols for up to 20,000 hours a year in 'hotspot' areas. When the grant ends or the hours run out, the patrols can shrink again.",
+          "cases": [
+            {
+              "name": "UK anti-social behaviour hotspot patrol pilot, Brunswick area of Blackpool",
+              "year": 2024,
+              "country": "GBR",
+              "place": "Brunswick, Blackpool, Lancashire",
+              "lat": 53.8179,
+              "lon": -3.051,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national interior ministry and local police forces",
+              "what_happened": "The Home Office said pilots in 10 areas delivered over 80,000 patrol hours in six months, with nearly 600 arrests and close to 1,500 stop and searches. In Brunswick, reported anti-social behaviour fell 42% compared with the same period a year earlier. The government then extended the funding to every force in England and Wales.",
+              "outcome": "government announced a £66 million nationwide rollout; no legal action",
+              "flows": [],
+              "source_title": "Plan proven to slash anti-social behaviour rolled out nationwide",
+              "source_url": "https://www.gov.uk/government/news/plan-proven-to-slash-anti-social-behaviour-rolled-out-nationwide",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "UK anti-social behaviour hotspot patrol pilot, Southend",
+              "year": 2024,
+              "country": "GBR",
+              "place": "Southend-on-Sea, Essex",
+              "lat": 51.5388,
+              "lon": 0.7128,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national interior ministry and local police forces",
+              "what_happened": "The Home Office said that in Southend anti-social behaviour fell 50% overall, with 1,768 fewer offences reported in the year to January 2024 than in the 12 months before. It also said earlier 'Grip' funding for 20 forces brought a 7% reduction in violence and robbery in the areas and times when those patrols were active.",
+              "outcome": "government announced a £66 million nationwide rollout; no legal action",
+              "flows": [],
+              "source_title": "Plan proven to slash anti-social behaviour rolled out nationwide",
+              "source_url": "https://www.gov.uk/government/news/plan-proven-to-slash-anti-social-behaviour-rolled-out-nationwide",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A government or police press release names your town as a funded 'hotspot'",
+            "Patrols started on a set date, around the start of a budget year or just after an announcement",
+            "Officers are on foot in bright uniforms and talk to people, because being seen is the goal",
+            "Local politicians post photos with the patrols"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A009-r3",
+          "short": "Local businesses pay for extra officers",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Businesses in the area pay the police for extra officers so that shoppers, tourists and staff see more patrols there.",
+          "how_it_works": "A business improvement district collects money from local businesses and can hand some of it to the police for patrols inside its borders. In Waikiki, the district has given the Honolulu police $75,000 to $85,000 a year since 2012 and at least $2 million since 2005, which pays off-duty officers overtime. The 2020 payment funded 45 operations and more than 840 citations, including 64 for sitting or lying on sidewalks. Critics there said businesses were using the police 'as their personal private security'; the district's president disputed that the money was a contract.",
+          "cases": [
+            {
+              "name": "Waikiki Business Improvement District payments to the Honolulu Police Department",
+              "year": 2021,
+              "country": "USA",
+              "place": "Waikiki, Honolulu, Hawaii",
+              "lat": 21.2794,
+              "lon": -157.8286,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "police-prosecution",
+              "actor_type": "business improvement district and city police department",
+              "what_happened": "A news investigation found that the Waikiki Business Improvement District Association gave the Honolulu police $85,000 in 2020 and again in 2021, accepted by the City Council, with a rule that it be spent in Waikiki. Police reports showed the 2020 money funded 45 operations with more than 840 citations and seven misdemeanor arrests. In 2006 a council member had warned of a 'bidding war' over police services.",
+              "outcome": "City Council accepted the payments; no legal action reported",
+              "flows": [],
+              "source_title": "Protection For A Price: Waikiki Businesses Pay Extra For Police",
+              "source_url": "https://www.civilbeat.org/2021/09/protection-for-a-price-waikiki-businesses-pay-extra-for-police/",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Team London Bridge business district funds dedicated police officers",
+              "year": 2026,
+              "country": "GBR",
+              "place": "London Bridge, London",
+              "lat": 51.5041,
+              "lon": -0.0847,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "police-prosecution",
+              "actor_type": "business improvement district",
+              "what_happened": "The London Bridge business improvement district says on its website: 'We fund additional, dedicated officers' from the Metropolitan and British Transport Police. It says they focus on crime within the district, 'carrying out local patrols and serving the business community'. The page gives no cost or officer count.",
+              "outcome": "ongoing funding arrangement described by the district itself; no legal action",
+              "flows": [],
+              "source_title": "BID-funded police officers (Team London Bridge)",
+              "source_url": "https://www.teamlondonbridge.co.uk/project/bid-funded-police-officers/",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The extra patrols stop at the edge of the shopping, office or tourist district",
+            "Street signs, banners or bins carry the logo of a business district or 'BID'",
+            "Officers mostly deal with sleeping, sitting, begging, littering or street selling near shops",
+            "Council or police board minutes list a 'donation', 'grant' or 'special services' deal with a business group"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "A009-r4",
+          "short": "Prediction software sent patrols there",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A computer program or data unit marked the area as a likely crime spot, so officers were told to spend spare time there.",
+          "how_it_works": "In Los Angeles, analysts drew 'LASER Zones' around gun-crime clusters, and PredPol software predicted 500-square-foot boxes for the next 12 hours. Officers not on calls were told to go there to be seen, and their time was logged as 'dosage': 138,498 hours in LASER zones in 2018. The city's Inspector General found about half of those hours were logged while cars were 'not in service', and that about 74% of PredPol visits lasted under a minute. The linked list of 'chronic offenders' held 637 people; of those with detailed scores, 44% had zero or one arrest for violent crime.",
+          "cases": [
+            {
+              "name": "Los Angeles Inspector General review of Operation LASER and PredPol",
+              "year": 2019,
+              "country": "USA",
+              "place": "Los Angeles, California",
+              "lat": 34.0537,
+              "lon": -118.2428,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "agency-regulator",
+              "actor_type": "city police department and its oversight office",
+              "what_happened": "The Office of the Inspector General reviewed two programs that pointed patrols at 40 LASER Zones and about 1,359 software-picked boxes. It found practices differed between police areas, time records did not match between systems, and violent crime fell 5% in LASER Zones against 4% elsewhere, a result it said was hard to credit to the program. Of 234 active people on the offender list, 53.2% were Hispanic/Latino and 30.9% Black.",
+              "outcome": "Inspector General review published for the Board of Police Commissioners; no court finding",
+              "flows": [],
+              "source_title": "Review of Selected Los Angeles Police Department Data-Driven Policing Strategies (Office of the Inspector General, March 12, 2019)",
+              "source_url": "https://www.oig.lacity.org/_files/ugd/b2dd23_21f6fe20f1b84c179abf440d4c049219.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Police cars park or roll slowly through the same block for a few minutes, then leave, many times a day",
+            "The police force has said it uses 'data-driven', 'predictive' or 'intelligence-led' policing",
+            "Officers show up without anyone having called them",
+            "The same households get repeated visits or stops"
+          ],
+          "rules_out": [
+            "Public contracts, budgets or oversight reports naming a prediction tool would confirm the force uses one",
+            "A recent audit or public statement that the force ended such a program would point away from this reason"
+          ]
+        },
+        {
+          "id": "A009-r5",
+          "short": "National government sends troops or agents",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "A national leader ordered troops or federal officers into a city over the objection of state leaders, giving the protection of federal agents and buildings as the reason.",
+          "how_it_works": "The uniforms you see may not be local police at all. In October 2025 the US President put the Illinois National Guard under federal control, citing 'unremitting violence' against immigration agents, and Texas sent 200 of its Guard troops. Troops arrived at an immigration facility in Broadview, near Chicago, on October 9, 2025, against the wishes of the Illinois governor. Lower courts said the facts did not justify the move, and the Supreme Court refused, for now, to allow it. More than 2,000 troops were separately deployed in Washington, D.C.",
+          "cases": [
+            {
+              "name": "Trump v. Illinois (National Guard deployment to the Chicago area)",
+              "year": 2025,
+              "country": "USA",
+              "place": "Broadview, Illinois (Chicago area)",
+              "lat": 41.864,
+              "lon": -87.8534,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "national government and state government",
+              "what_happened": "The President federalized the Illinois National Guard in October 2025, and Guard troops arrived at an immigration processing and detention facility in Broadview on October 9. The government said troops were needed to 'prevent ongoing and intolerable risks to the lives and safety' of federal agents. A unanimous appeals court panel said 'the facts do not justify the President's actions' in Illinois.",
+              "outcome": "the Supreme Court refused, 'for now', to allow the deployment, writing that 'the Government has failed to identify a source of authority that would allow the military to execute the laws in Illinois'; the decision is preliminary and Justices Alito and Thomas dissented",
+              "flows": [],
+              "source_title": "Supreme Court rules against Trump in National Guard case (NPR)",
+              "source_url": "https://npr.org/2025/12/23/nx-s1-5641959/supreme-court-chicago-national-guard",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Uniforms, patches or vehicles say National Guard, a federal agency or another state, not your local police",
+            "The national leader and the mayor or governor are arguing in public about the deployment",
+            "Forces gather around federal buildings such as immigration offices or courthouses",
+            "News reports mention a court case over the deployment"
+          ],
+          "rules_out": [
+            "A court order allowing or blocking the deployment tells you where its legality stands right now; early rulings can change on appeal"
+          ]
+        },
+        {
+          "id": "A009-r6",
+          "short": "Stop-heavy policy aimed at certain groups",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Police leaders ran a policy of flooding certain neighborhoods with stops and checks, and courts or government investigators found it targeted people by race or origin.",
+          "how_it_works": "A 'zero tolerance' or stop-and-frisk plan pushes officers to stop many people in chosen areas. In New York, police made about 4.4 million stops from 2004 to 2012, and about 80% of the people stopped were Black or Hispanic; a federal judge ruled the practice unconstitutional. In Baltimore, the US Justice Department tied a pattern of unlawful stops to 'the legacy of zero tolerance street enforcement'. These were caught through lawsuits by people who were stopped, police stop records, and government investigations.",
+          "cases": [
+            {
+              "name": "Floyd v. City of New York (stop-and-frisk ruling)",
+              "year": 2013,
+              "country": "USA",
+              "place": "New York City, New York",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city police department",
+              "what_happened": "A federal judge looked at about 4.4 million police stops from 2004 to 2012. About 80% of the people stopped were Black or Hispanic, and more than half of the stops led to a frisk. The judge appointed a monitor and ordered reforms, while writing 'I am not ordering an end to the practice of stop and frisk'.",
+              "outcome": "the court ruled the practice unconstitutional under the Fourth and Fourteenth Amendments and ordered the police to reform it",
+              "flows": [],
+              "source_title": "Judge Scheindlin Rules \"Stop-and-Frisk\" Unconstitutional (SDNY Blog, Steptoe)",
+              "source_url": "https://www.steptoe.com/en/news-publications/sdny-blog/judge-scheindlin-rules-stop-and-frisk-unconstitutional/",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "US Justice Department findings on the Baltimore Police Department",
+              "year": 2016,
+              "country": "USA",
+              "place": "Baltimore, Maryland",
+              "lat": 39.2909,
+              "lon": -76.6108,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "city police department",
+              "what_happened": "The Justice Department said Baltimore police made stops, searches and arrests without the legal grounds the Fourth Amendment requires, and used enforcement strategies that caused 'severe and unjustified racial disparities'. It linked this to 'the legacy of zero tolerance street enforcement' and weak training and accountability.",
+              "outcome": "the Department found 'reasonable cause to believe' the police engaged in a pattern or practice of unconstitutional conduct; the city reached an 'agreement in principle' to work toward a court-enforceable consent decree",
+              "flows": [],
+              "source_title": "Justice Department Announces Findings of Investigation into Baltimore Police Department",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-announces-findings-investigation-baltimore-police-department",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Amnesty International France and others v. the State (identity checks), Conseil d'État",
+              "year": 2023,
+              "country": "FRA",
+              "place": "Paris, France (Conseil d'État)",
+              "lat": 48.8589,
+              "lon": 2.32,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "national police and national government",
+              "what_happened": "Several groups brought a class action over police identity checks based on how people look. France's top administrative court said the practice exists and 'is not limited to isolated cases', and that it is discrimination, though not 'systemic' or 'generalised'. It did not order the changes the groups asked for.",
+              "outcome": "the court found the practice exists and constitutes discrimination, but rejected the claim, saying it is not for the administrative judge to take the place of the public authorities in setting policy",
+              "flows": [],
+              "source_title": "Contrôles d'identité discriminatoires : la détermination d'une politique publique ne relève pas du juge administratif (decision no. 454836, 11 October 2023)",
+              "source_url": "https://conseil-etat.fr/actualites/controles-d-identite-discriminatoires-la-determination-d-une-politique-publique-ne-releve-pas-du-juge-administratif",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Officers stop and question or search many people on foot, and most are let go with nothing found",
+            "The people stopped are mostly from one racial or ethnic group, more than their share of the neighborhood",
+            "The same young people are stopped again and again without being given a reason",
+            "Similar nearby areas with similar crime levels do not get the same treatment"
+          ],
+          "rules_out": [
+            "Published stop data by race and by area, compared with local crime data, can show whether stops are lopsided",
+            "A court ruling, monitor report or oversight finding about your police force would confirm or rule this out"
+          ]
+        },
+        {
+          "id": "A009-r7",
+          "short": "Patrols used to raise money from fines",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "City leaders pushed the police to write more tickets because the city budget relied on money from fines and court fees.",
+          "how_it_works": "When a city counts on fine income, officers can be pushed to stop and ticket more people. In Ferguson, Missouri, the US Justice Department found that officer evaluations and promotions depended on 'productivity', meaning the number of citations, and that patrols and schedules were geared toward aggressive enforcement of the city code. In a 2010 email the finance director warned the police chief about what would happen 'unless ticket writing ramps up significantly before the end of the year'. African Americans were about 67% of residents but received 90% of citations. Investigators caught it by reading city emails and police records.",
+          "cases": [
+            {
+              "name": "US Justice Department findings on the Ferguson Police Department",
+              "year": 2015,
+              "country": "USA",
+              "place": "Ferguson, Missouri",
+              "lat": 38.7447,
+              "lon": -90.3039,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "city police department and municipal court",
+              "what_happened": "The Justice Department found that city leaders stressed revenue to the police, and that a finance director asked in 2013 whether the police 'could deliver 10% increase'. From 2012 to 2014, African Americans were about 67% of the population but 85% of vehicle stops, 90% of citations and 93% of arrests.",
+              "outcome": "the Department found a pattern or practice of unlawful conduct by the police that violates the First, Fourth and Fourteenth Amendments (as worded in its press release of the same day)",
+              "flows": [],
+              "source_title": "Investigation of the Ferguson Police Department: summary of findings (US Department of Justice, March 4, 2015)",
+              "source_url": "https://www.justice.gov/sites/default/files/crt/legacy/2015/03/04/ferguson_findings_summ_3-4-15.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Officers mostly write tickets for small things such as tinted windows, jaywalking or tall grass",
+            "The town's budget shows a large and rising share of income from fines and court fees",
+            "Small tickets quickly grow through late fees and missed-court charges",
+            "Patrols sit at spots where tickets are easy to write, not where crime is reported"
+          ],
+          "rules_out": [
+            "The city's public budget shows how much it expects from fines; a small and flat share points away from this reason",
+            "Emails, memos or audits showing leaders asking for more tickets to meet a budget would confirm it"
+          ]
+        },
+        {
+          "id": "A009-r8",
+          "short": "Repeat visits to families on a police list",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The police put certain residents on a list of likely future offenders and kept sending officers to their homes.",
+          "how_it_works": "In Pasco County, Florida, an algorithm picked out 'prolific offenders', many of them under 18. Deputies then made repeated 'prolific offender checks' at their homes and wrote citations for things like overgrown grass, missing house numbers and unvaccinated pets. To neighbors this looks like police cars on the same street again and again. Families sued, lawyers gathered hundreds of hours of body camera video, and the sheriff admitted on the eve of trial that the checks broke the Constitution.",
+          "cases": [
+            {
+              "name": "Pasco County Sheriff's 'prolific offender' program lawsuit",
+              "year": 2024,
+              "country": "USA",
+              "place": "Pasco County, Florida",
+              "lat": 28.2989,
+              "lon": -82.4527,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "police-prosecution",
+              "actor_type": "county sheriff's office",
+              "what_happened": "Residents sued in federal court over a program that used an algorithm to list people, many of them minors, and sent deputies to their homes over and over. The sheriff admitted the checks violated the First, Fourth and Fourteenth Amendments and agreed to a six-figure settlement.",
+              "outcome": "the Sheriff admitted the program violated the Constitution; the settlement says the Sheriff 'has ended the program and that it will never resume', and the federal court keeps the power to enforce it",
+              "flows": [],
+              "source_title": "Case Closed: Pasco Sheriff Admits \"Predictive Policing\" Program Violated Constitution (Institute for Justice, lawyers for the residents)",
+              "source_url": "https://ij.org/press-release/case-closed-pasco-sheriff-admits-predictive-policing-program-violated-constitution/",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Police cars keep stopping at the same one or two houses, not patrolling the whole street",
+            "Officers knock on doors at odd hours without a warrant or a new incident",
+            "A family gets tickets for small things like grass height or house numbers",
+            "A teenager in the home has had earlier contact with police or school officers"
+          ],
+          "rules_out": [
+            "A written policy, manual or public records about a 'prolific offender' or similar list would confirm such a program exists",
+            "If officers visit many different homes and streets evenly, this reason is unlikely"
+          ]
+        },
+        {
+          "id": "A009-r9",
+          "short": "Clearing people out before a big event (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect extra police are there to move homeless people, migrants or others out of sight before a big event or a rebuilding project.",
+          "how_it_works": "Before a major event, operations to clear camps and squats can rise in the areas visitors will see. A coalition of more than 100 groups in Paris counted 260 eviction operations from April 2023 to September 2024, 41% more than in the same period of 2021-2022, and 19,526 people displaced, including over 4,500 minors. The coalition called this 'social cleansing' for the 2024 Olympics. The regional prefect said eviction rates had not risen because of the Olympics and that everyone displaced was offered other housing. No court has ruled on the claim in the source used here.",
+          "cases": [
+            {
+              "name": "Le Revers de la Médaille allegation of pre-Olympic 'social cleansing' in the Paris region",
+              "year": 2024,
+              "country": "FRA",
+              "place": "Paris, France",
+              "lat": 48.8589,
+              "lon": 2.32,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "regional prefecture and police; coalition of charities",
+              "what_happened": "A coalition of more than 100 community groups reported that 19,526 people were displaced from informal housing in 260 operations between April 2023 and September 2024. It said some people were evicted more than once and may be counted twice. The Île-de-France prefect said in August 2024 that evictions had not risen because of the Olympics.",
+              "outcome": "allegation by local associations, denied by the prefect; French officials had not responded to the estimate when the report was published; no court finding",
+              "flows": [],
+              "source_title": "The Paris Olympics displaced nearly 20,000 people, local associations say (AP)",
+              "source_url": "https://abcnews.go.com/International/wireStory/paris-olympics-displaced-20000-people-local-associations-115476251",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A large event, summit, tournament or building project is due nearby within months",
+            "Police focus on tents, squats, street sellers or people sleeping outside, not on reported crimes",
+            "People are moved on or bused elsewhere, and the patrols fade once the event is over",
+            "Charities that work with homeless people or migrants report more clearances than in earlier years"
+          ],
+          "rules_out": [
+            "Official counts of clearance operations by month would show whether they rose before the event and fell after it",
+            "If the same number of operations took place in earlier years with no event, the timing may be a coincidence",
+            "Records showing that the people moved were offered housing nearby, and took it, would weaken the claim",
+            "A court, ombudsman or audit finding on the operations would confirm or reject it"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "A010",
