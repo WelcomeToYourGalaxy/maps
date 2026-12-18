@@ -178,7 +178,8 @@
             "The buyer publicly caps its stake (for example, under 10%)",
             "The buyer holds similar stakes in many unrelated companies"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Partnership, supply deal or long-term investment"
         },
         {
           "id": "E070-r2",
@@ -216,7 +217,8 @@
             "The company announces new directors or a 'cooperation' agreement soon after",
             "In the US, the buyer files a long-form Schedule 13D instead of the short 13G"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Pushing the company to change (activist investor)"
         },
         {
           "id": "E070-r3",
@@ -254,7 +256,8 @@
             "The target's managers call it a 'creeping' or hostile approach",
             "A formal offer follows a few weeks or months after the stake is revealed"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "First step toward a takeover"
         },
         {
           "id": "E070-r4",
@@ -310,7 +313,8 @@
             "The stake lands just above a blocking level, such as one-third or 25% plus one share",
             "The buyer says it wants to protect the company's independence"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Blocking a rival bidder or a big decision"
         },
         {
           "id": "E070-r5",
@@ -318,7 +322,7 @@
           "tone": "negative",
           "legality": "legal",
           "legality_by_country": [],
-          "reason": "A stake in a rival, or shared owners across rivals, can soften competition and raise prices for customers.",
+          "reason": "Owning part of a rival gives the buyer influence over it and less reason to compete with it, which can raise prices for customers.",
           "how_it_works": "If a company owns part of a competitor, it gains less by winning customers away from it. UK competition authorities found that Ryanair's 29.8% stake in Aer Lingus caused a substantial lessening of competition and ordered it cut to 5%. A 2018 study of US airlines found that ticket prices on a route moved with how much the competing airlines shared the same big investors.",
           "cases": [
             {
@@ -366,7 +370,8 @@
             "The stake is below control level, so it may not need full merger approval",
             "The same few big funds are top shareholders in every major company in an industry"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Influence over a rival and less competition"
         },
         {
           "id": "E070-r6",
@@ -374,7 +379,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "The buyer hid the stake or disclosed it late, breaking rules meant to warn the market.",
+          "reason": "The buyer wants to build the stake cheaply, or gain control quietly, and hid it or disclosed it late, breaking rules meant to warn the market.",
           "how_it_works": "Most markets require buyers to announce stakes at set levels (5% in the US, 3% or 5% in much of Europe) and to say if they plan to seek control. Staying quiet lets a buyer keep buying at lower prices before the news lifts the share price. Hermès shares rose 15.12% on the first trading day after LVMH revealed its stake; regulators caught these cases by tracing swaps, filing dates and who really funded the purchases.",
           "cases": [
             {
@@ -442,7 +447,8 @@
             "The share price jumps sharply when the stake becomes public",
             "Several 'unrelated' buyers turn out to share funding or advisers"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Buying quietly before the price jumps (broke disclosure rules)"
         },
         {
           "id": "E070-r7",
@@ -450,7 +456,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "The buyer skipped a required competition (antitrust) filing or took control before approval.",
+          "reason": "The buyer wants influence or control quickly and skipped a required competition (antitrust) filing or acted before approval.",
           "how_it_works": "Competition laws make big share purchases wait for review so regulators can check harm to competition first. In the US, buys under 10% can skip filing only if made 'solely for the purposes of investment'. ValueAct used that exemption while trying to influence a $35 billion merger and paid a record $11 million; in the EU, Marine Harvest took control of Morpol with a 48.5% stake before approval and was fined €20 million.",
           "cases": [
             {
@@ -498,7 +504,8 @@
             "A competition regulator opens a case after the purchase is already done",
             "The buyer starts voting or appointing people before approval arrives"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Getting control before regulators review it (broke competition rules)"
         },
         {
           "id": "E070-r8",
@@ -506,7 +513,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "Someone who learned about a coming stake purchase in advance traded on that secret.",
+          "reason": "The buyer secretly knows a much bigger purchase is coming and wants to profit when the price jumps.",
           "how_it_works": "News that a company will buy a big stake usually pushes the target's price up, so early knowledge is valuable and trading on it is insider trading. In Japan, fund manager Yoshiaki Murakami was told by Livedoor's president of a plan to buy a massive number of shares in a radio broadcaster and made about JPY 3 billion trading on it. Prosecutors brought the case and the courts convicted him.",
           "cases": [
             {
@@ -535,7 +542,8 @@
             "Large profits are taken soon after the news breaks",
             "A securities regulator or prosecutor opens an inquiry after the deal"
           ],
-          "rules_out": []
+          "rules_out": [],
+          "short": "Profiting from secret knowledge of a coming purchase (insider trading)"
         },
         {
           "id": "E070-r9",
@@ -543,7 +551,7 @@
           "tone": "negative",
           "legality": "unproven",
           "legality_by_country": [],
-          "reason": "Officials suspect a buyer linked to a foreign state wants control of strategic assets, technology or supply, not just profit.",
+          "reason": "A buyer linked to a foreign state may want control of strategic assets, technology or supply, not just profit. This is what officials suspect in these cases, not a court finding.",
           "how_it_works": "Foreign-investment review bodies can block or cut stakes in ports, power grids and critical minerals when they judge a risk to national security. Australia ordered China-linked shareholders to sell about 10.4% of rare-earths miner Northern Minerals in 2024 and another 17.5% in 2026, amid official suspicion of a concerted effort to stall the company. Germany limited state-linked COSCO to 24.9% of a Hamburg terminal instead of 35%, and had a state bank buy 20% of grid operator 50Hertz rather than let China State Grid buy it. These are security judgments, not court findings that the buyers did anything illegal.",
           "cases": [
             {
@@ -616,7 +624,8 @@
             "Court penalties for breaking a disposal order (such as the Federal Court action Australia's Treasurer announced in June 2025) would show the law was broken, but not the buyer's motive",
             "The stake being approved without conditions, or the buyer having no state ties, points toward an ordinary investment",
             "The buyer staying passive (no board seats, no blocking votes, no requests for technology or supply) weakens the suspicion"
-          ]
+          ],
+          "short": "State-linked buyer seeking strategic control (suspected)"
         },
         {
           "id": "E070-r10",
@@ -624,7 +633,7 @@
           "tone": "negative",
           "legality": "unproven",
           "legality_by_country": [],
-          "reason": "Investors suspect the buyer secretly planned a full takeover and misled the market while building the stake.",
+          "reason": "The buyer may be secretly planning a full takeover while denying it. Investors suspected this in one famous case, and a court cleared the executives.",
           "how_it_works": "If a buyer denies takeover plans while quietly securing shares or options, other investors may trade on false information. In 2008 Porsche, after months of denials, revealed options that with its shares brought it near the 75% needed to control Volkswagen; VW shares rose from about €200 to over €1,000 and hedge funds that had bet against VW lost heavily. Prosecutors charged former Porsche executives with market manipulation, but a Stuttgart court acquitted them, saying 'the board had no secret plan'.",
           "cases": [
             {
@@ -657,7 +666,8 @@
             "A court or regulator finding of market manipulation or disclosure breach would confirm it (that moves it to band 4)",
             "An acquittal or a regulator finding that disclosures were accurate, as in the Porsche case, rules it out for that case",
             "Board minutes or filings showing the takeover decision came after the public denials would support it; showing it came later would rule it out"
-          ]
+          ],
+          "short": "A secret plan for a full takeover (suspected)"
         }
       ],
       "related": [

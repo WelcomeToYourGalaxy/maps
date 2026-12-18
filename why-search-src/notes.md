@@ -24,3 +24,22 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 ### Open points
 - Two Madrid sources disagree on the total price of the 2013 public housing sale (idealista about 128M euros, elDiario 72.8M euros). Only the per-home figure from elDiario is used.
 - The Brazil donations figures come from the 2011 working paper, not the 2014 journal version.
+
+## Round 2 (2026-12-18)
+
+### Commander's feedback on the samples
+- **Whys only.** A reason must answer "why would they do this?". Effects and associations do not belong (example given: landlords held responsible for ignoring repairs). Applied: #19 went from 10 reasons to 7. Rent rises became "power to raise local rents"; fees, deposits and upkeep became one profit-per-home reason; the eviction study and the bulk-buying limits (Ireland, Netherlands, US) moved to a hidden `effects` list, and those limits now show as legality by country under the bulk-buying reason. #70 and #166 kept their reasons, reworded to lead with the motive.
+- **Summary on top.** Each reason has a `short` label; the answer opens with "All the possibilities", one line per reason, marked by band.
+
+### Rule changes for the Standing brief
+- Reason: add `short` (a few words, under 80 characters). Every reason must be a motive, not an effect; effects found in research go in the situation's `effects[]`, not shown.
+- Map: the shared basemap module now runs on maplibre-gl 5.24.0 directly (as finance.html does), not through Leaflet.
+- Source types: as noted in Round 1.
+
+### Page decisions
+- Markers carry the band number as well as the band colour, so bands can be told apart without colour.
+- Cases at the same place are fanned out around the point.
+- A flow line fades in from its origin and ends in a dot at its destination. Clicking it opens the case.
+- Typed text sets the pickers ("in Ireland", "mayor", "school board"). "my town" does not set a level, because housing and shop questions use it too.
+- Stubs can be found by title and are marked "not built yet".
+- Not checked here: the look of the basemap tiles, because this build machine cannot reach the tile hosts. Markers, flows, panel and phone layout were checked in a headless browser.
