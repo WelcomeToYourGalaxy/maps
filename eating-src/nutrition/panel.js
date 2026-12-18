@@ -58,6 +58,15 @@ function seasonOf(it) {
   var ms = []; for (var m = 0; m < 12; m++) if (s[0] >> m & 1) ms.push(m);
   return { n: ms.length, ms: ms, hemi: s[2], kind: kind };
 }
+var MONTHS_L = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// "fruits from July to September north of the equator", for the paragraph on each food.
+function seasonProse(se) {
+  var v = se.kind === "fl" ? "flowers" : se.kind === "mu" ? "comes up" : "fruits";
+  if (se.n === 12) return v + " all year";
+  var ms = se.ms, has = function (m) { return ms.indexOf((m + 12) % 12) >= 0; }, out = [];
+  ms.forEach(function (m) { if (has(m - 1)) return; var e = m; while (has(e + 1) && (e + 1) % 12 !== m) e++; out.push(e === m ? "in " + MONTHS_L[m] : "from " + MONTHS_L[m] + " to " + MONTHS_L[e % 12]); });
+  return v + " " + (out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out[0]) + (se.hemi === "S" ? " south of the equator" : " north of the equator");
+}
 function monthText(ms) {   // runs of months: "Jul to Sep", "Nov to Feb" across the new year, "Feb to Aug, Oct to Nov"
   if (ms.length === 12) return "all year";
   var has = function (m) { return ms.indexOf((m + 12) % 12) >= 0; }, out = [];
@@ -84,6 +93,7 @@ items.forEach(function (it) {
   else w.push("energy not on record (0)");
   var f = FEED_NEED.map(function (n, i) { return find ? (i === 0 && pts >= 1 ? 2 : 1) : pts >= n[0] ? 3 : pts >= n[1] ? 2 : 1; });
   it.rt = av + it.rt[1] + f.join("") + it.rt[6];
+  it.fwx = { S: S, find: find, dry: dry, meal: meal, kc: kc, kcT: kc !== undefined ? fmt(kc) : "", seT: se && se.n ? seasonProse(se) : "" };
   it.fw = "<b>" + (pts < 0 ? "\u2212" + -pts : pts) + " of 7 points:</b> " + w.join("; ") + "." + (find ? " It has to be found (washed up, dropped or already dead), so it is set no higher than possible for one person." : "");
 });
 // ---------- what the plant hazard notes name ----------
@@ -718,8 +728,8 @@ document.addEventListener("mouseout", function (e) {
 // The verdict box beside each food: hovering shows the reason written for that food.
 document.addEventListener("mouseover", function (e) {
   var pl = e.target.closest && e.target.closest(".row > summary > .pill"); if (!pl || pl.dataset.tip) return;
-  var row = pl.closest(".row"), note = row.querySelector(".note"), dg = row.querySelector(".dg"), k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
-  var why = ((note && note.textContent.trim()) || "") + (dg ? " " + dg.textContent.trim() : "");
+  var row = pl.closest(".row"), fi = items[+row.dataset.f] || {}, k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
+  var why = ((fi.note || "").trim() + (fi.dg ? " Swallowed seeds: " + (fi.dg === "N" ? "no study found on whether they survive digestion." : fi.dgt) : "")).trim();
   if (!why && typeof TILETIP !== "undefined" && TILETIP[k]) why = TILETIP[k];
   pl.dataset.tip = pl.textContent.trim() + "|" + esc_(why || "No reason is written for this food.");
 }, true);
@@ -760,8 +770,13 @@ function keyHost() {
   var h = document.getElementById("mapKeys");
   if (!h) { h = document.createElement("div"); h.id = "mapKeys"; h.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;pointer-events:none"; document.getElementById("map").parentNode.appendChild(h);
     var st = document.createElement("style"); st.textContent = "#mapKeys>div{pointer-events:auto}"; document.head.appendChild(st);
-    var fitK = function () { var k = document.getElementById("key"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60; h.style.maxHeight = Math.max(110, window.innerHeight - 56 - top - 10) + "px"; };
-    window.addEventListener("resize", fitK); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
+    var fitK = function () { var k = document.getElementById("key"), sq = document.getElementById("sqbox"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60;
+      var wide = window.innerWidth > 1100, bot = sq && wide ? sq.offsetHeight + 12 + 8 : 56, room = window.innerHeight - bot - top - 10;
+      // Too little room above the Map layers box: the key boxes sit beside it instead.
+      if (sq && wide && room < 220) { var tb = document.getElementById("topbtns"), tt = tb ? tb.getBoundingClientRect().bottom + 10 : 170;
+        h.style.left = (sq.offsetLeft + sq.offsetWidth + 10) + "px"; h.style.bottom = "12px"; h.style.maxHeight = Math.max(110, window.innerHeight - 12 - tt) + "px"; }
+      else { h.style.left = "12px"; h.style.bottom = bot + "px"; h.style.maxHeight = Math.max(110, room) + "px"; } };
+    window.addEventListener("resize", fitK); if (window.ResizeObserver && document.getElementById("sqbox")) new ResizeObserver(fitK).observe(document.getElementById("sqbox")); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
     var st2 = document.createElement("style");
     st2.textContent = "#mapKeys .kki,#mapKeys .kkw{cursor:grab;user-select:none;-webkit-user-select:none}#mapKeys .kkh{cursor:grab;user-select:none;-webkit-user-select:none}" +
       "#mapKeys .kgrip{flex:none;color:#7f8a99;font-size:13px;line-height:1;cursor:grab}#mapKeys .kdrag{opacity:.55;outline:1px dashed #8fc0dd;outline-offset:2px}";
@@ -877,7 +892,7 @@ function restackKeys() {
   }
   // A switch for the world layer, in the Basemap and globe box.
   var lw = document.getElementById("legwrap");
-  if (lw) { var l = document.createElement("label"); l.id = "zoneSw"; l.style.cssText = "display:flex;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; lw.parentNode.insertBefore(l, lw.nextSibling);
+  if (lw) { var l = document.createElement("label"); l.id = "zoneSw"; l.style.cssText = "display:flex;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; var mnote = document.getElementById("mapnote"); (mnote || lw).after(l);
     document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; if (on) foods = []; show(); }); }
   key._layers = function () { return ["zones"]; };
   kSortable(key, ".kki", null, function (rows) { var ord = rows.map(function (r) { return r.dataset.k; }); foods.sort(function (a, b) { return ord.indexOf(a.b) - ord.indexOf(b.b); }); paintKey(); });
@@ -896,6 +911,13 @@ function restackKeys() {
     if (foods.some(function (f) { return f.b === b.dataset.b; })) foods = foods.filter(function (f) { return f.b !== b.dataset.b; }); else foods.push({ b: b.dataset.b, n: b.dataset.n, ci: freeCol() });
     show();
   }, true);
+  window.zoneProse = function (it) {
+    var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
+    var ann = /annual/i.test(z[2]) && !/perennial/i.test(z[2]);
+    var zt = "hardiness zones " + z[0] + (z[3] === "k" ? " and warmer" : z[1] > z[0] ? "\u2013" + z[1] : "");
+    return (ann ? "An annual, it can be propagated in " : "It lives through the winter in ") + '<span class="zt" data-tip="Hardiness zones|Where the coldest winter night lets this plant live through the winter.' + (ann ? " It is an annual, which lives one season, so these are the zones it can be propagated in." : "") + '">' + zt + "</span>." +
+      '<button class="mapb zoneb" type="button" data-b="' + esc_(b) + '" data-n="' + esc_(it.n) + '" data-tip="Zones on the map|Shades the places whose coldest winter night falls in this plant&#39;s zones.">Show these zones</button>';
+  };
   window.zoneRow = function (it) {
     var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
     var ann = /annual/i.test(z[2]) && !/perennial/i.test(z[2]);
@@ -1091,9 +1113,13 @@ var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.gu
   var fit = function () {
     document.querySelectorAll("#key h1, #info .hpanel > h2").forEach(fixH);
     var h1 = document.querySelector("#key h1"); if (h1) { var f = 30; h1.style.fontSize = f + "px"; while (f > 12 && h1.scrollWidth > h1.clientWidth) { f -= 0.5; h1.style.fontSize = f + "px"; } }
+    var hb = document.querySelectorAll("#key .hbtns .hbtn");
+    if (hb.length && hb[0].clientWidth) { var fs = 19; hb.forEach(function (b) { b.style.setProperty("font-size", fs + "px", "important"); });
+      while (fs > 11 && [].some.call(hb, function (b) { return b.scrollWidth > b.clientWidth; })) { fs -= 0.5; hb.forEach(function (b) { b.style.setProperty("font-size", fs + "px", "important"); }); } }
     var tbn = $n("topbtns"), inf = $n("info"); if (tbn && inf && window.innerWidth > 1100) inf.style.top = (tbn.offsetTop + tbn.offsetHeight + 8) + "px";
   };
   fit(); window.addEventListener("resize", fit); setTimeout(fit, 1500);
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('.tog[data-fold="key"]')) setTimeout(fit, 30); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   new MutationObserver(function () { document.querySelectorAll("#foodbox h2").forEach(function (e) { delete e.dataset.hfix; }); }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: false });
   // Open over Africa and Europe, not the Pacific.
