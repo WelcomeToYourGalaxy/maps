@@ -1,25 +1,167 @@
 [
- {"q": "why is a big company buying all the houses in my town in Ireland", "want": "B019", "country": "IRL"},
- {"q": "Why is a hedge fund buying up homes on my street?", "want": "B019"},
- {"q": "who keeps buying every house in my neighbourhood", "want": "B019"},
- {"q": "why are investors snapping up houses in Atlanta", "want": "B019", "country": "USA"},
- {"q": "blackstone owns half the houses here why", "want": "B019"},
- {"q": "why did one company buy 10% of another", "want": "E070"},
- {"q": "why would toyota buy shares in another car company in Japan", "want": "E070", "country": "JPN"},
- {"q": "a company just bought a big stake in its rival", "want": "E070"},
- {"q": "why is an investor buying up stock in a company", "want": "E070"},
- {"q": "why would a company bribe a mayor", "want": "J166", "level": "city-municipal", "branch": "executive"},
- {"q": "how do politicians get kickbacks on contracts", "want": "J166"},
- {"q": "is my city council taking bribes", "want": "J166", "level": "city-municipal", "branch": "legislative"},
- {"q": "why do companies pay off officials in other countries", "want": "J166", "level": "international"},
- {"q": "judge took money to send kids to jail", "want": "J166", "branch": "judicial"},
- {"q": "senator got paid to pass a law in the US", "want": "J166", "country": "USA", "level": "national", "branch": "legislative"},
- {"q": "why did our city council approve this", "want": "O237", "level": "city-municipal", "branch": "legislative"},
- {"q": "why are so many cash-only shops opening on one street", "want": "A004"},
- {"q": "why are there so many vape shops opening", "want": "A003"},
- {"q": "why is my school closing", "want": "A013"},
- {"q": "why do concert tickets cost so much", "want": "C050"},
- {"q": "why did the school board buy this software in Texas", "wantTitle": "school district buying software", "country": "USA", "level": "school-special district"},
- {"q": "why is the sheriff working with immigration", "wantTitle": "immigration enforcement", "branch": "police-prosecution"},
- {"q": "asdf qwerty", "want": null}
+ {
+  "q": "why is a big company buying all the houses in my town in Ireland",
+  "want": "B019",
+  "country": "IRL"
+ },
+ {
+  "q": "Why is a hedge fund buying up homes on my street?",
+  "want": "B019"
+ },
+ {
+  "q": "who keeps buying every house in my neighbourhood",
+  "want": "B019"
+ },
+ {
+  "q": "why are investors snapping up houses in Atlanta",
+  "want": "B019",
+  "country": "USA"
+ },
+ {
+  "q": "blackstone owns half the houses here why",
+  "want": "B019"
+ },
+ {
+  "q": "why did one company buy 10% of another",
+  "want": "E070"
+ },
+ {
+  "q": "why would toyota buy shares in another car company in Japan",
+  "want": "E070",
+  "country": "JPN"
+ },
+ {
+  "q": "a company just bought a big stake in its rival",
+  "want": "E070"
+ },
+ {
+  "q": "why is an investor buying up stock in a company",
+  "want": "E070"
+ },
+ {
+  "q": "why would a company bribe a mayor",
+  "want": "J166",
+  "level": "city-municipal",
+  "branch": "executive"
+ },
+ {
+  "q": "how do politicians get kickbacks on contracts",
+  "want": "J166"
+ },
+ {
+  "q": "is my city council taking bribes",
+  "want": "J166",
+  "level": "city-municipal",
+  "branch": "legislative"
+ },
+ {
+  "q": "why do companies pay off officials in other countries",
+  "want": "J166",
+  "level": "international"
+ },
+ {
+  "q": "judge took money to send kids to jail",
+  "want": "J166",
+  "branch": "judicial"
+ },
+ {
+  "q": "senator got paid to pass a law in the US",
+  "want": "J166",
+  "country": "USA",
+  "level": "national",
+  "branch": "legislative"
+ },
+ {
+  "q": "why did our city council approve this",
+  "want": "O237",
+  "level": "city-municipal",
+  "branch": "legislative"
+ },
+ {
+  "q": "why are so many cash-only shops opening on one street",
+  "want": "A004"
+ },
+ {
+  "q": "why are there so many vape shops opening",
+  "want": "A003"
+ },
+ {
+  "q": "why is my school closing",
+  "want": "A013"
+ },
+ {
+  "q": "why do concert tickets cost so much",
+  "want": "C050"
+ },
+ {
+  "q": "why did the school board buy this software in Texas",
+  "wantTitle": "school district buying software",
+  "country": "USA",
+  "level": "school-special district"
+ },
+ {
+  "q": "why is the sheriff working with immigration",
+  "wantTitle": "immigration enforcement",
+  "branch": "police-prosecution"
+ },
+ {
+  "q": "asdf qwerty",
+  "want": null
+ },
+ {
+  "q": "why are all the shops on my high street closing",
+  "want": "A001"
+ },
+ {
+  "q": "why did a dollar store open where the supermarket was",
+  "want": "A002"
+ },
+ {
+  "q": "why did my bank branch close",
+  "want": "A005"
+ },
+ {
+  "q": "why are they building a huge warehouse near my house",
+  "want": "A006"
+ },
+ {
+  "q": "why are there cameras reading license plates on my street",
+  "want": "A008"
+ },
+ {
+  "q": "why are there so many cops in my neighborhood lately",
+  "want": "A009"
+ },
+ {
+  "q": "why did the city clear the homeless camp",
+  "want": "A010"
+ },
+ {
+  "q": "why did they cut my bus route",
+  "want": "A011"
+ },
+ {
+  "q": "why does nobody fix the potholes on our side of town",
+  "want": "A012"
+ },
+ {
+  "q": "why is the library closing",
+  "want": "A014"
+ },
+ {
+  "q": "why are they building a highway through our neighborhood",
+  "want": "A015"
+ },
+ {
+  "q": "why is the city paying for a new stadium",
+  "want": "A016"
+ },
+ {
+  "q": "why did they take down the statue",
+  "want": "A017"
+ },
+ {
+  "q": "why are there billboards everywhere for a group i never heard of",
+  "want": "A018"
+ }
 ]
