@@ -1814,7 +1814,7 @@ const mlat=j=>Math.atan(Math.sinh(Math.PI*(1-2*j/256)))*180/Math.PI;
 const cbox=k=>{ const i=k&255, j=k>>8, w=-180+i*360/256; return [w,mlat(j+1),w+360/256,mlat(j)]; };
 let mready=false, proj="globe", hc=new Uint16Array(65536);
 function legend(){ $("maplegend").innerHTML=BRK.map((v,j)=>`<span><b style="background:${RAMP[j]}"></b>${v.toLocaleString()}${j===BRK.length-1?"+":""}</span>`).join(""); }
-const BM=CulpritsBasemaps.create("map",{initial:"atlas",projection:"globe",center:[10,24],zoom:1.3,plate:"https://welcometoyourgalaxy.github.io/maps/eating_plate.webp?v=1",
+const BM=CulpritsBasemaps.create("map",{initial:"satellite",projection:"globe",center:[10,24],zoom:1.3,plate:"https://welcometoyourgalaxy.github.io/maps/eating_plate.webp?v=1",
   onApply:k=>{ RAMP=rampFor(k); legend(); if(mready && map.getLayer("hot-fill")) map.setPaintProperty("hot-fill","fill-color",stepExpr()); },
   onReady:()=>{ addLayers(); mready=true; freeFlat(); drawMap(); setTimeout(wholeWorld,80); const at=document.querySelector("#map .maplibregl-ctrl-attrib"); if(at){ at.classList.remove("maplibregl-compact-show"); at.removeAttribute("open"); } }});
 const map=BM.maplibre;
@@ -2111,7 +2111,7 @@ body *:not(.ibtn):not(input):not(.maplibregl-user-location-dot){border-radius:0!
 #lcol{position:absolute;top:12px;left:12px;bottom:12px;width:400px;z-index:800;display:flex;flex-direction:column;pointer-events:none}
 #lcol>.card{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;pointer-events:auto}
 #lcol>#key{flex:0 1 auto;min-height:0;max-height:none!important;overflow:auto}
-#lcol>#sqbox{flex:none;border-top:0!important}
+#lcol>#sqbox{flex:none;border-top:0!important;margin-top:auto}
 @media (max-width:1100px){#lcol{position:static;width:auto;display:block;pointer-events:auto}#lcol>.card{margin:8px}#lcol>#sqbox{border-top:1px solid var(--gold-lo)!important}}
 /* ---- Explainer boxes: text runs the full width, under the Back, Forward and Close buttons ---- */
 #info .hpanel{overflow:visible!important}
