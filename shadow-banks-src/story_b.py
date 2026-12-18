@@ -54,7 +54,7 @@ The buyout funds described earlier own supermarkets, factories, software firms, 
 
 What changes is the arithmetic of the business. A fund buys a company mostly with borrowed money, and that debt is then owed by the company itself. The fund may also sell the company's buildings and have it rent them back. Both steps return cash to the fund quickly. Both leave the company with a bill it did not have before, to be paid every year out of the same income.
 
-Some companies come through this stronger. The evidence in this chapter is about what happens in places where there is little room to cut: a hospital and a nursing home.
+A company with rising sales can carry the new bill, and some leave fund ownership larger than they entered it. A hospital or a nursing home has less room, because most of what it spends goes on staff and care. The evidence in this chapter comes from those two: a hospital chain and the nursing homes of the United States.
 """,
  "The first slide uses small numbers to show how a buyout shifts the debt onto the company and what a sale of its buildings adds, because the next two slides depend on it. The second follows one hospital chain through exactly those steps. The third reports the largest study of what fund ownership did to residents of nursing homes.",
  "A buyout puts the purchase debt on the company bought. In one hospital chain the owners took out about 800 million dollars before it went bankrupt, and a national study linked fund-owned nursing homes to 20,150 extra deaths.",
@@ -132,7 +132,7 @@ A bank account, a credit history and a regular payslip are what a bank asks for.
 
 This is the strongest case made for shadow banking, and it is a fair one. These lenders reach people banks do not. The Board in Basel says in its own reports that lending outside banks supports borrowers who would otherwise go without.
 
-The cost is that such borrowers have the fewest protections of anyone in this map. Their lender may be licensed by nobody. India counted what that means in practice.
+The cost is that such borrowers have the fewest protections of anyone in this map. Their lender may be licensed by nobody.
 """,
  "The first slide gives the fair case: where banks are thin on the ground, other lenders fill the space, and the map shows how large they are in countries the Basel count leaves out. The second gives the cost in one country, from its central bank's own inquiry into lending apps.",
  "Shadow lenders reach people banks refuse. India's central bank found that about 600 of the 1,100 lending apps on offer were illegal.",
@@ -455,7 +455,7 @@ The third is the regulators of the three registration centres, in Luxembourg, Du
 
 The fourth is the large banks that lend to all of them.
 
-When the next shadow bank is in the news, three questions place it on this map. Whose money was it? Who could see what it was doing? And if it fails, who will be asked to pay?
+When the next shadow bank is in the news, ask three questions. Whose money was it? Who could see what it was doing? And if it fails, who will be asked to pay?
 """, y="Today", top=1, src=GMR, pl=["fsb", "bcbs", "fed", "sec", "fsoc", "blackrock", "blackstone", "apollo", "kkr", "brookfield", "cssf", "cbi", "cima", "jpm"]),
  ],
  src=[{"t": "Financial Stability Board, Global Monitoring Report on Nonbank Financial Intermediation 2026", "u": GMR}]))

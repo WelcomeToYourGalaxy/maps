@@ -8,13 +8,11 @@ FLOWS = []
 FLOWS.append(F("half", 0, "More Than Half the World's Money",
  "Most of the world's money is no longer held by banks. It is held by lenders and funds that do a bank's work without a bank's rules.",
  """
-Think about where money touches an ordinary life. Wages arrive in a bank account. That part is a bank. Almost everything after it is not.
+The financial system extends far beyond conventional banks. Pension funds invest retirement savings. Companies collect mortgage payments. Property firms own rented homes, while corporations operate care homes and hospitals. Apps allow consumers to pay for purchases in instalments. Even the funds holding a company's spare cash overnight may not be banks.
 
-The pension fund that holds thirty years of your savings is not a bank. In the United States, the company that collects the mortgage payment is usually not a bank. The firm that owns the rented house, the care home or the local hospital is often not a bank. The app that offers to split a purchase into four payments is not a bank. The fund where your employer keeps its spare cash overnight is not a bank.
+What connects these otherwise different institutions is the way they handle money. They collect it, hold it, invest it, lend it or channel it from one group of people to another. In doing so, they perform many of the same financial functions as banks, but outside the traditional banking system.
 
-All of these take in money from one group of people and pass it to another, which is the work a bank does. They are called shadow banks. The name does not mean they are illegal, and most are not hidden. It means they do this work outside the rules that were written for banks.
-
-At the end of 2025 they held 298 trillion dollars, more than half of all the financial assets in the world. Banks held 211 trillion.
+Together, these institutions and activities form what is known as shadow banking. The term does not mean they are necessarily illegal or concealed. It describes a financial system that performs bank-like activities without being subject to the same regulatory framework as conventional banks.
 
 This map starts at the top, with the bodies that write the rules, and works down through the firms that own this system and the places where it is registered until it reaches your front door. It then shows what happens when a shadow bank fails, how criminals use it, and why it has been left as it is.
 
@@ -49,7 +47,7 @@ To picture the sum: it is about three times everything the reporting economies p
 The map shades each place by the share of its financial assets held outside banks. In the United States it is 67 per cent. In China it is 26 per cent, because large state banks still dominate there. In Luxembourg it is 94 per cent and in the Cayman Islands 98 per cent, for a reason a later chapter explains: funds from all over the world are registered there.
 """, y="2025", data="share", ex=["fsb298"], src=GMRPR, pl=["fsb"]),
   S("Where the Name Came From, and What It Covers", """
-The term shadow bank was first used in 2007 by an American fund manager, Paul McCulley, at a yearly meeting of central bankers. He meant the lenders that worked like banks but stood outside the three protections. A year later several of them failed and the largest financial crisis since the 1930s followed.
+The term shadow bank was first used in 2007 by an American fund manager, Paul McCulley, at a yearly meeting of central bankers. He meant the lenders that worked like banks but stood outside the three protections.
 
 Officials dropped the word in 2018. They now say nonbank financial intermediation, which means the same thing: moving money from savers to borrowers without being a bank.
 
@@ -62,8 +60,6 @@ One caution about the big number. The 298 trillion dollars includes pension fund
 FLOWS.append(F("kinds", 0, "The Family: Five Kinds of Shadow Bank",
  "Shadow bank is a family name. Its members range from a fund that looks like a savings account to a firm that buys whole hospitals with borrowed money.",
  """
-There is no single thing called a shadow bank. The words cover many kinds of firm that have one feature in common: each stands between people with money and people who need it, and none is a bank.
-
 The kinds matter because each one touches ordinary life at a different point. One holds the cash of companies and savers. One lends to businesses that banks turned away. One buys companies outright. One gives out mortgages and car loans. One turns thousands of loans into a product that can be sold on.
 
 A reader who can tell these five apart can follow any news story on the subject.
@@ -348,7 +344,7 @@ Money market funds are the main lenders, because they hold cash that must stay s
 The arrangement is cheap and fast and it finances a large share of all trading. Its weakness is the daily renewal. If lenders hesitate for a single morning, borrowers who were relying on the cash must sell what they hold at once. Lenders hesitated in September 2008 and again in March 2020.
 """, y="2025", data="usd", ex=["repo35"], src=GMRPDF, pl=["fsb"]),
   S("How Borrowing Multiplies a Fall", """
-The word for borrowing to enlarge a bet is leverage. Small numbers show why it matters so much.
+The word for borrowing to enlarge a bet is leverage.
 
 A fund has 10 dollars of its investors' money. It borrows 90 dollars and buys 100 dollars of shares.
 

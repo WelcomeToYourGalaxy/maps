@@ -134,7 +134,7 @@ PARTS = [
 ]
 FLOWS = story_a.FLOWS + story_b.FLOWS
 NOTE_W = "This slide shades no country, because it explains a rule that applies everywhere. The numbers are a worked example made to show the rule; they describe no real person or firm."
-RING_NOTE = " The rings show the assets held by financial firms that are not banks in each place the Board counts, sized by the amount; hover over a ring for the figure."
+RING_NOTE = " The rings show the assets held by financial firms that are not banks in each place the Board counts, sized by the amount; hover over a ring for the figure, or switch them off in the key."
 nslides = nreg = nwork = ndata = 0
 used_ser, used_ex, used_pl = set(), set(), set()
 for f in FLOWS:
@@ -157,7 +157,6 @@ for f in FLOWS:
             if st["m"] is None:
                 st["m"] = ("Every country and territory with a published figure is shaded, in the bands shown in the key; those left clear have no published figure. Nothing the source publishes is left out. Hover over a country for its figure and the year it is for. Source: " + SER[k]["srcname"] + "."
                            if not SER[k].get("cat") else "The countries are shaded in the two classes shown in the key. Hover over a country for the detail. Source: " + SER[k]["srcname"] + ".")
-                if st.get("rings"): st["m"] += RING_NOTE
         elif st["w"] and st["m"] is None: st["m"] = NOTE_W
         elif st["m"] is None:
             bits = []
@@ -165,7 +164,8 @@ for f in FLOWS:
             if st["pins"]: bits.append("each labelled point is a place the text names")
             if st["arcs"]: bits.append("the lines join places the text links")
             if st["pl"]: bits.append("the ringed organisations are those the text names")
-            st["m"] = "On this slide " + "; ".join(bits) + ". Nothing else is drawn." if bits else "Nothing is shaded on this slide."
+            st["m"] = "On this slide " + "; ".join(bits) + "." if bits else "Nothing is shaded on this slide."
+        if RING_NOTE not in st["m"]: st["m"] += RING_NOTE
         if not st["data"] and not st["w"]:
             for p in st["pins"]: lngs.append(p[0]); lats.append(p[1])
     f["ex"] = exs
@@ -243,7 +243,7 @@ ABOUT = """
 
 <p><b>The directory</b> has %(npl)d organisations with descriptions. It holds the international bodies that count shadow banking and write the rules, the national regulators of the largest markets, the regulators of the main fund addresses, the largest asset managers, private-markets firms and hedge fund firms, the lenders, landlords and failed firms the story examines, the banks behind them, the rating agencies, and the auditors and researchers whose work is cited. Being in the directory means an organisation is a significant part of the system or of the record about it. The Method box says how much of the system the directory covers.</p>
 
-<p><b>The rings</b> are the %(nrings)d countries and territories in the Financial Stability Board's count, each sized by the assets its financial firms other than banks held at the end of 2025. They are drawn on the slides that discuss where the money is registered, in the chapter on addresses and in the closing chapter, and can be switched on in the key at any time.</p>
+<p><b>The rings</b> are the %(nrings)d countries and territories in the Financial Stability Board's count, each sized by the assets its financial firms other than banks held at the end of 2025. They are shown from the start on every slide and can be switched off in the key.</p>
 
 <p><b>The diamonds</b> are the %(nex)d documented records, each at the place it concerns.</p>
 
@@ -277,7 +277,7 @@ METHOD = """
 
 <h2>What Counts as a Chapter</h2>
 
-<p>Each chapter covers one level of the system or one consequence of it. The order runs from the top down: the international bodies, the national regulators, the owning firms, the places of registration, the banks that fund the sector, the points at which a household meets it, its failures, its use in crime and the reasons it has not been changed. A single scandal, fine or failed firm does not make a chapter. A case appears only as a slide marked <i>Regional Example</i>, and only where it shows a mechanism the chapter has already explained. There are %(nreg)d such slides.</p>
+<p>Each chapter covers one level of the system or one consequence of it. The order runs from the top down: the international bodies, the national regulators, the owning firms, the places of registration, the banks that fund the sector, the points at which a household meets it, its failures, its use in crime and the reasons it has not been changed.</p>
 
 
 <h2>How Slides Are Sourced</h2>
@@ -407,7 +407,6 @@ rep("Ticked, the map hides the smaller bodies, such as a promotional body, a mid
 rep("Each essay takes one of the main criticisms made of the offshore system", "Each essay takes one of the main criticisms made of shadow banking")
 rep("""One story in ' + PARTS.length + ' parts. It starts with what offshore is and how it is built, then follows the companies, the fortunes and the criminals that use it, the other trades that moved there, and who pays for it. Click a chapter to start there.""",
     """One story in ' + PARTS.length + ' parts. It starts with what a shadow bank is, then works from the bodies that write the rules down through the owners, the fund addresses and the banks to the lender at your door, and ends with the failures and who paid for them. Click a chapter to start there.""")
-rep("S = { flows: true, players: true, schools: true, ba: true, ex: false, off: {}", "S = { flows: true, players: true, schools: true, ba: false, ex: false, off: {}")
 rep("""Reference Library: <span id="libN"></span> Long Essays""", """Reference Library: <span id="libN"></span> Essays""")
 left = collections.Counter(re.findall(r"[Oo]ffshore|leaked|Legally|Elsewhere|ICIJ|OFFSHORE|tax haven", h[:h.index("window.SHADOW_DATA")] + h[h.index("</script>", h.index("window.SHADOW_DATA")):].split('window.PLATE_IMG')[0]))
 print("left-over template words outside the data:", left)

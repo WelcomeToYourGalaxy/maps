@@ -179,6 +179,7 @@ R = [
 ]
 
 GLOSS = {
+ "security": "Something of value, such as cash, shares or bonds, that a borrower hands over or pledges to a lender and loses if the debt is not repaid.",
  "shadow bank": "A firm that takes money from savers or investors and lends it on, as a bank does, without being a bank or following bank rules.",
  "shadow banks": "Firms that take money from savers or investors and lend it on, as banks do, without being banks or following bank rules.",
  "shadow banking": "Lending and other bank-like business done by firms that are not banks.",
