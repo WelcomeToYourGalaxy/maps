@@ -12,9 +12,9 @@
 /* The look follows how_to_reach_them.html: the map fills the window, a search box sits in the middle to start,
    and everything after that opens as a box over the middle of the map. */
 :root{
-  --bg:#0a100d; --ink:#e7e4dc; --dim:#9aa39b; --faint:#6d766f;
-  --panel:#111815; --panel2:#171f1b; --line:rgba(125,142,130,.22);
-  --accent:#4a7c59; --accent-hi:#8cbd9a; --accent-soft:rgba(74,124,89,.22); --stone:#8a7d6d;
+  --bg:#0a100d; --ink:#1f2622; --dim:#56605a; --faint:#858d87;
+  --panel:#ffffff; --panel2:#f5f3ee; --line:rgba(40,58,47,.2);
+  --accent:#4a7c59; --accent-hi:#2f6a45; --accent-soft:rgba(74,124,89,.14); --stone:#8a7d6d;
   --b1:#7f9a70; --b2:#6b8ea6; --b3:#b98a67; --b4:#a8564e; --b5:#8b7ba8;
   --ring:#14110e; --flow:#3a332b;
 }
@@ -29,29 +29,32 @@ a{color:var(--accent-hi)}
 
 #hdr{position:fixed;top:0;left:0;right:0;z-index:40;pointer-events:none;padding:13px 20px 32px;
   background:linear-gradient(180deg,rgba(10,16,13,.94),rgba(10,16,13,.6) 60%,rgba(10,16,13,0))}
-#hdr h1{font-family:'Marcellus',Georgia,serif;font-size:21px;font-weight:400;letter-spacing:.3px}
-#hdr .sub{font-size:12px;color:var(--dim);margin-top:2px;max-width:calc(100vw - 430px);line-height:1.45}
+#hdr h1{font-family:'Marcellus',Georgia,serif;font-size:21px;font-weight:400;letter-spacing:.3px;color:#ece8de}
 
 #toprow{position:fixed;z-index:120;right:18px;top:18px;height:34px;max-width:calc(100vw - 36px);display:flex;align-items:center;gap:3px;
-  background:rgba(17,24,21,.93);border:1px solid var(--line);border-radius:9px;padding:0 6px}
+  background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:9px;padding:0 6px}
 #toprow button,#toprow select{font-size:11.5px;padding:4px 8px;border:0;border-radius:6px;background:none;color:var(--dim);cursor:pointer}
-#toprow select{appearance:none;-webkit-appearance:none;padding-right:16px;background:no-repeat right 4px center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239aa39b'/%3E%3C/svg%3E")}
-#toprow select option{background:#111815;color:#e7e4dc}
+#toprow select{appearance:none;-webkit-appearance:none;padding-right:16px;background:no-repeat right 4px center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2356605a'/%3E%3C/svg%3E")}
+#toprow select option{background:#fff;color:#1f2622}
 #toprow button:hover,#toprow select:hover{color:var(--ink);background-color:rgba(74,124,89,.14)}
 #toprow #sopen{color:var(--ink);border-right:1px solid var(--line);border-radius:6px 0 0 6px;padding-right:10px}
 
-#mapctl{position:fixed;right:18px;bottom:46px;z-index:60;display:flex;background:rgba(17,24,21,.93);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#mapctl{position:fixed;right:18px;bottom:46px;z-index:60;display:flex;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:9px;overflow:hidden}
 #mapctl button{height:31px;min-width:34px;padding:0 10px;border:0;border-right:1px solid var(--line);background:none;color:var(--dim);cursor:pointer;font-size:15px;line-height:1}
 #mapctl button:last-child{border-right:0}
 #mapctl button.txt{font-size:11.5px}
 #mapctl button:hover{color:var(--ink);background:rgba(74,124,89,.16)}
-#legend{position:fixed;left:18px;bottom:18px;z-index:60;background:rgba(17,24,21,.93);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--dim);display:none}
+#legend{position:fixed;left:18px;bottom:18px;z-index:60;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--dim);display:none}
 #legend div{display:flex;gap:7px;align-items:center;margin:1.5px 0}
 #legend .fl{display:inline-block;width:16px;height:0;border-top:2px solid var(--dim)}
 
-.box{background:rgba(17,24,21,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
 h2{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:23px;line-height:1.22}
 .lede{font-size:13px;color:var(--dim);line-height:1.6;margin:6px 0 16px}
+.tip{font-size:12px;color:var(--dim);line-height:1.5;margin-top:9px}
+#sbrowse{font-size:15px;font-weight:500;margin-top:14px}
+#bq{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;margin-bottom:10px}
+#bq:focus{outline:none;border-color:var(--accent-hi)}
 .dim{color:var(--dim)} .small{font-size:12.5px}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent-hi);cursor:pointer;font-size:12.5px}
 .linkbtn:hover{color:var(--ink)}
@@ -63,20 +66,20 @@ h2{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:23px;line-hei
 #q{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14px}
 #q:focus{outline:none;border-color:var(--accent-hi)}
 #go{background:var(--accent);border:1px solid var(--accent);border-radius:9px;color:#eef2ec;padding:0 18px;cursor:pointer;font-weight:500}
-#go:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:#10180f}
+#go:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:#fff}
 #picks{display:flex;gap:6px;margin-top:8px}
 #picks select{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:12px;color:var(--dim)}
-#picks select option{background:#111815;color:#e7e4dc}
+#picks select option{background:#fff;color:#1f2622}
 #sout{margin-top:12px}
 .hit{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-bottom:5px;cursor:pointer}
-.hit:hover{border-color:rgba(140,189,154,.5);background:rgba(74,124,89,.1)}
+.hit:hover{border-color:rgba(47,106,69,.5);background:rgba(74,124,89,.1)}
 .hit b{font-weight:500;display:block}
 .hit span.s{font-size:12px;color:var(--dim);display:block;margin-top:2px}
 .hit.stub{cursor:default;background:transparent} .hit.stub b{color:var(--dim);font-weight:400}
 .tag{display:inline-block;font-size:10px;letter-spacing:.4px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--faint);margin-left:6px;white-space:nowrap;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px;color:var(--dim)}
-button.chip:hover{border-color:rgba(140,189,154,.5);color:var(--ink)}
+button.chip:hover{border-color:rgba(47,106,69,.5);color:var(--ink)}
 .lab{font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:16px 0 7px}
 
 /* the answer: a box over the middle of the map */
@@ -97,31 +100,31 @@ button.chip:hover{border-color:rgba(140,189,154,.5);color:var(--ink)}
 #mpicks{margin-top:9px}
 #mbody{flex:1;overflow-y:auto;padding:14px 18px 22px;-webkit-overflow-scrolling:touch}
 #mbody::-webkit-scrollbar,#start::-webkit-scrollbar,#card::-webkit-scrollbar{width:9px}
-#mbody::-webkit-scrollbar-thumb,#start::-webkit-scrollbar-thumb,#card::-webkit-scrollbar-thumb{background:rgba(125,142,130,.22);border-radius:9px}
+#mbody::-webkit-scrollbar-thumb,#start::-webkit-scrollbar-thumb,#card::-webkit-scrollbar-thumb{background:rgba(40,58,47,.25);border-radius:9px}
 #mbody p{margin-bottom:9px}
 .dot{flex:none;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;color:#10140f;font:700 10.5px/1 Arial,sans-serif}
 .c1{background:var(--b1)} .c2{background:var(--b2)} .c3{background:var(--b3)} .c4{background:var(--b4);color:#f3ece6} .c5{background:var(--b5)}
-.sumbox{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:11px 13px;margin:12px 0 4px}
+.sumbox{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px 13px;margin:12px 0 4px}
 .sumbox .lab{margin:0 0 6px}
 .sumbox ul{list-style:none;padding:0}
-.sumbox li button{background:none;border:0;cursor:pointer;display:flex;gap:9px;align-items:flex-start;padding:3px 0;width:100%;text-align:left}
+.sumbox li button{background:none;border:0;cursor:pointer;display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left}
 .sumbox li button .dot{margin-top:2px}
 .sumbox li button:hover span:last-child{color:var(--accent-hi)}
+.sumbox li button span.go{margin-left:auto;color:var(--faint);padding-left:10px}
+.sumbox li{border-top:1px solid var(--line)} .sumbox li:first-child{border-top:0}
+.sumbox li button{padding:7px 0;color:var(--ink);font-size:14px}
+.sumbox li span.off{display:flex;gap:9px;padding:7px 0;color:var(--faint)}
+.rhead{display:flex;gap:9px;align-items:flex-start;font-size:17px;font-weight:500;line-height:1.3;margin:10px 0 2px}
+.rhead .dot{margin-top:3px}
+.rband{font-size:12px;color:var(--dim);margin:0 0 10px 26px}
 .band{margin-top:18px}
 .band h3{font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center}
 .band>.dim{margin:1px 0 7px 25px;font-size:12px}
-details.reason{border:1px solid var(--line);border-left:3px solid var(--stone);border-radius:8px;background:var(--panel2);margin-bottom:6px}
-.k1 details.reason{border-left-color:var(--b1)} .k2 details.reason{border-left-color:var(--b2)} .k3 details.reason{border-left-color:var(--b3)} .k4 details.reason{border-left-color:var(--b4)} .k5 details.reason{border-left-color:var(--b5)}
-details.reason>summary{cursor:pointer;padding:9px 12px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
-details.reason>summary::-webkit-details-marker{display:none}
-details.reason>summary::after{content:"+";color:var(--faint)}
-details.reason[open]>summary::after{content:"\2212"}
-.rbody{padding:0 12px 12px}
+.rbody{padding:0}
 .rbody h4{font-size:10.5px;font-weight:500;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:12px 0 5px}
 .rbody ul{padding-left:18px;color:var(--dim)} .rbody li{margin-bottom:3px}
-.legal{display:inline-block;font-size:11px;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--dim);margin-bottom:7px}
-.case{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:7px 10px;margin-bottom:5px;cursor:pointer}
-.case:hover{border-color:rgba(140,189,154,.5);background:rgba(74,124,89,.1)}
+.case{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:7px 10px;margin-bottom:5px;cursor:pointer}
+.case:hover{border-color:rgba(47,106,69,.5);background:rgba(74,124,89,.1)}
 .case b{font-weight:500}
 .onmap{margin-top:4px;border:1px solid var(--line);background:none;border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--accent-hi);font-size:12.5px}
 .onmap:hover{background:rgba(74,124,89,.14)}
@@ -159,7 +162,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 .mk.sel{transform:scale(1.55);box-shadow:0 0 0 3px rgba(231,228,220,.55),0 1px 5px rgba(0,0,0,.55)}
 
 @media (max-width:760px){
-  #hdr{padding:9px 12px 24px} #hdr h1{font-size:17px} #hdr .sub{display:none}
+  #hdr{padding:9px 12px 24px} #hdr h1{font-size:17px} 
   #toprow{right:8px;top:6px;height:30px} #toprow #habout{display:none}
   #start{padding:18px 16px 16px;max-height:80vh} h2{font-size:20px}
   #modal{max-height:calc(100vh - 100px);top:calc(50% + 14px)} #modal.min{top:44px}
@@ -174,7 +177,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 </head>
 <body>
 <div id="map"></div>
-<div id="hdr"><h1>__TITLE__</h1><div class="sub">Why is a company, government or official doing that? Every documented reason, each with a real case on the map.</div></div>
+<div id="hdr"><h1>__TITLE__</h1></div>
 
 <div id="toprow">
   <button type="button" id="sopen">&#9906; Search</button>
@@ -184,7 +187,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 
 <div id="start" class="box">
   <h2>What are you seeing?</h2>
-  <p class="lede">Describe something a company, government, official or other powerful group is doing. You get every documented reason, from everyday to illegal to unproven, each tied to a real past case on the map.</p>
+  <p class="lede">Why a company, government, official or other powerful group is doing something. Get every documented possibility, from everyday to illegal to unproven, each tied to a real past case on the map.</p>
   <form id="srow" autocomplete="off">
     <input id="q" type="text" spellcheck="false" aria-label="Describe what you see" placeholder="Why is a big company buying houses near me?">
     <button id="go" type="submit">Search</button>
@@ -194,6 +197,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
     <select id="pb" aria-label="Branch of government"></select>
     <select id="pl" aria-label="Level of government"></select>
   </div>
+  <p class="tip" id="stip">Describe the kind of thing being done, in plain words: <i>company buying up houses</i>, <i>city closing a library</i>. Leave out the names of companies and people. The search matches kinds of situations, not names or news.</p>
   <div id="sout"></div>
   <div id="sfoot"></div>
 </div>
@@ -216,7 +220,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 
 <div id="about" class="box"><button id="aclose" type="button" aria-label="Close">&times;</button>
   <h4>About this map</h4>
-  <p>Type what you see. The map matches it to a situation and lists the reasons it has happened before, in five bands:</p>
+  <p>Type what you see. The map matches it to a situation and lists the possible reasons, each one documented somewhere before, in five bands:</p>
   <ul id="abands"></ul>
   <p><b>Every reason has a real past case behind it</b>, placed on the map and linked to its source. Outcomes are worded the way the source words them.</p>
   <p><b>A past case shows that a reason has happened somewhere.</b> It does not show what is happening near you. There is no live news and no AI here: answers come from a fixed library.</p>
@@ -253,8 +257,7 @@ function cname(iso) { return COUNTRIES[iso] ? COUNTRIES[iso][0] : iso; }
 var LEVELS = D.levels, BRANCHES = D.branches;
 var LEVEL_LABEL = { "international": "International", "national": "National", "state-province": "State or province", "county-district": "County or district", "city-municipal": "City or town", "school-special district": "School or special district", "not government": "Not government" };
 var BRANCH_LABEL = { "legislative": "Lawmakers (legislative)", "executive": "Leaders and ministries (executive)", "judicial": "Courts (judicial)", "agency-regulator": "Agencies and regulators", "police-prosecution": "Police and prosecutors", "military-intelligence": "Military and intelligence", "not government": "Not government" };
-var LEGAL_LABEL = { legal: "Legal", grey: "Grey zone", illegal: "Illegal", unproven: "Unproven" };
-var EXAMPLES = ["Why is a big company buying houses near me?", "Why did one company buy 10% of another?", "Why would a company bribe a mayor?"];
+function qt(s) { return s.question || s.title; }
 var ctx = { country: "", branch: "", level: "" }, lastHits = [], cur = null;
 var WORLD = { center: [8, 24], zoom: 1.15 };
 
@@ -276,7 +279,7 @@ var WORLD = { center: [8, 24], zoom: 1.15 };
 })();
 function readPicks() { ctx = { country: $("pc").value, branch: $("pb").value, level: $("pl").value }; }
 function setPicks(c) { if (c.country) $("pc").value = c.country; if (c.branch) $("pb").value = c.branch; if (c.level) $("pl").value = c.level; readPicks(); }
-["pc", "pb", "pl"].forEach(function (id) { $(id).addEventListener("change", function () { readPicks(); if (cur && cur.type === "sit") render(cur, true); }); });
+["pc", "pb", "pl"].forEach(function (id) { $(id).addEventListener("change", function () { readPicks(); if (cur && (cur.type === "sit" || cur.type === "reason")) render(cur, true); }); });
 
 /* ---------- map ---------- */
 var map = null, mapReady = false, markers = [], DARK = { night: 1, hell: 1, satellite: 1 };
@@ -389,8 +392,10 @@ function fit(list) {
 
 /* ---------- history: back and forward over the boxes already opened ---------- */
 var hist = [], hi = -1;
-function go(v) { hist = hist.slice(0, hi + 1); hist.push(v); hi = hist.length - 1; render(v); }
-function navGo(d) { var n = hi + d; if (n < 0 || n >= hist.length) return; hi = n; render(hist[hi]); }
+function keep() { if (cur && (cur.type === "sit" || cur.type === "reason" || cur.type === "browse")) cur.scroll = $("mbody").scrollTop; }
+function go(v) { keep(); hist = hist.slice(0, hi + 1); hist.push(v); hi = hist.length - 1; render(v); }
+function navGo(d) { var n = hi + d; if (n < 0 || n >= hist.length) return; keep(); hi = n; render(hist[hi]); }
+function toMap(s, rid, k) { keep(); var b = cur && (cur.type === "sit" || cur.type === "reason") ? { type: cur.type, id: cur.id, reason: cur.reason, scroll: cur.scroll } : (cur && cur.back) || { type: "sit", id: s.id, reason: null }; go({ type: "map", id: s.id, reason: rid, k: k, back: b }); }
 function navState() { $("mprev").disabled = hi <= 0; $("mnext").disabled = hi >= hist.length - 1; }
 $("mprev").onclick = function () { navGo(-1); };
 $("mnext").onclick = function () { navGo(1); };
@@ -407,7 +412,7 @@ function where(c) {
 function rank(c) { var x = 0; if (ctx.country && c.country === ctx.country) x += 4; if (ctx.level && c.level === ctx.level) x += 2; if (ctx.branch && c.branch === ctx.branch) x += 1; return x; }
 function hitHtml(s) {
   var built = s.status === "built";
-  return '<button type="button" class="hit' + (built ? "" : " stub") + '"' + (built ? ' data-id="' + s.id + '"' : " disabled") + "><b>" + esc(s.title) + (built ? "" : '<span class="tag">not built yet</span>') + "</b>" +
+  return '<button type="button" class="hit' + (built ? "" : " stub") + '"' + (built ? ' data-id="' + s.id + '"' : " disabled") + "><b>" + esc(qt(s)) + (built ? "" : '<span class="tag">not built yet</span>') + "</b>" +
     (built ? '<span class="s">' + esc(s.plain_summary.split(". ")[0].replace(/\.$/, "")) + ".</span>" : "") + "</button>";
 }
 function bindHits(root) { root.querySelectorAll("[data-id]").forEach(function (b) { b.addEventListener("click", function () { go({ type: "sit", id: b.dataset.id, reason: null }); }); }); }
@@ -428,9 +433,10 @@ function render(v, keepScroll) {
   if (isStart) return renderStart();
   if (v.type === "browse") return renderBrowse();
   $("legend").innerHTML = [1, 2, 3, 4, 5].map(function (b) { return '<div><span class="dot c' + b + '">' + b + '</span><span class="n">' + esc(BANDS[b].name) + "</span></div>"; }).join("") + (FLOWS.length ? '<div><span class="fl"></span><span class="n">Flow named in a source</span></div>' : "");
-  $("mtitle").textContent = sit.title;
+  $("mtitle").textContent = qt(sit);
   if (location.hash !== "#s=" + sit.id) history.replaceState(null, "", "#s=" + sit.id);
   if (v.type === "map") return renderMap(v, sit);
+  if (v.type === "reason") return renderReason(v, sit, keepScroll);
   renderSit(v, sit, keepScroll);
 }
 function renderStart() {
@@ -442,16 +448,13 @@ function renderStart() {
 function listHits() {
   var text = $("q").value.trim(), h = "";
   if (text.length > 2) {
-    if (!lastHits.length) h = "<p class='small dim'>No match yet. Try saying who is doing it and what they are doing, like <i>company buying houses</i> or <i>mayor taking money</i>.</p>";
+    if (!lastHits.length) h = "<p class='small dim'>No match yet. Say who is doing it and what they are doing, like <i>company buying houses</i> or <i>mayor taking money</i>.</p>";
     else h = lastHits.map(function (id) { return hitHtml(BYID[id]); }).join("");
-    $("sfoot").innerHTML = '<button type="button" class="linkbtn" id="sbrowse" style="margin-top:8px">Or browse all ' + SITS.length + " situations</button>";
-  } else {
-    $("sfoot").innerHTML = '<div class="lab">Try one</div><div class="chips">' + EXAMPLES.map(function (e) { return '<button type="button" class="chip" data-ex="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") +
-      '</div><button type="button" class="linkbtn" id="sbrowse" style="margin-top:14px">Or browse all ' + SITS.length + " situations</button>";
   }
+  $("stip").style.display = lastHits.length && text.length > 2 ? "none" : "";
+  $("sfoot").innerHTML = '<button type="button" class="linkbtn" id="sbrowse">Or browse all ' + SITS.length + " questions</button>";
   $("sout").innerHTML = h; bindHits($("sout"));
   $("sbrowse").onclick = function () { go({ type: "browse" }); };
-  $("sfoot").querySelectorAll("[data-ex]").forEach(function (b) { b.addEventListener("click", function () { $("q").value = b.dataset.ex; search(true); }); });
 }
 function search(open) {
   var text = $("q").value.trim();
@@ -464,45 +467,39 @@ function search(open) {
   else listHits();
 }
 function renderBrowse() {
-  $("mtitle").textContent = "All " + SITS.length + " situations";
+  $("mtitle").textContent = "All " + SITS.length + " questions";
   $("mshow").style.display = "none";
-  var built = SITS.filter(function (s) { return s.status === "built"; }).length;
-  var h = "<p class='small dim'>" + built + " are built so far. The rest are listed and will be filled in.</p>";
-  D.domains.forEach(function (d) {
-    var list = SITS.filter(function (s) { return s.domain === d.letter; }), nb = list.filter(function (s) { return s.status === "built"; }).length;
-    h += '<details class="dom"' + (nb ? " open" : "") + "><summary>" + esc(d.name) + "<span>" + (nb ? nb + " built · " : "") + list.length + "</span></summary><ul>" +
-      list.map(function (s) { return "<li>" + (s.status === "built" ? '<button type="button" data-id="' + s.id + '">' + esc(s.title) + "</button>" : esc(s.title)) + "</li>"; }).join("") + "</ul></details>";
-  });
-  $("mbody").innerHTML = h; $("mbody").scrollTop = 0; bindHits($("mbody")); highlight();
+  var h = '<input id="bq" type="text" spellcheck="false" autocomplete="off" aria-label="Search the list by keyword" placeholder="Search this list by keyword"><div id="blist"></div>';
+  $("mbody").innerHTML = h;
+  var hay = {};
+  SITS.forEach(function (s) { hay[s.id] = (qt(s) + " " + s.title + " " + (s.search_phrases || []).join(" ")).toLowerCase(); });
+  function draw() {
+    var words = $("bq").value.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; }), out = "", n = 0;
+    D.domains.forEach(function (d) {
+      var list = SITS.filter(function (s) { return s.domain === d.letter && words.every(function (w) { return hay[s.id].indexOf(w) >= 0; }); });
+      if (!list.length) return; n += list.length;
+      out += '<details class="dom" open><summary>' + esc(d.name) + "<span>" + list.length + "</span></summary><ul>" +
+        list.map(function (s) { return "<li>" + (s.status === "built" ? '<button type="button" data-id="' + s.id + '">' + esc(qt(s)) + "</button>" : esc(qt(s))) + "</li>"; }).join("") + "</ul></details>";
+    });
+    if (!n) out = "<p class='small dim'>Nothing in the list has those words. Try fewer or simpler words.</p>";
+    $("blist").innerHTML = out; bindHits($("blist"));
+  }
+  $("bq").value = cur.bq || "";
+  $("bq").addEventListener("input", function () { cur.bq = $("bq").value; draw(); });
+  draw(); $("mbody").scrollTop = cur.scroll || 0; highlight();
+}
+function ctxBits() { var k = ctx, bits = []; if (k.country) bits.push(cname(k.country)); if (k.level) bits.push(LEVEL_LABEL[k.level]); if (k.branch) bits.push(BRANCH_LABEL[k.branch].replace(/ \(.*/, "")); return bits; }
+function listRow(x) {
+  return x.status === "built" ? '<li><button type="button" data-id="' + x.id + '"><span>' + esc(qt(x)) + '</span><span class="go">&rsaquo;</span></button></li>' : '<li><span class="off"><span>' + esc(qt(x)) + '</span><span class="tag" style="margin-left:auto">not built yet</span></span></li>';
 }
 function renderSit(v, s, keepScroll) {
+  v.reason = null;
   $("mshow").style.display = ""; $("mshow").textContent = "Show map"; $("mshow").title = "Hide this box and look at the cases on the map";
-  $("mshow").onclick = function () { go({ type: "map", id: s.id, reason: v.reason, k: null }); };
-  var k = ctx, bits = [];
-  if (k.country) bits.push(cname(k.country)); if (k.level) bits.push(LEVEL_LABEL[k.level]); if (k.branch) bits.push(BRANCH_LABEL[k.branch].replace(/ \(.*/, ""));
+  $("mshow").onclick = function () { toMap(s, null, null); };
+  var k = ctx, bits = ctxBits();
   var h = "<p>" + esc(s.plain_summary) + "</p>";
-  if (bits.length) h += '<p class="small dim">Cases matching ' + esc(bits.join(", ")) + " are listed first.</p>";
-  h += '<div class="sumbox"><div class="lab">All the possibilities</div><ul>' + s.reasons.slice().sort(function (a, b) { return a.band - b.band; }).map(function (r) {
-    return '<li><button type="button" data-r="' + r.id + '"><span class="dot c' + r.band + '">' + r.band + "</span><span>" + esc(r.short) + "</span></button></li>"; }).join("") + "</ul></div>";
-  [1, 2, 3, 4, 5].forEach(function (b) {
-    var rs = s.reasons.filter(function (r) { return r.band === b; }); if (!rs.length) return;
-    h += '<div class="band k' + b + '"><h3><span class="dot c' + b + '">' + b + "</span>" + esc(BANDS[b].name) + '</h3><p class="dim">' + esc(BANDS[b].meaning.charAt(0).toUpperCase() + BANDS[b].meaning.slice(1)) + ".</p>";
-    rs.forEach(function (r) {
-      var cases = r.cases.map(function (c, i) { return { c: c, k: r.id + "/" + i, x: rank(c) }; }).sort(function (a, z) { return z.x - a.x; });
-      h += '<details class="reason" id="' + r.id + '"' + (v.reason === r.id ? " open" : "") + "><summary>" + esc(r.short) + '</summary><div class="rbody"><p>' + esc(r.reason) + "</p>" +
-        '<span class="legal">' + esc(LEGAL_LABEL[r.legality]) + "</span>";
-      var mine = (r.legality_by_country || []).filter(function (l) { return l.country === k.country; })[0];
-      if (mine) h += '<p class="small"><b>In ' + esc(cname(k.country)) + ":</b> " + esc(mine.status) + ' (<a href="' + esc(mine.source_url) + '" target="_blank" rel="noopener">source</a>)</p>';
-      else if ((r.legality_by_country || []).length) h += '<p class="small dim">The law differs by country. ' + r.legality_by_country.map(function (l) { return "<b>" + esc(cname(l.country)) + "</b>: " + esc(l.status) + ' (<a href="' + esc(l.source_url) + '" target="_blank" rel="noopener">source</a>)'; }).join("; ") + ".</p>";
-      h += '<p class="dim">' + esc(r.how_it_works) + "</p><h4>Real cases</h4>" + cases.map(function (y) {
-        return '<button type="button" class="case" data-k="' + y.k + '"><b>' + esc(y.c.name) + "</b>" + (k.country && y.c.country === k.country ? '<span class="tag">your country</span>' : "") + '<br><span class="small dim">' + esc(where(y.c)) + "</span></button>"; }).join("") +
-        '<button type="button" class="onmap" data-m="' + r.id + '">See these cases on the map</button>' +
-        "<h4>Signs that point toward it</h4><ul>" + r.signs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
-      if (r.rules_out && r.rules_out.length) h += "<h4>What would confirm it or rule it out</h4><ul>" + r.rules_out.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
-      h += "</div></details>";
-    });
-    h += "</div>";
-  });
+  h += '<div class="sumbox"><div class="lab">The possibilities</div><ul>' + s.reasons.slice().sort(function (a, b) { return a.band - b.band; }).map(function (r) {
+    return '<li><button type="button" data-r="' + r.id + '"><span class="dot c' + r.band + '">' + r.band + "</span><span>" + esc(r.short) + '</span><span class="go">&rsaquo;</span></button></li>'; }).join("") + "</ul></div>";
   h += '<div class="lab" style="margin-top:22px">Records you can check</div>';
   if (!k.country) h += "<p class='small dim'>Pick your country above to see public records you can look up yourself.</p>";
   else {
@@ -513,29 +510,53 @@ function renderSit(v, s, keepScroll) {
         '<div class="small dim">' + esc(x.what_it_shows) + (x.how_to_use ? " " + esc(x.how_to_use) : "") + "</div></div>"; }).join("") + (rec.notes ? "<p class='small dim' style='margin-top:8px'>" + esc(rec.notes) + "</p>" : "");
   }
   var rel = (s.related || []).map(function (i) { return BYID[i]; }).filter(Boolean);
-  if (rel.length) h += '<div class="lab" style="margin-top:22px">Related situations</div><div class="chips">' + rel.map(function (x) { return x.status === "built" ? '<button type="button" class="chip" data-id="' + x.id + '">' + esc(x.title) + "</button>" : '<span class="chip" style="color:var(--faint);cursor:default">' + esc(x.title) + "</span>"; }).join("") + "</div>";
-  var others = lastHits.filter(function (i) { return i !== s.id; }).slice(0, 3);
-  if (others.length) h += '<div class="lab" style="margin-top:22px">Not what you meant?</div>' + others.map(function (i) { return hitHtml(BYID[i]); }).join("");
+  if (rel.length) h += '<div class="sumbox" style="margin-top:22px"><div class="lab">Related situations</div><ul>' + rel.map(listRow).join("") + "</ul></div>";
+  var others = lastHits.filter(function (i) { return i !== s.id; }).slice(0, 3).map(function (i) { return BYID[i]; });
+  if (others.length) h += '<div class="sumbox" style="margin-top:14px"><div class="lab">Not what you meant?</div><ul>' + others.map(listRow).join("") + "</ul></div>";
   h += "<p class='small dim' style='margin-top:18px'>A past case shows that a reason has happened somewhere. It does not show what is happening near you.</p>";
-  var top = keepScroll ? $("mbody").scrollTop : 0;
+  var top = keepScroll ? $("mbody").scrollTop : (v.scroll || 0);
   $("mbody").innerHTML = h; $("mbody").scrollTop = top;
   bindHits($("mbody"));
-  $("mbody").querySelectorAll(".sumbox [data-r]").forEach(function (b) { b.addEventListener("click", function () { var d = $(b.dataset.r); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }); });
-  $("mbody").querySelectorAll("details.reason").forEach(function (d) {
-    d.addEventListener("toggle", function () {
-      if (d.open) { $("mbody").querySelectorAll("details.reason[open]").forEach(function (o) { if (o !== d) o.open = false; }); v.reason = d.id; }
-      else if (v.reason === d.id) v.reason = null;
-      highlight();
-    });
-  });
-  $("mbody").querySelectorAll(".case").forEach(function (b) { b.addEventListener("click", function () { go({ type: "map", id: s.id, reason: b.dataset.k.split("/")[0], k: b.dataset.k }); }); });
-  $("mbody").querySelectorAll(".onmap").forEach(function (b) { b.addEventListener("click", function () { go({ type: "map", id: s.id, reason: b.dataset.m, k: null }); }); });
+  $("mbody").querySelectorAll("[data-r]").forEach(function (b) { b.addEventListener("click", function () { go({ type: "reason", id: s.id, reason: b.dataset.r }); }); });
   highlight();
-  if (!keepScroll) { if (v.reason && $(v.reason)) $(v.reason).scrollIntoView({ block: "start" }); setTimeout(function () { fit(CASES); }, 120); }
+  if (!keepScroll && v.scroll == null) setTimeout(function () { fit(CASES); }, 120);
+}
+/* one possibility, on its own page */
+function renderReason(v, s, keepScroll) {
+  var r = s.reasons.filter(function (x) { return x.id === v.reason; })[0];
+  if (!r) return renderSit(v, s, keepScroll);
+  $("mshow").style.display = ""; $("mshow").textContent = "Show map"; $("mshow").title = "Hide this box and look at these examples on the map";
+  $("mshow").onclick = function () { toMap(s, r.id, null); };
+  var k = ctx, bits = ctxBits();
+  var sorted = s.reasons.slice().sort(function (a, b) { return a.band - b.band; }), at = sorted.indexOf(r);
+  var h = '<button type="button" class="linkbtn" id="rall">&lsaquo; The possibilities</button>' +
+    '<div class="rhead"><span class="dot c' + r.band + '">' + r.band + "</span><span>" + esc(r.short) + '</span></div><div class="rband">' + esc(BANDS[r.band].name) + ": " + esc(BANDS[r.band].meaning) + '.</div><div class="rbody"><p>' + esc(r.reason) + "</p>";
+  var mine = (r.legality_by_country || []).filter(function (l) { return l.country === k.country; })[0];
+  if (mine) h += '<p class="small"><b>In ' + esc(cname(k.country)) + ":</b> " + esc(mine.status) + ' (<a href="' + esc(mine.source_url) + '" target="_blank" rel="noopener">source</a>)</p>';
+  else if ((r.legality_by_country || []).length) h += '<p class="small dim">The law differs by country. ' + r.legality_by_country.map(function (l) { return "<b>" + esc(cname(l.country)) + "</b>: " + esc(l.status) + ' (<a href="' + esc(l.source_url) + '" target="_blank" rel="noopener">source</a>)'; }).join("; ") + ".</p>";
+  h += '<p class="dim">' + esc(r.how_it_works) + "</p>";
+  h += "<h4>Signs that point toward it</h4><ul>" + r.signs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  if (r.rules_out && r.rules_out.length) h += "<h4>What would confirm it or rule it out</h4><ul>" + r.rules_out.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  var cases = r.cases.map(function (c, i) { return { c: c, k: r.id + "/" + i, x: rank(c) }; }).sort(function (a, z) { return z.x - a.x; });
+  h += "<h4>Examples</h4>";
+  if (bits.length) h += '<p class="small dim">Examples matching ' + esc(bits.join(", ")) + " are listed first.</p>";
+  h += cases.map(function (y) {
+    return '<button type="button" class="case" data-k="' + y.k + '"><b>' + esc(y.c.name) + "</b>" + (k.country && y.c.country === k.country ? '<span class="tag">your country</span>' : "") + '<br><span class="small dim">' + esc(where(y.c)) + "</span></button>"; }).join("") +
+    '<button type="button" class="onmap" data-m="' + r.id + '">See these examples on the map</button></div>';
+  h += '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">' + (at > 0 ? '<button type="button" class="linkbtn" data-r="' + sorted[at - 1].id + '">&lsaquo; ' + esc(sorted[at - 1].short) + "</button>" : "<span></span>") +
+    (at < sorted.length - 1 ? '<button type="button" class="linkbtn" style="text-align:right" data-r="' + sorted[at + 1].id + '">' + esc(sorted[at + 1].short) + " &rsaquo;</button>" : "<span></span>") + "</div>";
+  var top = keepScroll ? $("mbody").scrollTop : (v.scroll || 0);
+  $("mbody").innerHTML = h; $("mbody").scrollTop = top;
+  $("rall").onclick = function () { go({ type: "sit", id: s.id, reason: null }); };
+  $("mbody").querySelectorAll("[data-r]").forEach(function (b) { b.addEventListener("click", function () { go({ type: "reason", id: s.id, reason: b.dataset.r }); }); });
+  $("mbody").querySelectorAll(".case").forEach(function (b) { b.addEventListener("click", function () { toMap(s, r.id, b.dataset.k); }); });
+  $("mbody").querySelectorAll(".onmap").forEach(function (b) { b.addEventListener("click", function () { toMap(s, r.id, null); }); });
+  highlight();
+  if (!keepScroll && v.scroll == null) setTimeout(function () { fit(CASES.filter(function (x) { return x.r.id === r.id; })); }, 120);
 }
 function renderMap(v, s) {
-  $("mshow").style.display = ""; $("mshow").textContent = "Open answer"; $("mshow").title = "Back to the list of reasons";
-  $("mshow").onclick = function () { go({ type: "sit", id: s.id, reason: v.reason }); };
+  $("mshow").style.display = ""; $("mshow").textContent = "Open answer"; $("mshow").title = "Reopen the answer where you left off";
+  $("mshow").onclick = function () { var b = v.back || { type: "sit", id: s.id, reason: null }; go({ type: b.type, id: b.id, reason: b.reason, scroll: b.scroll || 0 }); };
   highlight();
   if (v.k) showCase(v.k);
   else setTimeout(function () { fit(v.reason ? CASES.filter(function (x) { return x.r.id === v.reason; }) : CASES); }, 80);
@@ -544,7 +565,7 @@ function renderMap(v, s) {
 function pickCase(k) {
   var rid = k.split("/")[0];
   if (cur && cur.type === "map") { cur.k = k; cur.reason = rid; highlight(); showCase(k); }
-  else if (cur && cur.id) go({ type: "map", id: cur.id, reason: rid, k: k });
+  else if (cur && cur.id) toMap(BYID[cur.id], rid, k);
 }
 function flowLine(f) { return "<li><b>" + esc(f.amount) + "</b> (" + esc(f.what_moved) + "): " + esc(f.from_place) + " to " + esc(f.to_place) + "</li>"; }
 function showCase(k) {
