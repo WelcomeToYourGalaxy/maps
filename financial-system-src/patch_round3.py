@@ -46,3 +46,6 @@ sub('''  if (m.why) h += '<div class="hp-h">What the evidence does not show, and
 sub('@media (max-width:820px){#dg{display:none}}', '@media (max-width:820px){#dg{display:none}}\n'
     'details.why{margin:10px 0 0}\ndetails.why>summary{cursor:pointer;list-style:none}\ndetails.why>summary::-webkit-details-marker{display:none}\n'
     'details.why>summary::before{content:"\\25B8\\00a0";color:var(--accent-hi)}\ndetails.why[open]>summary::before{content:"\\25BE\\00a0"}')
+
+# ---- a definition pop-up closes when the text under it is replaced (a new slide or box)
+sub('function glossify(root) {\n  if (!GL_RE || !root) return;', 'function glossify(root) {\n  tip(null);\n  if (!GL_RE || !root) return;')
