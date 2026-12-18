@@ -43,7 +43,7 @@ ids, numbers, rids = set(), set(), set()
 all_sits = [s for _, sits in domains for s in sits]
 for s in all_sits:
     w = s.get("id", "?")
-    need(s, ["id", "number", "domain", "title"], w)
+    need(s, ["id", "number", "domain", "title", "question"], w)
     if s["id"] in ids: bad(w, "duplicate situation id")
     if s["number"] in numbers: bad(w, "duplicate number")
     ids.add(s["id"]); numbers.add(s["number"])
@@ -122,8 +122,8 @@ assert "function create(" in basemaps and basemaps.endswith("})();"), "basemap m
 
 def slim(s):
     if s.get("status") != "built":
-        return {"id": s["id"], "number": s["number"], "domain": s["domain"], "title": s["title"], "status": "stub"}
-    keep = ("id", "number", "domain", "title", "status", "plain_summary", "search_phrases", "actors", "typical_branches", "typical_levels", "reasons", "related")
+        return {"id": s["id"], "number": s["number"], "domain": s["domain"], "title": s["title"], "question": s["question"], "status": "stub", "search_phrases": s.get("search_phrases") or []}
+    keep = ("id", "number", "domain", "title", "question", "status", "plain_summary", "search_phrases", "actors", "typical_branches", "typical_levels", "reasons", "related")
     return {k: s[k] for k in keep if k in s}
 data = {
     "title": TITLE,
