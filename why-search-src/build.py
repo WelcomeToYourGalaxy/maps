@@ -75,7 +75,8 @@ for s in all_sits:
         if not any(c.get("source_url") for c in r.get("cases", [])): bad(rw, "no case with a source_url")
         for i, c in enumerate(r.get("cases", [])):
             cw = f"{rw} case {i+1}"
-            need(c, ["name", "year", "country", "place", "place_precision", "level", "branch", "actor_type",
+            # year may be null when the source page carries no date
+            need(c, ["name", "country", "place", "place_precision", "level", "branch", "actor_type",
                      "what_happened", "outcome", "source_title", "source_url", "source_type", "accessed"], cw)
             if not ISO3.match(str(c.get("country", ""))): bad(cw, "country must be ISO3")
             if c.get("level") not in LEVELS: bad(cw, f"unknown level {c.get('level')}")
