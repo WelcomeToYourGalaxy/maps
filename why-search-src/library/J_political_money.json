@@ -171,7 +171,14 @@
         "how do school officials take kickbacks",
         "is lobbying just legal bribery",
         "why are cops paid off for gun permits",
-        "chai pani bribe officials why"
+        "chai pani bribe officials why",
+        "senator got paid to pass a law",
+        "lawmaker took money for a vote",
+        "politician paid off to pass a bill",
+        "company paid a politician to get a law passed",
+        "judge took money for a ruling",
+        "cops taking bribes",
+        "official got a cut of the contract"
       ],
       "actors": [
         "company or contractor",
@@ -205,7 +212,7 @@
           "tone": "neutral",
           "legality": "legal",
           "legality_by_country": [],
-          "reason": "Officials are allowed to accept some gifts, tickets and hospitality, as long as they declare them under the rules.",
+          "reason": "What looks like a bribe may be a gift that officials are allowed to accept, as long as they declare it under the rules.",
           "how_it_works": "Many governments do not ban gifts to officials outright. They set limits and make officials list what they got in a public register. UK MPs must register gifts and hospitality from one source worth more than £300 in a year, within 28 days. UK ministers can keep gifts worth £140 or less; bigger ones go to their department unless they buy them back. UK guidance on the Bribery Act 2010 says normal, good-faith hospitality is not meant to be a crime, but the more lavish it is, the more it looks like it was meant to influence someone.",
           "cases": [
             {
@@ -233,7 +240,8 @@
             "The value is under a set limit, or it was declared on time",
             "The giver has no decision pending before that official",
             "The official repaid or handed over gifts above the limit"
-          ]
+          ],
+          "short": "It may be a legal, declared gift"
         },
         {
           "id": "J166-r2",
@@ -241,7 +249,7 @@
           "tone": "neutral",
           "legality": "legal",
           "legality_by_country": [],
-          "reason": "Companies give legal campaign donations to politicians, and some get more government contracts when those politicians win.",
+          "reason": "Companies give legal campaign donations to politicians to win goodwill, and some get more government contracts when those politicians win.",
           "how_it_works": "Instead of paying an official in secret, a company can donate openly to an election campaign, which is legal in many places. Researchers compare donors to candidates who barely won with donors to candidates who barely lost, so luck decides who won. In Brazil, public-works firms that gave to Workers' Party candidates for Congress in 2006 got about R$147,000 (about US$78,400) more in federal contracts over 33 months when their candidate won. That was about 8.5 times what they had donated, though the study's range of error is wide (about 0.3 to 18 times).",
           "cases": [
             {
@@ -269,7 +277,8 @@
             "Donations go to candidates of the party in power",
             "Contracts to a donor rise after its candidate wins",
             "The donations are on public election-finance records"
-          ]
+          ],
+          "short": "Legal campaign donations to win goodwill"
         },
         {
           "id": "J166-r3",
@@ -277,7 +286,7 @@
           "tone": "negative",
           "legality": "grey",
           "legality_by_country": [],
-          "reason": "Some gifts and payments to officials are legal under federal law because US courts have narrowed what counts as bribery.",
+          "reason": "People give officials gifts and payments because some are legal under federal law: US courts have narrowed what counts as bribery.",
           "how_it_works": "US federal bribery laws need a specific deal or a specific 'official act'. In McDonnell v. United States (2016), the Supreme Court ruled 9-0 that setting up meetings, making calls or hosting events is not an official act by itself, after a Virginia governor and his wife received over $175,000 in gifts and loans. In Snyder v. United States (2024), the Court ruled 6-3 that a key federal law (Section 666) does not cover 'gratuities': payments to state and local officials after they have already acted. State and local gift rules can still apply.",
           "cases": [
             {
@@ -324,7 +333,8 @@
             "The official 'opened doors' (meetings, calls, events) rather than casting a vote or signing a contract",
             "A federal conviction was overturned on appeal",
             "State or city ethics rules, not federal law, are the ones in play"
-          ]
+          ],
+          "short": "Some payments are legal because US bribery law is narrow"
         },
         {
           "id": "J166-r4",
@@ -343,7 +353,7 @@
               "source_url": "https://assets.publishing.service.gov.uk/media/5d80cfc3ed915d51e9aff85a/bribery-act-2010-guidance.pdf"
             }
           ],
-          "reason": "Companies working abroad make small 'facilitation payments' to speed up routine paperwork, which US law can allow but UK law bans.",
+          "reason": "Companies working abroad make small \"facilitation payments\" to speed up routine paperwork, which US law can allow but UK law bans.",
           "how_it_works": "US foreign bribery law (FCPA) has an exception for payments that speed up 'routine governmental action', such as processing visas, giving police protection or mail delivery, or turning on phone, power and water. The exception depends on the purpose of the payment, not its size, and it does not cover decisions to award business or anything that is up to the official's judgment. The UK Bribery Act 2010 has no such exception. Payments to customs officials to bring in goods that broke the rules or to dodge duties fall outside the US exception, as one oil-drilling company found.",
           "cases": [
             {
@@ -371,7 +381,8 @@
             "It speeds up something the person was already entitled to (a visa, a utility hook-up)",
             "The company is covered by US law but not UK law, or the reverse",
             "The payment is booked as a 'fee' with no official receipt"
-          ]
+          ],
+          "short": "Speeding up routine paperwork abroad"
         },
         {
           "id": "J166-r5",
@@ -379,7 +390,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "Large companies paid officials in other countries to win government contracts, and were caught through foreign investigations, raids and self-reporting.",
+          "reason": "Large companies paid officials in other countries to win government contracts.",
           "how_it_works": "A company wants a big public contract, such as an ID-card system, a metro line or aircraft. It moves money through consultants, agents or off-the-books accounts to officials who choose the winner. Siemens made about $805.5 million in payments meant at least partly as bribes from 2001 to 2007; Odebrecht paid about $788 million through a separate 'Division of Structured Operations' with its own codenames and shadow budget. These cases came out after Munich prosecutors searched Siemens offices, after Brazilian, Swiss and US investigators worked together on Odebrecht, and after a UK investigation opened into Airbus in 2016.",
           "cases": [
             {
@@ -445,7 +456,8 @@
             "Large 'consulting' fees go to agents with no clear work",
             "Payments go through offshore companies",
             "Prosecutors in several countries announce a joint settlement"
-          ]
+          ],
+          "short": "Winning big government contracts abroad"
         },
         {
           "id": "J166-r6",
@@ -453,7 +465,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "Companies or people paid lawmakers to pass a law or use their power for them, and FBI investigations led to jury convictions.",
+          "reason": "Companies or people paid lawmakers to pass a law or use their power for them.",
           "how_it_works": "When a law can be worth a lot of money, someone may pay the lawmaker who controls it. In Ohio, nearly $61 million went into a nonprofit controlled by the House Speaker to pass and protect House Bill 6, a billion-dollar nuclear plant bailout; payments began at $250,000 a quarter in 2017. In Chicago, a powerful alderman used his office to push companies with business before the city to hire his private law firm. Both were exposed by FBI investigations, and the Chicago case also used help from the city's Inspector General.",
           "cases": [
             {
@@ -500,7 +512,8 @@
             "Big sums flow to a 'dark money' nonprofit linked to a leader",
             "A lawmaker's private business gets clients who need that lawmaker's vote",
             "A lawmaker holds up an unrelated decision after a favor is refused"
-          ]
+          ],
+          "short": "Getting a law passed or a lawmaker's help"
         },
         {
           "id": "J166-r7",
@@ -508,7 +521,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "Officials steered public contracts, jobs or grants to friends in return for cash and favors (kickbacks).",
+          "reason": "Contractors and friends paid officials cash and favors (kickbacks) so that public contracts, jobs or grants were steered to them.",
           "how_it_works": "An official who picks contractors can rig the choice in return for part of the money or other perks. The head of Chicago Public Schools steered no-bid contracts worth more than $23 million to two training firms, expecting cash kickbacks and a job later. In Cuyahoga County, Ohio, a county commissioner took more than $166,000 in cash, home repairs, meals and trips for steering contracts, jobs and grants. A joint FBI and IRS investigation of the county led to more than 50 convictions.",
           "cases": [
             {
@@ -555,7 +568,8 @@
             "The same firm keeps winning even at high prices",
             "An official later takes a job with a contractor they hired",
             "An official's home repairs or trips are paid for by contractors"
-          ]
+          ],
+          "short": "Steering contracts, jobs or grants for a cut (kickbacks)"
         },
         {
           "id": "J166-r8",
@@ -563,7 +577,7 @@
           "tone": "negative",
           "legality": "illegal",
           "legality_by_country": [],
-          "reason": "Judges and police officers sold decisions they control, like sentences or gun licenses, for payments.",
+          "reason": "People paid judges and police officers for decisions they control, like sentences or gun licenses.",
           "how_it_works": "Judges and police make yes-or-no decisions about people's lives, so someone who profits from those decisions may pay for them. A Pennsylvania juvenile judge received $997,600 from the developer of private juvenile detention centers, which gained from children being sent there. In New York City, a gun-license 'expediter' charged clients $10,000 to $16,000 per application and paid police licensing officers hundreds of dollars to $1,000 each to approve them. That scheme was exposed when another officer was offered $6,000 per application on a recording and reported it.",
           "cases": [
             {
@@ -610,7 +624,8 @@
             "A private business profits from the decisions an official makes",
             "Fixers charge large fees for routine licenses",
             "An honest officer or employee reports an offer"
-          ]
+          ],
+          "short": "Buying a decision from a judge or police officer"
         },
         {
           "id": "J166-r9",
@@ -618,7 +633,7 @@
           "tone": "negative",
           "legality": "unproven",
           "legality_by_country": [],
-          "reason": "Officials are accused of taking bribes or favors from foreign governments or businesses, but the claims were never proven in court.",
+          "reason": "Foreign governments or businesses may be paying officials for influence. In these cases officials were accused, but the claims were never proven in court.",
           "how_it_works": "Some bribery cases end without a verdict, so the suspicion stays unresolved. The New York City mayor was indicted in 2024 on bribery, conspiracy and wire fraud charges and pleaded not guilty; a judge dismissed the case 'with prejudice' in 2025 without ruling on guilt. In Belgium, investigators say Qatar and Morocco tried to influence the European Parliament through a former member and his NGO; years later no trial has been held, suspects say they are innocent, and a court is reviewing whether the probe itself was lawful.",
           "cases": [
             {
@@ -672,7 +687,8 @@
             "Ruled out: an acquittal at trial, or a court finding the evidence was unlawfully obtained and nothing else supports it",
             "Ruled out: records showing the perk was paid for at full price or declared and approved under ethics rules",
             "Note: a dismissal 'with prejudice' or a stalled probe neither confirms nor rules out the allegation"
-          ]
+          ],
+          "short": "Buying influence for a foreign government or business (alleged)"
         }
       ],
       "related": [

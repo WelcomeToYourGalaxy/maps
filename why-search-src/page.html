@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<style>
+:root{
+  --bg:#efe9dd; --card:#f7f3ea; --ink:#2c2823; --soft:#655c50; --line:#cfc5b2; --accent:#3f5b54; --accent-ink:#f4efe4;
+  --b1:#6f8562; --b2:#5c7c91; --b3:#a67656; --b4:#8c4741; --b5:#77698f;
+  --ring:#2c2823; --flow:#3a332b;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+#app{display:grid;height:100vh;height:100dvh;grid-template-columns:minmax(340px,440px) 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top map" "view map"}
+#top,#view,#mapwrap{min-width:0}
+#top{grid-area:top;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+#view{grid-area:view;overflow-y:auto;padding:14px 16px 28px;-webkit-overflow-scrolling:touch}
+#mapwrap{grid-area:map;position:relative;min-height:0;background:#1b2126}
+#map{position:absolute;inset:0}
+.brand{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.brand button{all:unset;cursor:pointer;font:600 19px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;white-space:nowrap}
+.brand span{color:var(--soft);font-size:12.5px}
+#ask{display:flex;gap:6px}
+#q{flex:1;min-width:0;padding:9px 11px;border:1px solid #9c917e;border-radius:6px;background:#fbf9f3}
+#q:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#go{padding:9px 14px;border:0;border-radius:6px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.picks{display:flex;gap:6px;margin-top:7px}
+.picks select{flex:1;min-width:0;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:12.5px}
+h1{font:600 21px/1.25 Georgia,"Times New Roman",serif;margin:4px 0 6px}
+h2{font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:20px 0 8px}
+p{margin:0 0 9px}
+.soft{color:var(--soft)} .small{font-size:12.5px}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:13px}
+.chip:hover{border-color:var(--accent)}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 11px;margin:0 0 7px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit b{display:block;font-weight:600}
+.hit.stub{background:transparent;color:var(--soft)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--soft);margin-left:4px;white-space:nowrap}
+details.dom{border-top:1px solid var(--line)} details.dom:last-of-type{border-bottom:1px solid var(--line)}
+details.dom>summary{cursor:pointer;padding:8px 2px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.dom>summary::-webkit-details-marker{display:none}
+details.dom>summary span{color:var(--soft);font-weight:400;font-size:12.5px;white-space:nowrap}
+details.dom ul{list-style:none;margin:0 0 10px;padding:0}
+details.dom li button{all:unset;cursor:pointer;display:block;padding:3px 2px}
+details.dom li button.stub{color:var(--soft);cursor:default}
+details.dom li button.built{color:var(--accent);font-weight:600}
+/* slide */
+.sumbox{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.sumbox h2{margin:0 0 6px}
+.sumbox ul{list-style:none;margin:0;padding:0}
+.sumbox li button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:2.5px 0;width:100%}
+.sumbox li button:hover span:last-child{text-decoration:underline}
+.dot{flex:none;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;color:#fff;font:700 10.5px/1 Arial,sans-serif;position:relative;top:2px}
+.c1{background:var(--b1)} .c2{background:var(--b2)} .c3{background:var(--b3)} .c4{background:var(--b4)} .c5{background:var(--b5)}
+.band{margin-top:18px}
+.band>h3{font-size:14.5px;font-weight:600;line-height:1.3;margin:0 0 2px;display:flex;gap:8px;align-items:baseline}
+.band>.soft{margin:0 0 6px 25px}
+details.reason{border:1px solid var(--line);border-left-width:4px;border-radius:6px;background:var(--card);margin:0 0 7px}
+.band.k1 details.reason{border-left-color:var(--b1)} .band.k2 details.reason{border-left-color:var(--b2)} .band.k3 details.reason{border-left-color:var(--b3)}
+.band.k4 details.reason{border-left-color:var(--b4)} .band.k5 details.reason{border-left-color:var(--b5)}
+details.reason>summary{cursor:pointer;padding:8px 10px;font-weight:600;list-style:none}
+details.reason>summary::-webkit-details-marker{display:none}
+details.reason>summary::after{content:"+";float:right;color:var(--soft);font-weight:400}
+details.reason[open]>summary::after{content:"\2212"}
+.rbody{padding:0 10px 10px}
+.rbody h4{font-size:11.5px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:11px 0 4px}
+.rbody ul{margin:0;padding-left:18px} .rbody li{margin:0 0 3px}
+.legal{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;border:1px solid var(--line);margin:0 0 6px}
+.case{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;background:#fbf9f3;padding:6px 9px;margin:0 0 5px;cursor:pointer}
+.case:hover,.case.on{border-color:var(--accent)}
+.case b{font-weight:600}
+.rec{border-top:1px solid var(--line);padding:8px 0}
+.rec b{font-weight:600}
+/* map furniture */
+#basebox{position:absolute;top:10px;right:10px;z-index:3}
+#basebox select{padding:5px 7px;border-radius:6px;border:1px solid rgba(0,0,0,.35);background:rgba(247,243,234,.94);font-size:12.5px}
+#legend{position:absolute;left:10px;top:10px;z-index:3;background:rgba(247,243,234,.94);border:1px solid rgba(0,0,0,.25);border-radius:6px;padding:6px 9px;font-size:12px;display:none}
+#legend div{display:flex;gap:6px;align-items:center;margin:1px 0} #legend .dot{top:0;width:15px;height:15px;font-size:9.5px}
+#legend .fl{display:inline-block;width:15px;height:0;border-top:2px solid var(--flow)}
+#card{position:absolute;left:10px;right:10px;bottom:28px;z-index:4;max-width:400px;max-height:58%;font-size:14px;overflow:auto;background:rgba(250,247,240,.98);border:1px solid rgba(0,0,0,.3);border-radius:8px;padding:11px 13px;display:none;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+#card h3{font-size:15.5px;font-weight:600;line-height:1.3;margin:0 22px 2px 0}
+#card .x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--soft)}
+#card .src{display:block;margin-top:6px}
+.mk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ring);color:#fff;font:700 10px/15px Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:opacity .2s,transform .2s}
+.mk.dim{opacity:.28}
+.mk.hl{transform:scale(1.3);z-index:2}
+.maplibregl-ctrl-attrib{font-size:10px}
+@media (max-width:760px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto 36vh 1fr;grid-template-areas:"top" "map" "view"}
+  #app.home{grid-template-rows:auto 24vh 1fr}
+  #top{padding:10px 12px 8px} #view{padding:12px 12px 24px}
+  .brand span{display:none}
+  #legend span.n{display:none} #legend{padding:5px 6px}
+  #card{bottom:6px;left:6px;right:6px;max-height:88%}
+}
+</style>
+</head>
+<body>
+<div id="app" class="home">
+  <div id="top">
+    <div class="brand"><button id="homebtn" type="button">__TITLE__</button><span>Type what you see. Get every documented reason, with a real case behind each.</span></div>
+    <form id="ask" autocomplete="off">
+      <input id="q" type="search" aria-label="Describe what you see" placeholder="Why is a big company buying houses near me?">
+      <button id="go" type="submit">Search</button>
+    </form>
+    <div class="picks">
+      <select id="pc" aria-label="Country"></select>
+      <select id="pb" aria-label="Branch of government"></select>
+      <select id="pl" aria-label="Level of government"></select>
+    </div>
+  </div>
+  <div id="view" tabindex="-1"></div>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <div id="legend"></div>
+    <div id="basebox"><select id="base" aria-label="Basemap"></select></div>
+    <div id="card" role="dialog" aria-label="Case"></div>
+  </div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+__BASEMAPS__
+</script>
+<script>
+__SEARCH__
+</script>
+<script>
+window.WHY_DATA = __DATA__;
+</script>
+<script>
+(function () {
+"use strict";
+var D = window.WHY_DATA, SITS = D.sits, BYID = {}, BANDS = D.bands, COUNTRIES = D.countries;
+SITS.forEach(function (s) { BYID[s.id] = s; });
+var ENGINE = WhySearch.build(SITS, COUNTRIES);
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function cname(iso) { return COUNTRIES[iso] ? COUNTRIES[iso][0] : iso; }
+var LEVELS = D.levels, BRANCHES = D.branches;
+var LEVEL_LABEL = { "international": "International", "national": "National", "state-province": "State or province", "county-district": "County or district", "city-municipal": "City or town", "school-special district": "School or special district", "not government": "Not government" };
+var BRANCH_LABEL = { "legislative": "Lawmakers (legislative)", "executive": "Leaders and ministries (executive)", "judicial": "Courts (judicial)", "agency-regulator": "Agencies and regulators", "police-prosecution": "Police and prosecutors", "military-intelligence": "Military and intelligence", "not government": "Not government" };
+var LEGAL_LABEL = { legal: "Legal", grey: "Grey zone", illegal: "Illegal", unproven: "Unproven" };
+var EXAMPLES = ["Why is a big company buying houses near me?", "Why did one company buy 10% of another?", "Why would a company bribe a mayor?", "Why did our city council approve this?", "Why are so many vape shops opening?", "Why do concert tickets cost so much?"];
+var state = { sit: null, reason: null, ctx: { country: "", branch: "", level: "" }, lastHits: [] };
+
+/* ---------- pickers ---------- */
+(function () {
+  var withData = {}, k;
+  SITS.forEach(function (s) { (s.reasons || []).forEach(function (r) { r.cases.forEach(function (c) { withData[c.country] = 1; }); }); });
+  for (k in D.records) withData[k] = 1;
+  var all = Object.keys(COUNTRIES).sort(function (a, b) { return cname(a).localeCompare(cname(b)); });
+  var h = '<option value="">Any country</option><optgroup label="With cases or records on file">';
+  all.forEach(function (i) { if (withData[i]) h += '<option value="' + i + '">' + esc(cname(i)) + "</option>"; });
+  h += '</optgroup><optgroup label="All countries">';
+  all.forEach(function (i) { if (!withData[i]) h += '<option value="' + i + '">' + esc(cname(i)) + "</option>"; });
+  $("pc").innerHTML = h + "</optgroup>";
+  $("pb").innerHTML = '<option value="">Any branch</option>' + BRANCHES.filter(function (b) { return b !== "not government"; }).map(function (b) { return '<option value="' + b + '">' + esc(BRANCH_LABEL[b]) + "</option>"; }).join("");
+  $("pl").innerHTML = '<option value="">Any level</option>' + LEVELS.filter(function (b) { return b !== "not government"; }).map(function (b) { return '<option value="' + b + '">' + esc(LEVEL_LABEL[b]) + "</option>"; }).join("");
+  $("base").innerHTML = CulpritsBasemaps.list.map(function (b) { return '<option value="' + b[0] + '">' + esc(b[1]) + "</option>"; }).join("");
+})();
+function readPicks() { state.ctx = { country: $("pc").value, branch: $("pb").value, level: $("pl").value }; }
+function setPicks(c) {
+  if (c.country) $("pc").value = c.country;
+  if (c.branch) $("pb").value = c.branch;
+  if (c.level) $("pl").value = c.level;
+  readPicks();
+}
+["pc", "pb", "pl"].forEach(function (id) { $(id).addEventListener("change", function () { readPicks(); if (state.sit) openSit(state.sit.id, true); }); });
+
+/* ---------- map ---------- */
+var map = null, mapReady = false, markers = [], DARK = { night: 1, hell: 1, satellite: 1 };
+var BM = CulpritsBasemaps.create("map", { initial: "atlas", projection: "mercator", center: [8, 24], zoom: 1.1,
+  onApply: function (k) {
+    var rs = document.documentElement.style, dark = !!DARK[k];
+    rs.setProperty("--ring", dark ? "#efe9dd" : "#2c2823"); rs.setProperty("--flow", dark ? "#e9e1d0" : "#3a332b");
+    paintFlows(); liftFlows();
+  },
+  onReady: function () { ensureFlowLayers(); } });
+map = BM.maplibre;
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+map.on("style.load", ensureFlowLayers);
+map.on("error", function () {});
+$("base").value = "atlas";
+$("base").addEventListener("change", function () { BM.set(this.value); });
+
+function flowColor() { return getComputedStyle(document.documentElement).getPropertyValue("--flow").trim() || "#3a332b"; }
+function rgba(hex, a) { var n = parseInt(hex.replace("#", ""), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
+function ensureFlowLayers() {
+  if (mapReady || !map.getStyle()) return;
+  try {
+    map.addSource("ws-flows", { type: "geojson", lineMetrics: true, data: { type: "FeatureCollection", features: [] } });
+    map.addSource("ws-ends", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    map.addLayer({ id: "ws-flows-line", type: "line", source: "ws-flows", layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-width": ["case", ["get", "hl"], 3.2, 2], "line-opacity": ["case", ["get", "dim"], 0.25, 0.95] } });
+    map.addLayer({ id: "ws-flows-hit", type: "line", source: "ws-flows", paint: { "line-width": 14, "line-opacity": 0 } });
+    map.addLayer({ id: "ws-ends-dot", type: "circle", source: "ws-ends",
+      paint: { "circle-radius": ["case", ["get", "hl"], 5, 4], "circle-opacity": ["case", ["get", "dim"], 0.25, 1], "circle-stroke-width": 1 } });
+    mapReady = true;
+    paintFlows();
+    map.on("click", "ws-flows-hit", function (e) { var f = e.features && e.features[0]; if (f) showFlow(f.properties.k); });
+    map.on("mouseenter", "ws-flows-hit", function () { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "ws-flows-hit", function () { map.getCanvas().style.cursor = ""; });
+    if (state.sit) drawSit();
+  } catch (e) { /* the style is not ready yet; the next event tries again */ }
+}
+function paintFlows() {
+  if (!mapReady) return;
+  var c = flowColor();
+  map.setPaintProperty("ws-flows-line", "line-gradient", ["interpolate", ["linear"], ["line-progress"], 0, rgba(c, 0.12), 0.55, rgba(c, 0.8), 1, c]);
+  map.setPaintProperty("ws-ends-dot", "circle-color", c);
+  map.setPaintProperty("ws-ends-dot", "circle-stroke-color", rgba(c, 0.4));
+}
+function liftFlows() { if (!mapReady) return; ["ws-flows-line", "ws-flows-hit", "ws-ends-dot"].forEach(function (id) { try { map.moveLayer(id); } catch (e) {} }); }
+function arc(a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1, bend = Math.min(18, len * 0.18);
+  var mx = (a[0] + b[0]) / 2 - dy / len * bend, my = Math.max(-80, Math.min(84, (a[1] + b[1]) / 2 + Math.abs(dx) / len * bend)), pts = [];
+  for (var i = 0; i <= 40; i++) { var t = i / 40, u = 1 - t; pts.push([u * u * a[0] + 2 * u * t * mx + t * t * b[0], u * u * a[1] + 2 * u * t * my + t * t * b[1]]); }
+  return pts;
+}
+
+var CASES = [], FLOWS = [];
+function collect(s) {
+  CASES = []; FLOWS = [];
+  (s.reasons || []).forEach(function (r) {
+    r.cases.forEach(function (c, i) {
+      var k = r.id + "/" + i;
+      CASES.push({ k: k, r: r, c: c });
+      (c.flows || []).forEach(function (f, j) { FLOWS.push({ k: k + "/" + j, r: r, c: c, f: f }); });
+    });
+  });
+}
+function clearMarkers() { markers.forEach(function (m) { m.m.remove(); }); markers = []; }
+function drawSit() {
+  clearMarkers();
+  var groups = {};
+  CASES.forEach(function (x) { var g = x.c.lat.toFixed(2) + "," + x.c.lon.toFixed(2); (groups[g] = groups[g] || []).push(x); });
+  Object.keys(groups).forEach(function (g) {
+    var list = groups[g], n = list.length;
+    list.forEach(function (x, i) {
+      var wrap = document.createElement("div"), el = document.createElement("div");
+      wrap.appendChild(el);
+      el.className = "mk c" + x.r.band; el.textContent = x.r.band; el.title = x.c.name; el.setAttribute("role", "button"); el.tabIndex = 0;
+      var off = n > 1 ? [Math.round(Math.cos(i / n * 6.283 - 1.57) * (7 + n * 1.6)), Math.round(Math.sin(i / n * 6.283 - 1.57) * (7 + n * 1.6))] : [0, 0];
+      var m = new maplibregl.Marker({ element: wrap, offset: off }).setLngLat([x.c.lon, x.c.lat]).addTo(map);
+      el.addEventListener("click", function (e) { e.stopPropagation(); showCase(x.k); });
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter") showCase(x.k); });
+      markers.push({ k: x.k, rid: x.r.id, el: el, m: m });
+    });
+  });
+  highlight();
+}
+function highlight() {
+  var rid = state.reason;
+  markers.forEach(function (m) { m.el.classList.toggle("dim", !!rid && m.rid !== rid); m.el.classList.toggle("hl", !!rid && m.rid === rid); });
+  if (!mapReady) return;
+  var lines = [], ends = [];
+  FLOWS.forEach(function (x) {
+    var p = { k: x.k, hl: !!rid && x.r.id === rid, dim: !!rid && x.r.id !== rid };
+    lines.push({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: arc([x.f.from_lon, x.f.from_lat], [x.f.to_lon, x.f.to_lat]) } });
+    ends.push({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: [x.f.to_lon, x.f.to_lat] } });
+  });
+  map.getSource("ws-flows").setData({ type: "FeatureCollection", features: lines });
+  map.getSource("ws-ends").setData({ type: "FeatureCollection", features: ends });
+}
+function fit(list) {
+  var pts = [];
+  list.forEach(function (x) { pts.push([x.c.lon, x.c.lat]); (x.c.flows || []).forEach(function (f) { pts.push([f.from_lon, f.from_lat], [f.to_lon, f.to_lat]); }); });
+  if (!pts.length) return;
+  var w = 180, e = -180, s = 90, n = -90;
+  pts.forEach(function (p) { w = Math.min(w, p[0]); e = Math.max(e, p[0]); s = Math.min(s, p[1]); n = Math.max(n, p[1]); });
+  var pad = window.innerWidth < 760 ? 34 : 70;
+  if (e - w < 0.5 && n - s < 0.5) map.flyTo({ center: [(w + e) / 2, (s + n) / 2], zoom: 5, duration: 900 });
+  else map.fitBounds([[w, Math.max(-75, s)], [e, Math.min(80, n)]], { padding: pad, maxZoom: 6, duration: 900 });
+}
+
+/* ---------- case and flow cards ---------- */
+function where(c) {
+  var cn = cname(c.country), bits = [c.year, c.place.indexOf(cn) >= 0 ? c.place : c.place + ", " + cn];
+  if (c.level !== "not government") bits.push(LEVEL_LABEL[c.level] + (c.branch !== "not government" ? ", " + BRANCH_LABEL[c.branch].replace(/ \(.*/, "").toLowerCase() : ""));
+  return bits.join(" · ");
+}
+function flowLine(f) { return "<li><b>" + esc(f.amount) + "</b> (" + esc(f.what_moved) + "): " + esc(f.from_place) + " to " + esc(f.to_place) + "</li>"; }
+function showCase(k) {
+  var x = CASES.filter(function (y) { return y.k === k; })[0]; if (!x) return;
+  var c = x.c, h = '<button class="x" type="button" aria-label="Close">&times;</button>' +
+    '<div class="small soft"><span class="dot c' + x.r.band + '" style="top:0;margin-right:6px">' + x.r.band + "</span>" + esc(BANDS[x.r.band].name) + ": " + esc(x.r.short) + "</div>" +
+    "<h3>" + esc(c.name) + "</h3><div class='small soft'>" + esc(where(c)) + "</div>" +
+    "<p style='margin-top:7px'>" + esc(c.what_happened) + "</p><p><b>Outcome:</b> " + esc(c.outcome) + "</p>";
+  if (c.flows && c.flows.length) h += "<div class='small'><b>What moved, per the source</b><ul style='margin:2px 0 0;padding-left:18px'>" + c.flows.map(flowLine).join("") + "</ul></div>";
+  h += '<a class="src small" href="' + esc(c.source_url) + '" target="_blank" rel="noopener">Source (' + esc(c.source_type) + "): " + esc(c.source_title) + "</a>";
+  $("card").innerHTML = h; $("card").style.display = "block";
+  $("card").querySelector(".x").onclick = closeCard;
+  document.querySelectorAll(".case").forEach(function (b) { b.classList.toggle("on", b.dataset.k === k); });
+  var wide = window.innerWidth >= 760;
+  map.easeTo({ center: [c.lon, c.lat], offset: wide ? [150, -140] : [0, -90], duration: 600 });
+}
+function showFlow(k) { var x = FLOWS.filter(function (y) { return y.k === k; })[0]; if (x) showCase(k.split("/").slice(0, 2).join("/")); }
+function closeCard() { $("card").style.display = "none"; document.querySelectorAll(".case.on").forEach(function (b) { b.classList.remove("on"); }); }
+
+/* ---------- views ---------- */
+function setMode(home) { $("app").classList.toggle("home", home); setTimeout(function () { map.resize(); }, 60); }
+function hitHtml(s, extra) {
+  var built = s.status === "built";
+  return '<button type="button" class="hit' + (built ? "" : " stub") + '" data-id="' + s.id + '"><b>' + esc(s.title) + (built ? "" : '<span class="tag">not built yet</span>') + "</b>" +
+    (built ? '<span class="small soft">' + esc(s.plain_summary.split(". ")[0].replace(/\.$/, "")) + ".</span>" : "") + (extra || "") + "</button>";
+}
+function bindHits(root) { root.querySelectorAll("[data-id]").forEach(function (b) { b.addEventListener("click", function () { openSit(b.dataset.id); }); }); }
+function home() {
+  state.sit = null; state.reason = null; closeCard(); clearMarkers(); CASES = []; FLOWS = []; if (mapReady) highlight();
+  $("legend").style.display = "none";
+  var built = SITS.filter(function (s) { return s.status === "built"; });
+  var h = "<p>Describe something you see a company, government, official or other powerful group doing. You get the full range of documented reasons, from everyday to illegal, each tied to a real past case on the map.</p>" +
+    '<h2>Try one</h2><div class="chips">' + EXAMPLES.map(function (e) { return '<button type="button" class="chip" data-ex="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") + "</div>" +
+    "<h2>Browse all " + SITS.length + " situations</h2><p class='small soft'>" + built.length + " built so far. The rest are listed and will be filled in.</p>";
+  D.domains.forEach(function (d) {
+    var list = SITS.filter(function (s) { return s.domain === d.letter; }), nb = list.filter(function (s) { return s.status === "built"; }).length;
+    h += '<details class="dom"><summary>' + esc(d.name) + "<span>" + (nb ? nb + " built · " : "") + list.length + "</span></summary><ul>" +
+      list.map(function (s) { var b = s.status === "built"; return '<li><button type="button" class="' + (b ? "built" : "stub") + '"' + (b ? ' data-id="' + s.id + '"' : "") + ">" + esc(s.title) + "</button></li>"; }).join("") + "</ul></details>";
+  });
+  h += "<p class='small soft' style='margin-top:16px'>A past case shows that a reason has happened somewhere. It does not show what is happening near you. No live news and no AI: every answer comes from a fixed library of sourced cases.</p>";
+  $("view").innerHTML = h; $("view").scrollTop = 0; setMode(true);
+  bindHits($("view"));
+  $("view").querySelectorAll("[data-ex]").forEach(function (b) { b.addEventListener("click", function () { $("q").value = b.dataset.ex; search(true); }); });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  map.easeTo({ center: [8, 24], zoom: 1.1, duration: 700 });
+}
+function search(go) {
+  var text = $("q").value.trim();
+  if (!text) { if (!state.sit) home(); return; }
+  var res = ENGINE.match(text, 8);
+  setPicks(res.context);
+  state.lastHits = res.results.map(function (r) { return r.id; });
+  var top = res.results[0] && BYID[res.results[0].id];
+  if (go && top && top.status === "built") { openSit(top.id); return; }
+  listHits(text);
+}
+function listHits(text) {
+  state.sit = null; state.reason = null; closeCard(); clearMarkers(); CASES = []; FLOWS = []; if (mapReady) highlight();
+  $("legend").style.display = "none";
+  var h = '<button type="button" class="linkbtn small" id="back">&larr; Start over</button>';
+  if (!state.lastHits.length) h += "<h1>No match yet</h1><p>Try saying it another way, with who is doing it and what they are doing. For example: <i>company buying houses</i> or <i>mayor taking money</i>. You can also browse the full list from the start page.</p>";
+  else h += "<h1>Closest situations</h1><p class='soft small'>Pick the one that fits what you see.</p>" + state.lastHits.map(function (id) { return hitHtml(BYID[id]); }).join("");
+  $("view").innerHTML = h; $("view").scrollTop = 0; setMode(true); bindHits($("view"));
+  $("back").onclick = function () { $("q").value = ""; home(); };
+}
+function rank(c) { var x = 0, k = state.ctx; if (k.country && c.country === k.country) x += 4; if (k.level && c.level === k.level) x += 2; if (k.branch && c.branch === k.branch) x += 1; return x; }
+function openSit(id, keepReason) {
+  var s = BYID[id]; if (!s) return;
+  if (s.status !== "built") { state.lastHits = [id]; listHits(""); return; }
+  state.sit = s; if (!keepReason) state.reason = null; closeCard(); collect(s);
+  var k = state.ctx, ctxBits = [];
+  if (k.country) ctxBits.push(cname(k.country)); if (k.level) ctxBits.push(LEVEL_LABEL[k.level]); if (k.branch) ctxBits.push(BRANCH_LABEL[k.branch].replace(/ \(.*/, ""));
+  var h = '<button type="button" class="linkbtn small" id="back">&larr; New search</button><h1>' + esc(s.title) + "</h1><p>" + esc(s.plain_summary) + "</p>";
+  if (ctxBits.length) h += '<p class="small soft">Cases matching <b>' + esc(ctxBits.join(", ")) + "</b> are listed first.</p>";
+  h += '<div class="sumbox"><h2>All the possibilities</h2><ul>' + s.reasons.slice().sort(function (a, b) { return a.band - b.band; }).map(function (r) {
+    return '<li><button type="button" data-r="' + r.id + '"><span class="dot c' + r.band + '">' + r.band + "</span><span>" + esc(r.short) + "</span></button></li>"; }).join("") + "</ul></div>";
+  [1, 2, 3, 4, 5].forEach(function (b) {
+    var rs = s.reasons.filter(function (r) { return r.band === b; }); if (!rs.length) return;
+    h += '<div class="band k' + b + '"><h3><span class="dot c' + b + '">' + b + "</span>" + esc(BANDS[b].name) + '</h3><p class="soft small">' + esc(BANDS[b].meaning.charAt(0).toUpperCase() + BANDS[b].meaning.slice(1)) + ".</p>";
+    rs.forEach(function (r) {
+      var cases = r.cases.map(function (c, i) { return { c: c, k: r.id + "/" + i, x: rank(c) }; }).sort(function (a, z) { return z.x - a.x; });
+      h += '<details class="reason" id="' + r.id + '"' + (state.reason === r.id ? " open" : "") + "><summary>" + esc(r.short) + '</summary><div class="rbody"><p><b>' + esc(r.reason) + "</b></p>" +
+        '<span class="legal">' + esc(LEGAL_LABEL[r.legality]) + "</span>";
+      var mine = (r.legality_by_country || []).filter(function (l) { return l.country === k.country; })[0];
+      if (mine) h += '<p class="small"><b>In ' + esc(cname(k.country)) + ":</b> " + esc(mine.status) + ' (<a href="' + esc(mine.source_url) + '" target="_blank" rel="noopener">source</a>)</p>';
+      else if ((r.legality_by_country || []).length) h += '<p class="small soft">The law differs by country: ' + r.legality_by_country.map(function (l) { return "<b>" + esc(cname(l.country)) + "</b>: " + esc(l.status) + ' (<a href="' + esc(l.source_url) + '" target="_blank" rel="noopener">source</a>)'; }).join("; ") + ".</p>";
+      h += "<p>" + esc(r.how_it_works) + "</p><h4>Real cases</h4>" + cases.map(function (y) {
+        return '<button type="button" class="case" data-k="' + y.k + '"><b>' + esc(y.c.name) + "</b>" + (k.country && y.c.country === k.country ? '<span class="tag">your country</span>' : "") + '<br><span class="small soft">' + esc(where(y.c)) + "</span></button>"; }).join("") +
+        "<h4>Signs that point toward it</h4><ul>" + r.signs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      if (r.rules_out && r.rules_out.length) h += "<h4>What would confirm it or rule it out</h4><ul>" + r.rules_out.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      h += "</div></details>";
+    });
+    h += "</div>";
+  });
+  h += "<h2>Records you can check</h2>";
+  if (!k.country) h += "<p class='small soft'>Pick your country above to see public records you can look up yourself.</p>";
+  else {
+    var rec = D.records[k.country], mineR = rec ? rec.records.filter(function (x) { return x.situations.indexOf(s.id) >= 0; }) : [];
+    if (!mineR.length) h += "<p class='small soft'>No records on file yet for " + esc(cname(k.country)) + " and this situation.</p>";
+    else h += mineR.map(function (x) {
+      return '<div class="rec"><a href="' + esc(x.url) + '" target="_blank" rel="noopener"><b>' + esc(x.title) + "</b></a>" + (x.free === false ? '<span class="tag">fee</span>' : x.free === "partly" ? '<span class="tag">partly free</span>' : "") +
+        '<div class="small">' + esc(x.what_it_shows) + (x.how_to_use ? " " + esc(x.how_to_use) : "") + "</div></div>"; }).join("") + (rec.notes ? "<p class='small soft' style='margin-top:8px'>" + esc(rec.notes) + "</p>" : "");
+  }
+  var rel = (s.related || []).map(function (i) { return BYID[i]; }).filter(Boolean);
+  if (rel.length) h += "<h2>Related situations</h2><div class='chips'>" + rel.map(function (x) { return x.status === "built" ? '<button type="button" class="chip" data-id="' + x.id + '">' + esc(x.title) + "</button>" : '<span class="chip" style="cursor:default;color:var(--soft)">' + esc(x.title) + "</span>"; }).join("") + "</div>";
+  var others = state.lastHits.filter(function (i) { return i !== id; }).slice(0, 4);
+  if (others.length) h += "<h2>Not what you meant?</h2>" + others.map(function (i) { return hitHtml(BYID[i]); }).join("");
+  h += "<p class='small soft' style='margin-top:18px'>A past case shows that a reason has happened somewhere. It does not show what is happening near you.</p>";
+  var keepTop = keepReason ? $("view").scrollTop : 0;
+  $("view").innerHTML = h; $("view").scrollTop = keepTop; setMode(false);
+  bindHits($("view"));
+  $("back").onclick = function () { $("q").value = ""; home(); $("q").focus(); };
+  $("view").querySelectorAll(".sumbox [data-r]").forEach(function (b) { b.addEventListener("click", function () { var d = $(b.dataset.r); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }); });
+  $("view").querySelectorAll("details.reason").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) { $("view").querySelectorAll("details.reason[open]").forEach(function (o) { if (o !== d) o.open = false; }); state.reason = d.id; }
+      else if (state.reason === d.id) state.reason = null;
+      highlight();
+      fit(state.reason ? CASES.filter(function (x) { return x.r.id === state.reason; }) : CASES);
+    });
+  });
+  $("view").querySelectorAll(".case").forEach(function (b) { b.addEventListener("click", function () { showCase(b.dataset.k); }); });
+  $("legend").innerHTML = [1, 2, 3, 4, 5].map(function (b) { return '<div><span class="dot c' + b + '">' + b + '</span><span class="n">' + esc(BANDS[b].name) + "</span></div>"; }).join("") + (FLOWS.length ? '<div><span class="fl"></span><span class="n">Flow from a source</span></div>' : "");
+  $("legend").style.display = "block";
+  drawSit();
+  if (!keepReason) setTimeout(function () { fit(CASES); }, 120);
+  if (location.hash !== "#s=" + id) history.replaceState(null, "", "#s=" + id);
+}
+
+/* ---------- wiring ---------- */
+var timer = null;
+$("ask").addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(timer); search(true); $("q").blur(); });
+$("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { if ($("q").value.trim().length > 2) search(false); else if (!$("q").value.trim() && !state.sit) home(); }, 220); });
+$("homebtn").addEventListener("click", function () { $("q").value = ""; home(); });
+map.on("click", function () { closeCard(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(); });
+window.addEventListener("hashchange", route);
+function route() { var m = /^#s=([A-Z]\d{3})$/.exec(location.hash); if (m && BYID[m[1]]) openSit(m[1]); else home(); }
+readPicks(); route();
+window.WhySearchPage = { open: openSit, search: function (t) { $("q").value = t; search(true); }, state: state };
+})();
+</script>
+</body>
+</html>

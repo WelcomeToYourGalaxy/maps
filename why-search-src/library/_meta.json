@@ -565,6 +565,12 @@
       "date": "2026-12-18",
       "status": "Frame set: 328 situations (21 merges, 5 adds), build.py, 3 samples built (B019, E070, J166: 29 reasons, 58 cases, 13 countries), records for 13 countries.",
       "next": "Round 2: apply Commander's feedback on the samples, pick a public name, build the map page."
+    },
+    {
+      "round": 2,
+      "date": "2026-12-18",
+      "status": "Map page built: search with country, branch and level pickers (also read from typed text), one-slide results on the shared basemaps, band markers, sourced flow lines, case cards, records, related, browse. Samples reworked to whys only (26 reasons, 58 cases kept); each answer opens with a short list of all possibilities. 23 test questions pass.",
+      "next": "Round 3: library batch, situations 1-18 (A. Everyday). Every reason must be a why and carry a short label."
     }
   ],
   "unverified": [
@@ -646,5 +652,6 @@
       "name": "Byrd-Bennett 10% kickback figure",
       "why": "Not stated in the DOJ sentencing release opened"
     }
-  ]
+  ],
+  "public_name": null
 }

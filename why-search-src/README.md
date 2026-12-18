@@ -51,4 +51,24 @@ Round 1 merged 21 draft items and added 5 (344 -> 328). `id` is the domain lette
 
 ## Page
 
-Round 1 writes a bare, searchable list. Round 2 builds the map page on the shared basemap module (CulpritsBasemaps on Leaflet 1.9.4, maplibre-gl 5.24.0, maplibre-gl-leaflet 0.1.4), as `finance.html` does.
+`build.py` fills `page.html` with four parts and writes `../why_search.html`:
+
+- the shared basemap module (CulpritsBasemaps), copied at build time from `../finance.html`, so this tool always uses the same basemaps (Jurassic, Atlas, Bioluminescent, Hell, Standard) and zoom control as the other maps. It runs on maplibre-gl 5.24.0, the way `finance.html` does today;
+- `search.js`: matching and reading country, level and branch from typed text. It runs in the browser, with no network;
+- the library, records and `countries.json` (country names for the picker and for reading typed text);
+- the title, from `public_name` in `_meta.json` (falls back to "Why search").
+
+Only outside requests: maplibre-gl from unpkg and the basemap tiles. No fonts, no tracking.
+
+A result opens as one slide. `why_search.html#s=B019` links straight to a situation.
+
+## Reasons are whys
+
+Every reason answers "why would they do this?". Each has a `short` label (under 80 characters) that feeds the "All the possibilities" list on top of the answer.
+A documented effect that is not a motive (for example, more eviction filings) does not go in `reasons`. Where research found one, it is kept under the situation's `effects` list, which the page does not show.
+
+## Tests
+
+    node why-search-src/tests/run.js
+
+Runs the questions in `tests/questions.json` against the library the same way the page does. Add questions there when a search misses.
