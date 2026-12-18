@@ -60,6 +60,10 @@ Round 1 merged 21 draft items and added 5 (344 -> 328). `id` is the domain lette
 
 Only outside requests: maplibre-gl from unpkg and the basemap tiles. No fonts, no tracking.
 
+Layout follows `how_to_reach_them.html`: the map fills the window, the search box sits in the middle to start, and the answer opens as a box over the middle of the map (no sidebar). "Show map" shrinks the box to a title bar; a case opens as its own box under its marker. Back and forward step through the boxes already opened; "Whole world" and "Cases" reset the camera.
+
+The Atlas plate with this tool's cartouche is `../atlas-plate-why-search.webp`, made by `make_plate.py` (see its first lines for the command).
+
 A result opens as one slide. `why_search.html#s=B019` links straight to a situation.
 
 ## Reasons are whys
