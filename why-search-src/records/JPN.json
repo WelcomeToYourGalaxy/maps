@@ -1,0 +1,67 @@
+{
+  "country": "JPN",
+  "name": "Japan",
+  "records": [
+    {
+      "id": "JPN-registry-info-service",
+      "title": "Registration Information Provision Service (Touki Joho Teikyo Service)",
+      "what_it_shows": "Official registry details for land, buildings and companies, such as who owns a property and who runs a company.",
+      "how_to_use": "Sign up on the site (in Japanese), then search a property address or company name and pay a small fee per record viewed.",
+      "url": "https://www.touki.or.jp/",
+      "level": "national",
+      "keeper": "Minji Homu Kyokai (Civil Legal Affairs Association), designated by the Ministry of Justice",
+      "situations": ["B019", "E070"],
+      "free": false,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "JPN-edinet",
+      "title": "EDINET Electronic Disclosure System",
+      "what_it_shows": "Filings by listed companies and investors, including large shareholding reports when someone owns more than 5% of a listed company.",
+      "how_to_use": "Search the company or investor name and look for documents called large shareholding reports (大量保有報告書).",
+      "url": "https://disclosure2.edinet-fsa.go.jp/",
+      "level": "national",
+      "keeper": "Financial Services Agency (FSA)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "JPN-jftc",
+      "title": "Japan Fair Trade Commission (Mergers and Press Releases)",
+      "what_it_shows": "Takeovers and share purchases the competition authority has reviewed, with its decisions.",
+      "how_to_use": "Open the Mergers section or press releases and look for the company names in the deal.",
+      "url": "https://www.jftc.go.jp/en/",
+      "level": "national",
+      "keeper": "Japan Fair Trade Commission",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "JPN-political-funds",
+      "title": "Political Funds Income and Expenditure Reports",
+      "what_it_shows": "Money reports from political groups, listing donations they received and what they spent.",
+      "how_to_use": "Pick a publication date, open the PDF for the political group, and look for company or donor names; reports stay up for about three years.",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/",
+      "level": "national",
+      "keeper": "Ministry of Internal Affairs and Communications",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "JPN-procurement-portal",
+      "title": "Procurement Portal (Chotatsu Portal)",
+      "what_it_shows": "National government tender notices and lists of who won public contracts.",
+      "how_to_use": "Open the list of award results (落札実績情報) and search by company or ministry, or download the open data.",
+      "url": "https://www.p-portal.go.jp/",
+      "level": "national",
+      "keeper": "Digital Agency",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Most of these sites are in Japanese only. Prefectures publish political fund reports for local groups. The courts' case law search was down for maintenance when checked, so it is not listed. Japan has no public beneficial-ownership register."
+}

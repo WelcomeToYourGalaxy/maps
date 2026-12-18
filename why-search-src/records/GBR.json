@@ -1,0 +1,94 @@
+{
+  "country": "GBR",
+  "name": "United Kingdom",
+  "records": [
+    {
+      "id": "GBR-companies-house",
+      "title": "Companies House Find and Update Company Information",
+      "what_it_shows": "Every UK company's details, filed accounts, directors, and people with significant control (the real owners).",
+      "how_to_use": "Search the company name, open its page, and check the People tab for directors and people with significant control.",
+      "url": "https://find-and-update.company-information.service.gov.uk/",
+      "level": "national",
+      "keeper": "Companies House",
+      "situations": [
+        "B019",
+        "E070"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "GBR-land-registry",
+      "title": "HM Land Registry Search for Property Information",
+      "what_it_shows": "Who owns a property or piece of land in England and Wales, and the title plan showing its edges.",
+      "how_to_use": "Search an address to see a free summary, then pay a small fee to download the title register that names the owner.",
+      "url": "https://www.gov.uk/search-property-information-land-registry",
+      "level": "national",
+      "keeper": "HM Land Registry",
+      "situations": [
+        "B019"
+      ],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "GBR-fca-nsm",
+      "title": "FCA National Storage Mechanism",
+      "what_it_shows": "Official announcements from listed companies, including notices when an investor's stake crosses set levels (from 3% upward).",
+      "how_to_use": "Search the listed company's name and look for documents called Holding(s) in Company or Form TR-1.",
+      "url": "https://data.fca.org.uk/#/nsm/nationalstoragemechanism",
+      "level": "national",
+      "keeper": "Financial Conduct Authority",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "GBR-cma-cases",
+      "title": "Competition and Markets Authority Cases",
+      "what_it_shows": "Mergers and other competition cases the CMA has looked at, with its decisions and reports.",
+      "how_to_use": "Filter by case type Mergers and search the company names to see if the deal was reviewed and what was decided.",
+      "url": "https://www.gov.uk/cma-cases",
+      "level": "national",
+      "keeper": "Competition and Markets Authority",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "GBR-electoral-commission",
+      "title": "Electoral Commission Political Finance Search",
+      "what_it_shows": "Donations and loans to political parties and campaigners, plus their election spending and accounts.",
+      "how_to_use": "Search a company or person name under donations to see who gave money to which party and when.",
+      "url": "https://search.electoralcommission.org.uk/",
+      "level": "national",
+      "keeper": "Electoral Commission",
+      "situations": [
+        "J166"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "GBR-contracts-finder",
+      "title": "Contracts Finder",
+      "what_it_shows": "Public sector contracts in England, both open bids and contracts already awarded, with the winning supplier and value.",
+      "how_to_use": "Search a company name or keyword and filter for awarded contracts to see who won and for how much.",
+      "url": "https://www.contractsfinder.service.gov.uk/",
+      "level": "national",
+      "keeper": "UK Government (Cabinet Office)",
+      "situations": [
+        "J166"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Land Registry covers England and Wales only; Scotland uses Registers of Scotland and Northern Ireland uses Land and Property Services. Eviction cases are heard in county courts and are not searchable online for the public. MPs' financial interests are published by Parliament, and the Serious Fraud Office publishes bribery case news, but those pages could not be opened for this list."
+}

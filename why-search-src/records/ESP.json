@@ -1,0 +1,67 @@
+{
+  "country": "ESP",
+  "name": "Spain",
+  "records": [
+    {
+      "id": "ESP-registradores",
+      "title": "Spanish Registrars (Property Register and Commercial Register)",
+      "what_it_shows": "Who owns a property and what loans are on it, and official details of companies such as their directors and filed accounts.",
+      "how_to_use": "Go to the online office (Sede Electrónica) and ask for a nota simple for a property, or a company information note for a company; there is a small fee.",
+      "url": "https://www.registradores.org/",
+      "level": "national",
+      "keeper": "Association of Property, Commercial and Movable Goods Registrars of Spain (Colegio de Registradores)",
+      "situations": ["B019", "E070"],
+      "free": false,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ESP-cnmv",
+      "title": "CNMV Significant Holdings and Treasury Stock",
+      "what_it_shows": "Notices from investors who own a big stake in a Spanish listed company, plus inside information the company must publish.",
+      "how_to_use": "On the CNMV home page, open the regulated information for issuers, choose significant holdings (participaciones significativas), and search the company name.",
+      "url": "https://www.cnmv.es/portal/home.aspx",
+      "level": "national",
+      "keeper": "National Securities Market Commission (CNMV)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ESP-cnmc-mergers",
+      "title": "CNMC Mergers and Acquisitions",
+      "what_it_shows": "Takeovers that Spain's competition authority has reviewed and approved, blocked or approved with conditions.",
+      "how_to_use": "Open the mergers section (Fusiones y adquisiciones) and search the company names to find the case and decision.",
+      "url": "https://www.cnmc.es/",
+      "level": "national",
+      "keeper": "National Commission on Markets and Competition (CNMC)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ESP-transparency-portal",
+      "title": "Transparency Portal of the Government of Spain",
+      "what_it_shows": "Asset declarations of senior government officials, and public contracts, agreements and grants.",
+      "how_to_use": "Use the menu to open the senior officials' asset declarations, or the contracts section, and search by name.",
+      "url": "https://transparencia.gob.es/",
+      "level": "national",
+      "keeper": "Government of Spain",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ESP-court-of-audit",
+      "title": "Court of Audit (Tribunal de Cuentas) Political Party Audits",
+      "what_it_shows": "Audits of public spending and of political parties' accounts, including the money and donations they received.",
+      "how_to_use": "Open the political parties section (Partidos políticos) and read the latest audit report for the party you are checking.",
+      "url": "https://www.tcu.es/",
+      "level": "national",
+      "keeper": "Court of Audit (Tribunal de Cuentas)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Property and company registers are kept by local registry offices, but you can ask for records online through the registrars' site. Court rulings are published by the judiciary's CENDOJ database and public tenders on the Public Sector Contracting Platform, but neither site could be opened for this list. Regions also run their own transparency portals and lobbying registers."
+}

@@ -1,0 +1,67 @@
+{
+  "country": "ARG",
+  "name": "Argentina",
+  "records": [
+    {
+      "id": "ARG-igj",
+      "title": "Inspección General de Justicia (Companies Registry for Buenos Aires City)",
+      "what_it_shows": "The office that registers and oversees companies based in the City of Buenos Aires, including their founding papers and directors.",
+      "how_to_use": "Open the services and procedures (trámites) section to ask for information about a company registered in Buenos Aires City.",
+      "url": "https://www.argentina.gob.ar/justicia/igj",
+      "level": "state-province",
+      "keeper": "Inspección General de Justicia, Ministry of Justice",
+      "situations": ["B019", "E070"],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ARG-cnv",
+      "title": "National Securities Commission (CNV) and its Financial Information Highway (AIF)",
+      "what_it_shows": "Filings by listed companies, including material events (hechos relevantes) such as a big purchase of shares.",
+      "how_to_use": "Open the AIF or Hechos Relevantes link, search the company, and read its latest notices.",
+      "url": "https://www.argentina.gob.ar/cnv",
+      "level": "national",
+      "keeper": "National Securities Commission (CNV), Ministry of Economy",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ARG-competition-authority",
+      "title": "National Competition Authority Economic Concentrations",
+      "what_it_shows": "Mergers and takeovers reviewed by Argentina's competition authority and its decisions, such as approvals with conditions.",
+      "how_to_use": "Open the Concentraciones económicas section and search the news or decisions for the company names.",
+      "url": "https://www.argentina.gob.ar/defensadelacompetencia",
+      "level": "national",
+      "keeper": "National Competition Authority (Autoridad Nacional de la Competencia)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ARG-anticorruption-office",
+      "title": "Anti-Corruption Office and Officials' Sworn Declarations",
+      "what_it_shows": "The national anti-corruption office and the asset declarations that public officials must file.",
+      "how_to_use": "Under Servicios, open the link to the officials' declarations (declaraciones juradas) and search an official's name.",
+      "url": "https://www.argentina.gob.ar/anticorrupcion",
+      "level": "national",
+      "keeper": "Anti-Corruption Office (Oficina Anticorrupción)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ARG-comprar",
+      "title": "COMPR.AR National Electronic Procurement Portal",
+      "what_it_shows": "National government purchases and tenders, registered suppliers, and suppliers that were sanctioned.",
+      "how_to_use": "Search purchase processes by keyword or buyer to see who took part and who won, or check the sanctions list for a company.",
+      "url": "https://comprar.gob.ar/",
+      "level": "national",
+      "keeper": "National Procurement Office (Oficina Nacional de Contrataciones)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Property records are kept by each province's property registry (Registro de la Propiedad Inmueble), and companies outside Buenos Aires City are registered by provincial offices. The national electoral court's donor search could not be opened for this list. Court records are searched on each court's own website."
+}

@@ -1,0 +1,94 @@
+{
+  "country": "IRL",
+  "name": "Ireland",
+  "records": [
+    {
+      "id": "IRL-cro",
+      "title": "Companies Registration Office (CORE company search)",
+      "what_it_shows": "Public details of Irish companies, such as directors, address, status and filed documents.",
+      "how_to_use": "Open Company Search on CORE, type the company name, and view its details; some documents cost a small fee.",
+      "url": "https://cro.ie/",
+      "level": "national",
+      "keeper": "Companies Registration Office (Department of Enterprise, Tourism and Employment)",
+      "situations": [
+        "B019",
+        "E070"
+      ],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "IRL-landdirect",
+      "title": "landdirect.ie Land Registry Search",
+      "what_it_shows": "The Land Registry map and title documents (folios) showing who owns a registered property and any charges on it.",
+      "how_to_use": "Use guest access, find the property on the map, and pay to download its folio, which names the owner.",
+      "url": "https://www.landdirect.ie/",
+      "level": "national",
+      "keeper": "Tailte Éireann",
+      "situations": [
+        "B019"
+      ],
+      "free": false,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "IRL-rtb",
+      "title": "Residential Tenancies Board Register and Dispute Outcomes",
+      "what_it_shows": "Whether a rented home is registered, plus outcomes of disputes and enforcement action against landlords.",
+      "how_to_use": "Use Check the Register to look up an address, or open Dispute outcomes and orders and search a landlord's name.",
+      "url": "https://www.rtb.ie/",
+      "level": "national",
+      "keeper": "Residential Tenancies Board",
+      "situations": [
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "IRL-sipo",
+      "title": "Standards in Public Office Commission",
+      "what_it_shows": "Reports on political donations, election spending and the ethics rules that public officials and politicians must follow.",
+      "how_to_use": "Open the sections on political donations or ethics to read published donation statements and reports.",
+      "url": "https://www.sipo.ie/",
+      "level": "national",
+      "keeper": "Standards in Public Office Commission (Standards Commission)",
+      "situations": [
+        "J166"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "IRL-lobbying-register",
+      "title": "Register of Lobbying",
+      "what_it_shows": "Who lobbies public officials in Ireland, which officials they contacted and what it was about.",
+      "how_to_use": "Search a company or group name and open its returns to see who it lobbied and on which issue.",
+      "url": "https://www.lobbying.ie/",
+      "level": "national",
+      "keeper": "Standards in Public Office Commission",
+      "situations": [
+        "J166",
+        "B019",
+        "E070"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "IRL-etenders",
+      "title": "eTenders National Tendering Website",
+      "what_it_shows": "Public sector tenders in Ireland and, for many of them, the contract award notices.",
+      "how_to_use": "Search tenders by keyword or buyer, then open a finished tender to look for the award notice and winning supplier.",
+      "url": "https://www.etenders.gov.ie/",
+      "level": "national",
+      "keeper": "Office of Government Procurement, Government of Ireland",
+      "situations": [
+        "J166"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Some land in Ireland is not yet on the Land Registry and is recorded in the older Registry of Deeds. The beneficial-ownership register is no longer open to the general public after a 2022 EU court ruling. The competition regulator's (CCPC) merger notifications page and the Central Bank's shareholding notices could not be opened for this list; listed companies' major holdings notices are also on Euronext Dublin announcements."
+}

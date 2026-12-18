@@ -1,0 +1,95 @@
+{
+  "country": "BEL",
+  "name": "Belgium",
+  "records": [
+    {
+      "id": "BEL-fsma",
+      "title": "FSMA Financial Services and Markets Authority",
+      "what_it_shows": "Belgium's financial markets regulator, which publishes notices when investors cross set ownership levels in listed companies, plus managers' share trades.",
+      "how_to_use": "Use the site search for transparency notifications and the company name, or open Managers' transactions to see trades by company bosses.",
+      "url": "https://www.fsma.be/en",
+      "level": "national",
+      "keeper": "Financial Services and Markets Authority (FSMA)",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BEL-competition-authority",
+      "title": "Belgian Competition Authority Mergers and Decisions",
+      "what_it_shows": "Takeovers notified to Belgium's competition authority and its published decisions.",
+      "how_to_use": "Open the Mergers or Decisions section and look for the company names in recent notifications.",
+      "url": "https://www.belgiancompetition.be/en",
+      "level": "national",
+      "keeper": "Belgian Competition Authority",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BEL-eprocurement",
+      "title": "e-Procurement (publicprocurement.be)",
+      "what_it_shows": "The federal platform where Belgian public buyers publish tenders and award notices.",
+      "how_to_use": "Search the published notices by buyer or keyword and open award notices to see which company won.",
+      "url": "https://www.publicprocurement.be/",
+      "level": "national",
+      "keeper": "FPS Policy and Support (BOSA)",
+      "situations": [
+        "J166"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BEL-eu-merger-cases",
+      "title": "European Commission Competition Case Search (Mergers)",
+      "what_it_shows": "Large takeovers reviewed by the European Commission, with case numbers, dates and published decisions.",
+      "how_to_use": "Type the buyer or target company name in the search, keep the policy area set to mergers, and open the case to read the decision.",
+      "url": "https://competition-cases.ec.europa.eu/search?caseInstrument=M",
+      "level": "international",
+      "keeper": "European Commission, Directorate-General for Competition",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BEL-eu-ted",
+      "title": "TED (Tenders Electronic Daily)",
+      "what_it_shows": "Public tenders and contract award notices from across the EU, including Belgium, above set money limits.",
+      "how_to_use": "Search by country Belgium and a buyer or company name, then open contract award notices to see who won.",
+      "url": "https://ted.europa.eu/en/",
+      "level": "international",
+      "keeper": "Publications Office of the European Union",
+      "situations": [
+        "J166"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BEL-eu-transparency-register",
+      "title": "EU Transparency Register",
+      "what_it_shows": "Organisations and people who try to influence EU decision-making, with their interests and lobbying budgets.",
+      "how_to_use": "Search a company or group name to see what it lobbies the EU on and how much it spends.",
+      "url": "https://transparency-register.europa.eu/index_en",
+      "level": "international",
+      "keeper": "European Commission (with the European Parliament and Council)",
+      "situations": [
+        "J166",
+        "E070"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "The three EU-level records cover every EU country, not only Belgium. Property ownership records are kept by the land registry offices of the FPS Finance (General Administration of Patrimonial Documentation), and copies usually cost a fee. The company register (Crossroads Bank for Enterprises public search) and the Court of Audit's lists of officials' mandates and assets could not be opened for this list because they showed a human check. The beneficial-ownership (UBO) register is run by the FPS Finance and is not fully open to the public."
+}

@@ -1,0 +1,79 @@
+{
+  "country": "FRA",
+  "name": "France",
+  "records": [
+    {
+      "id": "FRA-data-inpi",
+      "title": "Data INPI Company Search (National Register of Companies)",
+      "what_it_shows": "Official details of French companies from the National Register of Companies, with a separate section on beneficial owners.",
+      "how_to_use": "Choose Entreprises, type the company name or SIREN number, and open its record; beneficial owner details may need you to show a legitimate interest.",
+      "url": "https://data.inpi.fr/",
+      "level": "national",
+      "keeper": "National Institute of Industrial Property (INPI)",
+      "situations": ["B019", "E070"],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "FRA-amf-bdif",
+      "title": "AMF Database of Decisions and Financial Information (BDIF)",
+      "what_it_shows": "Documents from listed companies and the regulator, including notices when an investor's stake crosses set levels (franchissements de seuils).",
+      "how_to_use": "Open BDIF from the AMF home page, search the listed company, and filter for threshold crossing declarations.",
+      "url": "https://www.amf-france.org/fr",
+      "level": "national",
+      "keeper": "Financial Markets Authority (AMF)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "FRA-competition-authority",
+      "title": "Autorité de la concurrence Merger Control Decisions",
+      "what_it_shows": "Takeovers that France's competition authority is reviewing now and its past merger decisions.",
+      "how_to_use": "Open the merger control section, then search the list of decisions or mergers under review for the company names.",
+      "url": "https://www.autoritedelaconcurrence.fr/fr",
+      "level": "national",
+      "keeper": "French Competition Authority (Autorité de la concurrence)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "FRA-hatvp",
+      "title": "HATVP Officials' Declarations and Lobby Register",
+      "what_it_shows": "Interest and asset declarations of top officials and elected people, plus the register of groups that lobby them.",
+      "how_to_use": "Use the declarations search to look up an official's name, or the lobby register (répertoire des représentants d'intérêts) to look up a company.",
+      "url": "https://www.hatvp.fr/",
+      "level": "national",
+      "keeper": "High Authority for Transparency in Public Life (HATVP)",
+      "situations": ["J166", "B019", "E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "FRA-judilibre",
+      "title": "Judilibre Court Decisions Search",
+      "what_it_shows": "Published court rulings, including criminal cases about corruption and fraud.",
+      "how_to_use": "Type keywords such as corruption plus a company name, then filter by court or date.",
+      "url": "https://www.courdecassation.fr/acces-rapide-judilibre",
+      "level": "national",
+      "keeper": "Court of Cassation (Cour de cassation)",
+      "situations": ["J166", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "FRA-boamp",
+      "title": "BOAMP Official Bulletin of Public Procurement Notices",
+      "what_it_shows": "Official notices for public contracts in France.",
+      "how_to_use": "Use Rechercher un marché public and search a buyer, company or keyword to find tender and award notices.",
+      "url": "https://www.boamp.fr/",
+      "level": "national",
+      "keeper": "Directorate of Legal and Administrative Information (DILA)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Property ownership records are kept by local land publication offices (services de la publicité foncière) of the tax administration, and you must ask for them, usually for a fee. The government company directory annuaire-entreprises.data.gouv.fr could not be opened for this list. Party donation accounts are checked by the CNCCFP, which was not opened here."
+}

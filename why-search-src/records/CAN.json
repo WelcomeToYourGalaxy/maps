@@ -1,0 +1,67 @@
+{
+  "country": "CAN",
+  "name": "Canada",
+  "records": [
+    {
+      "id": "CAN-corporations-canada",
+      "title": "Corporations Canada Search for a Federal Corporation",
+      "what_it_shows": "Details of companies set up under federal law, such as their status, address and directors.",
+      "how_to_use": "Type the company name or number, then open the result to see its directors and filings.",
+      "url": "https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html",
+      "level": "national",
+      "keeper": "Corporations Canada, Innovation, Science and Economic Development Canada",
+      "situations": ["B019", "E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "CAN-competition-bureau-mergers",
+      "title": "Competition Bureau Mergers and Acquisitions",
+      "what_it_shows": "How the Competition Bureau reviews takeovers, with a weekly report of merger reviews started and finished.",
+      "how_to_use": "Open the report of merger reviews and look for the buyer or target company name.",
+      "url": "https://competition-bureau.canada.ca/en/mergers-and-acquisitions",
+      "level": "national",
+      "keeper": "Competition Bureau Canada",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "CAN-elections-financial-returns",
+      "title": "Elections Canada Search for Financial Returns",
+      "what_it_shows": "Money reports filed by federal parties, candidates and riding associations, which list the donations they got.",
+      "how_to_use": "Choose a party or candidate and an election, then open the financial return to read its list of contributions.",
+      "url": "https://www.elections.ca/WPAPPS/WPF/EN/Home/Index",
+      "level": "national",
+      "keeper": "Elections Canada",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "CAN-lobbying-registry",
+      "title": "Registry of Lobbyists",
+      "what_it_shows": "Who is lobbying the federal government, for which client, on which topics, and which officials they met.",
+      "how_to_use": "Pick English, go to the Registry, and search a company or lobbyist name to see registrations and meeting reports.",
+      "url": "https://lobbycanada.gc.ca/",
+      "level": "national",
+      "keeper": "Office of the Commissioner of Lobbying of Canada",
+      "situations": ["J166", "E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "CAN-canadabuys",
+      "title": "CanadaBuys",
+      "what_it_shows": "Federal government tenders and links to procurement and contract data.",
+      "how_to_use": "Search tender notices by keyword, or open Procurement and contracting data to look up which companies won contracts.",
+      "url": "https://canadabuys.canada.ca/en",
+      "level": "national",
+      "keeper": "Public Services and Procurement Canada",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Land titles, most company registers, tenant boards and eviction hearings are run by each province or territory, so search your province's own land registry and landlord-tenant board. Shareholding filings for listed companies are on SEDAR+, run by the Canadian Securities Administrators, but that site could not be opened for this list. Many companies are registered by provinces, not federally."
+}
