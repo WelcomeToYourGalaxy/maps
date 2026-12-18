@@ -15,6 +15,80 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 18 December 2026 — backlog pass: open decisions settled, outcomes applied, patterns at 99%
+
+The owner asked for everything outstanding to be finished. The decisions below were taken on that
+instruction; each is reversible and the retired records keep their full text in `removed_records.json`.
+
+**Rulings 24 to 28.**
+- **24 — ruling 15's scope.** It covers a company paying for advantage inside another private company. A
+  crime group, state or movement placing or recruiting people inside a private company stays in scope
+  (`crime_inside_companies`). The five held port records pass. Written into BRIEF11 under ruling 15. The
+  Catania EST "test case" had in fact been written in round 11; it now carries the October 2026 convictions.
+- **25 — state banks.** A state-owned bank stays `bk: finance` (BRIEF5). The Libya and Yemen bank takeovers
+  are writable as `finance`, but `finance` is over target (+0.6), so they stay leads until it is under.
+- **26 — acquittals on the facts** stay on the map as `status: acquitted`, `lik: contested`, as the 45 held do.
+- **27 — mayors and other local executives stay `legis`** (BRIEF5's "local office"; 172 held). Ruling 21's
+  `cabinet` is for regional executives only: governors, state premiers, chief ministers, regional presidents.
+- **28 — a record whose text names no body reached fails ruling 11 and is retired**, and so is a roll-up of
+  cases the map holds country by country. Applied to the eight sector-label records flagged on 18 November.
+- **Country concentration** (flagged since round 12): no ruling on the metric, which ignores country. Brief
+  agents to keep any one country under half of a round's records in a single cell.
+
+**Retired (9):** Ontario trucking, CJNG tequila and petrol firms, the airport ground-staff and football-club
+pattern records, the Glencore roll-up, two of the three Carbono Oculto records, the NNPC/MT Ostria record
+(same shape as the round-36 Eskom fails: the co-accused alone are not an outside group, and the inspector
+worked for a contractor), and the duplicate McKinsey Africa record dated 2024 (its two benchmark items now
+point at the 2012 record).
+
+**Recoded or rewritten:** the third Carbono Oculto record now names its body (Reag Investimentos, whose
+directors GAECO charged in October 2025); Gacanin moved from UAE/`company` to Bosnia/`security`, `probable`;
+Wienand `y` 1996 to 1971 and `lik` to `probable` (the court found intelligence work only from 1976, after he
+left the Bundestag); Sasson report `faith` to `movement`; two FARC records `crime` to `movement`; Mone `legis`
+to `cabinet` (the Department of Health awarded the contracts); Odesa Port Plant `y` to 2015 and convicted
+(April 2026 plea agreement); the VOG Aero Jet 2016 diesel record `y` to 2016.
+
+**Later outcomes applied (11):** al-Hayeb (sentence commuted to 10 years in 2010, released); the Clube cartel record's Duque line (four
+convictions, held since August 2024, annulment vote suspended November 2025); Jurong (the shipyard group's
+operator sentenced to 19 years 4 months, February 2020); Eletronuclear (Othon's 43 years cut to 4 years 10
+months in 2022; acquitted in the civil improbity action, November 2025); Odesa Port Plant; Kwinana (charged
+November 2024); McKinsey (South African case resolved by C-ADR, R1.1bn, December 2024); Swifambo (no
+prosecution; Open Secrets litigation, May 2025); Tegeta (convicted 9 October 2026 over the rehabilitation
+trusts, sentencing postponed); the DRDP Timiș party-jobs file (sent to trial; returned to DNA in June 2022);
+Catania EST.
+
+**New records (4):** three of the "four more Transpetro charges" round 39 named — Galvão Engenharia (2010),
+the Estre group (2008–2014) and the Mauá/Ilha shipyards (2008) — and the Colima and Villa de Álvarez police
+passing information to the CJNG (six sentenced). The fourth Transpetro charge, Noroil, is already inside the
+held Viken record. The Sete Brasil strand is the held Jurong and Keppel records. `findheld.py` caught both;
+run it before writing anything, as the 12 November note says.
+
+**Not recovered.** The round-39 and round-40 work folders are gone, so the banked outcome notes were rebuilt
+from this file's list. Not traced: the Brașov heating finals (a January 2025 plea case for the same director,
+P.A.C. and a hospital heating contract, may be a new record), Rovinari's Techno Montaj outcome, the Taiwan
+arcade and Ukrainian transformer items (the notes do not say which record), and the CNAIR Timișoara
+limitation ruling.
+
+**Patterns: 90.8% to 99.1%.** `kickbacks_contracts_laws` now selects every `corp` case into a government
+body plus its curated titles (1,597 cases, 155 countries; the summary's "about 60 countries" was stale).
+`crime_inside_companies` selects every `crime → company` case minus 32 single buyers, and its prose was
+rewritten: it still described the retired Ontario, Spanish airport and PCC fuel records. 56 orphans in other
+cells were assigned by hand (Taiwan and US espionage to `spies_recruited_today`, Bundestag and Cold War
+agents to `soviet_bloc_agents_west`, foreign officers commanding other states' forces to
+`foreign_state_nets`, Haftar's banks to `militias_extremists_inside`, OceanBank and state-bank credit to
+kickbacks). Eight stale curated titles repointed. 38 orphans remain, all in `pattern_orphans.json`.
+
+**Writeups fixed for retired records:** Brazil (PCC holdings), Spain (airport staff), UAE (Dubai free-zone
+firms). Switzerland's "traders based here" line is still true through the country records of Swiss firms.
+
+**For the owner — not decided here.** 32 held `crime → company` records are a patient, student, family or
+job-seeker paying a doctor, examiner or manager (mostly Romanian DNA releases). No outside group places
+anyone, so they sit in no pattern. Whether they pass the test at all is a scope question, not a coding one.
+
+**What remains outstanding is the standing goal**: shape deviation 8.8 against 5.0, about 2,290 more cases
+at recent pace (roughly 17 rounds of 130). Over-represented `exec`, `intl`, `finance` and `lodge` only shrink
+as the map grows.
+
 ## 10 December 2026, later — named-on-a-list layer, a new pattern, five freed cases, round 41
 
 **"Named on a list" layer (owner approved).** `data/lists.json`, drawn as hollow rings at each listed
