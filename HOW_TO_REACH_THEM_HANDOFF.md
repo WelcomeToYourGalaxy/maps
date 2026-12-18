@@ -200,6 +200,133 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 0000000000000. Round thirty-five: veto and initiative clauses, read one by one
+
+**Asked:** continue round thirty-four's list. This round is step 1, the
+veto and initiative clauses.
+
+**`tools/govprofile/clause_reads.py`** is new. It records, per country,
+what the constitution's own clause says, read from the full text in the
+build cache (`.cache/cp/html/`, rebuilt by `build_govprofile.py`), with the
+article and, where the answer is no or unusual, a note saying why. A
+reading overrides the automatic Constitute tag; countries not in the file
+keep the automatic result. Fields: `veto`, `vart` (article), `ovr` (the
+vote needed to overturn, written to follow "with "), `vby: 'hog'` (the head
+of government holds it), `vtext` (a sentence replacing the usual one),
+`ini`, `inin`, `iart`, `note`. 101 countries are in it.
+
+What was read:
+
+- **Round thirty-four's 34 untagged vetoes.** 29 confirmed, each with its
+  override vote. Ireland and Singapore have no general veto (Ireland's
+  President refers bills to the Supreme Court or the people; Singapore's
+  can refuse only bills touching the reserves or the President's own
+  powers). Cyprus stays in `NOVETO`. Sudan and Guinea-Bissau are read but
+  left unset: no legislature is sitting.
+- **The 39 tagged vetoes with no override vote.** All read. 31 now carry
+  the vote, worded in full ("a majority of all members", "a two-thirds vote
+  of the members present, with more than half of all members attending").
+  Across the round, eleven countries need only the same simple majority
+  again, which the page now says, so a reader can see that veto is only a
+  delay. Tonga's King can
+  block a law until the next session; that has its own sentence (`vtext`).
+  Haiti, Yemen, Afghanistan, Madagascar, Niger, Eswatini and Laos are read
+  and left unset (no sitting legislature, military rule, or a class the
+  page already describes differently).
+- **The 23 untagged initiative candidates.** 7 are citizens' initiatives:
+  Austria (100,000 voters, Art 41), Belarus (50,000, Art 99), Romania
+  (100,000 spread over a quarter of counties, Art 74), Albania (20,000, Art
+  81), Georgia (25,000, Art 45), Armenia (50,000, Art 109) and Kyrgyzstan
+  (10,000, Art 85). The other 16 give the right to propose laws only to
+  officials and bodies; Cape Verde's 30,000 can ask for a referendum, which
+  is not a proposal to the legislature.
+- **18 presidential and semi-presidential countries the screen missed**
+  (found by listing those classes with no veto). 11 confirmed, among them
+  France, Nigeria, Tanzania, Zambia, Zimbabwe, Namibia and Taiwan (where
+  the Executive Yuan asks for reconsideration, with the President's
+  approval). Indonesia and Sri Lanka have none. Suriname's text requires
+  the President's approval without saying how a refusal works; left unset.
+  **Chad, the Central African Republic and Gabon have no current
+  constitution in the Constitute cache** (2023, 2023, 2024 texts); they
+  need another source.
+
+The 22 overrides read in round thirty-three (`FRAC_OK`) are rewritten into
+the same full wording. "Absolute majority" is gone from the page: the five
+countries that used it now say what it counts (four count all members;
+Paraguay's clause does not say, so it reads "a majority in each chamber").
+
+**Page fixes found while testing:**
+
+- The veto sentence printed "with a absolute majority". It now prints
+  `'with ' + f.override`.
+- It always named the head of state. Togo's 2024 constitution gives the
+  veto to the President of the Council (`vby: 'hog'`), and the profile
+  paragraph there now says the head of government signs laws.
+- No veto line where `gpSitting(P)` is false (Kuwait while its Assembly is
+  suspended).
+- Parliamentary countries with a real presidential veto no longer say "The
+  head of state is not the office to persuade"; they say that office
+  matters once a bill has passed.
+- Monarchies of class `exec-mon` (Kuwait, Tonga, Bahrain, Morocco, Jordan,
+  Monaco, Liechtenstein) said "the king leads the government, and the
+  presidential signature...". They now name both heads correctly.
+- A double space before "Until somebody with that right agrees..." when a
+  country has no initiative.
+
+Tested by running `kindText` from the page in Node over all 202 countries
+for the head of government and member texts: no errors, no "undefined",
+no doubled articles.
+
+**Completeness, government profiles**
+
+| Field | Round 34 | Round 35 |
+| --- | ---: | ---: |
+| Own overview | 202 of 202 | 202 of 202 (100%) |
+| of which written by hand | 49 | 49 |
+| Constitution clauses as evidence | 188 | 188 of 202 (93%) |
+| Legislature named, or stated as not sitting | 193 | 193 of 202 (96%) |
+| Veto rule (positive evidence only) | 62 | **102 of 202 (50%)** |
+| Override vote read from the clause | 23 | **91 of 202 (45%)** |
+| Citizens' initiative (positive evidence only) | 32 | **39 of 202 (19%)** |
+| Courts | 190 | 190 of 202 (94%) |
+| Chamber list current | 202 | 202 of 202 (100%) |
+
+Head of state or government and regional divisions are unchanged from
+round thirty-four (the rebuilt file matches the old one on both).
+
+Of the 102 vetoes, 11 have no override wording. Six are Haiti, Yemen,
+Afghanistan, Madagascar, Niger and Eswatini, where the page does not show a
+veto at all (no sitting legislature, military rule, or absolute monarchy).
+France, Djibouti, Equatorial Guinea, Morocco and São Tomé set no special
+majority in the clause, so the page says only "by passing it again".
+
+**The Wikidata census** (`tools/completeness.py`) was refused at the start
+and the end of the round (QLever 429 both times), for the second round
+running. Nothing this round touched the website, email or telephone
+fields, so no figures are given and none are copied forward. It needs to
+run from the MacBook: `python3 -I tools/completeness.py` in the maps
+folder, then `--record 35`.
+
+**Next**
+
+1. **Close out step 1** — under half a round. Chad, the Central African
+   Republic and Gabon from their current texts (Constitute will add them
+   in time; otherwise the official gazette). Re-read the 32 initiatives
+   that were tagged automatically: they passed a test for citizens' words
+   in the clause, but nobody has read whether the citizens propose a law
+   or only ask for a referendum, which Cape Verde showed is a real
+   difference. The 100 countries with no veto recorded are mostly
+   parliamentary systems where the head of state signs by convention; a
+   screen over the parliamentary class, like the one this round ran over
+   the presidential class, would confirm that.
+2. **Subnational heads** (governors and mayors, elected or appointed, per
+   country) — one to two rounds, unchanged from round thirty-four.
+3. **Deploy and audit** — part of each round.
+
+**Total: two to three more rounds** for round thirty-three's list.
+
+---
+
 ## 000000000000. Round thirty-four: Kazakhstan, the Saudi council, browse mode
 
 **Asked:** continue the five steps left by round thirty-three, and say how

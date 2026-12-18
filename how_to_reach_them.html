@@ -5445,7 +5445,7 @@ function kindText(k, part){
     else if(parl) t='In '+N+' a bill can be introduced by any member of '+leg+' or by the government, and most of the bills that pass are the government’s.';
     else if(cls==='dir') t='In '+N+' bills come mainly from the Federal Council, and members of either chamber can propose them too.';
     else t='In '+N+' a bill is introduced by a member of '+leg+' or, where the constitution allows, by the government.';
-    return t+' '+gpCitizens(P)+' Until somebody with that right agrees to carry it, what you have is a proposal.';
+    return [t,gpCitizens(P),'Until somebody with that right agrees to carry it, what you have is a proposal.'].filter(Boolean).join(' ');
   }
   if(k==='leg/member' && part==='rel'){
     if(!gpSitting(P)) return '';
@@ -5471,15 +5471,22 @@ function kindText(k, part){
     if(cls==='dir') return 'There is no single head of government: the seven members of the Federal Council govern together.';
     if(parl) return capF(hog)+' leads the government, which drafts most of the bills that pass. '+capF(cos)+' is head of state and signs laws.';
     if(cls==='semi') return capF(cos)+' is head of state and signs laws; '+hog+' leads the government day to day.';
-    return capF(cos)+' leads the government, and the presidential signature is what turns a passed bill into law.';
+    if(cls==='exec-mon') return capF(cos)+' is head of state and must approve every law; '+hog.replace(/ crown prince$/,'')+' leads the government.';
+    return capF(cos)+' leads the government, and '+(/president/.test(cos)?'the presidential signature':poss(cos)+' signature')+' is what turns a passed bill into law.';
   }
   if(k==='exec/head' && part==='rel'){
     if(cls==='abs-mon') return 'There is no separate signing step to lobby: laws are made by '+lm+'.';
     if(cls==='party') return 'Laws passed by '+leg+' are promulgated by '+cos+'. The decision has been taken before the vote, by the leadership of the '+(f.party||'ruling party')+'.';
     if(cls==='mil' || cls==='theo') return lm ? 'At present the law is made by '+lm+'.' : null;
     const ISO=Object.keys(GOVP.c).find(x=>GOVP.c[x]===P);
-    if(f.veto) return 'Two steps make a law, not one: the legislature passes it and '+cos+' signs it. In '+N+' '+cos+
-      ' can send a bill back instead (a veto), and the legislature can overturn that by passing it again'+(f.override?' with a '+f.override+(/majority/.test(f.override)?'':' vote'):'')+'.';
+    if(f.veto && gpSitting(P)){
+      /* f.override is written to follow "with " (tools/govprofile/clause_reads.py); f.vby 'hog' means the
+         head of government holds the veto; f.vtext replaces the sentence where the usual one would be wrong */
+      const who=f.vby==='hog'?'the head of government':cos;
+      if(f.vtext) return 'Two steps make a law, not one: the legislature passes it and '+who+' signs it. '+f.vtext;
+      return 'Two steps make a law, not one: the legislature passes it and '+who+' signs it. In '+N+' '+who+
+        ' can send a bill back instead (a veto), and the legislature can overturn that by passing it again'+(f.override?' with '+f.override:'')+'.';
+    }
     if(['GBR','CAN','AUS','NZL','JAM','BHS','BLZ','ATG','GRD','KNA','LCA','VCT','PNG','SLB','TUV','DNK','NLD','BEL','LUX','ESP','NOR'].indexOf(ISO)>=0)
       return 'Two steps make a law: the legislature passes it and the head of state gives formal assent, which by convention is not refused. The decision that matters is the government’s: '+hog+' decides which bills go forward, and with a majority behind them they usually pass.';
     if(ISO==='SWE') return 'In Sweden the government, not the King, signs laws into force once the Riksdag has passed them. '+capF(hog)+' decides which bills go forward.';
@@ -5516,9 +5523,9 @@ function kindWhen(k){
     if(cls==='abs-mon' || /decree/.test(f.lawmaker||'')) return 'This is where the law is decided in '+N+': a request for a new law or a change to one is decided by '+f.lawmaker+'. Petitions and correspondence go to this office and to the ministry that covers your subject, which prepares the drafts.';
     if(cls==='party') return 'The decisions that matter in '+N+' are taken by the leadership of the '+(f.party||'ruling party')+', and the state offices carry them out. Proposals go to the ministry that covers your subject, which drafts the laws.';
     if(cls==='mil') return N+' has no elected national government at present; '+(f.lawmaker||'the transitional authorities')+' decide. Proposals go to the ministry that covers your subject.';
-    if(cls==='parl'||cls==='realm'||cls==='parl-mon') return 'Contact the head of government\u2019s office, or the minister for your subject, to get a proposal into the government\u2019s programme: in '+N+' most bills that pass are the government\u2019s. The head of state is not the office to persuade.';
+    if(cls==='parl'||cls==='realm'||cls==='parl-mon') return 'Contact the head of government\u2019s office, or the minister for your subject, to get a proposal into the government\u2019s programme: in '+N+' most bills that pass are the government\u2019s. '+((f.veto&&gpSitting(P))?'The head of state can send a passed bill back (a veto), so that office matters once a bill has passed, not before.':'The head of state is not the office to persuade.');
     if(cls==='dir') return 'Contact the member of the Federal Council whose department covers your subject.';
-    if(f.veto) return 'Contact this office to have a bill signed or vetoed once it has passed, or to have the government propose one.';
+    if(f.veto && gpSitting(P)) return 'Contact this office to have a bill signed or vetoed once it has passed, or to have the government propose one.';
     return 'Contact this office to have a bill signed once it has passed, or to have the government propose one.';
   }
   if(k==='leg/member' && (f.legislature==='appointed' || f.legislature==='indirect' || !gpSitting(P) || cls==='party' || f.legpower==='advisory'))
