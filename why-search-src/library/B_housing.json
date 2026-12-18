@@ -1,0 +1,860 @@
+{
+  "domain": "B",
+  "name": "Housing and land",
+  "situations": [
+    {
+      "id": "B019",
+      "number": 19,
+      "domain": "B",
+      "draft_number": 19,
+      "title": "A large company or fund buying many homes in one area",
+      "status": "built",
+      "plain_summary": "A big company, investment fund or landlord firm is buying lots of houses in one neighborhood or town, often to rent them out. The reasons range from normal rental demand and tax setups to documented rent rises, hidden fees, and suspicions about rent coordination or hidden owners.",
+      "search_phrases": [
+        "a big company is buying up all the houses on my street",
+        "every house near me is owned by an investment firm now",
+        "why are companies buying all the houses",
+        "why is blackstone buying houses",
+        "why are investors buying up homes in my neighborhood",
+        "wall street landlords buying houses",
+        "corporate landlord bought my house",
+        "hedge funds buying houses near me",
+        "why is everything for rent not for sale",
+        "private equity buying homes",
+        "all the houses on my road are owned by one company",
+        "why are funds buying up houses uk",
+        "vulture funds buying homes ireland",
+        "fondos buitre comprando pisos",
+        "investment company bought the whole estate",
+        "why are there so many rental houses in my area",
+        "who owns all these houses llc",
+        "my landlord is a huge company",
+        "invitation homes bought my street",
+        "is it legal for companies to buy all the houses",
+        "why is my rent going up after a company bought the house",
+        "corporations buying single family homes",
+        "why are institutional investors buying homes",
+        "big landlord company owns the whole neighborhood",
+        "companies buying houses with cash and renting them out"
+      ],
+      "actors": [
+        "institutional investor or fund",
+        "single-family rental company",
+        "real estate investment trust (REIT/SOCIMI)",
+        "private equity firm",
+        "property management company",
+        "rent-pricing software company",
+        "tenants",
+        "first-time buyers",
+        "city or public housing company",
+        "national regulator",
+        "state or provincial attorney general",
+        "courts",
+        "national parliament"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "legislative",
+        "executive"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "city-municipal"
+      ],
+      "reasons": [
+        {
+          "id": "B019-r1",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Many families want to rent a house instead of an apartment, and some companies run a business of owning and renting out houses.",
+          "how_it_works": "Some households cannot or do not want to buy, but still want a yard or room for kids, and in some areas there are no apartments nearby. Companies buy houses, rent them out, and collect the rent. The St. Louis Fed found investors made a record 30% of single-family home purchases in the first half of 2025, but most of those were small 'mom and pop' investors, not big firms. In five Canadian provinces, 15.6% of houses were used as investments in 2020.",
+          "cases": [
+            {
+              "name": "Federal Reserve Bank of St. Louis analysis of single-family rentals",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "Researchers at the St. Louis Fed looked at who buys single-family homes to rent out and why people rent them. They found investors made 30% of single-family purchases in early 2025, and big institutional investors bought about one-fifth as many as small investors, mostly in the 20 largest metro areas.",
+              "outcome": "published analysis (no legal action)",
+              "flows": [],
+              "source_title": "The Role of Single-Family Rentals in the U.S. Housing Market",
+              "source_url": "https://www.stlouisfed.org/on-the-economy/2025/oct/role-single-family-rentals-us-housing-market",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Statistics Canada count of residential investors, 2020",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Ontario, Canada",
+              "lat": 50.0007,
+              "lon": -86.001,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national statistics agency",
+              "what_happened": "Statistics Canada counted who owns homes in five provinces. In 2020, 21.9% of owners were investors, and 15.6% of houses were used as investments; Ontario alone had 584,615 investment houses.",
+              "outcome": "published statistics (no legal action)",
+              "flows": [],
+              "source_title": "Residential real estate investors and investment properties in 2020",
+              "source_url": "https://www150.statcan.gc.ca/n1/pub/46-28-0001/2023001/article/00001-eng.htm",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Houses on the street have 'for rent' signs or a company's leasing sign instead of 'for sale' signs",
+            "New neighbors move in and out every year or two",
+            "Repair requests go through an app or call centre, not a local owner",
+            "Nearby areas have few apartment buildings, so families who rent need houses"
+          ]
+        },
+        {
+          "id": "B019-r2",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Big firms bought houses in bulk when prices were low after the 2008 crash, keep buying in the same metro areas because many homes close together are cheaper to run, and often use tax setups such as REITs (US) or SOCIMIs (Spain).",
+          "how_it_works": "After the 2007-2009 crisis, large investors bought foreclosed homes in bulk at auctions; by June 2022, 32 investors each owned more than 1,000 homes, nearly 450,000 in total, and GAO estimated investors held about 25% of single-family rentals in the Atlanta area. One company reported 80,807 homes in 17 markets at the end of 2018 and said that, as a REIT, the income it pays out to shareholders is generally not subject to federal income tax. Spain's SOCIMIs have paid 0% corporate tax since 2012. Lower costs and taxes make it easier to raise money and keep buying.",
+          "cases": [
+            {
+              "name": "GAO review of institutional investment in single-family homes",
+              "year": 2024,
+              "country": "USA",
+              "place": "Atlanta metro area, Georgia",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "congressional audit agency",
+              "what_happened": "The Government Accountability Office, which works for Congress, reviewed how big investors entered the single-family rental market after the 2008 crisis. It found about 25% of single-family rentals in the Atlanta area were held by these investors in 2022, the highest share of any metro, though it notes the shares may be overstated.",
+              "outcome": "report issued to Congress",
+              "flows": [],
+              "source_title": "Rental Housing: Information on Institutional Investment in Single-Family Homes (GAO-24-106643)",
+              "source_url": "https://www.gao.gov/assets/gao-24-106643.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Invitation Homes annual report (Form 10-K) for 2018: scale and REIT status",
+              "year": 2019,
+              "country": "USA",
+              "place": "Dallas, Texas (company headquarters)",
+              "lat": 32.7763,
+              "lon": -96.7969,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "single-family rental company",
+              "what_happened": "In its yearly SEC filing, Invitation Homes said it owned 80,807 homes in 17 markets, including Atlanta and Phoenix, and had bought homes at auctions, including foreclosure auctions. It also said it had elected REIT tax status, so net taxable income it pays out to stockholders is generally not subject to federal income tax.",
+              "outcome": "annual report filed with the SEC",
+              "flows": [],
+              "source_title": "Invitation Homes Inc. Form 10-K for fiscal year 2018",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1687229/000168722919000014/a123118ihinc10kdocument.htm",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Spain's SOCIMI property companies at 0% corporate tax",
+              "year": 2026,
+              "country": "ESP",
+              "place": "Spain",
+              "lat": 39.3261,
+              "lon": -4.838,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "property investment companies",
+              "what_happened": "Spain created SOCIMIs in 2009 after its housing crash and cut their corporate tax from 18% to 0% in 2012. By the end of 2025 there were 157 of them, worth over 31,000 million euros; most own offices, warehouses or shops, but some own homes.",
+              "outcome": "reported tax rule (no legal action)",
+              "flows": [],
+              "source_title": "Real estate companies that pay 0% corporate tax",
+              "source_url": "https://en.ara.cat/economy/real-estate-companies-that-pay-0-corporate-tax_1_5733149.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Several houses on the same street have the same company name on leases or signs",
+            "Homes were bought at foreclosure sales or in batches, which shows up in property records",
+            "The owner's name ends in 'REIT', 'Trust' or 'SOCIMI', or is listed on a stock exchange",
+            "The area is a fast-growing metro with many similar, mid-priced houses"
+          ]
+        },
+        {
+          "id": "B019-r3",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "When big investors buy many homes in one neighborhood, rents there can rise faster, including for homes they do not own.",
+          "how_it_works": "Studies by Federal Reserve researchers found investors raised rents about 60% more than average when they first bought a home, and investor-owned rents grew about 30% from 2013 to 2020 against about 20% for other rentals. After two large landlords merged, rents rose 0.51% more in neighborhoods where both owned homes, although crime there also fell 5.23%. Researchers point to market power and more frequent repricing as reasons. In Berlin, worry about big landlords led 57.6% of voters to back a 2021 plan to take over the homes of large housing companies.",
+          "cases": [
+            {
+              "name": "Philadelphia Fed study of investors, rents and neighborhood change",
+              "year": 2024,
+              "country": "USA",
+              "place": "Atlanta, Georgia (highest investor share in study)",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "Researchers found 'Wall Street' buy-to-rent investors went from almost no homes around 2010 to nearly 400,000 by 2021, with Atlanta the highest share at 3.03% of single-family rentals. Investors raised rents about 60% more than average when they bought, and a higher investor share on a block was linked to faster rent growth for all homes there.",
+              "outcome": "working paper published (observational study, no legal action)",
+              "flows": [],
+              "source_title": "Institutional Investors, Rents, and Neighborhood Change in the Single Family Residential Market (Philadelphia Fed WP 24-13)",
+              "source_url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/2024/wp24-13.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Peer-reviewed study of a corporate landlord merger",
+              "year": 2022,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers published in The Review of Financial Studies looked at neighborhoods where two merging landlords both owned homes. Rents there rose 0.51% more than elsewhere, while crime fell 5.23% the next year.",
+              "outcome": "peer-reviewed study published",
+              "flows": [],
+              "source_title": "Study: Wall Street's Home-Market Move Has Ups, Downs for Renters",
+              "source_url": "https://news.utdallas.edu/business-management/corporate-landlord-study-2022",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Berlin referendum on large housing companies",
+              "year": 2021,
+              "country": "DEU",
+              "place": "Berlin, Germany",
+              "lat": 52.5174,
+              "lon": 13.3951,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state election office",
+              "what_happened": "Berlin voters were asked whether the city-state's government should draft a law to socialize the homes of large housing companies. 57.6% of those voting said yes (1,035,950 votes) and 39.8% said no.",
+              "outcome": "the draft resolution was adopted; it asks for a law to be drafted and does not itself enact one",
+              "flows": [],
+              "source_title": "Volksentscheid 'Deutsche Wohnen & Co. enteignen' result press release",
+              "source_url": "https://www.berlin.de/wahlen/historie/volksbegehren-und-volksentscheide/deutsche-wohnen-und-co-enteignen/20211015.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Rents on your street went up sharply right after a company bought nearby homes",
+            "Many homes in the area are listed by the same few companies",
+            "Renewal offers come with big increases and little room to negotiate",
+            "Listings are reposted often with new prices"
+          ]
+        },
+        {
+          "id": "B019-r4",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Some large landlords file eviction cases more often than small landlords, which pushes tenants out.",
+          "how_it_works": "An eviction filing is a court case a landlord starts when rent is late; even if the tenant pays, the filing can stay on their record. In Fulton County, Georgia, a Federal Reserve study found large corporate owners (more than 15 single-family rentals) were 8% more likely than small landlords to file eviction notices. In 2015, more than 20% of renting households in the county got an eviction notice.",
+          "cases": [
+            {
+              "name": "Atlanta Fed study of corporate landlords and evictions",
+              "year": 2016,
+              "country": "USA",
+              "place": "Fulton County, Georgia",
+              "lat": 34.0581,
+              "lon": -84.2962,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "Researchers matched eviction filings to property owners in Fulton County. Large corporate owners of single-family rentals were 8% more likely to file eviction notices than small landlords.",
+              "outcome": "discussion paper published (no legal action)",
+              "flows": [],
+              "source_title": "Corporate Landlords, Institutional Investors, and Displacement (Atlanta Fed Discussion Paper 2016-4)",
+              "source_url": "https://www.atlantafed.org/community-development/publications/discussion-papers/2016/04-corporate-landlords-institutional-investors-and-displacement-2016-12-21",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Neighbors renting from the same company talk about eviction notices after one late payment",
+            "Court records show many eviction filings by one company in your area",
+            "Late fees and court filings come quickly after rent is due",
+            "Families on the street change often"
+          ]
+        },
+        {
+          "id": "B019-r5",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "IRL",
+              "status": "legal, but buying 10 or more houses in 12 months triggers a 10% stamp duty (apartments exempt)",
+              "source_url": "https://www.gov.ie/en/press-release/0b75f-minister-donohoe-announces-stamp-duty-measure-for-bulk-purchasers-for-homes"
+            },
+            {
+              "country": "NLD",
+              "status": "legal, but since 2022 municipalities may block investors from buying homes in chosen neighborhoods to rent out (about 70 have used it)",
+              "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/15/opkoopbescherming-wordt-gericht-op-leefbaarheid-in-wijken"
+            },
+            {
+              "country": "USA",
+              "status": "legal until the 2026 ROAD Act's ban takes effect (about January 2027) for for-profit investors controlling 350 or more single-family homes, with exceptions such as build-to-rent",
+              "source_url": "https://www.mayerbrown.com/en/insights/publications/2026/07/housing-legislation-banning-large-institutional-investors-from-purchasing-single-family-homes-becomes-law"
+            }
+          ],
+          "reason": "Big buyers with cash can outbid families, so fewer houses are left for first-time buyers, and some governments now limit or tax bulk buying.",
+          "how_it_works": "A fund can buy a whole new estate before families get a chance. Ireland said investors were buying most or all of estates near completion and in May 2021 added a 10% stamp duty on buying 10 or more houses in 12 months. The Netherlands let cities block investors from buying homes to rent out in some neighborhoods from 2022. In the US, a 2026 law bars for-profit investors that control 350 or more single-family homes from buying more, with exceptions.",
+          "cases": [
+            {
+              "name": "Ireland's 10% stamp duty on bulk house purchases",
+              "year": 2021,
+              "country": "IRL",
+              "place": "Ireland",
+              "lat": 52.8652,
+              "lon": -7.9795,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "finance ministry",
+              "what_happened": "Ireland's finance minister said institutional investors were buying up homes close to completion, which kept first-time buyers out. The Cabinet agreed a 10% stamp duty on buying 10 or more houses, counted over 12 months; apartments, councils and housing bodies were exempt.",
+              "outcome": "Cabinet agreed the measure; it was due for a Dáil vote and to take effect from 20 May once passed",
+              "flows": [],
+              "source_title": "Minister Donohoe announces Stamp Duty measure for bulk purchasers for homes",
+              "source_url": "https://www.gov.ie/en/press-release/0b75f-minister-donohoe-announces-stamp-duty-measure-for-bulk-purchasers-for-homes",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Dutch 'opkoopbescherming' (buy-up protection)",
+              "year": 2026,
+              "country": "NLD",
+              "place": "Netherlands",
+              "lat": 52.2499,
+              "lon": 5.5416,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national housing ministry",
+              "what_happened": "Since 2022, Dutch municipalities can stop investors buying homes in a neighborhood to rent them out; about 70 have used it. A 2026 review found it did not help first-time buyers much in the current market, and the minister plans to focus it on neighborhoods where liveability is under pressure.",
+              "outcome": "rules being revised; a bill is expected for consultation at the end of 2026",
+              "flows": [],
+              "source_title": "Opkoopbescherming wordt gericht op leefbaarheid in wijken",
+              "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/15/opkoopbescherming-wordt-gericht-op-leefbaarheid-in-wijken",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "US ROAD to Housing Act limit on large institutional investors",
+              "year": 2026,
+              "country": "USA",
+              "place": "Washington, D.C. (US Congress)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national parliament",
+              "what_happened": "Congress passed the 21st Century ROAD to Housing Act. It bars for-profit investors that control at least 350 single-family homes from buying more, with exceptions including build-to-rent, and does not force them to sell homes they already own.",
+              "outcome": "became law on July 11, 2026 without the president's signature",
+              "flows": [],
+              "source_title": "Housing legislation banning large institutional investors from purchasing single-family homes becomes law",
+              "source_url": "https://www.mayerbrown.com/en/insights/publications/2026/07/housing-legislation-banning-large-institutional-investors-from-purchasing-single-family-homes-becomes-law",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Whole new streets or estates are sold to one company before going on the open market",
+            "Families you know lose bidding wars to all-cash offers",
+            "Homes that sold are quickly listed for rent",
+            "Local news or council meetings discuss investor buying limits"
+          ]
+        },
+        {
+          "id": "B019-r6",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Some big landlords have been caught by regulators or courts charging hidden fees, keeping deposits unfairly, or overcharging tenants.",
+          "how_it_works": "With thousands of homes, small extra charges add up. The FTC said Invitation Homes left out fees that could reach more than $1,700 a year and returned 39.2% of deposit dollars between 2020 and 2022, against a 63.9% national average. Progress Residential and its owner Pretium agreed to pay $49.75 million over false prices, hidden fees and deposit deductions. These were caught through tenant complaints, company records and regulators comparing the company's numbers to normal rates.",
+          "cases": [
+            {
+              "name": "FTC v. Invitation Homes",
+              "year": 2024,
+              "country": "USA",
+              "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "single-family rental company",
+              "what_happened": "The FTC said the largest US single-family landlord hid mandatory fees, kept security deposits for normal wear and tear, and filed evictions against some tenants who had already moved out. It agreed to pay $48 million for refunds and to show full prices.",
+              "outcome": "agreed to a proposed settlement order",
+              "flows": [],
+              "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC and four states v. Progress Residential and Pretium Partners",
+              "year": 2026,
+              "country": "USA",
+              "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "single-family rental company and private equity owner",
+              "what_happened": "The FTC, Arizona, Colorado, Indiana and Utah said the nation's largest manager of single-family rentals advertised false prices, charged hidden fees, did not inspect homes before move-in, and made improper deposit deductions.",
+              "outcome": "will pay $49.75 million to settle charges brought by the Commission and four states",
+              "flows": [],
+              "source_title": "Progress Residential, LLC (FTC case page)",
+              "source_url": "https://www.ftc.gov/node/338879",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Berlin tenant v. GSW Immobilien (Vonovia group) over insurance costs",
+              "year": 2026,
+              "country": "DEU",
+              "place": "Schöneberg, Berlin",
+              "lat": 52.4822,
+              "lon": 13.3552,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "judicial",
+              "actor_type": "large housing company",
+              "what_happened": "A Berlin local court found that a Vonovia-owned landlord charged a tenant too much for building insurance in 2021-2023 (0.36 to 0.45 euros per square metre, against a Berlin average of 0.23), partly because the group policy covered risks like earthquakes and volcanoes. The tenant got about 500 euros back.",
+              "outcome": "court found the charges violated the duty of economic efficiency and awarded the tenant damages; the judgment is final",
+              "flows": [],
+              "source_title": "Amtsgericht Schöneberg streicht stark überhöhte Versicherungskosten (Berliner Mieterverein press release)",
+              "source_url": "https://www.berliner-mieterverein.de/presse/pressearchiv/amtsgericht-schoeneberg-streicht-stark-ueberhoehte-versicherungskosten.htm",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The rent in the ad is lower than what you end up paying once fees are added",
+            "Most of the security deposit is kept for normal wear and tear",
+            "Monthly bills include fees for things like 'smart home' or filters you did not ask for",
+            "Service charges are much higher than the local average"
+          ]
+        },
+        {
+          "id": "B019-r7",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Some big landlords have been held responsible for ignoring repairs or tenants' legal rights in the homes they bought.",
+          "how_it_works": "Owning hundreds of houses spread across a city can make repairs slow, and buying homes in bulk can skip over tenants' rights. In Minnesota, the attorney general said a Pretium-linked landlord under-maintained more than 600 homes, with lost heat, leaks and mold. In Madrid, Spain's Supreme Court said a Blackstone company had to honour tenants' right to buy their homes at the price it paid, about 68,000 euros each.",
+          "cases": [
+            {
+              "name": "Minnesota v. HavenBrook Homes, Pretium Partners and Progress Residential",
+              "year": 2024,
+              "country": "USA",
+              "place": "Minnesota",
+              "lat": 45.9897,
+              "lon": -94.6113,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "single-family rental companies and private equity owner",
+              "what_happened": "The Minnesota attorney general said the companies under-maintained over 600 single-family rental homes, with repeated loss of heat, leaks, mold, pests and no hot water. The settlement set up a $2.2 million restitution fund, forgave up to $1,987,015 in rent debt, and required timely repairs.",
+              "outcome": "settlement; the Attorney General 'has now secured a judgement'",
+              "flows": [],
+              "source_title": "Attorney General Ellison reaches landmark settlement with single-family rental-home landlords",
+              "source_url": "https://ag.state.mn.us/Office/Communications/2024/03/15_HavenBrookHomes.asp",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Madrid tenants v. Fidere (Blackstone) over right to buy",
+              "year": 2024,
+              "country": "ESP",
+              "place": "Madrid, Spain",
+              "lat": 40.4168,
+              "lon": -3.7035,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "investment fund's housing company",
+              "what_happened": "In 2013 Madrid's city housing company sold 1,860 social homes to Fidere, owned by Blackstone. Four tenants said their contracts let them buy their homes; the Supreme Court found Fidere had not shown it bought every unit in the building, so the tenants' right applied.",
+              "outcome": "the cassation appeal filed by Fidere is dismissed ('se desestima el recurso de casación interpuesto por Fidere')",
+              "flows": [],
+              "source_title": "El Supremo reconoce el derecho de compra a los inquilinos de los pisos de Madrid vendidos a Fidere",
+              "source_url": "https://www.idealista.com/news/node/821828",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Repair requests stay open for weeks, especially for heat or water",
+            "City inspectors have cited the same company at several addresses",
+            "A new owner ignores promises in your old lease",
+            "Tenants of one company form a group or go to the attorney general"
+          ]
+        },
+        {
+          "id": "B019-r8",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect big landlords quietly coordinate rents through shared pricing software; this has been alleged and settled in the US but not proven in court.",
+          "how_it_works": "Rent-setting software can use private data from many landlords to suggest prices. The US Justice Department alleged RealPage's software used rivals' nonpublic data and had features that limited price cuts; RealPage agreed to a proposed settlement without the release stating any admission. In Washington, D.C., two landlords paid $9.3 million to settle similar claims. Canada's Competition Bureau looked at the same kind of software and found it was not used widely enough to harm competition. Most of these cases involve apartment landlords rather than house landlords.",
+          "cases": [
+            {
+              "name": "United States v. RealPage",
+              "year": 2025,
+              "country": "USA",
+              "place": "Middle District of North Carolina",
+              "lat": 35.673,
+              "lon": -79.0393,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "rent-pricing software company",
+              "what_happened": "The Justice Department alleged RealPage's software set rents using landlords' nonpublic data and limited price cuts. RealPage agreed to stop using rivals' live data, remove those features and accept a court-appointed monitor.",
+              "outcome": "proposed settlement, which requires court approval",
+              "flows": [],
+              "source_title": "Justice Department Requires RealPage to End Sharing of Competitively Sensitive Information",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "District of Columbia v. JBG Smith and Mid-America Apartments",
+              "year": 2026,
+              "country": "USA",
+              "place": "Washington, D.C.",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "apartment landlords",
+              "what_happened": "The D.C. attorney general alleged the two landlords conspired with others to use RealPage software to inflate rents. JBG Smith (over 4,500 D.C. units) paid $8.1 million and MAA paid $1.2 million.",
+              "outcome": "settlement agreements; $9.3 million total",
+              "flows": [],
+              "source_title": "Attorney General Schwalb Secures $9.3 Million from Two DC Landlords in RealPage Price-Fixing Scheme",
+              "source_url": "https://oag.dc.gov/release/attorney-general-schwalb-secures-93-million-two-dc",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Canada Competition Bureau review of rent-pricing software",
+              "year": 2025,
+              "country": "CAN",
+              "place": "Canada",
+              "lat": 61.0667,
+              "lon": -107.9917,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "rent-pricing software companies",
+              "what_happened": "The Bureau investigated RealPage Canada and Yardi Canada software. It found landlords had not used these tools widely enough to substantially harm competition, and use dropped after late 2024.",
+              "outcome": "did not find sufficient evidence to conclude there has been an abuse of dominance",
+              "flows": [],
+              "source_title": "Competition Bureau concludes investigation into algorithmic pricing in the rental housing market",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2025/11/competition-bureau-concludes-investigation-into-algorithmic-pricing-in-the-rental-housing-market.html",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Rents at several different landlords nearby rise by similar amounts at the same time",
+            "Leasing staff say 'the system' sets the price and cannot be changed",
+            "Landlords leave homes empty rather than lower the rent",
+            "Your landlord is named in a lawsuit or settlement about pricing software"
+          ],
+          "rules_out": [
+            "Check whether your landlord is named in a government lawsuit or settlement over rent software (search the attorney general's or competition authority's site)",
+            "Similar rent rises can also come from high demand; compare with rents at small landlords nearby",
+            "A court ruling or admitted violation would confirm it; a settlement that denies wrongdoing does not",
+            "A regulator finding, like Canada's, that the tools were not widely used points away from it"
+          ]
+        },
+        {
+          "id": "B019-r9",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that hidden owners or dirty money are behind companies buying many homes; regulators have found this risk is real, but a shell company owner is not proof of crime.",
+          "how_it_works": "Homes can be bought through companies that do not name their real owner. In 2017, FinCEN said over 30% of home purchases reported under its cash-purchase orders involved an owner or buyer's representative who had been the subject of an earlier suspicious activity report. British Columbia's Cullen Commission found money laundering in real estate 'does, in fact, occur with some frequency', while also finding buying homes with physical cash 'is not prevalent' there. Most companies that buy through LLCs do so for ordinary legal and tax reasons.",
+          "cases": [
+            {
+              "name": "FinCEN real estate Geographic Targeting Orders",
+              "year": 2017,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "financial crimes regulator",
+              "what_happened": "FinCEN ordered title companies in some US cities to report who really owns companies making all-cash home purchases. It reported that over 30% of these deals involved a beneficial owner or buyer's representative already named in suspicious activity reports.",
+              "outcome": "advisory issued to the real estate industry",
+              "flows": [],
+              "source_title": "FinCEN Advisory FIN-2017-A003: Advisory to Financial Institutions and Real Estate Firms and Professionals",
+              "source_url": "https://www.fincen.gov/resources/advisories/fincen-advisory-fin-2017-a003",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Cullen Commission of Inquiry into Money Laundering in British Columbia",
+              "year": 2022,
+              "country": "CAN",
+              "place": "British Columbia, Canada",
+              "lat": 55.0013,
+              "lon": -125.0024,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial commission of inquiry",
+              "what_happened": "A public inquiry in British Columbia studied money laundering, including in real estate. It found real estate is used for laundering with some frequency, that unregistered beneficial interests in property 'are not easily traceable', and that cash purchases are not common.",
+              "outcome": "final report issued with recommendations",
+              "flows": [],
+              "source_title": "Commission of Inquiry into Money Laundering in British Columbia, Final Report, Part IV: The Real Estate Sector",
+              "source_url": "https://cullen-commission-prod.apps.silver.devops.gov.bc.ca/files/reports/CullenCommission-FinalReport-PartIV.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many homes on the street are owned by different LLCs with the same address or agent",
+            "Homes are bought with all cash and then sit empty",
+            "Nobody can find out who the real owner is",
+            "Property records show companies based in other countries"
+          ],
+          "rules_out": [
+            "Look up the owner in county or land-title records and the company registry to see if a real person or known firm is named",
+            "A known listed company or REIT as owner points to an ordinary business",
+            "Only a court conviction or regulator finding about that owner would confirm laundering",
+            "Homes that are rented out and maintained, not left empty, fit ordinary investment better"
+          ]
+        },
+        {
+          "id": "B019-r10",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect officials sold public homes to a fund too cheaply; in one well-known Madrid case an audit court first agreed, but higher courts later cleared the officials.",
+          "how_it_works": "Cities sometimes sell public housing to raise money during a crisis. In 2013, Madrid's housing company sold 1,860 social homes to Fidere, a Blackstone company. In 2018 Spain's Court of Auditors ordered former mayor Ana Botella and others to pay almost 26 million euros, finding a sale below value; in 2019 its appeals section reversed this because the sale went through a public tender, and in 2020 the Supreme Court confirmed the acquittal.",
+          "cases": [
+            {
+              "name": "Madrid EMVS sale of 1,860 social homes to Fidere (Blackstone)",
+              "year": 2020,
+              "country": "ESP",
+              "place": "Madrid, Spain",
+              "lat": 40.4168,
+              "lon": -3.7035,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city housing company officials and investment fund",
+              "what_happened": "Madrid's city housing company sold 1,860 social homes to Fidere in 2013. The Court of Auditors first ordered officials to pay almost 26 million euros, then reversed that finding, saying there was no gross negligence.",
+              "outcome": "Supreme Court rejected the cassation appeal, confirming the acquittal of Botella and her team",
+              "flows": [],
+              "source_title": "El Supremo absuelve a Ana Botella por la venta de 1.860 pisos sociales al fondo Blackstone",
+              "source_url": "https://www.idealista.com/news/node/783772",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A city or public housing agency sold many homes at once to one buyer",
+            "Tenants were not told or given a chance to buy first",
+            "The price per home looks far below local market prices",
+            "Opposition politicians or auditors question the sale"
+          ],
+          "rules_out": [
+            "Check whether the sale used a public tender with several bidders",
+            "Look for an audit or court ruling on the sale price; a final ruling is what confirms or clears it",
+            "Compare the price with valuations made at the time, not today's prices",
+            "In the Madrid case, the final courts found no gross negligence, so the suspicion was not proven"
+          ]
+        }
+      ],
+      "related": [
+        "B020",
+        "B023",
+        "B025",
+        "B026",
+        "B028",
+        "B032",
+        "B033"
+      ]
+    },
+    {
+      "id": "B020",
+      "number": 20,
+      "domain": "B",
+      "title": "Rents rising in step across different landlords",
+      "draft_number": 20,
+      "status": "stub"
+    },
+    {
+      "id": "B021",
+      "number": 21,
+      "domain": "B",
+      "title": "A landlord keeping apartments or storefronts empty",
+      "draft_number": 21,
+      "status": "stub"
+    },
+    {
+      "id": "B022",
+      "number": 22,
+      "domain": "B",
+      "title": "Tenants pushed out before renovations",
+      "draft_number": 22,
+      "status": "stub"
+    },
+    {
+      "id": "B023",
+      "number": 23,
+      "domain": "B",
+      "title": "A mobile home park bought and rents raised",
+      "draft_number": 23,
+      "status": "stub"
+    },
+    {
+      "id": "B024",
+      "number": 24,
+      "domain": "B",
+      "title": "A developer buying a whole block and pushing for rezoning",
+      "draft_number": 24,
+      "status": "stub"
+    },
+    {
+      "id": "B025",
+      "number": 25,
+      "domain": "B",
+      "title": "Land bought near a planned project before it is announced",
+      "draft_number": 25,
+      "status": "stub"
+    },
+    {
+      "id": "B026",
+      "number": 26,
+      "domain": "B",
+      "title": "Luxury property bought through shell companies",
+      "draft_number": 26,
+      "status": "stub",
+      "merged_from_draft": [
+        275
+      ]
+    },
+    {
+      "id": "B027",
+      "number": 27,
+      "domain": "B",
+      "title": "Short-term rentals taking over a neighborhood",
+      "draft_number": 27,
+      "status": "stub"
+    },
+    {
+      "id": "B028",
+      "number": 28,
+      "domain": "B",
+      "title": "Companies or funds buying farmland",
+      "draft_number": 28,
+      "status": "stub"
+    },
+    {
+      "id": "B029",
+      "number": 29,
+      "domain": "B",
+      "title": "Buying up water rights",
+      "draft_number": 29,
+      "status": "stub"
+    },
+    {
+      "id": "B030",
+      "number": 30,
+      "domain": "B",
+      "title": "Homes or land taken through eminent domain",
+      "draft_number": 30,
+      "status": "stub"
+    },
+    {
+      "id": "B031",
+      "number": 31,
+      "domain": "B",
+      "title": "Property tax assessments that differ sharply between neighborhoods",
+      "draft_number": 31,
+      "status": "stub"
+    },
+    {
+      "id": "B032",
+      "number": 32,
+      "domain": "B",
+      "title": "Foreclosures concentrated in one area",
+      "draft_number": 32,
+      "status": "stub"
+    },
+    {
+      "id": "B033",
+      "number": 33,
+      "domain": "B",
+      "title": "Homeowners getting unsolicited cash offers",
+      "draft_number": 33,
+      "status": "stub"
+    },
+    {
+      "id": "B034",
+      "number": 34,
+      "domain": "B",
+      "title": "Deeds stolen or land titles changed",
+      "draft_number": 34,
+      "status": "stub"
+    },
+    {
+      "id": "B035",
+      "number": 35,
+      "domain": "B",
+      "title": "Public land sold or leased to companies",
+      "draft_number": 35,
+      "status": "stub"
+    },
+    {
+      "id": "B036",
+      "number": 36,
+      "domain": "B",
+      "title": "Wetlands, forest or open space rezoned for building",
+      "draft_number": 36,
+      "status": "stub"
+    }
+  ]
+}

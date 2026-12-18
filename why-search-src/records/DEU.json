@@ -1,0 +1,127 @@
+{
+  "country": "DEU",
+  "name": "Germany",
+  "records": [
+    {
+      "id": "DEU-company-register",
+      "title": "Company Register (Unternehmensregister)",
+      "what_it_shows": "Official company details and filings from the trade, cooperative and partnership registers, such as who runs a company and its published accounts.",
+      "how_to_use": "Type the company name in the quick search and open its entry to see register details and documents.",
+      "url": "https://unternehmensregister.de/en",
+      "level": "national",
+      "keeper": "Bundesanzeiger Verlag, on behalf of the Federal Ministry of Justice",
+      "situations": ["B019", "E070"],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-transparency-register",
+      "title": "Transparency Register (beneficial owners)",
+      "what_it_shows": "The real people who own or control German companies and other legal entities.",
+      "how_to_use": "Go to the official site and search by company name; you may have to register, pay a fee and show a legitimate interest to see entries.",
+      "url": "https://www.transparenzregister.de",
+      "level": "national",
+      "keeper": "Bundesanzeiger Verlag GmbH (official register keeper)",
+      "situations": ["B019", "E070"],
+      "free": false,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-land-register-guide",
+      "title": "Land Register (Grundbuch) guide on the European e-Justice Portal",
+      "what_it_shows": "How Germany's land register works: who owns a plot of land and what loans or rights are recorded on it.",
+      "how_to_use": "Read the guide, then ask the land registry office at the local court where the property is; you must show a legitimate interest to look.",
+      "url": "https://e-justice.europa.eu/pdf-export/2033_de",
+      "level": "national",
+      "keeper": "Land registry offices (Grundbuchamt) at local courts; guide published by the European e-Justice Portal",
+      "situations": ["B019"],
+      "free": false,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-bafin-major-holdings",
+      "title": "BaFin Major Holdings of Voting Rights",
+      "what_it_shows": "When an investor crosses set ownership levels in a listed company, it must report this, and BaFin keeps a database of these holdings.",
+      "how_to_use": "Read this page, then use the voting rights database on the BaFin website to look up a listed company and see its big shareholders.",
+      "url": "https://bafin.de/EN/Aufsicht/BoersenMaerkte/Transparenz/Informationspflichten_fuer_Emittenten/BedeutendeStimmrechtsanteile/bedeutendestimmrechtsanteile_artikel_en.html",
+      "level": "national",
+      "keeper": "Federal Financial Supervisory Authority (BaFin)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-cartel-office-mergers",
+      "title": "Bundeskartellamt Current Merger Control Proceedings",
+      "what_it_shows": "Company takeovers that the Federal Cartel Office is reviewing now, including deeper second-phase reviews.",
+      "how_to_use": "Open the page and follow the link to the list of current proceedings, then look for the company names you care about.",
+      "url": "https://www.bundeskartellamt.de/EN/Tasks/Merger_control/Current_proceedings/Current_proceedings_node.html",
+      "level": "national",
+      "keeper": "Federal Cartel Office (Bundeskartellamt)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-court-decisions",
+      "title": "Court Decisions on the Justice Portal of the Federation and the States",
+      "what_it_shows": "Links to published court rulings from federal courts and from each of the 16 states.",
+      "how_to_use": "Pick the federal courts or your state, then search the rulings by keyword, such as a company name or the word for bribery (Bestechung).",
+      "url": "https://justiz.de/onlinedienste/rechtsprechung/index.php",
+      "level": "national",
+      "keeper": "Justice Portal of the Federation and the States (federal and state justice ministries)",
+      "situations": ["J166", "B019"],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-party-donations",
+      "title": "Bundestag Party Donations Above 35,000 Euros",
+      "what_it_shows": "Large donations to political parties, with the donor's name and the amount, listed by year.",
+      "how_to_use": "Open the page, pick a year, and scan the list for company or person names.",
+      "url": "https://www.bundestag.de/parteispenden",
+      "level": "national",
+      "keeper": "German Bundestag (President of the Bundestag)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-mp-side-income",
+      "title": "Bundestag Members' Side Jobs and Income Disclosures",
+      "what_it_shows": "Rules for what members of parliament must report, such as side jobs, income, company stakes, gifts and donations.",
+      "how_to_use": "Read the rules here, then open a member's profile in the Members section of bundestag.de to see what they reported.",
+      "url": "https://www.bundestag.de/abgeordnete/nebentaetigkeit/",
+      "level": "national",
+      "keeper": "German Bundestag",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-lobby-register",
+      "title": "Lobby Register of the German Bundestag",
+      "what_it_shows": "People and groups that lobby parliament and the federal government, with their topics, money spent and staff.",
+      "how_to_use": "Type a company or group name in the search box and open its entry.",
+      "url": "https://www.lobbyregister.bundestag.de/suche",
+      "level": "national",
+      "keeper": "German Bundestag",
+      "situations": ["J166", "B019", "E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "DEU-public-tenders",
+      "title": "service.bund.de Public Tenders and Awarded Contracts",
+      "what_it_shows": "Calls for bids and awarded public contracts from federal, state and local governments.",
+      "how_to_use": "Open the page and go to the tenders section, then search by keyword or place to see who won a contract.",
+      "url": "https://service.bund.de/ueber-servicebund",
+      "level": "national",
+      "keeper": "Federal Office of Administration (Bundesverwaltungsamt)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Land records are kept by local court land registry offices in each state, and you usually must show a legitimate interest to see them. Germany has no national tenant regulator, and court eviction files are not public. The beneficial-owner register is not fully open to the public. Some state court databases charge fees."
+}

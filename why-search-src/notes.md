@@ -1,0 +1,26 @@
+# Why search: notes
+
+Decisions, checked facts and rule notes, newest round last.
+
+## Round 1 (2026-12-18)
+
+### Situation list
+Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was really one *reason* for another item (laundering through cash businesses is a reason cash-only shops cluster), it was folded in as a reason, so its cases stay in the library. Adds: one internet provider in town, sports betting ads everywhere, junk food ads aimed at kids, lead pipes or unsafe tap water, college tuition rising.
+
+### Rule notes for the Standing brief
+- **More source types.** The brief lists court, regulator, government, study, investigative report. The samples needed honest labels for four more: `news report` (ordinary reporting, not an investigation), `company filing` (company press releases and SEC/EDGAR filings), `law firm summary`, and `fact check`. build.py accepts all nine.
+- **Flows need two different places.** A flow whose two ends land on the same point (money paid inside one city or one country centroid) was dropped, since it draws nothing. Siemens' payments were made by local subsidiaries (Siemens Argentina, Venezuela, Bangladesh), so a Munich-to-country flow would overstate the source; no flow was drawn.
+- **Court cases tied to where it happened.** Odebrecht pleaded guilty in a Brooklyn federal court, but the case is placed in Brazil (country precision) so readers in Brazil see it first.
+- **Policies as evidence of harm.** Band 3 in #19 uses government measures (Ireland's bulk-purchase stamp duty, Dutch buy-up protection, the US ROAD to Housing Act limit) as cases showing governments treated the harm as real. Commander may prefer band 3 to use only studies.
+- **Allegations go in band 5** even when a settlement exists, if the settlement does not name a violation (RealPage and the DC rent-software settlements).
+
+### Checked by the lead session (spot checks of subagent research)
+- FTC v. Invitation Homes: "agreed to a proposed settlement order", $48 million, 24 Sep 2024. https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security
+- FTC and four states v. Progress Residential and Pretium: "will pay $49.75 million to settle charges", Nov-Dec 2026, case status pending. https://www.ftc.gov/node/338879
+- ROAD to Housing Act: became law 11 July 2026 without a signature; limit applies at 350 or more single-family homes; ends after 15 years. https://www.mayerbrown.com/en/insights/publications/2026/07/housing-legislation-banning-large-institutional-investors-from-purchasing-single-family-homes-becomes-law
+- Siemens 2008: payments of about $31,263,000 (Argentina), at least $18,782,965 (Venezuela), at least $5,319,839 (Bangladesh), made by the local subsidiaries. https://www.justice.gov/archive/opa/pr/2008/December/08-crm-1105.html
+- Northern Minerals: AAP (May 2026) reports six holders ordered to sell 17.5% within 14 days; suspicions are officials' beliefs. Treasury release on the 2024 orders: https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/court-action-regarding-2024-northern-minerals-disposal
+
+### Open points
+- Two Madrid sources disagree on the total price of the 2013 public housing sale (idealista about 128M euros, elDiario 72.8M euros). Only the per-home figure from elDiario is used.
+- The Brazil donations figures come from the 2011 working paper, not the 2014 journal version.

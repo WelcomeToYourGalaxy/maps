@@ -1,0 +1,54 @@
+# Why search (working name)
+
+A map-based tool for teen readers on welcometoyourgalaxy.com. A reader describes something they see a company, government, official, criminal group, nonprofit or wealthy person doing. The tool matches it to a situation type and shows the documented reasons, from everyday to criminal, each backed by a real past case with a source link.
+
+## Files
+
+- `library/_meta.json`: bands, domains, levels, branches, allowed source types, the draft-to-number map, `progress` (one entry per round) and `unverified` (cases left out, with the reason).
+- `library/<letter>_<domain>.json`: the library, one file per domain, the source of truth. Situations start as stubs (`status: "stub"`) and become `"built"` when researched.
+- `records/<ISO3>.json`: public records a reader can check, per country.
+- `build.py`: validates everything and writes `../why_search.html`.
+- `notes.md`: decisions, checked facts and rule notes.
+
+## Build
+
+    python3 why-search-src/build.py
+
+It stops with a list of problems if any rule fails:
+every built reason has a case with a `source_url`; every case has country (ISO3), level, branch, place precision, source type and coordinates;
+every flow has a `source_url` and coordinates for both ends; band 5 reasons have `rules_out`; situation and reason ids are unique; `related` and record `situations` point to real ids.
+It prints a note (not a failure) when a case country has no records file yet.
+
+## Numbering
+
+Round 1 merged 21 draft items and added 5 (344 -> 328). `id` is the domain letter plus the new number (`B019`). `draft_number` keeps the number from the handoff's Draft situation list, and `merged_from_draft` lists draft items folded in. `_meta.json` has the full `draft_to_number` map.
+
+## Round table (new numbers)
+
+| Round | Situations | Domain |
+|---|---|---|
+| 3 | 1-18 | A Everyday |
+| 4 | 20-36 | B Housing and land |
+| 5 | 37-53 | C Prices, bills and shopping |
+| 6 | 54-69 | D Jobs and workplaces |
+| 7 | 71-88 | E Companies (70 is a sample) |
+| 8 | 89-103 | F Banking, money and debt |
+| 9 | 104-117 | G Technology, data and media |
+| 10 | 118-131 | H Health, food and drug industries |
+| 11 | 132-149 | I Energy, environment and resources |
+| 12 | 150-165, 167-168 | J Political money and influence (166 is a sample) |
+| 13 | 169-182 | K Elections and parties |
+| 14 | 183-196 | L Legislatures |
+| 15 | 197-215 | M Executive branch and agencies |
+| 16 | 216-226 | N Courts, prosecutors and police (first half) |
+| 17 | 227-236 | N Courts, prosecutors and police (second half) |
+| 18 | 237-252 | O Local government |
+| 19 | 253-264 | P Military, intelligence and security |
+| 20 | 265-280 | Q Criminal organizations and illegal markets |
+| 21 | 281-294 | R Fraud, scams and white-collar crime |
+| 22 | 295-312 | S International |
+| 23 | 313-328 | T Nonprofits, religion, universities and philanthropy |
+
+## Page
+
+Round 1 writes a bare, searchable list. Round 2 builds the map page on the shared basemap module (CulpritsBasemaps on Leaflet 1.9.4, maplibre-gl 5.24.0, maplibre-gl-leaflet 0.1.4), as `finance.html` does.

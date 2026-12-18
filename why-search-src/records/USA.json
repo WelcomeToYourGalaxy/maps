@@ -1,0 +1,127 @@
+{
+  "country": "USA",
+  "name": "United States",
+  "records": [
+    {
+      "id": "USA-sba-state-registration",
+      "title": "SBA State Registration Lookup (links to each state's business registration office)",
+      "what_it_shows": "Links to the office in each state where companies are registered, where you can usually search a company's name, status and registered agent.",
+      "how_to_use": "Pick the state where the company is registered, open its office's site, and search the company's exact name.",
+      "url": "https://www.sba.gov/counseling/launch-your-business/state-registration-lookup/",
+      "level": "national",
+      "keeper": "U.S. Small Business Administration (links to state Secretaries of State)",
+      "situations": ["B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-sec-edgar",
+      "title": "SEC EDGAR Full-Text Search",
+      "what_it_shows": "Filings by public companies and big investors, including Schedule 13D and 13G reports when someone owns more than 5% of a listed company.",
+      "how_to_use": "Type a company or fund name, then filter by form type such as SC 13D, SC 13G or 8-K.",
+      "url": "https://www.sec.gov/edgar/search/",
+      "level": "national",
+      "keeper": "U.S. Securities and Exchange Commission",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-ftc-early-termination",
+      "title": "FTC Early Termination Notices (HSR merger filings)",
+      "what_it_shows": "Mergers and acquisitions where the competition agencies let the deal close early under the Hart-Scott-Rodino Act.",
+      "how_to_use": "Search for the buyer or target company name to see the date and the parties in the deal.",
+      "url": "https://www.ftc.gov/legal-library/browse/early-termination-notices",
+      "level": "national",
+      "keeper": "Federal Trade Commission",
+      "situations": ["E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-cfius-reports",
+      "title": "CFIUS Reports and Tables",
+      "what_it_shows": "Yearly reports on foreign investments reviewed by the Committee on Foreign Investment in the United States, with totals by country and sector.",
+      "how_to_use": "Open the latest annual report to Congress and look at the tables of reviewed deals; single deals are usually not named.",
+      "url": "https://home.treasury.gov/policy-issues/international/the-committee-on-foreign-investment-in-the-united-states-cfius/cfius-reports-and-tables",
+      "level": "national",
+      "keeper": "U.S. Department of the Treasury",
+      "situations": ["E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-pacer",
+      "title": "PACER (Public Access to Court Electronic Records)",
+      "what_it_shows": "Federal court cases, including bribery and fraud prosecutions, with dockets and filed documents.",
+      "how_to_use": "Create a free account and search by a person's or company's name; costs are waived if you spend under $30 in a quarter.",
+      "url": "https://pacer.uscourts.gov/",
+      "level": "national",
+      "keeper": "Administrative Office of the U.S. Courts",
+      "situations": ["J166", "B019"],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-doj-fcpa",
+      "title": "DOJ Foreign Corrupt Practices Act Unit",
+      "what_it_shows": "Information and enforcement actions on bribes paid to foreign officials by companies and people linked to the U.S.",
+      "how_to_use": "Open the enforcement actions link and search for a company name or year to read the charges and settlements.",
+      "url": "https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act",
+      "level": "national",
+      "keeper": "U.S. Department of Justice, Criminal Division",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-oge-disclosures",
+      "title": "OGE Officials' Individual Disclosures Search Collection",
+      "what_it_shows": "Financial disclosure reports of senior federal officials, listing their assets, income and outside roles.",
+      "how_to_use": "Accept the use notice, then search an official's name to open their reports.",
+      "url": "https://www.oge.gov/web/oge.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm",
+      "level": "national",
+      "keeper": "U.S. Office of Government Ethics",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-fec-data",
+      "title": "FEC Campaign Finance Data",
+      "what_it_shows": "Money given to and spent by federal candidates, parties and political committees.",
+      "how_to_use": "Search a candidate, committee or donor name under individual contributions to see who gave how much.",
+      "url": "https://www.fec.gov/data/",
+      "level": "national",
+      "keeper": "Federal Election Commission",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-usaspending",
+      "title": "USAspending.gov",
+      "what_it_shows": "Federal government contracts and grants, including who received the money and how much.",
+      "how_to_use": "Use Award Search and type a company name to see its federal contracts.",
+      "url": "https://www.usaspending.gov/",
+      "level": "national",
+      "keeper": "U.S. Department of the Treasury",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "USA-lda-lobbying",
+      "title": "Lobbying Disclosure Act Reports",
+      "what_it_shows": "Who is paid to lobby Congress and federal agencies, on which issues, and lobbyists' political contributions.",
+      "how_to_use": "Open the filings search and type a company or lobbying firm name to read its registrations and quarterly reports.",
+      "url": "https://lda.senate.gov/system/public/",
+      "level": "national",
+      "keeper": "U.S. Senate Office of Public Records",
+      "situations": ["J166", "E070"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Property deeds are kept by each county (often called the county recorder or register of deeds), so search your county's website; there is no national land register. Companies are registered by each state, not nationally. The U.S. has no public beneficial-ownership register: FinCEN's ownership reports are not public, and since 2025 most U.S. companies do not have to file them. Eviction and state court records are kept by state and local courts, and access varies by state. State and city governments also keep their own campaign finance, lobbying and contract records."
+}

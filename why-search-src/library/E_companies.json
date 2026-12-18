@@ -1,0 +1,823 @@
+{
+  "domain": "E",
+  "name": "Companies: ownership, deals and stock",
+  "situations": [
+    {
+      "id": "E070",
+      "number": 70,
+      "domain": "E",
+      "draft_number": 69,
+      "title": "One company buying a large stake in another",
+      "status": "built",
+      "plain_summary": "A company, fund or investor buys a big chunk of another company's shares, often 5% to 30%, without buying the whole thing. The reasons run from a plain business partnership or long-term investment to a quiet first step toward a takeover, and sometimes to rule-breaking over how and when the stake was disclosed.",
+      "search_phrases": [
+        "why did one company buy 10% of another company",
+        "why would a company buy a stake in a rival",
+        "why is a company buying shares in another company",
+        "why are companies buying big stakes in each other",
+        "company buys 20% stake in competitor what does it mean",
+        "what does taking a stake in a company mean",
+        "why buy part of a company instead of all of it",
+        "minority stake meaning",
+        "hedge fund bought a big chunk of a company why",
+        "activist investor took a stake what happens next",
+        "why did Warren Buffett buy 5% of Japanese companies",
+        "stake building before a takeover",
+        "creeping takeover explained",
+        "toehold stake meaning",
+        "cross shareholding why do companies own each other",
+        "why did a Chinese company buy shares in an Australian miner",
+        "why is the government blocking a foreign company buying shares",
+        "hidden stake swaps disclosure scandal",
+        "company quietly bought shares in another company is that legal",
+        "late 13D filing fine",
+        "why does a company have to announce when it owns 5%",
+        "carmakers buying stakes in each other why",
+        "why did they buy a stake in a lithium mine",
+        "big investor owns shares in all the airlines is that bad",
+        "rival owns a chunk of our company uk",
+        "is buying a stake in a company insider trading",
+        "fund buys shares then demands board seats",
+        "why is a state-owned company buying into a port"
+      ],
+      "actors": [
+        "operating company (strategic buyer)",
+        "investment fund or holding company",
+        "activist hedge fund",
+        "state-owned or state-linked investor",
+        "target company board and managers",
+        "securities regulator",
+        "competition authority",
+        "foreign-investment review body",
+        "takeover panel",
+        "court"
+      ],
+      "typical_branches": [
+        "not government",
+        "agency-regulator",
+        "judicial",
+        "executive",
+        "police-prosecution"
+      ],
+      "typical_levels": [
+        "not government",
+        "national",
+        "international"
+      ],
+      "reasons": [
+        {
+          "id": "E070-r1",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The two companies want to work together, lock in a supply deal, or hold the shares as a long-term investment.",
+          "how_it_works": "A stake gives both sides a reason to keep the deal going for years. In 2019 Toyota agreed to buy about 4.94% of Suzuki for JPY 96 billion, while Suzuki bought JPY 48 billion of Toyota shares, to share electric-car and compact-car technology. In 2023 GM agreed to put $650 million into Lithium Americas in exchange for shares and exclusive access to the first phase of lithium from a Nevada mine. A large investor spreads money across companies it expects to grow or pay dividends, and does not try to run them. In 2020 Berkshire Hathaway said it had bought slightly more than 5% of five Japanese trading companies over about twelve months and called them passive, long-term holdings. It promised not to go above 9.9% without each company board's approval.",
+          "cases": [
+            {
+              "name": "Toyota and Suzuki capital alliance",
+              "year": 2019,
+              "country": "JPN",
+              "place": "Toyota City, Aichi",
+              "lat": 35.0835,
+              "lon": 137.1567,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "Toyota agreed to buy 24 million new Suzuki shares, about 4.94%, for JPY 96 billion, and Suzuki agreed to buy JPY 48 billion of Toyota shares on the market. The companies said they wanted a long-term partnership covering electrification, compact cars, joint production and self-driving technology, while still competing.",
+              "outcome": "capital alliance agreement announced; share purchases subject to approval by foreign competition authorities",
+              "flows": [
+                {
+                  "from_place": "Toyota City, Aichi",
+                  "from_lat": 35.0835,
+                  "from_lon": 137.1567,
+                  "to_place": "Hamamatsu, Shizuoka",
+                  "to_lat": 34.711,
+                  "to_lon": 137.7259,
+                  "what_moved": "money",
+                  "amount": "JPY 96 billion (for about 4.94% of Suzuki)",
+                  "source_url": "https://global.toyota/en/newsroom/corporate/29375884.html"
+                },
+                {
+                  "from_place": "Hamamatsu, Shizuoka",
+                  "from_lat": 34.711,
+                  "from_lon": 137.7259,
+                  "to_place": "Toyota City, Aichi",
+                  "to_lat": 35.0835,
+                  "to_lon": 137.1567,
+                  "what_moved": "money",
+                  "amount": "JPY 48 billion (Toyota shares bought on the market)",
+                  "source_url": "https://global.toyota/en/newsroom/corporate/29375884.html"
+                }
+              ],
+              "source_title": "Toyota and Suzuki Sign Agreement on Capital Alliance (Toyota newsroom, Aug. 28, 2019)",
+              "source_url": "https://global.toyota/en/newsroom/corporate/29375884.html",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "GM equity investment in Lithium Americas for Thacker Pass lithium",
+              "year": 2023,
+              "country": "USA",
+              "place": "Thacker Pass, Humboldt County, Nevada",
+              "lat": 41.7019,
+              "lon": -118.0771,
+              "place_precision": "address",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "GM agreed to a $650 million equity investment in Lithium Americas, paid in two conditional tranches, to help develop the Thacker Pass lithium mine. In return GM got exclusive access to Phase 1 production and a right of first offer on Phase 2, for its electric-car battery cells.",
+              "outcome": "equity investment and binding supply agreement announced, conditional on approvals",
+              "flows": [
+                {
+                  "from_place": "Detroit, Michigan",
+                  "from_lat": 42.3316,
+                  "from_lon": -83.0466,
+                  "to_place": "Thacker Pass, Nevada",
+                  "to_lat": 41.7019,
+                  "to_lon": -118.0771,
+                  "what_moved": "money",
+                  "amount": "$650 million equity investment",
+                  "source_url": "https://news.gm.com/home.detail.html/Pages/news/us/en/2023/jan/0131-lithium.html"
+                }
+              ],
+              "source_title": "GM and Lithium Americas to develop U.S.-sourced lithium production (GM newsroom, Jan. 31, 2023)",
+              "source_url": "https://news.gm.com/home.detail.html/Pages/news/us/en/2023/jan/0131-lithium.html",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Berkshire Hathaway stakes in five Japanese trading companies",
+              "year": 2020,
+              "country": "JPN",
+              "place": "Tokyo",
+              "lat": 35.6769,
+              "lon": 139.7639,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "investment fund or holding company",
+              "what_happened": "A Berkshire Hathaway subsidiary bought slightly more than 5% of Itochu, Marubeni, Mitsubishi, Mitsui and Sumitomo on the Tokyo Stock Exchange over about twelve months. Berkshire said it planned to hold them long term, might go up to 9.9%, and would not go higher without each board's approval.",
+              "outcome": "stakes disclosed in a company press release filed with the SEC",
+              "flows": [],
+              "source_title": "Berkshire Hathaway press release, Aug. 31, 2020 (Exhibit 99.1, SEC EDGAR)",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312520235925/d947341dex991.htm",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Both companies announce the stake together and describe joint projects",
+            "The buyer is a customer or supplier of the company it buys into",
+            "The deal comes with a supply, technology or production agreement",
+            "Shares are swapped both ways (each buys some of the other)",
+            "The stake stays small, often under 5% to 20%, with no talk of a takeover",
+            "The buyer is a fund or holding company, not a business in the same industry",
+            "The buyer files a short-form 'passive' disclosure and asks for no board seats",
+            "The buyer publicly caps its stake (for example, under 10%)",
+            "The buyer holds similar stakes in many unrelated companies"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r2",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "An activist investor buys a big stake to push the company to change its plans or its board.",
+          "how_it_works": "A large stake gives the investor a voice with managers and other shareholders. The investor may ask for new directors, cost cuts, a sale or a buyback, and can threaten a vote fight. In 2024 Match Group added two new directors after talks with Elliott, which a Wall Street Journal report cited by TechCrunch put at about a $1 billion stake.",
+          "cases": [
+            {
+              "name": "Match Group adds two directors after talks with Elliott",
+              "year": 2024,
+              "country": "USA",
+              "place": "Dallas, Texas",
+              "lat": 32.7763,
+              "lon": -96.7969,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "activist hedge fund",
+              "what_happened": "Match Group, owner of Tinder, appointed two new board members effective immediately after what it called 'a constructive dialogue' with Elliott Investment Management. It also signed an information-sharing agreement with Elliott.",
+              "outcome": "two directors appointed; information-sharing agreement entered",
+              "flows": [],
+              "source_title": "Match Group Appoints Laura Jones and Spencer Rascoff to Board of Directors (Form 8-K Exhibit 99.1, Mar. 25, 2024)",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/891103/000089110324000030/mtch8-k20240327ex991.htm",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a known activist fund",
+            "A public letter or presentation criticizes the company's plans or share price",
+            "The buyer asks for board seats or a strategy review",
+            "The company announces new directors or a 'cooperation' agreement soon after",
+            "In the US, the buyer files a long-form Schedule 13D instead of the short 13G"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r3",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "The buyer is quietly building a starting position (a 'toehold') before making a takeover offer.",
+          "how_it_works": "Owning shares before a bid makes a takeover cheaper and harder to beat. Some buyers have used derivatives such as cash-settled swaps, which give the price exposure of shares without owning them, so that disclosure thresholds were not crossed. In 2008 Schaeffler used swap positions to build a controlling position in Continental; Germany's financial regulator BaFin concluded this did not break disclosure rules, and Germany later tightened its rules for such instruments.",
+          "cases": [
+            {
+              "name": "Schaeffler's swap-based stake building in Continental",
+              "year": 2008,
+              "country": "DEU",
+              "place": "Hanover, Lower Saxony",
+              "lat": 52.3745,
+              "lon": 9.7386,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "Schaeffler built a controlling stake in tyre and auto-parts maker Continental partly through swap positions before launching its takeover bid. Continental argued the method broke disclosure law, but BaFin concluded it did not; a law professor later argued the swaps should have been disclosed.",
+              "outcome": "BaFin concluded the strategy 'did not violate German disclosure rules' (decision of 21 August 2008)",
+              "flows": [],
+              "source_title": "Zetzsche, 'Hidden Ownership in Europe: BAFin's Decision in Schaeffler v. Continental', European Business Organization Law Review 10(1), 2009",
+              "source_url": "https://cambridge.org/core/journals/european-business-organization-law-review-ebor/article/hidden-ownership-in-europe-bafins-decision-in-schaeffler-v-continental/685DD6E5BBEC6E5822648F343903EAE5",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a company in the same or a nearby industry",
+            "Disclosed holdings rise step by step toward a takeover threshold (often 25%-30%)",
+            "Filings mention swaps, options or other derivatives alongside shares",
+            "The target's managers call it a 'creeping' or hostile approach",
+            "A formal offer follows a few weeks or months after the stake is revealed"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r4",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The buyer wants enough shares to block someone else's takeover or veto big decisions.",
+          "how_it_works": "In many countries, owning about a third of the votes is enough to block mergers and other major decisions. In 2005 Fuji TV raised its stake in Nippon Broadcasting from 12.39% to 36.47% through a tender offer, as Livedoor said it held about 40% and kept buying. A Tokyo court then stopped Nippon Broadcasting from issuing a large batch of new share rights to Fuji TV.",
+          "cases": [
+            {
+              "name": "Fuji TV raises Nippon Broadcasting stake to block Livedoor",
+              "year": 2005,
+              "country": "JPN",
+              "place": "Tokyo",
+              "lat": 35.6769,
+              "lon": 139.7639,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "Fuji TV's tender offer at JPY 5,950 a share lifted its stake in Nippon Broadcasting from 12.39% to 36.47%, enough to veto mergers and executive appointments. Internet company Livedoor said it held about 40% and pledged to keep buying until it owned at least half.",
+              "outcome": "tender offer closed on March 7, 2005",
+              "flows": [],
+              "source_title": "Taipei Times, March 9, 2005 (Fuji TV and Livedoor stakes in Nippon Broadcasting)",
+              "source_url": "https://www.taipeitimes.com/News/worldbiz/archives/2005/03/09/2003245570",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Tokyo District Court blocks Nippon Broadcasting share warrants for Fuji TV",
+              "year": 2005,
+              "country": "JPN",
+              "place": "Tokyo District Court, Tokyo",
+              "lat": 35.6769,
+              "lon": 139.7639,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "target company board and managers",
+              "what_happened": "Nippon Broadcasting planned to give Fuji TV exclusive rights to buy a large number of new shares, which would have handed Fuji TV control. Livedoor went to court and the Tokyo District Court stopped the plan.",
+              "outcome": "injunction issued; the court said the plan 'is aimed at maintaining the controlling rights of managers belonging to the Fujisankei media group'",
+              "flows": [],
+              "source_title": "Injunction a landmark decision for capital market (The Japan Times, March 12, 2005)",
+              "source_url": "https://japantimes.co.jp/news/2005/03/12/business/injunction-a-landmark-decision-for-capital-market",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The stake is bought while another bidder is circling the same company",
+            "The buyer is friendly with the target's managers (a 'white knight')",
+            "The stake lands just above a blocking level, such as one-third or 25% plus one share",
+            "The buyer says it wants to protect the company's independence"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r5",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A stake in a rival, or shared owners across rivals, can soften competition and raise prices for customers.",
+          "how_it_works": "If a company owns part of a competitor, it gains less by winning customers away from it. UK competition authorities found that Ryanair's 29.8% stake in Aer Lingus caused a substantial lessening of competition and ordered it cut to 5%. A 2018 study of US airlines found that ticket prices on a route moved with how much the competing airlines shared the same big investors.",
+          "cases": [
+            {
+              "name": "Ryanair ordered to cut its Aer Lingus stake from 29.8% to 5%",
+              "year": 2015,
+              "country": "GBR",
+              "place": "London",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition authority",
+              "what_happened": "Ryanair held 29.8% of rival airline Aer Lingus. The Competition Commission's 2013 report found a substantial lessening of competition, and in 2015 the Competition and Markets Authority confirmed the order after the Court of Appeal dismissed Ryanair's challenge. The CMA chair said: 'It's not good for competition when one company holds such an influence over the future of one of its major competitors.'",
+              "outcome": "Ryanair required to reduce its shareholding to 5%; Court of Appeal dismissed Ryanair's challenge",
+              "flows": [],
+              "source_title": "CMA confirms requirement for Ryanair to reduce Aer Lingus shareholding (GOV.UK, 11 June 2015)",
+              "source_url": "https://www.gov.uk/government/news/cma-confirms-requirement-for-ryanair-to-reduce-aer-lingus-shareholding",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Study: common ownership and US airline ticket prices",
+              "year": 2018,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "investment fund or holding company",
+              "what_happened": "Researchers found that many competing US airlines are owned by the same small group of large institutional investors. Counting this shared ownership raised market concentration about ten times more than antitrust authorities treat as likely harmful, and changes in shared ownership on a route lined up with changes in ticket prices.",
+              "outcome": "peer-reviewed study concluding common ownership carries a hidden cost in reduced competition",
+              "flows": [],
+              "source_title": "Azar, Schmalz and Tecu, 'Anticompetitive Effects of Common Ownership', Journal of Finance 73(4), 2018",
+              "source_url": "https://ideas.repec.org/a/bla/jfinan/v73y2018i4p1513-1565.html",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a direct competitor of the company it buys into",
+            "Prices or routes stop being contested after the stake is bought",
+            "The stake is below control level, so it may not need full merger approval",
+            "The same few big funds are top shareholders in every major company in an industry"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r6",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The buyer hid the stake or disclosed it late, breaking rules meant to warn the market.",
+          "how_it_works": "Most markets require buyers to announce stakes at set levels (5% in the US, 3% or 5% in much of Europe) and to say if they plan to seek control. Staying quiet lets a buyer keep buying at lower prices before the news lifts the share price. Hermès shares rose 15.12% on the first trading day after LVMH revealed its stake; regulators caught these cases by tracing swaps, filing dates and who really funded the purchases.",
+          "cases": [
+            {
+              "name": "AMF fines LVMH over concealed Hermès stake building",
+              "year": 2013,
+              "country": "FRA",
+              "place": "Paris",
+              "lat": 48.8535,
+              "lon": 2.3484,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "LVMH held 4.9% of Hermès and from 2008 entered equity swaps with banks, then in 2010 moved to settle them in shares. It announced a 14.2% holding in October 2010 and 20.21% of capital that December. The AMF found it should have disclosed the plan from 21 June 2010 and called the concealment a 'circumvention of the rules intended to ensure transparency'.",
+              "outcome": "fined €8 million by the AMF Enforcement Committee (decision of 25 June 2013)",
+              "flows": [],
+              "source_title": "French AMF's €8m fine for LVMH's disclosure failures that concealed stakebuilding in Hermès (Herbert Smith Freehills, July 2013)",
+              "source_url": "https://www.hsfkramer.com/notes/fsrandcorpcrime/2013-07/french-amfs-e8m-fine-for-lvmhs-disclosure-failures-that-concealed-stakebuilding-in-hermes",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "SEC charges HG Vora over late disclosure before Ryder bid",
+              "year": 2024,
+              "country": "USA",
+              "place": "Washington, D.C.",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "investment fund or holding company",
+              "what_happened": "HG Vora reported a 5.6% passive stake in trucking company Ryder, then built it to 9.9% and decided by April 26, 2022 to seek control, which it had to report by May 6. It also bought swaps on about 450,000 more shares, and filed only on May 13, the day it offered $86 a share; Ryder's price then rose significantly.",
+              "outcome": "settled charges; agreed to cease and desist and pay a $950,000 civil penalty without admitting or denying the findings",
+              "flows": [],
+              "source_title": "SEC Charges Advisory Firm HG Vora for Disclosure Failures Ahead of Ryder Acquisition Bid (SEC press release 2024-30)",
+              "source_url": "https://www.sec.gov/news/press-release/2024-30",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Takeover Panel finds hidden concert party took control of MWB Group",
+              "year": 2024,
+              "country": "GBR",
+              "place": "London",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "investment fund or holding company",
+              "what_happened": "A disclosed group held just under 29.68% of MWB Group in 2009, just below the 30% level that requires a full offer to all shareholders. Further shares and loan notes were bought through offshore companies and nominees funded by group members, and the Hearings Committee found that by 12 January 2010 disclosed and undisclosed members had reached 50.33% without making the required offer.",
+              "outcome": "Hearings Committee found the concert party 'had acquired statutory control of MWB'; individuals were cold-shouldered, and three were later ordered to pay up to £32.5 million in compensation",
+              "flows": [],
+              "source_title": "Panel Statement 2024/16, MWB Group Holdings plc (The Takeover Panel, 30 July 2024)",
+              "source_url": "https://thetakeoverpanel.org.uk/wp-content/uploads/2024/07/Panel-Statement-2024_16.pdf",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A stake appears suddenly at a much higher level than any earlier filing",
+            "Filings mention swaps or derivatives that were later converted into shares",
+            "A takeover offer is announced on the same day the stake is first reported",
+            "The share price jumps sharply when the stake becomes public",
+            "Several 'unrelated' buyers turn out to share funding or advisers"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r7",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The buyer skipped a required competition (antitrust) filing or took control before approval.",
+          "how_it_works": "Competition laws make big share purchases wait for review so regulators can check harm to competition first. In the US, buys under 10% can skip filing only if made 'solely for the purposes of investment'. ValueAct used that exemption while trying to influence a $35 billion merger and paid a record $11 million; in the EU, Marine Harvest took control of Morpol with a 48.5% stake before approval and was fined €20 million.",
+          "cases": [
+            {
+              "name": "ValueAct HSR penalty over Halliburton and Baker Hughes shares",
+              "year": 2016,
+              "country": "USA",
+              "place": "U.S. District Court for the Northern District of California, San Francisco",
+              "lat": 37.7879,
+              "lon": -122.4075,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "activist hedge fund",
+              "what_happened": "After Halliburton and Baker Hughes announced a merger in November 2014, ValueAct bought more than $2.5 billion of their voting shares without filing under the Hart-Scott-Rodino Act. The Justice Department said ValueAct could not use the investment-only exemption because it intended to influence the companies' decisions, including the merger.",
+              "outcome": "agreed to pay $11 million to settle allegations, with injunctive relief (a record HSR penalty)",
+              "flows": [],
+              "source_title": "Justice Department Obtains Record Fine and Injunctive Relief Against Activist Investor (DOJ, July 12, 2016)",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-obtains-record-fine-and-injunctive-relief-against-activist-investor",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Marine Harvest fined for taking control of Morpol before approval",
+              "year": 2014,
+              "country": "BEL",
+              "place": "Brussels (European Commission)",
+              "lat": 50.8467,
+              "lon": 4.3525,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "Norwegian salmon farmer Marine Harvest bought 48.5% of rival Morpol in December 2012, which gave it de facto control, but notified the European Commission only in August 2013. The Commission fined it in July 2014, and the EU General Court (2017) and Court of Justice (2020) upheld the fine.",
+              "outcome": "fined €20 million by the European Commission; Court of Justice dismissed the appeal",
+              "flows": [],
+              "source_title": "European Commission Imposes €20 Million Fine for Failing to Notify a Merger (Harvard Law School Forum on Corporate Governance, Aug. 10, 2014)",
+              "source_url": "https://corpgov.law.harvard.edu/2014/08/10/european-commission-imposes-e20-million-fine-for-failing-to-notify-a-merger/",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer calls the stake 'passive' while meeting managers about strategy or a merger",
+            "The buyer is a direct competitor and the stake is large enough to steer the target",
+            "A competition regulator opens a case after the purchase is already done",
+            "The buyer starts voting or appointing people before approval arrives"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r8",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Someone who learned about a coming stake purchase in advance traded on that secret.",
+          "how_it_works": "News that a company will buy a big stake usually pushes the target's price up, so early knowledge is valuable and trading on it is insider trading. In Japan, fund manager Yoshiaki Murakami was told by Livedoor's president of a plan to buy a massive number of shares in a radio broadcaster and made about JPY 3 billion trading on it. Prosecutors brought the case and the courts convicted him.",
+          "cases": [
+            {
+              "name": "Murakami insider trading conviction (Livedoor / Nippon Broadcasting)",
+              "year": 2011,
+              "country": "JPN",
+              "place": "Supreme Court of Japan, Tokyo",
+              "lat": 35.6769,
+              "lon": 139.7639,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "investment fund or holding company",
+              "what_happened": "In 2004 the then president of Livedoor told fund manager Yoshiaki Murakami about a plan to buy a massive number of shares in a radio broadcaster, and Murakami traded on the information for about JPY 3 billion in profit. The Supreme Court dismissed his appeal against the Tokyo High Court ruling.",
+              "outcome": "appeal rejected; two-year prison term suspended for three years, a JPY 3 million fine and about JPY 1.15 billion in surcharges",
+              "flows": [],
+              "source_title": "Inside trader's appeal rejected (The Japan Times, June 9, 2011)",
+              "source_url": "https://www.japantimes.co.jp/news/2011/06/09/national/inside-traders-appeal-rejected/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Unusual buying in the target's shares just before a stake is announced",
+            "The heavy buyers had meetings with the company planning the purchase",
+            "Large profits are taken soon after the news breaks",
+            "A securities regulator or prosecutor opens an inquiry after the deal"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "E070-r9",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Officials suspect a buyer linked to a foreign state wants control of strategic assets, technology or supply, not just profit.",
+          "how_it_works": "Foreign-investment review bodies can block or cut stakes in ports, power grids and critical minerals when they judge a risk to national security. Australia ordered China-linked shareholders to sell about 10.4% of rare-earths miner Northern Minerals in 2024 and another 17.5% in 2026, amid official suspicion of a concerted effort to stall the company. Germany limited state-linked COSCO to 24.9% of a Hamburg terminal instead of 35%, and had a state bank buy 20% of grid operator 50Hertz rather than let China State Grid buy it. These are security judgments, not court findings that the buyers did anything illegal.",
+          "cases": [
+            {
+              "name": "Australia orders China-linked investors to sell Northern Minerals shares",
+              "year": 2026,
+              "country": "AUS",
+              "place": "East Kimberley region, Western Australia",
+              "lat": -17.2883,
+              "lon": 125.52,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "state-owned or state-linked investor",
+              "what_happened": "Treasurer Jim Chalmers ordered six overseas-owned holders, five based in China or Hong Kong, to sell their Northern Minerals shares within 14 days. According to AAP, company and government officials suspect Chinese shareholders made a concerted effort to stymie the rare-earths projects, and the Foreign Investment Review Board believes people forced to sell earlier moved shares to one of the named companies.",
+              "outcome": "disposal orders issued covering 17.5% of the company's shares; the suspicions are reported as officials' beliefs, not findings",
+              "flows": [],
+              "source_title": "Chinese interference claims spark forced miner sell-off (AAP, May 2026)",
+              "source_url": "https://aapnews.aap.com.au/news/chinese-interference-claims-spark-forced-miner-sell-off",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Germany limits COSCO stake in Hamburg's Tollerort container terminal",
+              "year": 2022,
+              "country": "DEU",
+              "place": "Container Terminal Tollerort, Hamburg",
+              "lat": 53.5323,
+              "lon": 9.9478,
+              "place_precision": "address",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "state-owned or state-linked investor",
+              "what_happened": "COSCO Shipping Ports, described as close to the Chinese state, sought 35% of the Tollerort terminal. The government told a Bundestag committee it was negotiating a partial prohibition allowing only 24.9%, with no management influence or veto rights, to turn a strategic stake into a purely financial one.",
+              "outcome": "partial prohibition under negotiation, limiting the stake to 24.9% (as reported to the Bundestag economic affairs committee)",
+              "flows": [],
+              "source_title": "hib 601/2022: Bundestag economic affairs committee on COSCO and Tollerort (Deutscher Bundestag, 25 Oct 2022)",
+              "source_url": "https://www.bundestag.de/presse/hib/kurzmeldungen-918306",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "German state bank takes 20% of 50Hertz instead of China State Grid",
+              "year": 2018,
+              "country": "DEU",
+              "place": "Berlin",
+              "lat": 52.5174,
+              "lon": 13.3951,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "state-owned or state-linked investor",
+              "what_happened": "China State Grid bid for a 20% stake in 50Hertz, a German electricity transmission operator. The finance and economy ministers said the purchase threatened national security and critical infrastructure, and because the law then applied only to stakes of 25% or more, state bank KfW bought the 20% instead.",
+              "outcome": "KfW acquired the 20% stake on behalf of the federal government; China State Grid did not buy it",
+              "flows": [],
+              "source_title": "Chinese state-owned operator tried to purchase a 20% stake in 50Hertz (Alliance for Securing Democracy, GMF)",
+              "source_url": "https://securingdemocracy.gmfus.org/incident/chinese-state-owned-operator-tried-to-purchase-a-20-stake-in-the-regional-transmission-system-operator-50hertz/",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is state-owned or controlled by people tied to a foreign government",
+            "The target owns critical infrastructure, defense technology or rare minerals",
+            "The stake sits just under a review threshold (for example 24.9% or 9.9%)",
+            "Several small holders turn out to be linked and vote together",
+            "A foreign-investment review body extends its review or imposes conditions"
+          ],
+          "rules_out": [
+            "A government decision citing national security or critical infrastructure supports the concern but is not a finding of wrongdoing",
+            "Court penalties for breaking a disposal order (such as the Federal Court action Australia's Treasurer announced in June 2025) would show the law was broken, but not the buyer's motive",
+            "The stake being approved without conditions, or the buyer having no state ties, points toward an ordinary investment",
+            "The buyer staying passive (no board seats, no blocking votes, no requests for technology or supply) weakens the suspicion"
+          ]
+        },
+        {
+          "id": "E070-r10",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Investors suspect the buyer secretly planned a full takeover and misled the market while building the stake.",
+          "how_it_works": "If a buyer denies takeover plans while quietly securing shares or options, other investors may trade on false information. In 2008 Porsche, after months of denials, revealed options that with its shares brought it near the 75% needed to control Volkswagen; VW shares rose from about €200 to over €1,000 and hedge funds that had bet against VW lost heavily. Prosecutors charged former Porsche executives with market manipulation, but a Stuttgart court acquitted them, saying 'the board had no secret plan'.",
+          "cases": [
+            {
+              "name": "Former Porsche executives acquitted over VW stake building",
+              "year": 2016,
+              "country": "DEU",
+              "place": "Stuttgart Regional Court, Stuttgart",
+              "lat": 48.7784,
+              "lon": 9.18,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "operating company (strategic buyer)",
+              "what_happened": "Former Porsche CEO Wendelin Wiedeking and finance chief Holger Haerter were charged with misleading investors about when they decided to try to take over Volkswagen. Prosecutors sought about €800 million in fines and jail time.",
+              "outcome": "acquitted; the judge said a conviction would not have been 'rationally justifiable'",
+              "flows": [],
+              "source_title": "Former Porsche bosses acquitted over VW takeover (CNBC, March 18, 2016)",
+              "source_url": "https://www.cnbc.com/2016/03/18/former-porsche-bosses-acquitted-over-vw-takeover.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer publicly denies takeover plans while its holdings keep rising",
+            "Options or swaps are revealed only after the stake is near control level",
+            "The target's share price spikes far beyond normal when the stake is revealed",
+            "Short sellers or other investors file lawsuits claiming they were misled"
+          ],
+          "rules_out": [
+            "A court or regulator finding of market manipulation or disclosure breach would confirm it (that moves it to band 4)",
+            "An acquittal or a regulator finding that disclosures were accurate, as in the Porsche case, rules it out for that case",
+            "Board minutes or filings showing the takeover decision came after the public denials would support it; showing it came later would rule it out"
+          ]
+        }
+      ],
+      "related": [
+        "E072",
+        "E073",
+        "E074",
+        "E077",
+        "E078",
+        "S295"
+      ]
+    },
+    {
+      "id": "E071",
+      "number": 71,
+      "domain": "E",
+      "title": "A company buying back its own stock",
+      "draft_number": 70,
+      "status": "stub"
+    },
+    {
+      "id": "E072",
+      "number": 72,
+      "domain": "E",
+      "title": "Executives selling large amounts of their company's stock",
+      "draft_number": 71,
+      "status": "stub"
+    },
+    {
+      "id": "E073",
+      "number": 73,
+      "domain": "E",
+      "title": "Executives or officials buying stock just before big news",
+      "draft_number": 72,
+      "status": "stub"
+    },
+    {
+      "id": "E074",
+      "number": 74,
+      "domain": "E",
+      "title": "The same big asset managers owning stakes in competing companies",
+      "draft_number": 73,
+      "status": "stub"
+    },
+    {
+      "id": "E075",
+      "number": 75,
+      "domain": "E",
+      "title": "Investors betting against a company (short selling)",
+      "draft_number": 74,
+      "status": "stub"
+    },
+    {
+      "id": "E076",
+      "number": 76,
+      "domain": "E",
+      "title": "A private equity firm buying a company, hospital, nursing home, vet clinic or daycare",
+      "draft_number": 75,
+      "status": "stub",
+      "merged_from_draft": [
+        76
+      ]
+    },
+    {
+      "id": "E077",
+      "number": 77,
+      "domain": "E",
+      "title": "A big company buying a small rival",
+      "draft_number": 77,
+      "status": "stub"
+    },
+    {
+      "id": "E078",
+      "number": 78,
+      "domain": "E",
+      "title": "Two large competitors merging",
+      "draft_number": 78,
+      "status": "stub",
+      "merged_from_draft": [
+        50
+      ]
+    },
+    {
+      "id": "E079",
+      "number": 79,
+      "domain": "E",
+      "title": "A company splitting up or spinning off a unit",
+      "draft_number": 79,
+      "status": "stub"
+    },
+    {
+      "id": "E080",
+      "number": 80,
+      "domain": "E",
+      "title": "A company putting a unit into bankruptcy while the parent keeps operating",
+      "draft_number": 80,
+      "status": "stub"
+    },
+    {
+      "id": "E081",
+      "number": 81,
+      "domain": "E",
+      "title": "A company moving its legal home to another state or country",
+      "draft_number": 81,
+      "status": "stub"
+    },
+    {
+      "id": "E082",
+      "number": 82,
+      "domain": "E",
+      "title": "A company renaming or rebranding after a scandal",
+      "draft_number": 82,
+      "status": "stub"
+    },
+    {
+      "id": "E083",
+      "number": 83,
+      "domain": "E",
+      "title": "A company paying big dividends while borrowing heavily",
+      "draft_number": 83,
+      "status": "stub"
+    },
+    {
+      "id": "E084",
+      "number": 84,
+      "domain": "E",
+      "title": "A startup valued far above its revenue",
+      "draft_number": 84,
+      "status": "stub"
+    },
+    {
+      "id": "E085",
+      "number": 85,
+      "domain": "E",
+      "title": "A company going public through a blank-check company (SPAC)",
+      "draft_number": 85,
+      "status": "stub"
+    },
+    {
+      "id": "E086",
+      "number": 86,
+      "domain": "E",
+      "title": "A company restating its earnings",
+      "draft_number": 86,
+      "status": "stub"
+    },
+    {
+      "id": "E087",
+      "number": 87,
+      "domain": "E",
+      "title": "Auditors or board members resigning suddenly",
+      "draft_number": 87,
+      "status": "stub"
+    },
+    {
+      "id": "E088",
+      "number": 88,
+      "domain": "E",
+      "title": "A founder or family keeping control through special shares",
+      "draft_number": 88,
+      "status": "stub"
+    }
+  ]
+}

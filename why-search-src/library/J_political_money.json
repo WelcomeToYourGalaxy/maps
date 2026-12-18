@@ -1,0 +1,707 @@
+{
+  "domain": "J",
+  "name": "Political money and influence",
+  "situations": [
+    {
+      "id": "J150",
+      "number": 150,
+      "domain": "J",
+      "title": "A company donating to politicians of both parties",
+      "draft_number": 155,
+      "status": "stub"
+    },
+    {
+      "id": "J151",
+      "number": 151,
+      "domain": "J",
+      "title": "Donations routed through groups that hide donors",
+      "draft_number": 156,
+      "status": "stub"
+    },
+    {
+      "id": "J152",
+      "number": 152,
+      "domain": "J",
+      "title": "Super PACs and independent spending",
+      "draft_number": 157,
+      "status": "stub"
+    },
+    {
+      "id": "J153",
+      "number": 153,
+      "domain": "J",
+      "title": "Heavy lobbying on a little-known bill",
+      "draft_number": 158,
+      "status": "stub",
+      "merged_from_draft": [
+        117
+      ]
+    },
+    {
+      "id": "J154",
+      "number": 154,
+      "domain": "J",
+      "title": "Model bills written by industry groups",
+      "draft_number": 159,
+      "status": "stub"
+    },
+    {
+      "id": "J155",
+      "number": 155,
+      "domain": "J",
+      "title": "Former officials hired by companies they regulated",
+      "draft_number": 160,
+      "status": "stub",
+      "merged_from_draft": [
+        116
+      ]
+    },
+    {
+      "id": "J156",
+      "number": 156,
+      "domain": "J",
+      "title": "Officials' relatives hired by companies or lobbyists",
+      "draft_number": 161,
+      "status": "stub"
+    },
+    {
+      "id": "J157",
+      "number": 157,
+      "domain": "J",
+      "title": "Lawmakers trading stocks in industries they oversee",
+      "draft_number": 162,
+      "status": "stub"
+    },
+    {
+      "id": "J158",
+      "number": 158,
+      "domain": "J",
+      "title": "Paid speeches and book deals for officials",
+      "draft_number": 163,
+      "status": "stub"
+    },
+    {
+      "id": "J159",
+      "number": 159,
+      "domain": "J",
+      "title": "Gifts, trips and dinners for officials",
+      "draft_number": 164,
+      "status": "stub"
+    },
+    {
+      "id": "J160",
+      "number": 160,
+      "domain": "J",
+      "title": "Inauguration and party convention donations",
+      "draft_number": 165,
+      "status": "stub"
+    },
+    {
+      "id": "J161",
+      "number": 161,
+      "domain": "J",
+      "title": "A company funding a nonprofit, think tank or research group",
+      "draft_number": 166,
+      "status": "stub"
+    },
+    {
+      "id": "J162",
+      "number": 162,
+      "domain": "J",
+      "title": "Foreign governments hiring lobbyists or PR firms",
+      "draft_number": 167,
+      "status": "stub"
+    },
+    {
+      "id": "J163",
+      "number": 163,
+      "domain": "J",
+      "title": "Earmarks and pet projects in budgets",
+      "draft_number": 169,
+      "status": "stub"
+    },
+    {
+      "id": "J164",
+      "number": 164,
+      "domain": "J",
+      "title": "Officials owning property or stock affected by their own decisions",
+      "draft_number": 170,
+      "status": "stub"
+    },
+    {
+      "id": "J165",
+      "number": 165,
+      "domain": "J",
+      "title": "Posts and appointments given to big donors",
+      "draft_number": 171,
+      "status": "stub"
+    },
+    {
+      "id": "J166",
+      "number": 166,
+      "domain": "J",
+      "draft_number": 172,
+      "title": "Bribes and kickbacks to officials",
+      "status": "built",
+      "plain_summary": "Companies and people sometimes pay officials, openly or in secret, to win contracts, laws, licenses or decisions. Some of this is legal (declared gifts, campaign donations), some sits in a grey zone, and some ends in prison sentences.",
+      "search_phrases": [
+        "why would a company bribe a mayor",
+        "how do officials get kickbacks on contracts",
+        "why do politicians take bribes",
+        "what is a kickback",
+        "is it illegal to give a politician a gift",
+        "why are politicians allowed to take gifts",
+        "why do companies pay off officials",
+        "how do bribes get caught",
+        "why did the mayor go to jail for bribery",
+        "what is pay to play in politics",
+        "is a tip to a cop a bribe",
+        "why are some bribes legal in the us",
+        "what is a facilitation payment",
+        "what is a backhander",
+        "bung to a councillor uk",
+        "why do contractors give money to politicians",
+        "why do judges take bribes",
+        "kids for cash judge why",
+        "why are companies fined for bribery in other countries",
+        "why is there so much corruption in city hall",
+        "greasing palms meaning government",
+        "why did the supreme court overturn a bribery conviction",
+        "what is a deferred prosecution agreement bribery",
+        "how do school officials take kickbacks",
+        "is lobbying just legal bribery",
+        "why are cops paid off for gun permits",
+        "chai pani bribe officials why"
+      ],
+      "actors": [
+        "company or contractor",
+        "consultant or agent",
+        "elected official (legislator, mayor, council member)",
+        "executive official (governor, agency or school district head)",
+        "judge",
+        "police officer",
+        "prosecutor or anti-corruption agency",
+        "foreign government"
+      ],
+      "typical_branches": [
+        "legislative",
+        "executive",
+        "judicial",
+        "police-prosecution",
+        "agency-regulator"
+      ],
+      "typical_levels": [
+        "international",
+        "national",
+        "state-province",
+        "county-district",
+        "city-municipal",
+        "school-special district"
+      ],
+      "reasons": [
+        {
+          "id": "J166-r1",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Officials are allowed to accept some gifts, tickets and hospitality, as long as they declare them under the rules.",
+          "how_it_works": "Many governments do not ban gifts to officials outright. They set limits and make officials list what they got in a public register. UK MPs must register gifts and hospitality from one source worth more than £300 in a year, within 28 days. UK ministers can keep gifts worth £140 or less; bigger ones go to their department unless they buy them back. UK guidance on the Bribery Act 2010 says normal, good-faith hospitality is not meant to be a crime, but the more lavish it is, the more it looks like it was meant to influence someone.",
+          "cases": [
+            {
+              "name": "UK Prime Minister's declared gifts and hospitality",
+              "year": 2024,
+              "country": "GBR",
+              "place": "House of Commons, Westminster, London",
+              "lat": 51.5004,
+              "lon": -0.1265,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national legislator / head of government",
+              "what_happened": "Keir Starmer was criticised for accepting several thousand pounds' worth of clothes and tickets to concerts and football matches, which he registered under the MPs' gift rules. He said he had not broken any rules and that he would repay the cost of some gifts.",
+              "outcome": "The source does not conclude that any rule was broken",
+              "source_title": "What are the rules on MPs accepting gifts and hospitality? (Full Fact)",
+              "source_url": "https://fullfact.org/news/mp-gifts-and-hospitality-rules/",
+              "source_type": "fact check",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The gift shows up in a public register of interests or gift list",
+            "The value is under a set limit, or it was declared on time",
+            "The giver has no decision pending before that official",
+            "The official repaid or handed over gifts above the limit"
+          ]
+        },
+        {
+          "id": "J166-r2",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Companies give legal campaign donations to politicians, and some get more government contracts when those politicians win.",
+          "how_it_works": "Instead of paying an official in secret, a company can donate openly to an election campaign, which is legal in many places. Researchers compare donors to candidates who barely won with donors to candidates who barely lost, so luck decides who won. In Brazil, public-works firms that gave to Workers' Party candidates for Congress in 2006 got about R$147,000 (about US$78,400) more in federal contracts over 33 months when their candidate won. That was about 8.5 times what they had donated, though the study's range of error is wide (about 0.3 to 18 times).",
+          "cases": [
+            {
+              "name": "Campaign donations and federal contracts in Brazil (study)",
+              "year": 2011,
+              "country": "BRA",
+              "place": "Brazil",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "construction / public-works companies",
+              "what_happened": "A study by Taylor C. Boas, F. Daniel Hidalgo and Neal P. Richardson compared firms that donated to Workers' Party candidates who narrowly won or lost the 2006 Chamber of Deputies election. Public-works donors to winners got more federal contracts in 2008-2010. The study found no clear effect for all donors together.",
+              "outcome": "Study finding (working paper #379, August 2011); no wrongdoing alleged",
+              "source_title": "The Spoils of Victory: Campaign Donations and Government Contracts in Brazil (Kellogg Institute working paper)",
+              "source_url": "https://kellogg.nd.edu/sites/default/files/old_files/documents/379_0.pdf",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A company that wins public contracts is also a big donor to the officials who oversee them",
+            "Donations go to candidates of the party in power",
+            "Contracts to a donor rise after its candidate wins",
+            "The donations are on public election-finance records"
+          ]
+        },
+        {
+          "id": "J166-r3",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Some gifts and payments to officials are legal under federal law because US courts have narrowed what counts as bribery.",
+          "how_it_works": "US federal bribery laws need a specific deal or a specific 'official act'. In McDonnell v. United States (2016), the Supreme Court ruled 9-0 that setting up meetings, making calls or hosting events is not an official act by itself, after a Virginia governor and his wife received over $175,000 in gifts and loans. In Snyder v. United States (2024), the Court ruled 6-3 that a key federal law (Section 666) does not cover 'gratuities': payments to state and local officials after they have already acted. State and local gift rules can still apply.",
+          "cases": [
+            {
+              "name": "McDonnell v. United States",
+              "year": 2016,
+              "country": "USA",
+              "place": "Virginia",
+              "lat": 37.1232,
+              "lon": -78.4928,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "state governor",
+              "what_happened": "Virginia Governor Bob McDonnell and his wife received over $175,000 in gifts and loans, including designer clothes, a Rolex and wedding money, from businessman Jonnie Williams of Star Scientific. McDonnell set up meetings with state officials and hosted a lunch for the company at the Governor's Mansion. The Supreme Court wrote that the case was 'distasteful' but that these acts alone were not 'official acts'.",
+              "outcome": "Convictions vacated and remanded (9-0)",
+              "source_title": "McDonnell v. United States, 579 U.S. ___ (2016) (Justia)",
+              "source_url": "https://law.justia.com/cases/federal/us/579/15-474/",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Snyder v. United States",
+              "year": 2024,
+              "country": "USA",
+              "place": "Portage, Indiana",
+              "lat": 41.5759,
+              "lon": -87.1761,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city mayor",
+              "what_happened": "In 2014 the mayor of Portage, Indiana received $13,000 from a truck company that had recently won city contracts worth over $1 million for trash trucks. He said it was for consulting; prosecutors called it an illegal gratuity. The Supreme Court ruled that Section 666 does not make it a federal crime for state and local officials to accept a gratuity for acts already taken.",
+              "outcome": "Supreme Court ruled 6-3 that Section 666 does not make it a crime for state and local officials to accept a gratuity for acts already taken",
+              "source_title": "Supreme Court limits scope of anti-bribery law (SCOTUSblog)",
+              "source_url": "https://www.scotusblog.com/2024/06/supreme-court-limits-scope-of-anti-bribery-law",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Gifts or payments come after a decision, not before",
+            "The official 'opened doors' (meetings, calls, events) rather than casting a vote or signing a contract",
+            "A federal conviction was overturned on appeal",
+            "State or city ethics rules, not federal law, are the ones in play"
+          ]
+        },
+        {
+          "id": "J166-r4",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [
+            {
+              "country": "USA",
+              "status": "legal: FCPA exception for facilitating or expediting payments for routine governmental action",
+              "source_url": "https://www.justice.gov/criminal-fraud/file/1292051/download"
+            },
+            {
+              "country": "GBR",
+              "status": "illegal: Bribery Act 2010 gives no exemption for facilitation payments",
+              "source_url": "https://assets.publishing.service.gov.uk/media/5d80cfc3ed915d51e9aff85a/bribery-act-2010-guidance.pdf"
+            }
+          ],
+          "reason": "Companies working abroad make small 'facilitation payments' to speed up routine paperwork, which US law can allow but UK law bans.",
+          "how_it_works": "US foreign bribery law (FCPA) has an exception for payments that speed up 'routine governmental action', such as processing visas, giving police protection or mail delivery, or turning on phone, power and water. The exception depends on the purpose of the payment, not its size, and it does not cover decisions to award business or anything that is up to the official's judgment. The UK Bribery Act 2010 has no such exception. Payments to customs officials to bring in goods that broke the rules or to dodge duties fall outside the US exception, as one oil-drilling company found.",
+          "cases": [
+            {
+              "name": "Helmerich & Payne customs payments",
+              "year": 2009,
+              "country": "ARG",
+              "place": "Argentina and Venezuela (customs services)",
+              "lat": -34.9965,
+              "lon": -64.9673,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "drilling company subsidiaries, employees and agents",
+              "what_happened": "Subsidiaries, employees and agents of Helmerich & Payne made improper payments to officials of the Argentine and Venezuelan customs services. The payments were to import and export goods that did not meet regulations, import goods that could not lawfully be imported, and avoid higher duties and taxes. The company found and reported the conduct itself.",
+              "outcome": "Agreed to pay a $1 million penalty; the Department agreed not to prosecute if the company met its obligations for two years; separately agreed to pay more than $375,000 in disgorgement to the SEC",
+              "source_title": "Helmerich & Payne Agrees to Pay $1 Million Penalty to Resolve Allegations of Foreign Bribery in South America (US DOJ)",
+              "source_url": "https://www.justice.gov/archives/opa/pr/helmerich-payne-agrees-pay-1-million-penalty-resolve-allegations-foreign-bribery-south",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The payment is small and goes to a clerk, customs officer or inspector, not a decision-maker",
+            "It speeds up something the person was already entitled to (a visa, a utility hook-up)",
+            "The company is covered by US law but not UK law, or the reverse",
+            "The payment is booked as a 'fee' with no official receipt"
+          ]
+        },
+        {
+          "id": "J166-r5",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Large companies paid officials in other countries to win government contracts, and were caught through foreign investigations, raids and self-reporting.",
+          "how_it_works": "A company wants a big public contract, such as an ID-card system, a metro line or aircraft. It moves money through consultants, agents or off-the-books accounts to officials who choose the winner. Siemens made about $805.5 million in payments meant at least partly as bribes from 2001 to 2007; Odebrecht paid about $788 million through a separate 'Division of Structured Operations' with its own codenames and shadow budget. These cases came out after Munich prosecutors searched Siemens offices, after Brazilian, Swiss and US investigators worked together on Odebrecht, and after a UK investigation opened into Airbus in 2016.",
+          "cases": [
+            {
+              "name": "Siemens AG foreign bribery",
+              "year": 2008,
+              "country": "DEU",
+              "place": "Munich, Germany",
+              "lat": 48.1371,
+              "lon": 11.5754,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "police-prosecution",
+              "actor_type": "multinational engineering company",
+              "what_happened": "Siemens made about $1.36 billion in payments from 2001 to about 2007, of which about $805.5 million was meant in whole or part as corrupt payments to foreign officials. Examples include about $31.3 million tied to a $1 billion national ID card project in Argentina and at least $18.8 million tied to metro projects in Valencia and Maracaibo, Venezuela. The Munich Public Prosecutor's Office started the investigation by searching company offices and employees' homes.",
+              "outcome": "Siemens AG pleaded guilty to violating the FCPA's internal controls and books and records provisions; over $1.6 billion in total fines, penalties and disgorgement",
+              "flows": [],
+              "source_title": "Siemens AG and Three Subsidiaries Plead Guilty to Foreign Corrupt Practices Act Violations (US DOJ, 2008)",
+              "source_url": "https://www.justice.gov/archive/opa/pr/2008/December/08-crm-1105.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Odebrecht and Braskem",
+              "year": 2016,
+              "country": "BRA",
+              "place": "Brazil",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "international",
+              "branch": "police-prosecution",
+              "actor_type": "construction and petrochemical companies",
+              "what_happened": "Brazilian builder Odebrecht paid about $788 million in bribes to officials in countries on three continents, using a stand-alone bribe department with off-book computers and offshore accounts. Petrochemical company Braskem put about $250 million into that system to pay Brazilian politicians, political parties and a Petrobras official. FBI, Brazilian and Swiss investigators worked on the case.",
+              "outcome": "Pleaded guilty; combined penalties of at least $3.5 billion",
+              "flows": [],
+              "source_title": "Odebrecht and Braskem Plead Guilty and Agree to Pay at Least $3.5 Billion in Global Penalties (US DOJ)",
+              "source_url": "https://www.justice.gov/archives/opa/pr/odebrecht-and-braskem-plead-guilty-and-agree-pay-least-35-billion-global-penalties-resolve",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Airbus deferred prosecution agreement",
+              "year": 2020,
+              "country": "GBR",
+              "place": "Royal Courts of Justice, London",
+              "lat": 51.5142,
+              "lon": -0.1132,
+              "place_precision": "address",
+              "level": "international",
+              "branch": "judicial",
+              "actor_type": "aircraft maker",
+              "what_happened": "Airbus used outside consultants and agents to bribe customers to buy its civil and military aircraft in Sri Lanka, Malaysia, Indonesia, Taiwan and Ghana between 2011 and 2015. The UK Serious Fraud Office opened its investigation in 2016. A judge approved a deferred prosecution agreement on 31 January 2020.",
+              "outcome": "Entered into a €991m Deferred Prosecution Agreement; the indictment was suspended in light of the DPA; about €3.6bn global resolution with France and the US",
+              "source_title": "SFO enters into €991m Deferred Prosecution Agreement with Airbus as part of a €3.6bn global resolution (UK SFO)",
+              "source_url": "https://www.sfo.gov.uk/?p=25629",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A foreign company wins a huge public contract with few rivals",
+            "Large 'consulting' fees go to agents with no clear work",
+            "Payments go through offshore companies",
+            "Prosecutors in several countries announce a joint settlement"
+          ]
+        },
+        {
+          "id": "J166-r6",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Companies or people paid lawmakers to pass a law or use their power for them, and FBI investigations led to jury convictions.",
+          "how_it_works": "When a law can be worth a lot of money, someone may pay the lawmaker who controls it. In Ohio, nearly $61 million went into a nonprofit controlled by the House Speaker to pass and protect House Bill 6, a billion-dollar nuclear plant bailout; payments began at $250,000 a quarter in 2017. In Chicago, a powerful alderman used his office to push companies with business before the city to hire his private law firm. Both were exposed by FBI investigations, and the Chicago case also used help from the city's Inspector General.",
+          "cases": [
+            {
+              "name": "Ohio House Bill 6 bribery (Householder)",
+              "year": 2023,
+              "country": "USA",
+              "place": "Ohio (sentenced in federal court, Cincinnati)",
+              "lat": 39.1013,
+              "lon": -84.5127,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state house speaker",
+              "what_happened": "Energy-related companies paid nearly $61 million into Generation Now, a 501(c)(4) group controlled by Ohio House Speaker Larry Householder, to pass and uphold House Bill 6. The money funded his speakership bid and allies' campaigns, and over half a million dollars went to his personal costs. FirstEnergy Corp. separately agreed in July 2021 to a deferred prosecution agreement with a $230 million penalty.",
+              "outcome": "A jury found Householder guilty; sentenced to 20 years in prison",
+              "flows": [],
+              "source_title": "Former Ohio House Speaker sentenced to 20 years in prison for leading racketeering conspiracy (US Attorney, S.D. Ohio)",
+              "source_url": "https://www.justice.gov/usao-sdoh/pr/former-ohio-house-speaker-sentenced-20-years-prison-leading-racketeering-conspiracy",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Chicago Alderman Edward Burke",
+              "year": 2023,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "legislative",
+              "actor_type": "city council member",
+              "what_happened": "The 14th Ward alderman and Finance Committee chair used his office to solicit legal work for his law firm from companies with business before the city, including the Old Main Post Office redevelopment and a Burger King. He also threatened to oppose a Field Museum fee increase after it did not answer his request for an internship.",
+              "outcome": "A federal jury convicted Burke on 13 counts, including racketeering and attempted extortion",
+              "source_title": "Former City of Chicago Alderman Convicted of Federal Racketeering, Bribery, and Extortion Offenses (US Attorney, N.D. Illinois)",
+              "source_url": "https://www.justice.gov/usao-ndil/pr/former-city-chicago-alderman-convicted-federal-racketeering-bribery-and-extortion",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A law passes that hands a large benefit to one company",
+            "Big sums flow to a 'dark money' nonprofit linked to a leader",
+            "A lawmaker's private business gets clients who need that lawmaker's vote",
+            "A lawmaker holds up an unrelated decision after a favor is refused"
+          ]
+        },
+        {
+          "id": "J166-r7",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Officials steered public contracts, jobs or grants to friends in return for cash and favors (kickbacks).",
+          "how_it_works": "An official who picks contractors can rig the choice in return for part of the money or other perks. The head of Chicago Public Schools steered no-bid contracts worth more than $23 million to two training firms, expecting cash kickbacks and a job later. In Cuyahoga County, Ohio, a county commissioner took more than $166,000 in cash, home repairs, meals and trips for steering contracts, jobs and grants. A joint FBI and IRS investigation of the county led to more than 50 convictions.",
+          "cases": [
+            {
+              "name": "Chicago Public Schools SUPES contracts (Byrd-Bennett)",
+              "year": 2017,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "school-special district",
+              "branch": "executive",
+              "actor_type": "school district chief executive",
+              "what_happened": "The former CEO of Chicago Public Schools steered no-bid contracts worth more than $23 million to SUPES Academy and Synesi Associates in exchange for bribes and kickbacks, and expected a consulting job at SUPES after leaving CPS.",
+              "outcome": "Pleaded guilty to one count of wire fraud; sentenced to 54 months in federal prison",
+              "source_title": "Former Chief Executive of Chicago Public Schools Sentenced to More Than Four Years in Prison (US Attorney, N.D. Illinois)",
+              "source_url": "https://www.justice.gov/usao-ndil/pr/former-chief-executive-chicago-public-schools-sentenced-more-four-years-prison",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Cuyahoga County corruption (Dimora)",
+              "year": 2012,
+              "country": "USA",
+              "place": "Cuyahoga County, Ohio",
+              "lat": 41.4301,
+              "lon": -81.6906,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "executive",
+              "actor_type": "county commissioner",
+              "what_happened": "A Cuyahoga County commissioner took more than $166,000 in cash, home improvements, meals and gambling trips. In return he steered contracts to allies, got jobs and raises for associates, contacted judges about cases and lobbied for grants and loans.",
+              "outcome": "A jury convicted Dimora on 32 counts; sentenced to 28 years in prison",
+              "source_title": "Former Cuyahoga County Commissioner Sentenced to 28 Years in Prison for Racketeering, Other Crimes (FBI Cleveland)",
+              "source_url": "https://archives.fbi.gov/archives/cleveland/press-releases/2012/former-cuyahoa-county-commissioner-sentenced-to-28-years-in-prison-for-racketeering-other-crimes",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Contracts are given without bidding",
+            "The same firm keeps winning even at high prices",
+            "An official later takes a job with a contractor they hired",
+            "An official's home repairs or trips are paid for by contractors"
+          ]
+        },
+        {
+          "id": "J166-r8",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Judges and police officers sold decisions they control, like sentences or gun licenses, for payments.",
+          "how_it_works": "Judges and police make yes-or-no decisions about people's lives, so someone who profits from those decisions may pay for them. A Pennsylvania juvenile judge received $997,600 from the developer of private juvenile detention centers, which gained from children being sent there. In New York City, a gun-license 'expediter' charged clients $10,000 to $16,000 per application and paid police licensing officers hundreds of dollars to $1,000 each to approve them. That scheme was exposed when another officer was offered $6,000 per application on a recording and reported it.",
+          "cases": [
+            {
+              "name": "Luzerne County 'kids for cash' (Ciavarella)",
+              "year": 2011,
+              "country": "USA",
+              "place": "Luzerne County, Pennsylvania",
+              "lat": 41.175,
+              "lon": -75.9695,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "county juvenile judge",
+              "what_happened": "The former president judge and juvenile judge of Luzerne County took payments tied to privately owned juvenile detention centers. A jury found he should forfeit $997,600 received from the developer who built them.",
+              "outcome": "A jury convicted him on 12 of 39 counts, including racketeering; sentenced to 28 years in prison",
+              "flows": [],
+              "source_title": "Former Pennsylvania County President Judge and Juvenile Judge Mark Ciavarella Sentenced to 28 Years in Prison (FBI Philadelphia)",
+              "source_url": "https://www.fbi.gov/philadelphia/press-releases/2011/former-pennsylvania-county-president-judge-and-juvenile-judge-mark-ciavarella-sentenced-to-28-years-in-prison/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "NYPD gun license bribery (Lichtenstein)",
+              "year": 2017,
+              "country": "USA",
+              "place": "Borough Park, Brooklyn, New York City",
+              "lat": 40.634,
+              "lon": -73.9968,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "police-prosecution",
+              "actor_type": "police licensing officers and a private expediter",
+              "what_happened": "From 2013, a Brooklyn man ran a business getting gun licenses for clients, some with criminal histories, by bribing NYPD Licensing Division officers. In April 2016 he offered another officer $6,000 per application in a recorded conversation; that officer reported it.",
+              "outcome": "Pled guilty to bribery and conspiracy to commit bribery; sentenced to 32 months in prison",
+              "source_title": "Former Neighborhood Patrol Leader Sentenced to 32 Months in Prison for Bribing NYPD Police Officers (US Attorney, S.D.N.Y.)",
+              "source_url": "https://www.justice.gov/usao-sdny/pr/former-neighborhood-patrol-leader-sentenced-32-months-prison-bribing-nypd-police",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "One judge or office approves almost everything for certain clients",
+            "A private business profits from the decisions an official makes",
+            "Fixers charge large fees for routine licenses",
+            "An honest officer or employee reports an offer"
+          ]
+        },
+        {
+          "id": "J166-r9",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Officials are accused of taking bribes or favors from foreign governments or businesses, but the claims were never proven in court.",
+          "how_it_works": "Some bribery cases end without a verdict, so the suspicion stays unresolved. The New York City mayor was indicted in 2024 on bribery, conspiracy and wire fraud charges and pleaded not guilty; a judge dismissed the case 'with prejudice' in 2025 without ruling on guilt. In Belgium, investigators say Qatar and Morocco tried to influence the European Parliament through a former member and his NGO; years later no trial has been held, suspects say they are innocent, and a court is reviewing whether the probe itself was lawful.",
+          "cases": [
+            {
+              "name": "New York City mayor corruption case (Adams)",
+              "year": 2025,
+              "country": "USA",
+              "place": "New York City",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city mayor",
+              "what_happened": "Mayor Eric Adams was indicted on conspiracy, bribery, wire fraud and other charges and pleaded not guilty. The Justice Department asked to drop the case. Judge Dale Ho dismissed it with prejudice, so it cannot be brought again, and did not rule on guilt or innocence.",
+              "outcome": "Pleaded not guilty; case dismissed with prejudice",
+              "source_title": "Federal judge drops corruption case against New York City Mayor Eric Adams (NPR)",
+              "source_url": "https://www.npr.org/2025/04/02/g-s1-57386/judge-new-york-eric-adams",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "'Qatargate' European Parliament investigation",
+              "year": 2025,
+              "country": "BEL",
+              "place": "Brussels, Belgium",
+              "lat": 50.8467,
+              "lon": 4.3525,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "legislative",
+              "actor_type": "members and staff of the European Parliament",
+              "what_happened": "Belgian investigators allege Qatar and Morocco tried to influence European Parliament votes through a former Italian MEP and his NGO, Fight Impunity. Several current and former MEPs are suspects. As of December 2025 the Brussels Court of Indictment was set to review whether the investigation was carried out properly.",
+              "outcome": "Allegation under investigation; suspects maintain their innocence; no trial held",
+              "source_title": "Brussels indictment chamber to review Qatargate next week (Brussels Times)",
+              "source_url": "https://www.brusselstimes.com/1871267/brussels-indictment-chamber-to-review-qatargate-next-week",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prosecutors file charges but no trial happens",
+            "A case is dropped for reasons that are not about the evidence",
+            "An official gets free trips or perks from a foreign government",
+            "An NGO or 'consultant' passes money between a foreign state and lawmakers"
+          ],
+          "rules_out": [
+            "Confirmed: a guilty plea, jury verdict, or deferred prosecution agreement naming the bribe",
+            "Confirmed: bank or travel records showing payments tied to a specific official action",
+            "Ruled out: an acquittal at trial, or a court finding the evidence was unlawfully obtained and nothing else supports it",
+            "Ruled out: records showing the perk was paid for at full price or declared and approved under ethics rules",
+            "Note: a dismissal 'with prejudice' or a stalled probe neither confirms nor rules out the allegation"
+          ]
+        }
+      ],
+      "related": [
+        "J150",
+        "J159",
+        "J164",
+        "J167",
+        "J168",
+        "M198",
+        "N222",
+        "Q280",
+        "R286"
+      ]
+    },
+    {
+      "id": "J167",
+      "number": 167,
+      "domain": "J",
+      "title": "Vote buying",
+      "draft_number": 173,
+      "status": "stub"
+    },
+    {
+      "id": "J168",
+      "number": 168,
+      "domain": "J",
+      "title": "Officials embezzling or diverting public money",
+      "draft_number": 174,
+      "status": "stub"
+    }
+  ]
+}
