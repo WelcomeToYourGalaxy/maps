@@ -36,7 +36,12 @@
         "corporations buying single family homes",
         "why are institutional investors buying homes",
         "big landlord company owns the whole neighborhood",
-        "companies buying houses with cash and renting them out"
+        "companies buying houses with cash and renting them out",
+        "who keeps buying every house in my neighbourhood",
+        "who is buying all the houses on my street",
+        "one company owns half the houses here",
+        "why does an investment firm own so many houses here",
+        "blackstone owns half the houses here"
       ],
       "actors": [
         "institutional investor or fund",
@@ -591,12 +596,10 @@
       ],
       "related": [
         "B020",
+        "B033",
         "B023",
-        "B025",
-        "B026",
-        "B028",
-        "B032",
-        "B033"
+        "B027",
+        "A001"
       ],
       "effects": [
         {
@@ -1238,7 +1241,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B019",
+        "B022",
+        "B023",
+        "C037",
+        "B021"
+      ]
     },
     {
       "id": "B021",
@@ -1800,7 +1809,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B020",
+        "B024",
+        "B026",
+        "A001",
+        "B027"
+      ]
     },
     {
       "id": "B022",
@@ -2230,7 +2245,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B020",
+        "B024",
+        "B027",
+        "O249",
+        "A010"
+      ]
     },
     {
       "id": "B023",
@@ -2806,7 +2827,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B019",
+        "B020",
+        "E076",
+        "B022"
+      ]
     },
     {
       "id": "B024",
@@ -3398,7 +3424,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B025",
+        "O238",
+        "O237",
+        "B030",
+        "B033"
+      ]
     },
     {
       "id": "B025",
@@ -3900,7 +3932,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B024",
+        "J164",
+        "A015",
+        "B030",
+        "E073"
+      ]
     },
     {
       "id": "B026",
@@ -4513,7 +4551,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "F090",
+        "F099",
+        "B021",
+        "F089"
+      ]
     },
     {
       "id": "B027",
@@ -5014,7 +5057,12 @@
           ]
         }
       ],
-      "related": [],
+      "related": [
+        "B021",
+        "B022",
+        "B019",
+        "B020"
+      ],
       "effects": [
         {
           "effect": "Higher rents and prices for people who live nearby",
@@ -5577,7 +5625,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B029",
+        "S303",
+        "B019",
+        "I141"
+      ]
     },
     {
       "id": "B029",
@@ -6173,7 +6226,12 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B028",
+        "I144",
+        "C040",
+        "O251"
+      ]
     },
     {
       "id": "B030",
@@ -6596,7 +6654,13 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "A015",
+        "B024",
+        "I134",
+        "B025",
+        "A016"
+      ]
     },
     {
       "id": "B031",
@@ -7051,34 +7115,1350 @@
           ]
         }
       ],
-      "related": []
+      "related": [
+        "B032",
+        "O248",
+        "A012",
+        "C051"
+      ]
     },
     {
       "id": "B032",
       "number": 32,
       "domain": "B",
+      "draft_number": 32,
       "title": "Foreclosures concentrated in one area",
       "question": "Why are foreclosures concentrated in one area?",
-      "draft_number": 32,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Many homes in one neighbourhood are being repossessed (foreclosed) by banks, lenders or the tax office, far more than in other areas. The reasons range from lost jobs and falling prices to loan rules that courts or regulators later found unlawful.",
+      "search_phrases": [
+        "why are so many houses in my neighborhood being foreclosed",
+        "why are there so many foreclosures on my street",
+        "foreclosures all in one area",
+        "why is the bank taking everyone's house",
+        "why are so many homes repossessed in my area",
+        "why are houses being repossessed on our estate",
+        "repo houses everywhere in my town",
+        "why are banks foreclosing on so many homes",
+        "bank owned homes all over my neighbourhood",
+        "why do some neighborhoods have more foreclosures",
+        "why are there more foreclosures in Black neighborhoods",
+        "tax foreclosure whole block",
+        "county took my neighbor's house for unpaid taxes",
+        "why did the council or county sell houses for back taxes",
+        "sheriff sale signs everywhere why",
+        "so many auction signs on houses near me",
+        "mortgagee sale lots of houses same suburb",
+        "why are families getting evicted by the bank in Spain",
+        "desahucios why so many in one barrio",
+        "why is the bank kicking people out of their homes",
+        "are banks targeting my neighborhood",
+        "is someone trying to buy up our neighborhood cheap through foreclosures",
+        "what is reverse redlining",
+        "what is a subprime loan and why did my area get them",
+        "why won't the bank lower the payments instead of foreclosing",
+        "lots of boarded up foreclosed houses why",
+        "why do lenders repossess instead of helping",
+        "homes in negative equity everyone losing house"
+      ],
+      "actors": [
+        "bank or mortgage lender",
+        "mortgage servicer",
+        "county or city tax office",
+        "court",
+        "national legislature",
+        "financial regulator",
+        "justice department or prosecutor",
+        "homeowners",
+        "public or for-profit body that receives foreclosed homes"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "judicial",
+        "executive",
+        "legislative",
+        "police-prosecution",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "county-district",
+        "city-municipal",
+        "international",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "B032-r1",
+          "short": "Owners lost income while home values fell",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Lenders repossess because many owners in the area stopped paying after losing income, at a time when their homes were worth less than their loans.",
+          "how_it_works": "A loan secured on a home lets the lender take the home if payments stop. Researchers at the US Federal Reserve Board and the Consumer Financial Protection Bureau followed the same households from 2007 to 2009. They found many forced moves came from owing more than the home was worth together with a shock such as job loss, not from the low value alone. Nearly 20 percent of homeowners' moves in those years were due to foreclosure, short sale or eviction. When one area shares the same employer or the same fall in prices, both problems hit many homes there at once.",
+          "cases": [
+            {
+              "name": "Federal Reserve study of household moves in the Great Recession",
+              "year": 2013,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank and consumer regulator researchers",
+              "what_happened": "Researchers used a survey that followed the same US households from 2007 to 2009. Owners who had both negative equity (a loan bigger than the home's value) and a shock such as job loss were much more likely to move, and to move against their will. Nearly 20 percent of homeowners' moves were due to foreclosure, short sale or eviction.",
+              "outcome": "discussion paper published (observational study, no legal action)",
+              "source_title": "Household Mobility over the Great Recession: Evidence from the U.S. 2007-09 Survey of Consumer Finances Panel (FEDS 2013-53)",
+              "source_url": "https://www.federalreserve.gov/pubs/feds/2013/201353/index.html",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A big local employer closed or cut jobs shortly before the repossessions began",
+            "House prices in the area fell well below what people paid",
+            "The homes were bought or remortgaged near the top of the market",
+            "Different lenders are involved, not one company"
+          ]
+        },
+        {
+          "id": "B032-r2",
+          "short": "Repossessing costs lenders less than changing loans",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Lenders repossess because they expect to lose less money that way than by lowering the payments on many loans.",
+          "how_it_works": "A lender that lowers a payment takes two risks. The borrower may fall behind again later, or the borrower might have caught up without any help. Boston Fed researchers found that since 2007 companies that collect mortgage payments had lowered payments on only about 3 percent of seriously overdue loans. The share was similarly small for loans the lender still owned and loans it had sold on to investors. In an area with many overdue loans, that choice turns into many repossessions.",
+          "cases": [
+            {
+              "name": "Boston Fed study: why lenders rarely renegotiate home loans",
+              "year": 2009,
+              "country": "USA",
+              "place": "Boston, Massachusetts (Federal Reserve Bank of Boston)",
+              "lat": 42.3588,
+              "lon": -71.0578,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "mortgage servicers (studied by central bank researchers)",
+              "what_happened": "Researchers found servicers made payment-lowering changes on only about 3 percent of seriously delinquent loans since the foreclosure crisis started in 2007. They said the risk of a borrower defaulting again, and the chance a borrower would recover without help, 'make renegotiation unattractive to investors'.",
+              "outcome": "discussion paper published (observational study, no legal action)",
+              "source_title": "Why Don't Lenders Renegotiate More Home Mortgages? Redefaults, Self-Cures, and Securitization (Boston Fed Public Policy Discussion Paper 09-4)",
+              "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2009/why-dont-lenders-renegotiate-more-home-mortgages-redefaults-selfcures-and-securitization.aspx",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Owners say they asked for lower payments and were refused or got no answer",
+            "Repossession starts soon after payments are missed",
+            "Letters come from a 'servicer', a company that collects payments for the loan's owner",
+            "Few neighbours got a changed loan"
+          ]
+        },
+        {
+          "id": "B032-r3",
+          "short": "The law gave owners little way to object",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "ESP",
+              "status": "Court of Justice of the EU ruled in 2013 that Spain's mortgage enforcement rules did not comply with EU consumer law",
+              "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2013-03/cp130030en.pdf"
+            }
+          ],
+          "reason": "Lenders repossess quickly because the national law lets them, giving owners few grounds to stop the process.",
+          "how_it_works": "In Spain, the law listed very few grounds for opposing a mortgage enforcement, and an unfair loan term was not one of them. An owner could challenge the term in a separate case, but that case did not pause the repossession. If nobody bid at auction, the bank took the home at 50% of its value. Mohamed Aziz borrowed 138,000 euros in 2007 and was evicted in 2011. In 2013 the EU's top court said the Spanish rules did not comply with EU consumer law. His loan charged 18.75% interest on late payments, against a 5% legal rate in 2007.",
+          "cases": [
+            {
+              "name": "Aziz v Catalunyacaixa (Case C-415/11)",
+              "year": 2013,
+              "country": "ESP",
+              "place": "Barcelona, Spain (Commercial Court No 3, which referred the case)",
+              "lat": 41.3826,
+              "lon": 2.1771,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "judicial",
+              "actor_type": "savings bank",
+              "what_happened": "Mohamed Aziz took a 138,000 euro loan on his family home in July 2007 and stopped paying from June 2008. No one bid at auction, so the bank took the home at 50% of its value, and he was evicted on 20 January 2011. Spanish law did not let a court pause the repossession while it checked whether a loan term was unfair.",
+              "outcome": "the Court ruled that 'the Spanish legislation does not comply with the principle of effectiveness' of EU consumer law",
+              "source_title": "Court of Justice of the European Union, Press Release No 30/13, Judgment in Case C-415/11 Mohamed Aziz v Catalunyacaixa",
+              "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2013-03/cp130030en.pdf",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Repossessions move through the courts fast, with little chance for owners to be heard",
+            "Loans carry very high interest on late payments",
+            "Homes go to the bank at auction for far less than their value",
+            "Owners still owe money after losing the home"
+          ]
+        },
+        {
+          "id": "B032-r4",
+          "short": "Tax office kept the full sale value",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [
+            {
+              "country": "USA",
+              "status": "US Supreme Court held in 2023 that a county keeping the value above the tax debt can violate the Takings Clause",
+              "source_url": "https://www.supremecourt.gov/opinions/22pdf/22-166_8n59.pdf"
+            }
+          ],
+          "reason": "A local government takes and sells homes over unpaid property tax, and the law let it keep all the sale money, not only the tax owed.",
+          "how_it_works": "When property tax goes unpaid, a county can take the home and sell it. In Hennepin County, Minnesota, state law let the county keep everything from the sale. Geraldine Tyler owed about $15,000 in taxes, interest and penalties. The county sold her condo for $40,000 and kept the extra $25,000. In 2023 the US Supreme Court ruled for her without dissent, calling this 'a classic taking in which the government directly appropriates private property for its own use'. Areas where many owners are behind on tax can see many such sales.",
+          "cases": [
+            {
+              "name": "Tyler v. Hennepin County",
+              "year": 2023,
+              "country": "USA",
+              "place": "Hennepin County, Minnesota",
+              "lat": 45.0257,
+              "lon": -93.4865,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "county government",
+              "what_happened": "Hennepin County sold Geraldine Tyler's condo for $40,000 to cover about $15,000 in unpaid property taxes, interest and penalties, and kept the remaining $25,000. Lower courts dismissed her suit. The Supreme Court said she plausibly alleged that keeping the excess violated the Takings Clause.",
+              "outcome": "reversed (the Supreme Court reversed the lower court's dismissal of her suit)",
+              "source_title": "Tyler v. Hennepin County, No. 22-166 (US Supreme Court, decided May 25, 2023)",
+              "source_url": "https://www.supremecourt.gov/opinions/22pdf/22-166_8n59.pdf",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The notices come from the county or tax office, not a bank",
+            "The tax owed is small compared with what the home is worth",
+            "Homes are sold at a tax auction and the former owner gets nothing back",
+            "Many owners in the area are older or on fixed incomes and behind on tax"
+          ]
+        },
+        {
+          "id": "B032-r5",
+          "short": "Costlier loans sold to Black and Hispanic borrowers",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A lender sold higher-cost loans to borrowers of some races than to similar white borrowers, and those loans are more likely to end in repossession.",
+          "how_it_works": "The US Justice Department said Wells Fargo steered about 4,000 qualified African-American and Hispanic borrowers into subprime loans between 2004 and 2008, when similar white borrowers got standard loans. It said about 30,000 more paid higher fees and rates because of race or national origin, not credit risk. The department said subprime loans left borrowers 'at a much higher risk of default or foreclosure'. A bank regulator had looked at the Baltimore and Washington, D.C. areas. Where such loans cluster in a few neighbourhoods, repossessions cluster there later. It was caught by comparing the loans given to borrowers with similar credit.",
+          "cases": [
+            {
+              "name": "United States v. Wells Fargo Bank (fair lending settlement)",
+              "year": 2012,
+              "country": "USA",
+              "place": "Baltimore, Maryland (one of two metro areas named in the release)",
+              "lat": 39.2909,
+              "lon": -76.6108,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "national bank",
+              "what_happened": "The Justice Department filed a complaint and settlement in federal court in Washington, D.C. It alleged that from 2004 to 2009 the bank's loan officers and brokers charged African-American and Hispanic borrowers more, or steered them into subprime loans. The settlement provides $184.3 million for those borrowers and $50 million in down payment help.",
+              "outcome": "settlement filed 'subject to court approval'; the release describes what the complaint 'alleges' and does not say the bank admitted it",
+              "source_title": "Justice Department Reaches Settlement with Wells Fargo Resulting in More Than $175 Million in Relief for Homeowners to Resolve Fair Lending Claims",
+              "source_url": "https://www.justice.gov/opa/pr/2012/July/12-dag-869.html",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Neighbours with good credit were given 'subprime' or high-rate loans",
+            "Most of the costly loans in the area came from the same lender or its brokers",
+            "Payments jumped after a low starting rate ended",
+            "Similar borrowers in mostly white areas got cheaper loans from the same lender"
+          ]
+        },
+        {
+          "id": "B032-r6",
+          "short": "Repossessions rushed with unchecked paperwork",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Companies handling very large numbers of overdue loans pushed repossessions through quickly, signing court papers without checking them and skipping other options for the owner.",
+          "how_it_works": "In 2012 the US government and 49 state attorneys general reached a $25 billion agreement with the five largest mortgage servicers. The Justice Department listed 'robo-signed' sworn statements in foreclosure cases, deceptive practices in offering loan changes, and failing to offer alternatives before foreclosing on federally insured loans. The servicers had to put $20 billion toward relief for borrowers and pay $5 billion in cash to governments. A monitor could impose penalties of up to $1 million per violation. Areas with many overdue loans handled by these servicers saw many such cases.",
+          "cases": [
+            {
+              "name": "National mortgage servicing agreement with the five largest servicers",
+              "year": 2012,
+              "country": "USA",
+              "place": "Washington, D.C. (US District Court for the District of Columbia)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "mortgage servicers (Bank of America, JPMorgan Chase, Wells Fargo, Citigroup, Ally Financial)",
+              "what_happened": "The federal government and 49 state attorneys general announced a $25 billion agreement over foreclosure and loan servicing abuses, including 'robo-signed' affidavits. The Justice Department called it 'the largest federal-state civil settlement ever obtained'.",
+              "outcome": "'The agreement will be filed as a consent judgment in the U.S. District Court for the District of Columbia'",
+              "source_title": "Federal Government and State Attorneys General Reach $25 Billion Agreement with Five Largest Mortgage Servicers to Address Mortgage Loan Servicing and Foreclosure Abuses",
+              "source_url": "https://www.justice.gov/opa/pr/federal-government-and-state-attorneys-general-reach-25-billion-agreement-five-largest",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Court papers are signed by the same few names on huge numbers of cases",
+            "Owners were told a loan change was under review while the repossession went ahead",
+            "Paperwork has wrong amounts, dates or lender names",
+            "Owners with government-insured loans were never offered another option"
+          ]
+        },
+        {
+          "id": "B032-r7",
+          "short": "Lender overcharged borrowers by breaking the rules",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A lender charged borrowers more than their contracts allowed, and some fell behind and lost their homes.",
+          "how_it_works": "In Ireland, a 'tracker' mortgage has a rate that follows the central bank's rate. The Central Bank of Ireland found Permanent TSB wrongly denied the correct tracker rate or failed to warn customers on 2,007 accounts between August 2004 and October 2018. Customers paid more than they should have. Twelve family homes and 19 buy-to-let properties were lost. The bank paid 54.3 million euros in redress and compensation and was fined 21 million euros. It was caught through the regulator's review of tracker mortgages across lenders.",
+          "cases": [
+            {
+              "name": "Central Bank of Ireland enforcement action against Permanent TSB",
+              "year": 2019,
+              "country": "IRL",
+              "place": "Dublin, Ireland",
+              "lat": 53.3494,
+              "lon": -6.2606,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "retail bank",
+              "what_happened": "The regulator said the bank's failings affected 2,007 tracker mortgage accounts from August 2004 to October 2018. Twelve family homes and 19 buy-to-let properties were lost. The bank paid 54.3 million euros in redress and compensation.",
+              "outcome": "reprimanded and fined 21,000,000 euros; the bank 'has admitted in full 42 separate regulatory breaches'",
+              "source_title": "Permanent TSB p.l.c. reprimanded and fined €21,000,000 by the Central Bank of Ireland (press release, 30 May 2019)",
+              "source_url": "https://www.centralbank.ie/news/article/press-release-enforcement-action-permanent-tsb-30-may-2019",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many borrowers with the same lender saw rates rise in the same way",
+            "The rate charged does not match what the loan contract says",
+            "A regulator has opened a review of the lender",
+            "The lender is writing to customers offering refunds"
+          ]
+        },
+        {
+          "id": "B032-r8",
+          "short": "Taking homes cheaply to resell them (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that those who gain from repossessions want the homes or land in an area cheaply, so they can resell at a profit.",
+          "how_it_works": "This is a suspicion in most places, and hard to prove, because a cluster of repossessions usually has ordinary causes. One court case shows the pattern can happen. Oakland County, Michigan, foreclosed on a homeowner's home in February 2018 (the plaintiff, Hall) over $22,642 in unpaid tax. It passed the home to the City of Southfield for that amount. The city passed it for $1 to a for-profit company, which later sold it for $308,000. A federal appeals court said 'The County took the property without just compensation'. The court ruled on the taking, not on whether anyone chose the area on purpose.",
+          "cases": [
+            {
+              "name": "Hall v. Meisner (US Court of Appeals, Sixth Circuit)",
+              "year": 2022,
+              "country": "USA",
+              "place": "Southfield, Oakland County, Michigan",
+              "lat": 42.4734,
+              "lon": -83.2219,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "county and city governments and a for-profit housing entity",
+              "what_happened": "Oakland County foreclosed on plaintiff Hall's home for $22,642 in unpaid taxes and conveyed it to the City of Southfield for that amount. The city conveyed it for $1 to the for-profit Southfield Neighborhood Revitalization Initiative, which later sold it for $308,000. Other plaintiffs had similar experiences.",
+              "outcome": "reversed (the appeals court reversed the dismissal of the homeowners' suit, saying 'The County took the property without just compensation')",
+              "flows": [
+                {
+                  "from_place": "Oakland County, Michigan",
+                  "from_lat": 42.6619,
+                  "from_lon": -83.3804,
+                  "to_place": "Southfield, Michigan",
+                  "to_lat": 42.4734,
+                  "to_lon": -83.2219,
+                  "what_moved": "ownership",
+                  "amount": "home conveyed to the city for $22,642, the tax owed",
+                  "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca6/21-1700/21-1700-2022-10-13.html"
+                }
+              ],
+              "source_title": "Hall v. Meisner, No. 21-1700 (6th Cir. 2022) (Justia case page and summary)",
+              "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca6/21-1700/21-1700-2022-10-13.html",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The same buyer, company or public body ends up with most of the repossessed homes",
+            "Homes are passed on for far less than they later sell for",
+            "A redevelopment plan for the area appears soon after",
+            "The body that receives the homes is run for profit"
+          ],
+          "rules_out": [
+            "Check the land registry or deed records: if the repossessed homes went to many unrelated buyers, a plan to gather the land is unlikely",
+            "If repossessions rose at the same rate in similar areas hit by the same job losses or price falls, ordinary causes explain it better",
+            "Sale prices close to market value point away from this reason; transfers for $1 or for only the tax owed point toward it",
+            "A court ruling, audit or regulator finding that names who planned it would confirm it; without one it stays a suspicion"
+          ]
+        }
+      ],
+      "related": [
+        "B031",
+        "O248",
+        "B033",
+        "C051",
+        "F094"
+      ]
     },
     {
       "id": "B033",
       "number": 33,
       "domain": "B",
+      "draft_number": 33,
       "title": "Homeowners getting unsolicited cash offers",
       "question": "Why are homeowners getting unsolicited cash offers?",
-      "draft_number": 33,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Letters, texts, calls, door-knocks or 'We buy houses for cash' signs offer to buy a family's home fast, even though it is not for sale. The documented reasons run from firms selling speed, to investors hunting for bargains, to schemes that regulators and courts have acted against.",
+      "search_phrases": [
+        "why do we keep getting letters to buy our house",
+        "we buy houses for cash signs",
+        "why are people offering cash for my house",
+        "unsolicited offer to buy my home",
+        "random text asking to buy my house",
+        "why is someone texting my mom to buy our house",
+        "cash offer for house not for sale",
+        "we buy ugly houses is it a scam",
+        "who puts up we buy houses signs",
+        "why are investors calling about my grandma's house",
+        "postcard offering to buy my house",
+        "someone knocked on our door wanting to buy our house",
+        "sell your house fast for cash leaflet",
+        "quick house sale companies uk",
+        "we buy any house letter through the door",
+        "why do estate agents keep posting letters asking to buy our house",
+        "cash for homes flyers in my neighborhood",
+        "what is a house wholesaler",
+        "is a cash offer on my house legit",
+        "why are companies buying houses in my neighbourhood",
+        "how did they get my number to buy my house",
+        "stop unsolicited offers on my home",
+        "company offered money now to sell my house later",
+        "why is a mystery company buying all the land near us",
+        "house flippers keep calling my parents",
+        "are we buy houses people scammers",
+        "why would someone want to buy our house off-market",
+        "lowball offer on my nan's house"
+      ],
+      "actors": [
+        "house flippers",
+        "property wholesalers",
+        "home-buying franchises",
+        "online home-buying companies (iBuyers)",
+        "quick house sale firms",
+        "real estate brokerages",
+        "land developers and investor groups",
+        "consumer protection regulators",
+        "state attorneys general",
+        "city councils"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "legislative",
+        "executive",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "city-municipal",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "B033-r1",
+          "short": "Selling speed and certainty for a lower price",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The buyer runs a business that offers a fast, certain sale in exchange for paying less than the home would fetch on the open market.",
+          "how_it_works": "Some owners need to sell quickly, for example to clear debts, settle an inheritance, move after a divorce or keep a chain of sales from collapsing. Quick-sale firms advertise to find them, including by putting leaflets through doors. The UK's Office of Fair Trading found sellers typically give up 10 to 25 per cent of market value for that speed. It counted roughly 120 such firms and put quick sales at one-half to one per cent of UK home sales, worth an estimated £0.5 billion to £0.9 billion a year.",
+          "cases": [
+            {
+              "name": "Office of Fair Trading market study of quick house sales",
+              "year": 2013,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "quick house sale firms",
+              "what_happened": "The regulator studied firms that buy homes fast or broker fast sales. It found roughly 120 providers, said sellers typically forgo 10 to 25 per cent of market value, and listed speed, certainty and avoiding viewings as the benefits sellers wanted.",
+              "outcome": "market study report published (OFT1499); the OFT wrote to almost 120 providers about their legal obligations and published tips for sellers",
+              "source_title": "Quick house sales: a market study (OFT1499)",
+              "source_url": "https://assets.publishing.service.gov.uk/media/555de48540f0b669c400014b/oft1499.pdf",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The offer stresses speed, such as a sale in days or weeks",
+            "The firm says there will be no viewings, agent fees or chain",
+            "The price offered is clearly below what similar homes nearby sell for",
+            "The same leaflet or advert goes to every home on the street"
+          ]
+        },
+        {
+          "id": "B033-r2",
+          "short": "Buying below value to resell for more",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The buyer plans to get the home, or just a contract to buy it, for less than it is worth and sell it on to someone else at a higher price.",
+          "how_it_works": "Flippers buy a home cheaply, sometimes repair it, and sell it. Wholesalers go a step further: they sign a contract to buy and then sell that contract to another investor for more. Philadelphia now requires a licence for people who 'buy residential properties solely for resale'. ProPublica reported that HomeVestors, the 'We Buy Ugly Houses' chain, had about 1,150 franchises in 48 states, said it had done more than 71,400 deals since 2016, and encouraged franchises to fix up one house at a time and wholesale the rest. Offers were often around half to two-thirds of market value.",
+          "cases": [
+            {
+              "name": "Philadelphia residential property wholesaler licence",
+              "year": 2026,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "property wholesalers",
+              "what_happened": "The city requires a licence for people who 'buy residential properties solely for resale' or who get owners to sell so someone else can buy and resell. Applicants need $1,000,000 in liability insurance and a criminal history check showing no fraud or dishonesty conviction in the prior six years. The licence costs $200 a year.",
+              "outcome": "licence requirement in force under Philadelphia Code Title 9-5200 (page as accessed in 2026)",
+              "source_title": "Get a Residential Property Wholesaler License (City of Philadelphia)",
+              "source_url": "https://www.phila.gov/services/permits-violations-licenses/get-a-license/business-licenses/real-estate/get-a-residential-property-wholesaler-license",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "HomeVestors 'We Buy Ugly Houses' franchise model",
+              "year": 2023,
+              "country": "USA",
+              "place": "United States (franchises in 48 states)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "home-buying franchise chain",
+              "what_happened": "Reporters found the chain had about 1,150 franchises and finds sellers with billboards, TV and online ads, and mailers sent to ZIP codes where owners have a lot of equity. Franchises make offers well below market value and often sell the contract on to other investors for more.",
+              "outcome": "investigation published; the company said the deals reporters found were 'a tiny fraction' of its transactions",
+              "source_title": "The Ugly Truth Behind 'We Buy Ugly Houses' (ProPublica)",
+              "source_url": "https://www.propublica.org/article/ugly-truth-behind-we-buy-ugly-houses",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The letter or sign gives a phone number but no clear company name",
+            "The buyer wants a contract signed quickly, before the home is advertised to anyone else",
+            "The contract lets the buyer pass the deal to another person",
+            "The same home shows up for sale again soon after at a much higher price"
+          ]
+        },
+        {
+          "id": "B033-r3",
+          "short": "Quietly collecting land for a big project",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The buyer needs many neighbouring properties for a large project and makes offers without saying what the project is, so prices do not jump before it has bought enough.",
+          "how_it_works": "A project such as a new town needs many plots that sit side by side, so the buyer approaches owners who never planned to sell. In Solano County, California, a company called Flannery Associates bought or contracted for 140 properties over five years and spent or committed more than $800 million. Its lawyers wrote that most purchases were 'at a substantial premium to fair market values'. The buyer later turned out to be California Forever, backed by technology investors, which planned a new city on 17,500 of its more than 60,000 acres.",
+          "cases": [
+            {
+              "name": "Flannery Associates / California Forever land purchases",
+              "year": 2024,
+              "country": "USA",
+              "place": "Solano County, California",
+              "lat": 38.2219,
+              "lon": -121.9164,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "investor-backed land company",
+              "what_happened": "California Forever and its subsidiary Flannery Associates bought more than 60,000 acres of farmland to build a dense, walkable new city on 17,500 acres. In May 2023 it sued 39 landowners in federal court, alleging they agreed among themselves to fix land prices after its representatives approached them.",
+              "outcome": "a judge denied the landowners' motion to dismiss in March 2024; thirteen defendants settled that week, 10 settled earlier in 2024 and three remained; settlement terms were not disclosed",
+              "source_title": "Farmers Who Refused to Sell Land to California Forever Settle Suits Against Them (KQED)",
+              "source_url": "https://www.kqed.org/news/12005460/farmers-who-refused-to-sell-land-to-california-forever-settle-suits-against-them",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many neighbours get offers from the same unfamiliar company at about the same time",
+            "The offers are above what the land or home would normally sell for",
+            "The company is an LLC that does not say who owns it or what it plans",
+            "Offers are repeated after owners say no"
+          ]
+        },
+        {
+          "id": "B033-r4",
+          "short": "Targeting owners who may undersell",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "The buyer picks out owners who are old, ill, grieving, in debt or unaware of what their home is now worth, because they are more likely to accept a low price.",
+          "how_it_works": "ProPublica found HomeVestors franchises sent postcards to people whose public records showed a recent death or divorce and looked for signs of distress such as water shutoff notices. A company training manual said 'Pain is always a form of motivation'. In one case a family was offered about $275,000 for a home appraised at $440,000. In Philadelphia, legal aid lawyers wrote that wholesalers target longtime Black homeowners, typically older adults, in fast-gentrifying neighbourhoods. The city answered with a Do Not Solicit list and fines of up to $2,000 per solicitation.",
+          "cases": [
+            {
+              "name": "ProPublica investigation of HomeVestors franchises",
+              "year": 2023,
+              "country": "USA",
+              "place": "Baldwin Park, California (one of the cases reported)",
+              "lat": 34.0855,
+              "lon": -117.9612,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "home-buying franchise chain",
+              "what_happened": "Using court and property records, training materials, call recordings and interviews with 48 former franchise owners, reporters found franchises pursuing elderly, ill and financially vulnerable owners. In Baldwin Park a franchise offered about $275,000 for a home appraised at $440,000; the family later sold it for $510,000. More than 50 franchisees recorded notices against titles or sued sellers who tried to cancel.",
+              "outcome": "investigation published; HomeVestors denied targeting the elderly and later prohibited franchises from recording documents to cloud titles",
+              "source_title": "The Ugly Truth Behind 'We Buy Ugly Houses' (ProPublica)",
+              "source_url": "https://www.propublica.org/article/ugly-truth-behind-we-buy-ugly-houses",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Philadelphia wholesaler rules and Do Not Solicit list",
+              "year": 2022,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "legislative",
+              "actor_type": "property wholesalers",
+              "what_happened": "City Council passed a law in December 2020 making wholesalers register with real names and addresses and give owners a Homeowners Bill of Rights at least three days before a sales contract is signed. In March 2022 the city opened a Do Not Solicit list covering letters, postcards, calls, texts and door hangers. Legal aid lawyers wrote that wholesalers target longtime Black homeowners in rapidly gentrifying neighbourhoods.",
+              "outcome": "law in force; penalties of up to $2,000 per solicitation for violating the Do Not Solicit list",
+              "source_title": "New Philly law cracks down on blockbusting 'We Buy Houses' solicitations (WHYY opinion piece by Community Legal Services attorneys)",
+              "source_url": "https://whyy.org/articles/philly-do-not-solicit-list-homeowner-real-estate-scam",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Offers arrive soon after a death, divorce, unpaid tax bill or utility shutoff in the family",
+            "The buyer contacts an elderly relative directly and often",
+            "The buyer discourages getting an appraisal, a lawyer or a second offer",
+            "Offers increase as house prices in the neighbourhood rise quickly",
+            "The buyer threatens to sue or files paperwork against the home when the owner tries to cancel"
+          ]
+        },
+        {
+          "id": "B033-r5",
+          "short": "A high first offer that is cut late",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "The buyer opens with an attractive price to get the owner committed, expecting to pay less once the owner has little time or choice left.",
+          "how_it_works": "The UK regulator found some quick-sale firms lowered their price after a survey, late in the sale. The cuts ranged from 7 to 53 per cent of the first offer and averaged 22 per cent. Some contracts tied the seller to one firm for six months or a year, with a cost of several thousand pounds to leave. Vulnerable sellers made up 70 per cent of the complaints it received. Four national firms then promised not to reduce offers without a valid reason.",
+          "cases": [
+            {
+              "name": "OFT investigation of four quick house sale firms",
+              "year": 2013,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "quick house sale firms",
+              "what_happened": "After its market study, the Office of Fair Trading opened formal investigations into national quick-sale firms. Box MX, BTA Properties, Gateway Homes UK and Property Rescue gave undertakings on clear marketing, fair valuations, and not reducing offer prices without a valid reason.",
+              "outcome": "case closed 17 December 2013 with undertakings; 'No admissions have been requested by the OFT, nor made by the companies, as to liability in respect of past conduct'",
+              "source_title": "Providers in the quick house sales sector investigation (CMA case page)",
+              "source_url": "https://www.gov.uk/cma-cases/providers-in-the-quick-house-sales-sector-investigation",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The first offer is close to full market value even though the firm says it buys at a discount",
+            "The firm will not explain how it valued the home or what could lower the offer",
+            "The paperwork stops the owner from selling to anyone else for months",
+            "The price drops after a survey, shortly before the sale is due to complete",
+            "The firm pushes the owner to use its own solicitor"
+          ]
+        },
+        {
+          "id": "B033-r6",
+          "short": "Profit from making the offer look better than it is",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The buyer earns more when sellers believe the cash offer will leave them with as much money as a normal sale, so it presents the numbers in a misleading way.",
+          "how_it_works": "Opendoor, an online company that buys homes directly from owners, told sellers its offers reflected market value and that selling to it would cost less than a normal sale. The Federal Trade Commission said the offers included downward adjustments and that the company made its money by 'buying low and selling high'. It said most people who sold to Opendoor made thousands of dollars less than they would have on the open market. It also said the company's marketing charts almost always showed sellers gaining money by selling to Opendoor.",
+          "cases": [
+            {
+              "name": "FTC v. Opendoor Labs",
+              "year": 2022,
+              "country": "USA",
+              "place": "Tempe, Arizona (company headquarters)",
+              "lat": 33.3863,
+              "lon": -111.9264,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "online home-buying company",
+              "what_happened": "The FTC said Opendoor misled sellers by claiming its offers used projected market value and that sellers would pay less in costs than in a normal sale. The order requires $62 million, expected to be used for refunds, and bans unsupported claims about what sellers will receive.",
+              "outcome": "agreed to a proposed order",
+              "source_title": "FTC Takes Action to Stop Online Home Buying Firm Opendoor Labs, Inc. from Cheating Potential Sellers",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2022/08/ftc-takes-action-stop-online-home-buying-firm-opendoor-labs-inc-cheating-potential-sellers",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Charts or calculators always show you ending up with more money by taking the cash offer",
+            "Repair deductions appear after the first offer",
+            "The company says it only earns a small service fee",
+            "The offer is described as 'market value' with no evidence of recent nearby sales"
+          ]
+        },
+        {
+          "id": "B033-r7",
+          "short": "Small cash payment used to tie up the home",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company wants a long-lasting legal claim on the home, and a small cash payment is the bait that gets the owner to sign it.",
+          "how_it_works": "MV Realty offered homeowners a small payment, typically less than $1,500 in Massachusetts, said to need no repayment. In return the owner signed a 40-year agreement to use the firm as their broker. Florida's attorney general said the paperwork hid a 40-year lien requiring at least 3% of the home's value, owed even on refinancing, inheritance or foreclosure. A Florida court found this unconscionable and ordered the liens removed from more than 9,000 homes. Attorneys general in Florida and Massachusetts took the company to court.",
+          "cases": [
+            {
+              "name": "Florida Attorney General v. MV Realty",
+              "year": 2025,
+              "country": "USA",
+              "place": "Florida (Thirteenth Judicial Circuit)",
+              "lat": 27.7568,
+              "lon": -81.464,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "real estate brokerage",
+              "what_happened": "The attorney general said MV Realty 'bombarded financially vulnerable homeowners with deceptive offers' of payments they would never have to repay, while recording 40-year liens on 9,303 Florida homes. Consent judgments include an $18 million suspended judgment, a $3 million payment and 10-year injunctions against the principals.",
+              "outcome": "'the court found MV Realty's actions unconscionable' and 'ordered that MV Realty terminate all Florida liens'; two consent judgments followed",
+              "source_title": "Attorney General James Uthmeier Secures Judgment Against MV Realty for Scamming Florida Homeowners",
+              "source_url": "https://www.myfloridalegal.com/node/28072",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Massachusetts Attorney General v. MV Realty",
+              "year": 2026,
+              "country": "USA",
+              "place": "Massachusetts",
+              "lat": 42.3789,
+              "lon": -72.0324,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "real estate brokerage",
+              "what_happened": "The attorney general said the Florida-based company used ads implying a government programme and repeated calls, texts and emails to reach 'hundreds of cash-strapped homeowners', paying typically less than $1,500 for a 40-year exclusive right to be their broker. The agreement is expected to save residents at least $7 million by releasing the mortgages.",
+              "outcome": "settlement agreement that resolves allegations, subject to court approval; $2.25 million, with $1.85 million suspended",
+              "flows": [
+                {
+                  "from_place": "Florida",
+                  "from_lat": 27.7568,
+                  "from_lon": -81.464,
+                  "to_place": "Massachusetts",
+                  "to_lat": 42.3789,
+                  "to_lon": -72.0324,
+                  "what_moved": "money",
+                  "amount": "$2.25 million settlement, with $1.85 million suspended",
+                  "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements"
+                }
+              ],
+              "source_title": "AG Campbell Reaches $2.25 Million Settlement With MV Realty Over Deceptive Business Practices And Predatory Mortgage Agreements",
+              "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "You are offered a few hundred or a thousand dollars now for a promise about a future sale",
+            "The ad says it is 'not a loan' and never needs repaying",
+            "The agreement lasts decades and passes to heirs",
+            "A notary arrives for a rushed signing and no copy is left behind",
+            "A lien or memorandum from the company appears in the property records"
+          ]
+        },
+        {
+          "id": "B033-r8",
+          "short": "Hidden buyer with a secret plan (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "People sometimes suspect that an unknown buyer making many offers knows something they do not, or is fronting for someone with a harmful purpose.",
+          "how_it_works": "When a company with hidden owners buys up an area, neighbours and officials cannot tell why. In Solano County, California, an unknown Delaware company bought more than 50,000 acres, including land on three sides of an air force base. Members of Congress said the land could be used for spying and asked the FBI and a national security panel to look into it. That suspicion was not shown to be true. Later reporting identified the buyer as a group of technology investors planning a new city, so the hidden plan was real but was not the one first feared.",
+          "cases": [
+            {
+              "name": "Suspicion over Flannery Associates purchases near Travis Air Force Base",
+              "year": 2023,
+              "country": "USA",
+              "place": "Solano County, California",
+              "lat": 38.2219,
+              "lon": -121.9164,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "company with undisclosed owners",
+              "what_happened": "A Delaware LLC whose owners were not public bought more than 50,000 acres, spending or committing more than $800 million over five years. Rep. John Garamendi cited 'the potential for any sort of nefarious activity' near the base. The company's lawyers said 97% of its money came from US investors and denied the base was the reason.",
+              "outcome": "under review by the Committee on Foreign Investment in the United States at the time of the report; no finding of wrongdoing reported (allegation, not proven)",
+              "source_title": "National security panel reviewing secretive land buys near key Air Force base (CNN)",
+              "source_url": "https://www.cnn.com/2023/08/11/politics/cfius-review-land-buys-near-air-force-base/index.html",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a company that will not name its owners",
+            "It pays well above normal prices without explaining why",
+            "Many properties around one site, road or facility get offers at once",
+            "Local officials say they do not know who the buyer is"
+          ],
+          "rules_out": [
+            "Confirms a hidden plan: the buyer later announces a project, files a planning or rezoning application, or its owners are named in court or company records",
+            "Points to inside knowledge: public records show the purchases began shortly before a rezoning or public project was announced and the buyer is linked to someone who knew",
+            "Rules it out: the same letter goes to whole ZIP codes or cities, which fits ordinary mass marketing by flippers and wholesalers",
+            "Rules it out: an official review ends with no finding, or the buyer's identity and funding are disclosed and match its stated purpose"
+          ]
+        }
+      ],
+      "related": [
+        "B019",
+        "B034",
+        "B032",
+        "B024"
+      ]
     },
     {
       "id": "B034",
       "number": 34,
       "domain": "B",
+      "draft_number": 34,
       "title": "Deeds stolen or land titles changed",
       "question": "Why are deeds being stolen or land titles changed?",
-      "draft_number": 34,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A family finds that the deed or title to their home or land now shows someone else's name, or that the land records were changed. The cause can be a lawful rule or a government programme they did not know about, or it can be fraud.",
+      "search_phrases": [
+        "why is someone else's name on our house deed",
+        "someone stole the deed to my grandma's house",
+        "why did the land title change without us knowing",
+        "our land records were changed",
+        "deed theft",
+        "title fraud",
+        "house stolen with fake deed",
+        "why is our land registered to someone else",
+        "can someone steal your house title",
+        "someone forged my dad's signature on the deed",
+        "why are land records being changed in our village",
+        "land grabbing fake title",
+        "our plot was sold without us knowing",
+        "title deed fraud",
+        "why does the land registry show a different owner",
+        "house sold while we were away",
+        "why did the county take our house title",
+        "tax sale took our home",
+        "cousin's share of family land sold to a company",
+        "heirs property forced sale",
+        "squatter got the title to our land",
+        "why would someone change land records",
+        "land office changed our records",
+        "land mafia took our plot",
+        "fake title deed on family land",
+        "someone took a mortgage out on our house",
+        "home title theft",
+        "why is a stranger claiming our land",
+        "conveyancing fraud",
+        "lost our land in land registration"
+      ],
+      "actors": [
+        "fraud ring",
+        "individual fraudster",
+        "land registry or recorder's office",
+        "land office official",
+        "county tax office",
+        "national land authority",
+        "outside buyer of an heir's share",
+        "long-term occupier",
+        "former government official",
+        "court"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "judicial",
+        "police-prosecution",
+        "executive"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "county-district",
+        "city-municipal"
+      ],
+      "reasons": [
+        {
+          "id": "B034-r1",
+          "short": "Government re-registered all land in the area",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government is running a programme that maps every plot and writes a new official record for it, so old records get replaced.",
+          "how_it_works": "In a land registration programme, teams mark the edges of each plot with neighbours present and record who holds it. Rwanda's land authority marked out 11.4 million of an estimated 11.5 million parcels in under 3 years, at under USD 6 per parcel, using aerial photos or satellite images. When every record is rewritten at once, a name can be entered differently from what a family expected, for example one relative instead of several.",
+          "cases": [
+            {
+              "name": "Rwanda's nationwide land tenure regularisation",
+              "year": 2016,
+              "country": "RWA",
+              "place": "Rwanda",
+              "lat": -2.0002,
+              "lon": 30.0004,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national land authority",
+              "what_happened": "The Rwanda Natural Resource Authority demarcated 11.4 million of an estimated 11.5 million land parcels. The method was piloted in 2008/09, rolled out nationally and completed in under 3 years, at under USD 6 per parcel. A World Bank team wrote the case study with the authority.",
+              "outcome": "case study published (2016); positive household-level impacts identified; no legal action",
+              "source_title": "Sustaining the success of the systematic land tenure registration in Rwanda (Ali, Deininger and Duponchel)",
+              "source_url": "https://www.gov.uk/research-for-development-outputs/sustaining-the-success-of-the-systematic-land-tenure-registration-in-rwanda",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Survey teams or officials visited the area to mark plot edges",
+            "Neighbours' records changed at the same time as yours",
+            "The new record came with a public notice or a period for corrections",
+            "The name on the record is a family member, not a stranger"
+          ],
+          "rules_out": [
+            "Ask the land office whether a registration or digitisation programme covered your area and when",
+            "A stranger's name appearing on your plot alone, with no programme in the area, points away from this"
+          ]
+        },
+        {
+          "id": "B034-r2",
+          "short": "Someone claimed the land under long-occupation rules",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "GBR",
+              "status": "legal: a squatter can apply after 10 years on registered land, or 12 years on unregistered land (England and Wales)",
+              "source_url": "https://www.gov.uk/squatting-law/squatters-rights-to-property"
+            }
+          ],
+          "reason": "A person who has used the land openly for many years without the owner's permission applied to be recorded as the owner, which some countries' laws allow.",
+          "how_it_works": "In England and Wales a long-term squatter can apply to become the registered owner after 10 years of continuous occupation, or 12 years if the land is not registered. They must show they acted as owners the whole time and had no permission. HM Land Registry tells the owner, who has 65 days to object, and an objection usually means the application is automatically rejected. If nobody objects, the applicant is registered as owner.",
+          "cases": [
+            {
+              "name": "England and Wales rules on squatters applying for ownership",
+              "year": 2026,
+              "country": "GBR",
+              "place": "England, United Kingdom",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national land registry",
+              "what_happened": "The UK government's guidance says a squatter can apply to be registered as owner after 10 years of continuous occupation (12 years for unregistered land). HM Land Registry tells the owner, who has 65 days to object. If there is no objection, the applicant is registered as the owner.",
+              "outcome": "official guidance describing the law (not a single court case)",
+              "source_title": "Squatting and the law: Squatters' rights to property (GOV.UK)",
+              "source_url": "https://www.gov.uk/squatting-law/squatters-rights-to-property",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The land was left unused or unvisited by the family for many years",
+            "Someone else has fenced, farmed or lived on it openly",
+            "A notice from the land registry was sent to an old address",
+            "Only part of the plot, such as a strip along a boundary, changed hands"
+          ],
+          "rules_out": [
+            "The registry's file will show an application based on long occupation and the notice it sent",
+            "If the family was living on the land the whole time, this rule does not fit"
+          ]
+        },
+        {
+          "id": "B034-r3",
+          "short": "Unpaid property taxes let the government take title",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "The local government took the title because property taxes went unpaid, and the law let it sell the property to recover the debt.",
+          "how_it_works": "When property taxes stay unpaid for a set time, many places let the government take the title and sell the property. In Minnesota, after a three-year period to pay up, full title passed to the State. Hennepin County took a 94-year-old woman's condo over about $15,000 in taxes, interest and penalties, sold it for $40,000 and kept the extra $25,000. The US Supreme Court ruled unanimously that she had a valid claim that keeping the extra was an unconstitutional taking.",
+          "cases": [
+            {
+              "name": "Tyler v. Hennepin County",
+              "year": 2023,
+              "country": "USA",
+              "place": "Minneapolis, Hennepin County, Minnesota",
+              "lat": 44.9773,
+              "lon": -93.2655,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "county government",
+              "what_happened": "Geraldine Tyler, 94, owed about $15,000 on a Minneapolis condo: roughly $2,300 in unpaid taxes plus about $13,000 in interest and penalties. The county took the condo, sold it for $40,000 and kept the remaining $25,000, as Minnesota law then allowed.",
+              "outcome": "the Supreme Court held unanimously that Tyler plausibly alleged a violation of the Takings Clause and reversed the lower court's judgment",
+              "source_title": "Tyler v. Hennepin County, No. 22-166 (US Supreme Court, May 25, 2023)",
+              "source_url": "https://www.supremecourt.gov/opinions/22pdf/22-166_8n59.pdf",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Tax bills or warning letters went to an old address or to a relative who has died",
+            "The owner moved out and nobody took over the tax payments",
+            "The new name on the title is a county, a state or a buyer at a tax sale",
+            "Public notices listed the property as tax-delinquent"
+          ],
+          "rules_out": [
+            "The tax office can show whether taxes were unpaid and whether a forfeiture or tax sale took place",
+            "If taxes were paid every year, with receipts, this reason does not fit"
+          ]
+        },
+        {
+          "id": "B034-r4",
+          "short": "Outsider used shared-heir rules to force a sale",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Land passed down without a will is owned jointly by many relatives, and an outside party can use that to force a sale.",
+          "how_it_works": "The US Department of Agriculture calls this heirs' property: family land owned jointly by descendants of someone whose estate never went through probate. Each generation usually adds more heirs, and the paperwork gets more complicated. The heirs can use the land but lack clear title. The department says this can make it hard to get federal farm benefits and 'could also force partition sales by third parties'.",
+          "cases": [
+            {
+              "name": "USDA guidance on heirs' property",
+              "year": 2026,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national agriculture department",
+              "what_happened": "The US Department of Agriculture explains that heirs' property is land passed down without a will or deed proving ownership. It says that without proof of ownership, heirs may struggle to get farm benefits, and the situation 'could also force partition sales by third parties'. It runs a relending programme that funds lenders to help families resolve ownership.",
+              "outcome": "official guidance (not a court case)",
+              "source_title": "Heirs' Property Eligibility (farmers.gov, US Department of Agriculture)",
+              "source_url": "https://www.farmers.gov/working-with-us/heirs-property-eligibility",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A grandparent or older relative died without a will",
+            "Many cousins each own a small share, and some live far away",
+            "A company or stranger bought one relative's share",
+            "The family received court papers asking for the land to be divided or sold"
+          ],
+          "rules_out": [
+            "Court records will show a partition case and who filed it",
+            "If one living person holds the whole title with a recorded deed, this reason does not fit"
+          ]
+        },
+        {
+          "id": "B034-r5",
+          "short": "Selling the home and keeping the money",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Criminals put a false transfer on record so they can sell the home to a buyer and keep the sale money.",
+          "how_it_works": "A home with no mortgage can be turned into cash quickly if someone can pass as its owner. A Queens ring picked run-down homes owned by elderly or disabled people or their estates, often with owners living elsewhere; three homes sold for more than $1 million in total. Prosecutors traced the money through company accounts and out-of-state banks. In England and Wales, HM Land Registry identified 86 fraudulent applications out of 4,429,092 in 2024-25, and owners are warned through a free alert service.",
+          "cases": [
+            {
+              "name": "Queens deed theft ring (New York Attorney General)",
+              "year": 2024,
+              "country": "USA",
+              "place": "Jamaica and St. Albans, Queens, New York",
+              "lat": 40.7135,
+              "lon": -73.8283,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "deed theft ring",
+              "what_happened": "The Attorney General said a ring targeted distressed homes owned by elderly or disabled New Yorkers or their estates and sold them below market value to investors. Sale proceeds from three homes were more than $1 million, and the leader moved over $500,000 into accounts he controlled. Five homes were taken in all.",
+              "outcome": "the leader, Marcus Wilcher, pleaded guilty to Grand Larceny in the Second Degree and was sentenced to three to nine years in prison",
+              "source_title": "Attorney General James Announces Conviction of Leader of Queens Deed Theft Ring",
+              "source_url": "https://ag.ny.gov/press-release/2024/attorney-general-james-announces-conviction-leader-queens-deed-theft-ring",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "HM Land Registry fraud figures for 2024-25",
+              "year": 2025,
+              "country": "GBR",
+              "place": "England, United Kingdom",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national land registry",
+              "what_happened": "HM Land Registry said that out of 4,429,092 applications in 2024-25, 'only 86 were identified as fraudulent'. It stopped fraudulent applications against more than £59 million worth of property that year, and made 4 compensation payments totalling £398,964.",
+              "outcome": "registry report: fraudulent applications prevented; 4 indemnity payments totalling £398,964 made",
+              "source_title": "The true picture of property fraud in England and Wales (HM Land Registry blog)",
+              "source_url": "https://hmlandregistry.blog.gov.uk/2025/09/17/the-true-picture-of-property-fraud-in-england-and-wales",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The owner is elderly, has died, or lives away from the property",
+            "The home has no mortgage",
+            "A sale or transfer was recorded that nobody in the family signed",
+            "Strangers, estate agents or builders turn up saying they bought the place"
+          ],
+          "rules_out": [
+            "The recorded transfer document will carry a signature and witness details that can be checked against the real owner",
+            "A police or prosecutor's fraud unit can confirm whether the transfer was forged"
+          ]
+        },
+        {
+          "id": "B034-r6",
+          "short": "Using the home as security for big loans",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Criminals put the home in their own name so they can borrow money against it and walk away with the loan.",
+          "how_it_works": "Lenders hand over large sums when a home is offered as security, so a false ownership record can be worth hundreds of thousands. In Washington, DC, a man used false deeds recorded at the Recorder of Deeds to get more than $850,000 in loans against two homes, one owned free and clear by an elderly person. It came to light when a company began renovations and neighbours alerted the rightful owners. A jury found him guilty on 12 federal charges.",
+          "cases": [
+            {
+              "name": "United States v. Jeffrey Young-Bey",
+              "year": 2025,
+              "country": "USA",
+              "place": "Washington, DC",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "individual fraudster",
+              "what_happened": "Prosecutors said Young-Bey used fraudulent deeds to take two Washington homes and get over $850,000 in loans, including about $360,000 against an elderly owner's house and a construction loan of over $500,000. The fraud came to light when renovations began and neighbours alerted the rightful owners.",
+              "outcome": "found guilty by a jury on 12 federal charges, including bank fraud, mail fraud, money laundering and aggravated identity theft; sentenced to 138 months in prison",
+              "source_title": "District Man Sentenced to 11.5 Years for Scheme to Steal Residential Real Estate Using Fraudulent Deeds (US Attorney's Office, District of Columbia)",
+              "source_url": "https://www.justice.gov/usao-dc/pr/district-man-sentenced-115-years-scheme-steal-residential-real-estate-using-fraudulent",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Letters arrive from a lender about a loan nobody in the family took out",
+            "A mortgage or charge appears on a home that was fully paid off",
+            "Builders start work on a family property without being asked",
+            "The owner does not live at the property"
+          ],
+          "rules_out": [
+            "The land record will show a new loan or charge registered soon after the name change",
+            "If no loan or sale followed the change, look at the other reasons"
+          ]
+        },
+        {
+          "id": "B034-r7",
+          "short": "A powerful person wanted valuable land",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Someone with rank or connections used fraud to get land because it was worth a great deal of money.",
+          "how_it_works": "Land in a growing city can be worth more than most people earn in a lifetime, which gives well-connected people a reason to take it. In Nairobi, a former Provincial Commissioner was convicted on five counts linked to the fraudulent acquisition of an 18-acre parcel valued at Sh1.35 billion. The court sentenced him to three years in prison.",
+          "cases": [
+            {
+              "name": "Former Nairobi Provincial Commissioner jailed over Loresho land",
+              "year": 2026,
+              "country": "KEN",
+              "place": "Loresho, Nairobi",
+              "lat": -1.289,
+              "lon": 36.8173,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "former senior government official",
+              "what_happened": "Davis Nathan Chelogoi, a former Nairobi Provincial Commissioner, was convicted on five counts linked to the fraudulent acquisition of an 18-acre parcel in the Loresho area of Nairobi, valued at Sh1.35 billion. The report says he defrauded a landowner.",
+              "outcome": "convicted on five counts and sentenced to three years in prison by a chief magistrate at Milimani Law Courts",
+              "source_title": "Ex-Nairobi PC Chelogoi jailed three years over Sh1.35bn land fraud (Nation)",
+              "source_url": "https://nation.africa/kenya/news/ex-nairobi-pc-chelogoi-jailed-three-years-over-sh1-35bn-land-fraud-5655102",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The land is large or in an area where prices have risen fast",
+            "The new name belongs to a politician, a former official or a company linked to one",
+            "The family is told to drop the matter or faces delays at every office",
+            "Other families nearby report the same thing"
+          ],
+          "rules_out": [
+            "A court or anti-corruption agency file naming the new holder would confirm it",
+            "If the new holder is a relative, a tax authority or a long-term occupier, the earlier reasons fit better"
+          ]
+        },
+        {
+          "id": "B034-r8",
+          "short": "A land office insider is helping (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "The family suspects that someone working inside the land office issued or changed documents for a person who wanted the land.",
+          "how_it_works": "Land office staff control the files, stamps and certificates, so a family may suspect inside help when a record changes with no signature from them. Courts have proven this in some cases. In Uganda, a former official at the Ministry of Lands' Lira office was convicted on eleven counts, including abuse of office and fraudulent procurement of a certificate of title, over land owned by Uganda Railways Corporation. In the Philippines, a former Land Registration Authority records officer was sentenced to 16 years for estafa and graft tied to titling a 7.2-hectare property. Most record changes have no such finding, and a suspicion is not proof.",
+          "cases": [
+            {
+              "name": "Former Lira lands office official convicted (Uganda)",
+              "year": 2025,
+              "country": "UGA",
+              "place": "Lira, Uganda",
+              "lat": 2.332,
+              "lon": 32.9501,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "land ministry official",
+              "what_happened": "Francis Ateng, former Principal Assistant Secretary at the Ministry of Lands' Lira Zonal Office, was convicted by the Anti-Corruption Court on eleven counts over land owned by Uganda Railways Corporation. Prosecutors said he facilitated the irregular issuance of a special certificate of title. A co-accused had earlier pleaded guilty and received two years.",
+              "outcome": "convicted on eleven counts, including abuse of office, fraudulent procurement of a certificate of title, forgery and uttering false documents; sentenced to three years' imprisonment",
+              "source_title": "Former Lira lands official sentenced to three years for fraud (Nile Post)",
+              "source_url": "https://nilepost.co.ug/land%20fraud/305502/former-lira-lands-official-sentenced-to-three-years-for-fraud",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Former Land Registration Authority records officer convicted (Philippines)",
+              "year": 2018,
+              "country": "PHL",
+              "place": "Rodriguez, Rizal (trial court in Quezon City)",
+              "lat": 14.7325,
+              "lon": 121.1453,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "land registration records officer",
+              "what_happened": "The Sandiganbayan anti-graft court upheld the conviction of Maybel Umpa, a former Land Registration Authority records officer. The court found she conspired in 2010 to facilitate the approved plan, tax declaration and titling of a 7.2-hectare property owned by another person, for which financiers paid PHP620,000 in cash. The Office of the Ombudsman filed the case.",
+              "outcome": "conviction for estafa and violation of Section 3(e) of the Anti-Graft and Corrupt Practices Act affirmed; a total of 16 years' imprisonment and PHP620,000 in damages",
+              "source_title": "Conviction of ex-LRA exec for estafa, graft upheld (Philippine News Agency)",
+              "source_url": "https://pna.gov.ph/articles/1057244",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A new certificate or duplicate title was issued without the family asking for one",
+            "The office cannot produce the file, or pages are missing",
+            "Staff give different answers about who approved the change",
+            "The change was processed unusually fast"
+          ],
+          "rules_out": [
+            "Confirmed if an anti-corruption body, ombudsman or court finds that a named official issued or altered the document improperly",
+            "Ruled out if the file shows a valid signed transfer, court order, tax sale or registration programme behind the change",
+            "A certified copy of the full file and the register's change history shows who processed the change and on what document"
+          ]
+        },
+        {
+          "id": "B034-r9",
+          "short": "A group posed as the owners (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Police suspect that people pretended to be the real owners while they were away, sold the home and tried to collect the money.",
+          "how_it_works": "When owners are abroad, nobody is at the home to notice viewings or paperwork. In Toronto in January 2023, police charged three people who they allege pretended to be the owners of a house while the real owners were out of the country, sold it and collected the proceeds. They were arrested at a bank while trying to withdraw the money. These were charges, and the report does not give a court outcome.",
+          "cases": [
+            {
+              "name": "Toronto home allegedly sold by people posing as owners",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Toronto, Ontario",
+              "lat": 43.6535,
+              "lon": -79.3839,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "police-prosecution",
+              "actor_type": "alleged impostor sellers",
+              "what_happened": "Toronto police's financial crimes unit said three people allegedly pretended to be the owners of a Toronto property while the real owners were out of the country, sold it and collected the proceeds. A 41-year-old woman and two 22-year-old men were arrested at a York Region bank. Police said there may be more victims.",
+              "outcome": "charged (allegations by police; no court finding reported)",
+              "source_title": "3 charged after allegedly selling home they didn't own in Toronto (CBC News)",
+              "source_url": "https://www.cbc.ca/lite/story/1.6729115",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The owners were abroad or away for months",
+            "The home was listed or shown for sale without the family knowing",
+            "New people moved in holding sale papers",
+            "A bank or lawyer contacts the family about a sale they never made"
+          ],
+          "rules_out": [
+            "Confirmed if a court convicts someone of impersonating the owner or forging the sale papers",
+            "Ruled out if the sale papers were signed by a real co-owner, an executor or someone holding a valid power of attorney",
+            "Travel records showing the owner was abroad on the signing date support the suspicion but do not prove who did it"
+          ]
+        }
+      ],
+      "related": [
+        "B033",
+        "O248",
+        "B032",
+        "R293"
+      ]
     },
     {
       "id": "B035",
