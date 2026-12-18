@@ -1,0 +1,156 @@
+{
+  "domain": "A",
+  "name": "Everyday, in your neighborhood",
+  "situations": [
+    {
+      "id": "A001",
+      "number": 1,
+      "domain": "A",
+      "title": "Many stores on one street closing at once",
+      "draft_number": 1,
+      "status": "stub"
+    },
+    {
+      "id": "A002",
+      "number": 2,
+      "domain": "A",
+      "title": "A dollar store opening where a grocery store used to be",
+      "draft_number": 2,
+      "status": "stub"
+    },
+    {
+      "id": "A003",
+      "number": 3,
+      "domain": "A",
+      "title": "Many new vape, smoke, CBD or phone shops opening",
+      "draft_number": 3,
+      "status": "stub"
+    },
+    {
+      "id": "A004",
+      "number": 4,
+      "domain": "A",
+      "title": "Many cash-only businesses (car washes, nail salons, laundromats) on one block",
+      "draft_number": 4,
+      "status": "stub",
+      "merged_from_draft": [
+        276
+      ]
+    },
+    {
+      "id": "A005",
+      "number": 5,
+      "domain": "A",
+      "title": "A bank branch closing in a neighborhood",
+      "draft_number": 5,
+      "status": "stub"
+    },
+    {
+      "id": "A006",
+      "number": 6,
+      "domain": "A",
+      "title": "A big warehouse or distribution center built nearby",
+      "draft_number": 6,
+      "status": "stub"
+    },
+    {
+      "id": "A007",
+      "number": 7,
+      "domain": "A",
+      "title": "A cell tower, data center or power line going up",
+      "draft_number": 7,
+      "status": "stub",
+      "merged_from_draft": [
+        122
+      ]
+    },
+    {
+      "id": "A008",
+      "number": 8,
+      "domain": "A",
+      "title": "License-plate readers or street cameras installed",
+      "draft_number": 8,
+      "status": "stub"
+    },
+    {
+      "id": "A009",
+      "number": 9,
+      "domain": "A",
+      "title": "Suddenly more police patrols in one area",
+      "draft_number": 9,
+      "status": "stub"
+    },
+    {
+      "id": "A010",
+      "number": 10,
+      "domain": "A",
+      "title": "Homeless encampments cleared or moved",
+      "draft_number": 10,
+      "status": "stub"
+    },
+    {
+      "id": "A011",
+      "number": 11,
+      "domain": "A",
+      "title": "Bus routes cut or fares raised",
+      "draft_number": 11,
+      "status": "stub"
+    },
+    {
+      "id": "A012",
+      "number": 12,
+      "domain": "A",
+      "title": "Potholes, streetlights or parks left unrepaired in one part of town",
+      "draft_number": 12,
+      "status": "stub"
+    },
+    {
+      "id": "A013",
+      "number": 13,
+      "domain": "A",
+      "title": "A local school closing or merging",
+      "draft_number": 13,
+      "status": "stub"
+    },
+    {
+      "id": "A014",
+      "number": 14,
+      "domain": "A",
+      "title": "A park, library or pool closed or sold",
+      "draft_number": 14,
+      "status": "stub"
+    },
+    {
+      "id": "A015",
+      "number": 15,
+      "domain": "A",
+      "title": "A road widened or a highway built through a neighborhood",
+      "draft_number": 15,
+      "status": "stub"
+    },
+    {
+      "id": "A016",
+      "number": 16,
+      "domain": "A",
+      "title": "A stadium or arena proposed with public money",
+      "draft_number": 16,
+      "status": "stub"
+    },
+    {
+      "id": "A017",
+      "number": 17,
+      "domain": "A",
+      "title": "Street names, statues or landmarks changed",
+      "draft_number": 17,
+      "status": "stub"
+    },
+    {
+      "id": "A018",
+      "number": 18,
+      "domain": "A",
+      "title": "Billboards or ads suddenly appearing for a cause or candidate",
+      "draft_number": 18,
+      "status": "stub"
+    }
+  ]
+}
