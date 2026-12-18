@@ -583,6 +583,12 @@
       "date": "2026-12-18",
       "status": "Round 3 done: situations 1-18 (A. Everyday) built, 159 reasons and 248 cases placed on the map, all five bands in every situation; six sources spot-checked against the live pages and matched. Leads that could not be opened are in unverified[].",
       "next": "Round 4: situations 19-36 (B. Housing and land); 19 is already built as a sample."
+    },
+    {
+      "round": 4,
+      "date": "2026-12-18",
+      "status": "Round 4 done: situations 20-36 (B. Housing and land) built, 155 reasons and 251 cases, all five bands in each. Page redesigned on Commander's notes: white boxes, titles as questions, each possibility on its own page, Examples last, keyword search in the list. Four sources spot-checked against the live pages and matched.",
+      "next": "Round 5: situations 37-53 (C. Prices)."
     }
   ],
   "unverified": [
@@ -2323,44 +2329,8 @@
     {
       "situation": "B032",
       "round": 4,
-      "name": "United States v. Countrywide (2011, $335 million fair lending settlement)",
-      "why": "Not opened: the shared page-open budget and the shared search budget ran out. Not used."
-    },
-    {
-      "situation": "B032",
-      "round": 4,
       "name": "2012 National Mortgage Settlement: whether the servicers admitted wrongdoing, and court approval",
       "why": "The opened Justice Department release announces the agreement and says it 'will be filed as a consent judgment'; it was not checked for an admission or for the later court entry."
-    },
-    {
-      "situation": "B032",
-      "round": 4,
-      "name": "Baltimore and Memphis lawsuits against Wells Fargo",
-      "why": "Not searched or opened (search budget exhausted). Not used. Baltimore appears only as a metro area named in the opened DOJ release."
-    },
-    {
-      "situation": "B032",
-      "round": 4,
-      "name": "Detroit tax foreclosures tied to over-assessments",
-      "why": "Not opened here. No court finding was located; sibling file B031 notes the same gap."
-    },
-    {
-      "situation": "B032",
-      "round": 4,
-      "name": "HUD or Fannie Mae bulk note sales and investors buying foreclosed homes or tax liens in bulk",
-      "why": "Search refused (budget). No source opened, so no band 2 reason on bulk buyers is included."
-    },
-    {
-      "situation": "B032",
-      "round": 4,
-      "name": "Spain or Ireland after 2008: unemployment and price falls as the ordinary cause; interest rate resets",
-      "why": "Search refused (budget). Band 1 rests on one US study only. Rate resets are not claimed."
-    },
-    {
-      "situation": "B032",
-      "round": 4,
-      "name": "Bank of Ireland 2022 tracker fine (100.52 million euros) and the Central Bank's final tracker report (683 million euros paid)",
-      "why": "Seen in search result titles only; one URL was too long for the fetch tool. Permanent TSB release used instead."
     },
     {
       "situation": "B032",
@@ -2393,10 +2363,52 @@
       "why": "URL from search failed at the site (redirected to an error page)."
     },
     {
-      "situation": "B033",
+      "situation": "B032",
       "round": 4,
-      "name": "Buyers and agents writing to owners because few homes are for sale",
-      "why": "No source opened; search budget ran out before a source could be found."
+      "name": "Memphis lawsuit against Wells Fargo",
+      "why": "Not searched or opened. Baltimore's 2012 settlement was added from the city's release; Memphis was not."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Countrywide and Baltimore settlements: court approval and any admission",
+      "why": "The opened releases do not say whether the companies admitted the claims or whether a court later approved the terms. Outcomes are worded as the releases word them."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Fannie Mae / Freddie Mac non-performing loan sales and city tax-lien sales to investors",
+      "why": "Not opened. The bulk-buyer reason (r9) rests only on the GAO page for FHA's program. The GAO page opened was the product summary, not the full PDF; unpaid balances and buyer concentration were not on it. The page says 'about 3%' ineligible in one place and 'about 2.67 percent' in its highlights."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Central Bank of Ireland's own release on the Bank of Ireland fine (100,520,000 euros) and the final tracker examination report",
+      "why": "The official URL was too long for the fetch tool. The case added to r7 uses the Law Society Gazette report, which gives 'EUR 100.5 million', 81 admitted breaches, almost 16,000 accounts and 50 properties lost including 25 family homes."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Spain after 2008: CGPJ figures for the crisis years (peak foreclosures and evictions) and their causes",
+      "why": "The CGPJ 2019 release failed to load. The Spain case added to r1 uses the CGPJ release on 2025 figures, which gives no cause; it shows regional concentration only. The fetched text gave total evictions as 25,540 and once as 24,540, so the total was left out of the case."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Ireland and UK repossessions: causes and peak-year figures",
+      "why": "The Irish case added to r1 is one quarter (Q4 2016) of Central Bank counts with no stated cause. No UK source was searched or opened."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Detroit over-assessments 2010-2016: a court or official finding",
+      "why": "None found. The opened Michigan Public report says the 2017 Court of Appeals ruling was on jurisdiction only; the 55%-85% figure is a law professor's analysis as reported by that outlet, and the study itself was not opened. Case name and docket were not on the page (search results suggest Morningside Community Organization v. Wayne County Treasurer; not confirmed). The ACLU's separate suit against the city and any Tax Tribunal rulings were not checked."
+    },
+    {
+      "situation": "B032",
+      "round": 4,
+      "name": "Detroit 2026 release on late 2017 assessment notices: case name, Sixth Circuit wording, settlement amount",
+      "why": "The city's release was read through a summarising tool; it names no case or amount. The Sixth Circuit opinion (search results suggest Howard v. Detroit) was not opened, so no court wording is quoted in the file."
     },
     {
       "situation": "B033",
@@ -2413,26 +2425,8 @@
     {
       "situation": "B033",
       "round": 4,
-      "name": "Investors building rental portfolios who target certain zip codes",
-      "why": "No source opened that ties large single-family landlords to unsolicited offers."
-    },
-    {
-      "situation": "B033",
-      "round": 4,
-      "name": "Atlanta and New York State cease-and-desist or no-solicitation zones",
-      "why": "Search budget ran out before a source could be found; not opened."
-    },
-    {
-      "situation": "B033",
-      "round": 4,
       "name": "State wholesaler licensing laws (for example Pennsylvania's 2024 law)",
       "why": "Inquirer article appeared in search results but was not opened. Only Philadelphia's city licence was verified."
-    },
-    {
-      "situation": "B033",
-      "round": 4,
-      "name": "MV Realty cases in Pennsylvania, North Carolina, Minnesota, Georgia, Colorado, Missouri, California and Michigan",
-      "why": "Press releases appeared in search results but were not opened. Only Florida and Massachusetts were verified."
     },
     {
       "situation": "B033",
@@ -2483,22 +2477,82 @@
       "why": "The press release as fetched did not show its date; it cites a February 2025 court ruling and a payment due by June 30, 2026. Year is given as 2025."
     },
     {
-      "situation": "B034",
+      "situation": "B033",
       "round": 4,
-      "name": "Clerical errors, old or unclear records and boundary corrections (band 1)",
-      "why": "No source opened; search and page-open budgets ran out before an official explainer could be found."
+      "name": "Atlanta no-solicitation zones",
+      "why": "Not searched in this round. Only the New York State zone in Brooklyn was verified."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Penalties for breaking the New York cease and desist rule",
+      "why": "The Department of State page opened does not state penalties; its linked guidelines were not opened."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "MV Realty cases in North Carolina, Georgia, Colorado, Missouri, New Jersey, California and Michigan",
+      "why": "Releases appeared in search results but were not opened. Florida, Massachusetts, Pennsylvania and Minnesota are verified."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Court approval of the Pennsylvania MV Realty consent petition",
+      "why": "The release says the petition was 'pending approval of the Court'; no source was opened showing approval."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Large rental landlords sending unsolicited offers to owners",
+      "why": "The Drexel report says investors 'may target' owners with quick cash offers. The AJC and GAO sources opened describe where investors buy, not unsolicited offers. No company filing describing direct-to-owner offers was opened."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Figures on low listings behind agent letter-drops in Australia",
+      "why": "The Guardian Australia text available on the inkl repost had no listing figures; a Canberra Times article on the same tactic failed to open."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Australian regulator warnings or actions on unsolicited offers to buy homes or rent-to-buy schemes (ASIC, state fair trading)",
+      "why": "Two searches found no matching official page; none opened."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Ontario Homeowner Protection Act 2024 (notices of security interest)",
+      "why": "Ontario's page was opened. It concerns notices registered on title for leased equipment such as water heaters, not offers to buy homes, and it does not mention seniors or door-to-door offers, so it was not used."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Unsolicited offers to seniors in Canada (regulator action)",
+      "why": "Only a 2016 news report and a 2017 regulator notice from British Columbia were verified; neither reports a specific enforcement action."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "State attorney general action against a house wholesaler",
+      "why": "One search returned mostly MV Realty-type cases; a Georgia consumer protection release and a Delaware consent judgment appeared in results but were not opened."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "Hawaii warning on unsolicited offers to Maui homeowners after the 2023 fires, and California Department of Real Estate tips on unsolicited offers",
+      "why": "Official pages appeared in search results but were not opened."
+    },
+    {
+      "situation": "B033",
+      "round": 4,
+      "name": "New Zealand cases",
+      "why": "Not found in the searches run."
     },
     {
       "situation": "B034",
       "round": 4,
       "name": "Lawful transfers by a relative's sale or a will (band 1)",
       "why": "No source opened."
-    },
-    {
-      "situation": "B034",
-      "round": 4,
-      "name": "India's land records modernisation programme (DILRMP)",
-      "why": "No source opened; search budget ran out."
     },
     {
       "situation": "B034",
@@ -2515,8 +2569,8 @@
     {
       "situation": "B034",
       "round": 4,
-      "name": "Philadelphia, Los Angeles and Detroit deed-fraud prosecutions",
-      "why": "Not opened; New York and Washington, DC cases used instead."
+      "name": "Los Angeles and Detroit deed-fraud prosecutions",
+      "why": "Not opened. (The Philadelphia part of this lead was verified in the top-up and added as United States v. Macangelo Tillman.)"
     },
     {
       "situation": "B034",
@@ -2547,6 +2601,192 @@
       "round": 4,
       "name": "HM Land Registry cumulative figure and other compensation years",
       "why": "Only the 2024-25 blog post was opened; annual report not opened."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "Tax collection as an aim of India's land records programmes",
+      "why": "The two government pages opened (SVAMITVA fact sheet, DILRMP press release) list loans, disputes, planning and transparency as aims; neither mentions property tax, so the tax motive was left out."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "Uniform Partition of Heirs Property Act adoption by states",
+      "why": "Still not opened in the top-up; ProPublica's report was used for partition sales instead."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "Location of the Freeman family's 170 acres and details of the Aldonia Farms case (Virginia)",
+      "why": "The ProPublica page gave the figures used, but the place of the Freeman land and the outcome of the Aldonia Farms partition action were not captured, so neither is mapped as its own case."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "ProPublica background statistics (76% of African Americans have no will; heirs' property is over a third of Southern Black-owned land, 3.5 million acres worth over $28 billion; about 90% of Black farmland lost 1910-1997)",
+      "why": "The article gives these without naming a source in the text read, so they were not used."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "Brazil 'grilagem' case at Cajueiro da Praia, Piaui (MPF release, 15 May 2025)",
+      "why": "Opened, but it is a civil ruling against an unnamed businessman for occupying federal land; the page says nothing about registry records being changed and the criminal inquiry is ongoing, so it does not fit this situation or band 4."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "Canada or Australia title-fraud conviction",
+      "why": "Searches returned charges and news features only. The one RCMP release opened (Fortress syndicated mortgage fraud, February 2026) is an investment fraud, not a title change, so it was not used."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "Indian official convicted for altering land records",
+      "why": "One search returned bribery convictions of patwaris in news outlets; none was opened before the page-open budget ran low."
+    },
+    {
+      "situation": "B034",
+      "round": 4,
+      "name": "HM Land Registry explanation of why register errors happen",
+      "why": "Neither the annual report appendix nor the error-reporting guidance explains causes; the 'percentage of total' column in the indemnity table could not be reconciled and was not used."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "UK NAO figures on proceeds actually raised and value obtained from land sales (incl. Network Rail arches, Royal Mail sites)",
+      "why": "The NAO landing page I opened gives only the targets and stated aims; the full report PDF was not opened (fetch budget)."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "England's Public Land for Housing Programme: NAO finding on value / homes actually built",
+      "why": "Not on the page opened; 2015 and 2016 NAO reports were found in search only."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Hellinikon sale as a condition of Greece's bailout programme",
+      "why": "The privatisation fund page I opened does not mention bailout terms; the link is left out of the case."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Australia asset sales; Royal Mail site sales",
+      "why": "Not searched or opened within budget."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "US hardrock mining under the 1872 Mining Law (no royalty)",
+      "why": "No source opened."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "US Bureau of Land Management oil, gas and solar lease revenue totals",
+      "why": "No source opened; only grazing fee receipts (CRS) and the coal revenue figure on the GAO page were seen."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Oak Flat: land given by the company in return, size of the expected crater, court rulings",
+      "why": "The E&E News article opened does not give these; only the 2,422 acres, the 740-acre historic district and the 2014 rider are used."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Cambodia economic land concessions: total hectares granted",
+      "why": "The UN News article opened gives no hectare figures; the full UN report (A/HRC/21/63/Add.1) was found in search but not opened."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Obeid case: which public body leased the Circular Quay sites and the role of the ICAC inquiry",
+      "why": "The SBS article opened does not say; it also dates the guilty finding to July, while search results suggest late June 2016, so no month is given."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Kenya: figure of about 200,000 illegal titles",
+      "why": "Not in the part of the AfriCOG paper that was read."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Officials convicted over public land sales in Spain, India and South Korea",
+      "why": "Not searched or opened within budget."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Leppington Triangle (Australia, ANAO 2020)",
+      "why": "Not opened; it is a government purchase of private land, so it did not fit this situation."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "US state trust lands in other states (Utah, Montana, Colorado)",
+      "why": "Seen in search results only."
+    },
+    {
+      "situation": "B035",
+      "round": 4,
+      "name": "Data-center leases on public land",
+      "why": "No source searched or opened within budget."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "RCMP investigation into the Ontario Greenbelt removals, and the government's later reversal of the removals",
+      "why": "No source opened; fetch budget ran out. Not used."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Purchase dates of Greenbelt land shortly before the 2022 removals",
+      "why": "The Auditor General news release opened does not give purchase dates; the full report was not opened. Not used."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Caso Troya (Alhaurín el Grande, Spain): mayor convicted of bribery (cohecho) over planning",
+      "why": "The poderjudicial.es page could not be opened (URL too long for the fetch tool). Not used."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "EU Court of Justice 2018 ruling on Białowieża forest logging (Poland)",
+      "why": "Not opened; budget. Not used."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Brazil and Indonesia forest-law changes; Greek forest-land cases; Spain's Malaya case",
+      "why": "Not searched or opened; budget. Not used."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Building on flood plains with costs falling on later residents",
+      "why": "No dedicated source opened. Only the Indian Supreme Court's remark on floods and unchecked construction is used, inside the Maradu case."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Florida took over wetland permits in 2020 to speed up permits",
+      "why": "The Earthjustice page opened gives neither the takeover date nor that motive, and does not name the judge; only what the page states is used. The source is a press release by the plaintiffs' lawyers, not the court opinion."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Details of how the El Algarrobico land was classified as buildable, and the demolition order",
+      "why": "The Supreme Court news page opened states only the 2016 holding; the linked PDFs were not opened."
+    },
+    {
+      "situation": "B036",
+      "round": 4,
+      "name": "Sackett v. EPA decision date and what the Sacketts planned to build",
+      "why": "The Harvard Law Review page opened does not state them; the Supreme Court opinion itself was not opened."
     }
   ],
   "public_name": "Why Search"

@@ -57,3 +57,20 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Records: no records files added this round. The 13 existing country files only cover the three samples; records for domain A and for 16 newly appearing countries are still to do.
 - 152 unverified leads from this round are in _meta.json unverified[].
 - `related` filled for A001-A018; 14 search test questions added for domain A.
+
+### Design pass after Round 3 (Commander's notes)
+- White boxes; no subtitle; no "Try one" examples; one line of search guidance under the search bar; larger "Or browse all" link.
+- Every situation has a `question` field (the title as a question), shown everywhere a title was shown. `title` stays for data and search.
+- Browse list: keyword filter box, every category open, no "built so far" line.
+- Answer page shows only "The possibilities". Each opens its own page (view type `reason`): reason, how it works, signs, what would confirm or rule it out, then "Examples". No legality tag. Related situations are a list.
+- "Show map" then "Open answer" reopens the same page at the same scroll position (`back` on the map view).
+- A weak search match (top score under 0.5) lists the nearest questions with a "No close match" note instead of opening an answer.
+- A case may have `year: null` when its source page carries no date.
+
+### Round 4: situations 20-36 (B. Housing and land)
+- All 17 built: 155 reasons, 251 cases, all five bands in each. B032, B033 and B034 had a second top-up research pass because the first pass ran out of search budget.
+- Spot-checked against the live pages (all matched): Huizar sentencing (B024), Arkansas ChemChina order (B028), BlueTriton water board order (B029), Permanent TSB fine (B032).
+- Band 4 entries that rest on settlements or proposed consent decrees with no admission, worded as the releases word them: RealPage and Greystar (B020), Wells Fargo, Countrywide and the 2012 servicing agreement (B032), Opendoor and MV Realty (B033). Ukraine land registry verdict (B028) is under appeal. Hurstwood v Rossendale (B021) left liability as a triable issue.
+- Overlap to consider: B034 r4 and the heirs' share reason added in the top-up cover the same ground from two sides.
+- 201 unverified leads from this round are in _meta.json unverified[].
+- Limit learned: web searches are capped per working turn across all subagents (about 200); a full round of 17 situations uses nearly all of it.
