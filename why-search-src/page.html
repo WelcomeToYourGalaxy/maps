@@ -405,7 +405,7 @@ $("habout").onclick = function () { $("about").classList.toggle("on"); };
 $("aclose").onclick = function () { $("about").classList.remove("on"); };
 
 function where(c) {
-  var cn = cname(c.country), bits = [c.year, c.place.indexOf(cn) >= 0 ? c.place : c.place + ", " + cn];
+  var cn = cname(c.country), bits = [c.place.indexOf(cn) >= 0 ? c.place : c.place + ", " + cn]; if (c.year) bits.unshift(c.year);
   if (c.level !== "not government") bits.push(LEVEL_LABEL[c.level] + (c.branch !== "not government" ? ", " + BRANCH_LABEL[c.branch].replace(/ \(.*/, "").toLowerCase() : ""));
   return bits.join(" · ");
 }
