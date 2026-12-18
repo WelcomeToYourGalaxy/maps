@@ -15,6 +15,43 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 18 December 2026, later — THE GOAL HAS CHANGED: major-case coverage, at most five rounds
+
+**Owner's instruction, superseding the shape goal (deviation 5.0) as the long-term target:** raise the
+share of major cases the map holds from about 75% to 100% or close, in **no more than five rounds**
+(rounds 42 to 46). Shape (`shape.py`, now 9.1) is no longer the steering figure; report it, do not chase it.
+
+**What "major" means and how it is measured (do not change the method).** The figure is the blind
+first-look share in `coverage.json`: for each published list that names cases one by one, what the map
+held when the list was first checked, before any research aimed at it. Each list item is looked for
+whatever its year; the map has no cut-off date (1519-2026), so nothing is dropped for falling outside a
+window. Filling a list's gaps raises `pct_now` (97% today) but never the blind share. **So the only way to
+raise the headline is to add major cases the map has not yet been tested on, and the only way to show it
+is to check NEW lists blind.** Record `first` the moment a list is added, before any gap is worked.
+
+**Where the misses are**, from the blind split: US/UK enforcement lists 80%, all others 66%, and the
+first pre-1990 list (FBI, below) 7 of 12. Aim the rounds at non-English national scandals and at major
+cases before 1990: Cold War espionage outside the US, Japan, South Korea, Italy before Mani pulite, France,
+Germany, Latin America's military era, Africa's post-independence states.
+
+**Round 42 (started).** Ruling 29 applied (37 single-buyer bribe records retired, see below). New blind
+list: the FBI's famous cases (100 of 110 read; 12 qualify; 7 held at first check). Its five gaps written:
+the Duquesne ring inside Westinghouse and Army/Navy design work (1940), Mississippi Burning's Klansman
+deputy sheriff (1964), Operation Ill Wind (Paisley, Assistant Secretary of the Navy), Operation Greylord
+(Cook County judges), the Fur Dressers combine run by Lepke's associate (1932). Blind share now
+**177 of 243, 73%**: adding an older list moved it down a point, which is the point of checking blind.
+
+**Plan for rounds 42 (finish) to 46.** Each round: (1) pick 2-3 published lists that name cases one by one,
+were not built by this map, and lean non-English or pre-1990; (2) check them blind and write `first` into
+`coverage.json` before researching; (3) write the gaps that pass the test, using `findheld.py` on every
+name first; (4) build, push, report the new blind share. Expect 60-80 cases a round. Stop after round 46
+whatever the figure is, and report it. 100% is not reachable: some major cases name no body reached, or
+fail the test.
+
+**Ruling 29 (owner, 18 December 2026): a single person paying an official for their own service, place
+or post is a bribe, not infiltration.** Patients paying surgeons, students paying examiners, job-seekers
+paying hospital managers, candidates paying for list places. 37 records retired with that reason.
+
 ## 18 December 2026 — backlog pass: open decisions settled, outcomes applied, patterns at 99%
 
 The owner asked for everything outstanding to be finished. The decisions below were taken on that
@@ -81,13 +118,11 @@ kickbacks). Eight stale curated titles repointed. 38 orphans remain, all in `pat
 **Writeups fixed for retired records:** Brazil (PCC holdings), Spain (airport staff), UAE (Dubai free-zone
 firms). Switzerland's "traders based here" line is still true through the country records of Swiss firms.
 
-**For the owner — not decided here.** 32 held `crime → company` records are a patient, student, family or
+**Decided later the same day (ruling 29, above).** 32 held `crime → company` records are a patient, student, family or
 job-seeker paying a doctor, examiner or manager (mostly Romanian DNA releases). No outside group places
 anyone, so they sit in no pattern. Whether they pass the test at all is a scope question, not a coding one.
 
-**What remains outstanding is the standing goal**: shape deviation 8.8 against 5.0, about 2,290 more cases
-at recent pace (roughly 17 rounds of 130). Over-represented `exec`, `intl`, `finance` and `lodge` only shrink
-as the map grows.
+**The shape goal named here was superseded the same day** by the major-case goal in the section above.
 
 ## 10 December 2026, later — named-on-a-list layer, a new pattern, five freed cases, round 41
 
