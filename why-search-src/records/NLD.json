@@ -1,0 +1,66 @@
+{
+  "country": "NLD",
+  "name": "Netherlands",
+  "records": [
+    {
+      "id": "NLD-kadaster",
+      "title": "Kadaster Land Registry",
+      "what_it_shows": "Who owns a property in the Netherlands, what was paid for it, and any mortgage on it.",
+      "how_to_use": "Choose owner information (Eigenaarsinformatie) or property information, enter the address, and pay a small fee to get the record.",
+      "url": "https://www.kadaster.nl/",
+      "level": "national",
+      "keeper": "Kadaster (Netherlands Cadastre, Land Registry and Mapping Agency)",
+      "situations": [
+        "B019"
+      ],
+      "free": false,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "NLD-kvk",
+      "title": "KVK Business Register",
+      "what_it_shows": "The Dutch Chamber of Commerce, which keeps the Business Register of all companies and their directors, and the register of their real owners (UBO register).",
+      "how_to_use": "Use the search on the KVK site to find a company by name and see its basic details; full extracts cost a small fee.",
+      "url": "https://www.kvk.nl/en/",
+      "level": "national",
+      "keeper": "Netherlands Chamber of Commerce (KVK)",
+      "situations": [
+        "B019",
+        "E070"
+      ],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "NLD-afm-substantial-holdings",
+      "title": "AFM Register of Substantial Holdings and Gross Short Positions",
+      "what_it_shows": "Notices from investors whose stake in a Dutch listed company reaches 3% or more, and when it crosses higher levels.",
+      "how_to_use": "Search the company name in the register and read who reported a stake, how big it is and on what date.",
+      "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen",
+      "level": "national",
+      "keeper": "Dutch Authority for the Financial Markets (AFM)",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "NLD-acm",
+      "title": "ACM Mergers, Acquisitions and Joint Ventures",
+      "what_it_shows": "Takeovers reviewed by the Dutch competition authority and its decisions on them.",
+      "how_to_use": "Open Competition, then Mergers, acquisitions, and joint ventures, and search the company names.",
+      "url": "https://www.acm.nl/en",
+      "level": "national",
+      "keeper": "Netherlands Authority for Consumers and Markets (ACM)",
+      "situations": [
+        "E070",
+        "B019"
+      ],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "The UBO register of real owners is no longer open to the general public after a 2022 EU court ruling. Published court rulings are on rechtspraak.nl, but that site could not be opened for this list. Large donations to political parties are published by the Ministry of the Interior. Rent disputes go to the Rent Tribunal (Huurcommissie). TenderNed (tenderned.nl, public tenders) was left out because its page could not be read."
+}

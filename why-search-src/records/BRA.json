@@ -1,0 +1,67 @@
+{
+  "country": "BRA",
+  "name": "Brazil",
+  "records": [
+    {
+      "id": "BRA-cnpj-lookup",
+      "title": "CNPJ Registration and Status Certificate (Comprovante de Inscrição e de Situação Cadastral)",
+      "what_it_shows": "A company's official registration, including its legal name, address, main activity and whether it is active.",
+      "how_to_use": "Type the company's CNPJ number, pass the check box, and open the certificate; you can find the CNPJ on contracts or invoices.",
+      "url": "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+      "level": "national",
+      "keeper": "Federal Revenue of Brazil (Receita Federal)",
+      "situations": ["B019", "E070", "J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BRA-cvm",
+      "title": "CVM Securities and Exchange Commission of Brazil",
+      "what_it_shows": "The regulator of Brazil's stock market, where listed companies file notices, including when an investor buys a big stake.",
+      "how_to_use": "Open the Central de Sistemas or Dados Abertos CVM, search the listed company, and look for notices of relevant shareholding (participação acionária relevante).",
+      "url": "https://www.gov.br/cvm/pt-br",
+      "level": "national",
+      "keeper": "Securities and Exchange Commission of Brazil (CVM)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BRA-cade",
+      "title": "CADE Merger Reviews (Atos de Concentração)",
+      "what_it_shows": "Takeovers reviewed by Brazil's competition authority and whether they were approved, with or without conditions.",
+      "how_to_use": "Use the search for atos de concentração on the CADE site and type the buyer or target company name.",
+      "url": "https://www.gov.br/cade/pt-br",
+      "level": "national",
+      "keeper": "Administrative Council for Economic Defense (CADE)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BRA-transparency-portal",
+      "title": "Federal Government Transparency Portal (Portal da Transparência)",
+      "what_it_shows": "Federal spending and contracts, and lists of companies and people punished for wrongdoing such as corruption (CEIS and CNEP).",
+      "how_to_use": "Search a company name or CNPJ to see its federal contracts, or open Sanções to check if it was punished.",
+      "url": "https://portaldatransparencia.gov.br/",
+      "level": "national",
+      "keeper": "Office of the Comptroller General (CGU)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "BRA-tse-accounts",
+      "title": "Superior Electoral Court Candidate and Campaign Accounts (DivulgaCandContas)",
+      "what_it_shows": "Candidates' registration details, declared assets and campaign donations and spending, plus party accounts, for elections since 2004.",
+      "how_to_use": "From the TSE home page open Divulgação de Candidaturas e Contas Eleitorais, pick an election, and search a candidate's name.",
+      "url": "https://www.tse.jus.br/",
+      "level": "national",
+      "keeper": "Superior Electoral Court (TSE)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Property records are kept by local property registry offices (cartórios de registro de imóveis), and certificates usually cost a fee; the national online registry service could not be opened for this list. Court cases are searched on each court's own website. States and cities have their own transparency portals."
+}

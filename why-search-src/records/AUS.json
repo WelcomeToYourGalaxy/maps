@@ -1,0 +1,79 @@
+{
+  "country": "AUS",
+  "name": "Australia",
+  "records": [
+    {
+      "id": "AUS-asic-registers",
+      "title": "Search ASIC Registers",
+      "what_it_shows": "Australian companies and business names, plus banned and disqualified people and organisations.",
+      "how_to_use": "Choose the companies and organisations register, type the company name or ACN, and open its record; some extracts cost a fee.",
+      "url": "https://asic.gov.au/online-services/search-asic-s-registers/",
+      "level": "national",
+      "keeper": "Australian Securities and Investments Commission (ASIC)",
+      "situations": ["B019", "E070"],
+      "free": "partly",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "AUS-asx-announcements",
+      "title": "ASX Market Announcements",
+      "what_it_shows": "Announcements from listed companies, including notices of substantial holders who own 5% or more.",
+      "how_to_use": "Type the company's ASX code and filter for substantial holder notices to see who bought a big stake.",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements",
+      "level": "national",
+      "keeper": "Australian Securities Exchange (ASX)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "AUS-accc-mergers",
+      "title": "ACCC Mergers Registers",
+      "what_it_shows": "Takeovers notified to the competition regulator, including the Acquisitions register used since 1 January 2026.",
+      "how_to_use": "Open the Acquisitions register and search the buyer or target company name to see the review and decision.",
+      "url": "https://www.accc.gov.au/public-registers/mergers-registers",
+      "level": "national",
+      "keeper": "Australian Competition and Consumer Commission (ACCC)",
+      "situations": ["E070", "B019"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "AUS-aec-transparency",
+      "title": "AEC Transparency Register",
+      "what_it_shows": "Donations to and spending by political parties, candidates and other political groups.",
+      "how_to_use": "Search a donor or party name in the annual or election returns to see who gave money and how much.",
+      "url": "https://transparency.aec.gov.au/",
+      "level": "national",
+      "keeper": "Australian Electoral Commission",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "AUS-austender",
+      "title": "AusTender",
+      "what_it_shows": "Federal government tenders and contracts awarded, with the supplier and value.",
+      "how_to_use": "Open Contract Notices and search a company name or agency to see contracts it won.",
+      "url": "https://www.tenders.gov.au/",
+      "level": "national",
+      "keeper": "Australian Government (Department of Finance)",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "AUS-nacc",
+      "title": "National Anti-Corruption Commission",
+      "what_it_shows": "The federal body that looks into corruption in the Commonwealth public sector, with counts of its current investigations.",
+      "how_to_use": "Read what it does, check its fast facts, and use its online form if you need to report suspected corruption.",
+      "url": "https://www.nacc.gov.au/",
+      "level": "national",
+      "keeper": "National Anti-Corruption Commission",
+      "situations": ["J166"],
+      "free": true,
+      "accessed": "2026-12-18"
+    }
+  ],
+  "notes": "Land titles are kept by each state and territory land titles office, and searches usually cost a fee. Tenancy rules and disputes are handled by state tribunals. Each state also has its own anti-corruption body and political donation rules. Foreign investment decisions by FIRB are not published one by one. Australia has no public beneficial-ownership register."
+}
