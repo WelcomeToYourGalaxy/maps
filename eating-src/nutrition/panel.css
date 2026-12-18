@@ -141,7 +141,7 @@ details.hzc>summary{cursor:pointer;padding:6px 2px}details.hzc>summary span{colo
 
 /* ---- Gold and black ---- */
 :root{--gold:#c9a85c;--gold-hi:#e2c98f;--gold-lo:rgba(201,168,92,.3);--gold-mid:rgba(201,168,92,.55)}
-html,body,#map{background:#0a0907!important}
+html,body,#map{background-color:#0a0907!important}
 body *:not(.ibtn):not(input):not(.maplibregl-user-location-dot){border-radius:0!important}
 /* boxes */
 .card,#info,#mapKeys>div,#nutPicked{background:rgba(10,9,7,.96)!important;border:1px solid var(--gold-lo)!important;box-shadow:0 4px 16px rgba(0,0,0,.6)!important;backdrop-filter:none!important}
@@ -190,3 +190,20 @@ details.meta>summary span{font-size:12px!important}
 details.meta>summary .gaddb{margin-left:auto!important}
 details.meta>summary:hover{border-color:var(--gold-mid)}
 details.meta>.metab{padding:6px 0 2px 10px}
+
+/* ---- Left column fits without scrolling ---- */
+#lcol #key .khead{padding:9px 14px 5px}
+#lcol #key .lede{font-size:12.2px!important;line-height:1.42!important;margin:0 0 6px!important}
+#lcol #key .kbody{padding-bottom:10px}
+#key .hbtns .hbtn{padding-top:5px!important;padding-bottom:5px!important}
+#sqbox .khead{padding:6px 12px 3px!important}
+#sqbox .kbody{padding:0 12px 8px!important}
+#sqbox #zoneSw{margin:6px 0 0!important}
+#sqbox #mapnote{margin-top:6px!important}
+/* ---- Records from: a drop-down, closed at first ---- */
+#lst #foodbox details.msrcd{margin:3px 0 6px}
+#lst #foodbox details.msrcd>summary{cursor:pointer;list-style:none;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+#lst #foodbox details.msrcd>summary::-webkit-details-marker{display:none}
+#lst #foodbox details.msrcd>summary::after{content:" \25BE"}
+#lst #foodbox details.msrcd[open]>summary::after{content:" \25B4"}
+#lst #foodbox details.msrcd>.msrc{margin:4px 0 0}
