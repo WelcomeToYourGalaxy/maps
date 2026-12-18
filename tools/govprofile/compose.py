@@ -437,6 +437,7 @@ def compose(iso, r):
     if h.get('cls'):
         rec['cls'] = h['cls']; rec['facts']['cls'] = h['cls']
     for k, v in (h.get('facts_hand') or {}).items():
+        if k == 'ch': rec['ch'] = v; continue
         rec['facts'][k] = v
     for x in h.get('src_extra') or []:
         rec['src'].append(x)

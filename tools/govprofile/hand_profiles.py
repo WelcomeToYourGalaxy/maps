@@ -381,13 +381,32 @@ h('BGD', 'parl', [
   "Below the national government, the country is divided into 8 divisions, and those into districts."],
   legislature='elected', legpower='passes', elections='national', parties='multi', head='Prime Minister')
 
+
+# ------------------------------------------------------------------ new constitution, 2026
+# Kazakhstan's constitution approved by referendum on 15 March 2026 took effect on 1 July 2026
+# (Constitute Project, Kazakhstan_2026). The two-chamber Parliament (Senate and Mazhilis) ended
+# that day; the first Kurultai was elected on 23 August 2026. The IPU's chamber list still showed
+# a Senate when retrieved on 17 November 2026, so the chamber list is set here.
+h('KAZ', 'pres', [
+  "Kazakhstan is a presidential republic. Under the constitution that took effect on 1 July 2026, the President, elected by voters, is head of state and appoints the Prime Minister, who runs the government day to day, with the consent of the legislature.",
+  "Laws are passed by the Kurultai, a single chamber of 145 members elected by voters from party lists in one nationwide constituency. It replaced the two-chamber Parliament (the Senate and the Mazhilis), and its first members were elected in August 2026.",
+  "Only the President, members of the Kurultai and the Government can put a bill forward. The President can object to a law the Kurultai has passed; the objection stands unless two thirds of all members vote to overrule it (three quarters for a constitutional law).",
+  "The President appoints a Vice-President with the Kurultai's consent. A People's Council (Halyk Kenesi) advises on matters put to it, but does not pass laws.",
+  "At the top of the courts are the Supreme Court and the Constitutional Court. The Constitutional Court checks laws before the President signs them, and citizens can ask it to review a law that directly affects their own constitutional rights.",
+  "Below the national government, the country is divided into 17 regions and three cities of national standing (Astana, Almaty and Shymkent). Each has an elected council (maslikhat) and an akim, its head, who is appointed by the President with the council's consent."],
+  legislature='elected', legpower='passes', elections='national', parties='multi', head='President',
+  veto=True, override='two thirds', initiative=False, referendum=True, review=True, ch=['Kurultai'],
+  src=[{'l': 'Constitution of Kazakhstan 2026, Articles 49, 53, 56, 60, 70, 79, 88 and 89, via the Constitute Project',
+        'u': 'https://www.constituteproject.org/constitution/Kazakhstan_2026?lang=en'},
+       {'l': 'Al-Ahram, "Kazakhstan votes in 1st Kurultai elections under new constitution", 23 August 2026',
+        'u': 'https://english.ahram.org.eg/News/575095.aspx'}])
+
 # ------------------------------------------------------------------ corrections only
 H.setdefault('GBR', {})['courts'] = ("At the top of the courts is the Supreme Court. Courts cannot strike down an Act of "
     "Parliament; where one conflicts with human rights law they can declare it incompatible, which leaves the change to Parliament.")
 H.setdefault('NZL', {})['courts'] = ("At the top of the courts is the Supreme Court. Courts cannot strike down an Act of Parliament.")
 H.setdefault('NLD', {})['courts'] = ("At the top of the courts is the Supreme Court. Courts may not review whether an Act of "
     "Parliament is constitutional, though they can set one aside where it conflicts with a binding treaty.")
-H.setdefault('KAZ', {})['legsent'] = "Laws are passed by Parliament, whose chambers the Inter-Parliamentary Union lists as the Kurultai and the Senate."
 ECSC = ("At the top of the courts is the Eastern Caribbean Supreme Court, which is shared by several eastern Caribbean states.")
 for iso in ['ATG','DMA','GRD','KNA','LCA','VCT']:
     H.setdefault(iso, {})['courts'] = ECSC

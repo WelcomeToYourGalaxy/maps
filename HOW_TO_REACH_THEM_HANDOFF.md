@@ -200,6 +200,109 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 000000000000. Round thirty-four: Kazakhstan, the Saudi council, browse mode
+
+**Asked:** continue the five steps left by round thirty-three, and say how
+many rounds they need in total.
+
+**Done this round (steps 3, 4 and 5 of round thirty-three's list):**
+
+- **Kazakhstan.** The constitution approved by referendum on 15 March 2026
+  took effect on 1 July 2026; the Senate and Mazhilis ended that day and
+  the first 145-seat Kurultai was elected on 23 August 2026. A hand entry
+  in `hand_profiles.py` now describes it from the 2026 text (Constitute
+  `Kazakhstan_2026`, Articles 49, 53, 56, 60, 70, 79, 88, 89): one chamber
+  elected by party list, the President's objection overruled by two thirds
+  of all members (three quarters for a constitutional law), bills put
+  forward only by the President, members and Government, a Vice-President,
+  the consultative People's Council, the Constitutional Court (citizens can
+  apply about a law affecting their own rights), and regional akims
+  appointed by the President with the maslikhat's consent. The IPU list
+  (retrieved 17 November) still carried the Senate, so:
+  - a hand entry can now set `ch` (the chamber list): `compose.py` passes
+    it through and `emit_profile.py` prefers it to the IPU's;
+  - `parlineChambers()` on the page keeps only the chambers the profile
+    names, and keeps everything if none match. Checked worldwide: the only
+    chamber it drops is Kazakhstan's Senate.
+- **Saudi Arabia's Council of Senior Scholars.** The cause was the member
+  rule in `B` matching "member of". A rule `exec/religious` now comes
+  first, for councils of scholars and clerics only. It is not in
+  `MAPKINDS`, so these appear in the government diagram and nowhere else.
+  A wider pattern (mufti, fatwa) was tried and narrowed: it also took
+  Malaysia's state mufti departments off the map, and a fatwa a Malaysian
+  state gazettes binds as state law. Run over all 37,446 diagram titles,
+  the rule matches one body.
+- **Browse mode, checked live in Chrome** (the cloud browser has no WebGL
+  and shows a blank map, so do not use it for this page). Three faults,
+  all fixed:
+  1. Choosing a country fitted its whole outline, so France (overseas
+     departments to Réunion) stayed at world scale with its regions too
+     small to click. `browseInto` now frames `mainlandBounds`, as the
+     search already did.
+  2. A boundary file that covers its parent in patches counted as a
+     level. `FRA4` holds 664 units for all of France; inside the Caen
+     arrondissement that is three, and the communes could never be
+     reached. Below 60% of the parent's area the level is dropped and
+     OpenStreetMap is asked instead. Measured: Caen 2% (dropped; OSM then
+     returned all 200 communes in 37 s), Calvados and Normandy 100% (kept).
+  3. The breadcrumb wrapped "Every country" onto two lines.
+  The coarse border layer draws correctly at world scale; a dark band seen
+  on the first frame was basemap tiles still loading.
+- **Ireland's constitution had stopped joining**: Wikidata's English label
+  is now "Republic of Ireland", so the name match missed. Pinned in `FIX`
+  in `join_sources.py`. The rebuild otherwise reproduces the committed
+  file exactly.
+
+**Completeness, government profiles**
+
+| Field | Countries |
+| --- | ---: |
+| Own overview | 202 of 202 (100%) |
+| of which written by hand | 49 |
+| Constitution clauses as evidence | 188 of 202 (93%) |
+| Legislature named, or stated as not sitting | 193 of 202 (96%) |
+| Head of state or government | 201 of 202 (100%) |
+| Veto rule (positive evidence only) | 62 of 202 (31%) |
+| Override threshold read from the clause | 23 of 202 (11%) |
+| Citizens' initiative (positive evidence only) | 32 of 202 (16%) |
+| Courts | 190 of 202 (94%) |
+| Regional divisions | 195 of 202 (97%) |
+| Chamber list current | 202 of 202 (100%) |
+
+**The Wikidata census was refused this round** (`tools/completeness.py`:
+QLever 429, then query.wikidata.org timing out on the municipality
+counts), so no website/email/telephone figures are given and none are
+copied forward; nothing this round touched those fields. Run it first
+next round, from GitHub Actions or the MacBook if it is refused here
+again.
+
+**Next, and how big each is**
+
+The screen below was run this round over the full constitution texts
+(the cache from `build_govprofile.py`), so the counts are measured, not
+guessed.
+
+1. **Veto and initiative clauses** — about two rounds.
+   - 34 constitutions have veto wording and no tag: IRL HUN POL PRT MEX
+     KEN GHA BRA CYP TKM KOR BGD PHL TGO GNQ GMB GNB CMR CPV LBR MUS UGA
+     STP SLE SDN SGP BHR TLS FSM MNG BOL KGZ MDV PAK. Some are not a veto
+     (Ireland's President refers a bill to the Supreme Court; Cyprus is in
+     `NOVETO`), which is why each must be read.
+   - 39 tagged vetoes have no override threshold read (62 tagged, 23 in
+     `FRAC_OK`).
+   - 23 have initiative wording and no tag: AUT GHA CHN RUS BLR ROU BGR
+     ALB GEO KAZ MLT TKM BGD GNB CIV CPV MWI SWZ ARM PRK YEM KGZ MYS.
+     Several will turn out to be initiative by deputies or regional
+     bodies, not citizens; only a citizens' clause counts.
+2. **Subnational heads** (governors and mayors, elected or appointed,
+   per country) — one to two rounds. Kazakhstan's is now in its
+   profile; `ctryWhat` still applies only at level 0, so the page needs a
+   per-country field for levels 1 and 2 as well as the data.
+3. **Deploy and audit** — part of each round, not a round of its own.
+
+**Total: three to four more rounds** for everything on round
+thirty-three's list.
+
 ## 00000000000. Round thirty-three: every country's own government, and five fixes
 
 **Asked:** the overview ("Government powers are commonly divided among
