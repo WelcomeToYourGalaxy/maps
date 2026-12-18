@@ -1322,7 +1322,7 @@ var LEVELS = D.levels, BRANCHES = D.branches;
 var LEVEL_LABEL = { "international": "International", "national": "National", "state-province": "State or province", "county-district": "County or district", "city-municipal": "City or town", "school-special district": "School or special district", "not government": "Not government" };
 var BRANCH_LABEL = { "legislative": "Lawmakers (legislative)", "executive": "Leaders and ministries (executive)", "judicial": "Courts (judicial)", "agency-regulator": "Agencies and regulators", "police-prosecution": "Police and prosecutors", "military-intelligence": "Military and intelligence", "not government": "Not government" };
 function qt(s) { return s.question || s.title; }
-var ctx = { country: "", branch: "", level: "" }, lastHits = [], cur = null;
+var ctx = { country: "", branch: "", level: "" }, lastHits = [], cur = null, weak = false;
 var WORLD = { center: [8, 24], zoom: 1.15 };
 
 /* ---------- pickers ---------- */
@@ -1513,7 +1513,7 @@ function listHits() {
   var text = $("q").value.trim(), h = "";
   if (text.length > 2) {
     if (!lastHits.length) h = "<p class='small dim'>No match yet. Say who is doing it and what they are doing, like <i>company buying houses</i> or <i>mayor taking money</i>.</p>";
-    else h = lastHits.map(function (id) { return hitHtml(BYID[id]); }).join("");
+    else h = (weak ? "<p class='small dim' style='margin-bottom:7px'>No close match. These are the nearest questions on file. Try plainer words, or browse the list.</p>" : "") + lastHits.map(function (id) { return hitHtml(BYID[id]); }).join("");
   }
   $("stip").style.display = lastHits.length && text.length > 2 ? "none" : "";
   $("sfoot").innerHTML = '<button type="button" class="linkbtn" id="sbrowse">Or browse all ' + SITS.length + " questions</button>";
@@ -1527,7 +1527,8 @@ function search(open) {
   setPicks(res.context);
   lastHits = res.results.map(function (r) { return r.id; });
   var top = lastHits[0] && BYID[lastHits[0]];
-  if (open && top && top.status === "built") go({ type: "sit", id: top.id, reason: null });
+  weak = !res.results.length || res.results[0].score < 0.5;
+  if (open && top && top.status === "built" && !weak) go({ type: "sit", id: top.id, reason: null });
   else listHits();
 }
 function renderBrowse() {
