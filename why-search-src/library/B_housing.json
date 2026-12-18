@@ -5583,28 +5583,1475 @@
       "id": "B029",
       "number": 29,
       "domain": "B",
+      "draft_number": 29,
       "title": "Buying up water rights",
       "question": "Why is someone buying up water rights?",
-      "draft_number": 29,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A company, fund, city or wealthy person is buying rights to river water, groundwater, wells, springs or irrigation shares. The reasons range from a city needing drinking water to investors betting on shortage, and in some past cases to taking water with no right to it.",
+      "search_phrases": [
+        "why are companies buying water rights",
+        "why is a company buying up water rights near me",
+        "who is buying all the water rights",
+        "why are investors buying water",
+        "why is Wall Street buying water",
+        "why are hedge funds buying farmland with water",
+        "why is a city buying farm water",
+        "why is my town buying water from farmers",
+        "what is buy and dry",
+        "why are they buying irrigation shares",
+        "why are ditch shares being bought up",
+        "why is a company buying wells",
+        "why is a bottled water company buying a spring",
+        "who owns the water in my area",
+        "can you buy a river",
+        "can someone own groundwater",
+        "why are water licences being bought up",
+        "why are water entitlements so expensive",
+        "why is a super fund buying water allocations",
+        "why are corporates buying up water in the Murray-Darling",
+        "why are rich people buying water",
+        "is someone hoarding water",
+        "are billionaires cornering the water market",
+        "why is water traded on the stock market",
+        "what are water futures",
+        "why is a big farm drilling so many wells",
+        "why did our well go dry after a big farm moved in",
+        "why is the government buying back water",
+        "water grab near me",
+        "why would anyone buy a borehole or water abstraction licence",
+        "whos buying up all the water fr"
+      ],
+      "actors": [
+        "city or town water utility",
+        "investment fund or water investment company",
+        "large farm or dairy company",
+        "bottled water company",
+        "financial exchange",
+        "farmer or irrigation shareholder selling water",
+        "state or national water regulator",
+        "state attorney general",
+        "court",
+        "lawmaker"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "judicial",
+        "police-prosecution",
+        "legislative",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "city-municipal",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "B029-r1",
+          "short": "A growing city needs water for homes",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A growing city or town buys farm water because it needs a steady supply for the people moving in.",
+          "how_it_works": "In dry regions most old water rights belong to farms, so a city that needs more water often buys it from farmers who agree to sell. In 2024 Aurora, Colorado spent $80 million on nearly 5,000 acres of farms and more than 6,500 acre-feet of water in Otero County, and Colorado Springs agreed to buy up to 15,000 acre-feet from Bent County farmers. The cities said fast growth, shrinking stream flow and threats to their Colorado River supplies were the reasons, and that leasing water had not given them enough at reasonable prices. Both deals let farming continue in most years: Aurora will use the water three years out of 10 and Colorado Springs five out of 10.",
+          "cases": [
+            {
+              "name": "Aurora buys Otero County farms and water",
+              "year": 2024,
+              "country": "USA",
+              "place": "Otero County, Colorado",
+              "lat": 37.8872,
+              "lon": -103.7415,
+              "place_precision": "region",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city water utility",
+              "what_happened": "The city of Aurora spent $80 million to buy nearly 5,000 acres of farms and more than 6,500 acre-feet of water in Otero County. Aurora will use the water three years out of 10, and about 4,000 acres will be dried up in those years. A local grower farms the land for Aurora under a lease.",
+              "outcome": "purchase made; Aurora says it is not seeking more permanent dry-ups",
+              "flows": [
+                {
+                  "from_place": "Otero County, Colorado",
+                  "from_lat": 37.8872,
+                  "from_lon": -103.7415,
+                  "to_place": "Aurora, Colorado",
+                  "to_lat": 39.7401,
+                  "to_lon": -104.8733,
+                  "what_moved": "ownership",
+                  "amount": "more than 6,500 acre-feet of water, bought with nearly 5,000 acres of farms for $80 million",
+                  "source_url": "https://coloradosun.com/2024/08/04/lower-arkansas-valley-water-rights/"
+                }
+              ],
+              "source_title": "The Colorado Sun report on Lower Arkansas Valley water rights sales, Aug. 4, 2024 (descriptive title)",
+              "source_url": "https://coloradosun.com/2024/08/04/lower-arkansas-valley-water-rights/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Colorado Springs agrees to buy Bent County farm water",
+              "year": 2024,
+              "country": "USA",
+              "place": "Bent County, Colorado",
+              "lat": 37.9421,
+              "lon": -103.0964,
+              "place_precision": "region",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city water utility",
+              "what_happened": "Colorado Springs agreed to permanently buy up to 15,000 acre-feet of water from farmers in Bent County and to use it five years out of 10. It will pay for sprinkler systems that use less water, made a one-time $2.5 million payment to Bent County, and must replant dried land with the farmers.",
+              "outcome": "agreement made; Colorado Springs says it wants to keep Bent County 'whole'",
+              "flows": [
+                {
+                  "from_place": "Bent County, Colorado",
+                  "from_lat": 37.9421,
+                  "from_lon": -103.0964,
+                  "to_place": "Colorado Springs, Colorado",
+                  "to_lat": 38.834,
+                  "to_lon": -104.8253,
+                  "what_moved": "ownership",
+                  "amount": "up to 15,000 acre-feet of water",
+                  "source_url": "https://coloradosun.com/2024/08/04/lower-arkansas-valley-water-rights/"
+                }
+              ],
+              "source_title": "The Colorado Sun report on Lower Arkansas Valley water rights sales, Aug. 4, 2024 (descriptive title)",
+              "source_url": "https://coloradosun.com/2024/08/04/lower-arkansas-valley-water-rights/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a city, town or public water utility, and the deal is discussed at public meetings",
+            "The city is growing fast and says its current supplies are shrinking",
+            "The deal says how many years out of 10 the city may take the water",
+            "Farmers keep farming the land under a lease in the other years",
+            "The city pays the farm county or promises to replant dried fields"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r2",
+          "short": "Returning water to rivers and wetlands",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A government or conservation group buys water rights because it wants to leave that water in the river for nature.",
+          "how_it_works": "Where too much water has been promised to users, a government can buy rights back from people willing to sell and then not use them, so more water stays in the river. In Australia's Murray-Darling Basin, the national government ran a tender and recovered 26.25 gigalitres from willing sellers for an estimated $205 million. The stated aim was to meet the Basin Plan's limits on how much water can be taken, and to restore rivers and support the plants, animals and communities that rely on them. Prices varied with how reliable each water right was.",
+          "cases": [
+            {
+              "name": "Australian Government water purchase tender, Murray-Darling Basin",
+              "year": 2023,
+              "country": "AUS",
+              "place": "Canberra (Australian Government); water bought in catchments including the Lachlan, Namoi and NSW Murray",
+              "lat": -35.2976,
+              "lon": 149.1013,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national environment and water ministry",
+              "what_happened": "The Australian Government recovered an additional 26.25 gigalitres of water through a tender in which water rights holders offered to sell. The estimated total cost was $205 million. The purchase closed the gap to the plan's limits in three New South Wales catchments: the Lachlan, Namoi and NSW Murray.",
+              "outcome": "26.25 GL recovered; the release said 18.05 GL was still needed to reach the target and that contracts were still being finalized",
+              "flows": [],
+              "source_title": "Offers flow as Government purchases water in the Murray-Darling Basin (ministerial media release)",
+              "source_url": "https://minister.dcceew.gov.au/plibersek/media-releases/offers-flow-government-purchases-water-murray-darling-basin",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a government department or a conservation group",
+            "The purchase is run as an open tender and sellers choose whether to take part",
+            "The buyer says the water will stay in the river and not be used for crops or homes",
+            "The purchase is tied to a public plan with a stated target"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r3",
+          "short": "Buy farm water now, sell to a city later",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "An investment company buys farmland with water rights because it expects to sell the water to a city later for more money.",
+          "how_it_works": "Water rights attached to farmland can be worth far more to a growing city than to a farm. An investor buys the farm, keeps it running, and then asks regulators to let the water be moved. In Arizona, the town of Queen Creek paid about $24 million for the Colorado River water rights of GSC Farm in Cibola, about 200 miles away, in what a local news report called the first completed deal of its kind in the state. The report described the farm's corporate owner, Greenstone Acquisitions, as one of several corporations and hedge funds buying land in the Colorado River Basin to profit from future water transfers.",
+          "cases": [
+            {
+              "name": "GSC Farm (Greenstone) sells Colorado River water to Queen Creek",
+              "year": 2023,
+              "country": "USA",
+              "place": "Cibola, La Paz County, Arizona",
+              "lat": 33.3609,
+              "lon": -114.6832,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "investment company that owns farmland",
+              "what_happened": "GSC Farm, whose corporate owner is Greenstone Acquisitions, sold its Colorado River water rights to the town of Queen Creek for about $24 million. About 2,083 acre-feet a year will be sent through the Central Arizona Project canal, roughly 200 miles. La Paz, Mohave and Yuma counties sued the U.S. Bureau of Reclamation, saying officials who approved the transfer did not follow federal requirements.",
+              "outcome": "a federal judge in Phoenix denied a request for a preliminary injunction, so the transfers can begin",
+              "flows": [
+                {
+                  "from_place": "Cibola, La Paz County, Arizona",
+                  "from_lat": 33.3609,
+                  "from_lon": -114.6832,
+                  "to_place": "Queen Creek, Arizona",
+                  "to_lat": 33.2484,
+                  "to_lon": -111.6342,
+                  "what_moved": "ownership",
+                  "amount": "about 2,083 acre-feet of Colorado River water per year, for about $24 million",
+                  "source_url": "https://abc15.com/news/local-news/investigations/judge-allows-farm-to-transfer-its-colorado-river-water-supply-to-queen-creek"
+                }
+              ],
+              "source_title": "Judge allows farm to transfer its Colorado River water supply to Queen Creek (ABC15 Arizona)",
+              "source_url": "https://abc15.com/news/local-news/investigations/judge-allows-farm-to-transfer-its-colorado-river-water-supply-to-queen-creek",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer is a fund or company with no history of farming in the area",
+            "The land it buys has old or high-priority water rights",
+            "The owner later asks a regulator for permission to move the water somewhere else",
+            "The price of the water is far higher than the farm could earn from crops",
+            "County leaders near the farm object that the sale money does not stay in the community"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r4",
+          "short": "Protection against rising water prices",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A farm, business or city buys water or water contracts early because it wants to lock in a price before a drought pushes prices up.",
+          "how_it_works": "Where water can be traded, its price jumps in dry years. Large users try to fix their cost ahead of time by buying rights or by buying financial contracts tied to the water price. In 2020 the exchange company CME Group announced futures based on an index of California water prices. CME said the contract was meant to help farm, business and city water users protect themselves against uncertain water prices. The contract is settled in money, so no physical water changes hands.",
+          "cases": [
+            {
+              "name": "CME Group lists California water price futures",
+              "year": 2020,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "financial exchange",
+              "what_happened": "CME Group announced that futures on the Nasdaq Veles California Water Index would be available for trading on Dec. 7, 2020. A CME executive said the contract would 'help agricultural, commercial and municipal water users hedge their exposure to uncertain water prices' in California. The contract is settled financially, so no physical water is traded.",
+              "outcome": "futures announced for trading Dec. 7, 2020, 'pending regulatory review'",
+              "flows": [],
+              "source_title": "CME Group Announces Dec. 7 Launch of Nasdaq Veles California Water Index Futures",
+              "source_url": "https://www.cmegroup.com/media-room/press-releases/2020/10/27/cme_group_announcesdec7launchofnasdaqvelescaliforniawaterindexfu.html",
+              "source_type": "company filing",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer already uses a lot of water, for example a large farm or a city utility",
+            "The purchase is a contract about price, and no water is moved",
+            "The buying happens ahead of a forecast dry season",
+            "The buyer talks about budgeting or managing risk"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r5",
+          "short": "A bottled-water firm securing its supply",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A bottled-water company buys a well or spring because it wants a secure source for future growth and a backup for its plant.",
+          "how_it_works": "A bottler's product is the water itself, so owning wells protects its business. In 2016 Nestle bought a well near Elora, Ontario and said it would be a 'supplemental well for future business growth' and a backup for its plant in nearby Aberfoyle, which could already take up to 3.6 million litres a day. The local township had also bid, because it wanted to keep its water supply 'safe from commercial water taking'; Nestle matched its offer. Ontario then charged $3.71 per million litres taken. The province called the sale a 'private transaction', and the premier asked for a review of the rules for bottled-water companies.",
+          "cases": [
+            {
+              "name": "Nestle buys the Middlebrook well near Elora",
+              "year": 2016,
+              "country": "CAN",
+              "place": "Elora, Centre Wellington, Ontario",
+              "lat": 43.6811,
+              "lon": -80.4296,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "bottled water company",
+              "what_happened": "Nestle bought a well on a five-hectare site just southwest of Elora from Middlebrook Water Company. The Township of Centre Wellington was also bidding, and Nestle matched its offer. Nestle said the well was for future business growth and a backup for its Aberfoyle bottling plant.",
+              "outcome": "sale completed; the ministry had not ruled on Nestle's pump-test application, and the premier asked the environment minister to review rules for bottled water companies",
+              "flows": [],
+              "source_title": "Nestle outbids small Ontario municipality to buy well for bottled water (Global News / The Canadian Press)",
+              "source_url": "https://globalnews.ca/news/2956841/nestle-outbids-small-ontario-municipality-to-buy-well-for-bottled-water",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer sells bottled water or drinks and already has a plant nearby",
+            "The company applies for a pump test or a permit to take water from the site",
+            "The fee for taking the water is very low compared with the price of a bottle",
+            "The local council wanted the same well or spring for the public supply"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r6",
+          "short": "Farm water moved to a city for good (\"buy and dry\")",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A city buys a farm area's water outright because permanent ownership is the surest supply, even though the farmland it came from dries up.",
+          "how_it_works": "When a city buys water rights and moves all the water away for good, the fields can no longer be irrigated. In Crowley County, Colorado, Aurora bought water in the 1970s and Colorado Springs also dried up land. Irrigated land there fell from more than 50,000 acres in the 1970s to a few thousand. The Colorado Sun reports that these buy-ups gave rise to the term 'buy and dry'. The sales were legal, and the farmers who sold were paid, but neighbors, shops and the county lost the farm economy.",
+          "cases": [
+            {
+              "name": "Crowley County water sold to Aurora and Colorado Springs (1970s onward)",
+              "year": 1970,
+              "country": "USA",
+              "place": "Crowley County, Colorado",
+              "lat": 38.3395,
+              "lon": -103.8263,
+              "place_precision": "region",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city water utilities",
+              "what_happened": "Aurora bought water in Crowley County in the 1970s, and Colorado Springs also dried up land there. Irrigated land fell from more than 50,000 acres in the 1970s to a few thousand. The county now has about 5,600 people, more than a third of them prison inmates.",
+              "outcome": "no legal action; the article says the buy-ups caused 'cultural and economic ruin' and gave rise to the term 'buy and dry'",
+              "flows": [
+                {
+                  "from_place": "Crowley County, Colorado",
+                  "from_lat": 38.3395,
+                  "from_lon": -103.8263,
+                  "to_place": "Aurora, Colorado",
+                  "to_lat": 39.7401,
+                  "to_lon": -104.8733,
+                  "what_moved": "ownership",
+                  "amount": "farm water bought in the 1970s (volume not given in the source)",
+                  "source_url": "https://coloradosun.com/2024/08/04/lower-arkansas-valley-water-rights/"
+                }
+              ],
+              "source_title": "The Colorado Sun report on Lower Arkansas Valley water rights sales, Aug. 4, 2024 (descriptive title)",
+              "source_url": "https://coloradosun.com/2024/08/04/lower-arkansas-valley-water-rights/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The buyer wants to own the water permanently, with no promise to share it back in wet years",
+            "Fields that were irrigated are left dry or reseeded with native grass",
+            "The water is piped or exchanged to a city far from the farms",
+            "Farm supply shops, schools and jobs in the selling area shrink in the years after"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r7",
+          "short": "Groundwater with no pumping limits",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A large farm company sets up wells in a place where the law puts no limit on groundwater pumping, because it can take as much as its wells can reach.",
+          "how_it_works": "In some rural areas, whoever owns the land can pump the groundwater under it with few or no limits. A big farm can drill deeper wells than its neighbors, and the water level drops for everyone. In Arizona's Willcox area, the dairy company Riverview was described as the largest groundwater user in the valley, and one resident said the water level in his well dropped nearly 150 feet in 30 years. In 2026 the state attorney general announced a settlement: $11 million in two funds for residents, and 2,000 acres of irrigated farmland to be fallowed or changed in use over 12 years. The attorney general said the legislature had 'failed for years to protect the residents of rural Arizona'.",
+          "cases": [
+            {
+              "name": "Arizona Attorney General settlement with Riverview dairy",
+              "year": 2026,
+              "country": "USA",
+              "place": "Willcox, Cochise County, Arizona",
+              "lat": 32.2529,
+              "lon": -109.8316,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "large dairy and farm company",
+              "what_happened": "The Arizona attorney general announced a settlement with Riverview, LLP, described on the release as the largest groundwater user in the Sulphur Springs Valley. It sets up $11 million in two funds of $5.5 million for residents, including those within 1.6 miles of Riverview's irrigation wells. Riverview will fallow or change the use of 2,000 acres of irrigated farmland over 12 years.",
+              "outcome": "settlement announced; the Attorney General called it 'precedent-setting' and 'the first of its kind in Arizona and across the country'. The release does not say the pumping was illegal or that the company admitted wrongdoing",
+              "flows": [],
+              "source_title": "AG Mayes Announces Riverview Settlement",
+              "source_url": "https://www.azag.gov/ag-mayes-announces-riverview-settlement",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The area has no permit system or cap for groundwater pumping",
+            "A large farm or dairy arrives and drills many deep wells",
+            "Household wells nearby drop or go dry and must be drilled deeper",
+            "Officials say they have no legal power to limit the pumping"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r8",
+          "short": "Taking water with no valid right",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A company takes water from a place where it holds no valid right, because the water is worth money and it expects that nobody will check.",
+          "how_it_works": "Water rights say who may take water and from where. Regulators and courts find violations through public complaints, site visits and records. In California, eight public complaints and a petition signed by 500 people led to an investigation of a bottled-water company; in 2023 the State Water Board found it held no water rights in the San Bernardino National Forest and ordered it to stop at 10 of its 13 diversion sites. In Petorca, Chile, where water rights are private property, an investigation by Danwatch reported that several avocado plantations were fined or convicted, including one for laying a pipe from a well outside its property through a riverbed without permission.",
+          "cases": [
+            {
+              "name": "California State Water Board order against BlueTriton (formerly Nestle Waters North America)",
+              "year": 2023,
+              "country": "USA",
+              "place": "San Bernardino National Forest, California (near Strawberry Creek)",
+              "lat": 34.2107,
+              "lon": -117.0424,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "bottled water company",
+              "what_happened": "The State Water Resources Control Board ordered BlueTriton Brands to 'immediately cease its unauthorized diversions from springs in the San Bernardino National Forest'. Its hearings office concluded the company does not hold water rights in the forest. The company used tunnels and boreholes at eight springs and sent the water to bottling plants, including one in downtown Los Angeles.",
+              "outcome": "cease and desist order adopted; the company must stop drawing water at 10 of its 13 diversion sites and had 30 days to petition for reconsideration",
+              "flows": [
+                {
+                  "from_place": "San Bernardino National Forest, California",
+                  "from_lat": 34.2107,
+                  "from_lon": -117.0424,
+                  "to_place": "Los Angeles, California",
+                  "to_lat": 34.0537,
+                  "to_lon": -118.2428,
+                  "what_moved": "goods",
+                  "amount": "spring water piped for bottling (volume not given in the source)",
+                  "source_url": "https://www.waterboards.ca.gov/press_room/press_releases/2023/pr-bluetriton-ruling.html"
+                }
+              ],
+              "source_title": "State Water Board orders BlueTriton to stop unauthorized diversions in San Bernardino Mountains",
+              "source_url": "https://www.waterboards.ca.gov/press_room/press_releases/2023/pr-bluetriton-ruling.html",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Avocado plantations fined or convicted over water in Petorca",
+              "year": 2017,
+              "country": "CHL",
+              "place": "Petorca Province, Chile",
+              "lat": -32.2517,
+              "lon": -70.9309,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "avocado plantation companies",
+              "what_happened": "Danwatch reported that Sociedad Agricola Los Graneros was fined for unauthorised groundwater extraction, according to 2011 court documents, and that Agricola Condor, owned by a former interior minister, was convicted of laying a pipe from a well outside its property through a riverbed without permission. Residents' wells had run dry and they depended on trucked-in water.",
+              "outcome": "one company 'fined' and one 'convicted', as reported; the owners deny illegal extraction, and one calls it an administrative error",
+              "flows": [],
+              "source_title": "Supermarket avocados take water from local communities (Danwatch)",
+              "source_url": "https://old.danwatch.dk/en/nyhed/supermarket-avocados-take-water-from-local-communities/",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A company pipes or pumps water but cannot show a permit or right for that place",
+            "Pipes, tunnels or wells sit outside the company's own land",
+            "A creek or spring runs lower below the company's intake than above it",
+            "Neighbors or local groups have filed complaints with the water regulator"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r9",
+          "short": "Taking more water than the licence allows",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A farm business holds some water rights but takes more than they allow, because extra water means more crops and buying more rights costs money.",
+          "how_it_works": "Meters and allocations set how much each user may take. Regulators catch over-use by checking meter records against what was pumped and by inspecting farms. In New South Wales, a farm company was fined a total of $353,750 after it pleaded guilty to taking river water while its meter was not working and to building a 610-megalitre dam without approval. Near Spain's Donana wetland, a Seville court sentenced five brothers to three years and five months in prison over about 19 million cubic metres taken from an aquifer beyond their irrigation allocation. In Petorca, Chile, Danwatch reported that one plantation was found guilty in 2013 of using water more than 600% above its permitted rate.",
+          "cases": [
+            {
+              "name": "NRAR v. Henry Payson Pty Ltd (Binneguy Station)",
+              "year": 2023,
+              "country": "AUS",
+              "place": "Gwydir River near Moree, New South Wales",
+              "lat": -29.4617,
+              "lon": 149.8407,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "irrigated farm company",
+              "what_happened": "A company running the 1,500-hectare Binneguy Station took water from the Gwydir River while its metering equipment was not working, in 39 instances from July 2016 to June 2018. It also built and used a 610-megalitre dam without approval. The judge said she was 'satisfied beyond reasonable doubt that Payson knowingly took water while the meter was under-recording'.",
+              "outcome": "pleaded guilty to and was convicted of four offences under the NSW Water Management Act; fined a total of $353,750",
+              "flows": [],
+              "source_title": "Irrigator faces huge fines for taking water when meter was broken (Natural Resources Access Regulator)",
+              "source_url": "https://www.nrar.nsw.gov.au/news/irrigator-faces-huge-fines-for-taking-water-when-meter-was-broken",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Seville court sentences farm owners over illegal water extraction near Donana",
+              "year": 2023,
+              "country": "ESP",
+              "place": "Aznalcazar, Seville province, Spain",
+              "lat": 37.3035,
+              "lon": -6.2508,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "farm owners",
+              "what_happened": "A criminal court in Seville (Juzgado de lo Penal 14) dealt with five brothers who co-own a farm in Aznalcazar, near Donana. About 19 million cubic metres were taken illegally over several years from the Almonte-Marismas aquifer, more than their irrigation allocation, for crops such as cotton and rice.",
+              "outcome": "sentenced to three years and five months in prison, a 12,000 euro fine and 1.9 million euros in civil liability to the river basin authority, for a crime against the environment and damage to the public water domain; the defendants can appeal",
+              "flows": [],
+              "source_title": "Donana: primeras sentencias a propietarios por extracciones ilegales de agua y un nuevo retraso en la ley (El Salto)",
+              "source_url": "https://www.elsaltodiario.com/agua/donana-primeras-sentencias-propietarios-extracciones-ilegales-agua-un-nuevo-retraso-ley",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Water meters are broken, missing or not read for long periods",
+            "Fields stay green and irrigated in a year when allocations were cut",
+            "Dams or wells appear without any public approval notice",
+            "The regulator announces well closures or inspections in the area"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "B029-r10",
+          "short": "Cornering water to control prices (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that big investors buy up water or water contracts so they can hoard it and push prices up during a shortage.",
+          "how_it_works": "This is a suspicion, not a proven case. In 2022 two US lawmakers introduced a bill to ban futures trading in water and water rights. Their release said large contract holders 'would have a strong incentive' to manipulate the market and that concentration 'could' lead to hoarding and higher prices; it cited no actual case of manipulation. In Australia, the competition regulator studied the Murray-Darling Basin water markets, worth more than $1.8 billion a year, using more than 8 million transactions. Its 2021 release said 'many water users do not trust that water markets are fair' and called for bans on market manipulation and stronger insider trading rules, but the release does not report a finding that investors had manipulated prices.",
+          "cases": [
+            {
+              "name": "Future of Water Act of 2022 (Warren and Khanna)",
+              "year": 2022,
+              "country": "USA",
+              "place": "Washington, DC",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "members of Congress",
+              "what_happened": "Senator Elizabeth Warren and Representative Ro Khanna introduced a bill to bar futures trading in water and water rights. The release said large holders 'would have a strong incentive' to manipulate the market. Khanna said 'Large companies and investors should not be allowed to use an essential public resource for their own gain.'",
+              "outcome": "bill introduced; an allegation of risk, with no case of actual manipulation cited",
+              "flows": [],
+              "source_title": "Senator Warren, Rep. Ro Khanna Introduce Bill to Prevent Large Corporations from Profiting off Water and Water Rights",
+              "source_url": "https://www.warren.senate.gov/newsroom/press-releases/senator-warren-rep-ro-khanna-introduce-bill-to-prevent-large-corporations-from-profiting-off-water-and-water-rights",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "ACCC Murray-Darling Basin water markets inquiry",
+              "year": 2021,
+              "country": "AUS",
+              "place": "Canberra, Australia",
+              "lat": -35.2976,
+              "lon": 149.1013,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator",
+              "what_happened": "Australia's competition regulator finished a government-ordered inquiry into water trading in the Murray-Darling Basin, a market worth more than $1.8 billion a year. It said the normal rules expected for a market of this size had not been developed and that 'many water users do not trust that water markets are fair'. It made 29 recommendations, including bans on market manipulation and a new Water Markets Agency.",
+              "outcome": "final report released with 29 recommendations; the media release does not report a finding of market manipulation",
+              "flows": [],
+              "source_title": "Murray-Darling Basin water markets need comprehensive and focused reform (ACCC media release)",
+              "source_url": "https://www.accc.gov.au/media-release/murray-darling-basin-water-markets-need-comprehensive-and-focused-reform",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A few funds hold a large share of the water or water contracts in one region",
+            "Prices rise sharply while the buyers hold water without using or delivering it",
+            "Trades are hard to trace because buyers are not identified in public records",
+            "Local water users say they do not trust the market"
+          ],
+          "rules_out": [
+            "Would support it: a regulator or court finding that a named buyer held back water or traded to move prices",
+            "Would support it: trading records showing one buyer controlled most of the water for sale before a price jump",
+            "Would rule it out: a regulator's review of trading data that finds price rises match drought and low supply, with no sign of manipulation",
+            "Would rule it out: public registers showing the buyer holds only a small share and delivers or uses the water it owns",
+            "Neither source here names a proven case; the US bill release speaks of what 'could' happen"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "B030",
       "number": 30,
       "domain": "B",
+      "draft_number": 30,
       "title": "Homes or land taken through eminent domain",
       "question": "Why are homes or land being taken through eminent domain?",
-      "draft_number": 30,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A government, or a company the government has given the power to, is forcing owners to sell homes, farms or shops. The owners are paid, but they cannot say no.",
+      "search_phrases": [
+        "why is the government taking my house",
+        "eminent domain why",
+        "why can the council force us to sell our home",
+        "compulsory purchase order why",
+        "why did we get a CPO letter",
+        "government taking our farm for a road",
+        "why is the city taking houses on my street",
+        "can a company take my land for a pipeline",
+        "why is a pipeline company allowed to take our land",
+        "land acquisition notice why",
+        "why is the government acquiring our village land",
+        "expropriation of homes why",
+        "why are they bulldozing my neighbourhood for a mall",
+        "city says our area is blighted and wants to take it",
+        "forced to sell house to the state",
+        "why is my grandma being kicked off her land by the government",
+        "resumption of land australia why",
+        "why is the government taking farmland for a factory",
+        "they're taking our shop for a stadium",
+        "HS2 took our house why",
+        "border wall taking ranch land why",
+        "is eminent domain legal",
+        "why do developers get land the city took",
+        "land grab by government for company",
+        "why are houses being knocked down for a highway"
+      ],
+      "actors": [
+        "national government department",
+        "state or provincial government",
+        "city or county council",
+        "development corporation",
+        "government-owned railway or road company",
+        "pipeline or utility company",
+        "private developer",
+        "land acquisition officer",
+        "court"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative",
+        "judicial",
+        "agency-regulator"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "county-district",
+        "city-municipal"
+      ],
+      "reasons": [
+        {
+          "id": "B030-r1",
+          "short": "Land needed for a public project",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The government needs that exact strip of land to build something for public use, such as a railway, road or border barrier, and some owners will not sell or cannot agree a price.",
+          "how_it_works": "A route or site is fixed first, then every owner on it gets a notice. For the first phase of the HS2 railway in England, the builder expected to process up to 50,000 compulsory purchase notices and compensate up to 10,000 people and businesses across about 70 square kilometres. For US border barriers, the government was acquiring 1,126 private tracts by July 2020, and can go to a federal court if talks fail. The court filing must state the public use and the estimated compensation.",
+          "cases": [
+            {
+              "name": "HS2 Phase One land and property acquisition",
+              "year": 2018,
+              "country": "GBR",
+              "place": "London to the West Midlands, England (HS2 Phase One route)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "government-owned railway company",
+              "what_happened": "The National Audit Office looked at how HS2 Ltd was buying about 70 square kilometres of land for a new railway. HS2 Ltd expected to process up to 50,000 compulsory purchase notices and compensate up to 10,000 people and businesses between 2017 and 2022. The estimated cost of the land rose from £1,120 million in 2012 to £3,295 million in 2017.",
+              "outcome": "audit investigation published; it found HS2 Ltd had completed only half of advance payments within the required three months",
+              "source_title": "Investigation into land and property acquisition for the Phase One (London - West Midlands) of the HS2 programme (National Audit Office press release)",
+              "source_url": "https://www.nao.org.uk/press-releases/investigation-into-land-and-property-acquisition-for-the-phase-one-london-west-midlands-of-the-hs2-programme/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Private land acquired for US southwest border barriers",
+              "year": 2020,
+              "country": "USA",
+              "place": "South Texas",
+              "lat": 31.2639,
+              "lon": -98.5456,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "federal border and defense agencies",
+              "what_happened": "A 2017 executive order told the government to build barriers on the southwest border. By July 2020 it had acquired 135 private tracts and was working on 991 more, about 5,275 acres in all, with 1,090 of the tracts in south Texas. Land is acquired by negotiated purchase or by condemnation in federal district court.",
+              "outcome": "government watchdog report published (no legal finding)",
+              "source_title": "Southwest Border: Information on Federal Agencies' Process for Acquiring Private Land for Barriers (GAO-21-114)",
+              "source_url": "https://www.gao.gov/products/GAO-21-114",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A published route map or plan shows a road, railway, school or flood wall crossing the property",
+            "Many owners along one line or one site get notices at the same time",
+            "The notice names a law or court filing and a stated public use",
+            "The body that will own the land afterwards is a government body or a public company"
+          ]
+        },
+        {
+          "id": "B030-r2",
+          "short": "Private development promised to bring jobs and taxes",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A city takes the land to hand it to developers because it expects the new buildings to bring jobs and more tax money.",
+          "how_it_works": "A city writes a development plan and counts the expected jobs and taxes as the public benefit. In New London, Connecticut, a plan for 90 acres was projected to create more than 1,000 jobs, next to a $300 million Pfizer research site. In 2005 the US Supreme Court ruled 5 to 4 that this counted as a public use, and said states could set stricter limits. Four years later part of the site was still empty, and 40 states had passed new rules.",
+          "cases": [
+            {
+              "name": "Kelo v. City of New London",
+              "year": 2005,
+              "country": "USA",
+              "place": "Fort Trumbull, New London, Connecticut",
+              "lat": 41.3556,
+              "lon": -72.0998,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city government and its development corporation",
+              "what_happened": "New London approved a plan in 2000 to redevelop 90 acres next to a new Pfizer research site, projected to create more than 1,000 jobs and raise tax revenue. Nine owners of 15 properties, including Susette Kelo, refused to sell and went to court.",
+              "outcome": "the Supreme Court held that \"the city's proposed disposition of petitioners' property qualifies as a 'public use' within the meaning of the Takings Clause\"; it also said nothing in its opinion stops any State from placing further restrictions on the takings power",
+              "source_title": "Kelo v. New London (04-108), 545 U.S. 469 (2005)",
+              "source_url": "https://law.cornell.edu/supremecourt/text/04-108",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Fort Trumbull site four years after the ruling",
+              "year": 2009,
+              "country": "USA",
+              "place": "Fort Trumbull, New London, Connecticut",
+              "lat": 41.3556,
+              "lon": -72.0998,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city government",
+              "what_happened": "An Associated Press report found weeds, glass and bricks where the homes had stood. The project was supposed to bring up to 3,169 new jobs and $1.2 million a year in tax revenues. Supporters said about two-thirds of the 90-acre site had been developed, but the rest was empty. The state paid Kelo $442,000 for her property.",
+              "outcome": "no legal action; \"Forty states quickly passed new, protective rules and regulations\", according to the National Conference of State Legislatures",
+              "source_title": "Conn. Land Vacant 4 Years after Seizure (Associated Press, via CBS News)",
+              "source_url": "https://www.cbsnews.com/news/conn-land-vacant-4-years-after-seizure/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The land will end up with a developer or company, not a public body",
+            "Officials talk about jobs, tax revenue or 'revitalization' as the reason",
+            "A large employer has recently moved in or been promised nearby",
+            "A development corporation, not the council itself, is running the plan"
+          ]
+        },
+        {
+          "id": "B030-r3",
+          "short": "A private pipeline company was given the power",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A private company building a pipeline has been given the government's power to take a route, so it does not have to reroute or pay whatever each owner asks.",
+          "how_it_works": "In the US, a company first gets a certificate from the federal energy regulator saying the pipeline is needed. A 1947 part of the Natural Gas Act then lets the company use federal eminent domain for any strip it cannot buy by agreement. In 2021 the Supreme Court ruled 5 to 4 that this power reaches land owned by a state as well as private land.",
+          "cases": [
+            {
+              "name": "PennEast Pipeline Co. v. New Jersey",
+              "year": 2021,
+              "country": "USA",
+              "place": "New Jersey (route from Pennsylvania to New Jersey)",
+              "lat": 40.0757,
+              "lon": -74.4042,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "natural gas pipeline company",
+              "what_happened": "PennEast got a federal certificate for a 116-mile gas pipeline from Pennsylvania to New Jersey and went to court to take land along the route. New Jersey said a private company could not sue a state to take land in which the state had an interest.",
+              "outcome": "the Supreme Court reversed the lower court and held that the law lets certificate holders condemn all necessary rights-of-way, whether owned by private parties or by States",
+              "source_title": "PennEast Pipeline Co. v. New Jersey, 594 U.S. ___ (2021)",
+              "source_url": "https://law.justia.com/cases/federal/us/594/19-1039/",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The notice comes from a company, not a council or ministry",
+            "The company holds a regulator's certificate or licence for a pipeline, power line or similar route",
+            "Only a long thin strip or a right-of-way is wanted, not the whole property",
+            "Neighbours along the same line have had the same offer"
+          ]
+        },
+        {
+          "id": "B030-r4",
+          "short": "Clearing an area officially labelled blighted",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Officials label a whole poor neighbourhood as blighted and take all of it to clear and rebuild it, including sound buildings and the homes of people who cannot afford to return.",
+          "how_it_works": "A survey records bad housing in an area and a plan is drawn for the whole district, not building by building. In Southwest Washington DC, the survey found 64.3% of dwellings beyond repair, and 97.5% of the 5,012 residents were Black. A department store there that was not slum housing was taken too. In 1954 the US Supreme Court allowed this and allowed the cleared land to be sold or leased to private redevelopers.",
+          "cases": [
+            {
+              "name": "Berman v. Parker",
+              "year": 1954,
+              "country": "USA",
+              "place": "Project Area B, Southwest Washington, DC",
+              "lat": 38.8777,
+              "lon": -77.0208,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "federal district redevelopment agency",
+              "what_happened": "Under a 1945 redevelopment law, an agency planned to clear an area of Southwest Washington where a survey found 64.3% of dwellings beyond repair. The area had 5,012 residents, 97.5% of them Black. The owners of a department store at 712 Fourth Street S.W. argued their property was not slum housing and should not be taken for private redevelopment.",
+              "outcome": "the Supreme Court affirmed the lower court's judgment as modified and upheld the taking; it said the agency could plan the area as a whole and could sell or lease the land to private redevelopers",
+              "source_title": "Berman v. Parker, 348 U.S. 26 (1954)",
+              "source_url": "https://www.law.cornell.edu/supremecourt/text/348/26",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A whole district is declared 'blighted', a 'slum' or a 'renewal area' in an official plan",
+            "Well-kept homes and working shops are included with run-down ones",
+            "Most people affected are poor or belong to one racial or ethnic group",
+            "The cleared land is to be sold or leased to private builders"
+          ]
+        },
+        {
+          "id": "B030-r5",
+          "short": "Pushing out an unwanted group under a park plan",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Local officials want a particular group or business gone, and use a public project such as a park as the stated reason for the taking.",
+          "how_it_works": "A council votes to condemn the land for a public purpose and a court approves it, so the taking looks routine on paper. In Manhattan Beach, California, the city condemned a Black-owned beach resort in 1924, saying it wanted a park, and a court validated the claim in 1929. No park was built until 1956. Los Angeles County now describes the process as racially motivated, and it returned the land to the family's heirs in 2022 after a state law allowed it.",
+          "cases": [
+            {
+              "name": "Bruce's Beach",
+              "year": 1924,
+              "country": "USA",
+              "place": "Manhattan Beach, California",
+              "lat": 33.8873,
+              "lon": -118.4104,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "legislative",
+              "actor_type": "city council",
+              "what_happened": "Charles and Willa Bruce ran a beach resort on lots Willa bought in 1912 and 1920. In 1924 the city council voted to condemn the resort and nearby land by eminent domain for a park. The city demolished the resort in 1927 and built no park there until 1956.",
+              "outcome": "a court validated the city's claim in 1929; Los Angeles County says the process was \"racially motivated with the intention of bringing an end to the successful Black business\"; on July 20, 2022 the County Board of Supervisors returned ownership to the closest living legal heirs",
+              "source_title": "Bruce's Beach (Los Angeles County Anti-Racism, Diversity, and Inclusion Initiative)",
+              "source_url": "https://ceo.lacounty.gov/ardi/bruces-beach/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The land taken belongs mostly to one group that some locals have openly wanted gone",
+            "Rules that harass the same owners or their customers were passed around the same time",
+            "The promised park or public building is not built for years",
+            "Similar land nearby owned by others is left alone"
+          ]
+        },
+        {
+          "id": "B030-r6",
+          "short": "Taking for a private company, struck down in court",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The government takes the land mainly so private companies can have it, and a court later rules that this was not a lawful public purpose or that the legal steps were skipped.",
+          "how_it_works": "The taking is presented as economic development. In Michigan, Wayne County pointed to 30,000 expected jobs and $350 million in taxes from a 1,300-acre business park, but the state's top court said handing the land to private firms was not a public use. In India, the Supreme Court cancelled the taking of farmland in Singur made in the name of Tata Motors and ordered it returned within 12 weeks. Both were caught because owners who refused to sell took the case to the highest court.",
+          "cases": [
+            {
+              "name": "County of Wayne v. Hathcock",
+              "year": 2004,
+              "country": "USA",
+              "place": "South of Detroit Metropolitan Airport, Wayne County, Michigan",
+              "lat": 42.2057,
+              "lon": -83.353,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "county government",
+              "what_happened": "Wayne County wanted 19 remaining parcels for the Pinnacle Project, a business and technology park of about 1,300 acres that it planned to pass to private companies. Experts for the county expected 30,000 jobs and $350 million in tax revenue.",
+              "outcome": "the Michigan Supreme Court held the condemnations \"do not advance a 'public use' as required by Const 1963, art 10, § 2\", overruled its 1981 Poletown decision, and sent the case back for judgment in the owners' favor",
+              "source_title": "County of Wayne v. Hathcock, Michigan Supreme Court opinion filed July 30, 2004",
+              "source_url": "https://www.michbar.org/file/opinions/supreme/2004/073004/24048.pdf",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Kedar Nath Yadav v. State of West Bengal (Singur land)",
+              "year": 2016,
+              "country": "IND",
+              "place": "Singur, West Bengal",
+              "lat": 22.8126,
+              "lon": 88.2727,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "state government",
+              "what_happened": "The West Bengal government acquired land in Singur in the name of Tata Motors. One judge found the land \"was not acquired for public purpose but for and at the instance of the company\" and that the required procedure was not followed. The second judge said acquiring land for industry can be a public purpose, but agreed the land should go back.",
+              "outcome": "the Supreme Court of India quashed the acquisition and ordered possession \"restored to the landowners/cultivators within 12 weeks\"; owners kept the compensation already paid",
+              "source_title": "Land acquired by Tata Motors in Singur, West Bengal to be restored to the landowners (SCC Online report of the judgment)",
+              "source_url": "https://www.scconline.com/blog/post/2016/09/01/land-acquired-by-tata-motors-in-singur-west-bengal-to-be-restored-to-the-landowners/",
+              "source_type": "law firm summary",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "One named company is set to receive most or all of the land",
+            "The steps the law requires, such as hearings or a formal inquiry, were rushed or skipped",
+            "Officials describe benefits only as jobs and taxes from that company",
+            "Owners who refused to sell have a case moving through the courts"
+          ]
+        },
+        {
+          "id": "B030-r7",
+          "short": "Officials stealing the compensation money",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Officials running the land acquisition use it to take compensation money for themselves, through false records of who owns what.",
+          "how_it_works": "A large project comes with a large compensation budget, and local officials decide who is paid. For a power plant in Bangladesh, Tk 2.37 billion was set aside for 572.23 hectares. A court found that Tk 462.4 million was allocated for 25 shrimp enclosures that did not exist, and money was withdrawn with cheques in the names of affected landowners. It was caught after a local businessman complained to a court, which ordered an anti-corruption investigation.",
+          "cases": [
+            {
+              "name": "Matarbari power plant land compensation case",
+              "year": 2026,
+              "country": "BGD",
+              "place": "Matarbari, Moheshkhali, Cox's Bazar",
+              "lat": 21.729,
+              "lon": 91.8896,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "judicial",
+              "actor_type": "district administration officials",
+              "what_happened": "Land was acquired for the Matarbari coal-fired power plant, with compensation of Tk 2.37 billion set in November 2014. The case said Tk 462.4 million was allocated for 25 shrimp enclosures that did not exist, and forged cheques were issued in the names of affected landowners. The Anti-Corruption Commission filed charges in April 2017.",
+              "outcome": "the Chattogram Divisional Special Judges' Court sentenced the former Cox's Bazar deputy commissioner and the then additional deputy commissioner to 15 years in prison each; 14 accused got prison terms and one was acquitted",
+              "source_title": "Former Cox's Bazar DC sentenced to 15 years in prison over land acquisition graft",
+              "source_url": "https://thefinancialexpress.com.bd/national/former-coxs-bazar-dc-sentenced-to-15-years-in-prison-over-land-acquisition-graft",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Compensation lists include names, crops or buildings that nobody local recognises",
+            "Real owners are told they were already paid when they were not",
+            "Payment figures are kept secret or change between documents",
+            "An anti-corruption body or court has opened a case about the project"
+          ]
+        },
+        {
+          "id": "B030-r8",
+          "short": "Favour to a connected developer (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some owners suspect the stated public benefit is a cover, and that the real aim is to help one developer with ties to officials.",
+          "how_it_works": "The suspicion usually starts when a developer proposes the project and the government then uses its power to assemble the land. In Brooklyn, 15 owners alleged the Atlantic Yards takings were really for developer Bruce Ratner, whose company first proposed the 22-acre project. The appeals court rejected the claim, saying it rested on \"mere suspicion\" and that the owners accepted the project had real public uses. Courts have sometimes agreed with owners: in Michigan in 2004 a court struck down takings meant to pass land to private firms.",
+          "cases": [
+            {
+              "name": "Goldstein v. Pataki (Atlantic Yards)",
+              "year": 2008,
+              "country": "USA",
+              "place": "Downtown Brooklyn, New York",
+              "lat": 40.6916,
+              "lon": -73.9868,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "state development corporation and private developer",
+              "what_happened": "Fifteen owners of homes and businesses sued over plans to condemn their property for a basketball arena, up to sixteen apartment towers and office towers. They alleged the public uses were \"pretexts for a private taking\" to benefit the developer. This was an allegation and the court did not accept it.",
+              "outcome": "the Second Circuit affirmed dismissal of the federal claims with prejudice; it said the claim rested on \"mere suspicion\" and that the idea the takings served only one purpose \"defies both logic and experience\"",
+              "source_title": "Goldstein v. Pataki, No. 07-2537 (2d Cir. 2008)",
+              "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca2/07-2537/07-2537-cv-20w-20errata-2011-03-27.html",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The developer proposed the project before the government adopted it",
+            "One company is chosen without open bidding",
+            "The developer or its owners have close ties or donations to the officials deciding",
+            "The public parts of the plan, such as housing or parks, are vague or come last"
+          ],
+          "rules_out": [
+            "Confirm: a court finds the land was taken for the company and not for a public purpose, as in County of Wayne v. Hathcock (2004) or the Singur ruling (2016)",
+            "Confirm: records show officials and the developer agreed on the taking before any public plan or hearing existed",
+            "Rule out: the project went through open bidding and public hearings, and the stated public parts (transit, housing, parks) were actually built",
+            "Rule out: a court reviewed the claim and found real public uses, as the appeals court did for Atlantic Yards in 2008",
+            "A developer making a profit does not prove the suspicion; courts have said public projects often benefit private parties too"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "B031",
       "number": 31,
       "domain": "B",
+      "draft_number": 31,
       "title": "Property tax assessments that differ sharply between neighborhoods",
       "question": "Why do property tax assessments differ sharply between neighborhoods?",
-      "draft_number": 31,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Homes in one neighborhood are taxed on a much higher share of their real value than homes in another, and often the cheaper homes carry the heavier load. The reasons range from old data and legal caps to bribery.",
+      "search_phrases": [
+        "why are property taxes higher in poor neighborhoods",
+        "why is my house assessed higher than the nicer houses",
+        "property tax unfair between neighborhoods",
+        "why do rich areas pay less property tax",
+        "why is my neighbor's property tax lower than ours",
+        "assessed value way higher than what the house is worth",
+        "why are property tax assessments different for the same house",
+        "is my property tax assessment rigged",
+        "why is council tax higher in poor areas",
+        "council tax bands unfair 1991",
+        "why does a mansion pay nearly the same council tax as a flat",
+        "why are rates higher in my suburb than the rich one",
+        "regressive property tax meaning",
+        "why did my family's property tax go up but not the rich street's",
+        "do rich people get their property taxes lowered",
+        "why is my home overvalued by the assessor",
+        "tax assessor overvalued my house",
+        "why are house tax valuations so out of date",
+        "why are assessments so off in my area",
+        "property tax appeal who wins",
+        "does the tax assessor take bribes",
+        "why are homes in Black neighborhoods taxed more",
+        "municipal property tax different for same size house",
+        "why is property tax lower for people who lived here longer",
+        "city valuation of my home is too high compared to other suburbs",
+        "property tax scam assessor",
+        "why is our house tax so high for a cheap house"
+      ],
+      "actors": [
+        "assessor's office",
+        "city or county government",
+        "state or national legislature",
+        "tax appeal board",
+        "homeowners",
+        "property tax appeal firms",
+        "business property owners",
+        "courts",
+        "anti-corruption agency"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative",
+        "judicial",
+        "agency-regulator"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "B031-r1",
+          "short": "Assessor's data and formulas miss what buyers see",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The assessor values thousands of homes with a formula and limited data, and the formula tends to guess too high for cheap homes and too low for expensive ones.",
+          "how_it_works": "An assessor cannot walk through every home, so a computer model estimates each value from records like size and location. A University of Chicago study of millions of home sales from 2007 to 2017 found that a home in the bottom 10% of its area pays an effective tax rate that is, on average, more than double that of a home in the top 10%. The researcher said many features that buyers and sellers can see are not visible to assessors and their models. He said the flaws largely come from limits in data and methods, not from explicit policy choices.",
+          "cases": [
+            {
+              "name": "University of Chicago national study of property assessments",
+              "year": 2021,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers led by Christopher Berry compared assessed values with real sale prices for millions of homes sold from 2007 to 2017. A home in the bottom 10% of its area paid an effective tax rate that was, on average, more than double that of a home in the top 10%. Homes in neighborhoods that are 90-100% Black had assessment levels more than 1.5 times the county average.",
+              "outcome": "study published (no legal action)",
+              "source_title": "Property tax burdens fall on nation's lowest-income homeowners, study finds",
+              "source_url": "https://news.uchicago.edu/story/property-tax-burdens-fall-nations-lowest-income-homeowners-study-finds",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Cheap homes in your area sell for less than the value on the tax bill, while expensive homes sell for more than theirs",
+            "The assessor's records for a home are missing things a buyer would see, like its condition inside",
+            "The gap shows up across the whole area, not just for a few owners",
+            "The assessor publishes its method and says it uses a mass valuation model"
+          ]
+        },
+        {
+          "id": "B031-r2",
+          "short": "Home values on the books are years out of date",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "DEU",
+              "status": "found unconstitutional by the Federal Constitutional Court in 2018 (values from 1964)",
+              "source_url": "https://bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2018/bvg18-021.html"
+            },
+            {
+              "country": "CAN",
+              "status": "legal: the Ontario government chose to postpone the update",
+              "source_url": "https://mpac.ca/en/ContinuedPostponement"
+            }
+          ],
+          "reason": "The government has not updated home values for years, so areas where prices rose fast are taxed on old, low values and other areas are not.",
+          "how_it_works": "Prices do not rise at the same speed everywhere. If the tax still uses values from one old date, the gap between the book value and the real value grows by a different amount in each neighborhood. In the former West German states, property tax was still based on values from 1 January 1964, because a law to set the next valuation date was never passed. In Ontario, the 2023 and 2024 tax years still used values from 1 January 2016 after the province postponed the update, giving the pandemic as the reason.",
+          "cases": [
+            {
+              "name": "German Federal Constitutional Court ruling on property tax values",
+              "year": 2018,
+              "country": "DEU",
+              "place": "Karlsruhe (Federal Constitutional Court); rules applied in the former West German states",
+              "lat": 49.0069,
+              "lon": 8.4034,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "national legislature and tax authorities",
+              "what_happened": "Property tax in the former West German states was still based on values from 1 January 1964. A 1970 law said a later law would set the next valuation date, but no such law was ever passed. The court said the gap between old values and market values grew each year and led to serious and extensive unequal treatment.",
+              "outcome": "court held the valuation rules 'incompatible with the general guarantee of the right to equality, at least since the beginning of 2002'; the legislature had to pass new rules by 31 December 2019 and the old rules could be used no later than 31 December 2024",
+              "source_title": "Provisions on standard rateable valuation for calculating property tax are unconstitutional (Press Release No. 21/2018)",
+              "source_url": "https://bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2018/bvg18-021.html",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Ontario postpones its province-wide assessment update",
+              "year": 2021,
+              "country": "CAN",
+              "place": "Ontario",
+              "lat": 50.0007,
+              "lon": -86.001,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial finance ministry and assessment agency",
+              "what_happened": "On 4 November 2021 Ontario's Minister of Finance announced that the province-wide assessment update was postponed again. Property assessments for the 2023 and 2024 tax years stayed based on values as of 1 January 2016. The stated reason was the pandemic.",
+              "outcome": "assessment update postponed; 2016 values kept for the 2023 and 2024 tax years",
+              "source_title": "Continued Postponement (Municipal Property Assessment Corporation notice)",
+              "source_url": "https://mpac.ca/en/ContinuedPostponement",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The tax bill or assessment notice names a valuation date many years in the past",
+            "Prices in your area rose much faster or slower than in the area you are comparing with",
+            "The government has announced that a revaluation is delayed or postponed",
+            "Every home in the region uses the same old valuation date"
+          ]
+        },
+        {
+          "id": "B031-r3",
+          "short": "A law limits yearly increases for existing owners",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A law limits how fast a home's taxed value can rise while the same owner keeps it, so streets with many long-time owners are taxed on far less than streets with many new buyers.",
+          "how_it_works": "Under California's Proposition 13, a home is taxed on its purchase price, and that value can rise by at most 2% a year until it is sold. Two similar homes can then have very different bills depending on when each was bought. The state's Legislative Analyst found Bay Area owners of the same age group, with homes worth $575,000 to $625,000, paid from $1,350 to $7,500 in 2014. It found that owners get more relief the longer they stay, and about two-thirds of the relief goes to households with incomes above $80,000.",
+          "cases": [
+            {
+              "name": "California Legislative Analyst's review of Proposition 13",
+              "year": 2016,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state legislature's budget analyst",
+              "what_happened": "The Legislative Analyst's Office reviewed the 1978 voter-approved law that bases property tax on purchase price and limits yearly increases to 2% or inflation, whichever is lower. It found large differences in tax between neighborhoods and between owners on the same block, driven mainly by when they bought. In one Bay Area example, similar owners with homes worth $575,000 to $625,000 paid from $1,350 to $7,500 in 2014.",
+              "outcome": "report published (no legal action); the law remains in force",
+              "source_title": "Common Claims About Proposition 13",
+              "source_url": "https://lao.ca.gov/publications/report/3497",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Neighbors with similar homes pay very different amounts, and the lower bills belong to people who have lived there longest",
+            "A home's taxed value jumps right after it is sold",
+            "The local law names a yearly cap on assessment increases",
+            "Areas with lots of recent sales have higher taxed values than areas where few people move"
+          ]
+        },
+        {
+          "id": "B031-r4",
+          "short": "Owners in richer areas appeal more and win cuts",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Owners in richer areas and businesses challenge their assessments far more often, and each cut they win moves part of the tax bill onto owners who did not appeal.",
+          "how_it_works": "Most places let an owner appeal an assessment. A local government usually needs a fixed amount of money, so when one owner's value is cut, others pay more. The Cook County Treasurer found that from 2021 to 2023 homeowners in the highest-income areas appealed 46% of the time, against under 11% in the lowest-income areas. Business appeals saved businesses about $3.3 billion, and homeowners paid about $1.9 billion more.",
+          "cases": [
+            {
+              "name": "Cook County Treasurer report on the property tax appeals system",
+              "year": 2025,
+              "country": "USA",
+              "place": "Cook County, Illinois",
+              "lat": 41.8197,
+              "lon": -87.7565,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "executive",
+              "actor_type": "county treasurer's office",
+              "what_happened": "The Treasurer's office studied appeals for 2021 to 2023. Homeowners in the highest-income areas appealed 46% of the time, against under 11% in the lowest-income areas. Tax bills rose 5.2% for homeowners in areas with incomes of $150,000 or more and nearly 9.8% in areas under $50,000. In Gage Park, where only 5.2% appealed, bills rose 22.8%.",
+              "outcome": "report published (no legal action)",
+              "source_title": "A Broken Property Tax Appeals System (executive summary)",
+              "source_url": "https://cookcountytreasurer.com/pdfs/appealsreportanalysis/ExecuteSummaryEnglish.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Appeal records show many more appeals filed from wealthier neighborhoods",
+            "Firms advertise appeal services mainly to businesses and owners of expensive homes",
+            "Your assessment did not change but your bill went up after others won cuts",
+            "Few people on your street know an appeal is possible or when the deadline is"
+          ]
+        },
+        {
+          "id": "B031-r5",
+          "short": "Leaders avoid a fix that would raise some bills",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Officials know the system taxes some areas more heavily but leave it in place, because fixing it would raise bills for households that now pay less.",
+          "how_it_works": "An update moves tax from some homes to others, so the owners who would pay more have a reason to oppose it. In England, council tax still uses 1 April 1991 values, though prices have risen about twice as much in London as in the North East. The Institute for Fiscal Studies said a revaluation would cut average bills across most of the North and Midlands and raise them in London, and noted the Conservatives had ruled a revaluation out. In New York City, the state's top court noted that officials had acknowledged unfairness and said 'the City fails to act'.",
+          "cases": [
+            {
+              "name": "Council tax in England still based on 1991 values",
+              "year": 2024,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government",
+              "what_happened": "The Institute for Fiscal Studies said council tax in England rests on home values from 1 April 1991, and at least half of homes are now effectively in the wrong band. A revaluation would cut average bills in most of the North and Midlands and raise them in London and nearby areas. The Conservatives had ruled out a revaluation in their 'Family Home Tax Guarantee'.",
+              "outcome": "research institute commentary published (no legal action); 1991 values still in use at the time",
+              "source_title": "Council tax needs urgent reform, not being frozen in time in 1991",
+              "source_url": "https://ifs.org.uk/articles/council-tax-needs-urgent-reform-not-being-frozen-time-1991",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Tax Equity Now NY v. City of New York",
+              "year": 2024,
+              "country": "USA",
+              "place": "New York City",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "city government and its finance department",
+              "what_happened": "A group sued over New York City's property tax system, which caps yearly assessment increases for one-to-three-family homes at 6% a year or 20% over five years. The complaint said homes in Canarsie are assessed at over triple the rate of similar homes in Park Slope, and that homes in majority-minority neighborhoods are overtaxed by $376 million a year. The court noted that officials had acknowledged 'unfairness and inequity' and wrote that 'the City fails to act'.",
+              "outcome": "the Court of Appeals found the complaint sufficiently pleaded claims against the City under state tax law and the Fair Housing Act and let them go ahead; it dismissed the other claims against the City and all claims against the State. This was not a final ruling on whether the system is unlawful",
+              "source_title": "Tax Equity Now NY LLC v City of New York, 2024 NY Slip Op 01498",
+              "source_url": "https://www.nycourts.gov/REPORTER/3dseries/2024/2024_01498.htm",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Official reports have described the unfairness for years and the rules have not changed",
+            "Politicians promise not to revalue homes or not to raise bills in certain areas",
+            "The areas that pay less under the current rules are the ones where prices rose most",
+            "Reform plans are announced and then delayed"
+          ]
+        },
+        {
+          "id": "B031-r6",
+          "short": "Assessor skipped required checks in low-value areas",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "The assessor's office did not do the regular reviews and visits it was supposed to do, so values in the cheapest areas stayed far above real sale prices.",
+          "how_it_works": "When an office stops checking values against real sales, old numbers stay on the books even after prices fall. A study of Detroit for 2011 to 2015 blamed a 'failure to properly assess properties and conduct mandated annual site visits'. Homes that sold for $8,000 to $10,000 were valued by the assessor at nearly $50,000 on average, while the top 10% of homes were assessed at only 39% of their sale price. Michigan's constitution says no property can be assessed at more than 50% of market value.",
+          "cases": [
+            {
+              "name": "Study of Detroit property tax assessments and foreclosures",
+              "year": 2018,
+              "country": "USA",
+              "place": "Detroit, Michigan",
+              "lat": 42.3316,
+              "lon": -83.0466,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city assessor's office",
+              "what_happened": "Researchers Christopher Berry and Bernadette Atuahene studied Detroit for 2011 to 2015. Homes in the bottom 20% by price were assessed at 7.5 times their sale price, and the top 10% at only 39%. The study tied about 10,000 of roughly 100,000 tax foreclosures in that period to assessments above the state constitution's limit.",
+              "outcome": "study published; it says the foreclosures 'may have violated' state law. The article reports no court or official finding",
+              "source_title": "Inflated tax assessments spurred historic Detroit foreclosures, study finds",
+              "source_url": "https://news.uchicago.edu/story/inflated-tax-assessments-spurred-historic-detroit-foreclosures-study-finds",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Homes in the cheapest areas are valued by the assessor at several times what they sell for",
+            "Prices fell sharply in the area but assessed values did not follow",
+            "No one from the assessor's office has reviewed homes on the street for years",
+            "Tax foreclosures are concentrated in the lowest-priced neighborhoods"
+          ]
+        },
+        {
+          "id": "B031-r7",
+          "short": "An official took bribes to lower certain owners' values",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "An employee who sets or reviews assessments is paid by an owner to lower that owner's value, so those properties are taxed on less than the ones around them.",
+          "how_it_works": "A person with power over assessments can change one owner's tax bill, which gives some owners a reason to offer money or gifts. In Cook County, two Board of Review analysts were convicted after taking a $1,500 bribe to cut values on three properties, and a builder pleaded guilty after an assessor's office employee cut taxes on his properties by at least $550,000 in return for free home improvements. These cases were caught when a witness cooperated with the FBI and recorded meetings, and in an Indian case when a resident reported the demand to anti-corruption police, who caught the official taking the money.",
+          "cases": [
+            {
+              "name": "United States v. Hawkins and Racasi (Cook County Board of Review analysts)",
+              "year": 2014,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "agency-regulator",
+              "actor_type": "county tax appeal board employees",
+              "what_happened": "Two analysts for a Cook County Board of Review commissioner agreed in September 2008 to reduce the assessed values of three properties for a $1,500 bribe. The payer was cooperating with the FBI and recorded meetings and phone calls. The promised tax savings totaled at least about $10,000.",
+              "outcome": "convicted of federal conspiracy, bribery and fraud charges after a week-long trial; 'Thomas Hawkins was sentenced to 24 months in prison and John Racasi was sentenced to 18 months in prison'",
+              "source_title": "Two Former Cook County Board of Review Analysts Sentenced to Prison for Accepting Bribe to Arrange Property Tax Reductions",
+              "source_url": "https://www.justice.gov/usao-ndil/pr/two-former-cook-county-board-review-analysts-sentenced-prison-accepting-bribe-arrange",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. Nitchoff (bribes to a Cook County Assessor's Office employee)",
+              "year": 2024,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "executive",
+              "actor_type": "construction company owner and county assessor's office employee",
+              "what_happened": "From 2016 to 2019 a construction company owner and others gave free home improvement work and materials to a Cook County Assessor's Office employee who reviewed commercial property tax appeals. The employee took official action to reduce the taxes owed on the owner's properties by at least $550,000.",
+              "outcome": "Alex Nitchoff pleaded guilty and 'has been sentenced to five years in federal prison'; the employee, Lavdim Memisovski, pleaded guilty in 2023 to a conspiracy charge",
+              "source_title": "Owner of Suburban Chicago Construction Company Sentenced to Five Years in Prison on Bribery Charges",
+              "source_url": "https://www.justice.gov/usao-ndil/pr/owner-suburban-chicago-construction-company-sentenced-five-years-prison-bribery",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Conviction of a revenue assistant at Ambattur Municipality",
+              "year": 2024,
+              "country": "IND",
+              "place": "Ambattur, Tamil Nadu",
+              "lat": 13.1056,
+              "lon": 80.164,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "municipal revenue employee",
+              "what_happened": "A resident who had built extra buildings and shops asked for them to be assessed for property tax. A revenue assistant demanded Rs.20,000, later Rs.10,000, for reducing the tax amount. The resident complained to Tamil Nadu's anti-corruption directorate, and the employee was caught receiving Rs.10,000 in January 2010.",
+              "outcome": "convicted by the Special Judge, Thiruvallur, on 5 March 2024 and sentenced to 3 years rigorous imprisonment and fines; a co-accused revenue inspector was acquitted",
+              "source_title": "Judgement: CJM cum SJ Thiruvallur convicted the accused T. Venu, formerly Revenue Assistant, Ambattur (DVAC press release)",
+              "source_url": "https://www.dvac.tn.gov.in/pdf/Press_Release/2024/05-03-2024-Judgement%20-%20CJM%20cum%20SJ-Thiruvallur%20convicted%20the%20accused%20T.Venu,%20formerly%20Revenue%20Asst,%20Ambattur.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "One property's value drops sharply with no appeal on record or no clear reason",
+            "An official asks for money or favors to 'sort out' a tax value",
+            "The same employee handled a run of unusual reductions for one owner",
+            "Prosecutors or an anti-corruption agency announce charges against assessment staff"
+          ]
+        },
+        {
+          "id": "B031-r8",
+          "short": "Favors for donors and connected owners (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that an elected assessor goes easy on owners whose lawyers or friends give money to the assessor's campaign.",
+          "how_it_works": "In many US counties the assessor is elected and needs campaign money, and firms that file tax appeals are among those who give. In Cook County, the Board of Ethics fined Assessor Joseph Berrios $41,000 in 2018 over 41 donations above the county limit, including from firms that file property tax appeals. The same report noted his office was under fire for assessments that favored the wealthy over the poor. The report did not say the donations bought any reduction, and the campaign said every contribution complied with state law.",
+          "cases": [
+            {
+              "name": "Cook County Board of Ethics fines Assessor Joseph Berrios over donations",
+              "year": 2018,
+              "country": "USA",
+              "place": "Chicago, Illinois (Cook County)",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "agency-regulator",
+              "actor_type": "elected county assessor and campaign donors",
+              "what_happened": "The Cook County Board of Ethics listed 41 donations to the assessor's political funds that went over a county limit of $750 by a total of $62,250. Donors included lawyers from two firms that file property tax appeals; one firm had won reductions on $1.8 billion and the other on $756 million. The article does not link those wins to the donations, and the campaign said the county limit was invalid and the donations complied with state law.",
+              "outcome": "fined $41,000 by the Cook County Board of Ethics for donations over the county limit; no finding that donations led to lower assessments",
+              "source_title": "Ethics Board Fines Cook County Assessor $41,000 Over Political Donations From Lawyers",
+              "source_url": "https://propublica.org/article/cook-county-assessor-joseph-berrios-ethics-violations-fines",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The assessor is elected and campaign records show donations from tax appeal firms or big property owners",
+            "Clients of donor firms win large cuts",
+            "An ethics body has fined or warned the assessor over donations",
+            "Unfair patterns are reported and the office does not explain or fix them"
+          ],
+          "rules_out": [
+            "Confirm: a court, prosecutor or ethics body finds that a specific reduction was given in return for a donation or favor",
+            "Confirm: records show donor-linked properties got bigger cuts than similar properties with the same facts",
+            "Rule out: donor-linked properties win cuts at the same rate and size as other properties that appealed",
+            "Rule out: the gap between neighborhoods is fully explained by old values, caps, or who appeals",
+            "Rule out: an independent audit finds the reductions followed the office's written rules"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "B032",
