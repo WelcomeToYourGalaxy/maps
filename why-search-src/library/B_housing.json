@@ -695,28 +695,1542 @@
       "id": "B020",
       "number": 20,
       "domain": "B",
+      "draft_number": 20,
       "title": "Rents rising in step across different landlords",
       "question": "Why are rents rising in step across different landlords?",
-      "draft_number": 20,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Rents at many buildings owned by different landlords go up at the same time and by similar amounts. Past cases show causes ranging from a housing shortage and official rent indexes to shared pricing software that prosecutors challenged.",
+      "search_phrases": [
+        "why is rent going up everywhere",
+        "why are all the landlords raising rent at the same time",
+        "why did every apartment near me raise the rent",
+        "rents rising in step",
+        "why is rent so high in my city",
+        "why are rents going up so fast",
+        "are landlords fixing rent prices",
+        "landlords price fixing rent",
+        "is my landlord using software to set rent",
+        "realpage rent algorithm",
+        "rent algorithm lawsuit",
+        "why do all flats cost the same to rent",
+        "why has my rent gone up again uk",
+        "why is my rent increasing every year",
+        "rent hikes everywhere at once",
+        "why are rentals so expensive right now",
+        "landlords colluding on rent",
+        "rent cartel",
+        "why did my lease renewal jump so much",
+        "rent indexation why did my rent go up",
+        "why do apartment prices change every day",
+        "rent gouging why is it legal",
+        "why is rent going up australia",
+        "why is everyone's rent going up but not wages",
+        "do landlords talk to each other about rent",
+        "rent went up same amount as my friend's"
+      ],
+      "actors": [
+        "private landlord",
+        "large property management company",
+        "property software company",
+        "landlords' association",
+        "national or regional government",
+        "statistics office",
+        "competition regulator",
+        "state attorney general"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "legislative"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "B020-r1",
+          "short": "Too few homes for everyone who wants to rent",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "More people want to rent than there are homes available, so every landlord in the area can charge more at the same time.",
+          "how_it_works": "When few homes sit empty, renters compete for each one and landlords do not need to undercut each other. Australia's central bank found rents for new tenants rose 14% in the year to February 2023, and 71% of homes with existing tenants also had a rent rise. It named low vacancy rates, people wanting more space after lockdowns (about 120,000 extra households) and returning migration as causes. A later study by the same bank found landlords passed on only about one cent of each extra dollar of mortgage interest, and said demand compared with the number of homes is the key driver.",
+          "cases": [
+            {
+              "name": "Reserve Bank of Australia study of the rental market",
+              "year": 2023,
+              "country": "AUS",
+              "place": "Australia",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "Researchers found rents for new tenants rose 14% over the year to February 2023 and 24% since 2020. Vacancy rates fell in Melbourne, Perth, Sydney and Brisbane, and 71% of properties with existing tenants had a rent rise over the year.",
+              "outcome": "Bulletin article published (study, no legal action)",
+              "source_title": "New Insights into the Rental Market (RBA Bulletin, June 2023)",
+              "source_url": "https://www.rba.gov.au/publications/bulletin/2023/jun/new-insights-into-the-rental-market.html",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Reserve Bank of Australia study of interest costs and rents",
+              "year": 2024,
+              "country": "AUS",
+              "place": "Australia",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "Researchers tested whether landlords pass higher mortgage interest on to tenants. Each extra dollar of interest led to about one cent of extra rent, and the authors wrote that 'the level of housing demand relative to the housing stock is the key driver of rents'.",
+              "outcome": "Bulletin article published; 'We find little evidence of direct pass-through from interest costs to rents'",
+              "source_title": "Do Housing Investors Pass-through Changes in Their Interest Costs to Rents? (RBA Bulletin, October 2024)",
+              "source_url": "https://www.rba.gov.au/publications/bulletin/2024/oct/do-housing-investors-pass-through-changes-in-their-interest-costs-to-rents.html",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Very few homes are listed for rent in the area and they go fast",
+            "Viewings are crowded and people offer more than the asking rent",
+            "Rents are rising across the whole city or region, not only at certain companies' buildings",
+            "Small landlords and big companies are raising rents by similar amounts",
+            "The local population is growing faster than new homes are built"
+          ]
+        },
+        {
+          "id": "B020-r2",
+          "short": "Leases tied to the same official inflation index",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Many leases let the landlord raise the rent once a year by an official index, so landlords who use it raise by the same percentage.",
+          "how_it_works": "In France, the government statistics office publishes a rent reference index (IRL) every quarter, and a yearly rent rise cannot be more than the change in that index. For the third quarter of 2026 the change was +1.57%, so a 600 euro rent could rise by a few euros. In Brussels, a landlord can index the rent once a year using Belgium's 'health' price index and a set formula. Because all landlords read the same published number, their increases match without them talking to each other.",
+          "cases": [
+            {
+              "name": "France's rent reference index (IRL)",
+              "year": 2026,
+              "country": "FRA",
+              "place": "France",
+              "lat": 46.6034,
+              "lon": 1.8883,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government and statistics office",
+              "what_happened": "France's official public service site explains that Insee publishes the IRL each quarter and that a yearly rent rise cannot exceed its change. The index change was +1.57% for the third quarter of 2026. Rents on homes with the two worst energy ratings (F or G) cannot be raised this way.",
+              "outcome": "rule in force (official guidance page, no legal action)",
+              "source_title": "Indice de référence des loyers (IRL) - Service-Public.gouv.fr",
+              "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F13723",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Brussels rent indexation rules",
+              "year": 2023,
+              "country": "BEL",
+              "place": "Brussels, Belgium",
+              "lat": 50.8467,
+              "lon": 4.3525,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "regional government",
+              "what_happened": "The Brussels region says a landlord may index the rent once a year, on the lease anniversary at the earliest, using the 'health' price index. The landlord must ask in writing, the lease must be registered, and the tenant must have been given an energy certificate. Indexing for homes with the worst energy ratings (E, F, G) was restricted until 13 October 2023 and then allowed again with a correction factor.",
+              "outcome": "rule in force (official guidance page, no legal action)",
+              "source_title": "Rental price indexation (be.brussels)",
+              "source_url": "https://be.brussels/en/housing/rental/lease-contracts/rental-price-indexation",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The increase arrives around the anniversary of the lease",
+            "The letter names an official index and shows a formula",
+            "The percentage matches the published index change for that period",
+            "Friends with other landlords got almost exactly the same percentage"
+          ]
+        },
+        {
+          "id": "B020-r3",
+          "short": "Raising each rent to the local 'going rate'",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Landlords raise existing tenants' rents up to the published local level, and they all aim at the same number.",
+          "how_it_works": "In Germany a landlord can ask a tenant to agree to a rent up to the 'local comparative rent', which can be shown with the city's official rent table (Mietspiegel). In Berlin the rent may rise by at most 15% within three years and not above that comparative rent. A tenant has until the end of the second month after the letter to agree, and the landlord can sue for consent if the tenant refuses. When a new rent table comes out, many landlords send letters in the same weeks, all pointing to the same table.",
+          "cases": [
+            {
+              "name": "Berlin rules on raising rent to the local comparative rent",
+              "year": 2026,
+              "country": "DEU",
+              "place": "Berlin, Germany",
+              "lat": 52.5174,
+              "lon": 13.3951,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "city-state housing department",
+              "what_happened": "Berlin's housing department explains that a landlord can ask for a rise up to the local comparative rent and can prove that rent with the Berlin Mietspiegel. The rent may rise by at most 15% within three years. The page also says a landlord who cites the top of the Mietspiegel range is not automatically right.",
+              "outcome": "rule in force (official guidance page, no legal action)",
+              "source_title": "Zulässige Miethöhe - Mieterhöhungen (Berliner Mietratgeber, berlin.de)",
+              "source_url": "https://www.berlin.de/sen/wohnen/wissen-fuer-mieter/berliner-mietratgeber/miete/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The letter says your rent is below the local or market level",
+            "It points to an official rent table, an expert report or three comparable homes",
+            "Neighbours got similar letters soon after a new rent table was published",
+            "The increase stops exactly at a legal cap, such as 15% over three years"
+          ]
+        },
+        {
+          "id": "B020-r4",
+          "short": "Same pricing software suggests each landlord's rents",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Many large landlords use the same 'revenue management' software to suggest a rent for each apartment, and the software companies say it helps landlords price to demand.",
+          "how_it_works": "The software looks at supply and demand and recommends a price for each unit and lease length. RealPage says its software 'makes price recommendations in all directions - up, down, or no change' and that customers 'always have 100% discretion to accept or reject' them. In Washington, DC, the attorney general's office says about 60% of units in large buildings (50 or more units) have been priced with RealPage's software. When many buildings take advice from one tool, their rents can move together. Whether that is lawful depends on what data the tool uses, which is covered in the next reasons.",
+          "cases": [
+            {
+              "name": "RealPage public statement on its rent pricing software",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "property software company",
+              "what_happened": "RealPage published a statement saying its revenue management software recommends prices up, down or unchanged, that landlords are free to reject the recommendations, and that it 'never recommends that a customer withhold vacant units from the market'. The statement gives no figures for how often recommendations are accepted. It is the company's own account.",
+              "outcome": "company statement published; the company called the claims against it false",
+              "source_title": "Statement from RealPage: The Real Story",
+              "source_url": "https://www.realpage.com/news/statement-from-realpage-the-real-story",
+              "source_type": "company filing",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Rents at big managed buildings change often, sometimes daily, like plane tickets",
+            "The price depends on the exact move-in date and lease length",
+            "Leasing staff say 'the system sets the price' and they cannot negotiate",
+            "Several buildings run by different companies quote very similar prices for similar flats"
+          ]
+        },
+        {
+          "id": "B020-r5",
+          "short": "Shared pricing tools in a legal grey zone",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [
+            {
+              "country": "CAN",
+              "status": "Competition Bureau closed its investigation in November 2025: the tools 'have not been used widely enough by landlords to substantially harm competition'",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2025/11/competition-bureau-concludes-investigation-into-algorithmic-pricing-in-the-rental-housing-market.html"
+            },
+            {
+              "country": "USA",
+              "status": "Justice Department alleged the use of competitors' nonpublic data broke antitrust law; resolved by proposed consent judgments, with private lawsuits settled or still in court",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and"
+            }
+          ],
+          "reason": "Landlords keep using shared pricing tools because, in many places, no court or regulator has found that doing so breaks the law.",
+          "how_it_works": "Competition law usually needs proof of an agreement or of real harm to competition. Canada's Competition Bureau investigated RealPage and Yardi software and closed the case in 2025, saying the tools were not used widely enough to substantially harm competition, while staying 'concerned'. In a US lawsuit against Yardi, the judge refused in October 2026 to end the case early and said he had 'no view on the ultimate merits'. In another US lawsuit, Greystar and 25 other companies agreed to pay more than $141 million while denying wrongdoing. Renters may pay more while these questions stay open.",
+          "cases": [
+            {
+              "name": "Competition Bureau Canada investigation into rental pricing software",
+              "year": 2025,
+              "country": "CAN",
+              "place": "Gatineau, Quebec (Competition Bureau)",
+              "lat": 45.4278,
+              "lon": -75.711,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator; property software companies",
+              "what_happened": "The Bureau ran a civil investigation into revenue management software from RealPage Canada and Yardi Canada. It found the tools 'have not been used widely enough by landlords to substantially harm competition' and found insufficient evidence of abuse of dominance or anticompetitive collaboration 'at this time'. It said landlords had 'significantly reduced' their use of the tools since late 2024.",
+              "outcome": "investigation concluded with no violation established; the Bureau issued guidance and said it will keep monitoring",
+              "source_title": "Competition Bureau concludes investigation into algorithmic pricing in the rental housing market",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2025/11/competition-bureau-concludes-investigation-into-algorithmic-pricing-in-the-rental-housing-market.html",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Duffy v. Yardi Systems",
+              "year": 2026,
+              "country": "USA",
+              "place": "Seattle, Washington (US District Court, Western District of Washington)",
+              "lat": 47.6038,
+              "lon": -122.3301,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "property software company and landlords",
+              "what_happened": "A renter sued in September 2023, alleging Yardi's rent pricing software shared non-public pricing information among landlords. Yardi says its software never uses confidential competitor data and called the allegations 'simply false'. In October 2026 Judge Robert Lasnik denied Yardi's request for summary judgment so that more evidence could be gathered.",
+              "outcome": "summary judgment denied; the ruling 'expresses no view on the ultimate merits of Yardi's arguments' (case ongoing, nothing proven)",
+              "source_title": "Judge denies Yardi summary judgment in rent price-fixing case (Multifamily Dive)",
+              "source_url": "https://www.multifamilydive.com/news/judge-denies-yardi-summary-judgement-rent-price-fixing-case/833392/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Renters' class action settlements with Greystar and 25 other landlords",
+              "year": 2025,
+              "country": "USA",
+              "place": "Tennessee (federal court)",
+              "lat": 35.773,
+              "lon": -86.282,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "property management companies",
+              "what_happened": "Greystar and 25 other property management companies agreed to pay more than $141 million to settle a renters' lawsuit saying landlords used RealPage's rent-setting algorithms to push up rents. Greystar's share was $50 million. The companies also agreed to stop sharing nonpublic information with RealPage.",
+              "outcome": "proposed settlement that 'would still require a judge's approval'; all settling companies deny wrongdoing",
+              "source_title": "America's landlords settle claim they used rent-setting algorithms to gouge consumers nationwide for $141 million (AP via Fortune)",
+              "source_url": "https://fortune.com/2025/10/03/americas-landlords-settle-claim-they-used-rent-setting-algorithms-to-gouge-consumers-nationwide-for-141-million/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Your landlord is a large company that uses pricing software",
+            "News stories describe lawsuits or investigations about rent software in your country that are not finished",
+            "The company says it sets its own prices and has done nothing wrong",
+            "A regulator has published guidance or warnings instead of fines"
+          ]
+        },
+        {
+          "id": "B020-r6",
+          "short": "Rent limits that do not cover many homes",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Lawmakers left some homes outside rent limits, so landlords of those homes can all raise rents as far as the market allows.",
+          "how_it_works": "In Ontario, the yearly rent increase guideline is capped at 2.5%, but homes first occupied after November 15, 2018 are exempt. In California, a state law called Costa-Hawkins says local rent control cannot apply to single-family homes or to housing completed on or after February 1, 1995, and cannot limit what a new renter is charged when moving in. Landlords of exempt homes face no legal ceiling, so in a tight market their rents can jump together while covered homes nearby rise slowly.",
+          "cases": [
+            {
+              "name": "Ontario's rent guideline exemption for newer homes",
+              "year": 2018,
+              "country": "CAN",
+              "place": "Ontario, Canada",
+              "lat": 50.0007,
+              "lon": -86.001,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial government",
+              "what_happened": "Ontario's guideline for 2025 was 2.5%, and the province says the guideline 'is capped at 2.5% to prevent significant rent increases'. New buildings, additions and most new basement apartments are exempt if they were 'occupied for the first time for residential purposes after November 15, 2018'.",
+              "outcome": "rule in force (official guidance page, no legal action)",
+              "source_title": "Residential rent increases (ontario.ca)",
+              "source_url": "https://www.ontario.ca/page/residential-rent-increases",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "California's Costa-Hawkins limits on local rent control",
+              "year": 2018,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state legislature and voters",
+              "what_happened": "The official analysis of 2018's Proposition 10 lists three limits in state law: rent control cannot apply to single-family homes, 'can never apply to any newly built housing completed on or after February 1, 1995', and cannot set what a new renter pays when first moving in. It says about one-fifth of Californians live in cities with rent control. Proposition 10 would have repealed these limits.",
+              "outcome": "state law in force; analysis published for a ballot measure to repeal it",
+              "source_title": "Proposition 10 analysis (Legislative Analyst's Office, November 6, 2018 ballot)",
+              "source_url": "https://www.lao.ca.gov/ballot/2018/prop10-110618.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Your building is newer than the cut-off date in the local rent law",
+            "Tenants in older buildings nearby get much smaller increases",
+            "The big jump came when a new tenant moved in, not during a lease",
+            "The increase letter says the unit is exempt from the rent guideline"
+          ]
+        },
+        {
+          "id": "B020-r7",
+          "short": "Lining up prices by sharing private rent data",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Competing landlords fed their private rent data into the same software so their prices would line up, and prosecutors acted to stop it.",
+          "how_it_works": "Competitors are supposed to set prices on their own. The US Justice Department said RealPage's software 'relied on nonpublic, competitively sensitive information shared by landlords to set rental prices' and had features that limited price cuts and aligned prices. These cases ended in settlements, not court rulings: RealPage and Greystar, which manages almost 950,000 units, agreed to proposed consent decrees. Greystar agreed to pay $7 million to nine states, and two Washington, DC landlords agreed to pay $9.3 million. The conduct came to light through news reports, renters' lawsuits and government investigators reading company records.",
+          "cases": [
+            {
+              "name": "United States v. RealPage (proposed consent judgment)",
+              "year": 2025,
+              "country": "USA",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "property software company",
+              "what_happened": "On November 24, 2025 the Justice Department filed a proposed settlement of its claims against RealPage. RealPage would have to stop using competitors' nonpublic data to set rents, train its models only on data at least 12 months old, remove features that limited price cuts, and accept a court-appointed monitor.",
+              "outcome": "proposed settlement (proposed consent judgment) filed, subject to public comment and court approval; the release does not say RealPage admitted wrongdoing",
+              "source_title": "Justice Department Requires RealPage to End the Sharing of Competitively Sensitive Information and Alignment of Pricing Among Competitors",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and",
+              "source_type": "government",
+              "place": "North Carolina (US District Court, Middle District of North Carolina)",
+              "lat": 35.673,
+              "lon": -79.0393,
+              "place_precision": "region",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. Greystar (proposed consent decree)",
+              "year": 2025,
+              "country": "USA",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "property management company",
+              "what_happened": "On August 8, 2025 the Justice Department filed a proposed settlement with Greystar, which manages almost 950,000 rental units. Greystar would stop using pricing algorithms that rely on competitors' sensitive data, stop sharing such data with competitors, and stop attending RealPage-hosted meetings of competing landlords.",
+              "outcome": "proposed settlement (proposed consent decree) filed to resolve the United States' claims; needs court approval",
+              "source_title": "Justice Department Reaches Proposed Settlement with Greystar, the Largest U.S. Landlord, to End Its Participation in Algorithmic Pricing Scheme",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-reaches-proposed-settlement-greystar-largest-us-landlord-end-its",
+              "source_type": "government",
+              "place": "North Carolina (US District Court, Middle District of North Carolina)",
+              "lat": 35.673,
+              "lon": -79.0393,
+              "place_precision": "region",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "District of Columbia settlements with JBG Smith and MAA",
+              "year": 2026,
+              "country": "USA",
+              "place": "Washington, DC",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "apartment landlords",
+              "what_happened": "The DC attorney general had sued, saying the landlords 'illegally conspired with other landlords, using RealPage, Inc.'s pricing software, to inflate rents'. JBG Smith agreed to pay $8.1 million and MAA $1.2 million in civil penalties, money for affected residents and legal fees, and to stop using pricing software that relies on other companies' non-public data.",
+              "outcome": "two settlement agreements (consent orders) totalling $9.3 million; the release does not say the companies admitted wrongdoing",
+              "source_title": "Attorney General Schwalb Secures $9.3 Million from Two DC Landlords in RealPage Price-Fixing Scheme",
+              "source_url": "https://oag.dc.gov/release/attorney-general-schwalb-secures-93-million-two-dc",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Nine states' settlement with Greystar",
+              "year": 2025,
+              "country": "USA",
+              "place": "California (one of nine states)",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "property management company",
+              "what_happened": "California and eight other states (North Carolina, Colorado, Connecticut, Illinois, Massachusetts, Minnesota, Oregon and Tennessee) announced a $7 million settlement with Greystar. The states alleged Greystar used RealPage's system to align rents with competing landlords by sharing confidential pricing information. Greystar manages about 333 California properties using the software.",
+              "outcome": "$7 million settlement in penalties and fees, subject to court approval; Greystar agreed to stop using such software and to cooperate against RealPage and other landlords",
+              "source_title": "Attorney General Bonta Announces $7 Million Settlement with Greystar for Participating in Algorithmic Pricing Scheme",
+              "source_url": "https://www.oag.ca.gov/news/press-releases/attorney-general-bonta-announces-7-million-settlement-greystar-participating",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Your landlord or its software company is named in a government lawsuit or settlement",
+            "Renters in your building get notices about a class action or refunds",
+            "The company announces it has stopped using a certain pricing tool",
+            "Rents at buildings using the same tool rose together even when flats sat empty"
+          ]
+        },
+        {
+          "id": "B020-r8",
+          "short": "Landlords quietly agreeing on rents or charges (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect local landlords talk to each other and agree to raise rents or add charges together, without any software.",
+          "how_it_works": "This would be an agreement between competitors, which competition law forbids, but it is hard to prove because similar rents can also come from a shortage or a shared index. There are documented allegations. The US Justice Department alleged that managers at large landlords called or emailed competitors to swap prices and occupancy in 'call arounds', and that Greystar gave a competitor its renewal rates. In Ireland, a landlords' association said in December 2016 that owners were considering 'a number of new charges to tenants'; the competition regulator investigated and the association withdrew the statement. Neither case ended with a court finding that landlords fixed rents this way.",
+          "cases": [
+            {
+              "name": "US Justice Department amended complaint against six large landlords",
+              "year": 2025,
+              "country": "USA",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "apartment landlords and property managers",
+              "what_happened": "On January 7, 2025 the Justice Department and ten states added six landlords, operating more than 1.3 million units, to their RealPage lawsuit. Besides software use, the complaint alleges direct contact: 'call arounds' to share prices and occupancy, Greystar supplying Camden with renewal rates, and Camden and LivCor executives discussing pricing plans. These are allegations.",
+              "outcome": "amended complaint filed (allegations, not findings); one landlord, Cortland, agreed to a proposed consent decree the same day",
+              "source_title": "Justice Department Sues Six Large Landlords for Algorithmic Pricing Scheme that Harms Millions of American Renters",
+              "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-sues-six-large-landlords-algorithmic-pricing-scheme-harms-millions",
+              "source_type": "government",
+              "place": "North Carolina (US District Court, Middle District of North Carolina)",
+              "lat": 35.673,
+              "lon": -79.0393,
+              "place_precision": "region",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Irish competition regulator and the Irish Property Owners' Association",
+              "year": 2017,
+              "country": "IRL",
+              "place": "Ireland (national regulator; mapped at Dublin)",
+              "lat": 53.3494,
+              "lon": -6.2606,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "landlords' association",
+              "what_happened": "After new rent controls, the association said following a members' meeting that owners were considering 'a number of new charges to tenants' and leaving state rental schemes. The Competition and Consumer Protection Commission opened an investigation into 'potential anti-competitive conduct'. The association agreed to retract the statement, tell members that rents and charges are for each landlord to decide, and run competition law training.",
+              "outcome": "investigation closed after the association gave binding undertakings; the article does not report a finding that the law was broken",
+              "source_title": "Landlord body rebuked for telling members to introduce charges (The Irish Times)",
+              "source_url": "https://www.irishtimes.com/business/landlord-body-rebuked-for-telling-members-to-introduce-charges-1.2944666",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A landlords' group publicly tells members what to charge or what new fees to add",
+            "Leasing staff phone other buildings to ask their rents and occupancy",
+            "Different landlords send near-identical letters in the same week with no index or new rent table to explain it",
+            "Rents rise together even though plenty of homes are empty"
+          ],
+          "rules_out": [
+            "Check for an official cause first: a published index, a new rent table or a very low vacancy rate would explain matching increases without any agreement",
+            "Empty-home figures matter: if many flats are vacant and rents still rise in step, an innocent explanation is weaker",
+            "Confirming it needs evidence of contact between landlords, such as emails, meeting notes or a public call from an association, which usually only a regulator or court can obtain",
+            "A regulator closing its investigation with no finding, as Canada's did for pricing software in 2025, counts against the suspicion for that place and time",
+            "Similar prices alone do not prove an agreement; courts and regulators ask for proof that competitors agreed or shared private information"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "B021",
       "number": 21,
       "domain": "B",
+      "draft_number": 21,
       "title": "A landlord keeping apartments or storefronts empty",
       "question": "Why is a landlord keeping apartments or storefronts empty?",
-      "draft_number": 21,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Homes, apartments or shop units stay empty for months or years while people nearby need space. The reasons range from repairs and inheritance paperwork to waiting for a higher rent, tax rules, and in some cases breaking the law.",
+      "search_phrases": [
+        "why are there so many empty shops on my high street",
+        "why are storefronts empty for years",
+        "why do landlords leave apartments empty",
+        "why is that building always empty",
+        "empty flats while people are homeless",
+        "why are there empty houses when there is a housing crisis",
+        "landlord keeping units vacant",
+        "why won't the landlord lower the rent on an empty shop",
+        "boarded up shops in my town",
+        "vacant storefronts downtown",
+        "ghost apartments nobody lives in",
+        "dark windows in new luxury tower at night",
+        "empty homes owned by investors",
+        "warehousing apartments",
+        "rent stabilized apartments kept off the market",
+        "why is the mall half empty",
+        "abandoned house on my street nobody fixes",
+        "akiya empty houses Japan why",
+        "why are flats in my block empty and boarded up",
+        "landlord letting building rot on purpose",
+        "why would an owner leave a property vacant instead of renting it",
+        "empty units to let sign up for years",
+        "is it legal to leave a house empty",
+        "empty homes tax why",
+        "why are shops shut but rent still high",
+        "vacant lot or empty building waiting for developers"
+      ],
+      "actors": [
+        "private landlord",
+        "property company",
+        "investment fund",
+        "bank holding repossessed homes",
+        "developer",
+        "heir or family of a dead owner",
+        "mortgage lender",
+        "city or local council",
+        "tax office"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "judicial",
+        "police-prosecution",
+        "legislative",
+        "not government"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "state-province",
+        "national",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "B021-r1",
+          "short": "Stuck in repairs, inheritance or a sale",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The unit is empty because the owner has died or moved into care, the place is being repaired or rebuilt, or it is in the middle of being sold.",
+          "how_it_works": "Official counts show how common these everyday causes are. In England in 2026, about 125,200 empty homes were exempt from council tax because the owner had died, and about 40,000 because the owner was in hospital or a care home. In Vancouver, 4,026 homes were exempt from the empty homes tax for 2025, including 1,563 that were being transferred to a new owner and 1,250 under redevelopment or renovation. Japan's 2023 survey counted 9,002 thousand vacant homes, 13.8% of all homes, the highest ever recorded.",
+          "cases": [
+            {
+              "name": "England council tax count of empty homes",
+              "year": 2026,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government statistics office",
+              "what_happened": "The government counted 578,000 empty homes in England in 2026, not including exempt ones, up 6.5% on 2025. Another 218,000 unoccupied homes were exempt, including 125.2 thousand left empty by people who had died and 40.0 thousand whose owner was in hospital or a care home.",
+              "outcome": "official statistics published (no legal action)",
+              "flows": [],
+              "source_title": "Local authority Council Taxbase in England 2026",
+              "source_url": "https://www.gov.uk/government/statistics/council-taxbase-2026-in-england/local-authority-council-taxbase-in-england-2026",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Vancouver Empty Homes Tax exemptions for the 2025 year",
+              "year": 2026,
+              "country": "CAN",
+              "place": "Vancouver, British Columbia",
+              "lat": 49.2609,
+              "lon": -123.114,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city tax office",
+              "what_happened": "The city reported 4,026 homes exempt from its empty homes tax for 2025. Of these, 1,563 were being transferred to a new owner, 1,250 were under redevelopment or renovation, and 597 were newly built homes not yet sold.",
+              "outcome": "annual report published (no legal action)",
+              "flows": [],
+              "source_title": "Empty Homes Tax Annual Report 2026 (City of Vancouver)",
+              "source_url": "https://vancouver.ca/files/cov/2026-empty-homes-tax-annual-report.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Japan 2023 Housing and Land Survey",
+              "year": 2023,
+              "country": "JPN",
+              "place": "Japan",
+              "lat": 36.5748,
+              "lon": 139.2394,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national statistics bureau",
+              "what_happened": "Japan's Statistics Bureau counted 9,002 thousand vacant dwellings in 2023. The vacancy rate was 13.8%. Both figures were the highest ever recorded.",
+              "outcome": "official statistics published (no legal action)",
+              "flows": [],
+              "source_title": "News Bulletin, October 30, 2024 (Statistics Bureau of Japan)",
+              "source_url": "https://www.stat.go.jp/english/info/news/20241030.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The last person who lived there was elderly and died or moved into care",
+            "Scaffolding, skips or a building permit notice appear, even if work is slow",
+            "A 'for sale' or 'sold' sign is up",
+            "The building is brand new and units are still being advertised",
+            "The area is losing population, so there are few buyers or renters"
+          ]
+        },
+        {
+          "id": "B021-r2",
+          "short": "Waiting for a tenant who will pay more",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The owner would rather leave the shop empty for now than sign a long lease at a low rent.",
+          "how_it_works": "Shop leases are long. In a study of New York City storefronts, 58% of leases ran for ten years. A landlord who accepts a low rent today is locked in for years, so waiting for a better tenant can pay off. The study found Manhattan storefronts stayed empty about 16 months on average from 2015 to 2019, and fewer than half of vacant units were leased within a year.",
+          "cases": [
+            {
+              "name": "Study of option value and storefront vacancy in New York City",
+              "year": 2023,
+              "country": "USA",
+              "place": "Manhattan, New York City",
+              "lat": 40.758,
+              "lon": -73.9855,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers tracked storefronts from late 2015 to February 2020 and matched them with lease records. They found landlords often keep a space empty rather than accept a low rent now, to keep the option of leasing to a higher-paying tenant later. Manhattan storefronts stayed empty about 16 months on average.",
+              "outcome": "working paper summarized by Harvard's Joint Center for Housing Studies (no legal action)",
+              "flows": [],
+              "source_title": "Why Do Urban Storefronts Stay Empty So Long? (Harvard Joint Center for Housing Studies)",
+              "source_url": "https://jchs.harvard.edu/blog/why-do-urban-storefronts-stay-empty-so-long",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The 'for lease' sign has been up for more than a year in a busy, expensive street",
+            "The asking rent has not dropped even though the unit is still empty",
+            "Small local shops were replaced by chain stores or banks when units did fill",
+            "The agent's listing asks for a long lease, such as ten years"
+          ]
+        },
+        {
+          "id": "B021-r3",
+          "short": "Renovation costs more than the legal rent",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The owner says the rent the law allows is too low to pay back the cost of fixing up the apartment, so it is left empty.",
+          "how_it_works": "In New York City, owners of rent-stabilized apartments argue that a 2019 state law limited how much rent can rise on a vacant unit, so renovating it to rent again does not pay. The city comptroller checked the numbers. Stabilized units that were vacant and not available for rent fell from 42,860 in 2021 to 26,310 in 2023. The comptroller estimated that likely fewer than 2,000 low-rent units were held empty because landlords could not make repairs.",
+          "cases": [
+            {
+              "name": "New York City Comptroller report on vacant rent-stabilized apartments",
+              "year": 2024,
+              "country": "USA",
+              "place": "New York City",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "agency-regulator",
+              "actor_type": "city financial watchdog",
+              "what_happened": "The comptroller found 26,310 rent-stabilized apartments were vacant and not available for rent in 2023, down from 42,860 in 2021. Units judged dilapidated or uninhabitable fell from 11,500 to just over 3,000. Likely fewer than 2,000 units renting for $1,500 or less were kept off the market because owners could not make repairs.",
+              "outcome": "report published March 12, 2024 (no legal action)",
+              "flows": [],
+              "source_title": "Accurately Assessing and Effectively Addressing Vacancies in NYC's Rent Stabilized Housing Stock",
+              "source_url": "https://comptroller.nyc.gov/reports/accurately-assessing-and-effectively-addressing-vacancies-in-nycs-rent-stabilized-housing-stock/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The apartment is in a rent-regulated building and the last tenant lived there for decades",
+            "The unit is locked up with no listing and no renovation work going on",
+            "Landlord groups in the city are publicly asking for the rent rules to be changed",
+            "Other apartments in the same building rent quickly at market rates"
+          ],
+          "rules_out": [
+            "Official vacancy surveys show whether the number of such units is large or small in your city",
+            "If the unit is in good condition and still unlisted, repair cost is unlikely to be the reason"
+          ]
+        },
+        {
+          "id": "B021-r4",
+          "short": "Holding the home as an investment",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The owner holds the home mainly for its value and does not need rent from it, so it sits empty.",
+          "how_it_works": "Some cities and states now tax homes left empty for most of the year to push owners to rent or sell them. Vancouver calls its tax a way to discourage housing speculation. It charges 3% of a home's value, and the number of homes declared vacant fell 69.5% between 2017 and 2025, to 940. In Victoria, Australia, a 1% tax applies to homes empty for more than 6 months. A budget office found about 900 properties paid it, against about 5,000 it estimated could be liable in the areas covered.",
+          "cases": [
+            {
+              "name": "Vancouver Empty Homes Tax results",
+              "year": 2026,
+              "country": "CAN",
+              "place": "Vancouver, British Columbia",
+              "lat": 49.2609,
+              "lon": -123.114,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city tax office",
+              "what_happened": "Vancouver counted 940 vacant properties for 2025, down from 979 in 2024, a vacant homes rate of 0.46%. Declared vacant properties fell 69.5% between 2017 and 2025. The tax rate rose from 1% in 2017 to 3% from 2021.",
+              "outcome": "annual report published; the report notes most vacant properties were deemed vacant because the owner did not file a declaration",
+              "flows": [],
+              "source_title": "Empty Homes Tax Annual Report 2026 (City of Vancouver)",
+              "source_url": "https://vancouver.ca/files/cov/2026-empty-homes-tax-annual-report.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Victoria Parliamentary Budget Office advice on the vacant residential land tax",
+              "year": 2023,
+              "country": "AUS",
+              "place": "Melbourne, Victoria",
+              "lat": -37.8142,
+              "lon": 144.9632,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "parliamentary budget office",
+              "what_happened": "The office said around 900 properties self-declared and paid Victoria's 1% tax on homes empty for more than 6 months. It estimated about 5,000 homes in the 16 council areas covered could be liable, and said a large proportion of owners may not be self-reporting.",
+              "outcome": "advice published November 2023; the office said its estimates are uncertain",
+              "flows": [],
+              "source_title": "Vacant residential land tax (Parliamentary Budget Office, Victoria)",
+              "source_url": "https://static.pbo.vic.gov.au/files/PBO_Vacant-residential-land-tax_PUBLICATION.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The home is in an expensive area where prices have risen fast",
+            "It is furnished or well kept but nobody is ever there",
+            "The owner lives elsewhere, or the owner is a company",
+            "Your city or state has brought in, or is debating, an empty homes tax"
+          ]
+        },
+        {
+          "id": "B021-r5",
+          "short": "Loan terms that block a lower rent",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The owner's mortgage sets a minimum rent for new leases, so the owner cannot drop the price to fill the shop.",
+          "how_it_works": "Banks lend against a building based on the rent it is expected to earn. Researchers who scanned New York City mortgage records found wording that restricts the landlord's leasing in 35-45% of mortgage documents. When fewer businesses want shops, these rent floors stop rents from falling, and units stay empty. The researchers estimate the terms may have raised Manhattan storefront vacancy rates by as much as 14% over 2016-2020. The paper is marked preliminary.",
+          "cases": [
+            {
+              "name": "Study of mortgage rent floors and empty Manhattan storefronts",
+              "year": 2024,
+              "country": "USA",
+              "place": "Manhattan, New York City",
+              "lat": 40.758,
+              "lon": -73.9855,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers matched storefront vacancy data for 2016 to March 2020 with lease records and city mortgage records. They found leasing restrictions in 35-45% of mortgage documents and estimated that removing them would lower the 2020 vacancy rate by 11.4%, about 1.5 percentage points.",
+              "outcome": "working paper, marked 'preliminary and incomplete' (no legal action)",
+              "flows": [],
+              "source_title": "Bleaker on Broadway: The Contractual Origins of High-Rent Urban Blight (Stackman and Moszkowski)",
+              "source_url": "https://dstackman.github.io/stackman_jmp.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The asking rent stays the same for years while the unit sits empty",
+            "The building was bought or refinanced with a large loan shortly before the units emptied",
+            "The owner offers free months or pays for fit-out but will not cut the rent figure itself",
+            "Several shops in buildings with the same owner are empty at once"
+          ],
+          "rules_out": [
+            "Public mortgage records, where a city publishes them, can show whether the loan restricts new leases",
+            "If the owner has no mortgage on the building, this reason does not apply"
+          ]
+        },
+        {
+          "id": "B021-r6",
+          "short": "Tax rules that make an empty unit cheap",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Tax rules lower or remove the tax bill on some empty buildings, so leaving them empty costs the owner little.",
+          "how_it_works": "In England, an empty shop or office pays no business rates for the first 3 months. Empty industrial buildings get a further 3 months. Empty listed buildings, and buildings with a rateable value under £2,900, pay nothing until someone moves in again. With no tax bill, an owner feels less pressure to find a tenant quickly. Local councils decide how the relief works in their area.",
+          "cases": [
+            {
+              "name": "England's business rates relief for empty property",
+              "year": 2026,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government",
+              "what_happened": "Government guidance says owners pay no business rates on an empty building for 3 months. Industrial premises are exempt for a further 3 months. Listed buildings and buildings with a rateable value under £2,900 are exempt until they are reoccupied.",
+              "outcome": "current government guidance (a rule, not a legal case)",
+              "flows": [],
+              "source_title": "Apply for business rate relief: Empty property relief (GOV.UK)",
+              "source_url": "https://www.gov.uk/apply-for-business-rate-relief/empty-property-relief",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The empty building is a listed (protected historic) building",
+            "A shop is occupied for a few weeks, then empty again, in a repeating pattern",
+            "The unit is very small or low value",
+            "The owner is doing no marketing at all"
+          ]
+        },
+        {
+          "id": "B021-r7",
+          "short": "Dodging the tax bill on an empty building",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The owner keeps the building empty and uses an artificial scheme so that nobody pays the tax due on it.",
+          "how_it_works": "In England, owners of empty commercial buildings leased them to shell companies set up only to take on the tax bill. In one version the shell company did not pay and was dissolved. In another it was put into liquidation, which triggers an exemption, and the liquidation was dragged out. Two councils sued for the unpaid rates. In 2021 the UK Supreme Court ruled the shell companies did not become the 'owner' under the law, and it treated the liquidation version as an abuse of insolvency law. The test cases stood for 55 similar cases, with unpaid rates from a few thousand pounds to millions.",
+          "cases": [
+            {
+              "name": "Hurstwood Properties (A) Ltd and others v Rossendale Borough Council and another [2021] UKSC 16",
+              "year": 2021,
+              "country": "GBR",
+              "place": "Rossendale, Lancashire",
+              "lat": 53.6849,
+              "lon": -2.2614,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "owners of unoccupied commercial property",
+              "what_happened": "Owners of empty commercial buildings granted short leases to special purpose companies so those companies, not the owners, would owe business rates. Rossendale and Wigan councils sued the owners for the unpaid rates. The court said the leases had no real-world purpose.",
+              "outcome": "the Supreme Court unanimously allowed the councils' appeal; whether the owners remained liable for the rates is a triable issue",
+              "flows": [],
+              "source_title": "Press summary: Hurstwood Properties (A) Ltd and others v Rossendale Borough Council and another (UK Supreme Court)",
+              "source_url": "https://www.supremecourt.uk/press-summary/uksc-2019-0071.html",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "An empty building is leased to a company nobody has heard of, with no staff and no business there",
+            "That company is dissolved or goes into liquidation soon after taking the lease",
+            "The local council is in court with property owners over unpaid rates",
+            "The real owner still controls and markets the building"
+          ]
+        },
+        {
+          "id": "B021-r8",
+          "short": "Holding homes empty where the law forbids it",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [
+            {
+              "country": "ESP",
+              "status": "In Barcelona, a 2014 law lets the city penalize banks that keep homes empty; the city fined three banks €315,000 per flat in 2016",
+              "source_url": "https://www.thelocal.es/20161122/barcelona-city-hall-fines-banks-over-empty-flats/"
+            },
+            {
+              "country": "CAN",
+              "status": "In Vancouver, leaving a home empty is legal but taxed at 3% of its value",
+              "source_url": "https://vancouver.ca/files/cov/2026-empty-homes-tax-annual-report.pdf"
+            }
+          ],
+          "reason": "The owner, such as a bank holding flats it took back from borrowers, prefers to keep them empty rather than rent them out cheaply, even though a local law requires them to be used.",
+          "how_it_works": "In most places leaving a home empty is legal. Barcelona is an exception. A 2014 law lets the city penalize banks that keep homes empty. In 2016 the city fined Santander, BBVA and Sareb, Spain's 'bad bank', €315,000 for each of four flats they had held for over two years, €1.26 million in total. The city said the banks had refused to hand the flats over for social housing.",
+          "cases": [
+            {
+              "name": "Barcelona fines Santander, BBVA and Sareb over empty flats",
+              "year": 2016,
+              "country": "ESP",
+              "place": "Barcelona",
+              "lat": 41.3826,
+              "lon": 2.1771,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "banks holding empty apartments",
+              "what_happened": "Barcelona's city hall fined three banks for keeping four apartments empty for over two years. Santander and BBVA got one fine each and Sareb got two, at €315,000 per apartment. A councillor said the goal was 'not to collect money, but to ensure that homes have a social use'.",
+              "outcome": "the city 'charged three Spanish banks over a million euros in fines'; the source does not report any appeal or the banks' response",
+              "flows": [],
+              "source_title": "Barcelona city hall fines banks for leaving flats empty (The Local)",
+              "source_url": "https://www.thelocal.es/20161122/barcelona-city-hall-fines-banks-over-empty-flats/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The empty flats belong to a bank or fund that took them over after the last owners could not pay",
+            "Your city or region has a law that sets a time limit on keeping homes empty",
+            "The city has publicly asked the owner to offer the homes for social housing",
+            "The city publishes fines or opens proceedings against owners of empty homes"
+          ]
+        },
+        {
+          "id": "B021-r9",
+          "short": "More money from illegal short-term lets",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The owner keeps homes away from long-term tenants because renting them by the night to visitors pays more, even where that is against the law.",
+          "how_it_works": "From the street these homes can look empty, because nobody lives there for long. In Brooklyn, two owners ran short-term rentals in nine buildings from 2016 to at least summer 2020. Officials said 83 Airbnb listings brought in $1.4 million and kept 14 homes from housing permanent tenants. The city and the state attorney general investigated after tenants were pushed out of one building in July 2020.",
+          "cases": [
+            {
+              "name": "New York City and Attorney General settlement with the owners of 1214 Dean Street",
+              "year": 2022,
+              "country": "USA",
+              "place": "Crown Heights, Brooklyn, New York",
+              "lat": 40.6675,
+              "lon": -73.9436,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "police-prosecution",
+              "actor_type": "small landlords running short-term rentals",
+              "what_happened": "City and state officials said two owners ran an unlawful short-term rental operation across nine Brooklyn buildings, with 83 listings, nearly 5,600 guests and $1.4 million in revenue. Officials said 14 homes were kept from permanent tenants and at least four tenants were pushed out of 1214 Dean Street.",
+              "outcome": "a 'global settlement' worth $2.25 million: the building, valued at more than $2 million, goes to a city-designated entity for affordable housing, plus $250,000 in penalties and a permanent injunction",
+              "flows": [],
+              "source_title": "Mayor Adams, Attorney General James Take Down 'Eco-Yogi Slumlords' Who Ran Unlawful Short-Term Rental Operation",
+              "source_url": "https://www.nyc.gov/mayors-office/news/2022/02/mayor-adams-attorney-general-james-take-down-eco-yogi-slumlords-who-ran-unlawful-short-term-rental",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Different people with suitcases come and go every few days",
+            "There is a key lockbox on the door or railings",
+            "The address shows up on a holiday rental site",
+            "Long-term tenants in the building were pushed to leave"
+          ]
+        },
+        {
+          "id": "B021-r10",
+          "short": "Letting a protected building decay on purpose (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect an owner leaves a protected old building empty and unrepaired so that it falls apart and the site can be redeveloped.",
+          "how_it_works": "This is often called 'demolition by neglect'. Neglect itself can be proven, but the motive usually cannot. In Liverpool, a company that owned an 1828 listed mansion ignored a council repair notice from 2017 for five years. The building had at least three fires. In 2023 a court fined the company £80,000. The company had planning permission from 2016 to build in the grounds and turn the mansion into flats. The source does not say the neglect was on purpose, and the judge spoke of a 'lack of engagement', not a plan.",
+          "cases": [
+            {
+              "name": "Liverpool City Council prosecution of Woolton Developments One Ltd over St Gabriel's",
+              "year": 2023,
+              "country": "GBR",
+              "place": "Woolton, Liverpool",
+              "lat": 53.3745,
+              "lon": -2.8668,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "judicial",
+              "actor_type": "development company owning a listed building",
+              "what_happened": "The company did not carry out works required by a listed building enforcement notice issued in May 2017. The council said the mansion kept decaying and had at least three fires. The company did not appear in court. The source gives no motive for the neglect.",
+              "outcome": "fined £80,000 with £5,688.87 costs and a £2,000 surcharge; the judge said the company's 'culpability was high due to their lack of engagement'",
+              "flows": [],
+              "source_title": "Council wins landmark listed building neglect case (Liverpool Express, Liverpool City Council)",
+              "source_url": "https://liverpoolexpress.co.uk/council-wins-landmark-listed-building-neglect-case/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The empty building is protected as historic, so the owner cannot simply knock it down",
+            "Windows and roof are left open to rain, and break-ins or fires are not followed by better security",
+            "The owner has applied to build something bigger on the site",
+            "The council has sent repair notices that go unanswered"
+          ],
+          "rules_out": [
+            "Points toward it: the owner applies to demolish soon after damage, citing the damage as the reason",
+            "Points toward it: a court or council finds the owner ignored repeated repair orders",
+            "Points away from it: the owner is repairing, has secured the building, or is in a real dispute over money or inheritance",
+            "A fine for neglect proves the neglect, not that it was done on purpose"
+          ]
+        },
+        {
+          "id": "B021-r11",
+          "short": "Parking suspect money in empty homes (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that homes left empty in expensive cities were bought to store or hide money from corruption, not to live in.",
+          "how_it_works": "A buyer who only wants a safe place for money has no need to live in the home or rent it out. In 2017 the anti-corruption group Transparency International UK looked at 14 luxury developments in London with 2,066 homes. About 40% of sales went to buyers from countries with a high corruption risk or to companies based in secrecy havens. The report said areas with more homes owned by anonymous companies also had unusually low electricity use. It also said it is unlikely all these homes are proceeds of corruption, and it did not say the sales were illicit.",
+          "cases": [
+            {
+              "name": "Transparency International UK 'Faulty Towers' report on London property",
+              "year": 2017,
+              "country": "GBR",
+              "place": "London",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "anti-corruption research group",
+              "what_happened": "The group analysed land records for 14 landmark London developments and found almost 80% of homes were bought by overseas investors. About 40% of sales went to individuals from high corruption risk places or companies in secrecy havens. It said London's role as a safe haven is 'resulting in an underuse of housing stock'.",
+              "outcome": "report published, described as the group's opinion; it says 'it is unlikely all these properties represent proceeds of corruption' and names no owner as a wrongdoer",
+              "flows": [],
+              "source_title": "Faulty Towers: Understanding the impact of overseas corruption on the London property market (Transparency International UK)",
+              "source_url": "https://tfl.hacdn.io/media/documents/TIUK_Faulty_Towers_Web.pdf",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A luxury block has few lights on at night long after it sold out",
+            "Land records show owners that are companies registered in secrecy havens",
+            "Homes were bought before the building was finished and never listed for rent",
+            "News reports link named owners to corruption investigations"
+          ],
+          "rules_out": [
+            "Points toward it: a court or crime agency freezes or seizes the property, or names it in a money laundering case",
+            "Points away from it: the owner is identified and has a known, legal source of wealth",
+            "Points away from it: the home is a second home that is used for part of the year",
+            "Foreign or company ownership alone does not show a crime; most such purchases are legal"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "B022",
       "number": 22,
       "domain": "B",
+      "draft_number": 22,
       "title": "Tenants pushed out before renovations",
       "question": "Why are tenants being pushed out before renovations?",
-      "draft_number": 22,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Tenants in a building are told to leave, or are pressured to leave, because the owner says it will renovate. This is often called a \"renoviction\".",
+      "search_phrases": [
+        "why is my landlord kicking everyone out to renovate",
+        "why are tenants being evicted for renovations",
+        "renoviction",
+        "what is a renoviction",
+        "landlord says we have to move out for repairs",
+        "landlord evicting whole building for refurbishment",
+        "why would a landlord empty a building",
+        "eviction notice for renovations is it legal",
+        "landlord wants us out so they can raise the rent",
+        "no fault eviction for refurbishment",
+        "section 21 notice because of refurb",
+        "N13 notice Ontario renovation",
+        "landlord offering money to move out",
+        "tenant buyout before renovation",
+        "new owner bought our building and wants everyone out",
+        "why is our block of flats being emptied",
+        "landlord doing construction to make us leave",
+        "landlord turned off heat and water to make us move",
+        "landlord letting building fall apart on purpose",
+        "kicked out of flat for refurb then rent went up",
+        "Entmietung wegen Modernisierung",
+        "can a landlord make you leave to remodel",
+        "why did my rent double after the reno",
+        "evicted so they can flip the apartment",
+        "landlord says building is unsafe and we must leave"
+      ],
+      "actors": [
+        "landlord",
+        "property investment company",
+        "property manager",
+        "new building owner",
+        "housing authority or council landlord",
+        "tenancy tribunal",
+        "building inspector",
+        "prosecutor or attorney general",
+        "tenant association"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "judicial",
+        "legislative",
+        "executive",
+        "police-prosecution"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "B022-r1",
+          "short": "Safety work that needs an empty building",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The building needs major safety or structural work that cannot be done while people live in it.",
+          "how_it_works": "Surveys sometimes find faults in a building's structure or fire protection. If the risk is high, the owner moves people out, does the work, and lets them return. In Bristol, more than 400 residents of a council tower block were told to leave in one evening in November 2023 after a survey found a fire in one flat could cause a collapse. They were told they could return from 20 February 2024, after a central fire alarm and steel supports were put in.",
+          "cases": [
+            {
+              "name": "Barton House tower block evacuation",
+              "year": 2023,
+              "country": "GBR",
+              "place": "Barton Hill, Bristol",
+              "lat": 51.4551,
+              "lon": -2.5639,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city council acting as landlord",
+              "what_happened": "On 14 November 2023 more than 400 people, including around 100 children, were told to pack a bag and leave the tower block. An initial survey had found structural issues that could put the building at risk of collapse if a fire broke out. Later surveys found the problems were not as severe as thought, and residents were told they could return from 20 February 2024.",
+              "outcome": "the council said a central fire alarm and steel supports had been installed and residents could return; some residents said they did not feel safe going back",
+              "flows": [],
+              "source_title": "Barton House evacuation: Bristol tower block 'now safe' for residents' return, says city council",
+              "source_url": "https://itv.com/news/westcountry/2024-02-20/residents-of-bristol-tower-block-told-it-is-now-safe-to-return-to",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The owner shows a survey, an inspection report or an official order that names the fault",
+            "The work has permits and a start date",
+            "Tenants are offered somewhere to stay and a date to come back",
+            "Tenants are told they can return at the same rent",
+            "Every flat is affected, not only the ones with low rents"
+          ],
+          "rules_out": [
+            "Points toward it: a written survey or order, permits, and a written right to return",
+            "Points away from it: the owner will not say what the work is, or the work never starts"
+          ]
+        },
+        {
+          "id": "B022-r2",
+          "short": "Rent can go up after renovation",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The law lets the owner charge more rent after renovating or after a tenant leaves, so renovating pays.",
+          "how_it_works": "Many places limit rent rises but make an exception for building work. In Germany an owner could add 11% of modernisation costs to the yearly rent until 2019, when the law cut this to 8% and capped it at 3 euros per square metre within six years. In New York, until 2019, owners could raise the rent up to 20% each time a regulated flat became empty, and more than 300,000 units left rent regulation after 1994. A Swedish study found tenants' rents rose 23% to 70% after renovations.",
+          "cases": [
+            {
+              "name": "Germany cuts the modernisation rent levy",
+              "year": 2019,
+              "country": "DEU",
+              "place": "Berlin, Germany (federal law)",
+              "lat": 52.5174,
+              "lon": 13.3951,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national parliament",
+              "what_happened": "A federal law that took effect on 1 January 2019 cut the share of modernisation costs a landlord can add to the yearly rent from 11% to 8%. It capped the rise at 3 euros per square metre within six years. It also made deliberately pushing tenants out through modernisation a regulatory offence with a fine of up to 100,000 euros.",
+              "outcome": "law in force since 1 January 2019",
+              "flows": [],
+              "source_title": "Mietrechtsänderung zum 1.1.2019 in Kraft getreten (Haufe)",
+              "source_url": "https://www.haufe.de/immobilien/wirtschaft-politik/mietrechtsaenderung-2018_84342_454430.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "New York's 2019 rent law ends the vacancy bonus",
+              "year": 2019,
+              "country": "USA",
+              "place": "Albany, New York (state legislature)",
+              "lat": 42.6512,
+              "lon": -73.755,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state legislature",
+              "what_happened": "Legislative leaders announced a bill that repealed the rule letting owners raise rents up to 20% each time a unit became vacant. It also repealed the rules that let units leave rent regulation at a high rent, which the statement says had deregulated more than 300,000 units since 1994. Rent rises for major building improvements were capped at 2% a year, down from 6% in New York City.",
+              "outcome": "leaders of both houses announced agreement on the legislation",
+              "flows": [],
+              "source_title": "Statement from Senate Majority Leader Andrea Stewart-Cousins and Assembly Speaker Carl Heastie on Historic Affordable Housing Legislation",
+              "source_url": "https://assembly.ny.gov/Press/files/20190611a.php",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Uppsala University study of renovations in Stockholm and Uppsala",
+              "year": 2025,
+              "country": "SWE",
+              "place": "Stockholm, Sweden",
+              "lat": 59.3251,
+              "lon": 18.0711,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers compared renovations in rented blocks and in resident-owned blocks in Stockholm and Uppsala. Tenants' rents rose 23% to 70% after renovations, while monthly fees in resident-owned blocks rarely rose more than 10-15%. Tenants said they had little information and little real say.",
+              "outcome": "peer-reviewed study published in the Journal of Urban Affairs",
+              "flows": [],
+              "source_title": "Renovations affect tenants and homeowners differently (Uppsala University)",
+              "source_url": "https://www.uu.se/en/department/housing-and-urban-research/news/archive/2025-06-04-renovations-affect-tenants-and-homeowners-differently",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The notice about the work comes with a notice of a higher rent",
+            "The work adds new kitchens, bathrooms or finishes rather than fixing faults",
+            "Local rent rules allow extra increases for building work or for a new tenant",
+            "Flats with long-term, low-rent tenants are renovated first"
+          ]
+        },
+        {
+          "id": "B022-r3",
+          "short": "Notice rules make emptying a building easy",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "GBR",
+              "status": "England: landlords cannot use Section 21 'no fault' notices since 1 May 2026",
+              "source_url": "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026"
+            },
+            {
+              "country": "CAN",
+              "status": "British Columbia: since 1 July 2021 a landlord must get approval from the Residential Tenancy Branch before ending a tenancy for renovations",
+              "source_url": "https://news.gov.bc.ca/releases/2021AG0101-001278"
+            }
+          ],
+          "reason": "Where the law lets an owner end tenancies without proving a reason, giving everyone notice is the quickest way to get an empty building.",
+          "how_it_works": "Some laws let a landlord end a tenancy without showing the work needs an empty home. In Deptford, London, around 150 tenants got Section 21 notices in December 2024 'to facilitate the refurbishment of the building', which had opened about seven years earlier. The cost of moving falls on the tenants. Lawmakers have since closed some of these routes: British Columbia has required approval before the notice since July 2021, and England ended Section 21 on 1 May 2026.",
+          "cases": [
+            {
+              "name": "Vive Living block, Deptford: Section 21 notices for refurbishment",
+              "year": 2024,
+              "country": "GBR",
+              "place": "Deptford, London",
+              "lat": 51.4758,
+              "lon": -0.0215,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "property company",
+              "what_happened": "Around 150 tenants in a block of 83 flats were handed Section 21 notices in December 2024. The company, Aitch Group, said the notices were 'to facilitate the refurbishment of the building' and did not say what the work involved. The local MP and five councillors wrote to ask for a meeting.",
+              "outcome": "notices served; the company said 'We are working with residents to assist them with their relocations'",
+              "flows": [],
+              "source_title": "More than 150 tenants in London block of flats handed no-fault evictions just days before Christmas",
+              "source_url": "https://lbc.co.uk/news/vive-living-no-fault-eviction-landlord-renters-reform-london",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "England ends Section 21 'no fault' notices",
+              "year": 2026,
+              "country": "GBR",
+              "place": "London, United Kingdom (national government guidance for England)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government",
+              "what_happened": "Government guidance says part 1 of the Renters' Rights Act 2025 came into force on 1 May 2026. Landlords can no longer use Section 21 and can only end a tenancy with a Section 8 notice that gives a legal ground.",
+              "outcome": "'Landlords cannot use section 21 of the Housing Act 1988 to seek possession of their property'",
+              "flows": [],
+              "source_title": "Repossessing your privately rented property after 1 May 2026",
+              "source_url": "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "British Columbia requires approval before a renovation eviction",
+              "year": 2021,
+              "country": "CAN",
+              "place": "Victoria, British Columbia (provincial government)",
+              "lat": 48.4283,
+              "lon": -123.365,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "provincial government",
+              "what_happened": "The province said some landlords had issued notices for renovations even when the work did not need the unit to be empty, and tenants could only dispute a notice after getting it. From 1 July 2021 a landlord must first apply to the Residential Tenancy Branch, hold all permits, and prove the work is necessary and can only be done by ending the tenancy.",
+              "outcome": "new rules took effect on 1 July 2021",
+              "flows": [],
+              "source_title": "Protecting renters by preventing illegal renovictions",
+              "source_url": "https://news.gov.bc.ca/releases/2021AG0101-001278",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Every household gets the same notice at the same time",
+            "The notice gives no legal reason, or only the word 'refurbishment'",
+            "The owner will not say what the work is or show permits",
+            "The building is fairly new or in good condition",
+            "No one is offered a right to come back"
+          ]
+        },
+        {
+          "id": "B022-r4",
+          "short": "A business plan built on renovating and re-letting",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Some investors buy older buildings with low rents because their plan is to renovate flats and re-let them at much higher rents.",
+          "how_it_works": "The investor's profit depends on the gap between the current rent and the rent after an upgrade. That gap only pays off when sitting tenants leave or accept the higher rent. In 2020 the UN's housing expert said one landlord with more than 44,000 flats worldwide used renovations as 'a vehicle' to charge substantially higher rents and get around rent control. That was the expert's finding, not a court ruling.",
+          "cases": [
+            {
+              "name": "UN housing expert's statement on Akelius",
+              "year": 2020,
+              "country": "GBR",
+              "place": "London, United Kingdom (2,242 flats named in the report)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "international property company",
+              "what_happened": "The UN special rapporteur on adequate housing said the business model of Akelius, 'driven by the desire to maximise profits', had created a hostile environment for tenants in the UK, Canada and Germany. She said renovations were 'a vehicle for Akelius to charge substantially increased rents' and that some residents had lived in unsafe construction sites for months.",
+              "outcome": "public statement by a UN expert saying the company's operations breach international human rights law on adequate housing; no court ruling; the report says the company did not respond to requests for comment",
+              "flows": [],
+              "source_title": "Corporate landlord is abusing human rights, says UN expert (Inside Housing)",
+              "source_url": "https://insidehousing.co.uk/news/corporate-landlord-is-abusing-human-rights-says-un-expert-66304",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The building was recently bought by an investment company",
+            "Empty flats are renovated one by one and listed at much higher rents",
+            "Long-term tenants are offered money to leave",
+            "Building work goes on for months around the tenants who stay",
+            "The same owner has done this in other buildings or cities"
+          ]
+        },
+        {
+          "id": "B022-r5",
+          "short": "Illegal push to remove low-rent tenants",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The owner wants low-rent tenants gone so the flats can earn more, and breaks the law to get there.",
+          "how_it_works": "Tenants with protected low rents are worth less to an owner than new tenants at market rents. In Toronto a landlord told all residents of an eight-unit building to leave for 'extensive renovations', then rented three units to new people at about three times the old rent, although the old tenants had asked in writing to come back. It was caught when the tenants went to the province's enforcement unit. In New York a landlord with more than 140 buildings pleaded guilty after prosecutors found loan papers that listed regulated flats at market rents.",
+          "cases": [
+            {
+              "name": "795 College Inc. fined over renovation evictions",
+              "year": 2019,
+              "country": "CAN",
+              "place": "795 College Street, Toronto, Ontario",
+              "lat": 43.6546,
+              "lon": -79.4206,
+              "place_precision": "address",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "corporate landlord",
+              "what_happened": "In late 2016 the landlord gave all residents of an eight-unit building notice to move out for 'extensive renovations'. In November 2017 it rented three units to new tenants at about three times the previous rent of roughly $1,250, although the earlier tenants had given written notice that they wanted to move back. Ontario's Rental Housing Enforcement Unit investigated.",
+              "outcome": "'an eventual guilty plea'; a justice of the peace ordered at least $135,000 in fines and surcharges",
+              "flows": [],
+              "source_title": "Toronto landlord fined $135K for illegal renovictions (blogTO)",
+              "source_url": "https://www.blogto.com/real-estate-toronto/2019/05/toronto-landlord-fined-135k-illegal-renovictions/",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "People v. Steven Croman",
+              "year": 2017,
+              "country": "USA",
+              "place": "Manhattan, New York City",
+              "lat": 40.758,
+              "lon": -73.9855,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "landlord with more than 140 apartment buildings",
+              "what_happened": "The Attorney General said Croman bought buildings with rent-stabilized units and began displacing those tenants while refinancing. He gave lenders rent lists showing those units at market rates and received more than $45 million in loans. He also did not withhold payroll tax on bonuses paid to a former property manager to remove rent-regulated tenants.",
+              "outcome": "pleaded guilty to grand larceny in the third degree, falsifying business records in the first degree and criminal tax fraud in the fourth degree; the plea called for one year in jail and a $5 million tax settlement; a separate civil case over alleged tenant harassment 'remains ongoing' in this source",
+              "flows": [],
+              "source_title": "A.G. Schneiderman Announces Guilty Plea Of Major NYC Landlord Steven Croman (press release reprinted by LongIsland.com)",
+              "source_url": "https://longisland.com/news/06-06-17/ag-schneiderman-announces-guilty-plea-of-major-nyc-landlord-steven-croman.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Flats are re-let to new people at much higher rents soon after the 'renovation'",
+            "Tenants who ask in writing to return get no answer",
+            "The work done is small compared with what the notice described",
+            "No building permits are posted or on file",
+            "Staff seem to be rewarded for getting tenants to leave"
+          ],
+          "rules_out": [
+            "Points toward it: a tribunal, court or regulator finds the notice was untrue, or the flat is re-let without offering it back",
+            "Points away from it: permits match the work, and former tenants are offered their homes back as the law requires"
+          ]
+        },
+        {
+          "id": "B022-r6",
+          "short": "Making the building unlivable on purpose (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Tenants sometimes suspect an owner is letting a building decay, or making construction unbearable, so that people leave by themselves.",
+          "how_it_works": "If tenants move out by themselves, the owner needs no eviction case. That is why broken heating, cut water or months of dust can look planned. It is hard to prove, because neglect and badly run building work also happen with no plan behind them. In Brooklyn, tenants sued claiming they were deliberately exposed to smoke and unsafe conditions so flats could be sold as condos. In Berlin a tenant group called a water cut-off a deliberate strategy. In both sources the motive is a claim, not a finding.",
+          "cases": [
+            {
+              "name": "Tenant lawsuit over construction at a Kushner Cos. building",
+              "year": 2018,
+              "country": "USA",
+              "place": "Williamsburg, Brooklyn, New York City",
+              "lat": 40.7146,
+              "lon": -73.9535,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "agency-regulator",
+              "actor_type": "real estate company",
+              "what_happened": "Current and former rent-stabilized tenants sued, claiming they were deliberately exposed to toxic smoke and unsafe conditions to force them out so the apartments could be sold as high-priced condos. This is an allegation. Separately, the city's Department of Buildings fined the company $210,000 for 42 violations at 12 addresses, for filings that under-reported rent-regulated tenants; the city gave no motive.",
+              "outcome": "lawsuit filed, not decided in this source; on the fines, the company said they were for 'paperwork errors' and that it would present 'the facts before an administrative law judge'",
+              "flows": [],
+              "source_title": "Kushner Cos. Fined For Falsifying Construction Permits (NPR)",
+              "source_url": "https://www.npr.org/2018/08/28/642451782/kushner-companies-fined-for-falsifying-permits-michael-cohen-also-accused",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Fennstraße 31: water cut off, 'cold eviction' alleged",
+              "year": 2024,
+              "country": "DEU",
+              "place": "Niederschöneweide, Treptow-Köpenick, Berlin",
+              "lat": 52.4548,
+              "lon": 13.5179,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "private building owner (not named in the source)",
+              "what_happened": "A Roma rights group said the water had been off since early February 2024, the heating worked only now and then, and the bins had been removed. It called this a deliberate strategy to push the families out. The district office confirmed the water was cut at the owner's request, set up a standpipe in the street, and said the owner had apparently not met the duty to maintain the building.",
+              "outcome": "the district office said it was examining whether the owner's conduct was criminally relevant; the motive is the group's allegation and is not confirmed in the source",
+              "flows": [],
+              "source_title": "Kalte Entmietung in Schöneweide: Mieter haben weder Heizung noch Wasser (Tagesspiegel)",
+              "source_url": "https://www.tagesspiegel.de/kalte-entmietung-in-schoneweide-mieter-haben-weder-heizung-noch-wasser-11274592.html",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Heat, water or lifts fail often and repairs take weeks",
+            "Rubbish collection or cleaning stops",
+            "Construction in empty flats causes dust, noise or leaks for those who stay",
+            "The owner talks to tenants only through lawyers",
+            "Offers of money to leave arrive while conditions get worse"
+          ],
+          "rules_out": [
+            "Would confirm it: a court, tribunal or regulator finds the owner cut services or ran the work in order to make tenants leave",
+            "Would confirm it: internal messages or staff testimony showing a plan to push tenants out",
+            "Would rule it out: repair records showing faults were fixed promptly once reported",
+            "Would rule it out: an inspector finds the fault came from age, a contractor's mistake or a utility, and the owner had no part in it",
+            "Does not settle it either way: poor conditions on their own, since neglect also happens with no plan behind it"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "B023",

@@ -18,7 +18,7 @@ for p in sorted(glob.glob('/tmp/work/r3/*.json')):
                 if c.get('source_type') not in ST: c['source_type']='investigative report' if 'report' in str(c.get('source_type')) else 'news report'
                 if c.get('place_precision') not in PREC: c['place_precision']='region'
                 c['flows']=[x for x in c.get('flows',[]) if (x['from_lat'],x['from_lon'])!=(x['to_lat'],x['to_lon'])]
-        keep={k:s[k] for k in ('id','number','domain','draft_number','merged_from_draft','added_round','title') if k in s}
+        keep={k:s[k] for k in ('id','number','domain','draft_number','merged_from_draft','added_round','title','question') if k in s}
         new={**keep,'status':'built'}
         for k in ('plain_summary','search_phrases','actors','typical_branches','typical_levels','reasons'): new[k]=d[k]
         new['related']=s.get('related',[]) if s.get('status')=='built' else []
