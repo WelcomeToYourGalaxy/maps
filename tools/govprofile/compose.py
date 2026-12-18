@@ -14,6 +14,8 @@ import json, re, sys
 F = json.load(open(os.path.join(CACHE,'features.json')))
 D = json.load(open(os.path.join(CACHE,'cp/topics_by_cons.json')))
 HAND = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {}
+sys.path.insert(0, HERE)
+from clause_reads import R as READ   # clauses read one by one; they override the automatic tags
 
 # ---------------------------------------------------------------- titles
 VOC = set('''president prime minister king queen emir amir sultan supreme leader premier chancellor
@@ -159,7 +161,35 @@ def override_rule(t):
             return fr, art(p)
     return (None, art(ps[0])) if ps else (None, '')
 
-def initiative(t):
+# The page writes "passing it again with " + this phrase.
+LEGACY_OVR = {'CZE': 'a majority of all deputies', 'LBN': 'a majority of all members', 'BEN': 'a majority of all members',
+              'COD': 'a majority of all members of each chamber', 'COL': 'a majority of all members of both chambers',
+              'PRY': 'a majority in each chamber', 'ALB': 'a majority of all members',
+              'KAZ': 'a two-thirds vote of all members (three quarters for a constitutional law)'}
+def ovr_phrase(iso, fr):
+    if not fr: return None
+    if iso in LEGACY_OVR: return LEGACY_OVR[iso]
+    if fr.startswith(('a ', 'an ', 'the ')): return fr
+    return {'two thirds': 'a two-thirds vote', 'three fifths': 'a three-fifths vote',
+            'three quarters': 'a three-quarters vote'}.get(fr, fr)
+
+def veto_reading(r, t):
+    """(has veto, override phrase, who holds it, replacement sentence, article) for one country."""
+    iso = r['iso3']; rd = READ.get(iso, {})
+    veto = rd['veto'] if 'veto' in rd else ('override' in t and iso not in NOVETO)
+    if 'ovr' in rd: ovr = rd['ovr']
+    else:
+        fr, _ = override_rule(t)
+        ovr = ovr_phrase(iso, fr) if iso in FRAC_OK else None
+    return veto, ovr, rd.get('vby'), rd.get('vtext'), rd.get('vart') or override_rule(t)[1]
+
+def initiative(t, iso=None):
+    rd = READ.get(iso, {}) if iso else {}
+    if rd.get('ini') is True: return (rd.get('inin', ''), rd.get('iart', ''), '')
+    if rd.get('ini') is False: return None
+    return initiative_auto(t)
+
+def initiative_auto(t):
     ps = t.get('initiat', [])
     best = None
     for p in ps:
@@ -303,26 +333,30 @@ def legislature_sentence(r):
 def lawmaking_sentence(r, t, legnm, cls):
     cos = plain_title(title_of(r['cos'])) or 'head of state'
     out = []
-    if cls in ('parl', 'realm', 'parl-mon'):
+    if READ.get(r['iso3'], {}).get('vby') == 'hog':
+        out.append('A bill becomes law once the legislature has passed it and the head of government has signed it.')
+    elif cls in ('parl', 'realm', 'parl-mon'):
         out.append('Most bills that pass are introduced by the government, because it commands a majority in the '
                    'legislature; a bill becomes law once the legislature has passed it and the head of state has '
                    'formally signed it.')
     else:
         out.append('A bill becomes law once the legislature has passed it and the ' + cos.lower() + ' has signed it.')
     fr, a = override_rule(t)
-    if 'override' in t and cls not in ('realm', 'parl-mon') and r['iso3'] not in NOVETO:
-        how = ''
-        if fr and r['iso3'] in FRAC_OK:
-            how = (' with a ' + fr + ' vote') if 'majority' not in fr else (' with ' + ('an ' if fr.startswith('absolute') else 'a ') + fr.replace('the total', 'all').replace('all the', 'all'))
-        out.append('The ' + cos.lower() + ' can send a bill back instead of signing it (a veto), and the legislature can '
-                   'overturn that by passing the bill again' + how + '.')
-    ini = initiative(t)
+    veto, ovr, vby, vtext, vart = veto_reading(r, t)
+    if veto and cls not in ('realm', 'parl-mon'):
+        who = cos.lower()
+        if vby == 'hog': who = (plain_title(title_of(r['hog'])) or 'head of government').lower()
+        if vtext: out.append(vtext)
+        else:
+            out.append('The ' + who + ' can send a bill back instead of signing it (a veto), and the legislature can '
+                       'overturn that by passing the bill again' + (' with ' + ovr if ovr else '') + '.')
+    ini = initiative(t, r['iso3'])
     if ini:
         if ini[0]:
             out.append('Citizens can also put a proposal to the legislature themselves, with ' + ini[0] + '.')
         else:
             out.append('The constitution also lets citizens put a proposal forward themselves.')
-    return ' '.join(out), {'override': fr, 'override_art': a, 'initiative': ini}
+    return ' '.join(out), {'override': ovr, 'override_art': vart, 'initiative': ini, 'veto': veto, 'vby': vby, 'vtext': vtext}
 
 def exec_sentence(r):
     cos = plain_title(title_of(r['cos'])) or ('head of state' if r['cos'] else ''); hog = plain_title(title_of(r['hog']))
@@ -383,7 +417,8 @@ def facts(r, t, cls, extra):
     f = {'cls': cls,
          'legislature': sk or ('elected' if r['legstruct'] == 'bicameral' else ''),
          'parties': 'none' if re.match(r'^(none|note: (organized )?political parties are (banned|prohibited)|political parties are banned)', parties) else 'multi',
-         'veto': 'override' in t and r['iso3'] not in NOVETO, 'override': extra.get('override') if r['iso3'] in FRAC_OK else None,
+         'veto': extra.get('veto'), 'override': extra.get('override'), 'vart': extra.get('override_art') or None,
+         'vby': extra.get('vby'), 'vtext': extra.get('vtext'),
          'initiative': bool(extra.get('initiative')), 'referendum': 'referen' in t,
          'review': 'uncon' in t, 'ombud': 'ombuds' in t, 'petition': 'petition' in t,
          'mem': memberships(r), 'ini': (extra.get('initiative') or [None])[0], 'ini_art': (extra.get('initiative') or [None, None])[1],
@@ -441,6 +476,16 @@ def compose(iso, r):
         rec['facts'][k] = v
     for x in h.get('src_extra') or []:
         rec['src'].append(x)
+    rd = READ.get(iso, {}); f = rec['facts']
+    if 'veto' in rd: f['veto'] = rd['veto']
+    if 'ovr' in rd: f['override'] = rd['ovr']
+    elif f.get('override'): f['override'] = ovr_phrase(iso, f['override'])
+    for k, fk in (('vart', 'vart'), ('vby', 'vby'), ('vtext', 'vtext')):
+        if rd.get(k): f[fk] = rd[k]
+    if rd.get('ini') is True: f.update(initiative=True, ini=rd.get('inin'), ini_art=rd.get('iart'))
+    if rd.get('ini') is False: f.update(initiative=False, ini=None, ini_art=None)
+    for k in ('vby', 'vtext', 'vart'):
+        if not f.get(k): f.pop(k, None)
     return rec
 
 if __name__ == '__main__':
