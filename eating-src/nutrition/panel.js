@@ -617,7 +617,7 @@ function clearPicked() {
 function drawCells() {
   try {
     if (typeof map === "undefined" || !map.getSource("hot")) return;
-    if (!map.getLayer("nut-sel")) map.addLayer({ id: "nut-sel", type: "line", source: "hot", filter: ["in", ["get", "k"], ["literal", []]], paint: { "line-color": "#bfe3f2", "line-width": 2.6 } });
+    if (!map.getLayer("nut-sel")) map.addLayer({ id: "nut-sel", type: "line", source: "hot", filter: ["in", ["get", "k"], ["literal", []]], paint: { "line-color": "#e6cf8f", "line-width": 2.6 } });
     map.setFilter("nut-sel", ["in", ["get", "k"], ["literal", Array.from(cells)]]);
   } catch (e) {}
 }
@@ -779,7 +779,7 @@ function keyHost() {
     window.addEventListener("resize", fitK); if (window.ResizeObserver && document.getElementById("sqbox")) new ResizeObserver(fitK).observe(document.getElementById("sqbox")); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
     var st2 = document.createElement("style");
     st2.textContent = "#mapKeys .kki,#mapKeys .kkw{cursor:grab;user-select:none;-webkit-user-select:none}#mapKeys .kkh{cursor:grab;user-select:none;-webkit-user-select:none}" +
-      "#mapKeys .kgrip{flex:none;color:#7f8a99;font-size:13px;line-height:1;cursor:grab}#mapKeys .kdrag{opacity:.55;outline:1px dashed #8fc0dd;outline-offset:2px}";
+      "#mapKeys .kgrip{flex:none;color:#8a8170;font-size:13px;line-height:1;cursor:grab}#mapKeys .kdrag{opacity:.55;outline:1px dashed #c9a85c;outline-offset:2px}";
     document.head.appendChild(st2);
     kSortable(h, "div:not([hidden])", ".kkh", function () { restackKeys(); });
   }
@@ -864,7 +864,7 @@ function restackKeys() {
     } catch (e) {}
   }
   var on = false, foods = [], zfold = false, key = document.createElement("div"); key.id = "zoneKey"; key.hidden = true;
-  key.style.cssText = "max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
+  key.style.cssText = "max-width:330px;background:rgba(10,9,7,.96);border:1px solid #3a3121;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
   keyHost().appendChild(key);
   var ABOUT = "A zone is set by the coldest night of the year, averaged over 1991 to 2020. Zone 1 is colder than −46 °C (−50 °F); each zone after it is 10 °F (about 5.6 °C) warmer, up to zone 13, above 16 °C (60 °F). A plant's zones are where it can live through the winter; it does not mean it grows there now.";
   function paintKey() {
@@ -873,7 +873,7 @@ function restackKeys() {
     if (foods.length) {
       var swz = function (f) { return '<span class="kks" style="display:inline-block;vertical-align:-2px;background:' + PAL[f.ci % PAL.length] + '"></span>'; };
       h += '<b style="display:block;color:#f0ece4">' + (foods.length === 1 ? swz(foods[0]) + " " + esc_(foods[0].n) + ": zones " + zt(Z.f[foods[0].b]) : "Zones of " + foods.length + " plants") + "</b>" +
-        (foods.length > 1 ? foods.map(function (f) { return '<div class="kki" data-k="' + esc_(f.b) + '" data-tip="Drag|Drag this plant up or down to change the order of the list."><span class="kgrip">\u2807</span>' + swz(f) + '<b>' + esc_(f.n) + '</b><span style="color:#a3a1b4">zones ' + zt(Z.f[f.b]) + '</span><button class="selx" type="button" data-zb="' + esc_(f.b) + '" data-tip="Take off|Takes only this plant\u2019s zones off the map.">\u00d7</button></div>'; }).join("") +
+        (foods.length > 1 ? foods.map(function (f) { return '<div class="kki" data-k="' + esc_(f.b) + '" data-tip="Drag|Drag this plant up or down to change the order of the list."><span class="kgrip">\u2807</span>' + swz(f) + '<b>' + esc_(f.n) + '</b><span style="color:#a8a091">zones ' + zt(Z.f[f.b]) + '</span><button class="selx" type="button" data-zb="' + esc_(f.b) + '" data-tip="Take off|Takes only this plant\u2019s zones off the map.">\u00d7</button></div>'; }).join("") +
           '<p style="margin:7px 0 0">Each plant has its own colour, shaded where the coldest night of the year falls in its zones. Where the zones of two or more plants overlap, their colours are shown as stripes. Drag a plant up or down to reorder the list. Press Show these zones on another plant to add it. '
         : (Z.f[foods[0].b][3] === "k" ? "Killed by cold below about " + Z.f[foods[0].b][4] + " \u00b0C (" + Math.round(Z.f[foods[0].b][4] * 9 / 5 + 32) + " \u00b0F) while dormant, so shown in every zone from " + Z.f[foods[0].b][0] + " up. " : "Shaded in the colour beside its name where the coldest night of the year falls in these zones. ") + "Press Show these zones on another plant to add it beside this one. ") + ABOUT;
     } else if (on) {
@@ -944,8 +944,8 @@ function restackKeys() {
   var fb = document.getElementById("foodbox"), sl = document.getElementById("sellist"); if (!fb || !sl) return;
   var st = document.createElement("style");
   st.textContent = "#selSplit{flex:none;height:9px;margin:0 10px 1px;cursor:ns-resize;position:relative;touch-action:none}" +
-    "#selSplit::before{content:'';position:absolute;left:38%;right:38%;top:3px;height:3px;border-radius:2px;background:#2b4762}#selSplit:hover::before,#selSplit.drag::before{background:#8fc0dd}" +
-    "#selSplit:has(+#foodbox[hidden]),#selSplit:has(+#foodbox.shut){display:none}.mapb.watb{margin-left:0;display:inline-block}.mapb.watb.on{background:#2f5f86;border-color:#8fc0dd;color:#fff}";
+    "#selSplit::before{content:'';position:absolute;left:38%;right:38%;top:3px;height:3px;border-radius:2px;background:#4a3d26}#selSplit:hover::before,#selSplit.drag::before{background:#c9a85c}" +
+    "#selSplit:has(+#foodbox[hidden]),#selSplit:has(+#foodbox.shut){display:none}.mapb.watb{margin-left:0;display:inline-block}.mapb.watb.on{background:#c9a85c;border-color:#c9a85c;color:#0a0907}";
   document.head.appendChild(st);
   var h = document.createElement("div"); h.id = "selSplit"; h.dataset.tip = "Drag|Drag up or down to give more room to the foods on the map or to the full list above. Double-click to reset.";
   fb.parentNode.insertBefore(h, fb);
@@ -1011,7 +1011,7 @@ function restackKeys() {
   var NOTE = { fresh: "<b>Fresh water</b>Every lake, river, stream, pond and drinking-water tap mapped in OpenStreetMap, in pale blue, down to street level. Water from the open ground may need making safe before drinking.",
     sea: "<b>The sea</b>Sea salt can be made from any sea water, shown in blue. Salt is left behind as the water dries off in the sun or over a fire." };
   var key = document.createElement("div"); key.id = "watKey"; key.hidden = true;
-  key.style.cssText = "max-width:330px;background:rgba(8,16,26,.94);border:1px solid #1d3147;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
+  key.style.cssText = "max-width:330px;background:rgba(10,9,7,.96);border:1px solid #3a3121;border-radius:6px;padding:9px 12px;font-size:12.6px;line-height:1.45;color:#d9d6cf;flex:none";
   keyHost().appendChild(key);
   function ensure() {
     Object.keys(MIN).forEach(function (f, i) {
