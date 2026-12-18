@@ -337,7 +337,7 @@ details.srcs{margin-top:14px}
 .chips span.fly.on{border-color:var(--accent-hi);background:var(--accent);color:#fff}
 </style>
 <style id="vtab-css">
-/* the slide box switches between the slide text and the note on what the map is drawing */
+/* the slide box opens and folds the left panel at its "Who is on the map" toggles */
 #dock .s-top{display:flex;gap:10px;align-items:flex-start;padding-right:26px}
 #dock .s-top .s-y{flex:1;padding-right:0}
 #dock .vtabs{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:-2px}
@@ -345,8 +345,6 @@ details.srcs{margin-top:14px}
 #dock .vtab+.vtab{border-left:1px solid var(--line)}
 #dock .vtab.on{background:var(--accent);color:#fff;cursor:default}
 #dock .vtab:not(.on):hover{background:rgba(255,255,255,.07)}
-#dock.mapview .s-t{display:none}
-#dock.mapview .s-m{font-size:12.8px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1832,8 +1830,8 @@ function slideHtml(s) {
   const ser = s.data && D.series[s.data];
   return '<button type="button" class="bx" data-x="1" title="Close this box">&times;</button>' +
     '<div class="s-top"><div class="s-y">Chapter ' + (p.i + 1) + " · " + esc(p.t) + " · " + (s.si + 1) + " of " + p.steps.length + "</div>" +
-    '<span class="vtabs"><button type="button" class="vtab' + (TL.view !== "map" ? " on" : "") + '" data-view="text" title="Show the slide text">Slide text</button>' +
-    '<button type="button" class="vtab' + (TL.view === "map" ? " on" : "") + '" data-view="map" title="Show what the map is drawing on this slide">On the map</button></span></div>' +
+    '<span class="vtabs"><button type="button" class="vtab' + ($("#key").classList.contains("min") ? " on" : "") + '" data-view="text" title="Fold the left panel away and read the slide">Slide</button>' +
+    '<button type="button" class="vtab' + (!$("#key").classList.contains("min") ? " on" : "") + '" data-view="map" title="Open the left panel at the toggles: who is on the map, and why">On the map</button></span></div>' +
     '<div class="s-h">' + esc(s.cap) + "</div>" + '<div class="s-t">' + [s.link, s.t].filter(Boolean).join(" ").split(/\n\n/).map((x) => "<p>" + esc(x) + "</p>").join("") + "</div>" +
     (ser ? '<div class="lg"><b>' + esc(ser.name) + "</b>" + ser.lab.map((l, i) => '<span><i style="background:' + SEQ[(ser.ci || [0, 1, 2, 3, 4])[i]] + '"></i>' + esc(l) + "</span>").join("") + "</div>" : "") +
     (s.key ? '<div class="lg"><b>Key to the shaded countries</b>' + s.key.map((k) => '<span><i style="background:' + P.r[k[0] % P.r.length] + ';opacity:' + Math.min(1, P.fo + 0.3) + '"></i>' + esc(k[1]) + "</span>").join("") + "</div>" : "") +
@@ -1851,7 +1849,7 @@ function navRow(s) {
 }
 function showDock(s) {
   const el = $("#dock");
-  el.innerHTML = slideHtml(s); glossify($(".s-t", el)); el.scrollTop = 0; el.classList.toggle("mapview", TL.view === "map"); showBox(el);
+  el.innerHTML = slideHtml(s); glossify($(".s-t", el)); el.scrollTop = 0; showBox(el);
 }
 function showChapBox(p) {
   const el = $("#chap");
@@ -1872,7 +1870,7 @@ function showChapBox(p) {
 function wireBoxes() {
   [$("#dock"), $("#chap")].forEach((el) => el.addEventListener("click", (e) => {
     const vt = e.target.closest("[data-view]");
-    if (vt) { TL.view = vt.dataset.view; el.classList.toggle("mapview", TL.view === "map"); $$(".vtab", el).forEach((x) => x.classList.toggle("on", x === vt)); el.scrollTop = 0; placeLabels(); return; }
+    if (vt) { setView(vt.dataset.view); return; }
     if (e.target.closest("[data-x]")) { TL.closed = true; hideBox(el); $("#veil").classList.remove("on"); $("#reopen").hidden = false; setTimeout(() => { if (TL.g >= 0) glide(TL.g, 500); placeLabels(); }, 540); return; }
     if (e.target.closest("[data-next]")) { const was = TL.playing; goStep(Math.min(STEPS.length - 1, TL.g + 1), was); return; }
     if (e.target.closest("[data-prev]")) { goStep(Math.max(0, TL.g - 1), false); return; }
@@ -1882,6 +1880,11 @@ function wireBoxes() {
     const f = e.target.closest("[data-flow]"); if (f) { pauseTL(); openRec(+f.dataset.flow); }
   }));
   $("#reopen").onclick = () => { if (TL.g >= 0) { TL.closed = false; const g = TL.g; enterStep(g, 500); } };
+}
+function setView(v) {
+  foldKey(v !== "map");
+  if (v === "map") { const k = $("#key"), s = $("#onMapSec"); if (s) k.scrollTop = Math.max(0, s.offsetTop - 12); }
+  setTimeout(placeLabels, 60);
 }
 function goBackToCard() {
   const b = TL.back; if (!b) return; TL.back = null;
@@ -1983,7 +1986,8 @@ function playTL() {
 function pauseTL() { TL.playing = false; const b = $("#tlPlay"); if (b) b.innerHTML = "&#9654;"; }
 function goStep(g, play) { pauseTL(); try { map.stop(); } catch (e) {} TL.free = false; TL.t = g; enterStep(g, 1600); paintArcs(g, 1); drawTL(); if (play) playTL(); else if (RD.on) rdSpeak(); }
 function stepBy(d) { goStep(Math.max(0, Math.min(STEPS.length - 1, (TL.g < 0 ? 0 : TL.g) + d)), false); }
-function foldKey(on) { const k = $("#key"); k.classList.toggle("min", on); $("#toggleKey").textContent = on ? "+" : "−"; }
+function foldKey(on) { const k = $("#key"); k.classList.toggle("min", on); $("#toggleKey").textContent = on ? "+" : "−"; syncTabs(); }
+function syncTabs() { const open = !$("#key").classList.contains("min"); $$("#dock .vtab").forEach((x) => x.classList.toggle("on", x.dataset.view === (open ? "map" : "text"))); }
 function setProj(p) { if (proj === p) return; proj = p; try { map.setProjection({ type: p }); } catch (e) {} freeFlat(); buildTr(); }
 function startStory(g) {
   // the story is told on the flat map so that the whole world, and every shaded country, is in view at once
@@ -2080,7 +2084,7 @@ function buildKey() {
   let h = "";
   h += '<div class="psec">The story, chapter by chapter</div><div class="exp"><b>Start here.</b> One guided account in ' + PARTS.length + " chapters, played on the map. It starts with the bodies that set the rules, then follows the industry from its owners down to the patient. Click a chapter to start there.</div>";
   h += '<div class="parts">' + PARTS.map((p) => '<div class="pt" data-part="' + p.i + '"><span class="i">' + (p.i + 1) + "</span><span>" + esc(p.t) + "</span></div>").join("") + "</div>";
-  h += '<div class="psec">Who is on the map, and why' + QM(D.meta.whyThese) + "</div>" + '<div class="exp">' + esc(D.meta.whyThese) + " Click a colour to hide a level or a kind; click a name to read what it does.</div>";
+  h += '<div class="psec" id="onMapSec">Who is on the map, and why' + QM(D.meta.whyThese) + "</div>" + '<div class="exp">' + esc(D.meta.whyThese) + " Click a colour to hide a level or a kind; click a name to read what it does.</div>";
   h += '<label class="chk big"><input type="checkbox" id="tBig"' + (S.bigOnly ? " checked" : "") + '> Show only the largest bodies <span class="n">' + PL.filter((p) => p.big).length + " of " + PL.length + "</span></label>";
   h += '<div class="exp">Ticked: every large company and public body, and nothing else. Unticked: also the smaller ones that are here only because a record or the story names them.</div>';
   TIERS.forEach((tr, ti) => {
@@ -2159,7 +2163,7 @@ $("#storyClose").onclick = () => $("#story").classList.remove("open");
 $("#worldBtn").onclick = () => { TL.free = true; wholeWorld(); };
 $("#playBig").onclick = () => startStory(0);
 const mini = (box, btn) => { btn.onclick = () => { box.classList.toggle("min"); btn.textContent = box.classList.contains("min") ? "+" : "−"; if (TL.g >= 0) setTimeout(() => { glide(TL.g, 500); placeLabels(); }, 30); }; };
-mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr"));
+mini($("#key"), $("#toggleKey")); mini($("#tr"), $("#toggleTr")); $("#toggleKey").addEventListener("click", () => setTimeout(syncTabs, 0));
 function buildInfo() { $("#info").innerHTML = D.meta.method; glossify($("#info")); $("#story").innerHTML = D.meta.about; glossify($("#story")); }
 addEventListener("resize", () => { if (TL.g >= 0) glide(TL.g, 400); placeLabels(); });
 
