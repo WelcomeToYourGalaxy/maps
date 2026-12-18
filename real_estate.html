@@ -471,14 +471,14 @@ label.chk.ind,.desc.ind{margin-left:22px}
 @media (max-width:1180px){#rd{top:58px}}
 </style>
 <style id="vtab-css">
-/* the slide box switches between the slide text and the note on what the map is drawing */
-#slide .sl-h .vtabs{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:4px;overflow:hidden;text-transform:none;letter-spacing:0;margin-top:-1px}
-#slide .vtab{font:inherit;font-size:11.5px;line-height:1.55;background:none;border:0;color:var(--ink);padding:1px 9px;cursor:pointer;white-space:nowrap}
-#slide .vtab+.vtab{border-left:1px solid var(--line)}
-#slide .vtab.on{background:var(--accent);color:#fff;cursor:default}
-#slide .vtab:not(.on):hover{background:rgba(255,255,255,.07)}
-#slide.mapview .sl-b{display:none}
-#slide.mapview .sl-m{margin-top:6px;padding-top:0;border-top:0;font-size:12.6px;color:var(--ink)}
+/* during the story, a switch flips the right column between the slide and the On the map box of toggles */
+#viewSw{display:none;flex:none;padding:4px;gap:4px;pointer-events:auto}
+body.story-on #viewSw{display:flex}
+#viewSw button{flex:1;font:inherit;font-size:12.5px;line-height:1.5;background:none;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:3px 10px;cursor:pointer}
+#viewSw button.on{background:var(--accent);border-color:var(--accent-hi);color:#fff;cursor:default}
+#viewSw button:not(.on):hover{background:rgba(255,255,255,.07)}
+body.story-on.leg-view #legBox{display:flex}
+body.story-on.leg-view #slide{display:none!important}
 </style>
 </head>
 <body>
@@ -495,7 +495,8 @@ label.chk.ind,.desc.ind{margin-left:22px}
 <div id="rcol">
   <div class="btnrow"><div id="storyBtn" class="card" role="button" tabindex="0">About this map</div><div id="infoBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
   <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Pull the basemap box up or down">−</button><div class="body" id="trBody"></div></div>
-  <div id="slide" class="card"></div>
+  <div id="viewSw" class="card"><button type="button" class="on" data-view="slide" title="Show the slide">Slide</button><button type="button" data-view="leg" title="Show the On the map box, with the map's toggles">On the map</button></div>
+<div id="slide" class="card"></div>
   <div id="legBox" class="card"><div class="bh"><span class="psec">On the map</span><button id="toggleLeg" class="tog" type="button">−</button></div><div id="legBody" class="scroll"></div></div>
 </div>
 
@@ -1991,10 +1992,14 @@ function restoreStep() {
   else if (TL.phase === "intro") clearStepArt();
 }
 function closeDet() { const was = $("#det").classList.contains("open"); closeDet0(); if (was) restoreStep(); }
-function vtabs() {
-  return '<span class="vtabs"><button type="button" class="vtab' + (TL.view !== "map" ? " on" : "") + '" data-view="text" title="Show the slide text">Slide text</button>' +
-    '<button type="button" class="vtab' + (TL.view === "map" ? " on" : "") + '" data-view="map" title="Show what the map is drawing on this slide">On the map</button></span>';
+function setView(v) {
+  document.body.classList.toggle("leg-view", v === "leg");
+  $$("#viewSw button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
+  if (v === "leg") { const k = $("#legBox"); k.classList.remove("min"); $("#toggleLeg").textContent = "\u2212"; }
 }
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#viewSw button"); if (b) setView(b.dataset.view); });
+// a toggle flipped during the story is applied to the slide on screen, which keeps its own shading, rings and lines
+["change", "click"].forEach((ev) => document.addEventListener(ev, (e) => { if (STORY.f && e.target.closest && e.target.closest("#legBody")) setTimeout(restoreStep, 30); }));
 function closeDet0() { $("#det").classList.remove("open"); S.sel = null; map.getSource("plinks").setData(FC([])); if (!STORY.f) map.setFilter("players-hi", ["in", ["get", "k"], ["literal", []]]); paintOverview(); }
 function wireCard(root) {
   $$("[data-flow]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFlow(a.dataset.flow, true, true); }));
@@ -2300,7 +2305,7 @@ function wireRD() {
 function closeFlow() {
   if (RD.on) rdStop(); try { if (map.getLayer("ba")) { map.setFilter("ba", null); map.setPaintProperty("ba", "circle-color", P.ln); map.setPaintProperty("ba", "circle-opacity", 0.16); map.setPaintProperty("ba", "circle-stroke-color", P.ln); map.setPaintProperty("ba", "circle-stroke-width", 0.9); map.setPaintProperty("ba", "circle-stroke-opacity", 0.75); } } catch (e) {} pauseTL(); clearTimeout(STORY.timer); try { map.stop(); } catch (e) {}
   STORY.f = null; STORY.steps = []; TL.phase = null; TL.seg = -1; TL.t = 0; TL.free = false;
-  document.body.classList.remove("story-on"); $("#tlc").classList.remove("on"); $("#playBig").hidden = false;
+  document.body.classList.remove("story-on"); setView("slide"); $("#tlc").classList.remove("on"); $("#playBig").hidden = false;
   hideChap(); clearStepArt(); map.getSource("arcsPast").setData(FC([]));
   $("#key").classList.remove("min"); $("#toggleKey").textContent = "−";
   $("#tr").classList.remove("min"); $("#toggleTr").textContent = "−";
@@ -2372,7 +2377,7 @@ function showSlide(k) {
   const where = [s.y, s.p].filter(Boolean).map(esc).join(" · ");
   const roles = (!s.data && !s.net && Object.keys(litUpTo(k)).length) ? '<div class="roles">' + f.roles.map((r, i) => '<span><i class="sw" style="background:' + P.role[i % P.role.length] + '"></i>' + esc(r) + '</span>').join("") + '</div>' : '';
   el.style.setProperty("--fc", flowCol(f));
-  el.innerHTML = '<div class="sl-h"><span>Chapter ' + (f.i + 1) + ' · Slide ' + (k + 1) + ' of ' + n + (where ? ' · ' + where : '') + '</span>' + vtabs() + '<button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>' +
+  el.innerHTML = '<div class="sl-h"><span>Chapter ' + (f.i + 1) + ' · Slide ' + (k + 1) + ' of ' + n + (where ? ' · ' + where : '') + '</span><button type="button" class="tog" id="slideX" title="Hide the slide text">&times;</button></div>' +
     '<div class="sl-t">' + esc(s.cap) + '</div><div class="sl-b">' + s.t + '</div>' +
     (ser ? legendHtml(ser) : '') + roles +
     (s.m ? '<div class="sl-m"><b>On the map.</b> ' + esc(s.m) + '</div>' : '') +
@@ -2380,8 +2385,6 @@ function showSlide(k) {
     '<div class="sl-src">' + (exs ? 'Record: ' + exs + '<br>' : '') + (s.src ? 'Source: <a href="' + esc(s.src) + '" target="_blank" rel="noopener">' + esc(ser ? ser.srcname : host(s.src)) + '</a>' : '') + '</div>';
   el.classList.remove("in"); el.classList.add("on"); void el.offsetWidth; el.classList.add("in"); el.scrollTop = 0;
   glossify(el.querySelector(".sl-b")); wireCard(el);
-  el.classList.toggle("mapview", TL.view === "map");
-  $$(".vtab", el).forEach((b) => b.addEventListener("click", () => { TL.view = b.dataset.view; el.classList.toggle("mapview", TL.view === "map"); $$(".vtab", el).forEach((x) => x.classList.toggle("on", x === b)); el.scrollTop = 0; }));
   $("#slideX").addEventListener("click", () => { TL.textOff = true; const b = $("#tlText"); if (b) b.classList.add("off"); showSlide(TL.seg); });
 }
 function moveCam(o) {
