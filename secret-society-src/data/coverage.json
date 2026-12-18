@@ -2574,6 +2574,526 @@
      "note": "a leader's own conflict of interest, not an outside party"
     }
    ]
+  },
+  {
+   "name": "FBI famous cases",
+   "publisher": "Federal Bureau of Investigation",
+   "url": "https://www.fbi.gov/history/famous-cases",
+   "asof": "2026-12-18 (first 100 of the 110 cases the page lists; the last 10 load only by script and were not read)",
+   "scope": "The cases the FBI presents as its most famous, from the 1910s to the 2010s: espionage, organised crime, public corruption, terrorism and violent crime.",
+   "limits": "A US agency's own selection, weighted to the 20th century and to violent crime. 72 of the 100 read are outside this map's test; of the rest, 13 fail it (mostly FBI stings and spies who reached no one inside) and 3 are collections rather than single cases. Of the 12 that qualify, 7 were on the map when it was checked blind on 18 December 2026, before anything was added.",
+   "total": 110,
+   "kind": "case",
+   "rooted": "anglo",
+   "blurb": "the FBI's own list of its most famous cases",
+   "first": {
+    "on": 7,
+    "asof": "2026-12-18",
+    "map": 4374,
+    "how": "checked against the map as it stood, before anything was added"
+   },
+   "items": [
+    {
+     "label": "9/11 Investigation",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "ABSCAM",
+     "out": "fails",
+     "note": "an FBI sting: the bribing sheikh was an agent, so no outside party (ruling on stings)"
+    },
+    {
+     "label": "Al Capone",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Alcatraz Escape",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Aldrich Ames",
+     "case": "CIA officer Aldrich Ames sold the agency's Soviet agents to the KGB",
+     "note": ""
+    },
+    {
+     "label": "Alger Hiss",
+     "case": "State Department's Alger Hiss convicted of lying about passing documents",
+     "note": ""
+    },
+    {
+     "label": "Amerithrax or Anthrax Investigation",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Ana Montes",
+     "case": "Cuba's spy Ana Montes was the DIA's top Cuba analyst",
+     "note": ""
+    },
+    {
+     "label": "Atom Spy Case/Rosenbergs",
+     "case": "Rosenberg ring recruited engineers and a Los Alamos machinist for the KGB",
+     "note": ""
+    },
+    {
+     "label": "Baptist Street Church Bombing",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Barker/Karpis Gang",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Beltway (D.C.) Snipers",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Bernie Madoff Case",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Betty Grable and the Extortion Letters",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Billie Austin Bryant",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Black Dahlia",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Black Tom 1916 Bombing",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Bonnie and Clyde",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Boston Marathon Bombing",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Brady Gang",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Brian P. Regan Espionage",
+     "out": "fails",
+     "note": "an offer to sell secrets that no foreign service took up"
+    },
+    {
+     "label": "Brink's Robbery",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Charles Ross Kidnapping",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "D.B. Cooper Hijacking",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Duquesne Spy Ring",
+     "case": "German spy ring had men inside Westinghouse and Army and Navy design work",
+     "note": "not on the map at first check; added in round 42"
+    },
+    {
+     "label": "Durkin - Murder of an FBI Agent",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "East African Embassy Bombings",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Emmett Till",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Enron",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Eric Rudolph",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Espionage in the Defense Industry",
+     "out": "unnamed",
+     "note": "a collection of cases, not one"
+    },
+    {
+     "label": "Exxon Valdez Oil Spill",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Fawaz Younis/Operation Goldenrod",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Fur Dressers Case",
+     "case": "Lepke's gang had its man made general manager of a fur dressers' combine",
+     "note": "not on the map at first check; added in round 42"
+    },
+    {
+     "label": "George \"Machine Gun\" Kelly",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Gerhard Arthur Puff",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Greenlease Kidnapping",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Harvey's Casino Bomb",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Hijacking of TWA Flight 847",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Hollow Nickel/Rudolf Abel",
+     "out": "fails",
+     "note": "a Soviet illegal whose network reached no institution"
+    },
+    {
+     "label": "Hurricane Katrina Fraud",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Isabella Stewart Gardner Museum Heist",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Iva Toguri D'Aquino and \"Tokyo Rose\"",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Jack Gilbert Graham",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "James Edward Testerman",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "JFK Assassination",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Joe Pistone, Undercover Agent",
+     "out": "fails",
+     "note": "the FBI inside a crime family, not an outside party inside a body"
+    },
+    {
+     "label": "John Anthony Walker Jr.",
+     "case": "Navy officer John Walker gave the KGB US naval cipher keys for 17 years",
+     "note": ""
+    },
+    {
+     "label": "John Dillinger",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "John Elgin Johnson",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "John Gotti",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Jonestown",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Joseph Edward Earlywine",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Judge Vance Murder",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Kansas City Massacre and \"Pretty Boy\" Floyd",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Kidnapping of Frank Sinatra Jr.",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "KKK Series",
+     "out": "unnamed",
+     "note": "a series of cases, not one"
+    },
+    {
+     "label": "Krupp Diamond Theft",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "La Cosa Nostra",
+     "out": "unnamed",
+     "note": "an organisation's history, not one case; the map holds many of its cases"
+    },
+    {
+     "label": "Lester Gillis (\"Baby Face\" Nelson)",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Lindbergh Kidnapping",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Ludwig Spy Ring",
+     "out": "fails",
+     "note": "German agents gathering information from outside; no one inside a body"
+    },
+    {
+     "label": "Maksim Martynov",
+     "out": "fails",
+     "note": "an FBI sting; the Soviet officer reached no one inside"
+    },
+    {
+     "label": "Medgar Evers",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Melissa Virus",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Millennium Plot/Ahmed Ressam",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Mississippi Burning",
+     "case": "Klansman deputy sheriff handed three civil rights workers to the Klan",
+     "note": "not on the map at first check; added in round 42"
+    },
+    {
+     "label": "Morris Worm",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Nazi Saboteurs and George Dasch",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "ND-98: Case of the Long Island Double Agent",
+     "out": "fails",
+     "note": "an FBI double-agent operation, the counterpart of the Duquesne case"
+    },
+    {
+     "label": "Nussbaum and Wilcoxson",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Oklahoma City Bombing",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Operation Greylord",
+     "case": "Greylord: lawyers' money reached Cook County judges to fix cases",
+     "note": "not on the map at first check; added in round 42"
+    },
+    {
+     "label": "Operation Illwind",
+     "case": "Ill Wind: consultants' bribes bought Pentagon procurement secrets, Navy official admitted",
+     "note": "not on the map at first check; added in round 42"
+    },
+    {
+     "label": "Operation Innocent Images",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Operation Lemon Aid Spy Case",
+     "out": "fails",
+     "note": "an FBI sting offering a sailor to Soviet officers"
+    },
+    {
+     "label": "Operation Ostrich",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Operation Senior Sentinel",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Operation Stolen Dreams",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Osage Murders Case",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Osama bin Laden",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Palmer Raids",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Pan Am 103 Bombing",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Patty Hearst",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Pearl Harbor Spy",
+     "out": "fails",
+     "note": "a consulate's agent watching the fleet from outside"
+    },
+    {
+     "label": "Pizza Connection",
+     "out": "fails",
+     "note": "drug trafficking through pizzerias; no body reached"
+    },
+    {
+     "label": "Pulse Nightclub Shooting",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "RESMURS Case (Reservation Murders)",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Richard Floyd McCoy, Jr.",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Robert Hanssen",
+     "case": "FBI agent Robert Hanssen spied for Moscow from inside US counter-intelligence",
+     "note": ""
+    },
+    {
+     "label": "Roger \"The Terrible\" Touhy",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Rumrich Nazi Spy Case",
+     "out": "fails",
+     "note": "a deserter's attempts from outside; no one inside a body"
+    },
+    {
+     "label": "Stradivarius Violin Cases",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Tennessee Waltz",
+     "out": "fails",
+     "note": "an FBI sting with a fake company"
+    },
+    {
+     "label": "Thomas Capano and the Murder of Anne Marie Fahey",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Thwarted Sabotage in Zambia",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Unabomber",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "USS Cole Bombing",
+     "oos": true,
+     "note": "a crime with no outside party placed inside a body"
+    },
+    {
+     "label": "Vasilli Zubilin",
+     "case": "Venona: Soviet sources inside US Treasury, State, OSS and the White House",
+     "note": "Zubilin ran the networks the Venona record covers"
+    },
+    {
+     "label": "Velvalee Dickinson, the \"Doll Woman\"",
+     "out": "fails",
+     "note": "information sent from outside; no one inside a body"
+    }
+   ]
   }
  ],
  "national": {
