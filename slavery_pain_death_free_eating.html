@@ -427,6 +427,41 @@ details.grp>summary .gaddb{flex:none}
 #lst #foodbox .msrc{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:11.8px}
 #lst #foodbox .msrc .psec{margin:0}
 #lst #foodbox .msrc label{white-space:nowrap}
+
+/* ---- Map layers box, bottom left ---- */
+#sqbox{left:12px;bottom:12px;width:330px;max-width:calc(100vw - 24px)}
+#sqbox .khead{padding:9px 12px 7px}
+#sqbox .kbody{padding:0 12px 11px}
+#sqbox #legwrap .psrow{margin-top:2px}
+#sqbox #legwrap .psec{margin:0;font-size:10px}
+#sqbox #mapnote{margin:9px 0 0;font-size:12.3px;color:#c9c7d2;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+#sqbox #mapnote[hidden]{display:none}
+#sqbox #zoneSw{margin:9px 0 0!important}
+#legwrap[hidden]+#mapnote{margin-top:0}
+@media (max-width:1100px){#sqbox{position:static}#map .maplibregl-ctrl-attrib{max-width:none}}
+/* ---- Completeness, Verdicts, Ratings fill the title box ---- */
+#key .hbtns{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%}
+#key .hbtns .hbtn{flex:1 1 0!important;min-width:0;padding:7px 9px!important;text-align:center;white-space:nowrap;overflow:hidden}
+/* ---- Map buttons: white, flat, square-cornered ---- */
+.mapb,.gaddb,#mapAll{color:#f4f2ec!important;background:transparent!important;border:1px solid rgba(244,242,236,.5)!important;border-radius:2px!important;box-shadow:none!important;white-space:nowrap;letter-spacing:.2px}
+.mapb:hover,.gaddb:hover,#mapAll:hover{border-color:#fff!important;background:rgba(244,242,236,.08)!important}
+.mapb.on,.gaddb.on,#mapAll[aria-pressed=true]{background:#f4f2ec!important;border-color:#f4f2ec!important;color:#0b1622!important}
+details.grp>summary .gaddb,#list summary .gaddb{flex:none;align-self:center}
+#mapAll{font-size:11.5px;padding:3px 8px}
+/* ---- Map credits: small, tucked into the corner ---- */
+#map .maplibregl-ctrl-attrib{font-size:9.5px!important;line-height:1.35!important;padding:2px 26px 2px 8px!important;min-height:20px;max-width:280px;white-space:normal;text-align:right;border-radius:3px!important;background:rgba(6,9,16,.72)!important;color:#a09eae!important}
+#map .maplibregl-ctrl-attrib-inner,#map .maplibregl-ctrl-attrib-inner *{font-size:inherit;color:#a09eae}
+#map .maplibregl-ctrl-attrib a{color:#c4c2d0!important}
+/* ---- Each food as a written paragraph ---- */
+.fbody .fdesc{margin:0;font-size:13px;line-height:1.55;color:var(--ink);max-width:none}
+.fbody .fdesc+.fdesc{margin-top:5px}
+.fbody .fdesc.fr{color:#c9c7d2}
+.row .fdesc .haz,.row .fdesc .hzx{display:inline;margin:0;font-size:inherit;font-weight:400}
+.row .fdesc .haz{color:var(--no)}
+.row .fdesc .inv{display:inline;margin:0;font-size:inherit;color:inherit}
+.fdesc span[data-i],.fdesc .fpts,.fdesc .zt{border-bottom:1px dotted var(--muted);cursor:help}
+.fdesc .hzx{cursor:help}
+.fdesc .zoneb{margin:0 0 0 5px!important;padding:0 6px!important;font-size:11px!important;line-height:1.5;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -437,6 +472,10 @@ details.grp>summary .gaddb{flex:none}
   <div class="kbody scroll side">
     <p class="lede" id="mapsub"></p>
     <div class="hbtns"><button class="hbtn" data-p="4" aria-expanded="false" title="How Complete This List Is, and Its Limits">Completeness</button><button class="hbtn" data-p="1" aria-expanded="false" title="How the Verdicts Were Decided: Green Light, Situational Green Light, Your Call">Verdicts</button><button class="hbtn" data-p="2" aria-expanded="false" title="How the Ratings Were Worked Out">Ratings</button></div>
+  </div>
+</div>
+<div id="sqbox" class="card"><div class="khead"><span class="psec">Map layers</span><button class="tog" type="button" data-fold="sqbox" title="Fold this box away">&minus;</button></div>
+  <div class="kbody">
     <div id="legwrap"><div class="psec psrow">Foods recorded per square <button class="ibtn" type="button" id="hotinfo" data-tip="Hotspots|Each square is about 150 km across at the equator and is shaded by how many of the foods shown are recorded inside it. Click a square to list only its foods on the right. Use the Map button on any food to see its own records, and + Add to put more foods beside it.">i</button><button class="btn mini" id="densTog" type="button" aria-pressed="true" data-tip="Squares|Hides or shows the shaded squares.">Hide squares</button></div><div id="maplegend"></div></div>
     <p class="lede" id="mapnote"></p>
   </div>
@@ -1496,15 +1535,92 @@ function spec(g){
   const bar=`<span class="spec" role="img" title="${ks.map(k=>c[k]+" "+ST[k][0]).join(", ")}" aria-label="${ks.map(k=>c[k]+" "+ST[k][0]).join(", ")}">${ks.map(k=>`<i class="${k}" style="flex:${c[k]}"></i>`).join("")}</span>`;
   return bar+(ks.length===1?`<span class="pill ${ks[0]}">${ST[ks[0]][0]}</span>`:`<span class="mix">Mixed: ${ks.map(k=>c[k]+" "+ST[k][0].toLowerCase()).join(", ")}</span>`);
 }
+// ---------- each food written as a short paragraph ----------
+const REGP={AF:"Africa",AS:"Asia and the Middle East",EU:"Europe and the Mediterranean",NA:"North America",LA:"Latin America and the Caribbean",OC:"Oceania and the Pacific"};
+const lstw=(a,c)=>a.length<2?(a[0]||""):a.length===2?a[0]+" "+c+" "+a[1]:a.slice(0,-1).join(", ")+" "+c+" "+a[a.length-1];
+const capw=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const PMOD=/^(usually|often|well |cooked|boiled|baked|brewed|simmered|steeped|soaked|softened|salted|pickled|cured|dried|candied|chewed|peeled|pressed|whipped|rendered|ground|preserved|as |in |for |all peel)/;
+const PTAKE=/^(as medicine|as tea|as a drink|as a thick drink|as juice|brewed)/;
+const LIQ=/\b(milk|urine|semen|blood|nectar|sap|juice|water|ink|drink)\b/;
+const PREPW={raw:"raw",cooked:"cooked",dried:"dried",pickled:"pickled","in salads":"in salads","jam or preserves":"in jams and preserves","flour or meal":"ground to flour or meal"};
+function eatProse(it){
+  let p=(it.p||"").trim(); if(p==="as prepared") p="";
+  const toks=p?p.split(/,\s*/):[], nouns=[], mods=[];
+  toks.forEach((t,k)=>{ (k&&PMOD.test(t)?mods:nouns).push(t.replace(/^the /,"")); });
+  const noun=lstw(nouns,"and"), head=noun.replace(/\s*\(.*?\)/g,"").split(/ (?:around|of|from|with|that|the|in|on|for|by|passed|gathered|after)\b/)[0];
+  const pl=nouns.length>1||/ and /.test(head)||(/s$/.test(head)&&!/(ss|us|is)$/.test(head)), be=pl?"are":"is";
+  const liq=nouns.length&&nouns.every(n=>LIQ.test(n)), dv=liq?"taken":"eaten";
+  const pr=(it.prep||"").split(", ").filter(Boolean), mt=mods.join(" ");
+  const eat=pr.filter(t=>PREPW[t]&&!mt.includes(t)).map(t=>PREPW[t]);
+  const vp=[]; if(eat.length) vp.push(dv+" "+lstw(eat,"or")); if(pr.includes("juice or drink")&&!/drink|juice/.test(mt)) vp.push("taken as a juice or drink"); if(pr.includes("seasoning")) vp.push("used as a seasoning");
+  const vps=vp.length>1?vp.slice(0,-1).join(", ")+", or "+vp[vp.length-1]:vp[0]||"";
+  let s="";
+  if(mods.length){ const v=/^for /.test(mods[0])?"used":PTAKE.test(mods[0])?"taken":dv;
+    s=`The ${noun} ${be} ${v}${/^(usually|often)/.test(mods[0])?", ":" "}${lstw(mods,"and")}`+(vps?`, and ${pl?"are":"is"} also ${vps}`:"")+"."; }
+  else if(noun) s=`The ${noun} ${be} ${vps||dv}.`;
+  else if(vps) s=`It is ${vps}.`;
+  if(pr.includes("best after frost or bletting")) s+=" It is best after a frost or once bletted.";
+  if(pr.includes("cook first")) s+=" Cook it first.";
+  return s;
+}
+const YC="Your call until there is evidence that the swallowed seeds survive digestion.";
+const NOTEFIX=[[/^Edible, confirmed\.\s*/,"It is confirmed as edible. "],[/^Edible with conditions\./,"It is edible only with conditions."],
+  [/^Edibility unconfirmed: /,"Its edibility is unconfirmed: "],[/^Recorded as eaten\./,"It is recorded as eaten."],[/^A potential fruit crop\./,"It is a potential fruit crop."],
+  [/Only washed up or drifting loose\./,"It counts only when washed up or drifting loose."],[/\bEaten in (Philippines|Netherlands|United States|United Kingdom|Bahamas|Maldives|Solomon Islands|Marshall Islands)\b/,"It is eaten in the $1"],
+  [/\bEaten in (?=[A-Z])/,"It is eaten in "],[/^Only blossoms the plant has dropped on its own\./,"Only blossoms the plant has dropped on its own count."],
+  [/^Only what the plant exudes on its own\./,"Only what the plant exudes on its own counts."],
+  [/^Only gum the tree has pushed out on its own and that comes away without cutting\./,"Only gum the tree has pushed out on its own, and that comes away without cutting, counts."],
+  [/^Only sipped from /,"It counts only when sipped from "]];
+function noteProse(it,yc){ let n=(it.note||"").trim(); if(yc) n=n.replace(YC,"").trim(); for(const [r,w] of NOTEFIX) n=n.replace(r,w); return n.trim(); }
+function seedProse(it,yc){
+  const dgs=it.dg==="N"?"":it.dgt?" "+it.dgt:"";
+  if(it.sd==="SM") return "Its small seeds are normally swallowed"+(it.dg==="N"?", and no study has been found on whether they survive digestion"+(yc?", so it is your call until there is evidence they do":""):"")+"."+dgs+(yc&&it.dg!=="N"?" It is your call until there is evidence they survive digestion.":"");
+  let s=it.sd==="SL"?"It is seedless.":it.sd==="EZ"?"Its seeds lift out easily.":it.sd==="UN"&&!/seeds are swallowed is not known/.test(it.note||"")?"How its seeds are handled is not recorded.":"";
+  if(it.dg==="N") s+=(s?" ":"")+"No study has been found on whether its swallowed seeds survive digestion."; else if(dgs) s+=dgs;
+  return s.trim();
+}
+function hazProse(it){ if(!it.haz) return "";
+  const gen="This plant has a known hazard. Look it up before eating.", tip=' data-tip="Named in its hazard notes|Picked out of plant hazard notes by keyword: the harmful substance or effect, the parts it is in, and when it applies. Check before relying on it."';
+  if(it.hzx&&it.haz.endsWith(gen)) return `<span class="haz">${esc(it.haz.slice(0,-gen.length))}This plant has a known hazard: its hazard notes name <span class="hzx"${tip}>${esc(it.hzx)}</span>. Look it up before eating.</span>`;
+  return `<span class="haz">${esc(it.haz)}${it.hzx?` Its hazard notes name <span class="hzx"${tip}>${esc(it.hzx)}</span>.`:""}</span>`; }
+function placeProse(it){
+  const from=it.r==="WW"?"occurs worldwide":REGP[it.r]?"is from "+REGP[it.r]:"";
+  const nat=it.ur.filter(x=>x.slice(-1)==="N").map(x=>UREG[x.slice(0,-1)]||x.slice(0,-1)), intr=it.ur.filter(x=>x.slice(-1)!=="N").map(x=>UREG[x.slice(0,-1)]||x.slice(0,-1));
+  let wild=""; if(nat.length&&intr.length) wild=`grows on its own as a native in ${lstw(nat,"and")}, and as an introduced plant in ${lstw(intr,"and")}`;
+  else if(nat.length) wild=`grows on its own as a native in ${lstw(nat,"and")}`; else if(intr.length) wild=`grows on its own in ${lstw(intr,"and")}, where it was introduced`;
+  let s=from&&wild?`It ${from}, and ${wild}.`:from||wild?`It ${from||wild}.`:"";
+  if(it.uf) s+=` <span class="inv">It is on a United States ${it.uf.includes("i")&&it.uf.includes("n")?"invasive plant list and a noxious weed list":it.uf.includes("i")?"invasive plant list":"noxious weed list"}, and spreads without humans needed.</span>`;
+  const z=window.zoneProse?zoneProse(it):""; if(z) s+=(s?" ":"")+z;
+  return s.trim();
+}
+function rateProse(it){ if(!it.rt) return "";
+  const v=i=>+it.rt[i], AV={3:"is widely available, on several continents",2:"is available across a region",1:"is scarce, with a narrow range or turning up only by chance"}, MC={3:"low",2:"medium",1:"high"};
+  const a=[]; if(v(0)) a.push(`<span data-i="0" data-v="${v(0)}">${AV[v(0)]}</span>`); if(v(6)) a.push(`carries a <span data-i="6" data-v="${v(6)}">${MC[v(6)]} microbe cost</span>`);
+  let s=a.length?`It ${a.length===2&&v(0)!==2?a[0]+", and "+a[1]:lstw(a,"and")}.`:"";
+  const S=[],P=[]; for(let i=2;i<=5;i++){ if(v(i)===3) S.push(FEEDN[i-2]); else if(v(i)===2) P.push(FEEDN[i-2]); }
+  if(!v(2)&&!v(3)&&!v(4)&&!v(5)) return s;
+  const feed=S.length===4?"could reliably feed any number of people":S.length?"could reliably feed "+lstw(S,"or")+(P.length?", and possibly "+lstw(P,"or"):""):P.length?"could possibly feed "+lstw(P,"or"):"is too scarce or short in season to rely on, even for one person";
+  const x=it.fwx, pts=it.fw?(/<b>([^<]*?) of 7 points/.exec(it.fw)||[])[1]:"";
+  const ft=x?`${FWTIP.replace(/"/g,"&quot;")} This food scores ${pts} of 7.`:HANDTIP.replace(/"/g,"&quot;");
+  const fs=`<span class="fpts" data-tip="${ft}">${feed}</span>`;
+  if(x){ const f=[`is recorded in ${x.S.toLocaleString()} ${x.S===1?"map square":"map squares"}`]; if(x.seT) f.push(x.seT); if(x.dry||x.meal) f.push("keeps when "+(x.dry&&x.meal?"dried or ground to meal":x.dry?"dried":"ground to meal")); if(x.kc!==undefined) f.push(`gives ${x.kcT} kcal per 100 g`);
+    s+=` It ${lstw(f,"and")}, ${x.find?"but because it has to be found (washed up, dropped or already dead), it":"so it"} ${fs}.`; }
+  else s+=` With no map records, its ratings were set by hand from the kind of food it is: it ${fs}.`;
+  return s.trim();
+}
+function proseHtml(it){
+  const yc=(it.note||"").includes(YC)&&(it.sd==="SM"||it.dg==="N");
+  const p1=[esc(eatProse(it)), it.un?"Picking it unripe is allowed, though not preferred.":"", hazProse(it), esc(noteProse(it,yc)), esc(seedProse(it,yc)), placeProse(it)].filter(Boolean).join(" ").replace(/ (is|are) eaten\. It is confirmed as edible\./," $1 eaten, and its edibility is confirmed.");
+  const p2=rateProse(it);
+  return (p1?`<p class="fdesc">${p1}</p>`:"")+(p2?`<p class="fdesc fr">${p2}</p>`:"");
+}
 const rowHtml=it=>{ const on=onMap(it.i), op=state.fall||state.fopen.has(it.i);
   return `<details class="row food" data-f="${it.i}"${op?" open":""}><summary data-tip="${esc(it.n)}|Click to open or close this food's details: where it is from, how it is eaten, warnings, ratings, hardiness zones and nutrition.">
         <span class="c1"><span class="nm">${esc(it.n)}</span><span class="sci">${esc(it.s)}${it.p&&it.p.toLowerCase()!==it.n.toLowerCase()?(it.s?" · ":"")+esc(it.p):""}</span></span>
         <span class="fbtn">${it.gn?`<button class="mapb" type="button" data-n="${it.i}" data-tip="Map|Shows only this food on the map, centred where it is recorded most.">Map</button><button class="mapb addb${on?" on":""}" type="button" data-a="${it.i}" data-tip="Add to map|Adds this food to the map alongside the ones already showing. Click again to take it off.">${on?"On map":"+ Add"}</button>`:""}</span>
         <span class="pill ${it.st}">${ST[it.st][0]}</span></summary>
         <div class="fbody">${on?`<div class="onrow"><b class="sw" style="filter:hue-rotate(${HUES[state.sel.find(x=>x.i===it.i).h]}deg) saturate(.7)"></b><span>${it.gn.toLocaleString()} records in ${it.cl.length} ${it.cl.length===1?"country":"countries"}. Each dot on the map is a place where it was recorded.</span><button class="mapb backb" type="button">Back to all foods</button></div>`:""}
-        <div class="c2">${it.p&&it.p.toLowerCase()!==it.n.toLowerCase()?`<span class="part">${esc(it.p)}</span>`:""}<div class="regl"><span class="meta">${REG[it.r]}${it.sd!=="NA"?" · "+SEED[it.sd]:""}</span>${window.zoneRow?zoneRow(it):""}</div>${it.prep?`<span class="meta">Eaten: ${it.prep}</span>`:""}</div>
-        <div class="c3"><span class="note">${esc(it.note)}</span>${it.un?`<span class="unr">Picked unripe: allowed, not preferred</span>`:""}${it.haz?`<span class="haz">Warning: ${esc(it.haz)}</span>`:""}${it.hzx?`<span class="hzx" data-tip="Named in its hazard notes|Picked out of plant hazard notes by keyword: the harmful substance or effect, the parts it is in, and when it applies. Check before relying on it."><b>Named in its hazard notes:</b> ${esc(it.hzx)}.</span>`:""}${it.ur.length?`<span class="usda"><b>Grows on its own in:</b> ${it.ur.map(x=>(UREG[x.slice(0,-1)]||x.slice(0,-1))+" ("+(x.slice(-1)==="N"?"native":"introduced")+")").join(", ")}.</span>`:""}${it.uf?`<span class="inv">On a United States ${it.uf.includes("i")&&it.uf.includes("n")?"invasive plant list and a noxious weed list":it.uf.includes("i")?"invasive plant list":"noxious weed list"}. It spreads without humans needed.</span>`:""}${it.dg?`<span class="dg"><b>Swallowed seeds:</b> ${it.dg==="N"?"no study found on whether they survive digestion.":esc(it.dgt)}</span>`:""}</div>
-        ${rateHtml(it)}${window.nutRow?nutRow(it):""}</div>
+        ${proseHtml(it)}${window.nutRow?nutRow(it):""}</div>
       </details>`; };
 let GR=[];
 const DG={Y:"Seeds survive in people",L:"Seeds likely to survive in people",A:"Seeds survive in animals",Z:"Seeds are empty shells",I:"Seeds pass whole, sprouting untested",N:"No study found"};
@@ -1672,9 +1788,9 @@ side.addEventListener("mouseover",e=>{
 side.addEventListener("mouseleave",()=>hideTip());
 side.addEventListener("mousedown",()=>hideTip());
 function hideTip(){ tip.style.display="none"; tipEl=null; }
-$("list").addEventListener("mouseover",e=>{const s=e.target.closest&&e.target.closest(".rate span[data-i]"); if(s){ if(s!==tipEl) showTip(s); } else if(tipEl) hideTip();});
+$("list").addEventListener("mouseover",e=>{const s=e.target.closest&&e.target.closest(".rate span[data-i],.fdesc span[data-i]"); if(s){ if(s!==tipEl) showTip(s); } else if(tipEl) hideTip();});
 $("list").addEventListener("mouseleave",hideTip);
-$("list").addEventListener("click",e=>{const s=e.target.closest(".rate span[data-i]"); if(s){ s===tipEl&&tip.style.display==="block"&&e.detail===0?hideTip():showTip(s); }});
+$("list").addEventListener("click",e=>{const s=e.target.closest(".rate span[data-i],.fdesc span[data-i]"); if(s){ s===tipEl&&tip.style.display==="block"&&e.detail===0?hideTip():showTip(s); }});
 window.addEventListener("scroll",()=>{ if(tipEl) hideTip(); },true);
 // ---------- header panels, folding boxes ----------
 // Back and Forward between the boxes: every box opened is remembered in order, with where it was scrolled to.
@@ -1897,7 +2013,7 @@ render();
 .nbar .t100{background:var(--go);width:3px}
 .nutp .nsub{margin:8px 0 2px}
 .nutp .nsub>label>span:first-child{color:var(--ink)}
-#key .hbtns .hbtn{font-size:14.5px!important;padding:7px 12px!important}
+#key .hbtns .hbtn{padding:7px 9px!important}
 
 .nsp{margin:4px 0 8px}.nsp>summary{cursor:pointer;color:var(--accent)}
 
@@ -2032,6 +2148,15 @@ function seasonOf(it) {
   var ms = []; for (var m = 0; m < 12; m++) if (s[0] >> m & 1) ms.push(m);
   return { n: ms.length, ms: ms, hemi: s[2], kind: kind };
 }
+var MONTHS_L = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// "fruits from July to September north of the equator", for the paragraph on each food.
+function seasonProse(se) {
+  var v = se.kind === "fl" ? "flowers" : se.kind === "mu" ? "comes up" : "fruits";
+  if (se.n === 12) return v + " all year";
+  var ms = se.ms, has = function (m) { return ms.indexOf((m + 12) % 12) >= 0; }, out = [];
+  ms.forEach(function (m) { if (has(m - 1)) return; var e = m; while (has(e + 1) && (e + 1) % 12 !== m) e++; out.push(e === m ? "in " + MONTHS_L[m] : "from " + MONTHS_L[m] + " to " + MONTHS_L[e % 12]); });
+  return v + " " + (out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out[0]) + (se.hemi === "S" ? " south of the equator" : " north of the equator");
+}
 function monthText(ms) {   // runs of months: "Jul to Sep", "Nov to Feb" across the new year, "Feb to Aug, Oct to Nov"
   if (ms.length === 12) return "all year";
   var has = function (m) { return ms.indexOf((m + 12) % 12) >= 0; }, out = [];
@@ -2058,6 +2183,7 @@ items.forEach(function (it) {
   else w.push("energy not on record (0)");
   var f = FEED_NEED.map(function (n, i) { return find ? (i === 0 && pts >= 1 ? 2 : 1) : pts >= n[0] ? 3 : pts >= n[1] ? 2 : 1; });
   it.rt = av + it.rt[1] + f.join("") + it.rt[6];
+  it.fwx = { S: S, find: find, dry: dry, meal: meal, kc: kc, kcT: kc !== undefined ? fmt(kc) : "", seT: se && se.n ? seasonProse(se) : "" };
   it.fw = "<b>" + (pts < 0 ? "\u2212" + -pts : pts) + " of 7 points:</b> " + w.join("; ") + "." + (find ? " It has to be found (washed up, dropped or already dead), so it is set no higher than possible for one person." : "");
 });
 // ---------- what the plant hazard notes name ----------
@@ -2692,8 +2818,8 @@ document.addEventListener("mouseout", function (e) {
 // The verdict box beside each food: hovering shows the reason written for that food.
 document.addEventListener("mouseover", function (e) {
   var pl = e.target.closest && e.target.closest(".row > summary > .pill"); if (!pl || pl.dataset.tip) return;
-  var row = pl.closest(".row"), note = row.querySelector(".note"), dg = row.querySelector(".dg"), k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
-  var why = ((note && note.textContent.trim()) || "") + (dg ? " " + dg.textContent.trim() : "");
+  var row = pl.closest(".row"), fi = items[+row.dataset.f] || {}, k = (pl.className.match(/\b[ESQX]\b/) || [""])[0];
+  var why = ((fi.note || "").trim() + (fi.dg ? " Swallowed seeds: " + (fi.dg === "N" ? "no study found on whether they survive digestion." : fi.dgt) : "")).trim();
   if (!why && typeof TILETIP !== "undefined" && TILETIP[k]) why = TILETIP[k];
   pl.dataset.tip = pl.textContent.trim() + "|" + esc_(why || "No reason is written for this food.");
 }, true);
@@ -2734,8 +2860,13 @@ function keyHost() {
   var h = document.getElementById("mapKeys");
   if (!h) { h = document.createElement("div"); h.id = "mapKeys"; h.style.cssText = "position:absolute;left:12px;bottom:56px;z-index:6;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;pointer-events:none"; document.getElementById("map").parentNode.appendChild(h);
     var st = document.createElement("style"); st.textContent = "#mapKeys>div{pointer-events:auto}"; document.head.appendChild(st);
-    var fitK = function () { var k = document.getElementById("key"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60; h.style.maxHeight = Math.max(110, window.innerHeight - 56 - top - 10) + "px"; };
-    window.addEventListener("resize", fitK); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
+    var fitK = function () { var k = document.getElementById("key"), sq = document.getElementById("sqbox"), top = k && window.innerWidth > 1100 ? k.getBoundingClientRect().bottom : 60;
+      var wide = window.innerWidth > 1100, bot = sq && wide ? sq.offsetHeight + 12 + 8 : 56, room = window.innerHeight - bot - top - 10;
+      // Too little room above the Map layers box: the key boxes sit beside it instead.
+      if (sq && wide && room < 220) { var tb = document.getElementById("topbtns"), tt = tb ? tb.getBoundingClientRect().bottom + 10 : 170;
+        h.style.left = (sq.offsetLeft + sq.offsetWidth + 10) + "px"; h.style.bottom = "12px"; h.style.maxHeight = Math.max(110, window.innerHeight - 12 - tt) + "px"; }
+      else { h.style.left = "12px"; h.style.bottom = bot + "px"; h.style.maxHeight = Math.max(110, room) + "px"; } };
+    window.addEventListener("resize", fitK); if (window.ResizeObserver && document.getElementById("sqbox")) new ResizeObserver(fitK).observe(document.getElementById("sqbox")); document.addEventListener("click", function () { setTimeout(fitK, 40); }); fitK();
     var st2 = document.createElement("style");
     st2.textContent = "#mapKeys .kki,#mapKeys .kkw{cursor:grab;user-select:none;-webkit-user-select:none}#mapKeys .kkh{cursor:grab;user-select:none;-webkit-user-select:none}" +
       "#mapKeys .kgrip{flex:none;color:#7f8a99;font-size:13px;line-height:1;cursor:grab}#mapKeys .kdrag{opacity:.55;outline:1px dashed #8fc0dd;outline-offset:2px}";
@@ -2851,7 +2982,7 @@ function restackKeys() {
   }
   // A switch for the world layer, in the Basemap and globe box.
   var lw = document.getElementById("legwrap");
-  if (lw) { var l = document.createElement("label"); l.id = "zoneSw"; l.style.cssText = "display:flex;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; lw.parentNode.insertBefore(l, lw.nextSibling);
+  if (lw) { var l = document.createElement("label"); l.id = "zoneSw"; l.style.cssText = "display:flex;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px;cursor:pointer"; l.innerHTML = '<input type="checkbox" id="zoneAll"> Plant hardiness zones'; l.dataset.tip = "Hardiness zones|Colours the land by how cold its coldest winter night gets. The key that opens at the bottom left lets you switch each zone on or off. Each food with a known range has a button that shows only its own zones."; var mnote = document.getElementById("mapnote"); (mnote || lw).after(l);
     document.getElementById("zoneAll").addEventListener("change", function () { on = this.checked; if (on) foods = []; show(); }); }
   key._layers = function () { return ["zones"]; };
   kSortable(key, ".kki", null, function (rows) { var ord = rows.map(function (r) { return r.dataset.k; }); foods.sort(function (a, b) { return ord.indexOf(a.b) - ord.indexOf(b.b); }); paintKey(); });
@@ -2870,6 +3001,13 @@ function restackKeys() {
     if (foods.some(function (f) { return f.b === b.dataset.b; })) foods = foods.filter(function (f) { return f.b !== b.dataset.b; }); else foods.push({ b: b.dataset.b, n: b.dataset.n, ci: freeCol() });
     show();
   }, true);
+  window.zoneProse = function (it) {
+    var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
+    var ann = /annual/i.test(z[2]) && !/perennial/i.test(z[2]);
+    var zt = "hardiness zones " + z[0] + (z[3] === "k" ? " and warmer" : z[1] > z[0] ? "\u2013" + z[1] : "");
+    return (ann ? "An annual, it can be propagated in " : "It lives through the winter in ") + '<span class="zt" data-tip="Hardiness zones|Where the coldest winter night lets this plant live through the winter.' + (ann ? " It is an annual, which lives one season, so these are the zones it can be propagated in." : "") + '">' + zt + "</span>." +
+      '<button class="mapb zoneb" type="button" data-b="' + esc_(b) + '" data-n="' + esc_(it.n) + '" data-tip="Zones on the map|Shades the places whose coldest winter night falls in this plant&#39;s zones.">Show these zones</button>';
+  };
   window.zoneRow = function (it) {
     var b = binom(it.s), z = b && Z.f[b]; if (!z || "ABCDEFGHIJMN".indexOf(it.c) < 0) return "";
     var ann = /annual/i.test(z[2]) && !/perennial/i.test(z[2]);
@@ -3065,9 +3203,13 @@ var ms = $n("mapsub"); if (ms && N.guide) ms.insertAdjacentHTML("afterend", N.gu
   var fit = function () {
     document.querySelectorAll("#key h1, #info .hpanel > h2").forEach(fixH);
     var h1 = document.querySelector("#key h1"); if (h1) { var f = 30; h1.style.fontSize = f + "px"; while (f > 12 && h1.scrollWidth > h1.clientWidth) { f -= 0.5; h1.style.fontSize = f + "px"; } }
+    var hb = document.querySelectorAll("#key .hbtns .hbtn");
+    if (hb.length && hb[0].clientWidth) { var fs = 19; hb.forEach(function (b) { b.style.setProperty("font-size", fs + "px", "important"); });
+      while (fs > 11 && [].some.call(hb, function (b) { return b.scrollWidth > b.clientWidth; })) { fs -= 0.5; hb.forEach(function (b) { b.style.setProperty("font-size", fs + "px", "important"); }); } }
     var tbn = $n("topbtns"), inf = $n("info"); if (tbn && inf && window.innerWidth > 1100) inf.style.top = (tbn.offsetTop + tbn.offsetHeight + 8) + "px";
   };
   fit(); window.addEventListener("resize", fit); setTimeout(fit, 1500);
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('.tog[data-fold="key"]')) setTimeout(fit, 30); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   new MutationObserver(function () { document.querySelectorAll("#foodbox h2").forEach(function (e) { delete e.dataset.hfix; }); }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: false });
   // Open over Africa and Europe, not the Pacific.
