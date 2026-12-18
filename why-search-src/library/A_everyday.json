@@ -4676,25 +4676,1434 @@
       "id": "A010",
       "number": 10,
       "domain": "A",
-      "title": "Homeless encampments cleared or moved",
       "draft_number": 10,
-      "status": "stub"
+      "title": "Homeless encampments cleared or moved",
+      "status": "built",
+      "plain_summary": "A group of tents where homeless people were living is gone, or has moved to another spot. Reasons range from the city moving people into housing, to safety worries, big events, business pressure, and in some past cases unlawful destruction of people's belongings.",
+      "search_phrases": [
+        "why did the city clear the homeless camp by my school",
+        "where did the tents go",
+        "why are the homeless tents gone",
+        "homeless camp sweep near me",
+        "why are police moving homeless people",
+        "encampment sweep what happens",
+        "tent city cleared why",
+        "why did they take down tent city",
+        "where do homeless people go after a sweep",
+        "why is the homeless camp under the bridge gone",
+        "rough sleepers moved on why",
+        "why are rough sleepers' tents being removed",
+        "council cleared homeless tents",
+        "why are they kicking out the homeless",
+        "homeless people moved before olympics",
+        "why is the city throwing away homeless people's stuff",
+        "is it illegal to sleep outside",
+        "camping ban homeless",
+        "why are there fences where the tents were",
+        "homeless camp eviction notice",
+        "why did the cops clear the unhoused camp",
+        "encampment clearance park",
+        "why are bylaw officers removing tents",
+        "did the city bus the homeless out of town",
+        "why is downtown suddenly clean no tents"
+      ],
+      "actors": [
+        "city government",
+        "county or regional government",
+        "state or provincial governor and agencies",
+        "police department",
+        "parks or public works department",
+        "transport agency",
+        "homeless services nonprofit",
+        "business improvement district",
+        "court",
+        "ombudsman or justice department",
+        "national legislature"
+      ],
+      "typical_branches": [
+        "executive",
+        "police-prosecution",
+        "judicial",
+        "legislative",
+        "agency-regulator"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A010-r1",
+          "short": "Moving camp residents into housing or shelter",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The city is closing the camp because it has housing or shelter places ready and is moving the people who lived there into them.",
+          "how_it_works": "In this approach, outreach workers visit a camp first and match people to a place to stay before the site is closed. In Houston, a city and county program calls this decommissioning through housing. When the Chartres camp closed in February 2023, 38 people went to a new Navigation Center and six went straight to housing. Police there issued closure notices and a transit agency gave rides to the center.",
+          "cases": [
+            {
+              "name": "Chartres encampment decommissioning, Houston",
+              "year": 2023,
+              "country": "USA",
+              "place": "Houston, Texas",
+              "lat": 29.7589,
+              "lon": -95.3677,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city and county homelessness program with a nonprofit coalition",
+              "what_happened": "The Coalition for the Homeless led the closing of the Chartres encampment for the City of Houston and Harris County. 38 people moved to a new Navigation Center and six others went directly to housing. The coalition said the goal was 'to not merely displace encampment residents but to holistically respond by moving them into housing.'",
+              "outcome": "encampment decommissioned; 38 people went to the Navigation Center and six directly to housing",
+              "source_title": "CFTH leads partners of The Way Home to decommission 'Chartres' encampment",
+              "source_url": "https://www.cfthhouston.org/chartres-encampment",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Outreach workers visited the camp for days or weeks before it closed",
+            "People left in vans or buses to a named shelter or housing site",
+            "The city announced how many people were housed, not only that the site was cleared",
+            "Notices posted ahead of time gave a closing date and a phone number for help"
+          ]
+        },
+        {
+          "id": "A010-r2",
+          "short": "Health and safety risks at the site",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Officials are clearing the camp because they say it is a health or safety risk for the people in it or for people nearby.",
+          "how_it_works": "Governments often point to safety when tents are beside freeways, waterways or other risky spots. In July 2024 California's governor ordered state agencies, including state parks and the transportation department, to prioritize clearing camps that pose safety risks. The order tells officials to give advance notice, connect people to local services and store belongings for at least 60 days. Cities and counties were urged, not required, to do the same.",
+          "cases": [
+            {
+              "name": "California governor's executive order on encampments",
+              "year": 2024,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "executive",
+              "actor_type": "state governor and state agencies",
+              "what_happened": "On July 25, 2024 the governor ordered state agencies to prioritize clearing encampments that pose safety risks, such as those along waterways. Officials should give advance notice, connect people to services and store belongings for at least 60 days. The order followed a US Supreme Court ruling that let cities enforce bans on sleeping outside.",
+              "outcome": "executive order issued; the decision to remove encampments on local land 'remains in local hands'",
+              "source_title": "Newsom issues order directing California agencies how to remove homeless encampments (AP via PBS News)",
+              "source_url": "https://www.pbs.org/newshour/nation/newsom-issues-order-directing-california-agencies-how-to-remove-homeless-encampments",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The camp was beside a freeway, river, rail line or under a bridge",
+            "Notices mention fire, flooding, traffic or sanitation",
+            "Notices were posted days ahead and say where belongings will be stored",
+            "The land belongs to a state agency such as a parks or transport department"
+          ]
+        },
+        {
+          "id": "A010-r3",
+          "short": "Public body wants the land for a project",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "CAN",
+              "status": "An Ontario court declared a regional bylaw inoperative as far as it stopped encampment residents living on the site while homeless numbers exceed accessible shelter beds (2023)",
+              "source_url": "https://www.cbc.ca/lite/story/1.6729433"
+            }
+          ],
+          "reason": "The owner of the land, often a city or region, wants to clear the camp because it plans to build on or use the site.",
+          "how_it_works": "Camps often form on empty public lots that are waiting for a project. When the project gets close, the owner asks people to leave and may go to court. In Kitchener, Ontario, the Region of Waterloo said a lot with a camp that peaked at about 50 tents would soon become a transit hub. A judge refused the eviction in 2023 because there was not enough shelter space, so having a plan for the land was not enough.",
+          "cases": [
+            {
+              "name": "Region of Waterloo v. Persons Unknown (100 Victoria Street encampment)",
+              "year": 2023,
+              "country": "CAN",
+              "place": "100 Victoria St., Kitchener, Ontario",
+              "lat": 43.4549,
+              "lon": -80.4946,
+              "place_precision": "address",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "regional government and provincial superior court",
+              "what_happened": "The Region of Waterloo asked a court for an order to remove tents from a lot it owns in downtown Kitchener, where a camp peaked at about 50 tents in summer 2022. The Region had said the property would soon be developed into a transit hub. The judge found that removing residents would violate their rights to life, liberty and security of the person, given the lack of shelter space.",
+              "outcome": "the judge declared the bylaw 'inoperative insofar, and only insofar, as it applies to prevent the residents' from living at the encampment when homeless numbers exceed accessible shelter beds",
+              "source_title": "Court rules Region of Waterloo can't evict people from encampment due to lack of shelter space (CBC News)",
+              "source_url": "https://www.cbc.ca/lite/story/1.6729433",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Fencing or construction signs go up soon after the tents are gone",
+            "The site appears in city plans for a station, road, park upgrade or building",
+            "The landowner, not the police, posted the notices",
+            "A court case names the lot and the planned project"
+          ]
+        },
+        {
+          "id": "A010-r4",
+          "short": "New laws or rulings let cities punish camping",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "USA",
+              "status": "Legal: the US Supreme Court held in 2024 that enforcing general laws on camping on public property is not cruel and unusual punishment",
+              "source_url": "https://supreme.justia.com/cases/federal/us/603/23-175"
+            },
+            {
+              "country": "CAN",
+              "status": "Limited: an Ontario court blocked an eviction in 2023 because homeless numbers exceeded accessible shelter beds",
+              "source_url": "https://www.cbc.ca/lite/story/1.6729433"
+            },
+            {
+              "country": "GBR",
+              "status": "The Vagrancy Act, which made rough sleeping a crime, was repealed with effect from 29 June 2026; powers against antisocial behaviour remain",
+              "source_url": "https://www.gov.uk/government/news/rough-sleeping-no-longer-a-crime-as-vagrancy-act-repealed"
+            },
+            {
+              "country": "HUN",
+              "status": "A 2010-2011 law made sleeping in public spaces a misdemeanour; the Constitutional Court later annulled the provisions criminalizing habitual living in public spaces (reported 2012)",
+              "source_url": "https://news.un.org/en/node/428032"
+            }
+          ],
+          "reason": "Officials are clearing camps now because a court ruling or new law gives them clear power to fine or arrest people for camping in public.",
+          "how_it_works": "Cities hold back when courts might strike down their camping rules, and act once the rules are confirmed. Grants Pass, Oregon bans camping on public property, with fines first and up to 30 days in jail for people who break a later order. On June 28, 2024 the US Supreme Court ruled 6-3 that enforcing such laws is not cruel and unusual punishment. Weeks later California's governor ordered state agencies to clear camps. The rules differ by country: an Ontario court blocked an eviction in 2023, and England repealed its law against rough sleeping in 2026.",
+          "cases": [
+            {
+              "name": "City of Grants Pass v. Johnson",
+              "year": 2024,
+              "country": "USA",
+              "place": "Grants Pass, Oregon",
+              "lat": 42.4394,
+              "lon": -123.3272,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city government and national supreme court",
+              "what_happened": "Grants Pass bars camping on public property. It gives limited fines for first offences, an order barring repeat offenders from parks, and up to 30 days in jail for breaking that order. The Supreme Court decided 6-3 for the city on June 28, 2024.",
+              "outcome": "the Court held that 'the enforcement of generally applicable laws regulating camping on public property does not constitute' cruel and unusual punishment",
+              "source_title": "City of Grants Pass v. Johnson, 603 U.S. ___ (2024)",
+              "source_url": "https://supreme.justia.com/cases/federal/us/603/23-175",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Clearings in many cities started soon after a major court ruling or new law",
+            "Officials quote the ruling or law when they announce the clearing",
+            "Notices cite a camping ordinance and list fines or jail time",
+            "Leaders in several places announce similar plans within weeks of each other"
+          ]
+        },
+        {
+          "id": "A010-r5",
+          "short": "Tidying up before a big event (alleged)",
+          "band": 2,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The city wants streets near a big event to look orderly and be inside a security zone, so camps there are cleared before visitors arrive.",
+          "how_it_works": "Big events bring cameras, world leaders and security perimeters, and camps near the venues get moved first. Before the Paris 2024 Olympics, a coalition of more than 100 groups counted 260 eviction operations between April 2023 and September 2024, up 41% from the same period in 2021-2022, with 19,526 people moved. The regional prefect said evictions had not risen because of the Games. In San Francisco, camps around the APEC summit were cleared in November 2023 and the city said it was not opening special shelter space for the event.",
+          "cases": [
+            {
+              "name": "Evictions from informal housing before the Paris 2024 Olympics",
+              "year": 2024,
+              "country": "FRA",
+              "place": "Paris region, France",
+              "lat": 48.8535,
+              "lon": 2.3484,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "state prefecture; coalition of community groups",
+              "what_happened": "A coalition of more than 100 community groups led by Le Revers de la Medaille reported that 19,526 people were evicted from informal housing between April 2023 and September 2024, including over 4,500 minors, in 260 operations. The groups called it 'social cleansing'. Some people were evicted more than once, so the figure may count people twice.",
+              "outcome": "allegation by the groups; the Ile-de-France prefect said eviction rates had not increased because of the Olympics and that everyone displaced was offered alternative housing",
+              "source_title": "The Paris Olympics displaced nearly 20,000 people, local associations say (AP via ABC News)",
+              "source_url": "https://abcnews.go.com/International/wireStory/paris-olympics-displaced-20000-people-local-associations-115476251",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Encampments cleared around the APEC summit, San Francisco",
+              "year": 2023,
+              "country": "USA",
+              "place": "San Francisco, California",
+              "lat": 37.7879,
+              "lon": -122.4075,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city government",
+              "what_happened": "San Francisco cleared encampments in neighborhoods around the APEC summit. A man living near Market Street said he was moved for the third time and his belongings were taken on a truck and could not be found. The city's homelessness department said it was not opening special shelter capacity for APEC and pointed to about 300 extra beds expected in November and December.",
+              "outcome": "news report; no legal finding. The Coalition on Homelessness asked for more beds for people displaced from the security zone",
+              "source_title": "San Francisco attempts to clear homeless from areas near APEC Summit, straining shelter system (CBS News Bay Area)",
+              "source_url": "https://www.cbsnews.com/amp/sanfrancisco/news/san-francisco-attempts-to-clear-homeless-from-areas-near-apec-summit-straining-shelter-system",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A summit, games or championship is coming to town within weeks",
+            "Only the streets near venues, hotels and security fences are cleared",
+            "Tents come back to the same streets after the event ends",
+            "No new shelter or housing was opened along with the clearing"
+          ]
+        },
+        {
+          "id": "A010-r6",
+          "short": "Business districts pushing to clear sidewalks",
+          "band": 2,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Local business groups want homeless people away from shops and customers, and they use their money and influence to get camps removed.",
+          "how_it_works": "Business improvement districts (BIDs) collect fees from property owners in an area and spend them on services there. A 2018 report from a UC Berkeley law clinic found that California BIDs increasingly use policy advocacy and policing practices to exclude homeless people from public space. The report said BIDs collect and spend hundreds of millions of dollars a year, some of it from publicly owned property, with little oversight, and that they sometimes violate California law.",
+          "cases": [
+            {
+              "name": "'Homeless Exclusion Districts' report on California business improvement districts",
+              "year": 2018,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "business improvement districts; university law clinic",
+              "what_happened": "Berkeley Law's Policy Advocacy Clinic studied California BIDs for the Western Regional Advocacy Project. It found BIDs increasingly target homeless people through policy advocacy and policing practices, have grown with little oversight, and sometimes violate California law.",
+              "outcome": "report published (research finding, no legal action)",
+              "source_title": "Study details how business districts target homeless people",
+              "source_url": "https://phys.org/news/2018-10-business-districts-homeless-people.html",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The camp was on a shopping street or downtown block with its own district 'ambassadors' or private patrols",
+            "A business association spoke at council meetings or sent letters asking for removal",
+            "Clearings happen mostly in commercial areas, not on quiet side streets",
+            "District staff, not city workers, tell people to move"
+          ]
+        },
+        {
+          "id": "A010-r7",
+          "short": "Getting people out of sight fast, without enough shelter",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "HUN",
+              "status": "Constitutional Court annulled the provisions that criminalized habitual living in public spaces (reported 2012)",
+              "source_url": "https://news.un.org/en/node/428032"
+            }
+          ],
+          "reason": "Officials want the tents gone quickly because of public pressure, even when there is nowhere for everyone to go.",
+          "how_it_works": "A clearing can be lawful and still leave people worse off when speed comes first. Toronto's Ombudsman found the city treated clearing three park camps in summer 2021 as a top priority without evidence of urgency. Hungary made sleeping in public a misdemeanour in 2010-2011 while its government admitted the capital had too few shelters: about 8,000 homeless people in Budapest and 5,500 public shelter places. A 2023 modelling study in JAMA estimated that repeatedly moving unsheltered people who inject drugs could add 974 to 2,175 overdose deaths per 10,000 people over 10 years.",
+          "cases": [
+            {
+              "name": "Toronto Ombudsman investigation of 2021 park encampment clearings",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Toronto, Ontario (Trinity Bellwoods, Alexandra and Lamport Stadium parks)",
+              "lat": 43.6535,
+              "lon": -79.3839,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "agency-regulator",
+              "actor_type": "city government; city ombudsman",
+              "what_happened": "Toronto cleared encampments in Trinity Bellwoods, Alexandra and Lamport Stadium parks in summer 2021. The Ombudsman's report of March 24, 2023 said the City treated the clearings as a top priority without evidence of urgency and showed 'insufficient regard' for the people moved out.",
+              "outcome": "the Ombudsman found 'significant unfairness' and made 31 recommendations across an interim and a final report",
+              "source_title": "Toronto's Ombudsman Says City Chose Speed Over People in Clearing Encampments",
+              "source_url": "https://www.ombudsmantoronto.ca/news/torontos-ombudsman-says-city-chose-speed-over-people-in-clearing-encampments/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Hungary's law against sleeping in public spaces",
+              "year": 2012,
+              "country": "HUN",
+              "place": "Hungary",
+              "lat": 47.1818,
+              "lon": 19.5061,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "national legislature; constitutional court",
+              "what_happened": "A law passed in 2010-2011 made sleeping in public spaces a misdemeanour punishable with incarceration or a fine and let local authorities confiscate homeless people's property. UN experts said it could affect over 30,000 homeless people. About 8,000 lived in Budapest, which had 5,500 public shelter places.",
+              "outcome": "the Constitutional Court annulled the provisions criminalizing habitual living in public spaces; UN experts called the law 'an infringement on the basic rights of homeless persons'",
+              "source_title": "UN experts urge Hungary to reverse law criminalizing homelessness",
+              "source_url": "https://news.un.org/en/node/428032",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The clearing came soon after news coverage or complaints, with little notice",
+            "Officials did not say where people could go, or shelters were already full",
+            "The same people set up again a few blocks away within days",
+            "Tents and belongings were thrown away instead of stored"
+          ]
+        },
+        {
+          "id": "A010-r8",
+          "short": "Skipping legal steps and destroying belongings",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "City workers want a sidewalk cleared fast and treat people's belongings as trash, which a court has found breaks the constitution.",
+          "how_it_works": "A city may remove things left on a sidewalk, but it cannot grab and destroy property that still belongs to someone without a fair process. In Los Angeles, city workers destroyed carts and shelters on Skid Row in 2011 while their owners were showering, eating or in court. The owners sued, and the case was caught through their own testimony that they had told officials the property was not abandoned. The court order requires the city to keep seized property for 90 days unless it is an immediate threat.",
+          "cases": [
+            {
+              "name": "Lavan v. City of Los Angeles",
+              "year": 2012,
+              "country": "USA",
+              "place": "Skid Row, Los Angeles, California",
+              "lat": 34.0441,
+              "lon": -118.2439,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city government; federal appeals court",
+              "what_happened": "Nine homeless people on Skid Row sued after city employees seized and immediately destroyed their mobile shelters and carts between February 6 and March 17, 2011, while they were briefly away. Lost items included ID papers, birth certificates, medications, phones and sleeping bags. The city relied on a code section that bars leaving property on sidewalks.",
+              "outcome": "on September 5, 2012 the Ninth Circuit affirmed the preliminary injunction and held that the Fourth and Fourteenth Amendments protect homeless persons from 'government seizure and summary destruction of their unabandoned' property",
+              "source_title": "Lavan v. City of Los Angeles (9th Cir. 2012)",
+              "source_url": "https://caselaw.findlaw.com/us-9th-circuit/1611251.html",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Belongings went straight into a garbage truck with no tags or storage notice",
+            "The clearing happened while owners were away for a short time",
+            "No notice was posted beforehand",
+            "People lost ID papers or medicine and were given no place to collect them"
+          ],
+          "rules_out": [
+            "A posted notice with a storage address and a set number of days points to a lawful process",
+            "A court order or settlement naming the city confirms an unlawful one"
+          ]
+        },
+        {
+          "id": "A010-r9",
+          "short": "Police stops and arrests to push people out (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect police use stops, tickets and arrests without legal grounds to drive homeless people out of an area.",
+          "how_it_works": "The suspicion is that police use their powers on people for being homeless, not for a real offence. In June 2024 the US Justice Department said it had reasonable cause to believe Phoenix and its police 'unlawfully detain, cite, and arrest people experiencing homelessness and unlawfully dispose of their belongings.' In May 2025 the department closed the investigation and retracted those findings. No court ruled on them, so the claim stays unproven.",
+          "cases": [
+            {
+              "name": "US Justice Department investigation of Phoenix and the Phoenix Police Department",
+              "year": 2024,
+              "country": "USA",
+              "place": "Phoenix, Arizona",
+              "lat": 33.4484,
+              "lon": -112.0741,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "city police department; national justice department",
+              "what_happened": "After an investigation opened on August 5, 2021, the Justice Department announced on June 13, 2024 that Phoenix and its police 'unlawfully detain, cite, and arrest people experiencing homelessness and unlawfully dispose of their belongings.' On May 21, 2025 the department's Civil Rights Division said it would close the investigation and retract the findings.",
+              "outcome": "the department found 'reasonable cause to believe' there was 'a pattern or practice' of violations (2024); it later closed the investigation and retracted the findings (2025)",
+              "source_title": "Justice Department Finds Civil Rights Violations by Phoenix Police Department and City of Phoenix (archived); retraction: https://www.justice.gov/opa/pr/us-department-justices-civil-rights-division-dismisses-biden-era-police-investigations-and",
+              "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-finds-civil-rights-violations-phoenix-police-department-and-city-phoenix",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Police wake or stop people who are only sleeping or sitting",
+            "Many tickets for minor things like trespass or blocking a sidewalk in one area",
+            "Belongings are taken during the stop and not returned",
+            "People say they were told to leave the area or be arrested"
+          ],
+          "rules_out": [
+            "Confirmed by: a court ruling, consent decree or standing government finding that names the practice",
+            "Ruled out or weakened by: arrest records showing real offences, body-camera footage, or findings that are withdrawn, as happened in Phoenix"
+          ]
+        },
+        {
+          "id": "A010-r10",
+          "short": "Sending homeless people out of town (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect a city clears camps and offers one-way tickets so that homeless people become another town's responsibility.",
+          "how_it_works": "Cities do run programs that pay for a bus or plane ticket to another place, usually where the person has family. A Guardian investigation built a database of more than 34,000 such trips from about 15 programs. Most programs were described as voluntary, and some people found stability. But San Francisco could follow up with only three people from 2010 to 2015, and Key West required people to sign an agreement not to seek homeless services there if they came back. A ticket program is documented; a plan to empty a city of homeless people is not proven.",
+          "cases": [
+            {
+              "name": "Guardian 'Bussed Out' investigation of homeless relocation programs",
+              "year": 2017,
+              "country": "USA",
+              "place": "United States (programs in New York, San Francisco, Key West and other cities)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city relocation programs; newspaper investigation",
+              "what_happened": "Reporters spent about 18 months and filed dozens of public records requests to build a database of more than 34,000 bus trips or flights taken by homeless people. Key West required people to sign an agreement not to seek homeless services there if they returned; an official said this prevents a 'revolving-door travel agency.' Some travellers found stability and others became homeless at their destination or came back.",
+              "outcome": "investigation published; no legal finding. Most programs were described as voluntary",
+              "source_title": "Bussed Out: How Cities Are Giving Thousands of Homeless People One-Way Bus Tickets to Leave Town (Democracy Now! interview with the Guardian reporter)",
+              "source_url": "https://www.democracynow.org/2017/12/28/bussed_out_how_cities_are_giving",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "People from the camp say they were offered a bus ticket instead of a shelter bed",
+            "The city reports how many people left town, not what happened to them after",
+            "Taking a ticket comes with a rule about not coming back or not using local services",
+            "Nobody checks that a relative or home is waiting at the other end"
+          ],
+          "rules_out": [
+            "Points toward it: written rules that bar people who take a ticket from local services, or tickets given with no check on the destination",
+            "Points away from it: the program is voluntary, staff confirm a family member or home at the destination, and the city follows up and publishes results",
+            "A clearing with no ticket offers at all rules this reason out for that camp"
+          ]
+        }
+      ],
+      "related": [],
+      "effects": [
+        {
+          "effect": "People who are moved again and again can lose contact with health care, and a modelling study estimates more deaths.",
+          "how_it_works": "A study in JAMA modelled 23 US cities over 10 years. Compared with no displacement, continual involuntary displacement of unsheltered people who inject drugs was estimated to cause 974 to 2,175 more overdose deaths and 611 to 1,360 more hospitalizations per 10,000 people, and 3,140 to 8,812 fewer people starting medication for opioid use disorder.",
+          "cases": [
+            {
+              "name": "JAMA modelling study of involuntary displacement in 23 US cities",
+              "year": 2023,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university and public health researchers",
+              "what_happened": "Researchers simulated 10 years in 23 US cities. They estimated displacement could account for 15.6% to 24.4% of additional deaths among unsheltered people who inject drugs.",
+              "outcome": "peer-reviewed study published; it concluded displacement 'may substantially increase drug-related morbidity and mortality' (a model, not a count of actual deaths)",
+              "source_title": "Population-Level Health Effects of Involuntary Displacement of People Experiencing Unsheltered Homelessness Who Inject Drugs in US Cities (JAMA 2023)",
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10087093",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "A011",
       "number": 11,
       "domain": "A",
-      "title": "Bus routes cut or fares raised",
       "draft_number": 11,
-      "status": "stub"
+      "title": "Bus routes cut or fares raised",
+      "status": "built",
+      "plain_summary": "Your bus route was cut, runs less often, or the fare went up again. The reasons range from budget gaps and network redesigns to political choices, weak competition and, in a few past cases, broken laws.",
+      "search_phrases": [
+        "why did they cut my bus route",
+        "why did the bus fare go up again",
+        "why is the bus so expensive now",
+        "why are bus fares going up",
+        "why are they getting rid of my bus",
+        "why is my bus cancelled all the time",
+        "why did my bus stop get removed",
+        "why does the bus only come once an hour now",
+        "bus route axed why",
+        "bus service withdrawn in my town",
+        "why are there no buses in my village",
+        "why is there no bus on sundays anymore",
+        "bus fare hike reason",
+        "transit cuts explained",
+        "who decides bus fares",
+        "who decides which bus routes get cut",
+        "why are buses so bad where i live",
+        "why is public transport getting worse",
+        "why is the school bus pass more expensive",
+        "my bus got scrapped how do i get to school",
+        "why is the bus free in some countries but not here",
+        "why do they keep cutting buses but building roads",
+        "bus company dropped our route",
+        "are they cutting buses on purpose",
+        "why is the bus pass price going up",
+        "why is transit broke"
+      ],
+      "actors": [
+        "transit agency or authority",
+        "private bus company",
+        "city or regional council",
+        "state or national government",
+        "transport ministry",
+        "competition regulator",
+        "civil-rights regulator",
+        "court",
+        "rider or community group",
+        "bus and fuel suppliers"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "legislative",
+        "judicial"
+      ],
+      "typical_levels": [
+        "school-special district",
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A011-r1",
+          "short": "Costs outgrew fares and funding",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The bus system costs more to run than it takes in from fares and public funding, so the agency cuts routes or raises fares to close the gap.",
+          "how_it_works": "Fares pay only part of the cost of a bus system. The rest comes from public money. When that money does not keep up, the agency has to balance its budget another way. In Philadelphia, SEPTA faced a $213 million deficit in 2025 and announced a 21.5% fare rise and 20% service cuts, saying it was going ahead without new state funding. In England, bus journeys in the year to March 2025 were at 90% of pre-pandemic levels, and fares rose 7% while general prices rose 3%.",
+          "cases": [
+            {
+              "name": "SEPTA fare increase and service cuts",
+              "year": 2025,
+              "country": "USA",
+              "place": "Philadelphia, Pennsylvania",
+              "lat": 39.9527,
+              "lon": -75.1635,
+              "place_precision": "city",
+              "level": "school-special district",
+              "branch": "agency-regulator",
+              "actor_type": "regional transit authority",
+              "what_happened": "SEPTA said it had a $213 million budget deficit and was going ahead with cuts 'without the approval of new state funding'. It announced a 21.5% fare increase, taking the base bus fare to $2.90, and 20% service cuts that removed 32 bus routes, with 18 more routes listed to end on January 1.",
+              "outcome": "fare increase and service cuts announced by the agency (press release of August 28, 2025, later updated)",
+              "source_title": "SEPTA to Implement 21.5% Fare Increase & Regional Rail Service Cuts Effective Sept. 1 & 2",
+              "source_url": "https://wwww.septa.org/news/fare-increase-rr-service-cuts/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "England annual bus statistics, year ending March 2025",
+              "year": 2025,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national transport ministry statistics team",
+              "what_happened": "Official figures showed 3.7 billion bus journeys in England, against 4.1 billion before the pandemic (90%). Bus miles outside London were at 86% of the pre-pandemic level and down 28% since 2005. The bus fares index rose 7% in a year while consumer prices rose 3%.",
+              "outcome": "official statistics published; the report says 'bus fares have increased above inflation'",
+              "source_title": "Annual bus statistics: year ending March 2025 (revised)",
+              "source_url": "https://www.gov.uk/government/statistics/annual-bus-statistics-year-ending-march-2025/annual-bus-statistics-year-ending-march-2025",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The agency publishes a budget showing a deficit before the cuts",
+            "Cuts and fare rises are announced together across the whole system, not on one route",
+            "Officials say the cuts can be reversed if a state or national government approves more funding",
+            "Passenger numbers are still below what they were before 2020"
+          ]
+        },
+        {
+          "id": "A011-r2",
+          "short": "Buses moved to busier streets",
+          "band": 1,
+          "tone": "positive",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Planners redrew the whole network to put more buses where most people ride, and a few low-use routes or stops were dropped in the trade.",
+          "how_it_works": "A transit agency has a fixed number of bus hours. It can spread them thinly to cover every street, or concentrate them on main corridors so buses come often. Houston chose to shift hours toward ridership in 2015. The number of routes running every 15 minutes or better doubled at almost no extra operating cost, and less than half a percent of existing riders ended up more than a quarter mile from service. Total local ridership rose 11% from November 2014 to November 2015.",
+          "cases": [
+            {
+              "name": "Houston METRO bus network redesign",
+              "year": 2015,
+              "country": "USA",
+              "place": "Houston, Texas",
+              "lat": 29.7589,
+              "lon": -95.3677,
+              "place_precision": "city",
+              "level": "school-special district",
+              "branch": "agency-regulator",
+              "actor_type": "regional transit authority",
+              "what_happened": "METRO replaced a downtown-centered network, parts of which 'had not been rethought since the 1920s', with a grid of frequent routes on August 16, 2015. Frequent routes doubled and Sunday ridership jumped 30%, while less than half a percent of existing riders were moved beyond a quarter mile of service.",
+              "outcome": "new network approved by the METRO Board on February 11, 2015 and opened August 16, 2015; local bus ridership rose 4.3% within a few months",
+              "source_title": "METRO Bus Network Redesign, Houston (NACTO case study)",
+              "source_url": "https://nacto.org/case-study/metro-bus-network-redesign-houston/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many routes changed number or path on the same day",
+            "Your old route is gone but a nearby main street now has a bus every 15 minutes or better",
+            "The agency held public meetings and published a new network map",
+            "Weekend and midday service got better at the same time"
+          ]
+        },
+        {
+          "id": "A011-r3",
+          "short": "Leaders choose how much tax money buses get",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Fares and routes follow a political choice about how much tax money goes into buses and who controls them.",
+          "how_it_works": "Governments decide how much of the cost of a ride is paid by the rider and how much by taxes. Luxembourg made buses, trams and trains free on 1 March 2020 and pays for them from the general budget. Greater Manchester took control of its buses back from private companies in 2023 and capped adult fares at £2. Where leaders choose to put in less, fares rise or routes go.",
+          "cases": [
+            {
+              "name": "Luxembourg fare-free public transport",
+              "year": 2020,
+              "country": "LUX",
+              "place": "Luxembourg",
+              "lat": 49.8159,
+              "lon": 6.1297,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government",
+              "what_happened": "Luxembourg made buses, trams and second-class train travel free across the country from 1 March 2020. The government says the plan came from its 2018 coalition agreement, removes a barrier to using public transport and supports people on low incomes. The cost is paid from the general budget, meaning taxes.",
+              "outcome": "fare-free public transport in force since 1 March 2020; first-class train travel still charged",
+              "source_title": "Why did Luxembourg introduce fare-free public transport on 1st March 2020? (government FAQ)",
+              "source_url": "https://transports.public.lu/fr/support/faq/mobilite-gratuite-en.html",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Greater Manchester Bee Network bus franchising",
+              "year": 2023,
+              "country": "GBR",
+              "place": "Greater Manchester (Manchester)",
+              "lat": 53.4425,
+              "lon": -2.2325,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "executive",
+              "actor_type": "regional combined authority and mayor",
+              "what_happened": "Greater Manchester began planning its own bus services again in September 2023, after nearly 40 years in which private operators decided routes, timetables and fares. Adult fares were capped at £2. The authority said £438 million of a £1.07 billion government transport settlement was for buses.",
+              "outcome": "first franchised services launched September 2023, starting in Bolton, Wigan and parts of Salford and Bury, with the rest of the city-region due by January 2025",
+              "source_title": "Greater Manchester becomes first place in England to retake control of buses after 40 years of deregulation with historic Bee Network launch",
+              "source_url": "https://greatermanchester-ca.gov.uk/news/greater-manchester-becomes-first-place-in-england-to-retake-control-of-buses-after-40-years-of-deregulation-with-historic-bee-network-launch",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Nearby cities or countries with similar buses charge much less or nothing",
+            "Fares change right after an election or a new budget",
+            "Politicians argue in public about transit funding before the change",
+            "A fare cap has an end date set by the government"
+          ]
+        },
+        {
+          "id": "A011-r4",
+          "short": "Private bus firms face little competition",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A private bus company decides routes and fares for profit, and where it has no real rival it can charge more and run less.",
+          "how_it_works": "In most of Britain outside London, private companies have chosen which routes to run since the 1980s. The UK Competition Commission found in 2011 that many local markets had only one or two dominant operators and little head-to-head competition, which can result in 'higher fares, fewer services and lower quality services'. It put the yearly cost to passengers and taxpayers at £115 million to £305 million. It also found operators avoiding each other's core territories.",
+          "cases": [
+            {
+              "name": "Competition Commission local bus services market investigation",
+              "year": 2011,
+              "country": "GBR",
+              "place": "London, UK (Competition Commission; markets across Great Britain, with one finding on North-East England)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator",
+              "what_happened": "The Commission's final report of 20 December 2011 confirmed 'a lack of head-to-head competition between bus operators in many local markets'. It found two operators in parts of North-East England avoiding competition in each other's core territories. It estimated the yearly harm to consumers and taxpayers at £115 million to £305 million.",
+              "outcome": "adverse effect on competition found, leading to remedies",
+              "source_title": "Government response to the Competition Commission's report 'Local bus services market investigation' (March 2012)",
+              "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/31883/12-689-government-response-competition-commission-local-bus-services-investigation.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "One company runs nearly every bus in your town",
+            "The company says the route was 'not commercially viable'",
+            "The council says it has no power to keep the route unless it pays a subsidy",
+            "Fares on routes with no rival operator are higher than on routes with two"
+          ]
+        },
+        {
+          "id": "A011-r5",
+          "short": "Bus money moved to rail projects",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "The agency raised bus fares and held back bus service to free up money for rail lines used by better-off riders.",
+          "how_it_works": "One agency often runs both buses and trains and decides how to split its budget. In Los Angeles in 1994, bus riders sued after the transit authority decided to raise bus fares, limit bus passes and move bus money toward light rail and subway building. They said this discriminated against mostly minority, inner-city riders who depend on buses. A court blocked the fare rise before trial, and a 1996 settlement cut the monthly pass from $49 to $42 and froze fares through November 1998.",
+          "cases": [
+            {
+              "name": "Labor/Community Strategy Center v. Los Angeles County MTA",
+              "year": 1996,
+              "country": "USA",
+              "place": "Los Angeles, California",
+              "lat": 34.0537,
+              "lon": -118.2428,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "county transit authority",
+              "what_happened": "The Bus Riders Union and others sued in federal court on August 31, 1994, alleging the MTA's fare rise and shift of bus funding to rail discriminated against minority bus riders. On September 12, 1994 the court barred the fare rise pending trial. A consent decree of October 29, 1996 set an $11 weekly pass, a $42 monthly pass, a fare freeze and limits on crowding, and a Special Master later ordered 430 more buses.",
+              "outcome": "settled by consent decree shortly before trial; in 2006 the court found 'the MTA in substantial compliance with the Decree, and thus the Consent Decree expired'",
+              "source_title": "Case: Labor/Community Strategy Center v. Los Angeles County Metropolitan Transportation Authority (Civil Rights Litigation Clearinghouse)",
+              "source_url": "https://clearinghouse.net/case/12609/",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Bus fares go up in the same budget that funds a new rail line",
+            "Buses are crowded while new trains run half empty",
+            "Bus riders in the area are poorer on average than rail riders",
+            "Rider groups file a civil-rights complaint or lawsuit"
+          ]
+        },
+        {
+          "id": "A011-r6",
+          "short": "Bus companies secretly split up routes",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Two bus companies secretly agreed to stay off each other's routes, so each could run without a rival.",
+          "how_it_works": "When two companies compete on a route, riders get more buses and lower fares. If they agree to divide the routes instead, one company leaves and the other has the route to itself. In Leeds, the UK Office of Fair Trading found that Arriva and FirstGroup staff met privately and agreed to share routes. It came out through an anonymous letter, and the company that cooperated first paid no fine.",
+          "cases": [
+            {
+              "name": "Arriva and FirstGroup route-sharing agreement (OFT decision CA98/9/2002)",
+              "year": 2002,
+              "country": "GBR",
+              "place": "Leeds, West Yorkshire",
+              "lat": 53.7974,
+              "lon": -1.5438,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "bus companies",
+              "what_happened": "After an anonymous letter alleged route-swapping in Leeds, the Office of Fair Trading opened an investigation in July 2000. It found the two companies agreed to share routes between themselves. Arriva was told to pay £203,632 after a 36% reduction, and FirstGroup's £529,852 fine was waived because it cooperated first.",
+              "outcome": "the OFT found the companies broke competition law (infringement of the Chapter I prohibition, decision closed 5 February 2002)",
+              "source_title": "Bus route sharing 'broke law' (Huddersfield Examiner); OFT case page: Arriva plc and FirstGroup: market-sharing agreement for bus routes",
+              "source_url": "https://www.examiner.co.uk/news/west-yorkshire-news/bus-route-sharing-broke-law-5095721",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Two companies stop running on each other's routes at about the same time",
+            "A route that had two operators suddenly has one",
+            "Fares rise or buses get less frequent soon after the rival leaves",
+            "A competition regulator announces an investigation"
+          ]
+        },
+        {
+          "id": "A011-r7",
+          "short": "Civil-rights rules skipped in spending plans",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The agency steered money to a showcase project without meeting the civil-rights rules that protect minority and low-income riders.",
+          "how_it_works": "In the United States, transit agencies that take federal money must follow Title VI of the Civil Rights Act. In 2010 the Federal Transit Administration said a complaint against the Bay Area's BART over a planned airport rail link was 'well founded' and that BART was 'out of compliance'. It refused to give $70 million in stimulus money to the project. Regional planners were then expected to share the money among transit agencies, which the report said would help them keep service running and avoid fare increases.",
+          "cases": [
+            {
+              "name": "FTA withholds $70 million from BART's Oakland Airport Connector",
+              "year": 2010,
+              "country": "USA",
+              "place": "Oakland, California",
+              "lat": 37.8045,
+              "lon": -122.2714,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "regional rail agency",
+              "what_happened": "The advocacy group Public Advocates filed a Title VI complaint about BART's planned Oakland Airport Connector. FTA Administrator Peter Rogoff wrote on February 12, 2010 that the complaint was 'well founded' and rejected BART's plan to fix the problem because it could not be done by the September 30, 2010 deadline. The $70 million was expected to go to the region's transit agencies instead, including $17.5 million for San Francisco's Muni.",
+              "outcome": "the FTA administrator wrote he was 'not in a position to award the ARRA funds to BART while the agency remains out of compliance'",
+              "source_title": "FTA Won't Fund BART Airport Connector, $70 Million to Go to Transit Ops (Streetsblog San Francisco)",
+              "source_url": "https://sf.streetsblog.org/2010/02/12/fta-wont-fund-bart-airport-connector-70-million-to-go-to-transit-ops",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A big new project is funded while everyday bus service is cut",
+            "The agency cannot show a study of how the change affects minority and low-income riders",
+            "A rider or legal group files a civil-rights complaint with a national regulator",
+            "The regulator writes to the agency or holds back funding"
+          ]
+        },
+        {
+          "id": "A011-r8",
+          "short": "Service run down on purpose (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect officials or companies let bus service get worse on purpose, to help another interest or to justify handing it to someone else.",
+          "how_it_works": "This suspicion has a real case behind it, but a narrower one than the popular story. In 1951 a US appeals court upheld convictions of bus, tire and oil suppliers who put over nine million dollars into a company that controlled 46 transit systems in 45 cities, in return for it buying only their products. They were convicted of conspiring to monopolize those sales and acquitted on the other count, and the court did not rule on a plot to destroy public transport. In London in 2022, a magazine article alleged the national government had 'deliberately underfunded' the city's buses, with sixteen routes at risk; that is an allegation, not a finding.",
+          "cases": [
+            {
+              "name": "United States v. National City Lines, 186 F.2d 562 (7th Cir. 1951)",
+              "year": 1951,
+              "country": "USA",
+              "place": "United States (46 transit systems in 45 cities in 16 states)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "bus, tire and fuel suppliers and a transit holding company",
+              "what_happened": "Supplier companies including General Motors, Firestone, Standard Oil of California, Phillips and Mack bought over nine million dollars of preferred stock in the City Lines companies, which agreed to buy buses, tires and fuel only from them. The opinion says National planned from 1938 to buy transit systems where streetcars were no longer practical and replace them with buses.",
+              "outcome": "defendants were acquitted on count one (conspiracy to restrain trade) and convicted on count two (conspiracy to monopolize); the Seventh Circuit affirmed the conviction on January 3, 1951",
+              "source_title": "United States v. National City Lines, Inc., 186 F.2d 562 (7th Cir. 1951)",
+              "source_url": "https://law.resource.org/pub/us/case/reporter/F2/186/186.F2d.562.9943-9953.html",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Allegation that London's buses were deliberately underfunded",
+              "year": 2022,
+              "country": "GBR",
+              "place": "London, UK",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government and city transport authority",
+              "what_happened": "A Tribune magazine article of 13 October 2022 said London's buses 'have also been deliberately underfunded', pointing to the removal of a £700 million government operating grant and to conditions attached to pandemic bailouts. It said dozens of services faced cuts and sixteen routes could be axed. The article is openly critical opinion, and no court or regulator made such a finding.",
+              "outcome": "allegation made in a magazine article; not tested or proven",
+              "source_title": "London Can't Afford to Lose Buses (Tribune)",
+              "source_url": "https://tribunemag.co.uk/2022/10/save-london-bus-campaign-tfl-funding-routes-consultation",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Service gets less reliable for years before a sale or contracting-out is proposed",
+            "Officials point to falling ridership that followed their own cuts",
+            "A company that gains from the change has ties to the people deciding it",
+            "Campaigners or unions publish documents they say show a plan"
+          ],
+          "rules_out": [
+            "Confirmed if a court, auditor or regulator finds, or internal documents show, that decision-makers planned the decline or had a financial interest in it",
+            "Made less likely if published budgets show the same funding gap hitting every route and comparable cities had the same cuts",
+            "Made less likely if ridership fell before the cuts, not after them",
+            "In the National City Lines case the proven part was a supplier monopoly; the court did not find a plot to destroy transit, so that case alone does not prove the wider claim"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "A012",
       "number": 12,
       "domain": "A",
-      "title": "Potholes, streetlights or parks left unrepaired in one part of town",
       "draft_number": 12,
-      "status": "stub"
+      "title": "Potholes, streetlights or parks left unrepaired in one part of town",
+      "status": "built",
+      "plain_summary": "Roads, lights and parks in one part of town stay broken for years while another part gets new ones. The documented reasons run from too little money and complaint-based repair systems to political budget choices, old discrimination and, in some proven cases, law-breaking.",
+      "search_phrases": [
+        "why does the rich side of town get new roads and parks while ours never gets fixed",
+        "why are there so many potholes in my neighborhood",
+        "why are the roads so bad on my side of town",
+        "why is our park always broken",
+        "why are the streetlights out on my street for months",
+        "why doesn't the council fix our roads",
+        "why does the city ignore our neighborhood",
+        "potholes never get fixed in poor areas",
+        "rich neighborhood gets everything fixed",
+        "why do nice areas have better parks",
+        "council only fixes roads in posh areas",
+        "why is my estate so run down",
+        "why is the hood always neglected",
+        "city won't fix street lights in my area",
+        "why are the pavements broken round here",
+        "why are sidewalks cracked in my neighbourhood but not downtown",
+        "broken swings in our park for years",
+        "who decides which roads get repaved",
+        "is my neighborhood being neglected on purpose",
+        "why does the other side of the tracks look better",
+        "township roads never get fixed",
+        "why do the suburbs have smooth roads and we don't",
+        "council ignoring potholes on our road uk",
+        "why is our area always last for repairs",
+        "how to get the city to fix a streetlight"
+      ],
+      "actors": [
+        "city or town council",
+        "council member or alderman",
+        "public works or transport department",
+        "parks department",
+        "national or state government funding councils",
+        "auditor or inspector general",
+        "private park conservancy or friends group",
+        "road contractor",
+        "court or civil rights agency",
+        "residents and neighborhood groups"
+      ],
+      "typical_branches": [
+        "executive",
+        "legislative",
+        "agency-regulator",
+        "judicial"
+      ],
+      "typical_levels": [
+        "city-municipal",
+        "county-district",
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "A012-r1",
+          "short": "Too little money and capacity for the repair backlog",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The council does not have enough money, or steady enough management, to keep up with a growing list of repairs, so many places wait.",
+          "how_it_works": "Repairs cost more than the budget covers, so the list of unfixed roads grows each year. England's National Audit Office reported in 2024 that the national transport department gives councils between £1.1 and £1.6 billion a year for local roads, yet road condition is declining and the backlog is increasing. In South Africa, the Auditor-General reported that only 39 municipalities (15%) got a clean audit for 2024-25 and that residents face deteriorating infrastructure. When money is short everywhere, the areas that were already in worse shape show it most.",
+          "cases": [
+            {
+              "name": "National Audit Office report on local roads in England",
+              "year": 2024,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national audit office reviewing the transport department",
+              "what_happened": "The audit office said the Department for Transport gives councils between £1.1 and £1.6 billion a year for local road maintenance. It found that the condition of local roads is declining and the backlog to return them to a good state of repair is increasing. It said the department does not know whether the money is improving road condition.",
+              "outcome": "audit report published 23 July 2024 (no legal action)",
+              "source_title": "The condition and maintenance of local roads in England (National Audit Office)",
+              "source_url": "https://www.nao.org.uk/reports/the-condition-and-maintenance-of-local-roads-in-england/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Auditor-General's 2024-25 report on South African municipalities",
+              "year": 2026,
+              "country": "ZAF",
+              "place": "South Africa",
+              "lat": -28.8166,
+              "lon": 24.9916,
+              "place_precision": "country",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "municipal councils and mayors, reviewed by the national auditor",
+              "what_happened": "Auditor-General Tsakani Maluleke told Parliament that 39 municipalities (15%) got clean audits and that results in the eight big metro cities continue to decline. She said residents and businesses experience unreliable service delivery, environmental hazards and deteriorating infrastructure. The report points to weak governance, frequent changes of senior managers and deteriorating financial health.",
+              "outcome": "audit report tabled in Parliament (no legal action reported on the source page)",
+              "source_title": "AG tables local government outcome reports for 2024-2025 (SAnews, South African Government News Agency)",
+              "source_url": "https://www.sanews.gov.za/south-africa/ag-tables-local-government-outcome-reports-2024-2025",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Roads and parks are in poor shape across the whole town, not only in your area",
+            "The council talks about a repair backlog or budget gap in its reports",
+            "Potholes get quick patches that fail again instead of full resurfacing",
+            "Audit reports or local news describe the council as short of money or badly managed"
+          ]
+        },
+        {
+          "id": "A012-r2",
+          "short": "Repairs follow complaints, and some areas report less",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The city sends crews where residents report problems, and people in some neighborhoods report much less often.",
+          "how_it_works": "Many cities rely on phone lines or apps such as 311 to learn where a pothole or broken light is. A study of Kansas City, Missouri compared 311 reports with street condition checks and a resident survey. It found that low-income and minority neighborhoods were less likely to report street condition and nuisance problems, even though their need was greater. If crews are sent by complaint count alone, fewer of them go to those neighborhoods.",
+          "cases": [
+            {
+              "name": "Study of 311 reporting gaps in Kansas City",
+              "year": 2021,
+              "country": "USA",
+              "place": "Kansas City, Missouri",
+              "lat": 39.1001,
+              "lon": -94.5781,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city 311 service studied by university researchers",
+              "what_happened": "Researchers Constantine Kontokosta and Boyeong Hong joined 311 reports with a resident satisfaction survey, code violations and street condition assessments. They found low-income and minority neighborhoods were less likely to report street condition and nuisance issues \"despite greater objective and subjective need\".",
+              "outcome": "peer-reviewed study published in Sustainable Cities and Society (no legal action)",
+              "source_title": "Bias in smart city governance: How socio-spatial disparities in 311 complaint behavior impact the fairness of data-driven decisions (NYU Marron Institute paper page)",
+              "source_url": "https://marroninstitute.nyu.edu/papers/bias-in-smart-city-governance-how-socio-spatial-disparities-in-311-complaint-behavior-impact-the-fairness-of-data-driven-decisions",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The city asks residents to report each pothole or broken light through an app or phone line",
+            "Problems that neighbors have talked about for months were never formally reported",
+            "Areas with active residents' groups get fixes soon after they complain",
+            "The city publishes repair numbers by request count, not by street condition"
+          ]
+        },
+        {
+          "id": "A012-r3",
+          "short": "Equal shares per district and politicians' own picks",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Repair money is split evenly between council districts and each council member chooses the projects, so districts with more damage fall further behind.",
+          "how_it_works": "In Chicago, each ward got the same $1.32 million a year for local streets, alleys and lights, whatever its needs. The city's Inspector General found in 2017 that this left a $9.3 million gap between the best- and worst-funded wards, and that no ward had enough. Total need was $312.8 million against $84.0 million in funding. Council members chose the projects, and $15.1 million went to items like decorative garbage cans, flower baskets and artwork in 2012-2015.",
+          "cases": [
+            {
+              "name": "Chicago Inspector General audit of the Aldermanic Menu Program",
+              "year": 2017,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "legislative",
+              "actor_type": "city council members (aldermen) and the city transport department",
+              "what_happened": "The audit found each ward got a flat $1.32 million a year regardless of need, which produced a $9.3 million funding disparity between the best- and worst-funded wards. Residential infrastructure need was $312.8 million against $84.0 million in yearly funding. The Inspector General said the program \"masks systemic inequity and underfunding of core infrastructure\".",
+              "outcome": "audit published; the transport department declined to change the long-term planning or the funding split and said the program provides an \"appropriate framework\"",
+              "source_title": "CDOT Aldermanic Menu Program Audit (City of Chicago Office of Inspector General)",
+              "source_url": "https://igchicago.org/2017/04/20/cdot-aldermanic-menu-program-audit-2/",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Each council district gets the same repair budget no matter its size or road condition",
+            "Your council member decides which streets get repaved",
+            "Money goes to visible extras like planters or art while basic repairs wait",
+            "Projects are announced by the council member, not by the engineering department"
+          ]
+        },
+        {
+          "id": "A012-r4",
+          "short": "Richer areas add private money for their parks",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Residents and donors in wealthier areas raise private money for their own parks, on top of what the city spends.",
+          "how_it_works": "The city may spend about the same public money in each area, but some parks get a second income from donors. In New York City, the Central Park Conservancy has raised hundreds of millions of dollars since 1980 to renovate one park. A 2013 report found the Parks Department had no discretionary capital funds of its own, so neighborhood parks depended on council members' and borough presidents' discretionary budgets. Parks without rich neighbors or a strong 'friends' group have only the public share.",
+          "cases": [
+            {
+              "name": "City Limits report on park conservancies in New York City",
+              "year": 2013,
+              "country": "USA",
+              "place": "New York City, New York",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "private park conservancies and the city parks department",
+              "what_happened": "The report said the Central Park Conservancy had raised \"hundreds of millions of dollars\" since 1980 to renovate Central Park. It said the Parks Department had no discretionary capital funds, so neighborhood parks relied on council members' and borough presidents' budgets. An advocate quoted in the report said public maintenance spending was \"pretty evenly allocated among the five boroughs\".",
+              "outcome": "news investigation published (no legal action)",
+              "source_title": "Why Do Some Parks Suffer? It's Complicated (City Limits)",
+              "source_url": "https://citylimits.org/why-do-some-parks-suffer-its-complicated/",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The well-kept park has signs naming a conservancy, trust or 'friends' group",
+            "Fundraising events and donor plaques appear in one park and not in others",
+            "City staffing looks similar in both parks, but one has extra gardeners and repairs",
+            "Your park has no organized volunteer or donor group"
+          ]
+        },
+        {
+          "id": "A012-r5",
+          "short": "National funding cuts fell hardest on poorer councils",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The national government cut the grants that poorer councils depend on most, so those councils lost more of their budgets.",
+          "how_it_works": "Councils get money from national grants and from local property taxes. Poorer areas raise less locally, so they rely more on grants. The Institute for Fiscal Studies found that in England core funding per person fell about 35% for the most deprived tenth of councils between 2010-11 and 2019-20, against about 15% for the least deprived tenth. Spending per person on highways and transport fell 45%, and on culture and leisure 45%.",
+          "cases": [
+            {
+              "name": "Institute for Fiscal Studies report on English council funding, 2010 to 2024",
+              "year": 2024,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government funding local councils",
+              "what_happened": "The report found councils' core funding per person fell 26% in real terms on average in the 2010s, and central government funding fell 46%. It said, \"Because of their high reliance on grant funding, councils in more deprived parts of the country faced much larger cuts.\" Funding per person fell about 35% for the most deprived tenth of councils and about 15% for the least deprived tenth.",
+              "outcome": "research report published 7 June 2024 (no legal action)",
+              "source_title": "How have English councils' funding and spending changed? 2010 to 2024 (Institute for Fiscal Studies)",
+              "source_url": "https://ifs.org.uk/publications/how-have-english-councils-funding-and-spending-changed-2010-2024",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The whole council area is poorer than the neighboring one that looks better kept",
+            "The council says most of its budget now goes to care services it must provide by law",
+            "Libraries, leisure centers and road budgets were all cut in the same years",
+            "The better-kept area is run by a different council with a larger local tax base"
+          ]
+        },
+        {
+          "id": "A012-r6",
+          "short": "Old official decisions that marked areas as low priority",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Past official decisions treated some neighborhoods as not worth investing in, and agencies kept giving them less attention for decades.",
+          "how_it_works": "In the 1930s a US federal agency graded neighborhoods from A to D for lending risk, a practice known as redlining. A study of 37 US metropolitan areas found that areas once graded D, mostly home to racial and ethnic minorities, have about 23% tree cover today, while areas graded A have about 43%. The gap follows the old grades in order. In Lowndes County, Alabama, federal investigators in 2023 described a consistent pattern of inaction by state health officials on raw sewage in a mostly Black county.",
+          "cases": [
+            {
+              "name": "Study of redlining grades and tree cover in 37 US metropolitan areas",
+              "year": 2021,
+              "country": "USA",
+              "place": "United States (37 metropolitan areas)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "1930s federal home lending agency (HOLC), studied by researchers",
+              "what_happened": "Researchers led by Dexter Locke found that areas given the lowest grade (D) on 1930s federal lending maps \"have on average ~23% tree canopy cover today\", while areas graded A \"had nearly twice as much tree canopy (~43%)\". The authors' earlier Baltimore research found that redlining policy influenced where trees and parks were placed.",
+              "outcome": "peer-reviewed study published in npj Urban Sustainability (no legal action)",
+              "source_title": "Residential housing segregation and urban tree canopy in 37 US Cities (publication record)",
+              "source_url": "https://asu.elsevierpure.com/en/publications/residential-housing-segregation-and-urban-tree-canopy-in-37-us-ci",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "US federal investigation of sanitation in Lowndes County, Alabama",
+              "year": 2023,
+              "country": "USA",
+              "place": "Lowndes County, Alabama",
+              "lat": 32.1088,
+              "lon": -86.6403,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "state and county health departments",
+              "what_happened": "The Justice Department and the health department's civil rights office investigated for nearly eighteen months whether Alabama health agencies broke federal civil rights law. The release said the investigation \"revealed areas of concern\", including a consistent pattern of inaction on the health risks of raw sewage and threats of fines or jail for residents who could not afford septic systems. It did not report a formal finding of discrimination.",
+              "outcome": "interim voluntary resolution agreement; the departments \"agreed to suspend their investigation\" and will reopen it if the health department does not comply",
+              "source_title": "Departments of Justice and Health and Human Services Announce Interim Resolution Agreement in Environmental Justice Investigation of Alabama Department of Public Health",
+              "source_url": "https://www.justice.gov/archives/opa/pr/departments-justice-and-health-and-human-services-announce-interim-resolution-agreement",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Old maps or local history show your area was marked as risky or left out of past projects",
+            "The area has had fewer trees, parks and paved streets for as long as anyone remembers",
+            "The gap follows old neighborhood lines, often along race or class",
+            "Officials have known about the problem for years without a plan to fix it"
+          ]
+        },
+        {
+          "id": "A012-r7",
+          "short": "Discrimination by race in who gets services",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Officials gave better streets, lights, sewers or water to white neighborhoods than to Black ones, and courts found this broke the law.",
+          "how_it_works": "A town provides services to one group of residents and leaves another group out. In Shaw, Mississippi, a federal appeals court found in 1971 that nearly 98% of homes on unpaved streets were occupied by Black residents and that every modern street light was in a white neighborhood. In Zanesville, Ohio, a jury in 2008 found for Black residents who said they were denied public water because of race. Both cases were proven by comparing maps and records of who got which service.",
+          "cases": [
+            {
+              "name": "Hawkins v. Town of Shaw",
+              "year": 1971,
+              "country": "USA",
+              "place": "Shaw, Mississippi",
+              "lat": 33.6023,
+              "lon": -90.7712,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "town government",
+              "what_happened": "The court found that nearly 98% of homes fronting unpaved streets in Shaw were occupied by Black residents, and 97% of homes without sanitary sewers were in Black neighborhoods. All the medium and high intensity street lights had been installed in white neighborhoods. The court ordered the town to submit a plan to cure the results of past discrimination.",
+              "outcome": "the appeals court concluded \"that a violation of equal protection has occurred\", reversed the lower court and remanded the case",
+              "source_title": "Hawkins v. Town of Shaw, Mississippi, 437 F.2d 1286 (5th Cir. 1971)",
+              "source_url": "https://openjurist.org/437/f2d/1286",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Kennedy v. City of Zanesville",
+              "year": 2008,
+              "country": "USA",
+              "place": "Zanesville, Ohio (Coal Run Road and Langan Lane)",
+              "lat": 39.9401,
+              "lon": -82.005,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "city and county governments",
+              "what_happened": "Sixty-eight residents of Coal Run Road and Langan Lane and a fair housing group sued the city, the county and a township. They said they were denied public water service because of their race or because they lived in a mostly Black neighborhood. Water service reached the area by January 2004, after the case was filed.",
+              "outcome": "the jury found \"in favor of all plaintiffs\", holding the defendants liable for $3,000 to $165,000 per plaintiff; the City and County satisfied the judgment in March 2009",
+              "source_title": "Case: Kennedy v. City of Zanesville (Civil Rights Litigation Clearinghouse)",
+              "source_url": "https://clearinghouse.net/case/18199/",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The line between served and unserved streets matches the line between racial or ethnic groups",
+            "Pipes, paving or lights stop at the edge of one neighborhood",
+            "Residents asked for the service many times and were refused while nearby areas were connected",
+            "The pattern is the same across several services at once"
+          ],
+          "rules_out": [
+            "A map of who has each service compared with who lives where would show whether the gap follows race or another factor such as distance or cost",
+            "Records showing the area was offered the same service on the same terms would point away from this reason"
+          ]
+        },
+        {
+          "id": "A012-r8",
+          "short": "Repair money lost to rigged paving contracts",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Contractors secretly agree on who wins road contracts and at what price, so public repair money covers less road.",
+          "how_it_works": "Companies that should compete agree in advance who will submit the winning bid. Canada's Competition Bureau said a scheme in Quebec in 2008-2009 let the companies, rather than market forces, decide contract winners, prices and quality on provincial paving contracts. A company executive pleaded guilty in 2024 and was sentenced to twelve months of house arrest. The case came out of a Competition Bureau investigation. The source does not link the scheme to one neighborhood being skipped; it shows one way a road budget can shrink.",
+          "cases": [
+            {
+              "name": "Bid-rigging on Quebec paving contracts (Construction DJL executive)",
+              "year": 2024,
+              "country": "CAN",
+              "place": "Québec (paving contracts in and around the Granby region)",
+              "lat": 52.4761,
+              "lon": -71.8259,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "paving company executive",
+              "what_happened": "Marcel Roireau, a former vice-president of Construction DJL, admitted taking part in 2008-2009 in rigged bids with two other companies for paving contracts from Quebec's transport ministry in and around the Granby region. A second executive from another company was charged in 2023 and that case was still ongoing.",
+              "outcome": "\"sentenced to twelve months of house arrest after pleading guilty in the Superior Court of Québec\"",
+              "source_title": "One-year sentence for Construction DJL executive who rigged bids for public contracts in Québec (Competition Bureau Canada)",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2024/09/one-year-sentence-for-construction-djl-executive-who-rigged-bids-for-public-contracts-in-quebec.html",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The same few companies win road contracts in turn",
+            "Repair prices are much higher than in nearby towns",
+            "New paving breaks up again soon after it is laid",
+            "Competition or anti-corruption investigators are looking at local contracts"
+          ]
+        },
+        {
+          "id": "A012-r9",
+          "short": "Leaving an area to decline on purpose (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some residents suspect officials have quietly decided to stop investing in their area and let it run down.",
+          "how_it_works": "This is a suspicion, not a proven cause, in most places where people raise it. It has a documented basis: UK government papers from 1981, released 30 years later, show the finance minister privately suggested to the prime minister that \"managed decline\" of Liverpool was an option not to forget. The papers shown in the source do not say the idea became policy, and another minister was sent to the city and pressed for £100 million a year. No source opened for this page proves a council ran down an area to cut its value before redevelopment.",
+          "cases": [
+            {
+              "name": "1981 UK cabinet papers on 'managed decline' of Liverpool",
+              "year": 1981,
+              "country": "GBR",
+              "place": "Liverpool, England",
+              "lat": 53.3933,
+              "lon": -2.9166,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national finance minister advising the prime minister",
+              "what_happened": "After the July 1981 Toxteth riots, Chancellor Sir Geoffrey Howe warned Prime Minister Margaret Thatcher against \"overcommitting scarce resources to Liverpool\". He wrote, \"I cannot help feeling that the option of managed decline is one which we should not forget altogether,\" and added that it was \"not a term for use, even privately\". Michael Heseltine, sent as minister for Merseyside, pressed for £100 million a year; the Treasury blocked fixing a sum in advance.",
+              "outcome": "papers released under the 30-year rule; the source does not say that managed decline was adopted as policy",
+              "source_title": "Margaret Thatcher Iron Lady Archives: Liverpool Faced 'Managed Decline' After Toxteth Riots (HuffPost UK)",
+              "source_url": "https://huffingtonpost.co.uk/amp/entry/margaret-thatcher-iron-lady-liverpool-toxeth_n_1174053",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Repairs stopped at about the time redevelopment or demolition plans were first discussed",
+            "Officials describe the area as having 'no long-term future' or similar wording",
+            "Nearby land is being bought up while public spaces are left to decay",
+            "Requests for records about spending plans for the area are refused or delayed"
+          ],
+          "rules_out": [
+            "Council budgets and minutes showing the area gets the same or more repair spending per street than others would rule it out",
+            "A published repair schedule that includes your area, and work that follows it, would rule it out",
+            "Internal documents, audit findings or a court ruling showing a decision to withhold upkeep would confirm it",
+            "If the whole town's budget fell at the same time, a general shortage is the more likely cause"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "A013",
