@@ -9,7 +9,7 @@ C = json.load(open(os.path.join(CACHE,'wd/countries.json')))
 D = json.load(open(os.path.join(CACHE,'cp/topics_by_cons.json')))
 FIX = {'Angola_2010':'AGO','Bahamas_1973':'BHS','Brunei_2006':'BRN','China_2018':'CHN','Comoros_2018':'COM',
  'Congo_2015':'COG','Cote_DIvoire_2020':'CIV','Czech_Republic_2013':'CZE','Dominican_Republic_2015':'DOM',
- 'Gambia_2018':'GMB','Iran_1989':'IRN','Laos_2025':'LAO','Macedonia_2019':'MKD','Marshall_Islands_1995':'MHL',
+ 'Gambia_2018':'GMB','Ireland_2019':'IRL','Iran_1989':'IRN','Laos_2025':'LAO','Macedonia_2019':'MKD','Marshall_Islands_1995':'MHL',
  'Micronesia_1990':'FSM','Moldova_2024':'MDA','Netherlands_2008':'NLD','Niger_2017':'NER',
  'Peoples_Republic_of_Korea_2016':'PRK','Philippines_1987':'PHL','Republic_of_Korea_1987':'KOR',
  'Russia_2014':'RUS','Sudan_2020':'SDN','Swaziland_2005':'SWZ','Tanzania_2005':'TZA',

@@ -14,7 +14,7 @@ out = {'built': datetime.date.today().isoformat(),
 for iso, r in P.items():
     f = dict(r['facts'])
     f.pop('pr_only', None)
-    ch = [c['name'] for c in F[iso]['parline'] if c.get('name')][:2]
+    ch = r.get('ch') or [c['name'] for c in F[iso]['parline'] if c.get('name')][:2]
     rec = {'n': r['disp'], 'cls': r['cls'], 'leg': r['leg'], 'cos': r['cos'], 'hog': r['hog'], 'ch': ch,
            'p': r['parts'], 'f': f, 's': r['src']}
     out['c'][iso] = rec

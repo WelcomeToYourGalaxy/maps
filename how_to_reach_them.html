@@ -202,7 +202,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   background:rgba(17,24,21,.94);border:1px solid var(--line);border-radius:10px;
   padding:9px 13px;font-size:12px;color:var(--dim);line-height:1.55;display:none}
 #browsebar.on{display:block}
-#browsebar .bc a{color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#browsebar .bc a{color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#browsebar .bc b{white-space:nowrap}
 #browsebar .bc .sep{color:var(--faint);padding:0 6px}
 #browsebar .bc b{color:var(--ink);font-weight:600}
 #browsebar .bh{font-size:11px;color:var(--faint);margin-top:3px}
@@ -2426,6 +2427,20 @@ const B = [
   what:'Controls what reaches a vote.',
   how:'The speaker, president or chair of a legislative chamber oversees its proceedings. Depending on the chamber’s rules, this office may control or influence the order of business, recognition of speakers, referrals and the scheduling of debates or votes. Contact the presiding officer when a bill has been introduced but is not being scheduled for consideration, provided that the office has authority over the relevant stage. A bill may have a sponsor and sufficient support but still fail to reach a vote because of scheduling decisions, procedural rules or competing business. The presiding officer’s powers vary considerably. In some legislatures, scheduling is controlled primarily by party leadership, a business committee, the government or another body. Identify who actually controls the timetable before directing a request to this office.'},
 
+ /* A state religious council and its members. "Member of the Council
+    of Senior Scholars" matched the member rule below on "member of"
+    and was printed as a Saudi lawmaker. These bodies issue religious
+    rulings and advise the government; they do not pass, sign or file
+    laws, so the kind is not in MAPKINDS and they appear only in the
+    government diagram. */
+ {br:'exec', k:'religious',
+  /* Narrow on purpose. A wider pattern (mufti, fatwa) also took
+     Malaysia's state mufti departments off the map, and a fatwa a
+     Malaysian state gazettes binds as state law there. */
+  rx:/\b(senior scholars|council of (senior )?(scholars|clerics|ulema|ulama))\b/i,
+  what:'Issues religious rulings and advises the government. It does not pass or sign laws.',
+  how:'A state religious body. Its rulings can shape what the government decides, but a law is still made by the body this country\u2019s constitution gives that power to, which is where a proposal has to go.'},
+
  {br:'leg', k:'member',
   rx:/\b(member of |senator|representative|congress(wo)?man|assembly ?(member|man|woman)|councill?or|council ?member|alderman|alderwoman|supervisor|legislator|delegate|MP|MLA|TD)\b/i,
   what:'An individual lawmaker.',
@@ -4324,7 +4339,7 @@ function classifyRows(core, items){
    lawmaking where it acts. */
 const KINDLABEL={
   'leg/chamber':'Chambers','leg/member':'Members','leg/presiding':'Presiding Officers','leg/committee':'Committees',
-  'exec/head':'Head of Government','exec/minister':'Departments','exec/legal':'Law Officers','exec/clerk':'Clerks and Registrars','exec/envoy':'Envoys',
+  'exec/head':'Head of Government','exec/minister':'Departments','exec/legal':'Law Officers','exec/clerk':'Clerks and Registrars','exec/envoy':'Envoys','exec/religious':'Religious Councils',
   'jud/court':'Courts','jud/judge':'Judges','jud/defender':'Defenders and Ombudsmen',
   'ag/agency':'Agencies','ag/audit':'Audit and Oversight','ag/police':'Police','other/other':'Other offices'};
 
@@ -6037,7 +6052,19 @@ function parlineChambers(){
   if(!PARLINE || !PARLINE.countries) return [];
   const iso3=(STACK && STACK[0] && STACK[0].iso3)||'';
   const iso2=iso2FromIso3(iso3);
-  return (iso2 && PARLINE.countries[iso2]) || [];
+  const all=(iso2 && PARLINE.countries[iso2]) || [];
+  /* The country profile names the chambers that sit now. Where it was
+     set by hand because the IPU list is behind — Kazakhstan's Senate
+     was abolished on 1 July 2026 and was still listed in November — a
+     chamber the profile does not name is dropped, so its address is
+     not offered. Elsewhere the profile's list is the IPU's own, and
+     this keeps everything. If no name matches at all, nothing is
+     dropped: a spelling difference is not evidence a chamber is gone. */
+  let P=null; try{ P=gp(); }catch(e){}
+  const want=(P && P.ch && P.ch.length) ? P.ch.map(x=>String(x).toLowerCase()) : null;
+  if(!want) return all;
+  const keep=all.filter(c=>want.includes(String(c.name||'').toLowerCase()));
+  return keep.length ? keep : all;
 }
 /* Strip a title down to comparable words: no case, no accents, no
    punctuation, and none of the words that appear in every chamber name
@@ -6933,8 +6960,9 @@ function ctryWhat(o, w){
   let P=null; try{ P=gp(); }catch(e){} if(!P || !o) return w;
   let lv=null; try{ lv=lvlOf(o); }catch(e){} if(lv!==0) return w;
   const f=gpF(P), cls=f.cls||P.cls;
-  /* only a seat in the national legislature itself, not every post the
-     classifier filed as a member (a council of religious scholars, say) */
+  /* only a seat in the national legislature itself. Religious councils
+     now have a rule of their own in B and never reach here as members;
+     the second test stays as a guard for titles that rule misses. */
   const inLeg=/assembly|council|parliament|congress|shura|majlis|majles|chamber|house|senate|legislat|diet|duma|hural|seimas|sejm|riigikogu|storting|knesset/i.test(String(o.label||'')+' '+String(o.desc||''))
     && !/scholar|ulema|ulama|religio|clergy|clerg|fatwa/i.test(String(o.label||'')+' '+String(o.desc||''));
   if(o.kind==='leg/member' && inLeg){
@@ -9066,9 +9094,28 @@ async function browseInto(f, isCountry){
           straight lines a few kilometres long up close */
        map.setLayoutProperty('ctry-l','visibility','none'); }catch(e){}
   paintBrowse('Loading what sits inside '+nm+'\u2026');
-  try{ fitTo(f.geometry); }catch(e){}
-  const st=await drawAdm(iso3, level, isCountry?null:f, true);
+  /* Framed on the mainland, as the search does (`mainlandBounds`).
+     Fitting the whole outline left France at world scale: its
+     overseas departments put the box round most of the planet, and the
+     regions were drawn too small to click. */
+  try{ const mb=mainlandBounds(f.geometry);
+       fitTo(mb ? {type:'Polygon',coordinates:[[[mb[0],mb[1]],[mb[2],mb[1]],[mb[2],mb[3]],[mb[0],mb[3]],[mb[0],mb[1]]]]} : f.geometry);
+  }catch(e){ try{ fitTo(f.geometry); }catch(e2){} }
+  let st=await drawAdm(iso3, level, isCountry?null:f, true);
   if(gen!==BROWSE.gen) return;
+  /* A level that covers its parent only in patches is not a level.
+     France's fourth boundary file holds 664 units for the whole
+     country; inside the Caen arrondissement that is three, and the
+     roughly 300 communes there could not be reached at all, because a
+     drawn level stopped the trail going to OpenStreetMap. Below 60% of
+     the parent's area the patches are dropped and the municipalities
+     are asked for instead. */
+  if(st==='drawn' && !isCountry){
+    const area=g=>((g.type==='Polygon'?[g.coordinates]:g.coordinates)||[])
+      .reduce((s,p)=>s+Math.abs(ringArea(p[0]||[])),0);
+    const pa=area(f.geometry), ca=ADMLAST.reduce((s,x)=>s+area(x.geometry),0);
+    if(pa>0 && ca/pa<0.6){ setAdmData([]); st='patchy'; }
+  }
   if(st==='drawn'){ return paintBrowse('Click a unit to go one level down.'); }
   /* The boundary files go no deeper: ask OpenStreetMap for the
      municipalities inside this unit. */
