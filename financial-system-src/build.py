@@ -163,7 +163,7 @@ def nice(c): return NICE.get(c, c)
 def join(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 NIDX = {n["id"]: i for i, n in enumerate(ND.NODES)}; NBY = {n["id"]: n for n in ND.NODES}
 FLOWS = []; used_ex = set(); ndata = 0; nreg = 0; last_node = -1
-LOOK_ACROSS = ("misconduct", "power", "whole")  # chapters that look across the layers instead of walking down them
+LOOK_ACROSS = ("what", "misconduct", "power", "whole")  # chapters that look across the layers instead of walking down them
 for fl in S.FLOWS:
     fl = dict(fl)
     for k in TXT: fl[k] = f(fl[k])
