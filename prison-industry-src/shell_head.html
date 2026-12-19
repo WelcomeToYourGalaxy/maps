@@ -92,9 +92,10 @@ button.btn.on{border-color:var(--accent-hi);background:var(--accent);color:#fff}
 .rlab{display:flex;justify-content:space-between;font-size:10.6px;color:var(--mute)}
 
 /* detail box */
-#det{display:none;position:fixed;z-index:950;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 40px));max-height:min(82vh,840px);overflow:auto;padding:18px 22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.75)}
-#det.open{display:block}
-#detGrip{position:sticky;top:-18px;margin:-18px -22px 6px;height:18px;cursor:grab;display:flex;justify-content:center;align-items:center;background:var(--card);z-index:2;touch-action:none}
+#det{display:none;position:fixed;z-index:950;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 40px));max-height:min(82vh,840px);overflow:hidden;padding:0;box-shadow:0 24px 70px rgba(0,0,0,.75)}
+#det.open{display:flex;flex-direction:column}
+#detBody{overflow:auto;min-height:0;flex:1;padding:2px 22px 20px}
+#detGrip{position:relative;left:auto;right:auto;flex:0 0 18px;height:18px;margin:0 40px 0;cursor:grab;display:flex;justify-content:center;align-items:center;z-index:2;touch-action:none}
 #detGrip::after{content:"";width:42px;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
 #detX{position:absolute;z-index:3;top:6px;right:8px;background:none;border:0;color:#bbb;font-size:20px;cursor:pointer;line-height:1}
 #detX:hover{color:#fff}
@@ -160,12 +161,38 @@ table.kv td{padding:3px 0;vertical-align:top}
   #legBox{display:none}
   .page{padding:56px 16px 80px}
 }
+
+.grip{position:absolute;top:0;left:28px;right:28px;height:11px;cursor:grab;touch-action:none;z-index:4;display:flex;justify-content:center;align-items:center}
+.grip::after{content:"";width:38px;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+.grip:hover::after{background:var(--accent-hi)}
+.rz{position:absolute;width:14px;height:14px;z-index:5;touch-action:none}
+.rz-nw{left:-3px;top:-3px;cursor:nwse-resize}.rz-ne{right:-3px;top:-3px;cursor:nesw-resize}.rz-sw{left:-3px;bottom:-3px;cursor:nesw-resize}.rz-se{right:-3px;bottom:-3px;cursor:nwse-resize}
+.rz-se::after{content:"";position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-right:1.5px solid rgba(255,255,255,.25);border-bottom:1.5px solid rgba(255,255,255,.25)}
+.card.moved{z-index:870}.card.acting{user-select:none;transition:none}
+.card.min{height:auto!important}
+#legBody{flex:1}
+#key{overflow-y:auto}#key #keyBody{flex:none;overflow:visible}
+#key>.grip{position:sticky;top:-14px;margin:-14px -16px 0;left:auto;right:auto;height:12px;flex:0 0 12px;background:var(--card)}
+#tr.moved{overflow:auto}
+#lib{position:absolute;z-index:800;left:12px;bottom:34px;width:356px;box-sizing:border-box;padding:10px 14px 10px;display:flex;flex-direction:column;max-height:30vh}
+#lib .libh{display:flex;align-items:center;gap:6px}#lib .libh .psec{margin:0;flex:1}
+#lib.min #libBody{display:none}
+#libBody{overflow:auto;min-height:0;flex:1;margin-top:6px;padding-right:4px}
+.ml{padding:5px 8px;margin:3px 0;border-left:3px solid var(--line);border-radius:0 4px 4px 0;background:rgba(255,255,255,.03);cursor:pointer;font-size:12.8px;color:#f0ece4;line-height:1.3}
+.ml:hover{background:rgba(255,255,255,.08);border-left-color:var(--accent-hi)}
+.ml .n{display:block;font-size:11px;color:var(--mute);margin-top:2px;line-height:1.35}
+.imp-box{margin:10px 0;padding:9px 11px;background:rgba(255,255,255,.045);border-left:3px solid var(--accent-hi);border-radius:0 5px 5px 0;font-size:13px;color:#e8e4dc;line-height:1.55}
+.essay p{margin:0 0 11px;font-size:13.6px;line-height:1.62;color:#e6e2da}
+.essay p b{font-weight:400;color:var(--accent-hi)}
+.essf{display:flex;align-items:center;gap:8px;margin:6px 0 2px;padding:5px 8px;border-left:3px solid var(--accent-hi);background:rgba(255,255,255,.05);font-size:12px;border-radius:0 4px 4px 0}
+.essf a{flex:1}
+@media (max-width:760px){#lib{display:none}.rz,.grip{display:none}}
 </style>
 </head>
 <body>
 <div id="map"></div>
 
-<div id="key" class="card">
+<div id="key" class="card"><div class="grip" title="Drag to move"></div>
   <button id="toggleKey" class="tog" type="button" title="Fold the panel">−</button>
   <h1>The Captive Market</h1>
   <p class="lede" id="lede"></p>
@@ -175,10 +202,11 @@ table.kv td{padding:3px 0;vertical-align:top}
 
 <div id="rcol">
   <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
-  <div id="tr" class="card"><div class="bh"><span class="psec" style="margin:0">Basemap</span><button id="toggleTr" class="tog" type="button" title="Fold">−</button></div><div id="trBody"></div></div>
+  <div id="tr" class="card"><div class="grip" title="Drag to move"></div><div class="bh"><span class="psec" style="margin:0">Basemap</span><button id="toggleTr" class="tog" type="button" title="Fold">−</button></div><div id="trBody"></div></div>
 </div>
-<div id="legBox" class="card"><div class="bh"><span class="psec">On the map</span><button id="toggleLeg" class="tog" type="button">−</button></div><div id="legBody" class="scroll"></div></div>
-<div id="det" class="card scroll hp"><div id="detGrip" title="Drag to move"></div><button id="detX" type="button" title="Close">×</button><div id="detBody"></div></div>
+<div id="legBox" class="card"><div class="grip" title="Drag to move"></div><div class="bh"><span class="psec">On the map</span><button id="toggleLeg" class="tog" type="button">−</button></div><div id="legBody" class="scroll"></div></div>
+<div id="lib" class="card"><div class="grip" title="Drag to move"></div><div class="libh"><span class="psec">Reference library: <span id="libN"></span> essays</span><button type="button" class="tog" id="libTog" title="Fold or open this box">&minus;</button></div><div id="libBody" class="scroll"></div></div>
+<div id="det" class="card hp"><div id="detGrip" class="grip" title="Drag to move"></div><button id="detX" type="button" title="Close">×</button><div id="detBody" class="scroll"></div></div>
 <div id="about" class="card scroll page"></div>
 <button id="aboutClose" class="btn pclose" type="button">Close</button>
 <div id="method" class="card scroll page"></div>

@@ -92,9 +92,20 @@ const HARM_BANDS = ["6–7", "8–9", "10", "11–12", "13", "14–15"];
 const allSec = () => new Set(SECT.map((_, i) => i));
 const S = { sec: allSec(), src: new Set(SRCK), cc: "", q: "", ops: false, grp: false, harm: new Set([-1, 0, 1, 2, 3, 4, 5]), tier: new Set([0, 1, 2, 3, 4, 5]), act: new Set([1, 0]),
   dv: false, lb: false, dt: false, ps: false, ro: false, sub: -1, sort: "nC", colour: "sector", size: "equal",
-  shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
+  ess: "", precise: false, shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
 const SUBOP = [WSUBS.indexOf("Private Prison Operator"), WSUBS.indexOf("Immigration Detention Operator")].filter((i) => i >= 0);
+const WSI = (re) => WSUBS.map((s, i) => re.test(s) ? i : -1).filter((i) => i >= 0);
+const SUB_CALL = WSI(/^(Prison Communications|Tablets|Telecom Surveillance)/), SUB_MONEY = WSI(/^(Cash & Release Cards|Money Transfers|Agency Payment Processing|Commissary)$/), SUB_IMM = WSI(/^Immigration Detention Operator$/);
+const hasSub = (r, list) => r.wsub.some((x) => list.indexOf(x) >= 0);
+const ESSAY_F = {
+  calls: (r) => hasSub(r, SUB_CALL), ops: (r) => r.s.indexOf("OP") >= 0 || hasSub(r, SUBOP),
+  det: (r) => (r.w && r.w.dt) || hasSub(r, SUB_IMM) || r.op.some((o) => FAC[o[0]] && FAC[o[0]].k === "immigration"),
+  lb: (r) => !!(r.w && r.w.lb), health: (r) => r.sec.indexOf(1) >= 0, money: (r) => hasSub(r, SUB_MONEY), em: (r) => r.sec.indexOf(13) >= 0,
+  tag: (r) => r.g === "G4S" || r.g === "Serco", nauru: (r) => r.cc === "AU" || r.cc === "NR", ps: (r) => !!(r.w && r.w.ps),
+};
 function pass(r) {
+  if (S.ess && ESSAY_F[S.ess] && !ESSAY_F[S.ess](r)) return false;
+  if (S.precise && r.ring) return false;
   if (!r.sec.some((s) => S.sec.has(s))) return false;
   if (!r.s.some((s) => S.src.has(s))) return false;
   if (S.cc && r.cc !== S.cc) return false;
@@ -256,9 +267,9 @@ const VIEWS = [
   ["Political spending", () => { S.ps = true; }], ["Investors", () => { S.sec = new Set([15]); }],
   ["Healthcare", () => { S.sec = new Set([1]); }], ["Food", () => { S.sec = new Set([0]); }], ["Technology & Telecom", () => { S.sec = new Set([4]); }],
 ];
-function resetF() { S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
+function resetF() { S.ess = ""; S.precise = false; S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
 let SUBSNAP = null;
-const snap = () => ({ sec: new Set(S.sec), src: new Set(S.src), cc: S.cc, q: S.q, ops: S.ops, grp: S.grp, harm: new Set(S.harm), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, sub: S.sub });
+const snap = () => ({ ess: S.ess, precise: S.precise, sec: new Set(S.sec), src: new Set(S.src), cc: S.cc, q: S.q, ops: S.ops, grp: S.grp, harm: new Set(S.harm), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, sub: S.sub });
 function buildKey() {
   const ccs = Object.keys(CCOUNT).sort((a, b) => (CN[a] || a).localeCompare(CN[b] || b));
   const subOpts = WSUBS.map((s, i) => [s, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([s, i]) => '<option value="' + i + '"' + (S.sub === i ? " selected" : "") + ">" + esc(s) + " (" + TOT.sub[i] + ")</option>").join("");
@@ -266,7 +277,7 @@ function buildKey() {
     '<div class="psec">Quick views' + QM("Each button clears the filters and shows one slice of the map.") + "</div>" +
     '<div class="views">' + VIEWS.map((v, i) => '<button class="btn" data-view="' + i + '"' + (v[2] ? ' data-tip="' + esc(v[2]) + '"' : "") + ">" + esc(v[0]) + "</button>").join("") + "</div>" +
     '<div class="psec">Find a company</div><input id="q" class="inp" type="search" placeholder="Type a name, e.g. Sodexo" value="' + esc(S.q) + '">' +
-    '<div class="shown" id="shownLine"></div><div id="flist" class="scroll"></div>' +
+    '<div id="essLine"></div><div class="shown" id="shownLine"></div><div id="flist" class="scroll"></div>' +
     '<div class="psec">Where it is based</div><select id="ccSel" class="subsel"><option value="">Every country (' + Object.keys(CCOUNT).length + ")</option>" + ccs.map((c) => '<option value="' + c + '"' + (S.cc === c ? " selected" : "") + ">" + esc(CN[c] || c) + " (" + fmt(CCOUNT[c]) + ")</option>").join("") + "</select>" +
     '<div class="psec">What they sell' + QM("Worked out from each contract's subject, or taken from Worth Rises' sectors for U.S. records. A company in several groups shows when any of them is on; its dot takes the colour of the first.") + '<span class="lnk" data-all="1">all</span><span class="lnk" data-none="1">none</span></div><div class="fchips" id="secChips"></div>' +
     '<div class="psec">Found in' + QM("Which record names the company. Some appear in more than one.") + '</div><div id="srcBox"></div>' +
@@ -294,7 +305,8 @@ function buildCounts() {
   $("#secChips").innerHTML = SECT.map((s, i) => chip(S.sec.has(i), s, TOT.sec[i], secSw(i), 'data-sec="' + i + '"', SECT_TIP[s])).join("");
   $("#srcBox").innerHTML = SRCK.map((s) => '<label class="chk" data-tip="' + esc(SRC[s][1]) + '"><input type="checkbox" data-src="' + s + '"' + (S.src.has(s) ? " checked" : "") + "> " + esc(SRC[s][0]) + ' <span class="n">' + fmt(TOT.src[s]) + "</span></label>").join("");
   $("#flagBox").innerHTML = '<label class="chk"><input type="checkbox" data-flag="ops"' + (S.ops ? " checked" : "") + '> Companies that run, built or financed prisons or detention <span class="n">' + fmt(TOT.ops) + "</span></label>" +
-    '<label class="chk"><input type="checkbox" data-flag="grp"' + (S.grp ? " checked" : "") + '> Members of a multinational group <span class="n">' + fmt(TOT.grp) + "</span></label>";
+    '<label class="chk"><input type="checkbox" data-flag="grp"' + (S.grp ? " checked" : "") + '> Members of a multinational group <span class="n">' + fmt(TOT.grp) + "</span></label>" +
+    '<label class="chk" data-tip="Hides the rings: companies with no address, spread across their U.S. state or country. Keeps only companies placed at a street address, ZIP code, postcode or town, and the facilities."><input type="checkbox" data-flag="precise"' + (S.precise ? " checked" : "") + '> Only companies placed at their address, postcode or town <span class="n">' + fmt(R.length - TOT.rings) + "</span></label>";
   $("#harmChips").innerHTML = chip(S.harm.has(-1), "Not scored", TOT.harm[0], harmCol(0, 1), 'data-harm="-1"') + HARM_BANDS.map((b, i) => chip(S.harm.has(i), b, TOT.harm[i + 1], harmCol([7, 9, 10, 12, 13, 15][i], 1), 'data-harm="' + i + '"')).join("");
   $("#tierChips").innerHTML = TIER.map((t, i) => chip(S.tier.has(i), t[0], TOT.tier[i], tierCol(i, 1), 'data-tier="' + i + '"', (t[1] ? t[1] + ": " : "") + t[2])).join("");
   const fl = [["dv", "Divestment target", "Harm score above 10: Worth Rises recommends investors sell their shares."], ["lb", "Using or selling prison labour", "The company uses the work of incarcerated people, or sells goods they made."],
@@ -333,6 +345,9 @@ const rowVal = (r) => {
 const rowsHtml = (list) => list.map((r) => '<div class="fi" data-co="' + r.k + '"><span class="sw" style="' + (r.ring ? "background:transparent;box-shadow:0 0 0 1.5px " + swatchOf(r) : "background:" + swatchOf(r)) + '"></span><span class="nm">' + esc(r.n) + '</span><span class="v">' + rowVal(r) + "</span></div>").join("");
 function buildList() {
   if (!$("#flist")) return;
+  const eL = $("#essLine"), es = S.ess ? ESSAYS.find((m) => m.f === S.ess) : null;
+  eL.innerHTML = es ? '<div class="essf">Showing the companies behind <a href="#" data-ess="' + es.id + '">' + esc(es.title) + '</a><button type="button" class="tog" id="essOff" title="Show every company again">\u00d7</button></div>' : "";
+  if (es) $("#essOff").onclick = () => { S.ess = ""; buildKey(); apply(); };
   const list = SHOWN.slice().sort(SORTS[S.sort][1]);
   $("#shownLine").innerHTML = "<b>" + fmt(list.length) + "</b> shown, sorted by <select id='sortSel'>" + Object.keys(SORTS).map((k) => '<option value="' + k + '"' + (k === S.sort ? " selected" : "") + ">" + SORTS[k][0] + "</option>").join("") + "</select>";
   $("#sortSel").onchange = (e) => { S.sort = e.target.value; buildList(); };
@@ -340,10 +355,12 @@ function buildList() {
   const m = $("#moreBtn"); if (m) m.onclick = () => { S.limit += 300; buildList(); };
 }
 document.addEventListener("click", (e) => {
-  const c = e.target.closest && e.target.closest("[data-co]"); if (c) { e.preventDefault(); openCo(+c.dataset.co); fly([R[+c.dataset.co].x, R[+c.dataset.co].y]); return; }
-  const f = e.target.closest && e.target.closest("[data-fac]"); if (f) { e.preventDefault(); openFac(+f.dataset.fac); fly([FAC[+f.dataset.fac].x, FAC[+f.dataset.fac].y]); }
+  const c = e.target.closest && e.target.closest("[data-co]"); if (c) { e.preventDefault(); const r = R[+c.dataset.co]; openCo(r.k); fly([r.x, r.y], ZOOM_LO[r.lo] || (r.lo === "state" ? 5.5 : 4.5)); return; }
+  const f = e.target.closest && e.target.closest("[data-fac]"); if (f) { e.preventDefault(); openFac(+f.dataset.fac); fly([FAC[+f.dataset.fac].x, FAC[+f.dataset.fac].y], 9); return; }
+  const m = e.target.closest && e.target.closest("[data-ess]"); if (m) { e.preventDefault(); openEssay(m.dataset.ess); }
 });
-function fly(ll) { map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 4.5), padding: { left: panelRight(), right: 0, top: 0, bottom: 0 }, duration: 900 }); }
+const ZOOM_LO = { street: 13, zip: 11, postcode: 11, registry: 11, town: 10, facility: 9 };
+function fly(ll, z) { map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), z || 4.5), padding: { left: panelRight(), right: rightBox(), top: 0, bottom: 0 }, duration: 1100 }); }
 
 /* ---------- right column and legend ---------- */
 function buildTr() {
@@ -415,14 +432,51 @@ function srcHtml(v) {
   }).join("; ");
 }
 function refChips(arr) { return '<div class="chips">' + arr.map((x) => x[0] >= 0 ? '<span data-co="' + x[0] + '">' + esc(x[1]) + "</span>" : '<span class="nolink" data-tip="Named by Worth Rises but not a record of its own in the database.">' + esc(x[1]) + "</span>").join("") + "</div>"; }
-function dragable() {
-  const det = $("#det"), grip = $("#detGrip"); let sx, sy, ox, oy, on = false;
-  grip.addEventListener("pointerdown", (e) => { on = true; const r = det.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; det.style.transform = "none"; det.style.left = ox + "px"; det.style.top = oy + "px"; e.preventDefault(); });
-  document.addEventListener("pointermove", (e) => { if (!on) return; det.style.left = ox + e.clientX - sx + "px"; det.style.top = oy + e.clientY - sy + "px"; });
-  document.addEventListener("pointerup", () => { on = false; });
+/* every box: move by its top bar, resize from any corner */
+function freeze(el) {
+  if (el.classList.contains("moved")) return;
+  const r = el.getBoundingClientRect();
+  if (el.parentNode.id === "rcol") document.body.appendChild(el);
+  Object.assign(el.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", right: "auto", bottom: "auto", transform: "none", maxHeight: "none" });
+  el.classList.add("moved");
 }
-function showDet(html) { const d = $("#det"); $("#detBody").innerHTML = html; d.classList.add("open"); d.scrollTop = 0; }
-function closeDet() { const d = $("#det"); d.classList.remove("open"); d.style.transform = ""; d.style.left = ""; d.style.top = ""; S.region = null; setSel(null, null); hiRegion(null); }
+function boxify(el) {
+  const grip = el.querySelector(":scope > .grip");
+  ["nw", "ne", "sw", "se"].forEach((c) => { const h = document.createElement("div"); h.className = "rz rz-" + c; h.dataset.c = c; el.appendChild(h); });
+  let mode = null, sx, sy, r0;
+  const down = (e, m) => { if (e.button) return; freeze(el); mode = m; sx = e.clientX; sy = e.clientY; r0 = el.getBoundingClientRect(); el.classList.add("acting"); e.preventDefault(); e.stopPropagation(); };
+  if (grip) grip.addEventListener("pointerdown", (e) => down(e, "move"));
+  el.querySelectorAll(":scope > .rz").forEach((h) => h.addEventListener("pointerdown", (e) => down(e, h.dataset.c)));
+  document.addEventListener("pointermove", (e) => {
+    if (!mode) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy, MW = 200, MH = 70;
+    if (mode === "move") { el.style.left = Math.min(innerWidth - 60, Math.max(-r0.width + 60, r0.left + dx)) + "px"; el.style.top = Math.min(innerHeight - 30, Math.max(0, r0.top + dy)) + "px"; return; }
+    let L = r0.left, T = r0.top, W = r0.width, H = r0.height;
+    if (mode.indexOf("e") >= 0) W = Math.max(MW, r0.width + dx);
+    if (mode.indexOf("w") >= 0) { W = Math.max(MW, r0.width - dx); L = r0.right - W; }
+    if (mode.indexOf("s") >= 0) H = Math.max(MH, r0.height + dy);
+    if (mode.indexOf("n") >= 0) { H = Math.max(MH, r0.height - dy); T = r0.bottom - H; }
+    Object.assign(el.style, { left: L + "px", top: T + "px", width: W + "px", height: H + "px" });
+  });
+  document.addEventListener("pointerup", () => { if (mode) { mode = null; el.classList.remove("acting"); fitBoxes(); } });
+}
+// keep the boxes from overlapping until the reader moves them
+function fitBoxes() {
+  const leg = $("#legBox"), key = $("#key"), lib = $("#lib"), tr = $("#tr");
+  if (innerWidth <= 760) return;
+  if (!leg.classList.contains("moved")) {
+    const top = tr.classList.contains("moved") ? $("#rcol").getBoundingClientRect().bottom : tr.getBoundingClientRect().bottom;
+    leg.style.maxHeight = Math.max(60, innerHeight - 34 - top - 10) + "px";
+  }
+  if (!key.classList.contains("moved") && !lib.classList.contains("moved")) key.style.bottom = (34 + lib.getBoundingClientRect().height + 8) + "px";
+}
+function boxes() {
+  ["key", "tr", "legBox", "lib", "det"].forEach((id) => boxify($("#" + id)));
+  fitBoxes(); addEventListener("resize", fitBoxes);
+  try { new ResizeObserver(fitBoxes).observe($("#rcol")); new ResizeObserver(fitBoxes).observe($("#lib")); } catch (e) {}
+}
+function showDet(html) { const d = $("#det"); $("#detBody").innerHTML = html; d.classList.add("open"); $("#detBody").scrollTop = 0; }
+function closeDet() { const d = $("#det"); d.classList.remove("open"); S.region = null; setSel(null, null); hiRegion(null); }
 $("#detX").onclick = closeDet;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($(".page.open")) document.querySelectorAll(".page").forEach((p) => p.classList.remove("open")); else closeDet(); } });
 const LOC = { street: "placed at its street address", zip: "placed at its ZIP code", registry: "placed at the postal code of its registered office in Canada's federal corporations registry",
@@ -535,6 +589,31 @@ function openRegion(reg) {
   const ra = $("#regAll"); if (ra) ra.onclick = (e) => { e.preventDefault(); resetF(); buildKey(); apply(); openRegion(reg); };
 }
 
+/* ---------- reference library ---------- */
+function essCount(key) {
+  if (key === "psum") return "$" + fmt(R.reduce((s, r) => s + (r.w && r.w.ps || 0), 0));
+  if (key === "ordinary") return fmt(cnt((r) => [0, 2, 3, 12].indexOf(r.sec[0]) >= 0));
+  return null;
+}
+function essFill(m) { return m.html.replace(/\{n:(\w+)\}/g, (_, k) => k === "f" ? fmt(m.f && ESSAY_F[m.f] ? cnt(ESSAY_F[m.f]) : 0) : (essCount(k) || "")); }
+function openEssay(id) {
+  const m = ESSAYS.find((x) => x.id === id); if (!m) return;
+  S.region = null; setSel(null, null); hiRegion(null);
+  let h = '<div class="hp-k">Reference library \u00b7 ' + (ESSAYS.indexOf(m) + 1) + " of " + ESSAYS.length + "</div><h3>" + esc(m.title) + '</h3><div class="imp-box">' + esc(m.kick) + '</div><div class="essay">' + essFill(m) + "</div>";
+  const named = []; (m.names || []).forEach((re) => { R.forEach((r) => { if (re.test(r.n) && named.indexOf(r.k) < 0) named.push(r.k); }); });
+  if (m.f || named.length) h += '<div class="hp-h">On the map</div>';
+  if (m.f) h += '<p class="m"><button type="button" class="btn" id="essShow">' + (S.ess === m.f ? "Show every company again" : "Show only these companies on the map") + "</button></p>";
+  if (named.length) h += '<p class="m" style="margin-bottom:2px">Named in this essay: click one to fly to it</p><div class="chips">' + named.map((k) => '<span data-co="' + k + '">' + esc(R[k].n) + "</span>").join("") + "</div>";
+  h += '<div class="src" style="margin-top:12px"><span class="sl">Sources:</span> ' + m.src.map((s) => '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + "</a>").join("; ") + "</div>";
+  showDet(h);
+  const b = $("#essShow"); if (b) b.onclick = () => { if (S.ess === m.f) S.ess = ""; else { resetF(); S.ess = m.f; } buildKey(); apply(); openEssay(id); };
+}
+function buildLib() {
+  $("#libN").textContent = ESSAYS.length;
+  $("#libBody").innerHTML = '<div class="mute" style="font-size:11.6px;margin:0 0 6px;line-height:1.45">Each essay takes one charge made against these companies and gathers the case in one place, with the companies it names. The last sets out their defence.</div>' +
+    ESSAYS.map((m) => '<div class="ml" data-ess="' + m.id + '">' + esc(m.title) + '<span class="n">' + esc(m.kick) + "</span></div>").join("");
+}
+
 /* ---------- pages ---------- */
 function pages() {
   const W = R.filter((r) => r.w), wsec = (i) => cnt((r) => r.w && r.sec.indexOf(i) >= 0);
@@ -584,7 +663,9 @@ function pages() {
     "<li>A solid dot sits at the company's address, postcode or town. A ring means no address was found: it is spread across the company's U.S. state or its country for counting and is not an address. Worth Rises records only the state of each U.S. headquarters, so the U.S. addresses were gathered for this map; most of the other rings are Canadian companies whose records give no postal code.</li>" +
     "<li>Ringed points with a dark centre are facilities that a company runs, built or financed. Lines join them to those companies.</li>" +
     "<li>Faded dots are companies Worth Rises records as closed, merged or bought.</li>" +
-    "<li>Click a company for its record, a facility for its sources, or a U.S. state or other country for everything based there.</li></ul>" +
+    "<li>Click a company for its record, a facility for its sources, or a U.S. state or other country for everything based there. Clicking a company named inside a box flies close enough to pick it out.</li>" +
+    "<li>The <i>Reference library</i> box at the lower left holds " + ESSAYS.length + " short essays. Each takes one charge made against these companies, such as the price of prison phone calls, occupancy guarantees or deaths in immigration detention, and can narrow the map to the companies involved. The last sets out the companies' defence.</li>" +
+    "<li>Every box can be moved by the bar along its top and resized from any corner.</li></ul>" +
     "<h3>How much of the industry is here</h3>" +
     "<p>In the United States, every record Worth Rises publishes is on the map. Its purchase records come from five states (California, Florida, New York, Ohio and Texas) plus the federal prison system and immigration contracts, so suppliers that sell mostly to counties, cities or the other 45 states are likely under-counted.</p>" +
     "<p>Elsewhere, roughly 5%. The United Nations estimates that 11.5 million people were held in prisons worldwide in 2022. The systems searched outside the United States hold roughly 600,000 of them: about 509,000 in the EU's members in 2024, and roughly another 100,000 in the United Kingdom, Canada's federal prisons and Queensland together. Even inside those systems only purchases above the publishing thresholds appear, and prisons that buy through a central ministry show up under that ministry. Large prison systems such as those of China, Brazil, India, Russia and Turkey publish nothing this map can gather in bulk: Brazil appears through one hand-checked facility, and the others not at all.</p>";
@@ -608,8 +689,9 @@ $("#aboutBtn").onclick = () => openPage("about"); $("#methodBtn").onclick = () =
 $("#aboutClose").onclick = () => $("#about").classList.remove("open"); $("#methodClose").onclick = () => $("#method").classList.remove("open");
 document.addEventListener("click", (e) => { if (e.target.closest(".page [data-co]")) document.querySelectorAll(".page").forEach((p) => p.classList.remove("open")); }, true);
 $("#toggleKey").onclick = () => { $("#key").classList.toggle("min"); $("#toggleKey").textContent = $("#key").classList.contains("min") ? "+" : "−"; };
-$("#toggleTr").onclick = () => { $("#tr").classList.toggle("min"); $("#toggleTr").textContent = $("#tr").classList.contains("min") ? "+" : "−"; };
-$("#toggleLeg").onclick = () => { $("#legBox").classList.toggle("min"); $("#toggleLeg").textContent = $("#legBox").classList.contains("min") ? "+" : "−"; };
+$("#toggleTr").onclick = () => { $("#tr").classList.toggle("min"); $("#toggleTr").textContent = $("#tr").classList.contains("min") ? "+" : "−"; fitBoxes(); };
+$("#libTog").onclick = () => { $("#lib").classList.toggle("min"); $("#libTog").textContent = $("#lib").classList.contains("min") ? "+" : "−"; fitBoxes(); };
+$("#toggleLeg").onclick = () => { $("#legBox").classList.toggle("min"); $("#toggleLeg").textContent = $("#legBox").classList.contains("min") ? "+" : "−"; fitBoxes(); };
 $("#worldBtn").onclick = () => home();
 
 /* ---------- map interaction ---------- */
@@ -625,7 +707,7 @@ const hit = (pt, layers) => map.queryRenderedFeatures([[pt.x - 3, pt.y - 3], [pt
 function init() {
   addLayers(); ready = true; order();
   $("#lede").textContent = "Companies that do business with prisons, jails, probation and immigration detention around the world: " + fmt(TOT.wr) + " in the U.S. from Worth Rises' Prison Industry Corporate Database, and " + fmt(TOT.nonUS) + " more found in public contract records in Europe, the United Kingdom, Canada and Australia, with " + FAC.length + " prisons and detention centres that companies run, built or financed. Each dot is one company: solid at its address, a ring where no address was found.";
-  buildTr(); buildKey(); buildLeg(); pages(); apply(); dragable();
+  buildTr(); buildKey(); buildLeg(); buildLib(); pages(); apply(); boxes();
   let ctyDone = false; map.on("sourcedata", (e) => { if (!ctyDone && e.sourceId === "cty" && map.isSourceLoaded("cty")) { ctyDone = true; shadeRegions(); } });
   setTimeout(() => home(0), 50);
   map.on("mousemove", (e) => {
