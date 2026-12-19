@@ -71,6 +71,53 @@ SER["maj"] = {"label": "The United States list of major drug producing and trans
               "src": C.MAJORS27, "srcname": "Presidential Determination on Major Drug Transit or Major Illicit Drug Producing Countries for Fiscal Year 2027 (15 September 2026); the 23 names are those of the fiscal year 2026 determination, which the 2027 list keeps",
               "v": {iso(n): [1 if n in FAILED else 0, 2026] for n in MAJ}, "tip": {iso("Venezuela"): "marked as failing every year from 2005 to 2025; removed from that class in 2026", iso("Colombia"): "first marked as failing in September 2025"},
               "none": "Not on the list. The United States does not list itself"}
+CALC = "Calculated for this map from the Global Organized Crime Index 2025 (scores from 1 to 10, assessed for 2024)"
+SER["drug"] = {"label": "Drug markets: the largest of the four drug-market scores (cocaine, heroin, synthetic drugs, cannabis), from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 7.5], "src": C.GITOC, "srcname": OCI, "v": ser("drug"), "none": "Not scored"}
+SER["dmean"] = {"label": "Drug markets: the average of the four drug-market scores, from 1 to 10", "unit": "", "fmt": "d1", "breaks": [3, 4.5, 6], "src": C.GITOC, "srcname": CALC, "v": ser("dmean"), "none": "Not scored"}
+SER["exp"] = {"label": "Open officials and a large drug market combined: the geometric mean of the officials score and the largest drug-market score, from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 7.5], "src": C.GITOC, "srcname": CALC, "v": ser("exp"), "none": "Not scored"}
+SER["expm"] = {"label": "Open officials and drug markets combined, using the average of the four drug-market scores, from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 7.5], "src": C.GITOC, "srcname": CALC, "v": ser("expm"), "none": "Not scored"}
+SER["crim"] = {"label": "Criminality overall: all criminal markets and criminal actors, score from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 5.5, 7], "src": C.GITOC, "srcname": OCI, "v": ser("crim"), "none": "Not scored"}
+for n0, v0 in ROWS.items(): assert abs(v0["exp"] - (v0["sea"] * v0["drug"]) ** 0.5) < 0.02, n0
+top5 = sorted(ROWS, key=lambda k: -ROWS[k]["exp"])[:5]; assert top5 == ["Syria", "Iran", "Myanmar", "Lebanon", "Afghanistan"], top5
+CARD_ONLY = {"dmean", "expm", "crim"}
+def classes(table, rest=None):
+    out, missing = {}, []
+    for lvl, lst in table.items():
+        for n in lst:
+            k = cn(n, True)
+            if k and CTY[k]["iso"] in CEN: out[CTY[k]["iso"]] = [lvl, table.get("_y", 2025) if isinstance(table.get("_y"), int) else 2025]
+            else: missing.append(n)
+    if rest is not None:
+        for i2 in CEN:
+            if i2 not in out: out[i2] = [rest, 2016]
+    assert not missing, missing
+    return out
+CDETL = ["Cambodia", "China", "Lao PDR", "Malaysia", "Philippines", "Thailand", "Vietnam"]
+SER["cdet"] = {"label": "Countries holding people who use drugs in compulsory centres, 2018", "unit": "", "cat": 1, "cats": ["", "Compulsory centres for people who use drugs"], "breaks": [0.5],
+               "src": C.CDET, "srcname": "UNODC and UNAIDS, Compulsory drug treatment and rehabilitation in East and Southeast Asia (January 2022): at least 886 centres in seven countries at the end of 2018",
+               "v": {k: [1, 2018] for k, v in classes({1: CDETL}).items()}, "none": "Not among the seven countries in the report"}
+DEC = {3: ["Argentina", "Armenia", "Chile", "Colombia", "Costa Rica", "Croatia", "Czech Republic", "Ecuador", "Estonia", "Germany", "Italy", "Mexico", "Netherlands", "Paraguay", "Peru", "Poland", "Portugal", "Russia", "Spain", "Uruguay"],
+       2: ["Belgium", "Jamaica", "Switzerland"], 1: ["Australia", "United States"]}
+DECTIP = {"Argentina": "all drugs, by court ruling, 2009", "Armenia": "by law, 2008", "Chile": "all drugs, by law, 2005", "Colombia": "all drugs within set amounts, by court ruling, 1994, reinstated 2012",
+          "Costa Rica": "all drugs, by law, 1988; fines removed 2001", "Croatia": "all drugs, by law, 2013", "Czech Republic": "all drugs, by law; civil offence for small amounts from 1998", "Ecuador": "all drugs within set amounts, 2013 and 2014",
+          "Estonia": "all drugs, by law, 2002", "Germany": "all drugs, in practice: prosecutors do not charge below amounts set by each state, 1992", "Italy": "all drugs, by law, 1975, narrowed in 2006", "Mexico": "all drugs within low set amounts, by law, 2009",
+          "Netherlands": "cannabis up to 5 grams and other drugs under half a gram, in practice, 1976", "Paraguay": "set amounts of cannabis, cocaine and heroin, by law, 1988", "Peru": "personal use, by law, 1991", "Poland": "prosecutors may drop cases of a small amount, 2011",
+          "Portugal": "all drugs, up to ten days' supply, by law, 2001", "Russia": "small amounts of cannabis, heroin and cocaine are an administrative offence, 2004", "Spain": "possession in private has never been a crime; fines in public", "Uruguay": "a reasonable amount for personal use, by law, 1974 and 1998",
+          "Belgium": "cannabis only, by law, 2003", "Jamaica": "cannabis only, up to 56.7 grams, by law, 2015", "Switzerland": "cannabis only, up to 10 grams, a fine, 2013",
+          "Australia": "cannabis in South Australia, the Australian Capital Territory and the Northern Territory", "United States": "cannabis in some states, at the time of the survey"}
+SER["decrim"] = {"label": "Possession of drugs for personal use: still a crime, or decriminalised, as found in 2016", "unit": "", "cat": 1,
+                 "cats": ["Still a crime (no decriminalisation found)", "Decriminalised in parts of the country only", "Decriminalised for cannabis only", "Decriminalised for all drugs"], "breaks": [0.5, 1.5, 2.5],
+                 "src": C.RELEASE16, "srcname": "Release, A Quiet Revolution: Drug Decriminalisation Across the Globe (London, March 2016)",
+                 "v": classes(DEC, rest=0), "tip": {iso(n): t for n, t in DECTIP.items()}, "none": "Not covered"}
+for k0 in SER["decrim"]["v"]:
+    if SER["decrim"]["v"][k0][0]: SER["decrim"]["v"][k0][1] = 2016
+CAN = {3: ["Canada", "Uruguay"], 2: ["United States"], 1: ["Malta", "Luxembourg", "Germany", "South Africa"]}
+CANTIP = {"Canada": "legal sale through licensed companies since 2018", "Uruguay": "legal sale through licensed pharmacies and clubs since 2013", "United States": "legal sale in 28 jurisdictions counted by the UN in December 2025; banned by federal law",
+          "Malta": "growing at home and in non-profit clubs since 2021", "Luxembourg": "growing at home since 2023", "Germany": "growing at home and in non-profit clubs since 2024", "South Africa": "private use and growing, by court ruling, 2018"}
+SER["canlegal"] = {"label": "Cannabis legal for adults, by kind of access", "unit": "", "cat": 1,
+                   "cats": ["", "Adults may grow and hold it, no shops", "Legal sale in some states", "Legal sale nationwide"], "breaks": [0.5, 1.5, 2.5],
+                   "src": C.WDRCAN, "srcname": "UNODC, World Drug Report 2026 (legal sale, as of December 2025); EUDA, Cannabis laws in Europe; South Africa's Constitutional Court ruling of 2018",
+                   "v": classes(CAN), "tip": {iso(n): t for n, t in CANTIP.items()}, "none": "Not legal for adults"}
 for k, s in SER.items():
     for i2 in s["v"]: assert i2 in CEN, (k, i2)
 V = lambda k, n: SER[k]["v"][iso(n)][0]
@@ -81,18 +128,28 @@ lowres = sorted(ROWS, key=lambda k: ROWS[k]["res"])[:4]; print("lowest resilienc
 # ---------------------------------------------------------------- groups and routes (the small dots and thin lines)
 GT = {t["k"]: t["label"] for t in CAP["gtypes"]}
 DOTS = []
-for g in CAP["groups"]:
-    DOTS.append([round(g["lng"], 3), round(g["lat"], 3), 1, g["n"].replace(" — ", ": "), (GT.get(g.get("ty"), "Group") + " · " + (g.get("geo") + ", " if g.get("geo") else "") + g["c"]).replace(" — ", ": ")])
+def cleanx(t): return re.sub(r"\s+", " ", (t or "").replace(" — ", ": ").replace("—", ", ").replace("–", " to ")).strip()
+GNOTES = [{"t": cleanx(n0["title"]), "d": cleanx(n0["d"]), "c": cleanx(n0.get("cite", "")), "w": cleanx(n0.get("where", ""))} for n0 in CAP["notes"]]
+for i0, g in enumerate(CAP["groups"]):
+    DOTS.append([round(g["lng"], 3), round(g["lat"], 3), i0, g["n"].replace(" — ", ": "), (GT.get(g.get("ty"), "Group") + " · " + (g.get("geo") + ", " if g.get("geo") else "") + g["c"]).replace(" — ", ": "),
+                 g["note"] if isinstance(g.get("note"), int) else -1])
+print("groups with a note", sum(1 for d0 in DOTS if d0[5] >= 0))
+RNOTES = [{"n": cleanx(r0["n"]), "d": cleanx((r0.get("note") or {}).get("d", "")), "c": cleanx((r0.get("note") or {}).get("cite", ""))} for r0 in CAP["routes"]]
+CNOTES = {}
+for k0, v0 in CAP["cnotes"].items():
+    c0 = cn(k0, True)
+    if c0: CNOTES[c0] = {"d": cleanx(v0["d"]), "c": cleanx(v0.get("cite", ""))}
+    else: print("country note without a shape:", k0)
 assert len(DOTS) == 1179
 ROUTES = []
-for r in CAP["routes"]:
+for ri, r in enumerate(CAP["routes"]):
     pts = [[p[1], p[0]] for p in r["p"]]; cur = [pts[0]]
     for q in pts[1:]:
         if abs(q[0] - cur[-1][0]) > 180:
-            if len(cur) > 1: ROUTES.append({"n": r["n"], "p": cur})
+            if len(cur) > 1: ROUTES.append({"n": r["n"], "p": cur, "i": ri})
             cur = [q]
         else: cur.append(q)
-    if len(cur) > 1: ROUTES.append({"n": r["n"], "p": cur})
+    if len(cur) > 1: ROUTES.append({"n": r["n"], "p": cur, "i": ri})
 print("groups", len(DOTS), "routes", len(CAP["routes"]), "route parts", len(ROUTES))
 
 # ---------------------------------------------------------------- the directory
@@ -190,7 +247,13 @@ for f in FLOWS:
         for k in st["pl"]:
             assert k in PK, (f["id"], k); used_pl.add(k)
             if f["id"] not in PK[k]["flows"]: PK[k]["flows"].append(f["id"])
-        st["ex"] = [EXI[resolve(e)] for e in st["ex"]]
+        xs = []
+        for e in st["ex"]:
+            if e == "@cases": xs += ["c%03d" % i0 for i0 in range(len(CAP["cases"])) if "c%03d" % i0 in EXI]
+            elif e == "@firms": xs += ["e%03d" % i0 for i0 in range(len(CAP["entities"])) if "e%03d" % i0 in EXI]
+            elif e.startswith("@firm:"): xs += ["e%03d" % i0 for i0, x0 in enumerate(CAP["entities"]) if x0.get("s") == e[6:] and "e%03d" % i0 in EXI]
+            else: xs.append(e)
+        st["ex"] = [EXI[resolve(e)] for e in xs]
         for e in st["ex"]:
             used_ex.add(e)
             if e not in exs: exs.append(e)
@@ -223,7 +286,7 @@ print("chapters", len(FLOWS), "slides", nslides, "regional", nreg, "worked", nwo
 print("series used", sorted(used_ser), "unused", sorted(set(SER) - used_ser))
 print("players not named in a slide:", [p["k"] for p in PLAYERS if not p["flows"]])
 print("curated records not used:", [e["id"] for i2, e in enumerate(EX[:NCUR]) if i2 not in used_ex])
-assert not (set(SER) - used_ser)
+assert not (set(SER) - used_ser - CARD_ONLY), set(SER) - used_ser
 
 # words that must not appear in the text written for this map
 MYTEXT = " ".join([f["sum"] + " " + f["bridge"] + " " + f["rec"] + " " + f["kick"] + " " + f["title"] + " " + " ".join(s["t"] + " " + s["cap"] + " " + (s["m"] or "") for s in f["steps"]) for f in FLOWS]
@@ -289,7 +352,7 @@ ABOUT = """
 
 <p><b>The diamonds</b> are the %(nex)d documented records, each at the place it concerns. %(ncur)d were written for this story and each carries a link to its source. The other %(ncap)d are cases against public officials (%(noff)d) and against companies (%(nfirm)d). Each of those is a conviction, an indictment, a sanctions listing, a settlement, an official inquiry or, where marked, an allegation that was not proved.</p>
 
-<p><b>The small dots</b> are %(ndots)s criminal groups, cells and factions named in official and research reports, and <b>the thin lines</b> are %(nroutes)d trafficking routes. They are shown from the start and can be switched off in the key. A dot records that a group has been named at that place. It is not evidence about any person.</p>
+<p><b>The small dots</b> are %(ndots)s criminal groups, cells and factions named in official and research reports, and <b>the thin lines</b> are %(nroutes)d trafficking routes. They are shown from the start and can be switched off in the key. A dot records that a group has been named at that place. It is not evidence about any person. Clicking a dot or a line opens what the reports say about that group or route, with its citation.</p>
 
 <p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d with the most weight. Place names are switched on and off in the basemap box on the right, below the choice of basemap and of globe or flat map.</p>
 
@@ -301,7 +364,7 @@ ABOUT = """
 
 <h3>How to Read It</h3>
 
-<p>Countries are shaded only while a story slide is playing. On slides that use a full dataset, a country left clear has no published figure. On other slides, a country that is not named is simply not part of that slide's source. Clicking any country at any time opens a card with every figure the map's datasets publish for it and every record placed there.</p>
+<p>Countries are shaded only while a story slide is playing. On slides that use a full dataset, a country left clear has no published figure. On other slides, a country that is not named is simply not part of that slide's source. Clicking any country at any time opens a card with every figure the map's datasets publish for it, a short account of what the record shows there with its citations, and every record placed there.</p>
 
 <p>Each documented record opens with one line on what it shows, then the detail, then its source. A record marked as an indictment, an investigation or an allegation is not a finding of guilt.</p>
 
@@ -311,7 +374,7 @@ ABOUT = """
 
 rows_type = "".join("<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (H.escape(t[1]), bytype[t[0]], toptype[t[0]]) for t in TYPES)
 rows_reg = "".join("<tr><td>%s</td><td>%d</td><td>%d (%s)</td></tr>" % (REGNAME[k], byreg.get(k, 0), exreg.get(k, 0), pct(exreg.get(k, 0), len(EX))) for k in [r["k"] for r in REG] if byreg.get(k, 0) or exreg.get(k, 0))
-SERLIST = [("coc", ""), ("her", ""), ("syn", ""), ("can", ""), ("sea", ""), ("res", ""), ("dp", "a list in four classes, not a measurement"), ("maj", "a list in two classes")]
+SERLIST = [("drug", ""), ("coc", ""), ("her", ""), ("syn", ""), ("can", ""), ("sea", ""), ("exp", "calculated for this map"), ("res", ""), ("dmean", "shown in the country cards"), ("expm", "calculated for this map, shown in the country cards"), ("crim", "shown in the country cards"), ("dp", "a list in four classes, not a measurement"), ("cdet", "a list of seven countries"), ("decrim", "a survey in four classes; every country it does not list is shown as still treating possession as a crime"), ("canlegal", "three classes"), ("maj", "a list in two classes")]
 li_ser = "".join("<li><b>%s</b> (%s): %d countries and territories%s.</li>" % (H.escape(SER[k]["label"]), H.escape(SER[k]["srcname"]), len(SER[k]["v"]), ("; " + t) if t else "") for k, t in SERLIST)
 METHOD = """
 <h2>What the Map Shows</h2>
@@ -326,11 +389,11 @@ METHOD = """
 
 <h2>How Slides Are Sourced</h2>
 
-<p>Every slide that states a measured fact names a source, linked beneath it, and each chapter lists further reading. Official publications are used wherever they exist: the United Nations Office on Drugs and Crime's World Drug Report 2026 (its highlights, key findings and data pages) and its 2011 estimate of the value of cocaine; the International Narcotics Control Board; the World Health Organization; the United States Department of Justice, Treasury, White House, Centers for Disease Control and Prevention and Federal Bureau of Investigation; a staff report of the United States House of Representatives; and Europol. Research bodies are used for what governments do not publish: the Global Initiative Against Transnational Organized Crime, Harm Reduction International, Global Financial Integrity, Penal Reform International, the International Drug Policy Consortium and its partners, the Institute for Justice, the Council on Foreign Relations, the Transform Drug Policy Foundation, USAFacts, the 2018 atlas of illicit flows by Interpol and two research institutes, and one paper in Environmental Research Letters. News reports are used for events of 2025 and 2026: UN News, Al Jazeera, the Associated Press through PBS, NPR and JURIST.</p>
+<p>Every slide that states a measured fact names a source, linked beneath it, and each chapter lists further reading. Official publications are used wherever they exist: the United Nations Office on Drugs and Crime's World Drug Report 2026 (its highlights, key findings and data pages) and its 2011 estimate of the value of cocaine; the International Narcotics Control Board; the World Health Organization; the United States Department of Justice, Treasury, White House, Centers for Disease Control and Prevention and Federal Bureau of Investigation; a staff report of the United States House of Representatives; and Europol. Research bodies are used for what governments do not publish: the Global Initiative Against Transnational Organized Crime, Harm Reduction International, Release, the European Union Drugs Agency, the joint 2022 report of the UN drug office and UNAIDS on compulsory centres, Global Financial Integrity, Penal Reform International, the International Drug Policy Consortium and its partners, the Institute for Justice, the Council on Foreign Relations, the Transform Drug Policy Foundation, USAFacts, the 2018 atlas of illicit flows by Interpol and two research institutes, and one paper in Environmental Research Letters. News reports are used for events of 2025 and 2026: UN News, Al Jazeera, the Associated Press through PBS, NPR and JURIST.</p>
 
-<p><b>The case records.</b> The %(ncap)d records of cases against officials and companies, and the groups and routes, come from a dataset compiled from court records, sanctions lists, official inquiries and research reports; it is the same dataset that underlies the Drug Underworld Map on this site. Each record keeps its own citation. Four records in that dataset had lost a dollar figure. One was restored from the court judgment and the other three were reworded without the figure. Where a record names a person who was indicted, investigated or sanctioned and not convicted, the record says so.</p>
+<p><b>The case records.</b> The %(ncap)d records of cases against officials and companies, the groups and routes with their notes, and the country accounts in the country cards come from a dataset compiled from court records, sanctions lists, official inquiries and research reports; it is the same dataset that underlies the Drug Underworld Map on this site. Each record keeps its own citation. Four records in that dataset had lost a dollar figure. One was restored from the court judgment and the other three were reworded without the figure. Where a record names a person who was indicted, investigated or sanctioned and not convicted, the record says so.</p>
 
-<p><b>Statements of common knowledge.</b> Some background is stated without a link because it is a matter of public record: the dates, parties and schedules of the three drug treaties and the size of the Commission and the Board; the American certification law of 1986, the Kingpin Act of 1999 and the number of Drug Enforcement Administration offices found by its 2023 review; the strength of fentanyl compared with heroin; the cannabis law of the Australian Capital Territory and Uruguay's system of licensed pharmacies and clubs; the rise of American overdose deaths with prescription painkillers from the late 1990s and the settlements paid by drug distributors; aerial spraying in Colombia from 1994 to 2015; the reversal of decriminalisation in Oregon in 2024; and the investments by Altria and Constellation Brands in Canadian cannabis growers. Readers who rely on any of these should check them.</p>
+<p><b>Statements of common knowledge.</b> Some background is stated without a link because it is a matter of public record: the dates, parties and schedules of the three drug treaties and the size of the Commission and the Board; the American certification law of 1986, the Kingpin Act of 1999 and the number of Drug Enforcement Administration offices found by its 2023 review; the strength of fentanyl compared with heroin; the cannabis law of the Australian Capital Territory and Uruguay's system of licensed pharmacies and clubs; the rise of American overdose deaths with prescription painkillers from the late 1990s and the settlements paid by drug distributors; aerial spraying in Colombia from 1994 to 2015; the reversal of decriminalisation in Oregon in 2024; the investments by Altria and Constellation Brands in Canadian cannabis growers; the American federal law of 1986 on crack cocaine; Germany's Cannabis Act of 2024 and its non-profit growing clubs; and the 2018 ruling of South Africa's Constitutional Court on private use. Readers who rely on any of these should check them.</p>
 
 <p><b>Disputed matters.</b> Nicolás Maduro has pleaded not guilty and has not been tried. The American military has not shown evidence that the boats it destroyed carried drugs. The country scores come from expert opinion and are not proof against any person.</p>
 
@@ -341,7 +404,7 @@ METHOD = """
 
 <ul>%(li_ser)s</ul>
 
-<p>The six scores come from an index built on expert assessment. They are informed judgments, not counts. The four market scores measure how large and harmful each illegal market is in a country, whether the country grows, makes, carries or buys the drug. The index was assessed for 2024, so it predates the fall of the Syrian government in December of that year.</p>
+<p>The scores come from an index built on expert assessment. They are informed judgments, not counts. The four market scores measure how large and harmful each illegal market is in a country, whether the country grows, makes, carries or buys the drug. The index was assessed for 2024, so it predates the fall of the Syrian government in December of that year. Three measures are calculated for this map from the index: the largest and the average of the four market scores, and the geometric mean of the officials score with each of them, which is high only where both are high. The map of decriminalisation shows the 2016 survey by Release, the most complete published list by country; by a count in 2020 about 30 countries had decriminalised possession in some form, and later changes such as Oregon's reversal are not shown on it.</p>
 
 
 <h2>The Groups and Routes</h2>
@@ -420,7 +483,7 @@ h = h[:pa] + base64.b64encode(buf.getvalue()).decode() + h[pb:]
 
 # ---------------------------------------------------------------- assemble
 DATA_OUT = {"meta": {"built": BUILT_ISO, "title": TITLE}, "types": TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAYERS, "ex": EX, "cty": CTY, "gloss": GLOSS, "cen": CEN,
-            "series": SER, "storyser": sorted(used_ser), "pts": [], "ptk": [], "pow": None, "ba": {"pts": DOTS, "total": len(DOTS)}, "routes": ROUTES, "essays": ES.ESSAYS, "dg": []}
+            "series": SER, "storyser": sorted(used_ser), "pts": [], "ptk": [], "pow": None, "ba": {"pts": DOTS, "total": len(DOTS)}, "routes": ROUTES, "essays": ES.ESSAYS, "dg": [], "gnotes": GNOTES, "rnotes": RNOTES, "cnotes": CNOTES}
 a = h.index(TV); b = h.index("</script>", a)
 h = h[:a] + "window.DRUG_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n" + h[b:]
 
@@ -459,6 +522,8 @@ rep('vis("ba", !!S.ba || !!s.rings); if (map.getLayer("ba") && map.getLayer("pin
     '{ const on1 = !!s.rings || (!!S.ba && !s.data && !s.w); vis("ba", on1); vis("routes", on1); }')
 rep("""Number(p.c).toFixed(2) + ' trillion dollars held by financial firms that are not banks, end of 2025<br>Source: Financial Stability Board</span>'""",
     """esc(p.d) + '<br>Named criminal group, from official and research reports</span>'""")
+exec(open(HERE + 'engine_extra.py').read())
+rep('</head>', '<style>#key.min h1{white-space:normal;margin-right:34px;line-height:1.25}</style>\n</head>')
 rep('function binOf(v, ser) { if (ser.cat) return v ? 3 : 0;', 'function binOf(v, ser) { if (ser.cat) return ser.cats.length > 2 ? Math.min(3, v) : (v ? 3 : 0);')
 rep("""style="background:' + binCol(i ? 3 : 0, ser) + '"></i>' + esc(c) + '</span>'""", """style="background:' + binCol(ser.cats.length > 2 ? i : (i ? 3 : 0), ser) + '"></i>' + esc(c) + '</span>'""")
 rep("""border:1px solid var(--line)"></i>No figure published</span></div>';""", """border:1px solid var(--line)"></i>' + esc(ser.none || "No figure published") + '</span></div>';""")

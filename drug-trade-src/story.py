@@ -17,29 +17,29 @@ The United Nations drug office counts drug use around the world once a year. Its
 
 Cannabis is far ahead, with 256 million users. Then come opioids, a family that includes heroin, fentanyl and painkillers taken without a prescription, with 63 million; amphetamines with 32 million; cocaine with 25 million; and ecstasy with 21 million. Many people use more than one.
 
-Most of these people use now and then. A smaller number lose control of their use even though it is damaging their health or their lives. Doctors call this a drug use disorder, and it is the group that most of the treatment and most of the deaths in this map concern.
-""", y="2024", ex=["wdr331"], src=WDR26UN),
+The map shades each country by the largest of four expert scores for how big and harmful its illegal markets in cocaine, heroin, laboratory drugs and cannabis are. A later chapter maps the four one by one.
+""", y="2024", data="drug", ex=["wdr331"], src=WDR26UN),
    S("More Product Than Ever", """
 Supply has grown faster than use. Laboratories in South America made about 4,100 tons of pure cocaine in 2024, more than four times as much as in 2014. Seizures of methamphetamine have grown by about 13 per cent a year. In 2024 the UN counted 755 new psychoactive substances on sale, most of them invented in laboratories, and 118 of them were reported for the first time.
 
 Opium is the one product that fell. Afghanistan grew most of the world's supply until its government banned the poppy in 2022, and its output dropped by 95 per cent. The price of heroin rose from about 250 dollars to nearly 500 dollars per pure gram over 2023 and 2024. Myanmar became the largest grower, raising its output from 420 tons in 2021 to more than 1,000 tons in 2025.
 
 A ban is meant to make a product scarce. On the UN's own figures the banned products are more plentiful, and come in more kinds, than at any time on record.
-""", y="2014 to 2025", ex=["coca4100"], src=WDR26HL),
+""", y="2014 to 2025", add={"Colombia": 0, "Peru": 0, "Bolivia": 0, "Afghanistan": 0, "Myanmar": 0}, ex=["coca4100"], src=WDR26HL),
    S("Where the Money Is Made", """
 Nobody can audit an illegal business, so its size is estimated. In 2017 Global Financial Integrity, a research group in Washington, put the world drug trade at between 426 and 652 billion dollars a year. Of the criminal markets it measured, only counterfeit goods were larger.
 
 Almost all of that value is added after the crop leaves the farm. The UN drug office calculated that cocaine sold for about 84 billion dollars in 2009, and that the farmers who grew the coca leaf received about 1 billion of it. The rest went to the people who refined it, carried it across borders, sold it and handled the cash.
 
 The ban creates that gap. Every person who moves a banned product risks prison, or in some countries death, and each one charges for the risk, so the price climbs at every border. That margin is what pays for the bribes, the weapons and the laundering described in later chapters.
-""", y="2009 and 2017", ex=["gfi", "unodc84"], pl=["gfi"], src=GFI),
+""", y="2009 and 2017", at=(-40, 20), z=1.4, arcs=[("Putumayo", "New York"), ("Putumayo", "Antwerp")], pins=[("Putumayo", "Coca farm: about 1 per cent of the value"), ("New York", "Street sale"), ("Antwerp", "Street sale")], ex=["gfi", "unodc84"], pl=["gfi"], src=GFI),
    S("The Cost in Health", """
 The UN estimates that nearly half a million people died from drug use in 2023, 29 per cent more than ten years before. The count includes overdoses and slower deaths, above all liver disease from hepatitis C passed on through shared needles. About 7 million people who inject drugs, nearly half of all of them, were living with hepatitis C in 2024.
 
-Drug use disorders can be treated, with medicines, counselling or both. Worldwide, only one person in twelve who has such a disorder is in treatment. For women the figure is one in twenty-three, against one in nine for men.
+Treatment, with medicines, counselling or both, helps people whose drug use has become harmful and hard to stop. Worldwide, only one person in twelve who needs it receives it. For women the figure is one in twenty-three, against one in nine for men.
 
 These are the costs carried by people who use drugs. The chapters that follow add two more: what the trade does to the countries and towns it passes through, and what the effort to stop it does to the people who are arrested, imprisoned or killed.
-""", y="2023 and 2024", ex=["wdrtreat"], src=WDR26HL),
+""", y="2023 and 2024", ex=["wdrtreat"], pl=["unodc", "who"], src=WDR26HL),
   ],
   src=[{"t": "UNODC, World Drug Report 2026, highlights", "u": WDR26HL}, {"t": "UN News on the World Drug Report 2026", "u": WDR26UN},
        {"t": "UNODC, World Drug Report 2026, key findings", "u": WDR26F}, {"t": "Global Financial Integrity, Transnational Crime and the Developing World (2017)", "u": GFI}]),
@@ -47,7 +47,7 @@ These are the costs carried by people who use drugs. The chapters that follow ad
 # ============================================================ PART 2: THE WORLD LEVEL
 F("rules", 1, "The Rules Written for Every Country",
   "Three United Nations treaties decide which drugs are banned everywhere. The bodies that run them can define a crime but cannot punish anyone.",
-  """The market of the last chapter exists in spite of a single set of rules. Almost every government has signed three United Nations treaties that list the banned drugs and require each country to make trading in them a crime. This is the top of the system: every national drug law, every police raid and every prescription for a strong painkiller sits beneath it. Here the first of the three questions has its answer, because this is where the rules are set. The chapter covers what the treaties require, the bodies that run them, the medicines the same treaties are supposed to make available, and the votes that show governments no longer agree.""",
+  """The market of the last chapter exists in spite of a single set of rules. Almost every government has signed three United Nations treaties that list the banned drugs and require each country to make trading in them a crime. This is the top of the system: every national drug law, every police raid and every prescription for a strong painkiller sits beneath it. The chapter covers what the treaties require, the bodies that run them, the medicines the same treaties are supposed to make available, and the votes that show governments no longer agree.""",
   "", "Three treaties bind almost every country to the same banned list. The bodies that run them have no power to punish, have failed to get pain medicines to most of the world, and no longer agree.",
   [
    S("Three Treaties and Their Lists", """
@@ -74,10 +74,8 @@ Both bodies name strict national rules among the causes. Where licences, special
    S("The Agreement Has Broken", """
 For decades the Commission decided everything by consensus, which let the strictest governments block any change. That has ended. In December 2020 it voted 27 to 25 to move cannabis out of the strictest list. In 2024 it adopted, by vote, its first resolution naming harm reduction, which means keeping people who use drugs alive and healthy without requiring them to stop. In March 2025, over the objection of the United States, it voted to appoint 19 independent experts to review the whole system before 2029.
 
-Some governments have gone further and set the treaties aside. The 1961 convention does not allow cannabis to be sold for pleasure, yet as of December 2025 the UN counted two countries, Canada and Uruguay, and 28 jurisdictions inside the United States where it is sold legally. Other countries let adults grow or hold it without shops. No penalty followed, because the treaties have none.
-
-The map shades the two countries the UN names and the United States, where the legal markets are run by individual states.
-""", p="The Americas", y="2020 to 2026", at=(-60, 20), z=1.4, add={"Canada": 0, "Uruguay": 0, "United States": 0}, ex=["cnd2020", "res686"], src=WDRCAN),
+Some governments have gone further and allowed cannabis to be sold for pleasure, which the 1961 convention does not permit. A later chapter maps them. No penalty followed, because the treaties have none.
+""", p="Vienna", y="2020 to 2026", at="Vienna", z=2.4, pins=[("Vienna", "Vienna: the Commission on Narcotic Drugs")], pl=["cnd"], ex=["cnd2020", "res686"], src=PANEL),
   ],
   src=[{"t": "WHO on the coca leaf review (2026)", "u": WHOCOCA}, {"t": "UNODC, funding and partners", "u": UNODCDON}, {"t": "INCB on access to controlled medicines (2021)", "u": INCBPAIN},
        {"t": "WHO, Left behind in pain (2023)", "u": WHOPAIN}, {"t": "UN News on the 2020 cannabis vote", "u": CND2020}, {"t": "UNODC on the expert panel for the 2029 review", "u": PANEL}, {"t": "UNODC, World Drug Report 2026, cannabis legislation", "u": WDRCAN}]),
@@ -108,7 +106,7 @@ In February 2025 the United States listed eight Latin American crime groups as f
 
 On 3 January 2026 American forces seized the President of Venezuela, Nicolás Maduro, in Caracas. He had been indicted in New York in 2020 on cocaine charges, has pleaded not guilty and is due to stand trial on 1 June 2027. A month before the seizure, the American President had pardoned a former President of Honduras whom a New York jury had convicted of protecting about 400 tons of cocaine.
 
-The two decisions show how the tools are used. Under the same laws, an ally was released and an opponent was seized. Because one government holds the tools, its foreign policy decides which officials anywhere face a drug charge and which do not.
+Because one government holds the tools, its foreign policy decides which officials anywhere face a drug charge and which do not.
 """, p="The Caribbean and the Pacific", y="2025 and 2026", at=(-80, 12), z=2.4, pins=[("Caracas", "Caracas"), ("Tegucigalpa", "Tegucigalpa")], ex=["boats223", "maduro", "joh"], src=BOATSAJ),
   ],
   src=[{"t": "The White House, 2027 Majors List", "u": MAJORS27}, {"t": "Harm Reduction International, Aid for the War on Drugs (2023)", "u": HRIAID}, {"t": "Al Jazeera on the maritime strikes (2026)", "u": BOATSAJ},
@@ -117,26 +115,9 @@ The two decisions show how the tools are used. Under the same laws, an ally was 
 # ============================================================ PART 3: THE NATIONAL LEVEL
 F("punish", 2, "From the Gallows to the Clinic",
   "The treaties require every country to punish drug trading but leave the punishment to each country. The answers run from execution to a referral for treatment.",
-  """The world-level rules and their enforcer set the outer limits. Inside them each government writes its own drug law, and this is where the rules people actually live under are made. The treaties require trading to be a crime, but they do not say how heavy the penalty must be, and they leave room to treat personal use as a health matter. National answers differ more than in almost any other area of law. This chapter turns to the third of the three questions, who pays, at the national level. It sets out the full range of national laws, the countries at the harshest end, and how many people pass through police stations, courts and prisons.""",
-  "", "National drug laws run from the death penalty to decriminalisation. Millions of people a year come before police and courts, most of them for using or holding a drug.",
+  """The world-level rules and their enforcer set the outer limits. Inside them each government writes its own drug law, and this is where the rules people actually live under are made. The treaties require trading to be a crime, but they do not say how heavy the penalty must be, and they leave room to treat personal use as a health matter. National answers differ more than in almost any other area of law. This chapter starts with how many people pass through police stations, courts and prisons, then maps each kind of national law in turn: the death penalty, detention without trial, possession as a crime or not, and legal sale.""",
+  "", "Millions of people a year come before police and courts, most for using or holding a drug. National laws run from execution and detention without trial to decriminalisation and legal sale.",
   [
-   S("The Range of National Laws", """
-Every country sits somewhere on one scale.
-
-<b>Death.</b> 36 countries keep the death penalty for drug offences.
-<b>Long fixed sentences.</b> Many countries set minimum prison terms by the weight of the drug, so that carrying a small amount can bring years in prison whatever the circumstances.
-<b>Detention without trial.</b> In several countries of East and Southeast Asia, people who use drugs can be held in compulsory "treatment" centres on an official's order.
-<b>Ordinary criminal law.</b> In most of the world, having a drug for personal use is a crime that can bring a record, a fine or prison.
-<b>Decriminalisation.</b> About 30 countries, by a 2020 count, had stopped treating possession for personal use as a crime in some form. A person caught may be fined or sent to health services instead. Selling remains a crime.
-<b>Legal sale.</b> A few countries allow cannabis to be sold legally. None allows cocaine, heroin or methamphetamine to be sold for pleasure.
-""", y="Today", src=DECRIM),
-   S("The Death Penalty", """
-At the harsh end, 36 countries keep the death penalty for drug offences, according to the monitoring group Harm Reduction International.
-
-In 2025 it confirmed 1,212 executions for drugs: at least 955 in Iran, 240 in Saudi Arabia, 15 in Singapore and 2 in Kuwait. China, Vietnam and North Korea are believed to execute people for drugs and publish no figures. Drug cases made up 46 per cent of all executions confirmed in the world that year, and the total was the highest since the group began counting in 2007.
-
-The map shades every country the report lists, by how often it uses the penalty.
-""", y="2025", data="dp", ex=["hri1212"], src=HRI),
    S("Arrested, Convicted, Imprisoned", """
 The UN's report of 2026 gives the size of the national systems. In 2024 about 5.9 million people around the world came into formal contact with police and courts for drug offences. About two-thirds of them were there for using a drug or holding it for their own use. About 3.7 million were prosecuted and 2.2 million convicted.
 
@@ -144,8 +125,37 @@ Many end up in prison. Penal Reform International estimated in 2022 that 2.2 mil
 
 The same pattern holds across very different countries. The people caught are those who carry the product in public: users, street sellers and couriers. Those who own the shipments or hold the profits are seldom within reach of an arrest.
 """, y="2022 and 2024", ex=["wdrcj", "pri22"], pl=["unodc", "pri"], src=WDR26F),
+   S("The Death Penalty", """
+The harshest national answer is execution. 36 countries keep the death penalty for drug offences, according to the monitoring group Harm Reduction International.
+
+In 2025 it confirmed 1,212 executions for drugs: at least 955 in Iran, 240 in Saudi Arabia, 15 in Singapore and 2 in Kuwait. China, Vietnam and North Korea are believed to execute people for drugs and publish no figures. Drug cases made up 46 per cent of all executions confirmed in the world that year, and the total was the highest since the group began counting in 2007.
+
+The map shades every country the report lists, by how often it uses the penalty.
+""", y="2025", at=(60, 22), data="dp", ex=["hri1212"], src=HRI),
+   S("Detention Without Trial", """
+In seven countries of East and Southeast Asia, Cambodia, China, Laos, Malaysia, the Philippines, Thailand and Vietnam, people who use drugs, or are suspected of it, can be locked in compulsory centres described as treatment. They are usually sent there by police or officials rather than by a court.
+
+A report by the UN drug office and UNAIDS in 2022 counted at least 886 such centres in the seven countries at the end of 2018, holding between 440,000 and 500,000 people each year. The number of people held stayed the same or rose in most of the seven from 2012 to 2018.
+
+A joint statement by UN agencies in June 2020 again called for the centres to be closed and replaced with voluntary treatment in the community. The map shades the seven countries.
+""", y="2012 to 2022", at=(112, 14), data="cdet", src=CDET),
+   S("Possession: A Crime in Most Countries", """
+In most of the world, having a drug for personal use is a crime. A conviction can bring a criminal record, a fine or prison, and some countries fix the sentence by law according to the weight of the drug. From 1986 a person in the United States caught with 5 grams of crack cocaine to sell faced at least five years in federal prison, whatever the circumstances.
+
+A smaller group of countries has stopped treating possession for personal use as a crime, which is called decriminalisation. A person caught may be fined, warned or sent to health services, but gets no criminal record. Selling remains a crime. The most complete survey, by the London charity Release in 2016, found it in 23 countries, from Portugal, Spain and the Czech Republic to Mexico, Colombia and Uruguay, and in some states or territories of the United States and Australia. Some cover all drugs and some cannabis only. In Germany and the Netherlands it rests on police and prosecutors choosing not to charge rather than on the law. By a count in 2020 the total had reached about 30 countries.
+
+The map shades every country in that survey by what it covers, and every other country as one where the survey found possession still a crime.
+""", y="2016", at=(-35, 12), data="decrim", src=RELEASE16),
+   S("Legal Sale", """
+At the far end of the range, a few governments have made cannabis legal for adults, which the 1961 convention does not permit.
+
+Two countries allow it to be sold nationwide: Uruguay since 2013, through licensed pharmacies and clubs under state control, and Canada since 2018, through licensed private companies. In the United States federal law still bans it, but as of December 2025 the UN counted 28 American jurisdictions with legal sale. A third group lets adults grow it and hold it with no shops: Malta since 2021, Luxembourg since 2023, Germany since 2024, where non-profit clubs may also grow it for their members, and South Africa, where a court ruling of 2018 made private use and growing legal.
+
+No country allows cocaine, heroin or methamphetamine to be sold for pleasure. The map shades each country by the kind of legal access it allows.
+""", y="2013 to 2025", at=(-35, 22), data="canlegal", src=WDRCAN),
   ],
-  src=[{"t": "IDPC and partners, Drug decriminalisation across the world (2020)", "u": DECRIM}, {"t": "Harm Reduction International, The Death Penalty for Drug Offences: Global Overview 2025", "u": HRIPDF},
+  src=[{"t": "Release, A Quiet Revolution: Drug Decriminalisation Across the Globe (2016)", "u": RELEASE16}, {"t": "IDPC and partners on decriminalisation across the world (2020)", "u": DECRIM}, {"t": "Harm Reduction International, The Death Penalty for Drug Offences: Global Overview 2025", "u": HRIPDF},
+       {"t": "UNODC and UNAIDS, Compulsory drug treatment and rehabilitation in East and Southeast Asia (2022)", "u": CDET}, {"t": "EUDA, Cannabis laws in Europe", "u": EUDACAN}, {"t": "UNODC, World Drug Report 2026, cannabis legislation", "u": WDRCAN},
        {"t": "UNODC, World Drug Report 2026, key findings", "u": WDR26F}, {"t": "Penal Reform International, Global Prison Trends 2022", "u": PRI}]),
 
 F("state", 2, "When the State Takes Part",
@@ -158,6 +168,13 @@ A research institute in Geneva, the Global Initiative Against Transnational Orga
 
 The index calls them state-embedded actors: officials, police officers, soldiers and politicians who use public office to run or protect crime. The map shades each country by that score, from 1 to 10. Eighty of the 193 countries score 7.5 or more. The score covers all organised crime, of which the drug trade is the largest part.
 """, y="2025", data="sea", ex=["gitoc66"], src=GITOCPR),
+   S("Where Open Officials Meet a Large Market", """
+Officials willing to sell protection matter most where there is a large drug trade to buy it. This map combines two scores from the same index: the score for officials inside organised crime, and the largest of the four drug-market scores from the first chapter. The two are multiplied and the square root taken, so a country scores high only if it is high on both.
+
+Syria, Iran, Myanmar, Lebanon and Afghanistan score highest. A country with corrupt officials but little drug trade scores low, and so does a large drug market inside a state whose officials are hard to buy.
+
+The combined score is a calculation made from the index, not a figure the index itself publishes. The scores were assessed for 2024, before the Syrian government fell in December of that year.
+""", y="2025", data="exp", src=GITOCREP),
    S("What the Courts Have Proved", """
 Scores are expert judgments. Court records are firmer evidence, and the diamonds on the map hold %(ncase)d of them: convictions, indictments, sanctions listings, settlements and official inquiries, with a few allegations that were not proved and are marked as such.
 
@@ -166,7 +183,7 @@ Scores are expert judgments. Court records are firmer evidence, and the diamonds
 %(nfirm)d concern companies in %(nfirmc)d countries: banks and money transfer firms first, then traders in gold and other commodities, shipping and freight, cryptocurrency services, lawyers and company agents, chemical suppliers, drug makers and distributors, casinos, and makers of encrypted phones.
 
 The record is uneven. A case exists only where a prosecutor was free to bring one, so the countries with the highest scores often have the fewest cases.
-""", y="1989 to 2026", src=GITOCREP),
+""", y="1989 to 2026", ex=["@cases", "@firms"], src=GITOCREP),
    S("The Defences", """
 The index also scores resilience: honest courts, police that answer to the law, laws against money laundering that are used, a free press, and citizens' groups able to speak. Here a high score is good.
 
@@ -233,14 +250,14 @@ In 2018 the world police body Interpol and two research institutes added up the 
 The pattern holds wherever drug crops grow in contested land. Rebels, militias and units of government forces have taxed or run coca in Colombia, opium in Afghanistan and Myanmar, and methamphetamine in Myanmar's borderlands.
 
 An illegal crop can be taxed by whoever holds the land with weapons. A legal crop sold at ordinary prices leaves far less to take.
-""", y="2018", ex=["atlas28"], pl=["interpol"], src=ATLAS),
+""", y="2018", add={"Colombia": 0, "Afghanistan": 0, "Myanmar": 0}, ex=["atlas28"], pl=["interpol"], src=ATLAS),
    S("Removing Bosses, Closing Roads", """
 For decades the main method of enforcement has been to capture or kill the leaders of trafficking groups and to block their routes. Both succeed on their own terms and fail on the larger one.
 
 When a leader is removed, the next level down fights over the business and the group splits. Mexico had a handful of large cartels in 2006, when its government sent the army against them, and has dozens of armed groups now; more than 460,000 people have been killed there since. When a route is blocked, the product takes another, and the bribery and violence move with it to a country that had been spared.
 
 Through all of this the volume of drugs has kept rising, because the demand and the margin that the ban creates were left in place.
-""", y="2006 to 2026", ex=["mexico460"], src=CFR),
+""", y="2006 to 2026", add={"Mexico": 0}, ex=["mexico460"], src=CFR),
   ],
   src=[{"t": "Interpol, RHIPTO and GI-TOC, World Atlas of Illicit Flows (2018)", "u": ATLAS}, {"t": "Council on Foreign Relations, Mexico's Long War", "u": CFR}]),
 
@@ -255,7 +272,7 @@ Cash from street sales is of little use in large amounts until it seems to have 
 The money is first moved: through banks and money transfer firms or, more and more, through underground bankers who never send money across a border at all. They pay the trafficker in one country and collect from a different customer in another. The American Treasury reported in 2025 that banks had flagged about 312 billion dollars of suspected dealings with Chinese underground networks of this kind from 2020 to 2024. The money is then given a story, such as winnings from a casino, payment for gold or profit from a business. Finally it comes to rest in property, companies and shares, often through firms set up by lawyers and company agents so that the true owner's name appears nowhere.
 
 Cryptocurrency does each of these jobs faster. Binance, the largest exchange for it, pleaded guilty in the United States in 2023 to running without proper controls against money laundering and paid 4.3 billion dollars.
-""", y="2020 to 2025", ex=["fincen312"], pl=["fincen", "fatf"], src=FINCEN),
+""", y="2020 to 2025", ex=["fincen312", "@firm:finance", "@firm:crypto", "@firm:gambling", "@firm:professional", "@firm:commodities"], pl=["fincen", "fatf"], src=FINCEN),
    S("Banks: Fines, Not Prison", """
 The largest bank cases follow one pattern. Wachovia, then the fourth-largest bank in the United States, failed to check 378.4 billion dollars from Mexican currency exchanges and paid 160 million in 2010. HSBC admitted in 2012 that Mexican and Colombian cartels had moved at least 881 million dollars through its American arm and paid 1.92 billion. In 2024 TD Bank became the first American bank to plead guilty to conspiring to launder money, after criminal networks moved more than 670 million dollars through it, and paid 3.09 billion.
 
@@ -267,7 +284,7 @@ A courier carrying a few kilograms faces years in prison. The institutions that 
 Laboratory drugs are made from industrial chemicals, called precursors, which legal factories produce in bulk for medicines, dyes and pesticides. Most of those used for North American fentanyl come from China and India. American prosecutors have charged chemical companies there since 2023, but when one chemical is banned, makers switch to another that is still legal. Most of the finished product crosses oceans inside ordinary shipping containers, of which customs can open only a small share.
 
 In the United States the legal drug industry started an epidemic itself. Overdose deaths began rising in the late 1990s with prescription painkillers such as OxyContin, made by Purdue Pharma and supplied by the largest drug distributors. Purdue pleaded guilty to federal crimes in 2020, the consulting firm McKinsey paid 650 million dollars in 2024 over its advice to Purdue, and the distributors paid settlements. As the pills became harder to get, many users moved to heroin and then fentanyl. Yearly overdose deaths were about 110,000 in 2023 and fell to about 70,000 in 2025.
-""", y="1999 to 2025", pl=["purdue", "mck", "mckesson", "cardinal", "cencora"], ex=["purdue", "mckinsey", "cdc"], src=PURDUE),
+""", y="1999 to 2025", add={"China": 0, "India": 0, "United States": 0}, pl=["purdue", "mck", "mckesson", "cardinal", "cencora"], ex=["purdue", "mckinsey", "cdc", "@firm:chemicals", "@firm:pharma", "@firm:shipping", "@firm:comms"], src=PURDUE),
   ],
   src=[{"t": "FinCEN, advisory on Chinese money laundering networks (2025)", "u": FINCEN}, {"t": "US Department of Justice, Binance resolution (2023)", "u": BINANCE}, {"t": "US House Committee on Financial Services, Too Big to Jail (2016)", "u": TBTJ},
        {"t": "US Department of Justice, TD Bank guilty plea (2024)", "u": TD}, {"t": "US Department of Justice, Purdue resolution (2020)", "u": PURDUE}, {"t": "US Centers for Disease Control and Prevention, overdose deaths in 2025", "u": CDC25}]),
@@ -305,7 +322,7 @@ Even where the law is the same everywhere, regions and cities differ in how hard
 
 F("street", 4, "On the Street",
   "The trade ends with a sale to a person, and so does most enforcement. Arrests and deaths are concentrated at the bottom of the chain.",
-  """At the bottom of the system is the place where a drug is sold to the person who uses it. Every level above, from the treaties in Vienna to the law of a single state, comes to bear here, and so do most of the costs. This is where the answer to the third question, who pays, is clearest. The chapter covers whom the police meet on the street, why the street supply has become more dangerous, and the local services that keep people who use drugs alive.""",
+  """At the bottom of the system is the place where a drug is sold to the person who uses it. Every level above, from the treaties in Vienna to the law of a single state, comes to bear here, and so do most of the costs. The chapter covers whom the police meet on the street, why the street supply has become more dangerous, and the local services that keep people who use drugs alive.""",
   "", "Most enforcement falls on users and street sellers, the street supply has grown stronger and less predictable, and the services that keep people alive are thin where laws are harshest.",
   [
    S("Who the Police Meet", """
@@ -314,14 +331,14 @@ Most drug enforcement happens on the street. Of the 5.9 million people who came 
 The reason is practical. A user or a seller on a corner carries the evidence and is easy to find. The owner of a shipment never touches it.
 
 A drug conviction can follow a person long after the sentence: in many countries it closes off jobs, housing and travel. Where police may keep the money they seize, the street is also a source of income for the force. American agencies took in at least 68.8 billion dollars through civil forfeiture, the seizure of property without a conviction, from 2000 to 2019.
-""", y="2000 to 2024", ex=["fbi19", "ij688"], src=FBI19),
+""", y="2000 to 2024", add={"United States": 0}, ex=["fbi19", "ij688"], src=FBI19),
    S("A Supply Nobody Tests", """
 A smuggler is paid by the trip, so each trip should carry as much effect in as little space as possible. Under prohibition that pressure has pushed every market towards stronger forms: coca leaf to cocaine and crack, opium to heroin, heroin to fentanyl and now to the nitazenes.
 
 The person who buys on the street cannot know the dose. A legal medicine states its strength on the label. A pill or powder bought illegally may hold a fraction of a fatal dose or several times one, and one drug is often mixed with or replaced by another without the buyer knowing. Most overdose deaths in North America are poisonings of this kind.
 
 Deaths fall when people are protected from the supply. In 2024 deaths involving fentanyl fell by an estimated 17 per cent in Canada and by at least a third in the United States, and the UN named wider access to naloxone, a medicine that reverses an opioid overdose, as part of the reason.
-""", y="2024", ex=["cdc"], src=WDR26HL),
+""", y="2024", add={"United States": 0, "Canada": 0, "United Kingdom": 0}, ex=["cdc"], src=WDR26HL),
    S("Keeping People Alive", """
 Harm reduction services work at the most local level: a clinic, a van, a pharmacy counter. They aim to keep people who use drugs alive and free of disease, whether or not they stop.
 
@@ -364,7 +381,7 @@ No country has made cocaine, heroin or methamphetamine legal to buy outside medi
 """, y="2001 to 2026", at=(-20, 25), z=1.4, add={"Portugal": 0, "Uruguay": 0, "Canada": 0, "Afghanistan": 0}, pl=["transform"], src=PORTUGAL),
    S("The Whole in One View", """
 <b>The market.</b> 331 million users, record production, a value in the hundreds of billions of dollars and nearly half a million deaths a year.
-<b>The world level.</b> Three treaties ban a fixed list of drugs everywhere. The bodies in Vienna that run them cannot punish, and they have not got pain medicines to most of the world. One country enforces the rules abroad by its own choices.
+<b>The world level.</b> Three treaties ban a fixed list of drugs everywhere. The bodies in Vienna that run them cannot punish. One country enforces the rules abroad by its own choices.
 <b>The national level.</b> Each government sets the penalty, from death to a health referral, and millions a year pass through police stations and courts. In many countries officials inside the state take part in the trade.
 <b>The business.</b> The ban turns cheap crops and chemicals into valuable goods. That margin pays armed groups, buys officials and passes through banks, which pay fines.
 <b>The local level.</b> Farmers get about one per cent and bear the eradication. Ports and border towns get the bribery and violence. The street gets the arrests and a supply that can kill without warning.
