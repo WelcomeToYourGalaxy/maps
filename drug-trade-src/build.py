@@ -551,3 +551,25 @@ left = collections.Counter(re.findall(r"[Ss]hadow [Bb]ank\w*|Shadow Half|SHADOW|
 print("left-over template words outside the data:", left)
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h))
+
+# ---------------------------------------------------------------- the same story for the capture map (Drug Underworld Map)
+def ex_token(i):
+    e = EX[i]
+    if i < NCUR: return i
+    return e["id"]          # c### = a case against an official, e### = a case against a company
+SFLOWS = []
+for f in FLOWS:
+    SFLOWS.append({"id": f["id"], "part": f["part"], "title": f["title"], "kick": f["kick"], "sum": f["sum"], "rec": f["rec"], "src": f.get("src") or [],
+                   "steps": [{"cap": s["cap"], "t": s["t"], "y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "m": s["m"], "src": s["src"],
+                              "data": (s["data"] or {}).get("k") if s["data"] else None, "add": [CTY[c]["iso"] for c in s["add"] if CTY.get(c)],
+                              "pins": s["pins"], "arcs": s["arcs"], "pl": s["pl"], "ex": [ex_token(i) for i in s["ex"]], "rings": s["rings"]} for s in f["steps"]]})
+STORY_OUT = {"title": TITLE, "lede": LEDE, "parts": PARTS, "flows": SFLOWS, "types": TYPES,
+             "players": [{k: p[k] for k in ("k", "n", "t", "c", "city", "url", "d", "sm", "top", "flows", "lat", "lng")} for p in PLAYERS],
+             "srec": [{k: e[k] for k in ("id", "n", "c", "lat", "lng", "y", "status", "d", "inside", "cite", "url", "org", "who")} for e in EX[:NCUR]],
+             "status": None, "essays": ES.ESSAYS, "gloss": GLOSS,
+             "series": {k: {kk: v for kk, v in s.items()} for k, s in SER.items()},
+             "cty": {n: {"iso": c["iso"], "flows": c["flows"], "players": c["players"], "srec": [i for i in c["ex"] if i < NCUR]} for n, c in CTY.items() if c.get("iso")},
+             "method": METHOD, "counts": {"slides": nslides, "chapters": len(FLOWS), "parts": len(PARTS), "players": len(PLAYERS), "srec": NCUR, "essays": len(ES.ESSAYS)}}
+CS = os.path.join(os.path.dirname(os.path.abspath(OUT)), "capture_story.json")
+json.dump(STORY_OUT, open(CS, "w"), ensure_ascii=False, separators=(",", ":"))
+print("wrote", CS, os.path.getsize(CS), "- put it into the Drug Underworld Map with capture/story-src/refresh_story.py")
