@@ -1,0 +1,1355 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 1,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 8,
+ "leads": 17,
+ "countries": [
+  "Congo, The Democratic Republic of the",
+  "Finland"
+ ],
+ "event_list": [
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "subtitle": "UK companies & illegal resource exploitation in DRC",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2004,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 6,
+   "these_leads_are_one_event": [
+    "raid-vs-alex-stewart-assayers-ltd",
+    "raid-vs-avient",
+    "raid-vs-das-air",
+    "raid-vs-oryx",
+    "raid-vs-ridgepoint",
+    "raid-vs-tremalt"
+   ],
+   "respondents": [
+    "EWRI",
+    "Avient Air",
+    "Das Air",
+    "Oryx",
+    "Ridgepoint",
+    "Tremalt"
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "No resolution",
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "raid-vs-alex-stewart-assayers-ltd",
+     "url": "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/",
+     "title": "RAID vs. Alex Stewart (Assayers) Ltd",
+     "subtitle": "UK companies & illegal resource exploitation in DRC",
+     "filed": "28 June 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Withdrawn",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC). The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel.",
+     "outcome": "The cases against Alex Stewart (Assayers) Ltd has been blocked by the UK NCP. The UK NCP claimed the case was resolved by the UN Panel and could not be reopened. Due to the NCP’s inaction, RAID withdrew the complaint.",
+     "defendant": "Alex Stewart (Assayers) Limited",
+     "company_in_violation": "EWRI",
+     "other_companies": [],
+     "complainants": [
+      "Rights and Accountability in Development"
+     ],
+     "affected": [
+      "Communities",
+      "Workers"
+     ],
+     "concluded": "28 February 2007, Related complaints, RAID vs. Oryx, RAID vs. Avient, RAID vs. Das Air, RAID vs. Tremalt, RAID vs. Ridgepoint",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel."
+      }
+     ]
+    },
+    {
+     "slug": "raid-vs-avient",
+     "url": "https://oecdwatch.org/complaint/raid-vs-avient/",
+     "title": "RAID vs. Avient",
+     "subtitle": "UK companies & illegal resource exploitation in DRC",
+     "filed": "28 June 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC). The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel.",
+     "outcome": "Although the case was accepted as a specific instance, RAID was locked out of the process. In September 2004, the UK NCP issued a weak statement accepting Avient’s contention that it was working within a contractual arrangement with the officially recognized governments in the area. The NCP’s recommendations merely highlight the existence of a few provisions of the Guidelines, but did not declare breaches or offer specific actions a company is expected to take to remedy the breaches.\nFollowing a September 2006 exposé in the UK’s Sunday Times, RAID called on the UK NCP to reopen the case. RAID had gathered extensive documentation to show that Avient was engaged in mercenary operations in the DRC, including bombing missions. However, given the gravity of the allegations against Avient, the NCP encouraged RAID to contact the UK Attorney General to investigate Avient for complicity in war crimes.",
+     "defendant": "Avient Air",
+     "company_in_violation": "Avient Air",
+     "other_companies": [
+      "Oryx National Resources"
+     ],
+     "complainants": [
+      "Rights and Accountability in Development"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "8 September 2004, Related complaints, RAID vs. Oryx, RAID vs. Das Air, RAID vs. Tremalt, RAID vs. Alex Stewart (Assayers) Ltd, RAID vs. Ridgepoint",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Although the case was accepted as a specific instance, RAID was locked out of the process."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In September 2004, the UK NCP issued a weak statement accepting Avient’s contention that it was working within a contractual arrangement with the officially recognized governments in the area."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP’s recommendations merely highlight the existence of a few provisions of the Guidelines, but did not declare breaches or offer specific actions a company is expected to take to remedy the breaches."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Following a September 2006 exposé in the UK’s Sunday Times, RAID called on the UK NCP to reopen the case."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "However, given the gravity of the allegations against Avient, the NCP encouraged RAID to contact the UK Attorney General to investigate Avient for complicity in war crimes."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel."
+      }
+     ]
+    },
+    {
+     "slug": "raid-vs-das-air",
+     "url": "https://oecdwatch.org/complaint/raid-vs-das-air/",
+     "title": "RAID vs. Das Air",
+     "subtitle": "UK companies & illegal resource exploitation in DRC",
+     "filed": "28 June 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC). The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel.",
+     "outcome": "DAS Air denied the allegations in the complaint and strongly objected to the allegations that it contributed to the ongoing conflict in the DRC and to human rights’ abuses. The company firmly denied that it had ever knowingly transported coltan sourced from the DRC, explaining it believed the coltan it flew out of Kigali originated in Kigali. RAID provided detailed flight logs and other evidence gathered by the Porter Commission – a Ugandan judicial commission set up to investigate illegal exploitation in the DRC – to support its case.\nAt the meeting that took place in November 2006 with representatives of the NCP’s Joint Working Group, Minister Ian McCartney pledged that all the UN Panel cases would be concluded within six months after which a statement would be made to parliament. But there subsequently long delays in bringing the case to a conclusion.\nRAID was, however, appreciative of the efforts that the NCP took to seek the advice of the International\nCivil Aviation Authority and the British Freight Forwarders Association.\nIn October 2007, a year after the European Community had imposed a ban on its aircraft, DAS\nAir was forced into administration. The NCP continued to liaise with the administrators in its efforts to conclude the case.\nIn July 2008, a strongly worded final statement was issued. For the first time in any specific instance\nthe NCP concluded that DAS Air breached the human rights provision by flying into a conflict zone in contravention of international civil aviation regulations. DAS Air was also found to have failed to undertake due diligence with regard to its supply chain; the company’s contention that it did not know the source of the minerals it was transporting was rejected given its “intimate understanding of the situation and the conflict.”\nThe NCP did not make a determination in relation to events that occurred before the year 2000, but it took past behaviour into account in its final assessment of DAS Air’s activities. There is concern that this treatment of past conduct is inconsistent with the retrospective application of the 2000 Guidelines established in the Anglo American case.",
+     "defendant": "Dairo Air Services",
+     "company_in_violation": "Das Air",
+     "other_companies": [],
+     "complainants": [
+      "Rights and Accountability in Development"
+     ],
+     "affected": [
+      "Communities",
+      "Public"
+     ],
+     "concluded": "1 July 2008, Related complaints, RAID vs. Oryx, RAID vs. Avient, RAID vs. Tremalt, RAID vs. Alex Stewart (Assayers) Ltd, RAID vs. Ridgepoint",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "RAID provided detailed flight logs and other evidence gathered by the Porter Commission – a Ugandan judicial commission set up to investigate illegal exploitation in the DRC – to support its case."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "At the meeting that took place in November 2006 with representatives of the NCP’s Joint Working Group, Minister Ian McCartney pledged that all the UN Panel cases would be concluded within six months after which a statement would be made to parliament."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2007, a year after the European Community had imposed a ban on its aircraft, DAS Air was forced into administration."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP continued to liaise with the administrators in its efforts to conclude the case."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In July 2008, a strongly worded final statement was issued."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "For the first time in any specific instance the NCP concluded that DAS Air breached the human rights provision by flying into a conflict zone in contravention of international civil aviation regulations."
+      },
+      {
+       "i": 10,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "DAS Air was also found to have failed to undertake due diligence with regard to its supply chain; the company’s contention that it did not know the source of the minerals it was transporting was rejected given its “intimate understanding of the situation and the conflict.” The NCP did not make a determination in relation to events that occurred before the year 2000, but it took past behaviour into account in its final assessment of DAS Air’s activities."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel."
+      }
+     ]
+    },
+    {
+     "slug": "raid-vs-oryx",
+     "url": "https://oecdwatch.org/complaint/raid-vs-oryx/",
+     "title": "RAID vs. Oryx",
+     "subtitle": "UK companies & illegal resource exploitation in DRC",
+     "filed": "28 June 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC). The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel.",
+     "outcome": "In July 2004, the UK NCP accepted the complaint; however, RAID was prohibited from taking part in the negotiation process for one year while the NCP engaged in extensive discussions with Oryx. Most of the complaint was rejected on the grounds that a UN Panel had resolved the issue.\nThe NCP insisted RAID re-submit its complaint in April 2005. RAID was allowed to participate in the proceedings in April 2005, but under very restrictive and summary procedures. RAID was able to comment on the NCP’s draft statement, which was the only area in which the UK NCP followed the Guidelines’ complaint procedures. The majority of issues raised in the complaint were disallowed by the NCP on grounds that they had been “resolved” by the UN Panel. The final statement was highly unsatisfactory for the complainants and did not incorporate any of its recommendations.",
+     "defendant": "Oryx National Resources",
+     "company_in_violation": "Oryx",
+     "other_companies": [
+      "Sengamines",
+      "Operation Sovereign Legitimacy"
+     ],
+     "complainants": [
+      "Rights and Accountability in Development"
+     ],
+     "affected": [
+      "Communities",
+      "Public"
+     ],
+     "concluded": "1 June 2005, Related complaints, RAID vs. Avient, RAID vs. Das Air, RAID vs. Tremalt, RAID vs. Alex Stewart (Assayers) Ltd, RAID vs. Ridgepoint",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2004, the UK NCP accepted the complaint; however, RAID was prohibited from taking part in the negotiation process for one year while the NCP engaged in extensive discussions with Oryx."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Most of the complaint was rejected on the grounds that a UN Panel had resolved the issue."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP insisted RAID re-submit its complaint in April 2005."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "RAID was allowed to participate in the proceedings in April 2005, but under very restrictive and summary procedures."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel."
+      }
+     ]
+    },
+    {
+     "slug": "raid-vs-ridgepoint",
+     "url": "https://oecdwatch.org/complaint/raid-vs-ridgepoint/",
+     "title": "RAID vs. Ridgepoint",
+     "subtitle": "UK companies & illegal resource exploitation in DRC",
+     "filed": "28 June 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Withdrawn",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC). The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel.",
+     "outcome": "The case against Ridgepoint has been blocked by the UK NCP. The UK NCP claimed the case was resolved by the UN Panel and could not be reopened. Due to the NCP’s inaction, RAID withdrew the complaint.",
+     "defendant": "Ridgepoint International Developments Ltd",
+     "company_in_violation": "Ridgepoint",
+     "other_companies": [
+      "Gécamines",
+      "Central Mining Group"
+     ],
+     "complainants": [
+      "Rights and Accountability in Development"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "28 February 2007, Related complaints, RAID vs. Oryx, RAID vs. Avient, RAID vs. Das Air, RAID vs. Tremalt, RAID vs. Alex Stewart (Assayers) Ltd",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel."
+      }
+     ]
+    },
+    {
+     "slug": "raid-vs-tremalt",
+     "url": "https://oecdwatch.org/complaint/raid-vs-tremalt/",
+     "title": "RAID vs. Tremalt",
+     "subtitle": "UK companies & illegal resource exploitation in DRC",
+     "filed": "28 June 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Withdrawn",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC). The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel.",
+     "outcome": "The cases against Tremalt has been blocked by the UK NCP. The UK NCP claimed the case was resolved by the UN Panel and could not be reopened. Due to the NCP’s inaction, RAID withdrew the complaint.",
+     "defendant": "Tremalt Ltd",
+     "company_in_violation": "Tremalt",
+     "other_companies": [
+      "Breco Business group"
+     ],
+     "complainants": [
+      "Rights and Accountability in Development"
+     ],
+     "affected": [
+      "Communities",
+      "Public"
+     ],
+     "concluded": "28 February 2007, Related complaints, RAID vs. Oryx, RAID vs. Avient, RAID vs. Das Air, RAID vs. Alex Stewart (Assayers) Ltd, RAID vs. Ridgepoint",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complaints were filed against several UK companies who were operating in the DRC at the time investigated by the Panel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:11-11-11-et-al-vs-belgolaise",
+   "subtitle": "Belgian companies illegal resource exploitation in DRC",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2004,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 4,
+   "these_leads_are_one_event": [
+    "11-11-11-et-al-vs-belgolaise",
+    "11-11-11-et-al-vs-cogecom",
+    "11-11-11-et-al-vs-george-forrest-international-sa",
+    "11-11-11-et-al-vs-nami-gems"
+   ],
+   "respondents": [
+    "Belgolaise",
+    "Cogecom",
+    "George Forrest",
+    "Nami Gems"
+   ],
+   "contact_points": [
+    "NCP Belgium"
+   ],
+   "statuses": [
+    "No resolution",
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "11-11-11-et-al-vs-belgolaise",
+     "url": "https://oecdwatch.org/complaint/11-11-11-et-al-vs-belgolaise/",
+     "title": "11.11.11 et al vs. Belgolaise",
+     "subtitle": "Belgian companies illegal resource exploitation in DRC",
+     "filed": "24 November 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Belgium",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC).  The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. In November, 2004, a group of Belgian NGOs filed a complaint against George Forrest International SA, Cogecom, Nami Gems and Belgolaise Bank.",
+     "outcome": "The case against Belgolaise was rejected due to the existence of ongoing legal procedures. The complainants note that the NCP’s decision was never formally communicated. They learned about the NCP’s decision in the OECD’s annual report in 2005.",
+     "defendant": "Belgolaise",
+     "company_in_violation": "Belgolaise",
+     "other_companies": [],
+     "complainants": [
+      "Proyecto Gato",
+      "Research Group for an Alternative Economic Strategy",
+      "Rights and Accountability in Development",
+      "Wereldmediahuis vzw"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "15 June 2005, Related complaints, 11.11.11 et al vs. George Forrest International SA, 11.11.11 et al vs. Cogecom, 11.11.11 et al vs. Nami Gems",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The case against Belgolaise was rejected due to the existence of ongoing legal procedures."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      }
+     ]
+    },
+    {
+     "slug": "11-11-11-et-al-vs-cogecom",
+     "url": "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/",
+     "title": "11.11.11 et al vs. Cogecom",
+     "subtitle": "Belgian companies illegal resource exploitation in DRC",
+     "filed": "24 November 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP Belgium",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC).  The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. In November, 2004, a group of Belgian NGOs filed a complaint against George Forrest International SA, Cogecom, Nami Gems and Belgolaise Bank.",
+     "outcome": "The case was rejected due to the existence of ongoing legal procedures. The complainants note that the NCP’s decision was never formally communicated. They learned about the NCP’s decision in the OECD’s annual report in 2005.",
+     "defendant": "Cogecom",
+     "company_in_violation": "Cogecom",
+     "other_companies": [],
+     "complainants": [
+      "Proyecto Gato",
+      "Research Group for an Alternative Economic Strategy",
+      "Rights and Accountability in Development",
+      "Wereldmediahuis vzw"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "15 June 2005, Related complaints, 11.11.11 et al vs. George Forrest International SA, 11.11.11 et al vs. Nami Gems, 11.11.11 et al vs. Belgolaise",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The case was rejected due to the existence of ongoing legal procedures."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      }
+     ]
+    },
+    {
+     "slug": "11-11-11-et-al-vs-george-forrest-international-sa",
+     "url": "https://oecdwatch.org/complaint/11-11-11-et-al-vs-george-forrest-international-sa/",
+     "title": "11.11.11 et al vs. George Forrest International SA",
+     "subtitle": "Belgian companies illegal resource exploitation in DRC",
+     "filed": "24 November 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Belgium",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC).  The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. In November, 2004, a group of Belgian NGOs filed a complaint against George Forrest International SA, Cogecom, Nami Gems and Belgolaise Bank.",
+     "outcome": "The NCP issued a statement that the Guidelines were respected “within the matter of possibility”. In the statement, the NCP also called for more transparency from GFI.",
+     "defendant": "George Forrest International",
+     "company_in_violation": "George Forrest",
+     "other_companies": [],
+     "complainants": [
+      "Proyecto Gato",
+      "Research Group for an Alternative Economic Strategy",
+      "Rights and Accountability in Development",
+      "Wereldmediahuis vzw"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "5 November 2005, Related complaints, 11.11.11 et al vs. Cogecom, 11.11.11 et al vs. Nami Gems, 11.11.11 et al vs. Belgolaise",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      }
+     ]
+    },
+    {
+     "slug": "11-11-11-et-al-vs-nami-gems",
+     "url": "https://oecdwatch.org/complaint/11-11-11-et-al-vs-nami-gems/",
+     "title": "11.11.11 et al vs. Nami Gems",
+     "subtitle": "Belgian companies illegal resource exploitation in DRC",
+     "filed": "24 November 2004",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP Belgium",
+     "allegations": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC).  The Panel alleged that “elite networks” of political and military elites and businesspersons fueled the conflict in order to retain their control over the country’s vast natural resources. In November, 2004, a group of Belgian NGOs filed a complaint against George Forrest International SA, Cogecom, Nami Gems and Belgolaise Bank.",
+     "outcome": "The complainants received a statement from the Belgian NCP in which it is stated that the case was rejected, citing lack of an investment nexus and that “things have changed for the better since the facts of the case”.  The complainants responded to the statement with a press release criticizing the Belgian NCP’s refusal to take a position on past violations.",
+     "defendant": "Nami Gems",
+     "company_in_violation": "Nami Gems",
+     "other_companies": [],
+     "complainants": [
+      "Proyecto Gato",
+      "Research Group for an Alternative Economic Strategy",
+      "Rights and Accountability in Development",
+      "Wereldmediahuis vzw"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "23 June 2006, Related complaints, 11.11.11 et al vs. George Forrest International SA, 11.11.11 et al vs. Cogecom, 11.11.11 et al vs. Belgolaise",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants received a statement from the Belgian NCP in which it is stated that the case was rejected, citing lack of an investment nexus and that “things have changed for the better since the facts of the case”."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, a United Nations Panel of Experts accused 85 OECD-based companies of violating the Guidelines for their direct or indirect roles in the illegal exploitation of natural resources in the Democratic Republic of Congo (DRC)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:italian-csos-vs-stellantis-italy-and-stellantis-nv",
+   "subtitle": "Stellantis NV and FCA Italy’s disclosure of information on their suppliers’ mining operations in the DRC",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2022,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "italian-csos-vs-stellantis-italy-and-stellantis-nv",
+    "italian-csos-vs-stellantis-nv-and-fca-italy"
+   ],
+   "respondents": [
+    "Stellantis Italy (formerly FCA Italy S.p.A)",
+    "Stellantis N.V."
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "italian-csos-vs-stellantis-italy-and-stellantis-nv",
+     "url": "https://oecdwatch.org/complaint/italian-csos-vs-stellantis-italy-and-stellantis-nv/",
+     "title": "Italian CSOs vs. Stellantis Italy and Stellantis NV",
+     "subtitle": "Stellantis NV and FCA Italy’s disclosure of information on their suppliers’ mining operations in the DRC",
+     "filed": "21 July 2022",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Under review",
+     "sector": "Mining",
+     "ncp": "NCP Netherlands",
+     "allegations": "On 21 July 2022, 21 Italian NGOs and 1 newspaper filed a specific instance against Stellantis NV (as a parent company) and FCA Italy (as a subsidiary) at NCP Netherlands. The complaint concerns the disclosure of transparent and detailed information on their suppliers’ operation in the cobalt and other minerals mining sites in the Democratic Republic of Congo (DRC).\nThe complaint had previously been submitted to the NCP Italy, which declared that it lacked jurisdiction.\nThe complainants raised the issue of uncertainty and lack of transparency around the companies’ implementation of an effective risk assessment in relation to their supply chain and to the traceability of critical materials.\nThe complainants are seeking mediation from NCP Netherlands to push the companies to disclose material in order to be able to verify:\nThe effective system, if any, that is in place in order to identify and correct potential human rights violations within its supply chain for cobalt or other minerals originally sourced from the DRC;\nThe specific risk assessment measures, if any, taken to mitigate and prevent potential human rights violations within their supply chain in the DRC;\nThe appropriate action, if any, taken by the companies against those suppliers who were unable to categorically rule out fundamental human rights violations in the process of extracting and processing the minerals;\nThe necessary steps taken, if any, to compensate local communities and eventual victims in the occasion of damages caused;\nThe information, if any, on the potential risks of human rights violations within their supply chains for cobalt or other minerals originated from the DRC, in a transparent and detailed manner;\nThe thorough investigations, if any, made into their  cobalt suppliers and/or suppliers of other minerals sourced from the DRC – with specific reference to Huayou Cobalt;\nThe correspondence, if any, exchanged between FCA Italy/Stellantis and their suppliers registering their commitment to stop trading untraced cobalt and other minerals originated from the DRC.",
+     "outcome": "On 13 February 2023, NCP Netherlands published its initial assessment accepting the complaint.",
+     "defendant": "Stellantis Italy (formerly FCA Italy S.p.A)",
+     "company_in_violation": "Stellantis Italy (formerly FCA Italy S.p.A)",
+     "other_companies": [
+      "Stellantis N.V."
+     ],
+     "complainants": [
+      ". COORDINAMENTO-DIASPORE-IN-SARDEGNA–Co.D.I.Sard",
+      "AOI Cooperazione e Solidarietà Internazionale",
+      "Association FORUMSAD",
+      "Associazione Arcobaleno ODV",
+      "Associazione LA ROSA ROJA",
+      "Associazione Sulla Strada OdV",
+      "Associazione-Fairwatch-Cooperazione-e-Mondialità",
+      "Centro di Volontariato Internazionale ODV-CEVI",
+      "Chiama l’Africa",
+      "CILAP",
+      "Diritto Diretto",
+      "Federazione Organizzazioni Cristiane Servizio Internazionale Volontario (FOCSIV)",
+      "Federazione per l’Economia del Bene Comune in Italia (FEBC)",
+      "Human Rights International Corner",
+      "MEDITERRANEO SIAMO NOI",
+      "Movimento per la Lotta contro la Fame nel Mondo (MLFM)",
+      "Nigrizia",
+      "Progetto Continenti Onlus",
+      "Solidarietà e Cooperazione – CIPSI",
+      "Time for Africa",
+      "V.I.M. Volontari Italiani per il Madagascar - VIM",
+      "Voglio Vivere Onlus"
+     ],
+     "affected": [
+      "Children",
+      "Workers",
+      "Other NCP's where the complaint was filed",
+      "NCP Italy",
+      "Related complaints",
+      "Italian CSOs vs. Stellantis NV and Stellantis Italy"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 13 February 2023, NCP Netherlands published its initial assessment accepting the complaint."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 21 July 2022, 21 Italian NGOs and 1 newspaper filed a specific instance against Stellantis NV (as a parent company) and FCA Italy (as a subsidiary) at NCP Netherlands."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns the disclosure of transparent and detailed information on their suppliers’ operation in the cobalt and other minerals mining sites in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants raised the issue of uncertainty and lack of transparency around the companies’ implementation of an effective risk assessment in relation to their supply chain and to the traceability of critical materials."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants are seeking mediation from NCP Netherlands to push the companies to disclose material in order to be able to verify: The effective system, if any, that is in place in order to identify and correct potential human rights violations within its supply chain for cobalt or other minerals originally sourced from the DRC; The specific risk assessment measures, if any, taken to mitigate and prevent potential human rights violations within their supply chain in the DRC; The appropriate action, if any, taken by the companies against those suppliers who were unable to categorically rule out fundamental human rights violations in the process of extracting and processing the minerals; The necessary steps taken, if any, to compensate local communities and eventual victims in the occasion of damages caused; The information, if any, on the potential risks of human rights violations within their supply chains for cobalt or other minerals originated from the DRC, in a transparent and detailed manner; The thorough investigations, if any, made into their cobalt suppliers and/or suppliers of other minerals sourced from the DRC – with specific reference to Huayou Cobalt; The correspondence, if any, exchanged between FCA Italy/Stellantis and their suppliers registering their commitment to stop trading untraced cobalt and other minerals originated from the DRC."
+      }
+     ]
+    },
+    {
+     "slug": "italian-csos-vs-stellantis-nv-and-fca-italy",
+     "url": "https://oecdwatch.org/complaint/italian-csos-vs-stellantis-nv-and-fca-italy/",
+     "title": "Italian CSOs vs. Stellantis NV and Stellantis Italy",
+     "subtitle": "Stellantis NV and FCA Italy’s disclosure of information on their suppliers’ mining operations in the DRC",
+     "filed": "21 July 2022",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Under review",
+     "sector": "Mining",
+     "ncp": "NCP Netherlands",
+     "allegations": "On 21 July 2022, 21 Italian NGOs and 1 newspaper filed a specific instance against Stellantis NV (as a parent company) and FCA Italy (as a subsidiary) at NCP Netherlands. The complaint concerns the disclosure of transparent and detailed information on their suppliers’ operation in the cobalt and other minerals mining sites in the Democratic Republic of Congo (DRC).\nThe complaint had previously been submitted to the NCP Italy, which declared that it lacked jurisdiction.\nThe complainants raised the issue of uncertainty and lack of transparency around the companies’ implementation of an effective risk assessment in relation to their supply chain and to the traceability of critical materials.\nThe complainants are seeking mediation from NCP Netherlands to push the companies to disclose material in order to be able to verify:\nThe effective system, if any, that is in place in order to identify and correct potential human rights violations within its supply chain for cobalt or other minerals originally sourced from the DRC;\nThe specific risk assessment measures, if any, taken to mitigate and prevent potential human rights violations within their supply chain in the DRC;\nThe appropriate action, if any, taken by the companies against those suppliers who were unable to categorically rule out fundamental human rights violations in the process of extracting and processing the minerals;\nThe necessary steps taken, if any, to compensate local communities and eventual victims in the occasion of damages caused;\nThe information, if any, on the potential risks of human rights violations within their supply chains for cobalt or other minerals originated from the DRC, in a transparent and detailed manner;\nThe thorough investigations, if any, made into their  cobalt suppliers and/or suppliers of other minerals sourced from the DRC – with specific reference to Huayou Cobalt;\nThe correspondence, if any, exchanged between FCA Italy/Stellantis and their suppliers registering their commitment to stop trading untraced cobalt and other minerals originated from the DRC.",
+     "outcome": "On 13 February 2023, NCP Netherlands published its initial assessment accepting the complaint.",
+     "defendant": "Stellantis N.V.",
+     "company_in_violation": "Stellantis N.V.",
+     "other_companies": [
+      "Stellantis Italy (formerly FCA Italy S.p.A)"
+     ],
+     "complainants": [
+      ". COORDINAMENTO-DIASPORE-IN-SARDEGNA–Co.D.I.Sard",
+      "AOI Cooperazione e Solidarietà Internazionale",
+      "Association FORUMSAD",
+      "Associazione Arcobaleno ODV",
+      "Associazione LA ROSA ROJA",
+      "Associazione Sulla Strada OdV",
+      "Associazione-Fairwatch-Cooperazione-e-Mondialità",
+      "Centro di Volontariato Internazionale ODV-CEVI",
+      "Chiama l’Africa",
+      "CILAP",
+      "Diritto Diretto",
+      "Federazione Organizzazioni Cristiane Servizio Internazionale Volontario (FOCSIV)",
+      "Federazione per l’Economia del Bene Comune in Italia (FEBC)",
+      "Human Rights International Corner",
+      "MEDITERRANEO SIAMO NOI",
+      "Movimento per la Lotta contro la Fame nel Mondo (MLFM)",
+      "Nigrizia",
+      "Progetto Continenti Onlus",
+      "Solidarietà e Cooperazione – CIPSI",
+      "Time for Africa",
+      "V.I.M. Volontari Italiani per il Madagascar - VIM",
+      "Voglio Vivere Onlus"
+     ],
+     "affected": [
+      "Children",
+      "Workers",
+      "Other NCP's where the complaint was filed",
+      "NCP Italy",
+      "Related complaints",
+      "Italian CSOs vs. Stellantis Italy and Stellantis NV"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 13 February 2023, NCP Netherlands published its initial assessment accepting the complaint."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 21 July 2022, 21 Italian NGOs and 1 newspaper filed a specific instance against Stellantis NV (as a parent company) and FCA Italy (as a subsidiary) at NCP Netherlands."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns the disclosure of transparent and detailed information on their suppliers’ operation in the cobalt and other minerals mining sites in the Democratic Republic of Congo (DRC)."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants raised the issue of uncertainty and lack of transparency around the companies’ implementation of an effective risk assessment in relation to their supply chain and to the traceability of critical materials."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants are seeking mediation from NCP Netherlands to push the companies to disclose material in order to be able to verify: The effective system, if any, that is in place in order to identify and correct potential human rights violations within its supply chain for cobalt or other minerals originally sourced from the DRC; The specific risk assessment measures, if any, taken to mitigate and prevent potential human rights violations within their supply chain in the DRC; The appropriate action, if any, taken by the companies against those suppliers who were unable to categorically rule out fundamental human rights violations in the process of extracting and processing the minerals; The necessary steps taken, if any, to compensate local communities and eventual victims in the occasion of damages caused; The information, if any, on the potential risks of human rights violations within their supply chains for cobalt or other minerals originated from the DRC, in a transparent and detailed manner; The thorough investigations, if any, made into their cobalt suppliers and/or suppliers of other minerals sourced from the DRC – with specific reference to Huayou Cobalt; The correspondence, if any, exchanged between FCA Italy/Stellantis and their suppliers registering their commitment to stop trading untraced cobalt and other minerals originated from the DRC."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-french-mne-operating-in-drc",
+   "subtitle": "Transportation activities in the DRC",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2003,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "un-panel-of-experts-vs-french-mne-operating-in-drc"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP France"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "un-panel-of-experts-vs-french-mne-operating-in-drc",
+     "url": "https://oecdwatch.org/complaint/un-panel-of-experts-vs-french-mne-operating-in-drc/",
+     "title": "UN Panel of Experts vs. French MNE operating in DRC",
+     "subtitle": "Transportation activities in the DRC",
+     "filed": "1 October 2003",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP France",
+     "allegations": "In 2002, the United Nations Panel of Experts on the Illegal Exploitation of Natural Resources and Other Forms of Wealth in the Democratic Republic of Congo (DRC) issued a report which included an annex listing companies which, in their view, had violated the Guidelines in the DRC.\nIn October 2003, the UN Expert Panel issued another report listing a Belgian transportation company, which was affiliated to a French multinational enterprise, as not having responded to the Panel’s requests for information and referred it to the French NCP to follow up the alleged violations.",
+     "outcome": "The French NCP consulted with the Belgian NCP who had concluded the specific instance that the UN Panel of Experts had raised with their NCP in 2006 due to lack of evidence. The French NCP concluded the specific instance in 2006 on that grounds that there was not sufficient evidence to support the Panel’s allegations about the activities of the company based in Belgium.",
+     "defendant": "French multinational enterprise operating in the DRC",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "UN Panel of Experts on the Illegal Exploitation of Natural Resources and Other Forms of Wealth of the Democratic Republic of Congo (DRC)"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "1 October 2006",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2003,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The French NCP consulted with the Belgian NCP who had concluded the specific instance that the UN Panel of Experts had raised with their NCP in 2006 due to lack of evidence."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The French NCP concluded the specific instance in 2006 on that grounds that there was not sufficient evidence to support the Panel’s allegations about the activities of the company based in Belgium."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2003, the UN Expert Panel issued another report listing a Belgian transportation company, which was affiliated to a French multinational enterprise, as not having responded to the Panel’s requests for information and referred it to the French NCP to follow up the alleged violations."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc",
+   "subtitle": "Mining activities in the Democratic Republic of Congo",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2003,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Israel"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc",
+     "url": "https://oecdwatch.org/complaint/un-panel-of-experts-vs-israeli-mne-operating-in-the-drc/",
+     "title": "UN Panel of Experts vs. Israeli MNE operating in the DRC",
+     "subtitle": "Mining activities in the Democratic Republic of Congo",
+     "filed": "1 October 2003",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Israel",
+     "allegations": "In 2002, the United Nations Panel of Experts on the Illegal Exploitation of Natural Resources and Other Forms of Wealth of the DRC issued a report which included an annex listing companies which, in their view, had violated the Guidelines in the DRC.\nIn October 2003, the UN Expert Panel issued another report listing an Israeli multinational enterprise as not having responded to the Panel’s requests for information and referred it to the Israeli NCP to follow up the alleged violations.",
+     "outcome": "Following an enquiry by the NCP, the company in question stopped sourcing from DRC and the NCP subsequently concluded the specific instance.",
+     "defendant": "Israeli multinational enterprise in mining and quarrying operating in the DRC",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "UN Panel of Experts on the Illegal Exploitation of Natural Resources and Other Forms of Wealth of the Democratic Republic of Congo (DRC)"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "31 October 2003",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2003,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Following an enquiry by the NCP, the company in question stopped sourcing from DRC and the NCP subsequently concluded the specific instance."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2003, the UN Expert Panel issued another report listing an Israeli multinational enterprise as not having responded to the Panel’s requests for information and referred it to the Israeli NCP to follow up the alleged violations."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-speciality-metals-company",
+   "subtitle": "Trading activities in the Democratic Republic of Congo",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2003,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "un-panel-of-experts-vs-speciality-metals-company"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Belgium"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "un-panel-of-experts-vs-speciality-metals-company",
+     "url": "https://oecdwatch.org/complaint/un-panel-of-experts-vs-speciality-metals-company/",
+     "title": "UN Panel of Experts vs, Speciality Metals Company",
+     "subtitle": "Trading activities in the Democratic Republic of Congo",
+     "filed": "25 September 2003",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Belgium",
+     "allegations": "The information provided by the UN panel regarding the company’s alleged breaches was too vague for the NCP to consider the specific instance. Moreover Specialty Metals provided answers to the panel which the panel did not acknowledge. The NCP met with the company, but there was no other party with which to mediate, as the expert panel was no longer in place 15 days after the specific instance was raised. The NCP therefore issued a recommendation for the company to act in accordance with the Guidelines.",
+     "outcome": "The information provided by the UN panel regarding the company’s alleged breaches was too vague for the NCP to consider the specific instance. Moreover Specialty Metals provided answers to the panel which the panel did not acknowledge. The NCP met with the company, but there was no other party with which to mediate, as the expert panel was no longer in place 15 days after the specific instance was raised. The NCP therefore issued a recommendation for the company to act in accordance with the Guidelines. A press release to this effect was issued (in French).\nNote: As the UN Expert Panel did not specify which provisions of the Guidelines were breached in this specific instance, it has been classified under “general policies”.",
+     "defendant": "Speciality Metals Company",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "UN Panel of Experts on the Illegal Exploitation of Natural Resources and Other Forms of Wealth of the Democratic Republic of Congo (DRC)"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "9 October 2003",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2003,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The information provided by the UN panel regarding the company’s alleged breaches was too vague for the NCP to consider the specific instance."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP therefore issued a recommendation for the company to act in accordance with the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The information provided by the UN panel regarding the company’s alleged breaches was too vague for the NCP to consider the specific instance."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP therefore issued a recommendation for the company to act in accordance with the Guidelines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ngo-vs-mining-company-operating-in-the-drc",
+   "subtitle": "Mining in conflict-affected zones in the DRC",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2005,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ngo-vs-mining-company-operating-in-the-drc"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ngo-vs-mining-company-operating-in-the-drc",
+     "url": "https://oecdwatch.org/complaint/ngo-vs-mining-company-operating-in-the-drc/",
+     "title": "NGO vs. Mining company operating in the DRC",
+     "subtitle": "Mining in conflict-affected zones in the DRC",
+     "filed": "17 May 2005",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP Switzerland",
+     "allegations": "In May 2005 the Swiss NCP received a request for review from an NGO a multinational enterprise had breached many provisions of the Guidelines in the Democratic Republic of Congo. Specifically it was alleged that the company provided logistical support to mining operations in conflict-affected zones in the country.",
+     "outcome": "The Swiss NCP concluded the specific instance as, after investigating the request, it found that the issues raised were not in any relevant way related to a Swiss-based company or to the OECD Guidelines.",
+     "defendant": "Mining company operating in the DRC",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Unknown NGO"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "17 May 2005",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2005,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The Swiss NCP concluded the specific instance as, after investigating the request, it found that the issues raised were not in any relevant way related to a Swiss-based company or to the OECD Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In May 2005 the Swiss NCP received a request for review from an NGO a multinational enterprise had breached many provisions of the Guidelines in the Democratic Republic of Congo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "finnwatch-vs-kpmg-oy-ab",
+   "subtitle": "KPMG’s aggressive tax planning arrangements to Finnish small business operators",
+   "countries": [
+    "Finland"
+   ],
+   "year_filed": 2025,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "finnwatch-vs-kpmg-oy-ab"
+   ],
+   "respondents": [
+    "KPMG Oy Ab"
+   ],
+   "contact_points": [
+    "NCP Finland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "finnwatch-vs-kpmg-oy-ab",
+     "url": "https://oecdwatch.org/complaint/finnwatch-vs-kpmg-oy-ab/",
+     "title": "Finnwatch vs. KPMG Oy Ab",
+     "subtitle": "KPMG’s aggressive tax planning arrangements to Finnish small business operators",
+     "filed": "21 February 2025",
+     "countries": [
+      "Finland"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Finland",
+     "allegations": "On 21 February 2025, Finnwatch filed a complaint against KPMG Oy Ab to the Finnish NCP. Finnwatch alleges that KPMG has breached Chapter XI (Taxation), paragraph 1 of the 2011 version of the OECD Guidelines: “In particular, enterprises should comply with both the letter and spirit of the tax laws and regulations of the countries in which they operate. Complying with the spirit of the law means discerning and following the intention of the legislature.” According to the complainants, KPMG marketed for several years and at least until 2022 aggressive tax arrangements in the form of share swaps to small business operators intended to significantly reduce the taxation of dividends. The arrangements caused Finland to forfeit tax income and the has harmed the reputations of those operators that have gone along with the arrangements. The complainants argue that the share swap arrangements designed by KPMG were not unlawful, but were contrary to the spirit of the law.\nFinnwatch seeks to ensure that KPMG introduces processes by which it will in the future ensure compliance with the OECD Guidelines in the tax advisory services it provides.",
+     "outcome": "On 30 May 2025, the Finnish NCP published its initial assessment accepting the complaint for further examination.",
+     "defendant": "KPMG Oy Ab",
+     "company_in_violation": "KPMG Oy Ab",
+     "other_companies": [],
+     "complainants": [
+      "FinnWatch"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 30 May 2025, the Finnish NCP published its initial assessment accepting the complaint for further examination."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 February 2025, Finnwatch filed a complaint against KPMG Oy Ab to the Finnish NCP."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

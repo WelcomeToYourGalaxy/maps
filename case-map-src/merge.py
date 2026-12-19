@@ -39,6 +39,13 @@ for f in sys.argv[1:]:
             assert re.fullmatch(r'ncp:[a-z0-9_-]+', x['k']), 'ncp complaint keys carry the OECD Watch slug, not the title: %r' % x['k']
         x.setdefault('cs', []); CM.append(x); cmk.add(x['k']); comp += 1
     byk = {m['k']: m for m in CM}
+    # A new case's own cx names complaints that may already have a record; set cs on that
+    # record too. Before round 49 only complaint_links did this, so a new case could name a
+    # complaint whose record never pointed back at it.
+    for c in d.get('cases', []):
+        for h in c.get('cx') or []:
+            m = byk.get(h[0] + ':' + h[1])
+            if m and c['id'] in ids and c['id'] not in m.setdefault('cs', []): m['cs'].append(c['id'])
     for x in d.get('complaint_links', []):
         m = byk.get(x['k'])
         # A link to a complaint with no record was dropped silently before round 49; say so.

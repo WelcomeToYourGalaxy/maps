@@ -1,0 +1,1368 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 7,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 8,
+ "leads": 15,
+ "countries": [
+  "Colombia",
+  "France",
+  "Ireland",
+  "Malta",
+  "Norway",
+  "Yemen"
+ ],
+ "event_list": [
+  {
+   "event_key": "cluster:privacy-international-vs-british-telecommunications-plc",
+   "subtitle": "HR violations facilitated by 6 UK telecom companies",
+   "countries": [],
+   "year_filed": 2013,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 6,
+   "these_leads_are_one_event": [
+    "privacy-international-vs-british-telecommunications-plc",
+    "privacy-international-vs-interoute",
+    "privacy-international-vs-level-3",
+    "privacy-international-vs-verizon-enterprise",
+    "privacy-international-vs-viatel",
+    "privacy-international-vs-vodafone-cable"
+   ],
+   "respondents": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "privacy-international-vs-british-telecommunications-plc",
+     "url": "https://oecdwatch.org/complaint/privacy-international-vs-british-telecommunications-plc/",
+     "title": "Privacy International vs  British Telecommunications plc",
+     "subtitle": "HR violations facilitated by 6 UK telecom companies",
+     "filed": "5 November 2013",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "The complaint alleges that the telecom companies facilitated mass interception of internet and telephone traffic by granting the UKs Government Communications Headquarters (GCHQ) access to their fibre optic networks for the Tempora surveillance program. Privacy International argues that by collaborating with GCHQ and providing access to the networks, the companies knowingly enabled the mass and indiscriminate collection of data and interception of communications and thus contributed to the violation of human rights, including the right to privacy and freedom of expression.",
+     "outcome": "The UK NCP forwarded the complaints to the companies named in the complaint for a response. All companies refuted the allegations and insist they are acting in accordance with the law.\nIn July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations.\nThe NCP opined that reports based on documents provided by Edward Snowden and published by the Guardian and Süddeutsche Zeitung do not substantiate a sufficient link between the companies and mass surveillance. The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint. The Steering Board declined to review the case and allowed the initial assessment to be made public.",
+     "defendant": "BT",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Privacy International"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "27 July 2014, Related complaints, Privacy International vs Verizon Enterprise, Privacy International vs Vodafone Cable, Privacy International vs Viatel, Privacy International vs Level 3, Privacy International vs Interoute",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Steering Board declined to review the case and allowed the initial assessment to be made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "privacy-international-vs-interoute",
+     "url": "https://oecdwatch.org/complaint/privacy-international-vs-interoute/",
+     "title": "Privacy International vs Interoute",
+     "subtitle": "HR violations facilitated by 6 UK telecom companies",
+     "filed": "5 November 2013",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "The complaint alleges that the telecom companies facilitated mass interception of internet and telephone traffic by granting the UKs Government Communications Headquarters (GCHQ) access to their fibre optic networks for the Tempora surveillance program. Privacy International argues that by collaborating with GCHQ and providing access to the networks, the companies knowingly enabled the mass and indiscriminate collection of data and interception of communications and thus contributed to the violation of human rights, including the right to privacy and freedom of expression.",
+     "outcome": "The UK NCP forwarded the complaints to the companies named in the complaint for a response. All companies refuted the allegations and insist they are acting in accordance with the law.\nIn July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations.\nThe NCP opined that reports based on documents provided by Edward Snowden and published by the Guardian and Süddeutsche Zeitung do not substantiate a sufficient link between the companies and mass surveillance. The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint. The Steering Board declined to review the case and allowed the initial assessment to be made public.",
+     "defendant": "Interoute",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Privacy International"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Privacy International vs  British Telecommunications plc",
+      "Privacy International vs Verizon Enterprise",
+      "Privacy International vs Vodafone Cable",
+      "Privacy International vs Viatel",
+      "Privacy International vs Level 3"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Steering Board declined to review the case and allowed the initial assessment to be made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "privacy-international-vs-level-3",
+     "url": "https://oecdwatch.org/complaint/privacy-international-vs-level-3/",
+     "title": "Privacy International vs Level 3",
+     "subtitle": "HR violations facilitated by 6 UK telecom companies",
+     "filed": "5 November 2013",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "The complaint alleges that the telecom companies facilitated mass interception of internet and telephone traffic by granting the UKs Government Communications Headquarters (GCHQ) access to their fibre optic networks for the Tempora surveillance program. Privacy International argues that by collaborating with GCHQ and providing access to the networks, the companies knowingly enabled the mass and indiscriminate collection of data and interception of communications and thus contributed to the violation of human rights, including the right to privacy and freedom of expression.",
+     "outcome": "The UK NCP forwarded the complaints to the companies named in the complaint for a response. All companies refuted the allegations and insist they are acting in accordance with the law.\nIn July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations.\nThe NCP opined that reports based on documents provided by Edward Snowden and published by the Guardian and Süddeutsche Zeitung do not substantiate a sufficient link between the companies and mass surveillance. The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint. The Steering Board declined to review the case and allowed the initial assessment to be made public.",
+     "defendant": "Level 3",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Privacy International"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Privacy International vs  British Telecommunications plc",
+      "Privacy International vs Verizon Enterprise",
+      "Privacy International vs Vodafone Cable",
+      "Privacy International vs Viatel",
+      "Privacy International vs Interoute"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Steering Board declined to review the case and allowed the initial assessment to be made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "privacy-international-vs-verizon-enterprise",
+     "url": "https://oecdwatch.org/complaint/privacy-international-vs-verizon-enterprise/",
+     "title": "Privacy International vs Verizon Enterprise",
+     "subtitle": "HR violations facilitated by 6 UK telecom companies",
+     "filed": "5 November 2013",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "The complaint alleges that the telecom companies facilitated mass interception of internet and telephone traffic by granting the UKs Government Communications Headquarters (GCHQ) access to their fibre optic networks for the Tempora surveillance program. Privacy International argues that by collaborating with GCHQ and providing access to the networks, the companies knowingly enabled the mass and indiscriminate collection of data and interception of communications and thus contributed to the violation of human rights, including the right to privacy and freedom of expression.",
+     "outcome": "The UK NCP forwarded the complaints to the companies named in the complaint for a response. All companies refuted the allegations and insist they are acting in accordance with the law.\nIn July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations.\nThe NCP opined that reports based on documents provided by Edward Snowden and published by the Guardian and Süddeutsche Zeitung do not substantiate a sufficient link between the companies and mass surveillance. The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint. The Steering Board declined to review the case and allowed the initial assessment to be made public.",
+     "defendant": "Verizon Enterprise",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Privacy International"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Privacy International vs  British Telecommunications plc",
+      "Privacy International vs Vodafone Cable",
+      "Privacy International vs Viatel",
+      "Privacy International vs Level 3",
+      "Privacy International vs Interoute"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Steering Board declined to review the case and allowed the initial assessment to be made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "privacy-international-vs-viatel",
+     "url": "https://oecdwatch.org/complaint/privacy-international-vs-viatel/",
+     "title": "Privacy International vs Viatel",
+     "subtitle": "HR violations facilitated by 6 UK telecom companies",
+     "filed": "5 November 2013",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "The complaint alleges that the telecom companies facilitated mass interception of internet and telephone traffic by granting the UKs Government Communications Headquarters (GCHQ) access to their fibre optic networks for the Tempora surveillance program. Privacy International argues that by collaborating with GCHQ and providing access to the networks, the companies knowingly enabled the mass and indiscriminate collection of data and interception of communications and thus contributed to the violation of human rights, including the right to privacy and freedom of expression.",
+     "outcome": "The UK NCP forwarded the complaints to the companies named in the complaint for a response. All companies refuted the allegations and insist they are acting in accordance with the law.\nIn July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations.\nThe NCP opined that reports based on documents provided by Edward Snowden and published by the Guardian and Süddeutsche Zeitung do not substantiate a sufficient link between the companies and mass surveillance. The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint. The Steering Board declined to review the case and allowed the initial assessment to be made public.",
+     "defendant": "Viatel",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Privacy International"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Privacy International vs  British Telecommunications plc",
+      "Privacy International vs Verizon Enterprise",
+      "Privacy International vs Vodafone Cable",
+      "Privacy International vs Level 3",
+      "Privacy International vs Interoute"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Steering Board declined to review the case and allowed the initial assessment to be made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "privacy-international-vs-vodafone-cable",
+     "url": "https://oecdwatch.org/complaint/privacy-international-vs-vodafone-cable/",
+     "title": "Privacy International vs Vodafone Cable",
+     "subtitle": "HR violations facilitated by 6 UK telecom companies",
+     "filed": "5 November 2013",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "The complaint alleges that the telecom companies facilitated mass interception of internet and telephone traffic by granting the UKs Government Communications Headquarters (GCHQ) access to their fibre optic networks for the Tempora surveillance program. Privacy International argues that by collaborating with GCHQ and providing access to the networks, the companies knowingly enabled the mass and indiscriminate collection of data and interception of communications and thus contributed to the violation of human rights, including the right to privacy and freedom of expression.",
+     "outcome": "The UK NCP forwarded the complaints to the companies named in the complaint for a response. All companies refuted the allegations and insist they are acting in accordance with the law.\nIn July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations.\nThe NCP opined that reports based on documents provided by Edward Snowden and published by the Guardian and Süddeutsche Zeitung do not substantiate a sufficient link between the companies and mass surveillance. The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint. The Steering Board declined to review the case and allowed the initial assessment to be made public.",
+     "defendant": "Vodafone Cable",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Privacy International"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Privacy International vs  British Telecommunications plc",
+      "Privacy International vs Verizon Enterprise",
+      "Privacy International vs Viatel",
+      "Privacy International vs Level 3",
+      "Privacy International vs Interoute"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In July 2014 the UK NCP rejected the complaint in its entirety, claiming that the complainant had not substantiated the link between the 6 telecom companies and the allegations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The publication of the initial assessment was delayed to October 2014 to await the UK NCP’s Steering Board decision on the complainant’s request for a review of the NCP’s procedure in handling the complaint."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Steering Board declined to review the case and allowed the initial assessment to be made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "former-employee-vs-banro-corporation-2",
+   "subtitle": "Banro’s non-observance of Guidelines at the Twangiza Mine",
+   "countries": [],
+   "year_filed": 2018,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "former-employee-vs-banro-corporation-2"
+   ],
+   "respondents": [
+    "Twangiza"
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "former-employee-vs-banro-corporation-2",
+     "url": "https://oecdwatch.org/complaint/former-employee-vs-banro-corporation-2/",
+     "title": "Former employee vs. Banro Corporation",
+     "subtitle": "Banro’s non-observance of Guidelines at the Twangiza Mine",
+     "filed": "24 December 2018",
+     "countries": [],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 8 August 2017, a\nformer\nemployee\nof the\nBanro\nCorporation\nfiled a specific instance with the Canadian NCP alleging\nBanro\n’s non-observation of the OECD Guidelines at its Twangiza Mine in the DRC.",
+     "outcome": "On 17 January 2019, the UK NCP informed the complainant that it does not handle OECD Guidelines complaints involving the Cayman Islands. The UK noted its long-standing practice of allowing its overseas territories to choose whether or not to be part of a treaty that the UK signs on to. The Cayman Islands chose not to join as a signatory to the OECD Convention. The UK NCP asserts that this means the UK does not handle complaints under the OECD Guidelines involving the Caymen Islands. This means the UK NCP will not handle this case, as Banro Corporation is registered in the Cayman Islands.",
+     "defendant": "Banro Corporation",
+     "company_in_violation": "Twangiza",
+     "other_companies": [],
+     "complainants": [
+      "former employee",
+      "Other NCP's where the complaint was filed",
+      "NCP Canada"
+     ],
+     "affected": [],
+     "concluded": "17 January 2019",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 17 January 2019, the UK NCP informed the complainant that it does not handle OECD Guidelines complaints involving the Cayman Islands."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 8 August 2017, a former employee of the Banro Corporation filed a specific instance with the Canadian NCP alleging Banro ’s non-observation of the OECD Guidelines at its Twangiza Mine in the DRC."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:pobal-chill-chomain-community-et-al-vs-marathon-oil",
+   "subtitle": "Shell-led consortium’s gas pipeline project in Ireland",
+   "countries": [
+    "Ireland"
+   ],
+   "year_filed": 2008,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 3,
+   "these_leads_are_one_event": [
+    "pobal-chill-chomain-community-et-al-vs-marathon-oil",
+    "pobal-chill-chomain-community-et-al-vs-shell",
+    "pobal-chill-chomain-community-et-al-vs-statoil"
+   ],
+   "respondents": [
+    "Marathon Oil Corporation",
+    "Shell Nederland B.V.",
+    "Statoil"
+   ],
+   "contact_points": [
+    "NCP Ireland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "pobal-chill-chomain-community-et-al-vs-marathon-oil",
+     "url": "https://oecdwatch.org/complaint/pobal-chill-chomain-community-et-al-vs-marathon-oil/",
+     "title": "Pobal Chill Chomain Community et al. vs. Marathon Oil",
+     "subtitle": "Shell-led consortium’s gas pipeline project in Ireland",
+     "filed": "22 August 2008",
+     "countries": [
+      "Ireland"
+     ],
+     "status": "No resolution",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Ireland",
+     "allegations": "Pobal Chill Chomáin (People of Kilcommon) and two supporting NGOs filed a complaint concerning the Corrib gas project in North West County Mayo, Ireland run by a consortium of Shell E&P Ireland, Statoil Exploration Ireland, and Vermilion (which bought out Marathon Oils share in 2009). The project includes a gas processing plant and a pipeline to transport untreated gas from the sea to the processing plant.\nThe complaint alleges the pipeline would pass too close to populated areas and go through an area prone to landslides, raising health and safety concerns. According the complainants, given the instability of peat in some areas, there is an increased likelihood of pipeline failure.\nThe groups also point to environmental concerns. The location of the refinery poses a risk to the only source of potable water for 10,000 people in the region. Furthermore, the pipeline would pass through three ecologically sensitive areas and represents a threat to wildlife.\nIn addition, the groups allege the Corrib Gas project would violate many human rights espoused by the European Convention for the protection of Human Rights and Fundamental Freedoms.",
+     "outcome": "The Irish NCP, in cooperation with the Dutch NCP, conducted an initial assessment, and both NCPs declared the case admissible. The Norwegian, US and later Canadian NCPs were informed about the process.\nHowever, the process was put on hold while direct discussions between Shell and the complainants were being facilitated by the Irish government. When these talks collapsed in early April 2009, the Irish NCP held separate discussions with the parties.\nIn September 2009, the NCPs summarised their findings in writing and asked the parties to react by the end of November. The NCPs surmised that mediation would be extremely difficult given the irreconcilable positions on the main issue: relocation of the planned processing plant. Shell has refused to discuss relocation, claiming it received all necessary government permits for the plant. There was also significant disagreement as to whether the consortium engaged in sufficient consultations with the community.\nIn January 2010, the complainants agreed with the NCPs assessment that mediation appeared impossible and requested that the NCPs close the procedure with a final statement.\nThe NCPs joint final statement focused on the issue of due diligence by the consortium, stating it was beyond its competence and mandate to draw conclusions on the validity of location of the processing facility.\nThe statement concluded that in the early stages of the project, dialogue with stakeholders had not been in accordance with the spirit of the Guidelines. However, since 2005, the consortium had improved its practices and shown willingness to address health and safety concerns. In response, the complainants expressed disappointment the NCPs had failed to consult with residents before coming to its conclusion.\nThe NCPs statement also advised that in general, enterprises have a responsibility to respect the rights of people impacted by their activities. Companies are expected to exercise due diligence in the broad sense of the concept, and they have a responsibility to consider going beyond what is legally required when it comes to consulting local communities.\nThe case is a positive example of collaboration among NCPs.",
+     "defendant": "Marathon Oil Corporation",
+     "company_in_violation": "Marathon Oil Corporation",
+     "other_companies": [
+      "Koninklijke Nederlandsche Petroleum Maatschappij",
+      "Statoil"
+     ],
+     "complainants": [
+      "Action from Ireland",
+      "Association Sherpa",
+      "Pobal Chill Chomain, Rossport, Ballina, Co Mayo"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America",
+      "NCP Norway",
+      "NCP Canada"
+     ],
+     "concluded": "30 July 2010, Related complaints, Pobal Chill Chomain Community et al. vs. Shell, Pobal Chill Chomain Community et al. vs. Statoil",
+     "harm_flags": [
+      "displaced",
+      "health"
+     ],
+     "severe_flags": [
+      "displaced",
+      "health"
+     ],
+     "year_filed": 2008,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Irish NCP, in cooperation with the Dutch NCP, conducted an initial assessment, and both NCPs declared the case admissible."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "When these talks collapsed in early April 2009, the Irish NCP held separate discussions with the parties."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2009, the NCPs summarised their findings in writing and asked the parties to react by the end of November."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In January 2010, the complainants agreed with the NCPs assessment that mediation appeared impossible and requested that the NCPs close the procedure with a final statement."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The statement concluded that in the early stages of the project, dialogue with stakeholders had not been in accordance with the spirit of the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "pobal-chill-chomain-community-et-al-vs-shell",
+     "url": "https://oecdwatch.org/complaint/pobal-chill-chomain-community-et-al-vs-shell/",
+     "title": "Pobal Chill Chomain Community et al. vs. Shell",
+     "subtitle": "Shell-led consortium’s gas pipeline project in Ireland",
+     "filed": "22 August 2008",
+     "countries": [
+      "Ireland"
+     ],
+     "status": "No resolution",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Ireland",
+     "allegations": "Pobal Chill Chomáin (People of Kilcommon) and two supporting NGOs filed a complaint concerning the Corrib gas project in North West County Mayo, Ireland run by a consortium of Shell E&P Ireland, Statoil Exploration Ireland, and Vermilion (which bought out Marathon Oils share in 2009). The project includes a gas processing plant and a pipeline to transport untreated gas from the sea to the processing plant.\nThe complaint alleges the pipeline would pass too close to populated areas and go through an area prone to landslides, raising health and safety concerns. According the complainants, given the instability of peat in some areas, there is an increased likelihood of pipeline failure.\nThe groups also point to environmental concerns. The location of the refinery poses a risk to the only source of potable water for 10,000 people in the region. Furthermore, the pipeline would pass through three ecologically sensitive areas and represents a threat to wildlife.\nIn addition, the groups allege the Corrib Gas project would violate many human rights espoused by the European Convention for the protection of Human Rights and Fundamental Freedoms.",
+     "outcome": "The Irish NCP, in cooperation with the Dutch NCP, conducted an initial assessment, and both NCPs declared the case admissible. The Norwegian, US and later Canadian NCPs were informed about the process.\nHowever, the process was put on hold while direct discussions between Shell and the complainants were being facilitated by the Irish government. When these talks collapsed in early April 2009, the Irish NCP held separate discussions with the parties.\nIn September 2009, the NCPs summarised their findings in writing and asked the parties to react by the end of November. The NCPs surmised that mediation would be extremely difficult given the irreconcilable positions on the main issue: relocation of the planned processing plant. Shell has refused to discuss relocation, claiming it received all necessary government permits for the plant. There was also significant disagreement as to whether the consortium engaged in sufficient consultations with the community.\nIn January 2010, the complainants agreed with the NCPs assessment that mediation appeared impossible and requested that the NCPs close the procedure with a final statement.\nThe NCPs joint final statement focused on the issue of due diligence by the consortium, stating it was beyond its competence and mandate to draw conclusions on the validity of location of the processing facility.\nThe statement concluded that in the early stages of the project, dialogue with stakeholders had not been in accordance with the spirit of the Guidelines. However, since 2005, the consortium had improved its practices and shown willingness to address health and safety concerns. In response, the complainants expressed disappointment the NCPs had failed to consult with residents before coming to its conclusion.\nThe NCPs statement also advised that in general, enterprises have a responsibility to respect the rights of people impacted by their activities. Companies are expected to exercise due diligence in the broad sense of the concept, and they have a responsibility to consider going beyond what is legally required when it comes to consulting local communities.\nThe case is a positive example of collaboration among NCPs.",
+     "defendant": "Koninklijke Nederlandsche Petroleum Maatschappij",
+     "company_in_violation": "Shell Nederland B.V.",
+     "other_companies": [
+      "Statoil",
+      "Marathon Oil Corporation"
+     ],
+     "complainants": [
+      "Association Sherpa",
+      "Pobal Chill Chomain, Rossport, Ballina, Co Mayo"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America",
+      "NCP Norway",
+      "NCP Canada"
+     ],
+     "concluded": "30 July 2010, Related complaints, Pobal Chill Chomain Community et al. vs. Statoil, Pobal Chill Chomain Community et al. vs. Marathon Oil",
+     "harm_flags": [
+      "displaced",
+      "health"
+     ],
+     "severe_flags": [
+      "displaced",
+      "health"
+     ],
+     "year_filed": 2008,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Irish NCP, in cooperation with the Dutch NCP, conducted an initial assessment, and both NCPs declared the case admissible."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "When these talks collapsed in early April 2009, the Irish NCP held separate discussions with the parties."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2009, the NCPs summarised their findings in writing and asked the parties to react by the end of November."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In January 2010, the complainants agreed with the NCPs assessment that mediation appeared impossible and requested that the NCPs close the procedure with a final statement."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The statement concluded that in the early stages of the project, dialogue with stakeholders had not been in accordance with the spirit of the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "pobal-chill-chomain-community-et-al-vs-statoil",
+     "url": "https://oecdwatch.org/complaint/pobal-chill-chomain-community-et-al-vs-statoil/",
+     "title": "Pobal Chill Chomain Community et al. vs. Statoil",
+     "subtitle": "Shell-led consortium’s gas pipeline project in Ireland",
+     "filed": "22 August 2008",
+     "countries": [
+      "Ireland"
+     ],
+     "status": "No resolution",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Ireland",
+     "allegations": "Pobal Chill Chomáin (People of Kilcommon) and two supporting NGOs filed a complaint concerning the Corrib gas project in North West County Mayo, Ireland run by a consortium of Shell E&P Ireland, Statoil Exploration Ireland, and Vermilion (which bought out Marathon Oils share in 2009). The project includes a gas processing plant and a pipeline to transport untreated gas from the sea to the processing plant.\nThe complaint alleges the pipeline would pass too close to populated areas and go through an area prone to landslides, raising health and safety concerns. According the complainants, given the instability of peat in some areas, there is an increased likelihood of pipeline failure.\nThe groups also point to environmental concerns. The location of the refinery poses a risk to the only source of potable water for 10,000 people in the region. Furthermore, the pipeline would pass through three ecologically sensitive areas and represents a threat to wildlife.\nIn addition, the groups allege the Corrib Gas project would violate many human rights espoused by the European Convention for the protection of Human Rights and Fundamental Freedoms.",
+     "outcome": "The Irish NCP, in cooperation with the Dutch NCP, conducted an initial assessment, and both NCPs declared the case admissible. The Norwegian, US and later Canadian NCPs were informed about the process.\nHowever, the process was put on hold while direct discussions between Shell and the complainants were being facilitated by the Irish government. When these talks collapsed in early April 2009, the Irish NCP held separate discussions with the parties.\nIn September 2009, the NCPs summarised their findings in writing and asked the parties to react by the end of November. The NCPs surmised that mediation would be extremely difficult given the irreconcilable positions on the main issue: relocation of the planned processing plant. Shell has refused to discuss relocation, claiming it received all necessary government permits for the plant. There was also significant disagreement as to whether the consortium engaged in sufficient consultations with the community.\nIn January 2010, the complainants agreed with the NCPs assessment that mediation appeared impossible and requested that the NCPs close the procedure with a final statement.\nThe NCPs joint final statement focused on the issue of due diligence by the consortium, stating it was beyond its competence and mandate to draw conclusions on the validity of location of the processing facility.\nThe statement concluded that in the early stages of the project, dialogue with stakeholders had not been in accordance with the spirit of the Guidelines. However, since 2005, the consortium had improved its practices and shown willingness to address health and safety concerns. In response, the complainants expressed disappointment the NCPs had failed to consult with residents before coming to its conclusion.\nThe NCPs statement also advised that in general, enterprises have a responsibility to respect the rights of people impacted by their activities. Companies are expected to exercise due diligence in the broad sense of the concept, and they have a responsibility to consider going beyond what is legally required when it comes to consulting local communities.\nThe case is a positive example of collaboration among NCPs.",
+     "defendant": "Statoil",
+     "company_in_violation": "Statoil",
+     "other_companies": [
+      "Koninklijke Nederlandsche Petroleum Maatschappij",
+      "Marathon Oil Corporation"
+     ],
+     "complainants": [
+      "Action from Ireland",
+      "Association Sherpa",
+      "Pobal Chill Chomain, Rossport, Ballina, Co Mayo"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America",
+      "NCP Norway",
+      "NCP Canada"
+     ],
+     "concluded": "30 August 2010, Related complaints, Pobal Chill Chomain Community et al. vs. Shell, Pobal Chill Chomain Community et al. vs. Marathon Oil",
+     "harm_flags": [
+      "displaced",
+      "health"
+     ],
+     "severe_flags": [
+      "displaced",
+      "health"
+     ],
+     "year_filed": 2008,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Irish NCP, in cooperation with the Dutch NCP, conducted an initial assessment, and both NCPs declared the case admissible."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "When these talks collapsed in early April 2009, the Irish NCP held separate discussions with the parties."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2009, the NCPs summarised their findings in writing and asked the parties to react by the end of November."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In January 2010, the complainants agreed with the NCPs assessment that mediation appeared impossible and requested that the NCPs close the procedure with a final statement."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The statement concluded that in the early stages of the project, dialogue with stakeholders had not been in accordance with the spirit of the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "daphne-caruana-galizia-foundation-vs-siemens",
+   "subtitle": "Siemens’ minority shareholdings in the ElectroGas Malta consortium and non-compliance with corruption, human rights, and taxation standards",
+   "countries": [
+    "Malta"
+   ],
+   "year_filed": 2020,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "daphne-caruana-galizia-foundation-vs-siemens"
+   ],
+   "respondents": [
+    "Siemens AG"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "daphne-caruana-galizia-foundation-vs-siemens",
+     "url": "https://oecdwatch.org/complaint/daphne-caruana-galizia-foundation-vs-siemens/",
+     "title": "Daphne Caruana Galizia Foundation vs. Siemens",
+     "subtitle": "Siemens’ minority shareholdings in the ElectroGas Malta consortium and non-compliance with corruption, human rights, and taxation standards",
+     "filed": "17 October 2020",
+     "countries": [
+      "Malta"
+     ],
+     "status": "Agreement",
+     "sector": "",
+     "ncp": "NCP Germany",
+     "allegations": "On 17 October 2020, Daphne Caruana Galizia Foundation, a Maltese NGO, submitted a complaint against Siemens AG to the German NCP. The complaint focuses on events related to the ElectroGas Malta consortium, in which the company’s fully-owned subsidiary, Siemens Project Venture GmbH (SPV) is a minority shareholder, holding 33% of the shares.\nThe complainant alleges breaches of the Human Rights, Bribery, and Taxation chapters of the OECD Guidelines.",
+     "outcome": "On 4 May 2023, the German NCP published its final statement. The NCP only accepted the case with regard to the allegations concerning bribery and taxation, but not the allegations concerning human rights. The NCP offered the parties its good offices, which both parties accepted. Several in-person mediation meetings then occurred and the parties ultimately reached an agreement. While the contents of the agreement are confidential, the complainant noted that it did not request nor receive compensation from Siemens as part of the agreement.\nThe NCP will follow-up on the agreement’s implementation in 12 months.",
+     "defendant": "Siemens AG",
+     "company_in_violation": "Siemens AG",
+     "other_companies": [
+      "ElectroGas Malta consortium",
+      "Siemens Project Venture GmbH"
+     ],
+     "complainants": [
+      "Daphne Caruana Galizia Foundation"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "4 May 2023",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2020,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 4 May 2023, the German NCP published its final statement."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP only accepted the case with regard to the allegations concerning bribery and taxation, but not the allegations concerning human rights."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP offered the parties its good offices, which both parties accepted."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 17 October 2020, Daphne Caruana Galizia Foundation, a Maltese NGO, submitted a complaint against Siemens AG to the German NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint focuses on events related to the ElectroGas Malta consortium, in which the company’s fully-owned subsidiary, Siemens Project Venture GmbH (SPV) is a minority shareholder, holding 33% of the shares."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ngo-vs-company-in-the-field-of-communication-technologies",
+   "subtitle": "Alleged human rights violations via communication technologi",
+   "countries": [
+    "Yemen"
+   ],
+   "year_filed": 2015,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ngo-vs-company-in-the-field-of-communication-technologies"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ngo-vs-company-in-the-field-of-communication-technologies",
+     "url": "https://oecdwatch.org/complaint/ngo-vs-company-in-the-field-of-communication-technologies/",
+     "title": "NGO vs. Company in the field of communication technologies",
+     "subtitle": "Alleged human rights violations via communication technologi",
+     "filed": "20 March 2015",
+     "countries": [
+      "Yemen"
+     ],
+     "status": "Rejected",
+     "sector": "Technology & Telecoms",
+     "ncp": "NCP Germany",
+     "allegations": "In March 2015 the German NCP received a request for review from an NGO alleging that a multinational enterprise had breached the human rights provisions of the Guidelines. More specifically the allegations related to a teaming agreement concluded between the German communications technology company and a US company which enables the use of communication technology in drones provided by the US-company. The NGO claims that these drones have been used by US armed forces for operations including in some countries on which no war had been declared, specifically in Yemen.\nAfter undertaking an initial assessment, the NCP concluded that it cannot consider the specific human rights violations because the drone attacks in question took place between 2012 and 2013 which dates to before the time the company concluded its agreement with the US company. And, while the company´s website does not make any reference to responsibility for protecting human rights, the NCP is of the opinion that the company has adequately demonstrated in its correspondence with the NCP, that it fulfils its due diligence requirements in accordance with the requirements of the Guidelines. Furthermore the company has credibly demonstrated that the radio transmitters covered by the agreement with the US company are unable to navigate drones, particularly over large distances.\nOn these grounds the NCP has not accepted to consider this specific instance further and issued a final statement concluding the specific instance. As the specific instance did not proceed beyond the initial assessment stage, the names of the parties have not been made public.",
+     "outcome": "",
+     "defendant": "Company in the field of communication",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Unknown NGO"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "13 July 2015",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2015,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In March 2015 the German NCP received a request for review from an NGO alleging that a multinational enterprise had breached the human rights provisions of the Guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "After undertaking an initial assessment, the NCP concluded that it cannot consider the specific human rights violations because the drone attacks in question took place between 2012 and 2013 which dates to before the time the company concluded its agreement with the US company."
+      },
+      {
+       "i": 6,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On these grounds the NCP has not accepted to consider this specific instance further and issued a final statement concluding the specific instance."
+      },
+      {
+       "i": 7,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "As the specific instance did not proceed beyond the initial assessment stage, the names of the parties have not been made public."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "society-for-threatened-peoples-vs-bkw-energie-ag",
+   "subtitle": "BKW Energie AG’s investment in wind production on Sami territory, Norway",
+   "countries": [
+    "Norway"
+   ],
+   "year_filed": 2020,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "society-for-threatened-peoples-vs-bkw-energie-ag"
+   ],
+   "respondents": [
+    "BKW Group"
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "society-for-threatened-peoples-vs-bkw-energie-ag",
+     "url": "https://oecdwatch.org/complaint/society-for-threatened-peoples-vs-bkw-energie-ag/",
+     "title": "Society for Threatened Peoples Switzerland vs. BKW Group",
+     "subtitle": "BKW Energie AG’s investment in wind production on Sami territory, Norway",
+     "filed": "16 January 2020",
+     "countries": [
+      "Norway"
+     ],
+     "status": "Agreement",
+     "sector": "",
+     "ncp": "NCP Switzerland",
+     "allegations": "On 16 January 2020, the\nSociety\nfor\nThreatened\nPeoples\n(STP) Switzerland filed a complaint\nag\nainst\nBKW\nGroup (BKW) at the Swiss NCP. The complaint concerns\nBKW\n’s continuing investment in Fosen Vind DA through the European consortium of investors Nordic Wind Power DA founded by Credit Suisse Energy Infrastructure Partners\nAG\n. This consortium, together with Statkraft and TrønderEnergi, is funding the construction and operation of a large onshore wind power plant in Norway.\nOne of the six wind farms is located in Storheia (Fosen peninsula), an area of crucial importance to the local indigenous Sami community as it represents 44% of the winter pastureland\nfor\ntheir reindeer. The wind energy project has generated strong opposition from the Sami people since the wind turbines and associated infrastructure threaten their access to this area. This not only violates their territorial rights but also jeopardizes their practice of reindeer husbandry and as such their source of livelihood as well as an important part of their culture.\nThe complainant maintains that, given\nBKW\n’s knowledge of the human rights violations associated with this project, the company, in maintaining business relations with Fosen Vind DA as well as the implementing partner Statkraft, has not only disrespected its own internal polices but also breached numerous international standards and\nag\nreements, including the OECD Guidelines. Particularly, the STP alleges that\nBKW\nhas neither taken concrete steps to exercise effective human rights due diligence nor has it lever\nag\ned its direct influence as an investor to encour\nag\ne its investees to prevent or mitigate the adverse impacts of the project.\nThe STP is there\nfor\ne seeking mediation support from the Swiss NCP in order to negotiate with\nBKW\nregarding the adaptation and implementation of its internal policies as well as the improvement of its human rights due diligence. Most importantly, the STP seeks of\nBKW\nto commit to the principle of Free, Prior and In\nfor\nmed Consent (FPIC), in order to ensure a genuine consultation process with indigenous communities affected by the company’s investment projects. It also seeks\nfor\nthe energy company to introduce a grievance mechanism\nfor\nlocal and indigenous communities and respect their land rights in this as well as in all future projects.",
+     "outcome": "On 12 May 2020, the Swiss NCP published its initial assessment in which it concluded that the issues raised in the submission merited further consideration. The NCP accepted the specific instance and offered its good offices to the parties.\nThe NCP subsequently organised four mediation meetings between 9 September 2020 and 28 June 2021.\nOn 26 August 2021, the Swiss NCP published its final statement concluding the case with a full agreement after both parties participated in mediation. Notably, BKW agreed to revise its Code of Conduct and integrate the respect of human rights as well as the principle of FPIC concerning vulnerable groups. The company also agreed to further develop its human rights due diligence and implement FPIC throughout the life-cycle of projects. BKW further agreed to make its grievance mechanism accessible to all groups affected by its projects and provide for or cooperate in the appropriate remediation of adverse impacts. BKW will demand a similar commitment from its business partners and will reflect its human rights standards in contracts with business partners, including the option to withdraw in the case of continued non-compliance.\nThe NCP further recommended that both parties continue their dialogue and collaboration, and BKW continue its efforts to work on the implementation of the joint agreement and to anchor the results within its internal processes.\nA follow-up will be conducted in six months, including written progress reports from each party and a meeting to discuss the written information received from the parties.",
+     "defendant": "BKW Group",
+     "company_in_violation": "BKW Group",
+     "other_companies": [
+      "Nordic Wind Power DA",
+      "Fosen Vind DA",
+      "Credit Suisse Energy Infrastructure Partners AG"
+     ],
+     "complainants": [
+      "Society for Threatened Peoples"
+     ],
+     "affected": [
+      "Indigenous"
+     ],
+     "concluded": "26 August 2021",
+     "harm_flags": [
+      "indigenous",
+      "livelihood",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "violence"
+     ],
+     "year_filed": 2020,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 7,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 12 May 2020, the Swiss NCP published its initial assessment in which it concluded that the issues raised in the submission merited further consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP accepted the specific instance and offered its good offices to the parties."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP subsequently organised four mediation meetings between 9 September 2020 and 28 June 2021."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 26 August 2021, the Swiss NCP published its final statement concluding the case with a full agreement after both parties participated in mediation."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP further recommended that both parties continue their dialogue and collaboration, and BKW continue its efforts to work on the implementation of the joint agreement and to anchor the results within its internal processes."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 16 January 2020, the Society for Threatened Peoples (STP) Switzerland filed a complaint ag ainst BKW Group (BKW) at the Swiss NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns BKW ’s continuing investment in Fosen Vind DA through the European consortium of investors Nordic Wind Power DA founded by Credit Suisse Energy Infrastructure Partners AG ."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant maintains that, given BKW ’s knowledge of the human rights violations associated with this project, the company, in maintaining business relations with Fosen Vind DA as well as the implementing partner Statkraft, has not only disrespected its own internal polices but also breached numerous international standards and ag reements, including the OECD Guidelines."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Particularly, the STP alleges that BKW has neither taken concrete steps to exercise effective human rights due diligence nor has it lever ag ed its direct influence as an investor to encour ag e its investees to prevent or mitigate the adverse impacts of the project."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Most importantly, the STP seeks of BKW to commit to the principle of Free, Prior and In for med Consent (FPIC), in order to ensure a genuine consultation process with indigenous communities affected by the company’s investment projects."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "i-buycott-vs-starbucks-coffee-france",
+   "subtitle": "Taxation and financial issues concerning Starbucks Coffee France",
+   "countries": [
+    "France"
+   ],
+   "year_filed": 2019,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "i-buycott-vs-starbucks-coffee-france"
+   ],
+   "respondents": [
+    "Starbucks Coffee France"
+   ],
+   "contact_points": [
+    "NCP France"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "i-buycott-vs-starbucks-coffee-france",
+     "url": "https://oecdwatch.org/complaint/i-buycott-vs-starbucks-coffee-france/",
+     "title": "I-Buycott vs. Starbucks Coffee France",
+     "subtitle": "Taxation and financial issues concerning Starbucks Coffee France",
+     "filed": "22 November 2019",
+     "countries": [
+      "France"
+     ],
+     "status": "No resolution",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP France",
+     "allegations": "On 22 November 2019, French NGO I-buycott submitted a specific instance against Starbucks Coffee France (SCF) to the French NCP. The complainant claims that the company has not observed the Disclosure, Consumer Interests and Taxation chapters of the OECD Guidelines. The complainant alleges that SCF has not published adequate and sufficient information on its organisation, tax operations, intra-group transfer prices and a license agreement between Starbucks Coffee group and Mexican group Alsea. They also question the transparency of the company’s taxation activities. The complainant also raises concerns about the taxation of activities carried out in France on behalf of Starbucks Coffee group before and after the sale of the company to Alsea.",
+     "outcome": "On 30 March 2020, the complainant reformulated its specific instance to reflect information concerning Starbucks Coffee’s organisation in France (namely the sale of Starbucks Coffee France to Alsea Group in January 2019 and the existence of a license agreement between Alsea and Starbucks Coffee group).\nOn 14 May 2020, the French NCP accepted the reformulated complaint. The French NCP informed the Mexican, Spanish, UK, US, and Dutch NCPs about the allegations, which raised intra-group transfer pricing and taxation questions. The French NCP ultimately decided to take the lead on the case with the support of the other NCPs.\nOn 10 July 2020, the French NCP published its initial assessment in which it determined that the issues raised in the reformulated complaint merited further examination. The NCP accepted the complaint and offered its good offices to the parties, which both parties accepted. Between this time and the conclusion of its good offices in February 2021, SCF cooperated with good offices but did not have a direct dialogue with the complainant.\nOn 1 June 2021, the NCP issued a final statement in which it concluded the process without agreement. In relation to the allegations concerning the Disclosure chapter, the NCP concluded that SCF only partially complied with the OECD Guidelines recommendations. Concerning the allegations related to the Consumer Interests chapter, the NCP considered the SCF did not provide consumers with adequate information as recommended by the Guidelines, but that there was no evidence that SCF (would have) engaged in deceptive, misleading, fraudulent or unfair practices. With respect to the claims on breaches of the Taxation chapter, the French NCP considered that the company complied “with the letter and spirit of France’s tax laws and regulations” and clarified that this includes the OECD’s standards on transfer pricing.\nThe French NCP also made recommendations to SCF in its final statement:\nDisclose material information on its financial and operating results, intra-group structure, related party transactions and Starbucks Coffee group’s relationship with Alsea.\nProvide information on its taxation, possibly involving a commitment to take into account the OECD’s standards and recommendations on international taxation, such as in the form of a code of conduct.\nComply with the Taxation chapter of the OECD Guidelines by providing sufficient information to enable consumers to make informed decisions. The NCP stated that this would make it possible to communicate on related party transactions whose costs are likely to be included in product prices.\nContinue to “comply with both the letter and spirit of tax laws and regulations of” France “by making timely payment of their tax liabilities”.\nThe French NCP stated that it would follow-up on its recommendations about disclosure by the end of 2021.",
+     "defendant": "Starbucks Coffee France",
+     "company_in_violation": "Starbucks Coffee France",
+     "other_companies": [
+      "Alsea Group",
+      "Starbucks Coffee group"
+     ],
+     "complainants": [
+      "I-Buycott"
+     ],
+     "affected": [
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America",
+      "NCP United Kingdom",
+      "NCP Spain",
+      "NCP Mexico",
+      "NCP Netherlands"
+     ],
+     "concluded": "1 June 2021",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2019,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 30 March 2020, the complainant reformulated its specific instance to reflect information concerning Starbucks Coffee’s organisation in France (namely the sale of Starbucks Coffee France to Alsea Group in January 2019 and the existence of a license agreement between Alsea and Starbucks Coffee group)."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 14 May 2020, the French NCP accepted the reformulated complaint."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 10 July 2020, the French NCP published its initial assessment in which it determined that the issues raised in the reformulated complaint merited further examination."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP accepted the complaint and offered its good offices to the parties, which both parties accepted."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Between this time and the conclusion of its good offices in February 2021, SCF cooperated with good offices but did not have a direct dialogue with the complainant."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 1 June 2021, the NCP issued a final statement in which it concluded the process without agreement."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In relation to the allegations concerning the Disclosure chapter, the NCP concluded that SCF only partially complied with the OECD Guidelines recommendations."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Concerning the allegations related to the Consumer Interests chapter, the NCP considered the SCF did not provide consumers with adequate information as recommended by the Guidelines, but that there was no evidence that SCF (would have) engaged in deceptive, misleading, fraudulent or unfair practices."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "With respect to the claims on breaches of the Taxation chapter, the French NCP considered that the company complied “with the letter and spirit of France’s tax laws and regulations” and clarified that this includes the OECD’s standards on transfer pricing."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The French NCP also made recommendations to SCF in its final statement: Disclose material information on its financial and operating results, intra-group structure, related party transactions and Starbucks Coffee group’s relationship with Alsea."
+      },
+      {
+       "i": 14,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated that this would make it possible to communicate on related party transactions whose costs are likely to be included in product prices."
+      },
+      {
+       "i": 16,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The French NCP stated that it would follow-up on its recommendations about disclosure by the end of 2021."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 22 November 2019, French NGO I-buycott submitted a specific instance against Starbucks Coffee France (SCF) to the French NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "colombian-ngo-on-behalf-of-individual-consumer-vs-company-in-the-information-services-sector",
+   "subtitle": "Consumer protection issues related to a company operating in the Colombian information services sector",
+   "countries": [
+    "Colombia"
+   ],
+   "year_filed": 2021,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "colombian-ngo-on-behalf-of-individual-consumer-vs-company-in-the-information-services-sector"
+   ],
+   "respondents": [
+    "Company in the information services sector"
+   ],
+   "contact_points": [
+    "NCP Colombia"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "colombian-ngo-on-behalf-of-individual-consumer-vs-company-in-the-information-services-sector",
+     "url": "https://oecdwatch.org/complaint/colombian-ngo-on-behalf-of-individual-consumer-vs-company-in-the-information-services-sector/",
+     "title": "Colombian NGO on behalf of individual consumer vs. Company in the information services sector",
+     "subtitle": "Consumer protection issues related to a company operating in the Colombian information services sector",
+     "filed": "24 June 2021",
+     "countries": [
+      "Colombia"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Colombia",
+     "allegations": "On 24 June 2021, a Colombian NGO representing an individual consumer filed a complaint against a non-Colombian company operating in the Colombian information services sector at NCP Colombia. The complaint alleges that the company breached Colombian laws on protection of personal data and consumer protection. The complaint is based on a decision of the Colombian Superintendence of Industry and Commerce (SIC) against the company, which found that the company had violated personal data protection law.\nThe complainant requested the NCP offer its good offices to resolve the issues.",
+     "outcome": "On 31 January 2022, NCP Colombia published its initial assessment in which it rejected the complaint. In its decision, the NCP referred to past legal proceedings in the Colombian judicial system (in which the company had been fined for its actions) and inadequate substantiation of the company’s alleged breaches and the complainant. The NCP stated that it was not a mechanism to enforce judicial rulings or orders issued by a national authority.",
+     "defendant": "Company in the information services sector",
+     "company_in_violation": "Company in the information services sector",
+     "other_companies": [],
+     "complainants": [
+      "NGO on behalf of an individual consumer"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "31 January 2022",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 31 January 2022, NCP Colombia published its initial assessment in which it rejected the complaint."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated that it was not a mechanism to enforce judicial rulings or orders issued by a national authority."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 June 2021, a Colombian NGO representing an individual consumer filed a complaint against a non-Colombian company operating in the Colombian information services sector at NCP Colombia."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

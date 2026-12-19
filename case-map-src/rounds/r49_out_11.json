@@ -1,0 +1,743 @@
+{
+ "round": "r49",
+ "batch": 11,
+ "note_to_merger": "Eleven events, twelve leads. Three new cases (china-gold-gyama-landslide, gta-saint-louis-diattara-fishers, banco-del-trabajo-union-dismissals), one link to an existing card (united-cacao-pucallpa-uchunya, the Louis Dreyfus complaint), seven drops. Every complaint record in this batch already exists in window.CMP except the PGE one, whose event is a drop, so the complaints array is empty and linkage is carried by complaint_links. merge.py does not set a complaint's cs from a new case's cx, so complaint_links names the new-case records too. h is set through complaint_h on extends for the linked records and through complaint_fixes for four dropped records whose complaint records harm on the ground.",
+ "cases": [
+  {
+   "id": "china-gold-gyama-landslide",
+   "title": "China Gold International's Jiama (Gyama) Mine: 83 Contract Workers Buried by a Landslide",
+   "place": "Ze Ri mountain, Pulang valley, Si Bu village, at the Jiama (Gyama) copper-polymetallic mine, Maizhokunggar (Mozhugongka) County, Lhasa, Tibet Autonomous Region, China",
+   "iso3": "CHN",
+   "lat": 29.7083,
+   "lng": 91.7626,
+   "point": "Centre of the published geological map of the Jiama deposit, whose frame runs from 91°44′21″ to 91°46′50″ E and 29°41′41″ to 29°43′19″ N (Lin et al., China Geology, 2023). The landslide struck at Ze Ri mountain in the Pulang valley, which the company put about 10 km from the mine's production facilities; that site could not be placed exactly, so the pin stands for the mine area as a whole.",
+   "start": 2010,
+   "end": 2015,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "China Gold International Resources Corp. Ltd. (British Columbia, Canada; listed in Toronto and Hong Kong) and the investors in its December 2010 global offering (foreign capital)",
+     "role": "The Canadian contact point records China Gold as a mining company registered and headquartered in British Columbia and listed on the Toronto Stock Exchange, the only overseas listing vehicle of the state-owned China National Gold Group. It took the Jiama mine on 1 December 2010 by issuing 170,252,294 shares for Skyland Mining Limited, the mine's owner, and on the same day completed a global offering of 53,660,000 shares at HK$44.68 for gross proceeds of about US$309 million (China Gold International, 2010 annual results). Its Hong Kong prospectus earmarked about 30% of the net proceeds, about HK$631.6 million, for the production expansion of the Jiama mine and about 15% for exploration at Jiama and its Inner Mongolia mine (prospectus, Future plans and use of proceeds, 2010). That is capital raised from outside investors and put into the mine, not a formal foreign shell."
+    }
+   ],
+   "conditions": "No lending condition applies. The money was the company's own equity: the 2010 prospectus set out that about HK$631.6 million of the offering's net proceeds would part-fund the Jiama expansion, including the phase II processing plant and its tailings storage, pre-production stripping at the Niumatang pit and the underground mine. The only condition on record came afterwards from the Canadian government: the contact point's final statement of 8 April 2015 says the company's refusal to take part would be taken into account in any application for Trade Commissioner Service advocacy or Export Development Canada financing.",
+   "companies": [
+    {
+     "name": "China Gold International Resources Corp. Ltd.",
+     "role": "Owner of the Jiama mine through Skyland Mining and Tibet Huatailong from 1 December 2010; respondent at the Canadian contact point",
+     "hq": "Vancouver, Canada",
+     "hq_lat": 49.2827,
+     "hq_lng": -123.1207,
+     "desc": "Mining company registered in British Columbia and listed in Toronto (CGG) and Hong Kong (2099). In 2013 it ran two mines, the CSH gold mine in Inner Mongolia and the Jiama copper-polymetallic mine in Tibet. Its controlling shareholder is China National Gold Group Corporation, a state-owned enterprise."
+    },
+    {
+     "name": "Tibet Huatailong Mining Development Ltd.",
+     "role": "Wholly owned subsidiary that operates the Jiama mine and engaged the four contractors whose workers were buried",
+     "hq": "Tibet Autonomous Region, China",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Operating company of the Jiama mine. China Gold International's releases of March and April 2013 describe it as the company's wholly owned subsidiary and say it provided about RMB 5 million in temporary assistance after the landslide."
+    },
+    {
+     "name": "China National Gold Group Corporation",
+     "role": "Controlling shareholder of China Gold International; sold it the Jiama mine in 2010",
+     "hq": "Beijing, China",
+     "hq_lat": 39.9042,
+     "hq_lng": 116.4074,
+     "desc": "China's largest gold producer, owned by the state. The Canadian contact point records that in 2010 China Gold acquired the Gyama mine from China National Gold, which owned 51%, and Rapid Results Investments of the British Virgin Islands, which owned 49%."
+    }
+   ],
+   "community": "At about 6 a.m. on 29 March 2013 a landslide at Ze Ri mountain in the Pulang valley buried 83 workers; the company said about 2 million cubic metres of rock and debris covered an area about 3 km long (China Gold International, 2 April 2013), and the Canadian contact point records that the dead were living in a mining camp belonging to Tibet Huatailong. The company said the 83 were employed by four outside contractors engaged by its subsidiary Tibet Huatailong. The BBC, citing state media, reported that most were Han Chinese from Yunnan, Guizhou and Sichuan, with two reported to be Tibetan, and that at least 36 bodies had been recovered by 1 April. The Canada Tibet Committee's request to the Canadian contact point also alleged discriminatory hiring, forced evictions and resettlement, denial of access to religious sites, and harm to local water and health; those allegations rest on the complaint, and the contact point said the labour and resettlement issues appeared to be Chinese government policies. The company's own 2014 technical report says the mine land was leased with compensation paid under standard Chinese guidelines, and that there are some sparsely populated Tibetan villages within the project area.",
+   "suppression": "The Canadian contact point records that the complaint was filed on behalf of members of affected communities who are not named for reasons of personal security. China Digital Times reported on 30 March 2013 a Central Propaganda Department directive that called the landslide natural and told news organisations not to \"report or speculate on related sensitive issues\".",
+   "killed": 83,
+   "killed_note": "China Gold International's release of 15 April 2013 refers to the families of \"the 83 deceased or missing workers\"; the documents opened do not separate the dead from the missing. The BBC reported at least 36 bodies recovered by 1 April 2013. The cause is disputed: the official conclusion was a natural geological disaster, while the complainants allege mining made it a man-made one.",
+   "outcome": "On 5 April 2013 the rescue commanding centre released its conclusion, carried by the company on 7 April, that the landslide was a geological disaster driven by steep slope, broken rock and meltwater. The company announced on 15 April 2013 that, according to the Tibet regional government, final comfort and relief agreements had been reached between the families of all 83 workers and their employers, without stating amounts. The Canada Tibet Committee filed with the Canadian contact point on 28 January 2014. China Gold wrote on 11 April 2014 that it would not engage or provide information, and did not reply to the offer of good offices. The contact point found the environmental due diligence, health and safety, stakeholder engagement and disclosure issues material and substantiated at least in part, and in its final statement of 8 April 2015 gave its prima facie assessment that the company had not shown it was operating consistently with the Guidelines. It recommended an audit of past and current environmental, human rights, labour and health and safety activities and disclosure of past reports, and said the company's non-participation would count against it in applications for Canadian trade advocacy or Export Development Canada financing.",
+   "sources": [
+    {
+     "title": "Final Statement on the Request for Review regarding the Operations of China Gold International Resources Corp. Ltd., at the Copper Polymetallic Mine at the Gyama Valley, Tibet Autonomous Region (8 April 2015, with the Initial Assessment as Annex 2)",
+     "publisher": "Canada's National Contact Point for the OECD Guidelines (Global Affairs Canada)",
+     "year": 2015,
+     "url": "https://international.gc.ca/trade-agreements-accords-commerciaux/ncp-pcn/statement-gyama-valley.aspx?lang=eng"
+    },
+    {
+     "title": "China Gold International Provides Full Support to The Government in Tibet's Landslide Rescue and Recovery Efforts (2 April 2013)",
+     "publisher": "China Gold International Resources (PR Newswire)",
+     "year": 2013,
+     "url": "https://prnewswire.com/news-releases/china-gold-international-provides-full-support-to-the-government-in-tibets-landslide-rescue-and-recovery-efforts-201134851.html"
+    },
+    {
+     "title": "Commanding Center for the Rescue Team Releases Conclusions on the Causes of March 29, 2013 Landslide in Tibet (7 April 2013)",
+     "publisher": "China Gold International Resources (CNW)",
+     "year": 2013,
+     "url": "https://newswire.ca/news-releases/commanding-center-for-the-rescue-team-releases-conclusions-on-the-causes-of-march-29-2013-landslide-in-tibet-512210311.html"
+    },
+    {
+     "title": "China Gold International Resources is assisting with comfort and relief after the geological disaster (15 April 2013)",
+     "publisher": "China Gold International Resources (CNW)",
+     "year": 2013,
+     "url": "https://newswire.ca/news-releases/china-gold-international-resources-is-assisting-with-comfort-and-relief-after-the-geological-disaster-the-company-appreciates-public-support-512267731.html"
+    },
+    {
+     "title": "Tibet mine landslide: Rescue workers recover more bodies",
+     "publisher": "BBC News",
+     "year": 2013,
+     "url": "https://www.bbc.co.uk/news/world-asia-china-21992525"
+    },
+    {
+     "title": "83 Buried in Tibet Mine Landslide",
+     "publisher": "China Digital Times",
+     "year": 2013,
+     "url": "https://chinadigitaltimes.net/2013/03/83-buried-in-tibet-mine-landslide/"
+    },
+    {
+     "title": "Global Offering prospectus: Future Plans and Use of Proceeds",
+     "publisher": "China Gold International Resources (HKEXnews)",
+     "year": 2010,
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2010/1117/02099_939358/E126.pdf"
+    },
+    {
+     "title": "Annual results announcement for the year ended 31 December 2010",
+     "publisher": "China Gold International Resources",
+     "year": 2011,
+     "url": "https://www.chinagoldintl.com/_resources/financials/e-annual_results2010.pdf?v=0416"
+    },
+    {
+     "title": "NI 43-101 Technical Report - Jiama Phase 2 Expansion Project, Mineral Resources & Reserves (January 2014)",
+     "publisher": "China Gold International Resources (via minedocs.com)",
+     "year": 2014,
+     "url": "https://minedocs.com/12/Jiama_2014_TR.pdf"
+    },
+    {
+     "title": "Geology, geochronology, and exploration of the Jiama giant porphyry copper deposit (11 Mt), Tibet, China: A review",
+     "publisher": "China Geology",
+     "year": 2023,
+     "url": "https://journal.hep.com.cn/cg/EN/PDF/10.31035/cg2023031"
+    },
+    {
+     "title": "Canada Tibet Committee vs. China Gold Int. Resources",
+     "publisher": "OECD Watch",
+     "year": 2014,
+     "url": "https://oecdwatch.org/complaint/canada-tibet-committee-vs-china-gold-int-resources/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The deaths are not disputed: the company itself reported 83 workers trapped and later referred to 83 deceased or missing. What is disputed is the cause. The rescue commanding centre and the company called it a natural geological disaster of steep slope, broken rock and meltwater, and the company said its production facilities were about 10 km away; the complainants allege the landslide was man-made and that warnings and local protests had been ignored, and no independent investigation was found. The Canadian contact point's finding of partial substantiation is a prima facie view built on the complainants' material, because the company declined to respond. The company's own technical report of January 2014 records that a geotechnical hazard assessment of the Jiama site in 2013 identified and rated potential landslide and mudslide locations.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "East Asia and the Pacific",
+   "levers": [
+    "project"
+   ],
+   "lvwhy": {
+    "project": "China Gold International, a Vancouver-registered company, raised about US$309 million from a Hong Kong global offering on the day it bought the Jiama mine and earmarked about 30% of the proceeds for the mine's expansion"
+   },
+   "cx": [
+    [
+     "ncp",
+     "canada-tibet-committee-vs-china-gold-int-resources",
+     "Environmental, HR & disclosure issues China Gold Int.",
+     2014,
+     "https://oecdwatch.org/complaint/canada-tibet-committee-vs-china-gold-int-resources/"
+    ]
+   ]
+  },
+  {
+   "id": "gta-saint-louis-diattara-fishers",
+   "title": "Greater Tortue Ahmeyim Gas Hub and the Saint-Louis Fishers' Diattara Reef",
+   "place": "Guet Ndar and the Langue de Barbarie, Saint-Louis, Senegal, with the GTA hub offshore on the Senegal-Mauritania maritime border",
+   "iso3": "SEN",
+   "lat": 16.028,
+   "lng": -16.5049,
+   "point": "Saint-Louis on the Langue de Barbarie, home of the Guet Ndar line fishers, at the coordinate the complaint records already carry. The GTA hub and the Diattara reef lie about 10 km offshore (BBC, 2025) and could not be placed exactly, so the pin stands for the fishing community rather than the platform.",
+   "start": 2017,
+   "end": null,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "BP p.l.c. (United Kingdom) and Kosmos Energy (United States), owners of the GTA project (foreign investors)",
+     "role": "The UK contact point records that BP operates the Greater Tortue Ahmeyim project and holds about 56% of its interests in Senegal and Mauritania, Kosmos about 27%, and the national companies Petrosen 10% and SMH 7% (initial assessment, 6 February 2026, paragraph 39). The BBC reports that BP began its operation in Senegal in 2017, two years after the gas was discovered."
+    }
+   ],
+   "conditions": "No lending condition was found in the documents opened. BP told the contact point that the companies hold an inter-governmental agreement with Senegal and Mauritania to develop the cross-border field, and relied on the environmental and social impact assessment approved in 2018, which concluded that the loss of potential fishing grounds would be negligible and recorded BP's commitment, made in consultation with fishing communities, to develop an artificial reef (UK contact point, paragraphs 30, 31 and 46; BBC, 2025).",
+   "companies": [
+    {
+     "name": "BP p.l.c.",
+     "role": "Operator and largest shareholder, about 56%; respondent at the UK contact point, answering for itself and Kosmos",
+     "hq": "London, United Kingdom",
+     "hq_lat": 51.507,
+     "hq_lng": -0.128,
+     "desc": "British oil and gas company. It exported the first cargo of liquefied natural gas from GTA Phase 1 in April 2025, and its 2025 socio-economic report for Mauritania and Senegal records an artificial reef installed about 4 km off Saint-Louis in November 2025."
+    },
+    {
+     "name": "Kosmos Energy Ltd.",
+     "role": "Shareholder, about 27%; respondent at the US contact point",
+     "hq": "Texas, United States",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Deepwater exploration and production company headquartered in Texas, according to the UK contact point. Kosmos discovered the gas off Saint-Louis in 2015 and told DeSmog in 2026 that the offshore facilities have a safety exclusion zone and that the partnership does not prohibit fishing outside it."
+    },
+    {
+     "name": "Société des Pétroles du Sénégal (Petrosen)",
+     "role": "Senegal's national oil company, about 10%",
+     "hq": "Dakar, Senegal",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "State partner in the GTA joint venture, per the UK contact point."
+    },
+    {
+     "name": "Société Mauritanienne des Hydrocarbures (SMH)",
+     "role": "Mauritania's national hydrocarbons company, about 7%",
+     "hq": "Nouakchott, Mauritania",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "State partner in the GTA joint venture, per the UK contact point."
+    }
+   ],
+   "community": "The Diattara reef off the Langue de Barbarie is the main fishing ground of the Guet Ndar line fishers. A diagnostic study by the Dakar think tank IPAR on fishing and offshore oil and gas, reported by APA in January 2022, found that the GTA platform sits exactly on Diattara and warned of conflict in a fleet of more than 5,000 pirogues squeezed between the Saint-Louis marine protected area and the Mauritanian border. BP and Kosmos confirm a safety exclusion zone around the offshore facilities (BBC, 2025; DeSmog, 2026), which Ndarinfo reported in May 2024 as 500 metres. In March 2023 the secretary general of Senegal's artisanal fishers' union, Moustapha Dieng, told a seminar on hydrocarbons organised by the university UGB that access to Diattara was forbidden and asked for compensation (APS). Fishers told the BBC that their catches and earnings have fallen, from US$445-625 a trip to a struggle to make US$90, and that women fish processors are losing work; those figures are the fishers' own. In February 2025 a gas leak occurred at one of the wells; Senegal's government confirmed it, BP called it gas bubbles, and the environment and energy ministries said on 14 March that there were no further leaks after the repair (BBC, 2025). The complainants' association puts those directly affected by the restriction at more than 400 pirogues and about 1,700 people (Ndarinfo, September 2026).",
+   "ecosystem": "The UK contact point records that the 2021 Nansen scientific expedition off Mauritania and Senegal found previously unknown living cold-water coral reefs in the GTA pipeline corridor and nearby canyons, with twice as many species documented on them as on non-reef habitats, many of commercial interest, and that it raised concern about the lack of scientific information on the reefs the pipelines would cross.",
+   "suppression": "Fishers' associations told DeSmog that navy patrols keep them more than six kilometres from the facilities in practice, and reported threats against fishers and a collision between a navy vessel and a pirogue; one fisher told the BBC that entering the zone risks confiscation or destruction of fishing gear. These are the fishers' own accounts; the government did not respond to either outlet.",
+   "killed": 0,
+   "killed_note": "No deaths are recorded in the documents opened. The collision between a navy vessel and a pirogue reported by DeSmog records no casualties.",
+   "outcome": "Lumière Synergie pour le Développement and the Gaalou Guett association of artisanal fishers filed on 9 August 2024 against BP at the UK contact point and Kosmos at the US contact point; the two contact points agreed on 17 September 2024 that the UK would lead, and BP answered for both on 1 November 2024. The UK contact point's initial assessment of 6 February 2026 accepted every paragraph cited, found the information \"material and substantiated\" and a direct link between the companies and the issues, offered mediation, and stated that acceptance is not a finding against the companies. BP awarded the artificial reef contract on 15 October 2024, after the complaint was filed, and told the contact point the reef was fully installed by 29 November 2025; its own report puts it about 4 km off Saint-Louis, covering about 0.5 square kilometres. Fishers told the BBC the near-shore site is poor for fish.",
+   "sources": [
+    {
+     "title": "Initial assessment: a complaint against British Petroleum and Kosmos Energy raised by Lumiere Synergie pur le Développement (LSD) and Gaalou Guett Association of artisanal fishermen of the Langue de Barbarie (6 February 2026)",
+     "publisher": "UK National Contact Point for the OECD Guidelines",
+     "year": 2026,
+     "url": "https://www.gov.uk/government/publications/lsd-andgaalou-guett-complaint-to-the-uk-ncp-about-bp-and-kosmos/initial-assessment-a-complaint-against-british-petroleum-and-kosmos-energy-raised-by-lumiere-synergie-pur-le-developpement-lsd-and-gaalou-guett"
+    },
+    {
+     "title": "Senegal's fishermen blame gas plant for dwindling catch",
+     "publisher": "BBC News (republished by The Star, Kenya)",
+     "year": 2025,
+     "url": "https://www.the-star.co.ke/news/africa/2025-10-02-senegals-fishermen-blame-gas-plant-for-dwindling-catch"
+    },
+    {
+     "title": "Sénégal : le pétrole, un « avenir sombre » pour la pêche (étude)",
+     "publisher": "Ndarinfo (APA), reporting IPAR's diagnostic study",
+     "year": 2022,
+     "url": "https://www.ndarinfo.com/Senegal-le-petrole-un-avenir-sombre-pour-la-peche-etude_a32966.html"
+    },
+    {
+     "title": "Saint-Louis : Plaidoyer pour une indemnisation des populations de la langue de Barbarie",
+     "publisher": "Ndarinfo (APS)",
+     "year": 2023,
+     "url": "https://www.ndarinfo.com/Saint-Louis-Plaidoyer-pour-une-indemnisation-des-populations-de-la-langue-de-Barbarie_a35502.html"
+    },
+    {
+     "title": "Emprise de BP sur Diatara : les pêcheurs de Saint-Louis étalent leurs souffrances",
+     "publisher": "Ndarinfo",
+     "year": 2024,
+     "url": "https://www.ndarinfo.com/Emprise-de-BP-sur-Diatara-les-pecheurs-de-Saint-Louis-etalent-leurs-souffrances_a38050.html"
+    },
+    {
+     "title": "They want us gone: BP gas field forces out Senegal's fishers",
+     "publisher": "Pulitzer Center (republished from DeSmog)",
+     "year": 2026,
+     "url": "https://pulitzercenter.org/stories/they-want-us-gone-bp-gas-field-forces-out-senegals-fishers"
+    },
+    {
+     "title": "Mauritania and Senegal socio-economic report 2025",
+     "publisher": "bp",
+     "year": 2026,
+     "url": "https://www.bp.com/content/dam/bp/country-sites/en_mr/mauritania/home/pdf/m-and-s-2025-report-english.pdf"
+    },
+    {
+     "title": "Saint-Louis en tête : les débarquements de pêche bondissent de 119,2 %",
+     "publisher": "Ndarinfo, reporting the DPEE note de conjoncture",
+     "year": 2026,
+     "url": "https://www.ndarinfo.com/Saint-Louis-en-tete-les-debarquements-de-peche-bondissent-de-1192_a46378.html"
+    },
+    {
+     "title": "Saint-Louis : les pêcheurs lancent une campagne pour la préservation du récif de Diattara",
+     "publisher": "Ndarinfo",
+     "year": 2026,
+     "url": "https://www.ndarinfo.com/Saint-Louis-les-pecheurs-lancent-une-campagne-pour-la-preservation-du-recif-de-Diattara_a46787.html"
+    },
+    {
+     "title": "Lumière Synergie pour le Développement and Gaalou Guett vs. BP and Kosmos Energy",
+     "publisher": "OECD Watch",
+     "year": 2024,
+     "url": "https://oecdwatch.org/complaint/lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy/"
+    },
+    {
+     "title": "Lumière Synergie pour le Développement and Gaalou Guett vs. Kosmos Energy and BP",
+     "publisher": "OECD Watch",
+     "year": 2024,
+     "url": "https://oecdwatch.org/complaint/lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "Two things are established outside the complaint: a safety exclusion zone around the offshore facilities, which BP and Kosmos both confirm, and the platform's position on Diattara, the Guet Ndar fishers' main ground, which IPAR's independent study recorded in 2022. The size of the loss is disputed. BP relies on its 2018 impact assessment, which found the loss of potential fishing grounds negligible and the area to account for 2% of national catches, and says fish-stock concerns pre-date the project and stem partly from industrial fishing. The catch and income figures come from the fishers. The DPEE's note on the first quarter of 2026 records Saint-Louis artisanal landings up 119.2% on the quarter and 20.8% on the year, which it attributes to fishing resumed under the protocol with Mauritania; that is a regional total and says nothing about Diattara in particular. Whether the reef BP installed in November 2025 replaces what was lost is also disputed.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "Africa south of the Sahara",
+   "levers": [
+    "project"
+   ],
+   "lvwhy": {
+    "project": "BP (about 56%) and Kosmos (about 27%) own and run the offshore gas hub that sits on the Saint-Louis fishers' main reef"
+   },
+   "cx": [
+    [
+     "ncp",
+     "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+     "Adverse Impacts of BP’s and Kosmos Energy’s Great Tortue Ahmeyim Project in Senegal on local communities",
+     2024,
+     "https://oecdwatch.org/complaint/lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy/"
+    ],
+    [
+     "ncp",
+     "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp",
+     "Adverse Impacts of BP’s and Kosmos Energy’s Great Tortue Ahmeyim Project in Senegal on local communities",
+     2024,
+     "https://oecdwatch.org/complaint/lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp/"
+    ]
+   ]
+  },
+  {
+   "id": "banco-del-trabajo-union-dismissals",
+   "title": "Banco del Trabajo under Chilean Ownership: Union Leaders Dismissed",
+   "place": "Banco del Trabajo's branch network across Peru, pinned at Lima",
+   "iso3": "PER",
+   "lat": -12.046,
+   "lng": -77.0306,
+   "point": "Lima, at the coordinate the complaint record already carries. The people harmed were the bank's staff and union leaders across a network of 132 points of sale (Scotiabank, 2008), and the head office was not located in the documents opened, so the pin stands for the operation and is approximate.",
+   "start": 2004,
+   "end": 2008,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "Grupo Altas Cumbres (Chile), owner of Banco del Trabajo (foreign investor)",
+     "role": "Scotiabank's announcement of 20 May 2008 describes Banco del Trabajo as Grupo Altas Cumbres' Peruvian operation and records Scotiabank Peru's agreement to buy 100% of it. Established in 1994, it was Peru's ninth-largest commercial bank, with 132 points of sale and total assets of US$430 million at the end of December 2007."
+    }
+   ],
+   "conditions": "No lending condition applies: the bank was the Chilean group's own operation, run on its own capital.",
+   "companies": [
+    {
+     "name": "Grupo Altas Cumbres",
+     "role": "Chilean owner of Banco del Trabajo until its sale to Scotiabank Peru in 2008; respondent at the Chilean contact point",
+     "hq": "Santiago, Chile",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Chilean financial group whose Peruvian operation was Banco del Trabajo, according to Scotiabank's announcement of 20 May 2008."
+    },
+    {
+     "name": "Banco del Trabajo",
+     "role": "Peruvian bank whose staff unions were refused recognition and whose union leaders were dismissed",
+     "hq": "Peru",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Commercial bank established in 1994, ninth-largest in Peru by 2007, with 132 points of sale, US$430 million in assets and a 1% market share at the end of December 2007 (Scotiabank, 2008)."
+    },
+    {
+     "name": "Scotiabank Peru",
+     "role": "Bought 100% of Banco del Trabajo in 2008",
+     "hq": "Lima, Peru",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Peruvian subsidiary of the Bank of Nova Scotia of Canada. It announced the purchase on 20 May 2008, subject to regulatory approval, without stating a price."
+    }
+   ],
+   "community": "The OECD's database of contact-point cases, summarising the Chilean contact point's handling, records that Banco del Trabajo refused to recognise two unions, Stutrabantra, formed in March 2004, and Sudebantra, formed in April 2005, and that it allegedly refused collective bargaining, dismissed union leaders and transferred other union representatives to other locations. It records that Peru's labour court ruled in favour of the unions and ordered the bank to reinstate the dismissed workers, and that the bank appealed. The complaint also accused the bank of requiring workers to meet unattainable production targets (OECD Watch). The number of workers dismissed is not given in the documents opened.",
+   "suppression": "The dismissal and transfer of union leaders and representatives is itself the suppression recorded; the labour court ordered the dismissed workers reinstated.",
+   "killed": 0,
+   "killed_note": "No deaths are recorded in the documents opened; the harm is the loss of jobs by union leaders.",
+   "outcome": "The General Workers' Confederation of Peru (CGTP), Chile's Federación de Trabajadores Bancarios, the Centro de Estudios Nacionales de Desarrollo Alternativo (CENDA) and the Programa Laboral de Desarrollo (PLADES) filed with the Chilean contact point in 2007. The contact point accepted the complaint but told the complainants that the company refused to engage (OECD Watch). On 20 May 2008 Scotiabank Peru announced it would buy the bank. The OECD database records that the Chilean contact point concluded the case merited further consideration and, with the bank now owned from Canada, transferred it, Peru having meanwhile adhered to the Guidelines; Canada and Peru are listed as supporting contact points and the case as concluded. CGTP had also complained to the ILO about the Government of Peru in February 2007. The outcome of the bank's appeal against the reinstatement order was not found.",
+   "sources": [
+    {
+     "title": "Workers rights issues in Peru (specific instance CL0004)",
+     "publisher": "OECD database of National Contact Point cases",
+     "year": 2007,
+     "url": "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0004.html"
+    },
+    {
+     "title": "Scotiabank Announces a New Investment in Peru (20 May 2008)",
+     "publisher": "Scotiabank",
+     "year": 2008,
+     "url": "https://scotiabank.investorroom.com/2008-05-20-Scotiabank-Announces-a-New-Investment-in-Peru"
+    },
+    {
+     "title": "CGTP et al vs. Grupo Altas Cumbres",
+     "publisher": "OECD Watch",
+     "year": 2007,
+     "url": "https://oecdwatch.org/complaint/cgtp-et-al-vs-grupo-altas-cumbres/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The dismissals and the reinstatement order are known from the OECD database's summary of the Chilean contact point's case, not from the judgment itself, which was not found; the number dismissed is not stated, and the bank appealed. The company's position was not obtained: it refused to engage with the Chilean contact point (OECD Watch), and no filing of its own on the dispute was found.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "Latin America and the Caribbean",
+   "levers": [
+    "labour"
+   ],
+   "lvwhy": {
+    "labour": "A Chilean-owned bank refused to recognise two staff unions and dismissed union leaders, whom a Peruvian labour court ordered reinstated"
+   },
+   "cx": [
+    [
+     "ncp",
+     "cgtp-et-al-vs-grupo-altas-cumbres",
+     "Banco del Trabajo’s labour rights abuses in Peru",
+     2007,
+     "https://oecdwatch.org/complaint/cgtp-et-al-vs-grupo-altas-cumbres/"
+    ]
+   ]
+  }
+ ],
+ "complaints": [],
+ "complaint_links": [
+  {
+   "k": "ncp:canada-tibet-committee-vs-china-gold-int-resources",
+   "cs": "china-gold-gyama-landslide"
+  },
+  {
+   "k": "ncp:lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+   "cs": "gta-saint-louis-diattara-fishers"
+  },
+  {
+   "k": "ncp:lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp",
+   "cs": "gta-saint-louis-diattara-fishers"
+  },
+  {
+   "k": "ncp:cgtp-et-al-vs-grupo-altas-cumbres",
+   "cs": "banco-del-trabajo-union-dismissals"
+  },
+  {
+   "k": "ncp:indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v",
+   "cs": "united-cacao-pucallpa-uchunya"
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:quechua-indigenous-group-vs-marriott-international",
+   "set": {
+    "h": true
+   },
+   "why": "Harm on the ground is recorded: the complaint and Peru's Ministry of Culture record Inca walls destroyed and burials removed at the Four Points by Sheraton site on calle Saphi, Cusco, for which the developer was fined. The event is a drop on test 1, not on harm."
+  },
+  {
+   "k": "ncp:two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records the Chhaya Center built on communal Guthi land and a sacred pond of the Pradhan Newars, and threats and harassment of activists; the Swiss contact point recorded allegations of reprisals. The event is a drop on test 1."
+  },
+  {
+   "k": "ncp:campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international",
+   "set": {
+    "h": true
+   },
+   "why": "Same site as the VFS complaint; UN experts expressed concern on 14 May 2024 over reported retaliation against defenders opposing the Chhaya Center. The event is a drop on test 1."
+  },
+  {
+   "k": "ncp:reprieve-vs-british-telecommunications-plc-2",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint was filed for people who lost relatives in US drone strikes in Yemen; the harm is recorded even though the UK contact point found no link to BT. The event is a drop on test 1."
+  }
+ ],
+ "extend": [
+  {
+   "id": "china-gold-gyama-landslide",
+   "complaint_h": [
+    {
+     "k": "ncp:canada-tibet-committee-vs-china-gold-int-resources",
+     "h": true
+    }
+   ]
+  },
+  {
+   "id": "gta-saint-louis-diattara-fishers",
+   "complaint_h": [
+    {
+     "k": "ncp:lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+     "h": true
+    },
+    {
+     "k": "ncp:lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp",
+     "h": true
+    }
+   ]
+  },
+  {
+   "id": "banco-del-trabajo-union-dismissals",
+   "complaint_h": [
+    {
+     "k": "ncp:cgtp-et-al-vs-grupo-altas-cumbres",
+     "h": true
+    }
+   ]
+  },
+  {
+   "id": "united-cacao-pucallpa-uchunya",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "complaint_h": [
+    {
+     "k": "ncp:indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v",
+     "h": true
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "Initiële beoordeling: Inheemse organisaties en ngo's vs. Louis Dreyfus Company B.V. (4 September 2023)",
+     "publisher": "Nationaal Contactpunt OESO-richtlijnen (Dutch NCP)",
+     "year": 2023,
+     "url": "https://www.oesorichtlijnen.nl/site/binaries/site-content/collections/documents/2023/09/04/ia-indigenous-organizations-and-ngos-vs-louis-dreyfus-company-b.v/230904+Initi%C3%ABle+beoordeling+NGOs+vs+Louis+Dreyfus+Company.pdf"
+    },
+    {
+     "title": "Indigenous leaders of AIDESEP and FECONAU et al. vs. Louis Dreyfus Company B.V",
+     "publisher": "OECD Watch",
+     "year": 2022,
+     "url": "https://oecdwatch.org/complaint/indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v/"
+    }
+   ],
+   "fields_add": {
+    "outcome": "On 1 December 2022 the Peruvian indigenous organisations AIDESEP and FECONAU, with Forest Peoples Programme, Instituto de Defensa Legal, Kené, the Environmental Investigation Agency and the Center for Climate Crime Analysis, complained to the Dutch contact point about Louis Dreyfus Company B.V., a commodity trader which, the complainants say, has since 2020 bought crude palm oil through its Singapore office from the Peruvian mill of the Ocho Sur Group, made up of Ocho Sur P, Ocho Sur U and the processing plant Servicios Agrarios de Pucallpa. Louis Dreyfus told the contact point that the grievances concern not Ocho Sur, the current owners and managers, but the former owner and developer of the plantations, and that LUCA and SERFOR reports showed scrub and complex forest increasing since 2016. The Dutch contact point accepted the complaint on 4 September 2023 (Dutch NCP initial assessment), and OECD Watch records that both parties accepted its offer of good offices."
+   }
+  }
+ ],
+ "whole": {
+  "china-gold-gyama-landslide": {
+   "whole": "The mine kept producing through the disaster: the company said its production facilities, about 10 km from the landslide, were undamaged and operations continued. Phase I began commercial production in September 2010, with two open pits and processing capacity of 6,600 tonnes of ore a day, and the company's January 2014 technical report planned a phase II expansion to 16.5 million tonnes of ore a year by the end of 2016 at an estimated capital cost of US$716.2 million. On the other side of the ledger, the families of the 83 deceased or missing workers received settlements from the four contractors that employed them, in amounts the company did not state, and Tibet Huatailong gave about RMB 5 million in temporary assistance. The same technical report records company income tax at 15% with a rebate from the Tibetan government equal to 30%, and notes that national requirements to implement social management or impact plans and community action plans, or reporting against them, were \"not sighted\" by its authors.",
+   "sources_add": []
+  },
+  "gta-saint-louis-diattara-fishers": {
+   "whole": "The gas is flowing and sold: BP exported the first liquefied natural gas cargo from GTA Phase 1 in April 2025, and the BBC reports the first phase is expected to produce roughly 2.3 million tonnes a year for over 20 years. What the fishers of Saint-Louis received in place of Diattara was one artificial reef complex, about 4 km off the coast and covering about 0.5 square kilometres, installed in November 2025 after BP had committed to a reef in its 2018 consultations; the BBC reports that a study by Senegal's oceanographic research centre CRODT had first examined 12 possible sites. Senegal's energy minister called at the first exports for vigilance to make sure the economic benefits reach the population. No figure for the revenue Senegal receives from GTA was found in the documents opened.",
+   "sources_add": []
+  },
+  "banco-del-trabajo-union-dismissals": {
+   "whole": "Banco del Trabajo grew under Chilean ownership into Peru's ninth-largest commercial bank, with 132 points of sale and US$430 million in assets by the end of 2007, and was then sold whole to Scotiabank Peru in 2008 at a price that was not disclosed. The sale ended the Chilean owner's exposure to the complaint: the Chilean contact point passed the case on, and the complainants were left to consider refiling in Canada. No figure was found for the number of staff, the number of union members, or the number of workers dismissed and whether they were reinstated.",
+   "sources_add": []
+  }
+ },
+ "ct": {
+  "china-gold-gyama-landslide": {
+   "ct": [
+    "none"
+   ],
+   "why": "The money was the company's own equity raised on the Toronto and Hong Kong markets, with about 30% of the December 2010 offering earmarked for the Jiama expansion; no lender or condition stood behind it. The only later condition was Canada's withdrawal of trade advocacy and Export Development Canada support for non-participation, which followed the harm."
+  },
+  "gta-saint-louis-diattara-fishers": {
+   "ct": [
+    "none"
+   ],
+   "why": "The project is financed by its shareholders, BP and Kosmos with the two national companies, under an inter-governmental agreement between Senegal and Mauritania; no loan condition was found in the documents opened."
+  },
+  "banco-del-trabajo-union-dismissals": {
+   "ct": [
+    "none"
+   ],
+   "why": "The bank was the Chilean group's own operation, run on its own capital; no lender or condition is involved."
+  }
+ },
+ "events": [
+  {
+   "event_key": "indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v",
+   "verdict": "already_on_map",
+   "case_id": "united-cacao-pucallpa-uchunya",
+   "leads": [
+    "indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "Louis Dreyfus Company B.V. is a commodity trader that, according to the complainants as recorded in the Dutch contact point's initial assessment of 4 September 2023, has since 2020 bought crude palm oil from the Ocho Sur Group's mill at Pucallpa through its Singapore office: a buyer, which fails test 1, and the complaint names no owner or lender. The operation and harm are the same as the existing card united-cacao-pucallpa-uchunya: the oil palm plantations on Santa Clara de Uchunya's ancestral land at Nueva Requena and the deforestation there; LDC itself told the contact point that the grievances concern the former owner and developer of the plantations, Ocho Sur being the current owner, which places the complaint's harm on the very clearing the card records for 2011-2016. Linked under the rule of 19 December 2026, with ncp added to cp and LDC not added to lenders or companies. Note for the desk: the card ends in 2016 and does not say who held the plantations afterwards; the extend adds LDC's own account that Ocho Sur are the current owners and managers, but an Ocho Sur ownership source should be found before the card's companies are changed.",
+   "fetched": [
+    "https://www.oesorichtlijnen.nl/documenten/publicatie/2023/09/04/ia-indigenous-organizations-and-ngos-vs-louis-dreyfus-company-b.v",
+    "https://www.oesorichtlijnen.nl/site/binaries/site-content/collections/documents/2023/09/04/ia-indigenous-organizations-and-ngos-vs-louis-dreyfus-company-b.v/230904+Initi%C3%ABle+beoordeling+NGOs+vs+Louis+Dreyfus+Company.pdf"
+   ],
+   "refused": [
+    "https://www.oesorichtlijnen.nl/binaries/oeso-richtlijnen/documenten/publicatie/2023/09/04/ia-indigenous-organizations-and-ngos-vs-louis-dreyfus-company-b.v/230904+Initi%C3%ABle+beoordeling+NGOs+vs+Louis+Dreyfus+Company.pdf - curl 404 (the search engine's old path); the document page's own link served the PDF",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/nl0053.html - curl 403 Cloudflare; not needed once the assessment PDF was read"
+   ]
+  },
+  {
+   "event_key": "quechua-indigenous-group-vs-marriott-international",
+   "verdict": "drop",
+   "leads": [
+    "quechua-indigenous-group-vs-marriott-international"
+   ],
+   "fails": "test 1; precedent: contractor (hotel manager) and brand licensor",
+   "why": "The harm is real and documented outside the complaint: BankTrack's profile records that Peru's Ministry of Culture fined the developer Inmobiliaria R&G (sanction of 30 May 2019) and that the Cusco Court of Appeals ordered the hotel demolished in September 2019, a 2016 Peruvian audit report having covered the removal of ceremonial burials. But the hotel was owned and built by the Peruvian companies Inmobiliaria R&G and Corrales Ingenieros with loans from Banco de Crédito del Perú, and BankTrack lists Marriott International only as hotel manager, with no equity recorded; the Peruvian contact point rejected the complaint in October 2019 partly for failure to establish a link between the company and the impacts. A hotel manager under contract and a brand licensor sit below the line; no case on the map carries the site. h set true on the complaint record, since the harm is recorded.",
+   "fetched": [
+    "https://banktrack.org/project/marriotts_sheraton_hotel_cusco"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cnv-international-et-al-vs-glencore-international-ag",
+   "verdict": "drop",
+   "leads": [
+    "cnv-international-et-al-vs-glencore-international-ag"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 would hold: Glencore controlled Volcan Compañía Minera, which runs the Andaychagua mine in Junín, until it divested on 6 May 2024 (Swiss contact point final statement, 28 August 2024). What is documented outside the complaint is a dispute over who bargains: the Swiss statement records that Volcan bargains at company level with the majority Yauli Federation and refuses to bargain with the plant-level Andaychagua union, and Glencore's position that this is a dispute between unions over Peruvian law; CNV, a complainant, reports a Peruvian court ordering Volcan to stop interfering by 28 October 2023. A refusal to bargain with one union while bargaining with another is not harm on the ground under test 2; the only harm to individuals, two miners dismissed during a 60-day strike, rests on CNV's own reporting. Would be reopened if the dismissals or a court finding of them were found in a Peruvian record.",
+   "fetched": [
+    "https://www.seco.admin.ch/dam/en/sd-web/EedBnpJw5amT/Abschlusserkl%C3%A4rung%20Glencore%20-%20Koalition%20von%20drei%20Gewerkschaften%20und%20einer%20NGO.pdf",
+    "https://www.cnvinternationaal.nl/en/topical/news/judge-rejects-volcan-glencore-appeal-miners-can-now-start-negotiating"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cgtp-et-al-vs-grupo-altas-cumbres",
+   "verdict": "case",
+   "case_id": "banco-del-trabajo-union-dismissals",
+   "leads": [
+    "cgtp-et-al-vs-grupo-altas-cumbres"
+   ],
+   "fails": null,
+   "why": "Test 1: Scotiabank's announcement of 20 May 2008 records Banco del Trabajo as Grupo Altas Cumbres' Peruvian operation and its purchase of 100% of it, so the Chilean group was the owner, not a buyer or supplier. Test 2 is met outside the complaint: the OECD database's summary of the Chilean contact point's case records the refusal to recognise unions formed in 2004 and 2005, dismissed union leaders, and a Peruvian labour court ruling for the unions that ordered the dismissed workers reinstated, which the bank appealed. Test 3: the unions were formed in 2004-2005 and the complaint filed in 2007, all before the 2008 sale. Confidence is contested because the judgment itself and the number dismissed were not found and the bank never answered the contact point.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0004.html (WebFetch, stored copy, read at offset 100000)",
+    "https://scotiabank.investorroom.com/2008-05-20-Scotiabank-Announces-a-New-Investment-in-Peru (WebFetch)",
+    "https://www.tc.gob.pe/jurisprudencia/2008/03572-2007-AA%20Resolucion.pdf (WebFetch; a Banco del Trabajo dismissal case with no union link, not used)"
+   ],
+   "refused": [
+    "https://mneguidelines.oecd.org/database/instances/cl0004.htm - curl 403 Cloudflare challenge",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0004.html - curl 403 Cloudflare challenge; WebFetch served it",
+    "https://scotiabank.investorroom.com/2008-05-20-Scotiabank-Announces-a-New-Investment-in-Peru - curl 403 Cloudflare; WebFetch served it",
+    "https://investmentexecutive.com/?p=282233 - curl 403",
+    "https://www.tc.gob.pe/jurisprudencia/2008/03572-2007-AA%20Resolucion.pdf - curl connection reset twice; WebFetch served it",
+    "https://tesis.pucp.edu.pe/bitstreams/0e8b1cd0-887b-4d50-ae76-ba330838a551/download - curl 403",
+    "https://webarchive.archive.unhcr.org/20230523203547mp_/https://www.refworld.org/publisher,ITUC,,PER,4c52ca14c,0.html - curl got a Cloudflare Turnstile verification page (ITUC 2007 survey, which might name the dismissed leaders)"
+   ]
+  },
+  {
+   "event_key": "greenpeace-poland-foundation-vs-pge-polska-grupa-energetyczna-s-a",
+   "verdict": "drop",
+   "leads": [
+    "greenpeace-poland-foundation-vs-pge-polska-grupa-energetyczna-s-a"
+   ],
+   "fails": "test 1",
+   "why": "The respondent is PGE Polska Grupa Energetyczna S.A., the parent of Poland's largest energy group, complained of at the Polish contact point about its own lobbying, climate strategy and emissions in Poland; the lead's own text, quoting the Polish contact point's final statement of 30 September 2025, describes it as responsible for the energy security of the state, and no foreign owner or funder is named. A company in its own country fails test 1; the complaint also records no harm on the ground under test 2. The complaint has no record in window.CMP (it is in the round 50 stub group), and none is built, since no case carries it.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "ilrf-vs-dole",
+   "verdict": "drop",
+   "leads": [
+    "ilrf-vs-dole"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 would hold: MindaNews records Dole Philippines (Dolefil) at Polomolok, South Cotabato, as a subsidiary of the US-based Dole Food Company. What is documented outside the complaint is a contest between two unions for recognition: the Department of Labor's certification election of 22 February 2011, run by its regional election officer, gave the Lead-Polomolok Hourlies 2,814 votes to Amado Kadena's 922 out of 3,876 registered voters, and the losing union's protest of harassment and vote-buying was not filed in time (MindaNews, 8 March 2011). The US contact point accepted Dole's account of an intra-union dispute. Punishment of union supporters and military involvement are alleged in the complaint only, so no harm on the ground is established.",
+   "fetched": [
+    "https://mindanews.com/top-stories/2011/03/dolefil-new-workers-union-gear-for-cba-negotiation/"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global",
+   "verdict": "drop",
+   "leads": [
+    "two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global"
+   ],
+   "fails": "test 1; precedent: tenant (proposed new class, below buyer)",
+   "why": "VFS Global leased office space in the Chhaya Center in Thamel, Kathmandu, built by Chhaya Devi Complex Pvt. Ltd. on land the complainants say was communal Guthi land and the Kamalpokhari pond; the Swiss contact point recorded that VFS decided not to extend its lease. A tenant pays rent to the owner of a building and puts in no capital, holds no stake and sets no condition: it sits below a buyer on the chain. Ratopati (10 April 2026) reports the complex was built by the banker Prithvi Bahadur Pande in his mother's name on the site of the Kamalpokhari pond, and that 15 Supreme Court petitions for its demolition filed in 2071 BS have had no hearing; no foreign owner is named, and no case on the map carries the Chhaya Center. h set true on the complaint record: the complaint records encroachment on communal land and threats to activists.",
+   "fetched": [
+    "https://english.ratopati.com/story/58262 (WebFetch)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+   "verdict": "case",
+   "case_id": "gta-saint-louis-diattara-fishers",
+   "leads": [
+    "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+    "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp"
+   ],
+   "fails": null,
+   "why": "One event, two complaints filed the same day against the two foreign shareholders of the same project, so one case naming both in cx. Test 1: the UK contact point's initial assessment of 6 February 2026 records BP as operator with about 56% and Kosmos with about 27% of the Greater Tortue Ahmeyim project, owners not buyers. Test 2 is met outside the complaint, but only in part: BP and Kosmos themselves confirm a safety exclusion zone around the offshore facilities (BBC 2025; DeSmog 2026), and IPAR's independent 2022 study, reported by APA, found the platform sits exactly on Diattara, the Guet Ndar fishers' main fishing ground; Senegal's government confirmed a gas leak at a well in February 2025. The catch and income losses are the fishers' own figures, BP's 2018 impact assessment calls the loss negligible, and DPEE data show Saint-Louis landings rising in 2026, so the case is contested. Test 3: BP has operated since 2017 and the restriction is reported from 2022 onward.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/lsd-andgaalou-guett-complaint-to-the-uk-ncp-about-bp-and-kosmos/initial-assessment-a-complaint-against-british-petroleum-and-kosmos-energy-raised-by-lumiere-synergie-pur-le-developpement-lsd-and-gaalou-guett",
+    "https://pulitzercenter.org/stories/they-want-us-gone-bp-gas-field-forces-out-senegals-fishers (WebFetch)",
+    "https://www.the-star.co.ke/news/africa/2025-10-02-senegals-fishermen-blame-gas-plant-for-dwindling-catch",
+    "https://www.ndarinfo.com/Senegal-le-petrole-un-avenir-sombre-pour-la-peche-etude_a32966.html",
+    "https://www.ndarinfo.com/Saint-Louis-Plaidoyer-pour-une-indemnisation-des-populations-de-la-langue-de-Barbarie_a35502.html",
+    "https://www.ndarinfo.com/Emprise-de-BP-sur-Diatara-les-pecheurs-de-Saint-Louis-etalent-leurs-souffrances_a38050.html",
+    "https://www.ndarinfo.com/Saint-Louis-en-tete-les-debarquements-de-peche-bondissent-de-1192_a46378.html",
+    "https://www.ndarinfo.com/Saint-Louis-les-pecheurs-lancent-une-campagne-pour-la-preservation-du-recif-de-Diattara_a46787.html",
+    "https://www.bp.com/content/dam/bp/country-sites/en_mr/mauritania/home/pdf/m-and-s-2025-report-english.pdf (WebFetch)"
+   ],
+   "refused": [
+    "https://www.bp.com/content/dam/bp/country-sites/en_mr/mauritania/home/pdf/m-and-s-2025-report-english.pdf - curl 403; WebFetch served it, but WebFetch reports the document does not mention exclusion zones or the 2025 leak"
+   ]
+  },
+  {
+   "event_key": "canada-tibet-committee-vs-china-gold-int-resources",
+   "verdict": "case",
+   "case_id": "china-gold-gyama-landslide",
+   "leads": [
+    "canada-tibet-committee-vs-china-gold-int-resources"
+   ],
+   "fails": null,
+   "why": "Test 1 on substance, not on incorporation alone: China Gold International is registered and headquartered in British Columbia (Canadian contact point), and on 1 December 2010, the day it took the Jiama mine, it raised about US$309 million from a Hong Kong global offering, about 30% of which its prospectus earmarked for the Jiama expansion; that is capital raised from outside investors and put into the mine, the case the brief's Pharmakina caution keeps inside the line, although its controlling shareholder is China's state gold group. Test 2 is met outside the complaint: the company's own release of 2 April 2013 says 83 workers employed by four contractors of its wholly owned subsidiary were buried, the BBC reported at least 36 bodies recovered, and the company later referred to 83 deceased or missing. Test 3: the landslide of 29 March 2013 fell under the company's ownership. Contested because the official finding was a natural geological disaster; the Canadian contact point's partial substantiation is prima facie, the company having refused to respond.",
+   "fetched": [
+    "https://international.gc.ca/trade-agreements-accords-commerciaux/ncp-pcn/statement-gyama-valley.aspx?lang=eng",
+    "https://prnewswire.com/news-releases/china-gold-international-provides-full-support-to-the-government-in-tibets-landslide-rescue-and-recovery-efforts-201134851.html",
+    "https://newswire.ca/news-releases/commanding-center-for-the-rescue-team-releases-conclusions-on-the-causes-of-march-29-2013-landslide-in-tibet-512210311.html (WebFetch)",
+    "https://newswire.ca/news-releases/china-gold-international-resources-is-assisting-with-comfort-and-relief-after-the-geological-disaster-the-company-appreciates-public-support-512267731.html (WebFetch)",
+    "https://www.bbc.co.uk/news/world-asia-china-21992525 (curl)",
+    "https://chinadigitaltimes.net/2013/03/83-buried-in-tibet-mine-landslide/ (WebFetch)",
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2010/1117/02099_939358/E126.pdf (redirects to e126.pdf)",
+    "https://www.chinagoldintl.com/_resources/financials/e-annual_results2010.pdf?v=0416",
+    "https://minedocs.com/12/Jiama_2014_TR.pdf",
+    "https://journal.hep.com.cn/cg/EN/PDF/10.31035/cg2023031"
+   ],
+   "refused": [
+    "https://newswire.ca/news-releases/china-gold-international-reports-on-landslide-at-jiama-mines-exploration-area-512162951.html - curl 403 Cloudflare; not opened, not cited",
+    "https://newswire.ca/news-releases/commanding-center-for-the-rescue-team-releases-conclusions-on-the-causes-of-march-29-2013-landslide-in-tibet-512210311.html - curl 403 Cloudflare; WebFetch served it",
+    "https://newswire.ca/news-releases/china-gold-international-resources-is-assisting-with-comfort-and-relief-after-the-geological-disaster-the-company-appreciates-public-support-512267731.html - curl 403 Cloudflare; WebFetch served it",
+    "https://www.bbc.co.uk/news/world-asia-china-21992525 - WebFetch SITE_BLOCKED; plain curl served it"
+   ]
+  },
+  {
+   "event_key": "reprieve-vs-british-telecommunications-plc-2",
+   "verdict": "drop",
+   "leads": [
+    "reprieve-vs-british-telecommunications-plc-2"
+   ],
+   "fails": "test 1; precedent: supplier of goods or services to a state that uses them",
+   "why": "BT contracted in September 2012 to supply a communications cable between US military facilities in the UK and Camp Lemonnier, Djibouti; it is a service supplier to the US government, which fails test 1, and no case on the map carries the drone strikes in Yemen. The UK contact point's initial assessment of January 2015 (paragraphs 27 to 29) found the cable a general purpose product, that nothing showed it was necessary or designed for drone operations, and that its proximity to the drone base 'is not in fact significant'. Note: OECD Watch's write-up says the reverse, that the contact point found the proximity significant; the assessment itself does not. h set true on the record because the complaint was filed for people who lost relatives in drone strikes.",
+   "fetched": [
+    "https://assets.publishing.service.gov.uk/media/5dd7f2cded915d0199f56f96/bis-15-86-uk-ncp-initial-assessment-complaint-by-Reprieve-against-BT-equipment-provided-to-US-defence-agency.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international",
+   "verdict": "drop",
+   "leads": [
+    "campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international"
+   ],
+   "fails": "test 1; precedent: franchisor",
+   "why": "The Aloft Kathmandu Thamel occupies part of the Chhaya Center in Thamel; Marriott's response to the Business & Human Rights Resource Centre of 11 September 2023 says a third party owns the hotel and Marriott has no ownership of it, and its letter of 11 June 2020 says the franchise agreement was signed in 2014 between Starwood and the hotel's owners, before Marriott acquired Starwood in September 2016. A franchisor puts in no capital and holds no stake, so it fails test 1, and the complex's owner is a Nepali company (see the VFS event in this batch); no case on the map carries the Chhaya Center. Same site and harm as the VFS complaint: if a qualifying owner or lender of the Chhaya Center is ever found, both complaints should attach to that case. h set true on the record: the complaint records encroachment on communal land and UN experts' concern over reported retaliation.",
+   "fetched": [
+    "https://www.business-humanrights.org/en/latest-news/nepal-marriott-internationals-response/ (WebFetch)",
+    "https://media.business-humanrights.org/media/documents/c55bd7558aa4a537c3d15deafa3b4e8732b50b4c.pdf (WebFetch, after the documents/5529 link redirected there)"
+   ],
+   "refused": [
+    "https://www.business-humanrights.org/documents/5529/c55bd7558aa4a537c3d15deafa3b4e8732b50b4c.pdf - curl 403"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "what": "Second review of four funding and linking questions round 48 left open (reviewer file, 19 December 2026). Nothing here edits base.html; merge.py reads complaints/complaint_links/complaint_fixes/extend, merge_textfix.py reads the textfix block.",
+ "complaints": [],
+ "complaint_links": [
+  {
+   "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+   "cs": "xayaburi-dam-thai-banks"
+  },
+  {
+   "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "cs": "xayaburi-dam-thai-banks"
+  },
+  {
+   "k": "ncp:comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry",
+   "cs": "jerusalem-light-rail-caf-beit-hanina"
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-amsterdam-port-authority-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-engie-sa-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-hes-international-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-rotterdam-port-authority-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-rwe-ag-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-uniper-se-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-vattenfall-ab-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-vattenfall-ab-et-al",
+   "set": {
+    "st": "under review"
+   },
+   "why": "The Dutch contact point's initial assessment of 2 April 2026 found the complaint against Vattenfall meets the criteria for further handling and both parties accepted its good offices (oesorichtlijnen.nl news item of 2 April 2026); the record still says filed."
+  },
+  {
+   "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+   "set": {
+    "lat": 19.2437,
+    "lng": 101.8164,
+    "pt": "Xayaburi Dam on the Mekong at Houay Souy, the site of case xayaburi-dam-thai-banks (the case's own OpenStreetMap coordinate); the complaint concerns the dam's impacts along the Lower Mekong, so the pin stands in for a wider area.",
+    "ap": true
+   },
+   "why": "The record's pin (19.2495, 101.7228) sits about 0.09 degrees of longitude west of the dam; BRIEF49 puts a linked complaint on the case's own coordinates."
+  },
+  {
+   "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "set": {
+    "lat": 19.2437,
+    "lng": 101.8164,
+    "pt": "Xayaburi Dam on the Mekong at Houay Souy, the site of case xayaburi-dam-thai-banks (the case's own OpenStreetMap coordinate); the complaint concerns the dam's impacts along the Lower Mekong, so the pin stands in for a wider area.",
+    "ap": true
+   },
+   "why": "The record's pin (19.2495, 101.7228) sits about 0.09 degrees of longitude west of the dam; BRIEF49 puts a linked complaint on the case's own coordinates."
+  }
+ ],
+ "extend": [
+  {
+   "id": "xayaburi-dam-thai-banks",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "sources_add": [
+    {
+     "title": "Siemenpuu et al vs Pöyry Group",
+     "publisher": "OECD Watch",
+     "year": 2013,
+     "url": "https://oecdwatch.org/complaint/siemenpuu-et-al-vs-poyry-group/"
+    },
+    {
+     "title": "Finance & Trade Watch Austria et al vs Andritz AG",
+     "publisher": "OECD Watch",
+     "year": 2018,
+     "url": "https://oecdwatch.org/complaint/finance-trade-watch-austria-et-al-vs-andritz-ag/"
+    },
+    {
+     "title": "Xayaburi Dam in Laos (specific instance fi0003)",
+     "publisher": "OECD, National Contact Points for Responsible Business Conduct database",
+     "year": 2013,
+     "url": "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0003.html"
+    },
+    {
+     "title": "Final Statement of the Austrian National Contact Point: specific instance alleging human rights abuses and environmental damage by Andritz Hydro GmbH in connection to the Xayaburi hydropower project",
+     "publisher": "Austrian National Contact Point",
+     "year": 2017,
+     "url": "https://earthrights.org/wp-content/uploads/austrianncpfinal_statement_10072017.pdf"
+    }
+   ],
+   "fields_add": {
+    "outcome": "Two complaints over the dam went to OECD contact points. The first, filed on 11 June 2012 against the Finnish consultancy Pöyry and its Swiss subsidiary over the technical advice Pöyry gave the Lao government on the dam, ended with the Finnish contact point's final statement of 10 June 2013, which found that Pöyry should have addressed the environmental and human rights ambiguities more clearly in its report to the government but had not breached the Guidelines (OECD contact point database). The second, filed in April 2014 against Andritz Hydro, from which Ch. Karnchang's Xayaburi Power Company had ordered the turbines, generators and automation systems, ended in a joint statement of June 2017 signed by two of the complainants, EarthRights International and Finance & Trade Watch Austria, after six complainant organisations representing people along the Mekong had left the proceedings earlier that year; Andritz agreed to use its contacts with Ch. Karnchang to obtain information on the resettlement site and to discuss the situation of the resettled communities (Austrian contact point final statement)."
+   },
+   "complaint_h": [
+    {
+     "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+     "h": true
+    },
+    {
+     "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+     "h": true
+    }
+   ]
+  },
+  {
+   "id": "jerusalem-light-rail-caf-beit-hanina",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "sources_add": [
+    {
+     "title": "Comité de la Solidaridad con la Causa Árabe v. Shapir Engineering & Industry",
+     "publisher": "OECD Watch",
+     "year": 2021,
+     "url": "https://oecdwatch.org/complaint/comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry/"
+    },
+    {
+     "title": "The Israeli NCP has published an initial assessment of a complaint connected to an infrastructure tender",
+     "publisher": "Israeli National Contact Point",
+     "year": 2021,
+     "url": "https://www.gov.il/BlobFolder/guide/proper-business-conduct-ncp/he/sahar-hutz_ncp_complaint-ncp091221.pdf"
+    }
+   ],
+   "fields_add": {
+    "outcome": "A companion complaint over the same tender, against CAF's Israeli consortium partner Shapir Engineering and Industry, went to the Israeli contact point, which the OECD database records as receiving it on 23 January 2020; on 9 December 2021 that contact point found no basis for further examination after reviewing all six initial assessment criteria, and rejected it."
+   },
+   "complaint_h": [
+    {
+     "k": "ncp:comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry",
+     "h": true
+    }
+   ]
+  }
+ ],
+ "textfix": {
+  "nitta-gelatin-kathikudam-kerala": {
+   "edits": [
+    {
+     "field": "conditions",
+     "old": "The company's own 2021-22 annual report lists, among its non-current borrowings, an unsecured External Commercial Borrowing from Nitta Gelatin Inc., a secured term loan from the Kerala State Industrial Development Corporation, its other promoter, and a secured term loan from State Bank of India carrying a first charge over the plant and equipment it financed; no policy condition is recorded on any of them.",
+     "new": "The company's own annual reports show the Japanese parent lending to it as well as owning it: an unsecured External Commercial Borrowing of 650 lakh rupees from Nitta Gelatin Inc., credited on 24 March 2016 at six-month US dollar LIBOR plus 5 per cent (2016-17 report) and repaid in annual instalments of 130 lakh from March 2019 to March 2023 (2021-22 report), alongside 1,580 lakh rupees of optionally convertible preference shares, allotted on 28 April 2015, which the parent took up in full; neither report says what the loan paid for. The term loan from the Kerala State Industrial Development Corporation, its other promoter, that the 2021-22 report lists was not lent for Kathikudam. The 2009-10 report records the Corporation sanctioning a 20 crore rupee term loan to the new subsidiary Reva Proteins for its limed ossein plant at Jhagadia in Gujarat; the 2016-17 consolidated accounts show the Corporation's loan to Reva secured on Reva's fixed assets with Nitta Gelatin India as guarantor and repayable from 11 March 2017; the 2021-22 entry carries the same security wording and the same first repayment date, and Reva was merged into the company with effect from 1 April 2017. In 2016-17 the company also had term loans from State Bank of India and Canara Bank, secured on the assets they financed and, for the State Bank of India loan, on a shared charge over the company's land and other fixed assets; the report does not say what they financed. The State Bank of India term loan in the 2021-22 report is a new one, repayable from June 2022 and secured on the plant and equipment it financed, which that report does not identify either. No policy condition is recorded on any of these loans."
+    },
+    {
+     "field": "confidence_note",
+     "old": "the company answers that he is only the convenor of a board headed by the Chief Secretary with 23 other members.",
+     "new": "KSIDC, answering Scroll.in after publication, said its managing director is only the convenor of a board headed by the Chief Secretary with 23 other members, and that the board had directed him to issue the certificate. The company's own 2021-22 annual report lists M.G. Rajamanickam, Managing Director of KSIDC, among KSIDC's nominee directors that year."
+    },
+    {
+     "field": "lenders_append",
+     "new": {
+      "name": "Nitta Gelatin, Inc. (Japan) (foreign investor)",
+      "role": "Promoter holding 42.96 per cent of Nitta Gelatin India at 31 March 2022, and a lender to it: an unsecured External Commercial Borrowing of 650 lakh rupees, credited on 24 March 2016 at six-month US dollar LIBOR plus 5 per cent with no charge over any asset, repaid in annual instalments of 130 lakh from March 2019 to March 2023. It also took up in full 1,580 lakh rupees of optionally convertible preference shares allotted on 28 April 2015. Neither annual report says what the loan or the preference shares paid for (annual reports 2016-17 and 2021-22)."
+     }
+    }
+   ],
+   "sources_remove_urls": [],
+   "sources_add": [
+    {
+     "title": "Annual report 2016-17",
+     "publisher": "Nitta Gelatin India Limited",
+     "year": 2017,
+     "url": "https://www.bseindia.com/bseplus/annualreport/506532/5065320317.pdf"
+    },
+    {
+     "title": "Annual report 2009-10",
+     "publisher": "Nitta Gelatin India Limited",
+     "year": 2010,
+     "url": "https://bseindia.com/HIS_ANN_RPT/HISTANNR/2010/NITTA_GELATIN_INDIA_LTD-506532-MARCH-2010.PDF"
+    }
+   ]
+  }
+ },
+ "ct": {
+  "nitta-gelatin-kathikudam-kerala": {
+   "ct": [
+    "none"
+   ],
+   "why": "Unchanged. No document records a condition on any of the money: the parent's External Commercial Borrowing is unsecured and its terms are interest and repayment only; the Kerala State Industrial Development Corporation loan financed the Gujarat plant; the State Bank of India and Canara Bank loans carry security, not policy or use-of-proceeds terms. The conditions on the Kathikudam plant are the regulator's and the Tribunal's. lk stays [\"fdi\"]: the parent's loan is foreign direct investment debt, not a new kind of outside money."
+  }
+ },
+ "review": {
+  "nitta-gelatin-kathikudam-kerala": {
+   "lenders": "Nitta Gelatin Inc. added to lenders as the foreign investor: it is the passing owner already on the card, and its External Commercial Borrowing of 650 lakh rupees, credited 24 March 2016, falls inside the harm period (the Central Pollution Control Board's inspection of 3 to 5 October 2016 that found effluent diluted before the measuring point). KSIDC not added: its term loan financed Reva Proteins' limed ossein plant at Jhagadia, Gujarat (annual report 2009-10, Reva directors' report: 20 crore sanctioned against a 30 crore project; annual report 2016-17, consolidated note 2.05.4: secured on Reva's fixed assets, NGIL corporate guarantee, repayable from 11.03.2017), and reached NGIL's books only through the merger effective 1 April 2017 (annual report 2021-22, note 3.41, same security wording and first repayment date at note 3.13). KSIDC is a domestic co-promoter already described in companies[1]. State Bank of India not added: the 2021-22 loan is new that year, repayable from June 2022, secured on unidentified plant and equipment it financed; the 2016-17 SBI and Canara loans are secured on unidentified assets they financed. None of the three domestic loans is tied by any report to the Kathikudam plant.",
+   "ksidc_board_claim": "Carried by documents, so it stays on the card: Scroll.in (2022) reports that KSIDC's managing director M.G. Rajamanickam is on NGIL's board and is, by virtue of his KSIDC post, convenor of the Kerala State Single Window Clearance Board that issued the no-objection certificate on 21 January 2022; NGIL's 2021-22 annual report lists him as a KSIDC nominee director and Managing Director of KSIDC, attending one of four board meetings. Correction made: the reply that he is only the convenor of a 24-member board chaired by the Chief Secretary came from KSIDC (Scroll.in: responses received from KSIDC after publication), not from Nitta Gelatin, which had not answered by publication. The card attributed it to 'the company'.",
+   "checker3_note": "Checker 3's correction 11 and the card's conditions sentence presented the 2021-22 borrowings as if all three were money for this plant. Two of them (KSIDC, SBI) are not shown to be. Corrected by the textfix.",
+   "fetched": [
+    "https://bseindia.com/bseplus/AnnualReport/506532/73675506532_30_07_22.pdf",
+    "https://www.bseindia.com/bseplus/annualreport/506532/5065320317.pdf",
+    "https://bseindia.com/HIS_ANN_RPT/HISTANNR/2010/NITTA_GELATIN_INDIA_LTD-506532-MARCH-2010.PDF",
+    "https://bseindia.com/xml-data/corpfiling/AttachHis/b36ea467-7c63-4a02-a38d-7cecb11ce587.pdf (annual report 2018-19, merger-restated borrowings)",
+    "https://scroll.in/article/1024070/how-the-fight-against-a-pipeline-in-kerala-travelled-downstream"
+   ],
+   "refused": [
+    "https://stockdiscovery.s3.amazonaws.com/insight/india/867/Annual%20Report/AR-12.pdf (annual report 2011-12) - 403 to curl, not retried",
+    "https://api.bseindia.com/BseIndiaAPI/api/AnnualReport_New/w?scripcode=506532 - not fetched: this session's permission system blocked the request; the 2010-11 and 2012-13 to 2015-16 reports were therefore not located, and the purpose of the 2014-2016 SBI and Canara loans stays unknown",
+    "Disclosure: the first download of the 2021-22 report sent a browser user-agent string, which BRIEF49 forbids. It was downloaded again with curl's default agent and is byte-identical (MD5 854126ebbf7fe55e5cdb3429ad88c834); every other fetch used curl's default agent or WebFetch."
+   ]
+  }
+ },
+ "events": [
+  {
+   "event_key": "cluster:asamblea-campesina-et-al-vs-amsterdam-port-authority-et-al",
+   "leads": [
+    "asamblea-campesina-et-al-vs-amsterdam-port-authority-et-al",
+    "asamblea-campesina-et-al-vs-engie-sa-et-al",
+    "asamblea-campesina-et-al-vs-hes-international-et-al",
+    "asamblea-campesina-et-al-vs-rotterdam-port-authority-et-al",
+    "asamblea-campesina-et-al-vs-rwe-ag-et-al",
+    "asamblea-campesina-et-al-vs-uniper-se-et-al",
+    "asamblea-campesina-et-al-vs-vattenfall-ab-et-al"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1; precedent: buyer (RWE, Uniper, Engie, Vattenfall); precedent: cargo handler (HES International, Havenbedrijf Amsterdam, Havenbedrijf Rotterdam). Not linkable: no case on the map carries the harm",
+   "why": "The seven complaints are about the forced displacement of more than 59,000 people from farming communities in Cesar by paramilitaries between 1996 and 2006, on land later taken into Drummond's La Loma and El Descanso and Prodeco/Glencore's Calenturitas and La Jagua mines; the complaint names Platanal and Mechoacán (Drummond land purchases) and El Prado and Santa Fé (Prodeco), and asks for remedy through land restitution, safety guarantees for returning victims and the JEP. Neither case round 48 named carries that harm. cesar-coal-hatillo-plan-bonito-resettlement is the environment ministry's 2010 order to resettle El Hatillo, Plan Bonito and Boquerón because of air pollution; the complaint never mentions those villages, the resettlement or Resolution 970. drummond-la-loma-union-killings is the 2001 killing of three Sintramienergética leaders; the complaint mentions the 2000-2001 union killings only as background, citing JEP submissions on Drummond's alleged payments to paramilitaries, and says those submissions do not address displacement. Same companies and region, overlapping years, different harm and victims, so the linking rule of 19 December does not apply and round 48's statement that the displacement 'is already on this map' was wrong. The respondents fail test 1 as round 48 found: the utilities bought coal; HES and the two port authorities handled it. Recommendation: the displacement itself would pass test 1 with Drummond (US) and Prodeco/Glencore (Switzerland) as owners; a new case on it needs test 2 met outside the complaint and outside PAX, which is a complainant (land restitution rulings, JEP or Justice and Peace records), and all seven complaints would then link to it. The Dutch contact point's own pages confirm the subject: its acceptance of HES and the ports (21 August 2025, via SOMO) and of Vattenfall (2 April 2026) describe forced displacement in Cesar and mention no resettlement or killings. Complaint records: all seven already exist (no stubs needed); h set true by complaint_fixes because the complaint records harm on the ground; Vattenfall st corrected to under review.",
+   "fetched": [
+    "https://www.somo.nl/dutch-ncp-takes-up-case-against-dutch-companies-linked-to-colombian-blood-coal/ (WebFetch)",
+    "https://www.somo.nl/blood-coal-in-colombia/ (WebFetch)",
+    "https://www.somo.nl/wp-content/uploads/2023/04/OECD-complaint-Asamblea-Campesina-el-al-vs-RWE-et-al-re-Colombia-coal.pdf (WebFetch, both parts)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/2023/nl0059.html (WebFetch; summary truncated before the assessment)",
+    "https://www.oesorichtlijnen.nl/actueel/nieuws/2026/04/02/initiele-beoordeling-asamblea-campesina-vs.-vattenfall (WebFetch)"
+   ],
+   "refused": [
+    "https://www.somo.nl/dutch-ncp-takes-up-case-against-dutch-companies-linked-to-colombian-blood-coal/ - 403 to curl (Cloudflare); read through WebFetch",
+    "https://www.somo.nl/wp-content/uploads/2023/04/OECD-complaint-Asamblea-Campesina-el-al-vs-RWE-et-al-re-Colombia-coal.pdf - 403 to curl; read through WebFetch, so the complaint was read as WebFetch's extraction, not from disk"
+   ]
+  },
+  {
+   "event_key": "siemenpuu-et-al-vs-poyry-group",
+   "leads": [
+    "siemenpuu-et-al-vs-poyry-group"
+   ],
+   "verdict": "already_on_map",
+   "case_id": "xayaburi-dam-thai-banks",
+   "fails": "test 1; precedent: paid technical adviser whose advice is the alleged harm (consultant) - linked under the rule of 19 December 2026, not a test-1 finding",
+   "why": "Pöyry was the consultant the Lao government hired for technical advice on the Xayaburi dam (OECD Watch register; Finnish contact point summary in the OECD database, which names Pöyry Oyj and Pöyry Energy AG). The complaint, filed 11 June 2012, names as impacts the displacement of villagers and the loss of land, income, livelihoods and food security from changes to the Mekong fishery: the same operation and the same harm as xayaburi-dam-thai-banks, whose card carries the January 2012 move of Houay Souy and the Pak Nern relocation from July 2012, and the Mekong River Commission's fish-migration warning, in the same period. The Finnish contact point accepted it on 16 October 2012 and found in its final statement of 10 June 2013 that Pöyry had not breached the Guidelines. Linked; not added to lenders or companies. cp set to ncp by the extend (the card had cp and cx empty).",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0003.html (WebFetch, both parts)",
+    "https://oecdwatch.org/complaint/siemenpuu-et-al-vs-poyry-group/ (WebFetch)"
+   ],
+   "refused": [
+    "https://tem.fi/documents/1410877/3104828/P%C3%B6yry+NCP+Final+Statement+EN.pdf/974194d1-3fbd-440d-8c8a-e08e440941e7/P%C3%B6yry+NCP+Final+Statement+EN.pdf.pdf - 403 to curl, client_error through WebFetch; the conclusion is taken from the OECD database summary",
+    "https://tem.fi/documents/1410877/3104828/OECD_spesific_instance_Poyry161012.pdf/fc2e30b8-7d93-495c-80b1-82a9c82d8507/OECD_spesific_instance_Poyry161012.pdf.pdf - 403 to curl"
+   ]
+  },
+  {
+   "event_key": "finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "leads": [
+    "finance-trade-watch-austria-et-al-vs-andritz-ag"
+   ],
+   "verdict": "already_on_map",
+   "case_id": "xayaburi-dam-thai-banks",
+   "fails": "test 1; precedent: supplier - linked under the rule of 19 December 2026, not a test-1 finding",
+   "why": "The Austrian contact point's final statement (June 2017) records that Ch. Karnchang's subsidiary Xayaburi Power Company ordered turbines, generators, automation systems and other equipment from Andritz Hydro, the winning bidder in the tender: a supplier. The complaint (April 2014) documents the relocation of people from Pak Neun and Khok Yai to Houay Hip and about 400 from Houay Souy, citing the same Radio Free Asia reports the card cites, and the mediation covered the situation of communities near the site who had to be resettled; Andritz agreed in the June 2017 joint statement to obtain information on the resettlement site from Ch. Karnchang. Same operation, same harm, same period as xayaburi-dam-thai-banks. Linked; not added to lenders or companies. Both Xayaburi complaint records already exist with h true; complaint_fixes moves their pins onto the case's coordinate.",
+   "fetched": [
+    "https://earthrights.org/wp-content/uploads/austrianncpfinal_statement_10072017.pdf",
+    "https://earthrights.org/wp-content/uploads/andritz-oecd-complaint-re-xayaburi-4.9.2014.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry",
+   "leads": [
+    "comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry"
+   ],
+   "verdict": "already_on_map",
+   "case_id": "jerusalem-light-rail-caf-beit-hanina",
+   "fails": "test 1 - Shapir Engineering and Industry is an Israeli company, CAF's domestic co-owner and the builder; the foreign owner the case rests on is CAF. Linked under the rule of 19 December 2026, not a test-1 finding",
+   "why": "Same operation, same alleged harm, same period. The two complaints share one text (OECD Watch), and the Israeli contact point's statement of 9 December 2021 describes the subject as an Israeli company's part in a tender to build one tram line, extend another and operate them for 15 to 25 years: the TransJerusalem J-Net contract on CAF's card. The Israeli contact point found no basis for further examination. Linked; Shapir is already in the card's companies and is not added to lenders. CASE FLAG, not acted on: batch 2 was right that the harm is thin, and the card's lead harm is not tied to CAF's contract by any document. The card pins the Land Research Center's Beit Hanina acquisitions (about 82 dunams, March 2022) and the May 2022 demolition and calls Beit Hanina the neighbourhood 'the northern Red Line extension runs through'; its confidence_note says the acquisition orders were made for the works CAF's consortium is building. The Land Research Center (24 June 2022) names no company and describes a line through Beit Hanina from the Jerusalem-Ramallah road to Abd al-Hamid Shoman Street and on to Atarot. The contract's own scope, in the three documents that describe it, is the Green Line (Gilo to French Hill and Mount Scopus) and a Red Line extension to Neve Ya'akov: the Negotiations Affairs Department (20 May 2025), Who Profits' November 2022 update (extension north through Pisgat Ze'ev to Neve Ya'akov; it documents no specific expropriation and does not mention Beit Hanina or Shu'afat), and the Spanish contact point's statement of 25 May 2022, which names the Red Line extension, the Green Line, French Hill, Neve Ya'akov, Gilo, Beit Safafa and Mount Scopus but not Beit Hanina or Atarot, and concludes only that the company's participation 'podría contribuir a provocar consecuencias negativas sobre los derechos humanos'. Who Profits' 2017 expropriation findings concern the first Red Line, built before CAF's 2019 contract (test 3). The one harm on the card that a document ties to the contracted lines is the Green Line construction losses to businesses on Bar-Ilan Street in West Jerusalem (Jerusalem Post, 21 July 2023, which names no contractor), which is not the harm either complaint is about. So test 2 as the card argues it does not hold on the documents; the case stands only if those construction losses are accepted as the harm, or if a document is found tying an expropriation or demolition to the Red Line extension or the Green Line route. The pin and point text (Beit Hanina) are scalars an extend cannot change; left for the coordinator.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/comite-de-la-solidaridad-con-la-causa-arabe-v-shapir-engineering-industry/ (lead record; harvested text)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/il0004.html (WebFetch, both parts)",
+    "https://www.gov.il/BlobFolder/guide/proper-business-conduct-ncp/he/sahar-hutz_ncp_complaint-ncp091221.pdf",
+    "https://comercio.gob.es/es-es/inversiones_exteriores/PNCLD/Casos_tratados_PNCs/Documents/Caso-E-00009.pdf (WebFetch)",
+    "https://www.whoprofits.org/publications/report/161 (WebFetch)",
+    "https://lrcj.org/en/article/3292/the-colonial-project-of-the-light-rail,-and-the-gnawing-of-jerusalem-lands-in-beit-hanina-occupied-jerusalem (WebFetch)",
+    "https://www.nad.ps/sites/default/files/nadnsu_jerlightrail052025.pdf",
+    "https://www.jpost.com/business-and-innovation/energy-and-infrastructure/article-751775 (WebFetch)"
+   ],
+   "refused": [
+    "https://comercio.gob.es/es-es/inversiones_exteriores/PNCLD/Casos_tratados_PNCs/Documents/Caso-E-00009.pdf - curl failed TLS verification (unable to get local issuer certificate) even with the proxy CA bundle; read through WebFetch",
+    "https://lrcj.org/en/article/3292/... - curl got a 'please wait while your request is being verified' interstitial; read through WebFetch"
+   ]
+  }
+ ]
+}

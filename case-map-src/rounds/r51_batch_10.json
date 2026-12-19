@@ -1,0 +1,1283 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 10,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 10,
+ "leads": 10,
+ "countries": [
+  "Armenia",
+  "Azerbaijan",
+  "Chile",
+  "Denmark",
+  "Liberia",
+  "Myanmar",
+  "Occupied Palestinian Territory",
+  "Poland"
+ ],
+ "event_list": [
+  {
+   "event_key": "justice-for-myanmar-vs-nordic-aviation-capital",
+   "subtitle": "Nordic Aviation Capital’s sale, leasing, and financing of aircrafts through subsidiaries to buyers in Myanmar",
+   "countries": [
+    "Myanmar"
+   ],
+   "year_filed": 2024,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "justice-for-myanmar-vs-nordic-aviation-capital"
+   ],
+   "respondents": [
+    "Nordic Aviation Capital"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "justice-for-myanmar-vs-nordic-aviation-capital",
+     "url": "https://oecdwatch.org/complaint/justice-for-myanmar-vs-nordic-aviation-capital/",
+     "title": "Justice For Myanmar vs. Nordic Aviation Capital",
+     "subtitle": "Nordic Aviation Capital’s sale, leasing, and financing of aircrafts through subsidiaries to buyers in Myanmar",
+     "filed": "5 June 2024",
+     "countries": [
+      "Myanmar"
+     ],
+     "status": "No resolution",
+     "sector": "Security & Defense",
+     "ncp": "NCP Denmark",
+     "allegations": "On 5 June 2024, Justice for Myanmar filed a complaint against Nordic Aviation Capital for its alleged failure to carry out adequate due diligence in relation to the sale, leasing, and financing of ATR-aircrafts through its subsidiaries to buyers in Myanmar, including Air KBZ (now Air Mingalar). Justice For Myanmar alleges that, in the ongoing armed conflict in Myanmar, the sale, leasing and financing of aircrafts have severe adverse impacts on human rights.",
+     "outcome": "In June 2025, the Danish NCP published its initial assessment accepting the complaint and commenced its preliminary investigation of the issues raised.\nIn February 2026, the Danish NCP published its final statement. The NCP concluded that Nordic Aviation Capital (NAC) was expected to conduct risk-based due diligence on their downstream business relationships, including lessees and buyers in Myanmar such as Air KBZ. Although NAC conducted customer and transactional due diligence, the NCP determined that the company did not demonstrate in its policies or practices that it had identified and addressed actual and potential impacts on people, the environment and society associated with its own operations and business relationships. Furthermore, the NCP determined that the company did not sufficiently engage with local stakeholders in Myanmar, and that it did not sufficiently react to contextual developments when operating in an area of armed conflict such as Myanmar.\nThe NCP provided general recommendations for enterprises operating under similar circumstances to “consult the OECD Due Diligence Guidance for Responsible Business Conduct (2018) for support and practical advice to implement risk-based due diligence”. The NCP highlighted that in circumstances where a company is directly linked to adverse impacts, it should use its leverage to affect change, which is also “the case in leasing relationships, where the lessor is encouraged to carry out risk-based due diligence for RBC during the leasing period and use its leverage, which is higher prior to entering leasing agreements”. Finally, the NCP emphasised that enterprises operating in areas of armed conflict are expected to carry out enhanced due diligence, recommending “that enterprises operating in Myanmar pay special attention to adverse impacts on human rights in their risk-based due diligence for RBC”.\nThe NCP did not find the complainants claim that aircraft sold by NAC to buyers in Myanmar have come into possession of the Myanmar military and are used by the military for human rights violations sufficiently substantiated. Justice For Myanmar rejected that conclusion and raised concerns with the Danish NCP’s process, including on the five year statute of limitations applied by the NCP, which they argued resulted in the exclusion of evidence on the military’s possession of aircraft. They also criticised the selection of experts consulted as part of the NCP’s investigation, which they alleged did not include aviation experts.",
+     "defendant": "Nordic Aviation Capital",
+     "company_in_violation": "Nordic Aviation Capital",
+     "other_companies": [],
+     "complainants": [
+      "Justice for Myanmar"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "2 February 2026",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In June 2025, the Danish NCP published its initial assessment accepting the complaint and commenced its preliminary investigation of the issues raised."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "In February 2026, the Danish NCP published its final statement."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP concluded that Nordic Aviation Capital (NAC) was expected to conduct risk-based due diligence on their downstream business relationships, including lessees and buyers in Myanmar such as Air KBZ."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Although NAC conducted customer and transactional due diligence, the NCP determined that the company did not demonstrate in its policies or practices that it had identified and addressed actual and potential impacts on people, the environment and society associated with its own operations and business relationships."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Furthermore, the NCP determined that the company did not sufficiently engage with local stakeholders in Myanmar, and that it did not sufficiently react to contextual developments when operating in an area of armed conflict such as Myanmar."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP provided general recommendations for enterprises operating under similar circumstances to “consult the OECD Due Diligence Guidance for Responsible Business Conduct (2018) for support and practical advice to implement risk-based due diligence”."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Finally, the NCP emphasised that enterprises operating in areas of armed conflict are expected to carry out enhanced due diligence, recommending “that enterprises operating in Myanmar pay special attention to adverse impacts on human rights in their risk-based due diligence for RBC”."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP did not find the complainants claim that aircraft sold by NAC to buyers in Myanmar have come into possession of the Myanmar military and are used by the military for human rights violations sufficiently substantiated."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Justice For Myanmar rejected that conclusion and raised concerns with the Danish NCP’s process, including on the five year statute of limitations applied by the NCP, which they argued resulted in the exclusion of evidence on the military’s possession of aircraft."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "They also criticised the selection of experts consulted as part of the NCP’s investigation, which they alleged did not include aviation experts."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 5 June 2024, Justice for Myanmar filed a complaint against Nordic Aviation Capital for its alleged failure to carry out adequate due diligence in relation to the sale, leasing, and financing of ATR-aircrafts through its subsidiaries to buyers in Myanmar, including Air KBZ (now Air Mingalar)."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Justice For Myanmar alleges that, in the ongoing armed conflict in Myanmar, the sale, leasing and financing of aircrafts have severe adverse impacts on human rights."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "an-anonymous-myanmar-cso-vs-airbus",
+   "subtitle": "Airbus’s links to suppliers to Myanmar military",
+   "countries": [
+    "Myanmar"
+   ],
+   "year_filed": 2025,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "an-anonymous-myanmar-cso-vs-airbus"
+   ],
+   "respondents": [
+    "Airbus"
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "an-anonymous-myanmar-cso-vs-airbus",
+     "url": "https://oecdwatch.org/complaint/an-anonymous-myanmar-cso-vs-airbus/",
+     "title": "Anonymous Myanmar CSO vs. Airbus",
+     "subtitle": "Airbus’s links to suppliers to Myanmar military",
+     "filed": "9 April 2025",
+     "countries": [
+      "Myanmar"
+     ],
+     "status": "Filed",
+     "sector": "Security & Defense",
+     "ncp": "NCP Netherlands",
+     "allegations": "On 9 April 2025, an anonymous Myanmar civil society organisation filed a complaint against Airbus at the Dutch NCP. The complaint concerns Airbus’s business relationship with a supplier to the Myanmar military of aircrafts that are used to commit indiscriminate airstrikes on civilians.\nThe complaint states that since the military coup in February 2021, the Myanmar Air Force has been conducting indiscriminate airstrikes on civilian areas. The complainant alleges that Aviation Industry Corporation of China (AVIC) and companies operating under the oversight of AVIC’s subsidiary AviChina Industry & Technology (AviChina) have been supplying the Myanmar military with military aircrafts. The complainant alleges that Airbus has significant business relationship with AVIC in the form of collaboration and joint partnerships and that Airbus is the biggest international shareholder in AviChina.\nThe complainant asks that Airbus exercise its leverage in AVIC to sever their links to the Myanmar military and disengage from AVIC if AVIC fails to act.",
+     "outcome": "",
+     "defendant": "Airbus",
+     "company_in_violation": "Airbus",
+     "other_companies": [
+      "Aviation Industry Corporation of China",
+      "AviChina Industry & Technology"
+     ],
+     "complainants": [
+      "An anonymous Myanmar civil society organisation"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 9 April 2025, an anonymous Myanmar civil society organisation filed a complaint against Airbus at the Dutch NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns Airbus’s business relationship with a supplier to the Myanmar military of aircrafts that are used to commit indiscriminate airstrikes on civilians."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint states that since the military coup in February 2021, the Myanmar Air Force has been conducting indiscriminate airstrikes on civilian areas."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant alleges that Aviation Industry Corporation of China (AVIC) and companies operating under the oversight of AVIC’s subsidiary AviChina Industry & Technology (AviChina) have been supplying the Myanmar military with military aircrafts."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant alleges that Airbus has significant business relationship with AVIC in the form of collaboration and joint partnerships and that Airbus is the biggest international shareholder in AviChina."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "committee-seeking-justice-for-alethankyaw-vs-telenor",
+   "subtitle": "Telenor due diligence in Myanmar",
+   "countries": [
+    "Myanmar"
+   ],
+   "year_filed": 2019,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "committee-seeking-justice-for-alethankyaw-vs-telenor"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Norway"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "committee-seeking-justice-for-alethankyaw-vs-telenor",
+     "url": "https://oecdwatch.org/complaint/committee-seeking-justice-for-alethankyaw-vs-telenor/",
+     "title": "Committee Seeking Justice for Alethankyaw vs. Telenor",
+     "subtitle": "Telenor due diligence in Myanmar",
+     "filed": "16 December 2019",
+     "countries": [
+      "Myanmar"
+     ],
+     "status": "No resolution",
+     "sector": "Technology & Telecoms",
+     "ncp": "NCP Norway",
+     "allegations": "On 16 December 2019, the\nCommittee\nSeeking\nJustice\nfor\nAlethankyaw\n(CSJA) filed a specific instance against\nTelenor\nat the Norwegian NCP. The complaint alleges that\nTelenor\nhas breached the OECD Guidelines by failing to carry out due diligence be\nfor\ne expanding into northern Arakan, despite risks of the company’s involvement in the unfolding crimes against the Rohingya\net\nhnic minority group. The complaint asserts that security\nfor\nces used a\nTelenor\ncellular n\net\nwork tower as a vantage point from which to shoot at fleeing Rohingya men, women and children as they tried to escape\nAlethankyaw\nduring the last week of August 2017.\nThe complaint alleges that, since\nTelenor\nhas been active in Myanmar since at least June 2013, it could not possibly have been unaware of the long-standing apartheid-like policies and official discrimination, even genocide, directed at the Rohingya community.\nTelenor\nhas previously pulled its personnel out of\nAlethankyaw\nin “clearance operations” when government security\nfor\nces drove out an estimated 100,000 Rohingya into Bangladesh. There\nfor\ne\nTelenor\nalready knew the risks of the military buildup and strong likelihood of further large scale atrocities against the Rohingya. The complainants state that this means\nTelenor\nbears significant responsibility\nfor\nthe harms that resulted from the use of its tower.",
+     "outcome": "On 27 October 2020, the Norwegian NCP accepted the complaint for further consideration, finding that it raises issues relating, among other things, to recommendations in the OECD Guidelines on due diligence and operation in conflict-affected areas, and is substantiated with references to fact-finding reports from the UN.\nOn 29 August 2022, the Norwegian NCP published its final statement concluding the specific instance. As the complainants did not wish to engage in mediation, citing a lack of trust in the company, the NCP conducted its own examination of the issues. The NCP found:\nTelenor had not caused or contributed to the misuse of the cellular n\net\nwork tower, but Telenor was directly linked to the adverse impact through a business relationship. At the time in question, the risk of these towers being misused was not reasonably foreseeable, but today that risk is known. Therefore, this risk must be identified and mitigated in Myanmar and other high-risk contexts. Telenor informed the NCP that this risk has been included in its risk assessments.\nTelenor identified and sought to mitigate risks concerning land use and internet shutdown orders in both its pre-investment and ongoing due diligence processes. The NCP encouraged companies to engage with vulnerable groups when it comes to land issues, particularly groups that are de facto stateless. The NCP also encouraged Telenor and other companies to take note of the Office of the High Commissioner for Human Rights’ recommendation: “OHCHR recommends companies to carry out human rights’ due diligence with regard to potential adverse impacts from network shutdowns when entering or renegotiating licence agreements with governments at all levels and to explore all legal options for challenging requests for shutdowns.”\nTelenor had generally sought to respect human rights and carry out due diligence in accordance with the OECD Guidelines. For example, Telenor included human rights policies in contracts with its vendors and business partners and conducted follow-up. The company also emphasized the importance of stakeholder engagement. However, while Telenor had engaged with Myanmar and international partners, the company had not prioritized engagement with the most vulnerable and severely impacted groups (in this case, the Rohingya).\nThe NCP recommended:\nFor Telenor to prioritize its most vulnerable groups in future stakeholder engagement.\nFor Telenor to consider following up with the complainants outside the NCP process with a view to taking a role in remediation.\nThe NCP also made several general recommendations for enterprises covered by the OECD Guidelines:\nThe OECD Guidelines and OECD Due Diligence Guidance call on enterprises to take a role in remediation even if they are not causing or contributing to adverse impacts. Enterprises can, for example, provide information which can facilitate investigations or dialogue.\nThe risk of telecommunications infrastructure being used for harmful purposes is now known and must be identified and mitigated in Myanmar and other high-risk contexts.\nIn relation to internet shutdowns, the NCP stated: “Mitigation efforts relating to internet shutdowns include repeated and transparent engagement with the authorities regarding the legal framework and shutdown orders, and efforts to keep other opportunities for communication as open as possible during the shutdown.”\nIn relation to enhanced due diligence in the context of Myanmar, the NCP stated: “enhanced due diligence calls for identifying the risk of complicity with human rights violations and due diligence with respect to the risk of doing business with the military or entities linked to the military. It may call also for more proactive and regular reporting when it comes to prevention and mitigation efforts concerning risks relating to business relationships. It calls for stakeholder engagement where the most vulnerable and severely impacted groups are given particular attention and are prioritized for engagement.”\nThe NCP also recommended enterprises operating in conflict situations take note of the report of the UN Working Group on Business and Human Rights on conflict-affected regions and states, in particular with respect to responding to changing circumstances and ensuring robust stakeholder engagement and grievance mechanisms",
+     "defendant": "Telenor",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Committee Seeking Justice for Alethankya (CSJA)"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "29 August 2022",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2019,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 27 October 2020, the Norwegian NCP accepted the complaint for further consideration, finding that it raises issues relating, among other things, to recommendations in the OECD Guidelines on due diligence and operation in conflict-affected areas, and is substantiated with references to fact-finding reports from the UN."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 29 August 2022, the Norwegian NCP published its final statement concluding the specific instance."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "As the complainants did not wish to engage in mediation, citing a lack of trust in the company, the NCP conducted its own examination of the issues."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP found: Telenor had not caused or contributed to the misuse of the cellular n et work tower, but Telenor was directly linked to the adverse impact through a business relationship."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Telenor identified and sought to mitigate risks concerning land use and internet shutdown orders in both its pre-investment and ongoing due diligence processes."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also encouraged Telenor and other companies to take note of the Office of the High Commissioner for Human Rights’ recommendation: “OHCHR recommends companies to carry out human rights’ due diligence with regard to potential adverse impacts from network shutdowns when entering or renegotiating licence agreements with governments at all levels and to explore all legal options for challenging requests for shutdowns.” Telenor had generally sought to respect human rights and carry out due diligence in accordance with the OECD Guidelines."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The company also emphasized the importance of stakeholder engagement."
+      },
+      {
+       "i": 13,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP recommended: For Telenor to prioritize its most vulnerable groups in future stakeholder engagement."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also made several general recommendations for enterprises covered by the OECD Guidelines: The OECD Guidelines and OECD Due Diligence Guidance call on enterprises to take a role in remediation even if they are not causing or contributing to adverse impacts."
+      },
+      {
+       "i": 16,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Enterprises can, for example, provide information which can facilitate investigations or dialogue."
+      },
+      {
+       "i": 18,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In relation to internet shutdowns, the NCP stated: “Mitigation efforts relating to internet shutdowns include repeated and transparent engagement with the authorities regarding the legal framework and shutdown orders, and efforts to keep other opportunities for communication as open as possible during the shutdown.” In relation to enhanced due diligence in the context of Myanmar, the NCP stated: “enhanced due diligence calls for identifying the risk of complicity with human rights violations and due diligence with respect to the risk of doing business with the military or entities linked to the military."
+      },
+      {
+       "i": 20,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "It calls for stakeholder engagement where the most vulnerable and severely impacted groups are given particular attention and are prioritized for engagement.” The NCP also recommended enterprises operating in conflict situations take note of the report of the UN Working Group on Business and Human Rights on conflict-affected regions and states, in particular with respect to responding to changing circumstances and ensuring robust stakeholder engagement and grievance mechanisms"
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 16 December 2019, the Committee Seeking Justice for Alethankyaw (CSJA) filed a specific instance against Telenor at the Norwegian NCP."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint asserts that security for ces used a Telenor cellular n et work tower as a vantage point from which to shoot at fleeing Rohingya men, women and children as they tried to escape Alethankyaw during the last week of August 2017."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint alleges that, since Telenor has been active in Myanmar since at least June 2013, it could not possibly have been unaware of the long-standing apartheid-like policies and official discrimination, even genocide, directed at the Rohingya community."
+      }
+     ]
+    }
+   ],
+   "desk_notes": [
+    "dedupe_oecdw2.py pairs this lead with the existing case telenor-myanmar-user-data. Check whether the complaint concerns the same events (user data handed to the military after the 2021 coup) or a different one (Alethankyaw village, Rakhine). Only the former is already_on_map."
+   ]
+  },
+  {
+   "event_key": "kyauk-phyu-community-member-et-al-vs-hatch-associates",
+   "subtitle": "",
+   "countries": [
+    "Myanmar"
+   ],
+   "year_filed": 2026,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "kyauk-phyu-community-member-et-al-vs-hatch-associates"
+   ],
+   "respondents": [
+    "Hatch Associates Ltd."
+   ],
+   "contact_points": [
+    "NCP Canada"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "kyauk-phyu-community-member-et-al-vs-hatch-associates",
+     "url": "https://oecdwatch.org/complaint/kyauk-phyu-community-member-et-al-vs-hatch-associates/",
+     "title": "Kyauk Phyu community member et al. vs. Hatch Associates",
+     "subtitle": "",
+     "filed": "3 June 2026",
+     "countries": [
+      "Myanmar"
+     ],
+     "status": "Filed",
+     "sector": "Infrastructure",
+     "ncp": "NCP Canada",
+     "allegations": "",
+     "outcome": "",
+     "defendant": "Hatch Associates Ltd.",
+     "company_in_violation": "Hatch Associates Ltd.",
+     "other_companies": [
+      "CITIC Group Corporation Ltd."
+     ],
+     "complainants": [
+      "A community member from Kyauk Phyu",
+      "Earthrights International",
+      "International Commission of Jurists",
+      "International Human Rights Program, University of Toronto Henry N.R. Jackman Faculty of Law"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2026,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd",
+   "subtitle": "JCB’s machinery used in occupied West Bank demolitions and settlements",
+   "countries": [
+    "Occupied Palestinian Territory"
+   ],
+   "year_filed": 2019,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd"
+   ],
+   "respondents": [
+    "J.C. Bamford Excavators Limited"
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd",
+     "url": "https://oecdwatch.org/complaint/lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd/",
+     "title": "Lawyers for Palestinian Human Rights vs. J.C. Bamford Ltd",
+     "subtitle": "JCB’s machinery used in occupied West Bank demolitions and settlements",
+     "filed": "10 December 2019",
+     "countries": [
+      "Occupied Palestinian Territory"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 10 December 2019, UK legal organisation Lawyers for Palestinian Human Rights (LPHR) filed a specific instance against J.C.\nBamford\nExcavators Limited (JCB) at the UK NCP. The complaint relates to the use of JCB’s products and construction machinery in the demolition of Palestinian property and settlement-related construction in the occupied West Bank, including East Jerusalem.\nThe complainant alleges that JCB is failing to take the actions needed to identify, prevent, mitigate, and address the use of its heavy machinery products in demolitions and settlement construction. The complainant submits that JCB is not meeting its human rights responsibilities under the Guidelines, namely, by contributing to adverse human rights impacts by selling (or failing to stop the sale of) products that facilitates anther entity to cause harms; failing to prevent or mitigate human rights harms that are directly linked to its operations and products; failing to have a human rights policy in place; and failing to carry out appropriate human rights due diligence.\nThe complainant is seeking the UK NCP’s support to help ensure  JCB’s compliance with the Guidelines and to prevent further negative impacts on the human rights of Palestinians. Specifically, LPHR sought the following from JCB:\nImmediately suspend supply of JCB’s products to Israeli company Comasco (the exclusive dealer of its products in Israel) that could be part of the supply chain that results in demolitions or settlement-related construction, and to permanently cease supply to Comasco should JCB not be able to guarantee that such products will not be involved in the violation of Palestinian human rights.\nDevelop and publish online a human rights policy that sets out the due diligence it applies to ensure that its products are not at risk of contributing to and/or being directly linked to a business relationship that violates human rights.\nAgree to participate with LPHR and other stakeholders in establishing an effective grievance mechanism to enable remediation.",
+     "outcome": "On 12 October 2020, the UK NCP issued an initial assessment partially accepting the complaint for further consideration. The NCP accepted for further consideration the claims relating to JCB’s human rights due diligence, the company’s alleged direct links to business relationships and its human rights policy commitments. However, the NCP decided that the allegations relating to JCB’s contribution to human rights abuses did not merit further consideration.\nThe NCP offered mediation to the parties, which JCB refused. The NCP then proceeded to investigate the claims itself. Both parties continued to submit information and documents to the NCP during its examination process.\nOn 12 November 2021, the UK NCP issued a final statement with three determinations.\nThe NCP found that JCB\nhad\nbreached principles 4 and 5 of the Guidelines’ Human Rights chapter, which require, respectively, enterprises to have policy commitments to respect human rights and to carry out human rights due diligence:\nThe NCP determined that JCB “has not supplied any evidence of its policies enshrining human rights protection other than that it has a Supplier’s Code, Dealer’s Charter and Statement on Modern Slavery”, which the NCP found was “not sufficient to meet [JCB’s] obligations under the Guidelines.”\nThe NCP determined that JCB had done no human rights due diligence, apparently based on the incorrect belief that adverse human rights impacts caused by users of its products could not be attributed to the company, and thus that no human rights due diligence was necessary. The NCP stated: “It is unfortunate that JCB, which is a leading British manufacturer of world-class products, did not take any steps to conduct human rights due diligence of any kind despite being aware of alleged adverse human rights impacts and that its products are potentially contributing to those impacts.”\nIn OECD Watch’s opinion, the NCP’s final statement incorrectly determined that JCB had\nnot\nbreached the Guidelines as regards principle 3 of the Human Rights chapter, which requires that enterprises seek ways to prevent or mitigate adverse human rights impacts that are directly linked to their business operations, products or services by a business relationship:\nDespite the NCP’s determination of the existence of “a clear business relationship between JCB and Comasco” and that “Comasco is the sole dealer of JCB products in Israel”, the NCP concluded that “the alleged adverse human rights activities as depicted in the photographs and videos cannot be conclusively linked to JCB because of their business relationship with Comasco”. The NCP determined that because it could not prove “conclusively” that the specific JCB machines shown in the submitted visual evidence came directly via Comasco, but instead could have “come from multiple sources” such as “third parties, individuals, small dealers, construction companies, or the Israeli Government (or its public authorities)”, or could also have come from “the second-hand market, as identified by JCB” and “may be owned by those who have commissioned the demolition, be on hire, or be equipment owned by contractors employed to do the work,” all this “creates a complex web of supply chain which goes beyond the business relationship between JCB and Comasco.”\nBased on this analysis, the UK NCP also found that “The complex web of supply chain, and the nature of the business relationship between JCB and Comasco, as indicated above, means that JCB does not have any leverage over suppliers and customers beyond the first tier of its business relationship with Comasco.”\nThese findings represent a fundamental misinterpretation of the meaning of business relationship and what ‘directly links’ a company to an impact under the OECD Guidelines and UN Guiding Principles. Responsibility and linkage go both upstream and downstream in a value chain (as confirmed by multiple NCPs (see, e.g. the\nDutch NCP’s final statement in the Mylan complaint\n) and the OECD (see, e.g. the\nOECD Due Diligence Guidance for Responsible Business Conduct\n). While companies generally only have a contractual relationship with the company at the next stage in the value chain, upstream or down, linkage happens not just through direct contracts but also the series of business relationships, as in a supply chain. If the UK NCP’s logic were applied “up” the supply chain, it would mean that companies would only be linked to abuses committed by their first-tier suppliers, and no earlier tiers – clearly a wrong interpretation considering the staged production of most modern products. By correct interpretation of the Guidelines, looking “down” the chain, JCB is directly linked to any impact that is caused using its products, even if its product is sold (or leased, or loaned) multiple times before it causes the harm. JCB does have a responsibility to seek to address those impacts, and it should use all the leverage it has and\ncan create\nthrough contractual provisions and due diligence operations to seek to ensure its products are not used to violate human rights. This responsibility places the burden on JCB (not the complainants) to prove that the machines photographed while engaged in settlement-related demolition work​ are not their products (i.e. are counterfeits), or at least show what research and steps JCB has taken to ensure that its products are not so used.\nIn addition, in its decision the NCP did not provide reasoning for its conclusion that JCB had not\ncontributed\nto the alleged harms. This lack of reasoning is problematic as it does not allow for scrutiny of the reasonableness of the NCP’s decision on this critical aspect of LPHR’s complaint.\nIn the complainant and OECD Watch’s view, the UK NCP applied an overly high standard of proof to LPHR’s claim that there was a direct link between JCB, Comasco and the human rights violations. As noted by LPHR in its\npress statement\nfollowing the decision, the NCP stated that it could not “conclusively” prove that the JCB machines in question were obtained via Comasco rather than via an “established second hand market”. However, even if the complainants did not have photos showing plainly that JCB machines are used to cause human rights abuses, the complainants’ claim of direct linkage would satisfy this standard for investigation under the OECD Guidelines. The complainants assert that the NCP should applied a lower standard of proof (‘reasonable grounds to believe’) given its role as a fact-finding body rather than the higher ‘beyond reasonable doubt’ standard of proof implied by the NCP’s statement that it required ‘conclusive’ proof to establish a direct link.\nOn 18 November 2021, Amnesty International launched a report on JCB entitled “\nJCB Off Track: Evading responsibility for human rights violations committed with JCB machines in the Occupied Palestinian Territories\n.” Amnesty also published a\nvideo explainer and interactive map\nhighlighting the many incidents where JCB’s machines have been used to destroy Palestinian homes, property, water pipes, olive trees and agricultural structures.\nThe UK NCP also made two recommendations in its final statement. First, for JCB to adopt a separate human rights policy. Second, for JCB to conduct human rights due diligence to assess its actual and potential human rights impacts, and to implement a plan to integrate and act on the findings of its due diligence – including how impacts are addressed.\nThe UK NCP will request an update from the parties one year after the publication of its final statement.",
+     "defendant": "J.C. Bamford Excavators Limited",
+     "company_in_violation": "J.C. Bamford Excavators Limited",
+     "other_companies": [
+      "Comasco"
+     ],
+     "complainants": [
+      "Lawyers for Palestinian Human Rights (LPHR)"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "12 November 2021",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2019,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 12 October 2020, the UK NCP issued an initial assessment partially accepting the complaint for further consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP accepted for further consideration the claims relating to JCB’s human rights due diligence, the company’s alleged direct links to business relationships and its human rights policy commitments."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "However, the NCP decided that the allegations relating to JCB’s contribution to human rights abuses did not merit further consideration."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP then proceeded to investigate the claims itself."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 12 November 2021, the UK NCP issued a final statement with three determinations."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP found that JCB had breached principles 4 and 5 of the Guidelines’ Human Rights chapter, which require, respectively, enterprises to have policy commitments to respect human rights and to carry out human rights due diligence: The NCP determined that JCB “has not supplied any evidence of its policies enshrining human rights protection other than that it has a Supplier’s Code, Dealer’s Charter and Statement on Modern Slavery”, which the NCP found was “not sufficient to meet [JCB’s] obligations under the Guidelines.” The NCP determined that JCB had done no human rights due diligence, apparently based on the incorrect belief that adverse human rights impacts caused by users of its products could not be attributed to the company, and thus that no human rights due diligence was necessary."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated: “It is unfortunate that JCB, which is a leading British manufacturer of world-class products, did not take any steps to conduct human rights due diligence of any kind despite being aware of alleged adverse human rights impacts and that its products are potentially contributing to those impacts.” In OECD Watch’s opinion, the NCP’s final statement incorrectly determined that JCB had not breached the Guidelines as regards principle 3 of the Human Rights chapter, which requires that enterprises seek ways to prevent or mitigate adverse human rights impacts that are directly linked to their business operations, products or services by a business relationship: Despite the NCP’s determination of the existence of “a clear business relationship between JCB and Comasco” and that “Comasco is the sole dealer of JCB products in Israel”, the NCP concluded that “the alleged adverse human rights activities as depicted in the photographs and videos cannot be conclusively linked to JCB because of their business relationship with Comasco”."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP determined that because it could not prove “conclusively” that the specific JCB machines shown in the submitted visual evidence came directly via Comasco, but instead could have “come from multiple sources” such as “third parties, individuals, small dealers, construction companies, or the Israeli Government (or its public authorities)”, or could also have come from “the second-hand market, as identified by JCB” and “may be owned by those who have commissioned the demolition, be on hire, or be equipment owned by contractors employed to do the work,” all this “creates a complex web of supply chain which goes beyond the business relationship between JCB and Comasco.” Based on this analysis, the UK NCP also found that “The complex web of supply chain, and the nature of the business relationship between JCB and Comasco, as indicated above, means that JCB does not have any leverage over suppliers and customers beyond the first tier of its business relationship with Comasco.” These findings represent a fundamental misinterpretation of the meaning of business relationship and what ‘directly links’ a company to an impact under the OECD Guidelines and UN Guiding Principles."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Responsibility and linkage go both upstream and downstream in a value chain (as confirmed by multiple NCPs (see, e.g. the Dutch NCP’s final statement in the Mylan complaint ) and the OECD (see, e.g. the OECD Due Diligence Guidance for Responsible Business Conduct )."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "While companies generally only have a contractual relationship with the company at the next stage in the value chain, upstream or down, linkage happens not just through direct contracts but also the series of business relationships, as in a supply chain."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "If the UK NCP’s logic were applied “up” the supply chain, it would mean that companies would only be linked to abuses committed by their first-tier suppliers, and no earlier tiers – clearly a wrong interpretation considering the staged production of most modern products."
+      },
+      {
+       "i": 13,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "By correct interpretation of the Guidelines, looking “down” the chain, JCB is directly linked to any impact that is caused using its products, even if its product is sold (or leased, or loaned) multiple times before it causes the harm."
+      },
+      {
+       "i": 19,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "As noted by LPHR in its press statement following the decision, the NCP stated that it could not “conclusively” prove that the JCB machines in question were obtained via Comasco rather than via an “established second hand market”."
+      },
+      {
+       "i": 20,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "However, even if the complainants did not have photos showing plainly that JCB machines are used to cause human rights abuses, the complainants’ claim of direct linkage would satisfy this standard for investigation under the OECD Guidelines."
+      },
+      {
+       "i": 21,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The complainants assert that the NCP should applied a lower standard of proof (‘reasonable grounds to believe’) given its role as a fact-finding body rather than the higher ‘beyond reasonable doubt’ standard of proof implied by the NCP’s statement that it required ‘conclusive’ proof to establish a direct link."
+      },
+      {
+       "i": 22,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 18 November 2021, Amnesty International launched a report on JCB entitled “ JCB Off Track: Evading responsibility for human rights violations committed with JCB machines in the Occupied Palestinian Territories .” Amnesty also published a video explainer and interactive map highlighting the many incidents where JCB’s machines have been used to destroy Palestinian homes, property, water pipes, olive trees and agricultural structures."
+      },
+      {
+       "i": 23,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The UK NCP also made two recommendations in its final statement."
+      },
+      {
+       "i": 26,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The UK NCP will request an update from the parties one year after the publication of its final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 10 December 2019, UK legal organisation Lawyers for Palestinian Human Rights (LPHR) filed a specific instance against J.C."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Specifically, LPHR sought the following from JCB: Immediately suspend supply of JCB’s products to Israeli company Comasco (the exclusive dealer of its products in Israel) that could be part of the supply chain that results in demolitions or settlement-related construction, and to permanently cease supply to Comasco should JCB not be able to guarantee that such products will not be involved in the violation of Palestinian human rights."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Agree to participate with LPHR and other stakeholders in establishing an effective grievance mechanism to enable remediation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "nepenthes-vs-dalhoff-larsen-hornemann-dlh",
+   "subtitle": "DLH’s purchasing of illegal timber from conflict zones",
+   "countries": [
+    "Liberia"
+   ],
+   "year_filed": 2006,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "nepenthes-vs-dalhoff-larsen-hornemann-dlh"
+   ],
+   "respondents": [
+    "DLH"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "nepenthes-vs-dalhoff-larsen-hornemann-dlh",
+     "url": "https://oecdwatch.org/complaint/nepenthes-vs-dalhoff-larsen-hornemann-dlh/",
+     "title": "Nepenthes vs Dalhoff, Larsen & Hornemann (DLH)",
+     "subtitle": "DLH’s purchasing of illegal timber from conflict zones",
+     "filed": "10 March 2006",
+     "countries": [
+      "Liberia"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Denmark",
+     "allegations": "Nepenthes filed a complaint against Dalhoff, Larsen & Hornemann (DLH) for helping to fuel violent conflict, human rights abuses and forest crimes by buying timber from countries with a high rate of illegal logging.\nThe complaint states that DLH buys timber from Burma and parts of Africa, where the timber industry is known to be involved in violent conflicts. Some of DLHs suppliers have also been convicted of forest crimes, and DLH has been caught buying illegal timber several times.\nAccording to the complainant, DLH does not verify whether the timber it buys is legal, and as a result, the company ignores the fact that its timber purchases could perpetuate violent conflicts and human rights violations.",
+     "outcome": "The Danish NCP began working on the case after the Danish Government developed a draft position on “sustainable” and “legal” timber in Spring 2007. The NCP held three meetings: two with each of the parties and one joint meeting.\nIn March 2009, Nepenthes stated an independent evaluation of DLHs operating methods was required; however, the company responded that an evaluation was unnecessary.\nIn February 2010, the NCP closed the case, claiming it could not force DLH to conduct an evaluation. The NCP was not able to evaluate the case and could not decide whether DLH acted in violation of the Guidelines. DLH has, however, developed some internal procedures that may suggest the company will strive to act in accordance with the Guidelines.\nIn parallel developments, Nepenthes (which owns one share in DLH) proposed at the companys 2007 annual shareholder meeting that it should conduct its business in accordance with the Guidelines. Shareholders rejected the proposal and instead adopted a board proposal stating DLH will “aim at” conducting business in a way that is in accordance with the Guidelines. Nepenthes requested that DLH provide information about the quantity and origin of its timber purchased and relevant certifications, but the company refused.",
+     "defendant": "Dalhoff, Larsen & Hornemann",
+     "company_in_violation": "DLH",
+     "other_companies": [],
+     "complainants": [
+      "Nepenthes is an environmental organisation working to encourage sustainable use of the world's forests, particularly in"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In March 2009, Nepenthes stated an independent evaluation of DLHs operating methods was required; however, the company responded that an evaluation was unnecessary."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In February 2010, the NCP closed the case, claiming it could not force DLH to conduct an evaluation."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In parallel developments, Nepenthes (which owns one share in DLH) proposed at the companys 2007 annual shareholder meeting that it should conduct its business in accordance with the Guidelines."
+      },
+      {
+       "i": 7,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "Shareholders rejected the proposal and instead adopted a board proposal stating DLH will “aim at” conducting business in a way that is in accordance with the Guidelines."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Nepenthes requested that DLH provide information about the quantity and origin of its timber purchased and relevant certifications, but the company refused."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Some of DLHs suppliers have also been convicted of forest crimes, and DLH has been caught buying illegal timber several times."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the complainant, DLH does not verify whether the timber it buys is legal, and as a result, the company ignores the fact that its timber purchases could perpetuate violent conflicts and human rights violations."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "municipality-vs-capital-mining-company-operating-in-chile",
+   "subtitle": "Environmental impact of capital mining company in Chile",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2014,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "municipality-vs-capital-mining-company-operating-in-chile"
+   ],
+   "respondents": [
+    "Mining company operating in Chile"
+   ],
+   "contact_points": [
+    "NCP Chile"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "municipality-vs-capital-mining-company-operating-in-chile",
+     "url": "https://oecdwatch.org/complaint/municipality-vs-capital-mining-company-operating-in-chile/",
+     "title": "Municipality vs. Capital mining company operating in Chile",
+     "subtitle": "Environmental impact of capital mining company in Chile",
+     "filed": "6 November 2014",
+     "countries": [
+      "Chile"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Chile",
+     "allegations": "In November 2014, the Chilean NCP received a request for review from a municipality alleging that a multinational company had breached the environment provisions of the Guidelines with their operations in a specific region of Chile.",
+     "outcome": "The NCP undertook an initial assessment and focused on whether the questions raised by the applicant merited in-depth examination. Before the NCP contacted the multinational enterprise however, the applicant notified the NCP that they and the multinational enterprise were negotiating an agreement on the matter.\nOn this basis, and having waited for a two-month period, the NCP concluded that the specific instance didn’t need further, additional, consideration by the NCP. The NCP has prepared a final statement closing the case.",
+     "defendant": "Mining company operating in Chile",
+     "company_in_violation": "Mining company operating in Chile",
+     "other_companies": [],
+     "complainants": [
+      "Municipality in Chile"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP undertook an initial assessment and focused on whether the questions raised by the applicant merited in-depth examination."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "On this basis, and having waited for a two-month period, the NCP concluded that the specific instance didn’t need further, additional, consideration by the NCP."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP has prepared a final statement closing the case."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In November 2014, the Chilean NCP received a request for review from a municipality alleging that a multinational company had breached the environment provisions of the Guidelines with their operations in a specific region of Chile."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "action-aid-denmark-vs-arla-foods",
+   "subtitle": "Negative consequences of exporting subsidised milk",
+   "countries": [
+    "Denmark"
+   ],
+   "year_filed": 2014,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "action-aid-denmark-vs-arla-foods"
+   ],
+   "respondents": [
+    "Arla"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "action-aid-denmark-vs-arla-foods",
+     "url": "https://oecdwatch.org/complaint/action-aid-denmark-vs-arla-foods/",
+     "title": "Action Aid Denmark vs. Arla Foods",
+     "subtitle": "Negative consequences of exporting subsidised milk",
+     "filed": "8 July 2014",
+     "countries": [
+      "Denmark"
+     ],
+     "status": "Agreement",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP Denmark",
+     "allegations": "Arla is the 5th largest global dairy producer and a co-operatively owned by 13,500 farmers based in seven countries; Sweden, Denmark, the UK, Germany, Belgium, Luxemburg, and the Netherlands. Arla, along with other European dairy farmers, have received EU subsidies that have enabled them to export cheap milk powder, among other products, to international markets at low prices. According to the complaint, this undermines the milk industry in the Global South and has negative consequences for the livelihoods of locals.\nThe complaint alleges that Arla did not have adequate risk processes (due diligence) in place to be certain that the risks of adverse impacts of its activities on local stakeholders had been minimised in line with the OECD Guidelines.\nArla and ActionAid Denmark were already engaged in dialogue on this issue when the complaint was filed, but ActionAid felt that the dialogue was progressing too slowly.",
+     "outcome": "The NCP communicated with both parties, but it was not necessary for the NCP to facilitate meetings or mediation as the parties were already engaging constructively on their own.\nThe complaint served to speed up the pace of the dialogue between the parties, and just 4 months after the complaint was filed, the parties reached an agreement to ensure Arlas compliance with international human rights standards (including the OECD Guidelines and UN Guiding Principles) in its operations in developing countries. The agreement includes a commitment by Arla to implement a proactive human rights policy in its global operations, as well as report on the actual and potential adverse human rights impacts of the company´s activities.\nArla will also introduce due diligence procedures and engage in a more systematic identification, prevention and mitigation of actual and potential unintended consequences on local farmers’ business prospects and rights that may be impacted by Arlas sales and operations.",
+     "defendant": "Arla Foods",
+     "company_in_violation": "Arla",
+     "other_companies": [],
+     "complainants": [
+      "Mellemfolkeligt Samvirke (Action Aid Denmark)"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "26 September 2014",
+     "harm_flags": [
+      "livelihood",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP communicated with both parties, but it was not necessary for the NCP to facilitate meetings or mediation as the parties were already engaging constructively on their own."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that Arla did not have adequate risk processes (due diligence) in place to be certain that the risks of adverse impacts of its activities on local stakeholders had been minimised in line with the OECD Guidelines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa",
+   "subtitle": "Link between Azerbaijani state oil trading company and the Nagorno-Karabakh conflict",
+   "countries": [
+    "Armenia",
+    "Azerbaijan"
+   ],
+   "year_filed": 2026,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa"
+   ],
+   "respondents": [
+    "Socar Trading SA"
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa",
+     "url": "https://oecdwatch.org/complaint/committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa/",
+     "title": "Committee for the Defense of the Fundamental Rights of the Nagorno-Karabakh People et al. vs. Socar Trading SA",
+     "subtitle": "Link between Azerbaijani state oil trading company and the Nagorno-Karabakh conflict",
+     "filed": "17 March 2026",
+     "countries": [
+      "Armenia",
+      "Azerbaijan"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Switzerland",
+     "allegations": "On 17 March 2026, the Committee for the Defense of the Fundamental Rights of the Nagorno-Karabakh People, the Switzerland-Armenia Association, Kerkonian Dajani LLP and the Armenian Legal Defense Front Inc. filed a complaint against Socar Trading SA (Socar Trading) at the Swiss NCP. The complaint concerns Socar Trading’s business relationship with its parent company the State Oil Company of the Republic of Azerbaijan (SOCAR), a state-owned government of Azerbaijan in the context of the armed conflict in and around Nagorno-Karabakh.\nThe complainants allege that Socar Trading, as the commercial and financial arm of SOCAR, failed to conduct adequate human rights due diligence in relation to its business relationship with SOCAR. They allege that despite the risk of of sever human rights violations by the Azerbaijani state against the Armenian population of Nagorno-Karabakh, Socar Trading continued to provide financial and commercial support to Socar, thereby contributing to the adverse impacts. The complaint states that Socar Trading failed to use its leverage or consider responsible disengagement to prevent or mitigate these impacts.\nThe complainants are seeking from Socar Trading independent human rights due diligence, increased transparency and measures to prevent, mitigate and remediate adverse human rights impacts.",
+     "outcome": "On 26 August 2026, the Swiss NCP published its Initial Assessment rejecting the complaint. The NCP concluded that there was no sufficiently direct link between Socar Trading’s own operations, products or services and the alleged impacts. The NCP found no substantiated indication that Socar Trading exercises control or leverage over how revenues generated by Socar Trading are used by SOCAR or the Azerbaijani state.",
+     "defendant": "Socar Trading SA",
+     "company_in_violation": "Socar Trading SA",
+     "other_companies": [
+      "State Oil Company of the Republic of Azerbaijan"
+     ],
+     "complainants": [
+      "Armenian Legal Defense Front Inc.",
+      "Committee for the Defense of the Fundamental Rights of the Nagorno-Karabakh People",
+      "Kerkonian Dajani LLP",
+      "Switzerland-Armenia Association"
+     ],
+     "affected": [
+      "Communities",
+      "Public"
+     ],
+     "concluded": "26 August 2026",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2026,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 26 August 2026, the Swiss NCP published its Initial Assessment rejecting the complaint."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP concluded that there was no sufficiently direct link between Socar Trading’s own operations, products or services and the alleged impacts."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP found no substantiated indication that Socar Trading exercises control or leverage over how revenues generated by Socar Trading are used by SOCAR or the Azerbaijani state."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 17 March 2026, the Committee for the Defense of the Fundamental Rights of the Nagorno-Karabakh People, the Switzerland-Armenia Association, Kerkonian Dajani LLP and the Armenian Legal Defense Front Inc. filed a complaint against Socar Trading SA (Socar Trading) at the Swiss NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns Socar Trading’s business relationship with its parent company the State Oil Company of the Republic of Azerbaijan (SOCAR), a state-owned government of Azerbaijan in the context of the armed conflict in and around Nagorno-Karabakh."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants allege that Socar Trading, as the commercial and financial arm of SOCAR, failed to conduct adequate human rights due diligence in relation to its business relationship with SOCAR."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "They allege that despite the risk of of sever human rights violations by the Azerbaijani state against the Armenian population of Nagorno-Karabakh, Socar Trading continued to provide financial and commercial support to Socar, thereby contributing to the adverse impacts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "development-yes-open-pit-mines-no-vs-group-pzu-s-a",
+   "subtitle": "PZU activites in financial sector in Warsaw",
+   "countries": [
+    "Poland"
+   ],
+   "year_filed": 2018,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "development-yes-open-pit-mines-no-vs-group-pzu-s-a"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Poland"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "development-yes-open-pit-mines-no-vs-group-pzu-s-a",
+     "url": "https://oecdwatch.org/complaint/development-yes-open-pit-mines-no-vs-group-pzu-s-a/",
+     "title": "Development YES – Open-Pit Mines NO vs. Group PZU S.A.",
+     "subtitle": "PZU activites in financial sector in Warsaw",
+     "filed": "6 August 2018",
+     "countries": [
+      "Poland"
+     ],
+     "status": "Agreement",
+     "sector": "",
+     "ncp": "NCP Poland",
+     "allegations": "On 6 August 2018 a specific instance was filed by the foundation\nDevelopment\nYES\n–\nOpen\n–\nPit\nMines\nNO\n(RT-ON) against\nGroup\nPZU\nS.A.\n(\nPZU\n) at the Polish NCP. The complaint concerns activities of\nPZU\nin Warsaw operating in the financial sector (insurance and banking), concerning the indirect impact of\nPZU\non climate change and lack of sufficient in\nfor\nmation in this area in its\nno\nn-financial report (NFR)\nfor\n2017. The complainants allege that\nPZU\ndid\nno\nt fulfil its obligations in terms of complete reporting and ensuring transparency as to the environmental impacts of its activities and of its services. Complainants are seeking mediation from the NCP in order to reach an agreement that would lead to improvements of\nPZU\n‘s\nno\nn-financial reporting in coming years.",
+     "outcome": "On 8 November 2018 the Polish NCP completed an initial assessment accepting the case for further consideration. The initial assessment was classified by the NCP and only directed to the parties to the proceeding. In this case the complainants felt classification was helpful for the duration of proceedings. However, OECD Watch urges that for transparency’s sake such practice does not become a rule and is used only in exceptional cases, on a temporary basis, and by agreement of both parties. OECD Watch appreciated that the NCP published on its website that a case was currently proceeding that would remain confidential until the final assessment.\nOn 18 January 2019 the NCP organised a meeting with both parties during which both the representatives of RT-ON and PZU expressed their commitment and openness to engage in the dialogue. After exchange of positions between the parties, and with the support of the NCP, an agreement between RT-ON and PZU was reached on 17 April 2019. Earlier in a letter of 26 February 2019, PZU submitted its position to RT-ON’s expectations, informing that the major part of the relevant information would be included in a non-financial statement of PZU for 2018.\nOn 27 May 2019 the NCP submitted the draft final statement to the parties, which was accepted by them on 26 July 2019. In its final statement, the NCP recommended PZU to continue actions expected of them by RT-ON and to which PZU had committed, in particular to implement policies on respecting human rights; environmental protection; and making relevant disclosures in its future non-financial statements. After the publication of PZU’s 2019 non-financial reporting, the NCP will invite both parties to a meeting in order to assess PZU’s progress in the areas covered by this complaint.",
+     "defendant": "Group PZU S.A.",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Development YES – Open-Pit Mines NO"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "26 July 2019",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 1,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 8 November 2018 the Polish NCP completed an initial assessment accepting the case for further consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The initial assessment was classified by the NCP and only directed to the parties to the proceeding."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 18 January 2019 the NCP organised a meeting with both parties during which both the representatives of RT-ON and PZU expressed their commitment and openness to engage in the dialogue."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "After exchange of positions between the parties, and with the support of the NCP, an agreement between RT-ON and PZU was reached on 17 April 2019."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "Earlier in a letter of 26 February 2019, PZU submitted its position to RT-ON’s expectations, informing that the major part of the relevant information would be included in a non-financial statement of PZU for 2018."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 27 May 2019 the NCP submitted the draft final statement to the parties, which was accepted by them on 26 July 2019."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "In its final statement, the NCP recommended PZU to continue actions expected of them by RT-ON and to which PZU had committed, in particular to implement policies on respecting human rights; environmental protection; and making relevant disclosures in its future non-financial statements."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "After the publication of PZU’s 2019 non-financial reporting, the NCP will invite both parties to a meeting in order to assess PZU’s progress in the areas covered by this complaint."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 6 August 2018 a specific instance was filed by the foundation Development YES – Open – Pit Mines NO (RT-ON) against Group PZU S.A."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns activities of PZU in Warsaw operating in the financial sector (insurance and banking), concerning the indirect impact of PZU on climate change and lack of sufficient in for mation in this area in its no n-financial report (NFR) for 2017."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Complainants are seeking mediation from the NCP in order to reach an agreement that would lead to improvements of PZU ‘s no n-financial reporting in coming years."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

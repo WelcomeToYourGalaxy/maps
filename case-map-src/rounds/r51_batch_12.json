@@ -1,0 +1,987 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 12,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 9,
+ "leads": 12,
+ "countries": [
+  "Austria",
+  "Belgium",
+  "Brazil",
+  "Israel",
+  "Netherlands, the",
+  "Norway",
+  "Romania",
+  "Somalia",
+  "Sweden",
+  "United Arab Emirates",
+  "Yemen"
+ ],
+ "event_list": [
+  {
+   "event_key": "cluster:mab-and-terra-de-direitos-vs-alcoa-aluminios",
+   "subtitle": "Alcoa Alumínios et al  hydroelectric dam in  Brazil",
+   "countries": [
+    "Brazil"
+   ],
+   "year_filed": 2005,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "mab-and-terra-de-direitos-vs-alcoa-aluminios",
+    "mab-and-terra-de-direitos-vs-votorantim"
+   ],
+   "respondents": [
+    "",
+    "CBA"
+   ],
+   "contact_points": [
+    "NCP Brazil"
+   ],
+   "statuses": [
+    "Blocked"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "mab-and-terra-de-direitos-vs-alcoa-aluminios",
+     "url": "https://oecdwatch.org/complaint/mab-and-terra-de-direitos-vs-alcoa-aluminios/",
+     "title": "MAB and Terra de Direitos vs Alcoa Alumínios",
+     "subtitle": "Alcoa Alumínios et al  hydroelectric dam in  Brazil",
+     "filed": "6 June 2005",
+     "countries": [
+      "Brazil"
+     ],
+     "status": "Blocked",
+     "sector": "Energy",
+     "ncp": "NCP Brazil",
+     "allegations": "The complaint alleges that Alcoa Alumínios S.A. and Companhia Brasileira de Alumínio, both of the Grupo Votorantim, have knowingly utilised a fraudulent environmental impact assessment to construct the Barra Grande hydroelectric plant in the states of Santa Catarina and Rio Grande do Sul. The companies are majority shareholders in Baesa consortium,  the company responsible for the construction.",
+     "outcome": "In September 2005, the Brazilian NCP accepted the case and held a meeting with the complainants. The head of the NCP promised to organize more meetings, but admitted that the political situation in Brazil would make it difficult to resolve the case. The complainants heard from unofficial sources that the NCP planned to close the case due to a lack of evidence about the behaviour of the companies; however, the NGOs maintain they have sufficient evidence. No progress has been made since, and the complainants consider the case “blocked”. They hope that the recent appointment of a new head of the NCP will handle the case more effectively than his predecessors.",
+     "defendant": "Alcoa Alumínios S.A",
+     "company_in_violation": "",
+     "other_companies": [
+      "Grupo Votorantim"
+     ],
+     "complainants": [
+      "Land of Rights",
+      "Movement of Populations Affected by Dams"
+     ],
+     "affected": [
+      "Communities",
+      "Related complaints",
+      "MAB and Terra de Direitos vs Votorantim"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2005,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In September 2005, the Brazilian NCP accepted the case and held a meeting with the complainants."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The companies are majority shareholders in Baesa consortium, the company responsible for the construction."
+      }
+     ]
+    },
+    {
+     "slug": "mab-and-terra-de-direitos-vs-votorantim",
+     "url": "https://oecdwatch.org/complaint/mab-and-terra-de-direitos-vs-votorantim/",
+     "title": "MAB and Terra de Direitos vs Votorantim",
+     "subtitle": "Alcoa Alumínios et al  hydroelectric dam in  Brazil",
+     "filed": "6 June 2005",
+     "countries": [
+      "Brazil"
+     ],
+     "status": "Blocked",
+     "sector": "Energy",
+     "ncp": "NCP Brazil",
+     "allegations": "The complaint alleges that Alcoa Alumínios S.A. and Companhia Brasileira de Alumínio, both of the Grupo Votorantim, have knowingly utilised a fraudulent environmental impact assessment to construct the Barra Grande hydroelectric plant in the states of Santa Catarina and Rio Grande do Sul. The companies are majority shareholders in Baesa consortium,  the company responsible for the construction.",
+     "outcome": "In September 2005, the Brazilian NCP accepted the case and held a meeting with the complainants. The head of the NCP promised to organize more meetings, but admitted that the political situation in Brazil would make it difficult to resolve the case. The complainants heard from unofficial sources that the NCP planned to close the case due to a lack of evidence about the behaviour of the companies; however, the NGOs maintain they have sufficient evidence. No progress has been made since, and the complainants consider the case “blocked”. They hope that the recent appointment of a new head of the NCP will handle the case more effectively than his predecessors.",
+     "defendant": "Grupo Votorantim",
+     "company_in_violation": "CBA",
+     "other_companies": [
+      "Alcoa Alumínios S.A"
+     ],
+     "complainants": [
+      "Land of Rights",
+      "Movement of Populations Affected by Dams"
+     ],
+     "affected": [
+      "Communities",
+      "Related complaints",
+      "MAB and Terra de Direitos vs Alcoa Alumínios"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2005,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In September 2005, the Brazilian NCP accepted the case and held a meeting with the complainants."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The companies are majority shareholders in Baesa consortium, the company responsible for the construction."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "anvemca-vs-general-motors-do-brasil",
+   "subtitle": "Harming activities of General Motors do Brasil",
+   "countries": [
+    "Brazil"
+   ],
+   "year_filed": 2006,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "anvemca-vs-general-motors-do-brasil"
+   ],
+   "respondents": [
+    "General Motors do Brasil"
+   ],
+   "contact_points": [
+    "NCP Brazil"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": [
+    "guaraquecaba-carbon-reserves"
+   ],
+   "leads": [
+    {
+     "slug": "anvemca-vs-general-motors-do-brasil",
+     "url": "https://oecdwatch.org/complaint/anvemca-vs-general-motors-do-brasil/",
+     "title": "ANVEMCA vs. General Motors do Brasil",
+     "subtitle": "Harming activities of General Motors do Brasil",
+     "filed": "4 July 2006",
+     "countries": [
+      "Brazil"
+     ],
+     "status": "Rejected",
+     "sector": "Manufacturing",
+     "ncp": "NCP Brazil",
+     "allegations": "On 4 July 2006, the Brazilian NCP received a request for review by the NGO National Association of Consumers and Victims of Automaker and Automotive Dealer Companies (ANVEMCA) alleging that General Motors do Brasil had breached the disclosure, employment and industrial relations, combating bribery, bribe solicitation and extortion, and consumer interests provisions of the Guidelines in Brazil.\nOn 19 September 2006, the NCP concluded that the specific instance did not merit further consideration for the reasons outlined in their public statement.",
+     "outcome": "On 19 September 2006, the NCP concluded that the specific instance did not merit further consideration for the reasons outlined in their public statement.",
+     "defendant": "General Motors do Brasil",
+     "company_in_violation": "General Motors do Brasil",
+     "other_companies": [],
+     "complainants": [
+      "Associatio of Consumers and Victims of Automaker and Automotive Dealer Companies (ANVEMCA)"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "19 September 2006",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "r47_false_match": [
+      "guaraquecaba-carbon-reserves"
+     ],
+     "r47": "false match against guaraquecaba-carbon-reserves; still an open lead",
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 19 September 2006, the NCP concluded that the specific instance did not merit further consideration for the reasons outlined in their public statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 4 July 2006, the Brazilian NCP received a request for review by the NGO National Association of Consumers and Victims of Automaker and Automotive Dealer Companies (ANVEMCA) alleging that General Motors do Brasil had breached the disclosure, employment and industrial relations, combating bribery, bribe solicitation and extortion, and consumer interests provisions of the Guidelines in Brazil."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 19 September 2006, the NCP concluded that the specific instance did not merit further consideration for the reasons outlined in their public statement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:somalia-accountability-transparency-organization-vs-bavarian-state-mint-et-al",
+   "subtitle": "Unauthorised production and marketing of gold and silver bullion coins as legal tender of the Republic of Somalia",
+   "countries": [
+    "Somalia"
+   ],
+   "year_filed": 2025,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 3,
+   "these_leads_are_one_event": [
+    "somalia-accountability-transparency-organization-vs-bavarian-state-mint-et-al",
+    "somalia-accountability-transparency-organization-vs-emporium-hamburg-et-al",
+    "somalia-accountability-transparency-organization-vs-heimerle-meule-et-al"
+   ],
+   "respondents": [
+    "Bavarian State Mint",
+    "Emporium Hamburg Münzhandelsgesellschaft mbH",
+    "Heimerle + Meule GmbH"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "somalia-accountability-transparency-organization-vs-bavarian-state-mint-et-al",
+     "url": "https://oecdwatch.org/complaint/somalia-accountability-transparency-organization-vs-bavarian-state-mint-et-al/",
+     "title": "Somalia Accountability & Transparency Organization vs. Bavarian State Mint et al.",
+     "subtitle": "Unauthorised production and marketing of gold and silver bullion coins as legal tender of the Republic of Somalia",
+     "filed": "17 July 2025",
+     "countries": [
+      "Somalia"
+     ],
+     "status": "Filed",
+     "sector": "Other",
+     "ncp": "NCP Germany",
+     "allegations": "On 17 July 2025, the Somalia Accountability & Transparency Organization filed complaints against the Bavarian State Mint, Emporium Hamburg Münzhandelsgesellschaft mbH, and Heimerle + Meule GmbH to the German NCP. The complainant alleges that since 2004, hundreds of millions of Euros worth of gold, silver, and other coins, including the popular gold and silver Elephant and Leopard bullion coins, have been produced and marketed by the Bavarian State Mint and its partners as legal tender of the Republic of Somalia without proper authority. The complaint focuses on Chapter VII of the OECD Guidelines (Combating Bribery and Other Forms of Corruption). Among other things, the complainants seek transparency by the respondent companies and restitution of the profits from the coinage program.",
+     "outcome": "",
+     "defendant": "Bavarian State Mint",
+     "company_in_violation": "Bavarian State Mint",
+     "other_companies": [
+      "Emporium Hamburg Münzhandelsgesellschaft mbH",
+      "Heimerle + Meule GmbH"
+     ],
+     "complainants": [
+      "Somalia Accountability & Transparency Organization"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Somalia Accountability & Transparency Organization vs. Heimerle + Meule et al.",
+      "Somalia Accountability & Transparency Organization vs. Emporium Hamburg et al."
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 17 July 2025, the Somalia Accountability & Transparency Organization filed complaints against the Bavarian State Mint, Emporium Hamburg Münzhandelsgesellschaft mbH, and Heimerle + Meule GmbH to the German NCP."
+      }
+     ]
+    },
+    {
+     "slug": "somalia-accountability-transparency-organization-vs-emporium-hamburg-et-al",
+     "url": "https://oecdwatch.org/complaint/somalia-accountability-transparency-organization-vs-emporium-hamburg-et-al/",
+     "title": "Somalia Accountability & Transparency Organization vs. Emporium Hamburg et al.",
+     "subtitle": "Unauthorised production and marketing of gold and silver bullion coins as legal tender of the Republic of Somalia",
+     "filed": "17 July 2025",
+     "countries": [
+      "Somalia"
+     ],
+     "status": "Filed",
+     "sector": "Other",
+     "ncp": "NCP Germany",
+     "allegations": "On 17 July 2025, the Somalia Accountability & Transparency Organization filed complaints against the Bavarian State Mint, Emporium Hamburg Münzhandelsgesellschaft mbH, and Heimerle + Meule GmbH to the German NCP. The complainant alleges that since 2004, hundreds of millions of Euros worth of gold, silver, and other coins, including the popular gold and silver Elephant and Leopard bullion coins, have been produced and marketed by the Bavarian State Mint and its partners as legal tender of the Republic of Somalia without proper authority. The complaint focuses on Chapter VII of the OECD Guidelines (Combating Bribery and Other Forms of Corruption). Among other things, the complainants seek transparency by the respondent companies and restitution of the profits from the coinage program.",
+     "outcome": "",
+     "defendant": "Emporium Hamburg Münzhandelsgesellschaft mbH",
+     "company_in_violation": "Emporium Hamburg Münzhandelsgesellschaft mbH",
+     "other_companies": [
+      "Bavarian State Mint",
+      "Heimerle + Meule GmbH"
+     ],
+     "complainants": [
+      "Somalia Accountability & Transparency Organization"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Somalia Accountability & Transparency Organization vs. Heimerle + Meule et al.",
+      "Somalia Accountability & Transparency Organization vs. Bavarian State Mint et al."
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 17 July 2025, the Somalia Accountability & Transparency Organization filed complaints against the Bavarian State Mint, Emporium Hamburg Münzhandelsgesellschaft mbH, and Heimerle + Meule GmbH to the German NCP."
+      }
+     ]
+    },
+    {
+     "slug": "somalia-accountability-transparency-organization-vs-heimerle-meule-et-al",
+     "url": "https://oecdwatch.org/complaint/somalia-accountability-transparency-organization-vs-heimerle-meule-et-al/",
+     "title": "Somalia Accountability & Transparency Organization vs. Heimerle + Meule et al.",
+     "subtitle": "Unauthorised production and marketing of gold and silver bullion coins as legal tender of the Republic of Somalia",
+     "filed": "17 July 2025",
+     "countries": [
+      "Somalia"
+     ],
+     "status": "Filed",
+     "sector": "Other",
+     "ncp": "NCP Germany",
+     "allegations": "On 17 July 2025, the Somalia Accountability & Transparency Organization filed complaints against the Bavarian State Mint, Emporium Hamburg Münzhandelsgesellschaft mbH, and Heimerle + Meule GmbH to the German NCP. The complainant alleges that since 2004, hundreds of millions of Euros worth of gold, silver, and other coins, including the popular gold and silver Elephant and Leopard bullion coins, have been produced and marketed by the Bavarian State Mint and its partners as legal tender of the Republic of Somalia without proper authority. The complaint focuses on Chapter VII of the OECD Guidelines (Combating Bribery and Other Forms of Corruption). Among other things, the complainants seek transparency by the respondent companies and restitution of the profits from the coinage program.",
+     "outcome": "",
+     "defendant": "Heimerle + Meule GmbH",
+     "company_in_violation": "Heimerle + Meule GmbH",
+     "other_companies": [
+      "Bavarian State Mint",
+      "Emporium Hamburg Münzhandelsgesellschaft mbH"
+     ],
+     "complainants": [
+      "Somalia Accountability & Transparency Organization"
+     ],
+     "affected": [
+      "Public",
+      "Related complaints",
+      "Somalia Accountability & Transparency Organization vs. Emporium Hamburg et al.",
+      "Somalia Accountability & Transparency Organization vs. Bavarian State Mint et al."
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 17 July 2025, the Somalia Accountability & Transparency Organization filed complaints against the Bavarian State Mint, Emporium Hamburg Münzhandelsgesellschaft mbH, and Heimerle + Meule GmbH to the German NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "group-of-individuals-vs-us-mne-operating-in-israel",
+   "subtitle": "Oversea gas mining land facilities in Israel",
+   "countries": [
+    "Israel"
+   ],
+   "year_filed": 2010,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "group-of-individuals-vs-us-mne-operating-in-israel"
+   ],
+   "respondents": [
+    "US mining and quarrying MNE in Israel"
+   ],
+   "contact_points": [
+    "NCP Israel"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "group-of-individuals-vs-us-mne-operating-in-israel",
+     "url": "https://oecdwatch.org/complaint/group-of-individuals-vs-us-mne-operating-in-israel/",
+     "title": "Group of individuals vs. US MNE operating in Israel",
+     "subtitle": "Oversea gas mining land facilities in Israel",
+     "filed": "28 May 2010",
+     "countries": [
+      "Israel"
+     ],
+     "status": "Withdrawn",
+     "sector": "Energy",
+     "ncp": "NCP Israel",
+     "allegations": "In May 2010, the Israeli NCP received a request for review by a group of individuals alleging that a US multinational enterprise operating in Israel, in collaboration with Israeli companies, had breached the environment provisions of the Guidelines with a large project in the energy sector.",
+     "outcome": "There was a change in circumstances while the NCP was undertaking the initial assessment of the specific instance which rendered the request for review irrelevant. The specific instance was concluded at the individuals’ request.",
+     "defendant": "US mining and quarrying multinational enterprise operating in Israel",
+     "company_in_violation": "US mining and quarrying MNE in Israel",
+     "other_companies": [],
+     "complainants": [
+      "Several individuals"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "28 May 2010",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2010,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 1,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "There was a change in circumstances while the NCP was undertaking the initial assessment of the specific instance which rendered the request for review irrelevant."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In May 2010, the Israeli NCP received a request for review by a group of individuals alleging that a US multinational enterprise operating in Israel, in collaboration with Israeli companies, had breached the environment provisions of the Guidelines with a large project in the energy sector."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "wakker-dier-vs-vion-food-group-n-v",
+   "subtitle": "Welfare of pigs in Vion Food Group’s meat supply chain",
+   "countries": [
+    "Netherlands, the"
+   ],
+   "year_filed": 2025,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "wakker-dier-vs-vion-food-group-n-v"
+   ],
+   "respondents": [
+    "Vion Food Group N.V."
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "wakker-dier-vs-vion-food-group-n-v",
+     "url": "https://oecdwatch.org/complaint/wakker-dier-vs-vion-food-group-n-v/",
+     "title": "Wakker Dier vs. Vion Food Group N.V.",
+     "subtitle": "Welfare of pigs in Vion Food Group’s meat supply chain",
+     "filed": "21 July 2025",
+     "countries": [
+      "Netherlands, the"
+     ],
+     "status": "Under review",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP Netherlands",
+     "allegations": "On 21 July 2025, Stichting Wakker Dier filed the first ever animal welfare-focused complaint against Vion Food Group N.V. to the Dutch NCP. The complainant alleges that Vion is violating Chapters II (General Policies), III (Disclosure), and VI (Environment) of the OECD Guidelines by failing to identify, analyse, and address the adverse effects that Vion and its partners’ operations are having on the welfare of pigs in the meat supply chain. They focus on the negative impacts of mixing pigs that are unfamiliar with each other during transport, overcrowded livestock lorries and waiting areas in slaughterhouses, and high concentrations of ammonia in pig pens.\nThe complainant is seeking an agreement whereby any future negative effects on the welfare of pigs in the meat supply chain can be prevented.\nResponsible business standards on animal welfare were incorporated into the OECD Guidelines in the 2023 update of the Guidelines. More information on animal welfare in the Guidelines is available on\nOECD Watch’s website\n.",
+     "outcome": "On 7 January 2026, the Dutch NCP published its initial assessment accepting the complaint and offering its good offices to the parties.",
+     "defendant": "Vion Food Group N.V.",
+     "company_in_violation": "Vion Food Group N.V.",
+     "other_companies": [],
+     "complainants": [
+      "Wakker Dier"
+     ],
+     "affected": [],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 7 January 2026, the Dutch NCP published its initial assessment accepting the complaint and offering its good offices to the parties."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 July 2025, Stichting Wakker Dier filed the first ever animal welfare-focused complaint against Vion Food Group N.V. to the Dutch NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant alleges that Vion is violating Chapters II (General Policies), III (Disclosure), and VI (Environment) of the OECD Guidelines by failing to identify, analyse, and address the adverse effects that Vion and its partners’ operations are having on the welfare of pigs in the meat supply chain."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant is seeking an agreement whereby any future negative effects on the welfare of pigs in the meat supply chain can be prevented."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "uk-ngo-vs-luxembourg-information-communication-mne",
+   "subtitle": "HR violations Yemen via satellite services to US",
+   "countries": [
+    "Yemen"
+   ],
+   "year_filed": 2015,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "uk-ngo-vs-luxembourg-information-communication-mne"
+   ],
+   "respondents": [
+    "Information and communication MNE"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "uk-ngo-vs-luxembourg-information-communication-mne",
+     "url": "https://oecdwatch.org/complaint/uk-ngo-vs-luxembourg-information-communication-mne/",
+     "title": "UK NGO vs Luxembourg Information & Communication MNE",
+     "subtitle": "HR violations Yemen via satellite services to US",
+     "filed": "13 January 2015",
+     "countries": [
+      "Yemen"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Germany",
+     "allegations": "In January 2015 the German NCP received a request for review from an NGO alleging that a multinational enterprise had breached the human rights provisions of the Guidelines. More specifically the allegations relate to support services provided by the multinational enterprise to the US military service, which allegedly breached the human rights of persons affected by their military operations in Yemen.",
+     "outcome": "In undertaking an initial assessment of the specific instance, the NCP examined whether it was the competent NCP to deal with the NGO’s request according to the implementation procedures of the OECD Guidelines.\nDue to the fact that the company was incorporated in Luxembourg and its main operations centre for satellite operations is located in the US, any issues relating to general due diligence would therefore have to be dealt from there. No assertion has been made that the company’s actions have had any adverse impacts in Germany and no sufficient assertion exists that the company itself conducts related activities in Germany.\nOn these grounds the NCP has not accepted to consider this specific instance further and issued a final statement concluding the specific instance. As the specific instance did not proceed beyond the initial assessment stage, the names of the parties have not been made public.",
+     "defendant": "Information and Communication MNE incorporated in Luxembourg",
+     "company_in_violation": "Information and communication MNE",
+     "other_companies": [],
+     "complainants": [
+      "Unknown NGO"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America",
+      "NCP Luxembourg"
+     ],
+     "concluded": "11 May 2015",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2015,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "In undertaking an initial assessment of the specific instance, the NCP examined whether it was the competent NCP to deal with the NGO’s request according to the implementation procedures of the OECD Guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On these grounds the NCP has not accepted to consider this specific instance further and issued a final statement concluding the specific instance."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "As the specific instance did not proceed beyond the initial assessment stage, the names of the parties have not been made public."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In January 2015 the German NCP received a request for review from an NGO alleging that a multinational enterprise had breached the human rights provisions of the Guidelines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "saami-council-vs-kfw-ipex-bank",
+   "subtitle": "German KfW IPEX-Bank’s financing of controversial wind farm",
+   "countries": [
+    "Sweden"
+   ],
+   "year_filed": 2010,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "saami-council-vs-kfw-ipex-bank"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "saami-council-vs-kfw-ipex-bank",
+     "url": "https://oecdwatch.org/complaint/saami-council-vs-kfw-ipex-bank/",
+     "title": "Saami Council vs. KfW IPEX-Bank",
+     "subtitle": "German KfW IPEX-Bank’s financing of controversial wind farm",
+     "filed": "16 April 2010",
+     "countries": [
+      "Sweden"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Germany",
+     "allegations": "The Saami Council filed a complaint against Germany-based KfW IPEX-Bank for financing the world’s largest land-based wind power park, Markbygden, where the Saami community of Ostra Kikkejaur herd their reindeer during the winter.\nThe Swedish government has granted planning permission for Markbygden even though the community has not agreed to the massive project, which is slated to consist of over 1,000 wind turbines, an 800km road, and extensive surrounding infrastructure. According to the complaint, the project could threaten their traditional way of life and also result in forced relocations and a loss of cultural identity.\nThe complaint alleges that KfW IPEX-Banks investment in the project is not consistent with the banks commitment to human rights, indigenous peoples rights, and environmental sustainability. The Saami Councils requests for a direct meeting with KfW IPEX-Bank have been declined by the bank.",
+     "outcome": "The complaint was filed with the German NCP in April 2010. The following month, the complainants were informed by the Swedish NCP that it would handle the complaint despite the fact that the Swedish government is partly sponsoring the project and has granted permission for the wind power park, which the complainants see as a conflict of interest.\nIn June 2010, the Swedish NCP informed the complainants their complaint did not merit further examination as a specific instance. To date, requests by the Saami Council for a meeting with KfW IPEX-Bank have been declined.",
+     "defendant": "KfW IPEX-Bank",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Saami Council"
+     ],
+     "affected": [
+      "Communities",
+      "Indigenous",
+      "Other NCP's where the complaint was filed",
+      "NCP Sweden"
+     ],
+     "concluded": "1 June 2010",
+     "harm_flags": [
+      "displaced",
+      "indigenous"
+     ],
+     "severe_flags": [
+      "displaced"
+     ],
+     "year_filed": 2010,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [
+      "topolobampo-ammonia-gpo-kfw"
+     ],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint was filed with the German NCP in April 2010."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In June 2010, the Swedish NCP informed the complainants their complaint did not merit further examination as a specific instance."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "To date, requests by the Saami Council for a meeting with KfW IPEX-Bank have been declined."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The Saami Council filed a complaint against Germany-based KfW IPEX-Bank for financing the world’s largest land-based wind power park, Markbygden, where the Saami community of Ostra Kikkejaur herd their reindeer during the winter."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that KfW IPEX-Banks investment in the project is not consistent with the banks commitment to human rights, indigenous peoples rights, and environmental sustainability."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Saami Councils requests for a direct meeting with KfW IPEX-Bank have been declined by the bank."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "belgian-minister-of-enterprises-vs-brinks-group",
+   "subtitle": "Breaching several provisions by BRINK’s group in Belgium",
+   "countries": [
+    "Belgium"
+   ],
+   "year_filed": 2010,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "belgian-minister-of-enterprises-vs-brinks-group"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Belgium"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "belgian-minister-of-enterprises-vs-brinks-group",
+     "url": "https://oecdwatch.org/complaint/belgian-minister-of-enterprises-vs-brinks-group/",
+     "title": "Belgian Minister of Enterprises vs. BRINK’s group",
+     "subtitle": "Breaching several provisions by BRINK’s group in Belgium",
+     "filed": "30 November 2010",
+     "countries": [
+      "Belgium"
+     ],
+     "status": "Agreement",
+     "sector": "Security & Defense",
+     "ncp": "NCP Belgium",
+     "allegations": "In November 2010 the Belgian NCP received a request for review by the Belgian Minister of Enterprises who alleged that BRINK’s group in Belgium may have breached the general policies, disclosure, and employment and industrial relations provisions of the Guidelines.\nAfter meeting several times with representatives from the company the NCP concluded the specific instance inciting the BRINK’s group to actively promote respect of the Guidelines and ensure that all its companies abide by them.",
+     "outcome": "After meeting several times with representatives from the company the NCP concluded the specific instance inciting the BRINK’s group to actively promote respect of the Guidelines and ensure that all its companies abide by them.",
+     "defendant": "BRINK'S group",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Belgian Minister for Enterprises, Mr. Vincent Van Quickenborne"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2010,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "After meeting several times with representatives from the company the NCP concluded the specific instance inciting the BRINK’s group to actively promote respect of the Guidelines and ensure that all its companies abide by them."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In November 2010 the Belgian NCP received a request for review by the Belgian Minister of Enterprises who alleged that BRINK’s group in Belgium may have breached the general policies, disclosure, and employment and industrial relations provisions of the Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "After meeting several times with representatives from the company the NCP concluded the specific instance inciting the BRINK’s group to actively promote respect of the Guidelines and ensure that all its companies abide by them."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-in-zentral-und-osteuropa-and-fridays-for-future-austria-vs-omv-aktiengesellschaft",
+   "subtitle": "OMV’s investments in fossil fuel infrastructure",
+   "countries": [
+    "Austria",
+    "Norway",
+    "Romania",
+    "United Arab Emirates"
+   ],
+   "year_filed": 2024,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-in-zentral-und-osteuropa-and-fridays-for-future-austria-vs-omv-aktiengesellschaft"
+   ],
+   "respondents": [
+    "OMV Aktiengesellschaft"
+   ],
+   "contact_points": [
+    "NCP Austria"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-in-zentral-und-osteuropa-and-fridays-for-future-austria-vs-omv-aktiengesellschaft",
+     "url": "https://oecdwatch.org/complaint/greenpeace-in-zentral-und-osteuropa-and-fridays-for-future-austria-vs-omv-aktiengesellschaft/",
+     "title": "Greenpeace in Zentral- und Osteuropa and Fridays for Future Austria vs. OMV Aktiengesellschaft",
+     "subtitle": "OMV’s investments in fossil fuel infrastructure",
+     "filed": "21 May 2024",
+     "countries": [
+      "United Arab Emirates",
+      "Norway",
+      "Romania",
+      "Austria"
+     ],
+     "status": "Filed",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Austria",
+     "allegations": "On 21 May 2024, Greenpeace in Zentral- und Osteuropa (Greenpeace Central and Eastern Europe) and Fridays for Future Österreich (Fridays for Future Austria) filed a complaint to the Austrian NCP against natural gas company OMV Aktiengesellschaft. The complaint concerns OMV’s investments in fossil fuel infrastructure in Austria, Norway, Romania, and the UAE. They allege that OMV is not complying with Chapter VI (Environment) of the OECD Guidelines, specifically paragraph 1b, which sets out that companies are responsible for establishing and maintaining an environmental management system, including carrying out risk-based due diligence for adverse environmental impacts, including through measurable objectives, targets, and strategies that are science-based, consistent with national policies and international commitments, and informed by best practice. They allege that OMV’s expansion of its gas business and investment in gas exploration does not proactively avoid adverse environmental impacts.\nThe complainants provide the example of OMV’s planned Neptun Deep project, a joint venture involving OMV’s Romanian subsidiary OMV Petrom and Romanian state-owned Romgaz, located off the Romanian coast, which is intended to make Romania the largest fossil gas producer in the EU. They criticise the assessment of the project’s carbon footprint and the risk of endangering biodiversity in the Black Sea.\nThe complainants call on OMV to stop all new fossil fuel exploration and development projects, including Neptun Deep.",
+     "outcome": "",
+     "defendant": "OMV Aktiengesellschaft",
+     "company_in_violation": "OMV Aktiengesellschaft",
+     "other_companies": [],
+     "complainants": [
+      "Fridays for Future Österreich",
+      "Greenpeace in Zentral- und Osteuropa"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 May 2024, Greenpeace in Zentral- und Osteuropa (Greenpeace Central and Eastern Europe) and Fridays for Future Österreich (Fridays for Future Austria) filed a complaint to the Austrian NCP against natural gas company OMV Aktiengesellschaft."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns OMV’s investments in fossil fuel infrastructure in Austria, Norway, Romania, and the UAE."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "They allege that OMV’s expansion of its gas business and investment in gas exploration does not proactively avoid adverse environmental impacts."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants provide the example of OMV’s planned Neptun Deep project, a joint venture involving OMV’s Romanian subsidiary OMV Petrom and Romanian state-owned Romgaz, located off the Romanian coast, which is intended to make Romania the largest fossil gas producer in the EU."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

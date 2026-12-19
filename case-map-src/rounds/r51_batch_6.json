@@ -1,0 +1,1294 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 6,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 9,
+ "leads": 14,
+ "countries": [
+  "Chile",
+  "Ecuador",
+  "Italy",
+  "Liberia",
+  "Luxembourg",
+  "New Zealand"
+ ],
+ "event_list": [
+  {
+   "event_key": "cluster:wecan-vs-earthquake-commission-eqc",
+   "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+   "countries": [
+    "New Zealand"
+   ],
+   "year_filed": 2013,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 6,
+   "these_leads_are_one_event": [
+    "wecan-vs-earthquake-commission-eqc",
+    "wecan-vs-fletcher-construction-company-limited",
+    "wecan-vs-iag-new-zealand-limited",
+    "wecan-vs-southern-response",
+    "wecan-vs-tower-insurance",
+    "wecan-vs-vero-insurance-new-zealand-limited"
+   ],
+   "respondents": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "contact_points": [
+    "NCP New Zealand"
+   ],
+   "statuses": [
+    "No resolution",
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "wecan-vs-earthquake-commission-eqc",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-earthquake-commission-eqc/",
+     "title": "WeCAN vs. Earthquake Commission (EQC)",
+     "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+     "filed": "11 November 2013",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.\nMultiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights. Multiple complainants have also alleged that Fletcher Construction has not started repairs, not completed repairs, or has inadequately repaired earthquake-damaged homes and has thus violated their rights to health and adequate housing as well.",
+     "outcome": "The NZ NCP rejected the complaint against the Earthquake Commission, Southern Response, and NZ Permanent Trustees as it considers that they are not multinational enterprises. The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines.\nEight complaints were filed by WeCAN to the New Zealand NCP between 2013 and 2015. All of these cases ended for various reasons in 2015 and 2016, but were not officially concluded until 2024 upon publishing of final statements. The delays were due to administrative error by the NCP.",
+     "defendant": "Earthquake Commission (Eqc)",
+     "company_in_violation": "",
+     "other_companies": [
+      "Southern Response"
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024, Related complaints, WeCAN vs. Vero Insurance New Zealand Limited, WeCAN vs. Fletcher Construction Company Limited, WeCAN vs. Southern Response, WeCAN vs. Tower Insurance, WeCAN vs. IAG New Zealand Limited",
+     "harm_flags": [
+      "killed",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NZ NCP rejected the complaint against the Earthquake Commission, Southern Response, and NZ Permanent Trustees as it considers that they are not multinational enterprises."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Multiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights."
+      }
+     ]
+    },
+    {
+     "slug": "wecan-vs-fletcher-construction-company-limited",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-fletcher-construction-company-limited/",
+     "title": "WeCAN vs. Fletcher Construction Company Limited",
+     "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+     "filed": "11 November 2013",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.\nMultiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights. Multiple complainants have also alleged that Fletcher Construction has not started repairs, not completed repairs, or has inadequately repaired earthquake-damaged homes and has thus violated their rights to health and adequate housing as well.",
+     "outcome": "The NZ NCP accepted the case and it is currently pending.",
+     "defendant": "Fletcher Construction Company Limited",
+     "company_in_violation": "",
+     "other_companies": [
+      "IAG New Zealand Limited",
+      "Southern Response",
+      "Vero Insurance New Zealand Limited",
+      "Earthquake Commission (Eqc)",
+      "Tower Insurance Limited"
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024, Related complaints, WeCAN vs. Vero Insurance New Zealand Limited, WeCAN vs. Earthquake Commission (EQC), WeCAN vs. Southern Response, WeCAN vs. Tower Insurance, WeCAN vs. IAG New Zealand Limited",
+     "harm_flags": [
+      "killed",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NZ NCP accepted the case and it is currently pending."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Multiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights."
+      }
+     ]
+    },
+    {
+     "slug": "wecan-vs-iag-new-zealand-limited",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-iag-new-zealand-limited/",
+     "title": "WeCAN vs. IAG New Zealand Limited",
+     "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+     "filed": "11 November 2013",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.\nMultiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights. Multiple complainants have also alleged that Fletcher Construction has not started repairs, not completed repairs, or has inadequately repaired earthquake-damaged homes and has thus violated their rights to health and adequate housing as well.",
+     "outcome": "The NZ NCP accepts the complaint and case is currently pending.\nEight complaints were filed by WeCAN to the New Zealand NCP between 2013 and 2015. All of these cases ended for various reasons in 2015 and 2016, but were not officially concluded until 2024 upon publishing of final statements. The delays were due to administrative error by the NCP.",
+     "defendant": "IAG New Zealand Limited",
+     "company_in_violation": "",
+     "other_companies": [
+      "Fletcher Construction Company Limited",
+      "Vero Insurance New Zealand Limited",
+      "Tower Insurance Limited"
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024, Related complaints, WeCAN vs. Vero Insurance New Zealand Limited, WeCAN vs. Earthquake Commission (EQC), WeCAN vs. Fletcher Construction Company Limited, WeCAN vs. Southern Response, WeCAN vs. Tower Insurance",
+     "harm_flags": [
+      "killed",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NZ NCP accepts the complaint and case is currently pending."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Multiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights."
+      }
+     ]
+    },
+    {
+     "slug": "wecan-vs-southern-response",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-southern-response/",
+     "title": "WeCAN vs. Southern Response",
+     "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+     "filed": "11 November 2013",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.\nMultiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights. Multiple complainants have also alleged that Fletcher Construction has not started repairs, not completed repairs, or has inadequately repaired earthquake-damaged homes and has thus violated their rights to health and adequate housing as well.",
+     "outcome": "The NZ NCP rejected the complaint against the Earthquake Commission, Southern Response, and NZ Permanent Trustees as it considers that they are not multinational enterprises. The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines.\nEight complaints were filed by WeCAN to the New Zealand NCP between 2013 and 2015. All of these cases ended for various reasons in 2015 and 2016, but were not officially concluded until 2024 upon publishing of final statements. The delays were due to administrative error by the NCP.",
+     "defendant": "Southern Response",
+     "company_in_violation": "",
+     "other_companies": [
+      "IAG New Zealand Limited",
+      "Fletcher Construction Company Limited",
+      "Vero Insurance New Zealand Limited",
+      "Earthquake Commission (Eqc)",
+      "Tower Insurance Limited"
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024, Related complaints, WeCAN vs. Vero Insurance New Zealand Limited, WeCAN vs. Earthquake Commission (EQC), WeCAN vs. Fletcher Construction Company Limited, WeCAN vs. Tower Insurance, WeCAN vs. IAG New Zealand Limited",
+     "harm_flags": [
+      "killed",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NZ NCP rejected the complaint against the Earthquake Commission, Southern Response, and NZ Permanent Trustees as it considers that they are not multinational enterprises."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Multiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights."
+      }
+     ]
+    },
+    {
+     "slug": "wecan-vs-tower-insurance",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-tower-insurance/",
+     "title": "WeCAN vs. Tower Insurance",
+     "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+     "filed": "11 November 2013",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.\nMultiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights. Multiple complainants have also alleged that Fletcher Construction has not started repairs, not completed repairs, or has inadequately repaired earthquake-damaged homes and has thus violated their rights to health and adequate housing as well.",
+     "outcome": "The NZ NCP rejected the complaint against the Earthquake Commission and Southern Response as it considers that they are not multinational enterprises. The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines.\nIn December 2014, the NCP completed its initial assessment and accepted the case against Arrow. The NCP has requested additional documentation to substantiate the allegations in the other cases before proceeding with the initial assessment. The complainants are currently compiling the requested evidence.\nEight complaints were filed by WeCAN to the New Zealand NCP between 2013 and 2015. All of these cases ended for various reasons in 2015 and 2016, but were not officially concluded until 2024 upon publishing of final statements. The delays were due to administrative error by the NCP.",
+     "defendant": "Tower Insurance Limited",
+     "company_in_violation": "",
+     "other_companies": [
+      "IAG New Zealand Limited",
+      "Fletcher Construction Company Limited",
+      "Vero Insurance New Zealand Limited"
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024, Related complaints, WeCAN vs. Vero Insurance New Zealand Limited, WeCAN vs. Earthquake Commission (EQC), WeCAN vs. Fletcher Construction Company Limited, WeCAN vs. Southern Response, WeCAN vs. IAG New Zealand Limited",
+     "harm_flags": [
+      "killed",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NZ NCP rejected the complaint against the Earthquake Commission and Southern Response as it considers that they are not multinational enterprises."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In December 2014, the NCP completed its initial assessment and accepted the case against Arrow."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP has requested additional documentation to substantiate the allegations in the other cases before proceeding with the initial assessment."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Multiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights."
+      }
+     ]
+    },
+    {
+     "slug": "wecan-vs-vero-insurance-new-zealand-limited",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-vero-insurance-new-zealand-limited/",
+     "title": "WeCAN vs. Vero Insurance New Zealand Limited",
+     "subtitle": "Damaged homes after 2011 earthquakes in New-Zealand",
+     "filed": "11 November 2013",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.\nMultiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights. Multiple complainants have also alleged that Fletcher Construction has not started repairs, not completed repairs, or has inadequately repaired earthquake-damaged homes and has thus violated their rights to health and adequate housing as well.",
+     "outcome": "The NZ NCP rejected the complaint against the Earthquake Commission and Southern Response as it considers that they are not multinational enterprises. The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines.\nIn December 2014, the NCP completed its initial assessment and accepted the case against Arrow. The NCP has requested additional documentation to substantiate the allegations in the other cases before proceeding with the initial assessment. The complainants are currently compiling the requested evidence.",
+     "defendant": "Vero Insurance New Zealand Limited",
+     "company_in_violation": "",
+     "other_companies": [
+      "Tower Insurance Limited",
+      "IAG New Zealand Limited",
+      "Fletcher Construction Company Limited"
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024, Related complaints, WeCAN vs. Earthquake Commission (EQC), WeCAN vs. Fletcher Construction Company Limited, WeCAN vs. Southern Response, WeCAN vs. Tower Insurance, WeCAN vs. IAG New Zealand Limited",
+     "harm_flags": [
+      "killed",
+      "violence",
+      "water"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NZ NCP rejected the complaint against the Earthquake Commission and Southern Response as it considers that they are not multinational enterprises."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In December 2014, the NCP completed its initial assessment and accepted the case against Arrow."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP has requested additional documentation to substantiate the allegations in the other cases before proceeding with the initial assessment."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Multiple complainants have alleged that the Earthquake Commission, Southern Response, IAG New Zealand, Tower Insurance, and Vero Insurances failure to resolve insurance claims more than three years after the earthquakes has violated their rights to health and adequate housing in accordance with the International Covenant on Economic, Social, and Cultural Rights."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "wecan-vs-arrow-international",
+   "subtitle": "Damaged homes after 2010 and 2011 earthquakes in New-Zealand",
+   "countries": [
+    "New Zealand"
+   ],
+   "year_filed": 2014,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "wecan-vs-arrow-international"
+   ],
+   "respondents": [
+    "Arrow International Group Limited"
+   ],
+   "contact_points": [
+    "NCP New Zealand"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "wecan-vs-arrow-international",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-arrow-international/",
+     "title": "WeCAN vs. Arrow International",
+     "subtitle": "Damaged homes after 2010 and 2011 earthquakes in New-Zealand",
+     "filed": "17 June 2014",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP New Zealand",
+     "allegations": "Commencing 4 September 2010, 4 major earthquakes, along with an estimated 13,000 aftershocks, have had a devastating impact on the people of Canterbury region, including New Zealands second largest city, Christchurch. The earthquake resulted in 185 deaths and injured 11,432 with total estimated rebuilding costs equivalent to 20% of New Zealands GDP.\nThe complaint concerns the adequacy of the ongoing repair of homes damaged in the 2010 and 2011 Canterbury earthquakes. Inadequate, incomplete, or non-started house repairs has meant for many people, a 4thrd winter living in a broken home, in a sub alpine climate, and with consequential negative physical and mental health outcomes.\nThe complainant alleges that the above company have not followed the OECD Guidelines for multinationals, and in consequence, have caused or exacerbated peoples physical and mental health, and housing situation, in violation of their Human Rights.",
+     "outcome": "The New Zealand NCP accepted the complaint and offered its good offices to help the parties resolve the issues.\nAs a result of the complaint, Arrow International published an External Social Responsibility Policy and committed to undertake due diligence to monitor the human rights impacts of their business activities.\nEight complaints were filed by WeCAN to the New Zealand NCP between 2013 and 2015. All of these cases ended for various reasons in 2015 and 2016, but were not officially concluded until 2024 upon publishing of final statements. The delays were due to administrative error by the NCP.",
+     "defendant": "Arrow International Group Limited",
+     "company_in_violation": "Arrow International Group Limited",
+     "other_companies": [],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024",
+     "harm_flags": [
+      "killed",
+      "violence"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2014,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The New Zealand NCP accepted the complaint and offered its good offices to help the parties resolve the issues."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Commencing 4 September 2010, 4 major earthquakes, along with an estimated 13,000 aftershocks, have had a devastating impact on the people of Canterbury region, including New Zealands second largest city, Christchurch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "wecan-vs-southern-response-nz-permanent-trustees-ltd",
+   "subtitle": "Insurance after 2010 and 2011 earthquakes in New Zealand",
+   "countries": [
+    "New Zealand"
+   ],
+   "year_filed": 2015,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "wecan-vs-southern-response-nz-permanent-trustees-ltd"
+   ],
+   "respondents": [
+    "Allied Mutual Insurance"
+   ],
+   "contact_points": [
+    "NCP New Zealand"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "wecan-vs-southern-response-nz-permanent-trustees-ltd",
+     "url": "https://oecdwatch.org/complaint/wecan-vs-southern-response-nz-permanent-trustees-ltd/",
+     "title": "WeCan vs NZ Permanent Trustees Ltd.",
+     "subtitle": "Insurance after 2010 and 2011 earthquakes in New Zealand",
+     "filed": "15 June 2015",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "Rejected",
+     "sector": "Financial",
+     "ncp": "NCP New Zealand",
+     "allegations": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch. The earthquakes resulted in 185 deaths and injured 11,432 people.",
+     "outcome": "The NZ NCP rejected the complaint against the Earthquake Commission, Southern Response, and NZ Permanent Trustees as it considers that they are not multinational enterprises. The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines.\nEight complaints were filed by WeCAN to the New Zealand NCP between 2013 and 2015. All of these cases ended for various reasons in 2015 and 2016, but were not officially concluded until 2024 upon publishing of final statements. The delays were due to administrative error by the NCP.",
+     "defendant": "Southern Response",
+     "company_in_violation": "Allied Mutual Insurance",
+     "other_companies": [
+      "New Zealand Permanent Trustees Ltd."
+     ],
+     "complainants": [
+      "Wider Earthquake Community Action Network"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "10 September 2024",
+     "harm_flags": [
+      "killed",
+      "violence"
+     ],
+     "severe_flags": [
+      "killed",
+      "violence"
+     ],
+     "year_filed": 2015,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 7,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NZ NCP rejected the complaint against the Earthquake Commission, Southern Response, and NZ Permanent Trustees as it considers that they are not multinational enterprises."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants disagree with these grounds for rejection, citing the Guidelines assertion that “multinational and domestic enterprises are subject to the same expectations in respect of their conduct” under the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2010 and February 2011, four major earthquakes and an estimated 13,000 aftershocks devastated the Canterbury region, which includes New Zealands second largest city, Christchurch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "soul-vs-fletchers",
+   "subtitle": "New Zealand MNE housing activities at Ihumātao",
+   "countries": [
+    "New Zealand"
+   ],
+   "year_filed": 2018,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "soul-vs-fletchers"
+   ],
+   "respondents": [
+    "Fletchers Building Limited"
+   ],
+   "contact_points": [
+    "NCP New Zealand"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "soul-vs-fletchers",
+     "url": "https://oecdwatch.org/complaint/soul-vs-fletchers/",
+     "title": "SOUL and Ngā Kaitiaki o Ihumātao Trust vs. Fletchers Building Limited",
+     "subtitle": "New Zealand MNE housing activities at Ihumātao",
+     "filed": "18 April 2018",
+     "countries": [
+      "New Zealand"
+     ],
+     "status": "Withdrawn",
+     "sector": "Other",
+     "ncp": "NCP New Zealand",
+     "allegations": "On 18 April 2018, S\nOUL (Save Our Unique Landscape)\nand Ngā Kaitia\nki o Ihumātao Trust\n, two NGOs, submitted a specific instance against\nFletchers Building\nLimited\nat the New Zealand NCP. The complaint concerned the company’s proposed housing development plans. The complainants allege that the company’s building proposals and actions contributed to human rights impacts against indigenous peoples, including historical injustices, intergenerational trauma and the contemporary impacts of forced confiscation, landlessness and poverty of mana whenua (indigenous people (Māori)) at Ihumātao. The complainants referred to the human rights responsibilities of companies under the OECD Guidelines as well as UN human rights instruments, particularly those relating to indigenous people, namely, the UN Declaration of the Rights of Indigenous Peoples, UN Declaration on the Elimination of All Forms of Racial Discrimination, and UN International Covenant on Economic, Social and Cultural Rights.",
+     "outcome": "After reviewing the specific instance, the New Zealand NCP distributed its draft initial assessment to the parties, in which the NCP offered its good offices. However, the complainants requested the NCP pause its consideration of the case and publication of its initial assessment during their campaign opposing the housing development. The NCP did so.\nIn December 2020, the NZ government announced an agreement on the future of the land at Ihumātao. A Memorandum of Understanding signed by the Kīngitanga, the NZ government and Auckland Council set out how the parties will work together to decide the future of the land. In August 2021, the NZ NCP concluded the complaint on the basis that the Memorandum of Understanding established a process to address the issues at the heart of the specific instance.",
+     "defendant": "Fletchers Building Limited",
+     "company_in_violation": "Fletchers Building Limited",
+     "other_companies": [],
+     "complainants": [
+      "Ngā Kaitiaki o Ihumātao Trust",
+      "SOUL (Save Our Unique Landscape)"
+     ],
+     "affected": [
+      "Indigenous"
+     ],
+     "concluded": "1 August 2021",
+     "harm_flags": [
+      "indigenous",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "After reviewing the specific instance, the New Zealand NCP distributed its draft initial assessment to the parties, in which the NCP offered its good offices."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "However, the complainants requested the NCP pause its consideration of the case and publication of its initial assessment during their campaign opposing the housing development."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In December 2020, the NZ government announced an agreement on the future of the land at Ihumātao."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "In August 2021, the NZ NCP concluded the complaint on the basis that the Memorandum of Understanding established a process to address the issues at the heart of the specific instance."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 18 April 2018, S OUL (Save Our Unique Landscape) and Ngā Kaitia ki o Ihumātao Trust , two NGOs, submitted a specific instance against Fletchers Building Limited at the New Zealand NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ngo-vs-us-mne-operating-in-liberia",
+   "subtitle": "Bribery issues in Liberia",
+   "countries": [
+    "Liberia"
+   ],
+   "year_filed": 2001,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ngo-vs-us-mne-operating-in-liberia"
+   ],
+   "respondents": [
+    "US MNE operating in Liberia"
+   ],
+   "contact_points": [
+    "NCP United States of America"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ngo-vs-us-mne-operating-in-liberia",
+     "url": "https://oecdwatch.org/complaint/ngo-vs-us-mne-operating-in-liberia/",
+     "title": "NGO vs. US MNE operating in Liberia",
+     "subtitle": "Bribery issues in Liberia",
+     "filed": "5 November 2001",
+     "countries": [
+      "Liberia"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP United States of America",
+     "allegations": "In November 2011 the US NCP received a request for a review from an NGO alleging that a US multinational enterprise was breaching the general policies, disclosure, and combating bribery provisions of the Guidelines in Liberia.",
+     "outcome": "The US NCP concluded that the conduct in question was being effectively addressed through other appropriate means including implementaion of the UN Security Council Resolution 1408, and therefore concluded the specific instance.",
+     "defendant": "US MNE operating in Liberia",
+     "company_in_violation": "US MNE operating in Liberia",
+     "other_companies": [],
+     "complainants": [
+      "Unknown NGO"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "6 May 2002",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2001,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The US NCP concluded that the conduct in question was being effectively addressed through other appropriate means including implementaion of the UN Security Council Resolution 1408, and therefore concluded the specific instance."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In November 2011 the US NCP received a request for a review from an NGO alleging that a US multinational enterprise was breaching the general policies, disclosure, and combating bribery provisions of the Guidelines in Liberia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "justicia-y-reparacion-on-behalf-of-affected-individuals-vs-australian-mining-company",
+   "subtitle": "Australian mining company’s human rights and environmental impacts in Chile",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2021,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "justicia-y-reparacion-on-behalf-of-affected-individuals-vs-australian-mining-company"
+   ],
+   "respondents": [
+    "Australian mining company"
+   ],
+   "contact_points": [
+    "NCP Australia"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "justicia-y-reparacion-on-behalf-of-affected-individuals-vs-australian-mining-company",
+     "url": "https://oecdwatch.org/complaint/justicia-y-reparacion-on-behalf-of-affected-individuals-vs-australian-mining-company/",
+     "title": "Justicia y Reparación on behalf of affected individuals vs. Australian mining company",
+     "subtitle": "Australian mining company’s human rights and environmental impacts in Chile",
+     "filed": "3 September 2021",
+     "countries": [
+      "Chile"
+     ],
+     "status": "Withdrawn",
+     "sector": "Mining",
+     "ncp": "NCP Australia",
+     "allegations": "On 3 September 2021, Justicia y Reparación filed a complaint on behalf of affected individuals against an Australian mining company. The complaint concerned human rights and environmental impacts from mining operations in Chile.",
+     "outcome": "On 23 March 2023, NCP Australia published its final statement, in which the NCP noted that in August 2022, towards the end of the initial assessment process, the parties informed the NCP that they were in discussions about the issues raised in the complaint, and requested the case to be temporarily suspended for that engagement to occur outside the NCP process. The complaint was suspended. In October 2022, the  parties informed the NCP that positive progress had been achieved through in-country discussions. The complainants indicated that they wished to withdraw the complaint and did not want the (draft) initial assessment to be published. The NCP ensured that no ‘undue pressure or repercussions’ had arisen as a result of filing the complaint with the NCP, and the case was closed.",
+     "defendant": "Australian mining company",
+     "company_in_violation": "Australian mining company",
+     "other_companies": [],
+     "complainants": [
+      "Justicia y Reparación"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP Chile"
+     ],
+     "concluded": "23 March 2023",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 23 March 2023, NCP Australia published its final statement, in which the NCP noted that in August 2022, towards the end of the initial assessment process, the parties informed the NCP that they were in discussions about the issues raised in the complaint, and requested the case to be temporarily suspended for that engagement to occur outside the NCP process."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2022, the parties informed the NCP that positive progress had been achieved through in-country discussions."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants indicated that they wished to withdraw the complaint and did not want the (draft) initial assessment to be published."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 3 September 2021, Justicia y Reparación filed a complaint on behalf of affected individuals against an Australian mining company."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "legalita-per-il-clima-on-behalf-of-38-others-vs-gruppo-veronesi",
+   "subtitle": "Gruppo Veronesi’s intensive livestock farming and links to climate change",
+   "countries": [
+    "Italy"
+   ],
+   "year_filed": 2021,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "legalita-per-il-clima-on-behalf-of-38-others-vs-gruppo-veronesi"
+   ],
+   "respondents": [
+    "Gruppo Veronesi"
+   ],
+   "contact_points": [
+    "NCP Italy"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "legalita-per-il-clima-on-behalf-of-38-others-vs-gruppo-veronesi",
+     "url": "https://oecdwatch.org/complaint/legalita-per-il-clima-on-behalf-of-38-others-vs-gruppo-veronesi/",
+     "title": "Legalità per il clima on behalf of 39 others vs. Gruppo Veronesi",
+     "subtitle": "Gruppo Veronesi’s intensive livestock farming and links to climate change",
+     "filed": "6 December 2021",
+     "countries": [
+      "Italy"
+     ],
+     "status": "No resolution",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP Italy",
+     "allegations": "On 6 December 2021, Legalità per il clima on behalf of 17 NGO, 26 individuals, 1 political party, and 1 movement filed a specific instance against Gruppo Veronesi at NCP Italy. The complaint concerns the company’s activities related to the intensive farming livestock sector. The complainants allege that the livestock sector contributes to the global climate emergency, especially given the large volumes of methane produced by livestock.\nThe complainants request the NCP’s assistance to mediate a pathway for the company to release information on the climate (and environmental) impacts of its activities, to adjust their risk assessment plans, and to work towards a drastic reduction of methane and other greenhouse gases and pollutants.",
+     "outcome": "The complainant’s initial complaint cannot be published due to the Italian NCP’s confidentiality requirements for complaints.\nOn 7 February 2023, the NCP published its initial assessment in which it accepted the complaint.\nOn 24 February 2025, the Italian NCP published its final statement concluding the case without an agreement. The main area of disagreement was the company’s refusal to provide disaggregated data on greenhouse gas emissions on grounds related to the protection of sensitive information and economic sustainability. The NCP stated, “A willingness to increase transparency, including through technical assessments, would be a positive sign of commitment to identifying shared solutions that meet common environmental protection needs and objectives in accordance with the OECD Guidelines, while ensuring that sensitive information is protected and business competitiveness is not compromised” (unofficial translation from Italian).",
+     "defendant": "Gruppo Veronesi",
+     "company_in_violation": "Gruppo Veronesi",
+     "other_companies": [],
+     "complainants": [
+      "Rete Legalità per il Clima"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "24 February 2025",
+     "harm_flags": [
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2021,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 7 February 2023, the NCP published its initial assessment in which it accepted the complaint."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 24 February 2025, the Italian NCP published its final statement concluding the case without an agreement."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated, “A willingness to increase transparency, including through technical assessments, would be a positive sign of commitment to identifying shared solutions that meet common environmental protection needs and objectives in accordance with the OECD Guidelines, while ensuring that sensitive information is protected and business competitiveness is not compromised” (unofficial translation from Italian)."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 6 December 2021, Legalità per il clima on behalf of 17 NGO, 26 individuals, 1 political party, and 1 movement filed a specific instance against Gruppo Veronesi at NCP Italy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-germany-vs-west-lb",
+   "subtitle": "West LB financing of oil pipeline in Ecuador",
+   "countries": [
+    "Ecuador"
+   ],
+   "year_filed": 2003,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-germany-vs-west-lb"
+   ],
+   "respondents": [
+    "OCP consortium"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-germany-vs-west-lb",
+     "url": "https://oecdwatch.org/complaint/greenpeace-germany-vs-west-lb/",
+     "title": "Greenpeace Germany vs. West LB",
+     "subtitle": "West LB financing of oil pipeline in Ecuador",
+     "filed": "15 May 2003",
+     "countries": [
+      "Ecuador"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Germany",
+     "allegations": "This case concerns West LB’s financing of a pipeline in Ecuador. Project sponsors are accused of violating environmental and human rights and is violating four important Work Bank criteria.\nThe mayor owner of the West LB is the regional state Nordrhein-Westfalen. There have been quite a few public hearings on that issue before it was filed as a case. West LB has stated that a precondition of their financing is the project strictly follows the internationally accepted environmental standards of the World Bank.",
+     "outcome": "In October 2003, the German NCP rejected the case, citing the lack of an investment nexus. The NCP also argued that the OECD “Code of Liberalisation of Capital Movements” requires “investments which give the possibility of exercising an effective influence on the management thereof” in order for an investment nexus to exist. Greenpeace was considering asking for a formal clarification by the OECD Investment Committee about the eligibility of the complaint.",
+     "defendant": "Westdeutsche Landesbank AG",
+     "company_in_violation": "OCP consortium",
+     "other_companies": [],
+     "complainants": [
+      "Greenpeace Germany"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "1 October 2003",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2003,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In October 2003, the German NCP rejected the case, citing the lack of an investment nexus."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP also argued that the OECD “Code of Liberalisation of Capital Movements” requires “investments which give the possibility of exercising an effective influence on the management thereof” in order for an investment nexus to exist."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Greenpeace was considering asking for a formal clarification by the OECD Investment Committee about the eligibility of the complaint."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "This case concerns West LB’s financing of a pipeline in Ecuador."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The mayor owner of the West LB is the regional state Nordrhein-Westfalen."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "West LB has stated that a precondition of their financing is the project strictly follows the internationally accepted environmental standards of the World Bank."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-luxembourg-vs-fonds-de-compensation-de-la-securite-sociale-sicav-fis",
+   "subtitle": "Luxembourg pension fund FDC SICAV FIS’s irresponsible investment strategy",
+   "countries": [
+    "Luxembourg"
+   ],
+   "year_filed": 2024,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-luxembourg-vs-fonds-de-compensation-de-la-securite-sociale-sicav-fis"
+   ],
+   "respondents": [
+    "Fonds de Compensation de la Sécurité sociale SICAV FIS"
+   ],
+   "contact_points": [
+    "NCP Luxembourg"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-luxembourg-vs-fonds-de-compensation-de-la-securite-sociale-sicav-fis",
+     "url": "https://oecdwatch.org/complaint/greenpeace-luxembourg-vs-fonds-de-compensation-de-la-securite-sociale-sicav-fis/",
+     "title": "Greenpeace Luxembourg vs. Fonds de Compensation de la Sécurité sociale SICAV FIS",
+     "subtitle": "Luxembourg pension fund FDC SICAV FIS’s irresponsible investment strategy",
+     "filed": "11 March 2024",
+     "countries": [
+      "Luxembourg"
+     ],
+     "status": "Under review",
+     "sector": "Financial",
+     "ncp": "NCP Luxembourg",
+     "allegations": "On 11 March 2024, Greenpeace Luxembourg filed a complaint against Fonds de Compensation de la Sécurité sociale (FDC) SICAV FIS (‘the Fund’) to the Luxembourg NCP. The Fund was created by the Fonds de compensation commun au régime général de pension (FDC), a public establishment created by law in 2004, relating to the management of the assets of the general pension insurance scheme. The complainant alleges, among other things, that the Fund does not have a risk-based human rights and environmental due diligence policy in line with the OECD Guidelines, nor does the Fund conduct due diligence in line with the Guidelines, including preventing and mitigating impacts linked to its investments. The Fund also does not align with the goals set in the Paris Agreement and has not implemented measurable objectives, targets, and strategies for addressing the environmental impacts such as climate change. According to the complainant, the Fund has also made misleading claims relating to the sustainability of its investments.\nThe complainant seeks for the Fund to establish a sustainable investment strategy in line with the standards in the Guidelines, including on risk-based due diligence and climate commitments in line with the Paris Agreement; carry out human rights and environmental due diligence in relation to investments; and establish a grievance mechanism, including an ethics committee, in line with the expectations in the United Nations Guiding Principles on Business and Human Rights (UNGPs) allowing stakeholders to report sustainability related issues.\nThe complaint is filed under both the 2011 and 2023 versions of the OECD Guidelines",
+     "outcome": "On 6 December 2024, the Luxembourg NCP published its initial assessment accepting the case for further examination. Notably, the NCP considered FDC to be a ‘multinational enterprise’ with responsibilities under the OECD Guidelines on the basis of its commercial form (a public limited company established for the purpose of investment activities) and international dimension (including the management of its sub-funds by international fund managers across Europe).",
+     "defendant": "Fonds de Compensation de la Sécurité sociale SICAV FIS",
+     "company_in_violation": "Fonds de Compensation de la Sécurité sociale SICAV FIS",
+     "other_companies": [],
+     "complainants": [
+      "Greenpeace Luxembourg"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 0,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 6 December 2024, the Luxembourg NCP published its initial assessment accepting the case for further examination."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Notably, the NCP considered FDC to be a ‘multinational enterprise’ with responsibilities under the OECD Guidelines on the basis of its commercial form (a public limited company established for the purpose of investment activities) and international dimension (including the management of its sub-funds by international fund managers across Europe)."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 11 March 2024, Greenpeace Luxembourg filed a complaint against Fonds de Compensation de la Sécurité sociale (FDC) SICAV FIS (‘the Fund’) to the Luxembourg NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The Fund was created by the Fonds de compensation commun au régime général de pension (FDC), a public establishment created by law in 2004, relating to the management of the assets of the general pension insurance scheme."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant alleges, among other things, that the Fund does not have a risk-based human rights and environmental due diligence policy in line with the OECD Guidelines, nor does the Fund conduct due diligence in line with the Guidelines, including preventing and mitigating impacts linked to its investments."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the complainant, the Fund has also made misleading claims relating to the sustainability of its investments."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant seeks for the Fund to establish a sustainable investment strategy in line with the standards in the Guidelines, including on risk-based due diligence and climate commitments in line with the Paris Agreement; carry out human rights and environmental due diligence in relation to investments; and establish a grievance mechanism, including an ethics committee, in line with the expectations in the United Nations Guiding Principles on Business and Human Rights (UNGPs) allowing stakeholders to report sustainability related issues."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

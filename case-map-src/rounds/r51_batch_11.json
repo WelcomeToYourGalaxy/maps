@@ -1,0 +1,1112 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 11,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 9,
+ "leads": 11,
+ "countries": [
+  "France",
+  "Germany",
+  "Hungary",
+  "India",
+  "Israel",
+  "Occupied Palestinian Territory",
+  "Saudi Arabia"
+ ],
+ "event_list": [
+  {
+   "event_key": "cluster:transparency-international-germany-vs-ratiopharm-2",
+   "subtitle": "Ratiopharm’s unethical marketing in Germany, Belgium et al",
+   "countries": [
+    "Germany"
+   ],
+   "year_filed": 2006,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "transparency-international-germany-vs-ratiopharm-2",
+    "transparency-international-germany-vs-ratiopharm"
+   ],
+   "respondents": [
+    "Ratiopharm",
+    "Ratiopharm"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "transparency-international-germany-vs-ratiopharm-2",
+     "url": "https://oecdwatch.org/complaint/transparency-international-germany-vs-ratiopharm-2/",
+     "title": "Transparency International Germany vs. Ratiopharm",
+     "subtitle": "Ratiopharm’s unethical marketing in Germany, Belgium et al",
+     "filed": "18 July 2006",
+     "countries": [
+      "Germany"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Germany",
+     "allegations": "Ratiopharm, a pharmaceuticals company and major producer of generic drugs, has allegedly engaged in unethical marketing practices, including bribing doctors and pharmacists in Belgium, Canada, Spain, Estonia and Germany.",
+     "outcome": "In December 2006, the German NCP rejected the second complaint against Ratiopharm. The NCP argued that the complaint would had to be dealt with by the NCP of the country where the alleged misbehaviour occurred, i.e. Belgium, Canada, Estonia, and Spain.\nTransparency International and the NCP met informally in March 2007. Again, the NCP insisted it could not accept the Ratiopharm case and refused to forward it to the relevant NCPs. The NCP claimed its “hands were tied”.\nTransparency International maintains that the alleged misbehaviour emanates from Ratiopharm’s German headquarters to other countries. Therefore, the German NCP should take the lead in handling the complaint. In addition, the NCP’s refusal to forward the case to the other relevant NCPs inspires little faith in the NCP’s offer to assist informally.",
+     "defendant": "Ratiopharm",
+     "company_in_violation": "Ratiopharm",
+     "other_companies": [],
+     "complainants": [
+      "Transparency International - Germany"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "1 December 2007, Related complaints, Gresea & Transparency International Germany vs Ratiopharm, Transparency International Germany vs. Ratiopharm",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 1,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In December 2006, the German NCP rejected the second complaint against Ratiopharm."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Transparency International and the NCP met informally in March 2007."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Again, the NCP insisted it could not accept the Ratiopharm case and refused to forward it to the relevant NCPs."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    },
+    {
+     "slug": "transparency-international-germany-vs-ratiopharm",
+     "url": "https://oecdwatch.org/complaint/transparency-international-germany-vs-ratiopharm/",
+     "title": "Transparency International Germany vs. Ratiopharm",
+     "subtitle": "Ratiopharm’s unethical marketing in Germany, Belgium et al",
+     "filed": "20 April 2006",
+     "countries": [
+      "Germany"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Germany",
+     "allegations": "Ratiopharm, a pharmaceuticals company and major producer of generic drugs, has allegedly engaged in unethical marketing practices, including bribing doctors and pharmacists in Belgium, Canada, Spain, Estonia and Germany.",
+     "outcome": "In June 2006, the German NCP rejected the complaint citing the lack of transnational investment. Specifically, the NCP stated the complaint only dealt with alleged misbehaviour in Germany. In July 2006, Transparency International Germany resubmitted a revised and expanded complaint",
+     "defendant": "Ratiopharm",
+     "company_in_violation": "Ratiopharm",
+     "other_companies": [],
+     "complainants": [
+      "Transparency International - Germany"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "27 June 2006, Related complaints, Gresea & Transparency International Germany vs Ratiopharm, Transparency International Germany vs. Ratiopharm",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 1,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In June 2006, the German NCP rejected the complaint citing the lack of transnational investment."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Specifically, the NCP stated the complaint only dealt with alleged misbehaviour in Germany."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In July 2006, Transparency International Germany resubmitted a revised and expanded complaint"
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "germanwatch-vs-volkswagen",
+   "subtitle": "Volkswagen’s climate change impacts",
+   "countries": [
+    "Germany"
+   ],
+   "year_filed": 2007,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "germanwatch-vs-volkswagen"
+   ],
+   "respondents": [
+    "Volkswagen"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "germanwatch-vs-volkswagen",
+     "url": "https://oecdwatch.org/complaint/germanwatch-vs-volkswagen/",
+     "title": "Germanwatch vs. Volkswagen",
+     "subtitle": "Volkswagen’s climate change impacts",
+     "filed": "7 May 2007",
+     "countries": [
+      "Germany"
+     ],
+     "status": "Rejected",
+     "sector": "Manufacturing",
+     "ncp": "NCP Germany",
+     "allegations": "Mainly due to VW’s climate damaging product range and business strategy, Germanwatch accuses the company of violating the Guidelines in 15 concrete cases, grouped into the following categories:\nFirst, given the problem of climate change and the two-degree-limit for global temperature rise, a company like VW must formulate and regularly evaluate detailed climate protection goals for single products as well as for the whole product range – Volkswagen has thus far not done this.\nSecond, VW does not sufficiently account for dangers to the climate emerging from its products. In order to properly do so, the company would have to forecast and evaluate the actual emissions of its products over their full life cycle and address this in the management and decision making process.\nThird, VW has achieved less progress in complying with the self-commitment (ACEA Agreement) than the company agreed to with the European Commission in 1998.  Given the company’s existing strategy and its current product range, it is doubtful that VW can achieve the self-commitment by 2008.\nFourth, VW advertises massively for vehicles with high fuel consumption, but fails to transparently inform consumers about the climate impact of such automobiles.\nFifth, VW has directly and indirectly (through association memberships) been involved in the distribution of false information about climate change or planned policy measures.\nFinally, VW has directly and indirectly lobbied against various climate policy frameworks that include legislation to limit the consumption of new passenger cars.\nGermanwatch’s complaint is the first that highlights the relevance of the climate change issue in the OECD Guidelines.",
+     "outcome": "The German NCP notified the complainants of receipt of the complaint and forwarded the complaint to Volkswagen. However, on 20 November 2007, the NCP rejected the case, claiming that the alleged violations are beyond the scope of the Guidelines. Germanwatch does not agree with the NCP’s decision not to investigate the case and is considering further steps, including legal approaches.",
+     "defendant": "Volkswagen AG",
+     "company_in_violation": "Volkswagen",
+     "other_companies": [],
+     "complainants": [
+      "Germanwatch"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "20 November 2007",
+     "harm_flags": [
+      "pollution",
+      "water"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2007,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 7,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "However, on 20 November 2007, the NCP rejected the case, claiming that the alleged violations are beyond the scope of the Guidelines."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Germanwatch does not agree with the NCP’s decision not to investigate the case and is considering further steps, including legal approaches."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-germany-vs-vattenfall",
+   "subtitle": "Environment and disclosure issues at Vattenfall in Germany",
+   "countries": [
+    "Germany"
+   ],
+   "year_filed": 2009,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-germany-vs-vattenfall"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-germany-vs-vattenfall",
+     "url": "https://oecdwatch.org/complaint/greenpeace-germany-vs-vattenfall/",
+     "title": "Greenpeace Germany vs Vattenfall",
+     "subtitle": "Environment and disclosure issues at Vattenfall in Germany",
+     "filed": "29 October 2009",
+     "countries": [
+      "Germany"
+     ],
+     "status": "Rejected",
+     "sector": "Energy",
+     "ncp": "NCP Germany",
+     "allegations": "Greenpeace filed a complaint against Vattenfall AB, a Swedish government-owned electricity generating company, for undermining German environmental law and consumer protection issues.\nThe complaint alleges that Vattenfalls Hamburg-Moorburg coal-fired power plant, which is currently under construction, violates the OECD Guidelines on national environmental policies and consumer protection. Greenpeace alleges that Vattenfall is engaged in unreasonable lobbying and that it undermined German environmental law by filing a complaint with the World Banks arbitration tribunal International Centre for Settlement of Investment Disputes (ICSID), in which the company demanded €1.4 billion in compensation from the German government because of the stringent environmental standards imposed on Moorburg.\nGreenpeace states that despite the companys claims that it is committed to climate protection issues, Vattenfall generates the highest levels of CO2 emissions per kilowatt-hour of any power company in Germany. In addition, the Moorburg plant is expected to use up nearly 10% of the German energy industrys CO2 budget in its projected 40 years of operation while generating only 2% of the total amount of electricity produced in Germany. Greenpeace contends the plants emissions will exceed levels necessary for sustainable development by more than five times.\nThe complaint also accuses Vattenfall of applying double standards, alleging that while Vattenfall is particularly committed to renewable energy sources in Sweden, the company concentrates on generating environmentally harmful coal energy in Germany.\nLastly, the complaint denounces Vattenfall’s misleading policy of disclosure during various malfunctions and accidents at the Krümmel nuclear power plant.",
+     "outcome": "The German NCP acknowledged receipt of the complaint and forwarded it to the company as part of its initial assessment.\nIn March 2010, the parallel proceedings before the ICSID were suspended, and the German NCP subsequently rejected Greenpeaces complaint, claiming that some of the allegations were not substantiated, some did not fall under the jurisdiction of the OECD Guidelines, and some were already being dealt with in the German courts.\nAfter the OECD Guidelines complaint was rejected, the German government and Vattenfall reached an agreement in August 2010 regarding the Moorburg dispute, resulting in the termination of the ICSID proceedings.",
+     "defendant": "Vattenfall AB",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Greenpeace Germany"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "15 March 2010",
+     "harm_flags": [
+      "labour",
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2009,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The German NCP acknowledged receipt of the complaint and forwarded it to the company as part of its initial assessment."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In March 2010, the parallel proceedings before the ICSID were suspended, and the German NCP subsequently rejected Greenpeaces complaint, claiming that some of the allegations were not substantiated, some did not fall under the jurisdiction of the OECD Guidelines, and some were already being dealt with in the German courts."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "After the OECD Guidelines complaint was rejected, the German government and Vattenfall reached an agreement in August 2010 regarding the Moorburg dispute, resulting in the termination of the ICSID proceedings."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Greenpeace alleges that Vattenfall is engaged in unreasonable lobbying and that it undermined German environmental law by filing a complaint with the World Banks arbitration tribunal International Centre for Settlement of Investment Disputes (ICSID), in which the company demanded €1.4 billion in compensation from the German government because of the stringent environmental standards imposed on Moorburg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ireland-palestine-solidarty-campaign-vs-crh",
+   "subtitle": "CRH’s involvement in construction activities in the OPT",
+   "countries": [
+    "Israel"
+   ],
+   "year_filed": 2011,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ireland-palestine-solidarty-campaign-vs-crh"
+   ],
+   "respondents": [
+    "CRH"
+   ],
+   "contact_points": [
+    "NCP Ireland"
+   ],
+   "statuses": [
+    "Blocked"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ireland-palestine-solidarty-campaign-vs-crh",
+     "url": "https://oecdwatch.org/complaint/ireland-palestine-solidarty-campaign-vs-crh/",
+     "title": "Ireland-Palestine Solidarty Campaign vs. CRH",
+     "subtitle": "CRH’s involvement in construction activities in the OPT",
+     "filed": "3 May 2011",
+     "countries": [
+      "Israel"
+     ],
+     "status": "Blocked",
+     "sector": "Infrastructure",
+     "ncp": "NCP Ireland",
+     "allegations": "The Ireland-Palestine Solidarity Campaigns complaint alleges that CRH, through its jointly owned subsidiary Nesher Cement Enterprises, has violated provisions related to sustainable development and respect for human rights. CRH is the largest company in Ireland and politically very influential.\nThrough its subsidiary, CRH supplies cement for the Separation Wall, which restricts the movement of the Palestinian people, destroys property, trees and agricultural land and cuts off access to water in the West Bank and East Jerusalem. The Wall also cuts communities and families off from each other, separates people from vital services such as health care and educational facilities, and hinders Palestinian access to employment.\nCRH also provides cement for building illegal settlements in the West Bank.",
+     "outcome": "As part of its initial assessment, the Irish NCP contacted the company for a response.\nCRH did not respond to the content of the complaint, but it did raise questions regarding legal and procedural matters of the specific instance procedure. The Irish and Israeli NCPs also initially collaborated on the case.\nIn February 2013, IPSC sent a letter to the Irish Minister of Jobs, Enterprise, and Innovation in an attempt to move the case forward. The letter urged the Minister to engage directly with the NCP to take the case forward.\nAfter the letter was sent, the Irish NCP met with IPSC and declared its determination to “unblock” the case. The NCP contacted the company, but CRH again responded with procedural queries.\nIPSC followed up in January 2014 expressing extreme dismay with the NCPs lack of communication and action on the case. IPSC has requested that the NCP make a determination as to whether CRH have violated the Guidelines and issue a final statement with recommendations to the company to end the activities that are in breach.\nThe Irish Attorney General was asked in the spring of 2014 to assess whether the NCP would be the appropriate institution to investigate the complaint. In April 2015 the complainants spoke to the new NCP which will start to address the complaint starting from the beginning.\nAs CRH divested from Mashav, which produced cement used for constructing the separation wall, in December 2015. The Irish NCP closed the case in February 2016 without a final statement on the case.",
+     "defendant": "CRH",
+     "company_in_violation": "CRH",
+     "other_companies": [],
+     "complainants": [
+      "The Ireland-Palestine Solidarity Campaign"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2011,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "As part of its initial assessment, the Irish NCP contacted the company for a response."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2013, IPSC sent a letter to the Irish Minister of Jobs, Enterprise, and Innovation in an attempt to move the case forward."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "After the letter was sent, the Irish NCP met with IPSC and declared its determination to “unblock” the case."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date"
+       ],
+       "sentence": "IPSC followed up in January 2014 expressing extreme dismay with the NCPs lack of communication and action on the case."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "IPSC has requested that the NCP make a determination as to whether CRH have violated the Guidelines and issue a final statement with recommendations to the company to end the activities that are in breach."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The Irish Attorney General was asked in the spring of 2014 to assess whether the NCP would be the appropriate institution to investigate the complaint."
+      },
+      {
+       "i": 10,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In April 2015 the complainants spoke to the new NCP which will start to address the complaint starting from the beginning."
+      },
+      {
+       "i": 11,
+       "why": [
+        "a date"
+       ],
+       "sentence": "As CRH divested from Mashav, which produced cement used for constructing the separation wall, in December 2015."
+      },
+      {
+       "i": 12,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Irish NCP closed the case in February 2016 without a final statement on the case."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The Ireland-Palestine Solidarity Campaigns complaint alleges that CRH, through its jointly owned subsidiary Nesher Cement Enterprises, has violated provisions related to sustainable development and respect for human rights."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Through its subsidiary, CRH supplies cement for the Separation Wall, which restricts the movement of the Palestinian people, destroys property, trees and agricultural land and cuts off access to water in the West Bank and East Jerusalem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-onlus-vs-eni-s-p-a",
+   "subtitle": "ENI’s purchase of shares in a company listed on the UN’s database of companies involved in activities supporting Israeli settlements in the OPT",
+   "countries": [
+    "Occupied Palestinian Territory"
+   ],
+   "year_filed": 2025,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-onlus-vs-eni-s-p-a"
+   ],
+   "respondents": [
+    "ENI S.p.A."
+   ],
+   "contact_points": [
+    "NCP Italy"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-onlus-vs-eni-s-p-a",
+     "url": "https://oecdwatch.org/complaint/greenpeace-onlus-vs-eni-s-p-a/",
+     "title": "Greenpeace ONLUS vs. ENI S.p.A.",
+     "subtitle": "ENI’s purchase of shares in a company listed on the UN’s database of companies involved in activities supporting Israeli settlements in the OPT",
+     "filed": "9 April 2025",
+     "countries": [
+      "Occupied Palestinian Territory"
+     ],
+     "status": "No resolution",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Italy",
+     "allegations": "On 9 April 2025, Greenpeace ONLUS (related to Greenpeace Italy) filed a complaint against oil company ENI S.p.A. at the Italian NCP. The complaint focused on ENI’s transaction with Ithaca Energy PLC, via which ENI became a shareholder of a company controlled by Delek Group Ltd, which is listed on the\nUN Database of Business Enterprises\ninvolved in activities supporting Israeli settlements in the Occupied Palestinian Territories, specifically the West Bank. Among other things, the complainant alleged that ENI failed to conduct adequate due diligence on the human rights risks association with the transaction, and that the transaction could result in indirect economic benefits to Delek, thereby risking ENI contributing to human rights harms. The complainants called on ENI to elaborate on the (heightened) due diligence that it had conducted in relation to the transaction.",
+     "outcome": "On 12 March 2026, the Italian NCP published its final statement, which detailed that the NCP had accepted the complaint in its (unpublished) initial assessment. The NCP’s acceptance was limited to ENI’s due diligence processes on the relevant transaction, the company’s risk management procedures related to participation in the governance of Ithaca Energy PLC, and the management (if any) of relationships with parties considered ‘at risk’ by international bodies, including the UN’s Database.\nFollowing its initial assessment, the complainant accepted the NCP’s good offices, but the offer was rejected by ENI.\nIn its final statement, the NCP recommended for ENI to consider engaging in future NCP processes to clarify its due diligence and risk management processes, share information useful for preventing misunderstandings and strengthening trust with stakeholders, and explore potential process improvements consistent with the risk-based approach to due diligence in the OECD Guidelines.",
+     "defendant": "ENI S.p.A.",
+     "company_in_violation": "ENI S.p.A.",
+     "other_companies": [
+      "Ithaca Energy PLC",
+      "Delek Group Ltd"
+     ],
+     "complainants": [
+      "Greenpeace ONLUS"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "12 March 2026",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [
+      "eni-naoc-aggah-flooding"
+     ],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 12 March 2026, the Italian NCP published its final statement, which detailed that the NCP had accepted the complaint in its (unpublished) initial assessment."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP’s acceptance was limited to ENI’s due diligence processes on the relevant transaction, the company’s risk management procedures related to participation in the governance of Ithaca Energy PLC, and the management (if any) of relationships with parties considered ‘at risk’ by international bodies, including the UN’s Database."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Following its initial assessment, the complainant accepted the NCP’s good offices, but the offer was rejected by ENI."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "In its final statement, the NCP recommended for ENI to consider engaging in future NCP processes to clarify its due diligence and risk management processes, share information useful for preventing misunderstandings and strengthening trust with stakeholders, and explore potential process improvements consistent with the risk-based approach to due diligence in the OECD Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 9 April 2025, Greenpeace ONLUS (related to Greenpeace Italy) filed a complaint against oil company ENI S.p.A. at the Italian NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint focused on ENI’s transaction with Ithaca Energy PLC, via which ENI became a shareholder of a company controlled by Delek Group Ltd, which is listed on the UN Database of Business Enterprises involved in activities supporting Israeli settlements in the Occupied Palestinian Territories, specifically the West Bank."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-india-vs-dredging-international",
+   "subtitle": "Construction in India",
+   "countries": [
+    "India"
+   ],
+   "year_filed": 2009,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-india-vs-dredging-international"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Belgium"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-india-vs-dredging-international",
+     "url": "https://oecdwatch.org/complaint/greenpeace-india-vs-dredging-international/",
+     "title": "Greenpeace India vs. Dredging International",
+     "subtitle": "Construction in India",
+     "filed": "27 March 2009",
+     "countries": [
+      "India"
+     ],
+     "status": "No resolution",
+     "sector": "Infrastructure",
+     "ncp": "NCP Belgium",
+     "allegations": "In March 2009 the Belgian NCP received a request for review by a Greenpeace India alleging that Dredging International had breached the environment provisions of the Guidelines with the Dhamra Port Project in India.\nAfter conducting an initial assessment the NCP concluded that neither the Belgian authorities or Dredging International has been involved in the inception of the Dhamra Port Project. Moreover the Belgian company had proved that it had taken every possible measure to execute the dredging works in a correct and environmentally-friendly way.",
+     "outcome": "After conducting an initial assessment the NCP concluded that neither the Belgian authorities or Dredging International has been involved in the inception of the Dhamra Port Project. Moreover the Belgian company had proved that it had taken every possible measure to execute the dredging works in a correct and environmentally-friendly way.",
+     "defendant": "Dredging International",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Greenpeace India"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "11 March 2011",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2009,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "After conducting an initial assessment the NCP concluded that neither the Belgian authorities or Dredging International has been involved in the inception of the Dhamra Port Project."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In March 2009 the Belgian NCP received a request for review by a Greenpeace India alleging that Dredging International had breached the environment provisions of the Guidelines with the Dhamra Port Project in India."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "After conducting an initial assessment the NCP concluded that neither the Belgian authorities or Dredging International has been involved in the inception of the Dhamra Port Project."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:pitee-consumer-protection-association-for-financial-services-vs-raiffeisen-bank-international-ag-and-erste-group-bank-ag",
+   "subtitle": "Banks’ breaches of the Human Rights and Consumer Interests chapter",
+   "countries": [
+    "Hungary"
+   ],
+   "year_filed": 2023,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "pitee-consumer-protection-association-for-financial-services-vs-raiffeisen-bank-international-ag-and-erste-group-bank-ag",
+    "unknown-ngo-vs-unknown-financial-institution"
+   ],
+   "respondents": [
+    "Raiffeisen Bank International AG",
+    "Erste Group Bank AG"
+   ],
+   "contact_points": [
+    "NCP Hungary"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "pitee-consumer-protection-association-for-financial-services-vs-raiffeisen-bank-international-ag-and-erste-group-bank-ag",
+     "url": "https://oecdwatch.org/complaint/pitee-consumer-protection-association-for-financial-services-vs-raiffeisen-bank-international-ag-and-erste-group-bank-ag/",
+     "title": "PITEE Consumer Protection Association for Financial Services vs. Raiffeisen Bank International AG and Erste Group Bank AG",
+     "subtitle": "Banks’ breaches of the Human Rights and Consumer Interests chapter",
+     "filed": "14 April 2023",
+     "countries": [
+      "Hungary"
+     ],
+     "status": "Rejected",
+     "sector": "Financial",
+     "ncp": "NCP Hungary",
+     "allegations": "On 14 April 2023, the Hungarian NGO PITEE Consumer Protection Association for Financial Services filed a complaint against Erste Group Bank AG and Raiffeisen Bank International AG to the Austrian, Belgian, Italian, and Hungarian NCPs. The case concerned breaches of the Human Rights and Consumer Interests chapter of the Guidelines.\nNo further details about the case are known.",
+     "outcome": "On 31 May 2023, the Hungarian NCP rejected the complaint on the basis that consideration of the issues would not have contributed to the purposes and effectiveness of the Guidelines.\nThe case has been recorded differently by the different NCPs to which it was filed. According to the Austrian NCP’s 2023 annual report to the OECD, two complaints were submitted by PITEE Consumer Protection Association for Financial Services vs. Erste Group Bank AG and Raiffeisen Bank International AG. The complaint was filed on 14 April 2023 and finalised on 6 July 2023. According to the report, the complaint concerned financial and insurance activities, cited the Human Rights and Consumer Interests chapter, and was rejected because it was transferred to the Belgian, Italian and Hungarian NCPs. As at 17 June 2024, no further information about the complaint was available on the Austrian, Belgian, or Hungarian NCPs websites, but the Italian NCP’s website noted a complaint also submitted on 14 April 2023 by a Hungarian NGO against an enterprise in the corporate banking sector, which was “Also submitted to several other NCPs and attributed, by mutual agreement, to the competence of the Hungarian NCP primarily.” These cases logically appear to be one and the same and have been recorded in OECD Watch’s database as such.",
+     "defendant": "Raiffeisen Bank International AG",
+     "company_in_violation": "Raiffeisen Bank International AG",
+     "other_companies": [
+      "Erste Group Bank AG"
+     ],
+     "complainants": [
+      "PITEE Consumer Protection Association for Financial Services"
+     ],
+     "affected": [
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP Italy",
+      "NCP Belgium",
+      "NCP Austria"
+     ],
+     "concluded": "31 May 2023, Related complaints, PITEE Consumer Protection Association for Financial Services vs. Erste Group Bank AG and Raiffeisen Bank International AG, Subscribe to our newsletter, Subscribe, Follow us on socials, Visit our Bluesky page, Visit our LinkedIn page, Our work, Strengthening access to justice, Promoting progressive OECD policy, Supporting accountability rules, Key resources, Complaints database, NCP Evaluations, Step-by-step complaints guide, Get filing advice, About us, Our network, About OECD Watch, News & publications, Our team and vacancies, Contact us, Copyright © 2026 OECD Watch, Translations, Disclaimer, Privacy statement, Cookie Policy, Built by 89up, Cookies & Privacy, We use cookies to optimise your experience and improve our website., Functional, Functional, Always active, These cookies are required in order to use the website. They ensure that the website works properly and that your user preferences remain known. For example, they save you from having to enter the same information every time you visit our website. We may set these cookies without your consent., Preferences, Preferences, The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user., Statistics, Statistics, The technical storage or access that is used exclusively for statistical purposes., The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you., Marketing, Marketing, These cookies track your online activity to help advertisers deliver more relevant advertising or to limit how many times you see an ad. Marketing cookies may share that information with other websites, organisations or advertisers., Manage options, Manage services, Manage {vendor_count} vendors, Read more about these purposes, OK, Dismiss, Preferences, Save preferences, Preferences, {title}, {title}, {title}, Manage consent, English, French, Spanish, Arabic, Portuguese",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2023,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 31 May 2023, the Hungarian NCP rejected the complaint on the basis that consideration of the issues would not have contributed to the purposes and effectiveness of the Guidelines."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the Austrian NCP’s 2023 annual report to the OECD, two complaints were submitted by PITEE Consumer Protection Association for Financial Services vs."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint was filed on 14 April 2023 and finalised on 6 July 2023."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the report, the complaint concerned financial and insurance activities, cited the Human Rights and Consumer Interests chapter, and was rejected because it was transferred to the Belgian, Italian and Hungarian NCPs."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "As at 17 June 2024, no further information about the complaint was available on the Austrian, Belgian, or Hungarian NCPs websites, but the Italian NCP’s website noted a complaint also submitted on 14 April 2023 by a Hungarian NGO against an enterprise in the corporate banking sector, which was “Also submitted to several other NCPs and attributed, by mutual agreement, to the competence of the Hungarian NCP primarily.” These cases logically appear to be one and the same and have been recorded in OECD Watch’s database as such."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 14 April 2023, the Hungarian NGO PITEE Consumer Protection Association for Financial Services filed a complaint against Erste Group Bank AG and Raiffeisen Bank International AG to the Austrian, Belgian, Italian, and Hungarian NCPs."
+      }
+     ]
+    },
+    {
+     "slug": "unknown-ngo-vs-unknown-financial-institution",
+     "url": "https://oecdwatch.org/complaint/unknown-ngo-vs-unknown-financial-institution/",
+     "title": "PITEE Consumer Protection Association for Financial Services vs. Erste Group Bank AG and Raiffeisen Bank International AG",
+     "subtitle": "Banks’ breaches of the Human Rights and Consumer Interests chapter",
+     "filed": "14 April 2023",
+     "countries": [
+      "Hungary"
+     ],
+     "status": "Rejected",
+     "sector": "Financial",
+     "ncp": "NCP Hungary",
+     "allegations": "On 14 April 2023, the Hungarian NGO PITEE Consumer Protection Association for Financial Services filed a complaint against Erste Group Bank AG and Raiffeisen Bank International AG to the Austrian, Belgian, Italian, and Hungarian NCPs. The case concerned breaches of the Human Rights and Consumer Interests chapter of the Guidelines.\nNo further details about the case are known.",
+     "outcome": "On 31 May 2023, the Hungarian NCP rejected the complaint on the basis that consideration of the issues would not have contributed to the purposes and effectiveness of the Guidelines.\nThe case has been recorded differently by the different NCPs to which it was filed. According to the Austrian NCP’s 2023 annual report to the OECD, two complaints were submitted by PITEE Consumer Protection Association for Financial Services vs. Erste Group Bank AG and Raiffeisen Bank International AG. The complaint was filed on 14 April 2023 and finalised on 6 July 2023. According to the report, the complaint concerned financial and insurance activities, cited the Human Rights and Consumer Interests chapter, and was rejected because it was transferred to the Belgian, Italian and Hungarian NCPs. As at 17 June 2024, no further information about the complaint was available on the Austrian, Belgian, or Hungarian NCPs websites, but the Italian NCP’s website noted a complaint also submitted on 14 April 2023 by a Hungarian NGO against an enterprise in the corporate banking sector, which was “Also submitted to several other NCPs and attributed, by mutual agreement, to the competence of the Hungarian NCP primarily.” These cases logically appear to be one and the same and have been recorded in OECD Watch’s database as such.",
+     "defendant": "Erste Group Bank AG",
+     "company_in_violation": "Erste Group Bank AG",
+     "other_companies": [
+      "Raiffeisen Bank International AG"
+     ],
+     "complainants": [
+      "PITEE Consumer Protection Association for Financial Services"
+     ],
+     "affected": [
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP Italy",
+      "NCP Belgium",
+      "NCP Austria"
+     ],
+     "concluded": "31 May 2023, Related complaints, PITEE Consumer Protection Association for Financial Services vs. Raiffeisen Bank International AG and Erste Group Bank AG, Subscribe to our newsletter, Subscribe, Follow us on socials, Visit our Bluesky page, Visit our LinkedIn page, Our work, Strengthening access to justice, Promoting progressive OECD policy, Supporting accountability rules, Key resources, Complaints database, NCP Evaluations, Step-by-step complaints guide, Get filing advice, About us, Our network, About OECD Watch, News & publications, Our team and vacancies, Contact us, Copyright © 2026 OECD Watch, Translations, Disclaimer, Privacy statement, Cookie Policy, Built by 89up, Cookies & Privacy, We use cookies to optimise your experience and improve our website., Functional, Functional, Always active, These cookies are required in order to use the website. They ensure that the website works properly and that your user preferences remain known. For example, they save you from having to enter the same information every time you visit our website. We may set these cookies without your consent., Preferences, Preferences, The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user., Statistics, Statistics, The technical storage or access that is used exclusively for statistical purposes., The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you., Marketing, Marketing, These cookies track your online activity to help advertisers deliver more relevant advertising or to limit how many times you see an ad. Marketing cookies may share that information with other websites, organisations or advertisers., Manage options, Manage services, Manage {vendor_count} vendors, Read more about these purposes, OK, Dismiss, Preferences, Save preferences, Preferences, {title}, {title}, {title}, Manage consent, English, French, Spanish, Arabic, Portuguese",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2023,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 31 May 2023, the Hungarian NCP rejected the complaint on the basis that consideration of the issues would not have contributed to the purposes and effectiveness of the Guidelines."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the Austrian NCP’s 2023 annual report to the OECD, two complaints were submitted by PITEE Consumer Protection Association for Financial Services vs."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint was filed on 14 April 2023 and finalised on 6 July 2023."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the report, the complaint concerned financial and insurance activities, cited the Human Rights and Consumer Interests chapter, and was rejected because it was transferred to the Belgian, Italian and Hungarian NCPs."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "As at 17 June 2024, no further information about the complaint was available on the Austrian, Belgian, or Hungarian NCPs websites, but the Italian NCP’s website noted a complaint also submitted on 14 April 2023 by a Hungarian NGO against an enterprise in the corporate banking sector, which was “Also submitted to several other NCPs and attributed, by mutual agreement, to the competence of the Hungarian NCP primarily.” These cases logically appear to be one and the same and have been recorded in OECD Watch’s database as such."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 14 April 2023, the Hungarian NGO PITEE Consumer Protection Association for Financial Services filed a complaint against Erste Group Bank AG and Raiffeisen Bank International AG to the Austrian, Belgian, Italian, and Hungarian NCPs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "mayor-of-docelles-et-al-vs-pm-kymmene",
+   "subtitle": "Breaches in closure process of UPM paper mill in France",
+   "countries": [
+    "France"
+   ],
+   "year_filed": 2014,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "mayor-of-docelles-et-al-vs-pm-kymmene"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP France"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "mayor-of-docelles-et-al-vs-pm-kymmene",
+     "url": "https://oecdwatch.org/complaint/mayor-of-docelles-et-al-vs-pm-kymmene/",
+     "title": "Mayor of Docelles et al. vs. PM KYMMENE",
+     "subtitle": "Breaches in closure process of UPM paper mill in France",
+     "filed": "30 April 2014",
+     "countries": [
+      "France"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP France",
+     "allegations": "In April 2014 the French NCP received a request for for the recovery of the paper mill of Docelles by the Finnish Group UPM KYMMENE. The complaint was submitted by the Mayor of Docelles, the association Société coopérative et participative (SCOP), as well as the French association “Sauver La Papeterie de Docelles”, and a group of former employees at the paper mill alleging that the Finnish Group UPM KYMMENE had breached the employment and industrial relations provisions of the Guidelines by closing its paper mill in Docelles, France.",
+     "outcome": "The Finish NCP was alerted to the request and kept informed during the specific instance process.\nThe French NCP undertook an initial assessment and concluded that the request merited further consideration. It offered to provide a platform for dialogue on the parties to negotiate the future of the site while taking account the parallel proceedings that exist before the French courts. UPM accepted this offer.\nThe NCP interviewed the parties in September 2014 and consulted with experts and then offered to organise a joint meeting between the parties to examine the feasibility of mediation. This offer was rejected by France SAS and UPM (the parent company). The NCP continued to review the specific instance and in December 2014, it informed the parties in confidence about its preliminary analysis and this analysis was transfered to the Finnish NCP and UPM in Finland in January 2015.\nDuring its meeting of February 2015, the NCP decided conclude the specific instance, noting that UPM had not acted in conformity with the provisions of the Guidelines and stating that the persistent dispute between the parties rendered it impossible to establish any form of mediation. In accordance with the NCP’s rules, it approved a draft communiqué which was sent to the parties and the Finnish NCP.",
+     "defendant": "Finnish Group UPM KYMMENE",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Mayor of Docelles",
+      "Sauver La Papeterie de Docelles",
+      "Société coopérative et participative (SCOP)"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "24 February 2015",
+     "harm_flags": [
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The French NCP undertook an initial assessment and concluded that the request merited further consideration."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "UPM accepted this offer."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP interviewed the parties in September 2014 and consulted with experts and then offered to organise a joint meeting between the parties to examine the feasibility of mediation."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "This offer was rejected by France SAS and UPM (the parent company)."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP continued to review the specific instance and in December 2014, it informed the parties in confidence about its preliminary analysis and this analysis was transfered to the Finnish NCP and UPM in Finland in January 2015."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "During its meeting of February 2015, the NCP decided conclude the specific instance, noting that UPM had not acted in conformity with the provisions of the Guidelines and stating that the persistent dispute between the parties rendered it impossible to establish any form of mediation."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In April 2014 the French NCP received a request for for the recovery of the paper mill of Docelles by the Finnish Group UPM KYMMENE."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ngos-vs-uk-defence-equipment-company",
+   "subtitle": "Human impacts impacts by munitions supplied to Saudi Arabia",
+   "countries": [
+    "Saudi Arabia"
+   ],
+   "year_filed": 2016,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ngos-vs-uk-defence-equipment-company"
+   ],
+   "respondents": [
+    "UK defense company supplying to Saudi A."
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ngos-vs-uk-defence-equipment-company",
+     "url": "https://oecdwatch.org/complaint/ngos-vs-uk-defence-equipment-company/",
+     "title": "NGOs vs UK Defence Equipment Company",
+     "subtitle": "Human impacts impacts by munitions supplied to Saudi Arabia",
+     "filed": "6 June 2016",
+     "countries": [
+      "Saudi Arabia"
+     ],
+     "status": "Rejected",
+     "sector": "Security & Defense",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 6 June 2016, two\nNGOs\n(one from the USA and one from\nGermany\n) filed a complaint to the\nUK\nNCP against a\nUK\ndefence\nequipment\ncompany\nthat supplied munitions to the Saudi Arabian government. The complainants allege that the\ncompany\ns munitions were used in a raid in April 2015 on a village in the Eastern Province of Saudi Arabia that resulted in human rights violations. The complainants stated that the\ncompany\nbreached the Guidelines by failing to address the human rights impacts of its operations and business relationships.\nBetween June and August 2016, the NCP communicated with the parties separately. The\nUK\noffered to meet with both parties to explain the process, but neither party accepted. In its response, the\nUK\ncompany\nstated the products referred to in the complaint were covered by a valid\nUK\ngovernment export license, in which the\nUK\ngovernment makes a human rights assessment when dec\nidi\nng whether or not to grant an export license.\nIn its 14 October 2016 Initial Assessment, the\nUK\nNCP does not accept the specific instance for further examination citing a lack of substantiation of the claims regarding the specific incident made by the\nNGOs\n(as the use of the products in the raid could not be verified as the complainants source was anonymous) and stated that the\ncompany\napproach to reply on the\nUK\ngovernments export licensing procedure as a human rights risk assessment was appropriate. The\nUK\nNCP also rejected the complaint stating that it would not serve the purpose and effectiveness of the Guidelines- nor be fair- to oblige one particular\ncompany\nto be held accountable for activities that other companies also undertake on the pretext of a specific link that cannot be verified.",
+     "outcome": "",
+     "defendant": "UK Defence Equipment Company",
+     "company_in_violation": "UK defense company supplying to Saudi A.",
+     "other_companies": [],
+     "complainants": [
+      "Unknown NGO"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "14 October 2016",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2016,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 6 June 2016, two NGOs (one from the USA and one from Germany ) filed a complaint to the UK NCP against a UK defence equipment company that supplied munitions to the Saudi Arabian government."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complainants allege that the company s munitions were used in a raid in April 2015 on a village in the Eastern Province of Saudi Arabia that resulted in human rights violations."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Between June and August 2016, the NCP communicated with the parties separately."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The UK offered to meet with both parties to explain the process, but neither party accepted."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In its 14 October 2016 Initial Assessment, the UK NCP does not accept the specific instance for further examination citing a lack of substantiation of the claims regarding the specific incident made by the NGOs (as the use of the products in the raid could not be verified as the complainants source was anonymous) and stated that the company approach to reply on the UK governments export licensing procedure as a human rights risk assessment was appropriate."
+      },
+      {
+       "i": 7,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The UK NCP also rejected the complaint stating that it would not serve the purpose and effectiveness of the Guidelines- nor be fair- to oblige one particular company to be held accountable for activities that other companies also undertake on the pretext of a specific link that cannot be verified."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
