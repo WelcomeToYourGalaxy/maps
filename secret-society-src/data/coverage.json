@@ -3626,11 +3626,13 @@
    "items": [
     {
      "label": "한국비료 사카린 밀수 사건 (Korea Fertilizer saccharin smuggling case), 1966",
-     "note": "not on the map at first check. List says Samsung organised the smuggling, that government bodies and front-line prosecutors were involved, and that the case was cut down to a fine and closed without being reported to the Supreme Prosecutors' Office; it shows no payment, so research must establish whether Samsung's money or people reached customs or prosecutors."
+     "note": "found to fail after research in round 43: the Assembly inquiry ended without findings and payments to the state appear only in a memoir; limb 2 not shown",
+     "out": "fails"
     },
     {
      "label": "박영복 금융부정대출 사건 (Park Yeong-bok fraudulent loans case), 1974",
-     "note": "not on the map at first check. List says the head of the Small and Medium Industry Bank (now IBK) took bribes and was charged with Park, whose firm got 3 billion won in illegal loans from eight banks."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Park Yeong-bok's bribes got a state bank head to lend on forged papers"
     },
     {
      "label": "여수지구 밀수조직범죄 적발 사건 (Yeosu smuggling ring case), 1975",
@@ -3642,7 +3644,8 @@
     },
     {
      "label": "명성그룹 사건 (Myungsung Group case), 1982",
-     "note": "not on the map at first check. List says Myungsung's chairman, executives, bank staff and public officials were arrested on bribery and financial fraud charges, with 100 billion won in irregular loans from a Commercial Bank of Korea branch."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Myungsung Group paid a transport minister to approve its golf course"
     },
     {
      "label": "조흥은행 어음부정지급보증 사건 (Chohung Bank improper note guarantees), 1983",
@@ -3655,15 +3658,18 @@
     },
     {
      "label": "수서지구 택지 특별분양 사건 (Suseo housing land special allotment case), 1991",
-     "note": "not on the map at first check. List says Hanbo chairman Chung Tae-soo gave 760 million won to Blue House secretaries and lawmakers to obtain the Suseo land allotment; nine charged. The held Hanbo record is the separate 1997 loans case."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Hanbo paid a Blue House aide and lawmakers to win Seoul's Suseo land deal"
     },
     {
      "label": "율곡사업 관련 비리 사건 (Yulgok arms modernisation programme bribery), 1993",
-     "note": "not on the map at first check. List says senior figures took bribes over contractor selection in the army build-up programme, including two former defence ministers, Lee Jong-koo and Lee Sang-hoon; five charged."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Arms firms paid two Korean defence ministers in the Yulgok build-up programme"
     },
     {
      "label": "노태우 전 대통령 비자금 사건 (former president Roh Tae-woo slush fund case), 1995",
-     "note": "not on the map at first check. List says Roh took about 450 billion won from chaebol in return for business favours while in office; chaebol heads were charged as bribe-givers."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Chaebol heads paid President Roh Tae-woo for naval base and land favours"
     },
     {
      "label": "한보비리 사건 (Hanbo scandal), 1997",
@@ -3686,11 +3692,13 @@
     },
     {
      "label": "박연차 사건 (Park Yeon-cha case), 2009",
-     "note": "not on the map at first check. List says Taekwang Industrial chairman Park Yeon-cha lobbied and gave illegal political funds for business favours and to quash a tax investigation; a former Assembly speaker, a Blue House senior secretary, lawmakers, a police commissioner and prosecutors among 21 charged."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Taekwang's Park Yeon-cha paid Nonghyup's chairman to buy Huchems cheaply"
     },
     {
      "label": "부산저축은행 사건 (Busan Savings Bank case), 2011",
-     "note": "not on the map at first check. List says the bank's lobbying money reached a Blue House senior secretary, a Board of Audit and Inspection commissioner and the head of the Korea Financial Intelligence Unit among 76 charged."
+     "note": "not on the map at first check; added in round 43",
+     "case": "Busan Savings Bank paid an audit commissioner to soften its inspection"
     }
    ],
    "first": {
@@ -3714,11 +3722,13 @@
    "items": [
     {
      "label": "Kasus Coopa (Coopa case: fertiliser supplier to the Bimas Gotong Royong farm programme, 1970)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the sources name no official and no decision by any body",
+     "out": "fails"
     },
     {
      "label": "Kasus Bulog (Bulog case: rice and soybean middleman Go Swie Kie at the state logistics agency, early 1970s)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: a middleman importer; no payment to Bulog officials or decision for him is shown",
+     "out": "fails"
     },
     {
      "label": "Kasus Pertamina (Pertamina under Ibnu Sutowo, debt default 1975-76)",
@@ -3786,7 +3796,8 @@
     },
     {
      "label": "MAS financial scandal (Tajuddin Ramli's stake in Malaysia Airlines and the government buy-back, 1994-2001)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: an open privatisation and buy-back the government directed; no one secretly got inside",
+     "out": "fails"
     }
    ],
    "first": {
@@ -3814,7 +3825,8 @@
     },
     {
      "label": "Gems Graft, 1949 (Vindhya Pradesh industry minister took a gem trader's bribe to renew a Panna mine lease)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the Supreme Court found the mining syndicate refused the demand and reported it; the payer was the victim, not the route",
+     "out": "fails"
     },
     {
      "label": "Cycle Parts Racket, 1951 (commerce secretary gave the whole cycle-parts import quota to one company)",
@@ -3822,7 +3834,8 @@
     },
     {
      "label": "The Mundhra Rip-off, 1957 (LIC bought shares in Haridas Mundhra's firms; finance minister resigned)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the Chagla inquiry found an improper deal pushed by the finance ministry, but no payment or placement by Mundhra",
+     "out": "fails"
     },
     {
      "label": "The Teja Caper, 1962 (Jayanti Dharma Teja's shipping firm got a Rs 22 crore government loan)",
@@ -3857,7 +3870,8 @@
     },
     {
      "label": "Securities Scam, 1992",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Harshad Mehta's ring got Rs 700 crore out of National Housing Bank officers"
     },
     {
      "label": "ABB Loco Deal, 1993",
@@ -3873,19 +3887,23 @@
     },
     {
      "label": "JMM Case, 1995",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the alleged payers were the governing party's own leaders buying votes in the same parliament",
+     "out": "fails"
     },
     {
      "label": "Urea Scam, 1996",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Turkish firm Karsan's agents got India's state fertiliser firm to pay $38m"
     },
     {
      "label": "Animal Husbandry Scam, 1996",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Bihar's chief minister shielded fodder suppliers' fake bills for gratification"
     },
     {
      "label": "Telecom Scandal, 1996",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Haryana Telecom's bribe bought a cable contract from India's telecom minister"
     },
     {
      "label": "Housing Scam, 1996",
@@ -3893,7 +3911,8 @@
     },
     {
      "label": "Indian Bank Crash, 1996",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Sathyam Foods' owner and Indian Bank's chief jailed over Rs 31.75 crore loans"
     },
     {
      "label": "Jayalalitha (no year)",
@@ -3922,7 +3941,8 @@
    "items": [
     {
      "label": "Urba-Graco, financement du PS (Urba-Graco Socialist Party financing; Pezet, San Marco, Emmanuelli indicted, 1994-95)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Urba: firms paid the Socialist Party's consultancy for councils' contracts"
     },
     {
      "label": "Georgina Dufoix, appareil de radiologie lourde de l'hôpital de Nîmes (former minister implicated over a Nîmes hospital radiology unit, 1992)",
@@ -3960,7 +3980,8 @@
     },
     {
      "label": "Eaux de Grenoble / Carignon (Grenoble water privatised to Lyonnaise des eaux in 1989 as alleged payment for Dauphiné News debts; minister Carignon jailed 1994)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Water firms bought Grenoble's mayor Carignon for the city's water concession"
     },
     {
      "label": "Gérard Longuet, villa de Saint-Tropez (minister resigned over the cost of works on his villa, 1994)",
@@ -3969,7 +3990,8 @@
     },
     {
      "label": "Michel Roussin, HLM de Paris et financement du RPR (fake invoices over Paris public housing and RPR financing, 1994)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Builders paid Jean-Claude Méry for contracts from the Paris HLM office"
     },
     {
      "label": "Didier Pineau-Valencienne, Schneider (fraud against small shareholders, 1994)",
@@ -3988,7 +4010,8 @@
     },
     {
      "label": "Affaire Enimont, Jean-Marc Vernes (kickbacks to Italian parties; French banker questioned by Di Pietro, 1994)",
-     "note": "not on the map at first check; the body reached is Italian parties (Italy scope); the map's general Mani pulite record does not mention Enimont"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Enimont: Montedison paid ruling parties as state-owned Eni bought its stake"
     },
     {
      "label": "Jean-Louis Beffa, Saint-Gobain / Pont-à-Mousson (subsidiary suspected of covert funding of the Republican Party, 1994)",
@@ -4056,7 +4079,8 @@
     },
     {
      "label": "1979 Affaire des diamants de Bokassa (Bokassa diamonds affair)",
-     "note": "not on the map at first check; a foreign head of state's gifts to the French president, treated as qualifying since the list does not show a limb failing"
+     "note": "found to fail after research in round 43: diamond gifts from a foreign ruler; no decision shown made for him",
+     "out": "fails"
     },
     {
      "label": "1981 Révélations sur Maurice Papon (Papon's Vichy role)",
@@ -4104,7 +4128,8 @@
     },
     {
      "label": "1998 Affaire Elf-Dumas (Elf-Dumas affair)",
-     "note": "not on the map at first check; the held Elf record covers the 2003 party-funding and embezzlement trial and does not mention Dumas"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Elf paid Roland Dumas's companion to win his backing for Taiwan frigates"
     },
     {
      "label": "1999 Affaire des paillotes (beach huts, prefect Bonnet)",
@@ -4162,7 +4187,8 @@
     },
     {
      "label": "Giancarlo Galan (Veneto regional president; MOSE contracts corruption, plea bargain 2014)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "MOSE consortium paid Veneto president Galan 'a million a year' for approvals"
     },
     {
      "label": "Scandalo delle lenzuola d'oro (golden sheets scandal, Ferrovie dello Stato board), 1988",
@@ -4210,11 +4236,13 @@
     },
     {
      "label": "Scandalo dei petroli (1974) (oil scandal), 1974",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Oil firms paid Italy's governing parties as oil tax breaks were issued"
     },
     {
      "label": "Scandalo dei petroli (1979) / scandalo dei duemila miliardi (oil tax scandal), 1979-1980",
-     "note": "not on the map at first check; a P2-framed record on its commander was removed earlier as not tied to the lodge"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Oil-tax fraudsters' bribes reached Guardia di Finanza commander Giudice"
     },
     {
      "label": "Scandalo Belloni (Milan podestà Belloni, bribe on a city loan), 1928-1930",
@@ -4222,7 +4250,8 @@
     },
     {
      "label": "Scandalo dei petroli (1924) / affare Sinclair (Sinclair Oil concessions), 1924",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: press allegations only; the 1947 court found no concrete facts behind the money motive",
+     "out": "fails"
     },
     {
      "label": "Scandalo delle carceri d'oro (golden prisons scandal, PSDI and minister Nicolazzi), 1988",
@@ -4230,7 +4259,8 @@
     },
     {
      "label": "Scandalo INGIC (consumption-tax collection institute and politicians), 1954",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Tax collector INGIC paid Foggia's Christian Democrats to keep town contracts"
     },
     {
      "label": "Scandalo Livraghi (Massawa killings by Eritrea's colonial police chief), 1891",
@@ -4277,7 +4307,8 @@
     },
     {
      "label": "Caso Palau - 3% (Palau de la Música case and the '3%' commissions, 2009)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Ferrovial paid the Catalan party CDC 4% to win public works"
     },
     {
      "label": "Caso Bankia: cuentas falseadas y salida a bolsa (Bankia: falsified accounts and stock-market listing, 2011-12)",
@@ -4286,7 +4317,8 @@
     },
     {
      "label": "Caso Púnica (Púnica case, municipal and Madrid regional contracts, 2014)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Cofely and fixer Marjaliza bribed Madrid-area mayors for energy contracts"
     },
     {
      "label": "Caso Nóos (Nóos Institute case, Urdangarin, 2011)",
@@ -4294,7 +4326,8 @@
     },
     {
      "label": "Caso Pujol (the Pujol family case, 2014)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the National Court (30 November 2026) convicted for tax crimes and did not find the fortune came from commissions",
+     "out": "fails"
     },
     {
      "label": "Caso Fabra (Carlos Fabra, Castellón provincial council, 2003)",
@@ -4307,7 +4340,8 @@
     },
     {
      "label": "Caso Rato (Rodrigo Rato case, 2015)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the bribery conviction was between private parties (ruling 15) and the paying agencies were acquitted",
+     "out": "fails"
     },
     {
      "label": "Caso Palma Arena (Palma Arena velodrome case, Jaume Matas, Balearic government, 2008)",
@@ -4319,7 +4353,8 @@
     },
     {
      "label": "Caso Filesa: financiación irregular del PSOE (Filesa: the PSOE's irregular financing, 1991)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the 1997 Supreme Court judgment found it unproven that the paying firms got anything in return",
+     "out": "fails"
     },
     {
      "label": "Caso Fórmula 1 (Valencia Formula 1 race case, Camps, 2008-12)",
@@ -4336,7 +4371,8 @@
     },
     {
      "label": "Caso ERE (Andalusian ERE redundancy-aid case, 2011)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the regional government's own officials ran the mechanism; no outside party",
+     "out": "fails"
     },
     {
      "label": "Caso Banesto: Mario Conde (Banesto: Mario Conde, 1993-94)",
@@ -4345,7 +4381,8 @@
     },
     {
      "label": "Caso Brugal (Brugal case, Alicante waste and planning contracts, 2006)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the court did not find the planning rigging proven; the waste piece ended in acquittals",
+     "out": "fails"
     },
     {
      "label": "Caso Rumasa (Rumasa holding, expropriated 1983)",
@@ -4354,7 +4391,8 @@
     },
     {
      "label": "Caso Fondos Reservados: Roldán (secret funds: Luis Roldán, Guardia Civil director, 1993-94)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Builders paid Guardia Civil chief Roldán a cut of the force's contracts"
     }
    ],
    "first": {
@@ -4383,7 +4421,8 @@
     },
     {
      "label": "El soborno para Samuel Moreno Díaz (Philips Colombiana's US$100,000 bribe to the president's son-in-law, and smaller bribes to Banco Popular staff, for 10,000 imported televisions, 1956)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Philips paid the ruler's son-in-law and state bank staff over a TV import"
     },
     {
      "label": "El capitán Narciso Díaz (belief that the president's son-in-law led coffee smuggling, after he was seen talking with the customs director, 1956)",
@@ -4457,15 +4496,18 @@
     },
     {
      "label": "Favoritismo en obras públicas: el ministro Humberto Salcedo Collante y su exsocio Salomón Náder (public works minister gave his former business partner 13 road contracts, 1974-1978)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Ex-partner of Colombia's public works minister won 13 road contracts"
     },
     {
      "label": "Ese Ministerio es para robar: el secretario privado del ministro del Trabajo Óscar Montoya arregló un contrabando de café con Alberto Prieto Escobar, desde un teléfono ligado a Griselda Blanco (1978)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: a minister's aide arranged a smuggler's shipment by phone; nothing the ministry decided served the smuggler",
+     "out": "fails"
     },
     {
      "label": "Los sobornos en la Superintendencia Bancaria (supervised finance firms paid the bank supervisor's chief inspector Hernando Marroquín Valencia; collapse of the Banco Nacional and 19 firms, 1978-1982)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Finance firms paid the chief inspector of Colombia's bank supervisor"
     },
     {
      "label": "La pensión falsa del procurador Guillermo González Charry (attorney-general's pension on false certificates, 1980-1981)",
@@ -4474,7 +4516,8 @@
     },
     {
      "label": "Aníbal Martínez Zuleta: sobornos del Banco del Comercio al contralor por las cuentas de la Contraloría (bank paid the comptroller general to keep the office's accounts, 1980-1982)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Bank paid Colombia's comptroller general to hold the audit office's account"
     },
     {
      "label": "Hernán Baute Meza: 140 contratos irregulares en la biblioteca del Senado (irregular Senate library contracts, 2000)",
@@ -4493,7 +4536,8 @@
     },
     {
      "label": "Un general al servicio de Pablo Escobar: el director de la Policía José Guillermo Medina Sánchez (national police director reported to be on Escobar's payroll, 1986-1989)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Colombia's police director was reported to be on Pablo Escobar's payroll"
     },
     {
      "label": "Los sobornos de la Ericsson (US$1.8m paid in 1979-1980 to officials of Telecom, the communications ministry and the Bogotá phone company; all acquitted)",
@@ -4636,7 +4680,8 @@
     },
     {
      "label": "The Information Scandal / Muldergate (Department of Information slush fund, The Citizen, bids for foreign newspapers, 1977-1979)",
-     "note": "not on the map at first check; the removed record on the US newspaper bid and senators is a different, narrower shape"
+     "note": "found to fail after research in round 43: the parts that went inside an institution are a newspaper the state itself founded and a failed bid; covert propaganda, not infiltration",
+     "out": "fails"
     },
     {
      "label": "Dr. 'Gold' (finger): State President Nico Diedrichs and the Glen Anil property deal (1975)",
@@ -4645,7 +4690,8 @@
     },
     {
      "label": "The Swiss bank account (alleged commission to Finance Minister Diedrichs for moving gold sales from London to Zurich, 1970s; revealed 1980)",
-     "note": "not on the map at first check; the list records that the Advocate-General exonerated Diedrichs"
+     "note": "found to fail after research in round 43: the Advocate-General cleared the minister; no source shows the payment",
+     "out": "fails"
     },
     {
      "label": "The Smit murders (1977/78 killing of Robert and Jeanne-Cora Smit)",
@@ -4716,11 +4762,13 @@
     },
     {
      "label": "The Sun King: Sol Kerzner (payments to Transkei's George Matanzima over gaming licences; Bophuthatswana finance minister's salary)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Sol Kerzner paid Transkei's prime minister R2m for exclusive casino rights"
     },
     {
      "label": "Mafia links in the Ciskei? The case of Vito Palazzolo (1986-1990)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Mafia banker Palazzolo made Ciskei's political adviser and envoy"
     }
    ],
    "first": {
@@ -4764,11 +4812,13 @@
     },
     {
      "label": "ID scandal 2010 (Mühlbauer national ID contract without open bidding)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: open lobbying and ministers ignoring procurement law; no payment or placement shown",
+     "out": "fails"
     },
     {
      "label": "LC bicycle scam 2011 (AITEL contract for 70,000 bicycles)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: the supplier kept an advance and officials were convicted of abuse of office; no payment by the supplier shown",
+     "out": "fails"
     },
     {
      "label": "Microfinance Support Centre 2011 (sh60b missing)",
@@ -4835,11 +4885,13 @@
     },
     {
      "label": "قضية نواب القروض — the 'loan MPs' case: MPs and businessmen got unsecured loans from five state banks (exposed 1995)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: most of the banks were private and the loans were insider lending to board members (ruling 15 shape)",
+     "out": "fails"
     },
     {
      "label": "قضية وزير الزراعة صلاح هلال — Agriculture Minister Salah Hilal bribed by businessmen over state land (2015)",
-     "note": "not on the map at first check; the held 285-feddan record is a different 2004-08 case"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Businessman's house and gifts got Egypt's agriculture minister to clear his land"
     },
     {
      "label": "قضية صوامع القمح — the wheat silos case, supply minister Khaled Hanafi (2016)",
@@ -4848,7 +4900,8 @@
     },
     {
      "label": "مافيا الاتجار في الأعضاء البشرية — organ trafficking ring with staff of Cairo and Ain Shams universities (2016)",
-     "note": "not on the map at first check; unsure whether limb 3 is met, treated as qualifying"
+     "note": "found to fail after research in round 43: the ring worked through private hospitals; state institutions were not used",
+     "out": "fails"
     }
    ],
    "first": {
@@ -4910,7 +4963,8 @@
     },
     {
      "label": "Immigration recruitment scandal — Interior Minister Abba Moro and Drexel Nig Ltd (2015)",
-     "note": "not on the map at first check"
+     "note": "found to fail after research in round 43: procurement-fraud charges with no bribery alleged; the company and the minister were acquitted",
+     "out": "fails"
     }
    ],
    "first": {
@@ -4947,7 +5001,8 @@
     },
     {
      "label": "Alfred Spuhler (senior BND official working as a Stasi source, arrested November 1989)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "Senior BND official Alfred Spuhler gave the Stasi files exposing BND agents"
     },
     {
      "label": "Heinz Felfe (head of the BND's Soviet counter-intelligence, KGB double agent until 1961)",
@@ -4959,7 +5014,8 @@
     },
     {
      "label": "Elli Barczatis și Karl Laurenz (Elli Barczatis, chief secretary to East German premier Otto Grotewohl, passing documents to West Germany, early 1950s)",
-     "note": "not on the map at first check"
+     "note": "not on the map at first check; added in round 43",
+     "case": "West German Gehlen Organization tapped East German premier Grotewohl's office"
     }
    ],
    "first": {
