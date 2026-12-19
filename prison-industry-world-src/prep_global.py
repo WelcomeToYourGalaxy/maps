@@ -101,7 +101,7 @@ def kw_sector(txt):
     return 14
 
 # ---------------- name keys and groups ----------------
-SUFFIX = r"\b(inc|incorporated|ltd|limited|ltee|corp|corporation|co|company|llc|ulc|plc|gmbh|ag|ab|as|a s|aps|oy|oyj|sa|s a|sas|sarl|srl|s r l|spa|s p a|bv|b v|nv|n v|sp z o o|sp zoo|s r o|kft|zrt|d o o|doo|ad|ood|eood|eood|uab|sia|as|ou|kg|se|ehf|asa|s l|sl|slu|lda|ltda|kft|nyrt|bt)\b"
+SUFFIX = r"\b(pty|proprietary|inc|incorporated|ltd|limited|ltee|corp|corporation|co|company|llc|ulc|plc|gmbh|ag|ab|as|a s|aps|oy|oyj|sa|s a|sas|sarl|srl|s r l|spa|s p a|bv|b v|nv|n v|sp z o o|sp zoo|s r o|kft|zrt|d o o|doo|ad|ood|eood|eood|uab|sia|as|ou|kg|se|ehf|asa|s l|sl|slu|lda|ltda|kft|nyrt|bt)\b"
 def key(name):
     k = norm(name); k = re.sub(SUFFIX, " ", k); k = re.sub(r"\s+", " ", k).strip()
     return k or norm(name)
@@ -186,6 +186,36 @@ for pn, n in ted.items():
         c["C"].append([date, t_short[:220], bi, tv, cur, pn, "EU", len(names)])
 print("TED kept", kept, dict(tedskip))
 
+# ---------------- EU: older award notices from the yearly TED CSV exports (2016 to Oct 2022) ----------------
+EFORM_PN = set(ted.keys())
+old = json.load(open("/home/claude/tedcsv/old_rows.json"))
+seen_old = set(); oldn = collections.Counter()
+for r in old:
+    pn = r.get("pn") or ""
+    if pn in EFORM_PN: oldn["already in eForms set"] += 1; continue
+    bcc = (r.get("ISO_COUNTRY_CODE") or "").replace("UK", "GB")
+    bloc = geo_city(bcc, r.get("CAE_TOWN") or "") or (geo_pc(bcc, r.get("CAE_POSTAL_CODE") or ""))
+    bi = buyer((r.get("CAE_NAME") or "").split("---")[0], bcc, bloc)
+    names = (r.get("WIN_NAME") or "").split("---"); towns = (r.get("WIN_TOWN") or "").split("---")
+    pcs = (r.get("WIN_POSTAL_CODE") or "").split("---"); ccs = (r.get("WIN_COUNTRY_CODE") or "").split("---")
+    al = len(names) == len(ccs)
+    sec = cpv_sector(r.get("CPV") or "")
+    d = r.get("DT_DISPATCH") or ""
+    m = re.match(r"(\d{2})/(\d{2})/(\d{2})", d); date = f"20{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else ""
+    try: v = float(r.get("AWARD_VALUE_EURO") or 0) or None
+    except ValueError: v = None
+    for i, nm in enumerate(names):
+        nm = nm.strip()
+        if not nm: continue
+        cc = (ccs[i] if al and ccs[i] else bcc).replace("UK", "GB")
+        c = company(nm, cc, towns[i] if al and i < len(towns) else "", pcs[i] if al and i < len(pcs) else "")
+        k = (pn, id(c))
+        if k in seen_old: continue
+        seen_old.add(k); oldn["kept"] += 1
+        c["src"].add("EU"); c["sec"][sec] += 1; c["nC"] += 1; c["buy"][bi] += 1; c["yrs"].add(date[:4])
+        c["C"].append([date, (r.get("TITLE") or "")[:220], bi, v, "EUR" if v else "", pn, "EU", len(names)])
+print("TED old", dict(oldn))
+
 # ---------------- Canada ----------------
 ca = json.load(open("ca_raw.json"))
 PERSON = re.compile(r"^[A-Z'\- ]+,\s*[A-Z'\- .]+$")
@@ -238,6 +268,55 @@ for nid, it in uk_items.items():
         c["C"].append([d, (it.get("title") or "")[:220], bi, v, "GBP", nid, "UK", len(names)])
         ukn += 1
 print("UK awards used", ukn)
+
+# ---------------- Australia ----------------
+import glob as _g
+AUPC = re.compile(r"\b(\d{4})\s*$")
+aun = collections.Counter()
+qbuy = buyer("Queensland Corrective Services", "AU", (153.0260, -27.4705))
+def au_add(name, addr, desc, date, val, link, bi, abn=""):
+    name = (name or "").strip()
+    if not name or name in ("0",): return
+    m = AUPC.search((addr or "").strip()); pc = m.group(1) if m else ""
+    c = company(name, "AU", "", pc, abn)
+    c["src"].add("AU"); c["sec"][kw_sector(desc)] += 1; c["nC"] += 1; c["buy"][bi] += 1; c["yrs"].add((date or "")[:4])
+    c["C"].append([date or "", (desc or "")[:200], bi, val, "AUD" if val else "", link, "AU", 1]); aun["kept"] += 1
+def qld_rows():
+    import openpyxl
+    for fn in sorted(_g.glob("/home/claude/au/*.csv")) + sorted(_g.glob("/home/claude/au/*.xlsx")):
+        if fn.endswith(".csv"):
+            rows = list(csv.reader(open(fn, encoding="utf-8-sig", errors="ignore")))
+        else:
+            rows = [[("" if v is None else v) for v in r] for r in openpyxl.load_workbook(fn, read_only=True).active.iter_rows(values_only=True)]
+        hi = next((i for i, r in enumerate(rows) if any(re.fullmatch(r"\s*supplier name\s*", str(x), re.I) for x in r)), None)
+        if hi is None: continue
+        H = [re.sub(r"\s+", " ", str(x)).strip().lower() for x in rows[hi]]
+        col = lambda *ks: next((i for i, h in enumerate(H) if any(h.startswith(k) for k in ks)), None)
+        cn, ca, cd, cdt, cv, cr, cabn = col("supplier name"), col("supplier address"), col("contract description"), col("award contract date", "contract award date"), col("contract value"), col("contract reference"), col("supplier abn")
+        for r in rows[hi + 1:]:
+            if cn is None or cn >= len(r) or not str(r[cn]).strip(): continue
+            dv = r[cdt] if cdt is not None and cdt < len(r) else ""
+            if hasattr(dv, "strftime"): dv = dv.strftime("%Y-%m-%d")
+            else:
+                m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{2,4})", str(dv)); dv = (("20" + m.group(3)) if len(m.group(3)) == 2 else m.group(3)) + "-" + m.group(2).zfill(2) + "-" + m.group(1).zfill(2) if m else ""
+            try: v = float(re.sub(r"[^\d.]", "", str(r[cv]))) if cv is not None and cv < len(r) and str(r[cv]).strip() else None
+            except ValueError: v = None
+            yield str(r[cn]), str(r[ca]) if ca is not None and ca < len(r) else "", str(r[cd]) if cd is not None and cd < len(r) else "", dv, v, os.path.basename(fn), str(r[cabn]) if cabn is not None and cabn < len(r) else ""
+import os
+for (nm, addr, desc, d, v, fn, abn) in qld_rows():
+    au_add(nm, addr, desc, d, v, "QLD:" + fn, qbuy, abn)
+for fn in sorted(_g.glob("/home/claude/au/m_*.json")):
+    for r in json.load(open(fn)):
+        pe = [p for p in r.get("parties", []) if "procuringEntity" in p.get("roles", [])]
+        sup = {p["id"]: p for p in r.get("parties", []) if "supplier" in p.get("roles", [])}
+        bi = buyer(pe[0]["name"] if pe else "Australian Government", "AU", (149.1300, -35.2809))
+        for c in r.get("contracts", []):
+            aw = next((a for a in r.get("awards", []) if a.get("id") == c.get("awardID")), None) or (r.get("awards") or [{}])[0]
+            for s_ in (aw.get("suppliers") or []):
+                p = sup.get(s_.get("id"), {}); ad = p.get("address") or {}
+                v = (c.get("value") or {}).get("amount")
+                au_add(s_.get("name"), (ad.get("postalCode") or ""), (c.get("description") or c.get("title") or ""), (c.get("dateSigned") or "")[:10], v, "CN:" + (c.get("id") or ""), bi)
+print("Australia", dict(aun))
 
 # ---------------- hand-checked facilities ----------------
 FACS = []
@@ -310,7 +389,7 @@ for c in sorted(CO.values(), key=lambda c: (-c["nC"], c["n"])):
     secs = [s for s, _ in c["sec"].most_common()]
     recs.append({"n": c["n"], "cc": c["cc"], "ci": c["city"].title() if c["city"].isupper() else c["city"], "x": round(c["x"], 4), "y": round(c["y"], 4), "lo": c["loc"],
                  "s": sorted(c["src"]), "sec": secs[:4], "nC": c["nC"], "v": {k: round(v) for k, v in c["val"].items() if v},
-                 "b": [[b, n] for b, n in c["buy"].most_common(25)], "C": [[x[0], TI(x[1][:150])] + x[2:] for x in C[:12]], "op": c["op"], "g": c.get("grp") or group_of(c["n"]),
+                 "b": [[b, n] for b, n in c["buy"].most_common(25)], "C": [[x[0], TI(x[1][:150])] + x[2:] for x in C[:12]], "op": c["op"], "g": c.get("grp") or group_of(c["n"]), "mx": max(([float(x[3]), x[4]] for x in c["C"] if x[3] and x[4] and x[7] == 1), default=None, key=lambda z: z[0]),
                  "y0": min(c["yrs"]) if c["yrs"] - {""} else "", "y1": max(c["yrs"]) if c["yrs"] - {""} else ""})
 for r in recs:
     for k in list(r):

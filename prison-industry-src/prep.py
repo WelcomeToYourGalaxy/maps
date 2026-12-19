@@ -9,6 +9,8 @@ from shapely.prepared import prep
 
 WR, GEO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 R = json.load(open(WR + '/records.json'))
+ADDR = json.load(open('/home/claude/addr/addresses.json'))
+ADDR = {k: v for k, v in ADDR.items() if 'x' in v}
 B = json.load(open('/tmp/b.geojson'))
 
 # --- US states from us-atlas (TopoJSON) ---
@@ -107,10 +109,13 @@ CLIP = {'CAN': box(-130, 42, -52, 54), 'CHN': box(97, 20, 125, 42), 'AUS': box(1
 
 groups = {}
 for r in R:
+    if r['id'] in ADDR: continue
     groups.setdefault(region_of(r), []).append(r)
 
 POS = {}
 REG = {}  # region name -> {kind, key, n}
+for rid, a in ADDR.items():
+    POS[rid] = (round(a['x'], 5), round(a['y'], 5))
 for reg, rs in sorted(groups.items(), key=lambda x: str(x[0])):
     rs.sort(key=lambda r: r['id'])
     if reg is None:
@@ -140,6 +145,11 @@ for reg, rs in sorted(groups.items(), key=lambda x: str(x[0])):
     for r, p in zip(rs, pts):
         POS[r['id']] = p
     REG[reg] = {'k': kind, 'iso': CNAME.get(reg), 'n': len(rs)}
+for r in R:
+    reg = region_of(r)
+    if r['id'] in ADDR and reg and reg not in REG:
+        REG[reg] = {'k': 'state' if reg in SHAPE else 'country', 'iso': CNAME.get(reg), 'n': 0}
+for reg in REG: REG[reg]['n'] = sum(1 for r in R if (region_of(r) or 'Not recorded') == reg)
 
 # --- compact records ---
 SECTORS = ['Equipment', 'Architecture & Construction', 'Data & Information Systems', 'Programs & Labor', 'Healthcare',
@@ -195,6 +205,7 @@ for r in R:
         'tk': r['ticker'] or '',
         'pa': refs(r['parentRec'], r['parent']), 'ch': refs(r['childRec'], r['childNames']),
         'iv': refs(r['investorRec'], r['investorNames']), 'ow': r['owner'] or '',
+        'ad': (lambda a: [a['a'] or '', (a.get('city') or '').title() if (a.get('city') or '').isupper() else a.get('city') or '', a['st'], a['zip'], a['src'], a.get('url') or a.get('note') or '', a['prec']] if a else None)(ADDR.get(r['id'])),
         'sc': src(r['corrections']), 'sd': src(r['detentionSource']), 'sl': src(r['laborSource']),
         'sf': src(r['financials']), 'so': src(r['otherSource']),
     })

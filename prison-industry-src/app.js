@@ -125,6 +125,7 @@ const IDS = [];
 function order() { const st = map.getStyle(); if (!st) return; const mine = new Set(IDS); const first = st.layers.find((l) => !mine.has(l.id) && (l.type === "symbol" || l.id === "labels")); IDS.forEach((id) => { if (map.getLayer(id)) map.moveLayer(id, first ? first.id : undefined); }); }
 const BOUND_URL = "https://welcometoyourgalaxy.github.io/culprits/data/boundaries.geojson";
 const SHADE_EXPR = () => ["match", ["coalesce", ["feature-state", "b"], -1], 0, P.shade[0], 1, P.shade[1], 2, P.shade[2], 3, P.shade[3], 4, P.shade[4], "rgba(0,0,0,0)"];
+const STROKE = () => ["case", ["==", ["get", "p"], 1], P.dot, ["get", "c"]];
 const ZR = (plus) => ["interpolate", ["linear"], ["zoom"]].concat([[1, 0.5], [2.5, 0.72], [4, 0.95], [6, 1.25], [9, 1.7]].flatMap(([z, m]) => [z, ["+", plus, ["*", ["get", "r"], m]]]));
 function addLayers() {
   const T = (spec) => { map.addLayer(spec); IDS.push(spec.id); };
@@ -140,10 +141,11 @@ function addLayers() {
       paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": ["get", "o"], "line-dasharray": [2, 1.2] } });
   map.addSource("co", { type: "geojson", data: FC([]) });
   T({ id: "co", type: "circle", source: "co", paint: {
-      "circle-color": ["get", "c"],
+      "circle-color": ["case", ["==", ["get", "p"], 1], ["get", "c"], "rgba(0,0,0,0)"],
       "circle-radius": ZR(0),
       "circle-opacity": ["case", ["==", ["get", "a"], 1], 0.92, 0.5],
-      "circle-stroke-color": P.dot, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 2, 0.35, 6, 0.8], "circle-stroke-opacity": 0.85 } });
+      "circle-stroke-color": STROKE(), "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "p"], 1], 0.35, 1.1], 6, ["case", ["==", ["get", "p"], 1], 0.8, 1.7]],
+      "circle-stroke-opacity": ["case", ["==", ["get", "a"], 1], 0.9, 0.5] } });
   map.addSource("sel", { type: "geojson", data: FC([]) });
   T({ id: "sel-ring", type: "circle", source: "sel", paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": ZR(5), "circle-stroke-color": P.ln, "circle-stroke-width": 1.6 } });
   // the 45 companies whose headquarters Worth Rises did not record sit in a labelled block in the Atlantic
@@ -155,11 +157,11 @@ function addLayers() {
 function paint() {
   if (!ready) return;
   const f = [];
-  SHOWN.forEach((r) => { f.push({ type: "Feature", id: r.k, properties: { k: r.k, c: colOf(r), r: radOf(r), a: r.ac ? 1 : 0 }, geometry: { type: "Point", coordinates: [r.x, r.y] } }); });
+  SHOWN.forEach((r) => { f.push({ type: "Feature", id: r.k, properties: { k: r.k, c: colOf(r), r: radOf(r), a: r.ac ? 1 : 0, p: r.ad ? 1 : 0 }, geometry: { type: "Point", coordinates: [r.x, r.y] } }); });
   // larger dots drawn last so the small ones are not hidden beneath them
   f.sort((a, b) => a.properties.r - b.properties.r);
   map.getSource("co").setData(FC(f));
-  map.setPaintProperty("co", "circle-stroke-color", P.dot);
+  map.setPaintProperty("co", "circle-stroke-color", STROKE());
   map.setPaintProperty("sel-ring", "circle-stroke-color", P.ln);
   ["cty-fill", "us-fill"].forEach((id) => { map.setPaintProperty(id, "fill-color", SHADE_EXPR()); map.setLayoutProperty(id, "visibility", S.shade ? "visible" : "none"); });
   shadeRegions();
@@ -231,7 +233,7 @@ function apply(noPaint) {
 function lede2() {
   const nf = SHOWN.length, all = R.length;
   $("#lede2").innerHTML = (nf === all ? "Showing all " + fmt(all) + " companies." : "Showing <b style='color:#f0ece4;font-weight:400'>" + fmt(nf) + "</b> of " + fmt(all) + " companies.") +
-    " Coverage: every record Worth Rises publishes (" + fmt(all) + " of " + fmt(all) + "). Its purchase records come from five states and the federal prison system, so companies selling mostly to other states are likely under-counted." ;
+    " Coverage: every record Worth Rises publishes (" + fmt(all) + " of " + fmt(all) + "), " + fmt(R.filter((r) => r.ad).length) + " with an address. Its purchase records come from five states and the federal prison system, so companies selling mostly to other states are likely under-counted. For other countries see <a href='prison_industry_world.html' target='_blank' rel='noopener'>The Captive Market, Worldwide</a>.";
 }
 
 /* ---------- left panel ---------- */
@@ -348,7 +350,10 @@ function buildLeg() {
     '<div class="ramp">' + P.shade.map((c) => '<span style="background:' + c + ';opacity:.8"></span>').join("") + '</div><div class="rlab"><span>1–4</span><span>5–19</span><span>20–49</span><span>50–149</span><span>150+</span></div>' +
     '<label class="chk" data-tip="When a company box is open, curved lines join it to the parent companies, related companies and investors that Worth Rises links to it."><input type="checkbox" id="ownChk"' + (S.own ? " checked" : "") + "> Ownership lines for the open company</label>" +
     '<label class="chk" data-tip="Draws every parent-company and investor link among the companies now shown. Many lines lead to a handful of owners such as Platinum Equity."><input type="checkbox" id="allOwnChk"' + (S.allOwn ? " checked" : "") + "> All ownership links</label>" +
-    '<p class="mute" style="font-size:11.2px;margin:8px 0 0;line-height:1.45">Dots sit inside the state or country of each headquarters, spread evenly for counting and comparison. They do not mark street addresses.</p>';
+    '<div class="psec" style="margin-top:10px">Where the dot sits</div>' +
+    '<div class="li"><span class="sw" style="background:' + secSw(0) + '"></span>Solid: at the headquarters address<span class="n">' + fmt(R.filter((r) => r.ad).length) + '</span></div>' +
+    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(0) + '"></span>Ring: no address found, placed somewhere in its state<span class="n">' + fmt(R.filter((r) => !r.ad).length) + '</span></div>' +
+    '<p class="mute" style="font-size:11.2px;margin:6px 0 0;line-height:1.45">Worth Rises records only the state of each headquarters. Addresses come from the companies\' own websites, their SEC filings, or corrections added by hand. A ring is not an address.</p>';
   $("#legBody").innerHTML = h;
   const tg = (set, v) => { if (set.has(v)) set.delete(v); else set.add(v); };
   document.querySelectorAll("[data-lsec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.lsec); apply(); });
@@ -394,8 +399,10 @@ function openCo(k, keep) {
   const r = R[k]; S.region = null; setSel(k); hiRegion(null);
   const secs = r.sec.map((i) => SECT[i]).join(" · ");
   const where = r.r ? (r.hq && r.hq !== r.r ? esc(r.hq) + " (" + esc(r.r) + ")" : esc(r.r)) : "headquarters not recorded";
+  const ADS = { website: "the company's own website", SEC: "its filings with the U.S. Securities and Exchange Commission", correction: "a correction added by hand" };
+  const adLine = r.ad ? '<div class="hp-sub" style="margin-top:-4px">' + esc([r.ad[0], r.ad[1], r.ad[2] + " " + r.ad[3]].filter((x) => x && x.trim()).join(", ")) + ' <span class="mute">· from ' + (/^https?:/.test(r.ad[5]) ? '<a href="' + esc(r.ad[5]) + '" target="_blank" rel="noopener">' + ADS[r.ad[4]] + "</a>" : ADS[r.ad[4]]) + (r.ad[6] === "zip" ? ", placed at its ZIP code" : "") + "</span></div>" : '<div class="hp-sub" style="margin-top:-4px"><span class="mute">No street address found. The ring is placed somewhere in ' + (r.r ? esc(r.r) : "the not-recorded block") + ", not at the company.</span></div>";
   const sub = [r.r ? "Headquartered in " + where : "Headquarters not recorded", r.fy ? "founded " + esc(r.fy) : "", r.em ? fmt(r.em) + " employees" : ""].filter(Boolean).join(" · ");
-  let h = '<div class="hp-k">' + esc(secs) + "</div><h3>" + esc(r.n) + '</h3><div class="hp-sub">' + sub + "</div>";
+  let h = '<div class="hp-k">' + esc(secs) + "</div><h3>" + esc(r.n) + '</h3><div class="hp-sub">' + sub + "</div>" + adLine;
   const fl = [];
   if (!r.ac) fl.push('<span class="flag dim">No longer active</span>');
   if (r.dv) fl.push('<span class="flag hot" data-tip="Harm score above 10. Worth Rises recommends investors sell their shares.">Divestment target</span>');
@@ -433,7 +440,7 @@ function openCo(k, keep) {
   // sources
   const sr = [["Evidence of prison or jail business", r.sc], ["Evidence of immigration detention business", r.sd], ["Evidence of prison labour", r.sl], ["Financial figures", r.sf], ["Other source", r.so]].filter((x) => x[1]);
   if (sr.length) h += '<div class="hp-h">Where Worth Rises found it</div>' + sr.map(([l, v]) => '<div class="src"><span class="sl">' + l + ":</span> " + srcHtml(v) + "</div>").join("");
-  h += '<div class="foot">Record ' + esc(r.i) + ' in Worth Rises\' <a href="https://worthrises.org/database" target="_blank" rel="noopener">Prison Industry Corporate Database</a> (CC BY-NC-SA 4.0). Dot placed in ' + (r.r ? esc(r.r) : "the not-recorded block") + ", not at a street address.</div>";
+  h += '<div class="foot">Record ' + esc(r.i) + ' in Worth Rises\' <a href="https://worthrises.org/database" target="_blank" rel="noopener">Prison Industry Corporate Database</a> (CC BY-NC-SA 4.0).</div>';
   showDet(h);
   document.querySelectorAll("[data-subf]").forEach((e) => e.onclick = () => {
     const i = +e.dataset.subf;
@@ -497,7 +504,7 @@ function pages() {
     "<p>ABB Group's figure is identical to GEO Group's to the dollar in the source, which looks like a copying error in the database; the map shows it as published and flags it in ABB's box.</p>" +
     "<h3>How to read the map</h3>" +
     "<ul><li>Each dot is one company. Its colour shows what it does (switch to harm score or ownership in the Basemap box). Bigger dots took in more yearly revenue; that is all their revenue, not only the prison part.</li>" +
-    "<li>The database gives only the state (inside the U.S.) or the country (outside it) of each headquarters, so dots are spread evenly across that state or country for counting and comparison. They are not street addresses. In Canada, China and Australia the spread is kept to the populated south or east.</li>" +
+    "<li>The database gives only the state (inside the U.S.) or the country (outside it) of each headquarters. Solid dots sit at the address found for " + fmt(R.filter((r) => r.ad).length) + " companies on their own websites, in SEC filings or in corrections added by hand. Rings, the other " + fmt(R.filter((r) => !r.ad).length) + ", are spread evenly across their state or country for counting and comparison; a ring is not an address. In Canada, China and Australia the spread is kept to the populated south or east.</li>" +
     "<li>Faded dots are companies that have closed, merged or been bought.</li>" +
     "<li>Click a dot for the company's record, or click a state or country for the list of companies based there. Lines show who owns whom.</li></ul>" +
     "<h3>How much of the industry is here</h3>" +
@@ -506,7 +513,8 @@ function pages() {
     "<h3>Source</h3><p>Worth Rises, <a href='https://worthrises.org/database' target='_blank' rel='noopener'>The Prison Industry Corporate Database</a>, read from the data file behind its public web app (" + fmt(R.length) + " records, downloaded 18 December 2026). Licence: Creative Commons BY-NC-SA 4.0, as stated in the app; this map is a non-commercial adaptation under the same licence. Worth Rises' <a href='https://worthrises.org/corpdata-methodology' target='_blank' rel='noopener'>methodology page</a> defines the fields. The book drawn from the same research is <a href='https://worthrises.org/theprisonindustry' target='_blank' rel='noopener'>The Prison Industry: How It Works and Who Profits</a> (The New Press, 2024).</p>" +
     "<h3>What was kept</h3><p>Every record and every field the app publishes: name, activity status, founding year, year last acquired, headquarters, employees, lead executive, owner and investors, parent and related companies, ownership tier, stock ticker, sectors, subsectors, harm score and its three parts, divestment flag, prison labour and immigration detention flags, revenue and revenue year, the 'prison industry revenue only' flag, political spending since 2010, notes, website, and the source of each finding. Nothing was removed or merged. Where a source field names another company in the database ('See GTL'), the map links to that company.</p>" +
     "<h3>Dates of the underlying data</h3><p>According to the methodology page: California spending 2018; Florida, New York and Ohio fiscal year 2017; Texas fiscal year 2016; immigration (ICE) spending July 2017 to June 2018 and contracts to July 2018; trade associations as of April 2018. Revenue years in the records run from 2017 to 2025, most often 2022 and 2025.</p>" +
-    "<h3>Placing the dots</h3><p>Headquarters are recorded as a U.S. state or a country. U.S. state outlines come from the U.S. Census Bureau's cartographic boundaries via the us-atlas package; country outlines from the house boundary file. Within each state or country the companies are set on an even, slightly jittered grid so every dot can be seen and counted; Canada, China and Australia are limited to their populated bands, and France, the Netherlands, New Zealand and Chile to their main territory. A few headquarters were recorded as a region or city and are placed in their country: Ontario, British Columbia and Vancouver (Canada), Bavaria (Germany), Beijing (China), England (United Kingdom). The " + REG["Not recorded"].n + " records with no headquarters sit in a labelled block in the Atlantic.</p>" +
+    "<h3>Finding addresses</h3><p>Worth Rises gives a website for most companies but no address. For each U.S. company the map read the company's own home, contact and about pages and kept the first U.S. street address whose state matched the state Worth Rises records (" + fmt(R.filter((r) => r.ad && r.ad[4] === "website").length) + " companies). For listed companies with no address on their site, it took the business address from their filings with the Securities and Exchange Commission when the state matched (" + fmt(R.filter((r) => r.ad && r.ad[4] === "SEC").length) + "). Corrections added by hand are kept in the file prison-industry-src/address_corrections.csv. Addresses were placed with the U.S. Census Bureau geocoder, or at the ZIP code's centre where the street could not be matched. An address on a website can be a sales office rather than the headquarters.</p>" +
+    "<h3>Placing the rings</h3><p>Headquarters are recorded as a U.S. state or a country. U.S. state outlines come from the U.S. Census Bureau's cartographic boundaries via the us-atlas package; country outlines from the house boundary file. Within each state or country the companies with no address found are set on an even, slightly jittered grid so every ring can be seen and counted; Canada, China and Australia are limited to their populated bands, and France, the Netherlands, New Zealand and Chile to their main territory. A few headquarters were recorded as a region or city and are placed in their country: Ontario, British Columbia and Vancouver (Canada), Bavaria (Germany), Beijing (China), England (United Kingdom). The " + REG["Not recorded"].n + " records with no headquarters sit in a labelled block in the Atlantic.</p>" +
     "<h3>Sizes and colours</h3><p>Dot area grows with the logarithm of yearly revenue, so a company a thousand times larger draws a few times larger rather than a thousand. Harm-score bands follow Worth Rises' divestment line: scores of 11 and above are divestment targets.</p>" +
     "<h3>Known gaps and quirks in the source</h3><ul><li>Purchase records come from only five states plus federal sources (see About).</li><li>ABB Group's political spending equals GEO Group's to the dollar ($27,859,866).</li><li>A few spellings are inconsistent in the source (UK and United Kingdom, New Zeland, Washington, D.C. and District of Columbia); they are grouped for placement and shown as written in each box.</li><li>" + (R.length - R.filter((r) => r.rv).length) + " records have no revenue figure.</li></ul>" +
     "<h3>Basemaps</h3><p>The house basemaps: imagery © Esri, Maxar; hillshade © Esri; labels © CARTO and OpenStreetMap contributors; vector tiles from OpenFreeMap.</p>";
@@ -531,7 +539,7 @@ function regionAt(pt) {
 }
 function init() {
   addLayers(); ready = true; order();
-  $("#lede").textContent = "Every company in Worth Rises' Prison Industry Corporate Database: " + fmt(R.length) + " corporations and investors that do business with U.S. prisons, jails, probation and immigration detention. Each dot is one company, placed in the state or country of its headquarters.";
+  $("#lede").textContent = fmt(R.length) + " corporations and investors that do business with U.S. prisons, jails, probation and immigration detention, from Worth Rises' Prison Industry Corporate Database. Each dot is one company: solid at its headquarters address where its website, SEC filings or a correction give one, a ring placed somewhere in its state where none was found.";
   buildTr(); buildKey(); buildLeg(); pages(); apply(); dragable();
   let ctyDone = false; map.on("sourcedata", (e) => { if (!ctyDone && e.sourceId === "cty" && map.isSourceLoaded("cty")) { ctyDone = true; shadeRegions(); } });
   setTimeout(() => home(0), 50);
