@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared helpers and source links for the story files of drug_trade.html (The Protected Trade)."""
+"""Shared helpers and source links for the story of drug_trade.html (The Banned Market: Illegal Drugs Worldwide)."""
 import re
 
 # ---- places used for the camera, pins and lines (longitude, latitude)
@@ -58,7 +58,7 @@ def S(cap, t, p="The whole world", y="Today", at=None, z=None, w=0, reg=False, a
 
 def F(id, part, title, kick, sum, bridge, rec, steps, src=None, dg=None):
     return {"id": id, "part": part, "scope": "world", "title": title, "kick": kick, "sum": para(sum), "out": "",
-            "roles": ["Place of this example"], "steps": steps, "players": [], "src": src or [], "rec": rec,
+            "roles": ["Country named on this slide"], "steps": steps, "players": [], "src": src or [], "rec": rec,
             "bridge": bridge, "dg": dg or []}
 
 
@@ -122,3 +122,16 @@ PORTUGAL = "https://transformdrugs.org/blog/drug-decriminalisation-in-portugal-s
 AMNESTY = "https://www.amnesty.org/en/what-we-do/drug-policy-reform/"
 TRANSFORM26 = "https://transformdrugs.org/blog/un-world-drug-report-problems-but-no-solutions"
 CAPTURE = "https://welcometoyourgalaxy.github.io/capture/"
+WDR26F = "https://www.unodc.org/unodc/frontpage/2026/june/wdr26-findings.html"
+WDRPWID = "https://data.unodc.org/wdr2026?page=103"
+WDRCAN = "https://data.unodc.org/wdr2026?page=116"
+WHOCOCA = "https://who.int/news/item/23-04-2026-un-drug-policy-body-acts-on-who-recommendations-to-control-new-psychoactive-substances-and-considers-coca-leaf-review"
+GFI = "https://gfintegrity.org/report/transnational-crime-and-the-developing-world/"
+INCBPAIN = "https://unis.unvienna.org/unis/en/pressrels/2021/unisnar1436.html"
+WHOPAIN = "https://www.who.int/news/item/16-06-2023-people-with-medical-needs-are--left-behind-in-pain--reveals-new-report"
+DECRIM = "https://idpc.net/press/2020/01/how-can-we-end-the-war-on-drug-users-ask-the-50-jurisdictions-worldwide-that-have-decriminalised-drug-use"
+GSHR = "https://hri.global/flagship-research/the-global-state-of-harm-reduction/the-global-state-of-harm-reduction-2024/"
+HRIAID = "https://hri.global/wp-content/uploads/2023/09/HRI_Aid-for-the-War-on-Drugs_Final-1.pdf"
+HRIAIDN = "https://filtermag.org/drug-war-foreign-aid/"
+USCANN = "https://usafacts.org/articles/how-marijuana-laws-are-different-between-states/"
+BINANCE = "https://www.justice.gov/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution"

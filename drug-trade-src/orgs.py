@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
-"""The Protected Trade: the directory of bodies. Each sits in its head-office city (crime groups at the place most associated with them)."""
+"""The Banned Market: the directory of bodies. Each sits in its head-office city (crime groups at the place most associated with them)."""
 
 TYPES = [
  ["std", "World rule-writers & monitors", "The United Nations bodies that run the drug treaties, and the international bodies for policing, customs and money laundering."],
  ["enf", "National enforcers", "The agencies and courts that enforce drug law across borders, most of them American."],
- ["intel", "Intelligence services", "The secret service whose dealings with traffickers the story covers."],
  ["bank", "Banks & money firms", "Banks that admitted or were found to have handled drug money."],
  ["firm", "Companies in the story", "Drug makers, distributors, consultants, shippers and other firms the story examines."],
  ["grp", "Trafficking organisations", "The largest criminal organisations the story names, each at the place most associated with it."],
@@ -30,6 +29,7 @@ O = [
  ("incb", "International Narcotics Control Board", "std", "Austria", "Vienna", "https://www.incb.org/", "A panel of 13 members that checks whether each country is obeying the three drug treaties and publishes a yearly report naming those it thinks are not. It cannot impose a penalty.", 1, 0),
  ("unodc", "United Nations Office on Drugs and Crime", "std", "Austria", "Vienna", "https://www.unodc.org/", "The United Nations staff body for drugs and crime. It publishes the yearly World Drug Report, trains police and customs officers and runs projects. About 95 per cent of its income is voluntary gifts, mostly tied to projects chosen by the donor.", 1, 0),
  ("who", "World Health Organization", "std", "Switzerland", "Geneva", "https://www.who.int/", "Its expert committee reviews the science on each drug and recommends where it should sit in the treaty lists. The Commission in Vienna then votes. It also publishes the death figures for alcohol, tobacco and drugs.", 1, 0),
+ ("euda", "European Union Drugs Agency", "std", "Portugal", "Lisbon", "https://www.euda.europa.eu/", "The European Union's agency for drug information, which gathers data on drug use, markets and services across Europe. It was called the European Monitoring Centre for Drugs and Drug Addiction until 2024.", 0, 1),
  ("fatf", "Financial Action Task Force", "std", "France", "Paris", "https://www.fatf-gafi.org/", "Set up by the rich countries in 1989, at first to stop the laundering of drug money. It writes the rules that banks everywhere must follow to check their customers and grades each country on applying them.", 1, 0),
  ("interpol", "INTERPOL", "std", "France", "Lyon", "https://www.interpol.int/", "The organisation through which national police forces share wanted notices and information. It makes no arrests itself. It co-wrote the 2018 atlas of illicit flows cited in the story.", 0, 0),
  ("europol", "Europol", "std", "Netherlands", "The Hague", "https://www.europol.europa.eu/", "The European Union's police agency. It coordinates cases between member states and reported in 2023 on the corruption of workers in Europe's ports.", 0, 0),
@@ -43,7 +43,6 @@ O = [
  ("nncc", "China National Narcotics Control Commission", "enf", "China", "Beijing", "http://www.nncc626.com/", "The Chinese government body for drug control, which decides which chemicals are restricted for export.", 0, 1),
  ("fgr", "Fiscalía General de la República", "enf", "Mexico", "Mexico City", "https://www.gob.mx/fgr", "Mexico's federal prosecution service. It cleared General Salvador Cienfuegos in January 2021, weeks after the United States returned him.", 0, 1),
  # ---- intelligence
- ("cia", "Central Intelligence Agency", "intel", "United States", "Langley", "https://www.cia.gov/", "The American foreign intelligence service. Official American inquiries found that it worked with people it knew or suspected to be traffickers in Laos, Central America and Afghanistan.", 1, 0),
  # ---- banks
  ("hsbc", "HSBC", "bank", "United Kingdom", "London", "https://www.hsbc.com/", "In 2012 it admitted letting at least 881 million dollars of cartel money through its American arm and paid 1.92 billion dollars. It was not prosecuted.", 1, 0),
  ("wachovia", "Wachovia (now part of Wells Fargo)", "bank", "United States", "Charlotte", "https://www.wellsfargo.com/", "Took in 378.4 billion dollars from Mexican exchange houses without proper checks between 2004 and 2007. It paid 160 million dollars in 2010 and the charge was dropped.", 0, 0),
@@ -56,18 +55,17 @@ O = [
  ("cardinal", "Cardinal Health", "firm", "United States", "Dublin OH", "https://www.cardinalhealth.com/", "One of the three large American drug distributors in the 2022 opioid settlement.", 0, 1),
  ("cencora", "Cencora (formerly AmerisourceBergen)", "firm", "United States", "Conshohocken", "https://www.cencora.com/", "One of the three large American drug distributors in the 2022 opioid settlement.", 0, 1),
  ("jnj", "Johnson & Johnson", "firm", "United States", "New Brunswick", "https://www.jnj.com/", "Made opioid medicines and supplied the raw material for others. It agreed to pay 5 billion dollars in the 2022 settlement.", 0, 1),
- ("bayer", "Bayer", "firm", "Germany", "Leverkusen", "https://www.bayer.com/", "The German chemical company that sold heroin as a cough medicine from 1898, when it was legal.", 0, 1),
  ("msc", "MSC Mediterranean Shipping Company", "firm", "Switzerland", "Geneva", "https://www.msc.com/", "The world's largest container shipping line. Its vessel MSC Gayane was found carrying almost 20 tons of cocaine in 2019. The company was not accused of knowing.", 0, 0),
  ("chiquita", "Chiquita Brands International", "firm", "Switzerland", "Etoy", "https://www.chiquita.com/", "The banana company that pleaded guilty in 2007 to paying 1.7 million dollars to a Colombian militia financed by cocaine. Its head office was then in Cincinnati.", 0, 0),
  ("altria", "Altria", "firm", "United States", "Richmond", "https://www.altria.com/", "The American tobacco company, maker of Marlboro, which paid 1.8 billion dollars for a large share of a Canadian cannabis grower in 2018.", 0, 1),
  ("constellation", "Constellation Brands", "firm", "United States", "Rochester NY", "https://www.cbrands.com/", "The American beer, wine and spirits company that put about 4 billion dollars into a Canadian cannabis grower in 2018.", 0, 1),
  # ---- trafficking organisations
- ("sinaloa", "Sinaloa Cartel", "grp", "Mexico", "Culiacan", "https://welcometoyourgalaxy.github.io/capture/", "The Mexican organisation named in the HSBC case, in the trial of Mexico's security minister and in the Honduran president's trial. It split into warring halves in 2024.", 1, 0),
+ ("sinaloa", "Sinaloa Cartel", "grp", "Mexico", "Culiacan", "https://welcometoyourgalaxy.github.io/capture/", "One of the two largest Mexican trafficking organisations, named in American cases against banks and public officials. It split into warring halves in 2024.", 1, 0),
  ("cjng", "Jalisco New Generation Cartel", "grp", "Mexico", "Guadalajara", "https://welcometoyourgalaxy.github.io/capture/", "The other large Mexican organisation, and a main producer of fentanyl and methamphetamine.", 0, 0),
  ("ndrangheta", "'Ndrangheta", "grp", "Italy", "Reggio Calabria", "https://welcometoyourgalaxy.github.io/capture/", "The mafia of Calabria in southern Italy, which brokers a large share of the cocaine entering Europe.", 1, 0),
  ("camorra", "Camorra", "grp", "Italy", "Naples", "https://welcometoyourgalaxy.github.io/capture/", "The clans of Naples and its region, among the oldest criminal societies in Europe.", 0, 1),
  ("pcc", "First Capital Command (PCC)", "grp", "Brazil", "Sao Paulo", "https://welcometoyourgalaxy.github.io/capture/", "Formed by prisoners in the state of São Paulo in 1993. It now controls cocaine exports through Brazilian ports.", 1, 0),
- ("cdg", "Gulf Clan (Clan del Golfo)", "grp", "Colombia", "Monteria", "https://welcometoyourgalaxy.github.io/capture/", "Colombia's largest trafficking organisation, descended from the militias that Chiquita paid.", 0, 0),
+ ("cdg", "Gulf Clan (Clan del Golfo)", "grp", "Colombia", "Monteria", "https://welcometoyourgalaxy.github.io/capture/", "Colombia's largest trafficking organisation, descended from the right-wing militias of the 1990s and 2000s.", 0, 0),
  ("wa", "United Wa State Army", "grp", "Myanmar", "Pangkham", "https://welcometoyourgalaxy.github.io/capture/", "The largest of the armed groups in Shan State, Myanmar, long named by the United States and the United Nations as a producer of methamphetamine and heroin.", 0, 0),
  ("yamaguchi", "Yamaguchi-gumi", "grp", "Japan", "Kobe", "https://welcometoyourgalaxy.github.io/capture/", "The largest of Japan's yakuza syndicates.", 0, 1),
  # ---- ports
@@ -76,8 +74,9 @@ O = [
  ("guayaquil", "Port of Guayaquil", "port", "Ecuador", "Guayaquil", "https://welcometoyourgalaxy.github.io/capture/", "Ecuador's main port, from which cocaine leaves hidden in banana shipments.", 0, 1),
  ("santos", "Port of Santos", "port", "Brazil", "Santos", "https://welcometoyourgalaxy.github.io/capture/", "Latin America's largest port and the main exit for cocaine shipped from Brazil to Europe and Africa.", 0, 1),
  # ---- monitors
+ ("gfi", "Global Financial Integrity", "watch", "United States", "Washington", "https://gfintegrity.org/", "A research group in Washington that studies illegal money flows. Its 2017 report put the world drug trade at 426 to 652 billion dollars a year.", 0, 1),
  ("gitoc", "Global Initiative Against Transnational Organized Crime", "watch", "Switzerland", "Geneva", "https://globalinitiative.net/", "The research institute that scores all 193 United Nations member states in the Global Organized Crime Index, the source of the country scores on this map.", 1, 0),
- ("hri", "Harm Reduction International", "watch", "United Kingdom", "London", "https://hri.global/", "Monitors the death penalty for drug offences and counts executions each year.", 0, 0),
+ ("hri", "Harm Reduction International", "watch", "United Kingdom", "London", "https://hri.global/", "Monitors harm reduction services in every country, the death penalty for drug offences and aid spent on drug control.", 0, 0),
  ("idpc", "International Drug Policy Consortium", "watch", "United Kingdom", "London", "https://idpc.net/", "A network of campaign groups that reports on each session of the Commission in Vienna.", 0, 1),
  ("gcdp", "Global Commission on Drug Policy", "watch", "Switzerland", "Geneva", "https://www.globalcommissionondrugs.org/", "A group of former presidents, ministers and officials that declared in 2011 that the global war on drugs had failed.", 0, 0),
  ("transform", "Transform Drug Policy Foundation", "watch", "United Kingdom", "Bristol", "https://transformdrugs.org/", "A British research and campaign group whose reviews of Portugal's policy and of the World Drug Report are cited in the story.", 0, 1),
