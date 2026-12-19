@@ -8,6 +8,8 @@ Applied by compose.py on top of subnational.json (V-Dem). Three groups:
   3. Spot checks of V-Dem's 2025 coding against national sources. Twelve were checked this round:
      Togo, Ghana, Egypt, Liberia, Gabon, Benin and Sierra Leone match V-Dem and are not listed here;
      Chad, Tunisia, Zimbabwe and Senegal were out of date or miscoded; Cameroon needed a qualifier.
+  4. Round thirty-eight: Haiti, Yemen, Syria, Libya, Sudan (war or no functioning national government) and Singapore,
+     Kuwait and Qatar (V-Dem codes no local government), each read from national sources.
 
 Fields:
   text  the sentence printed on the page, replacing the generated one (required)
@@ -204,4 +206,70 @@ SUB_HAND = {
         'December 2020 were elected indirectly, not by voters.',
         src=[{'l': 'ConstitutionNet, "Cameroon holds first regional elections as step toward decentralization", 6 December 2020',
               'u': 'https://constitutionnet.org/es/news/cameroon-holds-first-regional-elections-step-toward-decentralization'}]),
+
+    # ------------------------------------------------------------ 4. round thirty-eight: the eight left blank
+    # War, no functioning government, or no local government in V-Dem's sense. Each was read from national sources.
+    'HTI': dict(rg=1, reg=0, lg=1, loc=0, text=
+        'No local official has been elected since 2016. Municipalities are run by municipal commissions the government '
+        'appoints by decree, such as the one named for Port-au-Prince on 7 February 2026, and each department by a delegate '
+        'the government appoints (Constitution, Article 85). Local elections are part of the national electoral calendar, '
+        'whose first round was moved on 28 October 2026 to 18 July 2027.',
+        src=[{'l': 'Le Relief Haïti, "Port-au-Prince: a new municipal commission installed to ensure transition", February 2026',
+              'u': 'https://www.lereliefhaiti.com/en/articles/port-au-prince-a-new-municipal-commission-installed-to-ensure-transition'},
+             {'l': 'The Rio Times, "Haiti election delayed to July 2027", 28 October 2026',
+              'u': 'https://www.riotimesonline.com/haiti-election-delayed-to-july-2027-2026/'}]),
+    'YEM': dict(rg=1, reg=2, lg=1, loc=2, text=
+        'The governorate and district councils elected in 2006 formally remain, because the local elections due in 2012 '
+        'have been postponed ever since. Governors, who head those councils, are appointed by decree of the Presidential '
+        'Leadership Council in the areas it holds; it named new governors for Lahj, Abyan and al-Dhalea in 2026.',
+        src=[{'l': 'Sanaa Center for Strategic Studies, local governance in Yemen',
+              'u': 'https://sanaacenter.org/publications/policy-research/3770'},
+             {'l': 'Office of the President of the Presidential Leadership Council, "Republican decrees appoint governors for Lahj, Abyan, and Al-Dhalea"',
+              'u': 'https://www.presidentalalimi.net/en/news1654.html'}]),
+    'SYR': dict(rg=1, reg=0, lg=1, loc=0, text=
+        'No regional or local office is elected at present. Governors are appointed by presidential decree (four were '
+        'replaced on 9 May 2026), and local councils are run by temporary executive offices the government appoints under '
+        'the Local Administration Law (Legislative Decree 107 of 2011) until new local elections are held.',
+        src=[{'l': 'Enab Baladi, "A secretary general, two ministers, and four governors: who are Syria\u2019s new appointees?", May 2026',
+              'u': 'https://english.enabbaladi.net/archives/2026/05/a-secretary-general-two-ministers-and-four-governors-who-are-syrias-new-appointees/'},
+             {'l': 'Enab Baladi, "al-Hasakah continues forming temporary executive offices", 1 October 2026',
+              'u': 'https://english.enabbaladi.net/archives/2026/10/al-hasakah-continues-forming-temporary-executive-offices/'}]),
+    'LBY': dict(rg=0, lg=1, loc=5, text=
+        'Municipal councils were elected by voters in 119 municipalities between November 2024 and February 2026, and '
+        'each is headed by a mayor (Law 59 of 2012). The provinces that the same law provides for have never been set up.',
+        src=[{'l': 'UNDP Libya, "Promoting Elections for the People of Libya" (municipal council elections 2024\u20132026)',
+              'u': 'https://www.undp.org/libya/projects/promoting-elections-people-libya-0'},
+             {'l': 'Law No. 59 of 2012 concerning the local administration system, English text, DCAF',
+              'u': 'https://security-legislation.ly/?p=17824'}]),
+    'SDN': dict(rg=1, reg=0, lg=1, loc=0, text=
+        'No regional or local office is elected. State governors are appointed by the army-led Sovereign Council (it '
+        'replaced the governor of Kassala in November 2026), and, in areas the Rapid Support Forces hold, by their parallel '
+        'administration, which named governors for the five Darfur states and West Kordofan on 17 November 2026.',
+        src=[{'l': 'Sudan Tribune, "Burhan appoints former Bashir aide as Eastern Sudan\u2019s adviser", 11 November 2026',
+              'u': 'https://sudantribune.com/article/321117'},
+             {'l': 'The Rio Times, "Sudan paramilitary names 6 state governors", 18 November 2026',
+              'u': 'https://www.riotimesonline.com/sudan-paramilitary-names-6-darfur-governors/'}]),
+    'SGP': dict(rg=0, lg=1, loc=0, text=
+        'Singapore has no elected local government. Each of its five districts has a Community Development Council '
+        'whose chair, the district\u2019s mayor, is appointed by the People\u2019s Association, a government body chaired by '
+        'the Prime Minister.',
+        src=[{'l': 'Community Development Councils, "Swearing-in ceremony of Mayors 2020" (media release)',
+              'u': 'https://www.cdc.gov.sg/files/Press%20Releases/final-media-release-mayors-swearing-in-ceremony-2020%20(1).pdf'},
+             {'l': 'People\u2019s Association (Community Development Councils) Rules, Singapore Statutes Online',
+              'u': 'https://sso.agc.gov.sg/SL/PAA1960-R2'}]),
+    'KWT': dict(rg=1, reg=0, lg=0, text=
+        'No regional or local office is elected. The six governorates are run by governors appointed by decree, and the '
+        'Municipal Council, which had 10 elected and 6 appointed members, has been fully appointed (12 members, by decree) '
+        'since a decree-law of 24 May 2026 ended its elections.',
+        src=[{'l': 'Gulf Centre for Human Rights, "Kuwait: citizens denied right to elect representatives to Municipal Council", 29 May 2026',
+              'u': 'https://www.gc4hr.org/?p=37935'},
+             {'l': 'Kuwait Times, "Kuwait Cabinet OKs amendments to Municipal Law"',
+              'u': 'https://kuwaittimes.com/article/43927/kuwait/kuwait-cabinet-oks-amendments-to-municipal-law/amp'}]),
+    'QAT': dict(rg=1, reg=0, lg=0, text=
+        'Voters elect the 29 members of the Central Municipal Council, most recently on 22 June 2023, but the council only '
+        'advises the Ministry of Municipality, which runs the municipalities itself.',
+        src=[{'l': 'Government Communications Office of Qatar, "Central Municipal Council"',
+              'u': 'https://www.gco.gov.qa/en/about-qatar/municipal-council/'},
+             {'l': 'Luciano Zaccara, "Qatar: Central Municipal Council elections 22 June 2023", Gulf Insight 80, Qatar University',
+              'u': 'https://qataruniversity-prd.qu.edu.qa/siteimages/static_file/qu/research/gulf%20studies/documents/gulf%20insights%2080%20qatar%20cmc%202023%20elections%20zaccara.pdf'}]),
 }

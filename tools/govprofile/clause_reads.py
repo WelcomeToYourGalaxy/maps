@@ -46,7 +46,10 @@ R = {
                 vtext='In Togo that is the President of the Council, who can first ask Parliament to read the bill again (a veto); Parliament cannot refuse, and passing the bill again overturns it.', note='2024 constitution: the President of the Council promulgates laws and may ask for a new reading, which cannot be refused. No special majority is set.'),
     'GNQ': dict(veto=True, vart='Article 72', ovr=None, note='The President may ask for a second or third reading; no special majority is set.'),
     'GMB': dict(veto=True, vart='Section 100', ovr='a two-thirds vote of all members of the National Assembly'),
-    'GNB': dict(note='Art 69: veto overcome by two thirds of members in office. The Assembly is dissolved under military rule, so left unset.'),
+    'GNB': dict(note='Round thirty-eight read the 2026 constitution (Law 05/2026, approved by referendum 30 August 2026): Art 81(1)(c) veto within 30 days, '
+                     'Art 81(2) not signing counts as a veto, Art 81(3) overcome by two thirds of deputies in office; Art 108 bills come from deputies and the '
+                     'Government only. No National Assembly has been elected under it, so the veto is left unset (the 1996 text had Art 69, also two thirds).',
+                src={'l': 'Constitution of Guinea-Bissau (Law 05/2026), Boletim Oficial no. 8, 24 February 2026, via FAOLEX', 'u': 'https://faolex.fao.org/docs/pdf/gbs247821.pdf'}),
     'CMR': dict(veto=True, vart='Article 19', ovr='a majority of all members of the National Assembly'),
     'LBR': dict(veto=True, vart='Article 35', ovr='a two-thirds vote of the members in each chamber'),
     'MUS': dict(veto=True, vart='Section 46(2)', ovr=SAME, note='The President acts here in his own deliberate judgment, not on advice; once passed again the President must assent.'),
@@ -142,6 +145,14 @@ R = {
     'CAF': dict(veto=True, vart='Article 74', ovr='a two-thirds vote of all members of the National Assembly', ini=False,
                 src={'l': 'Constitution of the Central African Republic (30 August 2023), French text, via the Digithèque MJP', 'u': 'https://mjp.univ-perp.fr/constit/cf2023.htm'},
                 note='Not in the Constitute cache. Art 74: the new deliberation cannot be refused and must happen in the same session. Art 118: bills come from the Government and deputies only.'),
+    # round thirty-eight
+    'MMR': dict(veto=True, vart='Sections 105 and 106', ovr=SAME,
+                note='S105: the President signs within 14 days or sends the bill back with comments. S106: the Assembly of the Union may amend it or '
+                     'approve it as it was by resolution, and the President must then sign within seven days or it becomes law anyway.'),
+    'GIN': dict(veto=True, vart='Article 127', ovr='a two-thirds vote of all the members of the chamber asked to reconsider it (the National Assembly or the Senate)', ini=False,
+                src={'l': 'Constitution of Guinea (26 September 2025), French text, via the Digithèque MJP', 'u': 'https://mjp.univ-perp.fr/constit/gn2025.htm'},
+                note='Not in the Constitute cache. Art 127: the new deliberation cannot be refused; two thirds of members are needed. Art 117: bills come from '
+                     'deputies, senators and the Government. Art 20 lets voters petition to put a subject on a chamber\u2019s agenda, which is not a bill.'),
     'GAB': dict(veto=True, vart='Article 52', ovr='a two-thirds vote of the members of Parliament (if it is passed unchanged, the President then sends it to the Constitutional Court before signing)', ini=False,
                 src={'l': 'Constitution of Gabon (19 December 2024), French text, via the Digithèque MJP', 'u': 'https://mjp.univ-perp.fr/constit/ga2024.htm'},
                 note='Not in the Constitute cache. Art 52: the new deliberation cannot be refused; two thirds of members are needed. Art 100: bills come from the President and Parliament only.'),

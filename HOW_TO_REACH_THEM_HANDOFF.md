@@ -200,6 +200,102 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 0000000000000000. Round thirty-eight: the last eight countries, three new constitutions
+
+**Asked:** continue round thirty-seven's list (step 1: the eight blank countries,
+Myanmar's veto, Guinea's and Guinea-Bissau's new constitutions, Guinea's Senate,
+Burkina Faso's chamber name).
+
+**The census** (`tools/completeness.py`) timed out after 90 seconds, the fifth
+round running. Run it from the MacBook: `python3 -I tools/completeness.py`, then
+`--record 38`. No website, email or telephone field was touched this round.
+
+**The build cache** rebuilt and matched the deployed profile exactly before any
+change.
+
+### Regional and local heads: the eight left blank (`sub_hand.py`, group 4)
+
+Each read from national sources, with dates:
+
+- **Haiti**: no local official elected since 2016; municipalities run by
+  commissions appointed by decree (Port-au-Prince's on 7 February 2026),
+  departments by appointed delegates (Constitution Art 85). Local elections sit
+  in the national calendar, whose first round moved on 28 October 2026 to 18 July 2027.
+- **Yemen**: the councils elected in 2006 formally remain (2012 elections
+  postponed ever since); governors appointed by the Presidential Leadership
+  Council in the areas it holds. Nothing is said about Houthi-held areas: no
+  source was read for them.
+- **Syria**: governors appointed by decree (four replaced 9 May 2026); local
+  councils run by appointed temporary executive offices under Decree 107/2011.
+- **Libya**: municipal councils elected in 119 municipalities, November 2024 to
+  February 2026; each headed by a mayor (Law 59/2012). Provinces never set up.
+- **Sudan**: governors appointed by the Sovereign Council and, in RSF-held areas,
+  by the parallel administration (six named 17 November 2026).
+- **Singapore**: no elected local government; the five mayors chair Community
+  Development Councils and are appointed by the People's Association.
+- **Kuwait**: the Municipal Council became fully appointed (12 members) by
+  decree-law on 24 May 2026; governors appointed.
+- **Qatar**: the 29-member Central Municipal Council is elected (22 June 2023) but
+  only advises the Ministry of Municipality.
+
+### Constitutions read (`clause_reads.py`)
+
+- **Myanmar**, 2008 text, Sections 105-106: the President can return a bill
+  with comments; the Assembly of the Union can pass it unchanged by resolution
+  and it then becomes law. Veto set, override "the same simple majority".
+- **Guinea**, 26 September 2025 text (Digithèque MJP `gn2025.htm`): Art 127
+  veto, overcome by two thirds of the members of the chamber asked to
+  reconsider. Art 117: no citizens' bills. Art 20 lets voters petition to put a
+  subject on a chamber's agenda; that is not a bill and is recorded only in the note.
+- **Guinea-Bissau**, Law 05/2026 (Boletim Oficial no. 8, 24 February 2026, on
+  FAOLEX; approved by referendum 30 August 2026): Art 81(1)(c) veto, 81(3)
+  overcome by two thirds of deputies in office; Art 108 no citizens' bills. The
+  veto stays unset because no National Assembly has been elected under it.
+
+### Profiles brought up to date (`hand_profiles.py`)
+
+- **Hand profiles can now set the legislature's name** (`leg=`), which
+  `compose.py` applies over the Factbook's. Guinea's page was still calling its
+  legislature "the Transitional National Council" in every sentence that names
+  it; it now says Parliament.
+- **Guinea**: the Senate is not yet sitting. Two thirds of it are chosen by
+  indirect election on 20 December 2026 (two days after this round) and a third
+  appointed by the President. **Recheck after 20 December** and say it sits once
+  it does.
+- **Guinea-Bissau**: the 2026 constitution makes the President head of
+  government and renames the legislature the National Assembly. Until one is
+  elected, the National Transitional Council passes laws (it adopted the
+  constitution), so `legislature` moved from `suspended` to `appointed`.
+- **Burkina Faso**: the Charter of the Revolution (27 March 2026) renamed the
+  assembly the People's Legislative Assembly and confirmed the dissolution of
+  political parties (`parties='none'`). Head is now "President".
+
+`node tools/test_govtext.js`: 202 countries, 6,097 texts, 0 problems. Not looked
+at in a browser.
+
+**Completeness, government profiles**
+
+| Field | Round 37 | Round 38 |
+| --- | ---: | ---: |
+| Constitution cited | 191 | 192 of 202 (95%) |
+| Veto rule (positive evidence only) | 119 | 121 of 202 (60%) |
+| Override vote, or a sentence of its own | 107 | 109 of 202 (54%) |
+| Citizens' initiative, each read by hand | 35 of 35 | 35 of 35 |
+| Regional and local heads, elected or appointed | 188 | **196 of 202 (97%)** |
+| Countries described as under military rule | 10 | 10 |
+
+The six still blank are the one-party states (China, Cuba, North Korea, Laos,
+Vietnam, Eritrea), left out on purpose (round thirty-six).
+
+**Round thirty-three's list is finished.** What remains is upkeep, not a round:
+
+1. **Run the census from the MacBook** and record rounds 35-38.
+2. **Recheck Guinea's Senate** after 20 December 2026.
+3. **Deploy check in Chrome**: open Guinea, Guinea-Bissau, Burkina Faso, Myanmar
+   and Singapore on the live page.
+
+---
+
 ## 000000000000000. Round thirty-seven: regional and local heads, read by hand
 
 **Asked:** continue round thirty-six's list (step 1: military-rule countries,

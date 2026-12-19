@@ -225,11 +225,15 @@ h('MLI', 'mil', [
 
 h('BFA', 'mil', [
   "Burkina Faso has been run by a military junta since the coups of 2022, and parts of its constitution and laws were suspended.",
-  "The elected National Assembly was replaced by a Transitional Legislative Assembly of 71 members appointed by the junta. A transitional charter adopted in 2022 set the rules for the transition, and in May 2024 the transition was extended to July 2029.",
-  "The transitional President is head of state and appoints the Prime Minister.",
+  "The elected National Assembly was replaced by an assembly of 71 members appointed by the junta. A transitional charter adopted in 2022 set the rules for the transition, and in May 2024 the transition was extended to July 2029.",
+  "On 27 March 2026 the assembly replaced the transitional charter with a Charter of the Revolution, which renamed it the People's Legislative Assembly (until then the Transitional Legislative Assembly) and confirmed the dissolution of political parties, whose seats in the assembly were given to other appointed members.",
+  "The President is head of state and appoints the Prime Minister.",
   "At the top of the courts are the Court of Cassation, the Council of State and the Constitutional Council.",
   "Below the national government, the country is divided into 17 regions (13 until July 2025)."],
-  legislature='appointed', legpower='passes', lawmaker='the Transitional Legislative Assembly and the transitional President', elections='suspended', parties='suspended', head='transitional President')
+  legislature='appointed', legpower='passes', lawmaker='the People\u2019s Legislative Assembly and the President', elections='suspended', parties='none', head='President',
+  leg='People\u2019s Legislative Assembly',
+  src=[{'l': 'Sidwaya, "Charte de la Révolution: l\u2019Assemblée législative de transition devient Assemblée législative du peuple", March 2026',
+        'u': 'https://www.sidwaya.info/charte-de-la-revolution-lassemblee-legislative-de-transition-devient-assemblee-legislative-du-peuple/'}])
 
 h('NER', 'mil', [
   "Niger has been ruled by a military junta, the National Council for the Safeguard of the Homeland, since a coup in July 2023. The junta dissolved the constitution and the National Assembly and rules by decree.",
@@ -240,12 +244,15 @@ h('NER', 'mil', [
 
 h('GIN', 'pres', [
   "Guinea is a presidential republic under a constitution adopted in 2025. The army seized power in September 2021, suspended the old constitution and dissolved the National Assembly; the coup leader was elected President in the presidential election that followed and took office in January 2026.",
-  "Laws are passed by Parliament. The 2025 constitution gives it two chambers, the National Assembly and the Senate. The National Assembly of 147 members, elected by voters on 31 May 2026, took office on 17 July 2026 and replaced the appointed National Transitional Council.",
+  "Laws are passed by Parliament. The 2025 constitution gives it two chambers, the National Assembly and the Senate. The National Assembly of 147 members, elected by voters on 31 May 2026, took office on 17 July 2026 and replaced the appointed National Transitional Council. The Senate is not yet sitting: two thirds of its members are to be chosen by indirect election on 20 December 2026, not by voters directly, and the other third appointed by the President.",
   "The President is head of state and appoints the Prime Minister.",
   "At the top of the courts is the Supreme Court.",
   "Below the national government, the country is divided into 7 administrative regions and the governorate of Conakry."],
   legislature='elected', legpower='passes', lawmaker='the National Assembly and the President', elections='national', parties='multi', head='President',
-  src=[{'l': 'Wakat Séra, "Guinée: Dansa Kourouma élu président de l\u2019Assemblée nationale", 17 July 2026', 'u': 'https://www.wakatsera.com/?p=144579'},
+  leg='Parliament',
+  src=[{'l': 'Afrique-sur7, "Élections sénatoriales en Guinée: qui choisira les sénateurs?", 2026',
+        'u': 'https://www.afrique-sur7.fr/elections-senatoriales-guinee-20-decembre'},
+       {'l': 'Wakat Séra, "Guinée: Dansa Kourouma élu président de l\u2019Assemblée nationale", 17 July 2026', 'u': 'https://www.wakatsera.com/?p=144579'},
        {'l': 'Guinéenews, "Guinée: le CNT adopte deux textes clés pour l\u2019installation du Parlement bicaméral"', 'u': 'https://guineenews.org/2025/11/27/guinee-le-cnt-adopte-deux-textes-cles-pour-linstallation-du-parlement-bicameral/?amp=1'}])
 
 h('SDN', 'mil', [
@@ -293,11 +300,14 @@ h('MDG', 'mil', [
 h('GNB', 'mil', [
   "Guinea-Bissau is under military rule. A coup on 26 November 2025, three days after general elections and before their results were announced, removed the sitting President and installed a transitional President, General Horta N'Tam.",
   "A constitutional referendum in August 2026 strengthened the President's powers. In November 2026 the military government postponed the presidential and legislative elections, which had been set for 6 December 2026, to 26 November 2028.",
-  "The National People's Assembly is not sitting; the transitional authorities make the law.",
+  "The 2026 constitution makes the President head of the government as well as head of state, and renames the legislature the National Assembly. No National Assembly has been elected under it: until the elections, laws are passed by the National Transitional Council, which the military set up in place of the dissolved National People's Assembly, and which adopted the new constitution in January 2026.",
   "At the top of the courts is the Supreme Court, which also rules on constitutional questions.",
   "Below the national government, the country is divided into 9 regions."],
-  legislature='suspended', legpower='suspended', lawmaker='the transitional military authorities', elections='suspended', parties='multi', head='transitional President',
-  src=[{'l': 'Africanews, "Guinea-Bissau\u2019s military government defends postponement of elections", 27 November 2026', 'u': 'https://www.africanews.com/2026/11/27/guinea-bissaus-military-government-defends-postponement-of-elections/'}])
+  legislature='appointed', legpower='passes', lawmaker='the National Transitional Council and the transitional President', elections='suspended', parties='multi', head='transitional President',
+  leg='National Transitional Council', ch=['National Transitional Council'],
+  src=[{'l': 'RTP, "Guiné-Bissau. Militares aprovam nova Constituição com Presidente como \u201cchefe único\u201d"',
+        'u': 'https://www.rtp.pt/noticias/mundo/guine-bissau-militares-aprovam-nova-constituicao-com-presidente-como-chefe-unico_n1709992'},
+       {'l': 'Africanews, "Guinea-Bissau\u2019s military government defends postponement of elections", 27 November 2026', 'u': 'https://www.africanews.com/2026/11/27/guinea-bissaus-military-government-defends-postponement-of-elections/'}])
 
 h('PSE', 'other', [
   "Palestine is governed by the Palestinian Authority, led by its President. The Palestinian Legislative Council has not met since 2007 and was dissolved in 2018, so the President makes laws by decree.",

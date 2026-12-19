@@ -528,6 +528,7 @@ def compose(iso, r):
         rec['cls'] = h['cls']; rec['facts']['cls'] = h['cls']
     for k, v in (h.get('facts_hand') or {}).items():
         if k == 'ch': rec['ch'] = v; continue
+        if k == 'leg': rec['leg'] = v; continue   # the legislature's name, where the Factbook's is out of date
         rec['facts'][k] = v
     for x in h.get('src_extra') or []:
         rec['src'].append(x)
