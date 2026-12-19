@@ -106,6 +106,22 @@ The owner found the Bank of England's box listing Ibrahim Stevens's secondment t
 
 Presentation:
 - **Per-basemap palettes (round 85, owner's request; replaces the round-83 gold everywhere):** `UI` (panel accent, accent-hi, page, `--tint` for panel lines, ink, mute), `RAMPS` and `CATS` each have one entry per basemap, drawn from that basemap's look but kept clear of it: Jurassic moss to sage, Atlas mulberry to heather, Bioluminescent teal to sea-foam, Hell ash to bone with a crimson accent, Standard indigo to periwinkle. No orange, yellow or neon (owner's standing rule). The cool "no figure" grey and the two blank shades are fixed and no ramp starts near them. Panel CSS reads `rgba(var(--tint),a)`, so never hard-code a panel colour in `template.html`.
+- **NOTHING A READER OPENS DESCRIBES HOW THE MAP WAS MADE (owner's rule, 18 December 2026).** It
+  applies to `about.html` AND to every field a reader can open: `detail`, `summary`, `note`,
+  `notes`, `evidence_note`, `status`, writeups, patterns. Keep out of those fields: round numbers,
+  which pass read or re-read a source, what an earlier version of the record claimed, and the
+  internal role words (the curator, the agent, the brief, the owner, merge_links.py, fetch budget,
+  "filed at", "held", "reached this round"). Keep IN: every fact, and every caveat about a
+  SOURCE -- what a document says and does not say, which host refuses a request, which phrase is
+  the record's own characterisation rather than the source's, why a figure is unsettled. Round 85
+  took 197 such strings out; `agents/work/strip_process_notes.py` holds every rule, before and
+  after, and `python3 agents/work/strip_process_notes.py --dry-run` re-checks a round's new
+  records. **Where a record's note withdrew a claim its own body still carried, the body was
+  corrected and the note dropped** -- HSBC Holdings' listing, HDFC Bank's "top 10 by market
+  capitalisation", and the Zimbabwe minutes deadline were each wrong in the body and right only in
+  the note. Write the correction into the record; never leave the two disagreeing. Research notes
+  about the work belong in `agents/work/`, `gaps.json`, `searched.json` and `hq.json`, which no
+  reader sees.
 - **Atlas cartouche:** reads "CENTRAL BANK / CAPTURE" (until round 85 it carried another map's "Stand Your Ground Map"). `make_plate.py` letters it in Cinzel (`cinzel.ttf`) and writes `plate.js`; run `python3 make_plate.py <any repo plate.webp>`.
 - **Sections that list many entries are pulled up by default** (`foldBox`, `details.fold`): in a party's box each kind of tie and the list of central banks; in a country's box the cases, career moves, moves against the bank, swap lines and each kind of outside party. The summary row gives the count and the first few names. The country box used to print its career moves twice (a list and then a `details` of the same records); the second copy is gone.
 - **Every box resizes by its corners.** The details box already had eight handles; the corners now show gold grips. The left key and the box at right resize from their free corner and edges (`makeDockResizable`), with grips held in place while those boxes scroll.
