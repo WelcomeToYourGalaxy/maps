@@ -90,3 +90,11 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Thin spots: C040 (USA, GBR, AUS only), C051 (11 cases), C053 has no reason for "racing to win customers early" because no page with spending figures was opened, C052 has no reason for overstated coverage maps (only a proposed fine was found).
 - Wording to know: several outcomes are proposed settlements or allegations and are worded that way (Agri Stats, Deere July 2026 proposed order, FTC v. Live Nation 2025, Baltimore v. DraftKings and FanDuel). The 2024 DOJ suit against Live Nation is described as of April 2025 and may be out of date.
 - The same case is used under two situations where it fits both (ACCC v viagogo in C041 and C050).
+
+## Design pass after Round 5 (2026-12-19)
+- Jurassic is the default basemap. Place names can be hidden with a button (hides every text layer and the names picture; names painted into the Atlas plate image itself cannot be hidden).
+- On screens 1000px or wider the answer box sits on the right and the map is centred in the space to its left. On narrower screens the box stays in the middle.
+- Opening the map hides the answer box. The example box has "Back to the answer", and Previous/Next move between examples of the same possibility.
+- "All questions" button added in the box header. "See these examples on the map" sits beside the Examples title.
+- Band 5 labels say "(not proven)" where they said "(suspected)". "(alleged)" labels are unchanged.
+- "Where it is documented" lists countries only.
