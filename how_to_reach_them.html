@@ -5409,6 +5409,7 @@ function gpCourts(P){
 }
 function gpCitizens(P){
   const f=gpF(P);
+  if(f.itext) return f.itext;
   if(f.ini) return 'In '+gpName(P)+', citizens can also put a bill to '+gpLeg(P)+' themselves, with '+f.ini+'.';
   if(f.initiative) return capF(poss(gpName(P)))+' constitution also lets citizens put a proposal forward themselves.';
   return '';
@@ -5445,7 +5446,7 @@ function kindText(k, part){
     else if(parl) t='In '+N+' a bill can be introduced by any member of '+leg+' or by the government, and most of the bills that pass are the government’s.';
     else if(cls==='dir') t='In '+N+' bills come mainly from the Federal Council, and members of either chamber can propose them too.';
     else t='In '+N+' a bill is introduced by a member of '+leg+' or, where the constitution allows, by the government.';
-    return [t,gpCitizens(P),'Until somebody with that right agrees to carry it, what you have is a proposal.'].filter(Boolean).join(' ');
+    return [t,gpCitizens(P),f.itext?'Otherwise, until somebody with the right to introduce a bill agrees to carry it, what you have is a proposal.':'Until somebody with that right agrees to carry it, what you have is a proposal.'].filter(Boolean).join(' ');
   }
   if(k==='leg/member' && part==='rel'){
     if(!gpSitting(P)) return '';
@@ -5514,6 +5515,11 @@ function lawStage(k){
   const one=kindText(k,'one'), rel=kindText(k,'rel');
   if(one) out.one=one;
   if(rel){ out.rel = rel.indexOf('__APPEND__')===0 ? (st.rel||'')+' '+rel.slice(10) : rel; }
+  /* The list below holds governors and mayors as well as the national head. The
+     sentence is the general rule (f.subtext, tools/govprofile/vdem_sub.py) and is
+     not printed against any one office: a level can hold an appointed head and an
+     elected one side by side (a French region's prefect and its council president). */
+  if(k==='exec/head' && P && gpF(P).subtext) out.rel=[out.rel, 'Below the national level in '+gpName(P)+': '+gpF(P).subtext.charAt(0).toLowerCase()+gpF(P).subtext.slice(1)].filter(Boolean).join(' ');
   return out;
 }
 function kindWhen(k){
@@ -5577,6 +5583,7 @@ function routeHere(rt, o){
       return null;
     case 'ballot': case 'citinit':
       if(el==='none'||el==='suspended') return R('There are no votes of any kind in '+N+' at present.', true);
+      if(f.itext) return R('Available in '+N+' in this form: '+f.itext.charAt(0).toLowerCase()+f.itext.slice(1));
       if(f.ini) return R('Available in '+N+': its constitution lets citizens put a proposal forward with '+f.ini+(f.ini_art?' ('+f.ini_art+')':'')+'.');
       if(f.initiative) return R(poss(NC)+' constitution lets citizens put a proposal forward themselves; the signatures needed are set by law.');
       return R('No citizens’ initiative was found in '+poss(N)+' constitution. An ordinary law may still provide one, especially at regional or local level.');

@@ -99,7 +99,7 @@ h('BHR', 'exec-mon', [
 
 h('JOR', 'exec-mon', [
   "Jordan is a constitutional monarchy in which the King holds wide powers: he appoints the Prime Minister and the Cabinet, appoints the whole Senate, and must ratify every law.",
-  "Parliament has two chambers: the House of Representatives (138 members, elected by voters) and the Senate (69 members, appointed by the King). The government sends each draft law to the House, which can accept, amend or reject it, and then to the Senate; no law takes effect until both houses pass it and the King ratifies it.",
+  "Parliament has two chambers: the House of Representatives (138 members, elected by voters) and the Senate (69 members, appointed by the King). The government sends each draft law to the House, which can accept, amend or reject it, and then to the Senate; no law takes effect until both houses pass it and the King ratifies it. If the King refuses and sends it back, both houses can overturn that with a two-thirds vote of all their members (Article 93).",
   "At the top of the courts are the Court of Cassation and the Constitutional Court.",
   "Below the national government, the country is divided into 12 governorates."],
   legislature='mixed', legpower='shared', lawmaker='Parliament, with the King’s ratification', elections='national', parties='multi', head='King')

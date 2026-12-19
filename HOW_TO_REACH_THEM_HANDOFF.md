@@ -200,6 +200,147 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 00000000000000. Round thirty-six: veto and initiative closed out; regional and local heads
+
+**Asked:** continue round thirty-five's list. This round closed step 1 and
+did the first part of step 2.
+
+**The build cache** (`tools/govprofile/.cache`) does not survive between
+sessions. `python3 tools/build_govprofile.py` rebuilds it in about five
+minutes; the rebuilt profile matched the deployed one exactly before any
+change this round, so the sources had not moved.
+
+### Step 1, closed
+
+- **Chad, the Central African Republic and Gabon** were read from the
+  French texts on the Digithèque MJP (University of Perpignan), which carries
+  all three current constitutions: Chad's 2023 text as revised on 3 October
+  2025 (Art 87: a second reading that cannot be refused, no special
+  majority; Art 142: bills from the Government and members only), the
+  Central African Republic's of 30 August 2023 (Art 74: two thirds of all
+  members of the National Assembly; Art 118), and Gabon's of 19 December
+  2024 (Art 52: two thirds of members, and a bill passed again unchanged goes
+  to the Constitutional Court before signing; Art 100). A new `src` field in
+  `clause_reads.py` puts the text read on the page's source list, so these
+  three now cite a constitution (191 of 202, from 188).
+- **The 32 initiatives the automatic test passed** were read one by one.
+  24 are citizens putting a bill to the legislature, now each with its
+  article and number. Four are a different route and get a sentence of their
+  own (new field `itext`): Switzerland (constitutional change only, Art 139),
+  Kenya (constitutional amendment, Art 257), Palau and the Philippines
+  (citizens pass a law by a vote of the people). Four are not citizens'
+  initiatives and are now off: Ukraine and Uganda (a referendum request),
+  Panama (municipal councils only), Taiwan (county matters; nationally the
+  Referendum Act, not a bill). Uruguay, Venezuela and Nicaragua, which the
+  test had passed on general wording, have real clauses (Arts 79, 204, 140).
+- **The screen over the other classes.** The 62 countries with no veto
+  recorded and no reading were searched in the full constitution text, not
+  just the tagged clauses, which had missed most of them. 14 vetoes found
+  and read: Greece (Art 42), Slovakia (Arts 84, 87), Russia (Art 107),
+  Georgia (Art 46), Moldova (Art 93), Nepal (Art 113), Kosovo (Art 80),
+  Jordan (Art 93), Guyana (Art 170), Malawi (Section 73), Botswana
+  (Section 87), Liechtenstein and Monaco (the Prince's sanction, with no
+  override), and South Africa (a referral on constitutional grounds only).
+  The last five have a sentence of their own (`vtext`). Armenia, Austria,
+  Croatia, Germany and Barbados were read and have none. Jordan's
+  hand-written profile now carries its override.
+  Fourteen republics still have no veto and no reading (Bosnia, Switzerland,
+  Dominica, Fiji, Iraq, Israel, the Marshall Islands, Nauru, Palestine,
+  San Marino, Somalia, Trinidad and Tobago, Vanuatu, Samoa); neither search
+  found return wording in any of them, which is what is expected of these
+  systems. The rest of the 83 are monarchies and realms (the page shows no
+  veto for those classes) and military, one-party and absolute-monarchy
+  classes, which the page describes differently.
+
+Page wording fixed: a bracketed condition followed by the article printed
+"(...) (Article 64)" in six countries, Austria included from last round;
+the conditions are now written with commas. After a direct-vote route the
+next sentence reads "Otherwise, until somebody with the right to introduce a
+bill agrees to carry it...", since the citizens' route there needs nobody.
+
+### Step 2, begun: whether governors and mayors are elected
+
+**Source:** the V-Dem dataset (Varieties of Democracy, CC BY-SA 4.0), year
+2025, from the `vdeminstitute/vdemdata` repository on GitHub, which this
+sandbox can clone. Four variables V-Dem's own staff code as facts (type A,
+not expert survey): whether a regional and a local government exist, and
+whether their offices are elected (0 none, 2 council only, 5 council and
+head). V-Dem counts a head chosen by an elected council as elected, and any
+appointment as not.
+
+`tools/govprofile/vdem_sub.py` extracts these into
+`tools/govprofile/subnational.json` (175 countries, committed, so the build
+does not need the 34 MB file or `pyreadr`). Run it again when V-Dem
+publishes a new year; its docstring has the commands.
+
+**Two codings were out of date, and both are corrected by hand in that
+script with the evidence:** Niger (the junta dissolved every municipal, town
+and regional council on 4 April 2024 and appointed administrators) and Sri
+Lanka (no provincial council has been elected since the terms ran out in
+2017-2019; still delayed in 2026). That is two wrong of the two checked,
+both in places where councils were removed, so the rule is: **countries
+under military rule show nothing** unless a hand reading says what
+happened. Mali, Burkina Faso and Guinea are the next to read.
+
+Also not shown: one-party states (V-Dem codes their single-list councils
+inconsistently, Vietnam and North Korea "elected" at both levels and China at
+neither, and the hand texts already describe them); V-Dem's "no regional
+government" code (New Zealand and Nicaragua have regional councils it
+counts as local); and the regional half for Kazakhstan, Saudi Arabia and
+Afghanistan, whose hand texts already say it.
+
+**Where it shows:** a sentence at the end of the profile's "Below the
+national government" paragraph, in 154 countries, and the same sentence on
+the Head of Government page, whose list holds governors and mayors as well
+as the national head. Sources list a V-Dem entry. It is **not** printed
+against any single office: a level can hold an appointed head and an elected
+one side by side (a French region's prefect and its council president; an
+Irish county's chief executive and Limerick's directly elected mayor), and a
+per-office label tried this round called some of them the wrong thing.
+
+**Completeness, government profiles**
+
+| Field | Round 35 | Round 36 |
+| --- | ---: | ---: |
+| Constitution cited | 188 | **191 of 202 (95%)** |
+| Veto rule (positive evidence only) | 102 | **119 of 202 (59%)** |
+| Override vote, or a sentence of its own | 91 | **107 of 202 (53%)** |
+| Citizens' initiative, each read by hand | 12 with an article | **35 of 35** (was 39 by test) |
+| Regional and local heads, elected or appointed | 0 | **154 of 202 (76%)** |
+
+Of the 119 vetoes, 12 have neither: France, Djibouti, Equatorial Guinea,
+Morocco, São Tomé and Chad set no special majority (the page says "by
+passing it again"), and Haiti, Yemen, Afghanistan, Madagascar, Niger and
+Eswatini show no veto at all (no sitting legislature or absolute monarchy).
+
+Tested by running the page's `kindText`, `routeHere`, `lawStage`,
+`gpCitizens` and `govProfileHtml` in Node over all 202 countries: 2,563
+texts, no errors, no "undefined", no doubled articles or brackets, no
+repeated "national level". Not looked at in a browser.
+
+**The Wikidata census** (`tools/completeness.py`) was refused again (QLever
+429), the third round running. This round touched no website, email or
+telephone field. Run it from the MacBook: `python3 -I tools/completeness.py`
+in the maps folder, then `--record 36`.
+
+**Next**
+
+1. **Finish step 2** — about one round. Read Mali, Burkina Faso, Guinea,
+   Guinea-Bissau, Madagascar and Myanmar by hand (military rule, nothing
+   shown now). The 27 countries V-Dem does not cover are small states and
+   territories (Andorra, Liechtenstein, Monaco, San Marino, Vatican City,
+   Brunei, Aruba, Curaçao, Sint Maarten, the Cook Islands, Niue, and the
+   Caribbean and Pacific states): most have at most one level of local
+   councils, and a hand list of 27 is quick. Then spot-check a dozen V-Dem codings against
+   national sources the way Niger and Sri Lanka were checked, starting with
+   countries whose regions changed recently.
+2. **Deploy and audit** — part of each round, ideally with the live page
+   opened in Chrome.
+
+**Total: one to two more rounds** for round thirty-three's list.
+
+---
+
 ## 0000000000000. Round thirty-five: veto and initiative clauses, read one by one
 
 **Asked:** continue round thirty-four's list. This round is step 1, the

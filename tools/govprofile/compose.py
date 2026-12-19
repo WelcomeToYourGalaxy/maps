@@ -351,7 +351,10 @@ def lawmaking_sentence(r, t, legnm, cls):
             out.append('The ' + who + ' can send a bill back instead of signing it (a veto), and the legislature can '
                        'overturn that by passing the bill again' + (' with ' + ovr if ovr else '') + '.')
     ini = initiative(t, r['iso3'])
-    if ini:
+    itext = READ.get(r['iso3'], {}).get('itext')
+    if ini and itext:
+        out.append(itext)
+    elif ini:
         if ini[0]:
             out.append('Citizens can also put a proposal to the legislature themselves, with ' + ini[0] + '.')
         else:
@@ -392,6 +395,49 @@ def court_sentence(r, t):
         else:
             s += ' The courts can set aside laws that break the constitution.'
     return s
+
+# ---------------------------------------------------------------- regional and local heads (round thirty-six)
+SUB = json.load(open(os.path.join(HERE, 'subnational.json')))
+def sub_facts(iso, cls):
+    """{'reg','loc','rg','lg'} from V-Dem, or None where the page should say nothing:
+    countries V-Dem does not cover, and military rule unless a hand reading says what happened."""
+    v = SUB['c'].get(iso)
+    if not v: return None
+    if cls == 'mil' and not v.get('hand'): return None
+    # One-party states: V-Dem codes their single-list councils inconsistently (Vietnam and North Korea
+    # "elected" at both levels, China at neither), and the hand texts already describe them.
+    if cls == 'party': return None
+    sf = {k: v[k] for k in ('rg', 'reg', 'lg', 'loc') if v.get(k) is not None}
+    if iso in HAND_SAYS_REG: sf.pop('reg', None); sf['rg'] = None
+    return sf
+
+# The hand-written "Below" sentence already says how these countries' regional heads are chosen.
+HAND_SAYS_REG = {'KAZ', 'SAU', 'AFG'}
+
+def sub_sentence(sf, party=None):
+    if not sf: return ''
+    R0 = 'run by appointed officials; no office at that level is elected'
+    out = []
+    reg = sf.get('reg') if sf.get('rg') == 1 else None
+    loc = sf.get('loc') if sf.get('lg') == 1 else None
+    # V-Dem's "no regional government" is not shown: countries it codes that way still have regions with
+    # councils of their own (New Zealand's regional councils, Nicaragua's autonomous regions).
+    if reg is not None and reg == loc:
+        out.append({0: 'Regional and local governments are run by appointed officials; none of their offices is elected.',
+                    2: 'Regional and local councils are elected, but the heads of regional and local governments are appointed, not elected.',
+                    5: 'Regional and local councils are elected, and so are the heads of regional and local governments, either by voters or by the council.'}.get(reg, ''))
+    else:
+        if reg is not None:
+            out.append({0: 'Regional governments are ' + R0 + '.',
+                        2: 'Regional councils are elected, but the head of each regional government is appointed, not elected.',
+                        5: 'Regional councils are elected, and so are the heads of the regional governments, either by voters or by the council.'}.get(reg, ''))
+        if loc is not None:
+            out.append({0: 'Local governments are ' + R0 + '.',
+                        2: 'Local councils are elected, but the head of each local government is appointed, not elected.',
+                        5: 'Local councils are elected, and so are mayors and other local heads, either by voters or by the council.'}.get(loc, ''))
+    if party and ((reg or 0) > 0 or (loc or 0) > 0):
+        out.append('Candidates are approved through the ' + party + '.')
+    return ' '.join(x for x in out if x)
 
 def below_sentence(r, t):
     a = first_admin(r['admin'])
@@ -477,6 +523,7 @@ def compose(iso, r):
     for x in h.get('src_extra') or []:
         rec['src'].append(x)
     rd = READ.get(iso, {}); f = rec['facts']
+    if rd.get('src') and rd['src'] not in rec['src']: rec['src'].append(rd['src'])
     if 'veto' in rd: f['veto'] = rd['veto']
     if 'ovr' in rd: f['override'] = rd['ovr']
     elif f.get('override'): f['override'] = ovr_phrase(iso, f['override'])
@@ -484,8 +531,19 @@ def compose(iso, r):
         if rd.get(k): f[fk] = rd[k]
     if rd.get('ini') is True: f.update(initiative=True, ini=rd.get('inin'), ini_art=rd.get('iart'))
     if rd.get('ini') is False: f.update(initiative=False, ini=None, ini_art=None)
-    for k in ('vby', 'vtext', 'vart'):
+    if rd.get('itext'): f.update(itext=rd['itext'], ini=None)
+    for k in ('vby', 'vtext', 'vart', 'itext'):
         if not f.get(k): f.pop(k, None)
+    sf = sub_facts(iso, rec['cls'])
+    st = sub_sentence(sf, f.get('party') if rec['cls'] == 'party' else None)
+    if st:
+        f['sub'] = sf; f['subtext'] = st
+        i = next((n for n, x in enumerate(rec['parts']) if x.startswith('Below the ')), None)
+        if i is None: rec['parts'].append(st)
+        else: rec['parts'][i] = rec['parts'][i] + ' ' + st
+        src = dict(SUB['src']); 
+        if (SUB['c'].get(iso) or {}).get('hand'): src['l'] += ', corrected by hand'
+        rec['src'].append(src)
     return rec
 
 if __name__ == '__main__':
