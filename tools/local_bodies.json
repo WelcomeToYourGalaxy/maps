@@ -1,6 +1,6 @@
 {
  "about": "What the law itself says every local unit of a level has: its council and its head, with the article that requires them. Read by how_to_reach_them.html, which adds the council or the head to a place’s page only where the record for that place has none. Built by hand in round forty from each constitution’s own text (Constitute Project) and, where the constitution names no body, the national act. A field is left out where the cited text does not state it.",
- "round": 40,
+ "round": 41,
  "c": {
   "FRA": {
    "levels": [
@@ -107,6 +107,81 @@
        "u": "https://www.constituteproject.org/constitution/Italy_2020?lang=en"
       }
      ]
+    },
+    {
+     "unit": "province of Italy (regions with an ordinary statute)",
+     "cls": [
+      "Q15089"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "consiglio provinciale"
+     },
+     "h": {
+      "en": "President of the province",
+      "loc": "presidente della provincia"
+     },
+     "hs": "elected by the mayors and councillors of the province’s municipalities; chairs the council and the assembly of mayors",
+     "law": [
+      {
+       "l": "Legge 7 aprile 2014, n. 56, art. 1, commi 54, 55 and 58",
+       "u": "https://www.normattiva.it/eli/id/2014/04/07/14G00069/CONSOLIDATED/20260706"
+      }
+     ],
+     "in": [
+      "Q1216",
+      "Q1210",
+      "Q1243",
+      "Q1256",
+      "Q1263",
+      "Q1273",
+      "Q1280",
+      "Q1279",
+      "Q1282",
+      "Q1284",
+      "Q1443",
+      "Q1438",
+      "Q1447",
+      "Q1452",
+      "Q1458"
+     ]
+    },
+    {
+     "unit": "metropolitan city of Italy (regions with an ordinary statute)",
+     "cls": [
+      "Q15110"
+     ],
+     "c": {
+      "en": "Metropolitan council",
+      "loc": "consiglio metropolitano"
+     },
+     "h": {
+      "en": "Metropolitan mayor",
+      "loc": "sindaco metropolitano"
+     },
+     "law": [
+      {
+       "l": "Legge 7 aprile 2014, n. 56, art. 1, comma 7",
+       "u": "https://www.normattiva.it/eli/id/2014/04/07/14G00069/CONSOLIDATED/20260706"
+      }
+     ],
+     "in": [
+      "Q1216",
+      "Q1210",
+      "Q1243",
+      "Q1256",
+      "Q1263",
+      "Q1273",
+      "Q1280",
+      "Q1279",
+      "Q1282",
+      "Q1284",
+      "Q1443",
+      "Q1438",
+      "Q1447",
+      "Q1452",
+      "Q1458"
+     ]
     }
    ]
   },
@@ -181,6 +256,48 @@
       }
      ],
      "osm": true
+    },
+    {
+     "unit": "powiat of Poland",
+     "cls": [
+      "Q247073"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "rada powiatu"
+     },
+     "h": {
+      "en": "Starosta",
+      "loc": "starosta"
+     },
+     "hs": "elected by the county council; chairs the county board (zarząd powiatu)",
+     "law": [
+      {
+       "l": "Ustawa o samorządzie powiatowym (5 June 1998), art. 8(2), art. 26(2) and art. 27(1)",
+       "u": "https://api.sejm.gov.pl/eli/acts/DU/1998/578/text.html"
+      }
+     ]
+    },
+    {
+     "unit": "voivodeship of Poland",
+     "cls": [
+      "Q150093"
+     ],
+     "c": {
+      "en": "Regional assembly",
+      "loc": "sejmik województwa"
+     },
+     "h": {
+      "en": "Marshal of the voivodeship",
+      "loc": "marszałek województwa"
+     },
+     "hs": "elected by the regional assembly from among its members; chairs the voivodeship board",
+     "law": [
+      {
+       "l": "Ustawa o samorządzie województwa (5 June 1998), art. 15, art. 31(2) and art. 32(1)",
+       "u": "https://api.sejm.gov.pl/eli/acts/DU/1998/576/text.html"
+      }
+     ]
     }
    ]
   },
@@ -1313,6 +1430,2416 @@
       {
        "l": "Constitution of Uruguay, art. 262 (Constitute Project translation)",
        "u": "https://www.constituteproject.org/constitution/Uruguay_2004?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "DEU": {
+   "levels": [
+    {
+     "unit": "municipality of Baden-Württemberg",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Gemeindeordnung für Baden-Württemberg, § 23 (the organs: Gemeinderat and Bürgermeister)",
+       "u": "https://www.anwalt24.de/gesetze/gemo"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q985"
+     ]
+    },
+    {
+     "unit": "municipality of Bavaria",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "First mayor",
+      "loc": "erste Bürgermeisterin oder erster Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Gemeindeordnung für den Freistaat Bayern, Art. 29 (Hauptorgane)",
+       "u": "https://www.gesetze-bayern.de/Content/Document/BayGO-29"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q980"
+     ]
+    },
+    {
+     "unit": "municipality of Brandenburg",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeindevertretung (in towns, Stadtverordnetenversammlung)"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Brandenburgische Kommunalverfassung, § 27 (Gemeindevertretung) and §§ 51 and 53 (Bürgermeister); Brandenburgisches Kommunalwahlgesetz § 3",
+       "u": "https://bravors.brandenburg.de/gesetze/bbgkverf"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1208"
+     ]
+    },
+    {
+     "unit": "municipality of Hesse",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeindevertretung"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Hessische Gemeindeordnung, § 9 (Organe: Gemeindevertretung and Gemeindevorstand, which the Bürgermeister chairs)",
+       "u": "https://www.haufe.de/id/norm/gemeindeordnung-hessen-9-organe-HI1323835_p9.html"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1199"
+     ]
+    },
+    {
+     "unit": "municipality of Mecklenburg-Vorpommern",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeindevertretung"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Kommunalverfassung Mecklenburg-Vorpommern, §§ 21–22 (Organe; Gemeindevertretung) and § 37 (Bürgermeister)",
+       "u": "https://www.regierung-mv.de/serviceassistent/download?id=1674185"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1196"
+     ]
+    },
+    {
+     "unit": "municipality of Lower Saxony",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Rat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister (in large and independent towns, Oberbürgermeister)"
+     },
+     "law": [
+      {
+       "l": "Niedersächsisches Kommunalverfassungsgesetz, § 7 (Organe der Kommunen)",
+       "u": "https://www.mi.niedersachsen.de/download/112321"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1197"
+     ]
+    },
+    {
+     "unit": "municipality of North Rhine-Westphalia",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Rat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "hs": "elected directly by the citizens",
+     "law": [
+      {
+       "l": "Gemeindeordnung NRW, § 40(2) (the citizens are represented by the Rat and the Bürgermeister, who chairs the Rat)",
+       "u": "https://recht.nrw.de/system/files/BH/6784-768.htm"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1198"
+     ]
+    },
+    {
+     "unit": "municipality of Rhineland-Palatinate",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Gemeindeordnung Rheinland-Pfalz, § 28(1) (Organe der Gemeinde)",
+       "u": "https://www.anwalt24.de/browse/document/05a3e86a-e2dd-3c21-9388-ae3ec9c38476"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1200"
+     ]
+    },
+    {
+     "unit": "municipality of Saarland",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat (in towns, Stadtrat)"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeisterin oder Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Kommunalselbstverwaltungsgesetz (KSVG), § 29 (Organe)",
+       "u": "https://sadaba.de/GSLT_KSVG_029_031.html"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1201"
+     ]
+    },
+    {
+     "unit": "municipality of Saxony",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Sächsische Gemeindeordnung, § 1(4) (Organe der Gemeinde)",
+       "u": "https://www.revosax.sachsen.de/vorschrift/2754-Saechsiche-Gemeindeordnung"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1202"
+     ]
+    },
+    {
+     "unit": "municipality of Saxony-Anhalt",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Kommunalverfassungsgesetz Sachsen-Anhalt, § 7 (Organe), § 45 (the Gemeinderat) and § 96 (Bürgermeister)",
+       "u": "https://www.anwalt24.de/gesetze/kvg_lsa"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1206"
+     ]
+    },
+    {
+     "unit": "municipality of Schleswig-Holstein",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeindevertretung"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeisterin oder Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Gemeindeordnung für Schleswig-Holstein, § 7 (Organe der Gemeinde); in the 27 smallest municipalities a Gemeindeversammlung of all citizens takes the council’s place",
+       "u": "https://lexaris.de/library/tableofcontents/1280464"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1194"
+     ]
+    },
+    {
+     "unit": "municipality of Thuringia",
+     "cls": [
+      "Q262166"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Thüringer Kommunalordnung, § 23 (Gemeinderat) and § 28 (Bürgermeister)",
+       "u": "https://www.anwalt24.de/gesetze/thuerko"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q1205"
+     ]
+    },
+    {
+     "unit": "district of Baden-Württemberg",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrat"
+     },
+     "law": [
+      {
+       "l": "Landkreisordnung für Baden-Württemberg, § 19 (Kreistag) and § 37 (Landrat)",
+       "u": "https://www.anwalt24.de/gesetze/lkro-1"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q985"
+     ]
+    },
+    {
+     "unit": "district of Bavaria",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrätin oder Landrat"
+     },
+     "hs": "elected by the district’s citizens",
+     "law": [
+      {
+       "l": "Landkreisordnung für den Freistaat Bayern, Art. 22 (Hauptorgane) and Art. 12 (the citizens elect the Kreistag and the Landrat)",
+       "u": "https://www.gesetze-bayern.de/Content/Document/BayLKrO-22"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q980"
+     ]
+    },
+    {
+     "unit": "district of Brandenburg",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrat"
+     },
+     "law": [
+      {
+       "l": "Brandenburgische Kommunalverfassung, §§ 126–127 (election of the Landrat by the citizens or by the Kreistag)",
+       "u": "https://bravors.brandenburg.de/gesetze/bbgkverf"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1208"
+     ]
+    },
+    {
+     "unit": "district of Hesse",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "law": [
+      {
+       "l": "Hessische Landkreisordnung, §§ 21–35 (Kreistag) and §§ 36–50 (Kreisausschuss)",
+       "u": "https://www.lehmanns.ch/media/96976897"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1199"
+     ]
+    },
+    {
+     "unit": "district of Mecklenburg-Vorpommern",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "law": [
+      {
+       "l": "Kommunalverfassung Mecklenburg-Vorpommern, §§ 103–104 (Organe; Kreistag)",
+       "u": "https://www.regierung-mv.de/serviceassistent/download?id=1674185"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1196"
+     ]
+    },
+    {
+     "unit": "district of Lower Saxony",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrätin oder Landrat"
+     },
+     "law": [
+      {
+       "l": "Niedersächsisches Kommunalverfassungsgesetz, § 7(2) no. 4",
+       "u": "https://www.mi.niedersachsen.de/download/112321"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1197"
+     ]
+    },
+    {
+     "unit": "district of North Rhine-Westphalia",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrat"
+     },
+     "law": [
+      {
+       "l": "Kreisordnung NRW, §§ 25–41 (Kreistag) and §§ 42–49 (Landrat)",
+       "u": "https://recht.nrw.de/system/files/BH/4063-26427.htm"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1198"
+     ]
+    },
+    {
+     "unit": "district of Saxony",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrat"
+     },
+     "law": [
+      {
+       "l": "Sächsische Landkreisordnung, § 1(3) (Organe des Landkreises)",
+       "u": "https://www.revosax.sachsen.de/vorschrift/3264.10"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1202"
+     ]
+    },
+    {
+     "unit": "district of Schleswig-Holstein",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrätin oder Landrat"
+     },
+     "hs": "elected by the Kreistag",
+     "law": [
+      {
+       "l": "Kreisordnung für Schleswig-Holstein (Kreistag; Landrat, elected by the Kreistag)",
+       "u": "https://www.schleswig-holstein.de/DE/landesregierung/themen/demokratie-gesellschaft/wahlen/Wahlen-in-SH/Kommunalwahl/documents/direktwahl_rechtsgrundlagen"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1194"
+     ]
+    },
+    {
+     "unit": "district of Thuringia",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "Kreistag"
+     },
+     "h": {
+      "en": "District administrator",
+      "loc": "Landrat"
+     },
+     "law": [
+      {
+       "l": "Thüringer Kommunalordnung, § 102 (Kreistag) and § 106 (Landrat)",
+       "u": "https://www.anwalt24.de/gesetze/thuerko"
+      },
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1205"
+     ]
+    },
+    {
+     "unit": "district of Germany",
+     "cls": [
+      "Q106658"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": ""
+     },
+     "law": [
+      {
+       "l": "Grundgesetz (Basic Law), art. 28(1)",
+       "u": "https://www.gesetze-im-internet.de/gg/art_28.html"
+      }
+     ],
+     "in": [
+      "Q1200",
+      "Q1201",
+      "Q1206"
+     ]
+    }
+   ]
+  },
+  "USA": {
+   "levels": [
+    {
+     "unit": "county of Alabama",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County commission",
+      "loc": "county commission"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Alabama (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q173"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "organized borough of Alaska",
+     "cls": [
+      "Q13410522"
+     ],
+     "c": {
+      "en": "Borough assembly",
+      "loc": "borough assembly"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Alaska (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q797"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Arizona",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of supervisors",
+      "loc": "board of supervisors"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Arizona (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q816"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Arkansas",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Quorum court",
+      "loc": "quorum court"
+     },
+     "h": {
+      "en": "County judge",
+      "loc": "county judge"
+     },
+     "hs": "chairs the quorum court and administers most county affairs",
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Arkansas (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1612"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of California",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of supervisors",
+      "loc": "board of supervisors"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, California (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q99"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Colorado",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Colorado (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1261"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Delaware",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County council (in Kent County, the levy court)",
+      "loc": "county council (in kent county, the levy court)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Delaware (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1393"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Florida",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Florida (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q812"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Georgia",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners (in some counties, a sole commissioner)",
+      "loc": "board of county commissioners (in some counties, a sole commissioner)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Georgia (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1428"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Hawaii",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "county council"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Hawaii (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q782"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Idaho",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Idaho (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1221"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Illinois",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board",
+      "loc": "county board"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Illinois (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1204"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Indiana",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County council (with a board of commissioners as the executive)",
+      "loc": "county council (with a board of commissioners as the executive)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Indiana (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1415"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Iowa",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board of supervisors",
+      "loc": "county board of supervisors"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Iowa (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1546"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Kansas",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Kansas (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1558"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Kentucky",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Fiscal court",
+      "loc": "fiscal court"
+     },
+     "h": {
+      "en": "County judge/executive",
+      "loc": "county judge/executive"
+     },
+     "hs": "elected; a member and the presiding officer of the fiscal court",
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Kentucky (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1603"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "parish of Louisiana",
+     "cls": [
+      "Q13410524"
+     ],
+     "c": {
+      "en": "Police jury (in home-rule parishes, the parish council)",
+      "loc": "police jury (in home-rule parishes, the parish council)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Louisiana (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1588"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Maine",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Maine (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q724"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Maryland",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County council (in counties without a home-rule charter, the board of county commissioners)",
+      "loc": "county council (in counties without a home-rule charter, the board of county commissioners)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Maryland (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1391"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Massachusetts with a county government (Bristol, Dukes, Norfolk, Plymouth)",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Massachusetts (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q54082",
+      "Q54091",
+      "Q54079",
+      "Q54086"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Michigan",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Michigan (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1166"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Minnesota",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board of commissioners",
+      "loc": "county board of commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Minnesota (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1527"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Mississippi",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board of supervisors",
+      "loc": "county board of supervisors"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Mississippi (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1494"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Missouri",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County commission (in St. Louis, Jefferson and St. Charles counties, a county council; in Jackson County, a county legislature)",
+      "loc": "county commission (in st. louis, jefferson and st. charles counties, a county council; in jackson county, a county legislature)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Missouri (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1581"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Montana",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board of commissioners",
+      "loc": "county board of commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Montana (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1212"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Nebraska",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of commissioners (in counties under township organization, a board of supervisors)",
+      "loc": "board of commissioners (in counties under township organization, a board of supervisors)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Nebraska (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1553"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Nevada",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Nevada (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1227"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of New Hampshire",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, New Hampshire (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q759"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of New Jersey",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, New Jersey (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1408"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of New Mexico",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, New Mexico (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1522"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of New York",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County legislative body (a board of supervisors, county legislature, board of representatives, legislative board or board of legislators)",
+      "loc": "county legislative body (a board of supervisors, county legislature, board of representatives, legislative board or board of legislators)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, New York (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1384"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of North Carolina",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, North Carolina (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1454"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of North Dakota",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, North Dakota (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1207"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Ohio",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners (in charter counties, the county council)",
+      "loc": "board of county commissioners (in charter counties, the county council)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Ohio (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1397"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Oklahoma",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Oklahoma (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1649"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Oregon",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners or county court",
+      "loc": "board of county commissioners or county court"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Oregon (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q824"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Pennsylvania",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Pennsylvania (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1400"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of South Carolina",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County council (or a board of commissioners, as the county’s voters chose)",
+      "loc": "county council (or a board of commissioners, as the county’s voters chose)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, South Carolina (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1456"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of South Dakota",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners",
+      "loc": "board of county commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, South Dakota (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1211"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Tennessee",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County legislative body",
+      "loc": "county legislative body"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Tennessee (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1509"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Texas",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Commissioners court",
+      "loc": "commissioners court"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Texas (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1439"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Utah",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners or county council",
+      "loc": "board of county commissioners or county council"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Utah (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q829"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Virginia",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of supervisors",
+      "loc": "board of supervisors"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Virginia (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1370"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Washington",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "Board of county commissioners (in home-rule counties, the county council)",
+      "loc": "board of county commissioners (in home-rule counties, the county council)"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Washington (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1223"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of West Virginia",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County commission",
+      "loc": "county commission"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, West Virginia (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1371"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Wisconsin",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board of supervisors",
+      "loc": "county board of supervisors"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Wisconsin (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1537"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    },
+    {
+     "unit": "county of Wyoming",
+     "cls": [
+      "Q47168"
+     ],
+     "c": {
+      "en": "County board of commissioners",
+      "loc": "county board of commissioners"
+     },
+     "law": [
+      {
+       "l": "U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, Wyoming (county governments), summarising the state’s law",
+       "u": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf"
+      }
+     ],
+     "in": [
+      "Q1214"
+     ],
+     "notcls": [
+      "Q3301053",
+      "Q408804"
+     ]
+    }
+   ]
+  },
+  "CAN": {
+   "levels": [
+    {
+     "unit": "municipality of Ontario",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Head of council",
+      "loc": "mayor, reeve, warden or chair"
+     },
+     "hs": "presides over council and acts as the municipality’s chief executive officer",
+     "law": [
+      {
+       "l": "Municipal Act, 2001 (Ontario), s. 5 (powers exercised by council), s. 224 (role of council) and s. 225 (role of head of council)",
+       "u": "https://www.ontario.ca/laws/statute/01m25"
+      }
+     ],
+     "in": [
+      "Q1904"
+     ],
+     "notin": [
+      "Q172"
+     ]
+    },
+    {
+     "unit": "municipality of Quebec",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "conseil municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "maire"
+     },
+     "law": [
+      {
+       "l": "Municipal Code of Québec, Title II (municipal councils), and Cities and Towns Act (C-19); a council is a mayor and councillors",
+       "u": "https://www.legisquebec.gouv.qc.ca/en/document/cs/c-27.1%20"
+      }
+     ],
+     "in": [
+      "Q176"
+     ],
+     "notin": [
+      "Q340"
+     ]
+    },
+    {
+     "unit": "municipality of British Columbia",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "hs": "the head and chief executive officer of the municipality",
+     "law": [
+      {
+       "l": "Community Charter (British Columbia), s. 114 (the members of a council are the mayor and the councillors) and s. 116 (the mayor)",
+       "u": "https://free.bcpublications.ca/civix/document/id/complete/statreg/03026_05"
+      }
+     ],
+     "in": [
+      "Q1973"
+     ],
+     "notin": [
+      "Q24639"
+     ]
+    },
+    {
+     "unit": "municipality of Alberta",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Chief elected official",
+      "loc": "mayor or reeve"
+     },
+     "hs": "elected by the voters, or appointed by council from among the councillors where the council so decides",
+     "law": [
+      {
+       "l": "Municipal Government Act (Alberta), councils and chief elected officials, as the province summarises them",
+       "u": "https://www.alberta.ca/roles-and-responsibilities-of-municipal-officials"
+      }
+     ],
+     "in": [
+      "Q1951"
+     ]
+    },
+    {
+     "unit": "municipality of Saskatchewan",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor or reeve",
+      "loc": "mayor or reeve"
+     },
+     "hs": "elected at large",
+     "law": [
+      {
+       "l": "The Municipalities Act (Saskatchewan), s. 79 (councils as governing bodies) and s. 93 (mayor or reeve); The Cities Act",
+       "u": "https://publications.saskatchewan.ca/api/v1/products/11455/formats/17013/download"
+      }
+     ],
+     "in": [
+      "Q1989"
+     ]
+    },
+    {
+     "unit": "municipality of Manitoba",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Head of council",
+      "loc": "mayor or reeve"
+     },
+     "law": [
+      {
+       "l": "The Municipal Act (Manitoba), s. 77 (council is governing body), s. 78 (composition) and s. 80 (titles of councillors and head of council)",
+       "u": "https://web2.gov.mb.ca/laws/statutes/archive/m225(2022-12-31)ei.php"
+      }
+     ],
+     "in": [
+      "Q1948"
+     ],
+     "notin": [
+      "Q2135"
+     ]
+    },
+    {
+     "unit": "municipality of Nova Scotia",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor or warden",
+      "loc": "mayor or warden"
+     },
+     "law": [
+      {
+       "l": "Municipal Government Act (Nova Scotia), s. 3 (definitions of council and mayor) and the provisions on the mayor or warden",
+       "u": "https://nslegislature.ca/sites/default/files/legc/statutes/municipal%20government.pdf"
+      }
+     ],
+     "in": [
+      "Q1952"
+     ]
+    },
+    {
+     "unit": "local government of New Brunswick",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "law": [
+      {
+       "l": "Local Governance Act (New Brunswick), s. 1 (council means the mayor and councillors) and ss. 42–49 (composition)",
+       "u": "https://www2.gnb.ca/content/gnb/en/departments/elg/local_government/content/reference_guide_localgovernanceact/part-4.html"
+      }
+     ],
+     "in": [
+      "Q1965"
+     ]
+    },
+    {
+     "unit": "town of Newfoundland and Labrador",
+     "cls": [
+      "Q3788231"
+     ],
+     "c": {
+      "en": "Town council",
+      "loc": "town council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "law": [
+      {
+       "l": "Towns and Local Service Districts Act, SNL 2023 c. T-6.2, ss. 23–31 (town council; mayor)",
+       "u": "https://assembly.nl.ca/Legislation/sr/statutes/t06-2.htm"
+      }
+     ],
+     "in": [
+      "Q2003"
+     ]
+    }
+   ]
+  },
+  "AUS": {
+   "levels": [
+    {
+     "unit": "local government area of New South Wales",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 1993 (NSW), s. 222 (the councillors are the governing body) and s. 226 (role of the mayor)",
+       "u": "https://legislation.nsw.gov.au/view/html/inforce/current/act-1993-030"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q3224"
+     ]
+    },
+    {
+     "unit": "local government area of Victoria",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 2020 (Vic), Part 2 (Councillors; s. 18, role of the Mayor)",
+       "u": "https://www.legislation.vic.gov.au/in-force/acts/local-government-act-2020"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q36687"
+     ]
+    },
+    {
+     "unit": "local government area of Queensland",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 2009 (Qld), s. 8 and s. 12 (councillors and the mayor); Brisbane under the City of Brisbane Act 2010",
+       "u": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-09-24/act-2009-017"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q36074"
+     ]
+    },
+    {
+     "unit": "local government area of South Australia",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 1999 (SA), s. 51 (principal member, the mayor) and s. 52 (councillors)",
+       "u": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/local-government-act-1999/current/1999.62.un.rtf"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q35715"
+     ]
+    },
+    {
+     "unit": "local government area of Western Australia",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor or president",
+      "loc": "mayor or shire president"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 1995 (WA), s. 2.6 (local governments run by elected councils) and s. 2.8 (the mayor or president)",
+       "u": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47482.htm/$FILE/Local%20Government%20Act%201995%20-%20%5B07-al0-01%5D.html"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q3206"
+     ]
+    },
+    {
+     "unit": "local government area of Tasmania",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "hs": "elected directly by the municipal area’s electors",
+     "law": [
+      {
+       "l": "Local Government Act 1993 (Tas), s. 25 (constitution of council) and s. 26 (mayors and deputy mayors)",
+       "u": "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1993-095"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q34366"
+     ]
+    },
+    {
+     "unit": "local government area of the Northern Territory",
+     "cls": [
+      "Q1867183"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor or president",
+      "loc": "mayor or president"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 2019 (NT), s. 58 (Mayor or President, the principal member)",
+       "u": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12389"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q3235"
+     ]
+    }
+   ]
+  },
+  "IND": {
+   "levels": [
+    {
+     "unit": "district of India",
+     "cls": [
+      "Q1149652"
+     ],
+     "c": {
+      "en": "District panchayat",
+      "loc": "panchayat at the district level (zila parishad or zilla panchayat, as state law names it)"
+     },
+     "h": {
+      "en": "Chairperson of the district panchayat",
+      "loc": "chairperson"
+     },
+     "hs": "elected by and from among the panchayat’s elected members",
+     "law": [
+      {
+       "l": "Constitution of India, arts. 243B, 243C and 243M (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/India_2023?lang=en"
+      }
+     ],
+     "in": [
+      "Q1159",
+      "Q1162",
+      "Q1164",
+      "Q1165",
+      "Q1168",
+      "Q1171",
+      "Q1061",
+      "Q1174",
+      "Q1177",
+      "Q1184",
+      "Q1185",
+      "Q1186",
+      "Q1188",
+      "Q1191",
+      "Q22048",
+      "Q22424",
+      "Q1437",
+      "Q1505",
+      "Q1445",
+      "Q677037",
+      "Q1498",
+      "Q1499",
+      "Q1356"
+     ],
+     "notin": [
+      "Q110661970",
+      "Q29025081",
+      "Q24949218",
+      "Q42558",
+      "Q42774",
+      "Q42618",
+      "Q2574898",
+      "Q2360266",
+      "Q321998",
+      "Q1134759",
+      "Q28769140",
+      "Q2088496",
+      "Q2341660",
+      "Q2085374",
+      "Q15116",
+      "Q15340"
+     ]
+    }
+   ]
+  },
+  "NGA": {
+   "levels": [
+    {
+     "unit": "local government area of Nigeria",
+     "cls": [
+      "Q1639634"
+     ],
+     "c": {
+      "en": "Local government council",
+      "loc": "local government council"
+     },
+     "law": [
+      {
+       "l": "Constitution of Nigeria, sec. 7(1) (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Nigeria_2023?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "RUS": {
+   "levels": [
+    {
+     "unit": "municipal formation of Russia (urban or municipal okrug, municipal district, urban or rural settlement)",
+     "cls": [
+      "Q13626398",
+      "Q3350075",
+      "Q2198484",
+      "Q60849925",
+      "Q2661988",
+      "Q634099"
+     ],
+     "c": {
+      "en": "Representative body",
+      "loc": "представительный орган муниципального образования"
+     },
+     "h": {
+      "en": "Head of the municipal formation",
+      "loc": "глава муниципального образования"
+     },
+     "law": [
+      {
+       "l": "Federal Law No. 33-FZ of 20 March 2025 on the general principles of local self-government, art. 14(2)",
+       "u": "https://www.zakonrf.info/doc-38736408/gl3-st14/"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "NOR": {
+   "levels": [
+    {
+     "unit": "municipality of Norway",
+     "cls": [
+      "Q755707"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "kommunestyre"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "ordfører"
+     },
+     "hs": "elected by the municipal council from among the members of the executive committee; chairs the council",
+     "law": [
+      {
+       "l": "Local Government Act 2018 (kommuneloven), s. 5-1 (popularly elected bodies), s. 6-1 and s. 6-2 (the mayor)",
+       "u": "https://cms12.regjeringen.no/contentassets/fe1cd53af88443308daa6be8d6704d1e/21.0421/act-relating-to-municipalities-and-county-authorities.pdf"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "county of Norway",
+     "cls": [
+      "Q192299"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "fylkesting"
+     },
+     "h": {
+      "en": "County mayor",
+      "loc": "fylkesordfører"
+     },
+     "hs": "elected by the county council from among the members of the executive committee",
+     "law": [
+      {
+       "l": "Local Government Act 2018 (kommuneloven), s. 5-1 and s. 6-2",
+       "u": "https://cms12.regjeringen.no/contentassets/fe1cd53af88443308daa6be8d6704d1e/21.0421/act-relating-to-municipalities-and-county-authorities.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "PHL": {
+   "levels": [
+    {
+     "unit": "barangay of the Philippines",
+     "cls": [
+      "Q61878"
+     ],
+     "c": {
+      "en": "Barangay council",
+      "loc": "sangguniang barangay"
+     },
+     "h": {
+      "en": "Barangay captain",
+      "loc": "punong barangay"
+     },
+     "hs": "elected at large; presides over the barangay council",
+     "law": [
+      {
+       "l": "Local Government Code of 1991 (Republic Act 7160), ss. 389–390",
+       "u": "https://faolex.fao.org/docs/pdf/phi93246.pdf"
+      }
+     ]
+    },
+    {
+     "unit": "municipality of the Philippines",
+     "cls": [
+      "Q24764"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "sangguniang bayan"
+     },
+     "h": {
+      "en": "Municipal mayor",
+      "loc": "municipal mayor"
+     },
+     "hs": "elected at large; the vice-mayor presides over the council",
+     "law": [
+      {
+       "l": "Local Government Code of 1991 (Republic Act 7160), ss. 443 and 446",
+       "u": "https://faolex.fao.org/docs/pdf/phi93246.pdf"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "city of the Philippines",
+     "cls": [
+      "Q104157",
+      "Q106078286",
+      "Q29946056",
+      "Q106079704"
+     ],
+     "c": {
+      "en": "City council",
+      "loc": "sangguniang panlungsod"
+     },
+     "h": {
+      "en": "City mayor",
+      "loc": "city mayor"
+     },
+     "hs": "elected at large; the vice-mayor presides over the council",
+     "law": [
+      {
+       "l": "Local Government Code of 1991 (Republic Act 7160), ss. 454 and 457",
+       "u": "https://faolex.fao.org/docs/pdf/phi93246.pdf"
+      }
+     ]
+    },
+    {
+     "unit": "province of the Philippines",
+     "cls": [
+      "Q24746"
+     ],
+     "c": {
+      "en": "Provincial board",
+      "loc": "sangguniang panlalawigan"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "governor"
+     },
+     "hs": "elected at large",
+     "law": [
+      {
+       "l": "Local Government Code of 1991 (Republic Act 7160), s. 463 (and s. 467, the provincial board)",
+       "u": "https://faolex.fao.org/docs/pdf/phi93246.pdf"
       }
      ]
     }
