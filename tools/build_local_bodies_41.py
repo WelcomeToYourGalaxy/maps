@@ -143,17 +143,17 @@ C['USA'] = [
 # ----------------------------------------------------------------- Canada
 CA_MUN = ['Q3788231']    # municipal government in Canada
 C['CAN'] = [
- L('municipality of Ontario', CA_MUN, ('Municipal council', 'council'), ('Head of council', 'mayor, reeve, warden or chair'),
+ L('municipality of Ontario', CA_MUN + ['Q3327899'], ('Municipal council', 'council'), ('Head of council', 'mayor, reeve, warden or chair'),
    'presides over council and acts as the municipality\u2019s chief executive officer',
    [{'l': 'Municipal Act, 2001 (Ontario), s. 5 (powers exercised by council), s. 224 (role of council) and s. 225 (role of head of council)', 'u': 'https://www.ontario.ca/laws/statute/01m25'}],
    inn=['Q1904'], notin=['Q172']),
- L('municipality of Quebec', CA_MUN, ('Municipal council', 'conseil municipal'), ('Mayor', 'maire'), '',
+ L('municipality of Quebec', CA_MUN + ['Q3327873'], ('Municipal council', 'conseil municipal'), ('Mayor', 'maire'), '',
    [{'l': 'Municipal Code of Québec, Title II (municipal councils), and Cities and Towns Act (C-19); a council is a mayor and councillors', 'u': 'https://www.legisquebec.gouv.qc.ca/en/document/cs/c-27.1%20'}],
    inn=['Q176'], notin=['Q340']),
  L('municipality of British Columbia', CA_MUN, ('Municipal council', 'council'), ('Mayor', 'mayor'), 'the head and chief executive officer of the municipality',
    [{'l': 'Community Charter (British Columbia), s. 114 (the members of a council are the mayor and the councillors) and s. 116 (the mayor)', 'u': 'https://free.bcpublications.ca/civix/document/id/complete/statreg/03026_05'}],
    inn=['Q1973'], notin=['Q24639']),
- L('municipality of Alberta', CA_MUN, ('Municipal council', 'council'), ('Chief elected official', 'mayor or reeve'),
+ L('municipality of Alberta', CA_MUN + ['Q123433484'], ('Municipal council', 'council'), ('Chief elected official', 'mayor or reeve'),
    'elected by the voters, or appointed by council from among the councillors where the council so decides',
    [{'l': 'Municipal Government Act (Alberta), councils and chief elected officials, as the province summarises them', 'u': 'https://www.alberta.ca/roles-and-responsibilities-of-municipal-officials'}],
    inn=['Q1951']),
