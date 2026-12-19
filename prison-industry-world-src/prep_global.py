@@ -80,7 +80,7 @@ def cpv_sector(c):
     if d2 == "90": return 12
     if d2 in ("18", "19", "39", "31", "37", "38", "42", "43", "16", "22", "24", "14", "41", "76"): return 3
     return 14
-KW = [(8, r"prison operat|operation of (the )?prison|custodial services|detention centre operat|removal centre"),
+KW = [(8, r"prison operat|operation of (the )?prison|custodial services|detention centre operat|removal centre|detainee services|detention services|facilities and detainee|garrison and welfare|regional processing"),
       (13, r"electronic monitoring|halfway|community residential|residential facilit|community correction|approved premises|bail accommodation"),
       (0, r"food|milk|meat|bread|grocer|produce|dairy|bakery|catering|canteen|commissary|beverage|kitchen supplies"),
       (1, r"pharma|medic|physician|psychiatr|psycholog|health|dental|nurs|laborator|hospital|clinic|optometr|drug"),
@@ -305,9 +305,15 @@ def qld_rows():
 import os
 for (nm, addr, desc, d, v, fn, abn) in qld_rows():
     au_add(nm, addr, desc, d, v, "QLD:" + fn, qbuy, abn)
+AUSTRICT = re.compile(r"detention|detainee|correctional|corrective|prison|regional processing|processing cent|custodial|transit accommodation|alternative place of detention|offshore processing", re.I)
+AUHA = re.compile(r"home affairs|immigration and border protection|immigration and citizenship|border force", re.I)
+AUPLACE = re.compile(r"nauru|manus|christmas island|villawood", re.I)
 for fn in sorted(_g.glob("/home/claude/au/m_*.json")):
     for r in json.load(open(fn)):
         pe = [p for p in r.get("parties", []) if "procuringEntity" in p.get("roles", [])]
+        _pen = pe[0]["name"] if pe else ""
+        _txt = " ".join((c.get("description") or "") + " " + (c.get("title") or "") for c in r.get("contracts", []))
+        if not (AUSTRICT.search(_txt) or (AUHA.search(_pen) and AUPLACE.search(_txt))): aun["dropped as unrelated"] += 1; continue
         sup = {p["id"]: p for p in r.get("parties", []) if "supplier" in p.get("roles", [])}
         bi = buyer(pe[0]["name"] if pe else "Australian Government", "AU", (149.1300, -35.2809))
         for c in r.get("contracts", []):
@@ -353,10 +359,31 @@ def spread_pts(cc, n, seed):
         tries += 1; p = (rnd.uniform(minx, maxx), rnd.uniform(miny, maxy))
         if pg.contains(Point(p)): out.append(p)
     return out
+# Canadian companies with no postal code: look the name up in the federal corporations registry
+need = {key(c["n"]) for c in CO.values() if c["cc"] == "CA" and not c["pc"]}
+REGPC = {}; amb = set()
+for fn, act in [("/home/claude/cacorp/corporations-active-cbca-en.csv", 1), ("/home/claude/cacorp/corporations-active-non-cbca-en.csv", 1), ("/home/claude/cacorp/corporations-inactive-or-dissolved-cbca-en.csv", 0)]:
+    for row in csv.DictReader(open(fn, encoding="utf-8-sig", errors="ignore")):
+        for nm in (row.get("Corporate name - form 1"), row.get("Corporate name - form 2")):
+            if not nm: continue
+            k = key(nm)
+            if k not in need or not row.get("Postal code"): continue
+            pcv = row["Postal code"]
+            if k in REGPC and REGPC[k][0] != pcv:
+                if REGPC[k][1] == act: amb.add(k)
+                continue
+            if k not in REGPC: REGPC[k] = (pcv, act)
+regn = 0
+for c in CO.values():
+    if c["cc"] == "CA" and not c["pc"]:
+        k = key(c["n"])
+        if k in REGPC and k not in amb:
+            c["pc"] = REGPC[k][0]; c["reg"] = 1; regn += 1
+print("Canada registry postal codes", regn, "ambiguous", len(amb & need))
 places = collections.Counter(); nogeo = collections.defaultdict(list); how = collections.Counter()
 for c in CO.values():
     loc = None
-    if c["pc"]: loc = geo_pc(c["cc"], c["pc"]); c["loc"] = "postcode" if loc else ""
+    if c["pc"]: loc = geo_pc(c["cc"], c["pc"]); c["loc"] = ("registry" if c.get("reg") else "postcode") if loc else ""
     if not loc and c["city"]: loc = geo_city(c["cc"], c["city"]); c["loc"] = "town" if loc else ""
     if not loc and c["op"]:
         f = FACS[c["op"][0][0]]
