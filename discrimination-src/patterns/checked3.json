@@ -1,0 +1,998 @@
+{
+ "patterns": [
+  {
+   "id": "exporting-anti-lgbt-laws",
+   "title": "Exporting anti-LGBT laws and campaigns",
+   "hook": "Why did a US court in Massachusetts rule on a pastor's work in Uganda?",
+   "kind": "funding",
+   "summary": "Since the late 2000s, religious-right and 'family values' groups based in the United States, Europe and Russia have funded and organised campaigns against LGBT rights in other countries. In Uganda, the group Sexual Minorities Uganda (SMUG) sued US pastor Scott Lively in a US federal court in 2012. In June 2017 Judge Michael Ponsor dismissed the case because Lively's acts took place outside the US, but wrote that Lively aided 'a vicious and frightening campaign of repression against LGBTI people in Uganda'. Uganda passed an Anti-Homosexuality Act in 2013 that the Constitutional Court voided on procedure, then a new Act in 2023 with life imprisonment for consensual same-sex conduct and death for 'aggravated homosexuality'; the court upheld most of it on 3 April 2024.\n\nInvestigations have put figures on the money. openDemocracy (October 2020) found 28 mostly Christian US groups spent more than $280 million abroad since 2007 on campaigns against LGBT rights and abortion, including at least $54 million in Africa; the Fellowship Foundation alone sent more than $20 million to Uganda in 2008-2018. The European Parliamentary Forum for Sexual and Reproductive Rights (EPF, June 2021) counted USD 707.2 million spent on 'anti-gender' activity in Europe in 2009-2018 by 54 funders; as reported by Byline Times, $81.3 million came from US actors, $188.2 million from Russia and $437.7 million from within Europe.\n\nRussia's 2013 'gay propaganda' law, extended to all public LGBT content in December 2022, became a model: Hungary and Bulgaria (Bulgaria in 2024) passed 'propaganda' laws that critics say were inspired by it, and Kazakhstan's lower house passed one in November 2025. Russia's Supreme Court labelled the 'international LGBT movement' extremist on 30 November 2023. The US-based World Congress of Families met in Accra in 2019; Ghana's parliament passed anti-LGBT bills in February 2024 and again on 29 May 2026, a few days before a family values conference opened in Accra (3-6 June 2026).",
+   "countries": [
+    {
+     "iso3": "USA",
+     "role": "funder and organiser base",
+     "note": "openDemocracy (2020) found 28 US groups spent more than $280 million abroad since 2007; Family Watch International (Arizona) has trained African diplomats, spending over $465,000 on that programme in 2014-2018."
+    },
+    {
+     "iso3": "UGA",
+     "role": "law adopted",
+     "note": "Anti-Homosexuality Act 2023 (in force May 2023) carries death for 'aggravated homosexuality'; upheld in most parts on 3 April 2024 (Human Rights Watch). openDemocracy found the US Fellowship Foundation sent more than $20 million to Uganda in 2008-2018."
+    },
+    {
+     "iso3": "RUS",
+     "role": "law template and funder",
+     "note": "2013 'gay propaganda' law, extended in December 2022; Supreme Court declared the 'international LGBT movement' extremist on 30 November 2023 (Human Rights Watch). EPF counted $188.2 million of Russian-origin anti-gender funding in Europe, 2009-2018 (as reported by Byline Times)."
+    },
+    {
+     "iso3": "GHA",
+     "role": "law adopted",
+     "note": "Parliament passed the 'Promotion of Proper Human Sexual Rights and Ghanaian Family Values Bill' on 28 February 2024 (HRW), and passed a new version on 29 May 2026 (openDemocracy), days before a 3-6 June family values conference in Accra (HRW 2026). The World Congress of Families met in Accra in 2019."
+    },
+    {
+     "iso3": "KEN",
+     "role": "target of campaigns",
+     "note": "Human Rights Watch (2026) says Kenyan lawmakers who attended the 2023 Entebbe conference pushed a tougher anti-LGBT law framed as a Family Protection Bill; Family Watch International's president held webinars for Kenyan and Zambian leaders (openDemocracy)."
+    },
+    {
+     "iso3": "HUN",
+     "role": "law adopted",
+     "note": "Passed an anti-LGBT 'propaganda' law that critics say was inspired by Russia's (CBS News); the European Commission sued Hungary over it (Carr-Ryan Center 2025)."
+    },
+    {
+     "iso3": "BGR",
+     "role": "law adopted",
+     "note": "Introduced a Russian-style anti-LGBT 'propaganda' law in 2024 (Carr-Ryan Center, Harvard Kennedy School, 2025)."
+    },
+    {
+     "iso3": "KAZ",
+     "role": "law adopted",
+     "note": "Lower house passed a ban on promoting 'non-traditional sexual orientation' in public and media on 12 November 2025, pending upper-house approval (CBS News)."
+    },
+    {
+     "iso3": "SEN",
+     "role": "law adopted",
+     "note": "Human Rights Watch (2026) cites a 'similar, recent law' in Senegal, in a commentary on outside 'family values' campaigns in Africa."
+    },
+    {
+     "iso3": "ZMB",
+     "role": "target of campaigns",
+     "note": "Zambia's ambassador to the African Union attended two Family Watch International trainings in the US (openDemocracy)."
+    },
+    {
+     "iso3": "NAM",
+     "role": "target of campaigns",
+     "note": "openDemocracy reports Namibia's foreign minister urged in June not to renew a regional sexuality-education commitment, echoing what Family Watch International's president urged Kenyan and Zambian leaders; the minister did not say whether the group influenced her."
+    }
+   ],
+   "places": [
+    {
+     "name": "SMUG v. Lively ruling, US District Court",
+     "lat": 42.1015,
+     "lon": -72.5898,
+     "year": 2017,
+     "note": "Judge Ponsor dismissed on jurisdiction but found Lively aided repression in Uganda.",
+     "source_url": "https://www.hrw.org/news/2017/06/07/us-court-dismisses-uganda-lgbti-case-affirms-rights"
+    },
+    {
+     "name": "Uganda Constitutional Court upholds Anti-Homosexuality Act",
+     "lat": 0.3136,
+     "lon": 32.5811,
+     "year": 2024,
+     "note": "On 3 April 2024 the court struck provisions on health care access, renting premises and a duty to report, and upheld most of the rest.",
+     "source_url": "https://www.hrw.org/news/2024/04/03/uganda-court-upholds-anti-homosexuality-act"
+    },
+    {
+     "name": "World Congress of Families meeting, Accra",
+     "lat": 5.6037,
+     "lon": -0.187,
+     "year": 2019,
+     "note": "US-based WCF met in Accra; Human Rights Watch urged Ghana to resist its anti-LGBT message.",
+     "source_url": "https://www.hrw.org/news/2019/10/31/ghana-should-resist-world-congress-families-anti-lgbt-message"
+    },
+    {
+     "name": "Russian Supreme Court 'extremist' ruling, Moscow",
+     "lat": 55.7558,
+     "lon": 37.6173,
+     "year": 2023,
+     "note": "On 30 November 2023 the court banned the 'international LGBT movement' as extremist.",
+     "source_url": "https://www.hrw.org/news/2023/11/30/russia-supreme-court-bans-lgbt-movement-extremist"
+    },
+    {
+     "name": "Family Watch International leaders' home, Gilbert, Arizona",
+     "lat": 33.3528,
+     "lon": -111.789,
+     "year": 2018,
+     "note": "The group's leaders host receptions here for African diplomats on its US training; it spent over $465,000 on the training in 2014-2018.",
+     "source_url": "https://ghost.opendemocracy.net/en/us-christian-right-group-hosts-anti-lgbt-training-african-politicians"
+    },
+    {
+     "name": "Entebbe 'family values' conferences",
+     "lat": 0.0512,
+     "lon": 32.4637,
+     "year": 2023,
+     "note": "Conferences ran 2023-2025; the first opened ten days after Uganda's Act passed.",
+     "source_url": "https://www.hrw.org/news/2026/08/05/external-actors-pressing-family-values-in-africa"
+    }
+   ],
+   "links": [
+    {
+     "from": "Scott Lively",
+     "from_city": "Springfield, MA",
+     "from_iso3": "USA",
+     "to": "Ugandan anti-LGBT campaign",
+     "to_city": "Kampala",
+     "to_iso3": "UGA",
+     "label": "Aid to campaign of repression (court finding)",
+     "years": "before 2012",
+     "a": [
+      -72.5898,
+      42.1015
+     ],
+     "b": [
+      32.5825,
+      0.3476
+     ]
+    },
+    {
+     "from": "Fellowship Foundation",
+     "from_city": "Washington, DC",
+     "from_iso3": "USA",
+     "to": "Uganda",
+     "to_city": "Kampala",
+     "to_iso3": "UGA",
+     "label": "More than $20 million sent",
+     "years": "2008-2018",
+     "a": [
+      -77.0369,
+      38.9072
+     ],
+     "b": [
+      32.5825,
+      0.3476
+     ]
+    },
+    {
+     "from": "US Christian right groups (28)",
+     "from_city": null,
+     "from_iso3": "USA",
+     "to": "Europe",
+     "to_city": null,
+     "to_iso3": "BEL",
+     "label": "Almost $90 million spent",
+     "years": "since 2007",
+     "a": [
+      -98.5795,
+      39.8283
+     ],
+     "b": [
+      4.4699,
+      50.5039
+     ]
+    },
+    {
+     "from": "Russian funders",
+     "from_city": "Moscow",
+     "from_iso3": "RUS",
+     "to": "Europe anti-gender actors",
+     "to_city": null,
+     "to_iso3": "BEL",
+     "label": "$188.2 million (EPF, via Byline Times)",
+     "years": "2009-2018",
+     "a": [
+      37.6173,
+      55.7558
+     ],
+     "b": [
+      4.4699,
+      50.5039
+     ]
+    },
+    {
+     "from": "World Congress of Families",
+     "from_city": null,
+     "from_iso3": "USA",
+     "to": "Accra meeting",
+     "to_city": "Accra",
+     "to_iso3": "GHA",
+     "label": "Congress held in Accra",
+     "years": "2019",
+     "a": [
+      -98.5795,
+      39.8283
+     ],
+     "b": [
+      -0.187,
+      5.6037
+     ]
+    },
+    {
+     "from": "Family Watch International",
+     "from_city": "Gilbert, AZ",
+     "from_iso3": "USA",
+     "to": "African diplomats",
+     "to_city": "Addis Ababa",
+     "to_iso3": "ETH",
+     "label": "US training for African diplomats, $465,000+",
+     "years": "2014-2018",
+     "a": [
+      -111.789,
+      33.3528
+     ],
+     "b": [
+      38.7578,
+      9.0301
+     ]
+    },
+    {
+     "from": "Russia 2013 propaganda law",
+     "from_city": "Moscow",
+     "from_iso3": "RUS",
+     "to": "Kazakhstan propaganda bill",
+     "to_city": "Astana",
+     "to_iso3": "KAZ",
+     "label": "Russian-style ban passes lower house",
+     "years": "2013-2025",
+     "a": [
+      37.6173,
+      55.7558
+     ],
+     "b": [
+      71.4704,
+      51.1605
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "year": 2012,
+     "event": "Sexual Minorities Uganda sues US pastor Scott Lively in federal court in Massachusetts (14 March).",
+     "source_url": "https://ccrjustice.org/smugvlively"
+    },
+    {
+     "year": 2013,
+     "event": "Court denies Lively's motion to dismiss, ruling persecution for sexual orientation can be a crime against humanity (14 August).",
+     "source_url": "https://ccrjustice.org/smugvlively"
+    },
+    {
+     "year": 2013,
+     "event": "Uganda passes an Anti-Homosexuality Act, later voided by the Constitutional Court for improper procedure.",
+     "source_url": "https://www.hrw.org/news/2024/04/03/uganda-court-upholds-anti-homosexuality-act"
+    },
+    {
+     "year": 2013,
+     "event": "Russia brings in its federal 'gay propaganda' law aimed at minors.",
+     "source_url": "https://theconversation.com/30-years-of-lgbtq-history-in-russia-from-decriminalisation-in-1993-to-extremist-status-in-2023-220569"
+    },
+    {
+     "year": 2017,
+     "event": "Judge Ponsor dismisses SMUG v. Lively on jurisdiction while finding Lively aided repression in Uganda (5 June).",
+     "source_url": "https://www.hrw.org/news/2017/06/07/us-court-dismisses-uganda-lgbti-case-affirms-rights"
+    },
+    {
+     "year": 2018,
+     "event": "First Circuit dismisses Lively's appeal, leaving the district court opinion intact (10 August).",
+     "source_url": "https://ccrjustice.org/smugvlively"
+    },
+    {
+     "year": 2019,
+     "event": "World Congress of Families meets in Accra, Ghana.",
+     "source_url": "https://www.hrw.org/news/2019/10/31/ghana-should-resist-world-congress-families-anti-lgbt-message"
+    },
+    {
+     "year": 2020,
+     "event": "openDemocracy reports 28 US groups spent more than $280 million abroad since 2007 against LGBT rights and abortion (as reported by Thomson Reuters Foundation).",
+     "source_url": "https://www.devdiscourse.com/article/law-order/1276941-us-christian-groups-spent-280m-fighting-lgbt-rights-abortion-overseas"
+    },
+    {
+     "year": 2021,
+     "event": "EPF report 'Tip of the Iceberg' counts USD 707.2 million in anti-gender funding in Europe, 2009-2018.",
+     "source_url": "https://www.epfweb.org/node/837"
+    },
+    {
+     "year": 2022,
+     "event": "Russia extends its propaganda ban to all public information supporting LGBT rights (December).",
+     "source_url": "https://www.hrw.org/news/2023/11/30/russia-supreme-court-bans-lgbt-movement-extremist"
+    },
+    {
+     "year": 2023,
+     "event": "Uganda's Anti-Homosexuality Act 2023 comes into force (May), with a death penalty for 'aggravated homosexuality'.",
+     "source_url": "https://www.hrw.org/news/2024/04/03/uganda-court-upholds-anti-homosexuality-act"
+    },
+    {
+     "year": 2023,
+     "event": "Russia's Supreme Court declares the 'international LGBT movement' extremist (30 November).",
+     "source_url": "https://www.hrw.org/news/2023/11/30/russia-supreme-court-bans-lgbt-movement-extremist"
+    },
+    {
+     "year": 2024,
+     "event": "Ghana's parliament passes an anti-LGBT family values bill (28 February).",
+     "source_url": "https://www.hrw.org/news/2024/03/05/ghana-president-should-veto-anti-lgbt-bill"
+    },
+    {
+     "year": 2024,
+     "event": "Uganda's Constitutional Court upholds most of the 2023 Act (3 April).",
+     "source_url": "https://www.hrw.org/news/2024/04/03/uganda-court-upholds-anti-homosexuality-act"
+    },
+    {
+     "year": 2025,
+     "event": "Kazakhstan's lower house passes a Russian-style ban on promoting 'non-traditional sexual orientation' (12 November).",
+     "source_url": "https://www.cbsnews.com/amp/news/kazakhstan-russia-style-anti-lgbtq-law-ban-promotion-non-traditional-sexual-orientation"
+    },
+    {
+     "year": 2026,
+     "event": "Ghana's parliament passes a new Human Sexual Rights and Family Values Bill (29 May).",
+     "source_url": "https://opendemocracy.net/ghanas-anti-lgbtq-bill-passes-amid-chaos-as-laws-backers-call-for-recall/"
+    }
+   ],
+   "confirmed_by": [
+    {
+     "title": "US Court Dismisses Uganda LGBTI Case, Affirms Rights, Human Rights Watch, 2017",
+     "url": "https://www.hrw.org/news/2017/06/07/us-court-dismisses-uganda-lgbti-case-affirms-rights"
+    },
+    {
+     "title": "Sexual Minorities Uganda v. Scott Lively case page, Center for Constitutional Rights (plaintiffs' counsel)",
+     "url": "https://ccrjustice.org/smugvlively"
+    },
+    {
+     "title": "Uganda: Court Upholds Anti-Homosexuality Act, Human Rights Watch, 2024",
+     "url": "https://www.hrw.org/news/2024/04/03/uganda-court-upholds-anti-homosexuality-act"
+    },
+    {
+     "title": "What you need to know about Uganda's anti-LGBTQ+ law, Context (Thomson Reuters Foundation), 2024",
+     "url": "https://www.context.news/socioeconomic-inclusion/what-you-need-to-know-about-ugandas-anti-lgbtq-law"
+    },
+    {
+     "title": "Tip of the Iceberg, European Parliamentary Forum for Sexual and Reproductive Rights, 2021",
+     "url": "https://www.epfweb.org/node/837"
+    },
+    {
+     "title": "The Trump supporters, Russian oligarchs and aristocrats funding anti-gender actors in Europe, Byline Times, 2021",
+     "url": "https://bylinetimes.com/2021/06/16/the-trump-supporters-russian-oligarchs-and-aristocrats-funding-anti-gender-actors-in-europe/"
+    },
+    {
+     "title": "Who's financing the 'anti-gender' movement in Europe?, aidsmap, 2021",
+     "url": "https://www.aidsmap.com/news/may-2021/whos-financing-anti-gender-movement-europe"
+    },
+    {
+     "title": "Home-grown European funding for religious extremism overshadows foreign cash, openDemocracy, 2021",
+     "url": "https://www.opendemocracy.net/en/5050/home-grown-european-funding-for-religious-extremism-overshadows-foreign-cash/"
+    },
+    {
+     "title": "Revealed: Trump-linked US Christian 'fundamentalists' pour millions of 'dark money' into Europe and beyond, openDemocracy, 2020",
+     "url": "https://www.opendemocracy.net/en/5050/trump-us-christian-spending-global-revealed/"
+    },
+    {
+     "title": "U.S. Christian groups spent $280m fighting LGBT+ rights, abortion overseas, Thomson Reuters Foundation via Devdiscourse, 2020",
+     "url": "https://www.devdiscourse.com/article/law-order/1276941-us-christian-groups-spent-280m-fighting-lgbt-rights-abortion-overseas"
+    },
+    {
+     "title": "US Christian right groups spent $54m in Africa, openDemocracy, 2020",
+     "url": "https://www.opendemocracy.net/en/5050/africa-us-christian-right-50m/"
+    },
+    {
+     "title": "US Christian right group hosts anti-LGBT training for African politicians, openDemocracy",
+     "url": "https://ghost.opendemocracy.net/en/us-christian-right-group-hosts-anti-lgbt-training-african-politicians"
+    },
+    {
+     "title": "Russia: Supreme Court Bans 'LGBT Movement' as 'Extremist', Human Rights Watch, 2023",
+     "url": "https://www.hrw.org/news/2023/11/30/russia-supreme-court-bans-lgbt-movement-extremist"
+    },
+    {
+     "title": "30 years of LGBTQ+ history in Russia, The Conversation, 2024",
+     "url": "https://theconversation.com/30-years-of-lgbtq-history-in-russia-from-decriminalisation-in-1993-to-extremist-status-in-2023-220569"
+    },
+    {
+     "title": "Queerness as a battlefield, Carr-Ryan Center, Harvard Kennedy School, 2025",
+     "url": "https://www.hks.harvard.edu/centers/carr-ryan/our-work/carr-ryan-commentary/queerness-battlefield-how-anti-democrats-both"
+    },
+    {
+     "title": "Russian-style anti-LGBTQ law advances in Kazakhstan, CBS News, 2025",
+     "url": "https://www.cbsnews.com/amp/news/kazakhstan-russia-style-anti-lgbtq-law-ban-promotion-non-traditional-sexual-orientation"
+    },
+    {
+     "title": "Ghana: President Should Veto Anti-LGBT Bill, Human Rights Watch, 2024",
+     "url": "https://www.hrw.org/news/2024/03/05/ghana-president-should-veto-anti-lgbt-bill"
+    },
+    {
+     "title": "Ghana's anti-LGBTQ bill passes amid chaos, openDemocracy, 2026",
+     "url": "https://opendemocracy.net/ghanas-anti-lgbtq-bill-passes-amid-chaos-as-laws-backers-call-for-recall/"
+    },
+    {
+     "title": "Ghana Should Resist World Congress of Families' Anti-LGBT Message, Human Rights Watch, 2019",
+     "url": "https://www.hrw.org/news/2019/10/31/ghana-should-resist-world-congress-families-anti-lgbt-message"
+    },
+    {
+     "title": "External Actors Pressing 'Family Values' in Africa, Human Rights Watch, 2026",
+     "url": "https://www.hrw.org/news/2026/08/05/external-actors-pressing-family-values-in-africa"
+    }
+   ],
+   "claims_per_author": [
+    {
+     "author": "Rémy Bonny and Diego Garcia Blum",
+     "work": "Queerness as a battlefield (Carr-Ryan Center commentary, 2025)",
+     "claim": "Bonny and Garcia Blum say Russian oligarch Konstantin Malofeev helped outsource Russia's soft-power strategy to groups such as the World Congress of Families.",
+     "status": "Byline Times, reporting the EPF study, names Malofeev and Vladimir Yakunin among Russian oligarch funders but gives no amount for either; no court has ruled on this."
+    },
+    {
+     "author": "Friedrich Naumann Foundation for Freedom",
+     "work": "Russia's copycats: anti-LGBTQI legislation in Hungary, Bulgaria and Georgia (freiheit.org, 27 June 2025)",
+     "claim": "The foundation says actors behind these laws are 'often directly connected to the Kremlin'.",
+     "status": "The page names no actors and gives no specific evidence for the link; the laws themselves are on record."
+    }
+   ],
+   "uncertain": [
+    "Totals differ between reports: the EPF page gives USD 707.2 million, while aidsmap and Byline Times write 'over $702 million'. For Russia, Byline Times gives $188.2 million and later $186.7 million; aidsmap gives $186 million.",
+    "openDemocracy's own caption gives 'at least $270m' while its headline gives $280m; Billy Graham Evangelistic Association spending since 2015 is unknown because it was reclassified as a church association (Thomson Reuters Foundation report).",
+    "ADF International called openDemocracy's investigation a smear campaign; Family Watch International contests the Southern Poverty Law Center's 'hate group' label and did not answer openDemocracy's questions.",
+    "Scott Lively was never found liable: the case was dismissed for lack of jurisdiction, and the judge's findings about his conduct carry no penalty.",
+    "Whether Ghana's 2026 bill has been signed into law is not stated in the sources used here.",
+    "The earlier Ugandan law is dated 2013 (passed by parliament) by Human Rights Watch; it is often called the 2014 Act after the year it took effect, which the sources used here do not state.",
+    "Senegal's new penalties are not given in the Human Rights Watch commentary."
+   ],
+   "check_note": "Removed the claim that the Ghana conference was reported by openDemocracy; the conference timing now rests on Human Rights Watch (2026). Removed CBS News as a source for EU action on Hungary and the unsupported 2024 date for Hungary's law. Uganda court note no longer says 'three sections'. Senegal 'doubling prison terms' removed (not in the cited page). Namibia note no longer calls the commitment an FWI goal. Gilbert place renamed to the leaders' home. Europe-bound links moved to Belgium's centre. Added the Russian funding figure discrepancy and the URL date for the Naumann claim."
+  },
+  {
+   "id": "trigger-events-and-hate-spikes",
+   "title": "Triggers and spikes in hate crime",
+   "hook": "Why did police in Phoenix record 46 anti-Arab and anti-Muslim crimes after 11 September 2001, and none before?",
+   "kind": "wave",
+   "summary": "Official statistics show hate crimes against a group often jump right after an event that the attackers tie to that group: a terror attack, a vote, a pandemic, a war. In the United States the FBI counted 28 anti-Islamic incidents in 2000 and 481 in 2001, the year of the 11 September attacks, a seventeen-fold rise; Human Rights Watch linked at least three murders to the backlash. In England and Wales, Home Office figures show racially or religiously aggravated offences in July 2016, the month after the EU referendum, were 44 per cent higher than a year earlier, with further spikes after the Manchester Arena attack (22 May 2017) and the London Bridge attack (3 June 2017). In 2020, the first year of COVID-19, the FBI recorded 279 anti-Asian incidents, a 77 per cent rise on 2019 according to the US Justice Department.\n\nAfter the Hamas attack on Israel on 7 October 2023 and the war in Gaza, London's Metropolitan Police recorded 218 antisemitic offences in 1-18 October against 15 a year earlier, and 101 Islamophobic offences against 42. French official data counted 1,676 antisemitic acts in 2023 against 436 in 2022, with 563 in October and 504 in November alone.\n\nPeer-reviewed studies suggest a mechanism: online speech can carry the spike. Müller and Schwarz (2021) found anti-refugee sentiment on Facebook predicts crimes against refugees in German towns with more social media use, and used Facebook and internet outages to test whether the link is causal. Their 2023 study found Donald Trump's tweets about Muslims predicted hate crimes in the following days, and that a one-standard-deviation rise in county Twitter use went with 7 per cent more anti-Muslim hate crimes per year after the 2016 primaries began.",
+   "countries": [
+    {
+     "iso3": "USA",
+     "role": "spike after attack or crisis",
+     "note": "FBI: 28 anti-Islamic incidents in 2000, 481 in 2001; 279 anti-Asian incidents in 2020, up 77% on 2019 (US Justice Department). Anti-Islamic incidents were 236 in 2023, 228 in 2024 and 205 in 2025 (Pew Research Center from FBI data)."
+    },
+    {
+     "iso3": "GBR",
+     "role": "spike after vote or attack",
+     "note": "Home Office: 80,393 hate crime offences in 2016/17, up 29%; July 2016 racially or religiously aggravated offences 44% above July 2015. Met Police: 218 antisemitic offences in 1-18 October 2023 vs 15 a year earlier."
+    },
+    {
+     "iso3": "FRA",
+     "role": "spike after attack or war",
+     "note": "Official figures cited by the EU Agency for Fundamental Rights: 436 antisemitic acts in 2022, 1,676 in 2023 (563 in October, 504 in November) and 1,570 in 2024."
+    },
+    {
+     "iso3": "DEU",
+     "role": "study site",
+     "note": "Müller and Schwarz (Journal of the European Economic Association, 2021) found anti-refugee Facebook sentiment predicts crimes against refugees in German municipalities with higher social media use."
+    }
+   ],
+   "places": [
+    {
+     "name": "Phoenix, Arizona police records after 11 September 2001",
+     "lat": 33.4484,
+     "lon": -112.074,
+     "year": 2001,
+     "note": "Phoenix police recorded 0 anti-Arab or anti-Muslim hate crimes before 11 September 2001 and 46 after (Human Rights Watch).",
+     "source_url": "https://www.hrw.org/legacy/reports/2002/usahate/usa1102-04.htm"
+    },
+    {
+     "name": "Killing of Balbir Singh Sodhi, Maricopa County, Arizona",
+     "lat": 33.4152,
+     "lon": -111.8315,
+     "year": 2001,
+     "note": "Shot at his gas station on 15 September 2001; Human Rights Watch counts it among at least three backlash murders.",
+     "source_url": "https://www.hrw.org/legacy/reports/2002/usahate/usa1102-04.htm"
+    },
+    {
+     "name": "Killing of Vasudev Patel, Mesquite, Texas",
+     "lat": 32.7668,
+     "lon": -96.5992,
+     "year": 2001,
+     "note": "Killed on 4 October 2001; listed by Human Rights Watch as a backlash murder.",
+     "source_url": "https://www.hrw.org/legacy/reports/2002/usahate/usa1102-04.htm"
+    },
+    {
+     "name": "Manchester Arena attack",
+     "lat": 53.4881,
+     "lon": -2.2446,
+     "year": 2017,
+     "note": "Home Office data show daily hate crime spiked after the attack on 22 May 2017.",
+     "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/652136/hate-crime-1617-hosb1717.pdf"
+    },
+    {
+     "name": "London Bridge and Borough Market attack",
+     "lat": 51.5079,
+     "lon": -0.0877,
+     "year": 2017,
+     "note": "Home Office data show hate crime rose again after the attack on 3 June 2017.",
+     "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/652136/hate-crime-1617-hosb1717.pdf"
+    },
+    {
+     "name": "London Metropolitan Police area, October 2023",
+     "lat": 51.5072,
+     "lon": -0.1276,
+     "year": 2023,
+     "note": "218 antisemitic and 101 Islamophobic offences in 1-18 October 2023, against 15 and 42 a year earlier.",
+     "source_url": "https://www.jurist.org/news/2023/10/uk-police-note-1353-percent-and-140-percent-increase-in-anti-semitic-and-islamophobic-offenses/"
+    }
+   ],
+   "links": [
+    {
+     "from": "11 September attacks",
+     "from_city": "New York",
+     "from_iso3": "USA",
+     "to": "Backlash killing of Balbir Singh Sodhi",
+     "to_city": "Maricopa County (Mesa)",
+     "to_iso3": "USA",
+     "label": "Backlash murder four days later",
+     "years": "2001",
+     "a": [
+      -74.006,
+      40.7128
+     ],
+     "b": [
+      -111.8315,
+      33.4152
+     ]
+    },
+    {
+     "from": "Hamas attack on Israel and Gaza war",
+     "from_city": null,
+     "from_iso3": "ISR",
+     "to": "Antisemitic acts in France",
+     "to_city": "Paris",
+     "to_iso3": "FRA",
+     "label": "563 acts in October 2023 vs 436 in all 2022",
+     "years": "2023",
+     "a": [
+      34.8516,
+      31.0461
+     ],
+     "b": [
+      2.3522,
+      48.8566
+     ]
+    },
+    {
+     "from": "Hamas attack on Israel and Gaza war",
+     "from_city": null,
+     "from_iso3": "ISR",
+     "to": "Antisemitic and Islamophobic offences in London",
+     "to_city": "London",
+     "to_iso3": "GBR",
+     "label": "218 vs 15 antisemitic; 101 vs 42 Islamophobic",
+     "years": "2023",
+     "a": [
+      34.8516,
+      31.0461
+     ],
+     "b": [
+      -0.1276,
+      51.5072
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "year": 2001,
+     "event": "FBI records 481 anti-Islamic incidents, up from 28 in 2000, after the 11 September attacks.",
+     "source_url": "https://www.pewresearch.org/chart/reported-anti-muslim-hate-crimes-spiked-to-record-levels-in-2001/"
+    },
+    {
+     "year": 2001,
+     "event": "Los Angeles County records 188 anti-Arab or Middle Eastern hate crimes, up from 12 in 2000.",
+     "source_url": "https://www.hrw.org/legacy/reports/2002/usahate/usa1102-04.htm"
+    },
+    {
+     "year": 2001,
+     "event": "Balbir Singh Sodhi is shot dead at his gas station on 15 September, one of at least three backlash murders.",
+     "source_url": "https://www.hrw.org/legacy/reports/2002/usahate/usa1102-04.htm"
+    },
+    {
+     "year": 2016,
+     "event": "Racially or religiously aggravated offences in England and Wales in July, after the EU referendum, are 44% above July 2015.",
+     "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/652136/hate-crime-1617-hosb1717.pdf"
+    },
+    {
+     "year": 2017,
+     "event": "Home Office reports 80,393 hate crime offences for 2016/17, up 29%, partly from better police recording.",
+     "source_url": "https://assets.publishing.service.gov.uk/media/5a821de240f0b62305b92927/hate-crime-1617-hosb1717snr.pdf"
+    },
+    {
+     "year": 2017,
+     "event": "Daily hate crime in England and Wales spikes after the Manchester Arena attack (22 May) and the London Bridge attack (3 June).",
+     "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/652136/hate-crime-1617-hosb1717.pdf"
+    },
+    {
+     "year": 2020,
+     "event": "FBI records 279 anti-Asian incidents in the first year of COVID-19, up 77% on 2019 per the Justice Department.",
+     "source_url": "https://www.justice.gov/crs/highlights/2020-hate-crimes-statistics"
+    },
+    {
+     "year": 2021,
+     "event": "Müller and Schwarz publish evidence that anti-refugee Facebook posts predict attacks on refugees in Germany.",
+     "source_url": "https://econpapers.repec.org/RePEc:oup:jeurec:v:19:y:2021:i:4:p:2131-2167."
+    },
+    {
+     "year": 2023,
+     "event": "Müller and Schwarz publish evidence that Trump's tweets about Muslims predicted hate crimes in following days.",
+     "source_url": "https://www.aeaweb.org/doi/10.1257/app.20210211"
+    },
+    {
+     "year": 2023,
+     "event": "London's Met Police records 218 antisemitic offences in 1-18 October, against 15 a year earlier.",
+     "source_url": "https://www.jurist.org/news/2023/10/uk-police-note-1353-percent-and-140-percent-increase-in-anti-semitic-and-islamophobic-offenses/"
+    },
+    {
+     "year": 2023,
+     "event": "France records 1,676 antisemitic acts for the year, against 436 in 2022; 563 came in October.",
+     "source_url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-2026-france-antisemitism-overview_en.pdf"
+    },
+    {
+     "year": 2024,
+     "event": "France records 1,570 antisemitic acts, about 6% below 2023.",
+     "source_url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-2026-france-antisemitism-overview_en.pdf"
+    },
+    {
+     "year": 2025,
+     "event": "FBI anti-Islamic incidents stand at 205, compared with 481 in 2001.",
+     "source_url": "https://www.pewresearch.org/chart/reported-anti-muslim-hate-crimes-spiked-to-record-levels-in-2001/"
+    }
+   ],
+   "confirmed_by": [
+    {
+     "title": "Reported anti-Muslim hate crimes spiked to record levels in 2001, Pew Research Center (FBI data), 2026",
+     "url": "https://www.pewresearch.org/chart/reported-anti-muslim-hate-crimes-spiked-to-record-levels-in-2001/"
+    },
+    {
+     "title": "Human Rights Watch report on hate crimes against Arabs and Muslims in the US after 11 September, section V, 2002",
+     "url": "https://www.hrw.org/legacy/reports/2002/usahate/usa1102-04.htm"
+    },
+    {
+     "title": "Hate Crime, England and Wales, 2016/17 (summary), Home Office, 2017",
+     "url": "https://assets.publishing.service.gov.uk/media/5a821de240f0b62305b92927/hate-crime-1617-hosb1717snr.pdf"
+    },
+    {
+     "title": "Hate Crime, England and Wales, 2016/17 (statistical bulletin 17/17), Home Office, 2017",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/652136/hate-crime-1617-hosb1717.pdf"
+    },
+    {
+     "title": "2020 Hate Crimes Statistics, US Department of Justice",
+     "url": "https://www.justice.gov/crs/highlights/2020-hate-crimes-statistics"
+    },
+    {
+     "title": "Anti-Asian hate crimes rose 73% last year, updated FBI data says, NBC, 2021",
+     "url": "https://www.nbcwashington.com/news/national-international/anti-asian-hate-crimes-rose-73-last-year-updated-fbi-data-says/2851397/?amp=1"
+    },
+    {
+     "title": "UK police note 1,353 percent and 140 percent increase in anti-Semitic and Islamophobic offenses, JURIST, 2023",
+     "url": "https://www.jurist.org/news/2023/10/uk-police-note-1353-percent-and-140-percent-increase-in-anti-semitic-and-islamophobic-offenses/"
+    },
+    {
+     "title": "Antisemitism: overview of data available in France, EU Agency for Fundamental Rights, 2026",
+     "url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-2026-france-antisemitism-overview_en.pdf"
+    },
+    {
+     "title": "Antisemitic acts quadrupled in France last year, Times of Israel (AFP), 2024",
+     "url": "https://www.timesofisrael.com/antisemitic-acts-quadrupled-in-france-last-year-jewish-council/"
+    },
+    {
+     "title": "Müller and Schwarz, Fanning the Flames of Hate: Social Media and Hate Crime, Journal of the European Economic Association 19(4), 2021",
+     "url": "https://econpapers.repec.org/RePEc:oup:jeurec:v:19:y:2021:i:4:p:2131-2167."
+    },
+    {
+     "title": "Müller and Schwarz, Fanning the Flames of Hate (SSRN abstract)",
+     "url": "https://papers.ssrn.com/abstract=3082972"
+    },
+    {
+     "title": "Müller and Schwarz, From Hashtag to Hate Crime: Twitter and Antiminority Sentiment, AEJ: Applied Economics 15(3), 2023",
+     "url": "https://www.aeaweb.org/doi/10.1257/app.20210211"
+    },
+    {
+     "title": "Twitter, anti-minority sentiment and Trump, American Economic Association Research Highlights, 2023",
+     "url": "https://benny.aeaweb.org/research/charts/twitter-antiminority-sentiment-trump"
+    }
+   ],
+   "claims_per_author": [],
+   "uncertain": [
+    "The Home Office says part of the 2016/17 rise came from better police recording, not only more crime, so the size of the real rise is not exactly known.",
+    "Two FBI-based figures exist for the 2020 anti-Asian rise: the Justice Department gives 77%, while NBC reports updated FBI data of 161 to 279 incidents, about 73%.",
+    "Hate crime statistics count only what victims report and police record; the FBI changed its reporting system in 2021, which affects comparisons across years (Pew Research Center).",
+    "The Twitter and Facebook studies find links using natural experiments; the authors argue these are causal, but they show average effects, not that any single post caused any single attack.",
+    "The Human Rights Watch page prints the year of the Sodhi killing as 2002, an apparent typo for 2001; it names Maricopa County, not the city."
+   ],
+   "check_note": "Figures matched the cited pages. Reworded the 2021 Facebook study: the abstract says outages were used to test causality, not that the link weakens during them. The Sodhi place now names Maricopa County, which the source gives, instead of Mesa. Added a note on the date typo in the Human Rights Watch page."
+  },
+  {
+   "id": "mass-killing-risk-forecasts",
+   "title": "What may rise next: mass killing risk forecasts",
+   "hook": "Which country not already in a mass killing ranks highest for the risk of one starting?",
+   "kind": "risk",
+   "summary": "Two public tools try to say where mass atrocities may come next. The US Holocaust Memorial Museum's Early Warning Project ranks more than 160 countries each year on the statistical chance that a new mass killing will begin: armed groups deliberately killing at least 1,000 civilians, chosen for their group, within a year or less. Its 2025-26 assessment, released on 15 December 2025, ranked Myanmar first, then Chad, Sudan, India, Burkina Faso, Pakistan, Afghanistan, Nigeria, Yemen and Guinea. India's estimated risk was 7.5 per cent, the highest among countries not already in a mass killing (as reported by SabrangIndia). The museum treats the top 30 as high risk.\n\nThe forecasts have clear limits. Mass killings are rare: the model's average two-year risk was 1.6 per cent in the 2024-25 assessment, and even in top countries the yearly chance is typically under one in three. In past tests about two in three countries that later had a new mass killing had ranked in the top 30, so about one in three did not. The ranking is a starting point for discussion, not a causal explanation, and it uses data on the previous year's conditions. Sudan ranked fourth (5.7 per cent) in the 2023-24 assessment, built on end-2022 data, before its war began in April 2023.\n\nThe UN Office on Genocide Prevention watches 14 risk factors, including hate speech and armed conflict between ethnic or religious groups, and can only warn: genocide is for courts to decide. Its Special Advisers warned in June 2024 that genocide risks were increasing in El Fasher, Sudan; after the Rapid Support Forces took El Fasher in late 2025 following a siege of more than 500 days, Special Adviser Chaloka Beyani said 'the threshold is about to be crossed'. In February 2026 the UN fact-finding mission said El Fasher showed 'clear hallmarks of genocide'.",
+   "countries": [
+    {
+     "iso3": "MMR",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 1st of more than 160 countries in the 2025-26 assessment; ranked 3rd at 10.1% two-year risk in 2024-25. The Gambia's genocide case against Myanmar is before the International Court of Justice (UN Geneva)."
+    },
+    {
+     "iso3": "TCD",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 2nd in 2025-26 and 1st in 2024-25 (above 10% two-year risk)."
+    },
+    {
+     "iso3": "SDN",
+     "role": "top 15 and UN genocide warning",
+     "note": "Ranked 3rd in 2025-26 and 4th (5.7%) in 2023-24. UN figures given to the Human Rights Council say at least 11,300 civilians were killed in 2025, nearly triple 2024; the fact-finding mission chair said El Fasher 'exhibits clear hallmarks of genocide'."
+    },
+    {
+     "iso3": "IND",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 4th of 168 with an estimated 7.5% risk of a new mass killing before the end of 2026, highest among countries not already in one (SabrangIndia, citing the museum)."
+    },
+    {
+     "iso3": "BFA",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 5th in 2025-26 and 6th in 2024-25."
+    },
+    {
+     "iso3": "PAK",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 6th in 2025-26; 4th in 2024-25 (above 10%) and 2nd in 2023-24 (above 6%)."
+    },
+    {
+     "iso3": "AFG",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 7th in 2025-26; 1st in 2023-24 (above 6%)."
+    },
+    {
+     "iso3": "NGA",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 8th in the 2025-26 assessment."
+    },
+    {
+     "iso3": "YEM",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 9th in 2025-26 and 3rd in 2023-24."
+    },
+    {
+     "iso3": "GIN",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 10th in 2025-26; also in the 2024-25 top ten."
+    },
+    {
+     "iso3": "NER",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 11th in the 2025-26 assessment."
+    },
+    {
+     "iso3": "IDN",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 12th in the 2025-26 assessment."
+    },
+    {
+     "iso3": "ETH",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 13th in 2025-26 and 7th in 2024-25."
+    },
+    {
+     "iso3": "COD",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 14th in the 2025-26 assessment."
+    },
+    {
+     "iso3": "IRN",
+     "role": "Early Warning Project top 15 (2025-26)",
+     "note": "Ranked 15th in the 2025-26 assessment."
+    },
+    {
+     "iso3": "PSE",
+     "role": "UN adviser concern",
+     "note": "Special Adviser Beyani cited the International Court of Justice's provisional measures in South Africa v. Israel when listing current situations (UN Geneva, 2025)."
+    }
+   ],
+   "places": [
+    {
+     "name": "US Holocaust Memorial Museum, Washington DC",
+     "lat": 38.8867,
+     "lon": -77.0326,
+     "year": 2025,
+     "note": "Released the 2025-26 Statistical Risk Assessment on 15 December 2025.",
+     "source_url": "https://earlywarningproject.ushmm.org/reports/summary-handout-countries-at-risk-for-intrastate-mass-killing-2025-26-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "name": "El Fasher, North Darfur (2024 warning)",
+     "lat": 13.6279,
+     "lon": 25.3494,
+     "year": 2024,
+     "note": "On 5 June 2024 Special Adviser Alice Wairimu Nderitu said genocide risk factors were present and increasing.",
+     "source_url": "https://static.un.org/en/genocideprevention/documents/240605_Special_Adviser_Nderitu_Statement_Sudan.pdf"
+    },
+    {
+     "name": "El-Saudi hospital, El Fasher",
+     "lat": 13.63,
+     "lon": 25.35,
+     "year": 2025,
+     "note": "The UN fact-finding mission reported more than 460 people killed at the hospital.",
+     "source_url": "https://news.un.org/en/story/2026/02/1167044"
+    },
+    {
+     "name": "Zamzam camp, North Darfur",
+     "lat": 13.48,
+     "lon": 25.3,
+     "year": 2025,
+     "note": "Captured by the Rapid Support Forces in April, six months before their offensive on El Fasher (UN News; the year 2025 is inferred).",
+     "source_url": "https://news.un.org/en/story/2026/02/1167044"
+    },
+    {
+     "name": "Tawila, North Darfur",
+     "lat": 13.5139,
+     "lon": 24.8612,
+     "year": 2025,
+     "note": "More than 650,000 people were already in Tawila, lacking adequate food, water, shelter or medical care (UN News).",
+     "source_url": "https://news.un.org/en/story/2025/11/1166300"
+    }
+   ],
+   "links": [
+    {
+     "from": "UN Special Adviser on the Prevention of Genocide",
+     "from_city": "New York",
+     "from_iso3": "USA",
+     "to": "El Fasher",
+     "to_city": "El Fasher",
+     "to_iso3": "SDN",
+     "label": "Warnings of rising genocide risk",
+     "years": "2024-2025",
+     "a": [
+      -73.968,
+      40.7489
+     ],
+     "b": [
+      25.3494,
+      13.6279
+     ]
+    },
+    {
+     "from": "UN Fact-Finding Mission for Sudan",
+     "from_city": "Geneva",
+     "from_iso3": "CHE",
+     "to": "El Fasher",
+     "to_city": "El Fasher",
+     "to_iso3": "SDN",
+     "label": "'Clear hallmarks of genocide' finding",
+     "years": "2026",
+     "a": [
+      6.1432,
+      46.2044
+     ],
+     "b": [
+      25.3494,
+      13.6279
+     ]
+    },
+    {
+     "from": "Early Warning Project",
+     "from_city": "Washington, DC",
+     "from_iso3": "USA",
+     "to": "Myanmar",
+     "to_city": null,
+     "to_iso3": "MMR",
+     "label": "Ranked 1st for new mass killing risk",
+     "years": "2025-26",
+     "a": [
+      -77.0326,
+      38.8867
+     ],
+     "b": [
+      95.956,
+      21.9162
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "year": 2024,
+     "event": "Early Warning Project releases its 2023-24 assessment (12 January); Afghanistan and Pakistan top it, Sudan is 4th at 5.7%.",
+     "source_url": "https://earlywarningproject.ushmm.org/reports/countries-at-risk-for-mass-killing-2023-24-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "year": 2024,
+     "event": "UN Special Adviser Nderitu warns genocide risk factors are present and increasing in El Fasher (5 June).",
+     "source_url": "https://static.un.org/en/genocideprevention/documents/240605_Special_Adviser_Nderitu_Statement_Sudan.pdf"
+    },
+    {
+     "year": 2024,
+     "event": "Early Warning Project releases its 2024-25 assessment (17 December); Chad ranks 1st, Myanmar 3rd at 10.1%.",
+     "source_url": "https://earlywarningproject.ushmm.org/reports/countries-at-risk-for-intrastate-mass-killing-2024-25-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "year": 2025,
+     "event": "Rapid Support Forces capture Zamzam camp in North Darfur (April).",
+     "source_url": "https://news.un.org/en/story/2026/02/1167044"
+    },
+    {
+     "year": 2025,
+     "event": "Special Adviser Chaloka Beyani warns of El Fasher atrocities that 'the threshold is about to be crossed'.",
+     "source_url": "https://news.un.org/en/story/2025/11/1166300"
+    },
+    {
+     "year": 2025,
+     "event": "Beyani says global atrocity risk is 'very, very high', naming Sudan, Gaza, Myanmar and the Sahel.",
+     "source_url": "https://www.ungeneva.org/en/news-media/news/2025/12/113742/global-atrocity-risks-rising-warns-new-un-adviser-genocide"
+    },
+    {
+     "year": 2025,
+     "event": "Early Warning Project releases its 2025-26 assessment (15 December), ranking Myanmar, Chad and Sudan first to third.",
+     "source_url": "https://earlywarningproject.ushmm.org/reports/summary-handout-countries-at-risk-for-intrastate-mass-killing-2025-26-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "year": 2026,
+     "event": "Press reports India's 2025-26 estimated risk at 7.5%, 4th of 168 countries.",
+     "source_url": "https://sabrangindia.in/india-tops-among-countries-at-risk-of-mass-crimes-atrocities-us-holocaust-museum-warns/"
+    },
+    {
+     "year": 2026,
+     "event": "UN fact-finding mission tells the Human Rights Council El Fasher shows 'clear hallmarks of genocide' (26 February).",
+     "source_url": "https://news.un.org/en/story/2026/02/1167044"
+    }
+   ],
+   "confirmed_by": [
+    {
+     "title": "Summary handout: Early Warning Project Statistical Risk Assessment 2025-26, US Holocaust Memorial Museum",
+     "url": "https://earlywarningproject.ushmm.org/storage/resources/3731/Summary-Handout-Early-Warning-Project-Statistical-Risk-Assessment-2025-26.pdf"
+    },
+    {
+     "title": "Countries at Risk for Intrastate Mass Killing 2025-26 (report page), US Holocaust Memorial Museum, 2025",
+     "url": "https://earlywarningproject.ushmm.org/reports/summary-handout-countries-at-risk-for-intrastate-mass-killing-2025-26-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "title": "Countries at Risk for Intrastate Mass Killing 2024-25, US Holocaust Memorial Museum, 2024",
+     "url": "https://earlywarningproject.ushmm.org/reports/countries-at-risk-for-intrastate-mass-killing-2024-25-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "title": "Countries at Risk for Mass Killing 2023-24, US Holocaust Memorial Museum, 2024",
+     "url": "https://earlywarningproject.ushmm.org/reports/countries-at-risk-for-mass-killing-2023-24-early-warning-project-statistical-risk-assessment-results"
+    },
+    {
+     "title": "About the Statistical Risk Assessment, Early Warning Project",
+     "url": "https://earlywarningproject.ushmm.org/statistical-risk-assessment"
+    },
+    {
+     "title": "How to use our statistical risk assessments, Early Warning Project",
+     "url": "https://earlywarningproject.ushmm.org/how-to-use-our-statistical-risk-assessments"
+    },
+    {
+     "title": "Early Warning Project 2024-25 foreword, ReliefWeb, 2024",
+     "url": "https://reliefweb.int/report/world/early-warning-project-countries-risk-mass-killing-2024-25-statistical-risk-assessment-results-december-2024"
+    },
+    {
+     "title": "India tops among countries at risk of mass crimes, SabrangIndia, 2026",
+     "url": "https://sabrangindia.in/india-tops-among-countries-at-risk-of-mass-crimes-atrocities-us-holocaust-museum-warns/"
+    },
+    {
+     "title": "India among top countries at risk of mass atrocities, The Wire, 2026",
+     "url": "https://thewire.in/communalism/india-among-top-countries-at-risk-of-mass-atrocities-us-holocaust-museum-warns"
+    },
+    {
+     "title": "Statement of the Special Adviser on the Prevention of Genocide on El Fasher, United Nations, 5 June 2024",
+     "url": "https://static.un.org/en/genocideprevention/documents/240605_Special_Adviser_Nderitu_Statement_Sudan.pdf"
+    },
+    {
+     "title": "Genocide prevention expert raises alarm over Sudan, UN News, 2025",
+     "url": "https://news.un.org/en/story/2025/11/1166300"
+    },
+    {
+     "title": "Global atrocity risks rising, warns new UN adviser on genocide, UN Geneva, 2025",
+     "url": "https://www.ungeneva.org/en/news-media/news/2025/12/113742/global-atrocity-risks-rising-warns-new-un-adviser-genocide"
+    },
+    {
+     "title": "Sudan fact-finding mission briefing to the Human Rights Council, UN News, 26 February 2026",
+     "url": "https://news.un.org/en/story/2026/02/1167044"
+    }
+   ],
+   "claims_per_author": [],
+   "uncertain": [
+    "Published risk percentages for most 2025-26 top-ranked countries could not be read from the museum's pages; only India's 7.5% is reported, by the press.",
+    "The Early Warning Project calls its ranking a starting point, not a causal explanation; a high rank is not a prediction that a mass killing will happen, and about one in three new mass killings in past tests began in countries outside its top 30.",
+    "The model's data are about a year old at release: the 2023-24 assessment used end-2022 conditions and did not reflect the Sudan war that began in April 2023.",
+    "The UN Office on Genocide Prevention does not decide whether genocide has occurred; that is for courts, and states can see its warnings as threatening, its adviser says.",
+    "No Indian government response to the 2025-26 ranking appears in the sources used here.",
+    "The UN News piece on Zamzam and El Fasher does not state the year of the April capture; 2025 is inferred from context."
+   ],
+   "check_note": "Removed unsupported claims that the model 'does not name triggers' and is weaker for countries restricting access. Removed quote marks from 'less than one in three' (not word for word). Sudan death toll now attributed to UN figures given to the Council, not only the fact-finding mission; quote corrected to 'exhibits clear hallmarks of genocide'. Tawila moved about 12 km to its recorded coordinates. Noted the Zamzam year is inferred."
+  }
+ ],
+ "dropped": []
+}

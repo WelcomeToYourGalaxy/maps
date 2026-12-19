@@ -201,6 +201,7 @@ label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background
 .sgfold{flex:1;text-align:left;background:none;border:0;color:var(--mute);font:12.5px "Marcellus",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:3px 0;display:flex;gap:6px;align-items:center}.sgfold:hover{color:var(--ink)}.sgfold .ar{font-size:10px}.sgfold .kn{color:var(--faint);text-transform:none;margin-left:4px}
 .sgall{background:none;border:1px solid #3a3240;color:var(--mute);border-radius:999px;font:11px "Marcellus",Georgia,serif;padding:2px 8px;cursor:pointer}.sgall:hover{color:var(--ink);border-color:#5a4e62}
 .sgbody{padding-left:6px}
+.hook{color:var(--ink);margin:2px 0 8px}.storybtn{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -640,6 +641,7 @@ function wdGroupBox(p) {
    A row's "sub" is the line under its title; "source" goes in the About
    window and at the foot of each box. */
 const GROUPS = [
+  ["patterns", "Patterns behind the scenes", "Who organises, inspires, funds, shelters and protects the people behind hate violence, and what may grow next. Each pattern colours the countries by their part in it and draws its documented links; click a country, a line or a dot, or open the story. Only what records confirm is stated as fact; one source's word and what is unproven are kept apart in each story."],
   ["all", "Every kind of discrimination together", ""],
   ["companies", "Companies scored on gender equality", "Each company is drawn at its own headquarters: the street address the global register of legal entities (GLEIF) gives, found on OpenStreetMap; or the coordinates Wikidata gives for its headquarters. Where neither could be found, the company is drawn inside its headquarters town, or postal code area, as a ring, and its box says so."],
   ["women", "Against women and girls", ""],
@@ -1613,12 +1615,26 @@ const ROWS = [
     title: "Egg-laying hens kept out of cages (European Commission, Defra, USDA and Welfare Footprint Institute)",
     sub: "The share of egg-laying hens in cage-free systems, in 68 countries. Darker: more hens in cages.", source: OWID_SRC("the European Commission, Defra, USDA and the Welfare Footprint Institute") },
 
+  /* PATTERNS-ROWS-START */
+  { id: "pat_manifesto-chain", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "manifesto-chain", unitWord: "countries", title: "The manifesto chain: attackers who copied attackers", sub: "Why did 23% of a Buffalo gunman's 2022 manifesto match, word for word, one written in New Zealand three years earlier? <a href=\"#\" class=\"storybtn\" data-story=\"pat_manifesto-chain\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_neo-nazi-accelerationist-networks", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "neo-nazi-accelerationist-networks", unitWord: "countries", title: "Neo-Nazi and accelerationist networks across borders", sub: "Why was the founder of a US neo-Nazi group that bought land for training camps living in St Petersburg? <a href=\"#\" class=\"storybtn\" data-story=\"pat_neo-nazi-accelerationist-networks\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_russia-far-right-ties", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "russia-far-right-ties", unitWord: "countries", title: "Russian ties to the far right abroad", sub: "How did two Swedish neo-Nazis who trained for 11 days in St Petersburg end up bombing a migrant centre in Gothenburg? <a href=\"#\" class=\"storybtn\" data-story=\"pat_russia-far-right-ties\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_far-right-in-police-and-armed-forces", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "far-right-in-police-and-armed-forces", unitWord: "countries", title: "Far-right extremists inside police and armies", sub: "Why were 48,000 rounds of ammunition unaccounted for at a German elite army unit in 2020? <a href=\"#\" class=\"storybtn\" data-story=\"pat_far-right-in-police-and-armed-forces\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_fourth-reich-what-is-real", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "fourth-reich-what-is-real", unitWord: "countries", title: "\"A Fourth Reich?\" What the records show", sub: "Why did a former Berlin judge lead two men through the Reichstag building while they recorded underground entrances? <a href=\"#\" class=\"storybtn\" data-story=\"pat_fourth-reich-what-is-real\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_havens-for-genocide-perpetrators", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "havens-for-genocide-perpetrators", unitWord: "countries", title: "Escape routes and havens for Nazi and genocide fugitives", sub: "How did a bishop in Rome, Red Cross travel papers and an Argentine president help wanted Nazis reach South America? <a href=\"#\" class=\"storybtn\" data-story=\"pat_havens-for-genocide-perpetrators\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_exporting-anti-lgbt-laws", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "exporting-anti-lgbt-laws", unitWord: "countries", title: "Exporting anti-LGBT laws and campaigns", sub: "Why did a US court in Massachusetts rule on a pastor's work in Uganda? <a href=\"#\" class=\"storybtn\" data-story=\"pat_exporting-anti-lgbt-laws\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_trigger-events-and-hate-spikes", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "trigger-events-and-hate-spikes", unitWord: "countries", title: "Triggers and spikes in hate crime", sub: "Why did police in Phoenix record 46 anti-Arab and anti-Muslim crimes after 11 September 2001, and none before? <a href=\"#\" class=\"storybtn\" data-story=\"pat_trigger-events-and-hate-spikes\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_mass-killing-risk-forecasts", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "mass-killing-risk-forecasts", unitWord: "countries", title: "What may rise next: mass killing risk forecasts", sub: "Which country not already in a mass killing ranks highest for the risk of one starting? <a href=\"#\" class=\"storybtn\" data-story=\"pat_mass-killing-risk-forecasts\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
+  { id: "pat_overlap", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "overlap", unitWord: "countries", title: "Where different kinds of hate violence pile up", sub: "Which countries turn up in the most different kinds of hate violence on this map? <a href=\"#\" class=\"storybtn\" data-story=\"pat_overlap\">Open the story</a>", source: "Counted from this map's own layers", link: "" },
+  { id: "pat_peaks", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "peaks", unitWord: "countries", title: "When each country's recorded hate violence peaked", sub: "Is hate violence rising, or are we just recording more of it? <a href=\"#\" class=\"storybtn\" data-story=\"pat_peaks\">Open the story</a>", source: "Counted from this map's own layers", link: "" },
+  /* PATTERNS-ROWS-END */
 ];
 const ROW = Object.fromEntries(ROWS.map((r) => [r.id, r]));
 const ABOUT = `<p>This map shows violence against people for who they are: hate crimes recorded by police in every country that reports them, and attacks and killings motivated by race, ethnicity, religion, sexuality or gender; violence against women and girls, including killings by partners, femicide and genital cutting; attacks on migrants and foreigners; killings by police and lynchings, and how much more often minorities are killed; caste massacres; the Nazi killings of disabled people; and camps, massacres and genocides from 1900 to now. It sits beside the Discrimination Map, which shows the laws, surveys and culprits behind unequal treatment; both carry the World Justice Project's discrimination scores and the layers on other species. Within each group, layers are sorted into subcategories you can fold away.</p>
 <p>Every shaded country, area and dot is one record of a source, with that source in its box. Several shadings can be on together: each is then drawn see-through, so a country shows every layer that covers it, and clicking it lists them all. Every box names its layer, with buttons to find that layer in the menu or turn it off; the Layers on box does the same. On shadings that count records (crimes the police recorded, people killed, UN findings), darker means more; on scores and laws, darker is the more unequal or harsher end. Each layer's description says which.</p>
 <p><b>Live and kept copies.</b> Rows read live from their source each time they are ticked: the Our World in Data charts. Rows read from daily copies kept by Welcome to Your Galaxy: the World Justice Project scores. The other rows are copies taken on the build date and kept beside this map in the discrimination_data folder; their boxes and the list of sources say when.</p>
 <p><b>UN findings layers.</b> Where no source measures a kind of discrimination across the world (here, hate crimes and racist violence), a layer counts the records in the UN human rights office's Universal Human Rights Index (every recommendation and concern UN bodies raised about each country since 2006) that match that subject, with every record in full in the box. It measures UN attention, not the size of the problem, and the words used to pick the records are in each data file.</p>
+<p><b>Patterns behind the scenes.</b> These layers show structures behind the violence rather than single events: attackers who copied earlier attackers, networks that cross borders, extremists found inside police and armies, havens for fugitives, money and laws exported abroad, spikes after trigger events, and published forecasts of mass killing. Each colours the countries by their part in it, draws its documented links and key places, and opens a story with a timeline and every source. Only what court rulings, inquiries, official records, peer-reviewed studies or two reputable outlets confirm is stated as fact; what rests on one source, and what is suspected but unproven, are listed apart. Two patterns are counted from this map's own layers. Each pattern was researched and then checked by a second reader who opened every source.</p>
 <p><b>Licences.</b> Most layers are open (public domain, CC0, CC BY, open government licences). The Brazilian Forum on Public Security's crime records and The Washington Post's police shootings are non-commercial and share-alike (CC BY-NC-SA), and so are under that licence here too. These allow only non-commercial use, which this site is: the Atlas da Violência, Austria's interior ministry report, and the OSCE (held back until it is told). The Estimated Genocide figures are copied from Jim Woods's map (CSU Long Beach, 2008), which cites National Geographic. Each layer's source line gives its terms.</p>
 <p><b>Rings and solid dots.</b> A solid dot is where the source places the record. A ring marks a spot that is estimated or uncertain: a record spread inside the area its source names, coordinates that look wrong in the source. Each layer's description and each box say which.</p>
 <p><b>Places a source names only as an area.</b> Where a record names only a town, county, state or country, it is drawn as a ring at a spot inside that area, spread evenly so that records of one area do not pile up; the box names the area and says the spot inside it means nothing. Where a source gives the same point to many records that name only a district, town or country (IOM's reports of Afghans who died in Iran, towns in the German police list, Xenowatch's town-centre points, Wikidata items placed only in a country), they are spread inside the OpenStreetMap outline of that area, kept on land and inside the record's own country, and the source's point stays in the box's fields. Wikidata items were first moved to a better place wherever Wikidata, the linked Wikipedia article, or a single unambiguous place named in the item gives one.</p>
@@ -1639,7 +1655,7 @@ const VIOLENCE = new Set(["ipv", "iphom", "fgm", "mxfem", "vaw_law", "xeno", "et
   "fe", "lynch", "racehom", "brazil", "ushmm", "camps", "massacres", "genocides", "geno_est", "escaped", "xinjiang", "genocide_c", "wd_mass", "wapo", "ucdp_eth"]);
 for (let i = ROWS.length - 1; i >= 0; i--) {
   const r = ROWS[i], both = BOTH_MAPS.has(r.id) || r.g === "animals";
-  if (!both && (MAP_KIND === "viol") !== VIOLENCE.has(r.id)) ROWS.splice(i, 1);
+  if (!both && (MAP_KIND === "viol") !== (VIOLENCE.has(r.id) || r.g === "patterns")) ROWS.splice(i, 1);
 }
 if (MAP_KIND === "disc") {
   for (const r of ROWS) if (r.id === "apartheid_c") { r.g = "ethnic"; SUBG[r.id] = "Treaties the state has joined"; }
@@ -2471,6 +2487,7 @@ function apply() {
     const sh = SHADES[row.id], on = ON.has(row.id);
     if (sh.layer && sh.layer.setStyle) { sh.layer._base ||= sh.layer.options.style; if (sh._k !== SHADE_K && typeof sh.layer._base === "function") { const b = sh.layer._base, k = SHADE_K; sh.layer.setStyle((f) => { const st = b(f); return { ...st, fillOpacity: (st.fillOpacity == null ? 0.7 : st.fillOpacity) * k }; }); sh._k = SHADE_K; } }
     if (on && !map.hasLayer(sh.layer)) sh.layer.addTo(map); else if (!on && map.hasLayer(sh.layer)) map.removeLayer(sh.layer);
+    if (sh.extra) { if (on && !map.hasLayer(sh.extra)) sh.extra.addTo(map); else if (!on && map.hasLayer(sh.extra)) map.removeLayer(sh.extra); }
     ROW_EL[row.id].lg.hidden = !on; setCount(row.id, on ? sh.feats.length : null);
   }
   PTS.draw();
@@ -2602,7 +2619,56 @@ async function loadPoints(r) {
   return { n: list.length, made: r.made || `copy taken ${D._made || BUILT}` };
 }
 
-const LOADERS = { geo: loadGeo, uk: loadUk, wjp: loadWjp, owid: loadOwid, country: loadCountry, companies: loadCompanies, epr: loadEpr, points: loadPoints, none: async () => ({ n: 0 }) };
+/* PATTERNS-CODE-START: patterns behind the scenes: countries coloured by role, documented links as arcs, key places as dots */
+const PAT_PAL = () => [RAMP.rose[4], RAMP.teal[3], RAMP.plum[2], RAMP.slate[3]];
+function gcArc(a, b, n = 40) {
+  const r = Math.PI / 180, l1 = a[0] * r, p1 = a[1] * r, l2 = b[0] * r, p2 = b[1] * r;
+  const d = 2 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2)); if (!d) return [a, b];
+  const out = []; for (let i = 0; i <= n; i++) { const f = i / n, A1 = Math.sin((1 - f) * d) / Math.sin(d), B1 = Math.sin(f * d) / Math.sin(d);
+    const x = A1 * Math.cos(p1) * Math.cos(l1) + B1 * Math.cos(p2) * Math.cos(l2), y = A1 * Math.cos(p1) * Math.sin(l1) + B1 * Math.cos(p2) * Math.sin(l2), z = A1 * Math.sin(p1) + B1 * Math.sin(p2);
+    out.push([Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]); }
+  for (let i = 1; i < out.length; i++) { while (out[i][0] - out[i - 1][0] > 180) out[i][0] -= 360; while (out[i][0] - out[i - 1][0] < -180) out[i][0] += 360; }
+  return out;
+}
+const linkOrSrc = (u, t) => u ? A(u, t) : esc(t);
+function patternStory(P) {
+  const sec = (t, h) => h ? `<details><summary>${esc(t)}</summary>${h}</details>` : "";
+  return `<p class="hook"><i>${esc(P.hook || "")}</i></p>` + String(P.summary || "").split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join("") +
+    sec(`Timeline (${(P.timeline || []).length})`, (P.timeline || []).length ? tbl(["Year", "What happened"], P.timeline.map((t) => [esc(t.year), t.source_url ? `${esc(t.event)} ${A(t.source_url, "source")}` : esc(t.event)])) : "") +
+    sec(`Confirmed by (${(P.confirmed_by || []).length})`, (P.confirmed_by || []).length ? `<ul>${P.confirmed_by.map((c) => `<li>${linkOrSrc(c.url, c.title)}</li>`).join("")}</ul>` : "") +
+    sec(`One source's word only (${(P.claims_per_author || []).length})`, (P.claims_per_author || []).length ? `<ul>${P.claims_per_author.map((c) => `<li><b>${esc(c.author)}</b>${c.work ? `, ${esc(c.work)}` : ""}: ${esc(c.claim)}${c.status ? ` <span class="where">${esc(c.status)}</span>` : ""}</li>`).join("")}</ul>` : "") +
+    sec(`Not proven (${(P.uncertain || []).length})`, (P.uncertain || []).length ? `<ul>${P.uncertain.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : "");
+}
+const PATTERNS = {};
+async function loadPattern(r) {
+  const D = await dataFile("hate_patterns.json"); const P = D.patterns.find((p) => p.id === r.pid); if (!P) throw new Error("pattern not found");
+  PATTERNS[r.id] = P;
+  const roles = [...new Set((P.countries || []).map((c) => c.role))], pal = PAT_PAL(), story = patternStory(P);
+  const feats = (P.countries || []).map((c) => { const nm = BOUNDS_NAME[c.iso3] || c.iso3; return { iso3: c.iso3, name: nm, col: pal[roles.indexOf(c.role) % 4],
+    box: `<div class="ch-pop"><h3>${esc(nm)}</h3><div class="meta">${esc(P.title)} · ${esc(c.role)}</div><p>${esc(c.note || "")}</p><details><summary>The whole pattern</summary>${story}</details></div>` }; });
+  shade(r, feats, roles.map((t, i) => [pal[i % 4], t]));
+  const dark = BASE === "night" || BASE === "jurassic" || BASE === "hell", lc = dark ? "#f0c8d0" : "#5a1f33";
+  const g = L.layerGroup(), lines = [], places = [];
+  for (const l of P.links || []) { if (!l.a || !l.b) continue; const arc = gcArc(l.a, l.b); lines.push({ arc, l });
+    const pop = `<div class="ch-pop"><h3>${esc(l.from)} → ${esc(l.to)}</h3><div class="meta">${esc(l.years || "")}</div><p>${esc(l.label || "")}</p><p class="where">Part of: ${esc(P.title)}</p></div>`;
+    const shifts = [0]; if (arc.some(([x]) => x > 180)) shifts.push(-360); if (arc.some(([x]) => x < -180)) shifts.push(360);   // an arc across the date line is drawn on both sides
+    for (const sh of shifts) L.polyline(arc.map(([x, y]) => [y, x + sh]), { color: lc, weight: 1.6, opacity: 0.85, dashArray: "4 3", bubblingMouseEvents: false }).bindPopup(pop, { maxWidth: 360 }).addTo(g); }
+  for (const p of P.places || []) { if (p.lat == null || p.lon == null) continue; places.push(p);
+    L.circleMarker([p.lat, p.lon], { radius: 5.5, color: dark ? "#1a1216" : "#f6f0f4", weight: 1, fillColor: lc, fillOpacity: 0.95, bubblingMouseEvents: false }).bindPopup(`<div class="ch-pop"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.year || "")}</div><p>${esc(p.note || "")}</p>${p.source_url ? `<p>${A(p.source_url, "Source")}</p>` : ""}<p class="where">Part of: ${esc(P.title)}</p></div>`, { maxWidth: 360 }).addTo(g); }
+  Object.assign(SHADES[r.id], { extra: g, lines, places, story });
+  return { n: feats.length, made: `${lines.length} links, ${places.length} places` };
+}
+function showStory(id) {
+  const P = PATTERNS[id]; if (!P) return;
+  const html = `<div class="ch-pop"><h3>${esc(P.title)}</h3>${patternStory(P)}</div>`;
+  if (GLOBE.on && GLOBE.map) new maplibregl.Popup({ maxWidth: "420px", className: "gpop" }).setLngLat(GLOBE.map.getCenter()).setHTML(html).addTo(GLOBE.map);
+  else L.popup({ maxWidth: 420 }).setLatLng(map.getCenter()).setContent(html).openOn(map);
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-story]"); if (!b) return; e.preventDefault(); const id = b.dataset.story;
+  const inp = ROW_EL[id] && ROW_EL[id].lab.querySelector("input"); if (inp && !inp.checked) { inp.checked = true; tick(); }
+  let n = 0; const go = () => PATTERNS[id] ? showStory(id) : n++ < 60 && setTimeout(go, 200); go(); });
+/* PATTERNS-CODE-END */
+const LOADERS = { geo: loadGeo, pattern: loadPattern, uk: loadUk, wjp: loadWjp, owid: loadOwid, country: loadCountry, companies: loadCompanies, epr: loadEpr, points: loadPoints, none: async () => ({ n: 0 }) };
 
 
 /* ---------- years shown: one range for every layer, and one under each layer ---------- */
@@ -2747,6 +2813,10 @@ function globeData() {
     if (sh.polys) for (const f of sh.polys) areas.push({ type: "Feature", geometry: f.geometry, properties: { c: f.col, lc: f.line ? f.col : f.op ? "#0f0d11" : f.col, o: f.line ? 0 : (f.op || (f.p.latest_status === "DISCRIMINATED" ? 0.62 : 0.42)) * SHADE_K } });
     else for (const f of sh.feats) if (shapeOf[f.iso3]) areas.push({ type: "Feature", geometry: shapeOf[f.iso3], properties: { c: f.col, lc: "#0f0d11", o: 0.7 * SHADE_K } });
   }
+  for (const row of ROWS) { const sh = SHADES[row.id]; if (!sh || !ON.has(row.id) || !sh.lines) continue;   /* pattern lines and places */
+    const lc = (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#f0c8d0" : "#5a1f33";
+    for (const { arc } of sh.lines) areas.push({ type: "Feature", geometry: { type: "LineString", coordinates: arc }, properties: { c: lc, lc, o: 0 } });
+    for (const p of sh.places) pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { r: 5, c: lc, fo: 0.95, sc: "#1a1216", sw: 1 } }); }
   (GLOBE.labels || []).forEach((mk) => mk.remove()); GLOBE.labels = [];
   for (const row of drawOrder()) {
     const s = STORES[row.id]; if (!s || !ON.has(row.id) || !row.labelOf) continue;

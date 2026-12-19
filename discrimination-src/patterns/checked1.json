@@ -1,0 +1,1370 @@
+{
+ "patterns": [
+  {
+   "id": "manifesto-chain",
+   "title": "The manifesto chain: attackers who copied attackers",
+   "hook": "Why did 23% of a Buffalo gunman's 2022 manifesto match, word for word, one written in New Zealand three years earlier?",
+   "kind": "chain",
+   "summary": "Since 2011, a run of far-right mass attackers have named earlier attackers as models, copied their writings and livestreamed their killings. The New York Attorney General's 2022 report on the Buffalo shooting describes the 2011 Norway attack (77 killed) as a model for the Christchurch attacker, who killed 51 people at two mosques on 15 March 2019 and was the first white supremacist to livestream an attack. New Zealand's Royal Commission found a copy of the Norway attacker's manifesto on his SD card and called that attacker a significant influence. It also found he gave at least 14 donations to far-right groups and people, including AU$2,308.97 to Martin Sellner of Identitarian Movement Austria, but found no evidence he met extremist groups or trained abroad.\n\nLater attackers then pointed back to Christchurch. The Buffalo shooter, who killed ten Black people on 14 May 2022, said a clip of the Christchurch video seen on 4chan started his path; his manifesto overlapped 63% with the Christchurch one, 23% word-for-word (NY Attorney General). The same report says the Poway (2019) and El Paso (2019) attackers cited Christchurch. A German court sentenced the Halle synagogue attacker to life in December 2020; he said he was inspired by the Christchurch attacker. ISD lists further copycat attacks in Norway (Bærum 2019), Sweden (Eslöv 2021), Slovakia (Bratislava 2022), Colorado Springs (2022) and Jacksonville (2023), plus a foiled 2021 plot against two Singapore mosques timed to the Christchurch anniversary.\n\nThe chain is kept alive online. ISD and Australia's parliament describe how Terrorgram channels call the Christchurch attacker a 'Saint'. The UK (2024), US (2025) and Australia (2025) designated Terrorgram. Australia's parliamentary committee report says the US decision cited the 2022 Slovakia shooting and a 2024 mosque knife attack in Türkiye, and it describes a 2024 attempted livestreamed attack in Newcastle, NSW, whose attacker cited the Christchurch attacker as inspiration.",
+   "countries": [
+    {
+     "iso3": "NOR",
+     "role": "attack site",
+     "note": "The 2011 attack killed 77 and is described as a model in the NY Attorney General's 2022 report. In Bærum on 10 August 2019 an attacker who admired the Christchurch attacks killed his stepsister and shot at a mosque; a court gave him 21 years in June 2020 (Al Jazeera)."
+    },
+    {
+     "iso3": "NZL",
+     "role": "attack site",
+     "note": "51 killed at two Christchurch mosques on 15 March 2019; the attacker was sentenced in August 2020 to life with no chance of parole (NZHistory). The Royal Commission report was released in December 2020 with 44 recommendations."
+    },
+    {
+     "iso3": "AUS",
+     "role": "attacker origin",
+     "note": "The Christchurch attacker was a 28-year-old Australian living in Dunedin (NZHistory). On 26 June 2024 a 19-year-old in Newcastle, NSW, tried to livestream an attack on a politician and later cited the Christchurch attacker as inspiration; Australia's parliamentary committee describes the case in its report on listing Terrorgram (June 2025)."
+    },
+    {
+     "iso3": "USA",
+     "role": "attack site",
+     "note": "Poway (April 2019, one killed) and El Paso (3 August 2019, 23 killed) cited Christchurch, per the NY Attorney General; the El Paso attacker got 90 consecutive life sentences in July 2023 (US Justice Department). Buffalo (14 May 2022, 10 killed) was deliberately modelled on Christchurch."
+    },
+    {
+     "iso3": "DEU",
+     "role": "attack site",
+     "note": "The Halle attack on Yom Kippur, 9 October 2019, killed two and was livestreamed on Twitch. The attacker got life on 21 December 2020 and said he was inspired by the Christchurch attacker (VICE; CBS News)."
+    },
+    {
+     "iso3": "SVK",
+     "role": "attack site",
+     "note": "An October 2022 shooting outside an LGBTQ bar in Bratislava is listed by ISD as a Christchurch copycat and was cited in the US Terrorgram designation (Maryland Coordination and Analysis Center; Australian Parliament)."
+    },
+    {
+     "iso3": "SWE",
+     "role": "attack site",
+     "note": "ISD lists the 2021 school attack in Eslöv, Sweden, among attacks that copied Christchurch."
+    },
+    {
+     "iso3": "SGP",
+     "role": "attack site",
+     "note": "ISD reports a 2021 plot against two Singapore mosques timed to the second anniversary of Christchurch."
+    },
+    {
+     "iso3": "TUR",
+     "role": "attack site",
+     "note": "An August 2024 knife attack at a mosque in Türkiye was cited in the US Terrorgram designation of January 2025, as described in Australia's parliamentary committee report."
+    },
+    {
+     "iso3": "AUT",
+     "role": "money destination",
+     "note": "The Royal Commission found the Christchurch attacker gave AU$2,308.97 to Martin Sellner, leader of Identitarian Movement Austria (NZ Herald)."
+    }
+   ],
+   "places": [
+    {
+     "name": "Oslo bombing (followed by the Utøya attack)",
+     "lat": 59.9139,
+     "lon": 10.7522,
+     "year": 2011,
+     "note": "77 killed; NY Attorney General describes the attacker's manifesto as a model for Christchurch.",
+     "source_url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "name": "Mosque attacks, Christchurch",
+     "lat": -43.5321,
+     "lon": 172.6362,
+     "year": 2019,
+     "note": "51 killed at Al Noor Mosque and Linwood Islamic Centre on 15 March 2019; attacker sentenced in August 2020 to life with no parole.",
+     "source_url": "https://nzhistory.govt.nz/page/51-killed-mosque-shootings"
+    },
+    {
+     "name": "Synagogue attack, Poway",
+     "lat": 32.9628,
+     "lon": -117.0359,
+     "year": 2019,
+     "note": "One killed; the attacker's writings called the Christchurch attacker a catalyst, per the NY Attorney General.",
+     "source_url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "name": "Walmart attack, El Paso",
+     "lat": 31.7619,
+     "lon": -106.485,
+     "year": 2019,
+     "note": "23 killed and 22 injured at the Cielo Vista Walmart on 3 August 2019; 90 consecutive life sentences in July 2023.",
+     "source_url": "https://www.justice.gov/opa/pr/texas-man-sentenced-90-consecutive-life-sentences-2019-mass-shooting-walmart-el-paso-texas"
+    },
+    {
+     "name": "Mosque attack, Bærum",
+     "lat": 59.89,
+     "lon": 10.52,
+     "year": 2019,
+     "note": "Attack on the al-Noor Islamic Centre on 10 August 2019 by a man who admired the Christchurch attacks; 21 years in June 2020.",
+     "source_url": "https://www.aljazeera.com/news/2020/6/11/norway-sentences-oslo-mosque-shooter-to-21-years-in-prison"
+    },
+    {
+     "name": "Synagogue attack, Halle",
+     "lat": 51.4969,
+     "lon": 11.9688,
+     "year": 2019,
+     "note": "Two killed on Yom Kippur 2019; life sentence on 21 December 2020; attacker cited Christchurch.",
+     "source_url": "https://www.vice.com/en/article/halle-synagogue-far-right-life-sentence/"
+    },
+    {
+     "name": "Supermarket attack, Buffalo",
+     "lat": 42.8864,
+     "lon": -78.8784,
+     "year": 2022,
+     "note": "Ten Black people killed at Tops Friendly Market on 14 May 2022; the attack was deliberately modelled on Christchurch.",
+     "source_url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "name": "LGBTQ bar shooting, Bratislava",
+     "lat": 48.1486,
+     "lon": 17.1077,
+     "year": 2022,
+     "note": "Listed by ISD as a Christchurch copycat; the shooter copied writing on weapons.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "name": "LGBTQ bar shooting, Colorado Springs",
+     "lat": 38.8339,
+     "lon": -104.8214,
+     "year": 2022,
+     "note": "Listed by ISD among Christchurch copycat attacks.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "name": "Dollar store shooting, Jacksonville",
+     "lat": 30.3322,
+     "lon": -81.6557,
+     "year": 2023,
+     "note": "Listed by ISD among Christchurch copycat attacks.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "name": "School attack, Eslöv",
+     "lat": 55.8392,
+     "lon": 13.3039,
+     "year": 2021,
+     "note": "Listed by ISD among Christchurch copycat attacks.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "name": "Foiled mosque plot, Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "year": 2021,
+     "note": "2021 plot against two mosques, timed to the second anniversary of Christchurch.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "name": "Attempted livestreamed attack, Newcastle NSW",
+     "lat": -32.9283,
+     "lon": 151.7817,
+     "year": 2024,
+     "note": "19-year-old charged with attempting a terrorist act on 26 June 2024; described in Australia's Terrorgram listing report.",
+     "source_url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Intelligence_and_Security/Terrorgram2025/Report/Chapter_1_-_Listing_of_Terrorgram"
+    }
+   ],
+   "links": [
+    {
+     "from": "Norway attack 2011",
+     "from_city": "Oslo",
+     "from_iso3": "NOR",
+     "to": "Christchurch attacker",
+     "to_city": "Christchurch",
+     "to_iso3": "NZL",
+     "label": "Manifesto copy found; called a significant influence",
+     "years": "2011-2019",
+     "a": [
+      10.7522,
+      59.9139
+     ],
+     "b": [
+      172.6362,
+      -43.5321
+     ]
+    },
+    {
+     "from": "Christchurch attacker",
+     "from_city": "Dunedin",
+     "from_iso3": "NZL",
+     "to": "Martin Sellner, Identitarian Movement Austria",
+     "to_city": "Vienna",
+     "to_iso3": "AUT",
+     "label": "Donation of AU$2,308.97",
+     "years": "2017-2019",
+     "a": [
+      170.5028,
+      -45.8788
+     ],
+     "b": [
+      16.3738,
+      48.2082
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "Poway attacker",
+     "to_city": "Poway",
+     "to_iso3": "USA",
+     "label": "Cited as a catalyst",
+     "years": "2019",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      -117.0359,
+      32.9628
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "El Paso attacker",
+     "to_city": "El Paso",
+     "to_iso3": "USA",
+     "label": "Christchurch manifesto cited",
+     "years": "2019",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      -106.485,
+      31.7619
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "Bærum attacker",
+     "to_city": "Bærum",
+     "to_iso3": "NOR",
+     "label": "Admired the Christchurch attacks",
+     "years": "2019",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      10.52,
+      59.89
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "Halle attacker",
+     "to_city": "Halle",
+     "to_iso3": "DEU",
+     "label": "Said in court he was inspired",
+     "years": "2019",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      11.9688,
+      51.4969
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "Buffalo attacker",
+     "to_city": "Buffalo",
+     "to_iso3": "USA",
+     "label": "Manifesto 63% overlap, attack modelled on it",
+     "years": "2020-2022",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      -78.8784,
+      42.8864
+     ]
+    },
+    {
+     "from": "Halle attack",
+     "from_city": "Halle",
+     "from_iso3": "DEU",
+     "to": "Buffalo attacker",
+     "to_city": "Buffalo",
+     "to_iso3": "USA",
+     "label": "Buffalo manifesto cites Halle livestream length",
+     "years": "2019-2022",
+     "a": [
+      11.9688,
+      51.4969
+     ],
+     "b": [
+      -78.8784,
+      42.8864
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "Bratislava attacker",
+     "to_city": "Bratislava",
+     "to_iso3": "SVK",
+     "label": "Copied writing on weapons",
+     "years": "2019-2022",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      17.1077,
+      48.1486
+     ]
+    },
+    {
+     "from": "Christchurch attack",
+     "from_city": "Christchurch",
+     "from_iso3": "NZL",
+     "to": "Singapore plotter",
+     "to_city": "Singapore",
+     "to_iso3": "SGP",
+     "label": "Plot timed to the attack's anniversary",
+     "years": "2021",
+     "a": [
+      172.6362,
+      -43.5321
+     ],
+     "b": [
+      103.8198,
+      1.3521
+     ]
+    },
+    {
+     "from": "Terrorgram network",
+     "from_city": null,
+     "from_iso3": "USA",
+     "to": "Newcastle attempted attack",
+     "to_city": "Newcastle",
+     "to_iso3": "AUS",
+     "label": "Case described in Australia's Terrorgram listing",
+     "years": "2024",
+     "a": [
+      -98.58,
+      39.83
+     ],
+     "b": [
+      151.7817,
+      -32.9283
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "year": 2011,
+     "event": "Attack in Norway kills 77; the Christchurch attacker later modelled his actions on it.",
+     "source_url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "year": 2017,
+     "event": "Early 2017: Christchurch attacker, travelling in the Balkans, asks a rifle club near Dunedin about joining and donates to right-wing groups.",
+     "source_url": "https://www.rnz.co.nz/news/national/432610/christchurch-gunman-s-racist-views-traced-to-when-he-was-12-report"
+    },
+    {
+     "year": 2019,
+     "event": "15 March: 51 killed at two Christchurch mosques; the attack is livestreamed on Facebook.",
+     "source_url": "https://nzhistory.govt.nz/page/51-killed-mosque-shootings"
+    },
+    {
+     "year": 2019,
+     "event": "April: Poway synagogue attack, one killed; attacker cites Christchurch.",
+     "source_url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "year": 2019,
+     "event": "3 August: El Paso Walmart attack kills 23; attacker targeted Hispanics.",
+     "source_url": "https://www.justice.gov/opa/pr/texas-man-sentenced-90-consecutive-life-sentences-2019-mass-shooting-walmart-el-paso-texas"
+    },
+    {
+     "year": 2019,
+     "event": "10 August: Bærum mosque attack in Norway by a man who admired Christchurch.",
+     "source_url": "https://www.aljazeera.com/news/2020/6/11/norway-sentences-oslo-mosque-shooter-to-21-years-in-prison"
+    },
+    {
+     "year": 2019,
+     "event": "9 October: Halle synagogue attack kills two; livestreamed on Twitch.",
+     "source_url": "https://www.vice.com/en/article/halle-synagogue-far-right-life-sentence/"
+    },
+    {
+     "year": 2020,
+     "event": "June: Bærum attacker sentenced to 21 years, Norway's maximum.",
+     "source_url": "https://www.aljazeera.com/news/2020/6/11/norway-sentences-oslo-mosque-shooter-to-21-years-in-prison"
+    },
+    {
+     "year": 2020,
+     "event": "August: Christchurch attacker sentenced to life without parole.",
+     "source_url": "https://nzhistory.govt.nz/page/51-killed-mosque-shootings"
+    },
+    {
+     "year": 2020,
+     "event": "December: Royal Commission report released with 44 recommendations.",
+     "source_url": "https://nzhistory.govt.nz/page/51-killed-mosque-shootings"
+    },
+    {
+     "year": 2020,
+     "event": "21 December: Halle attacker sentenced to life; he said he was inspired by Christchurch.",
+     "source_url": "https://www.vice.com/en/article/halle-synagogue-far-right-life-sentence/"
+    },
+    {
+     "year": 2021,
+     "event": "Plot against two Singapore mosques foiled; Eslöv school attack in Sweden; ISD lists both as Christchurch copycats.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "year": 2022,
+     "event": "14 May: Buffalo attack kills ten Black people; livestream cut after about two minutes of violence.",
+     "source_url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "year": 2022,
+     "event": "October: NY Attorney General finds fringe platforms were used to encourage copycat attacks.",
+     "source_url": "https://www.asisonline.org/security-management-magazine/latest-news/today-in-security/2022/october/new-york-mass-shooter-followed-footsteps-previous-attackers-online/"
+    },
+    {
+     "year": 2022,
+     "event": "October: Bratislava LGBTQ bar shooting; November: Colorado Springs LGBTQ bar shooting.",
+     "source_url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "year": 2023,
+     "event": "7 July: El Paso attacker gets 90 consecutive federal life sentences.",
+     "source_url": "https://www.justice.gov/opa/pr/texas-man-sentenced-90-consecutive-life-sentences-2019-mass-shooting-walmart-el-paso-texas"
+    },
+    {
+     "year": 2024,
+     "event": "26 April: UK proscribes Terrorgram, which glorifies past attackers.",
+     "source_url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    },
+    {
+     "year": 2025,
+     "event": "27 June: Australia lists Terrorgram, noting it calls the Christchurch attacker a 'Saint'.",
+     "source_url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Intelligence_and_Security/Terrorgram2025/Report/Chapter_1_-_Listing_of_Terrorgram"
+    }
+   ],
+   "confirmed_by": [
+    {
+     "title": "Investigative Report on the role of online platforms in the tragic mass shooting in Buffalo, New York Attorney General, 2022",
+     "url": "https://ag.ny.gov/sites/default/files/buffaloshooting-onlineplatformsreport.pdf"
+    },
+    {
+     "title": "51 killed in mosque shootings, NZHistory (Ministry for Culture and Heritage)",
+     "url": "https://nzhistory.govt.nz/page/51-killed-mosque-shootings"
+    },
+    {
+     "title": "Royal Commission findings on the gunman's path, NZ Herald, 2020",
+     "url": "https://nzherald.co.nz/nz/christchurch-mosque-shootings-an-islamophobic-racist-lone-actor-gunmans-path-to-murder-detailed-in-report/NSH5DV2BQY26RTFROZS4YGOAXQ"
+    },
+    {
+     "title": "Christchurch gunman's racist views traced to when he was 12 - report, RNZ, 2020",
+     "url": "https://www.rnz.co.nz/news/national/432610/christchurch-gunman-s-racist-views-traced-to-when-he-was-12-report"
+    },
+    {
+     "title": "Texas man sentenced to 90 consecutive life sentences, US Department of Justice, 2023",
+     "url": "https://www.justice.gov/opa/pr/texas-man-sentenced-90-consecutive-life-sentences-2019-mass-shooting-walmart-el-paso-texas"
+    },
+    {
+     "title": "Germany synagogue attack: man convicted of murder, CBS News, 2020",
+     "url": "https://www.cbsnews.com/news/germany-synagogue-attack-man-convicted-murder-stephan-balliet"
+    },
+    {
+     "title": "Halle synagogue attacker gets life sentence, VICE, 2020",
+     "url": "https://www.vice.com/en/article/halle-synagogue-far-right-life-sentence/"
+    },
+    {
+     "title": "Norway sentences Oslo mosque shooter to 21 years in prison, Al Jazeera, 2020",
+     "url": "https://www.aljazeera.com/news/2020/6/11/norway-sentences-oslo-mosque-shooter-to-21-years-in-prison"
+    },
+    {
+     "title": "Five years on from Christchurch: assessing the evolution of the threat landscape, ISD, 2024",
+     "url": "https://www.isdglobal.org/digital-dispatch/five-years-on-from-christchurch-assessing-the-evolution-of-the-threat-landscape-and-policy-response/"
+    },
+    {
+     "title": "New York mass shooter followed footsteps of previous attackers online, ASIS Security Management, 2022",
+     "url": "https://www.asisonline.org/security-management-magazine/latest-news/today-in-security/2022/october/new-york-mass-shooter-followed-footsteps-previous-attackers-online/"
+    },
+    {
+     "title": "Listing of Terrorgram, Parliamentary Joint Committee on Intelligence and Security, Australia, 2025",
+     "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Intelligence_and_Security/Terrorgram2025/Report/Chapter_1_-_Listing_of_Terrorgram"
+    },
+    {
+     "title": "Proscribed terrorist groups or organisations, UK Home Office",
+     "url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    }
+   ],
+   "claims_per_author": [],
+   "uncertain": [
+    "The Royal Commission found no evidence that the Christchurch attacker met extremist groups or trained abroad during his 2014-2017 travels; his donation to Martin Sellner shows money flowed, not that the recipient knew of any plan.",
+    "Several entries in the ISD copycat list (Eslöv, Colorado Springs, Jacksonville, Singapore) rest on ISD's research summary; court records for those cases were not reviewed here."
+   ],
+   "check_note": "All 12 cited links opened. Place points were city centres, not the exact sites, so place names now name the city. Removed the Singapore plotter's age (only in a link address). The Halle livestream link now says the Buffalo manifesto, not the report, makes that point. Terrorgram text now says the Slovakia and Türkiye attacks were cited by the US decision, as described by Australia's parliament. Halle Twitch detail now cited to VICE, as CBS does not name the platform. Hook reworded for accuracy."
+  },
+  {
+   "id": "neo-nazi-accelerationist-networks",
+   "title": "Neo-Nazi and accelerationist networks across borders",
+   "hook": "Why was the founder of a US neo-Nazi group that bought land for training camps living in St Petersburg?",
+   "kind": "network",
+   "summary": "A small set of neo-Nazi networks operates across borders, and governments have banned or listed them one by one. Blood & Honour was founded in the UK in 1987 and its armed wing Combat 18 spread abroad; Canada listed both in June 2019 and Germany banned Combat 18 in January 2020. Hammerskins, founded in the US in 1988, had about 130 members in Germany when Germany banned it on 19 September 2023. The Nordic Resistance Movement, rooted in a Swedish group founded in 1997, has chapters in Sweden, Norway, Denmark, Iceland and Finland; Finland banned it in 2017 (upheld by its Supreme Court in 2020) and the US designated it a terrorist group on 14 June 2024.\n\nAtomwaffen Division (founded in the US in 2013 per Canada; active 2015-2020 per the UK) reappeared as National Socialist Order and is proscribed in the UK (2021), listed in Canada (2021) and Australia (2022). The Base, formed in July 2018, bought land in Washington state for training camps in December 2018; its founder Rinaldo Nazzaro moved to St Petersburg, Russia, in 2018 and was identified by the Guardian and BBC in January 2020, days after members were arrested before a Virginia gun rally. He denies any contact with Russian security services. The Base is banned in the UK (July 2021), Canada (February 2021) and Australia (December 2021).\n\nThe newest forms are online and fitness-based. Terrorgram, a Telegram network that glorifies past attackers, was proscribed by the UK (April 2024), the US (January 2025), Australia (June 2025) and Canada (December 2025). Active Clubs grew from the Rise Above Movement founded by Robert Rundo in 2017; ISD counted 53 club channels across 37 US states in 2023 and noted joint events with Patriot Front, and CEP found clubs in Germany, Sweden, the UK and South America by 2026.",
+   "countries": [
+    {
+     "iso3": "GBR",
+     "role": "origin and bans",
+     "note": "Blood & Honour began in the UK in 1987 (Public Safety Canada). The UK proscribed National Action (2016), Sonnenkrieg Division (2020), Feuerkrieg Division (2020), Atomwaffen/NSO (2021), The Base (2021), Terrorgram (2024), and RIM and Maniacs Murder Cult (2025) (Home Office)."
+    },
+    {
+     "iso3": "USA",
+     "role": "origin and bans",
+     "note": "Atomwaffen, The Base, Hammerskins and the Rise Above Movement began in the US. The State Department designated the Nordic Resistance Movement in June 2024 and Terrorgram with three leaders in January 2025."
+    },
+    {
+     "iso3": "CAN",
+     "role": "bans and designations",
+     "note": "Canada listed Blood & Honour and Combat 18 on 21 June 2019; Atomwaffen, The Base, Proud Boys and RIM on 3 February 2021; Terrorgram, Maniac Murder Cult and 764 in December 2025 (Public Safety Canada)."
+    },
+    {
+     "iso3": "AUS",
+     "role": "bans and designations",
+     "note": "Australia listed Sonnenkrieg Division (12 August 2021), The Base (10 December 2021), National Socialist Order (18 February 2022) and Terrorgram (27 June 2025)."
+    },
+    {
+     "iso3": "DEU",
+     "role": "bans and designations",
+     "note": "Germany banned Combat 18 Germany on 23 January 2020, with raids in six states, and Hammerskins Germany on 19 September 2023 (about 130 members, 28 homes searched). CEP reports police raids on an Active Club in North Rhine-Westphalia in October 2025."
+    },
+    {
+     "iso3": "SWE",
+     "role": "branches active",
+     "note": "The Nordic Resistance Movement is Sweden's largest neo-Nazi group (US State Department, 2024). Three NRM-linked men carried out bombings in 2016-2017 (CTC). CEP lists Aktivklubb Sverige."
+    },
+    {
+     "iso3": "FIN",
+     "role": "bans and designations",
+     "note": "Finland's government banned NRM-Finland in 2017 and the Supreme Court upheld the ban in 2020 (CTC West Point). ISD notes Active Club expansion in Finland."
+    },
+    {
+     "iso3": "NOR",
+     "role": "branches active",
+     "note": "NRM operates in Norway, per the US designation of June 2024."
+    },
+    {
+     "iso3": "DNK",
+     "role": "branches active",
+     "note": "NRM operates in Denmark, per the US designation of June 2024."
+    },
+    {
+     "iso3": "ISL",
+     "role": "branches active",
+     "note": "NRM operates in Iceland, per the US designation of June 2024."
+    },
+    {
+     "iso3": "RUS",
+     "role": "branches active",
+     "note": "The Base's founder moved to St Petersburg in 2018 and gave up control on 3 February 2022 (CEP). Canada says Maniac Murder Cult is based mainly in Russia and Ukraine."
+    },
+    {
+     "iso3": "UKR",
+     "role": "branches active",
+     "note": "Canada's December 2025 listing says Maniac Murder Cult, founded in 2018, is based mainly in Russia and Ukraine."
+    },
+    {
+     "iso3": "CZE",
+     "role": "branches active",
+     "note": "Public Safety Canada cites a 2012 firebombing by Blood & Honour members of a building housing Roma in Aš."
+    },
+    {
+     "iso3": "ROU",
+     "role": "branches active",
+     "note": "Active Club founder Robert Rundo, who moved to Eastern Europe in 2020, was arrested in Romania and extradited to the US in August 2023 (ISD)."
+    },
+    {
+     "iso3": "EST",
+     "role": "branches active",
+     "note": "ISD (2023) names Estonia among places where Active Clubs were expanding."
+    },
+    {
+     "iso3": "FRA",
+     "role": "branches active",
+     "note": "ISD (2023) names France among places where Active Clubs were expanding."
+    },
+    {
+     "iso3": "ARG",
+     "role": "branches active",
+     "note": "CEP (2026) finds Telegram profiles claiming Active Club affiliation in Argentina."
+    },
+    {
+     "iso3": "BRA",
+     "role": "branches active",
+     "note": "CEP (2026) finds Telegram profiles claiming Active Club affiliation in Brazil."
+    },
+    {
+     "iso3": "COL",
+     "role": "branches active",
+     "note": "CEP (2026) finds Telegram profiles claiming Active Club affiliation in Colombia."
+    },
+    {
+     "iso3": "MEX",
+     "role": "branches active",
+     "note": "CEP (2026) finds Telegram profiles claiming Active Club affiliation in Mexico."
+    }
+   ],
+   "places": [
+    {
+     "name": "Base founder's home city, St Petersburg",
+     "lat": 59.9343,
+     "lon": 30.3351,
+     "year": 2018,
+     "note": "Rinaldo Nazzaro moved here with his family in 2018 and led The Base until February 2022.",
+     "source_url": "https://www.counterextremism.com/extremists/rinaldo-nazzaro"
+    },
+    {
+     "name": "Arrests before Virginia gun rally, Maryland (state centre)",
+     "lat": 39.0458,
+     "lon": -76.6413,
+     "year": 2020,
+     "note": "Two Americans and a Canadian linked to The Base arrested days before the 19 January 2020 rally.",
+     "source_url": "https://www.rferl.org/a/reports-leader-of-u-s-neo-nazi-group-that-plotted-violent-attacks-lives-in-russia/30395691.html"
+    },
+    {
+     "name": "Combat 18 ban raids, Thuringia (state centre)",
+     "lat": 50.98,
+     "lon": 11.03,
+     "year": 2020,
+     "note": "Germany banned Combat 18 Germany on 23 January 2020, with raids in six states including Thuringia.",
+     "source_url": "https://www.euronews.com/2020/01/23/germany-bans-neo-nazi-group-combat-18-right-wing-extremism-is-a-signifcant-danger-to-socie"
+    },
+    {
+     "name": "Hammerskins ban, Germany (country centre)",
+     "lat": 51.17,
+     "lon": 10.45,
+     "year": 2023,
+     "note": "Banned 19 September 2023; 28 members' homes searched in ten states.",
+     "source_url": "https://bmi.bund.de/SharedDocs/kurzmeldungen/EN/2023/09/right_wing_extremist_organisation_hammerskins_banned.html"
+    },
+    {
+     "name": "Blood & Honour firebombing, Aš",
+     "lat": 50.2238,
+     "lon": 12.195,
+     "year": 2012,
+     "note": "Members firebombed a Roma-occupied building, per Canada's listing.",
+     "source_url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "name": "Active Club and Patriot Front fight night, San Diego",
+     "lat": 32.7157,
+     "lon": -117.1611,
+     "year": 2022,
+     "note": "Joint event in August 2022, per ISD.",
+     "source_url": "https://www.isdglobal.org/wp-content/uploads/2023/10/Active-Clubs.pdf"
+    },
+    {
+     "name": "Rundo arrest, Romania (country centre)",
+     "lat": 45.94,
+     "lon": 24.97,
+     "year": 2023,
+     "note": "Active Club founder arrested and extradited to the US in August 2023.",
+     "source_url": "https://www.isdglobal.org/wp-content/uploads/2023/10/Active-Clubs.pdf"
+    }
+   ],
+   "links": [
+    {
+     "from": "Blood & Honour",
+     "from_city": null,
+     "from_iso3": "GBR",
+     "to": "Combat 18 Germany",
+     "to_city": null,
+     "to_iso3": "DEU",
+     "label": "UK-born network spread; banned in Germany 2020",
+     "years": "1990s-2020",
+     "a": [
+      -2.0,
+      54.0
+     ],
+     "b": [
+      10.45,
+      51.17
+     ]
+    },
+    {
+     "from": "Hammerskins Nation",
+     "from_city": null,
+     "from_iso3": "USA",
+     "to": "Hammerskins Germany",
+     "to_city": null,
+     "to_iso3": "DEU",
+     "label": "US-founded chapter; banned 2023",
+     "years": "1988-2023",
+     "a": [
+      -98.58,
+      39.83
+     ],
+     "b": [
+      10.45,
+      51.17
+     ]
+    },
+    {
+     "from": "Rinaldo Nazzaro",
+     "from_city": "St Petersburg",
+     "from_iso3": "RUS",
+     "to": "The Base",
+     "to_city": null,
+     "to_iso3": "USA",
+     "label": "Led US group from Russia",
+     "years": "2018-2022",
+     "a": [
+      30.3351,
+      59.9343
+     ],
+     "b": [
+      -98.58,
+      39.83
+     ]
+    },
+    {
+     "from": "Rise Above Movement / Robert Rundo",
+     "from_city": null,
+     "from_iso3": "USA",
+     "to": "Active Clubs in Europe",
+     "to_city": null,
+     "to_iso3": "DEU",
+     "label": "Fight-club model spread to Europe",
+     "years": "2017-2026",
+     "a": [
+      -98.58,
+      39.83
+     ],
+     "b": [
+      10.45,
+      51.17
+     ]
+    },
+    {
+     "from": "Robert Rundo",
+     "from_city": null,
+     "from_iso3": "ROU",
+     "to": "US federal court",
+     "to_city": null,
+     "to_iso3": "USA",
+     "label": "Extradited from Romania",
+     "years": "2023",
+     "a": [
+      24.97,
+      45.94
+     ],
+     "b": [
+      -98.58,
+      39.83
+     ]
+    },
+    {
+     "from": "Active Clubs",
+     "from_city": "San Diego",
+     "from_iso3": "USA",
+     "to": "Patriot Front",
+     "to_city": "San Diego",
+     "to_iso3": "USA",
+     "label": "Joint fight night and training",
+     "years": "2022-2023",
+     "a": [
+      -117.1611,
+      32.7157
+     ],
+     "b": [
+      -117.1611,
+      32.7157
+     ]
+    },
+    {
+     "from": "Russian Imperial Movement",
+     "from_city": "St Petersburg",
+     "from_iso3": "RUS",
+     "to": "NRM members",
+     "to_city": "Gothenburg",
+     "to_iso3": "SWE",
+     "label": "Paramilitary training, then bombings",
+     "years": "2016-2017",
+     "a": [
+      30.3351,
+      59.9343
+     ],
+     "b": [
+      11.9746,
+      57.7089
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "year": 1987,
+     "event": "Blood & Honour is founded in the UK; its armed wing Combat 18 later spreads abroad.",
+     "source_url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "year": 1988,
+     "event": "Hammerskins Nation is founded in the US.",
+     "source_url": "https://bmi.bund.de/SharedDocs/kurzmeldungen/EN/2023/09/right_wing_extremist_organisation_hammerskins_banned.html"
+    },
+    {
+     "year": 1997,
+     "event": "Swedish Resistance Movement founded; it becomes the Nordic Resistance Movement in 2015.",
+     "source_url": "https://ctc.westpoint.edu/the-history-and-future-of-the-nordic-resistance-movement/"
+    },
+    {
+     "year": 2016,
+     "event": "UK proscribes National Action, a neo-Nazi group founded in 2013.",
+     "source_url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    },
+    {
+     "year": 2017,
+     "event": "Robert Rundo founds the Rise Above Movement in Southern California, root of Active Clubs.",
+     "source_url": "https://www.isdglobal.org/wp-content/uploads/2023/10/Active-Clubs.pdf"
+    },
+    {
+     "year": 2018,
+     "event": "July: The Base is created; its founder moves to St Petersburg the same year.",
+     "source_url": "https://www.counterextremism.com/extremists/rinaldo-nazzaro"
+    },
+    {
+     "year": 2019,
+     "event": "21 June: Canada lists Blood & Honour and Combat 18.",
+     "source_url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "year": 2020,
+     "event": "January: Base members arrested before a Virginia rally; reports trace the leader to Russia.",
+     "source_url": "https://www.rferl.org/a/reports-leader-of-u-s-neo-nazi-group-that-plotted-violent-attacks-lives-in-russia/30395691.html"
+    },
+    {
+     "year": 2020,
+     "event": "23 January: Germany bans Combat 18 Germany.",
+     "source_url": "https://www.euronews.com/2020/01/23/germany-bans-neo-nazi-group-combat-18-right-wing-extremism-is-a-signifcant-danger-to-socie"
+    },
+    {
+     "year": 2020,
+     "event": "Finland's Supreme Court upholds the ban on NRM-Finland.",
+     "source_url": "https://ctc.westpoint.edu/the-history-and-future-of-the-nordic-resistance-movement/"
+    },
+    {
+     "year": 2020,
+     "event": "November: On Russian state TV, The Base's founder denies contact with Russian security services.",
+     "source_url": "https://www.vice.com/en/article/rinaldo-nazzaro-neo-nazi-terror-leader-on-russian-tv-im-a-family-man/"
+    },
+    {
+     "year": 2021,
+     "event": "3 February: Canada lists Atomwaffen, The Base, Proud Boys and Russian Imperial Movement.",
+     "source_url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "year": 2021,
+     "event": "16 July: UK proscription of The Base takes effect, after Atomwaffen/NSO in April.",
+     "source_url": "https://www.gov.uk/government/news/terror-group-the-base-outlawed-in-the-uk"
+    },
+    {
+     "year": 2023,
+     "event": "August: Rundo extradited from Romania to the US.",
+     "source_url": "https://www.isdglobal.org/wp-content/uploads/2023/10/Active-Clubs.pdf"
+    },
+    {
+     "year": 2023,
+     "event": "19 September: Germany bans Hammerskins Germany.",
+     "source_url": "https://bmi.bund.de/SharedDocs/kurzmeldungen/EN/2023/09/right_wing_extremist_organisation_hammerskins_banned.html"
+    },
+    {
+     "year": 2023,
+     "event": "October: ISD counts 53 Active Club channels across 37 US states.",
+     "source_url": "https://www.isdglobal.org/wp-content/uploads/2023/10/Active-Clubs.pdf"
+    },
+    {
+     "year": 2024,
+     "event": "14 June: US designates the Nordic Resistance Movement a terrorist group.",
+     "source_url": "https://www.globalsecurity.org/security/library/news/2024/06/sec-240614-state01.htm"
+    },
+    {
+     "year": 2025,
+     "event": "13 January: US designates Terrorgram and three of its leaders.",
+     "source_url": "https://mcac.maryland.gov/?p=6983"
+    },
+    {
+     "year": 2025,
+     "event": "July: UK proscribes Maniacs Murder Cult and the Russian Imperial Movement.",
+     "source_url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    },
+    {
+     "year": 2025,
+     "event": "December: Canada lists Terrorgram, Maniac Murder Cult and 764.",
+     "source_url": "https://www.canada.ca/en/public-safety-canada/news/2025/12/government-of-canada-lists-four-new-terrorist-entities.html"
+    }
+   ],
+   "confirmed_by": [
+    {
+     "title": "Proscribed terrorist groups or organisations (accessible version), UK Home Office",
+     "url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    },
+    {
+     "title": "Proscribed terrorist groups: update log, UK Home Office",
+     "url": "https://www.gov.uk/government/publications/proscribed-terror-groups-or-organisations--3"
+    },
+    {
+     "title": "Terror group The Base outlawed in the UK, Home Office, 2021",
+     "url": "https://www.gov.uk/government/news/terror-group-the-base-outlawed-in-the-uk"
+    },
+    {
+     "title": "Currently listed entities, Public Safety Canada",
+     "url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "title": "Government of Canada lists four new terrorist entities, Public Safety Canada, 2025",
+     "url": "https://www.canada.ca/en/public-safety-canada/news/2025/12/government-of-canada-lists-four-new-terrorist-entities.html"
+    },
+    {
+     "title": "Listed terrorist organisations, Australian Government",
+     "url": "https://www.nationalsecurity.gov.au/what-australia-is-doing/terrorist-organisations/listed-terrorist-organisations"
+    },
+    {
+     "title": "Listing of Terrorgram, Australian Parliament joint committee, 2025",
+     "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Intelligence_and_Security/Terrorgram2025/Report/Chapter_1_-_Listing_of_Terrorgram"
+    },
+    {
+     "title": "US State Department designation of the Nordic Resistance Movement, 2024 (via GlobalSecurity)",
+     "url": "https://www.globalsecurity.org/security/library/news/2024/06/sec-240614-state01.htm"
+    },
+    {
+     "title": "Terrorist designations of the Terrorgram Collective and three leaders, 2025 (via Maryland Coordination and Analysis Center)",
+     "url": "https://mcac.maryland.gov/?p=6983"
+    },
+    {
+     "title": "The history and future of the Nordic Resistance Movement, CTC Sentinel, 2024",
+     "url": "https://ctc.westpoint.edu/the-history-and-future-of-the-nordic-resistance-movement/"
+    },
+    {
+     "title": "Right-wing extremist organisation Hammerskins Deutschland banned, German Federal Interior Ministry, 2023",
+     "url": "https://bmi.bund.de/SharedDocs/kurzmeldungen/EN/2023/09/right_wing_extremist_organisation_hammerskins_banned.html"
+    },
+    {
+     "title": "Germany bans neo-Nazi group Combat 18, Euronews, 2020",
+     "url": "https://www.euronews.com/2020/01/23/germany-bans-neo-nazi-group-combat-18-right-wing-extremism-is-a-signifcant-danger-to-socie"
+    },
+    {
+     "title": "Reports: leader of US neo-Nazi group lives in Russia, RFE/RL, 2020",
+     "url": "https://www.rferl.org/a/reports-leader-of-u-s-neo-nazi-group-that-plotted-violent-attacks-lives-in-russia/30395691.html"
+    },
+    {
+     "title": "Rinaldo Nazzaro, Counter Extremism Project",
+     "url": "https://www.counterextremism.com/extremists/rinaldo-nazzaro"
+    },
+    {
+     "title": "Rinaldo Nazzaro on Russian TV, VICE, 2020",
+     "url": "https://www.vice.com/en/article/rinaldo-nazzaro-neo-nazi-terror-leader-on-russian-tv-im-a-family-man/"
+    },
+    {
+     "title": "Active Clubs, Institute for Strategic Dialogue, 2023",
+     "url": "https://www.isdglobal.org/wp-content/uploads/2023/10/Active-Clubs.pdf"
+    },
+    {
+     "title": "Active Clubs policy paper, Counter Extremism Project, 2026",
+     "url": "https://www.counterextremism.com/sites/default/files/2026-03/CEP%20Policy%20Brief_Active%20Clubs_March%202026.pdf"
+    }
+   ],
+   "claims_per_author": [
+    {
+     "author": "VICE News (citing sources and a BBC report)",
+     "work": "Rinaldo Nazzaro on Russian TV, 2020",
+     "claim": "VICE News says sources familiar with The Base and a BBC report allege its founder may be a Russian asset.",
+     "status": "No government finding confirms this; the founder denies any contact with Russian security services."
+    }
+   ],
+   "uncertain": [
+    "Whether The Base's founder worked with Russian intelligence is unproven; he said on Russia-24 in November 2020 that he never had contact with Russian security services (VICE), and in 2021 said rumours that he was secretly an FBI or FSB agent had hurt his new group (CEP).",
+    "Feuerkrieg Division announced it was dissolving in February 2020; the UK assesses it remains active through other channels.",
+    "Sources differ on Atomwaffen's start: Canada says founded in 2013, the UK says active from 2015.",
+    "Active Club numbers are counted from social media profiles claiming affiliation, so they may overstate or understate real membership (CEP, 2026)."
+   ],
+   "check_note": "All 17 cited links opened. Removed the claim that The Base ran weapons camps across North America; CEP only supports land bought in Washington state for camps, and the hook now says so. Finland's Supreme Court date changed to 2020, as the exact day is not clear. Fixed the UK and Europe link points to country centres, and labelled region-level place points. Reworded the 2021 FBI/FSB rumour line to match CEP. Removed an unsourced line defining accelerationism."
+  },
+  {
+   "id": "russia-far-right-ties",
+   "title": "Russian ties to the far right abroad",
+   "hook": "How did two Swedish neo-Nazis who trained for 11 days in St Petersburg end up bombing a migrant centre in Gothenburg?",
+   "kind": "funding",
+   "summary": "The Russian Imperial Movement (RIM), a St Petersburg group founded in 2002, became on 6 April 2020 the first foreign white supremacist group the US designated as terrorists, with leaders Stanislav Vorobyev, Denis Gariev and Nikolay Trushchalov. The US State Department said two Swedish men took 11 days of RIM paramilitary training in St Petersburg in August 2016; months later they and another man bombed a café and a migrant centre in Gothenburg and planted a bomb at a refugee campsite that failed to go off. A Swedish court convicted them. Canada listed RIM in 2021 and the UK proscribed it in July 2025, noting its Imperial Legion fights in the Russia-Ukraine war. ICCT researchers judged RIM is not a Russian state proxy; the US declined to comment on any state relationship.\n\nMoney has also flowed to far-right parties. In 2014 France's Front National (now Rassemblement National) took a €9.4 million loan from the First Czech-Russian Bank; the party says French banks refused it credit and repaid the last €6.1 million in 2023 to Aviazapchast, the Russian firm that by then held the debt. In Italy, an 18 October 2018 meeting at Moscow's Metropol hotel discussed routing about $65 million from an oil deal to the Lega; a Milan judge closed the case in April 2023, saying the plan aimed at illegal funding but the deal never closed and no money arrived. In March 2024 Czech counter-intelligence exposed a Moscow-financed network around the website Voice of Europe and the government sanctioned it and Viktor Medvedchuk.\n\nLinks to violence beyond Sweden remain unproven: US officials told the New York Times that Russian military intelligence (GRU) likely used RIM for six letter bombs in Spain in 2022. RIM denies it.",
+   "countries": [
+    {
+     "iso3": "RUS",
+     "role": "source of support",
+     "note": "RIM runs two training sites in St Petersburg (US State Department, 2020). The FN loan came from the First Czech-Russian Bank (GMF), and the Metropol meeting took place in Moscow in October 2018 (Il Post)."
+    },
+    {
+     "iso3": "SWE",
+     "role": "target of violence",
+     "note": "Two NRM members trained with RIM in August 2016, then with an accomplice bombed a café and a migrant centre in Gothenburg between November 2016 and January 2017; they were convicted (US State Department; ICCT)."
+    },
+    {
+     "iso3": "USA",
+     "role": "designated RIM",
+     "note": "Designated RIM and three leaders as Specially Designated Global Terrorists on 6 April 2020, the first such step against a foreign white supremacist group."
+    },
+    {
+     "iso3": "CAN",
+     "role": "designated RIM",
+     "note": "Listed RIM on 3 February 2021, citing training of two Swedes who bombed a bookstore-café, refugee shelter and campground."
+    },
+    {
+     "iso3": "GBR",
+     "role": "designated RIM",
+     "note": "Proscribed RIM in July 2025, saying its Partizan training enabled the 2016-2017 Sweden attacks and its Imperial Legion fights in Ukraine."
+    },
+    {
+     "iso3": "FRA",
+     "role": "party funding",
+     "note": "Front National took a €9.4 million Russian bank loan in 2014 and repaid the remaining €6.1 million in 2023 (The Local; GMF Alliance for Securing Democracy)."
+    },
+    {
+     "iso3": "ITA",
+     "role": "party funding",
+     "note": "Milan prosecutors investigated a plan for about $65 million to reach the Lega from an oil deal; the case was closed on 27 April 2023 because no deal closed and no money arrived (Il Post)."
+    },
+    {
+     "iso3": "CZE",
+     "role": "party funding",
+     "note": "On 28 March 2024 the Czech government sanctioned Viktor Medvedchuk, Artem Marchevskyi and Voice of Europe for a Russian influence operation (Czech Foreign Ministry)."
+    },
+    {
+     "iso3": "DEU",
+     "role": "party funding",
+     "note": "A Czech media report says AfD members were among politicians paid by Voice of Europe (see claims). The Czech sanctions notice does not mention payments, and no court has tested the claim."
+    },
+    {
+     "iso3": "ESP",
+     "role": "target of violence",
+     "note": "Six letter bombs in late 2022 hit government, military and diplomatic targets, including the US and Ukrainian embassies; a RIM role is suspected by US officials but unproven (Moscow Times; Scripps News)."
+    },
+    {
+     "iso3": "UKR",
+     "role": "target of violence",
+     "note": "RIM's Imperial Legion trained Russians to fight alongside separatists in Ukraine (ICCT) and fights in the Russia-Ukraine war (UK Home Office, 2025)."
+    }
+   ],
+   "places": [
+    {
+     "name": "RIM training sites, St Petersburg (city centre)",
+     "lat": 59.9343,
+     "lon": 30.3351,
+     "year": 2016,
+     "note": "Two Swedes took 11 days of paramilitary training here in August 2016.",
+     "source_url": "https://www.globalsecurity.org/security/library/news/2020/04/sec-200406-state01.htm"
+    },
+    {
+     "name": "Gothenburg bombings",
+     "lat": 57.7089,
+     "lon": 11.9746,
+     "year": 2017,
+     "note": "Café and migrant centre bombed, refugee campsite bomb failed; attackers tried and convicted.",
+     "source_url": "https://www.globalsecurity.org/security/library/news/2020/04/sec-200406-state01.htm"
+    },
+    {
+     "name": "Metropol hotel meeting, Moscow",
+     "lat": 55.76,
+     "lon": 37.6211,
+     "year": 2018,
+     "note": "18 October 2018 meeting on a plan to route about $65 million to the Lega; case closed in 2023.",
+     "source_url": "https://www.ilpost.it/2023/04/27/inchiesta-metropol-russia-lega-archiviata/"
+    },
+    {
+     "name": "Spain letter bombs (Madrid)",
+     "lat": 40.4168,
+     "lon": -3.7038,
+     "year": 2022,
+     "note": "Six letter bombs in late 2022; US officials cited by the NYT suspect a GRU unit used RIM as a proxy.",
+     "source_url": "https://themoscowtimes.com/2023/01/23/russian-military-intelligence-linked-to-spanish-letter-bomb-campaign-nyt-a80008/pdf"
+    },
+    {
+     "name": "Voice of Europe sanctions, Prague",
+     "lat": 50.0755,
+     "lon": 14.4378,
+     "year": 2024,
+     "note": "Czech government sanctions the website and its backers on 28 March 2024.",
+     "source_url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/the_czech_government_approves_listings.html"
+    }
+   ],
+   "links": [
+    {
+     "from": "Russian Imperial Movement",
+     "from_city": "St Petersburg",
+     "from_iso3": "RUS",
+     "to": "Two NRM members",
+     "to_city": "Gothenburg",
+     "to_iso3": "SWE",
+     "label": "11 days of paramilitary training, then bombings",
+     "years": "2016-2017",
+     "a": [
+      30.3351,
+      59.9343
+     ],
+     "b": [
+      11.9746,
+      57.7089
+     ]
+    },
+    {
+     "from": "First Czech-Russian Bank",
+     "from_city": null,
+     "from_iso3": "RUS",
+     "to": "Front National",
+     "to_city": "Paris",
+     "to_iso3": "FRA",
+     "label": "€9.4 million loan",
+     "years": "2014-2023",
+     "a": [
+      96.7,
+      61.5
+     ],
+     "b": [
+      2.3522,
+      48.8566
+     ]
+    },
+    {
+     "from": "Russian intermediaries (Metropol meeting)",
+     "from_city": "Moscow",
+     "from_iso3": "RUS",
+     "to": "Lega",
+     "to_city": "Milan",
+     "to_iso3": "ITA",
+     "label": "Planned $65m oil-deal funding; never paid",
+     "years": "2018-2023",
+     "a": [
+      37.6173,
+      55.7558
+     ],
+     "b": [
+      9.19,
+      45.4642
+     ]
+    },
+    {
+     "from": "Viktor Medvedchuk / Voice of Europe",
+     "from_city": "Prague",
+     "from_iso3": "CZE",
+     "to": "Politicians in six EU states (alleged)",
+     "to_city": null,
+     "to_iso3": "DEU",
+     "label": "Alleged payments, per Deník N citing BIS",
+     "years": "2023-2024",
+     "a": [
+      14.4378,
+      50.0755
+     ],
+     "b": [
+      10.45,
+      51.17
+     ]
+    },
+    {
+     "from": "Russian Imperial Legion",
+     "from_city": "St Petersburg",
+     "from_iso3": "RUS",
+     "to": "War in Ukraine",
+     "to_city": null,
+     "to_iso3": "UKR",
+     "label": "Fighters trained and sent",
+     "years": "by 2020-2025",
+     "a": [
+      30.3351,
+      59.9343
+     ],
+     "b": [
+      30.5234,
+      50.4501
+     ]
+    },
+    {
+     "from": "GRU via RIM (suspected)",
+     "from_city": "St Petersburg",
+     "from_iso3": "RUS",
+     "to": "Letter bomb targets",
+     "to_city": "Madrid",
+     "to_iso3": "ESP",
+     "label": "Suspected proxy campaign; unproven",
+     "years": "2022",
+     "a": [
+      30.3351,
+      59.9343
+     ],
+     "b": [
+      -3.7038,
+      40.4168
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "year": 2014,
+     "event": "Front National takes a €9.4 million loan from the First Czech-Russian Bank.",
+     "source_url": "https://securingdemocracy.gmfus.org/incident/french-far-right-party-national-rally-formerly-front-national-fn-receives-loan-from-bank-with-links-to-the-kremlin/"
+    },
+    {
+     "year": 2016,
+     "event": "August: two Swedish men take 11 days of RIM paramilitary training in St Petersburg.",
+     "source_url": "https://www.globalsecurity.org/security/library/news/2020/04/sec-200406-state01.htm"
+    },
+    {
+     "year": 2016,
+     "event": "November 2016 to January 2017: the trainees and an accomplice bomb targets in Gothenburg.",
+     "source_url": "https://www.globalsecurity.org/security/library/news/2020/04/sec-200406-state01.htm"
+    },
+    {
+     "year": 2018,
+     "event": "18 October: Metropol hotel meeting in Moscow discusses Russian oil money for the Lega.",
+     "source_url": "https://www.ilpost.it/2023/04/27/inchiesta-metropol-russia-lega-archiviata/"
+    },
+    {
+     "year": 2019,
+     "event": "July: Milan investigation opens after L'Espresso and BuzzFeed reporting.",
+     "source_url": "https://www.ilpost.it/2023/04/27/inchiesta-metropol-russia-lega-archiviata/"
+    },
+    {
+     "year": 2020,
+     "event": "6 April: US designates RIM and three leaders as terrorists.",
+     "source_url": "https://www.globalsecurity.org/security/library/news/2020/04/sec-200406-state01.htm"
+    },
+    {
+     "year": 2020,
+     "event": "April: ICCT researchers judge RIM is not a Russian state proxy.",
+     "source_url": "https://icct.nl/publication/russian-imperial-movement-rim-and-its-links-transnational-white-supremacist-extremist"
+    },
+    {
+     "year": 2021,
+     "event": "3 February: Canada lists RIM.",
+     "source_url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "year": 2022,
+     "event": "Late November to early December: six letter bombs sent to targets in Spain.",
+     "source_url": "https://themoscowtimes.com/2023/01/23/russian-military-intelligence-linked-to-spanish-letter-bomb-campaign-nyt-a80008/pdf"
+    },
+    {
+     "year": 2023,
+     "event": "January: US officials tell the NYT the GRU may have used RIM for the Spanish letter bombs.",
+     "source_url": "https://themoscowtimes.com/2023/01/23/russian-military-intelligence-linked-to-spanish-letter-bomb-campaign-nyt-a80008/pdf"
+    },
+    {
+     "year": 2023,
+     "event": "February: RIM denies sending the letter bombs; the State Department declines to comment on a RIM link.",
+     "source_url": "https://www.scrippsnews.com/world/europe/russian-imperial-movement-linked-to-europe-terror-campaign"
+    },
+    {
+     "year": 2023,
+     "event": "27 April: Milan judge closes the Metropol case; the deal never closed and no money arrived.",
+     "source_url": "https://www.ilpost.it/2023/04/27/inchiesta-metropol-russia-lega-archiviata/"
+    },
+    {
+     "year": 2023,
+     "event": "September: Rassemblement National says it repaid the remaining €6.1 million early.",
+     "source_url": "https://www.thelocal.fr/20230921/french-far-right-party-says-russian-loan-repaid"
+    },
+    {
+     "year": 2024,
+     "event": "27-28 March: Czech intelligence exposes a Moscow-financed network; Voice of Europe sanctioned.",
+     "source_url": "https://english.radio.cz/node/8812632"
+    },
+    {
+     "year": 2025,
+     "event": "July: UK proscribes RIM, citing its role in the Sweden attacks and Ukraine fighting.",
+     "source_url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    }
+   ],
+   "confirmed_by": [
+    {
+     "title": "Designation of the Russian Imperial Movement: State Department press call, 2020 (via GlobalSecurity)",
+     "url": "https://www.globalsecurity.org/security/library/news/2020/04/sec-200406-state01.htm"
+    },
+    {
+     "title": "Russian Imperial Movement (RIM) and its links to the transnational white supremacist extremist movement, ICCT, 2020",
+     "url": "https://icct.nl/publication/russian-imperial-movement-rim-and-its-links-transnational-white-supremacist-extremist"
+    },
+    {
+     "title": "Currently listed entities, Public Safety Canada",
+     "url": "https://publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx"
+    },
+    {
+     "title": "Proscribed terrorist groups or organisations, UK Home Office",
+     "url": "https://gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version"
+    },
+    {
+     "title": "French far-right party receives loan from bank with links to the Kremlin, GMF Alliance for Securing Democracy",
+     "url": "https://securingdemocracy.gmfus.org/incident/french-far-right-party-national-rally-formerly-front-national-fn-receives-loan-from-bank-with-links-to-the-kremlin/"
+    },
+    {
+     "title": "French far-right party says Russian loan repaid, The Local, 2023",
+     "url": "https://www.thelocal.fr/20230921/french-far-right-party-says-russian-loan-repaid"
+    },
+    {
+     "title": "Inchiesta Metropol archiviata, Il Post, 2023",
+     "url": "https://www.ilpost.it/2023/04/27/inchiesta-metropol-russia-lega-archiviata/"
+    },
+    {
+     "title": "Italy Russia investigation into proposed deal, BuzzFeed News, 2019",
+     "url": "https://www.buzzfeednews.com/article/albertonardelli/italy-russia-investigation-proposed-deal"
+    },
+    {
+     "title": "Czech government approves listings to the national sanctions list, Czech Foreign Ministry, 2024",
+     "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/the_czech_government_approves_listings.html"
+    },
+    {
+     "title": "Czechs bust Russian network paying off European politicians, Radio Prague International, 2024",
+     "url": "https://english.radio.cz/node/8812632"
+    },
+    {
+     "title": "Russian military intelligence linked to Spanish letter bomb campaign, Moscow Times, 2023",
+     "url": "https://themoscowtimes.com/2023/01/23/russian-military-intelligence-linked-to-spanish-letter-bomb-campaign-nyt-a80008/pdf"
+    },
+    {
+     "title": "Russian Imperial Movement linked to Europe terror campaign, Scripps News, 2023",
+     "url": "https://www.scrippsnews.com/world/europe/russian-imperial-movement-linked-to-europe-terror-campaign"
+    }
+   ],
+   "claims_per_author": [
+    {
+     "author": "The New York Times (citing unnamed US officials), as reported by the Moscow Times",
+     "work": "Report on Spanish letter bombs, January 2023",
+     "claim": "The NYT says US officials believe a GRU unit likely used RIM as a proxy for the 2022 letter bombs in Spain.",
+     "status": "No court or government has confirmed it publicly; RIM denies it, and the State Department declined to comment."
+    },
+    {
+     "author": "Colin Clarke",
+     "work": "Interview with Scripps News, 2023",
+     "claim": "Clarke says the letter bomb campaign was, symbolically, a proof of concept for what Russia could do through proxies.",
+     "status": "An expert assessment, not an official finding."
+    },
+    {
+     "author": "Deník N (citing Czech intelligence), as reported by Radio Prague",
+     "work": "Reporting on Voice of Europe, March 2024",
+     "claim": "Deník N says politicians in Germany, France, Poland, Belgium, the Netherlands and Hungary received payments from Voice of Europe, including people from the AfD.",
+     "status": "The Czech sanctions notice describes an influence operation but does not itself mention payments; no court ruling found."
+    }
+   ],
+   "uncertain": [
+    "Whether the Russian state directs RIM is unproven: ICCT calls the tie an 'adversarial symbiosis', not a proxy relationship, and the US State Department declined to comment in 2020.",
+    "Whether the 2014 Front National loan was a reward for backing Russia's annexation of Crimea is questioned by some but unproven; the party says it borrowed in Russia because French banks refused.",
+    "The Metropol plan to fund the Lega was never carried out; Lega figure Gianluca Savoini told the NYT he never took money from Russia, and Matteo Salvini said he never took Russian funding (BuzzFeed).",
+    "Spain arrested a 74-year-old man over the 2022 letter bombs; the sources reviewed do not tie him to RIM."
+   ],
+   "check_note": "All 12 cited links opened. Gothenburg timeline event now cited to the State Department press call, as ICCT does not name the city. Removed 'recorded' for the Metropol meeting and fixed how Aviazapchast came to hold the FN debt. The FN loan link no longer places the bank in Moscow. The Germany note no longer states the Voice of Europe payments; they stay as one outlet's claim. Clarke's view reworded to match Scripps."
+  }
+ ],
+ "dropped": []
+}
