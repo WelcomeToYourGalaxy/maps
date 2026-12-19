@@ -990,6 +990,29 @@
      "osm": true
     },
     {
+     "unit": "city of Ukraine",
+     "cls": [
+      "Q12131624",
+      "Q5123999",
+      "Q12131640"
+     ],
+     "c": {
+      "en": "City council",
+      "loc": "міська рада"
+     },
+     "h": {
+      "en": "City head (mayor)",
+      "loc": "міський голова"
+     },
+     "hs": "elected directly; leads the council’s executive body and presides at its meetings",
+     "law": [
+      {
+       "l": "Constitution of Ukraine, arts. 140 and 141 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ukraine_2019?lang=en"
+      }
+     ]
+    },
+    {
      "unit": "oblast of Ukraine",
      "cls": [
       "Q3348196"

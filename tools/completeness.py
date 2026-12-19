@@ -248,6 +248,31 @@ def history():
                        f"Wikidata; before it they are Wikidata alone.")
     return "\n".join(out)
 
+
+def law_table():
+    """Round forty: the units that now get a council (and often a head) on
+    their page from tools/local_bodies.json, against those whose own record
+    already names a lawmaking body (P194). "Before" is the record alone;
+    "after" is the record plus the law, because the page adds the law's
+    council to every unit of a listed class whose record has none."""
+    law = json.load(open(os.path.join(HERE, "local_bodies.json")))
+    rows, tb, ta, th = [], 0, 0, 0
+    for iso, c in sorted(law["c"].items()):
+        for lv in c["levels"]:
+            vals = " ".join("wd:" + q for q in lv["cls"])
+            try:
+                b = ask("SELECT (COUNT(DISTINCT ?x) AS ?n) (COUNT(DISTINCT ?y) AS ?m) WHERE { "
+                        "VALUES ?k { %s } ?x wdt:P31/wdt:P279* ?k . FILTER NOT EXISTS { ?x wdt:P576 ?d } "
+                        "OPTIONAL { ?x wdt:P194 ?b . BIND(?x AS ?y) } }" % vals)
+                n, m = int(b[0]["n"]["value"]), int(b[0]["m"]["value"])
+            except SystemExit as e:
+                rows.append(f"| {iso} | {lv['unit']} | not measured ({e}) | | |"); continue
+            tb += m; ta += n; th += n if lv.get("h") else 0
+            rows.append(f"| {iso} | {lv['unit']} | {n:,} | {m:,} ({100*m//max(n,1)}%) | {n:,} (100%) | {'yes' if lv.get('h') else 'council only'} |")
+    head = ("| Country | Level | Units | With a lawmaking body, record alone | With one, record and law | Head added too |\n"
+            "| --- | --- | ---: | ---: | ---: | --- |")
+    return head + "\n" + "\n".join(rows) + f"\n| **All** | | **{ta:,}** | **{tb:,} ({100*tb//max(ta,1)}%)** | **{ta:,} (100%)** | {th:,} units |"
+
 if __name__ == "__main__":
     argv = sys.argv[1:]
     if "--history" in argv:
@@ -260,6 +285,10 @@ if __name__ == "__main__":
         rec = argv[i+1] if len(argv) > i+1 else None
         if rec is None:
             raise SystemExit("--record needs a round number")
+    if "--law" in argv:
+        print("### Units given a council by their country's law\n")
+        print(law_table())
+        raise SystemExit(0)
     quick = "--quick" in argv
     t, rows = layer_table()
     print("### Completeness by layer and field\n")
