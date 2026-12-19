@@ -83,3 +83,10 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Removed: the country, branch and level pickers (they only reordered examples and chose records), the "Records you can check" section, and two About paragraphs. records/ files stay in the repo but are not shipped in the page.
 - Added "Where it is documented" on every band 2-5 possibility: countries, levels and branches counted from that possibility's own examples, most frequent first. It is a count of the cases on file, not a measure of where it is most common worldwide.
 - "White corruption" is a real term (Heidenheimer's black, grey and white corruption, 1970), so the band 2 wording stays.
+
+## Round 5 (2026-12-19)
+- Situations 37-53 (C. Prices) built: 133 reasons, 199 cases. 191 leads left out as unverified (in _meta.json, round 5).
+- Spot-checked against live pages, all matched: Ticketmaster deferred prosecution agreement ($10 million), Gambling Commission v. Entain (17 million pounds), ACCC undertaking from HP, US v. City National Bank (over $31 million, proposed consent order), Tennessee v. FCC (6th Circuit reversed the FCC order).
+- Thin spots: C040 (USA, GBR, AUS only), C051 (11 cases), C053 has no reason for "racing to win customers early" because no page with spending figures was opened, C052 has no reason for overstated coverage maps (only a proposed fine was found).
+- Wording to know: several outcomes are proposed settlements or allegations and are worded that way (Agri Stats, Deere July 2026 proposed order, FTC v. Live Nation 2025, Baltimore v. DraftKings and FanDuel). The 2024 DOJ suit against Live Nation is described as of April 2025 and may be out of date.
+- The same case is used under two situations where it fits both (ACCC v viagogo in C041 and C050).
