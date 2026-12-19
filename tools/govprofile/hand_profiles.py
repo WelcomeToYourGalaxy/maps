@@ -205,13 +205,15 @@ h('AFG', 'theo', [
   legislature='none', legpower='none', lawmaker='the Taliban leader, by decree', elections='none', parties='none', head='Taliban leader')
 
 # ------------------------------------------------------------------ military and transitional governments
-h('MMR', 'mil', [
-  "Myanmar has been under military rule since February 2021, when the army rejected the 2020 election result, seized power and dissolved the elected parliament.",
-  "In July 2025 the military ended its state of emergency and replaced its governing council with a National Security and Peace Commission, chaired by the commander-in-chief, who is also acting President. It held an election from December 2025 from which more than 80 parties, including the National League for Democracy, had been banned.",
-  "Martial law still applies in parts of the country.",
+h('MMR', 'pres', [
+  "Myanmar is governed under its 2008 constitution by a government the military controls. The army seized power in February 2021 and dissolved the elected parliament, then held an election from December 2025 from which more than 80 parties, including the National League for Democracy, had been banned.",
+  "Laws are passed by the Assembly of the Union, which has two chambers: the House of Representatives and the House of Nationalities. It met on 16 March 2026 for the first time since the coup. A quarter of the seats are held by serving military officers rather than elected members, and the army-backed Union Solidarity and Development Party won most of the elected seats.",
+  "On 3 April 2026 the Assembly elected Min Aung Hlaing, the coup leader, as President, after he gave up the post of commander-in-chief. The President is head of state and leads the government.",
   "At the top of the courts is the Supreme Court of the Union.",
   "Below the national government, the country is divided into 7 regions, 7 states and a union territory."],
-  legislature='suspended', legpower='suspended', lawmaker='the military leadership', elections='restricted', parties='restricted', head='acting President')
+  legislature='mixed', legpower='passes', lawmaker='the Assembly of the Union, a quarter of whose seats are held by the military, and the President', elections='restricted', parties='restricted', head='President',
+  src=[{'l': 'Al Jazeera, "Myanmar parliament dominated by pro-military party convenes after 5 years", 16 March 2026', 'u': 'https://www.aljazeera.com/news/2026/3/16/myanmar-parliament-dominated-by-pro-military-party-convenes-after-5-years'},
+       {'l': 'Anadolu, "Myanmar\u2019s former junta chief elected president by parliament", 3 April 2026', 'u': 'https://aa.com.tr/en/asia-pacific/myanmar-s-former-junta-chief-elected-president-by-parliament/3890153'}])
 
 h('MLI', 'mil', [
   "Mali has been run by a military-led transitional government since the coups of 2020 and 2021. The National Assembly was dissolved in 2020.",
@@ -226,7 +228,7 @@ h('BFA', 'mil', [
   "The elected National Assembly was replaced by a Transitional Legislative Assembly of 71 members appointed by the junta. A transitional charter adopted in 2022 set the rules for the transition, and in May 2024 the transition was extended to July 2029.",
   "The transitional President is head of state and appoints the Prime Minister.",
   "At the top of the courts are the Court of Cassation, the Council of State and the Constitutional Council.",
-  "Below the national government, the country is divided into 13 regions."],
+  "Below the national government, the country is divided into 17 regions (13 until July 2025)."],
   legislature='appointed', legpower='passes', lawmaker='the Transitional Legislative Assembly and the transitional President', elections='suspended', parties='suspended', head='transitional President')
 
 h('NER', 'mil', [
@@ -236,13 +238,15 @@ h('NER', 'mil', [
   "Below the national government, the country is divided into 7 regions and the capital district of Niamey."],
   legislature='appointed', legpower='advisory', lawmaker='the junta, by decree', elections='suspended', parties='none', head='President')
 
-h('GIN', 'mil', [
-  "Guinea's army seized power in September 2021, suspended the constitution and dissolved the National Assembly. A new constitution has since been adopted, and the coup leader became President in January 2026 after a presidential election.",
-  "Until a new National Assembly is elected, laws are passed by the National Transitional Council, 81 members all appointed rather than elected.",
+h('GIN', 'pres', [
+  "Guinea is a presidential republic under a constitution adopted in 2025. The army seized power in September 2021, suspended the old constitution and dissolved the National Assembly; the coup leader was elected President in the presidential election that followed and took office in January 2026.",
+  "Laws are passed by Parliament. The 2025 constitution gives it two chambers, the National Assembly and the Senate. The National Assembly of 147 members, elected by voters on 31 May 2026, took office on 17 July 2026 and replaced the appointed National Transitional Council.",
   "The President is head of state and appoints the Prime Minister.",
   "At the top of the courts is the Supreme Court.",
   "Below the national government, the country is divided into 7 administrative regions and the governorate of Conakry."],
-  legislature='appointed', legpower='passes', lawmaker='the National Transitional Council, until a new National Assembly is elected', elections='national', parties='multi', head='President')
+  legislature='elected', legpower='passes', lawmaker='the National Assembly and the President', elections='national', parties='multi', head='President',
+  src=[{'l': 'Wakat Séra, "Guinée: Dansa Kourouma élu président de l\u2019Assemblée nationale", 17 July 2026', 'u': 'https://www.wakatsera.com/?p=144579'},
+       {'l': 'Guinéenews, "Guinée: le CNT adopte deux textes clés pour l\u2019installation du Parlement bicaméral"', 'u': 'https://guineenews.org/2025/11/27/guinee-le-cnt-adopte-deux-textes-cles-pour-linstallation-du-parlement-bicameral/?amp=1'}])
 
 h('SDN', 'mil', [
   "Sudan has no elected government. Its parliament was dissolved after the 2019 coup, the Transitional Legislative Council that was meant to replace it was never created, and since April 2023 the country has been at war between the army and the Rapid Support Forces.",
@@ -287,11 +291,13 @@ h('MDG', 'mil', [
   legislature='elected', legpower='passes', lawmaker='the National Assembly and the transitional authorities', elections='suspended', parties='multi', head='President')
 
 h('GNB', 'mil', [
-  "Guinea-Bissau is under military rule. A coup on 26 November 2025, three days after general elections, suspended the election process, removed the sitting President and installed a transitional President and a cabinet for one year.",
+  "Guinea-Bissau is under military rule. A coup on 26 November 2025, three days after general elections and before their results were announced, removed the sitting President and installed a transitional President, General Horta N'Tam.",
+  "A constitutional referendum in August 2026 strengthened the President's powers. In November 2026 the military government postponed the presidential and legislative elections, which had been set for 6 December 2026, to 26 November 2028.",
   "The National People's Assembly is not sitting; the transitional authorities make the law.",
   "At the top of the courts is the Supreme Court, which also rules on constitutional questions.",
   "Below the national government, the country is divided into 9 regions."],
-  legislature='suspended', legpower='suspended', lawmaker='the transitional military authorities', elections='suspended', parties='multi', head='transitional President')
+  legislature='suspended', legpower='suspended', lawmaker='the transitional military authorities', elections='suspended', parties='multi', head='transitional President',
+  src=[{'l': 'Africanews, "Guinea-Bissau\u2019s military government defends postponement of elections", 27 November 2026', 'u': 'https://www.africanews.com/2026/11/27/guinea-bissaus-military-government-defends-postponement-of-elections/'}])
 
 h('PSE', 'other', [
   "Palestine is governed by the Palestinian Authority, led by its President. The Palestinian Legislative Council has not met since 2007 and was dissolved in 2018, so the President makes laws by decree.",
