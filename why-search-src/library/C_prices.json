@@ -2759,28 +2759,1391 @@
       "id": "C043",
       "number": 43,
       "domain": "C",
+      "draft_number": 43,
       "title": "Hospitals charging very different prices for the same care",
       "question": "Why do hospitals charge very different prices for the same care?",
-      "draft_number": 43,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "The same scan, test, birth or operation can cost several times more at one hospital than at another nearby, and two patients at the same hospital can get very different bills. These are the documented reasons hospitals price that way.",
+      "search_phrases": [
+        "why do hospitals charge different prices for the same thing",
+        "why is an MRI so much more expensive at one hospital",
+        "why does the same surgery cost more at a different hospital",
+        "why are hospital bills so different",
+        "why did my friend pay less at the same hospital",
+        "hospital prices vary",
+        "hospital price differences same procedure",
+        "why is giving birth more expensive at some hospitals",
+        "why is my hospital bill so high",
+        "why are hospital prices secret",
+        "chargemaster prices",
+        "hospital list price vs insurance price",
+        "why do uninsured people get charged more",
+        "out of network hospital bill way higher",
+        "facility fee hospital",
+        "hospital overcharging",
+        "hospital ripping people off",
+        "why is a blood test 10x more at the hospital",
+        "private hospital fees so high",
+        "why do private hospitals charge so much",
+        "medical aid hospital costs going up",
+        "hospital bill way more than quoted",
+        "why are A&E or ER bills so random",
+        "why is one hospital dearer than another",
+        "hospital charging crazy prices for syringes and medicine",
+        "why do insurers pay hospitals different amounts",
+        "is it legal for hospitals to charge different prices"
+      ],
+      "actors": [
+        "hospital",
+        "hospital chain or health system",
+        "health insurer",
+        "medical scheme or medical aid",
+        "employer that pays for staff health cover",
+        "government health programme",
+        "competition regulator",
+        "health ministry or price regulator",
+        "state attorney general"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "executive",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "international",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C043-r1",
+          "short": "Each insurer negotiates its own price",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "In some countries each insurer or patient agrees its own price with each hospital, so there is no single price for a service.",
+          "how_it_works": "A 2019 report by the World Health Organization and the OECD describes three ways prices get set: one-by-one negotiation, one negotiation for everyone, or a regulator setting the price. It says one-by-one negotiation leads to identical services being bought by different payers at different prices. It cites Massachusetts, where the highest-priced hospitals were paid 2.5 to 3.4 times what the lowest-priced were paid for the same services. Where a regulator sets one price list, the report says this price gap between payers goes away. A US study of insurance claims found prices differ between regions, inside regions and even inside one hospital.",
+          "cases": [
+            {
+              "name": "WHO and OECD report on how health care prices are set",
+              "year": 2019,
+              "country": "USA",
+              "place": "Massachusetts (example cited in the report)",
+              "lat": 42.3789,
+              "lon": -72.0324,
+              "place_precision": "region",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "international health and economic organizations",
+              "what_happened": "The report compared price setting across countries. It said that under individual negotiation 'identical services can be purchased by different payers at different prices', and cited Massachusetts reporting price gaps of 2.5 to 3.4 times between the highest- and lowest-priced hospitals for the same services. It said a regulator setting prices 'eliminates price discrimination'.",
+              "outcome": "report published (no legal action)",
+              "flows": [],
+              "source_title": "Price setting and price regulation in health care: lessons for advancing Universal Health Coverage (WHO and OECD summary report)",
+              "source_url": "https://extranet.who.int/kobe_centre/sites/default/files/pdf/1_WHO-OECD%20report_price_setting_Summary%20report.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Study of hospital prices paid by private insurers (Cooper, Craig, Gaynor and Van Reenen)",
+              "year": 2015,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers used insurance claims covering 28% of people in the US with health cover through an employer. They found health spending per privately insured person varied threefold across regions, with about half of that due to prices. Hospital prices varied across regions, within regions and even within hospitals.",
+              "outcome": "working paper published; later published in The Quarterly Journal of Economics (2019)",
+              "flows": [],
+              "source_title": "The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured (NBER Working Paper 21815)",
+              "source_url": "https://www.nber.org/papers/w21815",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The bill shows a 'charge' and then a different, lower amount that the insurer actually paid",
+            "Two people with different insurers were billed different amounts for the same service at the same hospital",
+            "Your country has no single national price list for hospital care",
+            "The hospital says it cannot quote a price until it knows who your insurer is"
+          ]
+        },
+        {
+          "id": "C043-r2",
+          "short": "Some hospitals cost more to run",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Some hospitals have higher costs because of where they are, the training they do or how sick their patients are, and price systems often pay them more for it.",
+          "how_it_works": "The WHO and OECD report says official price lists are usually adjusted so that care stays available, for example for hospitals in rural and remote areas and for hospitals that train doctors. It lists the common add-ons as hospital type or size, location, how complex the patients are, and teaching. As one example, base rates in Japan's long-term care fee schedule vary by area, and Tokyo's rate is 11.4% above the base.",
+          "cases": [
+            {
+              "name": "WHO and OECD report: price add-ons for location, teaching and complex patients",
+              "year": 2019,
+              "country": "JPN",
+              "place": "Tokyo, Japan (example cited in the report)",
+              "lat": 35.6769,
+              "lon": 139.7639,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "international health and economic organizations",
+              "what_happened": "The report said 'price adjustments are typically made to ensure coverage and access', such as for providers in rural and remote areas and for facilities that provide medical education. It noted that Japan's long-term care fee schedule is revised every three years and that base rates vary by geography, with Tokyo 11.4% above the base rate.",
+              "outcome": "report published (no legal action)",
+              "flows": [],
+              "source_title": "Price setting and price regulation in health care: lessons for advancing Universal Health Coverage (WHO and OECD summary report)",
+              "source_url": "https://extranet.who.int/kobe_centre/sites/default/files/pdf/1_WHO-OECD%20report_price_setting_Summary%20report.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The dearer hospital is a teaching hospital, a specialist centre or the only hospital in a remote area",
+            "An official price list shows a published add-on for the area or the hospital type",
+            "The hospital treats the most complicated cases sent from other hospitals"
+          ]
+        },
+        {
+          "id": "C043-r3",
+          "short": "Few rival hospitals, so more bargaining power",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A hospital with few local rivals can demand higher prices from insurers, because insurers cannot easily leave it out of their plans.",
+          "how_it_works": "The Cooper, Craig, Gaynor and Van Reenen study found that hospitals with no local rival charged about 12% more than hospitals facing four or more rivals. When two nearby hospitals merged, prices rose by over 6%. A RAND study of more than 4,000 US hospitals found employers and private insurers paid on average 254% of what the government Medicare programme would have paid in 2022. RAND said very little of the gap between hospitals was explained by how many Medicare or Medicaid patients they treat, and more of it was explained by market power.",
+          "cases": [
+            {
+              "name": "Study finding higher prices at hospitals with no local rivals",
+              "year": 2015,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "The study found monopoly hospitals charged about 12% more than hospitals with four or more rivals, and their contracts put more risk on insurers. Mergers between hospitals that were close together raised prices by over 6%, while mergers between distant hospitals did not.",
+              "outcome": "working paper published; later published in The Quarterly Journal of Economics (2019)",
+              "flows": [],
+              "source_title": "The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured (NBER Working Paper 21815)",
+              "source_url": "https://www.nber.org/papers/w21815",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "RAND study of prices private health plans paid hospitals",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States (49 states and Washington, D.C.)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "research organization",
+              "what_happened": "RAND found that in 2022 employers and private insurers paid hospitals on average 254% of what Medicare would have paid. Prices were under 200% of Medicare in Arkansas, Iowa, Massachusetts, Michigan and Mississippi, and above 300% in California, Florida, Georgia, New York, South Carolina, West Virginia and Wisconsin. RAND said 'a larger portion of price variation is explained by hospital market power'.",
+              "outcome": "research report published (no legal action)",
+              "flows": [],
+              "source_title": "Private Health Plans During 2022 Paid Hospitals 254 Percent of What Medicare Would Pay",
+              "source_url": "https://www.rand.org/news/press/2024/05/13.html",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The dearer hospital is the only one, or one of very few, in its area",
+            "It belongs to a large chain that owns several hospitals nearby",
+            "Prices went up after two local hospitals merged",
+            "Every local insurance plan includes that hospital"
+          ]
+        },
+        {
+          "id": "C043-r4",
+          "short": "Very high list prices as a bargaining tool",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A hospital sets list prices far above its costs because few rules stop it and a high list price strengthens its hand with insurers, and people with no agreed rate are billed the full amount.",
+          "how_it_works": "A 2015 study in Health Affairs found the typical US hospital charged about 3.4 times what Medicare counts as the cost of care, so a $100 cost became a $340 charge. Fifty hospitals charged more than 10 times cost, and 49 of those were for-profit. The authors said the full charges fall on uninsured patients, out-of-network patients and people covered by workers' compensation or car insurance. One author said high markups are also used as leverage to negotiate higher prices with private insurers. The WHO and OECD report gives a similar gap: full hospital prices were 207% of the average negotiated inpatient price of US$14,020.",
+          "cases": [
+            {
+              "name": "Health Affairs study of the 50 US hospitals with the highest markups",
+              "year": 2015,
+              "country": "USA",
+              "place": "United States (20 of the 50 hospitals were in Florida)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers used 2012 Medicare cost reports and found 50 hospitals charged more than 10 times their Medicare-allowed costs, against about 3.4 times for the typical hospital. The highest was 12.6 times. They said hospital charges are largely unregulated at the federal level, and one author said, 'They charge these prices simply because they can.'",
+              "outcome": "peer-reviewed study published (no legal action)",
+              "flows": [],
+              "source_title": "Some Hospitals Marking Up Prices More Than 1,000 Percent (Johns Hopkins Bloomberg School of Public Health)",
+              "source_url": "https://publichealth.jhu.edu/2015/some-hospitals-marking-up-prices-more-than-1000-percent",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The bill shows a huge 'charge' that almost no insurer pays in full",
+            "A patient with no insurance, or one treated out of network, is asked for the full list price",
+            "The hospital offers a large discount as soon as someone asks or disputes the bill",
+            "Single items such as a syringe or a painkiller are listed at many times the shop price"
+          ]
+        },
+        {
+          "id": "C043-r5",
+          "short": "A dominant group can keep prices high",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Where one hospital group or a handful of groups hold most of the private market, official inquiries have found they can keep prices above what a working market would allow, without breaking a law.",
+          "how_it_works": "In the United Kingdom, the competition regulator confirmed in 2016 that competition was harmed in private healthcare in central London and that the largest operator's prices were 'higher than would be expected in a well-functioning market'. In South Africa, the Competition Commission's health market inquiry reported that three groups held 90% of the private hospital market, based on 2016 bed numbers. Its report said the groups 'all but dictate' yearly price and cost increases to medical schemes. Neither inquiry was a finding that a law was broken. They were studies of how the market works, followed by recommended changes.",
+          "cases": [
+            {
+              "name": "UK Competition and Markets Authority finding on HCA in central London",
+              "year": 2016,
+              "country": "GBR",
+              "place": "Central London",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "private hospital operator",
+              "what_happened": "The regulator's panel confirmed 'an AEC (adverse effects on competition) in the market for private healthcare services in central London' and said the prices of HCA, the largest private hospital operator there, 'are higher than would be expected in a well-functioning market'. An earlier order to sell one or two hospitals was dropped as disproportionate, with two panel members disagreeing.",
+              "outcome": "adverse effect on competition confirmed; the CMA concluded that divestiture would be disproportionate and that no further remedy would be both effective and proportionate",
+              "flows": [],
+              "source_title": "CMA publishes final report on private healthcare remittal",
+              "source_url": "https://www.gov.uk/government/news/cma-publishes-final-report-on-private-healthcare-remittal",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "South Africa Competition Commission health market inquiry final report",
+              "year": 2019,
+              "country": "ZAF",
+              "place": "Johannesburg, South Africa (where the report was released)",
+              "lat": -26.205,
+              "lon": 28.0497,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "private hospital groups",
+              "what_happened": "The inquiry's final report said Netcare, Life Healthcare and Mediclinic accounted for 90% of the private hospital market based on 2016 bed numbers. It said the groups 'all but dictate year-on-year price and cost increases' for medical schemes and administrators, and that the concentration makes the sector vulnerable to collusion. The news report of the findings does not describe any finding of actual collusion.",
+              "outcome": "final inquiry report released with recommendations, including a new supply-side regulator; no finding of actual collusion reported",
+              "flows": [],
+              "source_title": "You're paying more for private healthcare and getting less, Competition Commission investigation reveals (Fin24)",
+              "source_url": "https://www.fin24.com/Money/youre-paying-more-for-private-healthcare-and-getting-less-competition-commission-investigation-reveals-20190930",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Two or three hospital groups own nearly all the private hospitals in your country or city",
+            "Private hospital fees go up every year by more than general prices",
+            "Health insurers or medical schemes say they cannot refuse the big groups' price rises",
+            "A competition regulator has opened a market study of private hospitals"
+          ]
+        },
+        {
+          "id": "C043-r6",
+          "short": "Contract terms that block cheaper rivals",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A large hospital system uses contract terms that stop insurers from sending patients to cheaper hospitals, so it does not have to lower its own prices.",
+          "how_it_works": "Insurers can hold prices down by rewarding patients who pick lower-cost hospitals. This is called steering. The US Justice Department sued the dominant hospital system in Charlotte, North Carolina, saying it used its market power to put steering restrictions in its insurer contracts. In California, the attorney general's settlement with Sutter Health required it to end 'all-or-nothing' contracting, which makes an insurer take every hospital in the system or none, and to stop blocking lower-cost plans. The attorney general's release cited a report that inpatient procedures cost more than $223,000 in Northern California against nearly $132,000 in the south. Both cases were brought as lawsuits: one by the Justice Department, the other a class action with the state attorney general covering employers and unions.",
+          "cases": [
+            {
+              "name": "California Attorney General and others v. Sutter Health",
+              "year": 2021,
+              "country": "USA",
+              "place": "Northern California (Sacramento is cited in the release for birth costs)",
+              "lat": 38.5811,
+              "lon": -121.4939,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "hospital system",
+              "what_happened": "A judge gave final approval to a $575 million settlement over what the attorney general called Sutter's anticompetitive practices, which he said raised health care costs in Northern California. Sutter, with some 24 hospitals, must end all-or-nothing contracting, stop blocking lower-cost plans, limit out-of-network charges, increase price transparency and work with a court-approved monitor for at least 10 years. The money compensates employers, unions and others in the class action.",
+              "outcome": "final approval of a $575 million settlement; the release does not say whether Sutter admitted wrongdoing",
+              "flows": [],
+              "source_title": "Attorney General Bonta Announces Final Approval of $575 Million Settlement with Sutter Health Resolving Allegations of Anticompetitive Practices",
+              "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States and North Carolina v. Atrium Health",
+              "year": 2018,
+              "country": "USA",
+              "place": "Charlotte, North Carolina",
+              "lat": 35.2272,
+              "lon": -80.8431,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "hospital system",
+              "what_happened": "The Justice Department sued in 2016, alleging that Atrium, 'the dominant hospital system in the Charlotte area', used steering restrictions in contracts with major insurers to limit them from encouraging patients to choose more cost-effective providers. The proposed settlement 'prevents Atrium from enforcing steering restrictions in its contracts with health insurers' and bars it from seeking such terms in future.",
+              "outcome": "reached a settlement; proposed consent decree subject to court approval; the release does not say whether Atrium admitted liability",
+              "flows": [],
+              "source_title": "Atrium Health Agrees to Settle Antitrust Lawsuit and Eliminate Anticompetitive Steering Restrictions",
+              "source_url": "https://www.justice.gov/archives/opa/pr/atrium-health-agrees-settle-antitrust-lawsuit-and-eliminate-anticompetitive-steering",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Your insurance plan gives no reward for picking a cheaper hospital, even where a cheaper one exists",
+            "Every plan in the area includes all of one system's hospitals, never just some",
+            "Low-cost 'narrow network' plans are not sold in your area",
+            "A government lawyer or a group of employers has sued the hospital system over its contracts"
+          ]
+        },
+        {
+          "id": "C043-r7",
+          "short": "Prices kept hidden so nobody can compare",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A hospital does not publish its prices, even where a rule says it must, so patients and employers cannot compare it with cheaper hospitals.",
+          "how_it_works": "Since 1 January 2021, US hospitals have had to post online their cash prices and the rates they have agreed with each insurer. Before that, these rates were usually secret. In June 2022 the federal health agency CMS issued its first fines, $883,180 and $214,320, to two Georgia hospitals for not making their standard charges public. NBC News reported that CMS had sent hundreds of warning letters to hospitals that were not complying. Its public list of penalty notices had 28 hospitals when checked in December 2026.",
+          "cases": [
+            {
+              "name": "CMS penalties against Northside Hospital Atlanta and Northside Hospital Cherokee",
+              "year": 2022,
+              "country": "USA",
+              "place": "Atlanta, Georgia",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "hospital system",
+              "what_happened": "On June 7 CMS fined Northside Hospital in Atlanta $883,180 and Northside Cherokee Hospital in Canton $214,320 for not making 'standard charges public'. They were the first fines under the hospital price transparency rule. A patient advocate said fining only two hospitals after almost 18 months was not enough enforcement.",
+              "outcome": "civil monetary penalty notices issued by CMS; 'The first fines have been issued against hospitals'",
+              "flows": [],
+              "source_title": "Georgia hospitals fined $1 million for violating price transparency law (NBC News)",
+              "source_url": "https://www.nbcnews.com/health/health-news/georgia-hospitals-fined-1-million-violating-price-transparency-law-rcna32809",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "CMS list of hospital price transparency penalty notices",
+              "year": 2022,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "hospitals",
+              "what_happened": "CMS publishes each civil monetary penalty notice it issues under the price transparency rule. The list starts with the two Northside hospitals, with notices dated 7 June 2022, and had 28 hospitals when opened. One was marked as under review.",
+              "outcome": "civil monetary penalty (CMP) notices issued by CMS",
+              "flows": [],
+              "source_title": "Hospital Price Transparency: Enforcement Actions (CMS)",
+              "source_url": "https://cms.gov/hospital-price-transparency/enforcement-actions",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The hospital's website has no price list, or the file is hard to find or unreadable",
+            "Staff say they cannot tell you a price before treatment",
+            "The hospital cites confidentiality agreements with insurers when asked for a price",
+            "The hospital appears on a regulator's list of penalty notices"
+          ]
+        },
+        {
+          "id": "C043-r8",
+          "short": "Insurers may not mind high prices (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some reporters and patients suspect insurers do not push hard against high hospital prices, because higher bills can be passed on in premiums and can raise the insurer's own income.",
+          "how_it_works": "A 2018 ProPublica investigation argued that US insurers must spend at least 80% of premiums on care, so a fixed share kept for costs and profit grows when total spending grows. It added that many employers pay the bills themselves and the insurer only handles the claims. Its example was a New York patient whose insurer paid about $70,882 for a partial hip replacement, against a Medicare rate of about $20,491. The insurer said it negotiates the best rates for members and that the charges were correct. This is an argument made by a news investigation, not a finding by a court or regulator.",
+          "cases": [
+            {
+              "name": "ProPublica report on a patient's hip replacement bill at NYU Langone",
+              "year": 2018,
+              "country": "USA",
+              "place": "New York City",
+              "lat": 40.7127,
+              "lon": -74.006,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "health insurer and hospital",
+              "what_happened": "ProPublica reported that a patient's insurer, Aetna, paid NYU Langone about $70,882 for a 2015 partial hip replacement under its in-network rate, and the patient owed $7,088. Medicare's rate was about $20,491. Aetna said it negotiates 'best rates' and stood by the bills, and the hospital said the charges matched its contract. The hospital sued the patient, who settled for $4,000.",
+              "outcome": "allegation in an investigative report, denied by the insurer and the hospital; no finding by a court or regulator against either; the patient settled the hospital's lawsuit for $4,000",
+              "flows": [],
+              "source_title": "Why Your Health Insurer Doesn't Care About Your Big Bills (ProPublica)",
+              "source_url": "https://www.propublica.org/article/why-your-health-insurer-does-not-care-about-your-big-bills",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The insurer approves a bill that is several times the government programme's rate for the same care",
+            "The insurer will not explain or reopen a price the patient questions",
+            "Premiums rise each year roughly in line with hospital prices",
+            "The employer, not the insurer, is actually paying the claims"
+          ],
+          "rules_out": [
+            "Published price files showing that this insurer pays the hospital less than other insurers do would point away from it",
+            "An insurer that drops a high-priced hospital from its plans, or publicly fights its price rises, is not going along with high prices",
+            "It would be confirmed only by evidence such as contracts, internal records or a regulator's finding that an insurer chose not to seek lower prices",
+            "If the dearer hospital is the only one in the area, lack of rivals explains the price without any shared interest"
+          ]
+        },
+        {
+          "id": "C043-r9",
+          "short": "Overcharging admitted patients (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some patients suspect a hospital charges inflated prices for medicines, tests and supplies once a patient is admitted, because the patient can no longer shop elsewhere.",
+          "how_it_works": "In India, a patient complained to the competition regulator that syringes cost more at a Delhi hospital's own pharmacy than in outside shops. The regulator's investigators widened the case to 12 large Delhi hospitals. They reported 'significant profit margins' on some supplies and medicines, and some tests priced 'substantially higher' than at independent labs, for 2015 to 2018. In May 2026 the Competition Commission of India closed the case without finding a breach. A legal summary says it noted that patients having planned treatment generally get cost estimates in advance and can choose another hospital. The suspicion was investigated and was not upheld there.",
+          "cases": [
+            {
+              "name": "Vivek Sharma v. Max Smart Super Specialty Hospital and the Delhi hospitals investigation",
+              "year": 2026,
+              "country": "IND",
+              "place": "Delhi, India",
+              "lat": 28.6139,
+              "lon": 77.209,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "private super-speciality hospitals",
+              "what_happened": "A patient alleged that disposable syringes sold in a hospital's in-house pharmacy cost more than the same product outside. Investigators then examined 12 Delhi hospitals and reported abusive pricing of rooms, tests, devices, supplies and medicines for 2015 to 2018. The Commission accepted that there was no evidence of collusion over the syringes and rejected the wider theory that admitted patients were being exploited.",
+              "outcome": "the Competition Commission of India closed the abuse-of-dominance proceedings against 12 super-speciality hospitals; it held there was no contravention of Section 3(3) on the syringe complaint",
+              "flows": [],
+              "source_title": "CCI Rejects Aftermarket Abuse Theory in Private Hospital Pricing Investigation (TaxGuru case summary)",
+              "source_url": "https://taxguru.in/corporate-law/cci-rejects-aftermarket-abuse-theory-private-hospital-pricing-investigation.html",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Medicines or supplies on the bill cost much more than the printed price in outside pharmacies",
+            "The hospital does not allow items bought outside to be used",
+            "Tests cost far more inside the hospital than at a standalone lab nearby",
+            "No cost estimate was given before a planned admission"
+          ],
+          "rules_out": [
+            "A written cost estimate given before a planned admission, with a real choice of other hospitals, points away from it; the Indian regulator relied on this",
+            "Compare the billed price of an item with the price of the same product in outside pharmacies; a small gap points away from it",
+            "It would be confirmed only by a regulator or court finding that the hospital abused its position, which did not happen in the Indian case",
+            "Compare the same item at two or three hospitals; similar prices everywhere suggest a general industry practice, not one hospital's scheme"
+          ]
+        }
+      ],
+      "related": [],
+      "effects": [
+        {
+          "effect": "Hospital outpatient departments are paid much more than standalone surgery centres for common services.",
+          "how_it_works": "RAND found private plans paid 289% of Medicare rates for outpatient hospital facility services in 2022, against 170% for common outpatient services done in ambulatory surgical centres. The page does not use the term 'facility fee' and does not say why the gap exists.",
+          "cases": [
+            {
+              "name": "RAND study of prices private health plans paid hospitals",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States (49 states and Washington, D.C.)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "research organization",
+              "what_happened": "RAND reported that inpatient hospital facility services averaged 255% of Medicare, outpatient hospital facility services 289%, and professional services 188%, while 'prices for common outpatient services performed in ambulatory surgical centers averaged 170 percent of Medicare payments'.",
+              "outcome": "research report published (no legal action)",
+              "flows": [],
+              "source_title": "Private Health Plans During 2022 Paid Hospitals 254 Percent of What Medicare Would Pay",
+              "source_url": "https://www.rand.org/news/press/2024/05/13.html",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "C044",
       "number": 44,
       "domain": "C",
+      "draft_number": 44,
       "title": "Sharp price rises on an old medicine",
       "question": "Why did the price of an old medicine rise sharply?",
-      "draft_number": 44,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A medicine that has been around for decades suddenly costs many times more. The reasons range from too few factories making it, to companies using their position as the only seller, to conduct that courts and regulators have found illegal.",
+      "search_phrases": [
+        "why did my medicine price go up so much",
+        "why is insulin so expensive",
+        "why are epipens so expensive",
+        "old drug price hike",
+        "why would a drug company raise the price of an old medicine",
+        "medicine cost 10 times more overnight",
+        "why is my prescription suddenly more expensive",
+        "drug price gouging",
+        "pharma bro price hike",
+        "daraprim price increase why",
+        "why is my thyroid medication so expensive",
+        "why are generic drugs getting more expensive",
+        "generic drug price went up for no reason",
+        "why is an old antibiotic so pricey now",
+        "big pharma jacking up prices",
+        "pharma ripping us off on old meds",
+        "why is the NHS paying more for old drugs",
+        "why did my chemist say the tablets cost more now",
+        "medicine price rise no competition",
+        "only one company makes my medicine",
+        "why are meds so expensive in America",
+        "drug companies price fixing",
+        "why are drug makers hiking prices on off-patent drugs",
+        "why is my mum's insulin so dear",
+        "hydrocortisone tablets price increase",
+        "can a company just raise a drug price"
+      ],
+      "actors": [
+        "drug company",
+        "generic drug maker",
+        "investor-owned drug company",
+        "private equity owner",
+        "pharmacy benefit manager (middleman)",
+        "competition regulator",
+        "medicines regulator",
+        "prosecutor or attorney general",
+        "legislative committee",
+        "public health service"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "legislative",
+        "judicial",
+        "police-prosecution"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "international"
+      ],
+      "reasons": [
+        {
+          "id": "C044-r1",
+          "short": "Few makers left and supply problems",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Only one or two factories still make the old medicine, so a factory problem or a maker quitting cuts supply and can push the price up.",
+          "how_it_works": "Old medicines often sell for very little, so companies stop making them. A US task force led by the FDA studied 163 drugs that ran short in 2013-2017. Their median age was almost 35 years and their median price was $8.73 a unit. It found 62% of the shortages followed manufacturing or quality problems, and 18% of the drugs had a price rise of 50% or more that lasted at least six months. The report also cites research that 40% of drug markets had only one maker.",
+          "cases": [
+            {
+              "name": "FDA-led Drug Shortages Task Force report",
+              "year": 2019,
+              "place": "United States",
+              "country": "USA",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "government task force studying drug makers",
+              "what_happened": "The task force looked at 163 drugs in shortage in 2013-2017. About 53% (86 drugs) may have had too little financial reason for companies to sell them, and their prices had been falling about 2.5% a year before the shortage. Only 18% had a sustained price rise of 50% or more during the shortage.",
+              "outcome": "report published; it names 'lack of incentives for manufacturers to produce less profitable drugs' as a root cause (no legal action)",
+              "source_title": "Drug Shortages: Root Causes and Potential Solutions (FDA Drug Shortages Task Force report)",
+              "source_url": "https://fda.gov/media/131130/download",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The medicine is hard to find in pharmacies, not just more expensive",
+            "A drug shortage is listed by the health regulator",
+            "The price rise is modest (not many times higher) and eases when supply returns",
+            "News of a factory closing, a recall or a maker stopping the product"
+          ]
+        },
+        {
+          "id": "C044-r2",
+          "short": "Buyers have no alternative, so the owner raises the price",
+          "band": 2,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "A company owns the only version of an old medicine that patients cannot swap, so it can raise the price and buyers still have to pay.",
+          "how_it_works": "A US Senate committee studied four companies that bought decades-old, off-patent drugs and then raised prices 'suddenly and astronomically'. It called this a 'monopoly business model': the companies had done nothing to develop the drugs. In Europe, the Commission was concerned that Aspen's prices for six old cancer medicines, raised from 2012, beat its costs by almost 300% on average. Aspen agreed to cut them by 73% on average, with no finding that it broke the law.",
+          "cases": [
+            {
+              "name": "US Senate Aging Committee report on price spikes in off-patent drugs",
+              "year": 2016,
+              "country": "USA",
+              "place": "Washington, DC (US Senate)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "drug companies that bought old medicines",
+              "what_happened": "The committee investigated Turing Pharmaceuticals, Retrophin, Valeant Pharmaceuticals and Rodelis Therapeutics. It reported that they acquired decades-old, off-patent, previously affordable drugs and then raised the prices suddenly.",
+              "outcome": "committee report released with policy recommendations (a legislative investigation, not a court finding)",
+              "source_title": "Collins, McCaskill Release Committee Report of Bipartisan Drug Pricing Investigation",
+              "source_url": "https://www.aging.senate.gov/press-releases/collins-mccaskill-release-committee-report-of-bipartisan-drug-pricing-investigation",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "European Commission and Aspen: six off-patent cancer medicines",
+              "year": 2021,
+              "country": "BEL",
+              "place": "Brussels, Belgium (European Commission)",
+              "lat": 50.8467,
+              "lon": 4.3525,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "drug company selling old cancer medicines",
+              "what_happened": "The Commission opened an investigation in 2017 over price rises that began in 2012 on six cancer medicines, including Alkeran, Leukeran and Purinethol. Aspen agreed to cut prices by 73% on average, with price ceilings for ten years and guaranteed supply for 2021-2025.",
+              "outcome": "the Commission made Aspen's commitments legally binding and closed the investigation without finding an infringement or imposing a fine",
+              "source_title": "The European Commission accepts the commitments offered by Aspen in an excessive pricing investigation (Cuatrecasas)",
+              "source_url": "https://www.cuatrecasas.com/en/portugal/article/the-european-commission-accepts-the-commitments-offered-by-aspen-in-an-excessive-pricing-investigation",
+              "source_type": "law firm summary",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The medicine was recently sold to a different company",
+            "There is no generic or rival version on sale",
+            "The price jumps many times over in one step, with no change to the drug",
+            "The drug treats a small number of patients who cannot do without it"
+          ]
+        },
+        {
+          "id": "C044-r3",
+          "short": "Higher list price to fund rebates to middlemen",
+          "band": 2,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The maker raises the official list price so it can pay bigger rebates to the middlemen who decide which drugs insurance plans cover.",
+          "how_it_works": "In the US, pharmacy benefit managers (PBMs) choose which drugs a plan covers and are paid rebates and fees worked out as a share of the list price. A Senate Finance Committee investigation found insulin list prices doubled or in some cases tripled in a decade, with no major improvement in the drugs. Rebates grew from single digits to 60% or more for the largest accounts after 2013. Novo Nordisk and Sanofi raised prices in step, sometimes within hours or days of each other.",
+          "cases": [
+            {
+              "name": "US Senate Finance Committee insulin investigation",
+              "year": 2021,
+              "country": "USA",
+              "place": "Washington, DC (US Senate)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "insulin makers and pharmacy benefit managers",
+              "what_happened": "After reviewing more than 100,000 pages of company documents, the committee reported that insulin makers used list prices to win a place on PBM drug lists. Executives at Eli Lilly and Novo Nordisk were wary of cutting list prices because PBM rebates and fees are a percentage of list price.",
+              "outcome": "committee report released (a legislative investigation, not a court finding)",
+              "source_title": "Grassley, Wyden Release Insulin Investigation, Uncovering Business Practices Between Drug Companies and PBMs That Keep Prices High",
+              "source_url": "https://www.finance.senate.gov/chairmans-news/grassley-wyden-release-insulin-investigation-uncovering-business-practices-between-drug-companies-and-pbms-that-keep-prices-high",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Several makers of the same medicine raise prices by similar amounts around the same time",
+            "The price at the pharmacy counter is far above what insurers are reported to pay",
+            "People without insurance, or with high deductibles, are hit hardest",
+            "The rises come every year, not in one jump"
+          ]
+        },
+        {
+          "id": "C044-r4",
+          "short": "Lawful moves that keep rivals out or dodge price rules",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company uses gaps in the rules to stay the only seller or to move the drug outside price controls, so it can charge more.",
+          "how_it_works": "A generic maker needs samples of the original drug to test its copy. In the US, brand companies could refuse to sell those samples, so Congress passed the CREATES Act in December 2019 to let developers sue for them. In the UK, price rules covered branded drugs, so a company could drop the brand name ('de-brand') and set its own price. The Health Service Medical Supplies (Costs) Act 2017 gave the government power to limit prices the voluntary scheme did not cover.",
+          "cases": [
+            {
+              "name": "US CREATES Act on access to drug samples",
+              "year": 2019,
+              "place": "United States",
+              "country": "USA",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "brand drug companies and generic developers",
+              "what_happened": "The law gives generic and biosimilar developers a way to get samples of brand products. It lets them sue brand companies that refuse to sell samples; a court can order the sale and may add a money penalty.",
+              "outcome": "law enacted in December 2019 as part of the Further Consolidated Appropriations Act of 2020",
+              "source_title": "Access to Product Samples: The CREATES Act (FDA)",
+              "source_url": "https://www.fda.gov/drugs/guidance-compliance-regulatory-information/access-product-samples-creates-act",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "UK Health Service Medical Supplies (Costs) Act 2017",
+              "year": 2017,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "drug companies supplying the health service",
+              "what_happened": "Before the Act, the Secretary of State could not set price or profit limits on unbranded medicines made by members of the voluntary pricing scheme. The Act allows limits on medicines that the voluntary scheme does not cover.",
+              "outcome": "Act received Royal Assent on 27 April 2017",
+              "source_title": "Health Service Medical Supplies (Costs) Act 2017: Explanatory Notes",
+              "source_url": "https://legislation.gov.uk/ukpga/2017/23/pdfs/ukpgaen_20170023_en.pdf",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The same pills are relaunched under the plain drug name instead of the brand name, then the price climbs",
+            "The drug is sold only through one special pharmacy or distributor",
+            "Years after the patent ended there is still no generic",
+            "Lawmakers are debating or passing a law aimed at the practice"
+          ],
+          "rules_out": [
+            "If a regulator later finds the price itself was 'excessive and unfair' or that rivals were paid to stay away, the conduct moves into the illegal band (see the UK cases)."
+          ]
+        },
+        {
+          "id": "C044-r5",
+          "short": "Illegal abuse of being the only seller",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company wants monopoly profits and breaks competition law to get them, by blocking rivals, paying them to stay away, or charging prices a regulator finds excessive and unfair.",
+          "how_it_works": "A US federal court found Martin Shkreli liable after Daraprim's price rose more than 4,000% overnight to $750 a pill in 2015; agreements on distribution and supply had delayed cheaper generics. In the UK, the CMA found Advanz charged excessive and unfair prices for liothyronine, up from £20 a pack in 2009 to £248 in 2017. It also fined hydrocortisone suppliers over £260 million after a 10mg pack went from 70p to £88 and would-be rivals were paid to stay out. These cases were built from company documents, cost figures and health service spending records.",
+          "cases": [
+            {
+              "name": "FTC, New York and other states v. Vyera Pharmaceuticals and Martin Shkreli (Daraprim)",
+              "year": 2022,
+              "country": "USA",
+              "place": "Manhattan, New York (federal court)",
+              "lat": 40.758,
+              "lon": -73.9855,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "drug company founder and company",
+              "what_happened": "After Vyera bought Daraprim in August 2015 the price rose more than 4,000% overnight to $750 per pill. The court found the company used restrictive distribution and supply agreements and data secrecy to delay lower-cost generics. Vyera had earlier agreed to pay up to $40 million.",
+              "outcome": "the court found Shkreli 'liable on each of the claims presented in this action', ordered him to pay $64.6 million and barred him for life from the pharmaceutical industry",
+              "source_title": "Pharma Bro No More: Attorney General James Scores Court Victory Against Convicted Criminal Martin Shkreli",
+              "source_url": "https://ag.ny.gov/press-release/2022/pharma-bro-no-more-attorney-general-james-scores-court-victory-against-convicted",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "CMA liothyronine tablets decision (Advanz, HgCapital, Cinven)",
+              "year": 2021,
+              "country": "GBR",
+              "place": "London, United Kingdom (Competition and Markets Authority)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "drug company and its private equity owners",
+              "what_happened": "The CMA said Advanz de-branded the thyroid drug to take it out of price regulation, then raised a pack from £20 in 2009 to £248 in 2017, a rise of 1,110%. NHS spending on the tablets went from £600,000 in 2006 to more than £30 million in 2016, while production costs did not rise significantly.",
+              "outcome": "CMA found the firms 'charged excessive and unfair prices' and fined them over £100 million in total",
+              "source_title": "CMA fines pharma firm over pricing of crucial thyroid drug",
+              "source_url": "https://www.gov.uk/government/news/cma-fines-pharma-firm-over-pricing-of-crucial-thyroid-drug",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "CMA hydrocortisone tablets decision (Auden Mckenzie/Actavis UK, Advanz, Waymade and others)",
+              "year": 2021,
+              "country": "GBR",
+              "place": "London, United Kingdom (Competition and Markets Authority)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "drug companies and their owners",
+              "what_happened": "The CMA said a 10mg pack rose from 70p in April 2008 to £88.00 by March 2016, over 10,000%. Auden Mckenzie paid would-be competitors to stay out of the market: AMCo received £21 million and Waymade £1.8 million. NHS spending rose from about £500,000 a year to over £80 million.",
+              "outcome": "CMA found excessive and unfair pricing and anti-competitive agreements, and imposed fines of over £260 million",
+              "source_title": "CMA finds drug companies overcharged NHS",
+              "source_url": "https://www.gov.uk/government/news/cma-finds-drug-companies-overcharged-nhs",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A competition regulator or court has opened a case about the drug",
+            "The price rose by thousands of percent while the cost of making it stayed about the same",
+            "A rival that had permission to sell the drug never launched it",
+            "The drug can only be bought through a closed supply chain"
+          ]
+        },
+        {
+          "id": "C044-r6",
+          "short": "Makers agreed prices instead of competing",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Companies that make the same old medicine agree on prices with each other so that none of them has to undercut the others.",
+          "how_it_works": "When several makers sell the same generic, competition should push the price down. US prosecutors charged seven generic drug companies with price-fixing. All seven resolved the charges and together paid more than $681 million in criminal penalties. Teva admitted taking part in three conspiracies, covering the drugs pravastatin, clotrimazole and tobramycin, and paid $225 million. A former Sandoz executive pleaded guilty in 2020, and the agreements require the companies to cooperate with the ongoing investigations.",
+          "cases": [
+            {
+              "name": "United States v. Teva Pharmaceuticals USA and Glenmark Pharmaceuticals (generic drug price-fixing)",
+              "year": 2023,
+              "place": "United States",
+              "country": "USA",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "generic drug makers",
+              "what_happened": "Teva admitted to participating in three antitrust conspiracies and agreed to a $225 million criminal penalty; Glenmark admitted to a conspiracy to fix the price of pravastatin and agreed to pay $30 million. Both had to sell off their pravastatin lines, and Teva had to donate $50 million of two drugs. Sandoz had paid $195 million in March 2020.",
+              "outcome": "deferred prosecution agreements resolving criminal antitrust charges; both companies 'will face prosecution if they violate the terms of the agreements'",
+              "source_title": "Major Generic Drug Companies to Pay Over Quarter of a Billion Dollars to Resolve Price-Fixing Charges",
+              "source_url": "https://www.justice.gov/archives/opa/pr/major-generic-drug-companies-pay-over-quarter-billion-dollars-resolve-price-fixing-charges",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Several makers of the same generic raise prices by similar amounts close together",
+            "Prices stay high even though many companies sell the drug",
+            "Prosecutors or state attorneys general announce charges or lawsuits naming the drug",
+            "A maker gives up a sale to a rival without offering a lower price"
+          ]
+        },
+        {
+          "id": "C044-r7",
+          "short": "Secret deal among makers not to compete (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "People suspect that makers of the same old medicine have quietly agreed not to compete, even where no court has found this.",
+          "how_it_works": "The suspicion has a documented basis. In 2019, 44 US states sued Teva and 19 other generic makers, alleging they fixed prices and shared out markets for more than 100 drugs, with some coordinated rises of over 1,000 percent. The complaint alleges executives kept in touch at dinners, golf outings and by phone and text, using phrases like 'fair share'. These are allegations in a lawsuit. Separately, Teva later admitted to three price-fixing conspiracies in a 2023 criminal case. For any one drug, matching price rises alone do not show a deal.",
+          "cases": [
+            {
+              "name": "44 US states v. Teva and 19 other generic drug makers (complaint)",
+              "year": 2019,
+              "country": "USA",
+              "place": "Connecticut (US District Court for the District of Connecticut)",
+              "lat": 41.65,
+              "lon": -72.7342,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "generic drug makers and 15 executives",
+              "what_happened": "A coalition of 44 states led by Connecticut's attorney general filed a lawsuit alleging a multi-year conspiracy to fix prices, allocate markets and rig bids for more than 100 generic drugs. The complaint names 114 drugs.",
+              "outcome": "complaint filed; these are allegations, and the attorney general said the investigation 'is still in its early stages'",
+              "source_title": "Tong Leads Lawsuit Against Generic Drug Manufacturers in Conspiracy to Fix Prices for Over 100 Drugs",
+              "source_url": "https://portal.ct.gov/ag/press-releases/2019-press-releases/tong-leads-lawsuit-against-generic-drug-manufacturers-in-conspiracy-to-fix-prices-for-over-100-drugs",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Different makers of the same drug raise prices by similar amounts within days or weeks",
+            "No shortage, new rule or cost rise explains the jump",
+            "A new maker enters the market but the price does not fall",
+            "The drug's name appears in a lawsuit or investigation about price-fixing"
+          ],
+          "rules_out": [
+            "Confirmed by: a guilty plea, conviction, admitted agreement or regulator decision naming the drug and its makers.",
+            "Confirmed by: messages or call records between rival makers about prices, which is the kind of evidence the states' complaint relies on.",
+            "Ruled out or weakened by: a listed shortage, a factory shutdown or a rise in ingredient costs that explains the price on its own.",
+            "Ruled out or weakened by: only one company making the drug (a single seller needs no agreement), or rivals cutting prices to win customers.",
+            "Makers matching each other's prices is not proof: companies may follow a rival's public price without any contact."
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C045",
       "number": 45,
       "domain": "C",
+      "draft_number": 45,
       "title": "Stores using personalized or surge pricing",
       "question": "Why are stores using personalized or surge pricing?",
-      "draft_number": 45,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Prices change by the hour or differ from one person to the next, in ride apps, ticket sales, online shops and on electronic shelf labels. Companies do this for reasons that run from saving staff time to charging each person as much as they will pay.",
+      "search_phrases": [
+        "why do uber prices go up",
+        "why is surge pricing a thing",
+        "why are prices different for different people",
+        "why does the price change every time i look",
+        "dynamic pricing explained",
+        "personalized pricing",
+        "personalised pricing uk",
+        "surveillance pricing",
+        "why are flights more expensive when i search again",
+        "why do ticket prices go up in the queue",
+        "ticketmaster dynamic pricing",
+        "why are supermarkets using digital price tags",
+        "electronic shelf labels why",
+        "do apps charge more when your battery is low",
+        "does uber charge more if my phone is dying",
+        "why is my friend getting a cheaper price than me",
+        "why is the same thing cheaper on another phone",
+        "is surge pricing legal",
+        "price gouging in an emergency",
+        "why did hotel prices jump after the storm",
+        "instacart different prices same item",
+        "why are prices different by postcode",
+        "why does it cost more in my zip code",
+        "surge pricing fast food",
+        "is it legal to charge people different prices",
+        "why is everything a different price every day",
+        "prices keep changing online wtf",
+        "algorithm set my price",
+        "rip off pricing apps",
+        "why is the price higher when i log in"
+      ],
+      "actors": [
+        "ride-hailing company",
+        "supermarket chain",
+        "online shop",
+        "ticket-selling company",
+        "grocery delivery app",
+        "hotel",
+        "airline",
+        "pricing software company",
+        "consumer regulator"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C045-r1",
+          "short": "Balancing supply and demand minute by minute",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company raises the price when more people want the service than it can supply, and lowers it again when demand falls.",
+          "how_it_works": "A higher price at busy times does two things: it brings in more supply and leads some buyers to wait. Uber says surge 'automatically goes into effect when there are more riders in a given area than available drivers', that drivers see a map of surging areas, and that surge eases as more drivers become available. Uber says surge works at a very local level, so high demand in one part of a city does not raise prices elsewhere, and that it is not based on a rider's personal information.",
+          "cases": [
+            {
+              "name": "Uber's own explanation of surge pricing",
+              "year": null,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "ride-hailing company",
+              "what_happened": "Uber says 'Surge pricing automatically goes into effect when there are more riders in a given area than available drivers.' It says higher prices draw more drivers to busy areas and spread out rider demand, and that surge eases as more drivers become available. It says surge 'is based on marketplace conditions, not a rider's personal information or identity.'",
+              "outcome": "company statement (no legal action)",
+              "source_title": "Surge pricing (Uber Marketplace)",
+              "source_url": "https://www.uber.com/us/en/marketplace/pricing/surge-pricing/",
+              "source_type": "company filing",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prices rise at the same busy times for everyone, such as rain, rush hour or the end of a concert",
+            "The price drops again if you wait a few minutes or walk a few streets away",
+            "The app or site tells you prices are higher because of demand",
+            "Prices are lower at quiet times of day"
+          ]
+        },
+        {
+          "id": "C045-r2",
+          "short": "Faster and more accurate price changes",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The shop wants to change prices quickly without staff swapping paper tags by hand.",
+          "how_it_works": "Electronic shelf labels are small screens that head office or a store computer can update. Walmart says updates that once could take 'hours, if not days' can now be done 'in minutes', and that the labels help the shelf price match the checkout price. Walmart also says all customers see the same price and that the labels do not decide prices.",
+          "cases": [
+            {
+              "name": "Walmart's stated reasons for digital shelf labels",
+              "year": 2026,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "supermarket chain",
+              "what_happened": "Walmart says digital shelf labels let staff make price updates 'in minutes' that once could take 'hours, if not days', and help make sure the shelf price matches the checkout price. It says 'All customers see the same price' and that the labels 'don't decide prices'.",
+              "outcome": "company statement (no legal action); Walmart cites academic research that found 'no evidence of surge pricing or price gouging after adoption' at a major grocery retailer",
+              "source_title": "Digital Shelf Labels (Walmart corporate page)",
+              "source_url": "https://corporate.walmart.com/about/everyday-affordability/digital-shelf-labels",
+              "source_type": "company filing",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The shop has small screens on the shelf edge where paper tags used to be",
+            "Prices change at set times such as overnight or at the start of a sale, and are the same for everyone in the store",
+            "The shelf price matches what you pay at the till",
+            "Staff are no longer walking the aisles swapping paper tags"
+          ]
+        },
+        {
+          "id": "C045-r3",
+          "short": "Finding the highest price each shopper will pay",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "USA",
+              "status": "legal; in New York State, companies must disclose near the price when personal data is used to set it (since November 10, 2025)",
+              "source_url": "https://ag.ny.gov/press-release/2026/attorney-general-james-demands-answers-instacart-about-algorithmic-pricing"
+            }
+          ],
+          "reason": "The company wants to charge each customer closer to the most that customer will pay, using data about them or price tests.",
+          "how_it_works": "Pricing software can take in details about a shopper and adjust a price or discount for that person. FTC staff found that location, demographics, mouse movements on a webpage and items left in an online cart can be tracked and used to tailor prices; these were first findings and no company was accused of breaking the law. Companies also run price tests, showing groups of shoppers different prices for the same item. A study of 437 Instacart shoppers found nearly three-quarters of grocery items at more than one price, with an average gap of 13 percent. In New York, a law in force since November 10, 2025 makes most companies that set prices from personal data show the words 'THIS PRICE WAS SET BY AN ALGORITHM USING YOUR PERSONAL DATA' near the price.",
+          "cases": [
+            {
+              "name": "FTC staff study of 'surveillance pricing' tools",
+              "year": 2025,
+              "country": "USA",
+              "place": "Washington, D.C. (Federal Trade Commission)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "pricing software and consulting companies",
+              "what_happened": "FTC staff looked at documents from Mastercard, Accenture, PROS, Bloomreach, Revionics and McKinsey & Co. They found that details such as a person's location, demographics, mouse movements on a webpage and items left in an online cart can be tracked and used to tailor prices.",
+              "outcome": "initial staff findings published; the study 'is still ongoing' and no company was accused of breaking the law. The Commission voted 3-2 to release them, with two commissioners dissenting",
+              "source_title": "FTC Surveillance Pricing Study Indicates Wide Range of Personal Data Used to Set Individualized Consumer Prices",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Instacart price tests and the New York Attorney General's letter",
+              "year": 2026,
+              "country": "USA",
+              "place": "New York State",
+              "lat": 43.1562,
+              "lon": -75.845,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "grocery delivery app",
+              "what_happened": "A December 2025 study by Groundwork Collaborative and Consumer Reports had 437 shoppers in four cities record prices. Nearly three-quarters of grocery items were offered at more than one price, and some shoppers saw prices up to 23 percent higher for the same product in the same store at the same time. Instacart then said it was ending 'item price tests'.",
+              "outcome": "the Attorney General sent a letter requesting information and said Instacart's disclosures 'may not be complying with the law'; this is an inquiry, not a finding",
+              "source_title": "Attorney General James Demands Answers from Instacart about Algorithmic Pricing",
+              "source_url": "https://ag.ny.gov/press-release/2026/attorney-general-james-demands-answers-instacart-about-algorithmic-pricing",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The price changes when you log in, switch device or change your location",
+            "A discount appears after you leave an item in your cart for a while",
+            "A friend sees a different price for the same item from the same store at the same moment",
+            "A notice near the price says it was set by an algorithm using your personal data",
+            "The company's terms or help pages mention price tests or experiments"
+          ]
+        },
+        {
+          "id": "C045-r4",
+          "short": "More money from high demand through price tiers",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "When far more people want something than there is supply, the seller wants to earn more by selling part of the stock at higher price levels.",
+          "how_it_works": "Tickets or seats are split into price tiers, and buyers move to a dearer tier once the cheaper one sells out. In the 2024 Oasis sale in the UK, standing tickets were sold at two prices and some 'platinum' tickets cost almost 2.5 times the standard price with no extra benefits. The regulator's concern was that fans waiting in long queues were not told this. It did not find that prices were changed by an algorithm during the sale. Ticketmaster must now tell fans at least 24 hours ahead if tiered pricing will be used.",
+          "cases": [
+            {
+              "name": "UK CMA and Ticketmaster: Oasis ticket sale",
+              "year": 2025,
+              "country": "GBR",
+              "place": "London (Competition and Markets Authority)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "ticket-selling company",
+              "what_happened": "The CMA was concerned that fans in long online queues were not told standing tickets were sold at two prices, and that prices would jump once the cheaper ones sold out. Some 'platinum' tickets sold at almost 2.5 times the standard price without enough explanation that they gave no extra benefits. The CMA said it had not found evidence that dynamic pricing was used.",
+              "outcome": "Ticketmaster gave formal undertakings 'without any admission of wrongdoing or liability'; the CMA 'has not made any findings about whether consumer law has been infringed'",
+              "source_title": "CMA secures changes from Ticketmaster following Oasis tickets investigation",
+              "source_url": "https://www.gov.uk/government/news/cma-secures-changes-from-ticketmaster-following-oasis-tickets-investigation",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The price is higher at checkout than the one advertised before you queued",
+            "A ticket has a label like 'platinum' or 'in demand' but the seat is the same as a cheaper one",
+            "The cheapest tier sells out within minutes and only dearer tiers are left",
+            "The seller does not publish the full range of prices before the sale"
+          ]
+        },
+        {
+          "id": "C045-r5",
+          "short": "Pricing by area, which costs some groups more",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company sets prices by postcode or neighbourhood to match local costs and competition, and this can leave some groups paying more.",
+          "how_it_works": "A website asks for a ZIP code or reads your location, then shows the price set for that area. ProPublica found one online SAT tutoring package cost from $6,600 to $8,400 depending on ZIP code. Areas with many Asian residents were 1.8 times as likely to get a higher price, whatever their income. The article says this was not illegal and not intentional; the company said prices followed its costs and local competition.",
+          "cases": [
+            {
+              "name": "ProPublica analysis of Princeton Review online tutoring prices",
+              "year": 2015,
+              "country": "USA",
+              "place": "Flushing, Queens, New York",
+              "lat": 40.7654,
+              "lon": -73.8174,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "test preparation company",
+              "what_happened": "ProPublica found the same online SAT tutoring package cost from $6,600 to $8,400 depending on the ZIP code a customer entered. Areas with many Asian residents were 1.8 times as likely to be offered higher prices, whatever their income. Flushing, with a median household income of $41,884, was quoted the highest price.",
+              "outcome": "investigative report published; the article says the price differences are not illegal and were not intentional. The company said its prices reflect its costs and local competition",
+              "source_title": "The Tiger Mom Tax: Asians Are Nearly Twice as Likely to Get a Higher Price from Princeton Review",
+              "source_url": "https://www.propublica.org/article/asians-nearly-twice-as-likely-to-get-higher-price-from-princeton-review",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The site asks for your postcode or ZIP code before it shows a price",
+            "Entering a different postcode changes the price for an online service that costs the same to deliver",
+            "Lower-income areas are sometimes quoted more than richer ones",
+            "The company explains prices by 'local market' conditions"
+          ]
+        },
+        {
+          "id": "C045-r6",
+          "short": "Cashing in on an emergency",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [
+            {
+              "country": "USA",
+              "status": "illegal in Oregon once the governor declares an abnormal market disruption (typically a 15% or greater increase on essential goods and services, including lodging)",
+              "source_url": "https://doj.state.or.us/media-home/news-media-releases/attorney-general-rosenblum-confronts-price-gouging-in-the-wake-of-the-2020-wildfires"
+            }
+          ],
+          "reason": "The seller raises prices sharply during a disaster because people who need a room, a ride or supplies have little choice.",
+          "how_it_works": "Many places have price gouging laws that switch on when an emergency is declared. In Oregon, a price is typically treated as unconscionably excessive if it is 15% or more above the price charged just before the declaration. After the 2020 wildfires, the state compared hotel rates before and after the declaration and found four hotels over that line. The hotels settled and will pay the state $105,600 in total, plus refunds. Where no such law or declaration applies, raising prices in an emergency is usually legal.",
+          "cases": [
+            {
+              "name": "Oregon Department of Justice and four hotels after the 2020 wildfires",
+              "year": 2021,
+              "country": "USA",
+              "place": "Roseburg, Oregon (one of four hotels; others in Salem, Florence and Corvallis)",
+              "lat": 43.2165,
+              "lon": -123.3417,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "hotels",
+              "what_happened": "After the governor declared an abnormal market disruption during the September 2020 wildfires, the state found four hotels had raised room prices by more than 15%. At a Roseburg hotel where the highest rate before the fires was $150, 12 rooms were rented for over $200 a night and 6 for over $300.",
+              "outcome": "settlements: the four hotels will pay the state $105,600 in total, plus refunds to guests. The release does not say whether the hotels admitted wrongdoing",
+              "source_title": "Attorney General Rosenblum Confronts Price Gouging in the Wake of the 2020 Wildfires",
+              "source_url": "https://doj.state.or.us/media-home/news-media-releases/attorney-general-rosenblum-confronts-price-gouging-in-the-wake-of-the-2020-wildfires",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prices for rooms, fuel, water or rides jump right after a disaster or evacuation order",
+            "The new price is far above what the same seller charged the week before",
+            "An emergency has been officially declared in the area",
+            "The consumer agency or attorney general is asking people to report high prices"
+          ]
+        },
+        {
+          "id": "C045-r7",
+          "short": "Charging more by customer location, found abusive",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [
+            {
+              "country": "BRA",
+              "status": "fined as an abusive practice by the national consumer protection department (2018; decision open to appeal)",
+              "source_url": "https://www.rotajuridica.com.br/decolar-com-e-multada-por-diferenciacao-de-preco-de-acomodacoes-e-negativa-de-oferta-de-vagas/"
+            },
+            {
+              "country": "USA",
+              "status": "generally legal without intent to discriminate by race, according to a lawyer quoted by ProPublica",
+              "source_url": "https://www.propublica.org/article/asians-nearly-twice-as-likely-to-get-higher-price-from-princeton-review"
+            }
+          ],
+          "reason": "The seller shows higher prices, or hides offers, depending on where the customer is, because it expects customers in some places to pay more.",
+          "how_it_works": "A website can read a visitor's location and show a price set for that place. In Brazil, the national consumer protection department found in 2018 that Decolar.com charged different prices for the same accommodation by customer location and did not show available rooms to some customers. It called this an abusive practice and set a fine of R$ 7.5 million, based on how serious the conduct was, the harm to consumers and the size of the company. Decolar denied it and could still appeal. In the United States, ProPublica reported that pricing by area without intent to discriminate is generally legal.",
+          "cases": [
+            {
+              "name": "Brazil's consumer protection department fines Decolar.com",
+              "year": 2018,
+              "country": "BRA",
+              "place": "Brazil (Ministry of Justice, consumer protection department DPDC)",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "online travel agency",
+              "what_happened": "The DPDC found that Decolar.com charged different prices for the same accommodation depending on the customer's geographic location, and did not show available rooms to certain customers. It called this an abusive practice. Decolar denied using location-based pricing.",
+              "outcome": "fined R$ 7.5 million; the company had 30 days to pay and the decision could still be appealed",
+              "source_title": "Decolar.com é multada por diferenciação de preço de acomodações e negativa de oferta de vagas (Rota Jurídica)",
+              "source_url": "https://www.rotajuridica.com.br/decolar-com-e-multada-por-diferenciacao-de-preco-de-acomodacoes-e-negativa-de-oferta-de-vagas/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A hotel or flight costs less when searched from another country or through a VPN",
+            "Rooms show as sold out for you but available to someone searching from elsewhere",
+            "The site sets your country or currency automatically and will not let you change it",
+            "A consumer agency has opened a case about location-based prices"
+          ]
+        },
+        {
+          "id": "C045-r8",
+          "short": "Misleading price estimates that favour the company",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The app shows a price or fee warning that is wrong, and the company does not check or fix it.",
+          "how_it_works": "Apps that set prices by algorithm show an estimate before you choose. In Australia, Uber admitted its estimates for the Uber Taxi option were higher than the real fare most of the time from July 2018 to August 2020, and that it did not monitor the algorithm's accuracy. More than 1,000 people a week used Uber Taxi while shown these estimates. The regulator took the case to the Federal Court, which ordered a $21 million penalty.",
+          "cases": [
+            {
+              "name": "ACCC v. Uber: taxi fare estimates and cancellation warnings",
+              "year": 2022,
+              "country": "AUS",
+              "place": "Australia (Federal Court of Australia)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "ride-hailing company",
+              "what_happened": "Uber admitted that from July 2018 to August 2020 its app showed price estimates for its Uber Taxi option that were higher than the real fare most of the time, and that it did not monitor the algorithm's accuracy. It also admitted that a cancellation message seen by more than two million people wrongly suggested a fee could apply during the free cancellation period.",
+              "outcome": "the Federal Court ordered Uber to pay a $21 million penalty after Uber admitted misleading or deceptive conduct and false or misleading representations under the Australian Consumer Law",
+              "source_title": "Uber to pay $21m for misleading representations about Uber Taxi fares and cancellation fees",
+              "source_url": "https://accc.gov.au/media-release/uber-to-pay-21m-for-misleading-representations-about-uber-taxi-fares-and-cancellation-fees",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The estimate shown before booking is often different from the final charge",
+            "One option in the app always looks more expensive than it turns out to be",
+            "A warning says you may be charged a fee when the terms say cancelling is still free",
+            "A regulator has opened a case about how the company shows prices"
+          ]
+        },
+        {
+          "id": "C045-r9",
+          "short": "Charging more when you seem desperate (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect apps raise the price for a person who seems to have no choice, for example when their phone battery is nearly empty.",
+          "how_it_works": "The idea is that an app can read signals such as battery level and guess that a person will accept a higher price. In 2023 a Belgian newspaper asked for the same Brussels ride on two phones and was quoted 17.56 euros on the phone with 12% battery and 16.60 euros on the phone with 84%. That was a single test with two phones, and fares can differ between two requests for other reasons. Uber denies that battery level affects pricing.",
+          "cases": [
+            {
+              "name": "Belgian newspaper test of Uber fares and phone battery level",
+              "year": 2023,
+              "country": "BEL",
+              "place": "Brussels",
+              "lat": 50.8467,
+              "lon": 4.3525,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "ride-hailing company",
+              "what_happened": "The newspaper Dernière Heure asked for the same ride from its Brussels office to Tour & Taxis on two phones. The phone with 12% battery was quoted 17.56 euros and the phone with 84% was quoted 16.60 euros. This was one test with two phones.",
+              "outcome": "allegation reported by a newspaper, not proven; Uber denies that battery level affects pricing and said fares depend on ride demand and driver supply",
+              "source_title": "Uber fares allegedly linked to phone battery levels (The Brussels Times)",
+              "source_url": "https://www.brusselstimes.com/brussels-2/449143/uber-fares-allegedly-linked-to-phone-battery-levels/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Two phones side by side get different prices for the same trip at the same moment",
+            "The price seems to go up when you search again and again",
+            "The app has permission to read details about your device"
+          ],
+          "rules_out": [
+            "Confirm: a regulator or court finding, or company documents, showing battery level or a similar signal is used in the price",
+            "Confirm: a large repeated test, with many phones and the same accounts, routes and times, that keeps showing higher prices on low-battery phones",
+            "Rules out: repeating the test many times shows the gap is as likely to go either way",
+            "Rules out: the gap disappears when both phones use the same account type, the same pickup point and the same second",
+            "Other explanations to check first: surge changing between requests, different accounts or promotions, and price tests that split users at random"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C046",
