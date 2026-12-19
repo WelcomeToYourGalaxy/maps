@@ -2,6 +2,7 @@
 each layer, and where the data come from. Written as static HTML with the counts filled in
 at build time."""
 import html as H
+from reader import plain
 
 
 def about(data):
@@ -40,8 +41,8 @@ def about(data):
     a('<h2>Layer 1: the country shading, %d countries</h2>' % n)
     a('<p>By default countries are shaded by an overall score, <b>officials open to outside control</b>: the average of the two views described next. Officials working for outside interests appear in both views, so they carry three quarters of this score and weak courts, police and watchdogs one quarter. The two views can also be chosen on their own from the menu.</p>')
     a('<p>The view <b>how easily officials can be bent</b> is one number: the mean of two <a href="https://ocindex.net" target="_blank" rel="noopener">Global Organized Crime Index 2025</a> indicators — state-embedded actors, meaning officials who use their posts for interests outside the state, and resilience, meaning the courts, police, auditors and press that should stop them, inverted so that weaker is higher. It is the one independent, expert-scored series that covers every UN member state and measures the thing this map is about: how much room an outside force has to work inside a government. It was built for organised crime, not for lodges or lobbyists, and is used only for what it measures. <b>%d of %d</b> countries are in the worst band. Taiwan and the Holy See are not scored by the Index; Taiwan borrows South Korea\'s figures and the Holy See Italy\'s, Kosovo North Macedonia\'s, and their cards say so.</p>' % (sev, n))
-    a('<p class="warn">The shading is not a count of infiltration, and the cases on this map do not feed it. An earlier version of this map blended the case record and the number of organisations present into a single score. Both were dropped: the case record is a sample of what has surfaced, which tracks how free a country\'s courts and press are, and the presence of an organisation in a country is not evidence that it reached into anything.</p>')
-    a('<p>The view <b>officials working for criminal networks</b> is the state-embedded actors indicator on its own, unblended: how far people inside the government, police, courts and army work with or for criminal groups, scored 1 to 10 for every UN member state. The 2025 Index found these insiders were the most widespread kind of criminal actor in the world, with severe influence (7.5 or more) in 80 countries. An earlier version of this map offered a view built from the cases on the map; it was removed because those cases are a sample of what has surfaced, not a count of the whole field.</p>')
+    a('<p class="warn">The shading is not a count of infiltration, and the cases on this map do not feed it. Neither the cases nor the number of organisations present in a country goes into it: the cases are a sample of what has surfaced, which tracks how free a country\'s courts and press are, and an organisation being present in a country is not evidence that it reached into anything.</p>')
+    a('<p>The view <b>officials working for criminal networks</b> is the state-embedded actors indicator on its own, unblended: how far people inside the government, police, courts and army work with or for criminal groups, scored 1 to 10 for every UN member state. The 2025 Index found these insiders were the most widespread kind of criminal actor in the world, with severe influence (7.5 or more) in 80 countries. There is no view built from the cases on the map, because those cases are a sample of what has surfaced, not a count of the whole field.</p>')
     bk = data.get('backers', [])
     if bk:
         a('<h2>Further behind the scenes: who stands behind them, %d records</h2>' % len(bk))
@@ -51,7 +52,7 @@ def about(data):
     inf = data['inf']; lab = dict((x['k'], x['label']) for x in inf)
     byi = {}
     for c in cases: byi[c.get('inf')] = byi.get(c.get('inf'), 0) + 1
-    a('<p>Every case carries six more readings, which the filters use. <b>Who is infiltrating</b>: %s. <b>Who is being infiltrated</b>: the office or body reached. <b>Does it still matter</b>: happening now (still going on, in force, in court, or the people still in office); over but still felt (it left a law, an institution, a debt, a captured agency or an unpunished crime); or historical. <b>How sure we are</b>: proven (court, inquiry, designation, settlement, admission); probable (charged, under official investigation, or reporting with documents); suspected (a credible named source says so, nothing more); disputed (acquitted, overturned, or widely claimed without the evidence). <b>How severe</b>, 1–5: an attempt; one official; a network or an agency; a ministry, a branch of government or a leader; the outside force steers the state. <b>How far it reaches</b>, 1–5: one town or firm; one country; a region; a continent or a whole sector; worldwide. Records from the first three research rounds were read and scored against these definitions from their own text; later records were scored by the researchers who found them.</p>' % ', '.join('%s %d' % (lab[k].lower(), byi[k]) for k in sorted(byi, key=lambda k: -byi[k]) if k in lab))
+    a('<p>Every case carries six more readings, which the filters use. <b>Who is infiltrating</b>: %s. <b>Who is being infiltrated</b>: the office or body reached. <b>Does it still matter</b>: happening now (still going on, in force, in court, or the people still in office); over but still felt (it left a law, an institution, a debt, a captured agency or an unpunished crime); or historical. <b>How sure we are</b>: proven (court, inquiry, designation, settlement, admission); probable (charged, under official investigation, or reporting with documents); suspected (a credible named source says so, nothing more); disputed (acquitted, overturned, or widely claimed without the evidence). <b>How severe</b>, 1–5: an attempt; one official; a network or an agency; a ministry, a branch of government or a leader; the outside force steers the state. <b>How far it reaches</b>, 1–5: one town or firm; one country; a region; a continent or a whole sector; worldwide. Each case is scored against these definitions from its own sources.</p>' % ', '.join('%s %d' % (lab[k].lower(), byi[k]) for k in sorted(byi, key=lambda k: -byi[k]) if k in lab))
     ndm = sum(1 for c in cases if c.get('src') == 'drug map')
     a('<p>%d records come from a companion drug-capture dataset: trafficking organisations inside governments, and the banks, shippers, brokers and other firms they used or penetrated. Their cards say so.</p>' % ndm)
     a('<p><b>Convicted, acquitted, annulled</b>: a court ruled. <b>Indicted</b>: charges filed, nothing tested. <b>Inquiry</b>: a parliamentary or official commission reported a finding. <b>Designated</b>: a government banned the organisation or expelled people for belonging to it, an executive act that some governments have used against critics. <b>Acknowledged</b>: the organisation or the government admitted it. <b>Settled</b>: money paid, liability usually denied. <b>Under investigation</b>: an official investigation is open. <b>Alleged</b>: a credible source alleges it. <b>Reported</b>: documented by major outlets or historians only, weighted at less than half a conviction. Where a claim rests on one author (Carroll Quigley, John Perkins), the case says so.</p>')
@@ -59,13 +60,13 @@ def about(data):
     a('<p class="warn">Membership is not misconduct. Most people named in these cases belonged to lawful organisations. A case is here because a forum found that the organisation, through them, reached into an office.</p>')
     a('<h2>Layer 3: organisations, %d</h2><p>Each is plotted at its headquarters. Types: %s. Each card gives where its presence data come from and lists every case it has on the map.</p>' % (len(orgs), byt))
     _topcity, _topn = meta.get('topcity', 'Washington'), meta.get('topcity_n', 0)
-    a('<h2>Layer 4: where markers sit</h2><p>A case is placed in the city of the institution it reached, a capital for a national office. Organisations are placed at their headquarters. Where many records share one city — %d of them sit on %s — they are spread a few kilometres apart around it so that each one can be clicked; the cluster marks the city, not an address. An earlier version drew a dot for every country an organisation had a branch in, arranged on a ring around each capital. Those rings were invented geography and have been removed: an organisation\'s country list is on its own card instead.</p>' % (_topn, _topcity))
+    a('<h2>Layer 4: where markers sit</h2><p>A case is placed in the city of the institution it reached, a capital for a national office. Organisations are placed at their headquarters. Where many records share one city — %d of them sit on %s — they are spread a few kilometres apart around it so that each one can be clicked; the cluster marks the city, not an address. An organisation\'s branches are not drawn as dots around each capital, because that would invent geography; the countries it works in are listed on its own card.</p>' % (_topn, _topcity))
     a('<h2>Layer 5: channels, %d</h2><p>Each joins the places named in a record — a head office and the subsidiaries it moved money through, a command centre and the services it coordinated, a church and the parliament it lobbied — along the shortest path over the globe. It shows that something moved between the places, not the route it took.</p>' % len(routes))
     a('<h2>Patterns behind the scenes</h2><p>Each pattern is written from the cases and organisations above: it names the arrangement, gives the countries and the role each plays, draws the documented connections, counts the cases by decade, lists what is not proven, and closes with what it means for someone who has not followed all of it. The country cards carry the same reading for each country.</p><ul>' +
       ''.join('<li><b>%s</b> — %d countries, %d cases, %s–%s</li>' % (H.escape(x['title']), len(x['cmap']), x['ncases'], x['span'][0], x['span'][1]) for x in pats) + '</ul>')
-    a('<h2>The live wire</h2><p>A harvester in the maps repository reads Google News in eleven languages every six hours and keeps an item only if it names a tracked organisation, a public institution, and an act tying the two together. Headlines are leads, not findings; nothing in the wire enters the scores or the cases until it earns a forum and a citation.</p>')
+    a('<h2>The live wire</h2><p>The wire reads Google News in eleven languages every six hours and keeps an item only if it names a tracked organisation, a public institution, and an act tying the two together. Headlines are leads, not findings; nothing in the wire enters the scores or the cases until it earns a forum and a citation.</p>')
     a('<h2>The worldwide estimate: who infiltrates, and what they get into</h2>'
-      '<p>The percentages on the filter buttons estimate all infiltration worldwide today. No one has counted this, so they are a judgement, not a calculation, and they do not use this map\'s cases. Two AI estimates were made separately from the same evidence and general knowledge of the field, then averaged and rounded. They agreed on the two largest groups, and differed by up to 6 percentage points on any one figure. The ranges in the question-mark notes are judgement too.</p>'
+      '<p>The percentages on the filter buttons estimate all infiltration worldwide today. No one has counted this, so they are a judgement, not a calculation, and they do not use this map\'s cases. They rest on the evidence below and on what is known of the field as a whole, rounded, and any one figure could be out by several percentage points. The ranges in the question-mark notes are judgement too.</p>'
       '<p><b>What is counted:</b> each instance of an insider or institution serving an outside party, once, including low-level ones. That favours groups with many small contacts. Counted by power, foreign governments and companies come first, and heads of state and ministers are the main target.</p>'
       '<p><b>Biggest doubt:</b> almost all the evidence measures corruption, and much corruption has no outside party. If one-off bribes and kickbacks between companies were left out, organised crime could draw level with or pass companies, and police, customs and prisons would become the top target. If party patronage counted, political movements could double.</p>'
       '<ul><li><b>Companies:</b> bribes in public contracts are put at about <a href="https://blogs.worldbank.org/developmenttalk/reducing-corruption-public-procurement" target="_blank" rel="noopener">$880 billion a year</a>, using a conservative 8% of $11 trillion (an assumed rate). In the 1999 survey of 22 former communist countries, <a href="https://msuweb.montclair.edu/%7Elebelp/PSC643IntPolEcon/JonesStateCorruption.pdf" target="_blank" rel="noopener">11 had more than a quarter of firms</a> reporting a significant impact from bought laws and rules. Across 138 countries, <a href="https://www.ivey.uwo.ca/media/kjljj5cy/2024-report-to-the-nations.pdf" target="_blank" rel="noopener">48% of investigated company fraud cases</a> involved corruption, 79% in purchasing departments.</li>'
@@ -86,8 +87,8 @@ def about(data):
           'would make the figure a guess again.</p>')
         if nt:
             a('<p><b>Published cases: about %s per cent.</b> %s Six such counts are used. The share inside each runs from %s to %s per cent, '
-              'and the middle of them, %s per cent, is the figure shown. The lowest is Spain, whose cases are recorded in Spanish and which '
-              'the research rounds have barely reached; the highest is Italy, where the dissolution decrees have been worked through on purpose. '
+              'and the middle of them, %s per cent, is the figure shown. The lowest is Spain, whose cases are recorded in Spanish and few '
+              'of which are on the map; the highest is Italy, where the map holds most of the councils dissolved by decree. '
               'Counts of people rather than cases understate the map a little, because one case can cover a ring of several.</p>'
               % (nt.get('about'), H.escape(nt.get('what') or ''), round(nt.get('lo')), round(nt.get('hi')), round(nt.get('median'))))
             a('<table class="cov"><tr><th>National count</th><th>Total</th><th>On this map</th><th>Share</th></tr>')
@@ -102,24 +103,23 @@ def about(data):
                 a('<p class="mute">Left out of this figure: %s</p>' % H.escape(nt['left_out']))
         if mj:
             sp = mj.get('split') or {}
-            a('<p><b>Major cases: about %s per cent.</b> Other people have published %s lists that name the big cases one by one '
+            a('<p><b>Major cases: about %s per cent, and %s per cent of those on the lists below.</b> Other people have published %s lists that name the big cases one by one '
               '&mdash; the largest foreign-bribery settlements, the arms-trade case files, national settlement registers in France, '
-              'Brazil, the Netherlands, Germany and Switzerland, and Transparency International\'s own choice of the most famous scandals. '
-              'When each list was first checked, before any research was aimed at it, the map already held %s of their %s cases, %s per cent%s. '
-              'Research on those lists\' gaps has since taken the map to %s of the same %s, %s per cent. That higher share is true of those '
-              'lists and of nothing else: research aimed at a list fills that list, so it cannot say how much of the lists nobody has checked '
-              'the map holds. The first share can, which is why it is the one shown. Not counted: %s cases the publisher never named, so there '
-              'is nothing to match them to, and %s that were researched and found not to be infiltration, because no outside party was '
-              'shown inside an institution.</p>'
-              % (mj.get('about'), mj.get('lists'), mj.get('blind_on'), mj.get('blind_of'), mj.get('pct'),
+              'Brazil, the Netherlands, Germany and Switzerland, parliaments\' inquiries, national histories of corruption in a dozen languages, '
+              'and Transparency International\'s own choice of the most famous scandals. The map holds %s of the %s cases on those lists, %s per cent. '
+              'That share describes those lists only. The better guide to the major cases that no list here names is what each list showed when it was '
+              'first set against the map: %s of %s, %s per cent%s. That is the first figure. Not counted in either: %s cases the publisher never named, '
+              'so there is nothing to match them to, and %s that are not infiltration, because no outside party was shown inside an institution.</p>'
+              % (mj.get('about'), mj.get('pct_now'), mj.get('lists'), mj.get('on'), mj.get('tested'), mj.get('pct_now'),
+                 mj.get('blind_on'), mj.get('blind_of'), mj.get('pct'),
                  (' (%s per cent on American and British enforcement lists, %s per cent on lists from other countries)'
                   % (sp['anglo']['pct'], sp['other']['pct'])) if sp.get('anglo') and sp.get('other') else '',
-                 mj.get('on'), mj.get('tested'), mj.get('pct_now'), mj.get('unnamed'), mj.get('fails')))
+                 mj.get('unnamed'), mj.get('fails')))
             a('<p>The gap between the two figures is the shape of what is missing. A big case is prosecuted in several '
               'countries, written about for years and often listed by someone, so it is hard to miss. The published record below '
               'that level is much larger, mostly in the language of the court that heard it, and that is where the map is thin.</p>')
         if cov.get('registers'):
-            a('<p>Parts of the subject have been counted, though, by the body that dealt with them: a parliament counts the councils dissolved for mafia infiltration, a security agency counts the people it prosecuted for spying, an inquiry counts everyone it told prosecutors to charge. Each row below is one of those counts, with the total its publisher states and a link to the page it was read on. Beside it is the number of cases this map carries inside the same scope, worked out from the case file each time the map is built, and the share that makes.</p>')
+            a('<p>Parts of the subject have been counted, though, by the body that dealt with them: a parliament counts the councils dissolved for mafia infiltration, a security agency counts the people it prosecuted for spying, an inquiry counts everyone it told prosecutors to charge. Each row below is one of those counts, with the total its publisher states and a link to the page it was read on. Beside it is the number of cases this map carries inside the same scope, counted from the cases on the map, and the share that makes.</p>')
             a('<p class="warn">The share is not a score to drive up. Most of these registers count people, companies or decrees rather than episodes: Turkey dismissed 125,678 public servants by decree, and one case on this map covers the purge; Italy has dissolved 298 local administrations, and one case covers 402 of them. A low share can mean the map is thin there, or it can mean one case stands for the whole register. The scope and what each one counts are given so the two can be told apart. Nothing is calculated across the rows: a count of people and a count of enforcement actions do not add up to anything.</p>')
             a('<table class="cov"><tr><th>Counted by someone else</th><th>Their total</th><th>On this map</th><th>Share</th></tr>')
             for r in cov['registers']:
@@ -141,9 +141,9 @@ def about(data):
         for kind, head, intro in (
             ('case', 'Checked case by case against other people\'s lists',
              'A register counts things without naming them, so its share says nothing about which ones are missing. '
-             'Some published lists do name them, one by one. Every item on each list below was looked for in the case '
-             'file, and the item carries the title of the case that covers it or nothing at all. The check is run '
-             'again each time the map is built, so if a case is later dropped the share falls with it. What the map '
+             'Some published lists do name them, one by one. Every item on each list below was looked for on the '
+             'map, and the item carries the title of the case that covers it or nothing at all. If a case '
+             'leaves the map, the share falls with it. What the map '
              'does not cover is written out under each table, because that is the part worth reading.'),
             ('mech', 'Checked against published lists of the mechanisms',
              'Researchers have also set out the ways an outside party gets inside an institution, as numbered lists '
@@ -159,9 +159,9 @@ def about(data):
             for r in rows:
                 sub = H.escape(r.get('scope') or '')
                 if r.get('limits'):
-                    sub += ' Limits: %s' % H.escape(r['limits'])
+                    sub += ' Limits: %s' % H.escape(plain(r['limits']))
                 sub += ' Published by %s, read at %s.' % (H.escape(r.get('publisher') or 'the source linked'),
-                                                          H.escape(str(r.get('asof') or 'the date linked')))
+                                                          H.escape(plain(str(r.get('asof') or 'the date linked'))))
                 a('<tr><td><a href="%s" target="_blank" rel="noopener">%s</a><br><span class="mute">%s</span></td>'
                   '<td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
                   % (H.escape(r.get('url') or '#'), H.escape(r.get('name') or ''), sub,
@@ -204,19 +204,15 @@ def about(data):
                       % (len(ang), len(rows), at, ash,
                          'list is' if len(oth) == 1 else '%d lists are' % len(oth),
                          naming(oth), ot, osh))
-                    a('<p>That difference is the single most useful thing on this page. Earlier rounds of this map '
-                      'worked from the American and British lists, and the shares they produced read as near-complete. '
-                      'They were measuring the lists. When a round searched in Spanish, German, Portuguese and '
-                      'Japanese instead, it found cases as large as anything already here: Siemens had one case on '
-                      'this map, against a company that admitted 1.3 billion euros in off-book funds used for '
-                      'bribery, and now has twelve. A high share above means the map covers that list. It does not '
-                      'mean the map covers the subject.</p>')
-                    a('<p>What is left, in the order it can be worked: the items still missing from the lists above; '
-                      'then the enforcement records of countries that prosecute foreign bribery but publish in their '
-                      'own language, where the arms compendium is the only measurement available and suggests '
-                      'something close to half of what exists is not here yet; then the places where no court and no '
-                      'newspaper publishes at all. Countries shaded as estimates on the map have no qualifying case '
-                      'for that last reason, and searching harder does not reach them.</p>')
+                    a('<p>That difference is the most useful thing on this page. A high share on an American or British list '
+                      'means the map covers that list, not the subject. Lists in Spanish, German, Portuguese, Japanese, Korean and Arabic name '
+                      'cases as large as anything here: Siemens, which admitted 1.3 billion euros in off-book funds used for bribery, '
+                      'appears in twelve cases on this map.</p>')
+                    a('<p>What is missing, in three layers: the items still missing from the lists above; the enforcement '
+                      'records of countries that prosecute foreign bribery but publish in their own language, where the arms '
+                      'compendium suggests something close to half of what exists is not here; and places where no court and no '
+                      'newspaper publishes at all. Countries shaded as estimates on the map have no qualifying case for that last '
+                      'reason.</p>')
             for r in rows:
                 miss = r.get('miss') or []
                 gaps = [m for m in miss if not m.get('oos')]
@@ -227,6 +223,7 @@ def about(data):
                     note = (m.get('note') or '')
                     if m.get('oos'):
                         note = note.split(': ', 1)[-1] if ': ' in note else note
+                    note = plain(note)
                     if note:
                         s += ' <span class="mute">(%s)</span>' % H.escape(note)
                     return s
@@ -241,10 +238,10 @@ def about(data):
                     a('<p class="mute">Outside the test, and so not counted either way: %s</p>'
                       % '; '.join(lab(m) for m in outs))
                 if r.get('stale'):
-                    a('<p class="warn">%d item(s) on this list point at cases that are no longer in the file: %s. '
-                      'They count as not shown until a replacement is matched.</p>'
+                    a('<p class="warn">%d item(s) on this list point at cases no longer on the map: %s. '
+                      'They count as not shown.</p>'
                       % (len(r['stale']), '; '.join(H.escape(s) for s in r['stale'])))
-        a('<p>Nothing here will reach 100 per cent, and no version of this map should report that it has. These arrangements are built so that no register can be compiled. What is on the map is what surfaced — through a raid, a parliament that ordered the files handed over, a government that fell and opened the archive, an accountant who turned witness, a leak that landed at a newsroom — and was then written down somewhere a reader can check.</p>')
+        a('<p>Nothing here will reach 100 per cent. These arrangements are built so that no register can be compiled. What is on the map is what surfaced — through a raid, a parliament that ordered the files handed over, a government that fell and opened the archive, an accountant who turned witness, a leak that landed at a newsroom — and was then written down somewhere a reader can check.</p>')
 
     # ------------------------------------------------- where infiltration comes from
     sm = data.get('srcmeta') or {}

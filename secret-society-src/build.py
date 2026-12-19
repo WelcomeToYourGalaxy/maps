@@ -290,7 +290,7 @@ def global_summary(cases, field, cov, pats):
         'severe_n': len(severe), 'severe_weak': len(weak),
         'severe_share': pc(sum(1 for c in cases if key(c['c']) in severe)),
         'us': by_c.get('United States', 0), 'it': by_c.get('Italy', 0), 'ro': by_c.get('Romania', 0),
-        'major_about': mj.get('about', '?'), 'nat_about': nt.get('about', '?'),
+        'major_about': mj.get('about', '?'), 'major_now': mj.get('pct_now', '?'), 'nat_about': nt.get('about', '?'),
     }
     fill = lambda t: re.sub(r'\{(\w+)\}', lambda m: str(v[m.group(1)]), t)
     titles = {p['id']: p['title'] for p in pats}
