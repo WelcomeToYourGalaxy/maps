@@ -96,91 +96,82 @@ def main():
        "jurisdiction the union statutes exclude."),
       ("Corruption cases", cc["places"], N,
        "of the 192 hold a documented case",
-       "A second figure matters here: %d of those are COLOURED on the map, because %d hold nothing "
-       "but cleared cases — acquitted, dismissed, withdrawn or closed — which the layer does not "
-       "count." % (cc_live, cc["places"] - cc_live)),
+       "%d of those are coloured on the map. The other %d hold nothing but cleared cases — "
+       "acquitted, dismissed, withdrawn or closed — which the layer does not count."
+       % (cc_live, cc["places"] - cc_live)),
       ("Officials moving to or from private finance", snap["Revolving door"]["places"], N,
        "of the 192 places with a central bank",
-       "20 remain. Several publish board biographies that name no employer, so no number of "
-       "further passes converts them; those are recorded as closed veins rather than gaps."),
+       "20 remain. Several of those banks publish board biographies that give a job title and "
+       "name no employer, so there is no public record of where their officials came from."),
       ("Banknote printers", snap["Banknote printers"]["places"], N,
        "of the 192 places with a central bank",
        "A place that prints its own notes is recorded as doing so. The remainder are banks that "
        "name no printer in any document found. In the euro area the gap has one shape: the ECB "
        "publishes which national bank commissions which denomination but never who prints it, and "
        "the banks' own reports say only that they take part in production at Eurosystem level. The "
-       "EU procurement journal does name winners, and across the whole euro area it yields exactly "
-       "one banknote award with named printers, the Dutch one, filed at round 77."),
+       "EU procurement journal does name the winners of public contracts, and across the whole "
+       "euro area it names printers for exactly one banknote award, the Dutch one."),
       ("Gold custodians", gold_known, gold_den,
        "of the %d places that hold any gold" % gold_den,
-       ("This row is NOT measured against every place: %d places hold no gold at all and so can "
-        "hold none in custody. The figure shown answers 'do we know where this gold is, or know "
-        "that we are not being told' — %d places name a custodian or say the gold is in their own "
-        "vault, and %d more state in their own audited accounts that it is abroad and name no "
-        "institution. Custodian identity has to come from the depositor's accounts: the Bank of "
-        "England, the Banque de France and the New York Fed all decline to name their central bank "
-        "customers. Of the places still absent, about two thirds had their statements read and "
-        "those statements disclose no location at all, so this row is near the ceiling of what the "
-        "audited-accounts method can reach. Two of the six were added at round 77, one of them by "
-        "reclassifying a place whose statements had already been read line by line: they itemise "
-        "gold at foreign refineries and in accounts at foreign banks and name neither."
+       ("This row is not measured against every place: %d places hold no gold at all and so can "
+        "hold none in custody. The figure covers the places where the answer is known one way or "
+        "the other — %d name a custodian or say the gold is in their own vault, and %d more state "
+        "in their own audited accounts that it is abroad without naming the institution. Who holds "
+        "the gold can only come from the owner's own accounts: the Bank of England, the Banque de "
+        "France and the New York Fed all decline to name their central bank customers. Most of the "
+        "places still absent publish statements that give no location at all."
         % (gold_none, gold_have, gold_abroad))),
       ("Swap lines", snap["Swap lines"]["places"], N,
        "of the 192, but see the note",
-       "COUNT THE PROVIDERS, NOT THE PLACES. A swap line needs a willing provider and the "
-       "providers are few: of the records here, 85 are the People's Bank of China, 86 the Federal "
-       "Reserve, 70 Japan, 16 the ECB and 14 the Bank of Korea. So 192 is not this row's universe "
-       "any more than it was the shareholders' row's. The honest measure is whether the providers' "
-       "own published lists have been exhausted, and for five of them they now have been: the "
-       "PBoC's current table of 32 counterparties is entirely filed, the Federal Reserve's "
-       "standing, NAFA and FIMA arrangements and its whole 1962-1998 reciprocal network are "
-       "filed, and so are the ECB's published list, the Bank of Korea's own table of nine "
-       "bilateral counterparties, and the Swiss National Bank's. The Bank of England and the "
-       "Reserve Bank of Australia are the supply side still to enumerate. Lapsed lines are kept "
-       "and marked, because when a line ended is as telling as that it existed: the PBoC table is "
-       "dated, so eleven counterparties absent from it are now marked lapsed rather than left at "
-       "an unknown status, and Serbia, also absent, was checked separately and stays active "
-       "because the re-signing of its line post-dates the table."),
+       "This percentage is the weakest of the nine, because a swap line needs a country willing "
+       "to provide one and few countries do: of the lines here, 86 come from the Federal Reserve, "
+       "85 from the People's Bank of China, 70 from Japan, 16 from the ECB and 14 from the Bank of "
+       "Korea. A country with no line is usually a country nobody offered one to. The better "
+       "question is whether the providers' own published lists are all here, and for five of them "
+       "they are: the People's Bank of China's current table of 32 counterparties, the Federal "
+       "Reserve's standing, NAFA and FIMA arrangements and its whole 1962-1998 reciprocal network, "
+       "the ECB's published list, the Bank of Korea's table of nine, and the Swiss National "
+       "Bank's. The Bank of England and the Reserve Bank of Australia are the two providers whose "
+       "lists are not yet complete here. Lines that have lapsed are kept and marked as lapsed, "
+       "because when a line ended is as telling as that it existed."),
       ("Outside reserve managers", mgr_known or snap["Outside reserve managers"]["places"], mgr_den or N,
        ("of an estimated %d central banks that use an external manager" % mgr_den) if mgr_den
        else "of the 192, but see the note",
-       ("THE DENOMINATOR HERE IS AN ESTIMATE, NOT A ROSTER, and that is as good as this row gets. "
-        "The World Bank's RAMP survey is the only global census of reserve-management practice and "
-        "is anonymised by design — 'Survey results are presented in an aggregate format to "
-        "preserve anonymity' — so no list of which banks use external managers exists or can. What "
-        "it does give is the share, stable across four editions since 2019: almost three-quarters "
-        "of central banks employ external managers, which puts the universe near 144 rather than "
-        "192. Two cautions. From the banks' own side fewer than a quarter disclose anything about "
-        "an external management programme, so most places still absent are ones no document will "
-        "name. Round 77 also took Norway's 103 external managers of the Government Pension Fund "
-        "Global off this row and onto a relation of their own: they were half of it, all from one "
-        "published mandate list, and a sovereign wealth fund is not foreign exchange reserves. "
-        "The figure shown counts two different things, kept apart in the data and added here the "
-        "way the gold row adds its own: %d places name a manager, and %d more state in their own "
-        "published source that outside parties run part of the reserves and do not say who. "
-        % (snap["Outside reserve managers"]["places"], mgr_undisclosed) +
-        "What is left here is 104 ties at 40 firms, and the row now means one thing."
+       ("The denominator here is an estimate rather than a list of named banks, and no better one "
+        "exists. The World Bank's RAMP survey is the only global count of how central banks manage "
+        "their reserves, and it is anonymous by design — results are published only in aggregate — "
+        "so no list of which banks use outside managers is available anywhere. What the survey does "
+        "give is the proportion, steady across four editions since 2019: nearly three-quarters of "
+        "central banks use outside managers, which puts the number near 144 rather than 192. Fewer "
+        "than a quarter of banks say anything in public about such an arrangement, so most of the "
+        "places still missing are ones no document names. The figure counts two things: %d places "
+        "name a manager, and %d more state in their own published source that outsiders run part of "
+        "the reserves without saying who. It covers reserves only. Norway's 103 managers of the "
+        "Government Pension Fund Global sit on a tie of their own, because a sovereign wealth fund "
+        "is not foreign exchange reserves."
+        % (snap["Outside reserve managers"]["places"], mgr_undisclosed)
         ) if mgr_den else
-       ("THIS ROW HAS NO HONEST DENOMINATOR. No list exists anywhere of which central banks hire "
-        "outside managers, so the percentage cannot be read as coverage of a known universe.")),
+       ("There is no honest denominator for this row. No list exists anywhere of which central "
+        "banks hire outside managers, so this percentage cannot be read as coverage.")),
       ("Named shareholders", sh_places, elig or N,
        ("of the %d central banks that have any non-state shareholder" % elig) if elig
        else "of the 192, but see the note",
-       ("COMPLETE, and the denominator is the point. Almost every central bank is wholly owned by "
-        "its own state or has no share capital at all, so measuring this row against all 192 "
-        "places measures something that cannot exist. Against the banks that CAN have an outside "
-        "shareholder it is %d of %d. The list comes from BIS Papers No 71, which names the Federal "
-        "Reserve plus Belgium, Greece, Italy, Japan, South Africa, Switzerland and Turkey, and "
-        "from the only academic survey of the subject, which gives the same eight and corrects two "
-        "earlier lists that wrongly included Austria and Pakistan. San Marino is a ninth that "
-        "neither covers. Fifteen further banks were checked and found state-only. What is thin "
-        "here is not coverage but freshness: seven registers are dated 2025 or 2026, while the "
-        "United States rests on a 2018 release obtained by freedom-of-information request, the "
-        "Federal Reserve not publishing holder-level registers at all."
+       ("The denominator is the point here. Almost every central bank is owned outright by its own "
+        "state or has no share capital at all, so measuring this row against all 192 places would "
+        "measure something that cannot exist. Against the banks that can have an outside "
+        "shareholder it is %d of %d. That list comes from BIS Papers No 71, which names the "
+        "Federal Reserve plus Belgium, Greece, Italy, Japan, South Africa, Switzerland and Turkey, "
+        "and from the only academic survey of the subject, which gives the same eight and corrects "
+        "two earlier lists that wrongly included Austria and Pakistan. San Marino is a ninth that "
+        "neither covers. Fifteen other central banks have state-only capital. What is thin here is "
+        "not coverage but age: seven of the registers are dated 2025 or 2026, while the United "
+        "States rests on a 2018 release obtained under freedom of information, the Federal Reserve "
+        "not publishing holder-level registers at all."
         % (sh_places, elig)) if elig else
-       ("READ THIS ONE DIFFERENTLY. Almost every central bank is wholly owned by its own state and "
-        "can never have a private shareholder, so dividing by 192 measures nothing. The "
-        "denominator has not been established; until it is, no percentage here is coverage.")),
+       ("This row reads differently from the others. Almost every central bank is owned outright "
+        "by its own state and can never have a private shareholder, so dividing by 192 would "
+        "measure nothing. Until that smaller group is established, no percentage here is "
+        "coverage.")),
     ]
 
     css = """
