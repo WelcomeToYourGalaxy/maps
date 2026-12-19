@@ -92,7 +92,7 @@ const HARM_BANDS = ["6–7", "8–9", "10", "11–12", "13", "14–15"];
 const allSec = () => new Set(SECT.map((_, i) => i));
 const S = { sec: allSec(), src: new Set(SRCK), cc: "", q: "", ops: false, grp: false, harm: new Set([-1, 0, 1, 2, 3, 4, 5]), tier: new Set([0, 1, 2, 3, 4, 5]), act: new Set([1, 0]),
   dv: false, lb: false, dt: false, ps: false, ro: false, sub: -1, sort: "nC", colour: "sector", size: "equal",
-  ess: "", precise: false, shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
+  ess: "", precise: false, shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, hideSolid: false, hideRing: false, facHide: new Set(), own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
 const SUBOP = [WSUBS.indexOf("Private Prison Operator"), WSUBS.indexOf("Immigration Detention Operator")].filter((i) => i >= 0);
 const WSI = (re) => WSUBS.map((s, i) => re.test(s) ? i : -1).filter((i) => i >= 0);
 const SUB_CALL = WSI(/^(Prison Communications|Tablets|Telecom Surveillance)/), SUB_MONEY = WSI(/^(Cash & Release Cards|Money Transfers|Agency Payment Processing|Commissary)$/), SUB_IMM = WSI(/^Immigration Detention Operator$/);
@@ -106,6 +106,8 @@ const ESSAY_F = {
 function pass(r) {
   if (S.ess && ESSAY_F[S.ess] && !ESSAY_F[S.ess](r)) return false;
   if (S.precise && r.ring) return false;
+  if (S.hideRing && r.ring) return false;
+  if (S.hideSolid && !r.ring) return false;
   if (!r.sec.some((s) => S.sec.has(s))) return false;
   if (!r.s.some((s) => S.src.has(s))) return false;
   if (S.cc && r.cc !== S.cc) return false;
@@ -195,7 +197,7 @@ function paint() {
   const f = SHOWN.map((r) => ({ type: "Feature", properties: { k: r.k, c: colOf(r), r: radOf(r), p: r.ring ? 0 : 1, a: r.ac ? 1 : 0 }, geometry: { type: "Point", coordinates: [r.x, r.y] } }));
   f.sort((a, b) => a.properties.r - b.properties.r);
   map.getSource("co").setData(FC(f));
-  map.getSource("fac").setData(FC(S.showFac && S.src.has("OP") ? FAC.map((x) => ({ type: "Feature", properties: { k: x.id, c: facCol(x) }, geometry: { type: "Point", coordinates: [x.x, x.y] } })) : []));
+  map.getSource("fac").setData(FC(S.showFac && S.src.has("OP") ? FAC.filter((x) => !S.facHide.has(x.k)).map((x) => ({ type: "Feature", properties: { k: x.id, c: facCol(x) }, geometry: { type: "Point", coordinates: [x.x, x.y] } })) : []));
   map.setPaintProperty("co", "circle-stroke-color", STROKE()); addDia(); map.setPaintProperty("fac-in", "icon-color", P.dot);
   map.setPaintProperty("sel-ring", "circle-stroke-color", P.ln); map.setPaintProperty("buy", "circle-color", P.ln); map.setPaintProperty("buy", "circle-stroke-color", P.dot);
   ["cty-fill", "us-fill"].forEach((id) => { map.setPaintProperty(id, "fill-color", SHADE_EXPR()); map.setLayoutProperty(id, "visibility", S.shade ? "visible" : "none"); });
@@ -227,7 +229,7 @@ function drawLines() {
   const pt = (r) => [r.x, r.y];
   if (S.allOwn) R.forEach((r) => { if (!r.w || !vis.has(r.k)) return; ((r.w.pa || []).concat(r.w.iv || [])).forEach((x) => { if (x[0] >= 0 && vis.has(x[0])) add(pt(r), pt(R[x[0]]), false, Math.min(r.k, x[0]) + "|" + Math.max(r.k, x[0])); }); });
   if (S.grpLines) Object.values(GRP).forEach((ks) => { const v = ks.filter((k) => vis.has(k)); for (let i = 1; i < v.length; i++) add(pt(R[v[0]]), pt(R[v[i]]), S.sel != null && (v[0] === S.sel || v[i] === S.sel)); });
-  if (S.facLines && S.showFac && S.src.has("OP")) FAC.forEach((x) => x.ck.forEach((k) => { if (k >= 0 && vis.has(k)) add(pt(R[k]), [x.x, x.y], S.sel === k || S.selF === x.id); }));
+  if (S.facLines && S.showFac && S.src.has("OP")) FAC.forEach((x) => !S.facHide.has(x.k) && x.ck.forEach((k) => { if (k >= 0 && vis.has(k)) add(pt(R[k]), [x.x, x.y], S.sel === k || S.selF === x.id); }));
   if (S.sel != null) {
     const r = R[S.sel];
     if (S.own) ownLinks(r).forEach((j) => add(pt(r), pt(R[j]), true, "s" + j));
@@ -277,7 +279,7 @@ const VIEWS = [
   ["Political spending", () => { S.ps = true; }], ["Investors", () => { S.sec = new Set([15]); }],
   ["Healthcare", () => { S.sec = new Set([1]); }], ["Food", () => { S.sec = new Set([0]); }], ["Technology & Telecom", () => { S.sec = new Set([4]); }],
 ];
-function resetF() { S.ess = ""; S.precise = false; S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
+function resetF() { S.ess = ""; S.precise = false; S.hideSolid = false; S.hideRing = false; S.facHide = new Set(); S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
 let SUBSNAP = null;
 const snap = () => ({ ess: S.ess, precise: S.precise, sec: new Set(S.sec), src: new Set(S.src), cc: S.cc, q: S.q, ops: S.ops, grp: S.grp, harm: new Set(S.harm), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, sub: S.sub });
 function buildKey() {
@@ -385,8 +387,8 @@ function buildTr() {
 }
 function buildLeg() {
   const where = '<div class="psec" style="margin-top:0">Where the dot sits</div>' +
-    '<div class="li"><span class="sw" style="background:' + secSw(3) + '"></span>Solid: at its address, postcode or town<span class="n">' + fmt(R.length - TOT.rings) + "</span></div>" +
-    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(3) + '"></span>Ring: no address found<span class="n">' + fmt(TOT.rings) + "</span></div>" +
+    '<div class="li' + (S.hideSolid ? " off" : "") + '" data-lwhere="solid"><span class="sw" style="background:' + secSw(3) + '"></span>Solid: at its address, postcode or town<span class="n">' + fmt(R.length - TOT.rings) + "</span></div>" +
+    '<div class="li' + (S.hideRing ? " off" : "") + '" data-lwhere="ring"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(3) + '"></span>Ring: no address found<span class="n">' + fmt(TOT.rings) + "</span></div>" +
     '<p class="mute" style="font-size:11.2px;margin:6px 0 10px;line-height:1.45">Rings are spread across their U.S. state or their country for counting; a ring is not an address. Worth Rises records only the state of each U.S. headquarters, so addresses for ' + fmt(TOT.wrAd) + " of its " + fmt(TOT.wr) + " companies were gathered from their websites, SEC filings and corrections. " + fmt(TOT.caRings) + " of the " + fmt(TOT.ca) + " Canadian companies have no address in the records either. Facilities sit at their town.</p>";
   let h = where;
   const li = (on, data, sw, label, n, tipTxt) => '<div class="li' + (on ? "" : " off") + '" ' + data + (tipTxt ? ' data-tip="' + esc(tipTxt) + '"' : "") + '><span class="sw" style="background:' + sw + '"></span>' + esc(label) + '<span class="n">' + fmt(n) + "</span></div>";
@@ -395,8 +397,8 @@ function buildLeg() {
   else if (S.colour === "harm") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: Worth Rises\' harm score, 3 to 15 (U.S. database only).</div>' + li(S.harm.has(-1), 'data-lharm="-1"', harmCol(0, 1), "Not scored", TOT.harm[0]) + HARM_BANDS.map((b, i) => li(S.harm.has(i), 'data-lharm="' + i + '"', harmCol([7, 9, 10, 12, 13, 15][i], 1), b + (i >= 3 ? " · divestment target" : ""), TOT.harm[i + 1])).join("");
   else h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: who owns the company (U.S. database only).</div>' + TIER.map((t, i) => li(S.tier.has(i), 'data-ltier="' + i + '"', tierCol(i, 1), t[0], TOT.tier[i], (t[1] ? t[1] + ": " : "") + t[2])).join("");
   h += '<div class="psec" style="margin-top:10px">Diamonds: privately run facilities</div>' +
-    '<div class="li">' + DIA(facCol({ k: "prison" })) + 'Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
-    '<div class="li">' + DIA(facCol({ k: "immigration" })) + 'Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
+    '<div class="li' + (S.facHide.has("prison") ? " off" : "") + '" data-lfac="prison">' + DIA(facCol({ k: "prison" })) + 'Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
+    '<div class="li' + (S.facHide.has("immigration") ? " off" : "") + '" data-lfac="immigration">' + DIA(facCol({ k: "immigration" })) + 'Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
   if (S.size !== "equal") {
     const sz = S.size === "contracts" ? [[1, "1"], [10, "10"], [100, "100"], [1000, "1,000"]] : [[10, "$10M"], [1000, "$1B"], [100000, "$100B"]];
     const rr = (v) => S.size === "contracts" ? 2.1 + 1.45 * Math.log10(1 + v) : 2.4 + 1.25 * Math.log10(1 + v);
@@ -413,6 +415,8 @@ function buildLeg() {
     '<label class="chk" data-tip="Joins companies that belong to the same multinational group, such as the Sodexo or Serco companies in different countries."><input type="checkbox" id="grpChk"' + (S.grpLines ? " checked" : "") + "> Lines within multinational groups</label>" +
     '<label class="chk" data-tip="When a company box is open, lines run to the prison services that bought from it, each marked by a small pale dot at its town."><input type="checkbox" id="buyChk"' + (S.buyLines ? " checked" : "") + "> Lines to the open company's buyers</label>";
   $("#legBody").innerHTML = h;
+  document.querySelectorAll("[data-lwhere]").forEach((e) => e.onclick = () => { if (e.dataset.lwhere === "solid") S.hideSolid = !S.hideSolid; else S.hideRing = !S.hideRing; apply(); buildLeg(); });
+  document.querySelectorAll("[data-lfac]").forEach((e) => e.onclick = () => { tg(S.facHide, e.dataset.lfac); paint(); buildLeg(); });
   document.querySelectorAll("[data-lsec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.lsec); apply(); });
   document.querySelectorAll("[data-lsrc]").forEach((e) => e.onclick = () => { tg(S.src, e.dataset.lsrc); apply(); });
   document.querySelectorAll("[data-lharm]").forEach((e) => e.onclick = () => { tg(S.harm, +e.dataset.lharm); apply(); });
