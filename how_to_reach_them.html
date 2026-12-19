@@ -4336,7 +4336,10 @@ const NOTOFF_ALL = [
   /\bsecretariat of the president of ukraine\b/i,
   /* an account of a system, not a body: "Judicial system of Ukraine",
      described on Wikidata as an overview of the country's courts */
-  /^(the )?(judicial|legal|court|political|electoral) system of\b/i
+  /^(the )?(judicial|legal|court|political|electoral) system of\b/i,
+  /* a category of service members, not an office: "Uniformed service of
+     the United States" sat among its agencies */
+  /^uniformed services? of\b/i
 ];
 /* dropped only when the title is a post (a role in front), so that the
    Croatian National Bank and the Security and Intelligence Agency stay as
@@ -4366,6 +4369,11 @@ const RX_MEDIA_D = /\b(online (publication|newspaper|magazine|media)|news (websi
    country's own judiciary, and so does the District of Columbia. */
 const RX_SUBNAT = /\b(?:[Cc]ounty|[Cc]ity|[Mm]unicipality|[Tt]own|[Vv]illage|[Cc]ommune|[Oo]blast|[Rr]aion|[Pp]arish|[Bb]orough)\s+of\s+(?:the\s+)?[A-Z\u00C0-\u017F]|\b[A-Z\u00C0-\u017F][\w'\u2019-]+(?:[ -][A-Z\u00C0-\u017F][\w'\u2019-]+){0,2}\s+County\b/;
 const RX_SUBNAT_KEEP = /\b(court|tribunal|judicia|district of columbia|counties)\b/i;
+function subnatBody(label){ const t=String(label||''); return RX_SUBNAT.test(t) && !RX_SUBNAT_KEEP.test(t); }
+/* a private or voluntary organisation, by its own description: the
+   American National Standards Institute sat among the United States'
+   agencies */
+const RX_PRIVATE_D = /\b(non-?profit|not-for-profit|non-?governmental|private (company|organi[sz]ation|association|foundation)|trade association|professional association|charity|charitable organi[sz]ation)\b/i;
 function classifyRows(core, items, opts){
   const national = !!(opts && opts.national);
   const out={leg:[],exec:[],jud:[],ag:[],other:[]}, byId={}, all=[];
@@ -4405,11 +4413,12 @@ function classifyRows(core, items, opts){
     if(isDefunct(m.row.itemDescription && m.row.itemDescription.value, m.classes)) return;
     if(RX_DIPLO.test(label+' '+cls)) return;
     if(notAnOffice(label)) return;
-    if(national && RX_SUBNAT.test(label) && !RX_SUBNAT_KEEP.test(label)) return;
+    if(national && subnatBody(label)) return;
     {
       const d0=(m.row.itemDescription && m.row.itemDescription.value) || '';
       if(RX_MEDIA_D.test(d0) && !/\b(ministry|department|agency|commission|authority|council|regulator)\b/i.test(d0+' '+label)) return;
       if(/^(an )?overview of\b/i.test(d0)) return;
+      if(RX_PRIVATE_D.test(d0) && !/\b(government|public|state|federal|statutory) (agency|body|authority|corporation)\b/i.test(d0)) return;
     }
     /* records are not offices, and this map is about offices */
     /* records, not offices. Tested on the label as well as the class,
@@ -4884,8 +4893,15 @@ function lawContacts(q){
 function lawOffices(){
   const out={};
   if(!lawCountry()) { LAWOFF=out; return out; }
+  const rules=STACK.map((st,i)=>lawRuleFor(i));
   STACK.forEach((st,i)=>{
-    const r=lawRuleFor(i); if(!r) return;
+    const r=rules[i]; if(!r) return;
+    /* A level can only be above the place if it is a different kind of
+       unit. Where the boundary files name a region after its main city
+       (Ladenburg sat under "Karlsruhe", resolved to the city), the city
+       matched the same municipal rule as the town below it, and the town
+       was given a second municipal council. */
+    if(rules.slice(i+1).some(x=>x===r)) return;
     const offs=lawLevelOffices(i); if(offs===null) return;
     const hasLeg=offs.some(o=>/^leg\//.test(o.kind||''));
     const hasHead=offs.some(o=>o.kind==='exec/head');
@@ -9725,6 +9741,12 @@ async function enterPlace(i){
   /* the same place twice in a row, or the searched place itself above
      its own page, is one level */
   STACK=STACK.filter((st,i)=>!(i>0 && st.q && (st.q===wd || (STACK[i-1] && STACK[i-1].q===st.q))));
+  /* An unresolved level named for the place itself ("City of Zagreb"
+     above "Grad Zagreb" above Zagreb) is the same place seen twice in the
+     boundary files; it has no record and no offices of its own. */
+  { const core=x=>normExact(String(x||'').replace(/^(city|town|municipality|grad|ville|ciudad|cidade|citt\u00e0|stadt) (of |de |di |da )?/i,'').replace(/\b(city|town|municipality)$/i,''));
+    const names=new Set(STACK.filter(st=>st.q).map(st=>core(st.label)).concat([core(name)]));
+    STACK=STACK.filter((st,i)=>i===0 || st.q || !names.has(core(st.label))); }
   STACK.forEach((st,i)=>{ st.level=i; });
   /* then the place itself, as the deepest level */
   const top=STACK[STACK.length-1];
@@ -9753,6 +9775,10 @@ async function enterPlace(i){
 
 /* ---------- resolving a drawn unit to a Wikidata entity ---------- */
 const normName = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+  /* Round forty-one: "City of Ballarat" is the council area a boundary
+     file calls "Ballarat"; without this the name matched a cadastral
+     parish of the same name instead */
+  .replace(/^(the )?(city|shire|town|municipality|borough|county|district|region|rural city|municipal district|regional municipality|township) of /,'')
   .replace(/\b(county|parish|borough|district|province|region|state|city|municipality|prefecture|department|governorate|oblast|canton|voivodeship)\b/g,'')
   .replace(/[^a-z0-9]/g,'');
 const normExact = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
@@ -9786,7 +9812,12 @@ async function resolveUnitIn(nm, countryQ, want, parentQ){
       let best=null, bestS=9;
       for(const r of subs){ const l=(r.dLabel&&r.dLabel.value)||'';
         if(!t || normName(l)!==t) continue;
-        const sc = normExact(l)===normExact(nm) ? 0 : lvw(l)===lvw(nm) ? 1 : !lvw(l) ? 2 : 3;
+        /* at the district level a name that says it is a district or a
+           county wins: Maharashtra lists both Nashik the city and Nashik
+           district, and the boundary called "Nashik" is the district */
+        const sc = want===WANT_DISTRICT
+          ? (WANT_DISTRICT.test(l) ? 0 : normExact(l)===normExact(nm) ? 1 : 2)
+          : (normExact(l)===normExact(nm) ? 0 : lvw(l)===lvw(nm) ? 1 : !lvw(l) ? 2 : 3);
         if(sc<bestS){ best={id:qid(r.d.value), label:l, types:[]}; bestS=sc; }
       }
       if(best) return best;
@@ -11361,7 +11392,7 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
     const ks=new Set(p.h.map(x=>whose[x[1]]));
     if(ks.size===1 && !ks.has(undefined)){ put([...ks][0],p); return; }
     const par=parentOf(p);
-    if(par && !notAnOffice(p.l) && !(p.o && notAnOffice(p.o))){
+    if(par && !notAnOffice(p.l) && !(p.o && notAnOffice(p.o)) && !(lv===0 && subnatBody(p.o || p.l))){
       const nm=p.o || p.l, ok=par+':PS:'+(holdKey(nm)||nm).slice(0,90);
       if(!T[ok]){ add(ok,{t:'body', br:T[par].br||'exe', l:nm, s:0, hp:1, law:false}); link(par,ok); }
       put(ok,p); return;
@@ -11372,6 +11403,7 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
        is always kept; one the source also marks as a minister stays a
        minister. */
     if(notAnOffice(p.l) || (p.o && notAnOffice(p.o))) return;
+    if(lv===0 && subnatBody(p.o || p.l)) return;
     const r=classifyOffice(p.o || p.l, []);
     let kd=govNationalKind(r.br+'/'+r.k, p.o || p.l, lv);
     if(p.hd && kd!=='exec/minister') kd='exec/head';
@@ -11601,7 +11633,7 @@ function govFromFile(T, add, link, top, pre, d, lv){
   const N=d.n||{};
   /* a body that is not an office of this government (notAnOffice) is
      not drawn; anything under it hangs on its branch instead */
-  Object.keys(N).forEach(q=>{ if(notAnOffice(N[q].l)) delete N[q]; });
+  Object.keys(N).forEach(q=>{ if(notAnOffice(N[q].l) || (lv===0 && subnatBody(N[q].l))) delete N[q]; });
   Object.keys(N).forEach(q=>{ const e=N[q];
     add(pre+'N:'+q,{t:'body', br:e.b, l:e.l, q:q, d:e.d||'', w:e.w||'', s:e.s||0, a:e.a||[], u:!!e.u, c:e.c||null, src:e.src||'',
       sub:e.on||''});
