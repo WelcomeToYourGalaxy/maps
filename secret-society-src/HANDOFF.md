@@ -15,6 +15,70 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 18 December 2026, night — round 43: ten regions, 15 lists blind, 78 records, 4 held-out lists
+
+**Blind share: 223 of 378, 59%** (was 189 of 267, 71%). US/UK lists 80%; all others **49%**. `pct_now` 86%.
+Map 4,469 cases. Commits: 5830ecc (held-out lists chosen before research), 0d7b3f0 (15 lists' `first` written
+before any round-43 record merged), f40520b (records merged, gaps linked), then this handoff.
+
+**What was done.** Ten research agents, one region each (Korea, Southeast Asia, South Asia, France, Italy,
+Iberia/Greece/Turkey/Cyprus, Latin America 1945–2005, East/Southern Africa, West/Central/North Africa, Cold War
+espionage outside the US/UK). Each found one or two published lists (mostly non-English, many pre-1990), wrote a
+blind check from the list and the map only (`work/r43/<scope>/blind.json`), then wrote the gaps and other major cases.
+A separate agent audited every miss against cases.json: 2 borderline possible false misses (both France, left as
+misses), nothing else. Six checkers read all 82 records against sources (CHECK_R43.md): 4 dropped (Jain diaries:
+no body named; Westinghouse/Disini: fixer, no official; Siam Indica: no money or placement shown, figures not in
+source; Funkwerk/Sonatrach: held back, claims beyond the url unverified when the search budget ran out), roughly
+60 fixes applied by reading, and claims no checker could open were cut rather than kept. 78 merged.
+New tool: `foldblind.py` (folds blind files into coverage.json, checks every `case` title against the live file).
+
+**15 lists added blind (first.map = 4391):** News Tomato on the prosecutors' central investigation department
+(1 of 12), MerahPutih's five New Order cases (0 of 3), SAYS on Malaysia before 1MDB (0 of 1), Outlook's
+"Scamstory" 1947–96 (1 of 18), Larousse 1995 on French corruption (0 of 6), English Wikipedia French scandals
+(1 of 3), Italian Wikipedia category (5 of 15), Maldita's Spanish ranking (3 of 16), Semana's Colombian atlas
+1953–90 (0 of 7), Gazeta do Povo's history of Brazilian corruption (2 of 5), ISS on apartheid grand corruption
+(3 of 8), New Vision on Uganda (0 of 2), Al-Ahram Gate on Egypt's Administrative Control Authority (0 of 5), The Sun
+on Nigeria (2 of 3), DW's German spy cases (5 of 7). After research, **22 items were found to fail** and are now
+`out: fails` with the reason (as HS 30 was), which lowers the denominator, not `first.on`. 34 gaps are linked to
+new records.
+
+**Held-out check (the only way the headline can rise).** Four lists were chosen and committed before research
+(`data/holdout.json`), kept from the agents, and checked blind after the merge: Americas Quarterly on Latin
+America (6 of 7), Quah's six Asian countries (3 of 4), GhanaWeb's 17 Ghana scandals (2 of 6), Pindula's Zimbabwe
+list (0 of 5). **11 of 22, 50%.** Only one hit (Teh Cheang Wan) came from this round's research. Read it plainly:
+a round of ~80 cases spread across ten regions barely moves coverage of the next unseen list, because each region
+holds far more major cases than a round writes.
+
+**What this means for the goal (owner, 18 Dec: 100% or close within rounds 42–46).** Not reachable at this
+rate. Each new non-English list finds the map holding about half its qualifying cases; three more rounds of ~80
+would add perhaps 240 cases against a gap of several hundred per region. Options to put to the owner: (1) keep
+the cap and report the figure honestly at round 46; (2) narrow the claim to regions worked deeply (go one region at
+a time, 80 cases each, and test with a held-out list from that region); (3) accept `pct_now` as the shown figure
+with the blind share beside it. Do not change the method to raise the number.
+
+**Calls the owner may want to make.** (a) Joint fraud by an outside party with state-bank officers and no payment
+shown: Harshad Mehta/NHB and Sathyam/Indian Bank were kept, Siam Indica/commerce ministry was dropped (partly on
+sources). A ruling would make these consistent. (b) Moritomo and Kake (Japan) were marked `fails` on the Quah list
+for favouritism with no payment, consistent with the removed Rafale record. (c) Tapie's arbitrator coded
+`bk: court, tgt: gov`.
+
+**Patterns:** all 78 placed by hand (`case_titles`): kickbacks, state-firm buyers, bought-off checks, Soviet-bloc
+agents in the West, foreign state nets (Western agents inside Eastern bodies; the SA agent in Zimbabwe's CIO),
+crime inside companies, creditors (Firestone loan, Liberia 1926). Montesinos's TV payments left as a deliberate
+orphan. 7 orphans, all reviewed.
+
+**Not done:** country writeups for the ~30 countries that gained records (Korea, India, France, Italy, Spain,
+Colombia, Singapore, Egypt and South Africa first). Leads are in `/home/claude/work/r43/<scope>/leads.txt`
+(session-local; the main ones): Collor/PC Farias (CPMI chapter on CEME), Ericsson/Telecom Colombia, GE/RFFSA,
+Banco Latino, RECADI, Yabrán, Raúl Salinas; Nóos, Fabra, Palma Arena, Lezo, Formula 1; HDW, Jeep, ABB Loco;
+Chohung Bank, Lee Chul-hee; Bapindo; Masterbond, Tanzania EPA, Malawi Cashgate; Sacramento Union purchase;
+Carceri d'oro (concussione question), lenzuola d'oro; Hambleton, Petrov, Sutch, Boursicot; Funkwerk/Sonatrach;
+Ghana's Mabey & Johnson, Woyome, SML/GRA; Zimbabwe's Paweni, Fokker, ZESA/YTL Soltran, Drax; Guatemala's La Línea
+(removed earlier as an insider case; the Americas Quarterly text describes importers paying tax officers).
+
+**Search budget:** agents hit the session's shared web-search cap (~200 per turn) late in the round; checkers then
+worked from direct fetches. Plan for it: research and checking in separate turns.
+
 ## 18 December 2026, evening — round 42 finished: four non-English lists blind, 12 gaps written
 
 **Blind share: 189 of 267, 71%** (was 177 of 243, 73%). US/UK lists 80%, all others **63%** (was 66%).
