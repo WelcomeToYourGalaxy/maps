@@ -200,6 +200,166 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 00000000000000000. Round thirty-nine: the diagram's two catch-all groups removed
+
+**Asked (18 December 2026):** the diagram was "full of extraneous or
+uncategorized entries", especially under *Other offices* and *Posts named
+in public records*; clean that up. Asked in the same message how many
+rounds it would take to fill the municipal and county pages that say "No
+office of any of these kinds is recorded for this place" — the plan is at
+the end of this section and is **the next chat's work**.
+
+### What was wrong, measured
+
+- **Posts named in public records** was the per-branch group that took
+  every OpenSanctions post `govHolders` could not hang on a box. Of the
+  17,713 national posts, 15,600 carry no Wikidata id, so nearly all of
+  them depended on title matching. Four faults fed it:
+  1. `org_of()` in the builder took everything after the first comma as
+     the body: "Minister of Communications, Innovation, & Digital
+     Economy" became a box called "Innovation, & Digital Economy". 554
+     boxes had a name of that shape.
+  2. The same post twice: "President" and "President of the Republic of
+     Latvia", "Minister for Justice" and "Minister of Justice", often the
+     same person under two source ids.
+  3. Posts that are not offices of the government: 745 missions abroad,
+     477 military commands, 157 central-bank posts, 88 intelligence posts,
+     24 police posts, 937 company boards (Croatia's municipal companies
+     especially), 599 staff (private secretaries, advisers to, aides).
+  4. 852 mayors and deputy mayors filed under the whole country (Croatia
+     666, Brazil 145, Austria 41), so a town's deputy mayor sat on the
+     national chart beside the president.
+- **Other offices** was the branch `govOffices` drew for offices whose
+  kind classified as `other/other`. The panel never listed them
+  (`KINDORDER.other` is empty), and the user's standing rule is that
+  unplaceable offices do not appear.
+
+### Shipped
+
+- **`tools/tidy_holders.py`** (new). `tidy(posts)` drops the classes in
+  item 3 (a minister or secretary over any of them is kept: the Minister
+  of Defence stays, the army's chief of staff does not; a parliamentary
+  secretary is a junior minister and stays), re-reads `o` with a stricter
+  `org_of()`, and merges two posts held by the same people (matched by
+  folded name, not id) when the titles are the same post written twice
+  (`same_post()`: equal after folding "for"/"of", "&"/"and" and the words
+  of a country's formal style, or one is the other plus "of …").
+  `relocate()` moves a town's mayor to the town's shard keyed `n:` +
+  `place_key(place)`, `lv: "m"`, and for Brazil's "TOWN-UF" form sets `in`
+  to the state, so one Bom Jesus is not shown in the next. Titles are not
+  reworded, apart from spelling out a clipped "Min of".
+  Run alone it rewrites `holders/` in place and rebuilds `index.json`'s
+  per-country counts and shard counts (Croatia had no shards and now has
+  them). It is idempotent: a second run changes nothing.
+- **`tools/build_holders.py`** calls `tidy` and `relocate` on every list
+  before writing, and its `org_of` is now the tidy one, so the Sunday
+  rebuild comes out clean. The workflow also triggers on a push of
+  `tools/tidy_holders.py`.
+- **`holders/`** rewritten: 124,509 posts → 120,539.
+- **Page, `govHolders`.** The catch-all group is gone. A post with no box
+  goes into the group of its **kind**, classified by `classifyOffice` on
+  the body it names (`o`), or on its title where it names none — so
+  "Chairman, Central Provident Fund Board" is an agency, not a presiding
+  officer. A post that classifies as nothing is left off, as are
+  envoy, police and religious kinds. `hd` posts are always kept, as Head
+  of Government unless the classifier says minister. Staff filed only
+  under a ministry's initials ("MOH", Singapore) classify as nothing and
+  drop out that way.
+- **Page, `govOffices`.** `other/other` offices are skipped. The group
+  building both functions share is now `govKindGroup()`, so an office and
+  a post of the same kind land in one group in one order.
+
+### How it was checked
+
+The place lookup refused this sandbox after a few searches ("The place
+lookup could not be reached just now"), so the chart was **not looked at
+in a browser**. Instead the page's own `B[]`, `classifyOffice`,
+`KINDLABEL`, `KINDORDER`, `GOV_BR`, `holdKey`, `govOffices` and
+`govHolders` were cut out of `how_to_reach_them.html` and run in node on
+every national file in `holders/` (the harness is a few lines; rebuild it
+from this description if needed). JS parse check passes.
+
+**Next chat: open Zagreb, Kyiv, Washington D.C. and Singapore in Chrome
+first** and read the national chart's groups.
+
+### Completeness, this round
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Posts in `holders/` | 124,509 | 120,539 |
+| National posts | 17,713 | 14,227 |
+| National posts in the catch-all group (harness, without each country's own chart boxes, so an upper bound) | 17,698 | 0 |
+| Catch-all boxes | 11,393 | 0 |
+| Boxes named from a broken title ("Innovation, & Digital Economy") | 554 | 0 |
+| National posts placed in a kind group | — | 8,027 |
+| National posts left off as unplaceable | — | 6,200 (5,325 of them Singapore's staff directory) |
+| Mayors moved from the national chart to their town | — | 852 |
+| "Other offices" branch on any chart | every country with an unclassified office | 0 |
+
+Unchanged this round, and still to run from the MacBook:
+`python3 -I tools/completeness.py` then `--record 39` (the census has
+timed out here for six rounds).
+
+### Left as they are
+
+- Ukraine still shows "Prime Minister" and "Prime Minister of Ukraine"
+  as two boxes: the sources name two different people, so one list is
+  out of date. Not this map's to settle; it clears when the source does.
+- Singapore's chart still carries ~170 agency boxes from its government
+  directory. Each is a real statutory board; the directory is just deep.
+- The diagram still shows audit offices, law officers and ombudsmen,
+  dimmed, because the user asked for the whole government there (round
+  twenty-four). Only the posts list's envoys, police and religious posts
+  are left off.
+
+### The next three rounds: an office on every municipal and county page
+
+Measured in round thirty (§0, the chart): Wikidata records a lawmaking
+body for **1% of municipalities and 16% of first-level regions**, and the
+panel's office list is read live from Wikidata, so most municipal and
+county pages say "No office of any of these kinds is recorded". The
+councils exist; nobody has entered them.
+
+The fix is to state each country's local government **from its law**,
+not place by place: where a country's local-government act says every
+commune has a municipal council and a mayor, every commune's page lists
+those two offices, cited to the act.
+
+- **Round 40 — countries where one law covers every place of a level.**
+  Build `tools/local_bodies.json`: per country, per level of the
+  boundary chain (first-level, second-level/county, municipality), the
+  council's name and the head's title in English and the local language,
+  whether the head is elected or appointed (round thirty-seven's
+  `sub_hand.py` already holds this for 196 of 202 countries), and the
+  law and article it rests on, with a URL. In the page, where a
+  jurisdiction's live offices contain no legislative body (or no head)
+  at that level, add the rule's council and head as offices (`leg/chamber`,
+  `exec/head`), marked as drawn from the law, with the law shown on the
+  office page, and the contact fields from `muni/` (website for 54% of
+  municipalities, email 25%). Never add one where Wikidata already has
+  one. Leave out the six one-party states (round thirty-six) and places
+  with no local government (Singapore).
+- **Round 41 — federal countries, where it varies by state or province.**
+  The US (county forms by state; Connecticut and Rhode Island have no
+  county government), Canada, Australia, Germany (Kreistag/Landrat,
+  Gemeinderat/Bürgermeister by Land), India (panchayats and municipal
+  bodies by state), Nigeria, Pakistan, Russia. Brazil and Mexico are
+  uniform by their constitutions (Brazil art. 29, Mexico art. 115) and go
+  in round 40.
+- **Round 42 — audit and chart.** The eight standing places (§6) plus one
+  municipality and one county in each continent; add a census line to
+  `completeness.py`: lowest-level units with at least one office, before
+  and after the rules.
+
+**Every round reports the completeness chart** (§0 step 4): paste it in
+the round's section and in the reply to the user.
+
+Upkeep still open from round thirty-eight: run the census from the
+MacBook and record rounds 35-39; recheck Guinea's Senate after 20
+December 2026; the Conakry search result has no country above it.
+
+---
+
 ## 0000000000000000. Round thirty-eight: the last eight countries, three new constitutions
 
 **Asked:** continue round thirty-seven's list (step 1: the eight blank countries,
@@ -1633,8 +1793,12 @@ licence and holders/ must come off.
 - On the chart a post goes on the box whose record is the post (node q,
   head q, or a body's `a` aliases), else on the body its title names
   ("Judge, Sofia District Court"), else on the box where the same person
-  already sits under another title, else under the branch in a group
-  "Posts named in public records", gathered by the body the title names.
+  already sits under another title, else in the group of its kind
+  (Departments, Head of Government, Agencies…) classified by
+  `classifyOffice` on the body it names, or on its title where it names
+  none — and left off if that classifies as nothing. (Until round
+  thirty-nine this last case went into a catch-all group "Posts named in
+  public records"; see that round.)
   A register's council list ("Municipal council", `src` set) goes on the
   level's own council box — a legislative body or office whose label
   says council, conseil or assembly, preferring the body over the
