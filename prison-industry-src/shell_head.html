@@ -69,6 +69,8 @@ button.btn.on{border-color:var(--accent-hi);background:var(--accent);color:#fff}
 .btnrow .card:hover{border-color:var(--accent-hi);color:#fff}
 #tr{padding:11px 14px}
 #tr.min #trBody{display:none}
+#tr .bh{display:flex;justify-content:space-between;align-items:center}
+.chips span.on{border-color:var(--accent-hi);background:var(--accent);color:#fff}
 .bases{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12.8px;margin:4px 0 2px}
 .bases label{cursor:pointer;white-space:nowrap}
 .seg{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 2px}
@@ -173,7 +175,7 @@ table.kv td{padding:3px 0;vertical-align:top}
 
 <div id="rcol">
   <div class="btnrow"><div id="aboutBtn" class="card" role="button" tabindex="0">About this map</div><div id="methodBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
-  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Fold">−</button><div id="trBody"></div></div>
+  <div id="tr" class="card"><div class="bh"><span class="psec" style="margin:0">Basemap</span><button id="toggleTr" class="tog" type="button" title="Fold">−</button></div><div id="trBody"></div></div>
 </div>
 <div id="legBox" class="card"><div class="bh"><span class="psec">On the map</span><button id="toggleLeg" class="tog" type="button">−</button></div><div id="legBody" class="scroll"></div></div>
 <div id="det" class="card scroll hp"><div id="detGrip" title="Drag to move"></div><button id="detX" type="button" title="Close">×</button><div id="detBody"></div></div>

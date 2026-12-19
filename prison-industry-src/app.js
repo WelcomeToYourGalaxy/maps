@@ -84,7 +84,7 @@ const HARM_BANDS = [["6–7"], ["8–9"], ["10"], ["11–12"], ["13"], ["14–15
 const S = {
   sec: new Set(SECT.map((_, i) => i)), sub: -1, harm: new Set([-1, 0, 1, 2, 3, 4, 5]), tier: new Set([0, 1, 2, 3, 4]),
   act: new Set([1, 0]), dv: false, lb: false, dt: false, ps: false, ro: false, q: "", sort: "harm",
-  colour: "sector", shade: true, own: true, allOwn: false, sel: null, region: null, limit: 150,
+  colour: "sector", shade: true, own: true, allOwn: true, sel: null, region: null, limit: 150,
 };
 function pass(r) {
   if (!r.sec.some((s) => S.sec.has(s))) return false;
@@ -109,11 +109,11 @@ let map = null, ready = false, proj = "globe";
 const FC = (f) => ({ type: "FeatureCollection", features: f });
 function panelRight() { try { const r = $("#key").getBoundingClientRect(); if (r.width && r.right < innerWidth * 0.6) return r.right + 10; } catch (e) {} return 0; }
 function rightBox() { try { const r = $("#rcol").getBoundingClientRect(); if (r.width && r.left > innerWidth * 0.5) return innerWidth - r.left + 10; } catch (e) {} return 0; }
-const BM = CulpritsBasemaps.create("map", { initial: "satellite", projection: "globe", plate: window.PLATE_IMG, center: [-96, 38], zoom: 2.2,
+const BM = CulpritsBasemaps.create("map", { initial: "satellite", projection: "globe", center: [-96, 38], zoom: 2.2,
   onApply: (k) => { curBase = k; P = PAL[k] || PAL.satellite; const rs = document.documentElement.style; rs.setProperty("--accent", P.ui[0]); rs.setProperty("--accent-hi", P.ui[1]); rs.setProperty("--bg", P.ui[2]); rs.setProperty("--card", P.card); rs.setProperty("--line", P.edge);
     if (ready) { order(); paint(); buildKey(); buildLeg(); if (S.sel != null) openCo(S.sel, true); else if (S.region) openRegion(S.region, true); } },
   onReady: () => init() });
-map = BM.maplibre;
+map = BM.maplibre; window._map = map;
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 map.once("idle", () => { const a = map.getContainer().querySelector(".maplibregl-ctrl-attrib"); if (a) { a.classList.remove("maplibregl-compact-show"); a.removeAttribute("open"); } });
 function home(dur) {
@@ -246,7 +246,9 @@ const VIEWS = [
   ["Investors", () => { S.sec = new Set([SECT.indexOf("Investors")]); }],
   ["Telecom", () => { S.sec = new Set([SECT.indexOf("Telecom")]); }],
 ];
-function resetF() { S.sec = new Set(SECT.map((_, i) => i)); S.sub = -1; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.q = ""; S.limit = 150; }
+let SUBSNAP = null;
+const snap = () => ({ sec: new Set(S.sec), sub: S.sub, harm: new Set(S.harm), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, q: S.q });
+function resetF() { SUBSNAP = null; S.sec = new Set(SECT.map((_, i) => i)); S.sub = -1; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.q = ""; S.limit = 150; }
 function cnt(fn) { let n = 0; for (const r of R) if (fn(r)) n++; return n; }
 const TOT = {
   sec: SECT.map((_, i) => cnt((r) => r.sec.indexOf(i) >= 0)), harm: [-1, 0, 1, 2, 3, 4, 5].map((b) => cnt((r) => harmBand(r.h) === b)),
@@ -272,7 +274,7 @@ function buildKey() {
     '<div class="psec">Still in business?</div><div class="fchips" id="actChips"></div>' +
     '<div style="margin:14px 0 6px"><button class="btn" id="resetBtn">Clear all filters</button></div>';
   $("#q").addEventListener("input", (e) => { S.q = e.target.value.trim().toLowerCase(); S.limit = 150; apply(); });
-  $("#subSel").addEventListener("change", (e) => { S.sub = +e.target.value; S.limit = 150; apply(); });
+  $("#subSel").addEventListener("change", (e) => { SUBSNAP = null; S.sub = +e.target.value; S.limit = 150; apply(); });
   $("#resetBtn").onclick = () => { resetF(); buildKey(); apply(); };
   document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { resetF(); VIEWS[+b.dataset.view][1](); buildKey(); apply(); });
   document.querySelectorAll("[data-all]").forEach((b) => b.onclick = () => { S.sec = new Set(SECT.map((_, i) => i)); apply(); });
@@ -317,12 +319,15 @@ document.addEventListener("click", (e) => { const c = e.target.closest && e.targ
 function fly(r) { const z = Math.max(map.getZoom(), r.r && REG[r.r] && REG[r.r].k === "country" ? 4 : 5.2); map.flyTo({ center: [r.x, r.y], zoom: z, padding: { left: panelRight(), right: 0, top: 0, bottom: 0 }, duration: 900 }); }
 
 /* ---------- right column and legend ---------- */
+// in the flat view the map can be dragged past its edges and zoomed out until the world is small
+const FREE = (ll, z) => ({ center: new maplibregl.LngLat(Math.max(-540, Math.min(540, ll.lng)), Math.max(-89, Math.min(89, ll.lat))), zoom: z });
+function freeFlat() { try { map.setTransformConstrain(proj === "mercator" ? FREE : null); } catch (e) {} }
 function buildTr() {
-  $("#trBody").innerHTML = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>" +
+  $("#trBody").innerHTML = '<div class="bases" style="margin-top:6px">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>" +
     '<div class="psec">View</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Globe</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>' +
     '<div class="psec">Colour the dots by</div><div class="seg">' + [["sector", "What they do"], ["harm", "Harm score"], ["tier", "Who owns them"]].map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '">' + l + "</button>").join("") + "</div>";
   document.querySelectorAll("input[name=bm]").forEach((i) => i.onchange = () => BM.set(i.value));
-  document.querySelectorAll("[data-proj]").forEach((b) => b.onclick = () => { proj = b.dataset.proj; map.setProjection({ type: proj }); buildTr(); });
+  document.querySelectorAll("[data-proj]").forEach((b) => b.onclick = () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); buildTr(); });
   document.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { S.colour = b.dataset.colour; buildTr(); paint(); buildLeg(); buildList(); });
 }
 function buildLeg() {
@@ -407,7 +412,7 @@ function openCo(k, keep) {
     h += '<p class="m">Each part runs from 1 to 5. Higher is worse on every part. Worth Rises adapted the scoring from the American Friends Service Committee\'s Investigate project and calls it subjective.</p>';
   } else h += '<p class="m">Worth Rises has not scored this company. Of the ' + fmt(R.length) + " companies in the database, " + fmt(TOT.harm[0]) + " have no score, mostly small private firms.</p>";
   // what it sells
-  if (r.sub.length) h += '<div class="hp-h">What it sells to prisons, jails or detention</div><div class="chips">' + r.sub.map((i) => '<span data-subf="' + i + '" data-tip="Show only companies in this subsector">' + esc(SUBS[i]) + "</span>").join("") + "</div>";
+  if (r.sub.length) h += '<div class="hp-h">What it sells to prisons, jails or detention</div><div class="chips">' + r.sub.map((i) => '<span data-subf="' + i + '"' + (S.sub === i ? ' class="on" data-tip="Click again to show every company"' : ' data-tip="Show only companies in this subsector"') + ">" + esc(SUBS[i]) + "</span>").join("") + "</div>";
   // money
   const kv = [];
   if (r.rv) kv.push(["Yearly revenue", money(r.rv) + (r.ry ? " (" + esc(r.ry) + ")" : "") + '<div class="mute" style="font-size:11.6px">All of the company\'s revenue, not only its prison business.</div>']);
@@ -423,14 +428,19 @@ function openCo(k, keep) {
   else if (r.ow) h += '<p class="m" style="margin-bottom:2px">Owner or investor</p><div class="chips"><span class="nolink">' + esc(r.ow) + "</span></div>";
   if (r.pa && r.pa.length) h += '<p class="m" style="margin-bottom:2px">Parent ' + (r.pa.length > 1 ? "companies" : "company") + "</p>" + refChips(r.pa);
   if (r.ch && r.ch.length) h += '<p class="m" style="margin-bottom:2px">Related companies (' + r.ch.length + ")" + QM("Worth Rises' 'related companies': mostly subsidiaries and companies owned or bought by this one.") + "</p>" + refChips(r.ch);
-  const nl = links(r).length; if (nl && S.own) h += '<p class="m">The curved lines on the map join this company to the ' + nl + " linked " + (nl > 1 ? "records" : "record") + " that have dots of their own.</p>";
+  const nl = links(r).length; if (nl && S.own) h += '<p class="m">The curved lines on the map join this company to the ' + nl + " linked " + (nl > 1 ? "records that have dots" : "record that has a dot") + " of " + (nl > 1 ? "their" : "its") + " own.</p>";
   if (r.no) h += '<div class="hp-h">Worth Rises\' note</div><p>' + esc(r.no) + "</p>";
   // sources
   const sr = [["Evidence of prison or jail business", r.sc], ["Evidence of immigration detention business", r.sd], ["Evidence of prison labour", r.sl], ["Financial figures", r.sf], ["Other source", r.so]].filter((x) => x[1]);
   if (sr.length) h += '<div class="hp-h">Where Worth Rises found it</div>' + sr.map(([l, v]) => '<div class="src"><span class="sl">' + l + ":</span> " + srcHtml(v) + "</div>").join("");
   h += '<div class="foot">Record ' + esc(r.i) + ' in Worth Rises\' <a href="https://worthrises.org/database" target="_blank" rel="noopener">Prison Industry Corporate Database</a> (CC BY-NC-SA 4.0). Dot placed in ' + (r.r ? esc(r.r) : "the not-recorded block") + ", not at a street address.</div>";
   showDet(h);
-  document.querySelectorAll("[data-subf]").forEach((e) => e.onclick = () => { resetF(); S.sub = +e.dataset.subf; buildKey(); apply(); });
+  document.querySelectorAll("[data-subf]").forEach((e) => e.onclick = () => {
+    const i = +e.dataset.subf;
+    if (S.sub === i) { if (SUBSNAP) Object.assign(S, SUBSNAP); else S.sub = -1; SUBSNAP = null; }
+    else { const sv = SUBSNAP || snap(); resetF(); SUBSNAP = sv; S.sub = i; }
+    buildKey(); apply(); openCo(k, true);
+  });
 }
 
 /* ---------- region box ---------- */
@@ -476,7 +486,7 @@ function pages() {
     "<h3>What the companies do</h3>" +
     "<p>The largest group, " + fmt(TOT.sec[0]) + " companies, sells equipment: mattresses, uniforms, locks, kitchen gear, cameras, restraints. " + fmt(TOT.sec[1]) + " design, build or finance prisons and jails. Then come the companies whose income depends on the people held inside and their families: " + fmt(TOT.sec[SECT.indexOf("Telecom")]) + " phone, video-call and call-monitoring firms, " + fmt(TOT.sec[SECT.indexOf("Food & Commissary")]) + " food and commissary firms, " + fmt(TOT.sec[SECT.indexOf("Financial Services")]) + " money-transfer, release-card and payment firms, and " + fmt(TOT.sec[SECT.indexOf("Community Corrections")]) + " firms in bail, private probation and electronic monitoring. " + ops.length + " records are private prison operators, among them " + nm("GEO Group") + " and " + nm("CoreCivic") + ".</p>" +
     "<h3>Who owns them</h3>" +
-    "<p>Behind the suppliers sit " + fmt(TOT.sec[SECT.indexOf("Investors")]) + " investors. The owners linked to the most companies in the database are " + invTop.map(([n, c]) => esc(n) + " (" + c + ")").join(", ") + ". In all, " + fmt(TOT.tier[2]) + " companies are owned by investment firms, which Worth Rises puts in a tier of their own. Turn on <i>All ownership links</i> in the On the map box to see the lines run from many companies to a few owners.</p>" +
+    "<p>Behind the suppliers sit " + fmt(TOT.sec[SECT.indexOf("Investors")]) + " investors. The owners linked to the most companies in the database are " + invTop.map(([n, c]) => esc(n) + " (" + c + ")").join(", ") + ". In all, " + fmt(TOT.tier[2]) + " companies are owned by investment firms, which Worth Rises puts in a tier of their own. The lines on the map (the <i>All ownership links</i> layer, on by default) run from many companies to these few owners.</p>" +
     "<h3>Harm scores and divestment</h3>" +
     "<p>Worth Rises scored " + fmt(R.length - TOT.harm[0]) + " of the companies on three questions, each from 1 to 5: how serious the human-rights harm tied to the company is, how responsible the company is for it, and how it has answered campaigners. A total above 10 puts the company on Worth Rises' divestment list, " + fmt(TOT.dv) + " companies in all. " + k15.length + " companies score the full 15: " + k15.map((r) => coLink(r.k)).join(", ") + ".</p>" +
     "<p>The database also marks " + fmt(TOT.lb) + " companies that use or sell prison labour and " + fmt(TOT.dt) + " with immigration-detention business.</p>" +
