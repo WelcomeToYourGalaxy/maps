@@ -130,6 +130,8 @@ C['IDN']=[
 C['UKR']=[
  L('hromada of Ukraine',['Q104841013'],('Hromada council','сільська, селищна або міська рада'),('Head of the hromada','сільський, селищний або міський голова'),
    'elected directly; leads the council\u2019s executive body and presides at its meetings',[cp('Ukraine_2019','Ukraine','art. 141')],osm=True),
+ L('city of Ukraine',['Q12131624','Q5123999','Q12131640'],('City council','міська рада'),('City head (mayor)','міський голова'),
+   'elected directly; leads the council\u2019s executive body and presides at its meetings',[cp('Ukraine_2019','Ukraine','arts. 140 and 141')]),
  L('oblast of Ukraine',['Q3348196'],('Oblast council','обласна рада'),law=[cp('Ukraine_2019','Ukraine','art. 141')]),
 ]
 C['SRB']=[L('municipality or city of Serbia',['Q783930'],('Municipal assembly','скупштина општине / skupština opštine'),law=[cp('Serbia_2006','Serbia','art. 191')],osm=True)]

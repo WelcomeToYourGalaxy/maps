@@ -4281,8 +4281,9 @@ const NOTOFF_ALL = [
      when it comes as a post: Singapore's Majlis Ugama Islam sat under
      Chambers because its posts are titled "Council Members" */
   /\bmajlis ugama\b|\bislamic religious council\b/i,
-  /* an international body, not the country's own */
-  /^independent international commission\b/i,
+  /* an international body, or another country's mission, not the
+     country's own: "High Commission of Guyana, London" was among Croatia's agencies */
+  /^independent international commission\b|\bhigh commission of\b|\bembassy of\b/i,
   /* Croatia's Chamber of Counties, abolished by the constitutional
      amendment of 28 March 2001, and the three chambers of the Socialist
      Republic's Sabor, which ended in 1990. Wikidata has no end date on
