@@ -1,0 +1,650 @@
+(function () {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const D = DATA, R = D.R, SECT = D.SECT, BUY = D.B, FAC = D.F, CN = D.CN, TT = D.T, WSUBS = D.WSUBS, STATES = new Set(D.STATES);
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const money = (v, cur) => (cur ? cur + " " : "") + Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+const usd = (m) => m >= 1000 ? "$" + (m / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " billion" : "$" + m.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " million";
+R.forEach((r, i) => {
+  r.k = i; r.sec = r.sec || [14]; r.s = r.s || []; r.lc = (r.n + " " + (r.n2 || "")).toLowerCase(); r.b = r.b || []; r.C = r.C || []; r.op = r.op || []; r.nC = r.nC || 0;
+  const w = r.w; r.h = w ? w.h || 0 : 0; r.t = w ? w.t : 5; r.ac = w ? w.ac : 1; r.wsub = w && w.sub ? w.sub : [];
+  r.ring = r.lo === "country" || r.lo === "state" || r.lo === "none";
+  r.reg = r.st || r.cc || "";
+});
+
+/* ---------- words ---------- */
+const SRC = {
+  WR: ["Worth Rises database (U.S.)", "Companies that do business with U.S. prisons, jails, probation and immigration detention, from Worth Rises' Prison Industry Corporate Database."],
+  EU: ["EU tender awards", "Contract awards published in the EU's Tenders Electronic Daily by prison and probation services, 2016 to December 2026. Until 2020 this includes the United Kingdom's prisons."],
+  UK: ["UK contract awards", "Contract awards on the UK government's Contracts Finder linked to prisons, probation, youth custody and immigration detention, 2015 to 2026."],
+  CA: ["Canada contract disclosures", "Contracts over C$10,000 disclosed by the Correctional Service of Canada and the Parole Board of Canada."],
+  AU: ["Australian contract records", "Contracts over A$10,000 disclosed by Queensland Corrective Services, and Australian federal contracts on AusTender tied to immigration detention or corrections, 2016 to 2026."],
+  OP: ["Runs, built or financed a facility", "Companies named in official or press sources as running, building or financing a prison or immigration detention centre outside the United States."] };
+const SRCK = ["WR", "EU", "UK", "CA", "AU", "OP"];
+const KIND = { prison: "Prison", immigration: "Immigration detention" };
+const STAT = { current: "Running now", former: "Returned to the state", unknown: "Current status not checked" };
+const TIER = [
+  ["Public, aimed at prisons", "Tier 1a", "A company traded on a stock exchange that has a business unit, sales staff or marketing aimed at prisons and jails."],
+  ["Public, other", "Tier 1b", "A company traded on a stock exchange whose prison business Worth Rises judges to be unintended or unknowing."],
+  ["Owned by investment firms", "Tier 2", "Owned by, or heavily invested in by, a private-equity firm, hedge fund or other investment firm."],
+  ["Large private", "Tier 3", "Privately owned, with an estimated $200 million or more in yearly revenue."],
+  ["Small private", "Tier 4", "Privately owned, with under $200 million in estimated yearly revenue."],
+  ["Not in Worth Rises", "", "Companies found only in the contract records or facility sources. Worth Rises gives ownership tiers to U.S. records only."],
+];
+const SECT_TIP = {
+  "Food & Commissary": "Food for prison kitchens, catering, and the stores (commissaries) and care packages that people held and their families pay for.",
+  "Healthcare": "Medicines, medical equipment and health or social-care services.",
+  "Construction & Maintenance": "Design, building, engineering, repair and upkeep of prisons.",
+  "Equipment & Supplies": "Furniture, clothing, bedding, locks, restraints, tools, metal, paper and other goods.",
+  "Technology & Telecom": "Computers, software and data systems; phone and video calls, tablets and messaging for people held, and monitoring of those calls.",
+  "Security & Surveillance": "Security equipment and guarding, scanners, cameras and alarms.",
+  "Transport": "Vehicles, fleet services and freight, moving people in custody, and deportation flights.",
+  "Programmes, Education & Work": "Education, training, work, chaplaincy and resettlement services, and companies that use or sell the work of people held.",
+  "Prison & Detention Operators": "Companies that run, build or finance prisons, jails or immigration detention centres, or manage their purchasing and services.",
+  "Staffing & Business Services": "Staff agencies, consultants, translation and other business services.",
+  "Financial Services": "Money transfers to people held, release cards, payment processing, banking and insurance.",
+  "Energy & Utilities": "Fuel, electricity, gas and heating.",
+  "Cleaning & Waste": "Cleaning, laundry, pest control and waste.",
+  "Community Supervision": "Bail bonds, private probation, electronic monitoring, halfway houses and day-reporting centres outside prison walls.",
+  "Other": "Companies or contracts that fit none of the other groups.",
+  "Investors": "Banks, private-equity firms and other investors that own or finance prison companies (Worth Rises records).",
+};
+const CORR = {
+  "TDCJ Spending": "Texas prison system (TDCJ) spending records, fiscal year 2016", "NYS DOCCS Spending": "New York State prison system (DOCCS) spending records, fiscal year 2017",
+  "California Spending Data - 2018": "California state spending records, 2018", "California Spending Data": "California state spending records",
+  "OH DRC Spending": "Ohio prison system (Department of Rehabilitation and Correction) spending records, fiscal year 2017", "FL DOC Spending": "Florida prison system (Department of Corrections) spending records, fiscal year 2017",
+  "FBOP Spending": "Federal Bureau of Prisons spending records", "Oklahoma State Contracts": "Oklahoma state contracts", "Texas State Contracts": "Texas state contracts",
+  "Florida State Contracts": "Florida state contracts", "New Jersey State Contracts": "New Jersey state contracts", "NYS DOCCS Securus Contract": "New York State prison system's contract with Securus",
+  "See website": "The company's own website", "See other source": "The other source listed below", "See corrections source": "The corrections source listed above",
+  "GovSpend": "GovSpend government purchasing records", "PrivCo": "PrivCo (private-company financial data)", "Bloomberg": "Bloomberg", "FactSet": "FactSet",
+};
+
+/* ---------- colours matched to each basemap ---------- */
+const PAL = {
+  satellite: { ui: ["#4f7a52", "#b3d39a", "#0a120c"], card: "rgba(10,18,12,.94)", edge: "#2a3d2c", tint: "#e3ecd8", shade: ["#3c5e38", "#5c8452", "#80a86c", "#a8c78f", "#d3e2c0"], dot: "#0b130d", ln: "#e8efe0" },
+  night:     { ui: ["#326c9f", "#95c6e4", "#06101c"], card: "rgba(8,16,26,.94)", edge: "#1d3147", tint: "#b9c8da", shade: ["#2c4466", "#4a6690", "#6d8bb8", "#8fa9cc", "#c2d2e6"], dot: "#06101c", ln: "#cfdbea" },
+  outlines:  { ui: ["#4f6f8f", "#a9c4dc", "#0c1012"], card: "rgba(14,18,20,.94)", edge: "#2c3640", tint: "#e2e5e8", shade: ["#3a5168", "#56708a", "#7a90a8", "#9eb0c2", "#c9d3dc"], dot: "#0c1012", ln: "#e2e5e8" },
+  atlas:     { ui: ["#3f6b45", "#a9c79a", "#0c140e"], card: "rgba(12,20,14,.94)", edge: "#2f4632", tint: null, shade: ["#c7cfb6", "#a3ae8a", "#7f8c66", "#5d6a48", "#3e4a30"], dot: "#f1e7d0", ln: "#2b2a24", light: true },
+  hell:      { ui: ["#8e3a3e", "#e8aaa4", "#14080a"], card: "rgba(22,9,11,.94)", edge: "#4a2226", tint: "#efc4bd", shade: ["#7a1f26", "#a3393c", "#c4615f", "#dc928c", "#efc4bd"], dot: "#14080a", ln: "#f2dcd6" },
+};
+// sixteen sector colours, muted and earthy; no orange, yellow or neon
+const SC_DARK = ["#bba590", "#9fcfbc", "#c2a79a", "#a9b8c9", "#8ea6d4", "#c6b6da", "#b4c69a", "#d79b97", "#c47f7f", "#88bfd1", "#cfb0c4", "#a3a08a", "#7fb8a4", "#a68bb5", "#958f84", "#ece6d8"];
+const SC_LIGHT = ["#6e5644", "#2f6e5c", "#6a4a3e", "#4f5f72", "#34507f", "#5e4e7c", "#4c5b39", "#873a3a", "#7a2e2e", "#2a6178", "#7a4b64", "#5b5a40", "#1f5e4e", "#5a3f6a", "#5a5348", "#2b2620"];
+const SR_DARK = { WR: "#d79b97", EU: "#8ea6d4", UK: "#c6b6da", CA: "#9fcfbc", AU: "#b4c69a", OP: "#c47f7f" }, SR_LIGHT = { WR: "#873a3a", EU: "#34507f", UK: "#5e4e7c", CA: "#2f6e5c", AU: "#4c5b39", OP: "#7a2e2e" };
+const TC_DARK = ["#c47f7f", "#d79b97", "#c6b6da", "#8ea6d4", "#a9b8c9", "#7d7a72"], TC_LIGHT = ["#7a2e2e", "#873a3a", "#5e4e7c", "#34507f", "#4f5f72", "#7d7a72"];
+const HR_DARK = ["#cdc3d6", "#c9a7b8", "#c4899a", "#b86b7b", "#a24d5e", "#8a3446"], HR_LIGHT = ["#8c7d9c", "#8a6178", "#87485c", "#7d3446", "#6e2434", "#5a1626"];
+const UNSC = ["#7d7a72", "#8a857a"];
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { if (!b) return a; const x = hex(a), y = hex(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+let curBase = "satellite", P = PAL.satellite;
+const tintT = { satellite: 0.12, night: 0.16, outlines: 0.1, hell: 0.2 };
+const secCol = (i) => P.light ? SC_LIGHT[i] : mix(SC_DARK[i], P.tint, tintT[curBase] || 0);
+const secSw = (i) => mix(SC_DARK[i], P.light ? null : P.tint, P.light ? 0 : (tintT[curBase] || 0));
+const mainSrc = (r) => r.s.indexOf("OP") >= 0 ? "OP" : r.s.indexOf("WR") >= 0 ? "WR" : r.s[0];
+const srcCol = (s, sw) => (P.light && !sw) ? SR_LIGHT[s] : SR_DARK[s];
+const tierCol = (i, sw) => (P.light && !sw) ? TC_LIGHT[i] : TC_DARK[i];
+const harmBand = (h) => h <= 0 ? -1 : h <= 7 ? 0 : h <= 9 ? 1 : h <= 10 ? 2 : h <= 12 ? 3 : h <= 13 ? 4 : 5;
+const harmCol = (h, sw) => { const b = harmBand(h); if (b < 0) return UNSC[(P.light && !sw) ? 0 : 1]; return ((P.light && !sw) ? HR_LIGHT : HR_DARK)[b]; };
+const HARM_BANDS = ["6–7", "8–9", "10", "11–12", "13", "14–15"];
+
+/* ---------- state ---------- */
+const allSec = () => new Set(SECT.map((_, i) => i));
+const S = { sec: allSec(), src: new Set(SRCK), cc: "", q: "", ops: false, grp: false, harm: new Set([-1, 0, 1, 2, 3, 4, 5]), tier: new Set([0, 1, 2, 3, 4, 5]), act: new Set([1, 0]),
+  dv: false, lb: false, dt: false, ps: false, ro: false, sub: -1, sort: "nC", colour: "sector", size: "equal",
+  shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
+const SUBOP = [WSUBS.indexOf("Private Prison Operator"), WSUBS.indexOf("Immigration Detention Operator")].filter((i) => i >= 0);
+function pass(r) {
+  if (!r.sec.some((s) => S.sec.has(s))) return false;
+  if (!r.s.some((s) => S.src.has(s))) return false;
+  if (S.cc && r.cc !== S.cc) return false;
+  if (S.ops && r.s.indexOf("OP") < 0 && !r.wsub.some((x) => SUBOP.indexOf(x) >= 0)) return false;
+  if (S.grp && !r.g) return false;
+  if (!S.harm.has(harmBand(r.h))) return false;
+  if (!S.tier.has(r.t)) return false;
+  if (!S.act.has(r.ac ? 1 : 0)) return false;
+  const w = r.w || {};
+  if (S.dv && !w.dv) return false; if (S.lb && !w.lb) return false; if (S.dt && !w.dt) return false;
+  if (S.ps && !w.ps) return false; if (S.ro && !w.ro) return false;
+  if (S.sub >= 0 && r.wsub.indexOf(S.sub) < 0) return false;
+  if (S.q && r.lc.indexOf(S.q) < 0) return false;
+  return true;
+}
+let SHOWN = R.slice();
+const colOf = (r) => S.colour === "source" ? srcCol(mainSrc(r)) : S.colour === "harm" ? harmCol(r.h) : S.colour === "tier" ? tierCol(r.t) : secCol(r.sec[0]);
+const swatchOf = (r) => S.colour === "source" ? srcCol(mainSrc(r), 1) : S.colour === "harm" ? harmCol(r.h, 1) : S.colour === "tier" ? tierCol(r.t, 1) : secSw(r.sec[0]);
+const radOf = (r) => S.size === "contracts" ? (r.nC ? 2.1 + 1.45 * Math.log10(1 + r.nC) : 1.8) : S.size === "revenue" ? (r.w && r.w.rv ? 2.4 + 1.25 * Math.log10(1 + r.w.rv) : 1.8) : 3;
+
+/* ---------- map ---------- */
+let map = null, ready = false, proj = "globe";
+const FC = (f) => ({ type: "FeatureCollection", features: f });
+function panelRight() { try { const r = $("#key").getBoundingClientRect(); if (r.width && r.right < innerWidth * 0.6) return r.right + 10; } catch (e) {} return 0; }
+function rightBox() { try { const r = $("#rcol").getBoundingClientRect(); if (r.width && r.left > innerWidth * 0.5) return innerWidth - r.left + 10; } catch (e) {} return 0; }
+const BM = CulpritsBasemaps.create("map", { initial: "satellite", projection: "globe", center: [-40, 42], zoom: 1.8,
+  onApply: (k) => { curBase = k; P = PAL[k] || PAL.satellite; const rs = document.documentElement.style; rs.setProperty("--accent", P.ui[0]); rs.setProperty("--accent-hi", P.ui[1]); rs.setProperty("--bg", P.ui[2]); rs.setProperty("--card", P.card); rs.setProperty("--line", P.edge);
+    if (ready) { order(); paint(); buildKey(); buildLeg(); if (S.sel != null) openCo(S.sel); else if (S.selF != null) openFac(S.selF); else if (S.region) openRegion(S.region); } },
+  onReady: () => init() });
+map = BM.maplibre; window._map = map;
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+map.once("idle", () => { const a = map.getContainer().querySelector(".maplibregl-ctrl-attrib"); if (a) { a.classList.remove("maplibregl-compact-show"); a.removeAttribute("open"); } });
+function home(dur) {
+  const L = panelRight(), Rr = rightBox();
+  map.flyTo({ center: [-42, 44], zoom: proj === "globe" ? 1.95 : 1.6, padding: { left: L, right: Rr, top: 0, bottom: 0 }, duration: dur == null ? 1200 : dur });
+}
+const FREE = (ll, z) => ({ center: new maplibregl.LngLat(Math.max(-540, Math.min(540, ll.lng)), Math.max(-89, Math.min(89, ll.lat))), zoom: z });
+function freeFlat() { try { map.setTransformConstrain(proj === "mercator" ? FREE : null); } catch (e) {} }
+const IDS = [];
+function order() { const st = map.getStyle(); if (!st) return; const mine = new Set(IDS); const first = st.layers.find((l) => !mine.has(l.id) && (l.type === "symbol" || l.id === "labels")); IDS.forEach((id) => { if (map.getLayer(id)) map.moveLayer(id, first ? first.id : undefined); }); }
+const BOUND_URL = "https://welcometoyourgalaxy.github.io/culprits/data/boundaries.geojson";
+const SHADE_EXPR = () => ["match", ["coalesce", ["feature-state", "b"], -1], 0, P.shade[0], 1, P.shade[1], 2, P.shade[2], 3, P.shade[3], 4, P.shade[4], "rgba(0,0,0,0)"];
+const ZR = (plus) => ["interpolate", ["linear"], ["zoom"]].concat([[1, 0.55], [2.5, 0.75], [4, 0.95], [6, 1.25], [9, 1.7]].flatMap(([z, m]) => [z, ["+", plus, ["*", ["get", "r"], m]]]));
+const STROKE = () => ["case", ["==", ["get", "p"], 1], P.dot, ["get", "c"]];
+function addLayers() {
+  const T = (spec) => { map.addLayer(spec); IDS.push(spec.id); };
+  map.addSource("cty", { type: "geojson", data: BOUND_URL, promoteId: "iso3" });
+  map.addSource("us", { type: "geojson", data: D.US, promoteId: "name" });
+  T({ id: "cty-fill", type: "fill", source: "cty", paint: { "fill-color": SHADE_EXPR(), "fill-opacity": 0.34 } });
+  T({ id: "us-fill", type: "fill", source: "us", paint: { "fill-color": SHADE_EXPR(), "fill-opacity": 0.34 } });
+  T({ id: "us-line", type: "line", source: "us", paint: { "line-color": "rgba(240,236,228,0.28)", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.3, 6, 0.9] } });
+  T({ id: "cty-hi", type: "line", source: "cty", filter: ["==", ["get", "iso3"], ""], paint: { "line-color": "#f0ece4", "line-width": 1.4 } });
+  T({ id: "us-hi", type: "line", source: "us", filter: ["==", ["get", "name"], ""], paint: { "line-color": "#f0ece4", "line-width": 1.4 } });
+  map.addSource("lines", { type: "geojson", data: FC([]) });
+  T({ id: "lines", type: "line", source: "lines", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": ["get", "o"], "line-dasharray": [2, 1.2] } });
+  map.addSource("buy", { type: "geojson", data: FC([]) });
+  T({ id: "buy", type: "circle", source: "buy", paint: { "circle-radius": 3.2, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": P.ln, "circle-stroke-width": 1.2, "circle-stroke-opacity": 0.9 } });
+  map.addSource("co", { type: "geojson", data: FC([]) });
+  T({ id: "co", type: "circle", source: "co", paint: { "circle-color": ["case", ["==", ["get", "p"], 1], ["get", "c"], "rgba(0,0,0,0)"], "circle-radius": ZR(0),
+      "circle-opacity": ["case", ["==", ["get", "a"], 1], 0.92, 0.5],
+      "circle-stroke-color": STROKE(), "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "p"], 1], 0.3, 1.0], 6, ["case", ["==", ["get", "p"], 1], 0.8, 1.6]],
+      "circle-stroke-opacity": ["case", ["==", ["get", "a"], 1], 0.85, 0.45] } });
+  map.addSource("fac", { type: "geojson", data: FC([]) });
+  T({ id: "fac", type: "circle", source: "fac", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 7, 9, 10], "circle-color": P.dot, "circle-opacity": 0.85,
+      "circle-stroke-color": ["get", "c"], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 6, 2.6] } });
+  T({ id: "fac-core", type: "circle", source: "fac", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.3, 5, 2.2, 9, 3.2], "circle-color": ["get", "c"] } });
+  map.addSource("sel", { type: "geojson", data: FC([]) });
+  T({ id: "sel-ring", type: "circle", source: "sel", paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": ZR(5), "circle-stroke-color": P.ln, "circle-stroke-width": 1.6 } });
+  const nr = R.filter((r) => r.lo === "none"); if (nr.length) {
+    const el = document.createElement("div"); el.className = "nrlab"; el.textContent = "Headquarters not recorded (" + nr.length + ")";
+    new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([-59.4, 32.4]).addTo(map);
+  }
+}
+const facCol = (f) => f.k === "immigration" ? (P.light ? "#5e4e7c" : mix("#c6b6da", P.tint, 0.1)) : (P.light ? "#7a2e2e" : mix("#d79b97", P.tint, 0.1));
+function paint() {
+  if (!ready) return;
+  const f = SHOWN.map((r) => ({ type: "Feature", properties: { k: r.k, c: colOf(r), r: radOf(r), p: r.ring ? 0 : 1, a: r.ac ? 1 : 0 }, geometry: { type: "Point", coordinates: [r.x, r.y] } }));
+  f.sort((a, b) => a.properties.r - b.properties.r);
+  map.getSource("co").setData(FC(f));
+  map.getSource("fac").setData(FC(S.showFac && S.src.has("OP") ? FAC.map((x) => ({ type: "Feature", properties: { k: x.id, c: facCol(x) }, geometry: { type: "Point", coordinates: [x.x, x.y] } })) : []));
+  map.setPaintProperty("co", "circle-stroke-color", STROKE()); map.setPaintProperty("fac", "circle-color", P.dot);
+  map.setPaintProperty("sel-ring", "circle-stroke-color", P.ln); map.setPaintProperty("buy", "circle-stroke-color", P.ln);
+  ["cty-fill", "us-fill"].forEach((id) => { map.setPaintProperty(id, "fill-color", SHADE_EXPR()); map.setLayoutProperty(id, "visibility", S.shade ? "visible" : "none"); });
+  shadeRegions(); drawLines();
+}
+const bandOf = (n) => n >= 500 ? 4 : n >= 100 ? 3 : n >= 30 ? 2 : n >= 5 ? 1 : n >= 1 ? 0 : -1;
+let REGN = {}, CN_N = {};
+const ISO3 = Object.assign({}, D.I3 || {});
+function shadeRegions() {
+  REGN = {}; CN_N = {};
+  SHOWN.forEach((r) => { if (r.st) REGN[r.st] = (REGN[r.st] || 0) + 1; if (r.cc) CN_N[r.cc] = (CN_N[r.cc] || 0) + 1; });
+  STATES.forEach((s) => { try { map.setFeatureState({ source: "us", id: s }, { b: bandOf(REGN[s] || 0) }); } catch (e) {} });
+  Object.keys(ISO3).forEach((c2) => { if (c2 === "US") return; try { map.setFeatureState({ source: "cty", id: ISO3[c2] }, { b: bandOf(CN_N[c2] || 0) }); } catch (e) {} });
+}
+function arc(a, b) {
+  let l1 = a[0], l2 = b[0]; while (l2 - l1 > 180) l2 -= 360; while (l2 - l1 < -180) l2 += 360;
+  const dx = l2 - l1, dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  if (d < 0.02) return null;
+  const mx = (l1 + l2) / 2, my = (a[1] + b[1]) / 2, k = Math.min(0.25, 0.1 + d / 900), cx = mx - dy * k, cy = my + dx * k;
+  const n = Math.max(8, Math.min(60, Math.round(d * 1.5))), out = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * l1 + 2 * u * t * cx + t * t * l2, Math.max(-84, Math.min(84, u * u * a[1] + 2 * u * t * cy + t * t * b[1]))]); }
+  return out;
+}
+const ownLinks = (r) => { const w = r.w || {}, out = []; ["pa", "ch", "iv"].forEach((f) => (w[f] || []).forEach((x) => { if (x[0] >= 0) out.push(x[0]); })); return out; };
+function drawLines() {
+  if (!ready) return;
+  const f = [], bpts = [], vis = new Set(SHOWN.map((r) => r.k)), seen = new Set();
+  const add = (a, b, strong, key) => { if (key) { if (seen.has(key)) return; seen.add(key); } const g = arc(a, b); if (g) f.push({ type: "Feature", properties: { c: P.ln, w: strong ? 1.4 : 0.6, o: strong ? 0.8 : 0.28 }, geometry: { type: "LineString", coordinates: g } }); };
+  const pt = (r) => [r.x, r.y];
+  if (S.allOwn) R.forEach((r) => { if (!r.w || !vis.has(r.k)) return; ((r.w.pa || []).concat(r.w.iv || [])).forEach((x) => { if (x[0] >= 0 && vis.has(x[0])) add(pt(r), pt(R[x[0]]), false, Math.min(r.k, x[0]) + "|" + Math.max(r.k, x[0])); }); });
+  if (S.grpLines) Object.values(GRP).forEach((ks) => { const v = ks.filter((k) => vis.has(k)); for (let i = 1; i < v.length; i++) add(pt(R[v[0]]), pt(R[v[i]]), S.sel != null && (v[0] === S.sel || v[i] === S.sel)); });
+  if (S.facLines && S.showFac && S.src.has("OP")) FAC.forEach((x) => x.ck.forEach((k) => { if (k >= 0 && vis.has(k)) add(pt(R[k]), [x.x, x.y], S.sel === k || S.selF === x.id); }));
+  if (S.sel != null) {
+    const r = R[S.sel];
+    if (S.own) ownLinks(r).forEach((j) => add(pt(r), pt(R[j]), true, "s" + j));
+    if (S.buyLines) r.b.forEach(([bi]) => { const b = BUY[bi]; if (b && b[2] != null) { add(pt(r), [b[2], b[3]], true); bpts.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [b[2], b[3]] } }); } });
+  }
+  map.getSource("lines").setData(FC(f)); map.getSource("buy").setData(FC(bpts));
+}
+const GRP = {}; R.forEach((r) => { if (r.g) (GRP[r.g] = GRP[r.g] || []).push(r.k); });
+FAC.forEach((f, i) => { f.id = i; f.ck = f.co.map((nm) => { const r = R.find((x) => x.n === nm && (x.op || []).some((o) => o[0] === i)) || R.find((x) => x.n2 === nm && (x.op || []).some((o) => o[0] === i)); return r ? r.k : -1; }); });
+function setSel(k, fk) {
+  S.sel = k == null ? null : k; S.selF = fk == null ? null : fk;
+  const pts = [];
+  if (S.sel != null) pts.push({ type: "Feature", properties: { r: radOf(R[S.sel]) }, geometry: { type: "Point", coordinates: [R[S.sel].x, R[S.sel].y] } });
+  if (S.selF != null) pts.push({ type: "Feature", properties: { r: 3 }, geometry: { type: "Point", coordinates: [FAC[S.selF].x, FAC[S.selF].y] } });
+  map.getSource("sel").setData(FC(pts)); drawLines();
+}
+
+/* ---------- tooltip ---------- */
+const tt = $("#ttip");
+function tip(html, x, y) { if (!html) { tt.style.display = "none"; return; } tt.innerHTML = html; tt.style.display = "block"; const r = tt.getBoundingClientRect(); let L = x + 14, T = y + 12; if (L + r.width > innerWidth - 6) L = x - r.width - 12; if (T + r.height > innerHeight - 6) T = y - r.height - 10; tt.style.left = L + "px"; tt.style.top = T + "px"; }
+const QM = (t) => '<span class="qm" data-tip="' + esc(t) + '">?</span>';
+document.addEventListener("mouseover", (e) => { const q = e.target.closest && e.target.closest("[data-tip]"); if (q) tip('<span class="mute">' + esc(q.dataset.tip) + "</span>", e.clientX, e.clientY); });
+document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.closest("[data-tip]")) tip(null); });
+
+/* ---------- filtering and panel ---------- */
+const cnt = (fn) => R.reduce((n, r) => n + (fn(r) ? 1 : 0), 0);
+const TOT = {
+  sec: SECT.map((_, i) => cnt((r) => r.sec.indexOf(i) >= 0)), src: Object.fromEntries(SRCK.map((s) => [s, cnt((r) => r.s.indexOf(s) >= 0)])),
+  harm: [-1, 0, 1, 2, 3, 4, 5].map((b) => cnt((r) => harmBand(r.h) === b)), tier: [0, 1, 2, 3, 4, 5].map((t) => cnt((r) => r.t === t)), act: [cnt((r) => !r.ac), cnt((r) => r.ac)],
+  dv: cnt((r) => r.w && r.w.dv), lb: cnt((r) => r.w && r.w.lb), dt: cnt((r) => r.w && r.w.dt), ps: cnt((r) => r.w && r.w.ps), ro: cnt((r) => r.w && r.w.ro),
+  ops: cnt((r) => r.s.indexOf("OP") >= 0 || r.wsub.some((x) => SUBOP.indexOf(x) >= 0)), grp: cnt((r) => !!r.g), sub: WSUBS.map((_, i) => cnt((r) => r.wsub.indexOf(i) >= 0)),
+  rings: cnt((r) => r.ring), caRings: cnt((r) => r.ring && r.cc === "CA"), ca: cnt((r) => r.cc === "CA"), wr: cnt((r) => !!r.w), wrAd: cnt((r) => r.w && !r.ring), nonUS: cnt((r) => !r.w),
+};
+const CCOUNT = {}; R.forEach((r) => { if (r.cc) CCOUNT[r.cc] = (CCOUNT[r.cc] || 0) + 1; });
+function apply(noPaint) { SHOWN = R.filter(pass); if (!noPaint) paint(); buildList(); buildCounts(); lede2(); }
+function lede2() {
+  $("#lede2").innerHTML = (SHOWN.length === R.length ? "Showing all " + fmt(R.length) + " companies" : "Showing <b style='color:#f0ece4;font-weight:400'>" + fmt(SHOWN.length) + "</b> of " + fmt(R.length) + " companies") + " and " + FAC.length + " privately run facilities. " +
+    "Coverage: in the United States, every company Worth Rises publishes (" + fmt(TOT.wr) + "), though its purchase records come from only five states and the federal prison system. Elsewhere, the prison systems searched hold roughly 5% of the world's prisoners, and even there only contracts large enough to be published appear. China, Brazil, India, Russia and Turkey, among the largest prison systems, publish nothing that could be collected in bulk. " +
+    fmt(TOT.caRings) + " of the " + fmt(TOT.ca) + " Canadian companies have no address in the records, so they appear as rings spread across Canada.";
+}
+const VIEWS = [
+  ["Everything", () => {}],
+  ["Prison and detention operators", () => { S.ops = true; }, "Companies that run, build or finance prisons or detention centres, including the private prison and detention operators in Worth Rises' database."],
+  ["Multinational groups", () => { S.grp = true; }, "Companies that belong to a group with entities in more than one place on the map, such as Sodexo, Serco or G4S."],
+  ["Highest harm scores (14–15)", () => { S.harm = new Set([5]); }, "Worth Rises' harm scores; U.S. database only."],
+  ["Divestment targets", () => { S.dv = true; }], ["Prison labour", () => { S.lb = true; }], ["Immigration detention", () => { S.dt = true; }],
+  ["Political spending", () => { S.ps = true; }], ["Investors", () => { S.sec = new Set([15]); }],
+  ["Healthcare", () => { S.sec = new Set([1]); }], ["Food", () => { S.sec = new Set([0]); }], ["Technology & Telecom", () => { S.sec = new Set([4]); }],
+];
+function resetF() { S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
+let SUBSNAP = null;
+const snap = () => ({ sec: new Set(S.sec), src: new Set(S.src), cc: S.cc, q: S.q, ops: S.ops, grp: S.grp, harm: new Set(S.harm), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, sub: S.sub });
+function buildKey() {
+  const ccs = Object.keys(CCOUNT).sort((a, b) => (CN[a] || a).localeCompare(CN[b] || b));
+  const subOpts = WSUBS.map((s, i) => [s, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([s, i]) => '<option value="' + i + '"' + (S.sub === i ? " selected" : "") + ">" + esc(s) + " (" + TOT.sub[i] + ")</option>").join("");
+  $("#keyBody").innerHTML =
+    '<div class="psec">Quick views' + QM("Each button clears the filters and shows one slice of the map.") + "</div>" +
+    '<div class="views">' + VIEWS.map((v, i) => '<button class="btn" data-view="' + i + '"' + (v[2] ? ' data-tip="' + esc(v[2]) + '"' : "") + ">" + esc(v[0]) + "</button>").join("") + "</div>" +
+    '<div class="psec">Find a company</div><input id="q" class="inp" type="search" placeholder="Type a name, e.g. Sodexo" value="' + esc(S.q) + '">' +
+    '<div class="shown" id="shownLine"></div><div id="flist" class="scroll"></div>' +
+    '<div class="psec">Where it is based</div><select id="ccSel" class="subsel"><option value="">Every country (' + Object.keys(CCOUNT).length + ")</option>" + ccs.map((c) => '<option value="' + c + '"' + (S.cc === c ? " selected" : "") + ">" + esc(CN[c] || c) + " (" + fmt(CCOUNT[c]) + ")</option>").join("") + "</select>" +
+    '<div class="psec">What they sell' + QM("Worked out from each contract's subject, or taken from Worth Rises' sectors for U.S. records. A company in several groups shows when any of them is on; its dot takes the colour of the first.") + '<span class="lnk" data-all="1">all</span><span class="lnk" data-none="1">none</span></div><div class="fchips" id="secChips"></div>' +
+    '<div class="psec">Found in' + QM("Which record names the company. Some appear in more than one.") + '</div><div id="srcBox"></div>' +
+    '<div class="psec">Only…</div><div id="flagBox"></div>' +
+    '<div class="psec" style="margin-top:20px">Worth Rises fields' + QM("These fields exist only for the U.S. database. Companies found only in other records count as not scored, not in Worth Rises and still in business, and drop out when a box below is ticked.") + "</div>" +
+    '<div class="mute" style="font-size:11.4px;margin:-2px 0 4px">What they sell (U.S. subsector)</div><select id="subSel" class="subsel"><option value="-1">Any of the ' + WSUBS.length + " subsectors</option>" + subOpts + "</select>" +
+    '<div class="mute" style="font-size:11.4px;margin:6px 0 3px">Harm score' + " " + QM("Worth Rises scores companies 1 to 5 on three things: how serious the human-rights harm is, how responsible the company is for it, and how it has answered campaigners. Totals run from 3 to 15; above 10 means Worth Rises recommends selling off (divesting) shares.") + '</div><div class="fchips" id="harmChips"></div>' +
+    '<div class="mute" style="font-size:11.4px;margin:6px 0 3px">Who owns them</div><div class="fchips" id="tierChips"></div>' +
+    '<div id="wflagBox" style="margin-top:6px"></div>' +
+    '<div class="mute" style="font-size:11.4px;margin:6px 0 3px">Still in business?</div><div class="fchips" id="actChips"></div>' +
+    '<div style="margin:14px 0 6px"><button class="btn" id="resetBtn">Clear all filters</button></div>';
+  $("#q").addEventListener("input", (e) => { S.q = e.target.value.trim().toLowerCase(); S.limit = 150; apply(); });
+  $("#ccSel").addEventListener("change", (e) => { S.cc = e.target.value; S.limit = 150; apply(); });
+  $("#subSel").addEventListener("change", (e) => { SUBSNAP = null; S.sub = +e.target.value; S.limit = 150; apply(); });
+  $("#resetBtn").onclick = () => { resetF(); buildKey(); apply(); };
+  document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { resetF(); VIEWS[+b.dataset.view][1](); buildKey(); apply(); });
+  document.querySelector("[data-all]").onclick = () => { S.sec = allSec(); apply(); };
+  document.querySelector("[data-none]").onclick = () => { S.sec = new Set(); apply(); };
+  buildCounts(); buildList();
+}
+function chip(on, label, n, sw, data, tipTxt) { return '<span class="fc' + (on ? " on" : "") + '" ' + data + (tipTxt ? ' data-tip="' + esc(tipTxt) + '"' : "") + ">" + (sw ? '<span class="sw" style="background:' + sw + '"></span>' : "") + esc(label) + ' <span class="n">' + fmt(n) + "</span></span>"; }
+const tg = (set, v) => { if (set.has(v)) set.delete(v); else set.add(v); };
+function buildCounts() {
+  if (!$("#secChips")) return;
+  $("#secChips").innerHTML = SECT.map((s, i) => chip(S.sec.has(i), s, TOT.sec[i], secSw(i), 'data-sec="' + i + '"', SECT_TIP[s])).join("");
+  $("#srcBox").innerHTML = SRCK.map((s) => '<label class="chk" data-tip="' + esc(SRC[s][1]) + '"><input type="checkbox" data-src="' + s + '"' + (S.src.has(s) ? " checked" : "") + "> " + esc(SRC[s][0]) + ' <span class="n">' + fmt(TOT.src[s]) + "</span></label>").join("");
+  $("#flagBox").innerHTML = '<label class="chk"><input type="checkbox" data-flag="ops"' + (S.ops ? " checked" : "") + '> Companies that run, built or financed prisons or detention <span class="n">' + fmt(TOT.ops) + "</span></label>" +
+    '<label class="chk"><input type="checkbox" data-flag="grp"' + (S.grp ? " checked" : "") + '> Members of a multinational group <span class="n">' + fmt(TOT.grp) + "</span></label>";
+  $("#harmChips").innerHTML = chip(S.harm.has(-1), "Not scored", TOT.harm[0], harmCol(0, 1), 'data-harm="-1"') + HARM_BANDS.map((b, i) => chip(S.harm.has(i), b, TOT.harm[i + 1], harmCol([7, 9, 10, 12, 13, 15][i], 1), 'data-harm="' + i + '"')).join("");
+  $("#tierChips").innerHTML = TIER.map((t, i) => chip(S.tier.has(i), t[0], TOT.tier[i], tierCol(i, 1), 'data-tier="' + i + '"', (t[1] ? t[1] + ": " : "") + t[2])).join("");
+  const fl = [["dv", "Divestment target", "Harm score above 10: Worth Rises recommends investors sell their shares."], ["lb", "Using or selling prison labour", "The company uses the work of incarcerated people, or sells goods they made."],
+    ["dt", "Immigration detention business", "The company holds contracts tied to U.S. immigration detention."], ["ps", "Political spending recorded", "Political spending since 2010 recorded by the National Institute on Money in Politics."],
+    ["ro", "Prison industry revenue only", "Worth Rises' flag 'Prison Industry Revenue Only'. The database does not define it further; it appears to mark companies whose business is prisons and detention alone."]];
+  $("#wflagBox").innerHTML = fl.map(([k, l, t]) => '<label class="chk" data-tip="' + esc(t) + '"><input type="checkbox" data-flag="' + k + '"' + (S[k] ? " checked" : "") + "> " + esc(l) + ' <span class="n">' + fmt(TOT[k]) + "</span></label>").join("");
+  $("#actChips").innerHTML = chip(S.act.has(1), "Active", TOT.act[1], null, 'data-act="1"') + chip(S.act.has(0), "No longer active", TOT.act[0], null, 'data-act="0"', "Closed, merged or acquired, as Worth Rises records. Faded on the map.");
+  document.querySelectorAll("[data-sec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.sec); apply(); });
+  document.querySelectorAll("[data-src]").forEach((e) => e.onchange = () => { tg(S.src, e.dataset.src); apply(); });
+  document.querySelectorAll("[data-flag]").forEach((e) => e.onchange = () => { S[e.dataset.flag] = e.checked; apply(); });
+  document.querySelectorAll("[data-harm]").forEach((e) => e.onclick = () => { tg(S.harm, +e.dataset.harm); apply(); });
+  document.querySelectorAll("[data-tier]").forEach((e) => e.onclick = () => { tg(S.tier, +e.dataset.tier); apply(); });
+  document.querySelectorAll("[data-act]").forEach((e) => e.onclick = () => { tg(S.act, +e.dataset.act); apply(); });
+  buildLeg();
+}
+const MXEUR = { EUR: 1, GBP: 1.17, CAD: 0.68, AUD: 0.61, HUF: 0.0025, PLN: 0.23, RON: 0.2, SEK: 0.088, CZK: 0.04, DKK: 0.134, NOK: 0.085, BGN: 0.51, CHF: 1.05, ISK: 0.0067, USD: 0.92 }; // rough rates, used only to sort
+const mxv = (r) => r.mx ? r.mx[0] * (MXEUR[r.mx[1]] || 0) : 0;
+const SORTS = {
+  nC: ["Number of contracts", (a, b) => b.nC - a.nC || b.h - a.h || a.n.localeCompare(b.n)],
+  mx: ["Largest contract (rough euros)", (a, b) => mxv(b) - mxv(a) || b.nC - a.nC],
+  harm: ["Harm score", (a, b) => b.h - a.h || ((b.w || {}).rv || 0) - ((a.w || {}).rv || 0) || a.n.localeCompare(b.n)],
+  rv: ["Revenue (U.S. records)", (a, b) => ((b.w || {}).rv || 0) - ((a.w || {}).rv || 0) || a.n.localeCompare(b.n)],
+  ps: ["Political spending", (a, b) => ((b.w || {}).ps || 0) - ((a.w || {}).ps || 0) || b.h - a.h],
+  az: ["Name", (a, b) => a.n.localeCompare(b.n)],
+  cc: ["Country", (a, b) => (CN[a.cc] || "").localeCompare(CN[b.cc] || "") || b.nC - a.nC],
+};
+const rowVal = (r) => {
+  const w = r.w || {};
+  if (S.sort === "mx") return r.mx ? money(r.mx[0], r.mx[1]) : "";
+  if (S.sort === "harm") return r.h ? "harm " + r.h : "";
+  if (S.sort === "rv") return w.rv ? usd(w.rv) : "";
+  if (S.sort === "ps") return w.ps ? "$" + fmt(w.ps) : "";
+  if (S.sort === "cc" || S.sort === "az") return esc(r.st || CN[r.cc] || r.cc || "");
+  return r.nC ? fmt(r.nC) + (r.nC === 1 ? " contract" : " contracts") : r.op.length ? "runs a facility" : r.h ? "harm " + r.h : "";
+};
+const rowsHtml = (list) => list.map((r) => '<div class="fi" data-co="' + r.k + '"><span class="sw" style="' + (r.ring ? "background:transparent;box-shadow:0 0 0 1.5px " + swatchOf(r) : "background:" + swatchOf(r)) + '"></span><span class="nm">' + esc(r.n) + '</span><span class="v">' + rowVal(r) + "</span></div>").join("");
+function buildList() {
+  if (!$("#flist")) return;
+  const list = SHOWN.slice().sort(SORTS[S.sort][1]);
+  $("#shownLine").innerHTML = "<b>" + fmt(list.length) + "</b> shown, sorted by <select id='sortSel'>" + Object.keys(SORTS).map((k) => '<option value="' + k + '"' + (k === S.sort ? " selected" : "") + ">" + SORTS[k][0] + "</option>").join("") + "</select>";
+  $("#sortSel").onchange = (e) => { S.sort = e.target.value; buildList(); };
+  $("#flist").innerHTML = rowsHtml(list.slice(0, S.limit)) + (list.length > S.limit ? '<div class="more" id="moreBtn">Show ' + Math.min(300, list.length - S.limit) + " more of " + fmt(list.length - S.limit) + "</div>" : "");
+  const m = $("#moreBtn"); if (m) m.onclick = () => { S.limit += 300; buildList(); };
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest && e.target.closest("[data-co]"); if (c) { e.preventDefault(); openCo(+c.dataset.co); fly([R[+c.dataset.co].x, R[+c.dataset.co].y]); return; }
+  const f = e.target.closest && e.target.closest("[data-fac]"); if (f) { e.preventDefault(); openFac(+f.dataset.fac); fly([FAC[+f.dataset.fac].x, FAC[+f.dataset.fac].y]); }
+});
+function fly(ll) { map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 4.5), padding: { left: panelRight(), right: 0, top: 0, bottom: 0 }, duration: 900 }); }
+
+/* ---------- right column and legend ---------- */
+function buildTr() {
+  $("#trBody").innerHTML = '<div class="bases" style="margin-top:6px">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>" +
+    '<div class="psec">View</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Globe</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>' +
+    '<div class="psec">Colour the dots by</div><div class="seg">' + [["sector", "What they sell"], ["source", "Where they were found"], ["harm", "Harm score"], ["tier", "Who owns them"]].map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '">' + l + "</button>").join("") + "</div>" +
+    '<div class="psec">Size the dots by</div><div class="seg">' + [["equal", "Same size"], ["contracts", "Contracts"], ["revenue", "Revenue"]].map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '">' + l + "</button>").join("") + "</div>";
+  document.querySelectorAll("input[name=bm]").forEach((i) => i.onchange = () => BM.set(i.value));
+  document.querySelectorAll("[data-proj]").forEach((b) => b.onclick = () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); buildTr(); });
+  document.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { S.colour = b.dataset.colour; buildTr(); paint(); buildLeg(); buildList(); });
+  document.querySelectorAll("[data-size]").forEach((b) => b.onclick = () => { S.size = b.dataset.size; buildTr(); paint(); buildLeg(); });
+}
+function buildLeg() {
+  let h = "";
+  const li = (on, data, sw, label, n, tipTxt) => '<div class="li' + (on ? "" : " off") + '" ' + data + (tipTxt ? ' data-tip="' + esc(tipTxt) + '"' : "") + '><span class="sw" style="background:' + sw + '"></span>' + esc(label) + '<span class="n">' + fmt(n) + "</span></div>";
+  if (S.colour === "sector") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: what the company sells. Click to hide or show.</div>' + SECT.map((s, i) => li(S.sec.has(i), 'data-lsec="' + i + '"', secSw(i), s, TOT.sec[i], SECT_TIP[s])).join("");
+  else if (S.colour === "source") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: the record the company was found in.</div>' + SRCK.map((s) => li(S.src.has(s), 'data-lsrc="' + s + '"', srcCol(s, 1), SRC[s][0], TOT.src[s], SRC[s][1])).join("");
+  else if (S.colour === "harm") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: Worth Rises\' harm score, 3 to 15 (U.S. database only).</div>' + li(S.harm.has(-1), 'data-lharm="-1"', harmCol(0, 1), "Not scored", TOT.harm[0]) + HARM_BANDS.map((b, i) => li(S.harm.has(i), 'data-lharm="' + i + '"', harmCol([7, 9, 10, 12, 13, 15][i], 1), b + (i >= 3 ? " · divestment target" : ""), TOT.harm[i + 1])).join("");
+  else h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: who owns the company (U.S. database only).</div>' + TIER.map((t, i) => li(S.tier.has(i), 'data-ltier="' + i + '"', tierCol(i, 1), t[0], TOT.tier[i], (t[1] ? t[1] + ": " : "") + t[2])).join("");
+  h += '<div class="psec" style="margin-top:10px">Ringed points: privately run facilities</div>' +
+    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 2px ' + facCol({ k: "prison" }) + '"></span>Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
+    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 2px ' + facCol({ k: "immigration" }) + '"></span>Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
+  if (S.size !== "equal") {
+    const sz = S.size === "contracts" ? [[1, "1"], [10, "10"], [100, "100"], [1000, "1,000"]] : [[10, "$10M"], [1000, "$1B"], [100000, "$100B"]];
+    const rr = (v) => S.size === "contracts" ? 2.1 + 1.45 * Math.log10(1 + v) : 2.4 + 1.25 * Math.log10(1 + v);
+    h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "contracts" ? "number of contracts" : "yearly revenue") + QM(S.size === "contracts" ? "Contracts or award notices that name the company. Companies with none get the smallest dot." : "All of the company's revenue as Worth Rises records it, not only its prison business. Only U.S. records have revenue; the rest get the smallest dot.") + "</div>" +
+      '<div class="sizes">' + sz.map(([v, l]) => { const d = 2 * rr(v) * 1.05; return "<span><i style='width:" + d + "px;height:" + d + "px'></i>" + l + "</span>"; }).join("") + "</div>";
+  }
+  h += '<div class="psec" style="margin-top:10px">Layers</div>' +
+    '<label class="chk" data-tip="Shades each U.S. state and each other country by how many of the companies now shown are based there."><input type="checkbox" id="shadeChk"' + (S.shade ? " checked" : "") + "> Shade by number of companies</label>" +
+    '<div class="ramp">' + P.shade.map((c) => '<span style="background:' + c + ';opacity:.8"></span>').join("") + '</div><div class="rlab"><span>1–4</span><span>5–29</span><span>30–99</span><span>100–499</span><span>500+</span></div>' +
+    '<label class="chk" data-tip="Draws every parent-company and investor link that Worth Rises records among the companies now shown."><input type="checkbox" id="allOwnChk"' + (S.allOwn ? " checked" : "") + "> All ownership links</label>" +
+    '<label class="chk" data-tip="When a company box is open, lines run to its parent companies, related companies and investors."><input type="checkbox" id="ownChk"' + (S.own ? " checked" : "") + "> Ownership lines for the open company</label>" +
+    '<label class="chk"><input type="checkbox" id="facChk"' + (S.showFac ? " checked" : "") + "> Privately run facilities</label>" +
+    '<label class="chk" data-tip="Joins each facility to the companies that run, built or financed it."><input type="checkbox" id="facLnChk"' + (S.facLines ? " checked" : "") + "> Lines from companies to their facilities</label>" +
+    '<label class="chk" data-tip="Joins companies that belong to the same multinational group, such as the Sodexo or Serco companies in different countries."><input type="checkbox" id="grpChk"' + (S.grpLines ? " checked" : "") + "> Lines within multinational groups</label>" +
+    '<label class="chk" data-tip="When a company box is open, lines run to the prison services that bought from it, ringed at the town of each buyer."><input type="checkbox" id="buyChk"' + (S.buyLines ? " checked" : "") + "> Lines to the open company's buyers</label>" +
+    '<div class="psec" style="margin-top:10px">Where the dot sits</div>' +
+    '<div class="li"><span class="sw" style="background:' + secSw(3) + '"></span>Solid: at its address, postcode or town<span class="n">' + fmt(R.length - TOT.rings) + "</span></div>" +
+    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(3) + '"></span>Ring: no address found<span class="n">' + fmt(TOT.rings) + "</span></div>" +
+    '<p class="mute" style="font-size:11.2px;margin:6px 0 0;line-height:1.45">Rings are spread across their U.S. state or their country for counting; a ring is not an address. Worth Rises records only the state of each U.S. headquarters, so addresses for ' + fmt(TOT.wrAd) + " of its " + fmt(TOT.wr) + " companies were gathered from their websites, SEC filings and corrections. " + fmt(TOT.caRings) + " of the " + fmt(TOT.ca) + " Canadian companies have no address in the records either. Facilities sit at their town.</p>";
+  $("#legBody").innerHTML = h;
+  document.querySelectorAll("[data-lsec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.lsec); apply(); });
+  document.querySelectorAll("[data-lsrc]").forEach((e) => e.onclick = () => { tg(S.src, e.dataset.lsrc); apply(); });
+  document.querySelectorAll("[data-lharm]").forEach((e) => e.onclick = () => { tg(S.harm, +e.dataset.lharm); apply(); });
+  document.querySelectorAll("[data-ltier]").forEach((e) => e.onclick = () => { tg(S.tier, +e.dataset.ltier); apply(); });
+  $("#shadeChk").onchange = (e) => { S.shade = e.target.checked; paint(); };
+  $("#allOwnChk").onchange = (e) => { S.allOwn = e.target.checked; drawLines(); };
+  $("#ownChk").onchange = (e) => { S.own = e.target.checked; drawLines(); };
+  $("#facChk").onchange = (e) => { S.showFac = e.target.checked; paint(); };
+  $("#facLnChk").onchange = (e) => { S.facLines = e.target.checked; drawLines(); };
+  $("#grpChk").onchange = (e) => { S.grpLines = e.target.checked; drawLines(); };
+  $("#buyChk").onchange = (e) => { S.buyLines = e.target.checked; drawLines(); };
+}
+
+/* ---------- boxes ---------- */
+const shortUrl = (u) => { try { const x = new URL(/^https?:/i.test(u) ? u : "http://" + u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname.slice(0, 28) + (x.pathname.length > 28 ? "…" : "") : ""); } catch (e) { return u; } };
+const link = (u, l) => { const h = /^https?:/i.test(u) ? u : "http://" + u; return '<a href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(l || shortUrl(u)) + "</a>"; };
+const cLink = (src, id) => src === "EU" ? "https://ted.europa.eu/en/notice/-/detail/" + id : src === "UK" ? "https://www.contractsfinder.service.gov.uk/Notice/" + id : src === "AU" ? (String(id).indexOf("CN:") === 0 ? "https://api.tenders.gov.au/ocds/findById/" + String(id).slice(3) : "https://www.data.qld.gov.au/dataset/contract-disclosure-for-queensland-corrective-services") : "https://search.open.canada.ca/contracts/record/" + id;
+const coLink = (k) => '<a href="#" data-co="' + k + '">' + esc(R[k].n) + "</a>";
+function srcHtml(v) {
+  if (!v) return "";
+  if (typeof v === "object") return "See " + coLink(v.see);
+  return String(v).split(/;\s*/).map((p) => {
+    const m = p.match(/^(.*?)\s*\((https?:[^)]+)\)\s*$/); if (m) return esc(m[1]) + " (" + link(m[2], "link") + ")";
+    const m2 = p.match(/^(.*?\))\s*(https?:\S+)$/); if (m2) return esc(m2[1]) + " " + link(m2[2]);
+    if (/^(https?:\/\/|www\.)/i.test(p)) return link(p);
+    return esc(CORR[p] || p);
+  }).join("; ");
+}
+function refChips(arr) { return '<div class="chips">' + arr.map((x) => x[0] >= 0 ? '<span data-co="' + x[0] + '">' + esc(x[1]) + "</span>" : '<span class="nolink" data-tip="Named by Worth Rises but not a record of its own in the database.">' + esc(x[1]) + "</span>").join("") + "</div>"; }
+function dragable() {
+  const det = $("#det"), grip = $("#detGrip"); let sx, sy, ox, oy, on = false;
+  grip.addEventListener("pointerdown", (e) => { on = true; const r = det.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; det.style.transform = "none"; det.style.left = ox + "px"; det.style.top = oy + "px"; e.preventDefault(); });
+  document.addEventListener("pointermove", (e) => { if (!on) return; det.style.left = ox + e.clientX - sx + "px"; det.style.top = oy + e.clientY - sy + "px"; });
+  document.addEventListener("pointerup", () => { on = false; });
+}
+function showDet(html) { const d = $("#det"); $("#detBody").innerHTML = html; d.classList.add("open"); d.scrollTop = 0; }
+function closeDet() { const d = $("#det"); d.classList.remove("open"); d.style.transform = ""; d.style.left = ""; d.style.top = ""; S.region = null; setSel(null, null); hiRegion(null); }
+$("#detX").onclick = closeDet;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($(".page.open")) document.querySelectorAll(".page").forEach((p) => p.classList.remove("open")); else closeDet(); } });
+const LOC = { street: "placed at its street address", zip: "placed at its ZIP code", registry: "placed at the postal code of its registered office in Canada's federal corporations registry",
+  postcode: "placed at its postcode", town: "placed at its town", facility: "placed at the facility it runs",
+  state: "no address found, so the ring is placed somewhere in its state, not at the company", country: "no address in the records, so the ring is placed somewhere in its country, not at the company",
+  none: "headquarters not recorded; shown in the labelled block in the Atlantic" };
+const ADS = { website: "the company's own website", SEC: "its filings with the U.S. Securities and Exchange Commission", correction: "a correction added by hand" };
+function facRow(f, role) { return '<div class="fi" data-fac="' + f.id + '"><span class="sw" style="background:transparent;box-shadow:0 0 0 2px ' + facCol(f) + '"></span><span class="nm">' + esc(f.n) + (role ? '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span>" : "") + '</span><span class="v">' + esc(CN[f.cc] || f.cc) + "</span></div>"; }
+function openCo(k) {
+  const r = R[k], w = r.w; S.region = null; setSel(k, null); hiRegion(null);
+  const place = [r.ci, r.st, r.cc === "US" && r.st ? "" : CN[r.cc] || r.cc].filter(Boolean).join(", ") || "Headquarters not recorded";
+  let h = '<div class="hp-k">' + esc(r.sec.map((i) => SECT[i]).join(" · ")) + "</div><h3>" + esc(r.n) + "</h3>" + (r.n2 ? '<div class="hp-sub" style="margin-top:-2px">In the contract records as ' + esc(r.n2) + "</div>" : "") +
+    '<div class="hp-sub">' + esc(place) + (w && w.fy ? " · founded " + esc(w.fy) : "") + (w && w.em ? " · " + fmt(w.em) + " employees" : "") + "</div>";
+  if (w && w.ad) h += '<div class="hp-sub" style="margin-top:-4px">' + esc([w.ad[0], w.ad[1], w.ad[2] + " " + w.ad[3]].filter((x) => x && x.trim()).join(", ")) + ' <span class="mute">· from ' + (/^https?:/.test(w.ad[5]) ? '<a href="' + esc(w.ad[5]) + '" target="_blank" rel="noopener">' + ADS[w.ad[4]] + "</a>" : ADS[w.ad[4]]) + (w.ad[6] === "zip" ? ", placed at its ZIP code" : "") + "</span></div>";
+  else h += '<div class="hp-sub" style="margin-top:-4px"><span class="mute">' + esc(LOC[r.lo] || "") + "</span></div>";
+  const fl = r.s.map((s) => '<span class="flag' + (s === "OP" ? " hot" : "") + '" data-tip="' + esc(SRC[s][1]) + '">' + esc(SRC[s][0]) + "</span>");
+  if (r.g) fl.push('<span class="flag" data-tip="Grouped by name with other companies of the same multinational on this map.">' + esc(r.g) + " group</span>");
+  if (w) {
+    if (!w.ac) fl.push('<span class="flag dim">No longer active</span>');
+    if (w.dv) fl.push('<span class="flag hot" data-tip="Harm score above 10. Worth Rises recommends investors sell their shares.">Divestment target</span>');
+    if (w.lb) fl.push('<span class="flag hot" data-tip="Uses the work of incarcerated people, or sells goods they made.">Prison labour</span>');
+    if (w.dt) fl.push('<span class="flag hot" data-tip="Holds contracts tied to U.S. immigration detention.">Immigration detention</span>');
+    if (w.ro) fl.push('<span class="flag" data-tip="Worth Rises\' flag \'Prison Industry Revenue Only\'.">Prison industry revenue only</span>');
+  }
+  h += '<div class="flags">' + fl.join("") + "</div>";
+  if (w) {
+    h += '<div class="hp-h">Harm score</div>';
+    if (w.h) {
+      const c = harmCol(w.h, 1), parts = w.hs || [];
+      h += '<div class="score"><b style="color:' + c + '">' + w.h + '</b><span class="mute">out of 15' + (w.h > 10 ? ", above the line of 10 where Worth Rises calls for divestment" : ", at or below the divestment line of 10") + "</span></div>";
+      if (parts.length) h += '<div class="bars">' + [["How serious the harm is", parts[0]], ["How responsible the company is", parts[1]], ["How it answers campaigners", parts[2]]].map(([l, v]) => '<span class="mute">' + l + '</span><span class="bar"><i style="width:' + (v / 5 * 100) + "%;background:" + c + '"></i></span><span>' + v + " / 5</span>").join("") + "</div>";
+      h += '<p class="m">Each part runs from 1 to 5. Higher is worse on every part. Worth Rises adapted the scoring from the American Friends Service Committee\'s Investigate project and calls it subjective.</p>';
+    } else h += '<p class="m">Worth Rises has not scored this company. Of the ' + fmt(TOT.wr) + " companies in its database, " + fmt(cnt((x) => x.w && !x.w.h)) + " have no score, mostly small private firms.</p>";
+    if (r.wsub.length) h += '<div class="hp-h">What it sells to U.S. prisons, jails or detention</div><div class="chips">' + r.wsub.map((i) => '<span data-subf="' + i + '"' + (S.sub === i ? ' class="on" data-tip="Click again to show every company"' : ' data-tip="Show only companies in this subsector"') + ">" + esc(WSUBS[i]) + "</span>").join("") + "</div>";
+    const kv = [];
+    if (w.rv) kv.push(["Yearly revenue", usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + '<div class="mute" style="font-size:11.6px">All of the company\'s revenue, not only its prison business.</div>']);
+    if (w.ps) kv.push(["Political spending since 2010", "$" + fmt(w.ps) + '<div class="mute" style="font-size:11.6px">As recorded by the National Institute on Money in Politics.' + (r.n === "ABB Group" ? " This figure matches GEO Group's to the dollar in the source, which suggests a copying error there; it is shown as published." : "") + "</div>"]);
+    if (w.tk) kv.push(["Stock ticker", esc(w.tk)]); if (w.ex) kv.push(["Lead executive", esc(w.ex)]); if (w.aq) kv.push(["Last acquired", esc(w.aq)]);
+    if (w.w) kv.push(["Website", link(w.w)]);
+    if (kv.length) h += '<div class="hp-h">Money and people</div><table class="kv">' + kv.map(([a, b]) => "<tr><th>" + a + "</th><td>" + b + "</td></tr>").join("") + "</table>";
+    h += '<div class="hp-h">Who owns it</div><p><b style="font-weight:400;color:' + tierCol(r.t, 1) + '">' + TIER[r.t][0] + '</b> <span class="mute">(' + TIER[r.t][1] + ")</span>. " + esc(TIER[r.t][2]) + "</p>";
+    if (w.iv && w.iv.length) h += '<p class="m" style="margin-bottom:2px">Owned by or invested in by</p>' + refChips(w.iv);
+    else if (w.ow) h += '<p class="m" style="margin-bottom:2px">Owner or investor</p><div class="chips"><span class="nolink">' + esc(w.ow) + "</span></div>";
+    if (w.pa && w.pa.length) h += '<p class="m" style="margin-bottom:2px">Parent ' + (w.pa.length > 1 ? "companies" : "company") + "</p>" + refChips(w.pa);
+    if (w.ch && w.ch.length) h += '<p class="m" style="margin-bottom:2px">Related companies (' + w.ch.length + ")" + QM("Worth Rises' 'related companies': mostly subsidiaries and companies owned or bought by this one.") + "</p>" + refChips(w.ch);
+  }
+  if (r.op.length) h += '<div class="hp-h">Facilities it runs, built or financed</div><div class="rlist scroll" style="max-height:none">' + r.op.map(([fi, role]) => facRow(FAC[fi], role)).join("") + "</div>";
+  if (r.nC) {
+    const yrs = r.y0 ? (r.y0 === r.y1 ? r.y0 : r.y0 + "–" + r.y1) : "";
+    h += '<div class="hp-h">Contracts with prison and detention services</div><p>' + fmt(r.nC) + (r.nC === 1 ? " contract or award notice" : " contracts or award notices") + (yrs ? ", " + yrs : "") + ".";
+    if (r.mx) h += " Largest single contract in the records: " + money(r.mx[0], r.mx[1]) + ".";
+    h += "</p>";
+    if (r.b.length) h += '<p class="m" style="margin-bottom:2px">Bought by</p><div class="chips">' + r.b.slice(0, 12).map(([bi, n]) => '<span class="nolink" data-tip="' + esc(CN[BUY[bi][1]] || "") + '">' + esc(BUY[bi][0].length > 70 ? BUY[bi][0].slice(0, 68) + "…" : BUY[bi][0]) + (n > 1 ? " (" + n + ")" : "") + "</span>").join("") + (r.b.length > 12 ? '<span class="nolink">and ' + (r.b.length - 12) + " more</span>" : "") + "</div>";
+    h += '<p class="m" style="margin-bottom:2px">' + (r.nC > r.C.length ? "The " + r.C.length + " most recent" : "Each one") + '</p><table class="kv">' + r.C.map((c) => {
+      const val = c[3] ? (c[7] > 1 ? "notice total " : "") + money(c[3], c[4]) : "";
+      return "<tr><th>" + esc(c[0]) + "</th><td>" + link(cLink(c[6], c[5]), TT[c[1]] || "(no title)") + '<div class="mute" style="font-size:11.6px">' + esc(BUY[c[2]] ? BUY[c[2]][0] : "") + (val ? " · " + esc(val) : "") + (c[7] > 1 ? " · " + c[7] + " winners named" : "") + "</div></td></tr>";
+    }).join("") + "</table>";
+  }
+  if (r.g && GRP[r.g] && GRP[r.g].length > 1) h += '<div class="hp-h">Other ' + esc(r.g) + ' companies on the map</div><div class="chips">' + GRP[r.g].filter((x) => x !== k).map((x) => '<span data-co="' + x + '">' + esc(R[x].n) + " · " + esc(R[x].st || CN[R[x].cc] || R[x].cc) + "</span>").join("") + "</div>";
+  if (w && w.no) h += '<div class="hp-h">Worth Rises\' note</div><p>' + esc(w.no) + "</p>";
+  if (w) {
+    const sr = [["Evidence of prison or jail business", w.sc], ["Evidence of immigration detention business", w.sd], ["Evidence of prison labour", w.sl], ["Financial figures", w.sf], ["Other source", w.so]].filter((x) => x[1]);
+    if (sr.length) h += '<div class="hp-h">Where Worth Rises found it</div>' + sr.map(([l, v]) => '<div class="src"><span class="sl">' + l + ":</span> " + srcHtml(v) + "</div>").join("");
+  }
+  const foot = [];
+  if (w) foot.push("Record " + esc(w.i) + " in Worth Rises' <a href=\"https://worthrises.org/database\" target=\"_blank\" rel=\"noopener\">Prison Industry Corporate Database</a> (CC BY-NC-SA 4.0).");
+  if (r.nC) foot.push("Click a contract title to open the official record.");
+  if (r.op.length) foot.push("Facility sources are listed in each facility's box.");
+  h += '<div class="foot">' + foot.join(" ") + "</div>";
+  showDet(h);
+  document.querySelectorAll("[data-subf]").forEach((e) => e.onclick = () => {
+    const i = +e.dataset.subf;
+    if (S.sub === i) { if (SUBSNAP) Object.assign(S, SUBSNAP); else S.sub = -1; SUBSNAP = null; }
+    else { const sv = SUBSNAP || snap(); resetF(); SUBSNAP = sv; S.sub = i; }
+    buildKey(); apply(); openCo(k);
+  });
+}
+function openFac(fi) {
+  const f = FAC[fi]; S.region = null; setSel(null, fi); hiRegion(null);
+  let h = '<div class="hp-k">' + esc(KIND[f.k]) + " · " + esc(STAT[f.s]) + "</div><h3>" + esc(f.n) + '</h3><div class="hp-sub">' + esc(f.t) + ", " + esc(CN[f.cc] || f.cc) + ' · <span class="mute">placed at its town</span></div>';
+  h += "<p>" + esc(f.no) + "</p>";
+  h += '<div class="hp-h">Companies involved</div><div class="rlist scroll" style="max-height:none">' + f.co.map((nm, i) => { const k = f.ck[i]; const role = k >= 0 ? (R[k].op.find((o) => o[0] === fi) || [0, ""])[1] : ""; return '<div class="fi"' + (k >= 0 ? ' data-co="' + k + '"' : "") + '><span class="nm">' + esc(k >= 0 ? R[k].n : nm) + '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span></span></div>"; }).join("") + "</div>";
+  h += '<div class="hp-h">Sources</div>' + f.src.map((u) => '<div class="src">' + link(u, shortUrl(u)) + "</div>").join("");
+  showDet(h);
+}
+function hiRegion(reg) {
+  const st = reg && STATES.has(reg) ? reg : "", c2 = reg && !STATES.has(reg) ? reg : "";
+  map.setFilter("us-hi", ["==", ["get", "name"], st]);
+  map.setFilter("cty-hi", ["==", ["get", "iso3"], c2 && ISO3[c2] ? ISO3[c2] : ""]);
+}
+function openRegion(reg) {
+  setSel(null, null); S.region = reg; hiRegion(reg);
+  const isSt = STATES.has(reg);
+  const all = R.filter((r) => isSt ? r.st === reg : r.cc === reg), sh = all.filter(pass).sort(SORTS.nC[1]);
+  const facs = isSt ? [] : FAC.filter((f) => f.cc === reg), buys = isSt ? [] : BUY.filter((b) => b[1] === reg);
+  let h = '<div class="hp-k">' + (isSt ? "U.S. state" : "Country") + "</div><h3>" + esc(isSt ? reg : CN[reg] || reg) + '</h3><div class="hp-sub">' + fmt(all.length) + " " + (all.length === 1 ? "company is" : "companies are") + " based here" + (sh.length !== all.length ? "; " + fmt(sh.length) + " match the current filters" : "") + (buys.length ? " · " + buys.length + " prison or probation " + (buys.length === 1 ? "service" : "services") + " here published awards" : "") + ".</div>";
+  if (reg === "US") h += '<p class="m">Most U.S. companies are listed by state: click a state for its list. These are the ones whose state is not known.</p>';
+  if (sh.length < all.length) h += '<p class="m"><a href="#" id="regAll">Clear the filters to list all ' + fmt(all.length) + "</a></p>";
+  if (facs.length) h += '<div class="hp-h">Privately run facilities</div><div class="rlist scroll" style="max-height:none">' + facs.map((f) => facRow(f, f.co.join(", "))).join("") + "</div>";
+  if (sh.length) {
+    const bySec = SECT.map((_, i) => sh.filter((r) => r.sec[0] === i).length);
+    h += '<div class="secbar">' + bySec.map((n, i) => n ? '<span style="flex:' + n + ";background:" + secSw(i) + '" data-tip="' + esc(SECT[i]) + ": " + n + '"></span>' : "").join("") + "</div>";
+    const wr = sh.filter((r) => r.w), facts = [[wr.filter((r) => r.w.dv).length, "divestment targets"], [wr.filter((r) => r.w.lb).length, "tied to prison labour"], [wr.filter((r) => r.w.dt).length, "in U.S. immigration detention"]].filter((x) => x[0]).map((x) => x[0] + " " + x[1]);
+    if (facts.length) h += '<p class="m">' + facts.join(" · ") + "</p>";
+    h += '<div class="hp-h">Companies</div><div class="rlist scroll">' + rowsHtml(sh.slice(0, 400)) + (sh.length > 400 ? '<div class="fi mute">and ' + fmt(sh.length - 400) + " more: use the country filter in the left panel to list them all</div>" : "") + "</div>";
+  }
+  if (!all.length && !facs.length) h += '<p class="m">No company based here is in the records gathered for this map.</p>';
+  if (!isSt && reg !== "US" && all.some((r) => r.w)) h += '<p class="m" style="margin-top:10px">Companies from the Worth Rises database that are based here appear because they sell to U.S. prisons, jails or immigration detention.</p>';
+  showDet(h);
+  const ra = $("#regAll"); if (ra) ra.onclick = (e) => { e.preventDefault(); resetF(); buildKey(); apply(); openRegion(reg); };
+}
+
+/* ---------- pages ---------- */
+function pages() {
+  const W = R.filter((r) => r.w), wsec = (i) => cnt((r) => r.w && r.sec.indexOf(i) >= 0);
+  const ps = W.filter((r) => r.w.ps).sort((a, b) => b.w.ps - a.w.ps), psSum = ps.reduce((a, r) => a + r.w.ps, 0);
+  const inv = {}; W.forEach((r) => (r.w.iv || []).forEach((x) => { inv[x[1]] = (inv[x[1]] || 0) + 1; }));
+  const invTop = Object.entries(inv).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const k15 = W.filter((r) => r.w.h === 15).sort((a, b) => a.n.localeCompare(b.n));
+  const nm = (n) => { const r = W.find((x) => x.n === n || x.n.indexOf(n) === 0); return r ? coLink(r.k) : esc(n); };
+  const stN = {}; W.forEach((r) => { if (r.st) stN[r.st] = (stN[r.st] || 0) + 1; });
+  const topStates = Object.entries(stN).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s, n]) => esc(s) + " (" + n + ")").join(", ");
+  const wUS = W.filter((r) => r.cc === "US").length, wAbroad = W.filter((r) => r.cc && r.cc !== "US").length, wNone = W.filter((r) => !r.cc).length;
+  const O = R.filter((r) => !r.w || r.s.length > 1);
+  const oc = {}; R.forEach((r) => { if (r.s.some((s) => s !== "WR")) oc[r.cc] = (oc[r.cc] || 0) + 1; });
+  const topC = Object.entries(oc).filter(([c]) => c !== "US").sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c, n]) => esc(CN[c] || c) + " (" + fmt(n) + ")").join(", ");
+  const euB = {}; R.forEach((r) => r.b.forEach(([bi, n]) => { const c = BUY[bi] && BUY[bi][1]; if (c && c !== "GB" && c !== "CA" && c !== "AU") euB[c] = (euB[c] || 0) + n; }));
+  const euTop = Object.entries(euB).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => esc(CN[c] || c)).join(", ");
+  const mostEU = R.filter((r) => r.s.indexOf("EU") >= 0).sort((a, b) => b.nC - a.nC).slice(0, 4);
+  const grpN = Object.keys(GRP).filter((g) => GRP[g].length > 1);
+  const facCountries = [...new Set(FAC.map((f) => CN[f.cc] || f.cc))];
+  const both = R.filter((r) => r.w && r.s.length > 1).length;
+  const B = (t) => "<b style='font-weight:400;color:#f0ece4'>" + t + "</b>";
+  $("#about").innerHTML = "<h2>About this map</h2>" +
+    "<p>Prisons, jails, probation offices and immigration detention centres buy much of what they run on from companies: the food, the phone service, the medical care, the buildings, the vans, the software. Some go further and pay companies to run whole prisons. This map places " + fmt(R.length) + " of those companies, gathered from one U.S. database and from the contract records that prison services publish elsewhere, together with " + FAC.length + " prisons and detention centres outside the United States that companies run, built or financed.</p>" +
+    "<h3>Where the companies come from</h3><ul>" +
+    "<li>" + B("United States.") + " All " + fmt(TOT.wr) + " companies and investors in the Prison Industry Corporate Database kept by Worth Rises, a U.S. nonprofit that campaigns against profit-making in the prison system. " + fmt(wUS) + " are headquartered in the United States, led by " + topStates + ". " + fmt(wAbroad) + " are based abroad and sell into the U.S. system; " + wNone + " have no headquarters recorded.</li>" +
+    "<li>" + B("European Union.") + " " + fmt(TOT.src.EU) + " companies named as winners in award notices that prison and probation services published in the EU's official tenders journal from 2016 to December 2026. Until 2020 the United Kingdom's prisons published there too. The prison services publishing the most awards are in " + euTop + ".</li>" +
+    "<li>" + B("United Kingdom.") + " " + fmt(TOT.src.UK) + " companies named in contract awards on the government's Contracts Finder site that concern prisons, probation, youth custody or immigration removal centres, 2015 to 2026.</li>" +
+    "<li>" + B("Canada.") + " " + fmt(TOT.src.CA) + " companies in the contracts over C$10,000 that the Correctional Service of Canada and the Parole Board of Canada disclose. These cover the federal prisons only, not the provincial jails.</li>" +
+    "<li>" + B("Australia.") + " " + fmt(TOT.src.AU) + " companies in the contracts over A$10,000 that Queensland Corrective Services discloses, and in Australian federal contracts on AusTender tied to immigration detention or corrections. Prisons in the other Australian states are not yet included.</li>" +
+    "<li>" + B("Privately run facilities.") + " " + FAC.length + " prisons and immigration detention centres in " + facCountries.length + " countries (" + facCountries.join(", ") + "), each checked against the government, audit, inspection, company or press sources linked in its box.</li></ul>" +
+    "<p>" + both + " companies appear both in Worth Rises' database and in another record; each is one dot carrying both. Outside the United States, most companies are based in " + topC + ".</p>" +
+    "<h3>What the U.S. companies do and who owns them</h3>" +
+    "<p>In Worth Rises' database the largest group, " + fmt(wsec(3)) + " companies, sells equipment and supplies: mattresses, uniforms, locks, kitchen gear, cameras, restraints. " + fmt(wsec(2)) + " design, build or finance prisons and jails. Then come the companies whose income depends on the people held inside and their families: phone, video-call and call-monitoring firms, food and commissary firms, money-transfer and release-card firms, and firms in bail, private probation and electronic monitoring. The private prison operators include " + nm("GEO Group") + " and " + nm("CoreCivic") + ".</p>" +
+    "<p>Behind the suppliers sit " + fmt(wsec(15)) + " investors. The owners linked to the most companies are " + invTop.map(([n, c]) => esc(n) + " (" + c + ")").join(", ") + ". In all, " + fmt(TOT.tier[2]) + " companies are owned by investment firms, which Worth Rises puts in a tier of their own. The lines on the map (the <i>All ownership links</i> layer, on by default) run from many companies to these few owners.</p>" +
+    "<h3>Harm scores and divestment</h3>" +
+    "<p>Worth Rises scored " + fmt(W.filter((r) => r.w.h).length) + " of its companies on three questions, each from 1 to 5: how serious the human-rights harm tied to the company is, how responsible the company is for it, and how it has answered campaigners. A total above 10 puts the company on Worth Rises' divestment list, " + fmt(TOT.dv) + " companies in all. " + k15.length + " companies score the full 15: " + k15.map((r) => coLink(r.k)).join(", ") + ".</p>" +
+    "<p>The database also marks " + fmt(TOT.lb) + " companies that use or sell prison labour and " + fmt(TOT.dt) + " with U.S. immigration-detention business. These scores and flags exist only for the U.S. records.</p>" +
+    "<h3>Political spending</h3>" +
+    "<p>For " + ps.length + " companies the database gives political spending since 2010, from the National Institute on Money in Politics, $" + fmt(psSum) + " in all. The largest figures:</p>" +
+    "<table><tr><th>Company</th><th class='r'>Since 2010</th></tr>" + ps.slice(0, 8).map((r) => "<tr><td>" + coLink(r.k) + "</td><td class='r'>$" + fmt(r.w.ps) + "</td></tr>").join("") + "</table>" +
+    "<p>ABB Group's figure is identical to GEO Group's to the dollar in the source, which looks like a copying error in the database; the map shows it as published and flags it in ABB's box.</p>" +
+    "<h3>What the contracts elsewhere show</h3>" +
+    "<p>Sorted by what they sell, the largest groups outside Worth Rises' database are " + SECT.map((s, i) => [s, cnt((r) => !r.w && r.sec[0] === i)]).filter((x) => x[0] !== "Other").sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, n]) => esc(s.toLowerCase()) + " (" + fmt(n) + ")").join(", ") + ". In Canada the single largest name is McKesson Canada, a drug distributor, with " + fmt((R.find((r) => r.n === "MCKESSON CANADA") || { nC: 0 }).nC) + " disclosed contracts. Among European suppliers the most frequent winners are " + mostEU.map((r) => coLink(r.k) + " (" + esc(CN[r.cc]) + ", " + r.nC + ")").join(", ") + ".</p>" +
+    "<p>The companies that run whole prisons are few and mostly the same names in every country. Serco, Sodexo, G4S, GEO Group, Mitie and MTC between them run, or until recently ran, the privately operated prisons and removal centres of the United Kingdom, Australia, New Zealand and South Africa, and Sodexo holds prison concessions in Chile. The <i>Lines within multinational groups</i> layer joins the " + grpN.length + " groups that appear in more than one place.</p>" +
+    "<h3>How to read the map</h3><ul>" +
+    "<li>Each dot is one company. Its colour shows what it sells; switch to <i>Where they were found</i>, <i>Harm score</i> or <i>Who owns them</i> in the Basemap box. The last two come from Worth Rises and apply only to U.S. records. Dots can also be sized by number of contracts or by revenue.</li>" +
+    "<li>A solid dot sits at the company's address, postcode or town. A ring means no address was found: it is spread across the company's U.S. state or its country for counting and is not an address. Worth Rises records only the state of each U.S. headquarters, so the U.S. addresses were gathered for this map; most of the other rings are Canadian companies whose records give no postal code.</li>" +
+    "<li>Ringed points with a dark centre are facilities that a company runs, built or financed. Lines join them to those companies.</li>" +
+    "<li>Faded dots are companies Worth Rises records as closed, merged or bought.</li>" +
+    "<li>Click a company for its record, a facility for its sources, or a U.S. state or other country for everything based there.</li></ul>" +
+    "<h3>How much of the industry is here</h3>" +
+    "<p>In the United States, every record Worth Rises publishes is on the map. Its purchase records come from five states (California, Florida, New York, Ohio and Texas) plus the federal prison system and immigration contracts, so suppliers that sell mostly to counties, cities or the other 45 states are likely under-counted.</p>" +
+    "<p>Elsewhere, roughly 5%. The United Nations estimates that 11.5 million people were held in prisons worldwide in 2022. The systems searched outside the United States hold roughly 600,000 of them: about 509,000 in the EU's members in 2024, and roughly another 100,000 in the United Kingdom, Canada's federal prisons and Queensland together. Even inside those systems only purchases above the publishing thresholds appear, and prisons that buy through a central ministry show up under that ministry. Large prison systems such as those of China, Brazil, India, Russia and Turkey publish nothing this map can gather in bulk: Brazil appears through one hand-checked facility, and the others not at all.</p>";
+  $("#method").innerHTML = "<h2>Method and sources</h2>" +
+    "<h3>United States: Worth Rises</h3><p>Worth Rises, <a href='https://worthrises.org/database' target='_blank' rel='noopener'>The Prison Industry Corporate Database</a>, read from the data file behind its public web app (" + fmt(TOT.wr) + " records, downloaded 18 December 2026). Licence: Creative Commons BY-NC-SA 4.0, as stated in the app; this map is a non-commercial adaptation under the same licence. Worth Rises' <a href='https://worthrises.org/corpdata-methodology' target='_blank' rel='noopener'>methodology page</a> defines the fields, and its book drawn from the same research is <a href='https://worthrises.org/theprisonindustry' target='_blank' rel='noopener'>The Prison Industry: How It Works and Who Profits</a> (The New Press, 2024). Every record and every field the app publishes is kept: status, founding year, year last acquired, headquarters, employees, lead executive, owners and investors, parent and related companies, ownership tier, ticker, sectors, subsectors, harm score and its parts, the divestment, prison-labour and immigration-detention flags, revenue, political spending since 2010, notes, website and the source of each finding. According to the methodology page the purchase records date from California 2018; Florida, New York and Ohio fiscal 2017; Texas fiscal 2016; immigration (ICE) spending July 2017 to June 2018; and trade associations as of April 2018.</p>" +
+    "<h3>U.S. addresses</h3><p>Worth Rises gives a website for most companies but no address. For each U.S. company the map read the company's own home, contact and about pages and kept the first U.S. street address whose state matched the state Worth Rises records (" + fmt(cnt((r) => r.w && r.w.ad && r.w.ad[4] === "website")) + " companies). For listed companies with no address on their site, it took the business address from their SEC filings when the state matched (" + fmt(cnt((r) => r.w && r.w.ad && r.w.ad[4] === "SEC")) + "). Corrections added by hand are kept in the file prison-industry-src/address_corrections.csv. Addresses were placed with the U.S. Census Bureau geocoder, or at the ZIP code's centre where the street could not be matched. An address on a website can be a sales office rather than the headquarters.</p>" +
+    "<h3>EU tender awards</h3><p>Notices from 2016 to October 2022 come from the EU's <a href='https://data.europa.eu/data/datasets/ted-csv' target='_blank' rel='noopener'>yearly bulk files of contract award notices</a>, kept when the buyer's name or the contract title named a prison, probation or correctional service; one company winning several lots of one notice counts once. From November 2022 they come from the <a href='https://ted.europa.eu' target='_blank' rel='noopener'>Tenders Electronic Daily</a> search service: every result notice to 18 December 2026 whose buyer's name contains a prison, probation or correctional term in one of the EU's languages (for example Justizvollzugsanstalt, pénitentiaire, Służba Więzienna, Penitenciarul, Kriminalvården), kept when the buyer's name or title matched a strict list of those terms. Notices that named no winner were left out. A notice's value is shown as a notice total when several winners share it.</p>" +
+    "<h3>UK contract awards</h3><p>From <a href='https://www.contractsfinder.service.gov.uk' target='_blank' rel='noopener'>Contracts Finder</a>: awarded contracts from 2015 to 2026 found by keywords such as prison, HMP, HMPPS, probation, young offender, immigration removal centre, electronic monitoring and prisoner escort, kept when the buyer was the Ministry of Justice, the prison and probation service, the Youth Custody Service or the Home Office and the subject concerned custody. Supplier addresses come from each notice.</p>" +
+    "<h3>Canada contract disclosures</h3><p>From the Government of Canada's <a href='https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b' target='_blank' rel='noopener'>proactive disclosure of contracts</a>, all records of the Correctional Service of Canada and the Parole Board of Canada. Records whose vendor is written as a person's name (Surname, First name) were left out, 190 in all, because they are individual people such as contracted psychologists or elders rather than companies. Where a company's records give no postal code, its name was looked up in <a href='https://open.canada.ca/data/en/dataset/0032ce54-c5dd-4b66-99a0-320a7b5e99f2' target='_blank' rel='noopener'>Canada's federal corporations registry</a> and the registered office's postal code was used when exactly one corporation matched (" + fmt(cnt((r) => r.lo === "registry")) + " companies).</p>" +
+    "<h3>Australian contract records</h3><p>Queensland Corrective Services' <a href='https://www.data.qld.gov.au/dataset/contract-disclosure-for-queensland-corrective-services' target='_blank' rel='noopener'>contract disclosure files</a> for 2018–19 to 2026–27, with each supplier's postcode taken from its address. Australian federal contracts come from the <a href='https://www.tenders.gov.au' target='_blank' rel='noopener'>AusTender</a> open-data service, 2016 to 2026, kept when the contract concerned immigration detention, corrections or prisons, or when the Home Affairs department bought for Nauru, Manus, Christmas Island or Villawood.</p>" +
+    "<h3>Privately run facilities</h3><p>Checked one by one against the sources linked in each box: UK Ministry of Justice and Home Office answers and notices, the Migration Observatory, state audit offices, operators' own pages, parliamentary records and national press. A facility is marked <i>Current status not checked</i> where the contract term in the source has ended or no recent source was found.</p>" +
+    "<h3>Joining the records</h3><p>A Worth Rises company and a company in the contract records are shown as one dot when their names match after punctuation and legal endings (Inc, Ltd, Corporation) are removed and they are based in the same country; " + both + " matched. Multinational groups (Sodexo, Serco, G4S, GEO, Mitie, MTC and others) are matched by name, which can miss companies trading under unrelated names.</p>" +
+    "<h3>Sectors</h3><p>EU and UK contracts are sorted by their Common Procurement Vocabulary code (for example 15 food, 33 medical equipment, 45 construction, 7523 prison services); Canadian and Australian contracts by keywords in their description. Worth Rises' own sectors are folded into the same groups: Equipment into Equipment & Supplies, Architecture & Construction into Construction & Maintenance, Data & Information Systems and Telecom into Technology & Telecom, Programs & Labor into Programmes, Education & Work, Personnel into Staffing & Business Services, Operations & Management into Prison & Detention Operators, Community Corrections into Community Supervision; Investors keep a group of their own. Worth Rises' narrower subsectors stay in each U.S. company's box and in the subsector filter.</p>" +
+    "<h3>Placement</h3><p>Postcodes and towns were matched to GeoNames postal-code and place tables; U.S. state outlines come from the U.S. Census Bureau's cartographic boundaries via the us-atlas package. Companies with no address are drawn as rings: U.S. ones on an even, slightly jittered grid inside their state, the rest spread across their country, kept to the populated band in Canada, Australia, the Nordic countries and a few others. Where several companies share a postcode they are set on a small spiral around it so each can be clicked. The " + cnt((r) => r.lo === "none") + " Worth Rises records with no headquarters sit in a labelled block in the Atlantic.</p>" +
+    "<h3>Coverage figure</h3><p>World prison population: <a href='https://unodc.org/documents/data-and-analysis/briefs/Prison_brief_2024.pdf' target='_blank' rel='noopener'>UNODC, Prison Matters 2024</a> (11.5 million in 2022); the World Prison Population List (14th edition, 2024) gives a similar total. EU prisoners: <a href='https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260507-1' target='_blank' rel='noopener'>Eurostat</a> (508,746 in 2024). The UK, Canadian and Queensland figure is a rounded estimate. The 5% figure is a rough ratio of those totals and should be read as an order of magnitude.</p>" +
+    "<h3>Known gaps and quirks</h3><ul><li>Worth Rises' purchase records come from only five states plus federal sources.</li><li>ABB Group's political spending equals GEO Group's to the dollar ($27,859,866) in the source.</li><li>Some names are written in capitals or with repeated words because that is how the contract record gives them.</li><li>Contract values are not added up: the records use different currencies, some give only a total shared by several winners, and amended contracts repeat their full value. The largest single contract is shown instead.</li></ul>" +
+    "<h3>Basemaps</h3><p>The house basemaps: imagery © Esri, Maxar; hillshade © Esri; labels © CARTO and OpenStreetMap contributors; vector tiles from OpenFreeMap. Place and postal tables © GeoNames (CC BY 4.0).</p>";
+}
+const openPage = (id) => { $("#" + id).classList.add("open"); $("#" + id).scrollTop = 0; };
+$("#aboutBtn").onclick = () => openPage("about"); $("#methodBtn").onclick = () => openPage("method");
+$("#aboutClose").onclick = () => $("#about").classList.remove("open"); $("#methodClose").onclick = () => $("#method").classList.remove("open");
+document.addEventListener("click", (e) => { if (e.target.closest(".page [data-co]")) document.querySelectorAll(".page").forEach((p) => p.classList.remove("open")); }, true);
+$("#toggleKey").onclick = () => { $("#key").classList.toggle("min"); $("#toggleKey").textContent = $("#key").classList.contains("min") ? "+" : "−"; };
+$("#toggleTr").onclick = () => { $("#tr").classList.toggle("min"); $("#toggleTr").textContent = $("#tr").classList.contains("min") ? "+" : "−"; };
+$("#toggleLeg").onclick = () => { $("#legBox").classList.toggle("min"); $("#toggleLeg").textContent = $("#legBox").classList.contains("min") ? "+" : "−"; };
+$("#worldBtn").onclick = () => home();
+
+/* ---------- map interaction ---------- */
+let hovReg = null;
+const I3TO2 = {}; Object.keys(ISO3).forEach((c) => { I3TO2[ISO3[c]] = c; });
+function regionAt(pt) {
+  const us = map.queryRenderedFeatures(pt, { layers: ["us-fill"] });
+  if (us.length && STATES.has(us[0].properties.name)) return us[0].properties.name;
+  const c = map.queryRenderedFeatures(pt, { layers: ["cty-fill"] }); if (!c.length) return null;
+  const c2 = I3TO2[c[0].properties.iso3]; return c2 && c2 !== "US" ? c2 : null;
+}
+const hit = (pt, layers) => map.queryRenderedFeatures([[pt.x - 3, pt.y - 3], [pt.x + 3, pt.y + 3]], { layers });
+function init() {
+  addLayers(); ready = true; order();
+  $("#lede").textContent = "Companies that do business with prisons, jails, probation and immigration detention around the world: " + fmt(TOT.wr) + " in the U.S. from Worth Rises' Prison Industry Corporate Database, and " + fmt(TOT.nonUS) + " more found in public contract records in Europe, the United Kingdom, Canada and Australia, with " + FAC.length + " prisons and detention centres that companies run, built or financed. Each dot is one company: solid at its address, a ring where no address was found.";
+  buildTr(); buildKey(); buildLeg(); pages(); apply(); dragable();
+  let ctyDone = false; map.on("sourcedata", (e) => { if (!ctyDone && e.sourceId === "cty" && map.isSourceLoaded("cty")) { ctyDone = true; shadeRegions(); } });
+  setTimeout(() => home(0), 50);
+  map.on("mousemove", (e) => {
+    const ff = hit(e.point, ["fac"]); const f = ff.length ? null : hit(e.point, ["co"]);
+    if (ff.length || (f && f.length)) {
+      map.getCanvas().style.cursor = "pointer"; if (hovReg && hovReg !== S.region) hiRegion(S.region); hovReg = null;
+      if (ff.length) { const x = FAC[ff[0].properties.k]; tip("<b style='font-weight:400;color:#f0ece4'>" + esc(x.n) + "</b><br><span class='mute'>" + esc(KIND[x.k]) + " · " + esc(x.co.join(", ")) + "</span>", e.originalEvent.clientX, e.originalEvent.clientY); }
+      else { const r = R[f[f.length - 1].properties.k]; tip("<b style='font-weight:400;color:#f0ece4'>" + esc(r.n) + "</b><br><span class='mute'>" + esc(r.st || CN[r.cc] || r.cc || "") + " · " + esc(SECT[r.sec[0]]) + (r.h ? " · harm " + r.h : "") + (r.nC ? " · " + fmt(r.nC) + (r.nC === 1 ? " contract" : " contracts") : "") + "</span>", e.originalEvent.clientX, e.originalEvent.clientY); }
+      return;
+    }
+    const reg = regionAt(e.point);
+    if (reg) { map.getCanvas().style.cursor = "pointer"; if (reg !== hovReg) { hovReg = reg; hiRegion(reg); } const isSt = STATES.has(reg); tip("<b style='font-weight:400;color:#f0ece4'>" + esc(isSt ? reg : CN[reg] || reg) + "</b><br><span class='mute'>" + fmt(isSt ? REGN[reg] || 0 : CN_N[reg] || 0) + " of " + fmt(isSt ? R.filter((r) => r.st === reg).length : CCOUNT[reg] || 0) + " companies shown · click for the list</span>", e.originalEvent.clientX, e.originalEvent.clientY); }
+    else { map.getCanvas().style.cursor = ""; if (hovReg) { hovReg = null; hiRegion(S.region); } tip(null); }
+  });
+  map.on("mouseout", () => tip(null));
+  map.on("click", (e) => {
+    const ff = hit(e.point, ["fac"]); if (ff.length) { openFac(ff[0].properties.k); return; }
+    const f = hit(e.point, ["co"]); if (f.length) { openCo(f[f.length - 1].properties.k); return; }
+    const reg = regionAt(e.point); if (reg) openRegion(reg);
+  });
+}
+})();
