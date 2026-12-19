@@ -37,3 +37,5 @@ Use valid JSON (check with python3 -I -c "import json;json.load(open(PATH))").
 
 PACING: WebFetch shares a budget of about 100 page opens per hour across several agents. Plan for about 16-20 opens. Use WebSearch first to pick the best primary source, then open it once. If a WebFetch is refused for the rate limit, run `sleep 150` in Bash and try again (up to 4 times per URL). Save your JSON file after every two or three reasons so progress survives.
 Do not use subagents. Do not write memory.
+
+BUDGETS (shared with other agents, hard limits): use at most 10 web searches and about 14 page opens in total. Pick the best primary source per case from the search results before opening anything. If a search is refused for budget, stop searching and work only from URLs you already have. A case may have "year": null if the source page shows no date.
