@@ -6,31 +6,1388 @@
       "id": "C037",
       "number": 37,
       "domain": "C",
-      "title": "Prices rising across a whole industry at once",
-      "question": "Why are prices rising across a whole industry at once?",
       "draft_number": 37,
-      "status": "stub",
       "merged_from_draft": [
         298
-      ]
+      ],
+      "title": "Prices rising across a whole industry at once",
+      "question": "Why are prices rising across a whole industry at once?",
+      "status": "built",
+      "plain_summary": "Every company in one industry, such as eggs, meat, bread, cement or trucks, raises its prices at about the same time. The causes on record run from a shared cost shock to secret price-fixing that courts and regulators have punished.",
+      "search_phrases": [
+        "why are all egg prices going up at the same time",
+        "why is every brand of bread more expensive",
+        "why did all the airlines raise prices together",
+        "why are petrol prices the same at every station",
+        "why do gas stations all raise prices on the same day",
+        "why is meat so expensive everywhere",
+        "why are eggs so expensive right now",
+        "why is chicken so expensive at every shop",
+        "why did cement prices go up for every company",
+        "why is everything in one industry getting pricier",
+        "are companies working together to raise prices",
+        "is it price fixing when all the prices go up",
+        "what is a cartel in business",
+        "what is price fixing",
+        "what is greedflation",
+        "is greedflation real",
+        "are companies just being greedy with prices",
+        "why do prices go up but never come back down",
+        "all the supermarkets put prices up at once",
+        "why do all the shops charge the same price",
+        "do companies copy each other's prices",
+        "is it illegal for companies to agree on prices",
+        "prices going up across a whole industry",
+        "why is fertiliser so expensive for every farmer",
+        "why did shipping costs go up for everyone",
+        "why are groceries so dear everywhere",
+        "companies colluding on prices",
+        "why are they all hiking prices"
+      ],
+      "actors": [
+        "producers in one industry",
+        "food processors",
+        "manufacturers",
+        "wholesalers and retailers",
+        "trade associations",
+        "data and benchmarking companies",
+        "competition regulators and prosecutors"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "executive",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "international",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C037-r1",
+          "short": "A shared shock cut supply for everyone",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Something hit the whole industry at once, such as a disease, so every company has less to sell or higher costs and all of them raise prices.",
+          "how_it_works": "When every producer loses supply at the same time, buyers compete for what is left and the price rises for all sellers. A US Congressional Research Service report says bird flu affected 173 million birds from February 2022 to May 28, 2025, and that egg-laying hens made up 75% of the losses. The average US retail price of a dozen eggs reached an all-time high of $6.23 in March 2025, then fell to $4.55 by May as the outbreak eased.",
+          "cases": [
+            {
+              "name": "Bird flu and US egg prices, 2022-2025",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "egg producers (report by a research service of the national legislature)",
+              "what_happened": "A Congressional Research Service report said highly pathogenic bird flu had affected 173 million birds since February 2022, with egg-laying hens making up 75% of the losses. The average retail price of a dozen eggs hit an all-time high of $6.23 in March 2025 and fell to $4.55 in May. The report says the price rises came mainly from the disease reducing the number of hens.",
+              "outcome": "report published; it also notes that the Department of Justice was investigating 'the causes behind nationwide increases in egg prices'",
+              "flows": [],
+              "source_title": "U.S. Egg Production and Retail Prices (Congressional Research Service In Focus IF12949, July 3, 2025)",
+              "source_url": "https://www.everycrsreport.com/files/2025-07-03_IF12949_1983da0cdcef74bf35bfdcab87bddef8d37e41de.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A widely reported event hit the whole industry, such as an animal disease, a bad harvest, a war or a jump in energy prices",
+            "Shelves are empty or there are limits on how many you can buy",
+            "Prices rise in many countries at once, not only where you live",
+            "Prices come back down when the shortage ends"
+          ],
+          "rules_out": [
+            "Official supply figures (flock size, harvest, stocks) fell about when prices rose: supports this reason",
+            "Supply was normal, or prices stayed high long after supply recovered: points to another reason"
+          ]
+        },
+        {
+          "id": "C037-r2",
+          "short": "Raising prices ahead of expected costs",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Companies expect their costs to keep going up, so each one raises prices early and by more than its costs have risen so far.",
+          "how_it_works": "No agreement is needed. Each company reads the same news about rising costs and prices for what it expects to pay later. Kansas City Fed researchers found US corporate profits made up 41% of inflation in the first two years of the pandemic recovery, with the share falling in 2022, and said this fits firms that 'expect higher costs of production in the near future'. IMF staff found rising corporate profits accounted for 45% of euro area price rises since the start of 2022, import costs about 40% and labor costs 25%.",
+          "cases": [
+            {
+              "name": "Kansas City Fed bulletin on corporate profits and inflation",
+              "year": 2023,
+              "country": "USA",
+              "place": "Kansas City, Missouri (Federal Reserve Bank of Kansas City)",
+              "lat": 39.1001,
+              "lon": -94.5781,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "Researchers found corporate profits accounted for 41% of US inflation in the first two years of the pandemic recovery, and that the contribution fell in 2022. They wrote that the pattern is 'consistent with anticipatory price-setting, in which firms expect higher costs of production in the near future'.",
+              "outcome": "economic bulletin published (study, no legal action)",
+              "flows": [],
+              "source_title": "Corporate Profits Contributed a Lot to Inflation in 2021 but Little in 2022: A Pattern Seen in Past Economic Recoveries (Kansas City Fed Economic Bulletin, May 12, 2023)",
+              "source_url": "https://www.kansascityfed.org/documents/9526/EconomicBulletin23GloverMustredelRioNichols0512.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "IMF staff analysis of profits and euro area inflation",
+              "year": 2023,
+              "country": "DEU",
+              "place": "Euro area (map point: Frankfurt, used to stand for the euro area)",
+              "lat": 50.1106,
+              "lon": 8.6821,
+              "place_precision": "region",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "international financial institution research team",
+              "what_happened": "IMF staff wrote that rising corporate profits accounted for 45% of euro area price rises since the start of 2022, import costs for about 40% and labor costs for 25%. Euro area inflation peaked at 10.6% in October 2022. They noted that wages respond to price shocks with a lag because wage talks are held infrequently.",
+              "outcome": "analysis published (study, no legal action)",
+              "flows": [],
+              "source_title": "Europe's Inflation Outlook Depends on How Corporate Profits Absorb Wage Gains (IMF Blog, June 26, 2023)",
+              "source_url": "https://www.imf.org/en/blogs/articles/2023/06/26/europes-inflation-outlook-depends-on-how-corporate-profits-absorb-wage-gains",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prices are rising across many industries at once, not just one",
+            "Companies tell investors they are raising prices because of expected cost increases",
+            "Company profits rise in the first year of the price rises, then level off or shrink as wages and other costs catch up",
+            "No sign of contact between competitors"
+          ],
+          "rules_out": [
+            "Profit margins fall back once costs catch up: supports this reason",
+            "Margins stay high for years in one industry with few sellers: look at market power or coordination instead"
+          ]
+        },
+        {
+          "id": "C037-r3",
+          "short": "A few big firms can push prices above costs",
+          "band": 2,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Only a few companies control most of the industry, so each can raise prices by more than its costs without losing many customers to a rival.",
+          "how_it_works": "In an industry with many sellers, a company that raises prices too far loses buyers. With only a few sellers, buyers have little choice, and no agreement between the companies is needed. In December 2021 the White House said four large companies controlled about 55-85% of the US market for pork, beef and poultry, and that four big processors reported gross margins up 50% and net margins up over 300% since before the pandemic. The White House said some people argue that the processors raised prices because of higher labor and transport costs; it disputed that, pointing to the companies' own earnings reports.",
+          "cases": [
+            {
+              "name": "White House analysis of US meat processor prices and profits",
+              "year": 2021,
+              "country": "USA",
+              "place": "Washington, DC (The White House)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "large meat-processing companies",
+              "what_happened": "White House economic officials wrote that 'just four large conglomerates control approximately 55-85% of the market for pork, beef, and poultry'. They said Tyson, JBS, Marfrig and Seaboard reported gross profits up more than 120% and net income up 500% since before the pandemic, and that Tyson told investors its pricing 'more than offset' its higher costs. Meat was the largest single contributor to rising grocery prices that November.",
+              "outcome": "government analysis published; it states a view and is not a legal finding against any company",
+              "flows": [],
+              "source_title": "Recent Data Show Dominant Meat Processing Companies Are Taking Advantage of Market Power to Raise Prices and Grow Profit Margins (White House blog, December 10, 2021)",
+              "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/blog/2021/12/10/recent-data-show-dominant-meat-processing-companies-are-taking-advantage-of-market-power-to-raise-prices-and-grow-profit-margins",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Three or four companies make most of the product, often under many different brand names",
+            "The companies report record profits while selling the same amount or less",
+            "Shop prices rise while the farmers or suppliers who sell to those companies are not paid more",
+            "Companies tell investors that price increases more than covered their higher costs"
+          ],
+          "rules_out": [
+            "Company reports show margins growing as prices rise: supports this reason",
+            "Margins stayed flat, so the price rise only matched costs: points to an ordinary cost shock"
+          ]
+        },
+        {
+          "id": "C037-r4",
+          "short": "Sharing rivals' price data through a middleman (alleged)",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Competitors send detailed price and output data to an outside data company and get each other's numbers back, so each can raise prices knowing what the others are doing.",
+          "how_it_works": "Benchmarking services are common, and swapping industry data is not always against the law. It becomes a legal problem when the data is detailed and recent enough for rivals to line up their prices, and buyers cannot see it. The US Justice Department sued Agri Stats in 2023 and alleged that its reports on price, output and cost in chicken, pork and turkey 'reduced competition and enabled systematic price increases', while meat buyers were refused the same information. In May 2026 the department announced a proposed settlement; no court has ruled that the reports broke the law.",
+          "cases": [
+            {
+              "name": "United States v. Agri Stats",
+              "year": 2026,
+              "country": "USA",
+              "place": "Minnesota (US District Court for the District of Minnesota)",
+              "lat": 45.9897,
+              "lon": -94.6113,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "data company serving meat processors",
+              "what_happened": "The Justice Department and six states alleged that Agri Stats collected price, output and cost data from meat processors and sent it back to them 'in granular detail', while refusing to give it to meat buyers. Under the proposed settlement the company would stop providing sales reports and non-public pricing information, offer most of its data to buyers on fair terms, and report to a court-approved monitor.",
+              "outcome": "proposed settlement announced May 7, 2026, effective only 'if approved by the court'; the conduct is described 'as alleged in the complaint' and the release states no admission and no fine",
+              "flows": [],
+              "source_title": "Justice Department Requires Agri Stats to End Exchange of Competitively Sensitive Information (press release 26-453)",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-agri-stats-end-exchange-competitively-sensitive-information",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Most companies in the industry subscribe to the same data or benchmarking service",
+            "The service's reports are available to sellers but not to buyers",
+            "Prices from different companies move in step within days or weeks",
+            "A regulator or prosecutor has sued the data service or the companies that use it"
+          ],
+          "rules_out": [
+            "A court ruling or final judgment about the data sharing would settle whether it broke the law",
+            "Data that is old, averaged across many firms and open to buyers too points away from this reason"
+          ]
+        },
+        {
+          "id": "C037-r5",
+          "short": "Secret agreement between rivals to fix prices",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Competing companies secretly agree to raise prices together, so none of them loses customers to the others.",
+          "how_it_works": "If rivals all raise prices by agreement, buyers have nowhere cheaper to go. This is a crime or a serious offence in most countries. Many cartels are caught when one member reports the others in exchange for lighter treatment: MAN was not fined in the EU truck case because it revealed the cartel, and Weston and Loblaw received immunity in Canada's bread case. Pilgrim's Pride was fined $107,923,572 in the US, Canada Bread $50 million in Canada, and truck makers 2.93 billion euros in the EU.",
+          "cases": [
+            {
+              "name": "United States v. Pilgrim's Pride (broiler chicken price-fixing)",
+              "year": 2021,
+              "country": "USA",
+              "place": "Denver, Colorado (US District Court)",
+              "lat": 39.7392,
+              "lon": -104.9849,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "chicken producer",
+              "what_happened": "Pilgrim's Pride, a major chicken producer based in Greeley, Colorado, admitted taking part in a conspiracy to fix prices and rig bids for broiler chicken products from as early as 2012 until at least 2017. The conspiracy affected at least $361 million of its chicken sales. It was the first company to plead guilty in the investigation.",
+              "outcome": "pleaded guilty; the court 'accepted Pilgrim's guilty plea and sentenced the company to pay a criminal fine of $107,923,572'",
+              "flows": [],
+              "source_title": "One of the Nation's Largest Chicken Producers Pleads Guilty to Price Fixing and is Sentenced to a $107 Million Criminal Fine",
+              "source_url": "https://www.justice.gov/archives/opa/pr/one-nation-s-largest-chicken-producers-pleads-guilty-price-fixing-and-sentenced-107-million",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Canada Bread wholesale bread price-fixing",
+              "year": 2023,
+              "country": "CAN",
+              "place": "Ontario (Ontario Superior Court)",
+              "lat": 50.0007,
+              "lon": -86.001,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "bread maker",
+              "what_happened": "Canada Bread admitted it arranged with its competitor Weston Foods to raise the prices of bagged and sliced bread, with two price increases in 2007 and 2011. In December 2017 Weston Foods and Loblaw had publicly announced their part in what they called an 'industry-wide price-fixing arrangement'; they received immunity from prosecution for cooperating.",
+              "outcome": "pleaded guilty to four counts of price-fixing under the Competition Act and was fined $50 million, 'the highest price-fixing fine imposed by a Canadian court to date'",
+              "flows": [],
+              "source_title": "Canada Bread sentenced to $50 million fine after pleading guilty to fixing wholesale bread prices (Competition Bureau Canada)",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2023/06/canada-bread-sentenced-to-50-million-fine-after-pleading-guilty-to-fixing-wholesale-bread-prices.html",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "EU trucks cartel",
+              "year": 2016,
+              "country": "BEL",
+              "place": "Brussels (European Commission)",
+              "lat": 50.8467,
+              "lon": 4.3525,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "truck manufacturers",
+              "what_happened": "The European Commission found that MAN, Volvo/Renault, Daimler, Iveco and DAF colluded for 14 years on truck pricing and on passing on to buyers the costs of meeting stricter emission rules. The fines totalled 2,926,499,000 euros. MAN was not fined because it revealed the cartel to the Commission.",
+              "outcome": "fined; 'All companies acknowledged their involvement and agreed to settle the case'",
+              "flows": [],
+              "source_title": "Antitrust: Commission fines truck producers 2.93 billion euros for participating in a cartel (European Commission newsroom)",
+              "source_url": "https://ec.europa.eu/newsroom/representations/items/33335",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Competitors announce the same price rise within days of each other, more than once",
+            "Bids from different suppliers for the same contract come in at nearly the same price",
+            "Prices rise with no matching change in costs or demand",
+            "A competition authority raids company offices, or one company announces it is cooperating with investigators"
+          ],
+          "rules_out": [
+            "A guilty plea, conviction or regulator's decision naming the agreement confirms it",
+            "Prices moving together is not proof on its own; companies facing the same costs also move together"
+          ]
+        },
+        {
+          "id": "C037-r6",
+          "short": "Coordinating prices through a trade association",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Companies use their industry association as a place to discuss prices and output, so that all of them move together.",
+          "how_it_works": "Trade associations are legal and common. They cross the line when members use the meetings to share prices and plans. India's competition regulator found cement makers acted as a cartel, based on prices, production and dispatches moving in parallel, and an appeals tribunal noted they used the Cement Manufacturers' Association 'as a platform to discuss pricing, sensitive information relating to production, capacity, dispatch etc.' The case began with a 2010 complaint from the Builders Association of India, whose members buy cement. Penalties came to about Rs. 6,300 crore.",
+          "cases": [
+            {
+              "name": "Competition Commission of India cement cartel case",
+              "year": 2018,
+              "country": "IND",
+              "place": "India",
+              "lat": 22.3511,
+              "lon": 78.6677,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "cement manufacturers and their trade association",
+              "what_happened": "After a 2010 complaint by the Builders Association of India, the Competition Commission of India found cement companies including ACC, Ambuja Cements, UltraTech and the Cement Manufacturers' Association guilty of cartelization, and in August 2016 set penalties of about Rs. 6,300 crore, at 0.5 times the companies' profits for 2009-10 and 2010-11. The finding rested on 'price parallelism, production parallelism and dispatch parallelism'.",
+              "outcome": "the National Company Law Appellate Tribunal 'dismissed the appeals filed by the cement companies' in July 2018 and upheld the penalty; the source does not say whether there was a further appeal",
+              "flows": [],
+              "source_title": "NCLAT refuses to overturn 6300 crore penalty imposed by CCI on Cement Cartel (Bar and Bench, July 25, 2018)",
+              "source_url": "https://www.barandbench.com/amp/story/news/nclat-refuses-to-overturn-6300-crore-penalty-imposed-by-cci-on-cement-cartel",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Price rises follow soon after industry association meetings",
+            "Companies' prices, output and deliveries all move in the same direction at the same time",
+            "Factories run below capacity while prices rise",
+            "A buyers' group files a complaint with the competition authority"
+          ],
+          "rules_out": [
+            "A regulator's or tribunal's decision confirms it",
+            "An association that only publishes old, combined statistics and keeps price talk out of meetings points away from this reason"
+          ]
+        },
+        {
+          "id": "C037-r7",
+          "short": "Using a real shortage as cover to push prices (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Companies are suspected of using a real shock, such as a disease outbreak, as cover to push prices higher than the shock alone would explain.",
+          "how_it_works": "A real shortage gives everyone a ready explanation for higher prices, which makes extra increases hard to spot. During the 2025 US egg price spike, some Members of Congress said producers and grocers 'may leverage the current avian flu outbreak as an opportunity to further constrain supply', and the largest producer's quarterly net income rose 247% from a year earlier. The Justice Department opened an investigation in March 2025. In June 2026 it and 17 states filed a civil complaint alleging three producers coordinated to inflate a benchmark used to price eggs nationwide. These are allegations: the proposed settlements need court approval, and the release does not say that the producers admit anything.",
+          "cases": [
+            {
+              "name": "Justice Department inquiry into US egg prices (Cal-Maine disclosure)",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "egg producers",
+              "what_happened": "Cal-Maine Foods, the largest US egg producer, said in a regulatory filing that the Justice Department had sent it a civil investigative demand in March 2025 and that it was cooperating. The inquiry looked at high egg prices and whether producers conspired to raise them. Wholesale eggs were about $3 a dozen at the time, 'still up 60% from this time last year'.",
+              "outcome": "under investigation; the company said the 'eventual scope, duration and outcome of the investigation could not be predicted'",
+              "flows": [],
+              "source_title": "Largest US egg producer cooperating in Justice Department price probe (Reuters via KSL, April 9, 2025)",
+              "source_url": "https://www.ksl.com/article/51291417/largest-us-egg-producer-cooperating-in-justice-department-price-probe",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States and 17 states v. Cal-Maine Foods, Hickman's Egg Ranch and Versova (egg benchmark)",
+              "year": 2026,
+              "country": "USA",
+              "place": "Iowa (US District Court for the Northern District of Iowa)",
+              "lat": 41.9217,
+              "lon": -93.3123,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "egg producers",
+              "what_happened": "The Justice Department and 17 state attorneys general alleged that three egg producers 'coordinated to artificially inflate the daily quotations of Urner Barry Publications', a benchmark used to price billions of eggs a year. The alleged methods included placing many bids just before the quotations were published and bids unlikely to lead to trades. The release says quotations 'dropped significantly from their peak' after the producers learned of the investigation in March 2025.",
+              "outcome": "civil complaint filed June 30, 2026 with proposed settlements that take effect only if the court approves them; the conduct is alleged, not found by a court",
+              "flows": [],
+              "source_title": "Justice Department Requires Egg Producers to End Coordinated Benchmark Manipulation (press release 26-719)",
+              "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-egg-producers-end-coordinated-benchmark-manipulation",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prices rise far more than the drop in supply would suggest",
+            "Producers report record profits during the shortage",
+            "Prices drop suddenly after an investigation is announced",
+            "Lawmakers, farm groups or buyers ask a competition authority to investigate"
+          ],
+          "rules_out": [
+            "Confirms: a court judgment, guilty plea or regulator's decision finding that companies coordinated",
+            "Rules out: an investigation that closes with no action, or supply and cost figures that fully explain the size of the price rise",
+            "High profits alone do not prove it: when supply is short, sellers earn more without any agreement",
+            "A settlement with no admission and no court finding leaves the question open"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C038",
       "number": 38,
       "domain": "C",
+      "draft_number": 38,
       "title": "Shortages or supply held back",
       "question": "Why are there shortages, or supply being held back?",
-      "draft_number": 38,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Something people need is suddenly hard to find or rationed, such as fuel, a food, computer chips or electricity. The reasons range from factory problems and panic buying to producers or governments holding supply back on purpose.",
+      "search_phrases": [
+        "why is there a shortage",
+        "why is everything out of stock",
+        "why are shelves empty",
+        "why is there no petrol",
+        "why is there no gas at the gas station",
+        "fuel shortage why",
+        "why is there a chip shortage",
+        "why can't I buy a console anywhere",
+        "why is it sold out everywhere",
+        "why are eggs so hard to find",
+        "egg shortage real or fake",
+        "is the shortage fake",
+        "are companies creating shortages on purpose",
+        "why would a company hold back supply",
+        "artificial scarcity",
+        "why is OPEC cutting oil production",
+        "why won't oil companies drill more",
+        "why did India ban wheat exports",
+        "why do countries ban exports",
+        "why is food being rationed",
+        "why is there a limit per customer",
+        "why are there power cuts",
+        "why are there blackouts",
+        "load shedding why",
+        "why is there no baby formula",
+        "why is stock always low",
+        "are they hoarding it",
+        "who is hoarding supplies",
+        "why is nothing in stock rn",
+        "shortage scam",
+        "why are the servo pumps empty",
+        "why is rice running out",
+        "supply chain problems explained",
+        "manufactured shortage"
+      ],
+      "actors": [
+        "manufacturer",
+        "oil-producing government",
+        "producers' group or cartel",
+        "oil and gas company",
+        "investor or shareholder",
+        "national government ministry",
+        "energy trader",
+        "bank trading unit",
+        "farm producer or trade association",
+        "wholesaler or reseller",
+        "retailer",
+        "grid operator",
+        "competition regulator"
+      ],
+      "typical_branches": [
+        "executive",
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "international",
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C038-r1",
+          "short": "Factories cannot make enough to meet demand",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Demand jumped or production was disrupted, and factories cannot make more quickly.",
+          "how_it_works": "Some goods take years of new factory building before more can be made. In the 2021 computer chip shortage, a US Commerce Department survey found buyers wanted as much as 17% more chips than in 2019 while chip factories were already running at over 90% of capacity. The typical buyer's stock of chips fell from 40 days in 2019 to less than 5 days in 2021. The department also pointed to factory fires, winter storms and energy shortages.",
+          "cases": [
+            {
+              "name": "US Commerce Department survey on the chip shortage",
+              "year": 2022,
+              "country": "USA",
+              "place": "Washington, DC (US Department of Commerce)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "government department surveying chip makers and buyers",
+              "what_happened": "The department received more than 150 responses from chip makers and buyers. Median demand was as much as 17% higher in 2021 than in 2019, buyers' median inventory fell from 40 days to less than 5 days, and chip factories ran at over 90% utilization. It said the main bottleneck was the need for more factory capacity.",
+              "outcome": "survey results published; 'The main bottleneck identified is the need for additional fab capacity'",
+              "source_title": "Results from Semiconductor Supply Chain Request for Information",
+              "source_url": "https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The shortage hits many brands and many countries at the same time",
+            "Makers say their factories are running at or near full capacity",
+            "News reports mention a fire, storm, drought or power cut at a plant or port",
+            "Makers announce plans to build new factories, which take years"
+          ]
+        },
+        {
+          "id": "C038-r2",
+          "short": "Panic buying empties shelves faster than deliveries",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Shoppers rush to buy more than usual, so shops run out even when there is enough supply overall.",
+          "how_it_works": "Shops and fuel stations hold only a few days of stock and rely on regular deliveries. When many people buy early at once, local stock runs out before the next delivery. In the UK in September 2021, fuel stations ran dry while the government said there was 'plenty of fuel at refineries and terminals'. Fuel companies said the problem was 'temporary spikes in customer demand, not a national shortage of fuel'.",
+          "cases": [
+            {
+              "name": "UK fuel station shortages, September 2021",
+              "year": 2021,
+              "country": "GBR",
+              "place": "London, United Kingdom (Department for Business, Energy & Industrial Strategy)",
+              "lat": 51.5074,
+              "lon": -0.1278,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "government department and fuel companies",
+              "what_happened": "After queues at fuel stations, the Business Secretary met fuel companies. He said there 'has always been and continues to be plenty of fuel at refineries and terminals', while noting some supply chain issues. The government temporarily exempted the industry from the Competition Act 1998 so firms could share information and send fuel where it was most needed.",
+              "outcome": "joint industry statement said the pressure came from 'temporary spikes in customer demand, not a national shortage of fuel'; the Downstream Oil Protocol was put in place",
+              "source_title": "Statement following meeting between the Business Secretary and fuel industry",
+              "source_url": "https://www.gov.uk/government/news/statement-following-meeting-between-the-business-secretary-and-fuel-industry",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Long queues or empty shelves appear within a day or two of a news story or viral post",
+            "Officials or companies say warehouses, refineries or depots still have stock",
+            "Shops set a limit per customer",
+            "The shortage fades within days or weeks without any new factory or supplier"
+          ]
+        },
+        {
+          "id": "C038-r3",
+          "short": "Producer countries agree to pump less oil",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A group of producer governments agrees to produce less so the market does not have more than they want it to have.",
+          "how_it_works": "Countries that own much of the world's oil meet and set a shared production level for each member. On 5 October 2022 in Vienna, the OPEC and non-OPEC countries agreed to lower overall production by 2 million barrels a day from November 2022. Their statement gave the reason as 'the uncertainty that surrounds the global economic and oil market outlooks'. Less oil on sale tends to hold prices up, which is why buyers of fuel watch these meetings.",
+          "cases": [
+            {
+              "name": "OPEC+ 2 million barrel a day production cut",
+              "year": 2022,
+              "country": "AUT",
+              "place": "Vienna, Austria (OPEC Secretariat)",
+              "lat": 48.2084,
+              "lon": 16.3725,
+              "place_precision": "city",
+              "level": "international",
+              "branch": "executive",
+              "actor_type": "group of oil-producing governments",
+              "what_happened": "Ministers from OPEC and non-OPEC oil-producing countries met in person in Vienna. They agreed to 'adjust downward the overall production by 2 mb/d from the August 2022 required production levels' starting November 2022.",
+              "outcome": "decision announced in an OPEC press release, citing 'the uncertainty that surrounds the global economic and oil market outlooks'",
+              "source_title": "33rd OPEC and non-OPEC Ministerial Meeting (OPEC press release, 5 October 2022)",
+              "source_url": "https://www.opec.org/pr-detail/73-05-oct-2022.html",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Producers announce the cut openly, with numbers and dates",
+            "The cut is agreed at a scheduled meeting of governments or a producers' group",
+            "Prices move on the day of the announcement",
+            "Each member is given its own production level"
+          ]
+        },
+        {
+          "id": "C038-r4",
+          "short": "Investors want profits paid out, not more output",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Company owners prefer that profits go back to them instead of being spent on producing more.",
+          "how_it_works": "Each company decides alone how much to invest in new output. In March 2022, with oil prices high, the Dallas Fed asked oil and gas executives why publicly traded producers were holding back growth. 59% picked 'investor pressure to maintain capital discipline', 11% picked environmental, social and governance issues and 15% picked 'other'. One executive wrote: 'Investors have demanded restraint and capital discipline of their client companies.'",
+          "cases": [
+            {
+              "name": "Dallas Fed Energy Survey, first quarter 2022",
+              "year": 2022,
+              "country": "USA",
+              "place": "Dallas, Texas (Federal Reserve Bank of Dallas)",
+              "lat": 32.7763,
+              "lon": -96.7969,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank survey of oil and gas companies",
+              "what_happened": "The survey collected answers from 141 energy firms on 9-17 March 2022. Asked the main reason publicly traded oil producers were restraining growth despite high prices, 59% of executives chose investor pressure to maintain capital discipline.",
+              "outcome": "survey published 23 March 2022 (no legal action)",
+              "source_title": "Dallas Fed Energy Survey, First Quarter 2022",
+              "source_url": "https://www.dallasfed.org/research/surveys/des/2022/2201",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prices are high but companies say they will not expand quickly",
+            "Company reports stress dividends, share buybacks or 'discipline'",
+            "Each company announces its own plan separately, in public",
+            "Executives say shareholders or lenders are asking for returns"
+          ]
+        },
+        {
+          "id": "C038-r5",
+          "short": "Government bans exports to keep supply at home",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A government stops exports so its own people have enough at lower prices, which leaves less for buyers in other countries.",
+          "how_it_works": "A country that normally sells a food or fuel abroad can order exports to stop. India exported a record 7 million tonnes of wheat in 2021-22, about half of it to Bangladesh. On 13 May 2022 its Commerce Ministry restricted wheat exports after what it called a 'sudden spurt in exports in April'. The government said the aim was 'to ensure the availability of wheat for the domestic supply chain'. Sales under government-to-government deals and to vulnerable countries facing a food crisis stayed open.",
+          "cases": [
+            {
+              "name": "India's wheat export restriction",
+              "year": 2022,
+              "country": "IND",
+              "place": "New Delhi, India (Ministry of Commerce & Industry)",
+              "lat": 28.6139,
+              "lon": 77.209,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government ministry",
+              "what_happened": "India's Commerce Ministry restricted wheat exports from 13 May 2022. A government release said the decision 'was taken to ensure the availability of wheat for the domestic supply chain', to protect food security given inflation concerns, and to stop speculative wheat trading. Exports under government-to-government contracts and to vulnerable countries stayed open.",
+              "outcome": "export restriction in force from 13 May 2022; the government said it was processing requests from several countries",
+              "flows": [
+                {
+                  "from_place": "India",
+                  "from_lat": 28.6139,
+                  "from_lon": 77.209,
+                  "to_place": "Bangladesh",
+                  "to_lat": 24.4769,
+                  "to_lon": 90.2934,
+                  "what_moved": "goods",
+                  "amount": "about 50% of India's record 7 million tonnes of wheat exports in 2021-22 (before the restriction)",
+                  "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1833193"
+                }
+              ],
+              "source_title": "Govt protects farmers interest through wheat exports restriction, says APEDA Chairman (Press Information Bureau)",
+              "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1833193",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The product comes mostly from one or two exporting countries",
+            "An exporting country's government announces a ban, quota or licence rule",
+            "Prices rise in importing countries right after the announcement",
+            "The exporting country talks about food security or inflation at home"
+          ]
+        },
+        {
+          "id": "C038-r6",
+          "short": "Traders gaming a market to get paid more",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Traders offer supply in misleading ways so that market rules pay them far more than a normal sale would.",
+          "how_it_works": "Electricity is sold through bidding systems run by grid operators, and prices jump when supply looks tight. US regulators said a JPMorgan unit used 'manipulative bidding strategies' in California and the Midwest from September 2010 to November 2012, in one case bidding about $30 per megawatt-hour and then changing the offer to about $999 so the power would not be bought while it still collected payments. The bank agreed to pay $410 million. In the California energy crisis, the head of Enron's western trading desk was charged with a conspiracy that used false schedules to make parts of the grid look congested. The California grid operator's own market monitors spotted the JPMorgan bidding in January 2011.",
+          "cases": [
+            {
+              "name": "JPMorgan power-market bidding settlement with FERC",
+              "year": 2013,
+              "country": "USA",
+              "place": "Folsom, California (California Independent System Operator)",
+              "lat": 38.678,
+              "lon": -121.1761,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "bank's energy trading unit",
+              "what_happened": "The Federal Energy Regulatory Commission said JP Morgan Venture Energy Corporation used 'manipulative bidding strategies' between September 2010 and November 2012 to get paid at rates far above market prices in California and the Midwest. Of the $410 million, $124 million went to California electricity customers, $1 million to Midwest customers and the rest to the US Treasury.",
+              "outcome": "agreed to pay $410 million; 'The bank neither admitted nor denied the violations'",
+              "source_title": "CNN Money report on JPMorgan's $410 million electricity market settlement, 30 July 2013",
+              "source_url": "https://money.cnn.com/2013/07/30/investing/jp-morgan-electricity-fines/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "California grid operator's statement on the JPMorgan settlement",
+              "year": 2013,
+              "country": "USA",
+              "place": "Folsom, California",
+              "lat": 38.678,
+              "lon": -121.1761,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "electricity grid operator",
+              "what_happened": "The California ISO said it first identified the 'suspicious bidding behavior' in January 2011. It described 'market manipulation in the California and Michigan markets' and said $124 million would be returned to California ratepayers.",
+              "outcome": "'FERC-ordered settlement' of $410 million; JPMorgan waived further legal challenges",
+              "flows": [],
+              "source_title": "ISO declares FERC-ordered settlement with JPMorgan a vindication for California ratepayers",
+              "source_url": "https://www.caiso.com/documents/isodeclaresferc-orderedsettlement_jpmorganvindication_californiaratepayers.pdf",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. Timothy Belden (Enron West Power Trading)",
+              "year": 2002,
+              "country": "USA",
+              "place": "California (US Attorney's Office, Northern District of California)",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "energy trading company executive",
+              "what_happened": "The US Deputy Attorney General announced a plea agreement with the former head of Enron's California and western power trading. The charge described false schedules and bids from 1997 to 2001 that made parts of the grid look congested so Enron was paid for relieving it, and that misstated the nature and amount of energy Enron would supply.",
+              "outcome": "'The information charges Belden with conspiracy to commit wire fraud'; under the plea agreement he agreed to forfeit $2.1 million",
+              "source_title": "Deputy Attorney General Larry Thompson news conference on the Enron investigation, 17 October 2002",
+              "source_url": "https://www.justice.gov/archive/dag/speeches/2002/101702dagnewsconferenceenron.htm",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The shortage is in a product sold through a bidding market, like electricity",
+            "Prices spike although plants or suppliers are able to run",
+            "A market monitor or regulator opens an investigation into bidding",
+            "Later refunds or penalties are ordered for customers"
+          ]
+        },
+        {
+          "id": "C038-r7",
+          "short": "Rival producers secretly agreeing to cut supply",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Competing companies agree among themselves to put less on sale so that prices rise for all of them.",
+          "how_it_works": "Unlike governments in OPEC, private companies that compete are generally not allowed to agree on output. In 2023 a US federal jury found that large egg suppliers and two industry groups conspired to limit the domestic egg supply in the 2000s. The jury heard that they exported eggs to reduce supply at home and limited hen numbers through cage space rules, early slaughter and flock reduction. Big food makers who bought the eggs brought the case, and the jury set damages at $17.7 million, which US antitrust law triples.",
+          "cases": [
+            {
+              "name": "Kraft, Kellogg, General Mills and Nestle v. egg suppliers",
+              "year": 2023,
+              "country": "USA",
+              "place": "Illinois (US District Court, Northern District of Illinois)",
+              "lat": 40.0797,
+              "lon": -89.4337,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "egg producers and industry associations",
+              "what_happened": "A federal jury found Cal-Maine Foods, Rose Acre Farms, United Egg Producers and United States Egg Marketers conspired to limit the US egg supply to raise prices, with damages between 2004 and 2008. The companies denied the claims. Rose Acre said it would consider an appeal and Cal-Maine said it 'continues to believe that the Company did nothing wrong'.",
+              "outcome": "jury found the suppliers took part in a conspiracy and ordered $17.7 million in damages, tripled by law to more than $53 million; defendants said they may appeal",
+              "source_title": "Egg suppliers ordered to pay $17.7 million by federal jury for price gouging in 2000s",
+              "source_url": "https://www.cbsnews.com/news/egg-suppliers-ordered-to-pay-17-7-million",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Several rival producers cut output at the same time for the same stated reason",
+            "A trade association runs a shared programme that reduces production",
+            "Exports rise while shops at home are short",
+            "Large buyers or regulators file competition (antitrust) cases"
+          ]
+        },
+        {
+          "id": "C038-r8",
+          "short": "Hoarding scarce goods to resell at high prices",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A seller buys up scarce goods in an emergency in order to resell them at a much higher price.",
+          "how_it_works": "In an emergency, some laws ban hoarding goods that the government has named as scarce. In March and April 2020, two brothers who owned a New York toy company bought millions of surgical masks from China at about $0.18 to $0.60 each. They sold 1,227,500 of them to the State of Oklahoma at $1.65 each, a markup of 'over 900% in many cases'. They pleaded guilty under the US Defense Production Act and agreed to pay $1 million back to Oklahoma.",
+          "cases": [
+            {
+              "name": "United States v. Goldmeier brothers (Millennium Products Group)",
+              "year": 2021,
+              "country": "USA",
+              "place": "Central Islip, New York (federal courthouse)",
+              "lat": 40.7807,
+              "lon": -73.1928,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "owners of a toy company",
+              "what_happened": "Two Long Island businessmen pleaded guilty to hoarding personal protective equipment and price-gouging buyers of three-ply surgical masks, in violation of the Defense Production Act of 1950. They agreed to pay $1 million in restitution to the State of Oklahoma before sentencing.",
+              "outcome": "pleaded guilty; each faces 'up to one year in jail and a maximum fine of $10,000'",
+              "flows": [
+                {
+                  "from_place": "Long Island, New York",
+                  "from_lat": 40.7807,
+                  "from_lon": -73.1928,
+                  "to_place": "State of Oklahoma",
+                  "to_lat": 34.9551,
+                  "to_lon": -97.2684,
+                  "what_moved": "goods",
+                  "amount": "1,227,500 masks at $1.65 each",
+                  "source_url": "https://www.justice.gov/usao-edny/pr/long-island-businessmen-plead-guilty-hoarding-and-price-gouging-scarce-personal"
+                }
+              ],
+              "source_title": "Long Island Businessmen Plead Guilty to Hoarding and Price-Gouging Scarce Personal Protective Equipment",
+              "source_url": "https://www.justice.gov/usao-edny/pr/long-island-businessmen-plead-guilty-hoarding-and-price-gouging-scarce-personal",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The shortage is of an emergency item, like masks or medicine",
+            "The item is on sale from unusual sellers at many times the normal price",
+            "A business with no history in the product suddenly has huge stocks",
+            "The government has declared the item scarce or passed an anti-hoarding rule"
+          ]
+        },
+        {
+          "id": "C038-r9",
+          "short": "Producers quietly coordinating to keep supply short (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that producers who say they are being careful are in fact coordinating with rivals to keep supply short and prices high.",
+          "how_it_works": "This suspicion comes up when prices are high and producers do not expand. It has a documented basis: a jury found US egg suppliers conspired to limit supply (see the reason above). But an allegation is not proof. In May 2024 the US Federal Trade Commission alleged that the former chief of oil company Pioneer tried to coordinate with OPEC and OPEC+ representatives to reduce output, including through hundreds of text messages. In July 2025 the FTC set its own order aside by a 3-0 vote, saying the complaint 'failed to plead any antitrust law violation' under the merger law it relied on.",
+          "cases": [
+            {
+              "name": "FTC complaint about a former Pioneer chief and OPEC (allegation)",
+              "year": 2024,
+              "country": "USA",
+              "place": "Washington, DC (Federal Trade Commission)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "former oil company chief executive",
+              "what_happened": "As a condition of Exxon buying Pioneer, the FTC alleged that Pioneer's former chief tried, through public statements and private messages, to coordinate with OPEC and OPEC+ representatives to reduce oil output. Its order barred Exxon from putting him on its board. Two of five commissioners voted against and dissented.",
+              "outcome": "allegation only: consent agreement accepted by a 3-2 vote; no court ruled on the claims",
+              "source_title": "FTC Order Bans Former Pioneer CEO from Exxon Board Seat in Exxon-Pioneer Deal",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-order-bans-former-pioneer-ceo-exxon-board-seat-exxon-pioneer-deal",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC sets aside the Exxon-Pioneer order",
+              "year": 2025,
+              "country": "USA",
+              "place": "Washington, DC (Federal Trade Commission)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator",
+              "what_happened": "The FTC 'reopened and set aside the final consent order' by a 3-0 vote. It said the 2024 complaint 'failed to plead any antitrust law violation under Section 7 of the Clayton Act' and 'contained no allegations that Exxon's acquisition of Pioneer would be anticompetitive'.",
+              "outcome": "final order set aside; the FTC said 'Vacating the final order is therefore in the public interest'",
+              "source_title": "FTC Reopens and Sets Aside Exxon-Pioneer Final Order",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/07/ftc-reopens-sets-aside-exxon-pioneer-final-order",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Rival producers use the same words about 'discipline' at the same time",
+            "Executives talk in public about what other producers should do",
+            "Prices stay high while companies say they could produce more",
+            "A regulator or lawmaker asks for companies' messages and records"
+          ],
+          "rules_out": [
+            "Confirms it: a court verdict, guilty plea or regulator finding that names an agreement between rivals, backed by messages, meeting notes or witnesses",
+            "Points away from it: each company announced its plan separately and gives its own business reason, such as investor demands, which surveys like the Dallas Fed's record",
+            "Points away from it: a regulator drops or sets aside the claim, as the FTC did in 2025",
+            "Points away from it: a physical cause is documented, such as a factory fire, drought, closed plant or recall",
+            "An allegation in a complaint or a consent order is not a finding that the conduct happened"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C039",
       "number": 39,
       "domain": "C",
+      "draft_number": 39,
       "title": "Products shrinking while prices stay the same",
       "question": "Why are products shrinking while prices stay the same?",
-      "draft_number": 39,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A chocolate bar, bag of crisps, cereal box, toilet roll or drink gets smaller or thinner, or uses cheaper ingredients, while the price stays the same. This is often called shrinkflation or skimpflation.",
+      "search_phrases": [
+        "shrinkflation",
+        "skimpflation",
+        "why are chocolate bars getting smaller",
+        "why is my bag of chips half air",
+        "why are crisp packets so empty",
+        "why did my cereal box get thinner",
+        "same price less product",
+        "why are products shrinking but the price is the same",
+        "why is everything getting smaller in the supermarket",
+        "toilet roll has fewer sheets now",
+        "why is the candy bar smaller than it used to be",
+        "is shrinkflation legal",
+        "paying the same for less food",
+        "why do companies make packets smaller instead of raising the price",
+        "Toblerone gaps got bigger why",
+        "why is my drink bottle smaller now",
+        "snack sizes keep getting smaller",
+        "hidden price rise smaller pack",
+        "why are sweets smaller than when I was a kid",
+        "packet looks the same but weighs less",
+        "why are biscuits packs smaller",
+        "downsizing products same price",
+        "why did they change the recipe to cheaper ingredients",
+        "is it a rip off that the bar is smaller",
+        "why is there so much empty space in the box",
+        "reduflation",
+        "Mogelpackung",
+        "fun size getting smaller"
+      ],
+      "actors": [
+        "food and drink manufacturer",
+        "household goods manufacturer",
+        "supermarket chain (own-brand products)",
+        "consumer protection agency",
+        "consumer association",
+        "statistics office"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "judicial",
+        "police-prosecution",
+        "executive",
+        "legislative"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "county-district"
+      ],
+      "reasons": [
+        {
+          "id": "C039-r1",
+          "short": "Costs went up and the company kept the price",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Ingredients, energy or packaging cost the company more, and it chose to cut the size instead of raising the price on the shelf.",
+          "how_it_works": "A maker facing higher costs can raise the price, accept less profit, or put less in the pack. In 2016 the maker of Toblerone made its UK bars about 20 to 40 grams lighter (a 170g bar became 150g) by widening the gaps between the peaks. It said it was 'experiencing higher costs for many ingredients' and wanted the bar to stay 'affordable'. The price per gram still goes up, even though the price tag does not.",
+          "cases": [
+            {
+              "name": "Toblerone bars made lighter in the UK",
+              "year": 2016,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "food manufacturer",
+              "what_happened": "Mondelez widened the gaps between the peaks of UK Toblerone bars, so they weighed about 20 to 40 grams less (a 170g bar became 150g). A spokeswoman said the company had higher costs for many ingredients and reduced the weight 'to ensure Toblerone remains on shelf, is affordable and retains the iconic shape'. The company said the change did not stem from Brexit, and bars in other markets stayed the same.",
+              "outcome": "company statement reported; no legal action",
+              "flows": [],
+              "source_title": "Toblerone bar shrinks: sign of bad times in Britain? (Christian Science Monitor)",
+              "source_url": "https://www.csmonitor.com//Business/2016/1108/Toblerone-bar-shrinks-sign-of-bad-times-in-Britain",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The company says publicly that ingredient, energy or transport costs have risen",
+            "News reports show the price of a main ingredient, such as cocoa or sugar, went up before the change",
+            "Rival brands shrink or raise prices at about the same time",
+            "The new weight is printed on the pack and the company confirms the change when asked"
+          ],
+          "rules_out": [
+            "Check the price history of the main ingredients: if they were falling when the size was cut, cost alone does not explain it",
+            "Company results showing costs rising faster than sales support this reason"
+          ]
+        },
+        {
+          "id": "C039-r2",
+          "short": "Shoppers notice price rises more than size cuts",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company expects to lose fewer sales by shrinking the product than by raising the price, because shoppers look at the price tag more than the weight.",
+          "how_it_works": "A US Government Accountability Office report in 2025 said shoppers are generally less responsive to downsizing than to an equal price increase. One study it cited found a 1 percent price rise cut sales by 1.95 percent, while a 1 percent size cut did not reduce the number of packs sold. The report said shoppers may not notice, may be loyal to a brand, or may have few other choices. In its 2021-2023 data, 60 of 5,591 cereal items were downsized, but those items made up 8.6 percent of cereal sales in dollars.",
+          "cases": [
+            {
+              "name": "US Government Accountability Office report on shrinking product sizes",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "government audit office",
+              "what_happened": "The GAO found that consumers are generally less responsive to downsizing than to equivalent price increases, and that a unit-price rise through downsizing may reduce demand less than a visible price rise. It also found downsizing added about 0.06 of a percentage point to a 34.5 percent rise in consumer prices from 2019 to 2024, with larger effects in a few categories such as household paper products (3.0 points) and cereal (1.6 points).",
+              "outcome": "report published (no legal action); it says federal packaging and food laws do not expressly prohibit downsizing",
+              "flows": [],
+              "source_title": "Consumer Prices: Trends and Policy Options Related to Shrinking Product Sizes (GAO-25-107451)",
+              "source_url": "https://files.gao.gov/reports/GAO-25-107451/index.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The pack looks the same size on the shelf and only the small printed weight changed",
+            "The shelf price is exactly what it was before",
+            "The product is a well-known brand with loyal buyers",
+            "The price per 100g or per unit on the shelf label went up even though the price did not"
+          ]
+        },
+        {
+          "id": "C039-r3",
+          "short": "Meeting sugar and calorie targets",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company is making portions smaller to meet government sugar or calorie targets, or to avoid a sugar tax.",
+          "how_it_works": "England's sugar reduction programme asked food businesses to cut 20% of sugar from a range of products by 2020. It gave them three options: change the recipe, provide smaller portions, or steer shoppers toward lower-sugar products. The first progress report in 2018 found calories fell in four product categories, partly by reducing product size. Drinks makers cut sugar by 11% and calories per portion by 6% in response to the soft drinks levy.",
+          "cases": [
+            {
+              "name": "Public Health England's first progress report on sugar reduction",
+              "year": 2018,
+              "country": "GBR",
+              "place": "England",
+              "lat": 52.531,
+              "lon": -1.2649,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "public health agency",
+              "what_happened": "Public Health England reported that retailers and manufacturers cut average sugar and calories by 2% in products likely to be eaten in one go, against a 5% first-year goal. Calories fell in four categories, partly by reducing product size. Smaller portions were one of three options the programme gave businesses.",
+              "outcome": "progress report published; PHE said the 5% first-year ambition was not met",
+              "flows": [],
+              "source_title": "First measure of industry progress to cut sugar unveiled (Public Health England press release)",
+              "source_url": "https://www.gov.uk/government/news/first-measure-of-industry-progress-to-cut-sugar-unveiled",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The product is a sweet snack, dessert or sugary drink",
+            "The pack or the company's website mentions fewer calories or less sugar per portion",
+            "Your country has a sugar tax or an official sugar or calorie reduction programme",
+            "Many brands in the same category shrank single portions around the same time"
+          ],
+          "rules_out": [
+            "If the price per 100g rose a lot at the same time, health targets may not be the only reason",
+            "If the product has little sugar or is not a food at all (toilet roll, washing-up liquid), this reason does not apply"
+          ]
+        },
+        {
+          "id": "C039-r4",
+          "short": "A price rise that needs no announcement",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "FRA",
+              "status": "Shrinking is legal, but since 1 July 2024 shops over 400 square metres must post a notice for two months when a product's quantity falls and its unit price rises",
+              "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17378?lang=en"
+            },
+            {
+              "country": "KOR",
+              "status": "From 3 August 2024 makers that downsize products without notifying consumers can be fined 5 million to 10 million won",
+              "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20240613/cj-cheiljedang-ottogi-spc-sajo-caught-for-shrinkflation"
+            },
+            {
+              "country": "USA",
+              "status": "Federal packaging and food laws do not expressly prohibit downsizing; no notice of the change is required",
+              "source_url": "https://files.gao.gov/reports/GAO-25-107451/index.html"
+            },
+            {
+              "country": "BRA",
+              "status": "The national consumer office has fined a company for changing a product's quantity without properly informing consumers on the packaging",
+              "source_url": "https://www.rotajuridica.com.br/?p=48257"
+            }
+          ],
+          "reason": "The company wants to charge more per gram without shoppers seeing a price rise, and in most places printing the new weight is all the law requires.",
+          "how_it_works": "If the new weight is printed on the pack, the change is usually legal even when nobody is told about it. The UK statistics office found 206 products that shrank between September 2015 and June 2017, and prices tended not to change when sizes did. South Korea's consumer agency found 33 products that shrank by 5.3% to 27.3% at the same price. France's government calls the practice legal but controversial 'because the consumer cannot detect it at the time of purchase'. France and South Korea now require notices.",
+          "cases": [
+            {
+              "name": "UK Office for National Statistics count of shrinking products",
+              "year": 2019,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national statistics office",
+              "what_happened": "The ONS identified 206 products that shrank and 79 that grew between September 2015 and June 2017. About 70% of the reductions were food and drink; others included toilet rolls, nappies, tissues and washing-up liquid. Prices tended not to change when sizes changed. The ONS warned that its sample is chosen for measuring inflation and may not represent the whole market.",
+              "outcome": "statistical article published (no legal action)",
+              "flows": [],
+              "source_title": "Shrinkflation: How many of our products are getting smaller? (Office for National Statistics)",
+              "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/theimpactofshrinkflationoncpihuk/howmanyofourproductsaregettingsmaller",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Korea Consumer Agency finds 33 downsized products",
+              "year": 2024,
+              "country": "KOR",
+              "place": "South Korea",
+              "lat": 36.6384,
+              "lon": 127.6961,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "food manufacturers",
+              "what_happened": "The Korea Consumer Agency said CJ CheilJedang, Ottogi, SPC Samlip and Sajo Daerim cut package volumes while keeping prices the same. It identified 33 shrunken products (15 domestic, 18 imported), with reductions of 5.3% to 27.3%. Examples included dumplings cut from 420g to 385g and chicken nuggets cut from 540g to 420g.",
+              "outcome": "agency published its findings and advised makers to notify consumers; fines of 5 million to 10 million won for downsizing without notice were to start on 3 August 2024",
+              "flows": [],
+              "source_title": "CJ CheilJedang, Ottogi, SPC, Sajo caught for 'shrinkflation' (The Korea Times)",
+              "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20240613/cj-cheiljedang-ottogi-spc-sajo-caught-for-shrinkflation",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "France requires shrinkflation notices in larger shops",
+              "year": 2024,
+              "country": "FRA",
+              "place": "France",
+              "lat": 46.6034,
+              "lon": 1.8883,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "national government",
+              "what_happened": "An order of 16 April 2024 requires shops with a sales area over 400 square metres to show a notice on or near a product whose quantity went down while its price stayed the same or rose. The notice must stay for the first two months and state the old and new quantity and the rise in unit price. It covers prepackaged food and non-food products sold in a constant quantity.",
+              "outcome": "obligation in force since 1 July 2024; fines of up to 3,000 euros for a person and 15,000 euros for a company",
+              "flows": [],
+              "source_title": "Practice of 'shrinkflation': distributors must inform you (Service-Public.fr)",
+              "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17378?lang=en",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The pack design did not change, and nothing on it mentions a new size",
+            "The only clue is the small printed weight or count",
+            "The unit price on the shelf label (per 100g, per litre, per sheet) is higher than before",
+            "There is no notice in the shop, on the pack or on the company's website"
+          ]
+        },
+        {
+          "id": "C039-r5",
+          "short": "Hiding the change where a clear notice is required",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company wants regular buyers to keep thinking they are getting the old amount, and regulators or courts have ruled that leaving out a clear notice broke consumer rules.",
+          "how_it_works": "Some countries treat a silent size cut in an unchanged pack as misleading. Brazil's national consumer office fined Unilever 3.121 million reais in 2016 after a deodorant went from 105g to 90g with no notice. In Germany a Bremen court ruled in 2026 that Milka bars cut from 100g to 90g in nearly the same wrapper misled long-time buyers, and said a clear notice is needed for at least four months. Both cases began with complaints or checks comparing old and new packs.",
+          "cases": [
+            {
+              "name": "Brazil's consumer office fines Unilever over a smaller deodorant",
+              "year": 2016,
+              "country": "BRA",
+              "place": "Brazil",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "household goods manufacturer",
+              "what_happened": "The National Consumer Secretariat (Senacon) of Brazil's justice ministry fined Unilever Brasil 3.121 million reais for 'maquiagem de produto': changing a product's quantity without properly informing consumers on the pack. Rexona Men V8 deodorant went from 105g (175ml) to 90g (150ml) with no notice.",
+              "outcome": "fined; the decision was published in the official gazette and the company 'must pay the fine within 30 days'",
+              "flows": [],
+              "source_title": "Ministério da Justiça e Cidadania multa Unilever e TAM (Rota Jurídica)",
+              "source_url": "https://www.rotajuridica.com.br/?p=48257",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Verbraucherzentrale Hamburg v. Mondelez (Milka bars)",
+              "year": 2026,
+              "country": "DEU",
+              "place": "Bremen, Germany (Landgericht Bremen)",
+              "lat": 53.0758,
+              "lon": 8.8072,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "food manufacturer",
+              "what_happened": "In early 2025 several kinds of Milka bar went from 100g to 90g, and the packaging stayed the same apart from the printed weight. A consumer association sued. The Bremen regional court found a 'relative Mogelpackung' (a pack that misleads compared with the earlier product), because long-time buyers expect the old 100g bar.",
+              "outcome": "court granted the injunction request (case 12 O 118/25, 13 May 2026); the judgment is not yet final and the company may appeal",
+              "flows": [],
+              "source_title": "Pressemitteilung Nr. 35/2026: Urteil im Verfahren Verbraucherzentrale gegen Mondelez (Landgericht Bremen)",
+              "source_url": "https://www.landgericht.bremen.de/sixcms/media.php/13/PM%2035-26%20Urteil%20im%20Verfahren%20Verbraucherzentrale%20gegen%20Mondelez.pdf",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The wrapper is the same size, colour and design as before, with only the weight number changed",
+            "Your country has a rule that size changes must be shown on the pack or shelf, and there is no notice",
+            "A consumer group or consumer agency has complained publicly about this product",
+            "The old and new packs sit side by side on the shelf and look identical"
+          ]
+        },
+        {
+          "id": "C039-r6",
+          "short": "Oversized packs that make less look like more",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company keeps a big pack around a smaller amount so the product looks like more than it is, and courts and prosecutors have treated this as deceptive packaging.",
+          "how_it_works": "Empty space that has no purpose is called 'slack fill' in the US and a 'Mogelpackung' in Germany. Germany's Federal Court of Justice ruled in 2024 that a wash-gel tube filled only two-thirds full was misleading, including when sold online. In California, four county prosecutors said Olay packages had too much non-functional slack fill, and Procter & Gamble agreed to pay $850,000 and change the packaging. These cases were caught by consumer groups and weights-and-measures checks comparing the pack to what was inside.",
+          "cases": [
+            {
+              "name": "German Federal Court of Justice ruling on a two-thirds-full tube (I ZR 43/23)",
+              "year": 2024,
+              "country": "DEU",
+              "place": "Karlsruhe, Germany (Bundesgerichtshof)",
+              "lat": 49.0069,
+              "lon": 8.4034,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "cosmetics manufacturer",
+              "what_happened": "A consumer association sued L'Oréal over a wash gel sold in a tube that was only two-thirds full. Two lower courts dismissed the claim. On 29 May 2024 the Federal Court of Justice held that the packaging suggested more contents than it held, which broke the measurement law and was misleading under the unfair competition law, whatever the sales channel.",
+              "outcome": "the court set aside the lower court's judgment and ordered the defendant to comply with the plaintiff's request",
+              "flows": [],
+              "source_title": "Mogelpackungen sind auch im Online-Vertrieb irreführend (Verbraucherzentrale judgment database)",
+              "source_url": "https://www.verbraucherzentrale.de/urteilsdatenbank/vertraege-reklamation/mogelpackungen-sind-auch-im-onlinevertrieb-irrefuehrend-96191",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "California district attorneys' slack-fill case against Procter & Gamble",
+              "year": 2015,
+              "country": "USA",
+              "place": "Yolo County, California",
+              "lat": 38.7185,
+              "lon": -121.9059,
+              "place_precision": "region",
+              "level": "county-district",
+              "branch": "police-prosecution",
+              "actor_type": "household goods manufacturer",
+              "what_happened": "The district attorneys of Yolo, Fresno, Shasta and Riverside counties said packages of Olay products had excessive non-functional 'slack fill' in violation of California law, making them look like they held more product than they did. The company said it would change the packaging of the whole Olay line.",
+              "outcome": "agreed to pay $850,000 in civil penalties and costs without admitting wrongdoing",
+              "flows": [],
+              "source_title": "The Procter and Gamble Company to Pay $850,000 in Consumer Protection Settlement (Yolo County District Attorney)",
+              "source_url": "https://yoloda.org/the-proctor-and-gamble-company-to-pay-850000-in-consumer-protection-settlement/",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The box, tube or jar feels much lighter or emptier than it looks",
+            "You cannot see inside the pack, and the contents fill only part of it",
+            "The pack has thick walls, a raised bottom or a large empty area with no clear purpose",
+            "The pack stayed the same size after the contents went down"
+          ],
+          "rules_out": [
+            "Some empty space has a purpose, such as air in a crisp bag that protects the crisps or room for a product to settle; that is not treated as deceptive",
+            "A weights and measures or trading standards office can check whether the pack matches its printed weight"
+          ]
+        },
+        {
+          "id": "C039-r7",
+          "short": "Using rising costs as cover for extra profit (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some politicians and consumer groups suspect that companies shrink products by more than their costs justify, to raise profits while blaming inflation.",
+          "how_it_works": "This is an allegation, not a finding. A 2023 report by US Senator Bob Casey, a political document, said companies used inflation 'as cover' and listed cuts such as Gatorade from 32 oz to 28 oz at the same price, next to rising company profits. In the UK, the statistics office noted in 2017 that makers blamed raw material costs while sugar was at its lowest price since 1991 and cocoa had fallen sharply. Against this, a 2025 US audit office report found downsizing added only about 0.06 of a percentage point to a 34.5 percent rise in prices.",
+          "cases": [
+            {
+              "name": "Senator Casey's report 'Shrinkflation: How Corporations Are Shrinking Products to Super-Size Profits'",
+              "year": 2023,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "senator's office (political report)",
+              "what_happened": "The report alleged that companies used inflation 'as cover' to raise profits and that shrinkflation lets them make more money by giving customers less. It listed examples such as Gatorade going from 32 oz to 28 oz at the same price, Doritos from 9.75 oz to 9.25 oz and Kleenex from 65 to 60 tissues. Citing US Bureau of Labor Statistics data, it said household paper products rose 34.9% per unit from January 2019 to October 2023, with 10.3 points of that from shrinkflation.",
+              "outcome": "political report published by a senator's office; an allegation, with no court or regulator finding",
+              "flows": [],
+              "source_title": "Shrinkflation: How Corporations Are Shrinking Products to Super-Size Profits (Office of Senator Bob Casey, December 2023)",
+              "source_url": "https://casey.senate.gov/imo/media/doc/shrinkflation_report.pdf?os=a",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "UK Office for National Statistics compares chocolate makers' cost claims with ingredient prices",
+              "year": 2017,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national statistics office",
+              "what_happened": "The ONS quoted Toblerone's maker ('higher costs for numerous ingredients') and Mars ('absorbing rising raw material and operational costs for some time'). It then noted that sugar in March 2017 was at its lowest price since records began in 1991, and that cocoa had hit a five-year high in December 2015 but had fallen sharply over the last year. It also mentioned the fall in the pound as a possible cost pressure and found no clear Brexit effect.",
+              "outcome": "statistical article published; it does not accuse any company of wrongdoing",
+              "flows": [],
+              "source_title": "Shrinkflation and the changing cost of chocolate (Office for National Statistics)",
+              "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/shrinkflationandthechangingcostofchocolate/2017-07-24",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The company reports higher profits in the same year it shrank the product",
+            "The size stays small after ingredient prices fall again",
+            "The product shrinks and the price also goes up soon after",
+            "Company bosses talk to investors about package changes as part of their strategy"
+          ],
+          "rules_out": [
+            "Compare the company's published costs and profit margins before and after the change: margins that stay flat or fall point to cost pressure instead",
+            "Check whether the size or price went back after ingredient costs fell; the sources opened here did not show whether sizes are restored",
+            "A regulator or court finding would confirm wrongdoing; the Casey report is a political document and the US audit office found that federal law does not expressly prohibit downsizing",
+            "The US audit office found downsizing added about 0.06 of a percentage point to overall price rises from 2019 to 2024, which suggests it is a small part of rising prices overall"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C040",
