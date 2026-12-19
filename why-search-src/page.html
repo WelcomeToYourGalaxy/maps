@@ -12,7 +12,7 @@
 /* The look follows how_to_reach_them.html: the map fills the window, a search box sits in the middle to start,
    and everything after that opens as a box over the middle of the map. */
 :root{
-  --bg:#0a100d; --ink:#1f2622; --dim:#56605a; --faint:#858d87;
+  --bg:#05070c; --ink:#1f2622; --dim:#56605a; --faint:#858d87;
   --panel:#ffffff; --panel2:#f5f3ee; --line:rgba(40,58,47,.2);
   --accent:#4a7c59; --accent-hi:#2f6a45; --accent-soft:rgba(74,124,89,.14); --stone:#8a7d6d;
   --b1:#7f9a70; --b2:#6b8ea6; --b3:#b98a67; --b4:#a8564e; --b5:#8b7ba8;
@@ -23,7 +23,8 @@ html,body{height:100%}
 body{font-family:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55;background:var(--bg);color:var(--ink);overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 a{color:var(--accent-hi)}
-#map{position:fixed;inset:0}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+#map{position:fixed;inset:0;z-index:1;background:transparent}
 .maplibregl-ctrl-attrib{font-size:10px}
 :focus-visible{outline:2px solid var(--accent-hi);outline-offset:1px}
 
@@ -32,79 +33,79 @@ a{color:var(--accent-hi)}
 #hdr h1{font-family:'Marcellus',Georgia,serif;font-size:21px;font-weight:400;letter-spacing:.3px;color:#ece8de}
 
 #toprow{position:fixed;z-index:120;right:18px;top:18px;height:34px;max-width:calc(100vw - 36px);display:flex;align-items:center;gap:3px;
-  background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:9px;padding:0 6px}
-#toprow button,#toprow select{font-size:11.5px;padding:4px 8px;border:0;border-radius:6px;background:none;color:var(--dim);cursor:pointer}
+  background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:3px;padding:0 6px}
+#toprow button,#toprow select{font-size:11.5px;padding:4px 8px;border:0;border-radius:3px;background:none;color:var(--dim);cursor:pointer}
 #toprow select{appearance:none;-webkit-appearance:none;padding-right:16px;background:no-repeat right 4px center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2356605a'/%3E%3C/svg%3E")}
 #toprow select option{background:#fff;color:#1f2622}
 #toprow button:hover,#toprow select:hover{color:var(--ink);background-color:rgba(74,124,89,.14)}
-#toprow #sopen{color:var(--ink);border-right:1px solid var(--line);border-radius:6px 0 0 6px;padding-right:10px}
+#toprow #sopen{color:var(--ink);border-right:1px solid var(--line);border-radius:0;padding-right:10px}
 
-#mapctl{position:fixed;right:18px;bottom:46px;z-index:60;display:flex;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#mapctl{position:fixed;right:18px;bottom:46px;z-index:60;display:flex;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:3px;overflow:hidden}
 #mapctl button{height:31px;min-width:34px;padding:0 10px;border:0;border-right:1px solid var(--line);background:none;color:var(--dim);cursor:pointer;font-size:15px;line-height:1}
 #mapctl button:last-child{border-right:0}
 #mapctl button.txt{font-size:11.5px}
 #mapctl button:hover{color:var(--ink);background:rgba(74,124,89,.16)}
-#legend{position:fixed;left:18px;bottom:18px;z-index:60;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--dim);display:none}
+#legend{position:fixed;left:18px;bottom:18px;z-index:60;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:3px;padding:7px 10px;font-size:11.5px;color:var(--dim);display:none}
 #legend div{display:flex;gap:7px;align-items:center;margin:1.5px 0}
 #legend .fl{display:inline-block;width:16px;height:0;border-top:2px solid var(--dim)}
 
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.box{background:#fff;border:1px solid rgba(20,30,25,.28);border-radius:2px;box-shadow:0 10px 34px rgba(0,0,0,.38)}
 h2{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:23px;line-height:1.22}
 .lede{font-size:13px;color:var(--dim);line-height:1.6;margin:6px 0 16px}
 .tip{font-size:12px;color:var(--dim);line-height:1.5;margin-top:9px}
 #sbrowse{font-size:15px;font-weight:500;margin-top:14px}
-#bq{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;margin-bottom:10px}
+#bq{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:9px 12px;font-size:14px;margin-bottom:10px}
 #bq:focus{outline:none;border-color:var(--accent-hi)}
 .dim{color:var(--dim)} .small{font-size:12.5px}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent-hi);cursor:pointer;font-size:12.5px}
 .linkbtn:hover{color:var(--ink)}
 
 /* start: the search, up front */
-#start{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:86vh;overflow-y:auto;padding:26px 26px 22px}
+#start{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:86vh;overflow-y:auto;padding:26px 28px 22px;border-top:3px solid var(--accent)}
 #start.off{display:none}
 #srow{display:flex;gap:8px}
-#q{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14px}
+#q{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:14px}
 #q:focus{outline:none;border-color:var(--accent-hi)}
-#go{background:var(--accent);border:1px solid var(--accent);border-radius:9px;color:#eef2ec;padding:0 18px;cursor:pointer;font-weight:500}
+#go{background:var(--accent);border:1px solid var(--accent);border-radius:3px;color:#eef2ec;padding:0 18px;cursor:pointer;font-weight:500}
 #go:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:#fff}
 #picks{display:flex;gap:6px;margin-top:8px}
-#picks select{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:12px;color:var(--dim)}
+#picks select{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:6px 7px;font-size:12px;color:var(--dim)}
 #picks select option{background:#fff;color:#1f2622}
 #sout{margin-top:12px}
-.hit{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-bottom:5px;cursor:pointer}
+.hit{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:9px 12px;margin-bottom:5px;cursor:pointer}
 .hit:hover{border-color:rgba(47,106,69,.5);background:rgba(74,124,89,.1)}
 .hit b{font-weight:500;display:block}
 .hit span.s{font-size:12px;color:var(--dim);display:block;margin-top:2px}
 .hit.stub{cursor:default;background:transparent} .hit.stub b{color:var(--dim);font-weight:400}
 .tag{display:inline-block;font-size:10px;letter-spacing:.4px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--faint);margin-left:6px;white-space:nowrap;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px;color:var(--dim)}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:3px;padding:4px 11px;cursor:pointer;font-size:12.5px;color:var(--dim)}
 button.chip:hover{border-color:rgba(47,106,69,.5);color:var(--ink)}
-.lab{font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:16px 0 7px}
+.lab{font-size:10.5px;font-weight:500;letter-spacing:1.1px;text-transform:uppercase;color:var(--faint);margin:16px 0 7px}
 
 /* the answer: a box over the middle of the map */
 #modal{position:fixed;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:min(84vh,calc(100vh - 96px));display:none;flex-direction:column;background:var(--panel)}
 #modal.on{display:flex}
 #modal.min{top:66px;transform:translateX(-50%);width:min(520px,94vw)}
 #modal.min #mbody,#modal.min #mpicks{display:none}
-#mtop{padding:15px 18px 12px;border-bottom:1px solid var(--line);flex:none;position:relative}
+#mtop{padding:15px 20px 13px;border-bottom:1px solid var(--line);border-top:3px solid var(--accent);flex:none;position:relative}
 #modal.min #mtop{border-bottom:0;padding:10px 14px}
 #mtitle{font-family:'Marcellus',Georgia,serif;font-size:21px;line-height:1.22;padding-right:200px}
 #modal.min #mtitle{font-size:15px;padding-right:210px}
 #mnav{position:absolute;top:12px;right:14px;display:flex;gap:4px}
 #modal.min #mnav{top:7px}
-#mnav button{height:28px;min-width:28px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer;font-size:16px;line-height:1;padding:0 7px}
+#mnav button{height:28px;min-width:28px;border-radius:3px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer;font-size:16px;line-height:1;padding:0 7px}
 #mnav button.txt{font-size:11.5px}
 #mnav button:hover:not(:disabled){color:var(--ink);background:rgba(74,124,89,.16)}
 #mnav button:disabled{opacity:.3;cursor:default}
 #mpicks{margin-top:9px}
-#mbody{flex:1;overflow-y:auto;padding:14px 18px 22px;-webkit-overflow-scrolling:touch}
+#mbody{flex:1;overflow-y:auto;padding:14px 20px 22px;-webkit-overflow-scrolling:touch}
 #mbody::-webkit-scrollbar,#start::-webkit-scrollbar,#card::-webkit-scrollbar{width:9px}
-#mbody::-webkit-scrollbar-thumb,#start::-webkit-scrollbar-thumb,#card::-webkit-scrollbar-thumb{background:rgba(40,58,47,.25);border-radius:9px}
+#mbody::-webkit-scrollbar-thumb,#start::-webkit-scrollbar-thumb,#card::-webkit-scrollbar-thumb{background:rgba(40,58,47,.25);border-radius:3px}
 #mbody p{margin-bottom:9px}
 .dot{flex:none;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;color:#10140f;font:700 10.5px/1 Arial,sans-serif}
 .c1{background:var(--b1)} .c2{background:var(--b2)} .c3{background:var(--b3)} .c4{background:var(--b4);color:#f3ece6} .c5{background:var(--b5)}
-.sumbox{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px 13px;margin:12px 0 4px}
+.sumbox{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:11px 13px;margin:12px 0 4px}
 .sumbox .lab{margin:0 0 6px}
 .sumbox ul{list-style:none;padding:0}
 .sumbox li button{background:none;border:0;cursor:pointer;display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left}
@@ -123,10 +124,10 @@ button.chip:hover{border-color:rgba(47,106,69,.5);color:var(--ink)}
 .rbody{padding:0}
 .rbody h4{font-size:10.5px;font-weight:500;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:12px 0 5px}
 .rbody ul{padding-left:18px;color:var(--dim)} .rbody li{margin-bottom:3px}
-.case{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:7px 10px;margin-bottom:5px;cursor:pointer}
+.case{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:3px;background:var(--panel2);padding:7px 10px;margin-bottom:5px;cursor:pointer}
 .case:hover{border-color:rgba(47,106,69,.5);background:rgba(74,124,89,.1)}
 .case b{font-weight:500}
-.onmap{margin-top:4px;border:1px solid var(--line);background:none;border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--accent-hi);font-size:12.5px}
+.onmap{margin-top:4px;border:1px solid var(--line);background:none;border-radius:3px;padding:5px 11px;cursor:pointer;color:var(--accent-hi);font-size:12.5px}
 .onmap:hover{background:rgba(74,124,89,.14)}
 .rec{border-top:1px solid var(--line);padding:8px 0}
 details.dom{border-top:1px solid var(--line)} details.dom:last-of-type{border-bottom:1px solid var(--line)}
@@ -143,7 +144,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 #card p{margin-top:7px}
 #card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #card .nav{display:flex;gap:4px;align-items:center;font-size:11.5px;color:var(--dim);white-space:nowrap}
-#card .nav button{height:26px;min-width:26px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer;font-size:15px;line-height:1;padding:0 6px}
+#card .nav button{height:26px;min-width:26px;border-radius:3px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer;font-size:15px;line-height:1;padding:0 6px}
 #card .nav button:hover:not(:disabled){color:var(--ink)} #card .nav button:disabled{opacity:.3;cursor:default}
 #card .src{display:block;margin-top:8px;font-size:12.5px}
 
@@ -176,6 +177,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 </style>
 </head>
 <body>
+<canvas id="stars"></canvas>
 <div id="map"></div>
 <div id="hdr"><h1>__TITLE__</h1></div>
 
@@ -192,11 +194,6 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
     <input id="q" type="text" spellcheck="false" aria-label="Describe what you see" placeholder="Why is a big company buying houses near me?">
     <button id="go" type="submit">Search</button>
   </form>
-  <div id="picks">
-    <select id="pc" aria-label="Country"></select>
-    <select id="pb" aria-label="Branch of government"></select>
-    <select id="pl" aria-label="Level of government"></select>
-  </div>
   <p class="tip" id="stip">Describe the kind of thing being done, in plain words: <i>company buying up houses</i>, <i>city closing a library</i>. Leave out the names of companies and people. The search matches kinds of situations, not names or news.</p>
   <div id="sout"></div>
   <div id="sfoot"></div>
@@ -211,7 +208,6 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
       <button type="button" id="mclose" title="Close and start a new search" aria-label="Close">&times;</button>
     </div>
     <div id="mtitle">&nbsp;</div>
-    <div id="mpicks"></div>
   </div>
   <div id="mbody" tabindex="-1"></div>
 </div>
@@ -223,14 +219,13 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
   <p>Type what you see. The map matches it to a situation and lists the possible reasons, each one documented somewhere before, in five bands:</p>
   <ul id="abands"></ul>
   <p><b>Every reason has a real past case behind it</b>, placed on the map and linked to its source. Outcomes are worded the way the source words them.</p>
-  <p><b>A past case shows that a reason has happened somewhere.</b> It does not show what is happening near you. There is no live news and no AI here: answers come from a fixed library.</p>
-  <p>Pick a country, branch and level of government to see matching cases first and the public records you can check yourself.</p>
 </div>
 
 <div id="legend"></div>
 <div id="mapctl">
   <button type="button" id="zfit" class="txt" title="Show every case for this answer">Cases</button>
   <button type="button" id="zworld" class="txt" title="Show the whole world">Whole world</button>
+  <button type="button" id="zproj" class="txt" title="Switch between the globe and the flat map">Flat map</button>
   <button type="button" id="zin" title="Zoom in" aria-label="Zoom in">+</button>
   <button type="button" id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
 </div>
@@ -259,39 +254,61 @@ var LEVEL_LABEL = { "international": "International", "national": "National", "s
 var BRANCH_LABEL = { "legislative": "Lawmakers (legislative)", "executive": "Leaders and ministries (executive)", "judicial": "Courts (judicial)", "agency-regulator": "Agencies and regulators", "police-prosecution": "Police and prosecutors", "military-intelligence": "Military and intelligence", "not government": "Not government" };
 function qt(s) { return s.question || s.title; }
 var ctx = { country: "", branch: "", level: "" }, lastHits = [], cur = null, weak = false;
-var WORLD = { center: [8, 24], zoom: 1.15 };
+var WORLD = { center: [8, 24], zoom: 1.5 }, FLAT = false, showAll = false;
 
 /* ---------- pickers ---------- */
 (function () {
-  var withData = {}, k;
-  SITS.forEach(function (s) { (s.reasons || []).forEach(function (r) { r.cases.forEach(function (c) { withData[c.country] = 1; }); }); });
-  for (k in D.records) withData[k] = 1;
-  var all = Object.keys(COUNTRIES).sort(function (a, b) { return cname(a).localeCompare(cname(b)); });
-  var h = '<option value="">Any country</option><optgroup label="With cases or records on file">';
-  all.forEach(function (i) { if (withData[i]) h += '<option value="' + i + '">' + esc(cname(i)) + "</option>"; });
-  h += '</optgroup><optgroup label="All countries">';
-  all.forEach(function (i) { if (!withData[i]) h += '<option value="' + i + '">' + esc(cname(i)) + "</option>"; });
-  $("pc").innerHTML = h + "</optgroup>";
-  $("pb").innerHTML = '<option value="">Any branch of government</option>' + BRANCHES.filter(function (b) { return b !== "not government"; }).map(function (b) { return '<option value="' + b + '">' + esc(BRANCH_LABEL[b]) + "</option>"; }).join("");
-  $("pl").innerHTML = '<option value="">Any level of government</option>' + LEVELS.filter(function (b) { return b !== "not government"; }).map(function (b) { return '<option value="' + b + '">' + esc(LEVEL_LABEL[b]) + "</option>"; }).join("");
   $("base").innerHTML = CulpritsBasemaps.list.map(function (b) { return '<option value="' + b[0] + '">' + esc(b[1]) + "</option>"; }).join("");
   $("abands").innerHTML = [1, 2, 3, 4, 5].map(function (b) { return '<li><span class="dot c' + b + '">' + b + "</span><span><b>" + esc(BANDS[b].name) + ":</b> " + esc(BANDS[b].meaning) + "</span></li>"; }).join("");
 })();
-function readPicks() { ctx = { country: $("pc").value, branch: $("pb").value, level: $("pl").value }; }
-function setPicks(c) { if (c.country) $("pc").value = c.country; if (c.branch) $("pb").value = c.branch; if (c.level) $("pl").value = c.level; readPicks(); }
-["pc", "pb", "pl"].forEach(function (id) { $(id).addEventListener("change", function () { readPicks(); if (cur && (cur.type === "sit" || cur.type === "reason")) render(cur, true); }); });
+function setPicks() {}
 
 /* ---------- map ---------- */
 var map = null, mapReady = false, markers = [], DARK = { night: 1, hell: 1, satellite: 1 };
-var BM = CulpritsBasemaps.create("map", { initial: "atlas", projection: "mercator", center: WORLD.center, zoom: WORLD.zoom, plate: "atlas-plate-why-search.webp?v=1",
+var BM = CulpritsBasemaps.create("map", { initial: "atlas", projection: "globe", center: WORLD.center, zoom: WORLD.zoom, plate: "atlas-plate-why-search.webp?v=1",
   onApply: function (k) {
     var rs = document.documentElement.style, dark = !!DARK[k];
     rs.setProperty("--ring", dark ? "#efe9dd" : "#14110e"); rs.setProperty("--flow", dark ? "#e9e1d0" : "#3a332b");
     paintFlows(); liftFlows();
   },
-  onReady: function () { ensureFlowLayers(); } });
+  onReady: function () { ensureFlowLayers(); sky(); } });
 map = BM.maplibre;
-map.on("style.load", ensureFlowLayers);
+map.on("style.load", function () { ensureFlowLayers(); sky(); });
+/* stars: MapLibre paints the space round a globe with the style's sky, and the page behind the map shows past the edge of the flat map */
+function sky() {
+  try { map.setSky({ "sky-color": "#05070c", "sky-horizon-blend": 0.2, "horizon-color": "#0a0f14", "horizon-fog-blend": 0.5, "fog-color": "#0a0f14", "fog-ground-blend": 0.7,
+    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.8, 5, 0.4, 7, 0] }); } catch (e) {}
+}
+(function () {
+  var c = $("stars"), g = c.getContext("2d");
+  function paint() {
+    var w = c.width = innerWidth, h = c.height = innerHeight, seed = 7, i;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    g.clearRect(0, 0, w, h);
+    for (i = 0; i < 620; i++) { var x = rnd() * w, y = rnd() * h, r = rnd() * 1.25 + 0.2, a = rnd() * 0.55 + 0.12; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fillStyle = "rgba(226,232,240," + a.toFixed(2) + ")"; g.fill(); }
+  }
+  paint(); addEventListener("resize", paint);
+})();
+/* the flat map can be zoomed out and dragged past its own edge */
+function freePan(center, zoom) { return { center: new maplibregl.LngLat(Math.max(-200, Math.min(200, center.lng)), Math.max(-88, Math.min(88, center.lat))), zoom: zoom }; }
+function setFlat(on) {
+  FLAT = on;
+  try { map.setProjection({ type: FLAT ? "mercator" : "globe" }); } catch (e) {}
+  try {
+    if (FLAT) { map.setMinZoom(-2); map.transform.setConstrainOverride(freePan); }
+    else { map.transform.setConstrainOverride(null); map.setMinZoom(0); if (map.getZoom() < 0) map.jumpTo({ zoom: 0 }); }
+  } catch (e) {}
+  $("zproj").textContent = FLAT ? "Globe" : "Flat map";
+}
+$("zproj").onclick = function () { setFlat(!FLAT); };
+/* a click on the map itself, away from any icon, clears the highlighted type and shows every icon again */
+map.on("click", function (e) {
+  if (!cur || !cur.id) return;
+  try { if (mapReady && map.queryRenderedFeatures(e.point, { layers: ["ws-flows-hit"] }).length) return; } catch (x) {}
+  if (cur.type === "map") { if (!cur.reason && !cur.k) return; cur.reason = null; cur.k = null; $("card").style.display = "none"; }
+  else showAll = true;
+  highlight();
+});
 map.on("error", function () {});
 $("base").value = "atlas";
 $("base").addEventListener("change", function () { BM.set(this.value); });
@@ -367,7 +384,7 @@ function drawSit(s) {
   });
 }
 function highlight() {
-  var rid = cur && cur.reason, sel = cur && cur.k;
+  var rid = showAll ? null : (cur && cur.reason), sel = cur && cur.k;
   markers.forEach(function (m) { m.el.classList.toggle("fade", !!rid && m.rid !== rid); m.el.classList.toggle("hl", !!rid && m.rid === rid && m.k !== sel); m.el.classList.toggle("sel", m.k === sel); });
   if (!mapReady) return;
   var lines = [], ends = [];
@@ -418,7 +435,7 @@ function hitHtml(s) {
 function bindHits(root) { root.querySelectorAll("[data-id]").forEach(function (b) { b.addEventListener("click", function () { go({ type: "sit", id: b.dataset.id, reason: null }); }); }); }
 
 function render(v, keepScroll) {
-  cur = v; navState();
+  cur = v; showAll = false; navState();
   $("about").classList.remove("on");
   var isStart = v.type === "start", sit = v.id ? BYID[v.id] : null;
   $("start").classList.toggle("off", !isStart);
@@ -427,8 +444,6 @@ function render(v, keepScroll) {
   $("card").style.display = "none";
   $("legend").style.display = sit ? "block" : "none";
   $("zfit").style.display = sit ? "" : "none";
-  if (isStart) $("start").insertBefore($("picks"), $("sout")); else $("mpicks").appendChild($("picks"));
-  $("picks").style.display = v.type === "browse" ? "none" : "";
   drawSit(sit);
   if (isStart) return renderStart();
   if (v.type === "browse") return renderBrowse();
@@ -479,7 +494,7 @@ function renderBrowse() {
     D.domains.forEach(function (d) {
       var list = SITS.filter(function (s) { return s.domain === d.letter && words.every(function (w) { return hay[s.id].indexOf(w) >= 0; }); });
       if (!list.length) return; n += list.length;
-      out += '<details class="dom" open><summary>' + esc(d.name) + "<span>" + list.length + "</span></summary><ul>" +
+      out += '<details class="dom"' + (words.length ? " open" : "") + '><summary>' + esc(d.name) + "<span>" + list.length + "</span></summary><ul>" +
         list.map(function (s) { return "<li>" + (s.status === "built" ? '<button type="button" data-id="' + s.id + '">' + esc(qt(s)) + "</button>" : esc(qt(s))) + "</li>"; }).join("") + "</ul></details>";
     });
     if (!n) out = "<p class='small dim'>Nothing in the list has those words. Try fewer or simpler words.</p>";
@@ -501,15 +516,6 @@ function renderSit(v, s, keepScroll) {
   var h = "<p>" + esc(s.plain_summary) + "</p>";
   h += '<div class="sumbox"><div class="lab">The possibilities</div><ul>' + s.reasons.slice().sort(function (a, b) { return a.band - b.band; }).map(function (r) {
     return '<li><button type="button" data-r="' + r.id + '"><span class="dot c' + r.band + '">' + r.band + "</span><span>" + esc(r.short) + '</span><span class="go">&rsaquo;</span></button></li>'; }).join("") + "</ul></div>";
-  h += '<div class="lab" style="margin-top:22px">Records you can check</div>';
-  if (!k.country) h += "<p class='small dim'>Pick your country above to see public records you can look up yourself.</p>";
-  else {
-    var rec = D.records[k.country], mineR = rec ? rec.records.filter(function (x) { return x.situations.indexOf(s.id) >= 0; }) : [];
-    if (!mineR.length) h += "<p class='small dim'>No records on file yet for " + esc(cname(k.country)) + " and this situation.</p>";
-    else h += mineR.map(function (x) {
-      return '<div class="rec"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a>" + (x.free === false ? '<span class="tag">fee</span>' : x.free === "partly" ? '<span class="tag">partly free</span>' : "") +
-        '<div class="small dim">' + esc(x.what_it_shows) + (x.how_to_use ? " " + esc(x.how_to_use) : "") + "</div></div>"; }).join("") + (rec.notes ? "<p class='small dim' style='margin-top:8px'>" + esc(rec.notes) + "</p>" : "");
-  }
   var rel = (s.related || []).map(function (i) { return BYID[i]; }).filter(Boolean);
   if (rel.length) h += '<div class="sumbox" style="margin-top:22px"><div class="lab">Related situations</div><ul>' + rel.map(listRow).join("") + "</ul></div>";
   var others = lastHits.filter(function (i) { return i !== s.id; }).slice(0, 3).map(function (i) { return BYID[i]; });
@@ -536,6 +542,12 @@ function renderReason(v, s, keepScroll) {
   if (mine) h += '<p class="small"><b>In ' + esc(cname(k.country)) + ":</b> " + esc(mine.status) + ' (<a href="' + esc(mine.source_url) + '" target="_blank" rel="noopener">source</a>)</p>';
   else if ((r.legality_by_country || []).length) h += '<p class="small dim">The law differs by country. ' + r.legality_by_country.map(function (l) { return "<b>" + esc(cname(l.country)) + "</b>: " + esc(l.status) + ' (<a href="' + esc(l.source_url) + '" target="_blank" rel="noopener">source</a>)'; }).join("; ") + ".</p>";
   h += '<p class="dim">' + esc(r.how_it_works) + "</p>";
+  if (r.band > 1) {
+    var tally = function (key, label, skip) { var n = {}, o = []; r.cases.forEach(function (c) { var v = c[key]; if (v && v !== skip) { if (!n[v]) o.push(v); n[v] = (n[v] || 0) + 1; } }); o.sort(function (a, b) { return n[b] - n[a]; }); return o.map(label); };
+    var wc = tally("country", cname), wl = tally("level", function (x) { return LEVEL_LABEL[x] || x; }, "not government"), wb = tally("branch", function (x) { return (BRANCH_LABEL[x] || x).replace(/ \(.*/, ""); }, "not government");
+    h += "<h4>Where it is documented</h4><ul>" + (wc.length ? "<li><b>Countries:</b> " + esc(wc.join(", ")) + "</li>" : "") + (wl.length ? "<li><b>Levels of government:</b> " + esc(wl.join(", ")) + "</li>" : "") + (wb.length ? "<li><b>Branches involved:</b> " + esc(wb.join(", ")) + "</li>" : "") + "</ul>" +
+      '<p class="small dim">Drawn from the examples on file below, most frequent first. It can happen elsewhere too.</p>';
+  }
   h += "<h4>Signs that point toward it</h4><ul>" + r.signs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   if (r.rules_out && r.rules_out.length) h += "<h4>What would confirm it or rule it out</h4><ul>" + r.rules_out.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   var cases = r.cases.map(function (c, i) { return { c: c, k: r.id + "/" + i, x: rank(c) }; }).sort(function (a, z) { return z.x - a.x; });
@@ -597,7 +609,6 @@ document.addEventListener("keydown", function (e) {
   else if (cur && cur.type !== "start") go({ type: "start" });
 });
 window.addEventListener("hashchange", function () { var m = /^#s=([A-Z]\d{3})$/.exec(location.hash); if (m && BYID[m[1]] && !(cur && cur.id === m[1])) go({ type: "sit", id: m[1], reason: null }); });
-readPicks();
 (function () { var m = /^#s=([A-Z]\d{3})$/.exec(location.hash); go({ type: "start" }); if (m && BYID[m[1]] && BYID[m[1]].status === "built") go({ type: "sit", id: m[1], reason: null }); })();
 window.WhySearchPage = { go: go, nav: navGo, search: function (t) { $("q").value = t; search(true); }, cur: function () { return cur; } };
 })();

@@ -74,3 +74,12 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Overlap to consider: B034 r4 and the heirs' share reason added in the top-up cover the same ground from two sides.
 - 201 unverified leads from this round are in _meta.json unverified[].
 - Limit learned: web searches are capped per working turn across all subagents (about 200); a full round of 17 situations uses nearly all of it.
+
+### Design pass after Round 4 (Commander's notes)
+- Globe is the default view; a "Flat map" / "Globe" button switches. The flat map can be zoomed out to -2 and dragged past its edge (same approach as how_to_reach_them.html). Stars are a canvas behind the map plus the style's sky.
+- A click on the map away from any icon clears the highlighted possibility and shows every icon again.
+- Boxes have square corners (2-3px), a thin accent line on top and a lighter shadow.
+- Browse list: categories start closed; typing in the keyword box opens the ones with matches.
+- Removed: the country, branch and level pickers (they only reordered examples and chose records), the "Records you can check" section, and two About paragraphs. records/ files stay in the repo but are not shipped in the page.
+- Added "Where it is documented" on every band 2-5 possibility: countries, levels and branches counted from that possibility's own examples, most frequent first. It is a count of the cases on file, not a measure of where it is most common worldwide.
+- "White corruption" is a real term (Heidenheimer's black, grey and white corruption, 1970), so the band 2 wording stays.

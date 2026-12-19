@@ -130,7 +130,7 @@ data = {
     "title": TITLE,
     "bands": meta["bands"], "domains": meta["domains"], "levels": meta["levels"], "branches": meta["branches"],
     "sits": [slim(s) for s in all_sits],
-    "records": {k: {"name": v["name"], "records": v["records"], "notes": v.get("notes", "")} for k, v in records.items()},
+    "records": {},  # the page no longer shows records; the files stay in records/
     "countries": json.load(open(os.path.join(HERE, "countries.json"), encoding="utf-8")),
 }
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
