@@ -1609,7 +1609,7 @@ function regionAt(pt) {
 }
 function init() {
   addLayers(); ready = true; order();
-  $("#lede").textContent = fmt(R.length) + " corporations and investors that do business with U.S. prisons, jails, probation and immigration detention, from Worth Rises' Prison Industry Corporate Database. Each dot is one company: solid at its headquarters address where its website, SEC filings or a correction give one, a ring placed somewhere in its state where none was found.";
+  $("#lede").innerHTML = fmt(R.length) + " corporations and investors that do business with U.S. prisons, jails, probation and immigration detention. The companies come from Worth Rises' Prison Industry Corporate Database, which records only their state; their addresses were gathered for this map from the companies' own websites, their SEC filings and corrections added by hand. Each dot is one company: solid at its address, a ring spread across its state where no address was found.";
   buildTr(); buildKey(); buildLeg(); pages(); apply(); dragable();
   let ctyDone = false; map.on("sourcedata", (e) => { if (!ctyDone && e.sourceId === "cty" && map.isSourceLoaded("cty")) { ctyDone = true; shadeRegions(); } });
   setTimeout(() => home(0), 50);
