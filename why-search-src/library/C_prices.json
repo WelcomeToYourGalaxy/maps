@@ -1393,28 +1393,1367 @@
       "id": "C040",
       "number": 40,
       "domain": "C",
+      "draft_number": 40,
       "title": "A utility raising electricity, gas or water rates",
       "question": "Why is a utility raising electricity, gas or water rates?",
-      "draft_number": 40,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "The family's electricity, gas or water bill goes up because the utility raised its rates, usually after a regulator approved the rise. Reasons range from higher fuel costs to, in a few proven cases, fraud and bribery.",
+      "search_phrases": [
+        "why is my electric bill going up",
+        "why are electricity rates rising",
+        "why did the power company raise rates",
+        "why is our gas bill so high",
+        "why are water rates going up",
+        "why are energy bills so expensive",
+        "utility rate hike",
+        "rate increase approved by public utility commission",
+        "why did the regulator let them raise prices",
+        "energy price cap going up why",
+        "why are leccy bills so high",
+        "why is the water bill more this year",
+        "electric company raising prices again",
+        "tariff increase electricity",
+        "why are power prices going up in Australia",
+        "why do we pay for a nuclear plant on our bill",
+        "who decides electricity prices",
+        "is the electric company ripping us off",
+        "why is my mom's light bill so high",
+        "standing charge going up why",
+        "hydro bill increase why",
+        "rate case what is it",
+        "are utilities allowed to raise rates whenever they want",
+        "why does the utility make more money when it builds stuff",
+        "gas and electric price rise explained",
+        "my parents keep complaining about the electric bill why is it rising",
+        "utility bribery scandal rates"
+      ],
+      "actors": [
+        "electric, gas or water utility",
+        "utility regulator or commission",
+        "state or national lawmakers",
+        "utility shareholders and executives",
+        "consumer advocate",
+        "prosecutor"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "legislative",
+        "police-prosecution",
+        "judicial"
+      ],
+      "typical_levels": [
+        "state-province",
+        "national"
+      ],
+      "reasons": [
+        {
+          "id": "C040-r1",
+          "short": "Fuel and wholesale energy costs went up",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The utility is paying more for the gas or power it buys, and the regulator lets it pass that cost on to customers.",
+          "how_it_works": "Many utilities buy gas and electricity on wholesale markets and resell it to homes. When the wholesale price jumps, the regulator usually lets bills rise to match. In August 2022 Britain's energy regulator Ofgem set its price cap at £3,549 a year for a typical household from 1 October 2022. It said the rise reflected 'the continued rise in global wholesale gas prices', pushed to record levels by Russia slowly switching off gas supplies to Europe.",
+          "cases": [
+            {
+              "name": "Ofgem raises the British energy price cap to £3,549",
+              "year": 2022,
+              "country": "GBR",
+              "place": "Great Britain (United Kingdom)",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national energy regulator",
+              "what_happened": "Ofgem announced on 26 August 2022 that its price cap would be £3,549 a year for a typical dual fuel household from 1 October 2022. It said the increase reflected the continued rise in global wholesale gas prices, driven to record levels by Russia slowly switching off gas supplies to Europe. Its chief executive said Ofgem had 'no choice but to reflect these cost increases in the price cap'.",
+              "outcome": "regulator announced a higher price cap (no legal action)",
+              "source_title": "Ofgem updates price cap level and tightens up rules on suppliers",
+              "source_url": "https://www.ofgem.gov.uk/press-release/ofgem-updates-price-cap-level-and-tightens-rules-suppliers",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Bills are rising for every supplier in the country at the same time, not only yours",
+            "News reports talk about gas, coal or wholesale power prices hitting highs",
+            "The regulator's notice names fuel or wholesale costs as the cause",
+            "Your bill has a separate fuel or energy charge that changed while the fixed charges stayed the same"
+          ]
+        },
+        {
+          "id": "C040-r2",
+          "short": "More building means more regulated profit",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A regulated utility earns an approved profit on the money it invests in pipes, wires and plants, so investing more can raise its profit, and customers repay it through rates.",
+          "how_it_works": "Regulators set a 'return on equity', the profit rate a utility may earn on what it has invested. A study of US rate cases by Karl Dunkle Werner and Stephen Jarvis found these approved returns carry 'a significant premium' over several measures of what capital really costs, with excess costs to US consumers averaging $7 billion per year. It also found that a one percentage point rise in the return increases a utility's capital assets by 3 to 4%. In Australia, the competition regulator recommended in 2018 that network overinvestment be written down, which it said would save customers in New South Wales, Queensland and Tasmania at least $100 a year.",
+          "cases": [
+            {
+              "name": "'Rate of Return Regulation Revisited' study of US utility rate cases",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "university researchers studying utility regulators",
+              "what_happened": "Using a database of US utility rate cases, the researchers found 'a significant premium for regulated returns on equity relative to several capital cost benchmarks'. They found returns rise faster when capital costs go up than they fall when costs go down, that a one percentage point rise in return on equity increases capital assets by 3-4%, and estimated 'excess costs to US consumers averaging $7 billion per year'.",
+              "outcome": "working paper (March 2025); revised version published in the Journal of Public Economics (study, no legal action)",
+              "source_title": "Rate of Return Regulation Revisited (Energy Institute at Haas, WP-329)",
+              "source_url": "https://haas.berkeley.edu/?p=1304462",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "ACCC electricity pricing inquiry recommends writing down network overinvestment",
+              "year": 2018,
+              "country": "AUS",
+              "place": "Australia (New South Wales, Queensland and Tasmania named)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national competition regulator",
+              "what_happened": "Australia's competition regulator finished an inquiry into electricity prices and said 'regulation and poorly designed policy have added significant costs to electricity bills'. One recommendation was voluntary write-downs of network overinvestment, which it said would save customers in New South Wales, Queensland and Tasmania at least $100 a year.",
+              "outcome": "final inquiry report and recommendations published (no legal action)",
+              "source_title": "ACCC releases blueprint to reduce electricity prices",
+              "source_url": "https://www.accc.gov.au/media-release/accc-releases-blueprint-to-reduce-electricity-prices",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The rate request is mostly about new construction, not fuel",
+            "The filing asks for a higher 'return on equity' or a bigger 'rate base'",
+            "A consumer advocate or regulator staff says the planned spending is more than is needed",
+            "The fixed or delivery part of the bill is rising faster than the energy part"
+          ]
+        },
+        {
+          "id": "C040-r3",
+          "short": "Few sellers face little pressure on price",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Where only a few companies generate or sell power, they face less competition, so prices can stay higher than they would in a more open market.",
+          "how_it_works": "A customer usually cannot pick a different pipe or wire, and in some places only a few firms make or sell the power. Australia's competition regulator said in 2018 that 'wholesale and retail markets are too concentrated' and that retailers' discount offers were confusing to consumers. It said its recommendations could cut an average household bill by 20 to 25%, or $290 to $415 a year. It recommended stopping any company with 20% or more of the market from buying more generation capacity.",
+          "cases": [
+            {
+              "name": "ACCC Retail Electricity Pricing Inquiry final report",
+              "year": 2018,
+              "country": "AUS",
+              "place": "Australia",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "national competition regulator",
+              "what_happened": "The ACCC said 'the National Electricity Market is largely broken and needs to be reset' and that 'wholesale and retail markets are too concentrated'. It said its recommendations could save the average household 20-25%, or $290-$415 a year, and customers on standing offers $500-$750 a year. It recommended limiting companies with 20% or more market share from acquiring more generation capacity.",
+              "outcome": "final inquiry report and recommendations published (no legal action)",
+              "source_title": "ACCC releases blueprint to reduce electricity prices",
+              "source_url": "https://www.accc.gov.au/media-release/accc-releases-blueprint-to-reduce-electricity-prices",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Only one or a few companies sell energy where you live",
+            "Customers who never switch plans pay far more than new customers",
+            "Offers and discounts are hard to compare",
+            "A competition regulator has opened an inquiry into energy prices"
+          ]
+        },
+        {
+          "id": "C040-r4",
+          "short": "Customers repay an over-budget power plant",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The utility built a large project that cost far more than planned, and the regulator allowed most of the extra cost to be collected from customers.",
+          "how_it_works": "When a regulator approves a plant, its cost can be added to customer rates, including overruns the regulator accepts. In Georgia, two new reactors at Plant Vogtle were first budgeted at $14 billion and due by 2017; the projected cost reached about $31 billion. In December 2023 the state's Public Service Commission voted 5-0 for a further 6% rate increase to pay $7.56 billion in remaining costs, adding $8.95 a month to a typical $157 bill. The owner's shareholders took a loss of about $3 billion.",
+          "cases": [
+            {
+              "name": "Georgia Public Service Commission approves Plant Vogtle cost deal",
+              "year": 2023,
+              "country": "USA",
+              "place": "Plant Vogtle, southeast of Augusta, Georgia",
+              "lat": 33.471,
+              "lon": -81.9748,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "electric utility and state utility commission",
+              "what_happened": "The commission voted 5-0 for an additional 6% rate increase to pay for $7.56 billion in remaining costs of two new nuclear reactors. It adds $8.95 a month to a typical residential bill of $157, on top of a $5.42 increase that took effect when the first new reactor began operating. Georgia Power will collect an additional $729 million a year from its 2.7 million customers; the reactors were originally budgeted at $14 billion and due by 2017.",
+              "outcome": "regulators approved the rate increase in a 5-0 vote (lawful decision, no legal action)",
+              "source_title": "Regulators approve deal to pay for Georgia Power's new nuclear reactors (Associated Press, via GPB)",
+              "source_url": "https://www.gpb.org/news/2023/12/19/regulators-approve-deal-pay-for-georgia-powers-new-nuclear-reactors",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The rate notice names one big plant or project",
+            "News reports say the project is years late or far over its first budget",
+            "A new charge appears on bills when the plant starts running, or even before",
+            "The regulator held a 'prudency' review of what costs customers must cover"
+          ]
+        },
+        {
+          "id": "C040-r5",
+          "short": "Bribes paid to win favourable energy laws",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "In some proven cases, a utility paid public officials to get laws and rulings that let it collect more money from customers.",
+          "how_it_works": "Lawmakers write the rules for how rates are set, so a utility gains if those rules tilt its way. FirstEnergy admitted it conspired to pay millions of dollars to public officials in return for official action, including more than $59 million to a non-profit group tied to an elected state official and $4.3 million to a second official, and agreed to pay $230 million. Commonwealth Edison admitted arranging jobs, contracts and payments for allies of a top Illinois official from about 2011 to 2019, while lawmakers passed laws affecting how its rates were set; it agreed to pay $200 million. Both were uncovered by federal investigators, and FirstEnergy was barred from recovering its penalty from customers.",
+          "cases": [
+            {
+              "name": "United States v. FirstEnergy Corp. (deferred prosecution agreement)",
+              "year": 2021,
+              "country": "USA",
+              "place": "Akron, Ohio (company base; charge filed in federal court in Cincinnati)",
+              "lat": 41.0831,
+              "lon": -81.5185,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "electric utility holding company",
+              "what_happened": "FirstEnergy was charged with conspiring to commit honest services wire fraud. It admitted it conspired with public officials and others to pay millions of dollars to public officials in exchange for official action for its benefit, including nuclear legislation, and that it used non-profit groups to hide the payments. Its agreement says more than $59 million went to one such group between 2017 and March 2020.",
+              "outcome": "charged; signed a deferred prosecution agreement and agreed to pay a $230 million monetary penalty, which it 'may not seek to recover' from customers",
+              "source_title": "FirstEnergy charged federally, agrees to terms of deferred prosecution settlement",
+              "source_url": "https://www.justice.gov/usao-sdoh/pr/firstenergy-charged-federally-agrees-terms-deferred-prosecution-settlement",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "United States v. Commonwealth Edison (deferred prosecution agreement)",
+              "year": 2020,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "electric utility",
+              "what_happened": "ComEd was charged with one count of bribery. It admitted that from around 2011 to 2019 it arranged jobs, vendor subcontracts and payments for associates of a high-level Illinois official, some of whom did little or no work. During that time the Illinois General Assembly passed legislation with a substantial impact on ComEd, including on the process used to set the electricity rates it charged customers.",
+              "outcome": "charged with bribery; entered a deferred prosecution agreement and agreed to pay a $200 million fine, with prosecution deferred for three years",
+              "source_title": "Commonwealth Edison Agrees to Pay $200 Million to Resolve Federal Criminal Investigation Into Bribery Scheme",
+              "source_url": "https://www.justice.gov/usao-ndil/pr/commonwealth-edison-agrees-pay-200-million-resolve-federal-criminal-investigation",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A new energy law adds a charge to every bill and passed quickly with little debate",
+            "The utility gave large sums to political groups that do not name their donors",
+            "People close to a powerful politician hold jobs or contracts at the utility",
+            "Prosecutors or an ethics body announce an investigation into the utility and lawmakers"
+          ]
+        },
+        {
+          "id": "C040-r6",
+          "short": "Hiding a failing project to keep rate rises",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "In one proven case, utility executives hid a project's delays from regulators so the company could get and keep rate increases for it.",
+          "how_it_works": "Regulators approve rate rises based on what the utility tells them about a project. In South Carolina, SCANA's chief executive learned in late 2016 that two new reactors at the V.C. Summer plant were delayed and that up to $2.2 billion in tax credits were at risk. Prosecutors said he and others kept this from regulators so the company could obtain and keep rate increases. The $11 billion project failed. He pleaded guilty and was sentenced to 24 months in federal prison after an investigation by the FBI, the SEC and state agencies.",
+          "cases": [
+            {
+              "name": "United States v. Kevin Marsh (former SCANA chief executive, V.C. Summer nuclear project)",
+              "year": 2021,
+              "country": "USA",
+              "place": "Jenkinsville, South Carolina (V.C. Summer Nuclear Station)",
+              "lat": 34.2674,
+              "lon": -81.2884,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "electric utility chief executive",
+              "what_happened": "The former chief executive of SCANA pleaded guilty to conspiracy to commit mail and wire fraud. After learning in late 2016 that the V.C. Summer reactor project was delayed and its tax credits were at risk, he and others withheld that information from regulators, to keep the project going so SCANA could obtain and keep rate increases. The US Attorney said he 'intentionally defrauded ratepayers'.",
+              "outcome": "pleaded guilty; sentenced to 24 months in federal prison, a $200,000 fine and $5 million in forfeiture",
+              "source_title": "Former SCANA CEO Sentenced to Two Years for Defrauding Ratepayers in Connection with Failed Nuclear Construction Program",
+              "source_url": "https://www.justice.gov/usao-sc/pr/former-scana-ceo-sentenced-two-years-defrauding-ratepayers-connection-failed-nuclear",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Customers are paying in advance for a plant that is not finished",
+            "The utility keeps saying the project is on schedule while contractors or reporters say it is not",
+            "The project is cancelled soon after a rate increase was approved",
+            "Regulators, prosecutors or a securities agency open an inquiry into what the company told them"
+          ]
+        },
+        {
+          "id": "C040-r7",
+          "short": "Regulator too close to the utility (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that the officials who approve rates are too close to the utility and go easy on it, which is hard to prove and often untrue.",
+          "how_it_works": "This is a suspicion, not a finding, unless a court or regulator says otherwise. It has a documented basis in Ohio. FirstEnergy admitted paying $4,333,333 for the benefit of an official who became chairman of the state utility commission in April 2019. In November 2019 the commission ruled that the company no longer had to file a new distribution rate case. In 2023 a grand jury indicted the former chairman on 11 counts; an indictment contains only allegations. Most rate rises are approved in public hearings with written reasons, and a rise alone is not evidence of a regulator being bought.",
+          "cases": [
+            {
+              "name": "Indictment of former Public Utilities Commission of Ohio chairman Samuel Randazzo",
+              "year": 2023,
+              "country": "USA",
+              "place": "Columbus, Ohio (indictment in federal court in Cincinnati)",
+              "lat": 39.9623,
+              "lon": -83.0007,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "state utility commission chairman",
+              "what_happened": "A federal grand jury indicted the man who chaired Ohio's utility commission from April 2019 to November 2020. The indictment alleges he received more than $4.3 million from an energy company and its affiliates in exchange for favorable official actions in commission proceedings. The source page reports charges only, not a trial or verdict.",
+              "outcome": "indicted on 11 counts; 'An indictment merely contains allegations, and defendants are presumed innocent unless proven guilty in a court of law.'",
+              "source_title": "Grand jury indicts former state public utilities chairman for federal bribery, embezzlement",
+              "source_url": "https://www.justice.gov/usao-sdoh/pr/grand-jury-indicts-former-state-public-utilities-chairman-federal-bribery-embezzlement",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FirstEnergy's admitted $4.3 million payment for a future utility commission chairman",
+              "year": 2021,
+              "country": "USA",
+              "place": "Akron, Ohio (company base)",
+              "lat": 41.0831,
+              "lon": -81.5185,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "electric utility holding company",
+              "what_happened": "In the statement of facts of its deferred prosecution agreement, FirstEnergy said it 'paid the entire $4,333,333' to a company for the benefit of 'Public Official B', who became chairman of the Ohio utility commission in April 2019. The agreement notes the commission's 21 November 2019 ruling that it was 'no longer necessary or appropriate' for FirstEnergy's utilities to be required to file a new distribution rate case.",
+              "outcome": "company admitted the facts in a deferred prosecution agreement; the official is not named in the agreement",
+              "source_title": "FirstEnergy Corp. Deferred Prosecution Agreement (Exhibit 10.1 to Form 8-K, 22 July 2021)",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1031296/000103129621000071/ex101-8k7x22x21.htm",
+              "source_type": "company filing",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A commissioner worked for, or was paid by, the utility or its allies before taking office",
+            "The commission approves a rise larger than its own staff recommended",
+            "Decisions are made with little public hearing or written explanation",
+            "Reporters or prosecutors document payments or gifts from the utility to a regulator"
+          ],
+          "rules_out": [
+            "Read the regulator's written order: a decision with public hearings, evidence from consumer advocates and reasons for each cost points away from this",
+            "Compare what the utility asked for with what was approved; regulators often cut the request",
+            "Check commissioners' disclosed past jobs and income in public ethics filings",
+            "Only a conviction, guilty plea, admitted statement of facts or regulator finding confirms it; an indictment or news story alone does not",
+            "If bills are rising for all utilities in the country because of fuel prices, a local regulator being too close is an unlikely cause"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C041",
       "number": 41,
       "domain": "C",
+      "draft_number": 41,
       "title": "Hidden fees added to tickets, bills or rent",
       "question": "Why are hidden fees added to tickets, bills or rent?",
-      "draft_number": 41,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "The price you first see grows at checkout or on the bill because extra charges are added, such as service, booking, resort, baggage, admin or overdraft fees. The reasons run from passing on a real cost to hiding the true price, which courts in several countries have found illegal.",
+      "search_phrases": [
+        "hidden fees",
+        "junk fees",
+        "why are there so many fees on tickets",
+        "why is the price higher at checkout",
+        "drip pricing",
+        "service fee ticketmaster why",
+        "convenience fee for buying online",
+        "booking fee on concert tickets",
+        "why are ticket fees so high",
+        "resort fee hotel what is it",
+        "airline baggage fee why",
+        "why do airlines charge for seats",
+        "admin fee on rent",
+        "junk fees on my lease",
+        "extra charges on my bill",
+        "overdraft fee why did my bank charge me",
+        "card surcharge at checkout",
+        "why do I pay a fee to pay by card",
+        "delivery app service fee",
+        "price went up at the last step",
+        "sneaky fees",
+        "rip off fees",
+        "hidden charges UK",
+        "booking fee cinema tickets online",
+        "processing fee what is it for",
+        "why are there fees for everything",
+        "is it legal to add fees at checkout",
+        "total price not shown until the end",
+        "facility charge on tickets",
+        "late fee credit card why so high"
+      ],
+      "actors": [
+        "ticket seller or reseller",
+        "airline",
+        "hotel or short-term rental platform",
+        "landlord or rental company",
+        "bank or card issuer",
+        "cinema chain",
+        "delivery app or online shop",
+        "consumer protection regulator",
+        "competition regulator",
+        "court or tribunal",
+        "legislature"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "judicial",
+        "legislative",
+        "executive"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province"
+      ],
+      "reasons": [
+        {
+          "id": "C041-r1",
+          "short": "Passing on a real separate cost",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company is passing on a real cost that is separate from the product, such as a card payment cost, a government charge or shipping.",
+          "how_it_works": "Some costs depend on how you pay or where the item goes, so the seller shows them as their own line. In Australia, about 16 per cent of merchants add a card surcharge, and the central bank says the rules were meant to show shoppers what each payment method costs. The US rule on ticket and lodging prices lets a business leave only three kinds of charges out of the total price: government charges, shipping charges, and optional extras.",
+          "cases": [
+            {
+              "name": "Reserve Bank of Australia review of card surcharges",
+              "year": 2026,
+              "country": "AUS",
+              "place": "Australia",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank",
+              "what_happened": "The central bank said about 16 per cent of merchants add a card surcharge and that surcharges on the main card networks come to about $1.8 billion a year, about $1.6 billion of it paid by consumers. It said a key aim of the rules was to give consumers price signals about payment costs. Its Payments System Board decided it would be in the public interest to remove surcharging, because shoppers now find surcharges harder to avoid as cash use falls.",
+              "outcome": "conclusions paper published; the Board decided to lift the prohibition on 'no-surcharge' rules for debit, prepaid and credit card networks, with a further consultation to start in mid-2026",
+              "flows": [],
+              "source_title": "Review of Merchant Card Payment Costs and Surcharging - Phase 3 Executive Summary",
+              "source_url": "https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/executive-summary.html",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC guidance on which charges may sit outside the total price",
+              "year": 2025,
+              "country": "USA",
+              "place": "Washington, DC (Federal Trade Commission)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "consumer protection regulator",
+              "what_happened": "FTC staff guidance on the fee rule for live-event tickets and short-term lodging says businesses may exclude only three categories of charges from the total price: government charges, shipping charges, and optional ancillary goods or services. Handling charges do not count as shipping and must be in the total.",
+              "outcome": "staff guidance published for a rule effective May 12, 2025",
+              "flows": [],
+              "source_title": "Rule on Unfair or Deceptive Fees: Frequently Asked Questions",
+              "source_url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The fee has a specific name tied to a real outside cost, such as a tax, a shipping charge or a card surcharge",
+            "You can avoid it by choosing differently, for example paying another way or collecting the item yourself",
+            "The fee is shown before you start checking out, not on the last screen",
+            "The amount is close to what the outside cost really is"
+          ]
+        },
+        {
+          "id": "C041-r2",
+          "short": "Optional extras only some customers want",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company charges separately for extras that only some customers want, so people who skip them pay less.",
+          "how_it_works": "A seat choice, an extra bag or an upgrade is sold as an add-on instead of being built into every ticket. The UK ban on hidden fees, in force from 6 April 2025, covers only unavoidable fees. The government named airline seat and luggage upgrades as optional fees that the ban does not cover. The US ticket and lodging rule also lets optional extras sit outside the total price.",
+          "cases": [
+            {
+              "name": "UK ban on hidden fees leaves optional extras alone",
+              "year": 2025,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "government business department",
+              "what_happened": "The Department for Business and Trade said all mandatory fees, such as admin fees or ticket booking fees, must now be included in the headline price. It said the law only bans unavoidable hidden fees, and gave airline seat and luggage upgrades as examples of optional fees that are not covered.",
+              "outcome": "measures came into force on 6 April 2025",
+              "flows": [],
+              "source_title": "Fake reviews and sneaky hidden fees banned once and for all",
+              "source_url": "https://www.gov.uk/government/news/fake-reviews-and-sneaky-hidden-fees-banned-once-and-for-all",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "You can finish the purchase without paying the extra",
+            "The extra is something you choose, like a seat, a bag or faster delivery",
+            "The basic price really is available if you decline every add-on",
+            "Add-ons are not ticked for you in advance"
+          ]
+        },
+        {
+          "id": "C041-r3",
+          "short": "A low first price wins the comparison",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Showing a low price first and adding fees at checkout makes people buy more and spend more than when they see the full price from the start.",
+          "how_it_works": "This is often called drip pricing. In a 2015 experiment on the ticket site StubHub, several million visitors were split at random. Half saw prices with fees included from the first page, and half saw fees only at checkout. The group shown fees late spent almost 21% more, was about 14.1% more likely to buy during the experiment, and chose tickets that cost 5.42% more on average.",
+          "cases": [
+            {
+              "name": "StubHub experiment on showing fees late",
+              "year": 2018,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "online ticket resale marketplace and university researchers",
+              "what_happened": "From August 19 to 31, 2015, StubHub visitors were randomly split into a group that saw fee-inclusive prices from the first listing and a group that saw fees only at checkout. Users shown fees at the end spent almost 21% more, and those who bought paid 5.42% more on average. The effect was smaller, about 15%, for users with 10 or more earlier visits.",
+              "outcome": "working paper published (randomized experiment, no legal action)",
+              "flows": [],
+              "source_title": "Price Salience and Product Choice (NBER Working Paper 25186)",
+              "source_url": "https://www.nber.org/papers/w25186.pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The price in search results or ads is lower than on any later page",
+            "Fees appear only after you have picked seats or dates or typed in your details",
+            "Rival sellers show similar low first prices and similar late fees",
+            "The site makes it hard to sort or compare by total price"
+          ]
+        },
+        {
+          "id": "C041-r4",
+          "short": "Fees are a big income source themselves",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The fees bring in a large share of the company's income, often far more than the service costs to provide.",
+          "how_it_works": "Airlines split things once included in the ticket into separate charges, called unbundling. A US Senate staff report found five airlines took in $12.4 billion in seat fees from 2018 to 2023, and all five said fee prices are not directly tied to the cost of the service. The US consumer finance regulator estimated banks earned $15.47 billion from overdraft and bounced-payment fees in 2019. Fewer than 9% of accounts paid close to 80% of the overdraft money.",
+          "cases": [
+            {
+              "name": "US Senate staff report on airline seat and bag fees",
+              "year": 2024,
+              "country": "USA",
+              "place": "Washington, DC (US Senate)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "airlines",
+              "what_happened": "A Senate subcommittee majority staff report said American, Delta, United, Frontier and Spirit made $12.4 billion from seat fees from 2018 to 2023. All five told the subcommittee that fee prices are not directly tied to their cost of providing the service. The report also said Frontier and Spirit paid $26 million to gate agents and other staff in 2022 and 2023 for catching passengers said to be breaking bag rules.",
+              "outcome": "majority staff report released (investigation, no legal finding)",
+              "flows": [],
+              "source_title": "Senate Permanent Subcommittee on Investigations Releases Majority Staff Report Slamming Sky-High Airline Junk Fees",
+              "source_url": "https://www.blumenthal.senate.gov/newsroom/press/release/senate-permanent-subcommittee-on-investigations-releases-majority-staff-report-slamming-sky-high-airline-junk-fees",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "CFPB research on bank overdraft fee income",
+              "year": 2021,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "banks",
+              "what_happened": "The regulator estimated overdraft and non-sufficient funds fees brought in $15.47 billion in 2019. For banks with over $1 billion in assets these fees were close to two-thirds of reported fee revenue, and JPMorgan Chase, Wells Fargo and Bank of America together took 44% of that group's total. Under 9% of accounts, those with 10 or more overdrafts a year, paid close to 80% of overdraft revenue.",
+              "outcome": "research reports published (no legal action)",
+              "flows": [],
+              "source_title": "CFPB Research Shows Banks' Deep Dependence on Overdraft Fees",
+              "source_url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-shows-banks-deep-dependence-on-overdraft-fees/",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Things that used to be included, like a seat or a bag, now cost extra",
+            "The fee is the same size no matter how small the cost to the company seems",
+            "The company's reports show fee income growing year after year",
+            "Staff seem to be rewarded for charging the fee",
+            "The same few customers get charged the fee again and again"
+          ]
+        },
+        {
+          "id": "C041-r5",
+          "short": "Late fees are still allowed in many places",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "GBR",
+              "status": "illegal to leave mandatory fees out of the headline price since 6 April 2025; optional fees still allowed",
+              "source_url": "https://www.gov.uk/government/news/fake-reviews-and-sneaky-hidden-fees-banned-once-and-for-all"
+            },
+            {
+              "country": "USA",
+              "status": "federal total-price rule covers only live-event tickets and short-term lodging (from May 12, 2025); it does not ban any fee",
+              "source_url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions"
+            },
+            {
+              "country": "CAN",
+              "status": "the Competition Tribunal found a mandatory online booking fee added late was drip pricing (2024)",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2024/09/competition-bureau-wins-deceptive-marketing-case-against-cineplex.html"
+            }
+          ],
+          "reason": "In many countries and industries the law still allows fees to be shown late or set high, so companies keep charging them while shoppers bear the cost.",
+          "how_it_works": "Where no rule demands one full price up front, a seller that shows the true total first looks more expensive than rivals. The UK government said people there spent £2.2 billion a year on unavoidable hidden fees before its ban began in April 2025. The US rule that began in May 2025 covers only live-event tickets and short-term lodging, and it does not ban any fee. A US rule that would have cut the usual credit card late fee from $32 to $8 was thrown out by a court in April 2025.",
+          "cases": [
+            {
+              "name": "UK government figure for hidden fees before the ban",
+              "year": 2025,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "government business department",
+              "what_happened": "Announcing its ban, the UK government said consumers were spending £2.2 billion a year on unavoidable hidden fees. It gave admin fees, ticket booking fees and takeaway delivery fees as examples.",
+              "outcome": "ban on unavoidable hidden fees came into force on 6 April 2025",
+              "flows": [],
+              "source_title": "Fake reviews and sneaky hidden fees banned once and for all",
+              "source_url": "https://www.gov.uk/government/news/fake-reviews-and-sneaky-hidden-fees-banned-once-and-for-all",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "US fee rule limited to tickets and short-term lodging",
+              "year": 2025,
+              "country": "USA",
+              "place": "Washington, DC (Federal Trade Commission)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "consumer protection regulator",
+              "what_happened": "The FTC rule requires businesses that sell live-event tickets or short-term lodging to show the total price up front, including mandatory fees. It applies only to those two kinds of sale. Businesses may still charge fees and use dynamic pricing as long as the pricing is not misleading.",
+              "outcome": "rule effective May 12, 2025",
+              "flows": [],
+              "source_title": "Rule on Unfair or Deceptive Fees: Frequently Asked Questions",
+              "source_url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Court throws out US cap on credit card late fees",
+              "year": 2025,
+              "country": "USA",
+              "place": "Texas (US District Court, Northern District of Texas)",
+              "lat": 31.2639,
+              "lon": -98.5456,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "credit card issuers and trade groups",
+              "what_happened": "A consumer finance regulator rule would have lowered the standard credit card late fee from $32 to $8, which the law firm summary says would have cost the card industry about $10 billion a year. Trade groups and financial institutions sued. On April 15, 2025 the court vacated the rule after the regulator and the challengers filed a joint motion.",
+              "outcome": "court entered an order and final judgment vacating the rule",
+              "flows": [],
+              "source_title": "CFPB Credit Card Late Fees Rule Vacated by Texas District Court",
+              "source_url": "https://www.hklaw.com/en/insights/publications/2025/04/cfpb-credit-card-late-fees-rule-vacated-by-texas-district-court",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Every seller in the market adds the same kind of fee, so there is no way to shop around it",
+            "The fee is disclosed somewhere, but only in small print or on the last screen",
+            "The fee is mandatory even though it has a name that sounds optional",
+            "Lawmakers or regulators in your country are debating a 'total price' or 'junk fee' rule"
+          ]
+        },
+        {
+          "id": "C041-r6",
+          "short": "Hiding mandatory fees to mislead buyers",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company hides fees everyone must pay until late in the purchase so the advertised price looks lower than the real one, and courts and regulators have found this against the law.",
+          "how_it_works": "The advertised price leaves out a charge that no buyer can avoid. An Australian court fined ticket reseller viagogo 7 million Australian dollars after it showed a 27.6 per cent booking fee late in the booking. A Canadian tribunal ordered cinema chain Cineplex to pay over 38.9 million Canadian dollars, the amount it collected from a $1.50 online booking fee. In both cases the regulator took the company to a court or tribunal and compared the advertised price with the final price.",
+          "cases": [
+            {
+              "name": "ACCC v viagogo",
+              "year": 2020,
+              "country": "AUS",
+              "place": "Australia (Federal Court)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "online ticket reseller",
+              "what_happened": "The Federal Court found viagogo, which is headquartered in Switzerland, misled Australian ticket buyers in 2017. A 27.6 per cent booking fee was not disclosed until late in the booking process, so a ticket advertised at $135 sold for $177.45. The court also found it falsely presented itself as the 'official' seller.",
+              "outcome": "Federal Court ordered viagogo to pay a $7 million penalty for breaching the Australian Consumer Law, with an injunction and a compliance program",
+              "flows": [],
+              "source_title": "viagogo to pay $7 million for misleading consumers",
+              "source_url": "https://www.accc.gov.au/media-release/viagogo-to-pay-7-million-for-misleading-consumers",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Competition Bureau v Cineplex",
+              "year": 2024,
+              "country": "CAN",
+              "place": "Gatineau, Quebec (Competition Bureau)",
+              "lat": 45.4278,
+              "lon": -75.711,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "cinema chain",
+              "what_happened": "The Competition Tribunal found that Cineplex's website and app prices were drip pricing, because a mandatory $1.50 online booking fee was added to the advertised ticket price. The penalty equals what Cineplex collected from the fee from June 2022 to December 2023.",
+              "outcome": "Tribunal ordered Cineplex to pay a financial penalty of over $38.9 million and legal costs",
+              "flows": [],
+              "source_title": "Competition Bureau wins deceptive marketing case against Cineplex",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2024/09/competition-bureau-wins-deceptive-marketing-case-against-cineplex.html",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "CMA decision on AA and BSM driving school booking fees",
+              "year": 2026,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "driving school company",
+              "what_happened": "The UK competition regulator found that between April and December 2025 driving lesson prices on the AA and BSM websites left out a mandatory £3 booking fee, which new customers saw only at checkout. The regulator believes at least 90,000 people were affected. The fine was cut from £7 million because the company settled early and admitted breaching the law.",
+              "outcome": "CMA issued a Final Infringement Notice with a £4.2 million penalty and ordered refunds of about £760,000",
+              "flows": [],
+              "source_title": "Hidden fees, real consequences: CMA issues its first infringement decision under the UK's new consumer protection regime",
+              "source_url": "https://www.whitecase.com/insight-alert/hidden-fees-real-consequences-cma-issues-its-first-infringement-decision-under-uks",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC v. Invitation Homes",
+              "year": 2024,
+              "country": "USA",
+              "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
+              "lat": 33.7545,
+              "lon": -84.3898,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "single-family rental company",
+              "what_happened": "The FTC said the landlord's advertised rents left out mandatory fees that could total more than $1,700 a year, for things like 'smart home' technology, 'utility management' and air filter delivery. The FTC said a 2019 email from the chief executive urged a senior manager to 'juice this hog' by making the smart home fee mandatory. The company would pay $48 million for refunds.",
+              "outcome": "agreed to a proposed settlement order",
+              "flows": [],
+              "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The advertised price cannot actually be paid by anyone, because a fee is always added",
+            "The fee shows up only after you have chosen seats or times and typed in your details",
+            "A countdown timer or 'only a few left' message pushes you to pay before you check the total",
+            "The rent or price in the ad is lower than the amount on the lease or receipt",
+            "You cannot opt out of a fee for a service you did not ask for"
+          ]
+        },
+        {
+          "id": "C041-r7",
+          "short": "Charging fees customers could not see coming",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company charges fees that customers cannot predict or avoid because each one adds to its income, and regulators have ordered refunds and penalties for it.",
+          "how_it_works": "The fee is triggered by how the company's own systems work, not by anything the customer can check in advance. The US consumer finance regulator found Wells Fargo charged surprise overdraft fees on purchases made when the customer had enough money at the time. It ordered $205 million back for those fees, as part of more than $2 billion in refunds and a $1.7 billion penalty. The regulator said its investigation found the bank broke the federal ban on unfair and deceptive practices.",
+          "cases": [
+            {
+              "name": "CFPB order against Wells Fargo",
+              "year": 2022,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "bank",
+              "what_happened": "The regulator said Wells Fargo charged surprise overdraft fees even when customers had available funds at the time of a purchase, and wrongly charged fees and interest on car and home loans. The bank was ordered to pay more than $2 billion in redress, including $205 million for illegal surprise overdraft fees, plus a $1.7 billion civil penalty.",
+              "outcome": "CFPB ordered redress and a civil penalty; its investigation 'found that Wells Fargo violated the Act's prohibition on unfair and deceptive acts and practices'",
+              "flows": [],
+              "source_title": "CFPB Orders Wells Fargo to Pay $3.7 Billion for Widespread Mismanagement of Auto Loans, Mortgages, and Deposit Accounts",
+              "source_url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-orders-wells-fargo-to-pay-37-billion-for-widespread-mismanagement-of-auto-loans-mortgages-and-deposit-accounts",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "You are charged a fee even though your balance showed enough money when you paid",
+            "The fee appears on a statement with no warning beforehand",
+            "Staff cannot explain exactly what triggered the fee",
+            "The company refunds the fee quickly when you complain, but only if you complain"
+          ]
+        },
+        {
+          "id": "C041-r8",
+          "short": "Labelling charges as fees to cut tax (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect companies move part of the price into a separately named fee because fees can be taxed less than the main price.",
+          "how_it_works": "In the United States, airline tickets carry a 7.5% federal transportation tax, but some extra charges do not. A 2024 Senate staff report said Frontier, Spirit and United 'appear to' avoid the tax by labelling some charges as non-taxable fees, so similar services end up taxed at different rates at different airlines. This is a staff finding, not a ruling by a court or the tax agency.",
+          "cases": [
+            {
+              "name": "Senate staff report on airline fees and the federal ticket tax (allegation)",
+              "year": 2024,
+              "country": "USA",
+              "place": "Washington, DC (US Senate)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "airlines",
+              "what_happened": "A Senate subcommittee majority staff report said Frontier, Spirit and United appear to avoid the federal 7.5% transportation excise tax by labelling some charges as non-taxable fees. No court or tax agency finding is reported in the source.",
+              "outcome": "majority staff report released; the report says the airlines 'appear' to avoid the tax (allegation, no legal finding)",
+              "flows": [],
+              "source_title": "Senate Permanent Subcommittee on Investigations Releases Majority Staff Report Slamming Sky-High Airline Junk Fees",
+              "source_url": "https://www.blumenthal.senate.gov/newsroom/press/release/senate-permanent-subcommittee-on-investigations-releases-majority-staff-report-slamming-sky-high-airline-junk-fees",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A large part of the price is moved out of the fare and into a fee with a new name",
+            "Tax is charged on the base price but not on the fee",
+            "The fee is hard or impossible to avoid, so it works like part of the price",
+            "Different companies tax the same kind of charge differently"
+          ],
+          "rules_out": [
+            "Confirmed if a tax agency or court rules that the fee should have been taxed as part of the price",
+            "More likely if the fee is mandatory in practice and has no separate service behind it",
+            "Ruled out if the tax law clearly lists that kind of charge as non-taxable and the fee really is optional",
+            "Ruled out if the company charges the same tax on the fee as on the base price",
+            "A staff report or an allegation alone does not prove a company broke tax law"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C042",
       "number": 42,
       "domain": "C",
+      "draft_number": 42,
       "title": "Insurance premiums jumping or policies canceled in an area",
       "question": "Why are insurance premiums jumping or policies being canceled in an area?",
-      "draft_number": 42,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Home or car insurance in an area gets much more expensive, or insurers stop renewing policies or stop selling there. Documented reasons run from rising disaster and repair costs to pricing methods that regulators and courts have acted against.",
+      "search_phrases": [
+        "why is home insurance so expensive now",
+        "why did our insurance get cancelled",
+        "why are insurers leaving my state",
+        "why is car insurance going up so much",
+        "why are insurance companies dropping people",
+        "insurance company won't renew our policy",
+        "non-renewal letter from home insurer",
+        "home insurance doubled this year",
+        "insurers pulling out of California",
+        "insurers leaving Florida",
+        "why is my postcode so expensive for car insurance",
+        "why does my zip code make insurance cost more",
+        "car insurance renewal price went up for no reason",
+        "loyalty penalty insurance",
+        "price walking insurance",
+        "can't get home insurance in fire area",
+        "can't get flood insurance where I live",
+        "why is insurance dearer in north Queensland",
+        "cyclone area insurance too expensive",
+        "insurance redlining",
+        "why do some neighbourhoods pay more for insurance",
+        "why do some neighborhoods pay more for insurance",
+        "are insurance companies ripping us off",
+        "insurers colluding to drop customers",
+        "parents got dropped by home insurance",
+        "FAIR Plan only option for insurance",
+        "insurer of last resort why",
+        "why are premiums rising after wildfires",
+        "why are insurance companies allowed to cancel",
+        "home and contents insurance price hike"
+      ],
+      "actors": [
+        "home insurer",
+        "car insurer",
+        "reinsurer",
+        "insurance regulator",
+        "competition or consumer regulator",
+        "state insurer of last resort",
+        "insurer's parent or affiliate company",
+        "legislative committee",
+        "justice department or prosecutor",
+        "policyholder"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "legislative",
+        "judicial",
+        "police-prosecution",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C042-r1",
+          "short": "More disaster claims and higher repair costs",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Insurers expect to pay out more in the area for fires, storms, floods or cyclones, so they charge more or stop renewing policies there.",
+          "how_it_works": "A premium is meant to cover the claims an insurer expects to pay. A US Senate Budget Committee dataset covering 249 million policies from 2018 to 2023 showed that the states and counties most exposed to climate risk had among the highest rates of insurers not renewing policies, and that rising non-renewals went together with rising premiums. In Australia, the competition regulator found home and contents premiums in the cyclone-prone north were on average almost double those elsewhere, with Port Hedland averaging $5,256 against $1,400 outside the north. About 20% of northern homes had no insurance, against about 11% in the rest of the country.",
+          "cases": [
+            {
+              "name": "US Senate Budget Committee data on homeowners insurance non-renewals",
+              "year": 2024,
+              "country": "USA",
+              "place": "United States (county-level data for all 50 states and D.C.)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "legislative committee",
+              "what_happened": "The committee chairman released county-level data on non-renewals from nearly two dozen insurers holding about 65% of the national homeowners market. The release said the most climate-exposed states and counties had among the highest non-renewal rates and the fastest growth in them, and that higher non-renewal rates went together with higher premiums. It named Florida, California and Louisiana as early-warning states and listed newer hotspots including southern New England, the Carolinas, New Mexico and Oklahoma.",
+              "outcome": "committee data and report released (no legal action)",
+              "flows": [],
+              "source_title": "New Data Reveal Climate Change-Driven Insurance Crisis is Spreading",
+              "source_url": "https://www.budget.senate.gov/chairman/newsroom/press/new-data-reveal-climate-change-driven-insurance-crisis-is-spreading",
+              "source_type": "government",
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "ACCC Northern Australia Insurance Inquiry, second interim report",
+              "year": 2019,
+              "country": "AUS",
+              "place": "Port Hedland, Western Australia (highest average premium named in the release)",
+              "lat": -20.3112,
+              "lon": 118.5801,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition and consumer regulator",
+              "what_happened": "The regulator reported that home and contents premiums in northern Australia were on average almost double those elsewhere. Port Hedland averaged $5,256 a year and Townsville $3,088, against $1,400 outside the north. About 40% of homes in northern Western Australia had no insurance, and residents said cost was the main reason.",
+              "outcome": "interim inquiry report published with recommendations (no legal action)",
+              "flows": [],
+              "source_title": "High premiums leading to rise in uninsured homes in northern Australia",
+              "source_url": "https://www.accc.gov.au/media-release/high-premiums-leading-to-rise-in-uninsured-homes-in-northern-australia",
+              "source_type": "regulator",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The area has had recent wildfires, floods, hail, hurricanes or cyclones",
+            "Many different insurers are raising prices or not renewing at the same time",
+            "The insurer's letter mentions catastrophe risk, rebuilding costs or reinsurance",
+            "Homes in lower-risk areas nearby have not seen the same jump",
+            "Building materials and repair work in the area cost much more than a few years ago"
+          ],
+          "rules_out": [
+            "Official claims and loss data for the area that show payouts have risen would support this reason",
+            "If losses in the area are flat while prices jump, look at the other reasons"
+          ]
+        },
+        {
+          "id": "C042-r2",
+          "short": "Insurer limiting how much risk it holds",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "An insurer decides it already holds more risk in the area than it wants, so it stops selling new policies there to protect its own finances.",
+          "how_it_works": "An insurer can choose where to sell. If one disaster could hit too many of its customers at once, it may stop taking new ones instead of waiting for prices to catch up. State Farm General, a large California home insurer, stopped accepting new applications for home and business property insurance in the state from May 27, 2023. It gave three reasons: construction costs rising faster than inflation, fast-growing catastrophe exposure and a difficult reinsurance market. Car insurance was not affected.",
+          "cases": [
+            {
+              "name": "State Farm General stops new property insurance applications in California",
+              "year": 2023,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "home insurer",
+              "what_happened": "The company announced it would stop accepting new applications for all business and personal lines property and casualty insurance in California from May 27, 2023. It cited 'historic increases in construction costs outpacing inflation', 'rapidly growing catastrophe exposure' and 'a challenging reinsurance market'. Personal auto insurance was not affected.",
+              "outcome": "company announcement (no legal action)",
+              "flows": [],
+              "source_title": "State Farm General Insurance Company: California New Business Update",
+              "source_url": "https://www.statefarm.com/newsroom/news-releases/california-new-business-update",
+              "source_type": "company filing",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The insurer keeps existing customers but will not sell new policies in the area",
+            "The company publicly announces a pause and names its reasons",
+            "The pause covers a whole state or region, not single homes",
+            "The same company still sells other kinds of insurance there, such as car insurance"
+          ],
+          "rules_out": [
+            "A public statement or regulator filing from the insurer explaining the pause would confirm it"
+          ]
+        },
+        {
+          "id": "C042-r3",
+          "short": "Pricing by neighbourhood that hits minority areas",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Insurers set prices by postcode or ZIP code using their own formulas, and those formulas can charge some neighbourhoods more than their claims record explains.",
+          "how_it_works": "Insurers use where a person lives to predict claims. A 2017 analysis by ProPublica and Consumer Reports of premiums and payouts in California, Illinois, Texas and Missouri found some large insurers charged minority neighbourhoods up to 30% more than other areas with similar accident costs. In Illinois, 33 of 34 insurers charged a safe driver at least 10% more on average in minority ZIP codes. Insurers said they price on risk and do not discriminate by race, and the California and Illinois regulators criticised the method. The article reported no legal finding against the insurers.",
+          "cases": [
+            {
+              "name": "ProPublica and Consumer Reports analysis of car insurance prices in minority neighbourhoods",
+              "year": 2017,
+              "country": "USA",
+              "place": "Chicago, Illinois (example ZIP codes 60612 and 60657)",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "car insurers",
+              "what_happened": "Reporters compared premiums with what insurers paid out in claims in four states. They found some major insurers charged minority neighbourhoods up to 30% more than other areas with similar accident costs. In one Chicago example, a driver in East Garfield Park paid about $831 a year for liability cover while a driver in Lake View paid about $550, although insurers paid out about 20% less per car in the first ZIP code.",
+              "outcome": "investigation published; insurers said they do not discriminate on the basis of race; no legal finding reported",
+              "flows": [],
+              "source_title": "Minority Neighborhoods Pay Higher Car Insurance Premiums Than White Areas With the Same Risk",
+              "source_url": "https://www.propublica.org/article/minority-neighborhoods-higher-car-insurance-premiums-white-areas-same-risk",
+              "source_type": "investigative report",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "Quotes for the same driver and car change a lot when only the postcode or ZIP code changes",
+            "A nearby area with a similar accident or claims record gets lower quotes",
+            "The higher-priced areas are mostly poorer or minority neighbourhoods",
+            "The insurer cannot or will not explain which factors raised the price"
+          ],
+          "rules_out": [
+            "Claims data showing the area really does cost insurers more would point back to ordinary risk pricing",
+            "A regulator review of the insurer's rate filing can confirm or reject the gap"
+          ]
+        },
+        {
+          "id": "C042-r4",
+          "short": "Charging loyal customers more at renewal",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [
+            {
+              "country": "GBR",
+              "status": "Banned for home and motor insurance from 1 January 2022: a renewing customer must be offered a price no higher than a new customer would pay",
+              "source_url": "https://www.fca.org.uk/news/press-releases/fca-confirms-measures-protect-customers-loyalty-penalty-home-motor-insurance-markets"
+            }
+          ],
+          "reason": "Insurers raise the price a little at each renewal for customers who do not shop around, because those customers are unlikely to leave.",
+          "how_it_works": "The UK regulator calls this 'price walking': many firms increased prices for existing customers each year at renewal. It said that in 2018, 6 million loyal policyholders would have saved £1.2 billion if they had paid the average price for their actual risk. The practice was legal in the UK until the regulator banned it for home and motor insurance from 1 January 2022, saying the change would save consumers £4.2 billion over 10 years.",
+          "cases": [
+            {
+              "name": "UK Financial Conduct Authority rules against the insurance loyalty penalty",
+              "year": 2021,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "financial regulator",
+              "what_happened": "The regulator confirmed rules requiring home and motor insurers to offer renewing customers a price no higher than they would pay as a new customer. It said 6 million loyal policyholders would have saved £1.2 billion in 2018 if they had paid the average price for their risk.",
+              "outcome": "rules confirmed; pricing rules took effect 1 January 2022",
+              "flows": [],
+              "source_title": "FCA confirms measures to protect customers from the loyalty penalty in home and motor insurance markets",
+              "source_url": "https://www.fca.org.uk/news/press-releases/fca-confirms-measures-protect-customers-loyalty-penalty-home-motor-insurance-markets",
+              "source_type": "regulator",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The renewal price is higher than a new-customer quote from the same insurer for the same cover",
+            "The price has crept up every year without any claims",
+            "The policy renews automatically unless you act",
+            "Friends who switch insurers often pay less for similar cover"
+          ],
+          "rules_out": [
+            "Getting a new-customer quote from the same insurer for the same cover and comparing it with the renewal price",
+            "If everyone in the area, new and old customers alike, faces the same rise, this is not the main reason"
+          ]
+        },
+        {
+          "id": "C042-r5",
+          "short": "Misleading customers to keep renewal prices up",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "An insurer promises discounts but uses hidden pricing rules so that renewal prices stay higher than customers were told.",
+          "how_it_works": "Australia's Federal Court ordered Insurance Australia Limited to pay a $40 million penalty in 2023. The company used a pricing algorithm that limited how far a renewal premium could fall, so promised loyalty and other discounts were not fully applied. More than 600,000 customers with NRMA-branded policies were affected, and they missed out on over $35 million in discounts. The company admitted it broke the law. The regulator, ASIC, brought the case after examining how renewal premiums were actually calculated.",
+          "cases": [
+            {
+              "name": "ASIC v Insurance Australia Limited (NRMA pricing discounts)",
+              "year": 2023,
+              "country": "AUS",
+              "place": "Australia (Federal Court of Australia)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "home and car insurer",
+              "what_happened": "The court found the insurer misrepresented how renewal premiums were calculated for NRMA-branded motor, home, boat and caravan policies between March 2014 and September 2019. A pricing algorithm capped how much premiums could fall, so over 600,000 customers did not receive more than $35 million in discounts.",
+              "outcome": "penalised $40 million by the Federal Court; the company admitted it contravened the law",
+              "flows": [],
+              "source_title": "23-179MR IAL penalised $40 million over pricing discount failures",
+              "source_url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2023-releases/23-179mr-ial-penalised-40-million-over-pricing-discount-failures/",
+              "source_type": "regulator",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The renewal notice lists discounts, but the price barely drops or still rises",
+            "The insurer cannot show how each discount was applied to the price",
+            "A regulator announces a review or refund programme for the insurer's discounts",
+            "A new quote with the same discounts comes out much lower than the renewal"
+          ],
+          "rules_out": [
+            "A regulator or court finding against the insurer confirms it; without one, a price gap alone does not show the law was broken"
+          ]
+        },
+        {
+          "id": "C042-r6",
+          "short": "Avoiding or overcharging minority neighbourhoods",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "An insurer avoids selling in minority neighbourhoods, or charges them more, in ways that fair housing or rate laws do not allow.",
+          "how_it_works": "This is often called redlining. In 1997 the US Justice Department said Nationwide's rules on a home's age and value were not supported by economic considerations and made insurance less available in minority neighbourhoods; Nationwide settled and agreed to invest more than $13 million in communities. In 1995 American Family agreed to pay $14.5 million over claims about Milwaukee's mostly African American community, without admitting or denying them. In 2017 California's insurance regulator found Nationwide and USAA had calculated car premiums improperly, which raised rates in minority communities, and required new rate plans. These cases came to light through fair housing complaints, government lawsuits and a regulator's check of rate filings after press reporting.",
+          "cases": [
+            {
+              "name": "United States v. Nationwide Insurance (homeowners insurance)",
+              "year": 1997,
+              "country": "USA",
+              "place": "Columbus, Ohio (US District Court; company headquarters)",
+              "lat": 39.9623,
+              "lon": -83.0007,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "home insurer",
+              "what_happened": "The Justice Department alleged the insurer made homeowners insurance unavailable or less favourable in minority neighbourhoods, in violation of the Fair Housing Act, including by telling agents to avoid minority areas. Under the agreement the company would invest more than $13 million in up to ten communities and open outreach offices in 15 cities.",
+              "outcome": "settlement agreement filed with the suit, subject to court approval; the release does not say the company admitted the allegations",
+              "flows": [],
+              "source_title": "Justice Department press release 97-102 (March 10, 1997) on the Nationwide Insurance settlement",
+              "source_url": "https://www.justice.gov/archive/opa/pr/1997/March97/102cr.htm",
+              "source_type": "government",
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "United States and NAACP v. American Family Mutual Insurance",
+              "year": 1995,
+              "country": "USA",
+              "place": "Milwaukee, Wisconsin",
+              "lat": 43.0386,
+              "lon": -87.9091,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "home insurer",
+              "what_happened": "The United States and private plaintiffs alleged the insurer did not offer homeowners insurance in Milwaukee's predominantly African American community on the same terms as in majority-white areas. The consent decree set out $9.5 million in community programmes and $5 million in compensation for affected people.",
+              "outcome": "consent decree with no factual finding or adjudication; 'American Family neither admits nor denies the claims of the United States or the private plaintiffs'",
+              "flows": [],
+              "source_title": "Consent Decree, United States v. American Family Mutual Insurance Co. (E.D. Wis.)",
+              "source_url": "https://www.justice.gov/crt/about/hce/documents/amfamsettle.php",
+              "source_type": "court",
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "California Department of Insurance action on Nationwide and USAA car insurance rates",
+              "year": 2017,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "car insurers",
+              "what_happened": "After the ProPublica and Consumer Reports analysis, the state regulator found that Nationwide and USAA had submitted rate plans that 'calculated auto premiums improperly', which raised rates for drivers in minority communities. The earlier analysis had found USAA charged 18% more on average and Nationwide 14% more in poorer minority neighbourhoods than in whiter neighbourhoods with similar accident costs.",
+              "outcome": "the Department 'required the companies to submit new rate plans'",
+              "flows": [],
+              "source_title": "California Department of Insurance Investigation Finds USAA, Nationwide Calculated Auto Rates Incorrectly, Resulting in Higher Rates in Minority Neighborhoods (Consumer Reports press release)",
+              "source_url": "https://www.consumerreports.org/media-room/press-releases/2017/09/california_department_of_insurance_investigation_finds_usaa_nationwide_calculated_auto_rates_incorrectly_resulting_in_higher_rates_in_minority_neighborhoods/",
+              "source_type": "news report",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "Agents or offices are missing from minority neighbourhoods but common in nearby white ones",
+            "Older or lower-value homes are refused cover whatever their condition",
+            "Two neighbourhoods with similar claims records get very different prices or terms",
+            "A fair housing group, justice department or insurance regulator opens a case"
+          ],
+          "rules_out": [
+            "A court, justice department or regulator action naming the insurer confirms it",
+            "If the insurer's rules track real claim costs and apply equally in all neighbourhoods, this reason is less likely"
+          ]
+        },
+        {
+          "id": "C042-r7",
+          "short": "Insurers agreeing together to pull out (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some policyholders suspect that insurers secretly agreed with each other to drop risky areas at the same time, instead of each deciding alone.",
+          "how_it_works": "This is an allegation, not a finding. Two lawsuits filed in Los Angeles in April 2025 accuse State Farm and 24 other insurers, which together hold 75% of California's home insurance market, of colluding in breach of state antitrust and unfair competition law. The suits say the insurers 'suddenly and simultaneously' dropped coverage or stopped writing policies in fire-prone areas in 2023, pushing homeowners onto the state's FAIR Plan, which caps coverage at $3 million. An insurance industry association said the suits 'defy logic' and advance 'meritless claims'. The source reported no court ruling.",
+          "cases": [
+            {
+              "name": "California homeowners' lawsuits alleging insurers colluded to drop fire-area coverage",
+              "year": 2025,
+              "country": "USA",
+              "place": "Los Angeles, California",
+              "lat": 34.0537,
+              "lon": -118.2428,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "home insurers",
+              "what_happened": "Two lawsuits filed in Los Angeles allege that State Farm and 24 other insurers agreed to drop coverage or stop writing new policies in fire-prone areas such as Pacific Palisades and Altadena, pushing owners onto the FAIR Plan. One suit was brought by homeowners who lost houses in the January 2025 fires; the other covers policyholders who took FAIR Plan cover after January 2023.",
+              "outcome": "lawsuits filed (allegations only); the industry association said the suits 'defy logic, advance meritless claims'; no ruling reported",
+              "flows": [],
+              "source_title": "Insurers colluded to limit coverage in California wildfire areas, lawsuits allege",
+              "source_url": "https://www.cbsnews.com/news/insurers-california-wildfires-collude-limit-coverage-lawsuits-allege/",
+              "source_type": "news report",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "Several insurers stop selling in the same area within a short time",
+            "Many owners end up on the state insurer of last resort with less cover",
+            "A lawsuit or competition regulator investigation is announced",
+            "Insurers each give similar public reasons, such as wildfire risk and reinsurance costs"
+          ],
+          "rules_out": [
+            "It would be confirmed by a court ruling or competition regulator finding that insurers agreed with each other, for example through messages or meeting records",
+            "It is ruled out if each insurer's own loss data and filings explain its decision; companies facing the same disasters and costs can act alike without any agreement",
+            "A court dismissing the lawsuits would count against it"
+          ]
+        },
+        {
+          "id": "C042-r8",
+          "short": "Claiming losses while paying sister companies (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect insurers say they are losing money, to justify higher prices or leaving, while sending large sums to related companies that share the same owners.",
+          "how_it_works": "An insurer can pay fees to sister companies, called affiliates, for jobs like management or handling claims. A study commissioned by Florida's Office of Insurance Regulation in 2022, and made public by the Tampa Bay Times in 2025, was reported as showing that Florida-based insurers lost hundreds of millions of dollars between 2017 and 2019 while their affiliates made billions. The source does not say the study formally found wrongdoing. The state House speaker ordered hearings.",
+          "cases": [
+            {
+              "name": "Florida state-commissioned study of insurers' payments to affiliates",
+              "year": 2025,
+              "country": "USA",
+              "place": "Florida",
+              "lat": 27.7568,
+              "lon": -81.464,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "home insurers and affiliate companies",
+              "what_happened": "A report commissioned by the state insurance regulator in 2022 was obtained by a Tampa Bay Times reporter and reported in 2025. It was described as showing that Florida-based insurers lost hundreds of millions of dollars between 2017 and 2019 while affiliate companies made billions. The regulator had said the report could not be released.",
+              "outcome": "report made public by news organisations; the state House speaker ordered hearings; no finding of wrongdoing reported in the source",
+              "flows": [],
+              "source_title": "Florida-based insurers lost millions while affiliate companies made billions, a state report finds",
+              "source_url": "https://www.wusf.org/economy-business/2025-03-05/report-florida-based-insurers-lost-millions-affiliate-companies-made-billions",
+              "source_type": "news report",
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The insurer reports losses while its parent or sister companies report profits",
+            "Large fees go from the insurer to companies with the same owners",
+            "Lawmakers or regulators open hearings on affiliate payments",
+            "A regulator report on the insurer is delayed or kept from the public"
+          ],
+          "rules_out": [
+            "It would be confirmed by a regulator, auditor or court finding that affiliate fees were set above fair value",
+            "It is ruled out if the insurer's filings show affiliate fees matched the real cost of the services and the whole company group lost money",
+            "Payments to affiliates are legal in themselves, so they do not prove anything without that comparison"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C043",

@@ -3039,6 +3039,192 @@
       "round": 5,
       "name": "Procter & Gamble settlement breakdown",
       "why": "The DA page gives $850,000 in total but a per-office breakdown that adds up to $824,000; only the stated total is used. The page does not name the court or the code section."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Ofwat £122.7 million penalty on Thames Water (2025, wastewater and dividend breaches)",
+      "why": "Three Ofwat URLs (press release, payment plan page, dividend decision PDF) all failed to open (site client_error); not used."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Ofwat £126 million Southern Water penalty (2019) and £90 million criminal fine (2021)",
+      "why": "Not opened (page budget; Ofwat site was refusing fetches)."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Eskom corruption findings (Zondo Commission, South Africa)",
+      "why": "Opened a Mail & Guardian report (29 April 2022): the commission recommended criminal charges over Eskom payments to Tegeta, but the article does not link this to electricity tariffs, and a commission recommendation is not a court finding. Not used as a reason for rate rises."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "'ComEd Four' convictions (2023)",
+      "why": "Not opened; only the 2020 deferred prosecution agreement was verified."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "PG&E wildfire liabilities passed to customers",
+      "why": "No source opened (search and page budget)."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Data centre costs passed to all customers",
+      "why": "No source opened (search and page budget)."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Old pipes, wires and plants need replacing; storm repair costs (band 1)",
+      "why": "No regulator rate-case source opened for this ordinary reason, so it was left out rather than written from memory."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Lawful utility lobbying and political donations",
+      "why": "No source opened."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "House Bill 6 by name, its nuclear subsidy amount, and the later outcome of the Randazzo case",
+      "why": "The opened DOJ pages do not name House Bill 6 or give subsidy amounts, and the indictment page reports no trial outcome; these details were left out."
+    },
+    {
+      "situation": "C040",
+      "round": 5,
+      "name": "Size of the 2022 Ofgem cap rise in percent and the previous cap level",
+      "why": "Not stated on the Ofgem page opened."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "Cineplex appeal outcome",
+      "why": "Search result titles say the Federal Court of Appeal affirmed the penalty and that Cineplex wants to go to the Supreme Court; those pages were not opened, so the appeal status is not stated in the case."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "Texas court vacating CFPB late fee rule: city of the court",
+      "why": "The opened law firm summary names the Northern District of Texas but no city, so the case is placed at Texas region level. The primary court order was not opened; the JURIST news page refused access (robots)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "FTC 2017 economics paper on drip pricing",
+      "why": "Not opened (budget)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "US DOT baggage fee revenue data",
+      "why": "Not opened (budget); Senate report used for airline fees instead."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "California SB 478; EU and Australian total-price rules",
+      "why": "Not opened (budget)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "DOT airline fee-disclosure rule being blocked",
+      "why": "Not opened (budget)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "ACCC v Qantas 2024 ($100 million)",
+      "why": "Not opened; also about cancelled flights more than fees."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "FTC v. Greystar (2025)",
+      "why": "Not opened (search budget used up)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "CFPB v. Regions Bank (2022)",
+      "why": "Not opened (budget)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "Competition Bureau v. Ticketmaster 2019 ($4.5 million)",
+      "why": "Not opened (budget)."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "DOJ / FTC v. Live Nation-Ticketmaster",
+      "why": "Not opened; complaints only, so would not be band 4."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "Fees used to dodge revenue-sharing (e.g. with artists, agents or cities)",
+      "why": "No source opened for this suspicion, so it is not included as a reason."
+    },
+    {
+      "situation": "C041",
+      "round": 5,
+      "name": "UK law name on the gov.uk press release",
+      "why": "The gov.uk page does not name the Act; the Act name (Digital Markets, Competition and Consumers Act 2024, section 230) comes from the White & Case summary of the CMA decision."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "California Department of Insurance v. State Farm General (2026 market conduct exam on Los Angeles wildfire claims)",
+      "why": "Source opened (https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/release019-2026.cfm): examiners found 398 violations in 114 of 220 sampled claims, but the Accusation only alleges them and no hearing decision exists yet. It also concerns claims handling, not why premiums rise or policies are cancelled, so it was not used."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "Insurers leaving because the regulator will not approve requested rates (State Farm and Allstate in California, Florida exits)",
+      "why": "State Farm's own 2023 statement, as read, gave construction costs, catastrophe exposure and reinsurance as reasons and did not mention rate approval. No source tying an exit to rate regulation was opened; Allstate and Florida exits were not opened."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "US Treasury Federal Insurance Office 2025 homeowners report; UK Flood Re; reinsurance price data",
+      "why": "Not opened (page budget)."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "Credit-based insurance scores and state bans (California, Massachusetts, Hawaii)",
+      "why": "Not opened (search and page budget)."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "Growth of California FAIR Plan and Florida Citizens with costs spread to all policyholders",
+      "why": "Only mentioned in passing in the CBS/AP article (state ordered $1 billion to the FAIR Plan, half recoverable from policyholders statewide); no primary source opened, so not used as a case."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "UK FCA fines for unfair insurance pricing; ASIC v RACQ penalty; ASIC v IAG second case (2023) and ASIC v QBE (2024)",
+      "why": "Not opened (page budget). The second IAG case and the QBE case appeared in search results only as allegations."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "Nationwide redlining case 2000 settlement and HUD 1998 release",
+      "why": "Seen in search results only; not opened."
+    },
+    {
+      "situation": "C042",
+      "round": 5,
+      "name": "Exact loss, affiliate income and dividend figures from the Florida 2022 study",
+      "why": "The WUSF page gave only 'hundreds of millions' and 'billions'; the study itself and the Tampa Bay Times article were not opened."
     }
   ],
   "public_name": "Why Search"
