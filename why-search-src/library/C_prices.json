@@ -4149,28 +4149,1296 @@
       "id": "C046",
       "number": 46,
       "domain": "C",
+      "draft_number": 46,
       "title": "Subscriptions easy to start and hard to cancel",
       "question": "Why are subscriptions easy to start and hard to cancel?",
-      "draft_number": 46,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A streaming service, gym, app, news site or free trial takes one click to join but many steps, a phone call or a visit to cancel, and keeps charging. Companies set it up this way for reasons that run from checking who you are to keeping payments coming from people who want to leave.",
+      "search_phrases": [
+        "why is it so hard to cancel a subscription",
+        "why can't I cancel my subscription online",
+        "why do I have to call to cancel",
+        "why is my gym so hard to quit",
+        "why won't my gym let me cancel",
+        "free trial charged me",
+        "why did my free trial charge me",
+        "can't find the cancel button",
+        "where is the cancel button",
+        "subscription keeps charging me after I cancelled",
+        "why do companies make it hard to unsubscribe",
+        "why are subscriptions easy to start and hard to stop",
+        "cancel membership impossible",
+        "app keeps taking money from my account",
+        "why does it auto renew",
+        "auto-renewal I never agreed to",
+        "subscription trap",
+        "dark patterns cancel",
+        "why do they offer a discount when I try to cancel",
+        "cancelling my direct debit subscription uk",
+        "why do I have to ring up to cancel",
+        "can't cancel streaming service",
+        "why is cancelling Prime so many clicks",
+        "unsubscribe button hidden",
+        "they keep billing me",
+        "signed up in one click can't get out",
+        "why do I need to visit the gym in person to cancel",
+        "news site won't let me cancel online",
+        "subscription scam or legit",
+        "how come cancelling takes so long"
+      ],
+      "actors": [
+        "streaming service",
+        "gym or fitness chain",
+        "app or software company",
+        "news site or magazine publisher",
+        "online retailer with a membership plan",
+        "meal-kit delivery company",
+        "telecom or internet provider",
+        "antivirus software company",
+        "consumer regulator",
+        "consumer organisation"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "judicial",
+        "executive",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C046-r1",
+          "short": "Chance to offer a discount before you leave",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company adds a step so it can offer a lower price or another plan, or ask why the customer is leaving, before the subscription ends.",
+          "how_it_works": "Some customers leave because of price and would stay for less, so the company shows an offer on the way out. The UK government said in April 2026 that its new easy-exit rules 'do not prohibit traders from making offers or seeking feedback'. Some businesses asked what counts as a 'reasonable number of offers', and the government said it will cover that in guidance.",
+          "cases": [
+            {
+              "name": "UK government response on the new subscription contracts rules",
+              "year": 2026,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "government department",
+              "what_happened": "The Department for Business and Trade published its response to a consultation on new subscription rules. It said the easy-exit requirements 'do not prohibit traders from making offers or seeking feedback' when a customer cancels. It said guidance will deal with what is a reasonable number of offers.",
+              "outcome": "government response published; the government 'anticipate[s] that the regime will commence in spring 2027'",
+              "source_title": "Government response to consultation on the implementation of the new subscription contracts regime",
+              "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "One screen offers a cheaper plan, a pause or a free month, with a clear button to keep cancelling",
+            "A short question asks why you are leaving and can be skipped",
+            "The cancellation goes through after one offer",
+            "You get a message confirming the end date"
+          ]
+        },
+        {
+          "id": "C046-r2",
+          "short": "Checking the account owner is the one cancelling",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "DEU",
+              "status": "A company may ask for details that identify the customer, but a Cologne court prohibited making a customer number and password the only way to reach the cancel button",
+              "source_url": "https://www.wbs.legal/wettbewerbsrecht/e-commerce/lg-koeln-staerkt-verbraucherschutz-passwortabfrage-bei-kuendigungsbutton-unzulaessig-63155/"
+            }
+          ],
+          "reason": "The company wants to be sure that the person ending the subscription is the account holder and not someone else.",
+          "how_it_works": "Ending a contract can cut off a phone line or internet service, so companies ask for details that show who is asking. In Germany two telecom providers made customers type a customer number and password before the cancel button worked. In 2022 the Cologne Regional Court prohibited that. According to a law firm's report on the case, the court said a password question is only acceptable if the customer can also cancel by giving a name and other common details.",
+          "cases": [
+            {
+              "name": "Verbraucherzentrale NRW v. NetCologne and NetAachen (cancel button behind a password)",
+              "year": 2022,
+              "country": "DEU",
+              "place": "Cologne (Landgericht Köln)",
+              "lat": 50.9384,
+              "lon": 6.96,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "telecom providers",
+              "what_happened": "A German consumer group sent warning letters to two telecom providers. Customers could only use the online cancel button after entering a customer number and customer password. The court issued interim orders on 29 July and 2 August 2022 (case numbers 33 O 355/22 and 33 O 362/22).",
+              "outcome": "the court prohibited the providers from requiring the customer-number and password login before the cancel button; the decisions are final ('Die Beschlüsse sind rechtskräftig')",
+              "source_title": "LG Köln stärkt Verbraucherschutz: Passwortabfrage bei Kündigungsbutton unzulässig",
+              "source_url": "https://www.wbs.legal/wettbewerbsrecht/e-commerce/lg-koeln-staerkt-verbraucherschutz-passwortabfrage-bei-kuendigungsbutton-unzulaessig-63155/",
+              "source_type": "law firm summary",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "You are asked for your name, customer number or email, and nothing more",
+            "There is another way to cancel if you forgot your password",
+            "The check takes one step and the cancellation then goes through",
+            "The same details were asked for when you signed up"
+          ]
+        },
+        {
+          "id": "C046-r3",
+          "short": "Customers who forget keep paying",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company earns more when a subscription renews by itself, because some customers do not notice the charge or do not get around to cancelling.",
+          "how_it_works": "With automatic renewal, doing nothing means paying again. Economists studied 10 subscription services using records from a large US payment card network, from August 2017 to December 2021. They looked at what happens when a card is replaced and the customer has to enter a new one, which works like being asked again. A chart in the research summary shows the share still subscribed falling from around 75 percent to about 52 percent at that point. The authors estimate that inattention raises sellers' revenue by between 14 and more than 200 percent, compared with customers who cancel as soon as they stop wanting the service.",
+          "cases": [
+            {
+              "name": "'Selling Subscriptions' study of automatic renewals (Einav, Klopack and Mahoney)",
+              "year": 2023,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers used monthly renewal records for 10 digital and non-digital subscription products from a payment card network covering about 30 percent of all subscribers. They found many people stop subscribing when a replaced card forces them to act. They estimate inattention raises seller revenue by 14 to more than 200 percent, and that asking customers to make an active choice every six months could cut that effect by half.",
+              "outcome": "NBER working paper 31547 published (study, no legal action)",
+              "source_title": "Consumer Inattention and Subscription Renewals (NBER Digest summary of 'Selling Subscriptions', Working Paper 31547)",
+              "source_url": "https://www.nber.org/digest/202310/consumer-inattention-and-subscription-renewals",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The plan renews by itself and there is no reminder before the charge",
+            "You only notice the subscription on a bank statement",
+            "The service stops when your card expires, and only then asks if you want to continue",
+            "You have not used the service for months and still pay"
+          ]
+        },
+        {
+          "id": "C046-r4",
+          "short": "Free trials that turn into paid plans",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [
+            {
+              "country": "GBR",
+              "status": "Legal now; new rules on subscription contracts are expected to start in spring 2027",
+              "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version"
+            }
+          ],
+          "reason": "The company asks for card details at the start of a free or cheap trial so that people who do not cancel in time become paying customers.",
+          "how_it_works": "The trial lowers the cost of trying the service. Payment starts by itself when the trial ends, unless the customer cancels first. The UK government estimates that about 9.7 million subscriptions in the UK are unwanted, which is about 5.8 percent of active subscriptions. It says about 3.6 million of these come from trials that rolled over and about 1.3 million from automatic renewals. It puts spending on unwanted subscriptions at about £1.6 billion a year.",
+          "cases": [
+            {
+              "name": "UK government estimate of unwanted subscriptions",
+              "year": 2026,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "government department",
+              "what_happened": "The Department for Business and Trade estimated that about 9.7 million subscription contracts in the UK are unwanted, out of roughly 155 million active ones. About 3.6 million come from rolled-over trials and about 1.3 million from auto-renewals. It put the cost at about £1.6 billion a year and the expected benefit of new rules at about £400 million a year.",
+              "outcome": "government response published; new rules expected to start in spring 2027",
+              "source_title": "Government response to consultation on the implementation of the new subscription contracts regime",
+              "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "You must enter card details to start a free trial",
+            "The date the trial ends and the price after it are in small print",
+            "No reminder arrives before the first charge",
+            "The first full-price charge comes right after the trial ends"
+          ]
+        },
+        {
+          "id": "C046-r5",
+          "short": "Screens designed to steer you into staying",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [
+            {
+              "country": "DEU",
+              "status": "Since 1 July 2022 companies selling ongoing contracts online must provide an easy-to-find cancel button (§ 312k BGB)",
+              "source_url": "https://www.wbs.legal/wettbewerbsrecht/e-commerce/lg-koeln-staerkt-verbraucherschutz-passwortabfrage-bei-kuendigungsbutton-unzulaessig-63155/"
+            },
+            {
+              "country": "USA",
+              "status": "A federal 'click-to-cancel' rule was vacated by a court on 8 July 2025 before it took effect; an older federal law (ROSCA) and state automatic renewal laws still apply",
+              "source_url": "https://www.lw.com/en/insights/eighth-circuit-vacates-ftc-click-to-cancel-rule"
+            },
+            {
+              "country": "GBR",
+              "status": "New subscription contract rules expected to start in spring 2027",
+              "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version"
+            }
+          ],
+          "reason": "The company designs the cancel screens with hard-to-find menus, confusing wording and repeated reminders so that fewer people finish cancelling, in places where no specific rule forbids each trick.",
+          "how_it_works": "These designs are often called 'dark patterns'. The Norwegian Consumer Council said in 2021 that people leaving Amazon Prime met 'complicated navigation menus, skewed wording, confusing choices, and repeated nudging'. In the UK, the competition regulator said antivirus auto-renewals 'could result in customers paying for services they no longer want or need'; Norton changed its terms without admitting wrongdoing. Whether such design is allowed depends on the country. In the US, a court set aside a federal rule on subscription sign-up and cancelling on 8 July 2025 because the agency skipped a required analysis.",
+          "cases": [
+            {
+              "name": "Norwegian Consumer Council complaint over cancelling Amazon Prime",
+              "year": 2021,
+              "country": "NOR",
+              "place": "Norway",
+              "lat": 61.1529,
+              "lon": 8.7877,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "online retailer",
+              "what_happened": "The Norwegian Consumer Council published an analysis of how to leave Amazon Prime and said Amazon 'manipulates users through wording and graphic design'. In its survey of 1,000 Norwegian consumers, one in four reported difficulties unsubscribing from digital content services. It said 16 consumer organizations in Europe and the United States were taking action.",
+              "outcome": "the Council 'filed a legal complaint against the company for breaches of the Unfair Commercial Practices Directive' (a complaint, not a ruling)",
+              "source_title": "Amazon manipulates customers to stay subscribed",
+              "source_url": "https://www.forbrukerradet.no/siste-nytt/amazon-manipulates-customers-to-stay-subscribed",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "UK CMA action on Norton antivirus auto-renewals",
+              "year": 2021,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "antivirus software company",
+              "what_happened": "The Competition and Markets Authority looked into antivirus subscriptions that renew automatically, including second-year prices that were higher than the first without clear warning. Norton agreed to give refunds for the remaining months when a contract auto-renews, to contact customers who had not used the product for over a year, and to show prices more clearly. McAfee had made a similar commitment weeks earlier.",
+              "outcome": "Norton gave undertakings 'without any admission of wrongdoing or liability'; the CMA noted that only a court can rule that a practice breaks the law and 'no such ruling has been made in this matter'",
+              "source_title": "Norton extends refund rights after CMA action",
+              "source_url": "https://www.gov.uk/government/news/norton-extends-refund-rights-after-cma-action",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Custom Communications, Inc. v. Federal Trade Commission (click-to-cancel rule)",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "businesses and industry associations",
+              "what_happened": "Several businesses and industry associations challenged a Federal Trade Commission rule that set requirements for sign-up, consent and cancelling of subscriptions. The Eighth Circuit found the agency had not issued a required early analysis for rules with an economic effect of at least $100 million a year. The rule was due to be fully enforced from 14 July 2025.",
+              "outcome": "the court vacated the entire rule on 8 July 2025",
+              "source_title": "Eighth Circuit Vacates FTC Click-to-Cancel Rule",
+              "source_url": "https://www.lw.com/en/insights/eighth-circuit-vacates-ftc-click-to-cancel-rule",
+              "source_type": "law firm summary",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The cancel link is several menus deep, while 'join' is on the front page",
+            "The button to keep the subscription is bright and the button to cancel is grey or small",
+            "Wording like 'Are you sure you want to lose your benefits?' appears on screen after screen",
+            "You think you cancelled, but there was one more page to confirm"
+          ]
+        },
+        {
+          "id": "C046-r6",
+          "short": "Blocking cancellation in ways that break the law",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company keeps collecting payments by making cancelling so hard that regulators treat it as breaking consumer protection law.",
+          "how_it_works": "Each month a customer fails to cancel is another payment. The US regulator said Vonage let people sign up online but made them cancel only by phone with a 'retention agent', made the number hard to find and cut the phone line's hours. Some people were charged early termination fees of hundreds of dollars. The regulator quoted an internal company email saying customers were 'sent in a circle'. Vonage was required to pay $100 million in refunds, and Amazon agreed to pay $2.5 billion over Prime sign-up and cancelling.",
+          "cases": [
+            {
+              "name": "FTC v. Vonage",
+              "year": 2022,
+              "country": "USA",
+              "place": "New Jersey (US District Court, District of New Jersey)",
+              "lat": 40.0757,
+              "lon": -74.4042,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "internet phone service provider",
+              "what_happened": "The FTC said the New Jersey-based company made customers cancel only by speaking to a live 'retention agent', made the phone number hard to find, reduced the line's hours and failed to call people back. Some customers were charged early termination fees of hundreds of dollars.",
+              "outcome": "agreed to a proposed stipulated final order; 'Vonage will be required to pay $100 million in refunds to consumers harmed by the company's actions'",
+              "source_title": "FTC Action Against Vonage Results in $100 Million to Customers Trapped by Illegal Dark Patterns",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2022/11/ftc-action-against-vonage-results-100-million-customers-trapped-illegal-dark-patterns-junk-fees-when-trying-cancel-service",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC v. Amazon (Prime enrollment and cancellation)",
+              "year": 2025,
+              "country": "USA",
+              "place": "Washington State (US District Court, Western District of Washington)",
+              "lat": 47.2868,
+              "lon": -120.2126,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "online retailer",
+              "what_happened": "The FTC alleged that Amazon 'enrolled millions of consumers in Prime subscriptions without their consent' and made it difficult to cancel. Under the settlement Amazon must pay a $1 billion civil penalty and $1.5 billion in refunds, add a clear button to decline Prime, and let people cancel the same way they signed up.",
+              "outcome": "'FTC Secures Historic $2.5 Billion Settlement Against Amazon'; a stipulated final order approved by the Commission 3-0, in force once the judge signs it. The page does not say Amazon admitted the allegations.",
+              "source_title": "FTC Secures Historic $2.5 Billion Settlement Against Amazon",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "You joined online in a minute but can only cancel by phone, post or in person",
+            "The cancel phone line has short hours, long waits or no call back",
+            "You are charged again after you were told the subscription had ended",
+            "A fee for leaving appears that was not clear when you signed up",
+            "Many other customers report the same problem to a consumer regulator"
+          ]
+        },
+        {
+          "id": "C046-r7",
+          "short": "Easier cancelling held back to protect income (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that a company knows exactly how to make cancelling easy and chooses not to, because its own numbers show that easy cancelling loses money.",
+          "how_it_works": "This is hard to prove from outside, because it depends on what was said inside the company. There is a documented allegation. In a 2023 complaint, the FTC alleged that Amazon's Prime cancel process, which the FTC's release refers to as 'Iliad', sent people through multiple pages of offers, and that leaders slowed or rejected simpler designs because the changes 'adversely affected Amazon's bottom line'. That case ended in a 2025 settlement, not a court finding on those claims. In Australia, the regulator alleges two meal-kit companies advertised online cancelling but still charged over 100,000 customers for a first order.",
+          "cases": [
+            {
+              "name": "FTC complaint against Amazon over the 'Iliad' cancellation process (allegation)",
+              "year": 2023,
+              "country": "USA",
+              "place": "Washington State (US District Court, Western District of Washington)",
+              "lat": 47.2868,
+              "lon": -120.2126,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "online retailer",
+              "what_happened": "The FTC alleged that people who wanted to leave Prime first had to find a hard-to-locate cancel flow, then click through multiple pages with discount offers and options not to cancel. It alleged that Amazon leaders slowed or rejected changes that would have made cancelling easier because they 'adversely affected Amazon's bottom line'.",
+              "outcome": "complaint filed 21 June 2023 (allegations); the case was later settled in September 2025 for $2.5 billion",
+              "source_title": "FTC Takes Action Against Amazon for Enrolling Consumers in Amazon Prime Without Consent and Sabotaging Their Attempts to Cancel",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-takes-action-against-amazon-enrolling-consumers-amazon-prime-without-consent-sabotaging-their",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "ACCC v. HelloFresh and Youfoodz (allegation)",
+              "year": 2025,
+              "country": "AUS",
+              "place": "Australia (Federal Court)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "meal-kit delivery companies",
+              "what_happened": "The Australian regulator alleges both companies advertised that new customers could cancel in their online account before a cut-off time. It alleges 62,061 HelloFresh customers and 39,408 Youfoodz customers who cancelled before the cut-off 'were still charged for and received the first order', and that the first delivery could only be cancelled by speaking to customer service.",
+              "outcome": "proceedings filed in the Federal Court on 16 December 2025 (alleged; no court decision reported on the page)",
+              "source_title": "HelloFresh and Youfoodz in court over alleged subscription traps",
+              "source_url": "https://www.accc.gov.au/media-release/hellofresh-and-youfoodz-in-court-over-alleged-subscription-traps",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The cancel process got longer after a redesign, while sign-up got shorter",
+            "The site says you can cancel online, but the last step needs a call or chat",
+            "Former staff, leaked documents or a regulator's complaint describe tests of cancel screens",
+            "The company makes cancelling easy only in countries where a rule demands it"
+          ],
+          "rules_out": [
+            "Would confirm it: internal emails, test results or testimony, made public in a court case or regulator's order, showing the company measured how design changes affected cancellations and kept the harder version",
+            "Would confirm it: a court ruling or an order in which the violation is named",
+            "Would rule it out: cancelling takes the same number of steps as joining and goes through the first time",
+            "Would rule it out: the extra step is a single identity check or a single offer, and the subscription ends on the date promised",
+            "An allegation in a complaint is not a finding; check how the case ended"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C047",
       "number": 47,
       "domain": "C",
+      "draft_number": 47,
       "title": "Gas prices differing a lot between nearby stations",
       "question": "Why do gas prices differ so much between nearby stations?",
-      "draft_number": 47,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Petrol or diesel can cost clearly more at one station than at another a short drive away, or stay higher in one town than the next. The reasons run from taxes and delivery costs to weak local competition and, in some proven cases, illegal price-fixing.",
+      "search_phrases": [
+        "why are gas prices different at every station",
+        "why is gas cheaper across the street",
+        "why is petrol more expensive at one station than another",
+        "why is petrol so expensive in my town",
+        "why is gas cheaper in the next town over",
+        "gas station price difference same street",
+        "why do all gas stations have the same price",
+        "why do petrol stations all put prices up at the same time",
+        "why is motorway petrol so expensive",
+        "why is gas more expensive on the highway",
+        "why is supermarket fuel cheaper",
+        "servo prices all went up at once",
+        "why is fuel dearer at the servo near me",
+        "are gas stations price fixing",
+        "petrol stations ripping us off",
+        "gas station price gouging",
+        "why do gas prices go up fast and come down slow",
+        "rockets and feathers petrol prices",
+        "why is diesel different price at each garage",
+        "why is the Shell station more expensive than the no-name one",
+        "cash price vs card price gas",
+        "why is gas cheaper across the state line",
+        "petrol price cycle why",
+        "why is bowser price different down the road",
+        "gas prices jumped overnight at every station",
+        "is it illegal for gas stations to match prices"
+      ],
+      "actors": [
+        "fuel station owner",
+        "oil company",
+        "supermarket fuel retailer",
+        "motorway service operator",
+        "price data company",
+        "competition regulator",
+        "state attorney general",
+        "energy agency"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C047-r1",
+          "short": "Different taxes, delivery costs and rent",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Stations pay different taxes, delivery costs and rent, and they pass those costs on in the pump price.",
+          "how_it_works": "The US Energy Information Administration says state and local taxes differ, and that prices tend to be higher the further fuel must travel from refineries, ports and pipeline terminals. It adds that even stations close together can have different traffic, rent and sources of supply. In 2025 the average price of regular gasoline was $2.677 a gallon on the US Gulf Coast and $4.094 on the West Coast. In the UK, the competition regulator found rural prices averaged 1.2 pence per litre above urban prices.",
+          "cases": [
+            {
+              "name": "US Energy Information Administration explainer on regional gasoline price differences",
+              "year": null,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "government energy statistics agency",
+              "what_happened": "The agency lists taxes, distance from supply, supply disruptions and clean-fuel rules as reasons prices differ between regions. It reports 2025 average regular gasoline prices of $2.677 a gallon on the Gulf Coast and $4.094 on the West Coast, and says nearby stations can differ in traffic, rent and sources of supply.",
+              "outcome": "government explainer published (no legal action)",
+              "source_title": "Gasoline explained: Regional gasoline price differences",
+              "source_url": "https://www.eia.gov/energyexplained/gasoline/regional-price-differences.php",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "UK CMA road fuel market study: rural and urban prices",
+              "year": 2023,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator",
+              "what_happened": "The Competition and Markets Authority studied fuel prices across the UK. It found rural prices averaged 1.2 pence per litre higher than urban prices for both petrol and diesel.",
+              "outcome": "market study final report published (no enforcement case)",
+              "source_title": "Supply of road fuel in the United Kingdom market study: Final report, Executive Summary",
+              "source_url": "https://assets.publishing.service.gov.uk/media/64a280ce06179b00131ae923/Executive_Summary.pdf",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The dearer station is across a city, state or national border with a higher fuel tax",
+            "The dearer town is far from a refinery, port or fuel terminal",
+            "The dearer station sits on expensive land, such as a city centre",
+            "Prices in the whole region rose after a refinery shutdown, pipeline problem or storm"
+          ]
+        },
+        {
+          "id": "C047-r2",
+          "short": "Brand-name fuel priced above unbranded fuel",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A station selling a well-known brand of fuel usually charges more than an unbranded station nearby.",
+          "how_it_works": "California's fuel market watchdog says retailers typically charge more for branded gasoline. It also notes that all gasoline sold in the state must meet the same state standards for emissions and engine performance. In February 2025 its director told drivers to shop around and compare name-brand and unbranded prices.",
+          "cases": [
+            {
+              "name": "California Division of Petroleum Market Oversight consumer advisory",
+              "year": 2025,
+              "country": "USA",
+              "place": "California",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "agency-regulator",
+              "actor_type": "state fuel market watchdog",
+              "what_happened": "After a refinery fire in Martinez on 1 February 2025, retail prices rose $0.42 a gallon in Northern California and $0.27 in Southern California. The watchdog advised drivers to compare name-brand and unbranded (generic) gasoline, noting that retailers typically charge more for branded fuel and that all gasoline sold in California must meet state standards.",
+              "outcome": "market update and consumer advisory issued (no legal action)",
+              "source_title": "California's Petroleum Watchdog Issues Market Update and Consumer Advisory",
+              "source_url": "https://www.energy.ca.gov/news/2025-02/californias-petroleum-watchdog-issues-market-update-and-consumer-advisory",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The dearer station carries a big oil company brand and the cheaper one is a supermarket or independent",
+            "The price gap between the two stations stays about the same week after week",
+            "The dearer station advertises additives, loyalty points or a fuel card"
+          ]
+        },
+        {
+          "id": "C047-r3",
+          "short": "Few rival stations nearby",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A station with few or no competitors close by can charge more, because drivers have nowhere else handy to fill up.",
+          "how_it_works": "The US Energy Information Administration says prices are often highest in places with fewer stations. The UK regulator found the highest-priced sites faced fewer competitors nearby and were less likely to have a supermarket rival. In 2022, UK motorway stations charged about 20 pence per litre more for petrol and 15 pence more for diesel. The regulator pointed to stations being spaced far apart for planning reasons and to drivers rarely seeing the price before they leave the motorway.",
+          "cases": [
+            {
+              "name": "UK CMA road fuel market study: motorway and low-competition sites",
+              "year": 2023,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator",
+              "what_happened": "The Competition and Markets Authority found motorway service stations were charging around 20 pence per litre more for petrol and 15 pence more for diesel than other stations. It said a driver could save up to £4.50 a tank by shopping around within a 5-minute drive, and asked for a law making stations publish prices in real time.",
+              "outcome": "market study final report published; the CMA recommended a statutory open-data fuel finder scheme and a fuel monitor",
+              "source_title": "CMA sets out plan to help drivers get more competitive fuel prices",
+              "source_url": "https://www.gov.uk/government/news/cma-sets-out-plan-to-help-drivers-get-more-competitive-fuel-prices",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The dear station is the only one for a long way, such as on a motorway, at an airport or in a small town",
+            "No supermarket or discount station is nearby",
+            "The price is not shown on a sign you can see before you turn in",
+            "Prices drop quickly once you reach an area with several stations"
+          ]
+        },
+        {
+          "id": "C047-r4",
+          "short": "Retailers running price cycles",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "In some cities retailers push prices up sharply and then undercut each other bit by bit, so two stations can be at different points in the cycle on the same day.",
+          "how_it_works": "Australia's competition regulator says petrol price cycles come from the pricing decisions of retailers and are not driven by wholesale prices or costs. Prices jump over a short time and then fall slowly. In Perth the rise took 1 day and the fall took 6 days. In 2025 a full cycle lasted about 5 weeks in Sydney and about 6 weeks in Melbourne. Not all retailers take part, and smaller cities and most regional areas have no cycles.",
+          "cases": [
+            {
+              "name": "ACCC monitoring of petrol price cycles in the five largest cities",
+              "year": 2026,
+              "country": "AUS",
+              "place": "Australia (Sydney, Melbourne, Brisbane, Adelaide and Perth)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "competition regulator",
+              "what_happened": "The Australian Competition and Consumer Commission tracks price cycles in Sydney, Melbourne, Brisbane, Adelaide and Perth. It says the cycles are the result of pricing decisions by petrol retailers, that not all retailers take part, and that diesel and LPG prices do not move in cycles.",
+              "outcome": "regulator monitoring page with buying tips (no legal action)",
+              "source_title": "Petrol price cycles in the 5 largest cities",
+              "source_url": "https://www.accc.gov.au/consumers/petrol-and-fuel/petrol-price-cycles-in-the-5-largest-cities",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Prices at many stations jump by a large amount within a day or two",
+            "After the jump, prices slide down a little each day for a week or more",
+            "Some stations are still at the old low price while others have already jumped",
+            "Diesel prices at the same stations do not follow the pattern"
+          ]
+        },
+        {
+          "id": "C047-r5",
+          "short": "Wider profit margins when rivals stop undercutting",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "When the cheapest sellers in an area stop pushing prices down, every retailer can keep a bigger margin, and drivers pay more without any law being broken.",
+          "how_it_works": "The UK regulator found the average supermarket fuel margin rose 6 pence per litre from 2019 to 2022, costing customers of the four supermarkets around £900 million in 2022. Asda's margin target for 2023 was more than three times its 2019 level and Morrisons doubled its target, while Sainsbury's and Tesco raised prices in line instead of competing. For diesel in 2023, cost rises were passed on faster than cost falls. In Germany, the cartel office said five companies with 65% of fuel sales followed each other's price rises without needing any agreement.",
+          "cases": [
+            {
+              "name": "UK CMA road fuel market study: supermarket margins",
+              "year": 2023,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "supermarket fuel retailers",
+              "what_happened": "The Competition and Markets Authority found that a 6 pence per litre rise in supermarket fuel margins from 2019 to 2022 added around £900 million in costs for customers of the four supermarket fuel retailers in 2022. It linked higher diesel margins in 2023 to Asda cutting prices more slowly and rivals pricing passively.",
+              "outcome": "market study final report published; the CMA press release reported no evidence of cartel behaviour and no enforcement case",
+              "source_title": "Supply of road fuel in the United Kingdom market study: Final report, Executive Summary",
+              "source_url": "https://assets.publishing.service.gov.uk/media/64a280ce06179b00131ae923/Executive_Summary.pdf",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Bundeskartellamt fuel sector inquiry",
+              "year": 2011,
+              "country": "DEU",
+              "place": "Germany (stations sampled around Hamburg, Leipzig, Cologne and Munich)",
+              "lat": 51.1638,
+              "lon": 10.4478,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "five large oil companies",
+              "what_happened": "Germany's cartel office studied price changes at more than 400 stations from January 2007 to June 2010. It said BP (Aral), ConocoPhillips (Jet), ExxonMobil (Esso), Shell and Total, with 65% of fuel sales, formed a dominant oligopoly. Aral or Shell started nearly all wide price rises, the other followed after exactly three hours, and prices rose at the start of holidays.",
+              "outcome": "final inquiry report published; the office said it 'assumes that a dominant oligopoly exists' and that 'agreements are not necessarily required'",
+              "source_title": "Final Report on the Fuel Sector Inquiry (press release)",
+              "source_url": "https://www.bundeskartellamt.de/SharedDocs/Meldung/EN/Pressemitteilungen/2011/26_05_2011_SU-Kraftstoffe.html",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Supermarket fuel used to be clearly cheapest in your area and the gap has shrunk",
+            "Pump prices rise within days when oil prices rise but take weeks to fall",
+            "The big brands in town raise prices within hours of each other",
+            "Prices go up at the start of holidays"
+          ]
+        },
+        {
+          "id": "C047-r6",
+          "short": "Illegal price-fixing between competing stations",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Competing fuel sellers secretly agreed on prices or agreed not to undercut each other, which is against competition law.",
+          "how_it_works": "In Quebec, a Competition Bureau investigation into gasoline price-fixing in four towns led to charges against 39 people and 15 companies, with fines of over $4 million and prison terms for six people. In Spain, the regulator fined five fuel companies €32.4 million for price agreements, non-aggression pacts and swapping information in 2011 to 2013. In Sweden, a court found five oil companies had agreed on price cuts and promotions at the pump in 1999. These cases came to light through investigations by competition authorities.",
+          "cases": [
+            {
+              "name": "Quebec gasoline cartel (Competition Bureau of Canada)",
+              "year": 2017,
+              "country": "CAN",
+              "place": "Sherbrooke, Quebec (also Thetford Mines, Victoriaville and Magog)",
+              "lat": 45.4033,
+              "lon": -71.889,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "gasoline retailers and an oil company",
+              "what_happened": "A Competition Bureau investigation found a gasoline price-fixing conspiracy in Sherbrooke, Thetford Mines, Victoriaville and Magog. By November 2017, 39 individuals and 15 companies had been charged. Fines totalled over $4 million and six individuals were sentenced to prison terms totalling 54 months. Irving Oil was fined $287,583 for retail price maintenance in Thetford Mines and Sherbrooke.",
+              "outcome": "33 individuals and eight companies 'have pleaded or been found guilty'; Irving Oil pleaded guilty to one count of retail price maintenance",
+              "source_title": "Irving pleads guilty in Quebec gasoline cartel case",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2017/11/irving_pleads_guiltyinquebecgasolinecartelcase.html",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "CNMC fines on Repsol, Cepsa, Disa, Galp and Meroil (case S/0474/13)",
+              "year": 2015,
+              "country": "ESP",
+              "place": "Illueca and Brea de Aragón, Zaragoza province (also Ceuta and Sant Joan Despí)",
+              "lat": 41.5378,
+              "lon": -1.628,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "fuel companies",
+              "what_happened": "Spain's competition regulator fined Repsol €20 million, Cepsa €10 million, Disa €1.3 million, Galp €800,000 and Meroil €300,000. It found Cepsa and Repsol coordinated at stations in Brea de Aragón and Illueca in July 2013 and had a non-aggression pact in 2011, and that other pairs of companies agreed prices in Ceuta and swapped price information near Sant Joan Despí.",
+              "outcome": "fined for infringing Article 1 of Spain's Competition Defence Law and Article 101 TFEU; the decision could be appealed to the Audiencia Nacional",
+              "source_title": "CNMC press release on fines for five fuel operators (S/0474/13)",
+              "source_url": "https://www.cnmc.es/en/node/355385?page=0",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Swedish Market Court ruling on the 1999 petrol cartel",
+              "year": null,
+              "country": "SWE",
+              "place": "Sweden",
+              "lat": 59.675,
+              "lon": 14.5209,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "five oil companies",
+              "what_happened": "Sweden's Market Court found that Statoil, OK-Q8, Norsk Hydro, Preem and Shell broke competition law in 1999 by agreeing on simultaneous price cuts and promotional deals at the pump. The court more than doubled the earlier fines, to a total of US$16.3 million.",
+              "outcome": "the Market Court 'more than doubled a series of fines' and found the companies violated Swedish competition laws",
+              "source_title": "Court Rules for Higher Fines to Oil Companies (Radio Sweden)",
+              "source_url": "https://www.sverigesradio.se/artikel/563914",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Every station in town changes to the same price at almost the same moment, again and again",
+            "Prices in your town stay well above nearby towns with similar costs for a long time",
+            "A station that cut its price puts it back up within hours",
+            "A competition authority announces raids, charges or fines in the local fuel market"
+          ],
+          "rules_out": [
+            "Matching prices alone do not prove a cartel: stations can see each other's signs and follow them lawfully",
+            "A court ruling, guilty plea or regulator decision naming the companies confirms it",
+            "A regulator study that finds no evidence of cartel behaviour, as the UK's did in 2023, points away from it"
+          ]
+        },
+        {
+          "id": "C047-r7",
+          "short": "Price gouging during a declared disaster",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "During a disaster some stations raise prices far above normal because people are desperate for fuel, which many places ban once an emergency is declared.",
+          "how_it_works": "In Texas, a price-gouging rule in the state's Deceptive Trade Practices Act took effect when the governor declared a disaster for Hurricane Harvey. The attorney general said 48 stations charged $3.99 or more a gallon, and some up to $8.99. The stations agreed to pay $166,592 back to customers. They also agreed not to raise prices by more than 25% in a future disaster unless their own fuel costs rise.",
+          "cases": [
+            {
+              "name": "Texas Attorney General agreements with 48 gas stations after Hurricane Harvey",
+              "year": 2018,
+              "country": "USA",
+              "place": "Dallas-Fort Worth area, Texas",
+              "lat": 32.7763,
+              "lon": -96.7969,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "police-prosecution",
+              "actor_type": "gas station owners",
+              "what_happened": "The Texas attorney general said 48 stations, most in the Dallas-Fort Worth area, charged $3.99 or more per gallon during the disaster declared for Hurricane Harvey, with some allegedly charging up to $8.99. The stations agreed to pay $166,592 in total restitution.",
+              "outcome": "stations 'accused of price gouging' entered Assurances of Voluntary Compliance, agreeing to pay restitution and not to price gouge in the future",
+              "source_title": "AG Paxton: 48 Texas Gas Stations Agree to Refund Consumers for Hurricane Harvey Price Gouging",
+              "source_url": "https://texasattorneygeneral.gov/news/releases/ag-paxton-48-texas-gas-stations-agree-to-refund-consumers-for-hurricane-har",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "An emergency or disaster has been officially declared in your area",
+            "One station's price jumps to double or more while others nearby rise much less",
+            "The jump happens within hours, before any new fuel delivery could have cost more",
+            "The attorney general or consumer agency asks the public to report high prices"
+          ]
+        },
+        {
+          "id": "C047-r8",
+          "short": "Quiet price coordination through shared data (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that stations which move prices together are coordinating, for example by watching each other through a shared price data service, without this being proven.",
+          "how_it_works": "In Australia, the regulator took a data company and several big petrol retailers to the Federal Court. It alleged that a service swapping each station's prices every 15 or 30 minutes was likely to lessen competition in Melbourne. No court ruled on the claim. The case ended in 2015 when the companies promised to make the same data available to drivers and others at the same time. The UK regulator's 2023 fuel study reported no evidence of cartel behaviour, even though it found retailers following each other's prices.",
+          "cases": [
+            {
+              "name": "ACCC v Informed Sources and petrol retailers",
+              "year": 2015,
+              "country": "AUS",
+              "place": "Melbourne, Victoria",
+              "lat": -37.8142,
+              "lon": 144.9632,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "price data company and petrol retailers",
+              "what_happened": "The Australian Competition and Consumer Commission alleged that the Informed Sources service let BP, Caltex, Woolworths, 7-Eleven and Coles Express share site-by-site prices every 15 or 30 minutes, with the effect or likely effect of substantially lessening competition for petrol sales in Melbourne. This was an allegation and the court made no finding. The retailers undertook not to use such a service unless consumers and third parties get the data at the same time.",
+              "outcome": "proceedings resolved through undertakings; the ACCC consented to Federal Court orders discontinuing the proceedings, with no order as to costs",
+              "source_title": "Petrol price information sharing proceedings resolved",
+              "source_url": "https://www.accc.gov.au/media-release/petrol-price-information-sharing-proceedings-resolved",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Stations owned by different companies change prices within minutes of each other",
+            "A station that cuts its price is matched or answered with a rise almost at once",
+            "Local prices stay high even when wholesale prices fall",
+            "Retailers can see each other's prices faster than drivers can"
+          ],
+          "rules_out": [
+            "Parallel prices alone are not proof: stations can lawfully read each other's price boards and follow them",
+            "A regulator or court decision finding an agreement or unlawful information exchange would confirm it",
+            "A market study finding no evidence of cartel behaviour, as the UK regulator reported in 2023, points away from it",
+            "Check whether local cost reasons such as tax, delivery distance or few stations already explain the gap",
+            "If prices are public to drivers in real time through an app or official scheme, hidden coordination is harder to sustain"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C048",
       "number": 48,
       "domain": "C",
+      "draft_number": 48,
       "title": "A product recalled late, or not at all",
       "question": "Why was a product recalled late, or not at all?",
-      "draft_number": 48,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A product that hurt people stays on sale for months or years before a recall, or is never recalled. The reasons run from the time it takes to prove a defect, to cost and weak rules, to companies that broke the law by hiding what they knew.",
+      "search_phrases": [
+        "why wasn't this product recalled",
+        "why did the recall take so long",
+        "why is a dangerous product still on sale",
+        "why are they still selling it after people got hurt",
+        "late recall",
+        "recall delayed for years",
+        "company knew about defect and didn't recall",
+        "why do companies wait to recall",
+        "why didn't the government recall it",
+        "product never recalled even though it hurt people",
+        "car recall took years why",
+        "airbag recall why so late",
+        "baby product deaths no recall",
+        "why is this still in shops after injuries",
+        "why hasn't it been taken off the shelves",
+        "phone battery catching fire no recall",
+        "tumble dryer fire risk not recalled",
+        "food recall too late people already sick",
+        "medicine recall delay",
+        "company covering up defect",
+        "did they know it was dangerous",
+        "why do recalls happen after someone dies",
+        "silent recall",
+        "secret recall or service campaign instead of recall",
+        "why is the regulator so slow",
+        "is the recall system rigged",
+        "product safety cover up",
+        "my car has a known fault but no recall",
+        "why are recalls voluntary",
+        "faulty product still being sold how is that allowed"
+      ],
+      "actors": [
+        "product maker",
+        "car maker",
+        "importer or retailer",
+        "product safety regulator",
+        "food and medicine regulator",
+        "transport ministry",
+        "prosecutor",
+        "court",
+        "lawmakers and audit offices",
+        "consumer groups and journalists"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "executive",
+        "police-prosecution",
+        "judicial",
+        "legislative"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "city-municipal"
+      ],
+      "reasons": [
+        {
+          "id": "C048-r1",
+          "short": "Proving a defect and running a recall takes time",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "It takes time to work out whether scattered reports point to a real defect, and regulators mostly depend on the company to start the recall and report on it.",
+          "how_it_works": "Most recalls are voluntary, so the regulator has to talk the company into acting and then check that it did. A US health department watchdog looked at 30 food recalls picked from 1,557 and found the FDA 'could not always ensure that firms initiated recalls promptly' because it lacked set procedures and its tracking system held wrong or missing data. A US audit office found the product safety agency used the same time goals for every defect case even though 'complex cases take significantly longer', and that only 61 percent of firms sent their required monthly recall progress reports more than 75 percent of the time.",
+          "cases": [
+            {
+              "name": "Inspector General review of FDA food recalls",
+              "year": 2017,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "government watchdog reviewing a food and drug regulator",
+              "what_happened": "The health department's Office of Inspector General reviewed 30 voluntary food recalls chosen from 1,557 reported to the FDA between October 2012 and May 2015. It found the FDA did not have adequate procedures to make sure firms started recalls promptly, and its recall data system did not track what was needed to judge timeliness.",
+              "outcome": "report issued with 14 recommendations; FDA agreed it 'needs to help ensure that recalls are initiated promptly in all circumstances'; all 14 are listed as 'Closed Implemented'",
+              "source_title": "The Food and Drug Administration's Food-Recall Process Did Not Always Ensure the Safety of the Nation's Food Supply (HHS OIG, A-01-16-01502)",
+              "source_url": "https://oig.hhs.gov/reports/all/2017/the-food-and-drug-administrations-food-recall-process-did-not-always-ensure-the-safety-of-the-nations-food-supply",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "GAO review of how the product safety agency handles defect cases and recalls",
+              "year": 2020,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "congressional audit office reviewing a product safety regulator",
+              "what_happened": "The Government Accountability Office found the Consumer Product Safety Commission did not consistently follow its own steps for ranking new defect cases by risk and used the same timeliness goals for all cases, though 'complex cases take significantly longer'. For recalls closed between February 2016 and May 2020, only 61 percent of firms had sent their monthly progress reports more than 75 percent of the time.",
+              "outcome": "report issued with five recommendations, all marked 'Closed - Implemented'",
+              "source_title": "Consumer Product Safety Commission: Actions Needed to Improve Processes for Addressing Product Defect Cases (GAO-21-56)",
+              "source_url": "https://www.gao.gov/products/GAO-21-56",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "Reports of harm are few and spread over different places or models",
+            "The regulator says it has opened an investigation or is testing the product",
+            "The cause is still unknown or experts disagree about it",
+            "A recall is announced once a cause is found, with a clear fix"
+          ]
+        },
+        {
+          "id": "C048-r2",
+          "short": "A quiet repair programme instead of a full recall",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The company offers a repair or modification in place of a recall, which lets the product stay in homes while the fix is rolled out.",
+          "how_it_works": "A recall means taking products back or replacing them. A modification programme means sending someone to fix them, and owners keep the product in the meantime. Whirlpool told its local authority in the UK about a tumble dryer problem in August 2015 and agreed a modification programme the next month. A full recall of unmodified dryers came in 2019, after the national product safety office said on 4 June 2019 that it intended to serve a Recall Notice.",
+          "cases": [
+            {
+              "name": "Whirlpool tumble dryers: modification programme, then recall",
+              "year": 2019,
+              "country": "GBR",
+              "place": "Peterborough, England (Whirlpool's Primary Authority, Peterborough City Council)",
+              "lat": 52.5726,
+              "lon": -0.2427,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "appliance maker",
+              "what_happened": "Whirlpool told Peterborough City Council about a problem with dryers made between April 2004 and September 2015 and sold as Hotpoint, Indesit, Creda, Proline and Swan, and agreed a modification programme in September 2015. In June 2019 the Office for Product Safety and Standards told Whirlpool it intended to serve a Recall Notice, and Whirlpool then agreed to recall dryers that had not been modified, with free replacements.",
+              "outcome": "'Whirlpool UK Appliances Ltd is to issue a product recall of tumble dryers not yet modified from consumers' homes'",
+              "source_title": "Whirlpool accepts need for recall following Government intervention (GOV.UK press release)",
+              "source_url": "https://www.gov.uk/government/news/whirlpool-accepts-need-for-recall-following-government-intervention",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The company calls it a 'modification', 'service campaign' or 'safety repair' and avoids the word recall",
+            "Owners are told to wait for an engineer visit",
+            "The programme has run for years and many products are still unfixed",
+            "Fire services or consumer groups ask for a full recall"
+          ]
+        },
+        {
+          "id": "C048-r3",
+          "short": "A fix or recall costs more than the company wants to pay",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Fixing or recalling every unit costs a lot, so the company puts the fix off and weighs that cost against what injuries are expected to cost it.",
+          "how_it_works": "A fix that costs a few dollars per unit adds up to a large sum across millions of units. In the Ford Pinto case, a California appeal court said a package of fixes costing $15.30 per car would have made the fuel tank safe in a 34 to 38 mph rear crash, and that Ford 'decided to defer corrective measures to save money and enhance profits'. This reasoning is not a crime on its own, but the court upheld punitive damages for it. In the later Toyota criminal case, staff wrote that limiting a 2007 recall to 55,000 floor mats avoided 'upwards of $100 million + in unnecessary costs'.",
+          "cases": [
+            {
+              "name": "Grimshaw v. Ford Motor Co. (Ford Pinto fuel tank)",
+              "year": 1981,
+              "country": "USA",
+              "place": "San Bernardino, California (crash on Interstate 15)",
+              "lat": 34.1211,
+              "lon": -117.3018,
+              "place_precision": "city",
+              "level": "state-province",
+              "branch": "judicial",
+              "actor_type": "car maker",
+              "what_happened": "A Pinto stalled on a freeway, was hit from behind and caught fire. The California Court of Appeal said crash test results 'were known to the Ford officials who decided to go forward with production', and described Ford's 'cost-benefit analyses which balanced life and limb against corporate savings and profits'.",
+              "outcome": "jury awarded Grimshaw $2,516,000 in compensatory damages and $125 million in punitive damages; the punitive award was reduced to $3.5 million; on the issues it reviewed the appeal court said Ford 'has failed to demonstrate that any errors or irregularities occurred'",
+              "source_title": "Grimshaw v. Ford Motor Co., 119 Cal. App. 3d 757 (1981)",
+              "source_url": "https://law.justia.com/cases/california/court-of-appeal/3d/119/757.html",
+              "source_type": "court",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The fix is cheap per unit but the product was sold in very large numbers",
+            "Lawsuits are settled one by one while the product stays on sale",
+            "Court papers or leaked memos show the company counted the cost of a fix",
+            "A later model quietly has a changed part"
+          ]
+        },
+        {
+          "id": "C048-r4",
+          "short": "The regulator has weak powers and must negotiate",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The law limits what the regulator can say or order without the company's agreement, so warnings and recalls wait on negotiation.",
+          "how_it_works": "In the US, Section 6(b) of the Consumer Product Safety Act makes the product safety agency give a maker 15 days to respond before it names a product in public, and the maker can go to court to block the release. A legal review says the agency 'relies mostly on voluntary recalls' and cites a count of only 6 mandatory recall cases from 2010 to 2020, most lasting over a year. The car safety agency has no such limit on speaking. The Rock 'n Play baby sleeper was sold from 2009 to April 2019; a House committee report said more than fifty infants died using it and that it stayed on sale 'due to weak federal oversight'.",
+          "cases": [
+            {
+              "name": "House Oversight staff report on the Fisher-Price Rock 'n Play",
+              "year": 2021,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "baby product maker and its parent company",
+              "what_happened": "The committee's staff report said the inclined sleeper launched in 2009, brought in 'at least $200 million in revenue' and was recalled in April 2019, and that 'more than fifty infants died using the product'. It said Fisher-Price 'ignored multiple warnings from international regulators, pediatricians, and its own customers' and that 'The Consumer Product Safety Commission does not have adequate regulatory or enforcement powers'.",
+              "outcome": "congressional staff report released (findings of a committee, not a court ruling)",
+              "source_title": "Oversight Committee Releases Staff Report Revealing Fisher-Price Ignored Safety Warnings (press release, June 7, 2021)",
+              "source_url": "https://oversightdemocrats.house.gov/news/press-releases/oversight-committee-releases-staff-report-revealing-fisher-price-ignored",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "Review of the Section 6(b) rule and recall powers of US safety agencies",
+              "year": 2021,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "product safety regulator",
+              "what_happened": "An article from the National Association of Attorneys General explains that Section 6(b) makes the product safety agency give a maker 15 days before public disclosure, and the maker can object or sue to stop it. It says the agency could warn about inclined sleepers in general but at first could not name the Rock 'n Play. It quotes a former commissioner saying 'People die because of Section 6(b)' and a former acting chairman who disagreed.",
+              "outcome": "legal review article published; it reports both criticism and defence of the rule",
+              "source_title": "A Review of CPSC and NHTSA Safety Information Transparency and Recall Authority (NAAG Attorney General Journal)",
+              "source_url": "https://www.naag.org/attorney-general-journal/a-review-of-cpsc-and-nhtsa-safety-information-transparency-and-recall-authority/",
+              "source_type": "study",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The regulator warns about a type of product without naming the brand",
+            "News outlets or consumer groups name the product before the regulator does",
+            "The recall is described as 'voluntary' after long talks",
+            "The product falls in a category with no specific safety rule yet"
+          ]
+        },
+        {
+          "id": "C048-r5",
+          "short": "Hiding a known defect from the regulator",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company knows about the defect and hides it from the regulator and the public so that it can avoid or put off a recall.",
+          "how_it_works": "General Motors admitted it 'failed to disclose a safety defect' and 'misled U.S. consumers'. It knew by spring 2012 that its ignition switch could stop airbags from working and told the regulator about 20 months later, in February 2014; it has acknowledged 15 deaths and agreed to forfeit $900 million. In Japan, the Tokyo High Court found Mitsubishi Motors and three former executives guilty over a 2002 report to the transport ministry that blamed wheel hub failures on poor maintenance; the court said the 'deceptive report' was made to avoid a recall. These cases came out through crash investigations, lawsuits, company records and prosecutors.",
+          "cases": [
+            {
+              "name": "United States v. General Motors (ignition switch)",
+              "year": 2015,
+              "country": "USA",
+              "place": "Detroit, Michigan (GM headquarters)",
+              "lat": 42.3316,
+              "lon": -83.0466,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "car maker",
+              "what_happened": "Prosecutors charged GM with a scheme to conceal material facts from the car safety regulator and with wire fraud. GM rejected a key change costing under a dollar per car in 2005, knew by spring 2012 that the switch could stop airbags from deploying, and first told the regulator and public in February 2014, when it recalled about 700,000 vehicles, later more than 2 million.",
+              "outcome": "deferred prosecution agreement; 'the Company admits that it failed to disclose a safety defect to NHTSA and misled U.S. consumers about that same defect'; agreed to forfeit $900 million and accept an independent monitor",
+              "source_title": "Manhattan U.S. Attorney Announces Criminal Charges Against General Motors and Deferred Prosecution Agreement with $900 Million Forfeiture",
+              "source_url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charges-against-general-motors-and-deferred",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "Mitsubishi Motors false report on truck wheel hubs",
+              "year": 2008,
+              "country": "JPN",
+              "place": "Tokyo, Japan (Tokyo High Court)",
+              "lat": 35.6769,
+              "lon": 139.7639,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "car and truck maker and three former executives",
+              "what_happened": "A wheel came off a Mitsubishi truck in January 2002 and killed a 29-year-old woman. In February 2002 executives filed a report with the transport ministry blaming hub failures on poor maintenance, though the court cited 26 hub malfunctions logged from April 1998. A recall came in March 2004.",
+              "outcome": "Tokyo High Court overturned a 2006 acquittal, found the defendants guilty of fabricating a report filed with the transport ministry, and fined the company and three former executives 200,000 yen each; the defense said it would appeal to the Supreme Court",
+              "source_title": "MMC, trio fined over false report on defects (The Japan Times)",
+              "source_url": "https://www.japantimes.co.jp/news/2008/07/16/national/mmc-trio-fined-over-false-report-on-defects",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "The company blames users or poor maintenance for failures that keep happening",
+            "The same part has been fixed in another country or in newer models without notice",
+            "Crash lawsuits reveal internal reports older than the recall",
+            "Prosecutors or lawmakers ask for the company's internal records"
+          ]
+        },
+        {
+          "id": "C048-r6",
+          "short": "Sitting on injury reports instead of acting fast",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The company holds on to reports of injuries or fires instead of telling the regulator and recalling straight away, which the law requires.",
+          "how_it_works": "US product safety law tells makers to report hazards to the regulator immediately. US regulators said Peloton got reports of people, pets and objects pulled under its Tread+ treadmill from December 2018 but did not report at once; the recall came on May 5, 2021, after a child's death and more than 150 reports. South Korea's transport ministry fined BMW 11.2 billion won for a late recall after engine fires; its investigators said BMW's headquarters had formed a taskforce on the part in October 2015, while the first recall began in July 2018.",
+          "cases": [
+            {
+              "name": "Peloton Tread+ civil penalty for late reporting",
+              "year": 2023,
+              "country": "USA",
+              "place": "New York, United States (Peloton Interactive Inc., 'of New York')",
+              "lat": 43.1562,
+              "lon": -75.845,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "exercise equipment maker",
+              "what_happened": "The Consumer Product Safety Commission said Peloton began getting reports in December 2018 of people, pets and objects pulled under the rear of the Tread+ and did not immediately report them. By the May 2021 recall there were more than 150 reports, including the death of a child and 13 injuries. Staff also charged that Peloton distributed 38 recalled treadmills after the recall.",
+              "outcome": "agreed to pay a $19,065,000 civil penalty; the settlement 'resolves CPSC's charges that Peloton knowingly failed to immediately report to CPSC'",
+              "source_title": "Peloton Agrees to Pay $19 Million Civil Penalty for Failure to Immediately Report Tread+ Treadmill Entrapment Hazards and for Distributing Recalled Treadmills",
+              "source_url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/Peloton-Agrees-to-Pay-19-Million-Civil-Penalty-for-Failure-to-Immediately-Report-Tread-Treadmill-Entrapment-Hazards-and-for-Distributing-Recalled-Treadmills",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-19"
+            },
+            {
+              "name": "South Korea fines BMW over late recall after engine fires",
+              "year": 2018,
+              "country": "KOR",
+              "place": "Seoul, South Korea",
+              "lat": 37.5667,
+              "lon": 126.9783,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "car maker",
+              "what_happened": "After a series of engine fires, a 32-expert team for the transport ministry found faulty exhaust gas recirculation valves were the main cause. It said BMW's German headquarters formed a taskforce on cracks in the part in October 2015. BMW recalled 106,317 cars from July 25, 2018 and 'belatedly recalled 65,763 cars' on October 19. BMW said it had known of the link to fires since July 20.",
+              "outcome": "fined 11.2 billion won ($9.9 million) for the belated recall; the ministry also asked for a prosecution investigation into alleged attempts to conceal defects (an allegation, not a finding)",
+              "source_title": "BMW fined $10 million for delayed recall (The Korea Times)",
+              "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20181224/bmw-fined-10-million-for-delayed-recall",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "Online reviews and complaint sites show the same injury long before any recall",
+            "The recall follows soon after a death or a news story",
+            "The regulator later announces a fine for 'failure to report'",
+            "The recall is widened in steps to cover more models"
+          ]
+        },
+        {
+          "id": "C048-r7",
+          "short": "Company knows now and is denying it (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "People suspect the company already knows about a defect and is denying it in public to protect sales, though nothing has been proven yet.",
+          "how_it_works": "This suspicion has turned out to be true in some cases and not in others. After a 2009 crash in San Diego killed a family of four, US newspapers accused Toyota of hiding defects and Toyota said it had 'absolutely not minimized public awareness'. In 2014 Toyota admitted it 'misled U.S. consumers by concealing and making deceptive statements about two safety issues' and accepted a $1.2 billion penalty. In South Korea in 2018, the ministry's claim that BMW tried to conceal defects was sent to prosecutors as an allegation. A company's denial alone does not show a cover-up; many complaints turn out to have other causes.",
+          "cases": [
+            {
+              "name": "United States v. Toyota (unintended acceleration): a suspicion later admitted",
+              "year": 2014,
+              "country": "USA",
+              "place": "San Diego, California (2009 crash that led to public suspicion)",
+              "lat": 32.7157,
+              "lon": -117.1638,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "car maker",
+              "what_happened": "After the August 2009 San Diego crash, Toyota recalled cars for floor mats and said it had addressed the 'root cause'. Prosecutors said it hid a second problem, sticky pedals, which it had already fixed in Europe, and cancelled a planned US pedal change in October 2009 'in order to prevent NHTSA from learning about the sticky pedal problem'. It recalled for both problems in early 2010.",
+              "outcome": "deferred prosecution agreement on one count of wire fraud; Toyota admitted it 'misled U.S. consumers by concealing and making deceptive statements about two safety issues'; $1.2 billion financial penalty and an independent monitor",
+              "source_title": "Manhattan U.S. Attorney Announces Criminal Charge Against Toyota Motor Corporation and Deferred Prosecution Agreement with $1.2 Billion Financial Penalty",
+              "source_url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charge-against-toyota-motor-corporation-and",
+              "source_type": "government",
+              "flows": [],
+              "accessed": "2026-12-19"
+            }
+          ],
+          "signs": [
+            "Many owners describe the same failure and the company blames something else",
+            "The product was changed or recalled in another country but not in yours",
+            "The company's statements say the root cause is fixed while new reports keep coming",
+            "Journalists or lawmakers say they have internal documents"
+          ],
+          "rules_out": [
+            "Confirms it: a court ruling, guilty plea, regulator fine or agreement in which the company admits it knew earlier",
+            "Confirms it: dated internal reports or emails, released in court or by lawmakers, showing knowledge before the public statements",
+            "Points away from it: an independent regulator or lab investigation that finds a different cause, such as misuse or a one-off fault",
+            "Points away from it: the company reported the problem to the regulator early and the public complaint database shows few similar reports",
+            "Not enough on its own: a company denial, a single viral video, or a lawsuit that has not been decided"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C049",
