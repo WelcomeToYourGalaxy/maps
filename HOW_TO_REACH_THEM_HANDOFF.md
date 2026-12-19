@@ -7,7 +7,8 @@
 government chart per country, §0 round twenty-four), `contacts/` (670,845
 buildings in 2° cells, §11), and `tools/completeness.py` and
 `tools/keycheck.py`, which are the two measurements every round starts with
-(§0).
+(§0). `tools/local_bodies.json` (built by `tools/build_local_bodies.py`) is
+the council and head each country's law gives every local unit (round forty).
 
 `muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
 builds them, hold **100,725 records from sixteen sources** as of round
@@ -197,6 +198,227 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 000000000000000000. Round forty: a council and a head from each country's law
+
+**Asked (18 December 2026):** open Zagreb, Kyiv, Washington D.C. and
+Singapore in Chrome and check the diagram's groups after round thirty-nine;
+then start round forty from "The next three rounds" below.
+
+### The check: what round thirty-nine missed
+
+The four national charts were read in Chrome (Claude in Chrome on the
+user's machine, which reaches the live page; the sandbox still cannot).
+The catch-all groups were gone, but the same kinds of entry were still
+there, and **none came from `holders/`**: they are Wikidata records, most
+of them imported from lists of politically exposed people, that name the
+country as the place they apply to, so `classifyRows` and the country's
+govtree file brought them in.
+
+| Place | Still on the national chart |
+| --- | --- |
+| Zagreb | 86 municipal companies under Agencies ("… d.o.o.", "… Ltd."), presidential advisers and "Spouse of the President" under Head of Government, "Mayor of a place in Croatia", the Chamber of Counties (abolished 2001) and the Socialist Republic's three chambers |
+| Kyiv | "Draft Law No. 9103", "Rules of Procedure of the Verkhovna Rada" (under Chambers), "Decree of the President", the VAT e-system, central bank governors, "Member of a local council (Ukraine)" |
+| Washington | carrier strike groups, fleet and cyber commands, Navy Region Hawaii (Agencies); the Attending Physician and Physician to the President; the Secretary of State under Clerks and Registrars |
+| Singapore | the President's aide-de-camp; Majlis Ugama Islam under Chambers |
+
+### Shipped, part one: the same rules, applied to the live record
+
+- **`notAnOffice(label)`** in the page, next to `isDefunct`. Staff,
+  companies by legal form, documents and computer systems, classes of
+  office ("… of a place", "… of a local council"), military units and
+  commands, foreign missions named as a high commission or embassy,
+  religious councils, Croatia's four abolished chambers, and — only when
+  the title is a post — central-bank and intelligence governors and
+  directors. A minister, a secretary of a department or a ministry is
+  never dropped. Applied in `classifyRows` (so the panel and the markers
+  lose them too), to the bodies in a govtree file (`govFromFile`), and to
+  the posts in `govHolders`. Test: `node tools/test_notoffice.js` prints
+  DROP or keep for the titles found in the check and for 19 that must stay.
+- **`govNationalKind`**: a Secretary of State on a national chart is a
+  minister, not a clerk.
+- **One ministries group.** `govKindGroup` puts `exec/minister` into the
+  country file's "Ministries and departments" where it has one. There were
+  two groups side by side, with the Ministry of Health in one and the
+  Minister of Health in the other.
+- **`tools/tidy_holders.py`**: the military rule now takes fleets, named
+  commands, task forces and staff codes (N82, J3); staff takes ADC and
+  spouses. `holders/` rebuilt: 120,521 → 120,469 (51 military, 1 staff).
+
+After it, Croatia's chart reads Legislative (Chambers, Presiding
+Officers), Executive (Ministries and departments 67, Other bodies 8, Head
+of Government 6, Agencies 211, Audit 1), Judicial; no company, spouse,
+adviser or abolished chamber is left.
+
+### Shipped, part two: `tools/local_bodies.json`
+
+Per country, per level: the Wikidata classes that identify the level
+(`cls`), the council and the head in English and the local language
+(`c`, `h`), how the head is chosen where the cited text says (`hs`), the
+law with a link (`law`), and `osm` on the level an OpenStreetMap-only
+municipality falls back to. **A field is left out where the cited text
+does not state it**: that is why many levels are council-only. Built by
+`tools/build_local_bodies.py`; edit that, not the JSON.
+
+Sources, in this order:
+1. **The constitution's own text**, read from the Constitute Project's
+   service (`https://www.constituteproject.org/service/html?cons_id=ID`),
+   which answers from this sandbox. Each article on local government is
+   tagged `mun`. 188 in-force constitutions were fetched; the extraction
+   is a few lines of BeautifulSoup over `[id^="section/"]`.
+2. **The national act** where the constitution names no body: France
+   (CGCT L2121-1, L2122-1, Légifrance), Spain (LBRL art. 19, BOE), Italy
+   (TUEL art. 36, Normattiva), Poland (art. 11a, Sejm ELI). Each was
+   confirmed by a search result showing the article; Lovdata (Norway)
+   refuses fetching, and three others are waiting on the user's approval
+   for the fetcher, so Norway, the Philippines, Polish powiats and
+   voivodeships, and Italian provinces are **not** in this round.
+
+33 countries, 59 levels: ALB, BGR, BOL, BRA, CHL, COL, CRI, CZE, DOM,
+ECU, ESP, FRA, HRV, HUN, IDN, ITA, JPN, KEN, KOR, LTU, MEX, NLD, PER, POL,
+PRT, ROU, SLV, SRB, SVK, SWE, UKR, URY, ZAF.
+
+### Shipped, part three: the page
+
+- `loadLevelClasses()` asks once, for every level of the chain, which of
+  the country's rule classes it is an instance of (`P31/P279*`, so a
+  municipality of Catalonia is a municipality of Spain). Called from
+  `loadChainPins`.
+- `lawOffices()` adds, for each level matched to a rule, the council
+  (`leg/chamber`) where the level's record has no `leg/*` office, and the
+  head (`exec/head`) where it has no head. Nothing is added while that
+  level's record is still being read (`lawLevelOffices` returns null), so
+  nothing appears and then vanishes. Ids are `LAW:<q>:c` and `LAW:<q>:h`.
+- `officeIndex()` includes them, so Who to Contact, the kind pages, the
+  scope narrowing and the diagram (`govLevelOffices`) all carry them.
+  `openPin` opens them; `entDetail` skips them (no record to read).
+- The office page shows **"Listed from the law."**, the place, the local
+  name, how the head is chosen, and the law linked (`lawRuleHtml`, style
+  `.lawrule`). Contacts are the level's own: `LEVELSITE`, then the
+  `muni/` record's website, email and telephone.
+
+Checked live in Chrome: Vence (the council added, the mayor already on
+Wikidata; councillors from France's register attach to it), Cuenca
+(provincial council and town council), Hakone (town assembly; the chain
+above it puts Odawara where Ashigarashimo District belongs — a chain
+fault, not this round's), Itapira (municipal chamber), Bucha (oblast
+council; Bucha is typed "city of regional significance", so Ukrainian
+city classes were added after the check), Zagreb (Wikidata already has
+the City Assembly, so nothing is added).
+
+### Completeness, this round
+
+The layer census (`completeness.py`) failed again: WDQS refused and
+QLever answered `429 Too Many Requests`. Seventh round running; run it
+from the MacBook and record rounds 35-40.
+
+New this round, `python3 -I tools/completeness.py --law`: the units of
+each rule class, and how many have a lawmaking body before and after the
+law is applied. It times out here on the larger classes (P279* walks);
+the figures below were counted with one subclass hop instead, and the
+seven classes that timed out were counted class by class.
+
+| Country | Level | Units on Wikidata | Lawmaking body in the record | Lawmaking body, record and law | Head from the law too |
+| --- | --- | ---: | ---: | ---: | --- |
+| ALB | municipality of Albania | 84 | 0 (0%) | 84 (100%) | yes |
+| BGR | municipality of Bulgaria | 265 | 0 (0%) | 265 (100%) | yes |
+| BOL | municipality of Bolivia | 341 | 0 (0%) | 341 (100%) | yes |
+| BOL | department of Bolivia | 9 | 0 (0%) | 9 (100%) | council only |
+| BRA | municipality of Brazil | 5,572 | 117 (2%) | 5,572 (100%) | yes |
+| CHL | commune of Chile | 353 | 7 (1%) | 353 (100%) | yes |
+| CHL | region of Chile | 16 | 16 (100%) | 16 (100%) | yes |
+| COL | municipality of Colombia | 1,106 | 6 (0%) | 1,106 (100%) | yes |
+| COL | department of Colombia | 35 | 31 (88%) | 35 (100%) | yes |
+| CRI | canton of Costa Rica | 84 | 5 (5%) | 84 (100%) | council only |
+| CZE | municipality of the Czech Republic | 6,260 | 1 (0%) | 6,260 (100%) | council only |
+| CZE | region of the Czech Republic | 14 | 2 (14%) | 14 (100%) | council only |
+| DOM | municipality of the Dominican Republic | 158 | 0 (0%) | 158 (100%) | yes |
+| ECU | canton of Ecuador | 223 | 1 (0%) | 223 (100%) | yes |
+| ECU | province of Ecuador | 24 | 0 (0%) | 24 (100%) | yes |
+| ESP | municipality of Spain | 8,340 | 12 (0%) | 8,340 (100%) | yes |
+| ESP | province of Spain | 57 | 4 (7%) | 57 (100%) | council only |
+| FRA | commune of France | 34,930 | 0 (0%) | 34,930 (100%) | yes |
+| FRA | department of France | 102 | 11 (10%) | 102 (100%) | council only |
+| FRA | region of France | 22 | 7 (31%) | 22 (100%) | council only |
+| HRV | municipality or town of Croatia | 676 | 0 (0%) | 676 (100%) | council only |
+| HRV | county of Croatia | 20 | 0 (0%) | 20 (100%) | council only |
+| HUN | municipality of Hungary | 3,151 | 0 (0%) | 3,151 (100%) | yes |
+| HUN | county of Hungary | 19 | 2 (10%) | 19 (100%) | yes |
+| IDN | regency of Indonesia | 416 | 415 (99%) | 416 (100%) | yes |
+| IDN | city of Indonesia | 93 | 93 (100%) | 93 (100%) | yes |
+| IDN | province of Indonesia | 38 | 38 (100%) | 38 (100%) | yes |
+| ITA | comune of Italy | 8,358 | 16 (0%) | 8,358 (100%) | yes |
+| ITA | region of Italy | 20 | 20 (100%) | 20 (100%) | yes |
+| JPN | city of Japan | 793 | 220 (27%) | 793 (100%) | yes |
+| JPN | town of Japan | 771 | 9 (1%) | 771 (100%) | yes |
+| JPN | village of Japan | 208 | 0 (0%) | 208 (100%) | yes |
+| JPN | special ward of Tokyo | 23 | 23 (100%) | 23 (100%) | yes |
+| JPN | prefecture of Japan | 48 | 47 (97%) | 48 (100%) | yes |
+| KEN | county of Kenya | 47 | 0 (0%) | 47 (100%) | yes |
+| KOR | province of South Korea | 10 | 5 (50%) | 10 (100%) | council only |
+| KOR | metropolitan city of South Korea | 5 | 5 (100%) | 5 (100%) | council only |
+| LTU | municipality of Lithuania | 60 | 0 (0%) | 60 (100%) | council only |
+| MEX | municipality of Mexico | 2,461 | 10 (0%) | 2,461 (100%) | yes |
+| NLD | municipality of the Netherlands | 1,318 | 2 (0%) | 1,318 (100%) | yes |
+| NLD | province of the Netherlands | 12 | 2 (16%) | 12 (100%) | yes |
+| PER | district of Peru | 1,892 | 18 (0%) | 1,892 (100%) | yes |
+| PER | province of Peru | 196 | 119 (60%) | 196 (100%) | yes |
+| POL | gmina of Poland | 2,472 | 0 (0%) | 2,472 (100%) | yes |
+| PRT | municipality of Portugal | 313 | 1 (0%) | 313 (100%) | council only |
+| PRT | parish of Portugal | 3,347 | 1 (0%) | 3,347 (100%) | council only |
+| ROU | commune, town or municipality of Romania | 3,181 | 1 (0%) | 3,181 (100%) | yes |
+| ROU | county of Romania | 104 | 41 (39%) | 104 (100%) | council only |
+| SLV | municipality of El Salvador | 48 | 0 (0%) | 48 (100%) | yes |
+| SRB | municipality or city of Serbia | 206 | 0 (0%) | 206 (100%) | council only |
+| SVK | municipality of Slovakia | 2,888 | 0 (0%) | 2,888 (100%) | yes |
+| SVK | self-governing region of Slovakia | 10 | 0 (0%) | 10 (100%) | yes |
+| SWE | municipality of Sweden | 290 | 0 (0%) | 290 (100%) | council only |
+| SWE | region of Sweden | 21 | 0 (0%) | 21 (100%) | council only |
+| UKR | hromada of Ukraine | 1,502 | 345 (22%) | 1,502 (100%) | yes |
+| UKR | city of Ukraine | 458 | 21 (4%) | 458 (100%) | yes |
+| UKR | oblast of Ukraine | 24 | 6 (25%) | 24 (100%) | council only |
+| URY | department of Uruguay | 19 | 2 (10%) | 19 (100%) | yes |
+| ZAF | local municipality of South Africa | 205 | 7 (3%) | 205 (100%) | council only |
+| **All 33 countries** | **59 levels** | **93,718** | **1,689 (1%)** | **93,718 (100%)** | 81,889 units |
+
+Read it as: across these 59 levels, Wikidata names a lawmaking body for
+**1.8%** of units; with the law applied, every unit the page can match
+to one of these classes gets one. The "100%" is the page's behaviour for a
+matched unit, not a measured visit to each. Counts are Wikidata's and
+include some stale items (Romania's 104 "counties" for 41 counties and
+Bucharest). Heads come from the law for 81,889 of the units, wherever
+the record has none.
+
+### Known, not fixed
+
+- Kyiv's chart still has "Chairman of the Verkhovna Rada" under Chambers
+  (the classifier reads "Rada"), "Telegraf" under Agencies, and the
+  Secretariat of the President, which ended in 2010 but carries no end
+  date on Wikidata.
+- Croatian county and city bodies (County Road Administration of Zadar
+  County, Development Agency of the City of Benkovac) are filed under the
+  whole country. They are real public bodies at the wrong level.
+- Chains with a wrong middle level (Hakone under Odawara, Bucha under
+  Borodianka, Kyiv under Kyiv Oblast) get that level's council too.
+- A municipality found only on OpenStreetMap (no Wikidata id) gets the
+  `osm` rule in `lawRuleFor`, but `renderNoEntity` does not draw the
+  walkthrough, so the offices are in the index and not yet on screen.
+
+### Next, in order
+
+1. **Round 41 as planned** (federal countries), plus what this round could
+   not fetch: Norway (Kommuneloven §§5-1, 6-1), the Philippines (Local
+   Government Code, RA 7160), Polish powiats and voivodeships (ustawa o
+   samorządzie powiatowym art. 8, województwa art. 15), Italian provinces
+   (L. 56/2014 c. 54). Each needs its article read before it goes in.
+2. The remaining unitary countries with a Constitute `mun` article that
+   names the bodies: run the extraction over all 188 and add one country
+   at a time, reading each article. Korean si/gun/gu, Estonian
+   municipalities and Moroccan communes need their Wikidata classes found
+   first (no exact English label).
+3. Round 42 as planned.
 
 ---
 
