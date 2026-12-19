@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Builds drug_trade.html (The Protected Trade) on the shared story-map engine, taken from shadow_banks.html.
+"""Builds drug_trade.html (The Banned Market: Illegal Drugs Worldwide) on the shared story-map engine, taken from shadow_banks.html.
 Run:  python3 build.py [out.html]   (paths below are those of the build machine and need adjusting)"""
 import json, re, sys, os, base64, io, math, collections, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 sys.path.insert(0, HERE)
-import common as C, story_a, story_b, story_c, orgs as OG, records as RC, essays as ES
+import common as C, story, orgs as OG, records as RC, essays as ES
 
 REPO = "/home/claude/repos/maps/"; TEMPLATE = REPO + "shadow_banks.html"
-DATA = HERE + "../data/"
+DATA = HERE + "data/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/out/drug_trade.html"
 BUILT = "18 December 2026"; BUILT_ISO = "2026-12-18"
-TITLE = "The Protected Trade: Who Runs the Drug Underworld"
-LEDE = "How a banned business came to sit inside governments, banks and companies: who writes the rules, who is paid, who is punished and why it lasts."
+TITLE = "The Banned Market: Illegal Drugs Worldwide"
+LEDE = "How the world's illegal drug trade works, from the treaties written at the United Nations down to the farm, the port and the street: who sets the rules, who profits and who pays."
 
 h = open(TEMPLATE, encoding="utf-8").read()
 TV = "window.SHADOW_DATA = "
@@ -33,7 +33,7 @@ def cn(n, soft=False):
     raise AssertionError("country not in map: " + n)
 def iso(n): return CTY[cn(n)]["iso"]
 
-# ---------------------------------------------------------------- the companion map's dataset
+# ---------------------------------------------------------------- the compiled dataset: index scores, groups, routes and cases
 CAP = json.load(open(DATA + "capture.json"))
 ROWS = CAP["rows"]; assert len(ROWS) == 193
 miss = [n for n in ROWS if not cn(n, True)]
@@ -42,9 +42,8 @@ OCI = "Global Initiative Against Transnational Organized Crime, Global Organized
 def ser(key, rnd=2): return {iso(n): [round(v[key], rnd), 2025] for n, v in ROWS.items() if cn(n, True) and CTY[cn(n)]["iso"] in CEN}
 SER = {}
 SER["sea"] = {"label": "Officials inside the state taking part in organised crime (state-embedded actors), score from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 7.5], "src": C.GITOC, "srcname": OCI, "v": ser("sea"), "none": "Not scored"}
-SER["exp"] = {"label": "Open state and large drug markets combined, score from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 7.5], "src": C.CAPTURE,
-              "srcname": "Drug Underworld Map: a figure calculated from the Global Organized Crime Index 2025 (the score for state-embedded actors combined with the scores for the cocaine, heroin, synthetic drug and cannabis markets); it is not a number the Index itself publishes",
-              "v": ser("exp"), "tip": {iso(n): "officials inside the state %s; largest drug market %s" % (format(v["sea"], ".1f"), format(v["drug"], ".1f")) for n, v in ROWS.items() if cn(n, True)}, "none": "Not scored"}
+for k2, lab2 in (("coc", "Cocaine trade"), ("her", "Heroin trade"), ("syn", "Synthetic drug trade"), ("can", "Cannabis trade")):
+    SER[k2] = {"label": lab2 + ": how large and harmful the illegal market is, score from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 7.5], "src": C.GITOC, "srcname": OCI, "v": ser(k2), "none": "Not scored"}
 SER["res"] = {"label": "Resilience to organised crime, score from 1 to 10 (higher is stronger)", "unit": "", "fmt": "d1", "breaks": [3.5, 5, 6.5], "src": C.GITOC, "srcname": OCI, "v": ser("res"), "none": "Not scored"}
 DP = {3: ["China", "Indonesia", "Iran", "Kuwait", "North Korea", "Saudi Arabia", "Singapore", "Vietnam"],
       2: ["Bahrain", "Bangladesh", "Egypt", "Iraq", "Lao PDR", "Libya", "Malaysia", "Pakistan", "Sri Lanka", "Sudan", "Thailand", "United Arab Emirates", "Yemen"],
@@ -76,9 +75,6 @@ for k, s in SER.items():
     for i2 in s["v"]: assert i2 in CEN, (k, i2)
 V = lambda k, n: SER[k]["v"][iso(n)][0]
 NHIGH = sum(1 for v in ROWS.values() if v["sea"] >= 7.5); assert NHIGH == 80
-top5 = sorted(ROWS, key=lambda k: -ROWS[k]["exp"])[:5]; assert top5 == ["Syria", "Iran", "Myanmar", "Lebanon", "Afghanistan"], top5
-top15 = sorted(ROWS, key=lambda k: -ROWS[k]["exp"])[:15]
-for n in ("Paraguay", "Venezuela", "Brazil", "Guinea-Bissau"): assert n in top15, n
 assert round(ROWS["Afghanistan"]["res"], 1) == 1.5 and round(ROWS["Myanmar"]["res"], 1) == 1.5 and round(ROWS["Korea, DPR"]["res"], 1) == 1.6
 lowres = sorted(ROWS, key=lambda k: ROWS[k]["res"])[:4]; print("lowest resilience", [(k, ROWS[k]["res"]) for k in lowres], "highest", sorted(ROWS, key=lambda k: -ROWS[k]["res"])[:4])
 
@@ -151,7 +147,7 @@ def add_cap(x, i, kind):
     role = x.get("rank") or x.get("role") or ""
     inside = (lab + ". " + SLAB[x["status"]] + ".") if not role else (clean(role[0].upper() + role[1:]) + ". " + SLAB[x["status"]] + ".")
     rid = "%s%03d" % (kind, i); EXI[rid] = len(EX); CAPNAME[name] = rid
-    EX.append({"id": rid, "n": name, "c": c, "lat": x["lat"], "lng": x["lng"], "y": x["y"], "status": x["status"], "d": d, "inside": inside, "cite": clean(x["cite"]) + ". Record from the Drug Underworld Map",
+    EX.append({"id": rid, "n": name, "c": c, "lat": x["lat"], "lng": x["lng"], "y": x["y"], "status": x["status"], "d": d, "inside": inside, "cite": clean(x["cite"]),
                "url": x.get("url") or C.CAPTURE, "org": None, "who": lab})
 for i, x in enumerate(CAP["cases"]): add_cap(x, i, "c")
 for i, x in enumerate(CAP["entities"]): add_cap(x, i, "e")
@@ -164,15 +160,24 @@ def resolve(e):
 
 # ---------------------------------------------------------------- the story
 PARTS = [
- {"t": "The Deal: A Banned Trade That Keeps Growing", "d": "The record after fifty years, where the money goes, how the banned list was drawn and why the ban is the source of the profit."},
- {"t": "The Top: Who Writes the World's Drug Rules", "d": "The three treaties and the Vienna bodies that run them, and the one government that enforces them on the rest."},
- {"t": "The State: Where the Trade Sits Inside Government", "d": "Every government scored, then the record by rank: presidents, ministers and anti-drug chiefs, police, judges, port workers and spies."},
- {"t": "The Companies: Banks, Launderers, Shippers and Legal Dealers", "d": "The banks that moved the money, the trades that wash it, the firms that supply chemicals and transport, and the licensed drug industry."},
- {"t": "The Trade: Who Runs It and the Roads It Takes", "d": "The kinds of criminal group, what happens when their bosses are removed, and the routes of each product."},
- {"t": "At Your Door: Who Pays", "d": "The prisoner, the dead, the farmer and the forest, and the bodies that are paid to fight the war."},
- {"t": "Why It Stays, and the Whole in One View", "d": "What each level would lose if it ended, the verdicts already given, what happened where something else was tried, and every level together."},
+ {"t": "The Whole Picture: The Market at a Glance", "d": "How many people use illegal drugs, how much is made, where the money is made and what it costs in health."},
+ {"t": "The World Level: The Rules and Their Enforcer", "d": "The three treaties, the bodies that run them, the medicines they were meant to supply, and the one government that enforces them abroad."},
+ {"t": "The National Level: What Governments Do", "d": "The range of national drug laws from execution to decriminalisation, the people who pass through courts and prisons, and officials inside the trade."},
+ {"t": "The Business Across Every Level", "d": "The four main products and their routes, the groups that run them, and the legal companies that clean the money and supply the trade."},
+ {"t": "The Local Level: Regions, Ports and Streets", "d": "The growing regions, the gateways the product passes through, laws that change inside a country, and the street where the costs fall."},
+ {"t": "Why It Lasts", "d": "What each level gains from the present system, what has happened where governments tried something else, and every level in one view."},
 ]
-FLOWS = story_a.FLOWS + story_b.FLOWS + story_c.FLOWS
+FLOWS = story.FLOWS
+# figures written into the story text, counted from the data so the text and the map cannot disagree
+CASES_ON = [x for x in CAP["cases"] if cn(x["c"], True)]; FIRMS_ON = [x for x in CAP["entities"] if cn(x["c"], True)]
+BK = collections.Counter(x.get("bk") for x in CASES_ON)
+COUNTS = {"ncase": len(EX) - NCUR, "noff": len(CASES_ON), "noffc": len({cn(x["c"]) for x in CASES_ON}), "nfirm": len(FIRMS_ON), "nfirmc": len({cn(x["c"]) for x in FIRMS_ON}),
+          "b_exec": BK["exec"], "b_cabinet": BK["cabinet"], "b_court": BK["court"], "b_elected": BK["elected"], "b_enforce": BK["enforce"], "ndots": format(len(CAP["groups"]), ",")}
+assert COUNTS["noff"] + COUNTS["nfirm"] == COUNTS["ncase"], COUNTS
+print("counts written into the story:", COUNTS)
+for f in FLOWS:
+    for st in f["steps"]:
+        if "%(" in st["t"]: st["t"] = st["t"] % COUNTS
 NOTE_W = "This slide shades no country, because it explains a rule that applies everywhere. The numbers are a worked example made to show the rule; they describe no real person, port or group."
 DOT_NOTE = " The small dots are named criminal groups and the thin lines are trafficking routes; both can be switched off in the key."
 nslides = nreg = nwork = ndata = 0
@@ -224,7 +229,7 @@ assert not (set(SER) - used_ser)
 MYTEXT = " ".join([f["sum"] + " " + f["bridge"] + " " + f["rec"] + " " + f["kick"] + " " + f["title"] + " " + " ".join(s["t"] + " " + s["cap"] + " " + (s["m"] or "") for s in f["steps"]) for f in FLOWS]
                   + [e["html"] + " " + e["kick"] + " " + e["title"] for e in ES.ESSAYS] + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX[:NCUR]] + [p["d"] for p in PLAYERS] + list(RC.GLOSS.values()) + [p["t"] + " " + p["d"] for p in PARTS])
 PLAIN = re.sub(r"<[^>]+>", " ", MYTEXT).replace('"Of course we did."', "").replace("'Of Course We Did'", "")
-for bad in ["middlem", " dearer", " dear ", "spiral", " I ", " my ", " our ", " we ", " We ", " Our ", "—", "Welcome to Your Galaxy", "genuinely", "straightforward", "delve", "tapestry", "landscape", "crucial", "testament", "It's worth noting",
+for bad in ["Drug Underworld", "companion", "0.2 per cent", "Opium War", "Ehrlichman", "Central Intelligence", "CIA", "Regional Example", "middlem", " dearer", " dear ", "spiral", " I ", " my ", " our ", " we ", " We ", " Our ", "—", "Welcome to Your Galaxy", "genuinely", "straightforward", "delve", "tapestry", "landscape", "crucial", "testament", "It's worth noting",
             "not just", "Not just", "isn't just", "more than just", " realm", "navigate", "underscore", "pivotal", " coins", "shadow bank", "$"]:
     assert bad not in PLAIN, "banned: " + bad + " | " + PLAIN[max(0, PLAIN.index(bad) - 80):PLAIN.index(bad) + 80]
 for m in re.finditer(r"\b[Hh]e\b|\b[Hh]is\b|\b[Hh]im\b", PLAIN): pass
@@ -241,24 +246,20 @@ pct = lambda x, n: "%d per cent" % round(100.0 * x / n)
 excty = {e["c"] for e in EX}
 high = [n for n, v in ROWS.items() if v["sea"] >= 7.5 and cn(n, True)]
 high_with = [n for n in high if cn(n) in excty]
-top15_with = [n for n in top15 if cn(n, True) and cn(n) in excty]
 NOFF = sum(1 for e in EX if e["id"][0] == "c" and e["id"][1:].isdigit()); NFIRM = sum(1 for e in EX if e["id"][0] == "e" and e["id"][1:].isdigit())
-print("official records", NOFF, "company records", NFIRM, "high-score countries with a record", len(high_with), "of", len(high), "| top15 with record", len(top15_with))
-PARTDESC = ["Part 1 sets out the record after fifty years of prohibition, how the list of banned drugs was drawn and why the ban is the source of the trade's profit.",
-            "Part 2 starts at the top: the three drug treaties, the bodies in Vienna that run them, and the government that enforces them on other countries.",
-            "Part 3 goes inside the state. It scores every government and then follows the court record down by rank, from presidents to port workers, and adds the intelligence services.",
-            "Part 4 turns to the legal economy: the banks that moved the money, the trades that wash it, the chemical and shipping firms, and the licensed drug industry.",
-            "Part 5 describes the criminal groups and the routes of each product.",
-            "Part 6 comes down to the people who pay: the prisoner, the dead, the farmer and the forest. It ends with the bodies that are paid to fight the war.",
-            "Part 7 explains why the system has lasted, and closes by putting every level in one view."]
+print("official records", NOFF, "company records", NFIRM, "high-score countries with a record", len(high_with), "of", len(high))
+PARTDESC = ["Part 1 gives the whole picture: how many people use illegal drugs, how much is made, where the money is made and what it costs in health.",
+            "Part 2 is the world level: the three drug treaties, the bodies that run them, the medicines they were meant to supply and the one government that enforces them abroad.",
+            "Part 3 is the national level: the range of national drug laws, the people who pass through courts and prisons, and how far officials inside the state take part in the trade.",
+            "Part 4 follows the business across every level: the four main products and their routes, the groups that run them, and the legal companies that clean the money and supply the trade.",
+            "Part 5 is the local level: the growing regions, the ports and border crossings, laws that change inside one country, and the street.",
+            "Part 6 asks why the system lasts, sets out what has happened where governments tried something else, and puts every level in one view."]
 ABOUT = """
 <h2>About This Map</h2>
 
-<p class="big">Drugs are banned in almost every country, and the drug trade is larger than it has ever been. This map shows where that trade meets governments, banks and companies: who writes the rules, who is paid, who is punished and why the arrangement has lasted.</p>
+<p class="big">About one adult in sixteen used an illegal drug in 2024, and the trade that supplies them is larger than it has ever been. This map explains how that trade works across the whole world: who sets the rules, who profits and who pays.</p>
 
-<p>It is written for a reader who has never been taught any of this. The story runs from the top down. It begins with the bodies that write the world's drug rules, moves to the government that enforces them, then to presidents, ministers, police and judges, then to banks and companies, then to the criminal groups and their routes, and arrives at the prisoner, the farmer and the person who dies. Each level is presented as a result of the one above it. Terms are explained where they first appear.</p>
-
-<p>The map is a companion to the <a href="%(cap)s" target="_blank" rel="noopener">Drug Underworld Map</a>, which holds the full scored dataset and a live news feed. This map tells the story that the dataset supports. It gives no medical or legal advice.</p>
+<p>It is written for a reader who is new to the subject. The story runs from the top down. It starts with the market as a whole, then the treaties and bodies that set the rules for every country, then what national governments do with those rules, then the business that runs across all of those levels, and finally the growing regions, ports and streets where the system meets people. The same three questions are asked at every level. Terms are explained where they first appear. The map gives no medical or legal advice.</p>
 
 
 <h3>One Story in %(nparts)d Parts</h3>
@@ -267,9 +268,9 @@ ABOUT = """
 
 <p>To follow the story in order, press Play the story. You can also pick any chapter from the list on the left. Each chapter opens with a box holding a one-line recap of the chapter before and the new chapter's introduction. The box fades as the slides begin, and each slide's text appears in the panel on the right.</p>
 
-<p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Pressing <i>On the map</i> at the top of a slide leaves only the note saying what the map is drawing, and <i>Show the slide text</i> brings the text back. Words with a dotted underline are defined when you hover over them. Any box can be closed with its ×.</p>
+<p>The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Pressing <i>On the map</i> at the top of a slide leaves only the note saying what the map is drawing, and <i>Show the slide text</i> brings the text back. Words with a dotted underline are defined when you hover over them. Any box can be closed with its \u00d7.</p>
 
-<p>Slides marked <i>Regional Example</i> show one country's case of a wider pattern. There are %(nreg)d of them. Slides that compare countries shade every country the source reports on, in the bands shown in the key, and hovering over a country gives its figure.</p>
+<p>Slides that compare countries shade every country the source reports on, in the bands shown in the key, and hovering over a country gives its figure.</p>
 
 
 <h3>Hearing the Story Read Aloud</h3>
@@ -279,23 +280,23 @@ ABOUT = """
 
 <h3>What Is Drawn on Each Slide, and Why</h3>
 
-<p>Every slide has a note headed <i>On the map</i>. It says which countries, organisations, lines and points are drawn and why. A slide draws only what its own text or source names. Where a source gives a figure for every country it covers, every one of them is shaded. Where a slide explains a general rule with a worked example, nothing is shaded and the note says so. The organisations a slide names are ringed. Lines are not drawn across the Pacific edge of the map.</p>
+<p>Every slide has a note headed <i>On the map</i>. It says which countries, organisations, lines and points are drawn and why. A slide draws only what its own text or source names. Where a source gives a figure for every country it covers, every one of them is shaded. The organisations a slide names are ringed. Lines are not drawn across the Pacific edge of the map.</p>
 
 
 <h3>The Points: Four Layers</h3>
 
-<p><b>The directory</b> has %(npl)d organisations with descriptions: the United Nations bodies that run the drug treaties, the agencies and courts that enforce drug law across borders, the banks and companies the story examines, the largest criminal organisations, the main ports, and the researchers and auditors whose findings are cited. Being in the directory means an organisation is a significant part of the system or of the record about it.</p>
+<p><b>The directory</b> has %(npl)d organisations with descriptions: the United Nations bodies that run the drug treaties, the international bodies for policing and money laundering, the agencies and courts that enforce drug law across borders, the banks and companies the story examines, the largest criminal organisations, the main ports, and the researchers and monitors whose findings are cited.</p>
 
-<p><b>The diamonds</b> are the %(nex)d documented records, each at the place it concerns. %(ncur)d were written for this story and each carries a link to its source. The other %(ncap)d come from the Drug Underworld Map: %(noff)d cases against public officials and %(nfirm)d against companies. Each of those is a conviction, an indictment, a sanctions listing, a settlement, an official inquiry or, where marked, an allegation that was not proved.</p>
+<p><b>The diamonds</b> are the %(nex)d documented records, each at the place it concerns. %(ncur)d were written for this story and each carries a link to its source. The other %(ncap)d are cases against public officials (%(noff)d) and against companies (%(nfirm)d). Each of those is a conviction, an indictment, a sanctions listing, a settlement, an official inquiry or, where marked, an allegation that was not proved.</p>
 
-<p><b>The small dots</b> are %(ndots)s criminal groups, cells and factions named in official and research reports, and <b>the thin lines</b> are %(nroutes)d trafficking routes. Both come from the Drug Underworld Map. They are shown from the start and can be switched off in the key. A dot records that a group has been named at that place. It is not evidence about any person.</p>
+<p><b>The small dots</b> are %(ndots)s criminal groups, cells and factions named in official and research reports, and <b>the thin lines</b> are %(nroutes)d trafficking routes. They are shown from the start and can be switched off in the key. A dot records that a group has been named at that place. It is not evidence about any person.</p>
 
-<p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d bodies of the closing slide. Place names are switched on and off in the basemap box on the right, below the choice of basemap and of globe or flat map.</p>
+<p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d with the most weight. Place names are switched on and off in the basemap box on the right, below the choice of basemap and of globe or flat map.</p>
 
 
 <h3>The Index, the Story and the Reference Library</h3>
 
-<p>The Index sits below the search box. It lists every organisation in the directory, every country named in the story and every documented record, in alphabetical order. Beneath it is the story, chapter by chapter. The Reference Library of %(ness)d long essays has its own box at the lower left of the screen. The essays are not a second telling of the story. Each takes one of the main criticisms made of the drug war, such as punishment by rank, the protection of banks, the role of intelligence services or the drugs that stayed legal, and gathers the case for it from across the chapters, with the reply usually made to it. The last essay sets out the defence of prohibition.</p>
+<p>The Index sits below the search box. It lists every organisation in the directory, every country named in the story and every documented record, in alphabetical order. Beneath it is the story, chapter by chapter. The Reference Library of %(ness)d long essays has its own box at the lower left of the screen. The essays are not a second telling of the story. Each takes one of the main criticisms made of world drug policy, such as punishment by rank, the protection of banks, the lack of pain medicines or the rise of laboratory drugs, and gathers the case for it from across the chapters, with the reply usually made to it. The last essay sets out the defence of prohibition.</p>
 
 
 <h3>How to Read It</h3>
@@ -305,12 +306,12 @@ ABOUT = """
 <p>Each documented record opens with one line on what it shows, then the detail, then its source. A record marked as an indictment, an investigation or an allegation is not a finding of guilt.</p>
 
 <p class="mute">The Method section explains how slides are sourced, where the data comes from, how much of the subject is mapped and what is not covered.</p>
-""" % {"cap": C.CAPTURE, "nparts": len(PARTS), "nch": len(FLOWS), "nsl": nslides, "parts": " ".join(PARTDESC), "nreg": nreg, "npl": len(PLAYERS), "nex": len(EX), "ncur": NCUR, "ncap": len(EX) - NCUR, "noff": NOFF, "nfirm": NFIRM,
+""" % {"nparts": len(PARTS), "nch": len(FLOWS), "nsl": nslides, "parts": " ".join(PARTDESC), "npl": len(PLAYERS), "nex": len(EX), "ncur": NCUR, "ncap": len(EX) - NCUR, "noff": NOFF, "nfirm": NFIRM,
        "ndots": format(len(DOTS), ","), "nroutes": len(CAP["routes"]), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS)}
 
 rows_type = "".join("<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (H.escape(t[1]), bytype[t[0]], toptype[t[0]]) for t in TYPES)
 rows_reg = "".join("<tr><td>%s</td><td>%d</td><td>%d (%s)</td></tr>" % (REGNAME[k], byreg.get(k, 0), exreg.get(k, 0), pct(exreg.get(k, 0), len(EX))) for k in [r["k"] for r in REG] if byreg.get(k, 0) or exreg.get(k, 0))
-SERLIST = [("sea", ""), ("exp", "a calculation, not a published score"), ("res", ""), ("dp", "a list in four classes, not a measurement"), ("maj", "a list in two classes")]
+SERLIST = [("coc", ""), ("her", ""), ("syn", ""), ("can", ""), ("sea", ""), ("res", ""), ("dp", "a list in four classes, not a measurement"), ("maj", "a list in two classes")]
 li_ser = "".join("<li><b>%s</b> (%s): %d countries and territories%s.</li>" % (H.escape(SER[k]["label"]), H.escape(SER[k]["srcname"]), len(SER[k]["v"]), ("; " + t) if t else "") for k, t in SERLIST)
 METHOD = """
 <h2>What the Map Shows</h2>
@@ -320,20 +321,18 @@ METHOD = """
 
 <h2>What Counts as a Chapter</h2>
 
-<p>Each chapter covers one level of the system or one consequence of it. The order runs from the top down: the treaties and the bodies that run them, the enforcing government, the state by rank, the banks and companies, the criminal groups and routes, the people who pay, and the reasons the system has lasted.</p>
+<p>Each chapter covers one level of the system or one part of the business that crosses the levels. The order runs from the top down: the market as a whole; the world level of treaties, treaty bodies and the enforcing government; the national level of laws, courts, prisons and officials; the business of products, groups, money and legal suppliers; the local level of growing regions, gateways, state laws and the street; and the reasons the system has lasted.</p>
 
 
 <h2>How Slides Are Sourced</h2>
 
-<p>Every slide that states a measured fact names a source, linked beneath it, and each chapter lists further reading. Official publications are used wherever they exist: the United Nations Office on Drugs and Crime's World Drug Report 2026 and its 2011 study of illicit financial flows; the World Health Organization; the United States Department of Justice, Treasury, White House, Centers for Disease Control and Prevention, Federal Bureau of Investigation, National Institutes of Health and Special Inspector General for Afghanistan Reconstruction; a staff report of the United States House of Representatives; the International Criminal Court; and Europol. Research bodies are used for what governments do not publish: the Global Initiative Against Transnational Organized Crime, Harm Reduction International, Penal Reform International, the American Civil Liberties Union, the Institute for Justice, the Council on Foreign Relations and one paper in Environmental Research Letters. News reports are used for events of 2025 and 2026 and for interviews: the Associated Press through PBS, NPR, JURIST, the Guardian and Observer, and Harper's Magazine.</p>
+<p>Every slide that states a measured fact names a source, linked beneath it, and each chapter lists further reading. Official publications are used wherever they exist: the United Nations Office on Drugs and Crime's World Drug Report 2026 (its highlights, key findings and data pages) and its 2011 estimate of the value of cocaine; the International Narcotics Control Board; the World Health Organization; the United States Department of Justice, Treasury, White House, Centers for Disease Control and Prevention and Federal Bureau of Investigation; a staff report of the United States House of Representatives; and Europol. Research bodies are used for what governments do not publish: the Global Initiative Against Transnational Organized Crime, Harm Reduction International, Global Financial Integrity, Penal Reform International, the International Drug Policy Consortium and its partners, the Institute for Justice, the Council on Foreign Relations, the Transform Drug Policy Foundation, USAFacts, the 2018 atlas of illicit flows by Interpol and two research institutes, and one paper in Environmental Research Letters. News reports are used for events of 2025 and 2026: UN News, Al Jazeera, the Associated Press through PBS, NPR and JURIST.</p>
 
-<p><b>Records from the companion map.</b> %(ncap)d of the documented records are taken as they stand from the Drug Underworld Map, with their citations. Slides that rest on them link to that map. Where one of those records names a person who was indicted, investigated or sanctioned and not convicted, the record says so.</p>
+<p><b>The case records.</b> The %(ncap)d records of cases against officials and companies, and the groups and routes, come from a dataset compiled from court records, sanctions lists, official inquiries and research reports; it is the same dataset that underlies the Drug Underworld Map on this site. Each record keeps its own citation. Four records in that dataset had lost a dollar figure. One was restored from the court judgment and the other three were reworded without the figure. Where a record names a person who was indicted, investigated or sanctioned and not convicted, the record says so.</p>
 
-<p><b>Worked examples.</b> %(nwork)d slide explains an idea with invented round numbers. It is marked in its <i>On the map</i> note, shades no country and describes no real person or group.</p>
+<p><b>Statements of common knowledge.</b> Some background is stated without a link because it is a matter of public record: the dates, parties and schedules of the three drug treaties and the size of the Commission and the Board; the American certification law of 1986, the Kingpin Act of 1999 and the number of Drug Enforcement Administration offices found by its 2023 review; the strength of fentanyl compared with heroin; the cannabis law of the Australian Capital Territory and Uruguay's system of licensed pharmacies and clubs; the rise of American overdose deaths with prescription painkillers from the late 1990s and the settlements paid by drug distributors; aerial spraying in Colombia from 1994 to 2015; the reversal of decriminalisation in Oregon in 2024; and the investments by Altria and Constellation Brands in Canadian cannabis growers. Readers who rely on any of these should check them.</p>
 
-<p><b>Statements of common knowledge.</b> Some background is stated without a link because it is a matter of public record: the dates and terms of the Opium Wars; the early opium laws of San Francisco, Canada and Queensland and Bayer's sale of heroin; the dates, parties and schedules of the three drug treaties and the size of the Commission and the Board; the legal status of cannabis in Uruguay, Canada, Germany and American states; the American certification law of 1986, the Kingpin Act of 1999 and the number of Drug Enforcement Administration offices found by its 2023 review; the trials of Manuel Noriega, Desi Bouterse and Genaro García Luna; the work of Alfred McCoy on Marseille and Laos and the New York Times report of 2009 on Ahmed Wali Karzai; the tobacco death figure of the World Health Organization; the opioid settlements of 2022 and 2025; the American sentencing laws of 1986 and 2010 and Singapore's drug law; the death tolls reported for Mexico, the Philippines, Thailand and Bangladesh; the history of aerial spraying in Colombia; the transfer of military equipment to American police; the capture and plea of Ismael Zambada; Ecuador's declaration of January 2024; and the investments by Altria and Constellation Brands. Readers who rely on any of these should check them.</p>
-
-<p><b>Disputed matters.</b> The account of the 1994 Ehrlichman interview is disputed by his family. The claim by a former head of the United Nations drug office about drug money and banks in 2008 was rejected by the banking industry and named no bank. The Central Intelligence Agency denies that it trafficked drugs as an institution; the story states what American official inquiries found and says where wider claims were not proved. Gustavo Petro denies the grounds of the sanctions placed on him. Nicolás Maduro has pleaded not guilty and has not been tried.</p>
+<p><b>Disputed matters.</b> Nicolás Maduro has pleaded not guilty and has not been tried. The American military has not shown evidence that the boats it destroyed carried drugs. The country scores come from expert opinion and are not proof against any person.</p>
 
 
 <h2>The Country Data</h2>
@@ -342,12 +341,12 @@ METHOD = """
 
 <ul>%(li_ser)s</ul>
 
-<p>The three scores come from an index built on expert assessment. They are informed judgments, not counts, and the index was assessed for 2024, so it predates the fall of the Syrian government in December of that year.</p>
+<p>The six scores come from an index built on expert assessment. They are informed judgments, not counts. The four market scores measure how large and harmful each illegal market is in a country, whether the country grows, makes, carries or buys the drug. The index was assessed for 2024, so it predates the fall of the Syrian government in December of that year.</p>
 
 
 <h2>The Groups and Routes</h2>
 
-<p>The %(ndots)s dots and %(nroutes)d routes are those of the Drug Underworld Map, which compiled them from official and research reporting and placed each group at the town or district most associated with it. They are a description of where the trade has been reported. They take no part in the country scores, and the presence of a group in a place is not evidence that any official or company there is involved.</p>
+<p>The %(ndots)s dots and %(nroutes)d routes were compiled from official and research reporting, with each group placed at the town or district most associated with it. They describe where the trade has been reported. They take no part in the country scores, and the presence of a group in a place is not evidence that any official or company there is involved.</p>
 
 
 <h2>How Much of the Subject Is Mapped</h2>
@@ -357,32 +356,30 @@ METHOD = """
 %(rows_type)s
 </table>
 
-<p><b>What can be measured.</b> All three bodies that run the drug treaties are in the directory, with the two international bodies for money laundering and police cooperation. All 193 member states of the United Nations are scored. Of the %(nhigh)d countries scoring 7.5 or more for officials inside organised crime, %(nhw)d (%(phw)s) have at least one documented record on the map. Of the fifteen countries with the highest combined score, %(n15)d have one.</p>
+<p><b>What can be measured.</b> All four bodies that run the drug treaties are in the directory, with the international bodies for money laundering and police cooperation. All 193 member states of the United Nations are scored on each of the four drug markets. Of the %(nhigh)d countries scoring 7.5 or more for officials inside organised crime, %(nhw)d (%(phw)s) have at least one documented record on the map.</p>
 
 <table class="cov">
 <tr><th>Region</th><th>Bodies in the directory</th><th>Documented records</th></tr>
 %(rows_reg)s
 </table>
 
-<p><b>What cannot.</b> There is no register of corrupted officials or of banks that handle drug money, so no percentage can be given for the share of them that is mapped. A case exists only where a prosecutor was free to bring it or where the United States chose to, and the United Nations estimates that about 0.2 per cent of laundered money is seized. The records are therefore a small and uneven sample, weighted towards countries with independent courts and towards targets of American enforcement. The directory names the criminal organisations the story discusses, not the largest by any agreed measure, because none exists.</p>
+<p><b>What cannot.</b> There is no register of corrupted officials or of banks that handle drug money, so no percentage can be given for the share of them that is mapped. A case exists only where a prosecutor was free to bring it or where the United States chose to. The records are therefore a small and uneven sample, weighted towards countries with independent courts and towards targets of American enforcement. The directory names the criminal organisations the story discusses, not the largest by any agreed measure, because none exists.</p>
 
 
 <h2>What Is Not Covered</h2>
 
 <table class="cov">
 <tr><th>Subject and what the story covers</th><th>Depth</th></tr>
-<tr><td><b>The rules and who enforces them</b><div class="mute">The three treaties, the Vienna bodies, their funding and votes, the American list, sanctions, courts and strikes. Missing: the European Union's and China's own enforcement abroad, regional bodies in Africa, Asia and the Americas, and the history of the treaties before 1961.</div></td><td>Full for a first reader</td></tr>
-<tr><td><b>The trade inside the state</b><div class="mute">Scores for every country and the court record by rank, with regional examples from Honduras, Guinea-Bissau, Syria, Mexico, Belgium and the Netherlands, Panama and Afghanistan. Missing: most countries' cases are on the map as records and are not told in the story.</div></td><td>Moderate</td></tr>
-<tr><td><b>Banks and companies</b><div class="mute">Three bank cases, underground banking, casinos, gold, company agents, chemical suppliers, one shipping case, one food company and the American opioid industry. Missing: the full list of bank cases, encrypted-phone companies, online drug markets and the legal cannabis industry in detail.</div></td><td>Moderate</td></tr>
-<tr><td><b>The criminal groups and routes</b><div class="mute">Kinds of group, the effect of removing leaders in Mexico and the main routes of four products. Missing: the internal workings of any group, the cannabis trade, and retail selling.</div></td><td>Partial</td></tr>
-<tr><td><b>Who pays</b><div class="mute">Prison numbers, American arrests and sentencing, executions, killings in Mexico and the Philippines, overdoses, farmers, spraying and forest loss, forfeiture and budgets. Missing: treatment and health services, HIV and hepatitis, children, country-by-country prison data and the experience of people who use drugs.</div></td><td>Partial; much of it United States</td></tr>
-<tr><td><b>Alternatives</b><div class="mute">Portugal, Oregon, legal cannabis and the arguments for prohibition. Missing: any proposal for reform. The map describes the system as it is.</div></td><td>Brief</td></tr>
+<tr><td><b>The world level</b><div class="mute">The three treaties, the bodies that run them, their funding and votes, access to controlled medicines, and American enforcement abroad. Missing: the European Union's and China's own enforcement abroad, regional bodies in Africa, Asia and the Americas, and the history before 1961.</div></td><td>Full for a first reader</td></tr>
+<tr><td><b>The national level</b><div class="mute">The range of national laws, the death penalty, numbers arrested, convicted and imprisoned, and officials inside the trade. Missing: the law of each country, and prison figures country by country.</div></td><td>Moderate</td></tr>
+<tr><td><b>The business</b><div class="mute">Four products and their routes, kinds of group, conflict funding, laundering, bank cases, chemical, shipping and drug companies. Missing: online drug markets, encrypted phones, retail prices and the internal workings of any group.</div></td><td>Moderate</td></tr>
+<tr><td><b>The local level</b><div class="mute">Growing regions, forest loss, ports and border crossings, laws that differ inside a country, street enforcement, the strength of the supply and harm reduction services. Missing: treatment systems in detail, children and young people, and the experience of people who use drugs in their own words.</div></td><td>Partial</td></tr>
+<tr><td><b>Alternatives</b><div class="mute">Portugal, Oregon, Uruguay, Canada and the Afghan ban, and the arguments for prohibition. Missing: detailed proposals for reform. The map describes the system as it is.</div></td><td>Brief</td></tr>
 </table>
 
-<p>Most of the measured examples are from the United States, because its courts, auditors and agencies publish the most. That reflects where records are open, not where the trade's hold is greatest.</p>
-""" % {"built": BUILT, "nwork": nwork, "ndata": ndata, "li_ser": li_ser, "rows_type": rows_type, "rows_reg": rows_reg, "ncap": len(EX) - NCUR, "ndots": format(len(DOTS), ","), "nroutes": len(CAP["routes"]),
-       "nhigh": len(high), "nhw": len(high_with), "phw": pct(len(high_with), len(high)), "n15": len(top15_with)}
-assert nwork == 1
+<p>Many of the measured examples are from the United States, because its courts, auditors and agencies publish the most. That reflects where records are open, not where the trade is largest.</p>
+""" % {"built": BUILT, "ndata": ndata, "li_ser": li_ser, "rows_type": rows_type, "rows_reg": rows_reg, "ncap": len(EX) - NCUR, "ndots": format(len(DOTS), ","), "nroutes": len(CAP["routes"]),
+       "nhigh": len(high), "nhw": len(high_with), "phw": pct(len(high_with), len(high))}
 PAGES = re.sub(r"<[^>]+>", " ", ABOUT + METHOD)
 for bad in [" I ", " my ", " our ", " we ", "—", "wrote", "shadow bank"]: assert bad not in PAGES, bad
 
@@ -412,9 +409,9 @@ def centred(text, f, y, sp):
     w = sum(d.textlength(c, font=f) for c in text) + sp * (len(text) - 1); x = cx - w / 2
     assert w < (x1 - x0) - 10, (text, w)
     for c in text: d.text((x, y), c, font=f, fill=ink); x += d.textlength(c, font=f) + sp
-centred("THE PROTECTED", font(14), 1021, 0.9)
+centred("THE BANNED", font(14), 1021, 0.9)
 d.line([(cx - 52, 1052), (cx + 52, 1052)], fill=ink, width=2)
-centred("TRADE", font(21), 1061, 4.0)
+centred("MARKET", font(21), 1061, 3.0)
 buf = io.BytesIO(); img.save(buf, "WEBP", quality=90, method=6)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(HERE + "plate.webp", "wb").write(buf.getvalue())
@@ -441,7 +438,7 @@ rep("<h1>The Shadow Half</h1>", "<h1>" + TITLE + "</h1>")
 resub(r'<p class="lede">.*?</p>', '<p class="lede">' + LEDE + "</p>")
 resub(r'(?<=<div id="story" class="card scroll">).*?(?=</div>\s*<button id="storyClose")', ABOUT)
 resub(r'(?<=<div id="info" class="card scroll">).*?(?=</div>\s*<button id="infoClose")', METHOD)
-resub(r"/\* The Shadow Half:.*?\*/", "/* The Protected Trade: where the drug trade meets governments, banks and companies, from the treaty bodies down to the prisoner and the farmer.\n   Built on the shared story-map engine. The map is organised by flows: chapters that play as a story on the map.\n   Players sit at their head-office cities; the records are evidence inside the flows; the dots and thin lines are the groups and routes of the Drug Underworld Map. */")
+resub(r"/\* The Shadow Half:.*?\*/", "/* The Banned Market: illegal drugs worldwide, told from the top down, from the treaties to the farm, the port and the street.\n   Built on the shared story-map engine. The map is organised by flows: chapters that play as a story on the map.\n   Players sit at their head-office cities; the records are evidence inside the flows; the dots and thin lines are named criminal groups and trafficking routes. */")
 rep("const D = window.SHADOW_DATA;", "const D = window.DRUG_DATA;")
 rep('vote: "Public vote", official: "Official figures", study: "Research study" };',
     'vote: "Public vote", official: "Official figures", study: "Research study", convicted: "Conviction", indicted: "Indictment", designated: "Sanctions listing", investigation: "Investigation", acquitted: "Acquittal" };')
@@ -461,7 +458,7 @@ rep('vis("ba", !!S.ba || !!(STORY.f && TL.seg >= 0 && STORY.steps[TL.seg] && STO
 rep('vis("ba", !!S.ba || !!s.rings); if (map.getLayer("ba") && map.getLayer("pins")) map.moveLayer("ba", "pins");',
     '{ const on1 = !!s.rings || (!!S.ba && !s.data && !s.w); vis("ba", on1); vis("routes", on1); }')
 rep("""Number(p.c).toFixed(2) + ' trillion dollars held by financial firms that are not banks, end of 2025<br>Source: Financial Stability Board</span>'""",
-    """esc(p.d) + '<br>Named criminal group. Source: Drug Underworld Map</span>'""")
+    """esc(p.d) + '<br>Named criminal group, from official and research reports</span>'""")
 rep('function binOf(v, ser) { if (ser.cat) return v ? 3 : 0;', 'function binOf(v, ser) { if (ser.cat) return ser.cats.length > 2 ? Math.min(3, v) : (v ? 3 : 0);')
 rep("""style="background:' + binCol(i ? 3 : 0, ser) + '"></i>' + esc(c) + '</span>'""", """style="background:' + binCol(ser.cats.length > 2 ? i : (i ? 3 : 0), ser) + '"></i>' + esc(c) + '</span>'""")
 rep("""border:1px solid var(--line)"></i>No figure published</span></div>';""", """border:1px solid var(--line)"></i>' + esc(ser.none || "No figure published") + '</span></div>';""")
@@ -471,15 +468,18 @@ h = _re.sub(r"(\w+)\.cats\[(\w+(?:\[0\])?) \? 1 : 0\]", lambda m: "%s.cats[%s.ca
 rep("""'</div></td><td>' + esc(fmtv(v[0], s)) + '</td></tr>'""", """'</div></td><td>' + esc(s.cat ? s.cats[s.cats.length > 2 ? v[0] : (v[0] ? 1 : 0)] : fmtv(v[0], s)) + '</td></tr>'""")
 rep("Where the money outside banks sits <span", "Named criminal groups, and trafficking routes <span")
 rep("Each ring is a country or territory in the yearly count made by the Financial Stability Board, sized by the assets that financial firms other than banks held there at the end of 2025. Hover for the figure.",
-    "Each small dot is a criminal group, cell or faction named in official or research reports, at the place most associated with it. The thin lines are trafficking routes. Both come from the Drug Underworld Map. Hover over a dot for its name.")
+    "Each small dot is a criminal group, cell or faction named in official or research reports, at the place most associated with it. The thin lines are trafficking routes. Hover over a dot for its name.")
 rep("The largest bodies in shadow banking and its oversight, and the auditors and researchers the story rests on, each in its head-office city.",
     "The bodies that write and enforce the drug rules of the world, the banks, companies and criminal organisations the story examines, and the researchers it rests on, each at its head office or home ground.")
 rep("The bodies that write the rules, the national regulators with the most power, the regulators of the three main fund addresses, the largest managers and the largest bank.",
     "The treaty bodies, the enforcing agencies and courts, and the largest bank, company and criminal organisations at each level of the story.")
 rep("Ticked, the map hides the smaller bodies, such as a single agency, a mid-sized firm or a research group, and leaves every large one.", "Ticked, the map hides the smaller bodies, such as a single distributor, a second-rank port or a campaign group, and leaves every large one.")
-rep("Each essay takes one of the main criticisms made of shadow banking", "Each essay takes one of the main criticisms made of the drug war")
+rep("Each essay takes one of the main criticisms made of shadow banking", "Each essay takes one of the main criticisms made of world drug policy")
+rep("if (s.p && !s.w && !s.data && !s.net && !s.pins.length &&", "if (s.p && !s.w && !s.data && !s.net && !s.pins.length && s.z >= 1.5 && !Object.keys(s.add || {}).length &&")
+rep('map.getSource("pulse").setData(FC(s.data || s.net || s.w || !atPlace ? [] : [ptF(s.ll)]));', 'map.getSource("pulse").setData(FC(s.data || s.net || s.w || !atPlace || s.z < 1.5 || Object.keys(s.add || {}).length ? [] : [ptF(s.ll)]));')
+rep("  let xs = [s.ll[0]], ys = [s.ll[1]];\n  s.arcs.forEach", "  if (s.z < 1.5 && !s.pins.length && !s.arcs.length) { moveCam({ center: s.ll, zoom: startZoom(), padding: pad(), duration: ms }); return; }\n  let xs = [s.ll[0]], ys = [s.ll[1]];\n  s.arcs.forEach")
 rep("""One story in ' + PARTS.length + ' parts. It starts with what a shadow bank is, then works from the bodies that write the rules down through the owners, the fund addresses and the banks to the lender at your door, and ends with the failures and who paid for them. Click a chapter to start there.""",
-    """One story in ' + PARTS.length + ' parts. It starts with the record of fifty years of prohibition, then works from the bodies that write the rules down through presidents, police, banks and companies to the prisoner and the farmer, and ends with why the system lasts. Click a chapter to start there.""")
+    """One story in ' + PARTS.length + ' parts. It starts with the market as a whole, then works down from the treaties that set the rules for every country, through national governments and the business that crosses every level, to the growing regions, ports and streets, and ends with why the system lasts. Click a chapter to start there.""")
 rep("""Reference Library: <span id="libN"></span> Essays""", """Reference Library: <span id="libN"></span> Long Essays""")
 outside = h[:h.index("window.DRUG_DATA")] + h[h.index("</script>", h.index("window.DRUG_DATA")):].split('window.PLATE_IMG')[0]
 left = collections.Counter(re.findall(r"[Ss]hadow [Bb]ank\w*|Shadow Half|SHADOW|nonbank|Financial Stability Board|trillion", outside))
