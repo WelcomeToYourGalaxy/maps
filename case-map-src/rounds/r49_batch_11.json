@@ -1,0 +1,1342 @@
+{
+ "round": "r49",
+ "rounds_covered": [
+  49,
+  50
+ ],
+ "batch": 11,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 11,
+ "leads": 12,
+ "countries": [
+  "Djibouti",
+  "Nepal",
+  "Peru",
+  "Philippines",
+  "Poland",
+  "Senegal",
+  "Tibet"
+ ],
+ "event_list": [
+  {
+   "event_key": "indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v",
+   "subtitle": "Louis Dreyfus Company’s involvement in illegal palm oil plantations",
+   "countries": [
+    "Peru"
+   ],
+   "year_filed": 2022,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v"
+   ],
+   "respondents": [
+    "Louis Dreyfus Company B.V."
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v",
+     "url": "https://oecdwatch.org/complaint/indigenous-leaders-of-aidesep-and-feconau-et-al-vs-louis-dreyfus-company-b-v/",
+     "title": "Indigenous leaders of AIDESEP and FECONAU et al. vs. Louis Dreyfus Company B.V",
+     "subtitle": "Louis Dreyfus Company’s involvement in illegal palm oil plantations",
+     "filed": "1 December 2022",
+     "countries": [
+      "Peru"
+     ],
+     "status": "Under review",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP Netherlands",
+     "allegations": "On 1 December 2022, indigenous leaders of AIDESEP and FECONAU, with support of a coalition of Peruvian and international NGOs (Forest Peoples Programme, Instituto de Defensa Legal, Instituto de Estudios Forestales y Ambientales – Kené, EIA – Environmental Investigation Agency, and the Center for Climate Crime Analysis) filed a complaint against Louis Dreyfus Company B.V., a major Dutch agricultural commodities trader, at NCP Netherlands.\nThe complainants allege that the company’s supplier – the Ocho Sur Group – operates on unlawfully appropriated lands in the Peruvian Amazon – lands that form part of the ancestral territory of the Indigenous Community of Santa Clara de Uchunya and the Shipibo-Konibo people. According to the complainants, the plantations operated by the Ocho Sur Group have led to of over 12,000 hectares of illegal deforestation in the Peruvian Amazon Rainforest and operate to this day without required environmental certifications.\nThe complaint claim that Louis Dreyfus Company has:\nFailed to conduct appropriate due diligence to identify, prevent and mitigate adverse impacts caused by its business relationship with the Ocho Sur Group\nContributed to the adverse environmental and human rights impact caused by the Ocho Sur Group in Peru\nBreached the OECD Guidelines in relation to disclosure, communication and consultation concerning the company’s misleading claims related to palm oil sustainability and its ‘green’ credentials\nThe complainants make several requests of the company, including acknowledgement of responsibility for the adverse impacts on the environment and the human rights of indigenous communities, its immediate halting of its contribution to these harms, and its exercise of leverage to prevent future impacts from its business relationship with Ocho Sur Group. Among other things, they seek public disclosure of the company’s due diligence processes and the removal of misleading information from the company’s website and reports in relation to its sustainability.",
+     "outcome": "On 4 September 2023, the Dutch NCP published its initial assessment accepting the complaint. Both parties have accepted the NCP’s offer of good offices.",
+     "defendant": "Louis Dreyfus Company B.V.",
+     "company_in_violation": "Louis Dreyfus Company B.V.",
+     "other_companies": [
+      "Ocho Sur Group"
+     ],
+     "complainants": [
+      "Asociación Interétnica de Desarrollo de la Selva Peruana (AIDESEP)",
+      "Center for Climate Crime Analysis",
+      "Environmental Investigation Agency",
+      "Federacíon de Comunidades Nativas del Ucayali y Afluentes (FECONAU)",
+      "Forest Peoples Programme",
+      "Instituto de Defensa Legal (IDL)​",
+      "Instituto de Estudios Forestales y Ambientales - Kené"
+     ],
+     "affected": [
+      "Communities",
+      "Indigenous",
+      "Other NCP's where the complaint was filed",
+      "NCP Peru"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "indigenous",
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 4 September 2023, the Dutch NCP published its initial assessment accepting the complaint."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Both parties have accepted the NCP’s offer of good offices."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 1 December 2022, indigenous leaders of AIDESEP and FECONAU, with support of a coalition of Peruvian and international NGOs (Forest Peoples Programme, Instituto de Defensa Legal, Instituto de Estudios Forestales y Ambientales – Kené, EIA – Environmental Investigation Agency, and the Center for Climate Crime Analysis) filed a complaint against Louis Dreyfus Company B.V., a major Dutch agricultural commodities trader, at NCP Netherlands."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants allege that the company’s supplier – the Ocho Sur Group – operates on unlawfully appropriated lands in the Peruvian Amazon – lands that form part of the ancestral territory of the Indigenous Community of Santa Clara de Uchunya and the Shipibo-Konibo people."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "quechua-indigenous-group-vs-marriott-international",
+   "subtitle": "Destruction of Quechua cultural sites in Peru by Marriott",
+   "countries": [
+    "Peru"
+   ],
+   "year_filed": 2018,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "quechua-indigenous-group-vs-marriott-international"
+   ],
+   "respondents": [
+    "Marriott International"
+   ],
+   "contact_points": [
+    "NCP Peru"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "quechua-indigenous-group-vs-marriott-international",
+     "url": "https://oecdwatch.org/complaint/quechua-indigenous-group-vs-marriott-international/",
+     "title": "Quechua indigenous group vs. Marriott International",
+     "subtitle": "Destruction of Quechua cultural sites in Peru by Marriott",
+     "filed": "14 December 2018",
+     "countries": [
+      "Peru"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Peru",
+     "allegations": "An\nindigenous\ngroup\nin\nPeru has filed the first ever\nQuechua\nlanguage compla\nin\nt to the Peruvian NCP aga\nin\nst\nMarriott\nInternational\nIn\nc. The compla\nin\nt alleges that\nMarriott\nInternational\nIn\nc. and its wholly-owned subsidiary Starwood Hotels & Resorts Worldwide LLC has destroyed an ancient\nIn\nca temple, exhumed human rema\nin\ns from an attached cemetery, and conducted unauthorized excavations\nin\nan archaeological site\nin\norder to build a hotel of the\nMarriott\nfamily of hotels. The compla\nin\nants request that\nMarriott\nwithdraw from the hotel project and return all\nIn\ncan artifacts removed dur\nin\ng the construction. The compla\nin\nants further ask for the reconstruction and restoration of the\nIn\nca site where the hotel is be\nin\ng built.\nIn\n2016 before the compla\nin\nt was filed, the Peruvian M\nin\nistry of Culture had already issued a stop order aga\nin\nst the project, stat\nin\ng that it, “after\nin\nspect\nin\ng the site multiple times, determ\nin\ned that the execution of civil works was caus\nin\ng serious harm to the archaeological site, which was registered as part of the Cultural Heritage of the Nation and Humanity.”",
+     "outcome": "On 18 February 2019, the Peruvian NCP admitted the complaint for consideration.\nIn October 2019 the Peruvian NCP issued an initial assessment rejecting the complaint on three primary grounds: lack of substantiation; existence of parallel proceedings, and failure to establish a link between the company and the impacts. The complainants feel the NCP concluded that the complainants could not claim on behalf of the Quechua people and that Marriott did not violate the Guidelines because the hotel never started operations. The complainants are deeply disappointed with the result because they feel:\na) The NCP has discriminated against them alleging that the Quechuas do not have a religious belief.\nb) The NCP has imposed on the complainants an impossible requirement: to submit documentary proof that they have received a power of attorney from the eight million people who form the Quechua nation.\nc) The NCP should have accepted the participation of the union Unite Here as co-complainant.\nd) The NCP is non-neutral, as the hotel exploration began under an investment promotion agreement signed between Proinversion (the pro-investment agency that fulfills the role of the NCP) and the developer (Inmobiliaria R&G) in 2014. In addition, the head of the NCP is a former employee of the bank which financed the project (Banco de Credito del Peru). Moreover, the father of the NCP head is a real estate consultant that at the time of the proceedings spoke to the press in favour of this hotel.",
+     "defendant": "Marriott International Inc.",
+     "company_in_violation": "Marriott International",
+     "other_companies": [
+      "Starwood Hotels & Resorts Worldwide, LLC"
+     ],
+     "complainants": [
+      "Quechua people"
+     ],
+     "affected": [
+      "Communities",
+      "Indigenous"
+     ],
+     "concluded": "15 October 2019",
+     "harm_flags": [
+      "indigenous",
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 18 February 2019, the Peruvian NCP admitted the complaint for consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In October 2019 the Peruvian NCP issued an initial assessment rejecting the complaint on three primary grounds: lack of substantiation; existence of parallel proceedings, and failure to establish a link between the company and the impacts."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The complainants feel the NCP concluded that the complainants could not claim on behalf of the Quechua people and that Marriott did not violate the Guidelines because the hotel never started operations."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants are deeply disappointed with the result because they feel: a) The NCP has discriminated against them alleging that the Quechuas do not have a religious belief. b) The NCP has imposed on the complainants an impossible requirement: to submit documentary proof that they have received a power of attorney from the eight million people who form the Quechua nation. c) The NCP should have accepted the participation of the union Unite Here as co-complainant. d) The NCP is non-neutral, as the hotel exploration began under an investment promotion agreement signed between Proinversion (the pro-investment agency that fulfills the role of the NCP) and the developer (Inmobiliaria R&G) in 2014."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In addition, the head of the NCP is a former employee of the bank which financed the project (Banco de Credito del Peru)."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The compla in t alleges that Marriott International In c. and its wholly-owned subsidiary Starwood Hotels & Resorts Worldwide LLC has destroyed an ancient In ca temple, exhumed human rema in s from an attached cemetery, and conducted unauthorized excavations in an archaeological site in order to build a hotel of the Marriott family of hotels."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cnv-international-et-al-vs-glencore-international-ag",
+   "subtitle": "Glencore’s links to violations of Peruvian employees’ labour and employment rights, including the right to form and join trade unions",
+   "countries": [
+    "Peru"
+   ],
+   "year_filed": 2023,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "cnv-international-et-al-vs-glencore-international-ag"
+   ],
+   "respondents": [
+    "Glencore International AG"
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "cnv-international-et-al-vs-glencore-international-ag",
+     "url": "https://oecdwatch.org/complaint/cnv-international-et-al-vs-glencore-international-ag/",
+     "title": "CNV International et al. vs. Glencore International AG",
+     "subtitle": "Glencore’s links to violations of Peruvian employees’ labour and employment rights, including the right to form and join trade unions",
+     "filed": "26 May 2023",
+     "countries": [
+      "Peru"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Switzerland",
+     "allegations": "On 26 May 2023, CNV International, SOLIFONDS (a foundation formed by unions and development organisations), the Swiss Trade Union Confederation, and Andaychagua Mining and Metal Workers Union of Volcan Compañía Minera filed a complaint against Glencore International AG to the Swiss NCP. The complaint alleges that Glencore, a Swiss-headquartered commodity trading and mining company, has not conducted adequate due diligence on its shareholding in Volcan Mining Company, a Peruvian mining company it controls, which is violating employees’ rights to negotiate their terms and conditions of employment and to form and join trade unions. Specifically, the Volcan Mining Company refuses to recognise the Andaychagua Union as a fundamental actor in collective bargaining processes, even though the Union is fully registered as a trade union organisation in Peru.",
+     "outcome": "On 20 February 2024, the Swiss NCP published its initial assessment accepting the complaint and offering the parties its good offices, which both accepted.\nOn 28 August 2024, the NCP published its final statement. In May 2024, the NCP was informed about Glencore having divested from Volcan and concluded that a basis for mediation no longer existed because the parties intended to negotiate a forward-looking solution to the issues raised in the complaint. The NCP recommended for Glencore to inform the new owner of Volcan’s shares about the recommendations in the OECD Guidelines on collective bargaining as well as the similar complaint pending (filed by a union) at the Peruvian NCP.",
+     "defendant": "Glencore International AG",
+     "company_in_violation": "Glencore International AG",
+     "other_companies": [
+      "Compañía Minera Volcan S.A.A."
+     ],
+     "complainants": [
+      "CNV International",
+      "SOLIFONDS",
+      "Swiss Trade Union Confederation",
+      "Union of Metallurgical Mining Workers of Andaychagua Volcan Mining Company and Specialized Companies, Contractors and Intermediaries"
+     ],
+     "affected": [
+      "Workers",
+      "Other NCP's where the complaint was filed",
+      "NCP Peru"
+     ],
+     "concluded": "28 August 2024",
+     "harm_flags": [
+      "labour",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2023,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 20 February 2024, the Swiss NCP published its initial assessment accepting the complaint and offering the parties its good offices, which both accepted."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 28 August 2024, the NCP published its final statement."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "In May 2024, the NCP was informed about Glencore having divested from Volcan and concluded that a basis for mediation no longer existed because the parties intended to negotiate a forward-looking solution to the issues raised in the complaint."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP recommended for Glencore to inform the new owner of Volcan’s shares about the recommendations in the OECD Guidelines on collective bargaining as well as the similar complaint pending (filed by a union) at the Peruvian NCP."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 26 May 2023, CNV International, SOLIFONDS (a foundation formed by unions and development organisations), the Swiss Trade Union Confederation, and Andaychagua Mining and Metal Workers Union of Volcan Compañía Minera filed a complaint against Glencore International AG to the Swiss NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that Glencore, a Swiss-headquartered commodity trading and mining company, has not conducted adequate due diligence on its shareholding in Volcan Mining Company, a Peruvian mining company it controls, which is violating employees’ rights to negotiate their terms and conditions of employment and to form and join trade unions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cgtp-et-al-vs-grupo-altas-cumbres",
+   "subtitle": "Banco del Trabajo’s labour rights abuses in Peru",
+   "countries": [
+    "Peru"
+   ],
+   "year_filed": 2007,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "cgtp-et-al-vs-grupo-altas-cumbres"
+   ],
+   "respondents": [
+    "Banco del Trabajo - Peru"
+   ],
+   "contact_points": [
+    "NCP Chile"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "cgtp-et-al-vs-grupo-altas-cumbres",
+     "url": "https://oecdwatch.org/complaint/cgtp-et-al-vs-grupo-altas-cumbres/",
+     "title": "CGTP et al vs. Grupo Altas Cumbres",
+     "subtitle": "Banco del Trabajo’s labour rights abuses in Peru",
+     "filed": "25 April 2007",
+     "countries": [
+      "Peru"
+     ],
+     "status": "No resolution",
+     "sector": "Financial",
+     "ncp": "NCP Chile",
+     "allegations": "CGTP\n’s complaint accuses Banco del Trabajo, owned by Chilean life insurance company The Atlas\nCumbres\nGroup, of labour and human rights violations in Peru. Specific\nal\nly, Banco del Trabajo’s anti-union practices have infringed on the rights of labour leaders to collectively negotiate improvements in working conditions. The complaint\nal\nso accuses the company of requiring workers to achieve unattainable levels of production.\nIn February 2007\nCGTP\nal\nso submitted a complaint to the Internation\nal\nLabour Organization (ILO) against the Government of Peru.",
+     "outcome": "The Chilean NCP notified the complainants that it had accepted the complaint as a specific instance. However, after informing the company about the complaint, the NCP informed the complainants that the company had refused to engage in the NCP procedure. On 20 May 2008, Grupo Atlas Cumbres sold Banco del Trabajo to Scotiabank Perú, a subsidiary of The Scotiabank Group (Canada). The change of owner opens a possibility to resolve the conflict by negotiations with Scotiabank Peru. If the issues cannot be resolved directly with the company, the complainants will consider re-filing the case with the Canadian NCP.",
+     "defendant": "Grupo Altas Cumbres",
+     "company_in_violation": "Banco del Trabajo - Peru",
+     "other_companies": [],
+     "complainants": [
+      "Centro de Estudios Nacionales de Desarrollo Alternativo",
+      "CONFEDERACIÓN GENERAL DE TRABAJADORES DEL PERÚ",
+      "Federación de Trabajadores Bancarios de Chile",
+      "Programa Laboral de Desarrollo"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "1 May 2008",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2007,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Chilean NCP notified the complainants that it had accepted the complaint as a specific instance."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 20 May 2008, Grupo Atlas Cumbres sold Banco del Trabajo to Scotiabank Perú, a subsidiary of The Scotiabank Group (Canada)."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The change of owner opens a possibility to resolve the conflict by negotiations with Scotiabank Peru."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "CGTP ’s complaint accuses Banco del Trabajo, owned by Chilean life insurance company The Atlas Cumbres Group, of labour and human rights violations in Peru."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2007 CGTP al so submitted a complaint to the Internation al Labour Organization (ILO) against the Government of Peru."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-poland-foundation-vs-pge-polska-grupa-energetyczna-s-a",
+   "subtitle": "PGE Polska Grupa Energetyczna’s lobbying activities, social campaigns, and internal policies not in line with the Paris Agreement",
+   "countries": [
+    "Poland"
+   ],
+   "year_filed": 2023,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-poland-foundation-vs-pge-polska-grupa-energetyczna-s-a"
+   ],
+   "respondents": [
+    "PGE Polska Grupa Energetyczna S.A."
+   ],
+   "contact_points": [
+    "NCP Poland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-poland-foundation-vs-pge-polska-grupa-energetyczna-s-a",
+     "url": "https://oecdwatch.org/complaint/greenpeace-poland-foundation-vs-pge-polska-grupa-energetyczna-s-a/",
+     "title": "Greenpeace Poland Foundation vs. PGE Polska Grupa Energetyczna S.A.",
+     "subtitle": "PGE Polska Grupa Energetyczna’s lobbying activities, social campaigns, and internal policies not in line with the Paris Agreement",
+     "filed": "5 December 2023",
+     "countries": [
+      "Poland"
+     ],
+     "status": "No resolution",
+     "sector": "Energy",
+     "ncp": "NCP Poland",
+     "allegations": "On 5 December 2023, Greenpeace Poland Foundation filed a complaint against PGE Polska Grupa Energetyczna S.A., the parent company of The PGE Group, the largest energy group in Poland. The complainants raised four concerns about the company’s activities, namely failure to disclose adequate information, lobbying and social campaigns aimed at discouraging Polish society from pursuing climate policy compliant with the targets set in the Paris Agreement, failure to adopt a climate transition plan in line with the Paris Agreement, and insufficient reduction of greenhouse gases. The complainants sought policy changes to the company’s strategy.",
+     "outcome": "On 25 July 2024, the Polish NCP accepted the case for further consideration. According to the NCP, “In accordance with the findings adopted at the joint meeting of the parties on 25 July 2024, the text of the Initial Assessment has not been published.”\nOn 10 October 2024, the NCP published an Information Note on the complaint, which generally included the NCP’s actions, but did not include specific information about the case.\nThe parties engaged in dialogue between 13 November 2024 and 14 May 2025, but no agreement was reached. In its final statement published 30 September 2025, details of the draft agreement were shared by the NCP. Among other things, the company proposed that its strategy be amended in line with the OECD Guidelines, Universal Declaration of Human Rights, and just transition principles, as well as amendments to its internal policies to ensure that its communications could not be perceived as denying climate change. The complainants proposed additions to the company’s proposal, but ultimately no agreement was reached.\nIn its final statement, the Polish NCP made the following comments about the inability of the parties to reach an agreement:\n5) … the OECD NCP understands the complexity of the operation of such a large company as the Company, which is responsible for ensuring the energy security of the state.\nIn the opinion of the OECD NCP, the changes expected by the Notifier in terms of the development and implementation of the climate transition strategy of the Company can only emerge as a result of a carefully planned and staggered process. They are also dependent on strategic decisions taken by the government administration in this regard.\n6) According to the OECD NCP, it was possible to conclude a partial agreement on the case.\nHowever, the Notifier expected a declaration from the Company regarding its willingness to introduce these changes before the end of 2025 and an explicit commitment of the Company to ensure in the climate transition strategy of the Company that the pace of GHG reductions is compliant with the Paris Agreement and climate science.\nIn the opinion of the Company, such a short deadline (by the end of 2025) for the implementation of the Climate Transition Strategy and the commitments expected by the Notifier were not feasible.\n7) According to the OECD NCP, the issues raised by the Notifier are of major importance for the implementation of the OECD Guidelines by enterprises.\nThe NCP made several recommendations to the company, including:\na) the OECD NCP recommends that the Company should continue to analyse environmental risks and strive to reduce adverse environmental effects that may arise from the Company’s operations, while assuming a sustainable approach to ensuring the energy security of the state and meeting the targets of the Paris Agreement;\n…\nc) taking into consideration that the recommendations of the OECD Guidelines as set out in the Commentary to Chapter VI “Environment”, point 77 relate to the introduction and implementation of science-based climate change mitigation and adaptation policies, strategies and transformation plans, the OCED NCP recommends that the Company should review its strategies and strategic plans in terms of compliance with the aforementioned recommendation;\n…\ne) in accordance with the OECD Guidelines, the OECD NCP recommends that the Company should establish internal recommendations and procedures for all companies included in the Company Group to ensure that these companies comply with the sustainability commitments of the Company to the same extent as the Company; …\nThe NCP will follow-up on its recommendations at least 18 months after the publication of its final statement. According to the NCP, the longer timeframe for implementation of its recommendations was due to the size and complexity of the company’s operations and the need for implementation to be done in a staggered manner.",
+     "defendant": "PGE Polska Grupa Energetyczna S.A.",
+     "company_in_violation": "PGE Polska Grupa Energetyczna S.A.",
+     "other_companies": [
+      "The PGE Group"
+     ],
+     "complainants": [
+      "Greenpeace Poland Foundation"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "30 September 2025",
+     "harm_flags": [
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2023,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 25 July 2024, the Polish NCP accepted the case for further consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "According to the NCP, “In accordance with the findings adopted at the joint meeting of the parties on 25 July 2024, the text of the Initial Assessment has not been published.” On 10 October 2024, the NCP published an Information Note on the complaint, which generally included the NCP’s actions, but did not include specific information about the case."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The parties engaged in dialogue between 13 November 2024 and 14 May 2025, but no agreement was reached."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In its final statement published 30 September 2025, details of the draft agreement were shared by the NCP."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "They are also dependent on strategic decisions taken by the government administration in this regard. 6) According to the OECD NCP, it was possible to conclude a partial agreement on the case."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP made several recommendations to the company, including: a) the OECD NCP recommends that the Company should continue to analyse environmental risks and strive to reduce adverse environmental effects that may arise from the Company’s operations, while assuming a sustainable approach to ensuring the energy security of the state and meeting the targets of the Paris Agreement; … c) taking into consideration that the recommendations of the OECD Guidelines as set out in the Commentary to Chapter VI “Environment”, point 77 relate to the introduction and implementation of science-based climate change mitigation and adaptation policies, strategies and transformation plans, the OCED NCP recommends that the Company should review its strategies and strategic plans in terms of compliance with the aforementioned recommendation; … e) in accordance with the OECD Guidelines, the OECD NCP recommends that the Company should establish internal recommendations and procedures for all companies included in the Company Group to ensure that these companies comply with the sustainability commitments of the Company to the same extent as the Company; … The NCP will follow-up on its recommendations at least 18 months after the publication of its final statement."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "According to the NCP, the longer timeframe for implementation of its recommendations was due to the size and complexity of the company’s operations and the need for implementation to be done in a staggered manner."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 5 December 2023, Greenpeace Poland Foundation filed a complaint against PGE Polska Grupa Energetyczna S.A., the parent company of The PGE Group, the largest energy group in Poland."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ilrf-vs-dole",
+   "subtitle": "Violation freedom of association by Dole in the Philippines",
+   "countries": [
+    "Philippines"
+   ],
+   "year_filed": 2010,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ilrf-vs-dole"
+   ],
+   "respondents": [
+    "Dole Philippines, Inc."
+   ],
+   "contact_points": [
+    "NCP United States of America"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ilrf-vs-dole",
+     "url": "https://oecdwatch.org/complaint/ilrf-vs-dole/",
+     "title": "ILRF vs. Dole",
+     "subtitle": "Violation freedom of association by Dole in the Philippines",
+     "filed": "12 October 2010",
+     "countries": [
+      "Philippines"
+     ],
+     "status": "Rejected",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP United States of America",
+     "allegations": "The complaint alleges that Dole Philippines, Inc., a wholly owned subsidiary of Dole Foods Company, Inc., was engaged in systematic violations of its workers rights to freedom of association beginning in 2006 and continuing through 2010. From 2001 until 2005, the local union representing Dole Philippines 4,700 rank-and-file employees, AK-NAFLU-KMU, enjoyed growing support among the workers and a collaborative relationship with Dole management.\nHowever, beginning in 2005 AK-NAFLU-KMU leaders faced an increasingly resistant management that implemented policies to undermine its leadership, including unfair labor practices against union leaders  as well as the on-going singling out of strong union supporters for punishment.\nAlso, though AK-NAFLU-KMU won another election victory in 2008 and agreed to new contract terms with Dole, the union alleged that the company continued to work with a splinter group of former union leaders, who were working closely with the Armed Forces of the Philippines, in a public campaign to undermine AK-NAFLU-KMU. In February 2010, after a hastily organized and unsanctioned union assembly called by the URDole/Gales Group during which the participants claimed to have impeached the AK-NAFLU-KMU leadership, Dole Philippines management allegedly illegally extended recognition to the URDole/Gales Group as representatives of the workers.\nIn March 2010 and again in June 2010, the Philippine Department of Labor ordered Dole Philippines to comply with Philippine law and return recognition to AK-NAFLU-KMU. Dole Philippines management refused.\nThe union requested that the US NCP assist with election monitoring to ensure free and fair elections, facilitate mediation between the parties in order to address issue of free and fair union elections, and issue a public written statement regarding Doles compliance with the OECD Guidelines and recommendations for Doles obligations under the OECD Guidelines.",
+     "outcome": "In October 2010, the US NCP began the process of making an initial assessment on the case. On December 15, 2010, Dole Foods responded to the complaint denying any wrongdoing and arguing that the complaint constitutes an internal union dispute between competing union factions. The company refused to agree to allow outside, independent election monitoring during the certification election campaign period on the grounds that the Philippine Governments election monitoring was sufficient.\nThe company also did not agree to mediate any of the pending unfair labour practice claims. However, Dole Foods did agree to the unions request for a determination by the US NCP on the companys compliance with the OECD Guidelines.\nIn a letter to ILRF on February 4, 2011, which was two weeks before the scheduled union certification elections, the US NCP issued an initial determination, in which it declined to offer its good offices.\nIn the decision, the NCP accepted Dole Foods characterization of the dispute as being an intra-union matter, and since Dole Foods had promised to abide by the results of the February 2010 elections, the election should resolve the intra-union dispute. However, the NCP did not raise or address the unions allegations that Dole Foods was actively supporting efforts to unseat the union in the February 2010 elections.\nThe US NCP denied the request to monitor the elections stating, “In our view, the Procedural Guidance does not support the active intervention of an NCP in the legitimate governmental activities of a sovereign country”.\nFinally, despite willingness by both the complainant and company management to seek a determination by the NCP on the companys compliance with the Guidelines, the NCP refused to make such a determination.",
+     "defendant": "Dole Philippines, Inc.",
+     "company_in_violation": "Dole Philippines, Inc.",
+     "other_companies": [],
+     "complainants": [
+      "International Labor Rights Forum"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Workers"
+     ],
+     "concluded": "4 February 2011",
+     "harm_flags": [
+      "labour",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2010,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In October 2010, the US NCP began the process of making an initial assessment on the case."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On December 15, 2010, Dole Foods responded to the complaint denying any wrongdoing and arguing that the complaint constitutes an internal union dispute between competing union factions."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "In a letter to ILRF on February 4, 2011, which was two weeks before the scheduled union certification elections, the US NCP issued an initial determination, in which it declined to offer its good offices."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In the decision, the NCP accepted Dole Foods characterization of the dispute as being an intra-union matter, and since Dole Foods had promised to abide by the results of the February 2010 elections, the election should resolve the intra-union dispute."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date"
+       ],
+       "sentence": "However, the NCP did not raise or address the unions allegations that Dole Foods was actively supporting efforts to unseat the union in the February 2010 elections."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Finally, despite willingness by both the complainant and company management to seek a determination by the NCP on the companys compliance with the Guidelines, the NCP refused to make such a determination."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that Dole Philippines, Inc., a wholly owned subsidiary of Dole Foods Company, Inc., was engaged in systematic violations of its workers rights to freedom of association beginning in 2006 and continuing through 2010."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2010, after a hastily organized and unsanctioned union assembly called by the URDole/Gales Group during which the participants claimed to have impeached the AK-NAFLU-KMU leadership, Dole Philippines management allegedly illegally extended recognition to the URDole/Gales Group as representatives of the workers."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In March 2010 and again in June 2010, the Philippine Department of Labor ordered Dole Philippines to comply with Philippine law and return recognition to AK-NAFLU-KMU."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global",
+   "subtitle": "Visa Facilitation Services Global’s links to indigenous rights violations in Thamel, Nepal",
+   "countries": [
+    "Nepal"
+   ],
+   "year_filed": 2024,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global"
+   ],
+   "respondents": [
+    "Visa Facilitation Services (VFS) Global"
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global",
+     "url": "https://oecdwatch.org/complaint/two-anonymous-nepalese-organisations-vs-visa-facilitation-services-vfs-global/",
+     "title": "Two anonymous Nepalese organisations vs. Visa Facilitation Services (VFS) Global",
+     "subtitle": "Visa Facilitation Services Global’s links to indigenous rights violations in Thamel, Nepal",
+     "filed": "25 August 2024",
+     "countries": [
+      "Nepal"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Switzerland",
+     "allegations": "On 25 August 2024, two anonymous Nepalese organisations filed a complaint against Visa Facilitation Services (VFS) Global with the Swiss NCP. The complaint concerns the activities of VFS Global in Kathmandu, Nepal, related to its involvement with the Chhaya Center business complex.\nVFS Global is the world’s largest visa outsourcing and technology services specialist for governments and diplomatic missions worldwide. Its operations in Kathmandu are based in Thamel, specifically within the premises of the Chhaya Center, a large business complex. VFS Global occupies a significant area in the Center, which the complainants say makes it an important source of revenue for the complex. According to the complainants, the Center’s construction has been associated with human rights violations against the indigenous Newar community, particularly the local Pradhan Newars of Thamel, as it was built on land connected to communal Guthi (trust) lands, which are traditionally owned by the Pradhans and used for religious and cultural purposes. Legal disputes and protests have arisen over the legitimacy of this land’s conversion to private ownership, with ongoing court cases since 2014. Activists associated with the complainants have also faced threats and harassment due to their opposition to the Center’s construction.\nThe complainants are seeking mediation so that: (1) VFS Global acknowledges its link to human rights abuses against the Pradhan Newar community through its association with the  Complex; (2) VFS Global uses its influence to change harmful practices at the Complex, ensure respect for international human rights standards, and consult with the affected community; and (3) the company protects those who might be facing potential  concerns retaliation.",
+     "outcome": "On 18 December 2024, the Swiss NCP published its initial assessment, accepting the complaint and offering its good offices to the parties. In the initial assessment, the NCP stated that VFS has informed the NCP that it has decided not to extend the lease and to relocate from the Chhaya Center as soon as possible. The NCP stated that “should VFS withdraw from the Chhaya Center during the NCP proceedings, the link to the enterprises’ activities would no longer exist” and that “as the submitting Parties requested forward looking activities such as using its leverage on the business complex to mitigate the adverse impacts of its operations on the communities, the conditions for mediation would no longer exist and the NCP proceedings would be closed”.\nOn 25 June 2025, the Swiss NCP published its final statement. The NCP offered a dialogue to the parties to foster a better understanding of the issues raised and the complainants demands, including full acknowledgment by VFS of the direct link to the human rights abuses of the Newar community through its relationship with the Centre. However, following separate discussions with the parties and VFS’s decision to end its lease, the NCP did not offer direct dialogue between the parties. According to the NCP, VFS asserted it had no additional leverage following the termination of the lease agreement and did not want to interfere with ongoing court proceedings before the Supreme Court of Nepal, to which VFS is not a party.\nThe Swiss NCP made the following recommendations: “Despite VFS’ termination of the lease agreement, the NCP offered a platform for dialogue to discuss the remaining issues raised by the submitting Party. The NCP regrets that VFS did not accept its offer of dialogue and recommends that VFS consider participating in similar future dialogues as well as disengaging responsibly from its lease agreement at the Center.”\nThe NCP’s final statement also documented allegations of reprisals against the complainants in their initial complaint. The NCP stated that it had taken “necessary precautions to protect the submitting Party”.\nRegarding the outcome, a civil society representative for the complainants stated:\nWhile the complainants welcome the VFS’ decision to not extend its lease at Chhaya Center business complex built by encroaching our sacred pond and communal lands, we feel that the VFS still fell short of responsible business conduct. We called for public acknowledgement from VFS of its direct links to harms caused on our Indigenous rights due to its relationship with the business complex and an opportunity for dialogue, which it did not accept. We will continue our struggle to restore the sacred pond and communal lands and assert our rights as the impacts of the business complex are still ongoing and unresolved. We nonetheless expect that the VFS will undertake stronger human rights due diligence in its future business activities in Nepal and beyond.",
+     "defendant": "Visa Facilitation Services (VFS) Global",
+     "company_in_violation": "Visa Facilitation Services (VFS) Global",
+     "other_companies": [],
+     "complainants": [
+      "Two anonymous Nepalese organisations"
+     ],
+     "affected": [
+      "Indigenous"
+     ],
+     "concluded": "25 June 2025",
+     "harm_flags": [
+      "displaced",
+      "indigenous",
+      "water"
+     ],
+     "severe_flags": [
+      "displaced"
+     ],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 18 December 2024, the Swiss NCP published its initial assessment, accepting the complaint and offering its good offices to the parties."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "In the initial assessment, the NCP stated that VFS has informed the NCP that it has decided not to extend the lease and to relocate from the Chhaya Center as soon as possible."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated that “should VFS withdraw from the Chhaya Center during the NCP proceedings, the link to the enterprises’ activities would no longer exist” and that “as the submitting Parties requested forward looking activities such as using its leverage on the business complex to mitigate the adverse impacts of its operations on the communities, the conditions for mediation would no longer exist and the NCP proceedings would be closed”."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 25 June 2025, the Swiss NCP published its final statement."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The Swiss NCP made the following recommendations: “Despite VFS’ termination of the lease agreement, the NCP offered a platform for dialogue to discuss the remaining issues raised by the submitting Party."
+      },
+      {
+       "i": 8,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP regrets that VFS did not accept its offer of dialogue and recommends that VFS consider participating in similar future dialogues as well as disengaging responsibly from its lease agreement at the Center.” The NCP’s final statement also documented allegations of reprisals against the complainants in their initial complaint."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated that it had taken “necessary precautions to protect the submitting Party”."
+      },
+      {
+       "i": 11,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "We called for public acknowledgement from VFS of its direct links to harms caused on our Indigenous rights due to its relationship with the business complex and an opportunity for dialogue, which it did not accept."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 25 August 2024, two anonymous Nepalese organisations filed a complaint against Visa Facilitation Services (VFS) Global with the Swiss NCP."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Legal disputes and protests have arisen over the legitimacy of this land’s conversion to private ownership, with ongoing court cases since 2014."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+   "subtitle": "Adverse Impacts of BP’s and Kosmos Energy’s Great Tortue Ahmeyim Project in Senegal on local communities",
+   "countries": [
+    "Senegal"
+   ],
+   "year_filed": 2024,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+    "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp"
+   ],
+   "respondents": [
+    "BP p.l.c.",
+    "Kosmos Energy Ltd"
+   ],
+   "contact_points": [
+    "NCP United Kingdom",
+    "NCP United States of America"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy",
+     "url": "https://oecdwatch.org/complaint/lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-bp-and-kosmos-energy/",
+     "title": "Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” vs. BP and Kosmos Energy",
+     "subtitle": "Adverse Impacts of BP’s and Kosmos Energy’s Great Tortue Ahmeyim Project in Senegal on local communities",
+     "filed": "9 August 2024",
+     "countries": [
+      "Senegal"
+     ],
+     "status": "Under review",
+     "sector": "Oil & Gas",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 9 August 2024, Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” announced that they had filed a complaint against BP and Kosmos Energy at the UK and USA NCPs respectively. The complaint concerns activities of BP and Kosmos Energy in Senegal related to their Great Tortue Ahmeyim Project.\nThe complainants allege that the companies have breached Chapters II (General Policies), IV (Human Rights) and VI (Environment) of the OECD Guidelines by failing to conduct due diligence on the impacts of the Project, which the complainants argue has led to harmful impacts on the communities of the Langue de Barbarie including on the livelihood of artisanal fishermen. They allege that the companies have failed to engage in dialogue with the fishermen and to remediate the impacts.\nThe complainants are asking the companies to comply with the OECD Guidelines and to engage in dialogue with the fishermen.",
+     "outcome": "On 6 February 2026, the UK NCP published its initial assessment accepting the complaint and offering the parties mediation.",
+     "defendant": "BP p.l.c.",
+     "company_in_violation": "BP p.l.c.",
+     "other_companies": [
+      "Kosmos Energy Ltd"
+     ],
+     "complainants": [
+      "Association des pêcheurs artisanaux de la Langue de Barbarie \"Gaalou Guett\"",
+      "Association Lumière Synergie Développement"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America",
+      "Related complaints",
+      "Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” vs. Kosmos Energy and BP"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "livelihood"
+     ],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 6 February 2026, the UK NCP published its initial assessment accepting the complaint and offering the parties mediation."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 9 August 2024, Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” announced that they had filed a complaint against BP and Kosmos Energy at the UK and USA NCPs respectively."
+      }
+     ]
+    },
+    {
+     "slug": "lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp",
+     "url": "https://oecdwatch.org/complaint/lumiere-synergie-pour-le-developpement-and-the-association-des-pecheurs-artisanaux-de-la-langue-de-barbarie-gaalou-guett-vs-kosmos-energy-and-bp/",
+     "title": "Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” vs. Kosmos Energy and BP",
+     "subtitle": "Adverse Impacts of BP’s and Kosmos Energy’s Great Tortue Ahmeyim Project in Senegal on local communities",
+     "filed": "9 August 2024",
+     "countries": [
+      "Senegal"
+     ],
+     "status": "Under review",
+     "sector": "Oil & Gas",
+     "ncp": "NCP United States of America",
+     "allegations": "On 9 August 2024, Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” announced that they had filed a complaint against BP and Kosmos Energy at the UK and USA NCPs respectively. The complaint concerns activities of BP and Kosmos Energy in Senegal related to their Great Tortue Ahmeyim Project.\nThe complainants allege that the companies have breached Chapters II (General Policies), IV (Human Rights) and VI (Environment) of the OECD Guidelines by failing to conduct due diligence on the impacts of the Project, which the complainants argue has led to harmful impacts on the communities of the Langue de Barbarie including on the livelihood of artisanal fishermen. They allege that the companies have failed to engage in dialogue with the fishermen and to remediate the impacts.\nThe complainants are asking the companies to comply with the OECD Guidelines and to engage in dialogue with the fishermen.",
+     "outcome": "On 6 February 2026, the UK NCP published its initial assessment accepting the complaint and offering the parties mediation.",
+     "defendant": "Kosmos Energy Ltd",
+     "company_in_violation": "Kosmos Energy Ltd",
+     "other_companies": [
+      "BP p.l.c."
+     ],
+     "complainants": [
+      "Association des pêcheurs artisanaux de la Langue de Barbarie \"Gaalou Guett\"",
+      "Association Lumière Synergie Développement"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP United Kingdom",
+      "Related complaints",
+      "Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” vs. BP and Kosmos Energy"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "livelihood"
+     ],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 6 February 2026, the UK NCP published its initial assessment accepting the complaint and offering the parties mediation."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 9 August 2024, Lumière Synergie pour le Développement and the Association des pêcheurs artisanaux de la Langue de Barbarie “Gaalou Guett” announced that they had filed a complaint against BP and Kosmos Energy at the UK and USA NCPs respectively."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "canada-tibet-committee-vs-china-gold-int-resources",
+   "subtitle": "Environmental, HR & disclosure issues China Gold Int.",
+   "countries": [
+    "Tibet"
+   ],
+   "year_filed": 2014,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "canada-tibet-committee-vs-china-gold-int-resources"
+   ],
+   "respondents": [
+    "China Gold International Resources"
+   ],
+   "contact_points": [
+    "NCP Canada"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "canada-tibet-committee-vs-china-gold-int-resources",
+     "url": "https://oecdwatch.org/complaint/canada-tibet-committee-vs-china-gold-int-resources/",
+     "title": "Canada Tibet Committee vs. China Gold Int. Resources",
+     "subtitle": "Environmental, HR & disclosure issues China Gold Int.",
+     "filed": "29 January 2014",
+     "countries": [
+      "Tibet"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Canada",
+     "allegations": "On 29 March 2013, Chinese state media reported that 83 miners were buried after a major landslide hit part of the Gyama Copper Polymetallic Mine located in the Pulang Valley in Siphug Village of Tashi Gang Town in Central Tibet (Tibet Autonomous Region). There were no survivors. The workers were reportedly asleep in their tents when they were buried by a mass of mud, rocks, and debris that was three kilometres wide and thirty metres deep. The camp where the workers were buried belongs to Tibet Huatailong Mining Development Ltd., a wholly-owned subsidiary of China Gold International Resources.\nAlthough the Chinese government has stated that the landslide was a natural disaster, CTC alleges that there is documented evidence that it was in fact a manmade disaster and that the company had ignored previous warnings and local protests.\nIn addition, the complaint describes numerous other disputes with local stakeholders that remain unresolved and are indicative of a range of continuing violations of the Guidelines.\nThe complaint was filed by CTC because members of affected communities are unable to bring forward public complaints for reasons of personal security.",
+     "outcome": "After confirming receipt on 28 January, CTC did not hear from the NCP until 17 April, when the NCP informed CTC that China Gold was unwilling to engage in the process despite multiple requests from the NCP.\nThough it never formally issued an initial assessment, in April 2015 the Canadian NCP released a final statement “accepting” the case and concluding that China Gold had not demonstrated that it is operating in a manner that can be considered to be consistent with the OECD Guidelines.\nInterestingly, in its final statement, the NCP took the unprecedented step of imposing sanctions on the company for failing to engage in the complaint process, including withdrawing Trade Commissioner Services and other Canadian advocacy support abroad. This is a first in the NCP system. The sanctions can be repealed if the company eventually does engage with the NCP or somehow shows that is has engaged in good-faith dialogue with CTC.\nThe final statement also made recommendations to China Gold with respect to human rights due diligence including the importance of undertaking human rights impact assessments of the potential impacts of anticipated activities, and of disclosing any past or future reports.",
+     "defendant": "China Gold International Resources Corp. Ltd.",
+     "company_in_violation": "China Gold International Resources",
+     "other_companies": [],
+     "complainants": [
+      "Canada Tibet Committee"
+     ],
+     "affected": [
+      "Communities",
+      "Workers"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Though it never formally issued an initial assessment, in April 2015 the Canadian NCP released a final statement “accepting” the case and concluding that China Gold had not demonstrated that it is operating in a manner that can be considered to be consistent with the OECD Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 29 March 2013, Chinese state media reported that 83 miners were buried after a major landslide hit part of the Gyama Copper Polymetallic Mine located in the Pulang Valley in Siphug Village of Tashi Gang Town in Central Tibet (Tibet Autonomous Region)."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The camp where the workers were buried belongs to Tibet Huatailong Mining Development Ltd., a wholly-owned subsidiary of China Gold International Resources."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In addition, the complaint describes numerous other disputes with local stakeholders that remain unresolved and are indicative of a range of continuing violations of the Guidelines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "reprieve-vs-british-telecommunications-plc-2",
+   "subtitle": "Facilitating US drone strikes in Yemen by BT Group",
+   "countries": [
+    "Djibouti"
+   ],
+   "year_filed": 2014,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "reprieve-vs-british-telecommunications-plc-2"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "reprieve-vs-british-telecommunications-plc-2",
+     "url": "https://oecdwatch.org/complaint/reprieve-vs-british-telecommunications-plc-2/",
+     "title": "Reprieve vs.  British Telecommunications plc",
+     "subtitle": "Facilitating US drone strikes in Yemen by BT Group",
+     "filed": "19 August 2014",
+     "countries": [
+      "Djibouti"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP United Kingdom",
+     "allegations": "Reprieve alleges that BT has contributed to gross human rights violations by providing key communications infrastructure from a US military base in the UK to Camp Lemonnier in Djibouti, which is the covert centre from which armed US drones carry out lethal missions over Yemen.\nThe complainant furthermore alleges that BT is facilitating the US drone programme by providing the UK Government Communications Headquarters (GCHQ) and the National Security Agency (NSA) with mass surveillance infrastructure through wiretaps and compromised optical fibre networks.\nThe complaint alleges BT has not shown what human rights due diligence it carried out before entering into the contract with the US government and has not sought to prevent or mitigate human rights abuses.\nReprieve filed the complaint on behalf of a number of affected individuals who have lost relatives in drone strikes or continue to be impacted.\nReprieve requests the NCP to investigate BTs possible contribution to the gross violations of international law and human rights that the use of drones in non-war zones entails.",
+     "outcome": "The UK NCP rejected the first complaint filed in 2013 by arguing that Reprieve had not substantiated a link between BTs communication services and the impact of the US drone operations.\nBT argued its services were of a general character and that it is not a party to information about their exact uses. The NCP also accepted BTs evidence, which the NCP said showed a general level of due diligence has been conducted. A separate policy note on due diligence was released in tandem with the NCP decision, flagging the need for the NCP to clarify when a heightened standard of due diligence should apply to a company and recognising that the current standard requiring “proof of a specific link may be beyond the capacity of most complaints”.\nReprieve maintains that BTs assertions were taken at face value without any substantiating evidence, and that a greater onus was placed on them to substantiate the complaint. According to Reprieve, the NCP should have asked BT whether it carried out any risk-based due diligence and whether it had mitigated, avoided, or prevented any adverse human rights impacts. Reprieve notes that civil society should not be relied upon to provide precise links between corporate activities and human rights abuses, especially when a company refuses all cooperation and disclosure.\nOn 15 May 2014, Reprieves request for judicial review by the UK Treasury Solicitors Department was denied. Reprieve was told their only recourse is to use the procedures provided by the NCP. After the UK NCP rejected Reprieves initial complaint, journalists assisted in uncovering fresh evidence suggesting BT had constructed the fibre-optic cable with full knowledge that the communications line would utilise Defense Information Systems Network routers and KG-340 encryption devices. These elements of the fibre-optic cable were installed to fit specific NSA requirements to ensure the security necessary to process intelligence data and to issue commands for drones.\nBased on this new evidence, Reprieve filed a second complaint with the NCP on 19 August 2014. In this complaint reprieve alleges that both by contracting to provide the fibre-optics infrastructure for the US drone programme and by facilitating mass surveillance by intelligence agencies, BT has failed to respect human rights. Meanwhile, BT continues to ignore evidence of its complicity with the US drone programme.\nOn 26 September 2014, the NCP asked Reprieve to split its complaint into two separate complaints. This resulted in a third related complaint filed in October 2014 that solely focuses on BTs collaboration with intelligence agencies to implement mass surveillance programmes that have been acknowledged to feed directly into drone targeting.\nIn January 2015, the UK NCP decided to reject the two complaints that were submitted in August and October 2014. According to the UK NCP Reprieve could not substantiated its allegations and has not offered any new direct knowledge of the companys link to the impacts, but relied on new information from generally available sources.\nWith regard to the allegations that BT knowingly provided fibre-optics infrastructure for the US drone programme, the NCP assesses that it appears that the cable in question is a general purpose product. On the basis of the information submitted the NCP could not determine that the cable was necessary or designed specifically for drone operations. Given this, the NCP did assess BT cables proximity to the drone operations was significant. The NCP further considers that it had not been offered information that findings of international authorities or UK government policies should have suggested to BT that enhanced due diligence was warranted in supplying a general product to this customers.",
+     "defendant": "BT",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Reprieve"
+     ],
+     "affected": [
+      "Communities",
+      "Public"
+     ],
+     "concluded": "10 February 2015, Related complaints, Reprieve vs. British Telecommunications plc, Reprieve vs.  British Telecommunications plc",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The UK NCP rejected the first complaint filed in 2013 by arguing that Reprieve had not substantiated a link between BTs communication services and the impact of the US drone operations."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP also accepted BTs evidence, which the NCP said showed a general level of due diligence has been conducted."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 15 May 2014, Reprieves request for judicial review by the UK Treasury Solicitors Department was denied."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "After the UK NCP rejected Reprieves initial complaint, journalists assisted in uncovering fresh evidence suggesting BT had constructed the fibre-optic cable with full knowledge that the communications line would utilise Defense Information Systems Network routers and KG-340 encryption devices."
+      },
+      {
+       "i": 11,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Based on this new evidence, Reprieve filed a second complaint with the NCP on 19 August 2014."
+      },
+      {
+       "i": 14,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 26 September 2014, the NCP asked Reprieve to split its complaint into two separate complaints."
+      },
+      {
+       "i": 15,
+       "why": [
+        "a date"
+       ],
+       "sentence": "This resulted in a third related complaint filed in October 2014 that solely focuses on BTs collaboration with intelligence agencies to implement mass surveillance programmes that have been acknowledged to feed directly into drone targeting."
+      },
+      {
+       "i": 16,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In January 2015, the UK NCP decided to reject the two complaints that were submitted in August and October 2014."
+      },
+      {
+       "i": 19,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "On the basis of the information submitted the NCP could not determine that the cable was necessary or designed specifically for drone operations."
+      },
+      {
+       "i": 21,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP further considers that it had not been offered information that findings of international authorities or UK government policies should have suggested to BT that enhanced due diligence was warranted in supplying a general product to this customers."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Reprieve requests the NCP to investigate BTs possible contribution to the gross violations of international law and human rights that the use of drones in non-war zones entails."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international",
+   "subtitle": "Marriott hotel chain’s links to indigenous rights violations in Thamel, Nepal",
+   "countries": [
+    "Nepal"
+   ],
+   "year_filed": 2023,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international"
+   ],
+   "respondents": [
+    "Marriott International Inc."
+   ],
+   "contact_points": [
+    "NCP United States of America"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international",
+     "url": "https://oecdwatch.org/complaint/campaign-to-restore-archaeological-kamalpokhari-of-thamel-and-an-anonymous-nepalese-organisation-vs-marriott-international/",
+     "title": "Campaign to Restore Archaeological Kamalpokhari of Thamel and an anonymous Nepalese organisation vs. Marriott International",
+     "subtitle": "Marriott hotel chain’s links to indigenous rights violations in Thamel, Nepal",
+     "filed": "21 August 2023",
+     "countries": [
+      "Nepal"
+     ],
+     "status": "Filed",
+     "sector": "Other",
+     "ncp": "NCP United States of America",
+     "allegations": "On 21 August 2023, a complaint was filed\nwith the US NCP alleging that Marriott International, Inc. has not and is not complying with the Guidelines through its franchise in Kathmandu, namely the Aloft Kathmandu Thamel. The complaint was filed by\nindividuals representing two local community organisations: Campaign to Restore Archaeological Kamalpokhari of Thamel and another organisation anonymised due to security concerns.\nMarriott is a multinational enterprise in the tourism and accommodation sector. The Aloft Kathmandu Thamel, located in Nepal’s Thamel tourist district, is a hotel within the Chhaya Center, a business complex constructed by Chhaya Devi Complex Pvt. Ltd. “Aloft” is a Marriott brand and occupies a substantial portion of the Center, generating significant revenue for the Complex.\nThe complainants allege that Marriott is direct linked to negative impacts caused by the Complex. The Center’s construction has been tied to human rights violations against the indigenous Newar community, particularly the local Pradhan Newars of Thamel, as it was built on land linked to communal Guthi (trust) lands, traditionally owned by the Pradhans and used for religious and cultural purposes. This land was acquired by Complex in 2008. Legal disputes and protests have arisen over the legitimacy of this land conversion to private ownership, with ongoing court cases since 2014.\nActivists linked to the complainants have also faced\nthreats and harassment due to their opposition to the Complex’s construction.",
+     "outcome": "The complaint has not been published due to the US NCP’s confidentiality rules.\nOn 14 May 2024, UN experts expressed concern over reports of ongoing retaliations against human rights defenders because of their opposition to the development of the Chhaya Center complex in Nepal. The experts described retaliatory acts against defenders as “deplorable and unacceptable”. “The targeting of human rights defenders for the sole exercise of their right to freedom of opinion and expression violates international human rights norms.” The experts said they were dismayed by the heightened feeling of insecurity faced by human rights defenders, activists and locals, who are involved in advocating for the demolition of the Chhaya Center and the restoration of the pond and surrounding land.\n“The involvement of U.S.-based company Marriott International has also amplified concerns among the experts. Marriott International is operating the five-star Aloft Kathmandu Thamel Hotel within the Chhaya Center, despite an ongoing legal dispute over land it sits on.\n“We urge Marriott International to immediately suspend its involvement in the Chhaya Center until the Supreme Court reaches a final decision,” said the experts. They also called on Marriott international to use its leverage with the Chhaya Center to ensure non-retaliation against defenders and activists involved and respect of human rights, in line with the\nUN Guiding Principles on Business and Human Rights\n.”",
+     "defendant": "Aloft Kathmandu Thamel",
+     "company_in_violation": "Marriott International Inc.",
+     "other_companies": [
+      "Aloft Kathmandu Thamel",
+      "Chhaya Devi Complex Pvt. Ltd"
+     ],
+     "complainants": [
+      "Anonymous Nepalese organisation",
+      "Campaign to Restore Archaeological Kamalpokhari of Thamel"
+     ],
+     "affected": [
+      "Indigenous"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "indigenous"
+     ],
+     "severe_flags": [],
+     "year_filed": 2023,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 14 May 2024, UN experts expressed concern over reports of ongoing retaliations against human rights defenders because of their opposition to the development of the Chhaya Center complex in Nepal."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 August 2023, a complaint was filed with the US NCP alleging that Marriott International, Inc. has not and is not complying with the Guidelines through its franchise in Kathmandu, namely the Aloft Kathmandu Thamel."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Legal disputes and protests have arisen over the legitimacy of this land conversion to private ownership, with ongoing court cases since 2014."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

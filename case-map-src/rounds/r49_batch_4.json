@@ -1,0 +1,941 @@
+{
+ "round": "r49",
+ "rounds_covered": [
+  49,
+  50
+ ],
+ "batch": 4,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 8,
+ "leads": 8,
+ "countries": [
+  "China",
+  "Congo, The Democratic Republic of the",
+  "Mongolia",
+  "Pakistan",
+  "Poland",
+  "Sri Lanka",
+  "Tibet",
+  "Türkiye"
+ ],
+ "event_list": [
+  {
+   "event_key": "30794",
+   "subtitle": "UK company’s inadequate due diligence on its suppliers and links to labour rights violations",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2021,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "30794"
+   ],
+   "respondents": [
+    "Anonymous UK company"
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "30794",
+     "url": "https://oecdwatch.org/complaint/30794/",
+     "title": "Former employees of DRC company vs. anonymous UK company",
+     "subtitle": "UK company’s inadequate due diligence on its suppliers and links to labour rights violations",
+     "filed": "9 August 2021",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Agreement",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 9 August 2021, several former employees of an anonymous company (‘Company A’, a natural resource supplier operating in the Democratic Republic of Congo) filed a complaint to the UK NCP against the respondent company (an anonymous UK-based company) due to its business relationship with Company A. The complainants alleged that the respondent had not met various expectations in the OECD Guidelines regarding carrying out risk-based due diligence on suppliers, specifically Company A, including in relation to human rights, labour rights (including workers’ rights to engage in constructive negotiations on terms and conditions of employment), and environmental impacts.",
+     "outcome": "In the respondent’s reply to the UK NCP, they confirmed that Company A was one of their suppliers but because they did not own any shares in Company A their ability to influence management decisions did not extend beyond the normal scope of a customer-supplier relationship. The respondent stated that following an internal investigation conducted by senior-level staff, they found “no evidence of any breaches of human rights in its business, including as part of these allegations.”\nThe UK NCP rejected the majority of the complainant’s allegations and decided that only those related to the company’s due diligence concerning minimum wage and trade union issues of the supplier merited further examination. The NCP offered its good offices to both parties, which they accepted on 22 June 2022. Mediation achieved a successful outcome on 22 June 2023, with both parties agreeing to anonymity of the complaint parties and details of the agreement reached. Later, on 26 November 2023, the complainant requested to be named in the final statement. The UK NCP requested further information, which the complainants provided, but the NCP decided that the information did not adequately support their reasoning to be named and the NCP concluded that naming the complainants in the final statement would breach the terms of reference for mediation. The complainants accepted the NCP’s decision.\nThe NCP published its final statement on 19 April 2024, which it said also incorporated its initial assessment.\nThe NCP will not follow-up on the agreement reached.",
+     "defendant": "Anonymous UK company",
+     "company_in_violation": "Anonymous UK company",
+     "other_companies": [],
+     "complainants": [
+      "Former employees of an anonymous Democratic Republic of the Congo company"
+     ],
+     "affected": [
+      "Communities",
+      "Workers"
+     ],
+     "concluded": "19 April 2024",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In the respondent’s reply to the UK NCP, they confirmed that Company A was one of their suppliers but because they did not own any shares in Company A their ability to influence management decisions did not extend beyond the normal scope of a customer-supplier relationship."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "The respondent stated that following an internal investigation conducted by senior-level staff, they found “no evidence of any breaches of human rights in its business, including as part of these allegations.” The UK NCP rejected the majority of the complainant’s allegations and decided that only those related to the company’s due diligence concerning minimum wage and trade union issues of the supplier merited further examination."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP offered its good offices to both parties, which they accepted on 22 June 2022."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Mediation achieved a successful outcome on 22 June 2023, with both parties agreeing to anonymity of the complaint parties and details of the agreement reached."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Later, on 26 November 2023, the complainant requested to be named in the final statement."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The UK NCP requested further information, which the complainants provided, but the NCP decided that the information did not adequately support their reasoning to be named and the NCP concluded that naming the complainants in the final statement would breach the terms of reference for mediation."
+      },
+      {
+       "i": 6,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants accepted the NCP’s decision."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP published its final statement on 19 April 2024, which it said also incorporated its initial assessment."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 9 August 2021, several former employees of an anonymous company (‘Company A’, a natural resource supplier operating in the Democratic Republic of Congo) filed a complaint to the UK NCP against the respondent company (an anonymous UK-based company) due to its business relationship with Company A."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants alleged that the respondent had not met various expectations in the OECD Guidelines regarding carrying out risk-based due diligence on suppliers, specifically Company A, including in relation to human rights, labour rights (including workers’ rights to engage in constructive negotiations on terms and conditions of employment), and environmental impacts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "un-et-al-vs-kakanda-development",
+   "subtitle": "Activities of Kakanda Development Corporation in the DRC",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2002,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "un-et-al-vs-kakanda-development"
+   ],
+   "respondents": [
+    "Kakanda Development Corporation"
+   ],
+   "contact_points": [
+    "NCP Canada"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "un-et-al-vs-kakanda-development",
+     "url": "https://oecdwatch.org/complaint/un-et-al-vs-kakanda-development/",
+     "title": "UN et al. vs. Kakanda Development",
+     "subtitle": "Activities of Kakanda Development Corporation in the DRC",
+     "filed": "2 December 2002",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP Canada",
+     "allegations": "In October 2002, the United Nations Panel of Experts on the Illegal Exploitation of Natural Resources and Other Riches in the Democratic Republic of Congo (DRC) issued a report which included an annex listing companies which, in their view, had violated the Guidelines in the DRC. Eight of these companies were Canada multinational enterprises.\nIn October 2003, the UN published a subsequent report in which seven of the eight Canadian companies were listed as ‘issues resolved – no further action required’. One company was listed as ‘pending cases with governments’. The NCP accepted the Panel’s conclusions and followed up with this company, Kakanda Development Corporation.\nIn response to the NCP’s follow-up actions, the company replied with a letter describing their involvement in the DRC. The letter indicated that the company had not been active in the DRC since 1997 and they had officially halted all activities in the DRC as of June 2004.The NCP subsequently concluded the specific instance.",
+     "outcome": "In response to the NCP’s follow-up actions, the company replied with a letter describing their involvement in the DRC. The letter indicated that the company had not been active in the DRC since 1997 and they had officially halted all activities in the DRC as of June 2004.The NCP subsequently concluded the specific instance.",
+     "defendant": "Kakanda Development Corporation",
+     "company_in_violation": "Kakanda Development Corporation",
+     "other_companies": [],
+     "complainants": [
+      "United Nations"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "4 June 2004",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2002,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "The letter indicated that the company had not been active in the DRC since 1997 and they had officially halted all activities in the DRC as of June 2004.The NCP subsequently concluded the specific instance."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2002, the United Nations Panel of Experts on the Illegal Exploitation of Natural Resources and Other Riches in the Democratic Republic of Congo (DRC) issued a report which included an annex listing companies which, in their view, had violated the Guidelines in the DRC."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2003, the UN published a subsequent report in which seven of the eight Canadian companies were listed as ‘issues resolved – no further action required’."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP accepted the Panel’s conclusions and followed up with this company, Kakanda Development Corporation."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "The letter indicated that the company had not been active in the DRC since 1997 and they had officially halted all activities in the DRC as of June 2004.The NCP subsequently concluded the specific instance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cgb-network-vs-h-c-starck",
+   "subtitle": "H.C.Starck buying coltan from DRC supporting the conflict",
+   "countries": [
+    "Congo, The Democratic Republic of the"
+   ],
+   "year_filed": 2003,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "cgb-network-vs-h-c-starck"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "cgb-network-vs-h-c-starck",
+     "url": "https://oecdwatch.org/complaint/cgb-network-vs-h-c-starck/",
+     "title": "CGB Network vs H.C. Starck",
+     "subtitle": "H.C.Starck buying coltan from DRC supporting the conflict",
+     "filed": "2 October 2003",
+     "countries": [
+      "Congo, The Democratic Republic of the"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP Germany",
+     "allegations": "The Coalition against BAYER-Danger (CBG-\nNetwork\n) has contacted the German NCP regarding\nH.C.\nStarck\n‘s mineral tantalite from the civil war zone in eastern Democratic Republic of Congo (DRC). The export revenues from mineral trading by active rebel groups in that region are thought to be used for the recruitment of soldiers and purchase of weapons. The United Nations report on Illegal Exploitation of Natural Resources of the Congo has confirmed this and\nH.C.\nStarck\n‘s involvement in minteral trade with the eastern DRC.\nAlthough\nH.C.\nStarck\nhas reported not to source tantatile from the DRC since August 2001, a supplementary UN publication has reported that after that date at least one more delivery was made to\nH.C.\nStarck\n. According to the UN\nH.C.\nStarck\nhas also received materials from the company Eagle Wings Bukavu from the DRC. As\nH.C.\nStarck\nhas responded to this allegation that it “had no direct contact with Eagle Wings”, it remains unclear whether raw materials of Eagle Wings were indeed delivered or not.",
+     "outcome": "On 3 October 2003, the CBG-Network called upon the German NCP to clarify whether there are still unresolved issues with H.C. Starck and to investigate whether H.C. Starck has violated any Guidelines during its trade relationship with the DRC. On 12 December 2003 the complaintant received word from the NCP that it would not follow-up on this case.",
+     "defendant": "H.C. Starck",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Coalition against BAYER dangers"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "12 December 2003",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2003,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 3 October 2003, the CBG-Network called upon the German NCP to clarify whether there are still unresolved issues with H.C."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Starck and to investigate whether H.C."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 12 December 2003 the complaintant received word from the NCP that it would not follow-up on this case."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The export revenues from mineral trading by active rebel groups in that region are thought to be used for the recruitment of soldiers and purchase of weapons."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Starck has reported not to source tantatile from the DRC since August 2001, a supplementary UN publication has reported that after that date at least one more delivery was made to H.C."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "frank-bold-vs-grupa-olx-sp-z-o-o",
+   "subtitle": "Allowing advertising of products likely used contrary to law",
+   "countries": [
+    "Poland"
+   ],
+   "year_filed": 2018,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "frank-bold-vs-grupa-olx-sp-z-o-o"
+   ],
+   "respondents": [
+    "Grupa OLX"
+   ],
+   "contact_points": [
+    "NCP Poland"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "frank-bold-vs-grupa-olx-sp-z-o-o",
+     "url": "https://oecdwatch.org/complaint/frank-bold-vs-grupa-olx-sp-z-o-o/",
+     "title": "Frank Bold vs. Grupa OLX sp. z o.o.",
+     "subtitle": "Allowing advertising of products likely used contrary to law",
+     "filed": "9 April 2018",
+     "countries": [
+      "Poland"
+     ],
+     "status": "Agreement",
+     "sector": "",
+     "ncp": "NCP Poland",
+     "allegations": "On 9 April 2019 a notification was filed by Frank Bold Foundation against\nOLX\nsp.\nz o.o.\n, part of the multinational corporate group\nOLX\ngroup, at the Polish OECD NCP. The notification concerns activities of\nOLX\nin Poland related to running online marketplace. The complainants allege that\nOLX\nallows to advertise products and services harmful for the environment, with specific focus on air quality and misleading consumers, therefore violating\nOECD Guidelines\n, specifically chapter II section A point 1 and 13, chapter VI point 6 and chapter VIII points 2 and 5. Complainants were seeking mediation from the NCP in order to reach an agreement that would lead to improvements of\nOLX\n’s environmental and consumer protection policies.",
+     "outcome": "On 25 June 2018 the NCP completed an initial assessment accepting the case for further consideration. The NCP then organised a meeting with both parties during which both the representatives of FBF and OLX expressed the will to reach an agreement. Due to both parties’ openness it was decided to continue negotiations without direct participation of NCP, while keeping the NCP informed.\nIn the beginning of 2019 the parties reached a preliminary agreement and on 25 April they signed a letter of intent.\nOn 13 May 2019 the NCP issued its final assessment on the case and presented it to the parties for their acceptance.\nOn 13 June 2019 the parties accepted the final statement. In the letter of intent the parties emphasized the significance of air pollution in Poland and the necessity to take up actions to increase environmental awareness and promote attitudes compliant with the principles of the environmental protection and of sustainable development. OLX agreed to cooperate with FBF in improving their environmental policies, improve screening of advertisements published on their website and prioritise notifications of illegal advertisements submitted by FBF. FBF, in cooperation with Polish Smog Alerts, now monitors the OLX portal for adverts breaching the conditions set in the agreement and notifies OLX about the situation.",
+     "defendant": "Grupa OLX sp. Z o.o.",
+     "company_in_violation": "Grupa OLX",
+     "other_companies": [
+      "OLX Group"
+     ],
+     "complainants": [
+      "Fundacja Frank Bold (Frank Bold Foundation)"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "13 June 2019",
+     "harm_flags": [
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 7,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 25 June 2018 the NCP completed an initial assessment accepting the case for further consideration."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 13 May 2019 the NCP issued its final assessment on the case and presented it to the parties for their acceptance."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 13 June 2019 the parties accepted the final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 9 April 2019 a notification was filed by Frank Bold Foundation against OLX sp. z o.o. , part of the multinational corporate group OLX group, at the Polish OECD NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a",
+   "subtitle": "Audit company wrongfully certifying garment factory Pakistan",
+   "countries": [
+    "Pakistan"
+   ],
+   "year_filed": 2018,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Italy"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a",
+     "url": "https://oecdwatch.org/complaint/ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a/",
+     "title": "Ali Enterprises Factory Fire Affectees Assoc. v. RINA S.p.A.",
+     "subtitle": "Audit company wrongfully certifying garment factory Pakistan",
+     "filed": "11 September 2018",
+     "countries": [
+      "Pakistan"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP Italy",
+     "allegations": "Marking the sixth anniversary of the Ali Enterprises fire in 2012, on 11 September 2018 the Ali Enterprises Factory Fire Affectees Association (AEFFAA) and several unions and NGOs filed a specific instance at the Italian NCP. The complaint is against RINA Services S.p.A., an auditing company accredited to carry out SA8000 certification by Social Accountability Accreditation Services.\nThe complaint alleges that RINA wrongfully awarded the SA 8000 certification to the Ali Enterprises factory before it burned down. The complainant alleges that RINA should have identified child labour, forced overtime, and deficient fire systems at the factory, and that RINA failed to use its leverage to request remedial actions before awarding the certification of SA 8000. The complainants argue these actions and omissions represent a breach of the OECD Guidelines. The complainants seek mediation from the Italian NCP to encourage RINA to make its auditing practices more transparent and accountable and to ensure tangible remedy for the victims.",
+     "outcome": "On 8 April 2019, the Italian NCP issued an initial assessment accepting the complaint for further consideration. The NCP offered its good offices through mediation led by an external conciliator, which both parties accepted.\nThe Italian Ministry of Economic Development hosted two conciliation meetings June and September 2019. The parties developed a Terms of Settlement, but while the complainants agreed to sign it, the company refused to, and no agreement was reached.\nOn 11 December 2020, the Italian NCP published its final statement, recommending that the company\n— make a humanitarian gesture in favour of the families of the victims – without any implication in terms of liability – and express their sympathy for the tragic event;\n— carry out effective and targeted risk-based due diligence when operating in countries and sectors at risk;\n— implement and enhance the commitment to improve the certification mechanism, in particular in the textile sector and high-risk countries.\nThe NCP also recommended that the parties continue their dialogue and cooperate to implement the recommendations.\nThe NCP invited the parties to report on the steps taken to implement the recommendations one year after the publication of the final statement.\nOn 3 August 2022, the Italian NCP published its follow-up report. Among other things, the company had not made any ‘humanitarian gesture’ to the families of the victims (but had donated money to a school in Lahore) and did not express any apology to the victims of the fire and their families as it considered that it had not materially participated in or caused the accident. The company also reported that it had adopted and implemented an updated corporate enterprise risk management approach and third-party due diligence processes.",
+     "defendant": "RINA S.p.A.",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Ali Ent. Factory Fire Affectees Assoc.",
+      "Campagna Abiti Puliti",
+      "European Center for Constitutional and Human Rights",
+      "Movimenti Consumatori",
+      "National Trade Union Federation (NTUF)",
+      "Pakistan Institute of Labour Education and Research (PILER)",
+      "Schone Kleren Campagne/ Clean Clothes Campagne"
+     ],
+     "affected": [
+      "Children",
+      "Human Rights Defenders ",
+      "Workers"
+     ],
+     "concluded": "11 December 2020",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 8 April 2019, the Italian NCP issued an initial assessment accepting the complaint for further consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP offered its good offices through mediation led by an external conciliator, which both parties accepted."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The Italian Ministry of Economic Development hosted two conciliation meetings June and September 2019."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 11 December 2020, the Italian NCP published its final statement, recommending that the company — make a humanitarian gesture in favour of the families of the victims – without any implication in terms of liability – and express their sympathy for the tragic event; — carry out effective and targeted risk-based due diligence when operating in countries and sectors at risk; — implement and enhance the commitment to improve the certification mechanism, in particular in the textile sector and high-risk countries."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also recommended that the parties continue their dialogue and cooperate to implement the recommendations."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP invited the parties to report on the steps taken to implement the recommendations one year after the publication of the final statement."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 3 August 2022, the Italian NCP published its follow-up report."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Marking the sixth anniversary of the Ali Enterprises fire in 2012, on 11 September 2018 the Ali Enterprises Factory Fire Affectees Association (AEFFAA) and several unions and NGOs filed a specific instance at the Italian NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee",
+   "subtitle": "International Olympic Committee’s insufficient due diligence in awarding 2022 Winter Olympics to China",
+   "countries": [
+    "China",
+    "Mongolia",
+    "Tibet"
+   ],
+   "year_filed": 2021,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee"
+   ],
+   "respondents": [
+    "International Olympic Committee"
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": [
+    "xuancheng-industry-zone-house-demolition"
+   ],
+   "leads": [
+    {
+     "slug": "swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee",
+     "url": "https://oecdwatch.org/complaint/swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee/",
+     "title": "Swiss Tibetan Friendship Association and others vs. International Olympic Committee",
+     "subtitle": "International Olympic Committee’s insufficient due diligence in awarding 2022 Winter Olympics to China",
+     "filed": "27 July 2021",
+     "countries": [
+      "China",
+      "Tibet",
+      "Mongolia"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Switzerland",
+     "allegations": "On 27 July 2021, Swiss Tibetan Friendship Association, Tibetan Youth Association in Europe, Tibetan Community of Switzerland and Liechtenstein, and Tibetan Women’s Association Switzerland (‘the complainants’) filed a specific instance against the International Olympic Committee (IOC) at the Swiss NCP. The complaint alleges that the IOC did not conduct sufficient due diligence and accordingly failed to avoid contributing to potential human rights and labour rights violations in Tibet, Xinjiang, Hong Kong, Inner Mongolia, and other regions in China by awarding the 2022 Winter Olympics to Beijing.\nThe complainants allege that the IO awarded the Winter Olympics to China despite knowing that the decision would lead to further abuses against migrant workers and people subject to forced/prison labour due to their being required to construct buildings, merchandise, and equipment for the Olympics. They also claim that several sponsors, partners, and suppliers of the Winter Olympics are (in)directly linked to the human rights and labour rights abuses in Xinjiang, China. Accordingly, the IOC is directly linked to these adverse impacts and has a responsibility under the OECD Guidelines to exercise its leverage with the Chinese government to encourage reforms.\nThe complainants request mediation:\nTo resolve the issues raised, including to identify the necessary steps to be taken by the IOC to fulfill its responsibility to respect human rights (especially of vulnerable groups) who are subject to forced/prison labour and other labour rights abuses and are engaged in activities related to the Winter Olympics.\nTo highlight the IOC’s responsibilities in utilizing leverage with China to encourage reforms in its policies towards vulnerable groups.\nTo ask the IOC to reconsider its decision to award the Winter Olympics to China if the IOC is not able to guarantee the protection of fundamental rights.",
+     "outcome": "On 23 November 2021, the Swiss NCP published its initial assessment accepting the specific instance and offering its good offices to the parties. Due to the foreseeable duration of the NCP process, the NCP suggested that mediation could focus on the mitigation and remediation of alleged adverse human rights impacts during and due to the 2022 Winter Olympics and the respect of human rights by the IOC in future Olympic Games. The NCP also suggested that mediation could contribute to consideration of the roles and responsibilities of individual actors such as sponsors and suppliers in relation to the provisions of the OECD Guidelines.\nIn its initial assessment, the NCP carefully considered the applicability of the OECD Guidelines to the IOC (that is, whether the IOC was a multinational enterprise (MNE) covered by the Guidelines). The NCP stated, “the key question should be whether the activities in question are of commercial nature.” In deciding that the IOC was an MNE with responsibilities under the Guidelines, the NCP referred to the IOC having “international operations and a multinational scope” and to the revenues generated from the Winter Olympics for the IOC: “Even if 90 per cent of the generated revenue is to be used to assist athletes and develop sports worldwide and only 10 per cent of the revenue are used for the operational and administrative costs of the Olympic Movement, the involvement of the IOC in the organization of the games can be considered as activities of commercial nature, to which the OECD Guidelines are applicable.” However, the NCP warned that its conclusion that the Guidelines applied to the IOC in this specific instance “does not allow the general conclusion that sports federations are multinational companies. Despite certain commercial activities according to the OECD Guidelines, the IOC and the sport federations remain non-profit organizations whose main purpose is the promotion of sport worldwide, which distinguishes it from most other multinational companies.”\nOn 21 December 2021, the Swiss NCP published its final statement closing the specific instance. The NCP explained that the complainants had accepted the NCP’s offer of good offices, but the IOC had not due to one of the complainants disclosing the IOC’s confidential written statement to their submission on their website. The IOC stated that the good offices process depends on good faith behaviour of all parties, including maintaining confidentiality where appropriate.\nThe Swiss NCP made the following recommendations to the parties before closing the specific instance:\nFor the IOC to maintain a dialogue with stakeholders, including the complainants.\nFor the IOC to disclose its policies and practices for implementing human rights due diligence regarding the awarding and holding of the Olympic Games, including its expectations towards business partners such as sponsors and suppliers having a direct link with IOC’s operations.\nFor the complainants to respect the rules of confidentiality in NCP processes in any future submissions to an NCP.",
+     "defendant": "International Olympic Committee",
+     "company_in_violation": "International Olympic Committee",
+     "other_companies": [],
+     "complainants": [
+      "Swiss Tibetan Friendship Association",
+      "Tibetan Community of Switzerland and Liechtenstein",
+      "Tibetan Women’s Association Switzerland",
+      "Tibetan Youth Association in Europe"
+     ],
+     "affected": [
+      "Communities",
+      "Workers"
+     ],
+     "concluded": "21 December 2021",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "r47_false_match": [
+      "xuancheng-industry-zone-house-demolition"
+     ],
+     "r47": "false match against xuancheng-industry-zone-house-demolition; still an open lead",
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 23 November 2021, the Swiss NCP published its initial assessment accepting the specific instance and offering its good offices to the parties."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP also suggested that mediation could contribute to consideration of the roles and responsibilities of individual actors such as sponsors and suppliers in relation to the provisions of the OECD Guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "In its initial assessment, the NCP carefully considered the applicability of the OECD Guidelines to the IOC (that is, whether the IOC was a multinational enterprise (MNE) covered by the Guidelines)."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated, “the key question should be whether the activities in question are of commercial nature.” In deciding that the IOC was an MNE with responsibilities under the Guidelines, the NCP referred to the IOC having “international operations and a multinational scope” and to the revenues generated from the Winter Olympics for the IOC: “Even if 90 per cent of the generated revenue is to be used to assist athletes and develop sports worldwide and only 10 per cent of the revenue are used for the operational and administrative costs of the Olympic Movement, the involvement of the IOC in the organization of the games can be considered as activities of commercial nature, to which the OECD Guidelines are applicable.” However, the NCP warned that its conclusion that the Guidelines applied to the IOC in this specific instance “does not allow the general conclusion that sports federations are multinational companies."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "Despite certain commercial activities according to the OECD Guidelines, the IOC and the sport federations remain non-profit organizations whose main purpose is the promotion of sport worldwide, which distinguishes it from most other multinational companies.” On 21 December 2021, the Swiss NCP published its final statement closing the specific instance."
+      },
+      {
+       "i": 6,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP explained that the complainants had accepted the NCP’s offer of good offices, but the IOC had not due to one of the complainants disclosing the IOC’s confidential written statement to their submission on their website."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The Swiss NCP made the following recommendations to the parties before closing the specific instance: For the IOC to maintain a dialogue with stakeholders, including the complainants."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "For the IOC to disclose its policies and practices for implementing human rights due diligence regarding the awarding and holding of the Olympic Games, including its expectations towards business partners such as sponsors and suppliers having a direct link with IOC’s operations."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 27 July 2021, Swiss Tibetan Friendship Association, Tibetan Youth Association in Europe, Tibetan Community of Switzerland and Liechtenstein, and Tibetan Women’s Association Switzerland (‘the complainants’) filed a specific instance against the International Olympic Committee (IOC) at the Swiss NCP."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "They also claim that several sponsors, partners, and suppliers of the Winter Olympics are (in)directly linked to the human rights and labour rights abuses in Xinjiang, China."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "To ask the IOC to reconsider its decision to award the Winter Olympics to China if the IOC is not able to guarantee the protection of fundamental rights."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "several-individuals-vs-nordex-se-operating-in-turkey",
+   "subtitle": "Wind energy project in Turkey",
+   "countries": [
+    "Türkiye"
+   ],
+   "year_filed": 2014,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "several-individuals-vs-nordex-se-operating-in-turkey"
+   ],
+   "respondents": [
+    "NORDEX SE"
+   ],
+   "contact_points": [
+    "NCP Türkiye"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "several-individuals-vs-nordex-se-operating-in-turkey",
+     "url": "https://oecdwatch.org/complaint/several-individuals-vs-nordex-se-operating-in-turkey/",
+     "title": "Several Individuals vs. NORDEX SE operating in Turkey",
+     "subtitle": "Wind energy project in Turkey",
+     "filed": "4 August 2014",
+     "countries": [
+      "Türkiye"
+     ],
+     "status": "No resolution",
+     "sector": "Energy",
+     "ncp": "NCP Türkiye",
+     "allegations": "In August 2014 the German NCP received a request for review by individuals from Turkey alleging that a German multinational enterprise had breached the environment provisions of the Guidelines in Turkey. More specifically they alleged that the company had not properly performed an environmental risk assessment as well as public participation related to a specific project.\nIn harmony with the implementation procedures, and after consulting with the OECD Investment Committee, the Turkish NCP took the lead on this specific instance and, after an initial assessment, concluded that the specific instance did not merit further consideration.\nThe NGO also raised concerns which the NCP concluded were related to corporate social responsibility practices of the company at a global scale. The company produces turbines in Germany and provides this equipment to clients in several other countries in a similar business relationship.\nAfter consulting the German NCP, the Turkish NCP informed the notifiers about its decision not to accept their request for review and advised that their allegations could be raised with the German NCP with more substantiated material. The German NCP is currently examining the due diligence issues raised by the notifiers.",
+     "outcome": "The Turkish NCP took the lead on this specific instance and, after an initial assessment, concluded that the specific instance did not merit further consideration. The German NCP then accepted part of the complaint, which was based on due diligence. A mediation session was held, along with further bilateral talks with both parties, and NORDEX SE agreed to improve its due diligence processes. A Final Statement, outlining the agreement made by NORDEX SE, was published on 31 August 2016, however, the complainant refrained from signing the Joint Final Statement due to a pending legal case in Turkey regarding the wind project.",
+     "defendant": "German MNE operating in Turkey",
+     "company_in_violation": "NORDEX SE",
+     "other_companies": [],
+     "complainants": [
+      "Dominic Whiting",
+      "Several individuals"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP Germany"
+     ],
+     "concluded": "31 August 2016",
+     "harm_flags": [
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Turkish NCP took the lead on this specific instance and, after an initial assessment, concluded that the specific instance did not merit further consideration."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The German NCP then accepted part of the complaint, which was based on due diligence."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "A Final Statement, outlining the agreement made by NORDEX SE, was published on 31 August 2016, however, the complainant refrained from signing the Joint Final Statement due to a pending legal case in Turkey regarding the wind project."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In August 2014 the German NCP received a request for review by individuals from Turkey alleging that a German multinational enterprise had breached the environment provisions of the Guidelines in Turkey."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "In harmony with the implementation procedures, and after consulting with the OECD Investment Committee, the Turkish NCP took the lead on this specific instance and, after an initial assessment, concluded that the specific instance did not merit further consideration."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NGO also raised concerns which the NCP concluded were related to corporate social responsibility practices of the company at a global scale."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "After consulting the German NCP, the Turkish NCP informed the notifiers about its decision not to accept their request for review and advised that their allegations could be raised with the German NCP with more substantiated material."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "wellatota-farmers-organization-vs-kolon-global-corporation",
+   "subtitle": "Environmental and livelihood impacts on local communities and farmers caused by the Nilwala Salinity Barrier",
+   "countries": [
+    "Sri Lanka"
+   ],
+   "year_filed": 2026,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "wellatota-farmers-organization-vs-kolon-global-corporation"
+   ],
+   "respondents": [
+    "Kolon Global Corporation"
+   ],
+   "contact_points": [
+    "NCP Korea"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "wellatota-farmers-organization-vs-kolon-global-corporation",
+     "url": "https://oecdwatch.org/complaint/wellatota-farmers-organization-vs-kolon-global-corporation/",
+     "title": "Wellatota Farmers’ Organization vs. Kolon Global Corporation",
+     "subtitle": "Environmental and livelihood impacts on local communities and farmers caused by the Nilwala Salinity Barrier",
+     "filed": "23 April 2026",
+     "countries": [
+      "Sri Lanka"
+     ],
+     "status": "Filed",
+     "sector": "Infrastructure",
+     "ncp": "NCP Korea",
+     "allegations": "On 23 April 2026, the Wellatota Farmers’ Organization filed a complaint against Kolon Global Corporation at the Korean NCP. The complaint concerns the environmental and livelihood impacts caused by the Nilwala Salinity Barrier, constructed between 2016 and 2022. According to the complainants, the project has significantly affected local farming communities living upstream of the barrier. Key issues raised in the complaint include:\nIncreased flood levels and slower drainage in upstream areas\nLoss of agricultural productivity and farmer livelihoods\nInadequate consultation with communities during the planning and implementation phases of the project\nNo transparent or participatory mechanism by the company for managing the barrier operations\nThe complainants are seeking an independent review of the project, remedial engineering measures to restore proper drainage and river function, compensation for affected farmers and communities, and a transparent and inclusive management framework for the operation of the barrier.",
+     "outcome": "",
+     "defendant": "Kolon Global Corporation",
+     "company_in_violation": "Kolon Global Corporation",
+     "other_companies": [],
+     "complainants": [
+      "Wellatota Farmers’ Organization"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "livelihood",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2026,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 23 April 2026, the Wellatota Farmers’ Organization filed a complaint against Kolon Global Corporation at the Korean NCP."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
