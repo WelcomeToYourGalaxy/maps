@@ -1,0 +1,211 @@
+{
+ "round": "r49",
+ "batch": 4,
+ "cases": [],
+ "complaints": [],
+ "complaint_links": [
+  {
+   "k": "ncp:cgb-network-vs-h-c-starck",
+   "cs": "drc-war-economy-bank-channels",
+   "why": "The complaint is about H.C. Starck buying coltan from the rebel-held east of the DRC in 1999-2001. The card's own source, S/2001/357, names Starck at para 92 among the coltan clients of Aziza Kulsum Gulamali, in the same paragraph the card already relies on for Bank Bruxelles Lambert. Same war economy, same harm (coltan dug by conscripted and captive labour), overlapping period. The record's existing pin is Bukavu, the card's own site."
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:wellatota-farmers-organization-vs-kolon-global-corporation",
+   "set": {
+    "h": true
+   },
+   "why": "Harm on the ground is recorded outside the complaint: Ada Derana (11 February and 21 April 2026) reports the government allocating Rs. 1,200 million to compensate paddy farmers for crop damage over seven seasons, Yala 2019 to Yala 2022, put down to the barrier's irregular construction, naming Dikwella, Kamburupitiya, Kekanadura, Madiha, Malimbada, Meda Uyangoda, Kalalla and Wilpita. The flag is about the harm, not the status; the lead itself is a drop on test 1."
+  },
+  {
+   "k": "ncp:several-individuals-vs-nordex-se-operating-in-turkey",
+   "set": {
+    "pt": "Ankara stands in for the site, which the German contact point's final statement names as the ABK Çeşme wind project in İzmir province; not placed exactly"
+   },
+   "why": "The German NCP final statement of 31 August 2016 names the project as the ABK Çeşme RES Cesme WPP project in Izmir. The coordinate is left at Ankara because no coordinate source for Çeşme could be opened (Nominatim refused); the pt text now says what the pin stands for."
+  }
+ ],
+ "extend": [
+  {
+   "id": "drc-war-economy-bank-channels",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "complaint_h": [
+    {
+     "k": "ncp:cgb-network-vs-h-c-starck",
+     "h": true
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "CBG Network vs H.C. Starck",
+     "publisher": "OECD Watch",
+     "year": 2003,
+     "url": "https://oecdwatch.org/complaint/cgb-network-vs-h-c-starck/"
+    },
+    {
+     "title": "S/2001/357, Panel of Experts report of 12 April 2001 (scanned UN file)",
+     "publisher": "United Nations",
+     "year": 2001,
+     "url": "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf"
+    },
+    {
+     "title": "S/2002/1146, final report of the Panel of Experts, 16 October 2002",
+     "publisher": "United Nations",
+     "year": 2002,
+     "url": "https://digitallibrary.un.org/record/476448/files/S_2002_1146-EN.pdf"
+    }
+   ],
+   "fields_add": {
+    "outcome": "The Panel's April 2001 report names the German tantalum processor H.C. Starck, a Bayer subsidiary, among the coltan clients of Aziza Kulsum Gulamali, whom it describes as a dealer in gold, coltan and cassiterite in Rwandan-held territory and an ally of the Kigali government and RCD-Goma (S/2001/357, para 92). Its October 2002 report says H.C. Starck bought about 15 per cent of the coltan of Eagle Wings, a Rwanda-controlled comptoir in Bukavu that it says had privileged access to coltan sites and captive labour, and traces one consignment, given false Mozambican papers, to H.C. Starck Ltd. in Rayong, Thailand, on 21 September 2001 (S/2002/1146, paras 79-81). H.C. Starck said it had bought no Central African material since August 2001 and that its coltan came from small-scale suppliers, not rebel groups; the Panel answered that no coltan leaves the eastern DRC \"without benefiting either the rebel group or foreign armies\" (para 80). The Coalition against BAYER Dangers (CBG Network) took the matter to Germany's OECD contact point in October 2003, and on 12 December 2003 the contact point told it that it would not follow the case up (OECD Watch). H.C. Starck was a buyer, not a funder, and is not listed as one."
+   }
+  }
+ ],
+ "whole": {},
+ "ct": {},
+ "events": [
+  {
+   "event_key": "30794",
+   "verdict": "drop",
+   "leads": [
+    "30794"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "The respondent is an unnamed UK company that buys a natural resource from an unnamed DRC supplier ('Company A'). The UK NCP's final statement (19 April 2024) records at para 7 that Company A supplies the respondent, at para 9 that the respondent was not alleged to have any involvement in the underlying issues, and at para 10 that it holds no shares and its influence does not go beyond a customer-supplier relationship. A buyer fails test 1; the operation and site are unnamed, so no case on the map can carry it and there is nothing to link.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/individuals-complaint-to-the-uk-ncp-against-a-uk-based-company/final-statement-former-employees-of-democratic-republic-of-congo-company-complaint-to-uk-ncp-about-uk-based-company"
+   ],
+   "refused": [
+    "https://oecdwatch.org/complaint/30794/ - plain curl 403 (Cloudflare); harvested lead used"
+   ]
+  },
+  {
+   "event_key": "un-et-al-vs-kakanda-development",
+   "verdict": "drop",
+   "leads": [
+    "un-et-al-vs-kakanda-development"
+   ],
+   "fails": "test 2",
+   "why": "No document records harm to people or a named ecosystem. The UN Panel's October 2002 final report (S/2002/1146, UN library PDF) lists 'International Panorama Resources Corp', Canada, mining, at no. 45 of Annex III and does not name Kakanda Development Corporation anywhere; a text search of the report for Kakanda, Panorama, Kambove and tailings finds only that annex line, so the listing comes with no account of conduct or harm. The Canadian NCP's summary (OECD database ca0003) records only that the company said it had not been active in the DRC since 1997 and halted all activity in June 2004, which also puts any involvement before the 1998-2002 period the Panel examined (test 3). MiningWatch Canada's list of the eight Canadian companies (27 December 2003) names International Panorama Resources, not Kakanda; the link between the two (Kakanda tailings held with Gécamines) is likely but not established by a document I opened.",
+   "fetched": [
+    "https://digitallibrary.un.org/record/476448/files/S_2002_1146-EN.pdf",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/ca0003.html",
+    "https://miningwatch.ca/node/4545"
+   ],
+   "refused": [
+    "https://oecdwatch.org/complaint/un-et-al-vs-kakanda-development/ - plain curl 403 (Cloudflare); harvested lead used",
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf - 404"
+   ],
+   "note": "S/2003/1027 as served by documents.un.org is the 10-page main text without its annexes, so the 2003 category of International Panorama Resources was not read; it would not change the test-2 finding."
+  },
+  {
+   "event_key": "cgb-network-vs-h-c-starck",
+   "verdict": "already_on_map",
+   "case_id": "drc-war-economy-bank-channels",
+   "leads": [
+    "cgb-network-vs-h-c-starck"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "H.C. Starck, a Bayer subsidiary, bought and processed coltan; it is a buyer and fails test 1, so this is a link, not a test-1 finding, and Starck is not added to lenders or companies. The operation and harm are already on drc-war-economy-bank-channels, which rests on S/2001/357: para 92 of that report (read from the scanned UN file by OCR) names Starck among Aziza Kulsum Gulamali's coltan clients in the same sentence the card uses for Bank Bruxelles Lambert, and S/2002/1146 paras 79-81 tie Starck to Eagle Wings coltan from Bukavu mined, in the Panel's view, with captive labour, with one consignment on 21 September 2001. Same war economy, same harm, overlapping period (card 1997-2001).",
+   "fetched": [
+    "https://digitallibrary.un.org/record/437576",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf",
+    "https://digitallibrary.un.org/record/476448/files/S_2002_1146-EN.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/03/unanswered-qq.pdf",
+    "https://oecdwatch.org/complaint/cgb-network-vs-h-c-starck/ (WebFetch)"
+   ],
+   "refused": [
+    "https://dcmpx.remotevs.com/org/globalsecurity/www/SL/military/library/report/2001/357e.pdf - curl connection reset (the card's mirror source)",
+    "https://oecdwatch.org/complaint/cgb-network-vs-h-c-starck/ - plain curl 403 (Cloudflare); WebFetch served it"
+   ],
+   "note": "The card's confidence_note says its account rests on a mirror that ends at para 156 and was not checked against the UN file. The UN file is reachable at the digitallibrary PDF URL added to sources, but it is a scanned image with no text layer and needs OCR; I checked pages 18-21 only. The card also cites Wikipedia for the location of Bukavu; not changed here."
+  },
+  {
+   "event_key": "frank-bold-vs-grupa-olx-sp-z-o-o",
+   "verdict": "drop",
+   "leads": [
+    "frank-bold-vs-grupa-olx-sp-z-o-o"
+   ],
+   "fails": "test 1; precedent: platform or service provider",
+   "why": "OLX sp. z o.o., part of the OLX group, runs an online marketplace in Poland; the complaint (OECD Watch write-up) is that it allowed adverts for products harmful to air quality and misleading to consumers, and the agreement had OLX improve ad screening and act on Frank Bold's notifications. Any harm is done by the sellers and buyers using the service, which puts OLX below buyer under the platform precedent (Facebook in Myanmar). No document names harm to particular people or a named ecosystem either (test 2). Not on the map.",
+   "fetched": [],
+   "refused": [
+    "https://oecdwatch.org/complaint/frank-bold-vs-grupa-olx-sp-z-o-o/ - plain curl 403 (Cloudflare); harvested lead used"
+   ],
+   "note": "This complaint has no record in window.CMP (its slug is a stub). Not built, as the lead is not converted."
+  },
+  {
+   "event_key": "ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a",
+   "verdict": "drop",
+   "leads": [
+    "ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a"
+   ],
+   "fails": "test 1; precedent: certifier",
+   "why": "RINA Services S.p.A. is the auditing company that awarded the Ali Enterprises factory in Baldia Town, Karachi, its SA8000 certificate before the 2012 fire (OECD Watch write-up of the complaint and the Italian NCP's final statement of 11 December 2020). A paid certifier fails test 1 even where reliance on the certificate was real. The fire is not carried by any case on the map (searched window.CASES for Ali Enterprises, Baldia, Karachi and garment factory fire), so there is nothing to link. The record's h is already true and its pin is already Baldia Town.",
+   "fetched": [],
+   "refused": [
+    "https://oecdwatch.org/complaint/ali-enterprises-factory-fire-affectees-assoc-v-rina-s-p-a/ - plain curl 403 (Cloudflare); harvested lead used"
+   ]
+  },
+  {
+   "event_key": "swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee",
+   "verdict": "drop",
+   "leads": [
+    "swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee"
+   ],
+   "fails": "test 1; precedent: event rights-holder or sanctioning body",
+   "why": "The respondent is the International Olympic Committee, faulted for awarding the 2022 Winter Games to Beijing; the Swiss NCP accepted it only after reasoning that its Games revenue made the activity commercial, and itself stressed the IOC remains a non-profit (OECD Watch write-up). A sanctioning body and rights-holder puts in no capital, holds no stake and insures nothing in the host country, so it fails test 1 below a buyer. No case on the map carries Olympic construction or merchandise labour (searched for Olympic, Beijing 2022 and Xinjiang; the four Xinjiang cases are unrelated land and demolition cases), so there is nothing to link. Round 47's false match to xuancheng-industry-zone-house-demolition stands as false.",
+   "fetched": [],
+   "refused": [
+    "https://oecdwatch.org/complaint/swiss-tibetan-friendship-association-and-others-vs-international-olympic-committee/ - plain curl 403 (Cloudflare); harvested lead used"
+   ]
+  },
+  {
+   "event_key": "several-individuals-vs-nordex-se-operating-in-turkey",
+   "verdict": "drop",
+   "leads": [
+    "several-individuals-vs-nordex-se-operating-in-turkey"
+   ],
+   "fails": "test 1; precedent: supplier",
+   "why": "The German NCP's final statement (31 August 2016) describes Nordex SE as a manufacturer that supplied turbines to the ABK Çeşme wind project in İzmir, rejected the allegation that it was a project partner as not substantiated, and records the Turkish NCP's finding that the project was carried out by a Turkish project company. A supplier fails test 1. The harms alleged are a missing EIA, no public consultation and property rights; Business & Human Rights Resource Centre records Gold Standard finding non-conformities on disclosure of court cases and stakeholder consultation, which are process failures, not harm (test 2). Not on the map (searched Nordex, Çeşme, İzmir, wind farm).",
+   "fetched": [
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/A/abschlusserklaerung-nks-dominic-whiting-gegen-nordex-se.html",
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Abschliessende-Erklaerung/dominic-whiting-against-nordex-se.pdf (served HTML)",
+    "https://www.business-humanrights.org/en/local-community-raises-concerns-around-wind-energy-project-in-turkey-incl-company-responses?page=1"
+   ],
+   "refused": [
+    "https://oecdwatch.org/complaint/several-individuals-vs-nordex-se-operating-in-turkey/ - plain curl 403 (Cloudflare); harvested lead used",
+    "https://nominatim.openstreetmap.org/search?q=Çeşme - error 629, so the record's Ankara pin was not moved"
+   ],
+   "note": "The final statement PDF was read from the German-language download page's publication file. BHRRC lists Euler Hermes, DZ Bank, Statkraft, Allianz and others among those asked to respond; whether Hermes covered the turbine export was not established, and the harm test would fail regardless."
+  },
+  {
+   "event_key": "wellatota-farmers-organization-vs-kolon-global-corporation",
+   "verdict": "drop",
+   "leads": [
+    "wellatota-farmers-organization-vs-kolon-global-corporation"
+   ],
+   "fails": "test 1; precedent: contractor",
+   "why": "Kolon Global built the Nilwala salinity barrier under a 106.62 billion won (US$94.22 million) order from Sri Lanka's National Water Supply and Drainage Board for the Matara Stage 4 water supply project (Korea Herald, 28 July 2016), so it is a contractor and fails test 1. The money was domestic: Cabinet on 1 November 2016 approved a loan of USD 76.83 million and Rs. 2,448.81 million from the National Development Bank for Matara Stage IV (Government of Sri Lanka media release). No foreign funder or owner was found and no case on the map carries the barrier, so it is a drop. Test 2 would have passed from outside the complaint: Ada Derana reports Rs. 1,200 million in government compensation for crop damage over seven seasons from Yala 2019 to Yala 2022, and a former Irrigation Department regional director told the Sunday Times that blocking half the river during construction did add to upstream flooding; the chairman of Lanka Hydraulic Institute, which made the barrier's conceptual design, wrote in The Island that the barrier did not cause the long flooding of 2023. The record's h is set true by complaint_fixes.",
+   "fetched": [
+    "https://www.koreaherald.com/article/1036055",
+    "https://www.media.gov.lk/media-gallery/news-archive/127-press-releases/1434-decisions-taken-by-the-cabinet-of-ministers-at-its-meeting-held-on-01-11-2016",
+    "https://www.adaderana.lk/news.php?nid=118319",
+    "https://www.adaderana.lk/news.php?nid=121522",
+    "https://www.sundaytimes.lk/250831/news/nilwala-woes-saltwater-intrusion-leaves-matara-thirsty-610612.html",
+    "https://www.presidentsoffice.gov.lk/?p=408 (served, barrier text not in the static page)",
+    "https://island.lk/the-salinity-barrier-and-nilwala-floods-clearing-up-misconceptions/ (WebFetch)"
+   ],
+   "refused": [
+    "https://dgi.gov.lk/news/cabinet-decisions/238-decisions-taken-by-the-cabinet-of-ministers-at-its-meeting-held-on-01-11-2016 - curl tunnel closed mid-exchange; same release read at media.gov.lk",
+    "https://oecdwatch.org/complaint/wellatota-farmers-organization-vs-kolon-global-corporation/ - plain curl 403 (Cloudflare); harvested lead used"
+   ]
+  }
+ ]
+}

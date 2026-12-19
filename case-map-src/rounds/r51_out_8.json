@@ -1,0 +1,518 @@
+{
+ "cases": [
+  {
+   "id": "amazon-quebec-warehouse-closures-2025",
+   "title": "Amazon Closes All Seven Québec Warehouses Eight Months After Laval Workers Unionise",
+   "place": "Laval, Lachine (Montréal), Saint-Hubert (Longueuil) and Coteau-du-Lac, Québec, Canada",
+   "iso3": "CAN",
+   "lat": 45.6293,
+   "lng": -73.652,
+   "point": "The DXT4 delivery station at 5555 rue Ernest-Cormier, Laval, the only unionised Amazon warehouse in Canada (address from the CSN's application to the Tribunal administratif du travail; coordinate from Natural Resources Canada's geolocation service, interpolated along the street). The other six sites closed at the same time were in Laval, Lachine, Saint-Hubert and Coteau-du-Lac.",
+   "start": 2024,
+   "end": null,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "Amazon.com, Inc. (foreign owner)",
+     "role": "Seattle-based ultimate parent of Amazon Canada Fulfillment Services ULC, which ran the seven Québec facilities (Canadian National Contact Point final statement, 2026)."
+    }
+   ],
+   "conditions": "No lender and no loan condition: the warehouses were run on Amazon's own money through its Canadian subsidiary. Amazon opened its first Québec facility in Lachine in 2020 and announced five more in 2021 (CBC). When it closed them it said it was returning to a third-party delivery model like the one it used until 2020 (CBC), and told the contact point the decision followed the unexpected suspension of operations at one facility and the finding of cheaper ways to deliver the same service (Canadian NCP, 2026).",
+   "companies": [
+    {
+     "name": "Amazon.com, Inc.",
+     "role": "Ultimate parent company of the Québec operation",
+     "hq": "Seattle, Washington, United States",
+     "hq_lat": 47.6062,
+     "hq_lng": -122.3321,
+     "desc": "Publicly traded US multinational and ultimate parent of Amazon Canada Fulfillment Services ULC. The contact point notes its Global Human Rights Principles, which cover freedom of association (Canadian NCP, 2026)."
+    },
+    {
+     "name": "Amazon Canada Fulfillment Services ULC",
+     "role": "Operator of the seven Québec facilities, employer of the dismissed workers and the respondent to the complaint",
+     "hq": "Vancouver, British Columbia, Canada",
+     "hq_lat": 49.2827,
+     "hq_lng": -123.1207,
+     "desc": "Incorporated under the Canada Business Corporations Act and continued under British Columbia law, registered office in Vancouver. It employed about 46,000 people in Canada in early 2025, more than 1,900 of them in Québec (Canadian NCP, 2026)."
+    }
+   ],
+   "community": "The CSN union confederation has campaigned to unionise Amazon's Québec sites since 2022 (Canadian NCP, 2026). In a ruling reported on 1 August 2024, Judge Henrik Ellefsen of the Tribunal administratif du travail found that Amazon had interfered in the union campaign at the YUL2 warehouse in Lachine through anti-union messages on screens, cafeteria tables and notice boards, ordered it to remove them and to pay the CSN C$10,000 in moral and C$20,000 in punitive damages; he rejected the claim of threats or intimidation (Noovo). The Tribunal certified the union at the DXT4 delivery station in Laval on 10 May 2024 (Canadian NCP, 2026). On 22 January 2025, while bargaining for a first contract was under way, Amazon announced it would close all seven of its Québec sites. A Québec Employment Ministry spokesperson said the collective-layoff notice covered 1,997 employees, with these dates: DXT4 Laval, 287 employees, 8 February; HYU1 Saint-Hubert, 38, 8 February; DXT6 Lachine, 319, 8 February; DXT5 Laval, 268, 8 February; YUL5 Saint-Hubert, 371, 15 February; YUL2 Lachine, 358, 15 March; YUL9 Coteau-du-Lac, 356, 22 March (CBC). Amazon put the loss at about 1,700 permanent full-time jobs and 250 temporary ones, with up to 14 weeks' pay for employees (AP). The union said it learned of the closures from an Amazon lawyer's email early that morning; a dispatcher told CBC he would have to go on welfare.",
+   "suppression": "",
+   "killed": 0,
+   "killed_note": "No deaths are associated with the closures in any source read.",
+   "outcome": "The CSN asked the Tribunal administratif du travail to order the seven sites reopened and to pay each employee more than a year's salary plus moral and punitive damages, alleging the closures were meant to end unionisation; the Tribunal opened the case in May 2025 (CTV) and in September 2025 was due to begin hearing witnesses, the first being the president of Amazon Canada Fulfillment Services (Global News). On 24 November 2025 the CSN, supported by Oxfam, filed a complaint with Canada's contact point. Its final statement, dated 2 June 2026, declined to offer good offices because the facts were before the Tribunal, did not take up reinstatement or compensation, and made forward-looking recommendations on freedom of association, non-retaliation and due diligence, stating that it made no finding on whether Amazon had observed the Guidelines (Canadian NCP). In October 2026 the Québec Superior Court dismissed Amazon's challenge to the Tribunal's 2024 ruling on the Laval certification (BNN Bloomberg, from The Canadian Press). No Tribunal ruling on the closures was found as of December 2026.",
+   "sources": [
+    {
+     "title": "Amazon to close Quebec facilities, insists it's not because of new union",
+     "publisher": "CBC News",
+     "year": 2025,
+     "url": "https://www.cbc.ca/news/canada/montreal/amazon-warehouse-closures-quebec-1.7438078"
+    },
+    {
+     "title": "Amazon to close 7 warehouses in the Canadian province of Quebec and eliminate 1,700 jobs",
+     "publisher": "Associated Press (via NY1)",
+     "year": 2025,
+     "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2025/01/22/amazon-to-close-7-warehouses-in-the-canadian-province-of-quebec-and-eliminate-1700-jobs"
+    },
+    {
+     "title": "Le Tribunal du travail condamne Amazon pour ses pratiques antisyndicales",
+     "publisher": "Noovo Info",
+     "year": 2024,
+     "url": "https://www.noovo.info/nouvelle/le-tribunal-du-travail-condamne-amazon-pour-ses-pratiques-antisyndicales.html"
+    },
+    {
+     "title": "Quebec labour tribunal to hear case against Amazon over warehouse closures",
+     "publisher": "Global News",
+     "year": 2025,
+     "url": "https://globalnews.ca/news/11452960/labour-tribunal-amazon-warehouse-closures-que"
+    },
+    {
+     "title": "Amazon, worker union before Quebec labour tribunal over warehouse closures",
+     "publisher": "CTV News",
+     "year": 2025,
+     "url": "https://www.ctvnews.ca/business/article/amazon-worker-union-before-quebec-labour-tribunal-over-warehouse-closures/"
+    },
+    {
+     "title": "Confédération des syndicats nationaux with support from Oxfam and Amazon Canada Fulfillment Services ULC: Final Statement",
+     "publisher": "Canada's National Contact Point for Responsible Business Conduct",
+     "year": 2026,
+     "url": "https://www.international.gc.ca/trade-commerce/ncp-pcn/2026-06-final-statement-communique-final.aspx?lang=eng"
+    },
+    {
+     "title": "Quebec Superior Court rejects Amazon's unionization-related challenge",
+     "publisher": "BNN Bloomberg (The Canadian Press)",
+     "year": 2026,
+     "url": "https://www.bnnbloomberg.ca/business/company-news/2026/10/19/quebec-superior-court-rejects-amazons-unionization-related-challenge/"
+    },
+    {
+     "title": "Oxfam and Confédération des Syndicats Nationaux (CSN) vs. Amazon",
+     "publisher": "OECD Watch",
+     "year": 2025,
+     "url": "https://oecdwatch.org/complaint/oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "The dismissals are not disputed; the reason for them is. Amazon says the closures were a business decision to return to third-party delivery and save customers money, made after the unexpected suspension of operations at one facility, and denies any link to the union (CBC; AP; Canadian NCP, 2026). The CSN says they were retaliation meant to stop a first collective agreement, and that question is before the Tribunal administratif du travail, which had not ruled by December 2026. The Tribunal's 2024 YUL2 ruling found anti-union interference but no threats or intimidation, which Amazon cites in its defence (Noovo; Canadian NCP). The number differs by source: 1,997 in the layoff notice (Québec Employment Ministry, via CBC); about 1,700 permanent and 250 temporary jobs (Amazon, via AP); the CSN's own, larger counts, which take in subcontracted delivery work, were not opened and are not used. The Laval bargaining unit is given as about 240 workers at certification (AP) and 287 employees at closure (CBC).",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "North America",
+   "levers": [
+    "labour",
+    "project"
+   ],
+   "lvwhy": {
+    "labour": "A US-owned operator shut every Québec site, including the only unionised Amazon warehouse in Canada, while bargaining for a first contract was under way, dismissing about 1,700 permanent and 250 temporary workers.",
+    "project": "The seven facilities were Amazon's own Québec logistics network, opened from 2020, replaced by third-party delivery."
+   },
+   "cx": [
+    [
+     "ncp",
+     "oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon",
+     "Amazon suppressing unionization efforts in Québec warehouses",
+     2025,
+     "https://oecdwatch.org/complaint/oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon/"
+    ]
+   ]
+  },
+  {
+   "id": "statkraft-ssvab-jijnjevaerie-wind-parks",
+   "title": "Statkraft's Wind Parks on Jijnjevaerie Saami Reindeer Pastures, Jämtland and Västernorrland",
+   "place": "Björkhöjden, Ögonfägnaden, Stamåsen and Mörttjärnberget wind parks, Sollefteå, Ragunda, Strömsund and Bräcke municipalities, Sweden",
+   "iso3": "SWE",
+   "lat": 63.4053,
+   "lng": 16.1607,
+   "point": "A turbine near the middle of Björkhöjden wind park (90 turbines, Sollefteå municipality), the largest of the four Statkraft SCA Vind AB parks in Jijnjevaerie Saami village's herding area; coordinate from the county boards' wind power register (Vindbrukskollen), which lists Statkraft SCA Vind AB as the operator of record. The courts' exclusion concerned the Björkhöjden-Björkvattnet area. The other parks are Ögonfägnaden (33 turbines, Ragunda), Stamåsen (26, Sollefteå) and Mörttjärnberget (37, Bräcke).",
+   "start": 2011,
+   "end": null,
+   "mechanism": "land",
+   "lenders": [
+    {
+     "name": "Statkraft AS (foreign owner)",
+     "role": "Norwegian state-owned company that owned 60 per cent of the joint venture Statkraft SCA Vind AB, which built and runs the wind parks; the Swedish forestry company SCA held the other 40 per cent (Swedish and Norwegian contact points, 2013 and 2016). Statkraft now lists itself as 100 per cent owner of all four parks (Statkraft)."
+    }
+   ],
+   "conditions": "No lender and no loan condition: the parks were built with the joint venture's own money. The conditions that bound the project came from the Swedish courts. The Land and Environment Court at Östersund refused the part of the application near Björkvattnet in December 2010, finding that it could make the village's herding economically unsustainable, contrary to Article 27 of the ICCPR; on appeal in November 2011 the Superior Environmental Court upheld the permit and the limitation, gave preference to wind power as a national interest, and required the company to fund measures to reduce harm to herding and to study further measures and compensation (contact points' initial assessment, 2013; final statement, 2016).",
+   "companies": [
+    {
+     "name": "Statkraft AS",
+     "role": "Norwegian state-owned parent and 60 per cent owner of the joint venture during the dispute; respondent to the complaint",
+     "hq": "Oslo, Norway",
+     "hq_lat": 59.9139,
+     "hq_lng": 10.7522,
+     "desc": "Norwegian state-owned hydropower, wind and gas power producer, described by the contact points in 2016 as Europe's largest generator of renewable energy, with 4,200 employees in more than 20 countries; its global headquarters are at Lilleaker, Oslo (Statkraft)."
+    },
+    {
+     "name": "Statkraft SCA Vind AB (SSVAB)",
+     "role": "Swedish joint venture that applied for, built and operates the wind parks",
+     "hq": null,
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Wind power developer in Sweden, 60 per cent Statkraft AS and 40 per cent Svenska Cellulosa Aktiebolaget (SCA) at the time of the complaint (contact points' final statement, 2016). The county boards' register lists it as operator of record of all four parks."
+    },
+    {
+     "name": "Svenska Cellulosa Aktiebolaget (SCA)",
+     "role": "Swedish 40 per cent partner in the joint venture",
+     "hq": null,
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "Swedish forestry company, the minority partner in Statkraft SCA Vind AB (contact points' final statement, 2016). A domestic partner; it is not the foreign owner on this card."
+    }
+   ],
+   "community": "Jijnjevaerie is a reindeer-herding Saami village of 50 members in Jämtland (contact points, 2016). A study of the herding industry that the County Administration Board ordered in March 2009, carried out by the consultancy Hifab, concluded that the planned parks could cost the village traditional pasture, disrupt reindeer migration and in the long run force it to cut its herd; the company told the authorities in September 2009 it did not agree. In 2010 the Östersund Land and Environment Court permitted turbines in six areas inside the village's herding area but refused the Björkvattnet area, finding that building there could make the village's reindeer herding economically unsustainable (Case M 145-10, 21 December 2010). The Superior Environmental Court recognised in November 2011 that the parks could harm herding but let them proceed on the national interest in renewable energy, with 360 of the 460 turbines first proposed (Case M 824-11). In October 2013 the parties agreed, for a trial period to April 2016 in two of the areas, on transporting reindeer, fencing, delivering feed and reducing snow clearing so as not to open new migration routes. The County Administration Board told the contact points that the parks may cause health problems for the reindeer and leave herders with unpaid costs for extra labour, lost reindeer and feeding areas. In their final statement the Swedish and Norwegian contact points wrote that 'Statkraft's projects have had an adverse impact on the Saami village', and that the parks' adverse impacts had turned out more invasive than the licence applications assumed (final statement, 2016). The county register shows the four parks built between 2013 and 2015: Stamåsen (26 turbines), Mörttjärnberget (37), Björkhöjden (90) and Ögonfägnaden (33).",
+   "suppression": "",
+   "killed": 0,
+   "killed_note": "No human deaths are recorded. The County Administration Board raised the cost of reindeer lost to the parks, without a number (contact points' final statement, 2016); no count of reindeer losses was found.",
+   "outcome": "The Saami village complained to the Swedish and Norwegian contact points on 29 October 2012. They accepted the case in February 2013 and deferred it while the parties talked; mediation by a former Swedish appeal court president ended without agreement in June 2014. The final statement of 8 February 2016 found no grounds to conclude that Statkraft had failed to comply with the Guidelines, but recommended consultation aimed at consent before building in areas important to indigenous livelihoods, an independent third party to run meetings, joint mapping of impacts, and renewed negotiation on the parks' scope and compensation. On 24 August 2016 the contact points announced that Statkraft/SSVAB and the village had reached their own agreement on compensation for the impact and negative effects of the turbines already built (press release).",
+   "sources": [
+    {
+     "title": "Final Statement: Jijnjevaerie Saami village – Statkraft SCA Vind AB (SSVAB)",
+     "publisher": "National Contact Points of Sweden and Norway",
+     "year": 2016,
+     "url": "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/12/Jinjevaerie-vs-Statkraft-Final-statement_ENG-8-Feb-2016.pdf"
+    },
+    {
+     "title": "Initial Assessment: Jijnjevaerie Sami Village vs Statkraft",
+     "publisher": "National Contact Points of Sweden and Norway",
+     "year": 2013,
+     "url": "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2013/12/Jijnjevaerie_statkraft_initial_assessment-1.pdf"
+    },
+    {
+     "title": "Press release on agreement between Statkraft/SSVAB and Jijnjevaerie Saami village",
+     "publisher": "National Contact Points of Norway and Sweden",
+     "year": 2016,
+     "url": "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/12/Jinevaerie-vs-Statkraft-Press-release-on-agreement-24-Aug-2016.pdf"
+    },
+    {
+     "title": "Vindbrukskollen: wind turbines built (Uppförda), projects Björkhöjden, Ögonfägnaden, Stamåsen and Mörttjärnberget",
+     "publisher": "Länsstyrelserna (Swedish county administrative boards)",
+     "year": 2026,
+     "url": "https://ext-geodata-applikationer.lansstyrelsen.se/arcgis/rest/services/VBK/lst_vbk_read/MapServer/5"
+    },
+    {
+     "title": "Björkhöjden wind farm",
+     "publisher": "Statkraft",
+     "year": 2026,
+     "url": "https://www.statkraft.com/global-presence/sweden/bjorkhojden-wind-farm/"
+    },
+    {
+     "title": "Ögonfägnaden wind farm",
+     "publisher": "Statkraft",
+     "year": 2026,
+     "url": "https://www.statkraft.com/global-presence/sweden/ogonfagnaden-wind-farm/"
+    },
+    {
+     "title": "Stamåsen wind farm",
+     "publisher": "Statkraft",
+     "year": 2026,
+     "url": "https://www.statkraft.com/global-presence/sweden/stamasen-wind-farm/"
+    },
+    {
+     "title": "Mörttjärnberget wind farm",
+     "publisher": "Statkraft",
+     "year": 2026,
+     "url": "https://www.statkraft.com/global-presence/sweden/morttjarnberget-wind-farm/"
+    },
+    {
+     "title": "Jijnjevaerie Saami village vs Statkraft",
+     "publisher": "OECD Watch",
+     "year": 2012,
+     "url": "https://oecdwatch.org/complaint/jijnjevaerie-saami-village-vs-statkraft/"
+    }
+   ],
+   "confidence": "contested",
+   "confidence_note": "That the parks harmed the village's herding is recorded by the courts and by the contact points; how much is disputed. Statkraft disagreed in 2009 with the Hifab study's conclusion, held that mitigation would allow co-existence, and argued that it had complied with Swedish law and the court's compensation orders; the contact points describe the remaining dispute as one over the degree of impact, especially between construction and operation, and found no breach of the Guidelines (final statement, 2016). The village objected to the company's follow-up impact studies of 2013 and 2014. The 2016 agreement's terms and sums were not published in any document read. The court judgments themselves were not opened; they are cited here as the contact points quote them.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "Europe and Central Asia",
+   "levers": [
+    "land",
+    "project"
+   ],
+   "lvwhy": {
+    "land": "Wind parks of a Norwegian state company were built on the winter pastures and migration routes of a Saami herding village in Sweden.",
+    "project": "Four parks, Stamåsen, Mörttjärnberget, Björkhöjden and Ögonfägnaden, built by Statkraft SCA Vind AB between 2013 and 2015."
+   },
+   "cx": [
+    [
+     "ncp",
+     "jijnjevaerie-saami-village-vs-statkraft",
+     "Statkraft’s wind power plans breach Saami rights in Sweden",
+     2012,
+     "https://oecdwatch.org/complaint/jijnjevaerie-saami-village-vs-statkraft/"
+    ]
+   ]
+  }
+ ],
+ "complaints": [
+  {
+   "k": "ncp:oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon",
+   "o": "ncp",
+   "t": "Amazon suppressing unionization efforts in Québec warehouses",
+   "y": 2025,
+   "place": "Laval, Lachine (Montréal), Saint-Hubert (Longueuil) and Coteau-du-Lac, Québec, Canada",
+   "al": "On November 24th 2025, Oxfam and CSN filed a specific instance against Amazon at the Canadian NCP. The complaint concerns activities of Amazon in Quebec, Canada related to its warehouses.\nThe complainants allege that Amazon is suppressing unionization efforts in Québec through intimidation tactics, anti-union messaging, and interference that violated workers’ rights under the OECD Guidelines. After the first Amazon union in Canada was certified, the company abruptly shut down all its Québec warehouses and terminated thousands of workers – actions the submitting parties view as retaliatory and intended to undermine collective bargaining and deter unionization.\nThe complainants are seeking mediation from the NCP to:\nReinstate the terminated workers across all seven facilities;\nReinstate relationships with terminated delivery service partners and their driver associates;\nCompensation, including:\n1 year of salary plus 1 month of salary per year of service for each laid off worker;\nFull compensation for loss of salary and benefits; and\nMoral and exemplary damages.\nGuarantee that it will respect workers’ human rights to unionize, collectively bargain, and otherwise exercise their labor rights protected Chapter IV of the OECD Guidelines in the DXT4 facility, the YUL2 facility, across Quebec, and beyond;\nCommit to conduct HRDD in order to satisfy its human rights responsibilities towards workers as outlined in Chapter V of the Guidelines.",
+   "fi": "In June 2026, NCP Canada published its Final Statement on the case. The NCP found that the complainants had sufficient interest in the matter, that the issues raised in the complaint were substantiated and material to the Guidelines and that there was a clear link between the company’s activities and the issues raised. It only accepted issues relating to the company’s approach to workers’ rights and its approach to human rights due diligence for further consideration, but did not accept the aspects of the submission that seek specific remedies, including the reinstatement of workers, the reinstatement of commercial relationships and compensation, as the NCP found those “fall outside the NCP’s role as a non-judicial grievance mechanism”. It further found that as the factual circumstances underlying the complaint were under consideration in ongoing proceedings before the Québec Administrative Labour Tribunal (ALT), offering good offices on those matters could “risk duplicating or prejudicing issues under active adjudication, or placing the parties in a position where participation in the NCP process might affect, or be perceived to affect, their respective legal positions.” The NCP concluded that it could contribute to the purposes and effectiveness of the Guidelines by focusing on the company’ policies and practices in the context of the standards set out in the Guidelines, which the NCP considered distinct from the issues of legal liability and remedy before the ALT. The NCP therefore proceeded with a Final Statement with forward-looking recommendations on the company’s policies and practices relating to freedom of association, collective bargaining, non-retaliation, and human rights due diligence.\nThe NCP recommends Amazon to consider:\n1. On freedom of association and collective bargaining:\n“further clarifying and communicating its commitment, in the Canadian context, to respect workers’ rights to establish or join trade unions and to engage in collective bargaining with duly recognized unions;\nensuring that internal procedures and training for managers and supervisors support conduct aligned with expectations to promote consultation, co-operation, and constructive engagement;\nstrengthening processes that enable regular, good-faith engagement with workers and their representatives, including recognized unions, in line with expectations under the Guidelines.”\n2. On non-retaliation and responsible conduct in operational decision making\n“reinforcing safeguards to prevent retaliation against workers engaging in union or other protected labour activities;\nincorporating processes to assess potential impacts of significant operational decisions on workers’ rights, including risks related to freedom of association and collective bargaining”\n3. On human rights due diligence and remediation:“strengthening engagement with affected\nstakeholders, including workers and their representatives, as part of ongoing due diligence processes;\nenhancing access to grievance and remediation mechanisms, and, where relevant, providing for or co-operating in remediation;\nimproving transparency, including, where appropriate, reporting on approaches to identifying and addressing labour-related human rights risks.”\nThe NCP emphasised that that its final statement did not amount to a determination of whether Amazon had acted consistently with the Guidelines. The NCP stated it would follow up on its recommendations “in accordance with its usual practice”.\nIn a\nblogpost\npublished on 22 September 2026, Oxfam America states that it respects that the Québec courts are “appropriate forums to determine legal responsibility and remedies” but that the final statement “limits opportunities for facilitated dialogue when workers are asking to be heard”. It calls on Amazon to take concrete action to implement the recommendations in practice across all of its operations beyond Canada.",
+   "st": "no resolution",
+   "u": "https://oecdwatch.org/complaint/oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon/",
+   "company": "Amazon",
+   "ncp": "NCP Canada",
+   "lat": 45.6293,
+   "lng": -73.652,
+   "cs": [
+    "amazon-quebec-warehouse-closures-2025"
+   ],
+   "pt": "The DXT4 delivery station, 5555 rue Ernest-Cormier, Laval: the case's site and the unionised warehouse at the centre of the complaint, which covers all seven closed Québec facilities.",
+   "ap": false,
+   "h": true
+  },
+  {
+   "k": "ncp:jijnjevaerie-saami-village-vs-statkraft",
+   "o": "ncp",
+   "t": "Statkraft’s wind power plans breach Saami rights in Sweden",
+   "y": 2012,
+   "place": "Björkhöjden, Ögonfägnaden, Stamåsen and Mörttjärnberget wind parks, Sollefteå, Ragunda, Strömsund and Bräcke municipalities, Sweden",
+   "al": "Statkraft is currently building a 360turbine wind farm in the municipality of Jämtland, Sweden on the traditional lands of the indigenous reindeer-herding collective of Jijnjevaerie Saami village. Much of these lands serve as migration routes and winter herding pastures.\nIf the project proceeds as planned, it will severely restrict the communitys ability to pursue reindeer husbandry, which is the basis of their economic and cultural survival. The project will force Jijnjevaerie Saami village members to abandon their herding practices and forcefully dislocate them from the environment that provides them with their cultural identity.\nThe complaint alleges that Statkraft has failed to meaningfully engage with the Jijnjevaerie Saami village and that the consultations, which have taken place have been flawed. The complaint further alleges that Statkraft has failed to take adequate steps to prevent adverse impacts from the wind farm.\nJijnjevaerie Saami village has demanded that Statkraft engage in meaningful consultations on all developments affecting them and that all appropriate steps to prevent adverse impacts on the environment and their reindeer herding practices be taken.",
+   "fi": "On 14 February 2013, the Swedish and Norwegian NCPs finalised their initial assessment and accepted the case with Norway taking the lead.\nAfter the complaint was filed, the parties renewed their dialogue. The NCPs decided to defer the case to allow the parties to find a mutually acceptable solution.\nIn May 2013, an informal meeting between the parties was held with the Swedish NCP to discuss a set of proposals made by the Jijnjevaerie Saami village on how to mitigate the damage from the wind farm. After the dialogue failed to produce an agreement, the Norwegian NCP resumed its lead role in handling the case.\nIt hosted the first official meeting between the parties in November 2013 to discuss the terms of reference for mediation. The mediation facilitated by the NCP was concluded in June 2014 without resulting in a negotiated agreement between the parties.\nThe final statement from the NCPs was issued in February 2016. The NCPs did not find grounds for concluding that Statkraft has failed to comply with the OECD Guidelines, but provided recommendations for how Statkraft can work in a manner that even more clearly promotes indigenous people’s rights and the implementation of the Guidelines.\nAn agreement between the two parties was made after the complaint concluded. According to a joint Swedish and Norwegian NCP press release, Statkraft/SSVAB and Jijnjevaerie Saami village reached an agreement on their own, after the complaint had concluded without result. The NCPs, in their final statement published in February 2016, had recommended that the parties show renewed will to negotiate an agreement on the further development of the wind power projects. An agreement was later developed between the two parties which regulates the impact of and the preventive measures in the wind power projects, in order to reduce the negative effects on the Jijnjevaerie Saami village and reindeer herding.",
+   "st": "agreement",
+   "u": "https://oecdwatch.org/complaint/jijnjevaerie-saami-village-vs-statkraft/",
+   "company": "Statkraft",
+   "ncp": "NCP Sweden",
+   "lat": 63.4053,
+   "lng": 16.1607,
+   "cs": [
+    "statkraft-ssvab-jijnjevaerie-wind-parks"
+   ],
+   "pt": "Björkhöjden wind park, Sollefteå municipality, the case's site: a turbine near the park's middle from the county boards' wind power register. The complaint covers four Statkraft SCA Vind AB parks across Jijnjevaerie's herding area in Jämtland and Västernorrland, so the pin stands for the wider area.",
+   "ap": true,
+   "h": true
+  }
+ ],
+ "whole": {
+  "amazon-quebec-warehouse-closures-2025": {
+   "whole": "The collective-layoff notice filed with Québec's Employment Ministry covered 1,997 employees at seven sites, from 38 at HYU1 Saint-Hubert to 371 at YUL5 Saint-Hubert (CBC). Amazon said employees would receive up to 14 weeks' pay (AP). The CSN asks the Tribunal administratif du travail for more than a year's salary per employee plus moral and punitive damages (Global News); the complaint to the contact point asked for one year's salary plus one month per year of service (OECD Watch). The only money ordered so far is the C$30,000 the Tribunal awarded the CSN in 2024 over anti-union messages at YUL2 (Noovo). Amazon Canada employed about 46,000 people in Canada in early 2025 (Canadian NCP). No figure for wages lost by the dismissed workers was found.",
+   "sources_add": []
+  },
+  "statkraft-ssvab-jijnjevaerie-wind-parks": {
+   "whole": "Statkraft gives the four parks' capacity as 288 MW at Björkhöjden, 106 MW at Ögonfägnaden, 93 MW at Mörttjärnberget and 60 MW at Stamåsen, with annual output of 794, 320, 288 and 199 GWh; Björkhöjden alone covers 43 square kilometres (Statkraft). The courts approved 360 turbines of the 460 first proposed and required the company to pay for measures to limit harm to herding (contact points' initial assessment, 2013). The October 2013 interim agreement covered reindeer transport, fencing and feed in two areas, and Statkraft entered a provisional compensation agreement it says went further than the court ordered (final statement, 2016). The sums paid, under the court orders and under the 2016 agreement, were not found in any document read.",
+   "sources_add": []
+  }
+ },
+ "ct": {
+  "amazon-quebec-warehouse-closures-2025": {
+   "ct": [
+    "none"
+   ],
+   "why": "No lender and no loan condition: Amazon ran the Québec sites with its own money through Amazon Canada Fulfillment Services ULC, and the closures were its own business decision (CBC; Canadian NCP, 2026)."
+  },
+  "statkraft-ssvab-jijnjevaerie-wind-parks": {
+   "ct": [
+    "none"
+   ],
+   "why": "No lender and no loan condition: the joint venture built the parks with its owners' money. The conditions that bound the project were Swedish court permit conditions, not a funder's (contact points' initial assessment, 2013; final statement, 2016)."
+  }
+ },
+ "complaint_links": [],
+ "extend": [],
+ "complaint_fixes": [
+  {
+   "k": "ncp:greenpeace-vs-jan-de-nul-nv-operating-in-russia",
+   "set": {
+    "lat": 71.2733,
+    "lng": 72.0725,
+    "ap": true,
+    "place": "Sabetta, Yamal Peninsula, Russia",
+    "pt": "Sabetta on the Yamal Peninsula, beside the Gulf of Ob: the seaport whose construction the complaint concerns (OECD Watch's outcome text names the Sabetta project). Coordinate from Wikipedia's article on Sabetta; it stands for the port and its dredged approach, not a surveyed point. Moved from Saint Petersburg, where nothing in the complaint is located."
+   }
+  }
+ ],
+ "events": [
+  {
+   "event_key": "oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon",
+   "verdict": "case",
+   "case_id": "amazon-quebec-warehouse-closures-2025",
+   "leads": [
+    "oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon"
+   ],
+   "fails": null,
+   "why": "Test 1: Amazon Canada Fulfillment Services ULC, which ran the seven Québec sites, is part of a group whose ultimate parent is Amazon.com, Inc. of Seattle (Canadian NCP final statement, 2026), so a foreign owner ran the operation. Test 2 is met outside the complaint: the collective-layoff notice for 1,997 employees, reported by CBC from the Québec Employment Ministry, Amazon's own figure of about 1,700 permanent and 250 temporary jobs (AP), among them the 287 employees of the unionised DXT4 station; under the settled reading, dismissals of union members are harm. The Tribunal's 2024 YUL2 ruling separately found anti-union interference. Test 3: certification in May 2024 and closures in January to March 2025, all under Amazon's ownership. The motive is contested and undecided before the Tribunal, so the card is contested.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/oxfam-and-confederation-des-syndicats-nationaux-csn-vs-amazon/ (batch record, full allegations and outcome read)",
+    "https://www.cbc.ca/news/canada/montreal/amazon-warehouse-closures-quebec-1.7438078 (curl)",
+    "https://www.international.gc.ca/trade-commerce/ncp-pcn/2026-06-final-statement-communique-final.aspx?lang=eng (curl, read in full)",
+    "https://www.noovo.info/nouvelle/le-tribunal-du-travail-condamne-amazon-pour-ses-pratiques-antisyndicales.html (WebFetch)",
+    "https://ny1.com/nyc/all-boroughs/ap-top-news/2025/01/22/amazon-to-close-7-warehouses-in-the-canadian-province-of-quebec-and-eliminate-1700-jobs (WebFetch)",
+    "https://globalnews.ca/news/11452960/labour-tribunal-amazon-warehouse-closures-que (WebFetch)",
+    "https://www.ctvnews.ca/business/article/amazon-worker-union-before-quebec-labour-tribunal-over-warehouse-closures/ (WebFetch; date and summary only, body not served)",
+    "https://www.ctvnews.ca/business/article/quebec-superior-court-rejects-amazons-unionization-related-challenge/ (WebFetch; summary only)",
+    "https://www.bnnbloomberg.ca/business/company-news/2026/10/19/quebec-superior-court-rejects-amazons-unionization-related-challenge/ (WebFetch)",
+    "https://geogratis.gc.ca/services/geolocation/en/locate?q=5555 rue Ernest-Cormier, Laval (curl, NRCan geolocation)"
+   ],
+   "refused": [
+    "https://collections.banq.qc.ca/document/s/t/7ibdR9QmgWGdfHnCTF7NTw (GIREPS chronicle no. 11, April 2026: curl got a BAnQ 'Problème technique' page; WebFetch was redirected to indispo.banq.qc.ca/securitypage.html, not followed)",
+    "https://doi.org/10.69777/321821 (curl: 403 at repertoire.frq.gouv.qc.ca)",
+    "https://nominatim.openstreetmap.org/search (curl: error 629, used NRCan instead)"
+   ]
+  },
+  {
+   "event_key": "jijnjevaerie-saami-village-vs-statkraft",
+   "verdict": "case",
+   "case_id": "statkraft-ssvab-jijnjevaerie-wind-parks",
+   "leads": [
+    "jijnjevaerie-saami-village-vs-statkraft"
+   ],
+   "fails": null,
+   "why": "Test 1: the parks were built by Statkraft SCA Vind AB, 60 per cent owned by Norway's state company Statkraft AS (contact points' initial assessment, 2013, and final statement, 2016), so a foreign owner ran the operation in Sweden. Test 2 is met outside the complaint: the Östersund court refused the Björkvattnet area in 2010 because building there could make the village's herding economically unsustainable, the Superior Environmental Court in 2011 recognised harm to herding and ordered mitigation, and the contact points' own final statement finds that Statkraft's projects have had an adverse impact on the village and proved more invasive than the licence applications assumed; the August 2016 press release records compensation for the negative effects of turbines already built. Test 3: the parks were built 2013-2015 under Statkraft's 60 per cent ownership. Contested on the degree of harm, which Statkraft disputes.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/jijnjevaerie-saami-village-vs-statkraft/ (WebFetch: document links; batch record read in full)",
+    "https://responsiblebusiness.no/en/unique-grievance-mechanism/specific-instances-handled-in-norway/jijnjevaerie-saami-village-vs-statkraft-as/ (curl)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/12/Jinjevaerie-vs-Statkraft-Final-statement_ENG-8-Feb-2016.pdf (curl, pdftotext, read in full)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2013/12/Jijnjevaerie_statkraft_initial_assessment-1.pdf (curl, pdftotext)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/12/Jinevaerie-vs-Statkraft-Press-release-on-agreement-24-Aug-2016.pdf (curl, pdftotext)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/12/Press-release-reg-Fin-Stat-Jinjevaerie-vs-Stakraft-9-Feb-2016.pdf (curl)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2013/12/Jijnjevaerie_complaint_statkraft-1.pdf (curl; scanned, no text layer, not read)",
+    "https://ext-geodata-applikationer.lansstyrelsen.se/arcgis/rest/services/VBK/lst_vbk_read/MapServer/5/query (curl; ArcGIS query of built turbines by project name, outSR 4326)",
+    "https://www.statkraft.com/global-presence/sweden/bjorkhojden-wind-farm/ and the Ögonfägnaden, Stamåsen and Mörttjärnberget pages (curl)"
+   ],
+   "refused": [
+    "https://oecdwatch.org/download/29333/ and /29337/ (curl 403 Cloudflare; WebFetch client_error) - same documents obtained from the Norwegian contact point's site",
+    "https://overpass-api.de/api/interpreter (curl: no connection)",
+    "https://sv.wikipedia.org/api/rest_v1/page/summary/... (429 rate limit; not needed after the county register answered)"
+   ]
+  },
+  {
+   "event_key": "forum-and-friends-of-the-earth-norway-vs-cermaq-asa",
+   "verdict": "unresolved",
+   "leads": [
+    "forum-and-friends-of-the-earth-norway-vs-cermaq-asa"
+   ],
+   "fails": null,
+   "why": "Tests 1 and 3 hold: Cermaq ASA, 43.5 per cent owned by the Norwegian state, owned Mainstream Chile from 2000 and Mainstream Canada (Norwegian contact point's final statement, 2011, Annex 2). Test 2 is not yet met from outside the complaint. In the joint statement of 1 July 2011, which counts as the company's own answer, Cermaq acknowledges that its Chilean farming was not sustainable before the 2007 fish health crisis, that farm density in Region X was too high and disease prevention insufficient, and that the way aquaculture was run is connected to the spread of disease that collapsed the industry; but no document read records harm to people or to a named ecosystem, and Cermaq says the dismissal claims were not substantiated and that Chilean authorities found it not responsible for the deaths of contracted divers (final statement, Annex 2). Its 2010 sustainability report records no specific biodiversity impact. What would settle it: an outside record of harm tied to Mainstream Chile in the ISA period, such as job cuts in Cermaq's 2008 or 2009 annual report (cermaq.com's report page starts at 2010), Sernapesca outbreak records for Mainstream farms, Chilean labour-court or Dirección del Trabajo findings, or the diver-death inspection reports. The shared web-search budget was exhausted during this event, so no search for these could be made; that, not a host refusal, is why it is requeued.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/forum-and-friends-of-the-earth-norway-vs-cermaq-asa/ (WebFetch: document links; batch record read in full)",
+    "https://responsiblebusiness.no/en/unique-grievance-mechanism/specific-instances-handled-in-norway/forum-et-al-vs-cermaq-asa/ (curl)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/09/cermaq_final_statement-Naturvernforbundet-mfl.-vs.-Cermaq-ASA.pdf (curl, pdftotext, read in full)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/09/cermaq_joint-statementE-Naturvernforbundet-mfl.-vs.-Cermaq-ASA.pdf (curl)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/09/cermaq_oppfolging120516-Naturvernforbundet-mfl.-vs.-Cermaq-ASA.pdf (curl, follow-up meeting minutes 16 May 2012)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/09/Mekling-forte-frem_-Klage-om-lakseoppdrett-avsluttet-i-nytt-OECD-organ-–-Ansvarlig-Naeringsliv-Naturvernforbundet-mfl.-vs.-Cermaq-ASA.pdf (curl, press release 11 August 2011)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2013/12/cermaq_klage-1.pdf (curl; the complaint itself)",
+    "https://www.cermaq.com/sustainability/sustainability-reports (curl)",
+    "https://www.cermaq.com/assets/Global/PDFs-sustainability/2010-CermaqsustainabilityandGRIreport.pdf (curl, pdftotext, scanned for ISA, employees, divers, indigenous)"
+   ],
+   "refused": [
+    "https://oecdwatch.org/download/28609/ (independent consultants' report, 2012: curl 403 Cloudflare; not tried by WebFetch after 28417 failed) - complainant-commissioned in any case",
+    "https://oecdwatch.org/download/28417/?tmstv=1792313791 (curl 403 Cloudflare; WebFetch client_error)",
+    "WebSearch: budget for the turn exhausted (not a host refusal)"
+   ]
+  },
+  {
+   "event_key": "southeast-alaskan-conservation-council-vs-imperial-metals",
+   "verdict": "drop",
+   "leads": [
+    "southeast-alaskan-conservation-council-vs-imperial-metals"
+   ],
+   "fails": "test 1",
+   "why": "The respondent is Imperial Metals Corporation, which OECD Watch's record calls a Canadian company, complained of over its Red Chris copper-gold mine in British Columbia, Canada: a company acting in its own country, with no foreign owner or funder named in the record. Test 2 fails too: the complaint is about the risk of acid drainage and a tailings-dam failure reaching the Stikine River in Alaska, a future harm, and the contact point accepted only the disclosure and stakeholder-engagement claims, which are not harm. No case on the map carries Red Chris or the Stikine.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/southeast-alaskan-conservation-council-vs-imperial-metals/ (batch record, full allegations and outcome read)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "norwegian-climate-network-et-al-vs-statoil",
+   "verdict": "drop",
+   "leads": [
+    "norwegian-climate-network-et-al-vs-statoil"
+   ],
+   "fails": "test 2",
+   "why": "Statoil ASA, Norwegian and state-owned, held a 40 per cent interest in the Kai Kos Dehseh oil sands project in Alberta from its 2007 purchase of North American Oil Sands Corporation, so test 1 would hold. The complaint, though, is that the investment contributed to Canada missing its Kyoto greenhouse-gas targets for 2008-2012; it names no people and no ecosystem harmed by the Leismer or Corner operations, and the Norwegian contact point's initial assessment and press release of 13 March 2012 reject it as directed at Canada's policy rather than at how Statoil operated. The assessment's footnote that Statoil pleaded guilty in 2011 to breaching its water licence in 2008-2009 (C$5,000 fine and a C$185,000 sentencing order) records a licence breach, not harm to a named water body, and is not the event complained of.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/norwegian-climate-network-et-al-vs-statoil/ (batch record read)",
+    "https://responsiblebusiness.no/en/unique-grievance-mechanism/specific-instances-handled-in-norway/norwegian-climate-network-and-concerned-scientists-norway-vs-statoil-asa/ (curl)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/09/statoil_first-Norsk-Klimanettverk-Concerned-Scientists-Norge-vs.-Statoil-ASA.pdf (curl, initial assessment, pdftotext)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/12/120313-Press-release-NCP-on-Statoil-case-EN.pdf (curl)",
+    "https://nettsteder.regjeringen.no/wp-content/uploads/sites/597/2025/09/statoil_complaint-Norsk-Klimanettverk-Concerned-Scientists-Norge-vs.-Statoil-ASA.pdf (curl)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "southeast-alaska-conservation-council-vs-seabridge-gold",
+   "verdict": "drop",
+   "leads": [
+    "southeast-alaska-conservation-council-vs-seabridge-gold"
+   ],
+   "fails": "test 2",
+   "why": "Seabridge Gold's Kerr-Sulphurets-Mitchell project in British Columbia is, in the record's own words, a proposed open-pit and underground mine, and the complaint concerns expected contamination of downstream Alaskan fisheries and gaps in disclosure and engagement: a future harm and process failures, not harm that happened. Test 1 is not met either on the record, which names no foreign owner or funder of a project the Canadian contact point handled as a matter in Canada. The Canadian contact point rejected it on 13 November 2017. No case on the map carries KSM.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/southeast-alaska-conservation-council-vs-seabridge-gold/ (batch record, full allegations and outcome read)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "bruno-manser-fund-vs-sakto-group",
+   "verdict": "drop",
+   "leads": [
+    "bruno-manser-fund-vs-sakto-group"
+   ],
+   "fails": "test 2",
+   "why": "The Canadian contact point's revised final statement of 11 May 2018 records that the complaint alleged only that the Ottawa-based Sakto group did not apply the Guidelines' disclosure provisions (Chapter III, paragraphs 2 and 4): its funding sources and beneficial owners. A failure to disclose is not harm; no operation, site, person or ecosystem harmed is named, and the suspected link to proceeds of corruption in Sarawak is not tied in any document read to a harm on the ground. The record's later history, the contact point's handling and the OECD Investment Committee's 2022 findings on it, concerns the grievance process, not harm.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/bruno-manser-fund-vs-sakto-group/ (batch record, full allegations and outcome read)",
+    "https://international.gc.ca/trade-agreements-accords-commerciaux/ncp-pcn/final_stat-bmf-sakto-comm_finale.aspx?lang=eng (curl, revised final statement of 11 May 2018)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "acij-vs-man-ferrostaal-argentina-s-a",
+   "verdict": "drop",
+   "leads": [
+    "acij-vs-man-ferrostaal-argentina-s-a"
+   ],
+   "fails": "test 2",
+   "why": "The complaint by ACIJ to the Argentine contact point in March 2011 alleges only that MAN Ferrostaal Argentina S.A. breached the Guidelines' general-policies and anti-bribery provisions in Argentina; neither the record nor OECD Watch's page names the contract or project concerned, or any person or ecosystem harmed. The company answered that criminal proceedings on the matter were under way and the contact point closed the case on 11 November 2016 without dialogue. Bribery alleged with no harm on the ground does not meet test 2. The search that might have named the contract could not be run (turn search budget exhausted).",
+   "fetched": [
+    "https://oecdwatch.org/complaint/acij-vs-man-ferrostaal-argentina-s-a/ (WebFetch: no links, no contract named; batch record read)"
+   ],
+   "refused": [
+    "WebSearch: budget for the turn exhausted (not a host refusal)"
+   ]
+  },
+  {
+   "event_key": "gresea-transparency-international-germany-vs-ratiopharm",
+   "verdict": "drop",
+   "leads": [
+    "gresea-transparency-international-germany-vs-ratiopharm"
+   ],
+   "fails": "test 2",
+   "why": "GRESEA and Transparency International Germany allege that the German generics maker Ratiopharm marketed unethically in Belgium, Canada, Spain, Estonia and Germany, including bribing doctors and pharmacists. The harm alleged is rebates and inducements; the Belgian contact point rejected the complaint on 4 July 2008 as describing practices common across the generics sector, while noting that the size of the rebates raised questions about generic-drug pricing and reimbursement. No patient, community or ecosystem harmed is named in the record, so test 2 fails although a German company acting in Belgium would pass test 1.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/gresea-transparency-international-germany-vs-ratiopharm/ (batch record, full allegations and outcome read)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "greenpeace-vs-jan-de-nul-nv-operating-in-russia",
+   "verdict": "drop",
+   "leads": [
+    "greenpeace-vs-jan-de-nul-nv-operating-in-russia"
+   ],
+   "fails": "test 2; test 1 also fails for the respondent (precedent: contractor)",
+   "why": "Test 2 fails on the record: Greenpeace's complaint against the Belgian dredging contractor Jan De Nul NV (named in OECD Watch's outcome text) over its work on the Sabetta harbour on Russia's Yamal Peninsula asked for environmental information, and the only impact named is a possible effect on whales, which the contact point asked the companies to minimise through contact with IUCN; no harm is documented outside the complaint. Test 1 fails for the respondent as a contractor. The record also says the Belgian export credit agency Ducroire had a specialist firm review the environmental study and considered that the company met its environmental conditions; if Ducroire insured the contract it would sit above the line as an insurer, but what it covered is not stated, and with test 2 failing it does not change the verdict. No case on the map carries Sabetta or Yamal LNG, so there is nothing to link to. The complaint record's pin sat in Saint Petersburg; complaint_fixes moves it to Sabetta, with h left false.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/greenpeace-vs-jan-de-nul-nv-operating-in-russia/ (WebFetch: no document links; batch record read)",
+    "https://en.wikipedia.org/wiki/Sabetta (curl, for the pin coordinate only)"
+   ],
+   "refused": [
+    "https://economie.fgov.be/en/themes/enterprises/responsible-business-conduct/belgian-national-contact-point (curl: bot-challenge page, statement not reached)",
+    "WebSearch: budget for the turn exhausted (not a host refusal)"
+   ]
+  }
+ ]
+}

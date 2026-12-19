@@ -1,0 +1,141 @@
+{
+ "complaints": [],
+ "complaint_fixes": [
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-amsterdam-port-authority-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-engie-sa-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-hes-international-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-rotterdam-port-authority-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-rwe-ag-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-uniper-se-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-vattenfall-ab-et-al",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground: the forced displacement of more than 59,000 people from farming communities in Cesar between 1996 and 2006 (OECD Watch register; SOMO-hosted complaint). h is about harm, not status or link; set although the event is dropped."
+  },
+  {
+   "k": "ncp:asamblea-campesina-et-al-vs-vattenfall-ab-et-al",
+   "set": {
+    "st": "under review"
+   },
+   "why": "The Dutch contact point's initial assessment of 2 April 2026 found the complaint against Vattenfall meets the criteria for further handling and both parties accepted its good offices (oesorichtlijnen.nl news item of 2 April 2026); the record still says filed."
+  },
+  {
+   "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+   "set": {
+    "lat": 19.2437,
+    "lng": 101.8164,
+    "pt": "Xayaburi Dam on the Mekong at Houay Souy, the site of case xayaburi-dam-thai-banks (the case's own OpenStreetMap coordinate); the complaint concerns the dam's impacts along the Lower Mekong, so the pin stands in for a wider area.",
+    "ap": true
+   },
+   "why": "The record's pin (19.2495, 101.7228) sits about 0.09 degrees of longitude west of the dam; BRIEF49 puts a linked complaint on the case's own coordinates."
+  },
+  {
+   "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "set": {
+    "lat": 19.2437,
+    "lng": 101.8164,
+    "pt": "Xayaburi Dam on the Mekong at Houay Souy, the site of case xayaburi-dam-thai-banks (the case's own OpenStreetMap coordinate); the complaint concerns the dam's impacts along the Lower Mekong, so the pin stands in for a wider area.",
+    "ap": true
+   },
+   "why": "The record's pin (19.2495, 101.7228) sits about 0.09 degrees of longitude west of the dam; BRIEF49 puts a linked complaint on the case's own coordinates."
+  }
+ ],
+ "complaint_links": [
+  {
+   "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+   "cs": "xayaburi-dam-thai-banks"
+  },
+  {
+   "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+   "cs": "xayaburi-dam-thai-banks"
+  }
+ ],
+ "extend": [
+  {
+   "id": "xayaburi-dam-thai-banks",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "sources_add": [
+    {
+     "title": "Siemenpuu et al vs Pöyry Group",
+     "publisher": "OECD Watch",
+     "year": 2013,
+     "url": "https://oecdwatch.org/complaint/siemenpuu-et-al-vs-poyry-group/"
+    },
+    {
+     "title": "Finance & Trade Watch Austria et al vs Andritz AG",
+     "publisher": "OECD Watch",
+     "year": 2018,
+     "url": "https://oecdwatch.org/complaint/finance-trade-watch-austria-et-al-vs-andritz-ag/"
+    },
+    {
+     "title": "Xayaburi Dam in Laos (specific instance fi0003)",
+     "publisher": "OECD, National Contact Points for Responsible Business Conduct database",
+     "year": 2013,
+     "url": "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0003.html"
+    },
+    {
+     "title": "Final Statement of the Austrian National Contact Point: specific instance alleging human rights abuses and environmental damage by Andritz Hydro GmbH in connection to the Xayaburi hydropower project",
+     "publisher": "Austrian National Contact Point",
+     "year": 2017,
+     "url": "https://earthrights.org/wp-content/uploads/austrianncpfinal_statement_10072017.pdf"
+    }
+   ],
+   "fields_add": {
+    "outcome": "Two complaints over the dam went to OECD contact points. The first, filed on 11 June 2012 against the Finnish consultancy Pöyry and its Swiss subsidiary over the technical advice Pöyry gave the Lao government on the dam, ended with the Finnish contact point's final statement of 10 June 2013, which found that Pöyry should have addressed the environmental and human rights ambiguities more clearly in its report to the government but had not breached the Guidelines (OECD contact point database). The second, filed in April 2014 against Andritz Hydro, from which Ch. Karnchang's Xayaburi Power Company had ordered the turbines, generators and automation systems, ended in a joint statement of June 2017 signed by two of the complainants, EarthRights International and Finance & Trade Watch Austria, after six complainant organisations representing people along the Mekong had left the proceedings earlier that year; Andritz agreed to use its contacts with Ch. Karnchang to obtain information on the resettlement site and to discuss the situation of the resettled communities (Austrian contact point final statement)."
+   },
+   "complaint_h": [
+    {
+     "k": "ncp:siemenpuu-et-al-vs-poyry-group",
+     "h": true
+    },
+    {
+     "k": "ncp:finance-trade-watch-austria-et-al-vs-andritz-ag",
+     "h": true
+    }
+   ]
+  }
+ ]
+}

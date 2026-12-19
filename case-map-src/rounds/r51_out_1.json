@@ -1,0 +1,148 @@
+{
+ "cases": [],
+ "complaints": [],
+ "whole": {},
+ "ct": {},
+ "complaint_links": [],
+ "extend": [],
+ "complaint_fixes": [],
+ "textfix": {},
+ "events": [
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "raid-vs-alex-stewart-assayers-ltd",
+    "raid-vs-avient",
+    "raid-vs-das-air",
+    "raid-vs-oryx",
+    "raid-vs-ridgepoint",
+    "raid-vs-tremalt"
+   ],
+   "fails": "test 2; precedents for three of the six respondents: certifier (Alex Stewart), cargo handler (Das Air), seller of services to a state (Avient)",
+   "why": "One filing by RAID (letter of 28 June 2004) against six UK-registered companies named by the UN Panel. The three owners pass test 1 on substance: Oryx Natural Resources held the 49% of Sengamines (two former MIBA diamond concessions south of Mbuji-Mayi) that the Panel says it held as nominee for Zimbabwe's military company OSLEG (S/2002/1146 paras 37-38); Tremalt held 80% of Kababankola Mining Company on six Gecamines copper-cobalt concessions (para 39); Ridgepoint ran the same Kababankola concessions before it (para 46). But the harm the Panel documents at these operations is to the Congolese state's assets and revenue: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53); RAID's own letter frames every allegation as disclosure, bribery, competition and political involvement, and the UK NCP's June 2005 Oryx statement (OECD Watch copy) mentions no death, injury or displacement. Amnesty's 'Making a Killing' (October 2002) documents shootings of diggers by guards and Zimbabwean soldiers at MIBA's own polygone concession, and says expressly that concession is still state-owned 'unlike the Sengamines concessions', so it does not attach to Oryx. Avient is described as a military company supplying services and equipment to the Zimbabwean and Congolese armed forces, contracted to organise bombing raids in 1999-2000 (para 55), and RAID's letter says the raids' consequences are unknown; Das Air was an airline carrying coltan; Alex Stewart was an assayer for the Bukavu comptoir Eagle Wings. None of these three is an owner or funder. No case on the map carries Sengamines, Kababankola or these companies, so there is nothing to link to.",
+   "note": "Lead for a later round, not argued here: S/2002/1146 para 76 and 79 say Rwanda-linked comptoirs including Eagle Wings Resources International (subsidiary of Trinitech International, Ohio) obtained mining sites of their own and conscripted workers to dig them, with privileged access to captive labour. A foreign-owned operator with forced labour could pass all three tests if a named site and an outside source beyond the Panel's one sentence can be found. Not on the map.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ]
+  },
+  {
+   "event_key": "cluster:11-11-11-et-al-vs-belgolaise",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "11-11-11-et-al-vs-belgolaise",
+    "11-11-11-et-al-vs-cogecom",
+    "11-11-11-et-al-vs-george-forrest-international-sa",
+    "11-11-11-et-al-vs-nami-gems"
+   ],
+   "fails": "test 2; precedents for three of the four respondents: buyer (Cogecom, Nami Gems), payment bank (Belgolaise)",
+   "why": "George Forrest International passes test 1: the Panel puts Groupe George Forrest at 25% of the STL 'Big Hill' slag-processing venture in Lubumbashi beside OM Group (55%) and Gecamines (20%) (S/2002/1146 para 43), and Global Witness (2006) gives the same 80/20 split. The harm, though, is not shown outside the complaint. The Belgian NCP's statement (reproduced as Document 3 in the 2006 NCP annual meeting report) lists the complaint as a lack of healthy and safe working conditions at the group's Lubumbashi plant, which it describes as processing radioactive minerals, a conflict of interest, lost revenue for Gecamines on the STL project, and non-disclosure; it found the group had complied 'as best it can', made disclosure recommendations, and recorded the parties' wish to ask bodies such as the WHO for independent studies, so no exposure or illness was established. Lost Gecamines revenue (Panel paras 43-44) is harm to a state company, not to people. Cogecom (Panel Annex III: 'Coltan trading'), Nami Gems (Annex III: 'Diamond trader'; para 109 says a Kampala front used the capital and marketing services of its proprietor) and Belgolaise (Annex III: 'Banking') are buyers or a payment bank; the NCP rejected Nami Gems for lack of an investment nexus. The existing card drc-war-economy-bank-channels mentions Belgolaise only to say it is not listed as a funder, and concerns BCDI Kigali, a different operation.",
+   "note": "The record ncp:11-11-11-et-al-vs-george-forrest-international-sa is pinned on Kinshasa with a pt about eastern DRC trade; the complaint concerns the Lubumbashi plant (Belgian NCP statement; S/2002/1146 para 43). No document I opened gives the plant's coordinates, so no complaint_fixes is returned; a later pass could move the pin to Lubumbashi.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2004_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf",
+    "https://cdn2.globalwitness.org/archive/files/import/kat-doc-fr-lowres.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/be0004.html (WebFetch, read from offset 100000)"
+   ],
+   "refused": [
+    "https://economie.fgov.be/fr/binaries/Forrest_DR_CCongo_fr_tcm326-58239.pdf (Belgian NCP Forrest statement) - curl and WebFetch both return a CAPTCHA page; not attempted. The English text was read in the 2006 NCP annual meeting report instead.",
+    "https://congoforum.be/Upldocs/Rapport%20de%20Lutundula-Pages%20113-163.pdf (Lutundula commission report) - curl 403, WebFetch client_error"
+   ]
+  },
+  {
+   "event_key": "cluster:italian-csos-vs-stellantis-italy-and-stellantis-nv",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "italian-csos-vs-stellantis-italy-and-stellantis-nv",
+    "italian-csos-vs-stellantis-nv-and-fca-italy"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "Both leads are one filing (21 July 2022, NCP Netherlands, accepted 13 February 2023) against Stellantis NV and its Italian subsidiary as car makers sourcing cobalt and other minerals from DR Congo through suppliers; the complaint asks for disclosure of their supply-chain due diligence, naming Huayou Cobalt. A buyer fails test 1, and a disclosure request records no harm on the ground. The complaint names no mine or site, so there is no foreign-owned operation to write the case on instead, and no case on the map carries a Huayou operation in DR Congo (the only Huayou card is iwip-weda-bay-halmahera in Indonesia).",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-french-mne-operating-in-drc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "un-panel-of-experts-vs-french-mne-operating-in-drc"
+   ],
+   "fails": "test 1; precedent: cargo handler",
+   "why": "The 2006 NCP annual meeting report (section V) names the company: Transami, 'a commercial transport company with activities in the DRC', placed by the 2003 Panel in category 5 and providing services for the Belgian trader Specialty Metals Company. A transport company paid to move another firm's goods is below a buyer. The French and Belgian NCPs both closed the matter for lack of information, and no harm is recorded.",
+   "fetched": [
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc"
+   ],
+   "fails": "test 1; precedent: anonymous respondent; buyer",
+   "why": "The Israeli NCP never named the company; the 2005 NCP annual meeting report quotes it only as saying that after its enquiry 'the accused company stopped illegitimate sourcing from the DRC'. The role is sourcing, i.e. a buyer, and no owner or site can be identified.",
+   "fetched": [
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-speciality-metals-company",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "un-panel-of-experts-vs-speciality-metals-company"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "Speciality Metals Company is listed in S/2002/1146 Annex III as a Belgian 'Coltan trading' business, a buyer. The Belgian NCP found the Panel's information too vague to examine and closed with a general recommendation (2005 and 2006 NCP annual meeting reports); no site, owner role or harm is recorded.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "ngo-vs-mining-company-operating-in-the-drc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "ngo-vs-mining-company-operating-in-the-drc"
+   ],
+   "fails": "test 1; precedent: anonymous respondent",
+   "why": "The Swiss NCP named neither the NGO nor the company, which was alleged to provide logistical support to mining in conflict zones, and concluded the issues were not related in any relevant way to a Swiss-based company (harvested outcome). No owner or site can be identified, and the alleged role is a service provider, not an owner or funder.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "finnwatch-vs-kpmg-oy-ab",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "finnwatch-vs-kpmg-oy-ab"
+   ],
+   "fails": "test 1; precedent: consultant; domestic company in its own country",
+   "why": "KPMG Oy Ab is a Finnish firm that marketed share-swap tax arrangements to Finnish small business operators; the complainants themselves say the arrangements were not unlawful. A paid tax adviser fails test 1 as a consultant, the company acted in its own country with no foreign owner or funder tied to it, and forfeited tax income is not harm to people or an ecosystem. No complaint record exists; none is built for a drop.",
+   "fetched": [],
+   "refused": []
+  }
+ ]
+}

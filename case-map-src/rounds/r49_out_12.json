@@ -1,0 +1,190 @@
+{
+ "cases": [],
+ "complaints": [],
+ "whole": {},
+ "ct": {},
+ "complaint_links": [
+  {
+   "k": "ncp:inclusive-development-international-et-al-vs-marsh",
+   "cs": "tilenga-eacop-land-acquisition"
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:ecchr-et-al-vs-bayer-ag",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records harm on the ground in its four areas of interest: pesticide poisonings and acute symptoms after spraying, contamination of water sources, crop destruction, deforestation and land conflicts (German NCP final report, June 2026, para. 23, summarising the complaint). h is about recorded harm, not acceptance; the record is not linked to any case (drop, test 1)."
+  }
+ ],
+ "extend": [
+  {
+   "id": "tilenga-eacop-land-acquisition",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "complaint_h": [
+    {
+     "k": "ncp:inclusive-development-international-et-al-vs-marsh",
+     "h": true
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "Inclusive Development International et al. vs. Marsh",
+     "publisher": "OECD Watch",
+     "year": 2023,
+     "url": "https://oecdwatch.org/complaint/inclusive-development-international-et-al-vs-marsh/"
+    },
+    {
+     "title": "Summary of Specific Instance Complaint to the United States National Contact Point against Marsh regarding its support for the East African Crude Oil Pipeline",
+     "publisher": "Inclusive Development International",
+     "year": 2023,
+     "url": "https://www.inclusivedevelopment.net/wp-content/uploads/2023/02/Marsh-NCP-Complaint-Summary-and-Key-Points-FINAL.pdf"
+    },
+    {
+     "title": "Insurance giant Marsh signs on for environmentally disastrous pipeline project",
+     "publisher": "The Bureau of Investigative Journalism",
+     "year": 2022,
+     "url": "https://thebureauinvestigates.com/stories/2022-05-19/insurance-giant-marsh-signs-on-for-environmentally-disastrous-pipeline-project"
+    }
+   ],
+   "fields_add": {
+    "outcome": "In May 2022 the Bureau of Investigative Journalism reported that Marsh, the world's biggest insurance broker, had won the contract to find insurers for the pipeline; a Marsh McLennan spokesperson said the company does not confirm the identity of its clients (BIJ). On 7 February 2023 Inclusive Development International and 10 Ugandan and Tanzanian organisations, unnamed because of security risks, complained to the US contact point for the OECD Guidelines about Marsh's reported role as broker for the pipeline's construction phase (IDI; OECD Watch). Their summary cites coercion in land acquisition and valuation, delayed compensation and restrictions on the use of land, and inadequate compensation for land and assets (IDI). OECD Watch lists the complaint as filed, with no outcome recorded (OECD Watch)."
+   }
+  }
+ ],
+ "events": [
+  {
+   "event_key": "ecchr-et-al-vs-bayer-ag",
+   "verdict": "drop",
+   "leads": [
+    "ecchr-et-al-vs-bayer-ag"
+   ],
+   "fails": "test 1; precedent: supplier; precedent: licensor",
+   "why": "The harms (pesticide poisonings, water contamination, deforestation and land conflicts in Pergamino, San José de Chiquitos, three Ava Guaraní lands in Paraná, and Yeruti Ñu and Yvypé in Paraguay) arise on soy farms run by third parties; Bayer's role, per the German NCP final report (June 2026, paras 22, 51-52, 79), is producing and distributing glyphosate-based pesticides and selling or licensing GM soy seed through breeders, multipliers and distributors, collecting royalties - a supplier and licensor, below the line. The NCP's para. 79 finding that Bayer is 'at least directly linked via its business partners' is the Guidelines' wider business-relationship reach, not ownership; and at paras 91-92 it found the involvement of Bayer's products in the cited instances not substantiated, since other firms hold a larger combined market share. No case on the map carries these operations: delta-pine-rincon-i-seed-dump (Paraguarí, 1998-2004) and bolivia-eastern-lowlands-soy (World Bank, 1990s) are different operations and periods. The complaint record's h is set true via complaint_fixes because the complaint records harm on the ground.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/ecchr-et-al-vs-bayer-ag/ (batch harvest record)",
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Beschwerdefaelle-NKS/Abschschlussbericht/ecchr-et-al-against-bayer-ag.html",
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Beschwerdefaelle-NKS/Abschschlussbericht/ecchr-et-al-against-bayer-ag.pdf?__blob=publicationFile&v=5"
+   ],
+   "refused": [
+    "https://www.ecchr.eu/en/case/bayer-oecd-complaint-pesticides-south-america/ - WebFetch client_error (page not retrieved; URL was a guess at the case page, so this may be a wrong path rather than a refusal)",
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Beschwerdefaelle-NKS/Abschschlussbericht/ecchr-et-al-against-bayer-ag.pdf (without the __blob parameter) - curl returned the HTML landing page, not the PDF; the PDF came from the link on that page"
+   ]
+  },
+  {
+   "event_key": "cipce-vs-skanska",
+   "verdict": "drop",
+   "leads": [
+    "cipce-vs-skanska"
+   ],
+   "fails": "test 1; precedent: contractor",
+   "why": "Skanska, the Swedish construction company, was the contractor paid to build works on the expansion of the Norte and Sur gas pipelines operated by TGN and TGS, contracts Perfil puts near US$100 million; it owned neither pipeline - a contractor, which fails test 1. The wrong alleged is bribery of officials and fraud on the state: Tribunal Oral Federal N°4 on 13 July 2026 convicted former minister Julio De Vido and former public works secretary José López of passive bribery and fraudulent administration over kickbacks paid to win the works (Perfil), and the press found no harm to people or an ecosystem, so test 2 fails as well. The Argentine NCP's final synthesis records that the instance ended when Skanska left the good-offices table on 26 September 2008, without assessing the allegations.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/cipce-vs-skanska/ (batch harvest record)",
+    "https://www.cancilleria.gob.ar/en/initiatives/ancp/statements-and-reports-specific-instances-argentine-national-contact-point",
+    "https://www.cancilleria.gob.ar/userfiles/ut/final_synthesis_skanska_cipce.pdf",
+    "https://www.perfil.com/noticias/judiciales/causa-skanska-condenaron-a-julio-de-vido-a-cinco-anos-de-prision-por-el-pago-de-sobornos-en-obras-de-gasoductos.phtml"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cipce-vs-skanska-2",
+   "verdict": "drop",
+   "leads": [
+    "cipce-vs-skanska-2"
+   ],
+   "fails": "test 1; precedent: contractor",
+   "why": "CIPCE's May 2009 second filing against Skanska over the same gas pipeline bribery; the Argentine NCP closed both instances in November 2009 without evaluating the allegations (OECD Watch harvest record). Skanska, the Swedish construction company, was the contractor paid to build works on the expansion of the Norte and Sur gas pipelines operated by TGN and TGS, contracts Perfil puts near US$100 million; it owned neither pipeline - a contractor, which fails test 1. The wrong alleged is bribery of officials and fraud on the state: Tribunal Oral Federal N°4 on 13 July 2026 convicted former minister Julio De Vido and former public works secretary José López of passive bribery and fraudulent administration over kickbacks paid to win the works (Perfil), and the press found no harm to people or an ecosystem, so test 2 fails as well. The Argentine NCP's final synthesis records that the instance ended when Skanska left the good-offices table on 26 September 2008, without assessing the allegations.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/cipce-vs-skanska-2/ (batch harvest record)",
+    "https://www.cancilleria.gob.ar/userfiles/ut/final_synthesis_skanska_cipce.pdf",
+    "https://www.perfil.com/noticias/judiciales/causa-skanska-condenaron-a-julio-de-vido-a-cinco-anos-de-prision-por-el-pago-de-sobornos-en-obras-de-gasoductos.phtml"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "acij-vs-bnp-paribas",
+   "verdict": "drop",
+   "leads": [
+    "acij-vs-bnp-paribas"
+   ],
+   "fails": "test 2",
+   "why": "The Argentine NCP's closing communiqué of 15 December 2016 says ACIJ's 2011 claim concerned alleged tax evasion, money laundering and foreign currency smuggling by BNP Paribas Argentina, and asked for apologies and a contribution to a civic body; no harm to people or an ecosystem is alleged. The NCP never ruled on admissibility and dismissed the claim after ACIJ did not update it. This is unrelated to the map's bnp-paribas-sudan-letters-of-credit case.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/acij-vs-bnp-paribas/ (batch harvest record)",
+    "https://www.cancilleria.gob.ar/userfiles/ut/final_statement_acij_vs_bnp_paribas.pdf"
+   ],
+   "refused": [
+    "https://www.cancilleria.gob.ar/userfiles/ut/final_statement_acij_vs_bnp_paribas.pdf - first curl attempt reset by peer; succeeded on retry"
+   ]
+  },
+  {
+   "event_key": "framtiden-i-vare-hender-vs-intex-resources",
+   "verdict": "drop",
+   "leads": [
+    "framtiden-i-vare-hender-vs-intex-resources"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 holds (Norway's Intex Resources ASA owned the Mindoro Nickel Project's Philippine companies), but no mine was built. The Norwegian NCP's final statement of 30 November 2011 records that only exploration of about a third of the area was done, quotes Intex that mine site plans were 'still at a planning stage' with no land acquisitions conducted, and finds failures of consultation with Mangyan groups and of environmental disclosure - shortfalls, not harm. The environmental clearance was suspended in November 2009 after a hunger strike, reinstated in April 2015 (Inquirer) and revoked by the DENR in January 2017 (ABS-CBN headline); no source found records harm on the ground.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/framtiden-i-vare-hender-vs-intex-resources/ (batch harvest record)",
+    "https://files.nettsteder.regjeringen.no/wpuploads01/blogs.dir/263/files/2013/12/intex_fivh_final.pdf",
+    "https://newsinfo.inquirer.net/685018/company-says-nickel-mining-ecc-reinstated (search snippet only)",
+    "https://abs-cbn.com/business/01/18/17/govt-cancels-environmental-permits-of-4-miners (search snippet only)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "peoples-university-4-gaza-vs-university-of-british-columbia",
+   "verdict": "drop",
+   "leads": [
+    "peoples-university-4-gaza-vs-university-of-british-columbia"
+   ],
+   "fails": "test 1",
+   "why": "The Canadian NCP's initial assessment (September 2026) records UBC's statement that its endowment is invested 'overwhelmingly in pooled funds', making it an indirect investor in the companies named, and concludes the complaint did not show how UBC was directly linked to particular adverse impacts; it accepted only UBC's general due-diligence policy as an institutional investor and rejected the academic-partnership issue as non-commercial. A minority indirect holding in listed companies through pooled funds, with no operation or site named, is not an owner by substance. The harm in the occupied territory is documented far outside the complaint; UBC's tie to any part of it is not.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/peoples-university-4-gaza-vs-university-of-british-columbia/ (batch harvest record)",
+    "https://www.international.gc.ca/trade-commerce/ncp-pcn/2026-09-assessment-evaluation.aspx?lang=eng"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "focus-vs-ascent-resources-plc",
+   "verdict": "drop",
+   "leads": [
+    "focus-vs-ascent-resources-plc"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 holds (UK-listed Ascent Resources plc owns Ascent Resources d.o.o., working the Petišovci gas field with concession holder Geoenergo). But the Slovenian NCP's initial assessment finds that when the complaint was filed the company and its partner had not yet carried out the proposed hydraulic stimulation, last done in 2011, because the Environment Agency (ARSO) decided on 8 March 2019 that an environmental impact assessment was required; it rejected the complaint as substantiated only by general literature on fracking, with no harm shown at Petišovci. The complaint itself (12 November 2019) describes risks and lobbying, not recorded harm to people or the field's surroundings.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/focus-vs-ascent-resources-plc/ (batch harvest record)",
+    "https://www.gov.si/assets/ministrstva/MGTS/Dokumenti/DIPT/NKT/Initial-Assessment-Fracking_NCP-Slovenia.doc",
+    "https://judicialportal.informea.org/sites/default/files/court-case/Slovenia-OECD-complaint_final.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "inclusive-development-international-et-al-vs-marsh",
+   "verdict": "already_on_map",
+   "case_id": "tilenga-eacop-land-acquisition",
+   "leads": [
+    "inclusive-development-international-et-al-vs-marsh"
+   ],
+   "fails": "test 1; precedent: insurance broker (paid intermediary, carries none of the loss - under consultant/service provider)",
+   "why": "Marsh is the insurance broker reported (BIJ, 19 May 2022) to have won the contract to find insurers for EACOP's construction; a broker arranges cover and carries none of the loss, so it fails test 1 and is not added to lenders or companies. The complaint (IDI summary, 7 February 2023) concerns the same operation and harm as tilenga-eacop-land-acquisition - coercive land acquisition, delayed and inadequate compensation and land-use restrictions along the EACOP route - in an overlapping period (land acquisition from 2020; HRW's 2023 findings), so it is linked under the 19 December 2026 rule, with h true as the case records the harm. Not linked to eacop-bank-protest-arrests: that card's harm is the 2025 arrests of students protesting bank loans, after the complaint and unconnected to Marsh. Note: the complaint covers Tanzania too; the tilenga card carries iso3 UGA only, which is a note, not an extend change.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/inclusive-development-international-et-al-vs-marsh/ (WebFetch: status 'Filed', no outcome)",
+    "https://www.inclusivedevelopment.net/wp-content/uploads/2023/02/Marsh-NCP-Complaint-Summary-and-Key-Points-FINAL.pdf",
+    "https://thebureauinvestigates.com/stories/2022-05-19/insurance-giant-marsh-signs-on-for-environmentally-disastrous-pipeline-project",
+    "https://www.insurancebusinessmag.com/asia/news/environmental/marsh-seals-contract-bid-for-controversial-oil-pipeline-project--report-406624.aspx"
+   ],
+   "refused": []
+  }
+ ]
+}

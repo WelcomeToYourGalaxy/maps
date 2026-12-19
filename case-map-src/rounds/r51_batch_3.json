@@ -1,0 +1,1371 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 3,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 9,
+ "leads": 11,
+ "countries": [
+  "Ethiopia",
+  "India",
+  "Israel",
+  "Italy",
+  "Malta",
+  "Montenegro",
+  "Norway",
+  "United Kingdom",
+  "Western Sahara"
+ ],
+ "event_list": [
+  {
+   "event_key": "corporate-justice-coalition-five-trade-unions-vs-mcdonalds-uk",
+   "subtitle": "Gender-based violence and harassment in McDonald’s UK restaurants and franchises",
+   "countries": [
+    "United Kingdom"
+   ],
+   "year_filed": 2024,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "corporate-justice-coalition-five-trade-unions-vs-mcdonalds-uk"
+   ],
+   "respondents": [
+    "McDonald’s Restaurants Limited"
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "corporate-justice-coalition-five-trade-unions-vs-mcdonalds-uk",
+     "url": "https://oecdwatch.org/complaint/corporate-justice-coalition-five-trade-unions-vs-mcdonalds-uk/",
+     "title": "Corporate Justice Coalition & five trade unions vs. McDonald’s Restaurants Limited",
+     "subtitle": "Gender-based violence and harassment in McDonald’s UK restaurants and franchises",
+     "filed": "28 February 2024",
+     "countries": [
+      "United Kingdom"
+     ],
+     "status": "Under review",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 28 February 2024, the UK NCP received a complaint against McDonald’s UK filed by Corporate Justice Coalition and five trade unions (Bakers, Food and Allied Workers Union (\nBFAWU\n), International Union of Food, Agricultural, Hotel, Restaurant, Catering, Tobacco and Allied Workers’ Associations Global Union (\nIUF\n), European Federation of Food, Agriculture and Tourism Trade Unions (\nEFFAT-IUF\n), Service Employees International Union (\nSEIU\n), and Trades Union Congress (\nTCU\n)). The complaint alleges ongoing issues of gender-based violence and harassment (GBVH) in McDonald’s restaurants and franchieses in the UK. Specifically, the complaint alleges breaches of Chapter VI (Human Rights) and Chapter V (Employment and Industrial Relations) of the OECD Guidelines.\nThe complaint was prompted by a July 2023 BBC report of longstanding and widespread sexual harassment in McDonald’s UK-based restaurants, including specific allegations of abuse experienced by UK employees.  The complainants seek the NCP’s assistance to engage McDonald’s top UK management to develop practices to address\nGBVH\nin conformity with the\nOECD\nguidelines, which could serve as a global model of practices and procedures that McDonald’s headquarters management in the\nUS\ncould adopt and extend to the company’s worldwide operations.",
+     "outcome": "On 8 January 2026, the UK NCP published its initial assessment accepting the complaint. Among other things, the NCP stated the following in relation to the acceptance of the complaint contributing to the effectiveness of the OECD Guidelines:\n21. The UK\nNCP\nconsiders that a further examination is required to establish if the processes and procedures that\nMRL\nhas in place to tackle issue of GBHV are effective and in line with the\nOECD\nguidelines. If they are not, the UK\nNCP\nconsiders that accepting this complaint would contribute to the effectiveness of the\nOECD\nguidelines, in ensuring more robust\nMRL\npolicies and processes are in place. This in turn could act as a positive role model for the wider policies and processes of the McDonald’s Corporation.\n22. The UK\nNCP\nconsiders that 2 of the key topics that the complainants have flagged for discussion in a potential mediation – that is, grievance mechanisms and stakeholder engagement (particularly in relation to the reported victims) – are areas where a further examination could be helpful to clarify\nMRL\npolicies and processes. This is especially important given that these issues cut across the paragraphs of the\nOECD\nguidelines in the complaint and because research shows that the victims of\nGBVH\ncan often remain silent. It is currently unclear what steps have been taken by\nMRL\nto identify potential victims and ensure that their views are incorporated into policies and processes to tackle\nGBVH\n.\n23. Furthermore, the UK\nNCP\nconsiders the issue of remediation for the alleged victims of\nGBVH\nby MRLs to be unclear throughout the complaint and the response. Given that remediation cuts across most of the paragraphs of the\nOECD\nguidelines related to the complaint, the UK\nNCP\nconsiders that further examination of the issues could be beneficial and contribute to the purpose and effectiveness of the\nOECD\nguidelines.\nWhile the complaint was initially filed against McDonald’s UK, McDonald’s Restaurants Limited (MRL) were considered the appropriate respondents to the complaint. In its response, MRL stated that it is wholly owned by McDonald’s Corporation (US), but UK-based McDonald’s franchisees are the owners of their restaurants and make all employment decisions in their businesses. According to MRL, 11% of the UK and Ireland market is owned and operated by MRL, while 89% is franchised. MRL expressed concern that due to its corporate structure, the issues raised regarding its franchieses could not be included in the complaint as the franchisees are not listed as respondent companies. On this issue, the UK NCP commented that “the [OECD]  guidelines provide that multinational enterprises could be linked to adverse impacts in a number of circumstances including where a multinational enterprise’s operations, products or services are linked by a business relationship.”",
+     "defendant": "McDonald’s Restaurants Limited",
+     "company_in_violation": "McDonald’s Restaurants Limited",
+     "other_companies": [
+      "McDonald’s UK"
+     ],
+     "complainants": [
+      "Bakers, Food and Allied Workers Union",
+      "Corporate Justice Coalition",
+      "European Federation of Food, Agriculture and Tourism Trade Unions",
+      "International Union of Food, Agricultural, Hotel, Restaurant, Catering, Tobacco and Allied Workers’ Associations Global Union",
+      "Service Employees International Union",
+      "Trades Union Congress"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 8 January 2026, the UK NCP published its initial assessment accepting the complaint."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Among other things, the NCP stated the following in relation to the acceptance of the complaint contributing to the effectiveness of the OECD Guidelines: 21."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The UK NCP considers that a further examination is required to establish if the processes and procedures that MRL has in place to tackle issue of GBHV are effective and in line with the OECD guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "If they are not, the UK NCP considers that accepting this complaint would contribute to the effectiveness of the OECD guidelines, in ensuring more robust MRL policies and processes are in place."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The UK NCP considers that 2 of the key topics that the complainants have flagged for discussion in a potential mediation – that is, grievance mechanisms and stakeholder engagement (particularly in relation to the reported victims) – are areas where a further examination could be helpful to clarify MRL policies and processes."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Furthermore, the UK NCP considers the issue of remediation for the alleged victims of GBVH by MRLs to be unclear throughout the complaint and the response."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Given that remediation cuts across most of the paragraphs of the OECD guidelines related to the complaint, the UK NCP considers that further examination of the issues could be beneficial and contribute to the purpose and effectiveness of the OECD guidelines."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In its response, MRL stated that it is wholly owned by McDonald’s Corporation (US), but UK-based McDonald’s franchisees are the owners of their restaurants and make all employment decisions in their businesses."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 28 February 2024, the UK NCP received a complaint against McDonald’s UK filed by Corporate Justice Coalition and five trade unions (Bakers, Food and Allied Workers Union ( BFAWU ), International Union of Food, Agricultural, Hotel, Restaurant, Catering, Tobacco and Allied Workers’ Associations Global Union ( IUF ), European Federation of Food, Agriculture and Tourism Trade Unions ( EFFAT-IUF ), Service Employees International Union ( SEIU ), and Trades Union Congress ( TCU ))."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint was prompted by a July 2023 BBC report of longstanding and widespread sexual harassment in McDonald’s UK-based restaurants, including specific allegations of abuse experienced by UK employees."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "war-on-want-change-to-win-vs-alliance-boots",
+   "subtitle": "Tax avoidance and disclosure violations by Alliance Boots",
+   "countries": [
+    "United Kingdom"
+   ],
+   "year_filed": 2013,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "war-on-want-change-to-win-vs-alliance-boots"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "war-on-want-change-to-win-vs-alliance-boots",
+     "url": "https://oecdwatch.org/complaint/war-on-want-change-to-win-vs-alliance-boots/",
+     "title": "War on Want & Change to Win vs. Alliance Boots",
+     "subtitle": "Tax avoidance and disclosure violations by Alliance Boots",
+     "filed": "28 November 2013",
+     "countries": [
+      "United Kingdom"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP United Kingdom",
+     "allegations": "War on Want and Change to Wins complaint against Alliance Boots alleges that the company has violated the Guidelines disclosure and taxation provisions. The complaint contends that from 2009 to 2013, Alliance Boots Executive Chairman Stefano Pessina engaged in a series of transactions with insider-controlled entities trading in the companys debt, which may have significantly enriched those connected with the entities at the expense of the company and taxpayers.\nThe complaint also alleges that Alliance Boots failed to disclose important information that would allow the public and stakeholders to gauge the fairness and transparency of the terms of the transactions, the appropriateness of the handling of potentially significant conflicts of interest, and the adequacy of its corporate governance policies.\nFurther, Alliance Boots has allegedly not acted in accordance with the spirit of UK taxation laws by shifting profits to offshore tax havens using complex financial instruments, shell financial companies in Luxembourg, and payments from one party to another to finance the purchase of company debt in a circular manner.\nThe complainants seek mediation to bring concrete reforms of the companys governance, tax, and disclosure procedures so they are aligned with the Guidelines.",
+     "outcome": "After receiving the complaint, the UK NCP felt it would be more appropriate for the Swiss NCP to handle the case. The UK NCP tried to transfer it to the Swiss NCP, but the Swiss NCP was of the opinion that the issues had arisen in the UK and should therefore be handled by the UK NCP. The UK NCP then conducted an initial assessment on its own. On 11 May 2014, the UK NCP provided the parties with a draft initial assessment for comment and clarification. One week later, on 19 May 2014, the NCP rejected complaint, claiming the allegations were unsubstantiated. This despite the fact that complainants had provided a detailed, evidence-based response to the draft initial assessment. The NCP did not make it clear to the complainants why it was applying such a high threshold for substantiation or even what it would consider such substantiation to entail.\nFor example, the company told the NCP, without substantiation, that it had made full disclosure of these transactions to shareholders. The complainants pointed to a large class of investors who held collateralized loan obligations of the company and noted that the company did not claim to have made disclosure to these investors. Nevertheless, the NCP relied upon a blanket statement from the company and concluded: “It appears to the UK NCP highly unlikely that the investors were not fully aware of all material information relating to the transactions.”\nThe NCP appears to have also concluded that because the transactions “relate[d] to the underlying financing of the company rather than to its operation or sales” and because the “companys taxable profits (including taxable profits in the UK) increased over the period during which the transactions took place” the violations of the tax chapter were unsubstantiated. Complainants insist that neither of these points support a conclusion that the tax provisions was not violated. Financing, especially debt financing, is often used to shift profits offshore, as is made clear in the OECD’s Base Erosion and Profit Shifting (BEPS) Action Plan. Additionally, it is quite possible for a company to increase taxable profits even as it continues to shift profits abroad and undertake a program of tax avoidance. Complainants made both of these points to the NCP in their response to the draft initial assessment, but the NCP continued to rely upon flawed logic in its assessment.\nThe NCP also relied upon the fact that UK tax authorities had not condemned the company for failing to meet its tax obligations. The complainants note, however, that corporate responsibilities under the OECD Guidelines often go above and beyond the law, and that a lack of state enforcement should in no way be taken to mean that a company is, in fact, in compliance with the Guidelines.",
+     "defendant": "Alliance Boots",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Change to Win",
+      "War on Want"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "19 May 2014",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 0,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "The UK NCP then conducted an initial assessment on its own."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 11 May 2014, the UK NCP provided the parties with a draft initial assessment for comment and clarification."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "One week later, on 19 May 2014, the NCP rejected complaint, claiming the allegations were unsubstantiated."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "This despite the fact that complainants had provided a detailed, evidence-based response to the draft initial assessment."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "For example, the company told the NCP, without substantiation, that it had made full disclosure of these transactions to shareholders."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants pointed to a large class of investors who held collateralized loan obligations of the company and noted that the company did not claim to have made disclosure to these investors."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Nevertheless, the NCP relied upon a blanket statement from the company and concluded: “It appears to the UK NCP highly unlikely that the investors were not fully aware of all material information relating to the transactions.” The NCP appears to have also concluded that because the transactions “relate[d] to the underlying financing of the company rather than to its operation or sales” and because the “companys taxable profits (including taxable profits in the UK) increased over the period during which the transactions took place” the violations of the tax chapter were unsubstantiated."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Financing, especially debt financing, is often used to shift profits offshore, as is made clear in the OECD’s Base Erosion and Profit Shifting (BEPS) Action Plan."
+      },
+      {
+       "i": 13,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Complainants made both of these points to the NCP in their response to the draft initial assessment, but the NCP continued to rely upon flawed logic in its assessment."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint also alleges that Alliance Boots failed to disclose important information that would allow the public and stakeholders to gauge the fairness and transparency of the terms of the transactions, the appropriateness of the handling of potentially significant conflicts of interest, and the adequacy of its corporate governance policies."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Further, Alliance Boots has allegedly not acted in accordance with the spirit of UK taxation laws by shifting profits to offshore tax havens using complex financial instruments, shell financial companies in Luxembourg, and payments from one party to another to finance the purchase of company debt in a circular manner."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:united-tegaru-canada-vs-east-africa-metals-inc",
+   "subtitle": "Canadian mining companies’ links to human rights violations committed by Ethiopia’s government in the Tigray conflict",
+   "countries": [
+    "Ethiopia"
+   ],
+   "year_filed": 2022,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 3,
+   "these_leads_are_one_event": [
+    "united-tegaru-canada-vs-east-africa-metals-inc",
+    "united-tegaru-canada-vs-parallel-mining-corporation",
+    "united-tegaru-canada-vs-sun-peak-metals-corporation"
+   ],
+   "respondents": [
+    "East Africa Metals Inc.",
+    "Parallel Mining Corporation",
+    "Sun Peak Metals Corporation"
+   ],
+   "contact_points": [
+    "NCP Canada"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "united-tegaru-canada-vs-east-africa-metals-inc",
+     "url": "https://oecdwatch.org/complaint/united-tegaru-canada-vs-east-africa-metals-inc/",
+     "title": "United Tegaru Canada vs. East Africa Metals Inc.",
+     "subtitle": "Canadian mining companies’ links to human rights violations committed by Ethiopia’s government in the Tigray conflict",
+     "filed": "10 September 2022",
+     "countries": [
+      "Ethiopia"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Canada",
+     "allegations": "On 10 September 2022, United Tegaru Canada (UTC), an NGO founded in response to the conflict in Ethiopia’s Tigray region, filed complaints against three Canadian mining companies, East Africa Metals Inc., Sun Peak Metals Corporation, and Parallel Mining Corporation, at the Canadian NCP. UTC claims that the companies are contributing to adverse human rights impacts allegedly committed by the Ethiopian government in the Tigray conflict by paying taxes/licensing fees to that government. UTC also questioned whether the companies had human rights policies and whether they were undertaking appropriate human rights due diligence. UTC asks the NCP to assist by providing a forum for constructive dialogue on the issues raised.",
+     "outcome": "On 17 November 2023, the Canadian NCP published its initial assessment offering its good offices only in relation to the company’s policy commitment to human rights and the adequacy of its human rights due diligence, not its contribution to the Tigray conflict. The NCP decided, “The language of the Guidelines and accompanying commentary suggests that the payment of taxes/licence fees to a government is not alone sufficient to substantiate a claim that the enterprise is contributing to or is involved in adverse impacts linked to violations committed by that government.” There was therefore not enough to substantiate the claim that the company was contributing to the human rights violation through its business activities. The NCP also noted that the Guidelines do not call on companies to avoid operating in a country due to the fact that the relevant government may be failing to protect human rights. “This reflects the distinction between the State’s duty to protect human rights and the enterprise’s responsibility to respect human rights, and speaks to the Guidelines’ being concerned more with how multinational enterprises operate, not where they operate (and to which governments they must therefore pay taxes or licence fees). Issues around the ultimate use of State tax revenue will typically not be material to the Guidelines.”\nLater, in its final statement (see below), the NCP elaborated on its decision to not accept the complainant’s argument of contribution:\nAs noted in the NCP’s initial assessment, the use of tax revenue is essentially an issue of government policy. Duly paying taxes and other fees required under local law cannot be considered a “contribution” to adverse impacts potentially connected with government spending decisions. The Guidelines recognize that the first obligation of enterprises is to obey domestic law (chapter I, paragraph 2). The Guidelines also underscore the importance of enterprises contributing to the public finances of host countries by making timely payment of their tax liabilities (chapter XI, paragraph 1). The NCP does not see the Guidelines calling on enterprise to avoid such obligations in particular circumstances. As noted in chapter I, the Guidelines “should not and are not intended to place an enterprise in situations where it faces conflicting requirements.” The fact that paragraph A.10 of chapter II does not apply to chapter XI (taxation) further reinforces the principle that paying taxes is not an area where enterprises face the risk of “contributing” to adverse impacts covered by the Guidelines.\nUltimately, the Notifier’s interpretation of the Guidelines suggests that multinational enterprises necessarily “contribute” to any adverse impacts caused by governments to which the enterprises pay taxes or other State-mandated fees incidental to their operations. In the NCP’s view, this interpretation would create an unduly expansive and unworkable expectation for enterprise accountability that is incompatible with the purposes and intent of the Guidelines.\nThe Guidelines do recognize the possibility of an enterprise “contributing” to adverse impacts caused by a “State entity”. In these situations, enterprises are indeed called upon to cease or prevent their contribution and to use leverage to mitigate any remaining impact to the greatest extent possible. For the reasons outlined above, the NCP does not see this recommendation as relevant to the issue raised by the Notifier. Even if this were not the case, it was still unclear how the payments cited by the Notifier would have represented a “contribution” by the Respondent “through” or in the “context of its own activities” to the adverse impacts allegedly caused by government forces. The concept of “contribution” in the Guidelines connotes a certain proximity between the enterprise’s activities and the alleged adverse impacts that was not evident based on the available information.\nThe NCP only offered to facilitate a single mediation session for the parties to share perspectives that may be useful to informing and potentially enhancing the company’s approach to its human rights policy and due diligence.\nIn February 2024, the parties participated in a mediation during which they discussed the Tigray conflict, the company’s activities in Ethiopia, and its corporate social responsibility activities. They also discussed the company’s communication of its operations and due diligence activities to local stakeholders and the broader public.\nOn 16 May 2024, the NCP published its final statement concluding the complaint. The NCP recommended for the company to communicate more about its human rights due diligence and wider responsible business conduct activities. It also recommended for the company to consider how its commitment to human rights are communicated and fulfilled in the context of its  business relationships.\nThe NCP will follow up on its recommendations six months after the publication of its final statement.\nThe final statement also elaborated on another aspect of the complainant’s argument:\nAfter receiving the NCP’s initial assessment, the Notifier raised a new issue by asserting that the Respondent’s operations, products, or services were directly linked to the adverse impacts through a “business relationship” (chapter IV, paragraph 3) with the government, apparently embodied in its payments of taxes and licensing fees. The Notifier claimed that the Respondent should attempt to exercise leverage to influence the Government of Ethiopia to prevent or mitigate the adverse impacts allegedly caused by its armed forces. The Notifier asked the NCP to offer good offices to facilitate dialogue on this issue.\nThe NCP takes note of commentary paragraph 14 of the Guidelines, which states that “business relationships” can include “relationships with… State entities directly linked to the [the enterprise’s] business operations, products or services”. However, the NCP does not see how the payment of taxes and other mandatory fees – “imposed by the State” according to the Notifier – would constitute a “business relationship” within the meaning of the Guidelines. The term “business relationship” implies arrangements of a discretionary and commercial nature. This does not seem to describe the relationship between the Respondent and local government in this instance.\nThe NCP believes it would be inconsistent with the purposes and coherence of the Guidelines to conflate the concept of a “business relationship” with an enterprise’s general adherence to local laws and regulations, including the payment of taxes and other State-imposed fees incidental to its operations. Accordingly, the NCP did not offer good offices on this issue.",
+     "defendant": "East Africa Metals Inc.",
+     "company_in_violation": "East Africa Metals Inc.",
+     "other_companies": [
+      "Parallel Mining Corporation",
+      "Sun Peak Metals Corporation"
+     ],
+     "complainants": [
+      "United Tegaru Canada"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "16 May 2024, Related complaints, United Tegaru Canada vs. Parallel Mining Corporation, United Tegaru Canada vs. Sun Peak Metals Corporation",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 17 November 2023, the Canadian NCP published its initial assessment offering its good offices only in relation to the company’s policy commitment to human rights and the adequacy of its human rights due diligence, not its contribution to the Tigray conflict."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also noted that the Guidelines do not call on companies to avoid operating in a country due to the fact that the relevant government may be failing to protect human rights."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Issues around the ultimate use of State tax revenue will typically not be material to the Guidelines.” Later, in its final statement (see below), the NCP elaborated on its decision to not accept the complainant’s argument of contribution: As noted in the NCP’s initial assessment, the use of tax revenue is essentially an issue of government policy."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The Guidelines also underscore the importance of enterprises contributing to the public finances of host countries by making timely payment of their tax liabilities (chapter XI, paragraph 1)."
+      },
+      {
+       "i": 14,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "For the reasons outlined above, the NCP does not see this recommendation as relevant to the issue raised by the Notifier."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Even if this were not the case, it was still unclear how the payments cited by the Notifier would have represented a “contribution” by the Respondent “through” or in the “context of its own activities” to the adverse impacts allegedly caused by government forces."
+      },
+      {
+       "i": 18,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2024, the parties participated in a mediation during which they discussed the Tigray conflict, the company’s activities in Ethiopia, and its corporate social responsibility activities."
+      },
+      {
+       "i": 19,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "They also discussed the company’s communication of its operations and due diligence activities to local stakeholders and the broader public."
+      },
+      {
+       "i": 20,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 16 May 2024, the NCP published its final statement concluding the complaint."
+      },
+      {
+       "i": 21,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP recommended for the company to communicate more about its human rights due diligence and wider responsible business conduct activities."
+      },
+      {
+       "i": 23,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP will follow up on its recommendations six months after the publication of its final statement."
+      },
+      {
+       "i": 24,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The final statement also elaborated on another aspect of the complainant’s argument: After receiving the NCP’s initial assessment, the Notifier raised a new issue by asserting that the Respondent’s operations, products, or services were directly linked to the adverse impacts through a “business relationship” (chapter IV, paragraph 3) with the government, apparently embodied in its payments of taxes and licensing fees."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 10 September 2022, United Tegaru Canada (UTC), an NGO founded in response to the conflict in Ethiopia’s Tigray region, filed complaints against three Canadian mining companies, East Africa Metals Inc., Sun Peak Metals Corporation, and Parallel Mining Corporation, at the Canadian NCP."
+      }
+     ]
+    },
+    {
+     "slug": "united-tegaru-canada-vs-parallel-mining-corporation",
+     "url": "https://oecdwatch.org/complaint/united-tegaru-canada-vs-parallel-mining-corporation/",
+     "title": "United Tegaru Canada vs. Parallel Mining Corporation",
+     "subtitle": "Canadian mining companies’ links to human rights violations committed by Ethiopia’s government in the Tigray conflict",
+     "filed": "10 September 2022",
+     "countries": [
+      "Ethiopia"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Canada",
+     "allegations": "On 10 September 2022, United Tegaru Canada (UTC), an NGO founded in response to the conflict in Ethiopia’s Tigray region, filed complaints against three Canadian mining companies, East Africa Metals Inc., Sun Peak Metals Corporation, and Parallel Mining Corporation, at the Canadian NCP. UTC claims that the companies are contributing to adverse human rights impacts allegedly committed by the Ethiopian government in the Tigray conflict by paying taxes/licensing fees to that government. UTC also questioned whether the companies had human rights policies and whether they were undertaking appropriate human rights due diligence. UTC asks the NCP to assist by providing a forum for constructive dialogue on the issues raised.",
+     "outcome": "On 12 December 2023, the Canadian NCP published its initial assessment partially accepting the complaint and offering its good offices only in relation to the company’s policy commitment to human rights and the adequacy of its human rights due diligence, not its involvement with or contribution to the Tigray conflict. The NCP decided, “The language of the Guidelines and accompanying commentary suggests that the payment of taxes/licence fees to a government is not alone sufficient to substantiate a claim that the enterprise is contributing to or is involved in adverse impacts linked to violations committed by that government.” There was therefore not enough to substantiate the claim that the company was contributing to the human rights violation through its business activities. The NCP also noted that the Guidelines do not call on companies to avoid operating in a country due to the fact that the relevant government may be failing to protect human rights. “This reflects the distinction between the State’s duty to protect human rights and the enterprise’s responsibility to respect human rights, and speaks to the Guidelines’ being concerned more with how multinational enterprises operate, not where they operate (and to which governments they must therefore pay taxes or licence fees). Issues around the ultimate use of State tax revenue will typically not be material to the Guidelines.”\nThe NCP offered to facilitate one mediation session regarding the company’s human rights policy and due diligence.\nOn 9 January 2025, the Canadian NCP published its final statement. The initial mediation session planned for February 2024 did not proceed because the company’s representative was unable to attend. Another mediation session took place in October 2024: “Overall, the NCP secretariat observed a constructive discussion that contributed to greater mutual understanding between the parties.” The NCP provided no reason for the extensive delay between the February and October mediation sessions.\nAt the October 2024 mediation session, “The Respondent emphasized its existing commitment to responsible business conduct and respect for human rights, though recognized that it could look to elaborate more formally on this commitment in its corporate policies/procedures. The Respondent also acknowledged a potential role for providing more information on activities related to due diligence and responsible business conduct in future public communications.” The NCP welcomed this commitment and recommended that the company seek to advance its commitment to complying with the Human Rights chapter of the Guidelines. The NCP also recommended that the company communicate more about its human rights due diligence.\nThe NCP will follow-up on its recommendations within 6 months from the publication of its final statement.",
+     "defendant": "Parallel Mining Corporation",
+     "company_in_violation": "Parallel Mining Corporation",
+     "other_companies": [
+      "East Africa Metals Inc.",
+      "Sun Peak Metals Corporation"
+     ],
+     "complainants": [
+      "United Tegaru Canada"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "9 January 2025, Related complaints, United Tegaru Canada vs. Sun Peak Metals Corporation, United Tegaru Canada vs. East Africa Metals Inc.",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 12 December 2023, the Canadian NCP published its initial assessment partially accepting the complaint and offering its good offices only in relation to the company’s policy commitment to human rights and the adequacy of its human rights due diligence, not its involvement with or contribution to the Tigray conflict."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also noted that the Guidelines do not call on companies to avoid operating in a country due to the fact that the relevant government may be failing to protect human rights."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 9 January 2025, the Canadian NCP published its final statement."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The initial mediation session planned for February 2024 did not proceed because the company’s representative was unable to attend."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "Another mediation session took place in October 2024: “Overall, the NCP secretariat observed a constructive discussion that contributed to greater mutual understanding between the parties.” The NCP provided no reason for the extensive delay between the February and October mediation sessions."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "At the October 2024 mediation session, “The Respondent emphasized its existing commitment to responsible business conduct and respect for human rights, though recognized that it could look to elaborate more formally on this commitment in its corporate policies/procedures."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The Respondent also acknowledged a potential role for providing more information on activities related to due diligence and responsible business conduct in future public communications.” The NCP welcomed this commitment and recommended that the company seek to advance its commitment to complying with the Human Rights chapter of the Guidelines."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also recommended that the company communicate more about its human rights due diligence."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP will follow-up on its recommendations within 6 months from the publication of its final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 10 September 2022, United Tegaru Canada (UTC), an NGO founded in response to the conflict in Ethiopia’s Tigray region, filed complaints against three Canadian mining companies, East Africa Metals Inc., Sun Peak Metals Corporation, and Parallel Mining Corporation, at the Canadian NCP."
+      }
+     ]
+    },
+    {
+     "slug": "united-tegaru-canada-vs-sun-peak-metals-corporation",
+     "url": "https://oecdwatch.org/complaint/united-tegaru-canada-vs-sun-peak-metals-corporation/",
+     "title": "United Tegaru Canada vs. Sun Peak Metals Corporation",
+     "subtitle": "Canadian mining companies’ links to human rights violations committed by Ethiopia’s government in the Tigray conflict",
+     "filed": "10 September 2022",
+     "countries": [
+      "Ethiopia"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Canada",
+     "allegations": "On 10 September 2022, United Tegaru Canada (UTC), an NGO founded in response to the conflict in Ethiopia’s Tigray region, filed complaints against three Canadian mining companies, East Africa Metals Inc., Sun Peak Metals Corporation, and Parallel Mining Corporation, at the Canadian NCP. UTC claims that the companies are contributing to adverse human rights impacts allegedly committed by the Ethiopian government in the Tigray conflict by paying taxes/licensing fees to that government. UTC also questioned whether the companies had human rights policies and whether they were undertaking appropriate human rights due diligence. UTC asks the NCP to assist by providing a forum for constructive dialogue on the issues raised.",
+     "outcome": "On 17 November 2023, the Canadian NCP published its initial assessment partially accepting the complaint and offering its good offices only in relation to the company’s policy commitment to human rights and the adequacy of its human rights due diligence, not its involvement with or contribution to the Tigray conflict. The NCP decided, “The language of the Guidelines and accompanying commentary suggests that the payment of taxes/licence fees to a government is not alone sufficient to substantiate a claim that an enterprise is contributing to or is involved with adverse impacts linked to violations committed by that government.” There was therefore not enough to substantiate the claim that the company was contributing to the human rights violation through its business activities. The NCP also noted that the Guidelines do not call on companies to avoid operating in a country due to the fact that the relevant government may be failing to protect human rights. “This reflects the distinction between the State’s duty to protect human rights and the enterprise’s responsibility to respect human rights, and speaks to the Guidelines being concerned more with how multinational enterprises operate, not where they operate (and to which governments they must therefore pay taxes or licence fees). Issues around the ultimate use of State tax revenue will typically not be material to the Guidelines.”\nLater, in its final statement (see below), the NCP elaborated on its decision to not accept the complainant’s argument of contribution:\nAs noted in the NCP’s Initial Assessment, the use of tax revenue is essentially an issue of government policy. Duly paying taxes and other fees required under local law cannot be considered a “contribution” to adverse impacts potentially connected with government spending decisions. The Guidelines recognize that the first obligation of enterprises is to obey domestic law (Chapter I, paragraph 2). The Guidelines also underscore the importance of enterprises contributing to the public finances of host countries by making timely payment of their tax liabilities (Chapter XI, paragraph 1). The NCP does not see the Guidelines calling on enterprise to avoid such obligations in particular circumstances. As noted in Chapter I, the Guidelines “should not and are not intended to place an enterprise in situations where it faces conflicting requirements.” The fact that paragraph A.10 of Chapter II does not apply to Chapter XI (Taxation) further reinforces the principle that paying taxes is not an area where enterprises face the risk of “contributing” to adverse impacts covered by the Guidelines.\nUltimately, the Notifier’s interpretation of the Guidelines suggests that multinational enterprises necessarily “contribute” to any adverse impacts caused by governments to which the enterprises pay taxes or other State-mandated fees incidental to their operations. In the NCP’s view, this interpretation would create an unduly expansive and unworkable expectation for enterprise accountability that is incompatible with the purposes and intent of the Guidelines.\nThe Guidelines do recognize the possibility of an enterprise “contributing” to adverse impacts caused by a “State entity”. In these situations, enterprises are indeed called upon to cease or prevent their contribution and to use leverage to mitigate any remaining impact to the greatest extent possible. For the reasons outlined above, the NCP does not see this recommendation as relevant to the issue raised by the Notifier. Even if this were not the case, it was still unclear how the payments cited by the Notifier would have represented a “contribution” by the Respondent “through” or in the “context of its own activities” to the adverse impacts allegedly caused by government forces. The concept of “contribution” in the Guidelines connotes a certain proximity between the enterprise’s activities and the alleged adverse impacts that was not evident based on the available information.\nThe NCP only offered to facilitate a single mediation session regarding human rights due diligence.\nIn October 2023, the participated in a mediation during which they discussed the Tigray conflict, the company’s activities in Ethiopia, and its approach to due diligence. The company also highlighted some of the key considerations that would inform a decision for it to resume activities in the region, and its engagement with local stakeholders.\nOn 3 April 2024, the NCP published its final statement. The NCP welcomed the publication of a dedicated human rights policy in March 2023. The NCP also noted the company’s decision to resume work in Ethiopia and recommended that it include more specific information about its human rights due diligence in future public communications on its Ethiopian activities.\nThe NCP will follow-up on its recommendation four months after the publication of its final statement.\nThe final statement also elaborated on another aspect of the complainant’s argument:\nAfter receiving the NCP’s Initial Assessment, the Notifier raised a new issue by asserting that the Respondent’s operations, products, or services were directly linked to the adverse impacts through a “business relationship” (Chapter IV, paragraph 3) with the government, apparently embodied in its payments of taxes and licensing fees. The Notifier claimed that the Respondent should attempt to exercise leverage to influence the Government of Ethiopia to prevent or mitigate the adverse impacts allegedly caused by its armed forces. The Notifier asked the NCP to offer good offices to facilitate dialogue on this issue.\nThe NCP takes note of commentary paragraph 14 of the Guidelines, which states that “business relationships” can include “relationships with… State entities directly linked to the [the enterprise’s] business operations, products or services”. However, the NCP does not see how the payment of taxes and other mandatory fees – “imposed by the State” according to the Notifier – would constitute a “business relationship” within the meaning of the Guidelines. The term “business relationship” implies arrangements of a discretionary and commercial nature. This does not seem to describe the relationship between the Respondent and local government in this instance.\nThe NCP believes it would be inconsistent with the purposes and coherence of the Guidelines to conflate the concept of a “business relationship” with an enterprise’s general adherence to local laws and regulations, including the payment of taxes and other State-imposed fees incidental to its operations. Accordingly, the NCP did not offer good offices on this issue.\nOn 4 June 2025, the NCP published its follow-up statement. The NCP referred to a Sun Peak press release published the day after the NCP’s final statement, which included a section on the company’s ongoing community engagement and stated that its conduct complied with the standards in the OECD Guidelines. In the NCP’s follow-up with the complainant, the complainant emphasised its desire for Sun Peak to disclose more detailed and specific information on its (enhanced) human rights due diligence. In the NCP’s follow-up with Sun Peak, the NCP asked the company what human rights due diligence had been undertaken in conjunction with its decision to resume mineral exploration activities in Ethiopia, and the company referred to its press release and re-asserted that its due diligence approach continued to be informed by the OECD Guidelines and its internal human rights policy. The NCP welcomed Sun Peak’s updates and information provided by the company, and also encouraged “the Respondent to give ongoing consideration to how it implements the Guidelines’ recommendations in this regard to the fullest extent possible, given its size and capacities. In particular, the NCP encourages the Respondent to consider whether the disclosure of more specific information on its human rights due diligence could serve to reinforce its implementation of the Guidelines in the future.”",
+     "defendant": "Sun Peak Metals Corporation",
+     "company_in_violation": "Sun Peak Metals Corporation",
+     "other_companies": [
+      "East Africa Metals Inc.",
+      "Parallel Mining Corporation"
+     ],
+     "complainants": [
+      "United Tegaru Canada"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "3 April 2024, Related complaints, United Tegaru Canada vs. Parallel Mining Corporation, United Tegaru Canada vs. East Africa Metals Inc.",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 17 November 2023, the Canadian NCP published its initial assessment partially accepting the complaint and offering its good offices only in relation to the company’s policy commitment to human rights and the adequacy of its human rights due diligence, not its involvement with or contribution to the Tigray conflict."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also noted that the Guidelines do not call on companies to avoid operating in a country due to the fact that the relevant government may be failing to protect human rights."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Issues around the ultimate use of State tax revenue will typically not be material to the Guidelines.” Later, in its final statement (see below), the NCP elaborated on its decision to not accept the complainant’s argument of contribution: As noted in the NCP’s Initial Assessment, the use of tax revenue is essentially an issue of government policy."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The Guidelines also underscore the importance of enterprises contributing to the public finances of host countries by making timely payment of their tax liabilities (Chapter XI, paragraph 1)."
+      },
+      {
+       "i": 14,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "For the reasons outlined above, the NCP does not see this recommendation as relevant to the issue raised by the Notifier."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Even if this were not the case, it was still unclear how the payments cited by the Notifier would have represented a “contribution” by the Respondent “through” or in the “context of its own activities” to the adverse impacts allegedly caused by government forces."
+      },
+      {
+       "i": 18,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In October 2023, the participated in a mediation during which they discussed the Tigray conflict, the company’s activities in Ethiopia, and its approach to due diligence."
+      },
+      {
+       "i": 19,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The company also highlighted some of the key considerations that would inform a decision for it to resume activities in the region, and its engagement with local stakeholders."
+      },
+      {
+       "i": 20,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 3 April 2024, the NCP published its final statement."
+      },
+      {
+       "i": 21,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP welcomed the publication of a dedicated human rights policy in March 2023."
+      },
+      {
+       "i": 22,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also noted the company’s decision to resume work in Ethiopia and recommended that it include more specific information about its human rights due diligence in future public communications on its Ethiopian activities."
+      },
+      {
+       "i": 23,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP will follow-up on its recommendation four months after the publication of its final statement."
+      },
+      {
+       "i": 24,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The final statement also elaborated on another aspect of the complainant’s argument: After receiving the NCP’s Initial Assessment, the Notifier raised a new issue by asserting that the Respondent’s operations, products, or services were directly linked to the adverse impacts through a “business relationship” (Chapter IV, paragraph 3) with the government, apparently embodied in its payments of taxes and licensing fees."
+      },
+      {
+       "i": 33,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 4 June 2025, the NCP published its follow-up statement."
+      },
+      {
+       "i": 34,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP referred to a Sun Peak press release published the day after the NCP’s final statement, which included a section on the company’s ongoing community engagement and stated that its conduct complied with the standards in the OECD Guidelines."
+      },
+      {
+       "i": 38,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In particular, the NCP encourages the Respondent to consider whether the disclosure of more specific information on its human rights due diligence could serve to reinforce its implementation of the Guidelines in the future.”"
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 10 September 2022, United Tegaru Canada (UTC), an NGO founded in response to the conflict in Ethiopia’s Tigray region, filed complaints against three Canadian mining companies, East Africa Metals Inc., Sun Peak Metals Corporation, and Parallel Mining Corporation, at the Canadian NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "individual-complainant-vs-danish-subsidiary-in-israel",
+   "subtitle": "Providing products and services to Isreali prison system",
+   "countries": [
+    "Israel"
+   ],
+   "year_filed": 2013,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "individual-complainant-vs-danish-subsidiary-in-israel"
+   ],
+   "respondents": [
+    "Danish subsidiary of a UK MNE"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "individual-complainant-vs-danish-subsidiary-in-israel",
+     "url": "https://oecdwatch.org/complaint/individual-complainant-vs-danish-subsidiary-in-israel/",
+     "title": "Individual complainant vs. Danish subsidiary in Israel",
+     "subtitle": "Providing products and services to Isreali prison system",
+     "filed": "6 December 2013",
+     "countries": [
+      "Israel"
+     ],
+     "status": "Rejected",
+     "sector": "Security & Defense",
+     "ncp": "NCP Denmark",
+     "allegations": "In December 2013, the Danish NCP received a request for review by an individual alleging that a Danish subsidiary of a UK multinational enterprise had breached the concepts and principles, and human rights provisions of the Guidelines in Israel by its business relationship with the Israeli company who provided products and services to the Israeli prison system.\nThe NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration because the subject of the complaint is not a supplier, sub-supplier, purchaser, business partner or parent company of the company in Israel. Thus the Danish company accused could not be directly linked with the Israeli company and its business activities.",
+     "outcome": "The NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration because the subject of the complaint is not a supplier, sub-supplier, purchaser, business partner or parent company of the company in Israel. Thus the Danish company accused could not be directly linked with the Israeli company and its business activities.\nIn concluding the specific instance the Danish NCP recommended that the individual raise the issue with the UK NCP who could be better suited to provide help.",
+     "defendant": "Danish subsidiary of a UK multinational enterprise operating in Israel",
+     "company_in_violation": "Danish subsidiary of a UK MNE",
+     "other_companies": [],
+     "complainants": [
+      "Individual Complainant"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "23 January 2014",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2013,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 2,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration because the subject of the complaint is not a supplier, sub-supplier, purchaser, business partner or parent company of the company in Israel."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In concluding the specific instance the Danish NCP recommended that the individual raise the issue with the UK NCP who could be better suited to provide help."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "In December 2013, the Danish NCP received a request for review by an individual alleging that a Danish subsidiary of a UK multinational enterprise had breached the concepts and principles, and human rights provisions of the Guidelines in Israel by its business relationship with the Israeli company who provided products and services to the Israeli prison system."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration because the subject of the complaint is not a supplier, sub-supplier, purchaser, business partner or parent company of the company in Israel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "daphne-caruana-galizia-foundation-vs-accenture",
+   "subtitle": "Accenture’s links to bribery and corruption concerning the purchase of a wind power concession in Montenegro",
+   "countries": [
+    "Malta",
+    "Montenegro"
+   ],
+   "year_filed": 2021,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "daphne-caruana-galizia-foundation-vs-accenture"
+   ],
+   "respondents": [
+    "Accenture plc"
+   ],
+   "contact_points": [
+    "NCP Ireland"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "daphne-caruana-galizia-foundation-vs-accenture",
+     "url": "https://oecdwatch.org/complaint/daphne-caruana-galizia-foundation-vs-accenture/",
+     "title": "Daphne Caruana Galizia Foundation vs. Accenture",
+     "subtitle": "Accenture’s links to bribery and corruption concerning the purchase of a wind power concession in Montenegro",
+     "filed": "13 December 2021",
+     "countries": [
+      "Montenegro",
+      "Malta"
+     ],
+     "status": "Rejected",
+     "sector": "Energy",
+     "ncp": "NCP Ireland",
+     "allegations": "On 13 December 2021, the Irish NCP received a specific instance from Daphne Caruana Galizia Foundation, a Maltese civil society organisation, against Accenture plc, an Irish-American service company. The complainant alleged that the company failed to meet the standards in the OECD Guidelines related to bribery and corruption regarding its advisory role in the purchase of a wind power concession in Montenegro. Specifically, the complainant claims that the company’s employee, functioning as a negotiator, had accepted bribes and facilitated corrupt deals without any measures taken by the company. The complainant also claims that the company did not have internal processes in place to combat corruption and bribery, and that the employee in question had made contributions to government officials and benefitted from the deal themselves.\nThe complainant is requesting the company to:\nTerminate the employer’s contract\nUndertake contractual guarantee of non-repetition\nCompensate the local people affected in Malta\nPublicly take on the responsibility\nIssue a public apology to the people in Malta and Montenegro for facilitating corruption",
+     "outcome": "Between December 2021 and March 2022, the NCP held meetings with the complainant and the company, and twice granted the company an extension to formalise their response.\nOn 21 March 2022, the NCP received the company’s response on its anti-corruption and anti-bribery policies and conduct. The company emphasised its inclusion of anti-corruption and anti-bribery in its code of business ethics, claimed that it had strict internal controls in place to monitor the use of business intermediaries, and that it had fulfilled the recommendations outlined in Chapter VII of the Guidelines through its Global Anticorruption Programme. Due to the requirement for confidentiality in these proceedings, the company also made clear that direct comments on the claims were not possible. Between March and August 2022, additional meetings were held with the company and the complainant. During this time, the complainant also issued a new response to the company’s submission.\nOn 7 October 2022, the NCP issued its final statement. This included the decision that pursuing the complaint further would not contribute to the resolution of the issues due to “highly relevant” and “intrinsically linked” ongoing parallel proceedings. The NCP noted that the issues were being  addressed through these parallel proceedings. The NCP closed the complaint.\nThe complainant disagrees with the NCP’s closure of the complaint for two reasons. First, by assuming that there were any ongoing parallel proceedings, this should not be a reason to not offer the NCP’s good offices. The complainant refers to the Procedural Guidance for NCPs, which states that NCPs should not reject complaints solely on the basis of parallel proceedings. They also refer to other NCPs that decided not to reject complaints on the basis of parallel proceedings. Second, there are no ongoing parallel proceedings concerning Accenture, rather, the proceedings concern a former Accenture employee.\nThe complainant also disputes the NCP’s conclusion that consideration of the case was unlikely to contribute to the purpose and effectiveness of the Guidelines. They state that there is no forum in which Accenture is being held accountable for the adverse impacts it has caused in Malta and Montenegro. In their view, evaluation of the complaint and the offer of the NCP’s good offices would have ensured that the company remedy the adverse impacts that have occurred and deterred repetition.",
+     "defendant": "Accenture plc",
+     "company_in_violation": "Accenture plc",
+     "other_companies": [],
+     "complainants": [
+      "Daphne Caruana Galizia Foundation"
+     ],
+     "affected": [
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America"
+     ],
+     "concluded": "7 October 2022",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Between December 2021 and March 2022, the NCP held meetings with the complainant and the company, and twice granted the company an extension to formalise their response."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 March 2022, the NCP received the company’s response on its anti-corruption and anti-bribery policies and conduct."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Between March and August 2022, additional meetings were held with the company and the complainant."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 7 October 2022, the NCP issued its final statement."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP noted that the issues were being addressed through these parallel proceedings."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP closed the complaint."
+      },
+      {
+       "i": 12,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainant refers to the Procedural Guidance for NCPs, which states that NCPs should not reject complaints solely on the basis of parallel proceedings."
+      },
+      {
+       "i": 13,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "They also refer to other NCPs that decided not to reject complaints on the basis of parallel proceedings."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The complainant also disputes the NCP’s conclusion that consideration of the case was unlikely to contribute to the purpose and effectiveness of the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 13 December 2021, the Irish NCP received a specific instance from Daphne Caruana Galizia Foundation, a Maltese civil society organisation, against Accenture plc, an Irish-American service company."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant alleged that the company failed to meet the standards in the OECD Guidelines related to bribery and corruption regarding its advisory role in the purchase of a wind power concession in Montenegro."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Specifically, the complainant claims that the company’s employee, functioning as a negotiator, had accepted bribes and facilitated corrupt deals without any measures taken by the company."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant is requesting the company to: Terminate the employer’s contract Undertake contractual guarantee of non-repetition Compensate the local people affected in Malta Publicly take on the responsibility Issue a public apology to the people in Malta and Montenegro for facilitating corruption"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "stop-jcb-demolitions-campaign-vs-j-c-bamford-excavators-limited",
+   "subtitle": "JCB’s machinery used in discriminatory demolitions in India",
+   "countries": [
+    "India"
+   ],
+   "year_filed": 2025,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "stop-jcb-demolitions-campaign-vs-j-c-bamford-excavators-limited"
+   ],
+   "respondents": [
+    "J.C. Bamford Excavators Limited"
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "stop-jcb-demolitions-campaign-vs-j-c-bamford-excavators-limited",
+     "url": "https://oecdwatch.org/complaint/stop-jcb-demolitions-campaign-vs-j-c-bamford-excavators-limited/",
+     "title": "Stop JCB Demolitions Campaign vs. J. C. Bamford Excavators Limited",
+     "subtitle": "JCB’s machinery used in discriminatory demolitions in India",
+     "filed": "24 January 2025",
+     "countries": [
+      "India"
+     ],
+     "status": "Filed",
+     "sector": "Other",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 24 January 2025, the Stop JCB Demolitions Campaign filed a complaint against J. C. Bamford Excavators Limited (“JCB”) at the UK NCP. The complaint concerns the use of JCB’s heavy machinery in the demolition of Muslim-owned property in India.\nThe complainant alleges that bulldozers manufactured and sold by JCB’s Indian subsidiary JCB Industries Private Limited have been widely used in demolitions of property owned by religious minorities, especially Muslims, in India. The complainant alleges the demolitions are carried out without due process and in a discriminatory manner and are punitive in nature. The complainant states that JCB is not meeting its human rights responsibilities under the Guidelines by failing to prevent or mitigate human rights harms that are directly linked to the sale of its machinery and by failing to carry out appropriate human rights due diligence.\nThe complainant is seeking mediation from the NCP to help ensure JCB’s compliance with the Guidelines, including by using leverage with its business partners to prevent use of its machinery in demolitions, carrying out human rights due diligence in relation to its operations and monitoring the due diligence process of its suppliers and dealers.",
+     "outcome": "",
+     "defendant": "J.C. Bamford Excavators Limited",
+     "company_in_violation": "J.C. Bamford Excavators Limited",
+     "other_companies": [],
+     "complainants": [
+      "Stop JCB Demolitions Campaign"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 January 2025, the Stop JCB Demolitions Campaign filed a complaint against J."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant alleges that bulldozers manufactured and sold by JCB’s Indian subsidiary JCB Industries Private Limited have been widely used in demolitions of property owned by religious minorities, especially Muslims, in India."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainant is seeking mediation from the NCP to help ensure JCB’s compliance with the Guidelines, including by using leverage with its business partners to prevent use of its machinery in demolitions, carrying out human rights due diligence in relation to its operations and monitoring the due diligence process of its suppliers and dealers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "roma-people-vs-norwegian-church-aid",
+   "subtitle": "Hazardous conditions in NCA refugee camps in Kosovo",
+   "countries": [
+    "Norway"
+   ],
+   "year_filed": 2011,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "roma-people-vs-norwegian-church-aid"
+   ],
+   "respondents": [
+    "Norwegian Church Aid"
+   ],
+   "contact_points": [
+    "NCP Norway"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "roma-people-vs-norwegian-church-aid",
+     "url": "https://oecdwatch.org/complaint/roma-people-vs-norwegian-church-aid/",
+     "title": "Roma People vs Norwegian Church Aid",
+     "subtitle": "Hazardous conditions in NCA refugee camps in Kosovo",
+     "filed": "22 June 2011",
+     "countries": [
+      "Norway"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Norway",
+     "allegations": "The complaint against Norwegian Church Aid (NCA) was filed by American attorney Dianne Post representing 129 Roma refugees. The complaint alleges NCA violated provisions of the OECD Guidelines General Policies, Human Rights and Environment chapters. According to the complainants, the violations took place after the 1999 NATO bombing of Kosovo. Roma who did not flee Kosovo were placed in camps for internally displaced persons. The camps were allegedly located on land contaminated with lead or land which was used as a toxic waste dump site. As a result, the inhabitants of the camps experienced severe health problems.\nAlthough NCA did not itself set up the camps, it managed one camp in the region on behalf of the United Nations Interim Administration Mission in Kosovo and later on behalf of the local government. According to the complainants, exposure to lead poisoning as well as the lack of basic hygiene food resulted had a significant negative impact on the health of the inhabitants of the camps. Since NCA managed the camp, the complainants hold NCA responsible for the negative health impacts.",
+     "outcome": "The Norwegian NCP forwarded the complaint to NCA, who argued that it merely acted as camp manager and was not responsible for the poor location and set-up of the camps. NCA further responded that it had unsuccessfully advocated for appropriate relocation sites for the Roma, for medical treatment and for sufficient land and income-generating opportunities which would enable all families to be relocated and the camps permanently closed.\nDespite the complainants arguments that NCA should be considered a multinational enterprise (MNE) since it receives nearly half of its income from public funds and operates internationally, the Norwegian NCP concluded that NCA cannot be considered an MNE as understood under the OECD Guidelines, and received support for this assessment at the OECD Annual NCP Meeting 27 June 2011. The NCP thus declared the case inadmissible as a specific instance. As a result, the NCP did not consider the substance of the claim nor whether the OECD Guidelines had been breached.",
+     "defendant": "Norwegian Church Aid",
+     "company_in_violation": "Norwegian Church Aid",
+     "other_companies": [],
+     "complainants": [
+      "Dianne Post"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "30 August 2011",
+     "harm_flags": [
+      "displaced",
+      "pollution",
+      "water"
+     ],
+     "severe_flags": [
+      "displaced",
+      "pollution"
+     ],
+     "year_filed": 2011,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 10,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "Despite the complainants arguments that NCA should be considered a multinational enterprise (MNE) since it receives nearly half of its income from public funds and operates internationally, the Norwegian NCP concluded that NCA cannot be considered an MNE as understood under the OECD Guidelines, and received support for this assessment at the OECD Annual NCP Meeting 27 June 2011."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "As a result, the NCP did not consider the substance of the claim nor whether the OECD Guidelines had been breached."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "lady-lawyer-foundation-vs-intesa-sanpaolo-s-p-a",
+   "subtitle": "Italian bank and NGO property dispute",
+   "countries": [
+    "Italy"
+   ],
+   "year_filed": 2019,
+   "tier": 5,
+   "tier_means": "harm in a rich country only, no severe flag",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "lady-lawyer-foundation-vs-intesa-sanpaolo-s-p-a"
+   ],
+   "respondents": [
+    "Intesa Sanpaolo S.p.A"
+   ],
+   "contact_points": [
+    "NCP Italy"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "lady-lawyer-foundation-vs-intesa-sanpaolo-s-p-a",
+     "url": "https://oecdwatch.org/complaint/lady-lawyer-foundation-vs-intesa-sanpaolo-s-p-a/",
+     "title": "Lady Lawyer Foundation vs. Intesa Sanpaolo S.p.A",
+     "subtitle": "Italian bank and NGO property dispute",
+     "filed": "17 July 2019",
+     "countries": [
+      "Italy"
+     ],
+     "status": "Rejected",
+     "sector": "Financial",
+     "ncp": "NCP Italy",
+     "allegations": "In July 2019, the Lady Lawyer Foundation (LLF), an Italian human rights NGO, filed the specific instance Lady Lawyer Foundation vs. Intesa Sanpaolo S.p.A to the Italian NCP alleging that an Italian banking group breached the OECD Guidelines and acted out of alignment with the OECD financial sector due diligence guidance and its own guidelines for socially-responsible investment regarding the office property rented by LLF. According to LLF, s a result of a property dispute between the property owner and the bank, the bank began seeking a new buyer for the property. LLF asserts it offered to purchase the property and sought negotiation with the bank to agree to a purchase that would comply with Intesa Sanpaolo’ Guidelines for Socially Responsible Investments and 2018-2021 Plan of Action for the market price according to the expertise of the court expert witness. LLF felt a negotiation was appropriate in light of applicable law and also LLF’s non-governmental status and activities.",
+     "outcome": "In its December 2019 initial assessment, the NCP declined to accept the case and support such negotiation. The NCP noted the bank asserted it received no written proposal for purchase. The NCP asserted the actions taken by the bank fell within the normal course provided for by the Italian legal system, and that any complaints related to this type of procedure should be brought to a judge with jurisdiction over the matter.\nThe complainant LLF is disappointed the NCP did not communicate with it following its comments to the draft final statement, and that the NCP did not share with the complainant the documents produced by Intesa Sanpaolo, upon which the complainant feels the NCP’s statement is wholly based.",
+     "defendant": "Intesa Sanpaolo S.p.A",
+     "company_in_violation": "Intesa Sanpaolo S.p.A",
+     "other_companies": [],
+     "complainants": [
+      "Lady Lawyer Foundation"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "5 December 2019",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2019,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In its December 2019 initial assessment, the NCP declined to accept the case and support such negotiation."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP noted the bank asserted it received no written proposal for purchase."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The complainant LLF is disappointed the NCP did not communicate with it following its comments to the draft final statement, and that the NCP did not share with the complainant the documents produced by Intesa Sanpaolo, upon which the complainant feels the NCP’s statement is wholly based."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In July 2019, the Lady Lawyer Foundation (LLF), an Italian human rights NGO, filed the specific instance Lady Lawyer Foundation vs."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Intesa Sanpaolo S.p.A to the Italian NCP alleging that an Italian banking group breached the OECD Guidelines and acted out of alignment with the OECD financial sector due diligence guidance and its own guidelines for socially-responsible investment regarding the office property rented by LLF."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to LLF, s a result of a property dispute between the property owner and the bank, the bank began seeking a new buyer for the property."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "LLF asserts it offered to purchase the property and sought negotiation with the bank to agree to a purchase that would comply with Intesa Sanpaolo’ Guidelines for Socially Responsible Investments and 2018-2021 Plan of Action for the market price according to the expertise of the court expert witness."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "norwegian-support-committee-for-western-sahara-vs-fugro",
+   "subtitle": "Sahrawi right to self-determination issue in Western Sahara",
+   "countries": [
+    "Western Sahara"
+   ],
+   "year_filed": 2010,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "norwegian-support-committee-for-western-sahara-vs-fugro"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Norway"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "norwegian-support-committee-for-western-sahara-vs-fugro",
+     "url": "https://oecdwatch.org/complaint/norwegian-support-committee-for-western-sahara-vs-fugro/",
+     "title": "Norwegian Support Committee for Western Sahara vs. Fugro",
+     "subtitle": "Sahrawi right to self-determination issue in Western Sahara",
+     "filed": "28 February 2010",
+     "countries": [
+      "Western Sahara"
+     ],
+     "status": "Withdrawn",
+     "sector": "",
+     "ncp": "NCP Norway",
+     "allegations": "The Norwegian Support Committee for Western Sahara filed a complaint against Fugro Geoteam for failing to consult with the local Sahrawi inhabitants prior to, during, or after conducting seismic surveys off the coast of Western Sahara, which it did on behalf of US-based oil company Cosmos Energy.\nThe complaint also alleges the company repeatedly failed to respect the basic human rights and the right to self-determination of the Sahrawi people.\nThe complainants claim Morocco does not have the right to conduct or permit petroleum exploration in Western Sahara. The UN considers Western Sahara a non-autonomous territory in which natural resources should be managed in accordance with international law. If such activity takes place, it must be in accordance with the needs and interests of the non-autonomous population.",
+     "outcome": "After an initial assessment, the Norwegian NCP accepted the complaint.\nIn response to the allegations, Fugro Geoteam stated in April 2010 that it had ceased operations in the area until the political situation is resolved and that all raw seismic data had been transferred to Cosmos Energy.\nFugro-Geoteams Dutch parent company, Fugro NV endorsed its subsidiarys statement and announced that it would terminate its involvement in Western Sahara.\nThe complainants welcomed Fugro Geoteams decision and withdrew the case. The Norwegian NCP will not issue a final statement.",
+     "defendant": "Fugro Geoteam AS",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Norwegian Support Committee for Western Sahara"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2010,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "After an initial assessment, the Norwegian NCP accepted the complaint."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In response to the allegations, Fugro Geoteam stated in April 2010 that it had ceased operations in the area until the political situation is resolved and that all raw seismic data had been transferred to Cosmos Energy."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Fugro-Geoteams Dutch parent company, Fugro NV endorsed its subsidiarys statement and announced that it would terminate its involvement in Western Sahara."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The Norwegian NCP will not issue a final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  }
+ ]
+}

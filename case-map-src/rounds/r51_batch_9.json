@@ -1,0 +1,1155 @@
+{
+ "round": "r51",
+ "rounds_covered": [
+  51,
+  52
+ ],
+ "batch": 9,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 10,
+ "leads": 10,
+ "countries": [
+  "Argentina",
+  "Belarus",
+  "Denmark",
+  "Gabon",
+  "Iran, Islamic Republic of",
+  "Netherlands, the"
+ ],
+ "event_list": [
+  {
+   "event_key": "fidh-jfi-and-redress-vs-italtel",
+   "subtitle": "Adverse impact of Italtel business activities on HR in Iran",
+   "countries": [
+    "Iran, Islamic Republic of"
+   ],
+   "year_filed": 2017,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "fidh-jfi-and-redress-vs-italtel"
+   ],
+   "respondents": [
+    "Italtel"
+   ],
+   "contact_points": [
+    "NCP Italy"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "fidh-jfi-and-redress-vs-italtel",
+     "url": "https://oecdwatch.org/complaint/fidh-jfi-and-redress-vs-italtel/",
+     "title": "FIDH, JFI and Redress vs Italtel",
+     "subtitle": "Adverse impact of Italtel business activities on HR in Iran",
+     "filed": "13 September 2017",
+     "countries": [
+      "Iran, Islamic Republic of"
+     ],
+     "status": "Rejected",
+     "sector": "Technology & Telecoms",
+     "ncp": "NCP Italy",
+     "allegations": "On 13 September 2017, the International Federation of Human Rights (FIDH), Justice for Iran (JFI) and Redress filed a complaint with the Italian NCP against Italtel Group S.p.A.. The Complainants allege that Italtel has breached multiple principles of the OECD Guidelines in relation to its business activities in Iran including a Memorandum of Understanding (“MoU”) entered into by Italtel and the Telecommunications Company of Iran (“TCI”) on 13 April 2016.\nThe complainants argued that the advanced technologies and services offered by Italtel to TCI would risk contributing to Internet censorship and suppression of a wide range of fundamental freedoms and human rights in Iran. The agreement, they further argued, would also empower and equip Iranian authorities including the Islamic Revolutionary Guard Corps (“IRGC”) in further crushing political dissent and civil liberties throughout the country and in cyberspace.\nThe Complainants are asking the Italian NCP for their assistance in making an assessment of the facts and circumstances and resolving the issues or examining the complaint further and reaching findings on whether the company’s actions are consistent with the Guidelines. They have also called for an immediate moratorium on current negotiations and business engagements between Italtel and TCI until such time that the actual and potential breaches to the Guidelines are recognized and effectively mitigated.",
+     "outcome": "The Italian NCP rejected the complaint on 21 May 2018 (eight months after the complaint was filed) on grounds that information submitted by Italtel showed the project was of a narrower scope than that initially announced; that Italtel had taken adequate steps to disable interception of the telecommunication data; and that the MoU was yet to be finalized as a contract, suggesting “that the current business relationship cannot be assessed as an actual or potential breach of the guidelines.” The NCP thus determined that the issue at hand was not material or sufficiently substantiated to warrant further consideration.\nIn joint submissions to the Italian NCP, the complainants communicated their deep disagreement with the NCP on several grounds, and they urge correction of these issues in future complaints:\n— The complaints feel the NCP misinterpreted the requirement that complaints be material and substantiation. Complaints feel the issue is undoubtedly material to the Guidelines because it concerns due diligence and (potential) human rights impacts covered by the Guidelines. The charges were also substantiated since the complainants sufficiently demonstrated a plausible link between the prospective project and potential human rights violations, through a detailed analysis of the current Iranian context of repression of freedom of expression and of the explicit links between the TCI and the IRGC. The complainants note that the company itself admitted in its supplementary reply to the complainants that “it is not in a position to state definitively whether the communications put in place through its system will not be intercepted.” The complainants believe the Italian NCP made the admissibility criteria into an unreasonably high threshold barring dialogue, when the criteria should instead simply ensure the case is bona fide and plausible to discourage the filing of frivolous complaints;\n— The complainants also believe the NCP misinterpreted “business relationship” as conceived under the Guidelines, for it is not necessary that Italtel enter into a binding contract or operational phase for a business relationship to exist and for the NCP to accept the case.\nThe complainants stress that Italtel activities have actual and potential adverse impact on human rights in Iran, but that the Italian NCP ignored or justified these, selectively using only some elements of the OECD Due Diligence Guidance to reject the case. The complainants regretted the lost opportunity for direct dialogue with the company.",
+     "defendant": "Italtel",
+     "company_in_violation": "Italtel",
+     "other_companies": [],
+     "complainants": [
+      "Fédération International des Droits de l’Homme",
+      "Justice for Iran",
+      "Redress"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "21 May 2018",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2017,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Italian NCP rejected the complaint on 21 May 2018 (eight months after the complaint was filed) on grounds that information submitted by Italtel showed the project was of a narrower scope than that initially announced; that Italtel had taken adequate steps to disable interception of the telecommunication data; and that the MoU was yet to be finalized as a contract, suggesting “that the current business relationship cannot be assessed as an actual or potential breach of the guidelines.” The NCP thus determined that the issue at hand was not material or sufficiently substantiated to warrant further consideration."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants note that the company itself admitted in its supplementary reply to the complainants that “it is not in a position to state definitively whether the communications put in place through its system will not be intercepted.” The complainants believe the Italian NCP made the admissibility criteria into an unreasonably high threshold barring dialogue, when the criteria should instead simply ensure the case is bona fide and plausible to discourage the filing of frivolous complaints; — The complainants also believe the NCP misinterpreted “business relationship” as conceived under the Guidelines, for it is not necessary that Italtel enter into a binding contract or operational phase for a business relationship to exist and for the NCP to accept the case."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The complainants stress that Italtel activities have actual and potential adverse impact on human rights in Iran, but that the Italian NCP ignored or justified these, selectively using only some elements of the OECD Due Diligence Guidance to reject the case."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 13 September 2017, the International Federation of Human Rights (FIDH), Justice for Iran (JFI) and Redress filed a complaint with the Italian NCP against Italtel Group S.p.A.."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The Complainants allege that Italtel has breached multiple principles of the OECD Guidelines in relation to its business activities in Iran including a Memorandum of Understanding (“MoU”) entered into by Italtel and the Telecommunications Company of Iran (“TCI”) on 13 April 2016."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "iranian-center-for-international-criminal-law-v-molnlycke-health-care",
+   "subtitle": "Health impacts from Mölnlycke’s irresponsible disengagement from Iran",
+   "countries": [
+    "Iran, Islamic Republic of"
+   ],
+   "year_filed": 2021,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "iranian-center-for-international-criminal-law-v-molnlycke-health-care"
+   ],
+   "respondents": [
+    "Mölnlycke Health Care"
+   ],
+   "contact_points": [
+    "NCP Sweden"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "iranian-center-for-international-criminal-law-v-molnlycke-health-care",
+     "url": "https://oecdwatch.org/complaint/iranian-center-for-international-criminal-law-v-molnlycke-health-care/",
+     "title": "Iranian Center for International Criminal Law v. Mölnlycke Health Care",
+     "subtitle": "Health impacts from Mölnlycke’s irresponsible disengagement from Iran",
+     "filed": "15 May 2021",
+     "countries": [
+      "Iran, Islamic Republic of"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Sweden",
+     "allegations": "On 14 May 2021, the Iranian Center for International Criminal Law (ICICL) filed a specific instance against Mölnlycke Health Care at the Swedish NCP. The complaint concerns the human rights impacts of the company’s decision to stop selling its wound dressing product in Iran due to US sanctions against Iran.\nICICL allege that Mölnlycke Health Care failed to conduct appropriate human rights due diligence when the company discontinued the sale of its wound dressing product. According to ICICL, the company did not take into account the risk of its decision for Epidermolysis Bullosa (EB) patients (many of whom are children), did not offer an effective alternative to prevent adverse impacts on the human rights of these patients, failed to prevent or mitigate adverse impacts, and failed to adequately communicate and engage with stakeholders on its disengagement decision. ICICL alleges that these failures breached the Human Rights chapter of the OECD Guidelines, specifically concerning children’s right to life and health.\nICICL  is seeking mediation from the Swedish NCP to address the company’s irresponsible disengagement. ICICL  also called on the NCP to use the complaint as an opportunity to clarify the extent and nature of due diligence and the human rights responsibilities of companies disengaging, even when disengagement arises in the context of government-imposed sanctions. ICICL also called on Mölnlycke Health Care to resume selling its products to Iranian EB patients, provide the victims or their families with reparation for the harms they have experienced, publicly apologize for the suffering caused to EB victims, and publish a policy statement on the company’s commitment to human rights.",
+     "outcome": "On 18 June 2021, the Swedish NCP validated the complaint’s partial admissibility. On 19 August 2021, the NCP and Mölnlycke Health Care met and, on 17 September 2021, the NCP and ICICL met.\nOn 15 November 2021, the Swedish NCP decided that the issues did not merit further examination, but that the NCP could give recommendations concerning the company’s due diligence processes. The NCP did not see how it could contribute to the resolution of the issues beyond these recommendations.\nThe NCP considered the complaint partly admissible as far as the alleged non-observance of the Guidelines concerning due diligence (specifically Chapter II, paragraph 10). The NCP considered ICICL’s call for the company to sell its product in Iran and provide reparation for not doing so to be outside the scope of the Guidelines.\nThe NCP provided two recommendations regarding Mölnlycke Health Care’s due diligence.  First, the NCP recommended that the company’s process be clearer and more transparent. Second, the NCP encouraged the company to be as transparent as possible about its due diligence to external stakeholders when this process is taking place.\nICICL has expressed concern that the Swedish NCP did not take into account its written and oral comments and arguments, nor its concerns about some information provided by the company to the NCP, in its initial assessment. The complainants disagree with the NCP’s decision.\nOECD Watch also considers the Swedish NCP’s process and decision to be flawed for several reasons. First, the NCP only met with Mölnlycke Health Care and not with the complainant. Second, Mölnlycke Health Care did not demonstrate that it had in fact conducted due diligence, including consultation with key stakeholders. Third, OECD Watch believes that the NCP misunderstood the six steps of human rights due diligence by rejecting the claims on remedy (via resuming sales and providing remedy to impacted victims), which are in fact part of the due diligence analysis. If due diligence claims are deemed admissible, the NCP’s analysis should have considered possible remedies that could be provided by Mölnlycke Health Care.",
+     "defendant": "Mölnlycke Health Care",
+     "company_in_violation": "Mölnlycke Health Care",
+     "other_companies": [],
+     "complainants": [
+      "Iranian Center for International Criminal Law"
+     ],
+     "affected": [
+      "Children"
+     ],
+     "concluded": "15 November 2021",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 18 June 2021, the Swedish NCP validated the complaint’s partial admissibility."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 19 August 2021, the NCP and Mölnlycke Health Care met and, on 17 September 2021, the NCP and ICICL met."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 15 November 2021, the Swedish NCP decided that the issues did not merit further examination, but that the NCP could give recommendations concerning the company’s due diligence processes."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP did not see how it could contribute to the resolution of the issues beyond these recommendations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP considered the complaint partly admissible as far as the alleged non-observance of the Guidelines concerning due diligence (specifically Chapter II, paragraph 10)."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP considered ICICL’s call for the company to sell its product in Iran and provide reparation for not doing so to be outside the scope of the Guidelines."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP provided two recommendations regarding Mölnlycke Health Care’s due diligence."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "First, the NCP recommended that the company’s process be clearer and more transparent."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Second, the NCP encouraged the company to be as transparent as possible about its due diligence to external stakeholders when this process is taking place."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "ICICL has expressed concern that the Swedish NCP did not take into account its written and oral comments and arguments, nor its concerns about some information provided by the company to the NCP, in its initial assessment."
+      },
+      {
+       "i": 13,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Second, Mölnlycke Health Care did not demonstrate that it had in fact conducted due diligence, including consultation with key stakeholders."
+      },
+      {
+       "i": 14,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Third, OECD Watch believes that the NCP misunderstood the six steps of human rights due diligence by rejecting the claims on remedy (via resuming sales and providing remedy to impacted victims), which are in fact part of the due diligence analysis."
+      },
+      {
+       "i": 15,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "If due diligence claims are deemed admissible, the NCP’s analysis should have considered possible remedies that could be provided by Mölnlycke Health Care."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 14 May 2021, the Iranian Center for International Criminal Law (ICICL) filed a specific instance against Mölnlycke Health Care at the Swedish NCP."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to ICICL, the company did not take into account the risk of its decision for Epidermolysis Bullosa (EB) patients (many of whom are children), did not offer an effective alternative to prevent adverse impacts on the human rights of these patients, failed to prevent or mitigate adverse impacts, and failed to adequately communicate and engage with stakeholders on its disengagement decision."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd",
+   "subtitle": "Iranian government’s use of Jino Motors water cannon vehicles to suppress protests in Iran",
+   "countries": [
+    "Iran, Islamic Republic of"
+   ],
+   "year_filed": 2024,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd"
+   ],
+   "respondents": [
+    "Jino Motors Co., Ltd"
+   ],
+   "contact_points": [
+    "NCP Korea"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd",
+     "url": "https://oecdwatch.org/complaint/justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd/",
+     "title": "Justice Beyond Borders and Justice for Iran vs. Jino Motors Co., Ltd",
+     "subtitle": "Iranian government’s use of Jino Motors water cannon vehicles to suppress protests in Iran",
+     "filed": "25 November 2024",
+     "countries": [
+      "Iran, Islamic Republic of"
+     ],
+     "status": "Rejected",
+     "sector": "Manufacturing",
+     "ncp": "NCP Korea",
+     "allegations": "On 25 November 2024, Justice Beyond Borders and Justice for Iran filed a complaint to the Korean NCP against Jino Motors Co., Ltd, a manufacturer and exporter of special-purpose vehicles. They allege the company failed to conduct risk-based due diligence to prevent and mitigate potential human rights violations when selling its products. Specifically, they allege the company’s water cannon vehicles were used by the Iranian government to suppress protests, resulting in human rights violations and misallocation and overuse of water resources. The complainants call on the company to suspend all future sales of water cannon vehicles to Iran.",
+     "outcome": "On 25 February 2025, the Korean NCP published its initial assessment rejecting the complaint on the basis that consideration of the issues would not contribute to the purposes and effectiveness of the Guidelines. The company had informed the NCP that following the sale of water cannon vehicles to Iran in 2010, it had not sold any further vehicles and had no plans for future sales.",
+     "defendant": "Jino Motors Co., Ltd",
+     "company_in_violation": "Jino Motors Co., Ltd",
+     "other_companies": [],
+     "complainants": [
+      "Justice Beyond Borders",
+      "Justice for Iran"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Public"
+     ],
+     "concluded": "25 February 2025",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 25 February 2025, the Korean NCP published its initial assessment rejecting the complaint on the basis that consideration of the issues would not contribute to the purposes and effectiveness of the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 25 November 2024, Justice Beyond Borders and Justice for Iran filed a complaint to the Korean NCP against Jino Motors Co., Ltd, a manufacturer and exporter of special-purpose vehicles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "justice-beyond-borders-justice-for-iran-vs-genetec",
+   "subtitle": "Use of Genetec’s security management platform to cause human rights abuses in Iran",
+   "countries": [
+    "Iran, Islamic Republic of"
+   ],
+   "year_filed": 2024,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "justice-beyond-borders-justice-for-iran-vs-genetec"
+   ],
+   "respondents": [
+    "Genetic Inc."
+   ],
+   "contact_points": [
+    "NCP Canada"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "justice-beyond-borders-justice-for-iran-vs-genetec",
+     "url": "https://oecdwatch.org/complaint/justice-beyond-borders-justice-for-iran-vs-genetec/",
+     "title": "Justice for Iran/Justice Beyond Borders vs. Genetec",
+     "subtitle": "Use of Genetec’s security management platform to cause human rights abuses in Iran",
+     "filed": "18 December 2024",
+     "countries": [
+      "Iran, Islamic Republic of"
+     ],
+     "status": "Agreement",
+     "sector": "",
+     "ncp": "NCP Canada",
+     "allegations": "On 18 December 2024, Justice Beyond Borders (JBB) / Justice for Iran (now merged into JBB) filed a complaint against technology company Genetec Inc. to the Canadian NCP. The complainants allege that Genetec’s security management platform, which integrates video surveillance, access control, and automatic licence plate recognition, was enabling human rights abuses by the Iranian government through sales via Iran-based partners and distributers to end-users in Iran.\nJBB sought an exchange of information during the NCP’s initial assessment rather than a facilitated mediation with Genetec.",
+     "outcome": "On 5 May 2025, in its final statement (doubling as the NCP’s initial assessment), the Canadian NCP partially accepted the issue in the complaint concerning Genetic’s human rights policy. The NCP concluded that the issue raised in relation to the alleged ongoing sale of Genetec products in Iran did not warrant further consideration because the company categorically asserted that it did not have business relationships with partners in Iran and any entities that asserted as such were misrepresenting themselves as current providers of Genetec products. According to Genetic, none of these entities were authorised partners or distributors of Genetic products and the company stopped selling/servicing the Iranian market in 2018.\nGiven neither party sought dialogue or mediation, the NCP did not offer its good offices but facilitated an exchange of documents to share relevant information and perspectives.\nThe NCP recommended for Genetic to elaborate its human rights policy commitment in a single, publicly available document. The NCP also encouraged Genetec to publish more information about how its human rights policy commitment is implemented through human rights due diligence.\nOn 4 March 2026, the NCP published its follow-up statement. The NCP concluded that the company had addressed both of its recommendations. Regarding the first recommendation, “The NCP notes positively that Genetec has published this commitment on its website, which directly references the UN Guiding Principles on Business and Human Rights and the OECD Guidelines for Multinational Enterprises on Responsible Business Conduct. The statement outlines Genetec’s expectations with respect to its people, products, suppliers, and partners, and addresses issues such as privacy and responsible use of technology, and supply chain responsibility.” Regarding the second recommendation, “The NCP also notes Genetec’s acknowledgement of the importance of human rights due diligence as an ongoing process and encourages continued consideration of how information on the implementation of human rights due diligence may be further communicated publicly…”",
+     "defendant": "Genetic Inc.",
+     "company_in_violation": "Genetic Inc.",
+     "other_companies": [],
+     "complainants": [
+      "Justice Beyond Borders",
+      "Justice for Iran"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Public"
+     ],
+     "concluded": "5 May 2025",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2024,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 5 May 2025, in its final statement (doubling as the NCP’s initial assessment), the Canadian NCP partially accepted the issue in the complaint concerning Genetic’s human rights policy."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP concluded that the issue raised in relation to the alleged ongoing sale of Genetec products in Iran did not warrant further consideration because the company categorically asserted that it did not have business relationships with partners in Iran and any entities that asserted as such were misrepresenting themselves as current providers of Genetec products."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP recommended for Genetic to elaborate its human rights policy commitment in a single, publicly available document."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 4 March 2026, the NCP published its follow-up statement."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP concluded that the company had addressed both of its recommendations."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The statement outlines Genetec’s expectations with respect to its people, products, suppliers, and partners, and addresses issues such as privacy and responsible use of technology, and supply chain responsibility.” Regarding the second recommendation, “The NCP also notes Genetec’s acknowledgement of the importance of human rights due diligence as an ongoing process and encourages continued consideration of how information on the implementation of human rights due diligence may be further communicated publicly…”"
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 18 December 2024, Justice Beyond Borders (JBB) / Justice for Iran (now merged into JBB) filed a complaint against technology company Genetec Inc. to the Canadian NCP."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "JBB sought an exchange of information during the NCP’s initial assessment rather than a facilitated mediation with Genetec."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "justice-for-iran-justice-beyond-borders-vs-axis-communications",
+   "subtitle": "Axis Communication CCTV cameras used by the Iranian government to identify protestors and women defying the compulsory hijab",
+   "countries": [
+    "Iran, Islamic Republic of"
+   ],
+   "year_filed": 2025,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "justice-for-iran-justice-beyond-borders-vs-axis-communications"
+   ],
+   "respondents": [
+    "Axis Communications"
+   ],
+   "contact_points": [
+    "NCP Sweden"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "justice-for-iran-justice-beyond-borders-vs-axis-communications",
+     "url": "https://oecdwatch.org/complaint/justice-for-iran-justice-beyond-borders-vs-axis-communications/",
+     "title": "Justice for Iran/Justice Beyond Borders vs. Axis Communications",
+     "subtitle": "Axis Communication CCTV cameras used by the Iranian government to identify protestors and women defying the compulsory hijab",
+     "filed": "11 January 2025",
+     "countries": [
+      "Iran, Islamic Republic of"
+     ],
+     "status": "Agreement",
+     "sector": "",
+     "ncp": "NCP Sweden",
+     "allegations": "On 11 January 2025, Justice for Iran/Justice Beyond Borders filed a complaint against Axis Communications at the Swedish NCP. Axis Communications is a Swedish manufacturer of network cameras and audio devices for the security and video surveillance industries. The complainant claimed that the company’s CCTV cameras were used by the Iranian government to identify protestors and women defying the compulsory hijab. The complainant requested the company to cease all alleged business in Iran and with entities that use their technology to violate human rights.",
+     "outcome": "On 25 April 2025, the Swedish NCP accepted the complaint in its initial assessment and offered its good offices to the parties.\nIn its response to the complaint, the company said that Axis currently had no business in Iran, including products sold in Iran or to Iranian distributors. However, until 2020, the company sold cameras to a distributor with Iran included in its distribution territory, meaning that before 2020 their cameras could have been sold to the Iranian government. To prevent their products from being used in Iran, the company now uses geo-blockers prohibiting any updates to their products in Iran.\nIn June 2025, the parties attended mediation in-person in Stockholm. According to the NCP, “After having had their first bilateral meeting, the parties reached and shared the following common statement:\nIn the spirit of cooperation and given the potentials and challenges that different types of technology pose, Justice for Iran/Justice Beyond Borders and Axis Communications agree to continue to hold dialogues on issues relating to technology and human rights\n.”\nThe NCP encouraged both parties to continue their dialogue and to exchange information in accordance with the joint statement. If needed and asked for by the parties, the NCP will assist with these discussions. The NCP scheduled a follow-up meeting within one year from the date of its final statement.",
+     "defendant": "Axis Communications",
+     "company_in_violation": "Axis Communications",
+     "other_companies": [],
+     "complainants": [
+      "Justice Beyond Borders",
+      "Justice for Iran"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Public",
+      "Women"
+     ],
+     "concluded": "27 November 2025",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 25 April 2025, the Swedish NCP accepted the complaint in its initial assessment and offered its good offices to the parties."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In June 2025, the parties attended mediation in-person in Stockholm."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP scheduled a follow-up meeting within one year from the date of its final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 11 January 2025, Justice for Iran/Justice Beyond Borders filed a complaint against Axis Communications at the Swedish NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "hou-friesland-mooi-vs-nuon",
+   "subtitle": "Community concerns with construction of wind park by NUON",
+   "countries": [
+    "Netherlands, the"
+   ],
+   "year_filed": 2017,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "hou-friesland-mooi-vs-nuon"
+   ],
+   "respondents": [
+    "NUON"
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "hou-friesland-mooi-vs-nuon",
+     "url": "https://oecdwatch.org/complaint/hou-friesland-mooi-vs-nuon/",
+     "title": "Hou Friesland mooi vs NUON",
+     "subtitle": "Community concerns with construction of wind park by NUON",
+     "filed": "14 December 2017",
+     "countries": [
+      "Netherlands, the"
+     ],
+     "status": "Agreement",
+     "sector": "Energy",
+     "ncp": "NCP Netherlands",
+     "allegations": "Protest group Hou Friesland Mooi has filed a complaint with the Dutch NCP against energy company NUON to address their concerns regarding the construction of a wind park. In their complaint they allege that NUON has not engaged in meaningful engagement with those living in the vicinity of the wind park, and with the construction of the wind park would breach the human rights and environment provisions in the OECD Guidelines by not respecting the right to a healthy living environment and disregarding the requirement for an environmental managment system for the project.",
+     "outcome": "In its initial assessment, the Dutch NCP accepted the case for further consideration and offered its good offices for mediation. Both parties accepted this.\nTalks started in June 2018, and in August 2018 both parties came to an agreement. The parties acknowledge that prior to the filing of the complaint at the NCP, problems existed concerning communication about the specific role of Nuon in relation to the Province. The parties remain in disagreement about whether or not Nuon has fulfilled its duty to properly communicate with local residents.\nThe NCP concludes that during the planning phase of the project, it was unclear what exactly the role of Nuon was in relation to that of the Province, but that Nuon nevertheless did have a responsibility to adhere to the Guidelines.\nGoing forward, Hou Friesland Mooi and Nuon will start rebuilding their relationship and increase mutual trust. The NCP recommends that Nuon better communicate its specific role in its projects and its relationships with other stakeholders (in this case the Province) so other stakeholders may be able to assess whether or not Nuon is conducting business responsibly, based on the OECD Guidelines. The parties agreed to follow-up with the NCP regarding these recommendations after one year.\nOn 21 October 2020, the Dutch NCP issued a follow-up report regarding the complaint following a review that began (later than planned) in May 2020. The NCP asserts that dialogue between the parties did not continue following the completion of the mediation, because the construction phase of the wind farm had already basically been completed, and the complainants did not feel that they had anything more to gain through dialogue with the company. Nuon, and its parent company Vattenfall, did commit to improving their stakeholder engagement practices in the future, specifically during the operation phase of the project. In its final recommendation, the NCP again emphasized to the company the importance of due diligence and of meaningfully engaging stakeholders throughout the entire project cycle, including in the planning and construction phase, even if another party (in this case the local government) is formally responsible for communication with stakeholders. The NCP reminded Nuon/Vattenfall that, under the OECD Guidelines, companies have their own responsibility to meaningfully consult stakeholders that it independent of any actions taken by governments.",
+     "defendant": "NUON",
+     "company_in_violation": "NUON",
+     "other_companies": [],
+     "complainants": [
+      "Hou Friesland Mooi"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "18 December 2018",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2017,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "In its initial assessment, the Dutch NCP accepted the case for further consideration and offered its good offices for mediation."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Both parties accepted this."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Talks started in June 2018, and in August 2018 both parties came to an agreement."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP concludes that during the planning phase of the project, it was unclear what exactly the role of Nuon was in relation to that of the Province, but that Nuon nevertheless did have a responsibility to adhere to the Guidelines."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP recommends that Nuon better communicate its specific role in its projects and its relationships with other stakeholders (in this case the Province) so other stakeholders may be able to assess whether or not Nuon is conducting business responsibly, based on the OECD Guidelines."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The parties agreed to follow-up with the NCP regarding these recommendations after one year."
+      },
+      {
+       "i": 9,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 October 2020, the Dutch NCP issued a follow-up report regarding the complaint following a review that began (later than planned) in May 2020."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Nuon, and its parent company Vattenfall, did commit to improving their stakeholder engagement practices in the future, specifically during the operation phase of the project."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In its final recommendation, the NCP again emphasized to the company the importance of due diligence and of meaningfully engaging stakeholders throughout the entire project cycle, including in the planning and construction phase, even if another party (in this case the local government) is formally responsible for communication with stakeholders."
+      },
+      {
+       "i": 13,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP reminded Nuon/Vattenfall that, under the OECD Guidelines, companies have their own responsibility to meaningfully consult stakeholders that it independent of any actions taken by governments."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "several-individuals-vs-nokia",
+   "subtitle": "Nokia violates taxation and labour agreements in Argentina",
+   "countries": [
+    "Argentina"
+   ],
+   "year_filed": 2019,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "several-individuals-vs-nokia"
+   ],
+   "respondents": [
+    "Nokia"
+   ],
+   "contact_points": [
+    "NCP Finland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "several-individuals-vs-nokia",
+     "url": "https://oecdwatch.org/complaint/several-individuals-vs-nokia/",
+     "title": "Several individuals vs. Nokia",
+     "subtitle": "Nokia violates taxation and labour agreements in Argentina",
+     "filed": "5 August 2019",
+     "countries": [
+      "Argentina"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP Finland",
+     "allegations": "On 5 August 2019, two individuals from Argentina submitted a specific instance against Nokia at the Finnish NCP. The complaint concerns activities of Nokia in Argentina, related to their activities as manufacturer of information and communication technology.  The complainants allege that Nokia had not observed the General Policies (Chapter II), Disclosure (Chapter III), Employment and industrial relations (Chapter V) and Taxation (Chapter XI) provisions of the OECD Guidelines. The submitters claimed that the company did not respect reporting obligations on tax and social security payments, and raised issues related to employment relationships. The complainants are seeking mediation and recommendations from the NCP to achieve better corporate conduct in the future, and prevent harm to the complainants.",
+     "outcome": "On 5 November 2019, the Finnish NCP accepted the case and offered its good offices to the parties, which the company declined, as it considered the prerequisites for conciliation were not met. The NCP then proceeded to examine the case and the evidence submitted by both parties. It concluded that the allegations raised against the company did not show that the company had breached the Guidelines. The complainants suspected a conflict of interest at the NCP. On September 11\nth\nand October 5\nth\n, they filed disqualification requests for NCP members, substantiated with different pieces of evidence. On 23 October 2020, the Finnish NCP closed the case and published its final statement. Consistent with its determination that the company had not breached the Guidelines in the case at hand, the NCP did not address any recommendations to the company. The suspicion of the conflict on interest is not mentioned in the Final Statement of the NCP.",
+     "defendant": "Nokia",
+     "company_in_violation": "Nokia",
+     "other_companies": [
+      "Comptel Corporation"
+     ],
+     "complainants": [
+      "Several individuals"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "23 October 2020",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2019,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 1,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 5 November 2019, the Finnish NCP accepted the case and offered its good offices to the parties, which the company declined, as it considered the prerequisites for conciliation were not met."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 23 October 2020, the Finnish NCP closed the case and published its final statement."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Consistent with its determination that the company had not breached the Guidelines in the case at hand, the NCP did not address any recommendations to the company."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 5 August 2019, two individuals from Argentina submitted a specific instance against Nokia at the Finnish NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "danish-ngo-vs-danish-company",
+   "subtitle": "Pollution and selling hazardous products by Danish company",
+   "countries": [
+    "Denmark"
+   ],
+   "year_filed": 2014,
+   "tier": 4,
+   "tier_means": "a severe harm flag, but the harm falls in a rich country only",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "danish-ngo-vs-danish-company"
+   ],
+   "respondents": [
+    "Danish Company"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "danish-ngo-vs-danish-company",
+     "url": "https://oecdwatch.org/complaint/danish-ngo-vs-danish-company/",
+     "title": "Danish NGO vs. Danish Company",
+     "subtitle": "Pollution and selling hazardous products by Danish company",
+     "filed": "30 April 2014",
+     "countries": [
+      "Denmark"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Denmark",
+     "allegations": "In April 2014 the Danish NCP received a request for review from a Danish NGO alleging that a multinational enterprise had breached the environment, and employment and industrial relations provisions of the Guidelines in Denmark by creating pollution and not adequately cleaning its traces, and by selling hazardous products abroad. Part of this request related to the historical activities of the company and some to its current activities. The request also included a preliminary report about the company’s alleged breaches and a final report was sent to the NCP in June 2014.\nThe NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration. This decision was based on the information available to the NCP. Regarding the historical pollution, the NCP’s internal procedures state that the NCP can only consider complaints brought within five years after the disputed act or omission has ceased, (cf. the Act on Danish NCP, section 6.), and the NCP therefore could not consider the allegations regarding historical pollution which occured outside this time limit. Regarding the additional allegations, the Danish NCP assessed that they were not supported by reasonable documentation. The NCP issued their initial assessment detailing the decision and concluded the specific instance.",
+     "outcome": "The NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration. This decision was based on the information available to the NCP. Regarding the historical pollution, the NCP’s internal procedures state that the NCP can only consider complaints brought within five years after the disputed act or omission has ceased, (cf. the Act on Danish NCP, section 6.), and the NCP therefore could not consider the allegations regarding historical pollution which occured outside this time limit. Regarding the additional allegations, the Danish NCP assessed that they were not supported by reasonable documentation. The NCP issued their initial assessment the decision and concluded the specific instance.",
+     "defendant": "Danish Company",
+     "company_in_violation": "Danish Company",
+     "other_companies": [],
+     "complainants": [
+      "Danish NGO"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2014,
+     "developed_country_only": true,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Regarding the historical pollution, the NCP’s internal procedures state that the NCP can only consider complaints brought within five years after the disputed act or omission has ceased, (cf. the Act on Danish NCP, section 6.), and the NCP therefore could not consider the allegations regarding historical pollution which occured outside this time limit."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP issued their initial assessment the decision and concluded the specific instance."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In April 2014 the Danish NCP received a request for review from a Danish NGO alleging that a multinational enterprise had breached the environment, and employment and industrial relations provisions of the Guidelines in Denmark by creating pollution and not adequately cleaning its traces, and by selling hazardous products abroad."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The request also included a preliminary report about the company’s alleged breaches and a final report was sent to the NCP in June 2014."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP undertook an initial assessment of the specific instance but concluded that it did not merit further consideration."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Regarding the historical pollution, the NCP’s internal procedures state that the NCP can only consider complaints brought within five years after the disputed act or omission has ceased, (cf. the Act on Danish NCP, section 6.), and the NCP therefore could not consider the allegations regarding historical pollution which occured outside this time limit."
+      },
+      {
+       "i": 7,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP issued their initial assessment detailing the decision and concluded the specific instance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "open-society-justice-initiative-vs-a1-telekom-austria",
+   "subtitle": "A1 Telekom Austria’s involvement in politically-motivated internet shutdowns in Belarus",
+   "countries": [
+    "Belarus"
+   ],
+   "year_filed": 2022,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "open-society-justice-initiative-vs-a1-telekom-austria"
+   ],
+   "respondents": [
+    "A1 Telekom Austria"
+   ],
+   "contact_points": [
+    "NCP Austria"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "open-society-justice-initiative-vs-a1-telekom-austria",
+     "url": "https://oecdwatch.org/complaint/open-society-justice-initiative-vs-a1-telekom-austria/",
+     "title": "Open Society Justice Initiative vs. A1 Telekom Austria",
+     "subtitle": "A1 Telekom Austria’s involvement in politically-motivated internet shutdowns in Belarus",
+     "filed": "16 March 2022",
+     "countries": [
+      "Belarus"
+     ],
+     "status": "Agreement",
+     "sector": "Technology & Telecoms",
+     "ncp": "NCP Austria",
+     "allegations": "On 16 March 2022, Open Society Foundations filed a complaint against A1 Telekom Austria at the Austrian NCP. The complaint alleges that Telekom Austria’s fully owned subsidiaries were involved in politically-motivated mobile internet shutdowns in Belarus, first immediately following the disputed August 2020 Belarusian presidential election and then continuing on a regular basis for several months thereafter. According to the complainants, the internet shutdowns were ordered by the Belarusian government and were in violation of international human rights law, including the rights to free speech, freedom of assembly, and political participation.\nThe complaint alleges that Telekom Austria contributed to adverse human rights impacts via its Belarusian subsidiary’s substantial contribution to the shutdowns. Telekom Austria failed to conduct adequate due diligence to mitigate or remediate the damage done by the shutdowns, and also failed to communicate clearly with its stakeholders and the public about the government’s orders and its own due diligence. Telekom Austria failed to meaningfully engage relevant stakeholders on the opportunities available to them to more stringently uphold their obligations under the OECD Guidelines, including those relating to the promotion of internet freedom. The complainants seek a facilitated conversation by the Austrian NCP on how these violations can be remedied.",
+     "outcome": "On 1 August 2023, the Austrian NCP published its initial assessment accepting the complaint for further examination. The NCP offered its good offices to the parties. The NCP also noted that the parties had actively and helpfully engaged in the process so far, and hoped that their cooperation would continue in the next steps of the procedure.\nThree meetings (via video call and in-person) were held between the parties in October 2023 and February and May 2024. At the February meeting, the parties reached a ‘common understanding’ and a ‘basic outline of an agreement’. At the May meeting, the parties finalised a confidential memorandum of understanding aimed at ‘furthering the implementation of the OECD Guidelines’. No further information about the agreement is public.\nThe NCP will follow up on the agreement in 18 months.",
+     "defendant": "A1 Telekom Austria",
+     "company_in_violation": "A1 Telekom Austria",
+     "other_companies": [
+      "A1 Group",
+      "A1 Belarus"
+     ],
+     "complainants": [
+      "Open Society Justice Initiative"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "25 July 2024",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 1 August 2023, the Austrian NCP published its initial assessment accepting the complaint for further examination."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also noted that the parties had actively and helpfully engaged in the process so far, and hoped that their cooperation would continue in the next steps of the procedure."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Three meetings (via video call and in-person) were held between the parties in October 2023 and February and May 2024."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 16 March 2022, Open Society Foundations filed a complaint against A1 Telekom Austria at the Austrian NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that Telekom Austria’s fully owned subsidiaries were involved in politically-motivated mobile internet shutdowns in Belarus, first immediately following the disputed August 2020 Belarusian presidential election and then continuing on a regular basis for several months thereafter."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that Telekom Austria contributed to adverse human rights impacts via its Belarusian subsidiary’s substantial contribution to the shutdowns."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Telekom Austria failed to conduct adequate due diligence to mitigate or remediate the damage done by the shutdowns, and also failed to communicate clearly with its stakeholders and the public about the government’s orders and its own due diligence."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Telekom Austria failed to meaningfully engage relevant stakeholders on the opportunities available to them to more stringently uphold their obligations under the OECD Guidelines, including those relating to the promotion of internet freedom."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "time-et-al-vs-french-mne-operating-in-gabon",
+   "subtitle": "Competition issues in Gabon",
+   "countries": [
+    "Gabon"
+   ],
+   "year_filed": 2014,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "time-et-al-vs-french-mne-operating-in-gabon"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP France"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "time-et-al-vs-french-mne-operating-in-gabon",
+     "url": "https://oecdwatch.org/complaint/time-et-al-vs-french-mne-operating-in-gabon/",
+     "title": "TIME et al. vs. French MNE operating in Gabon",
+     "subtitle": "Competition issues in Gabon",
+     "filed": "15 April 2014",
+     "countries": [
+      "Gabon"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP France",
+     "allegations": "In April 2014, the French NCP received a request for review from three NGOs alleging that a French multinational enterprise had breached the competition provisions of the Guidelines in Gabon in the transport sector.",
+     "outcome": "The NCP undertook an initial assessment of the specific instance and in May 2014 informed the NGOs of the formal inadmissability of the request and suggested that they reformulate it. The NCP did not receive any further information from the NGOs and duly concluded the specific instance and issued a final statement in July 2014.",
+     "defendant": "French multinational enterprise operating in Gabon",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Associación Jeunesse Sans Frontiéres",
+      "SOS Consommateurs",
+      "TIME"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "18 July 2014",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2014,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 3,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP undertook an initial assessment of the specific instance and in May 2014 informed the NGOs of the formal inadmissability of the request and suggested that they reformulate it."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP did not receive any further information from the NGOs and duly concluded the specific instance and issued a final statement in July 2014."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In April 2014, the French NCP received a request for review from three NGOs alleging that a French multinational enterprise had breached the competition provisions of the Guidelines in Gabon in the transport sector."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
