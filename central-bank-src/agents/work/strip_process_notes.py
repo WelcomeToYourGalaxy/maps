@@ -19,7 +19,8 @@ agents/owners.json's `eligible` block, agents/gaps.json, agents/searched.json.
 
     python3 agents/work/strip_process_notes.py [--dry-run]
 
-Idempotent: a rule whose target is already gone is skipped, and the script reports it.
+Run in two passes, round 85 and the clean-up after it, so when re-run against the current data
+most rules report as matching nothing. That is the expected result, not a failure.
 """
 import json, os, sys
 
@@ -300,6 +301,214 @@ RULES = [
   "as has been done for BlackRock and Harbour, and has not been obtained"),
  (" It was filed with weak_source false while other records in the same round were true on the "
   "same or better footing.", ""),
+
+ # --- what a record USED to claim is not something a reader needs. Where the body still
+ # --- carried the claim its own note withdrew, the body is corrected and the note goes.
+ ("ACCRETION REMOVED: this record first called the Fondo de Ahorro y Retiro the Bank's STAFF "
+  "savings and retirement fund. The resolution does not say who the fund's members are, so "
+  "'staff' was not in the source and has been taken out. The fund is the Bank's; whose savings it "
+  "holds is not stated.",
+  "WHOSE FUND: the resolution does not say who the fund's members are. The fund is the Bank's; "
+  "whose savings it holds is not stated."),
+
+ ("That sentence establishes a listing and nothing more: this record no longer says Swedbank is "
+  "\"not a subsidiary and not state-owned\", which rests on no sourced statement, only on the "
+  "absence of one.",
+  "That sentence establishes a listing and nothing more: no source read here states that Swedbank "
+  "is not a subsidiary or not state-owned, so neither is claimed."),
+
+ # HSBC: the body asserted a listing the page does not state, and the note withdrew it.
+ ("The private side is HSBC Holdings plc, the publicly traded holding company of the HSBC banking "
+  "group and a bank holding company in its own right rather than a subsidiary of any group; the "
+  "biography page itself does not state its ownership or listing, and that is said here rather "
+  "than asserted.",
+  "The private side is HSBC Holdings plc. The biography page does not state its ownership or its "
+  "listing, so neither is claimed here; HSBC Holdings plc's own annual report or listing document "
+  "would settle that leg and has not been obtained."),
+ (" ASSERTION WITHDRAWN. This record called HSBC Holdings plc 'the publicly traded holding "
+  "company' and 'a bank holding company in its own right rather than a subsidiary of any group', "
+  "and then said the biography page does not state its ownership or listing 'and that is said "
+  "here rather than asserted' \u2014 but it had just been asserted, with no source, in the clause "
+  "before. Both characterisations are withdrawn. What the page states is the appointment to the "
+  "board of HSBC Holdings plc on 1 October 2023 and her MAS career. HSBC Holdings plc's own "
+  "annual report or listing document would settle the leg in one lookup, as has been done for "
+  "BlackRock and Harbour, and has not been obtained. The page also lists Singapore "
+  "Telecommunications Limited and the Dubai Financial Services Authority among her other roles, "
+  "which this record dropped without saying so.",
+  " The page also lists Singapore Telecommunications Limited and the Dubai Financial Services "
+  "Authority among her other roles."),
+
+ # Access Bank: the body rested the row on a phrase the article does not use.
+ ("so no ownership claim is made here and the record rests only on the employer being a named "
+  "commercial bank.",
+  "so no ownership claim is made here and the record rests only on the employer being a named "
+  "bank."),
+ ("SOURCE CAVEAT: the Graphic Online article does not call the employer a commercial bank and "
+  "says nothing about ownership, shareholders or listing; 'commercial bank' is this record's own "
+  "word. What the page gives",
+  "SOURCE CAVEAT: the Graphic Online article says nothing about ownership, shareholders or "
+  "listing, and does not call the employer a commercial bank. What the page gives"),
+
+ # HDFC: the body quoted the page as saying something it does not say.
+ ("and the bank's own page says only that it ranks among the top 10 Indian banks by market "
+  "capitalisation, which indicates a company listed in its own right rather than a subsidiary. "
+  "That is the whole evidence of its character here and no ownership claim beyond it is made.",
+  "and the bank's own page says only that its rankings with regard to market capitalization, "
+  "profit after tax and balance sheet size 'remain amongst the top 10'. That is the whole "
+  "evidence of its character here, and no listing or ownership claim is made beyond it."),
+ (" BASIS CORRECTED. This record said HDFC Bank's own page 'says only that it ranks among the top "
+  "10 Indian banks by market capitalisation, which indicates a company listed in its own right', "
+  "and called that the whole evidence of its character. The page actually says the Bank's "
+  "rankings with regard to market capitalization, profit after tax and balance sheet size 'remain "
+  "amongst the top 10' \u2014 not a top-10-by-market-cap statement \u2014 and the listing "
+  "inference was this record's own. The page never calls HDFC Bank a private sector bank. The "
+  "Business Standard second source of 2 January 2015 was cited with no URL.",
+  " The page never calls HDFC Bank a private sector bank. The Business Standard second source of "
+  "2 January 2015 is cited with no URL."),
+
+ # Angola CV
+ ("FIGURE AND SEQUENCE CORRECTED. The CV reads 'Titular de 522 (Quinhentas e vinte e duas mil) "
+  "ac\u00e7\u00f5es ordin\u00e1rias' \u2014 the digits say 522 and the words say 522,000. This "
+  "record silently took the words and presented the figure as settled; the document contradicts "
+  "itself and this record now says so. On the move itself: her central bank post is 'Quadro "
+  "S\u00e9nior' in four directorates, undated, and on the CV's own ordering it is the earliest "
+  "thing in her career, with state-owned BPC in 1991-2006 in between and the BFA seat in 2023 "
+  "\u2014 roughly thirty years apart, which this record did not say. It does correctly flag BPC "
+  "as state-owned and Mundial Seguros' ownership as unstated.",
+  "THE FIGURE: the CV reads 'Titular de 522 (Quinhentas e vinte e duas mil) ac\u00e7\u00f5es "
+  "ordin\u00e1rias' \u2014 the digits say 522 and the words say 522,000, so the document "
+  "contradicts itself and no figure is settled here. THE SEQUENCE: her central bank post is "
+  "'Quadro S\u00e9nior' in four directorates, undated, and on the CV's own ordering it is the "
+  "earliest thing in her career, with state-owned BPC in 1991-2006 in between and the BFA seat in "
+  "2023 \u2014 roughly thirty years apart."),
+ ("Three things to carry: the article's actual news is that BPI has agreed to sell its whole "
+  "33.35 per cent to Congolian Financial SA, part of the Carrinho group, subject to Unitel's "
+  "right of first refusal; none of these three records says that the state-controlled holder is "
+  "the LARGEST single shareholder, which it is; and about 15 per cent of the register is "
+  "unaccounted for. Better evidence sat unused in the primary source itself, where the BFA CVs "
+  "repeatedly call the employer 'Banco de Fomento Angola, S.A., Sociedade Aberta' \u2014 the "
+  "employer's own description of itself as a publicly held company.",
+  "The article's news is that BPI has agreed to sell its whole 33.35 per cent to Congolian "
+  "Financial SA, part of the Carrinho group, subject to Unitel's right of first refusal. Unitel, "
+  "the state-controlled holder, is the largest single shareholder, and about 15 per cent of the "
+  "register is unaccounted for. The BFA CVs themselves repeatedly call the employer 'Banco de "
+  "Fomento Angola, S.A., Sociedade Aberta' \u2014 the employer's own description of itself as a "
+  "publicly held company."),
+
+ # Azerbaijan career
+ ("CAREER CORRECTED. This record had him at the Central Bank 'from 2008' and rising to the 2025 "
+  "adviser post. The CBAR page continues past where this record stopped: adviser",
+  "THE REST OF THE CAREER ON THE CBAR PAGE, after the 2008 junior economist post: adviser"),
+ ("He was not at the Central Bank continuously from 2008, and the 2025 post is seventeen years "
+  "and two World Bank stints away from Kapital Bank. On the row, the step the page actually "
+  "supports is from leading specialist in Kapital Bank's Documentary Operations Department to "
+  "junior economist \u2014 not a senior official taking office. This record is honest that the "
+  "page states nothing about either bank's ownership.",
+  "So the central bank service is not continuous from 2008, and the 2025 post is seventeen years "
+  "and two World Bank stints away from Kapital Bank. The step the page supports is from leading "
+  "specialist in Kapital Bank's Documentary Operations Department to junior economist, not a "
+  "senior official taking office."),
+
+ # Nepal
+ ("TWO THINGS ADDED. The two offices are THIRTY-EIGHT years apart \u2014 founder Governor of "
+  "Nepal Rastra Bank from 26 April 1956 to 8 February 1961, chairman of Nirdhan Bank from 10 "
+  "January 1999 to 17 September 2002 \u2014 which this record did not say. And Nirdhan is a "
+  "MICROFINANCE institution, not a commercial bank:",
+  "The two offices are THIRTY-EIGHT years apart \u2014 founder Governor of Nepal Rastra Bank from "
+  "26 April 1956 to 8 February 1961, chairman of Nirdhan Bank from 10 January 1999 to 17 "
+  "September 2002. Nirdhan is a MICROFINANCE institution, not a commercial bank:"),
+
+ # Philippines: the body already carries the fix
+ (" UNSOURCED ASSERTION REMOVED: this record had stated that the then governor publicly said the "
+  "BSP could absorb the dividend loss. Nothing of the kind is in lawphil's text of RA 11954 and "
+  "no source was cited for it. Every statutory claim here was verified verbatim:",
+  " Every statutory claim here is verbatim from that text:"),
+
+ # Zimbabwe: the body stated the weaker obligation the wrong way round
+ ("required the Board to send its minutes to the Minister within seven days of each meeting",
+  "required the Board to send its minutes to the Minister no later than seven days after the "
+  "following meeting"),
+ ("TWO CORRECTIONS. First, s.28(5) was misread: the minutes go to the Minister 'as soon as "
+  "practicable and in any case no later than seven days after each FOLLOWING meeting' \u2014 "
+  "seven days after the NEXT meeting, not within seven days of each meeting, which is a "
+  "materially weaker obligation than this record stated. Second, the ZimLII page carries two "
+  "inconsistent currency statements \u2014 '[This is the version of this document from 31 "
+  "December 2021.]' and a consolidation note reading 'This version is up-to-date as at 31st "
+  "December 2016' \u2014 and the record reported only the first. The history note also records "
+  "s.28(4) as amended by Act 1 of 2014, which this record attributes to Act 1 of 2010 alone. Not "
+  "used and more on point than some of what is: s.29A",
+  "s.28(5) reads 'as soon as practicable and in any case no later than seven days after each "
+  "FOLLOWING meeting' \u2014 seven days after the NEXT meeting, which is a materially weaker "
+  "obligation than seven days after each one. The ZimLII page carries two inconsistent currency "
+  "statements \u2014 '[This is the version of this document from 31 December 2021.]' and a "
+  "consolidation note reading 'This version is up-to-date as at 31st December 2016'. Its history "
+  "note records s.28(4) as amended by Act 1 of 2014 rather than by Act 1 of 2010 alone. Also on "
+  "the page: s.29A"),
+
+ # Uruguay: the body already carries the hedge
+ ("HEDGE RESTORED. The page reads", "THE HEDGE: the page reads"),
+ ("the Spanish conditional of rumour, which the paper does not vouch for, and this record had "
+  "asserted it flatly.",
+  "the Spanish conditional of rumour, which the paper does not vouch for, so it is not asserted "
+  "here either."),
+
+ # Egypt
+ ("THREE CORRECTIONS. Article 17 makes the governor's four-year term renewable ONCE, and this "
+  "record had said simply 'renewable', dropping the cap. The kind said the statute lets the head "
+  "of state appoint AND REMOVE the governor; Article 24 conditions dismissal on the Board's "
+  "recommendation and a defence, so the kind now follows the summary, which was right. And no "
+  "currency check was made at all on a 2020 statute read only in a law-firm translation with the "
+  "Arabic original unopened \u2014 no live readable Arabic original was found. Not used and more "
+  "on point: Article 48",
+  "Article 17 makes the four-year term renewable ONCE. Article 24 conditions dismissal on the "
+  "Board's recommendation and a defence, so removal is not the head of state's alone. CURRENCY "
+  "NOT CHECKED: this 2020 statute was read in a law-firm translation and no live readable Arabic "
+  "original was found, so whether it still stands in this form is unverified. Also in the law: "
+  "Article 48"),
+
+ # Lebanon
+ ("ACCRETION REMOVED: this record called her the MOUNT LEBANON prosecuting judge. Al Jazeera says "
+  "only 'a prosecuting judge' and 'Judge Ghada Aoun'; 'Mount Lebanon' appears nowhere on the "
+  "page. Everything else was verified exact, including the raid 'on Tuesday', the three-day "
+  "strike, and the month-only dating.",
+  "Al Jazeera says only 'a prosecuting judge' and 'Judge Ghada Aoun', so no jurisdiction is given "
+  "for her here."),
+
+ # Austria: the body said no in-force check applied, and it did
+ ("The source is a submission on a draft, not a statute, so no in-force check applies to it. "
+  "Distinct from the April 2019 record already on the map. RE-KINDED: the draft WAS enacted",
+  "The source is a submission on the draft rather than the statute itself. Distinct from the "
+  "April 2019 record already on the map. WHAT BECAME OF THE DRAFT: it was enacted"),
+ (" The record had said that because the source is a submission on a draft rather than a statute, "
+  "no in-force check applied \u2014 which skipped the one check that mattered. 'Attempted law "
+  "change' was therefore wrong.", ""),
+
+ # Sao Tome
+ ("WEAK SOURCE SET. Both legs are press, there is no decree number and no primary instrument, and "
+  "the earlier article's facts are attributed to an unnamed 'fonte oficial' relayed to Lusa and "
+  "republished by Forbes \u2014 third-hand, which this record did not say.",
+  "WEAK SOURCE: both legs are press, there is no decree number and no primary instrument, and the "
+  "earlier article's facts are attributed to an unnamed 'fonte oficial' relayed to Lusa and "
+  "republished by Forbes \u2014 third-hand."),
+
+ ("IN-FORCE PARTLY CLOSED, and one statement corrected. This record said the post-1985 amending "
+  "Acts were not opened. The Reserve Bank's own Amendments.pdf",
+  "IN FORCE: the Reserve Bank's own Amendments.pdf"),
+ ("The date field was said to carry 1983 'as the Act is cited'; the 1985 edition's short title is "
+  "bare, and the 1983 in fact comes from 'Act No. 14 of 1983' printed in the document.",
+  "The 1985 edition's short title is bare, so the 1983 in the date field comes from 'Act No. 14 "
+  "of 1983' printed in the document."),
+ ("RE-KINDED. This record was filed as a statutory arrangement REMOVING the bank's control of "
+  "monetary policy. The notice describes the creation of the Junta and the BCE general manager's "
+  "voice without a vote; it nowhere says the central bank previously held that control or that "
+  "anything was taken from it, and on this map's own Ecuador row the BCE's independence had "
+  "already gone in 2008. The kind now says what the source supports. Every factual element was "
+  "verified exactly, including",
+  "WHAT THE NOTICE DOES NOT SAY: it describes the creation of the Junta and the BCE general "
+  "manager's voice without a vote, but nowhere says the central bank previously held that control "
+  "or that anything was taken from it \u2014 and on this map's Ecuador row the BCE's "
+  "independence had already gone in 2008. So this is not recorded as a removal of control. Every "
+  "factual element here is verbatim, including"),
 ]
 
 FILES = ['corruption.json', 'events_gold.json', 'networks.json', 'swaps.json', 'suspected.json']
