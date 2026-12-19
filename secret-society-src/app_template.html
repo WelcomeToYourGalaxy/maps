@@ -651,12 +651,12 @@ function covLine() {
   const m = COV.major, nt = COV.national, b = COV.benchmarks;
   if (!m || !nt) return "";
   let t = "Both figures are measured against what has been published, in places that publish. Places whose courts and press publish nothing, and episodes recorded only once, in a single local court file or paper, are left out of both, because there is nothing to check the map against.";
-  t += " Major cases: " + m.lists + " lists by other people name the big cases one by one. When each list was first checked, before any research was aimed at it, the map already held " + m.blind_on + " of their " + m.blind_of + " cases (" + m.pct + "%)";
-  if (m.split && m.split.anglo && m.split.other) t += ": " + m.split.anglo.pct + "% on American and British enforcement lists, " + m.split.other.pct + "% on lists from other countries";
-  t += ". Research on the gaps has since taken it to " + m.pct_now + "% of those same lists, but that says nothing about lists nobody has checked, so the first figure is the one shown. Cases a publisher never named, and cases that turned out not to be infiltration, are not counted.";
+  t += " Major cases: " + m.lists + " lists by other people name the big cases one by one. The map holds " + m.on + " of the " + m.tested + " cases on them (" + m.pct_now + "%). That share describes those lists only. The better guide to major cases no list here names is what each list showed when it was first set against the map: " + m.blind_on + " of " + m.blind_of + " (" + m.pct + "%)";
+  if (m.split && m.split.anglo && m.split.other) t += ", " + m.split.anglo.pct + "% on American and British enforcement lists and " + m.split.other.pct + "% on lists from other countries";
+  t += ". Cases a publisher never named, and cases that are not infiltration, are not counted.";
   t += " Published cases: " + nt.samples.length + " national counts of one kind of case each, such as the councils Italy dissolved for mafia infiltration or the people Estonia convicted of spying for Russia, were set against the map's cases inside each. The shares run from " + Math.round(nt.lo) + "% to " + Math.round(nt.hi) + "%, with the middle at " + Math.round(nt.median) + "%.";
   if (b) t += " The About page gives every list and count, and what each one leaves out.";
-  return '<br><span class="cov">Shows about ' + nt.about + '% of published cases and ' + m.about + '% of major ones</span>' + QM(t);
+  return '<br><span class="cov">Shows about ' + nt.about + '% of published cases and ' + m.about + '% of major ones (' + m.pct_now + '% of those on the ' + m.lists + ' lists checked)</span>' + QM(t);
 }
 const FIELD = D.field || {};
 const fieldPct = (v) => v >= 5 ? (Math.round(v / 5) * 5) + "%" : v >= 1 ? Math.round(v) + "%" : "<1%";

@@ -15,6 +15,39 @@ and HANDOFF-ROUND30.md is the current one. DO NOT STATE A HELD-COUNT ANYWHERE IN
 them went stale between rounds and cost an agent four finished records. State the rate and let
 findheld.py answer the count when the brief is written.)
 
+## 18 December 2026, late night — page wording, the 86% beside the blind share, 33 writeups, rulings 30-32
+
+**Owner's rule (standing):** what a reader sees describes the map, not how it was made. No rounds, research,
+blind checks, rulings, agents, dates something was looked into, "earlier versions", "removed", "coded" or
+"the owner" on the page. The measure itself may be defined ("when the list was first set against the map").
+
+- **Coverage notes:** `reader.py` (new) holds `plain()`, which the About page runs over every list item note,
+  every list's `limits` and `asof`. The working notes in coverage.json are left as they are, for whoever works
+  the lists next. When you write a new note, write it plainly; if it has process wording, check that `plain()`
+  turns it into reader text (run `python3 /home/claude/work/aboutscan.py`-style scan on the built About text, or
+  grep the built page for "round", "research", "ruling", "first check", "blind", "addable").
+- **About page prose** rewritten where it told the story of the build: the shading and "officials working for
+  criminal networks" notes, marker placement, the live wire, the worldwide estimate (no more "two AI estimates";
+  it says judgement, rounded, could be out by several points), scoring, the national and major coverage
+  paragraphs, "Earlier rounds of this map ..." and "in the order it can be worked".
+- **Case cards:** 14 "this record is coded ..." lines rewritten as "marked probable/possible" (cases.json).
+- **Headline:** "Shows about 10% of published cases and 60% of major ones (86% of those on the 38 lists checked)".
+  `pct_now` sits beside the blind share in the top-left line, its question-mark note, the About page and the
+  global summary (`{major_now}` added to build.py's fill values).
+- **Country writeups refreshed for all 33 countries that gained round-43 records** (bts.json): full rewrites
+  for Korea and France; a paragraph or sentences for India, Italy, Spain, Colombia, Singapore, Germany,
+  Russia, South Africa, Indonesia, Egypt, Liberia and the 20 single-record countries. Cyprus, Zimbabwe and
+  Eswatini had sentences the new records made untrue ("no later case", "all of it remains allegation", "what is
+  documented is ...") and those are fixed.
+
+**Rulings 30-32 (owner said "whatever's best", 18 Dec):**
+- **30. Joint fraud with state-bank officers, no payment shown.** Keep when a court or official inquiry finds the
+  officers knowingly acted for the outside party (Harshad Mehta/NHB, Sathyam/Indian Bank stay). Officers who
+  were only careless, or a source that shows no knowing help, fail. Siam Indica stays out on its sources.
+- **31. Favouritism with no payment or placement** (Moritomo, Kake) fails, as the Rafale record did.
+- **32. Tapie's arbitrator** stays `bk: court, tgt: gov`: a state-appointed panel deciding a claim against the
+  state is a court for this map.
+
 ## 18 December 2026, night — round 43: ten regions, 15 lists blind, 78 records, 4 held-out lists
 
 **Blind share: 223 of 378, 59%** (was 189 of 267, 71%). US/UK lists 80%; all others **49%**. `pct_now` 86%.
