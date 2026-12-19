@@ -291,8 +291,14 @@ Vietnam, Eritrea), left out on purpose (round thirty-six).
 
 1. **Run the census from the MacBook** and record rounds 35-38.
 2. **Recheck Guinea's Senate** after 20 December 2026.
-3. **Deploy check in Chrome**: open Guinea, Guinea-Bissau, Burkina Faso, Myanmar
-   and Singapore on the live page.
+3. **Deploy check in Chrome**, done for Guinea through Kindia Region: the new
+   profile text, "Parliament" and the 2025 constitution source all show.
+   Guinea-Bissau, Burkina Faso, Myanmar and Singapore not opened yet.
+4. **Fault found, not fixed: searching "Conakry" opens the city with no country
+   above it** (no Guinea in the breadcrumb, 0 offices), so the panel shows the
+   general world text instead of Guinea's profile. Kindia Region joins
+   correctly. Find why the Conakry result has no parent chain; other capitals
+   that are also first-level divisions may do the same.
 
 ---
 
