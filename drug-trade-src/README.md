@@ -15,3 +15,9 @@ Engine changes made in `build.py`: the ring layer becomes the small dots (groups
 Four records in the source dataset had lost a dollar figure (García Luna, Yarrington, MSC Gayane, Kaloti). `build.py` restores the first from the court judgment and rewords the other three without the figure; see `FIX`.
 
 Later additions: `engine_extra.py` (run by `build.py`) makes the dots and routes larger and outlined, and opens a card with the dataset's note when a dot or route is clicked; `engine_cards.js` holds those two card functions; country cards carry the dataset's country account. The national chapter maps each kind of law with its own dataset (death penalty, compulsory centres, decriminalisation from Release 2016, legal cannabis). The capture map (`/capture/`) has a Play the story button that opens this map over it.
+
+## The same story inside the Drug Underworld Map
+
+The build also writes `capture_story.json` next to the output page. The Drug Underworld Map
+(WelcomeToYourGalaxy/capture) plays the story on its own map from that file; to update it,
+run `python3 story-src/refresh_story.py capture_story.json index.html` in the capture repo.
