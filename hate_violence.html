@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
 <style>
 :root{
-  --bg:#100e12; --panel:#17141a; --panel2:#201c24; --line:#342e39; --ink:#ebe7ea; --mute:#aaa2ac; --faint:#81788a;
-  --link:#c3b3cc; --acc:#8b7393;
+  --bg:#0f1113; --panel:#15181b; --panel2:#1d2125; --line:#2f353a; --ink:#e8e7e4; --mute:#a7aaad; --faint:#7e8388;
+  --link:#a9bdd0; --acc:#7f93a6;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 "Marcellus",Georgia,serif}
@@ -20,11 +20,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #side.dragging{transition:none}
 #side:not(.dragging){transition:height .25s ease}
 #side header{padding:14px 16px 10px;border-bottom:1px solid var(--line);position:relative;flex:none}
-#grip{flex:none;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;border-top:1px solid var(--line);background:#141117;touch-action:none;user-select:none}
-#grip span{width:46px;height:4px;border-radius:2px;background:#544a5a}
-#grip:hover span{background:#81788a}
+#grip{flex:none;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;border-top:1px solid var(--line);background:#121416;touch-action:none;user-select:none}
+#grip span{width:46px;height:4px;border-radius:2px;background:#4c5258}
+#grip:hover span{background:#7b8187}
 #pullbtn{position:absolute;right:10px;top:10px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:2px 9px;font:12px "Marcellus",Georgia,serif;cursor:pointer}
-#pullbtn:hover{color:var(--ink);border-color:#544a5a}
+#pullbtn:hover{color:var(--ink);border-color:#4c5258}
 #side.rolled #scroll{visibility:hidden}
 #side h1{font:400 23px/1.15 "Uncial Antiqua","Marcellus",Georgia,serif;margin:0 0 6px;letter-spacing:.5px;padding-right:74px}
 #side .lede{margin:0;color:var(--mute);font-size:13px}
@@ -34,40 +34,40 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #globe{position:absolute;inset:0;z-index:450;background:#05060a var(--stars,none) center/cover}
 #globe[hidden]{display:none}
 #mapwrap.globe .leaflet-control-attribution{display:none}
-.maplibregl-ctrl-attrib{background:rgba(16,14,18,.8)!important;color:#aaa2ac!important}
+.maplibregl-ctrl-attrib{background:rgba(15,16,17,.8)!important;color:#aaa2ac!important}
 .maplibregl-ctrl-attrib-inner{color:#aaa2ac}
 .maplibregl-ctrl-attrib a{color:#aaa2ac!important}
 .maplibregl-ctrl-attrib-button{filter:invert(1)}
-#worldbtn{display:flex;align-items:center;gap:6px;background:#1b171f;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:13px "Marcellus",Georgia,serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
-#worldbtn:hover{background:#241f29}
-#viewsw{display:flex;gap:4px;background:rgba(23,20,26,.92);border:1px solid var(--line);border-radius:999px;padding:3px}
+#worldbtn{display:flex;align-items:center;gap:6px;background:#181b1e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:13px "Marcellus",Georgia,serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+#worldbtn:hover{background:#202428}
+#viewsw{display:flex;gap:4px;background:rgba(21,23,25,.92);border:1px solid var(--line);border-radius:999px;padding:3px}
 #viewsw button{background:none;border:0;color:var(--mute);padding:5px 12px;border-radius:999px;font:13px "Marcellus",Georgia,serif;cursor:pointer}
-#viewsw button.on{background:#352d3a;color:var(--ink)}
-.gpop .maplibregl-popup-content{background:#1b171f;color:var(--ink);border-radius:10px;padding:14px 16px;font:13.5px/1.5 "Marcellus",Georgia,serif;max-height:min(60vh,480px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-.gpop .maplibregl-popup-tip{border-top-color:#1b171f;border-bottom-color:#1b171f}
+#viewsw button.on{background:#2f3338;color:var(--ink)}
+.gpop .maplibregl-popup-content{background:#181b1e;color:var(--ink);border-radius:10px;padding:14px 16px;font:13.5px/1.5 "Marcellus",Georgia,serif;max-height:min(60vh,480px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.gpop .maplibregl-popup-tip{border-top-color:#181b1e;border-bottom-color:#181b1e}
 .gpop .maplibregl-popup-close-button{color:#aaa2ac;font-size:18px;padding:2px 8px}
-.maplibregl-ctrl-group{background:#1b171f!important}
+.maplibregl-ctrl-group{background:#181b1e!important}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
 #map{background:#05060a var(--stars,none) center/cover}
 h2{font:600 12px/1 "Marcellus",Georgia,serif;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:18px 0 8px}
 .row{display:flex;align-items:flex-start;gap:9px;padding:6px 4px;border-radius:6px;cursor:pointer}
 .row:hover{background:var(--panel2)}
 .row input{margin:3px 0 0;accent-color:var(--acc)}
-.sw{flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;box-shadow:0 0 0 1px rgba(246,240,244,.35)}
+.sw{flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;box-shadow:0 0 0 1px rgba(245,241,241,.35)}
 .sw.sq{border-radius:2px}
 .row .t{flex:1}
 .alltg{margin:14px 0 0}
-#alltg{width:100%;background:#211c25;border:1px solid #433a49;color:var(--ink);border-radius:8px;padding:7px 10px;font:13.5px "Marcellus",Georgia,serif;cursor:pointer}
-#alltg:hover{background:#2a2430}
+#alltg{width:100%;background:#1d2024;border:1px solid #3c4147;color:var(--ink);border-radius:8px;padding:7px 10px;font:13.5px "Marcellus",Georgia,serif;cursor:pointer}
+#alltg:hover{background:#262a2e}
 .alltg{display:flex;gap:8px}#alltg,#shadetg,#pointtg{flex:1;padding:7px 4px!important;font-size:13px!important;white-space:nowrap}
-#shadetg,#pointtg{background:#211c25;border:1px solid #433a49;color:var(--ink);border-radius:8px;padding:7px 10px;font:13.5px "Marcellus",Georgia,serif;cursor:pointer}#shadetg:hover,#pointtg:hover{background:#2a2430}
-.tl{margin:10px 0 0;padding:8px 10px;border:1px solid #433a49;border-radius:8px;background:#1d1921}
+#shadetg,#pointtg{background:#1d2024;border:1px solid #3c4147;color:var(--ink);border-radius:8px;padding:7px 10px;font:13.5px "Marcellus",Georgia,serif;cursor:pointer}#shadetg:hover,#pointtg:hover{background:#262a2e}
+.tl{margin:10px 0 0;padding:8px 10px;border:1px solid #3c4147;border-radius:8px;background:#1a1d20}
 .tlh{display:flex;align-items:center;gap:8px;font-size:12.5px}.tlt{color:var(--mute)}#tlv{color:var(--ink);flex:1}
 #tlreset{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:1px 9px;font:11px "Marcellus",Georgia,serif;cursor:pointer}
 .tlr{position:relative;height:22px;margin-top:4px}.tlr input{position:absolute;left:0;right:0;width:100%;top:2px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:18px}
-.tlr input::-webkit-slider-runnable-track{height:3px;background:#433a49;border-radius:2px}.tlr input::-moz-range-track{height:3px;background:#433a49;border-radius:2px}
-.tlr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:14px;height:14px;border-radius:50%;background:#b9a3c4;border:2px solid #2a2430;margin-top:-6px;cursor:pointer}
-.tlr input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#b9a3c4;border:2px solid #2a2430;cursor:pointer}
+.tlr input::-webkit-slider-runnable-track{height:3px;background:#3c4147;border-radius:2px}.tlr input::-moz-range-track{height:3px;background:#3c4147;border-radius:2px}
+.tlr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:14px;height:14px;border-radius:50%;background:#a8b3bf;border:2px solid #262a2e;margin-top:-6px;cursor:pointer}
+.tlr input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#a8b3bf;border:2px solid #262a2e;cursor:pointer}
 .tlu{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}.tln{font-size:11px;color:var(--faint);margin-top:3px;line-height:1.35}
 .yrbox{margin:0 0 8px 46px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px;color:var(--faint)}
 .yrbox input{width:62px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font:12px "Marcellus",Georgia,serif}
@@ -77,10 +77,10 @@ h2{font:600 12px/1 "Marcellus",Georgia,serif;text-transform:uppercase;letter-spa
 .row .st.err{color:#c99aa6;font-style:normal}
 .grp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .grp button,.sub2 button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:3px 10px;font:12px "Marcellus",Georgia,serif;cursor:pointer}
-.grp button:hover,.sub2 button:hover{color:var(--ink);border-color:#544a5a}
+.grp button:hover,.sub2 button:hover{color:var(--ink);border-color:#4c5258}
 .sub2{margin:0 0 8px 46px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .sub2 button{padding:1px 8px;font-size:11px}
-.sub2 button.on{background:#352d3a;color:var(--ink);border-color:#6a5a72}
+.sub2 button.on{background:#2f3338;color:var(--ink);border-color:#5d656f}
 .sub2 select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:12px "Marcellus",Georgia,serif;max-width:100%}
 .sub2 .lbl{color:var(--faint);font-size:11px}
 #q{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:14px "Marcellus",Georgia,serif;margin-top:8px}
@@ -90,12 +90,12 @@ h2{font:600 12px/1 "Marcellus",Georgia,serif;text-transform:uppercase;letter-spa
 .note a{color:var(--link)}
 .key{display:grid;grid-template-columns:16px 1fr;gap:6px 8px;align-items:center;font-size:12px;color:var(--mute);margin:6px 0}
 .key i{width:12px;height:12px;border-radius:50%;display:block;justify-self:center}
-h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#ddd6de;margin:14px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
+h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#d7dadd;margin:14px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
 .gnote{color:var(--faint);font-size:12px;margin:4px 4px 6px}
 #tr{position:absolute;right:10px;top:10px;z-index:700;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center;max-width:calc(100% - 410px)}
 .leaflet-top.leaflet-right{top:52px}
 .maplibregl-ctrl-top-right{top:52px}
-#legendbox{position:absolute;right:10px;bottom:30px;z-index:700;width:320px;max-width:calc(100% - 20px);max-height:min(46vh,440px);background:rgba(23,20,26,.95);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:flex;flex-direction:column}
+#legendbox{position:absolute;right:10px;bottom:30px;z-index:700;width:320px;max-width:calc(100% - 20px);max-height:min(46vh,440px);background:rgba(21,23,25,.95);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:flex;flex-direction:column}
 #legendbox[hidden]{display:none}
 #legendhead{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px "Marcellus",Georgia,serif;color:var(--ink)}
 #legendhead .ar{color:var(--mute);font-size:11px;width:10px}
@@ -103,13 +103,13 @@ h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#ddd6de;margin:14px 0 4
 #legendbody{overflow:auto;padding:0 12px 10px;font-size:12px;color:var(--mute)}
 #legendbox.shut #legendbody{display:none}
 .lg-row{display:grid;grid-template-columns:16px 14px 1fr 18px;gap:6px;align-items:start;margin:7px 0 2px;color:var(--ink);font-size:12.5px;line-height:1.3}
-.lg-row i{width:11px;height:11px;border-radius:50%;display:block;margin-top:2px;box-shadow:0 0 0 1px rgba(246,240,244,.35)}
+.lg-row i{width:11px;height:11px;border-radius:50%;display:block;margin-top:2px;box-shadow:0 0 0 1px rgba(245,241,241,.35)}
 .lg-row i.sq{border-radius:2px}
 .lg-sub{display:grid;grid-template-columns:12px 1fr;gap:3px 6px;align-items:center;margin:2px 0 4px 20px;font-size:11.5px;color:var(--mute)}
 .lg-sub i{width:9px;height:9px;border-radius:50%;display:block}
 .lg-sub i.sq{border-radius:2px}
 .lg-sub i.rg{background:none!important;border:1.4px solid var(--c);box-sizing:border-box}
-#info{position:fixed;inset:0;z-index:2000;background:rgba(6,5,8,.62);display:flex;align-items:center;justify-content:center;padding:20px}
+#info{position:fixed;inset:0;z-index:2000;background:rgba(5,6,8,.62);display:flex;align-items:center;justify-content:center;padding:20px}
 #info[hidden]{display:none}
 #infobox{width:min(780px,96vw);max-height:88vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
 .ihead{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
@@ -117,30 +117,30 @@ h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#ddd6de;margin:14px 0 4
 #infoclose{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:13px}
 .icols{display:block;padding:16px 26px 24px;overflow:auto}
 .icols section+section{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-.icols h3{font:400 16px "Marcellus",Georgia,serif;margin:4px 0 8px;color:#e6e0e7}
+.icols h3{font:400 16px "Marcellus",Georgia,serif;margin:4px 0 8px;color:#e1e3e6}
 .icols .note{font-size:13.5px}
-#aboutbtn{margin-top:10px;width:100%;background:#211c25;border:1px solid #433a49;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px "Marcellus",Georgia,serif;cursor:pointer;text-align:left}
-#aboutbtn:hover{background:#2a2430}
+#aboutbtn{margin-top:10px;width:100%;background:#1d2024;border:1px solid #3c4147;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px "Marcellus",Georgia,serif;cursor:pointer;text-align:left}
+#aboutbtn:hover{background:#262a2e}
 .kd{border-top:1px solid var(--line);margin-top:12px}
 .grp .kfold{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font:400 15px/1.25 "Marcellus",Georgia,serif;color:var(--ink);flex:1}
 .grp .kfold .ar{color:var(--mute);width:12px;font-size:12px}
 .grp .kfold .kn{color:var(--faint);font-size:12px;margin-left:6px}
-.src-list .wf{margin:8px 0 12px;padding-left:10px;border-left:2px solid #4a3f50;font-size:12.5px;color:var(--mute)}
+.src-list .wf{margin:8px 0 12px;padding-left:10px;border-left:2px solid #41474e;font-size:12.5px;color:var(--mute)}
 .src-list .wf b{display:block;font-weight:500;color:var(--ink)}
 .src-list .wf a{color:var(--link)}
 .ch-list ol{margin:6px 0 0;padding-left:20px;max-height:300px;overflow:auto}
 .ch-list li{margin:3px 0}
 .ch-list li span{display:block;color:var(--faint);font-size:11px}
-.leaflet-popup-content-wrapper{background:#1b171f;color:var(--ink);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-.leaflet-popup-tip{background:#1b171f}
+.leaflet-popup-content-wrapper{background:#181b1e;color:var(--ink);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.leaflet-popup-tip{background:#181b1e}
 .leaflet-popup-content{margin:14px 16px;font:13.5px/1.5 "Marcellus",Georgia,serif;max-height:min(60vh,480px);overflow:auto}
 .leaflet-container a.leaflet-popup-close-button{color:var(--mute)}
 .ch-pop h3{font:600 15.5px/1.3 "Marcellus",Georgia,serif;margin:0 0 4px}
 .ch-pop .meta{color:var(--mute);font-size:12px;margin-bottom:6px}
-.ch-pop .tag{display:inline-block;border:1px solid #5a4e60;border-radius:999px;padding:0 7px;font-size:11px;color:#ddd5de;margin:0 4px 4px 0}
+.ch-pop .tag{display:inline-block;border:1px solid #51575d;border-radius:999px;padding:0 7px;font-size:11px;color:#d6d9dd;margin:0 4px 4px 0}
 .ch-pop p{margin:6px 0}
-.ch-pop .fig{color:#e6e0e7;background:#251f2a;border-radius:6px;padding:6px 8px;font-size:12.5px}
-.ch-pop .est{color:#d9d0db;background:#2a2230;border-left:2px solid #7b6483;border-radius:4px;padding:5px 8px;font-size:12px;margin:6px 0}
+.ch-pop .fig{color:#e1e3e6;background:#212428;border-radius:6px;padding:6px 8px;font-size:12.5px}
+.ch-pop .est{color:#d2d5d9;background:#24292e;border-left:2px solid #68737f;border-radius:4px;padding:5px 8px;font-size:12px;margin:6px 0}
 .ch-pop .where{font-size:12px;color:var(--faint)}
 .ch-pop ul{margin:4px 0 0;padding-left:18px}
 .ch-pop li{margin:2px 0}
@@ -155,21 +155,13 @@ h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#ddd6de;margin:14px 0 4
 .ch-pop details{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
 .ch-pop details summary{cursor:pointer;color:var(--mute);font-size:12px}
 .ch-pop .big{font-size:20px;font-weight:600;line-height:1.2}
-.leaflet-control-attribution{background:rgba(16,14,18,.75)!important;color:var(--faint)!important}
+.leaflet-control-attribution{background:rgba(15,16,17,.75)!important;color:var(--faint)!important}
 .leaflet-control-attribution a{color:var(--mute)!important}
-.leaflet-bar a{background:#1b171f;color:var(--ink);border-color:var(--line)}
-.leaflet-bar a:hover{background:#262029}
-.bm{flex:none;display:flex;gap:4px;background:rgba(23,20,26,.9);border:1px solid var(--line);border-radius:999px;padding:3px}
+.leaflet-bar a{background:#181b1e;color:var(--ink);border-color:var(--line)}
+.leaflet-bar a:hover{background:#212428}
+.bm{flex:none;display:flex;gap:4px;background:rgba(21,23,25,.9);border:1px solid var(--line);border-radius:999px;padding:3px}
 .bm button{background:none;border:0;color:var(--mute);padding:4px 10px;border-radius:999px;font:12px "Marcellus",Georgia,serif;cursor:pointer}
-.bm button.on{background:#352d3a;color:var(--ink)}
-/* The basemap's own sound: a tick, how loud, and a credit for whatever is
-   playing. Off until clicked; a basemap with no recording shows no tick. */
-.snd{flex:none;display:flex;align-items:center;gap:7px;background:rgba(23,20,26,.9);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font:12px "Marcellus",Georgia,serif;color:var(--mute)}
-.snd[hidden]{display:none}
-.snd label{display:flex;align-items:center;gap:5px;cursor:pointer}
-.snd input[type=range]{width:74px;accent-color:#9f93a8}
-.snd .cr{max-width:252px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
-.snd .cr a{color:inherit}
+.bm button.on{background:#2f3338;color:var(--ink)}
 .relief{filter:grayscale(1) invert(1) brightness(.62) contrast(1.15)}
 .jurimg{filter:brightness(.94) contrast(1.06) saturate(1.12)}
 .atlasplate{z-index:5}
@@ -189,19 +181,80 @@ h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#ddd6de;margin:14px 0 4
   .leaflet-control-attribution,.maplibregl-ctrl-attrib{font-size:9px!important;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #side h1{font-size:19px}
 }
-#toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);max-width:min(560px,calc(100% - 32px));background:rgba(28,24,32,.96);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:13px/1.4 "Marcellus",Georgia,serif;z-index:900;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.4)}#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);max-width:min(560px,calc(100% - 32px));background:rgba(25,28,31,.96);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:13px/1.4 "Marcellus",Georgia,serif;z-index:900;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.4)}#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:760px){#toast{bottom:calc(46% + 12px)}}
-.lg-row input{margin:1px 0 0;accent-color:#9a7fa8;cursor:pointer}.lgfind{color:var(--ink);text-decoration:none}.lgfind:hover{text-decoration:underline}
+.lg-row input{margin:1px 0 0;accent-color:#8593a2;cursor:pointer}.lgfind{color:var(--ink);text-decoration:none}.lgfind:hover{text-decoration:underline}
 .laybar{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--faint)}.laybar span{flex-basis:100%}
-.laybar button{background:#2a2430;border:1px solid #4a4050;color:var(--ink);border-radius:999px;padding:3px 10px;font:12px "Marcellus",Georgia,serif;cursor:pointer}.laybar button:hover{background:#352d3a}
-label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background:rgba(185,163,196,.28)}100%{background:transparent}}
+.laybar button{background:#262a2e;border:1px solid #42484e;color:var(--ink);border-radius:999px;padding:3px 10px;font:12px "Marcellus",Georgia,serif;cursor:pointer}.laybar button:hover{background:#2f3338}
+label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background:rgba(168,179,191,.28)}100%{background:transparent}}
 .lgfold{background:none;border:0;color:var(--mute);cursor:pointer;font-size:12px;padding:0;line-height:1;align-self:start}.lgfold:hover{color:var(--ink)}
-.glabel{pointer-events:none;text-align:center;font:11px/1.15 "Marcellus",Georgia,serif;color:#3a1420;text-shadow:0 0 3px rgba(250,246,240,.95),0 0 2px rgba(250,246,240,.95)}.glabel span{display:block;white-space:nowrap}.glabel .l1{font-size:12px;font-weight:600}.glabel.dk{color:#f3e6ec;text-shadow:0 0 3px rgba(10,8,14,.9),0 0 2px rgba(10,8,14,.9)}
+.glabel{pointer-events:none;text-align:center;font:11px/1.15 "Marcellus",Georgia,serif;color:#3a1420;text-shadow:0 0 3px rgba(250,246,240,.95),0 0 2px rgba(250,246,240,.95)}.glabel span{display:block;white-space:nowrap}.glabel .l1{font-size:12px;font-weight:600}.glabel.dk{color:#f2e7e9;text-shadow:0 0 3px rgba(9,11,13,.9),0 0 2px rgba(9,11,13,.9)}
 .sg{margin:6px 0 2px}.sghead{display:flex;align-items:center;gap:6px;border-top:1px solid rgba(255,255,255,.07);padding-top:6px}
 .sgfold{flex:1;text-align:left;background:none;border:0;color:var(--mute);font:12.5px "Marcellus",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:3px 0;display:flex;gap:6px;align-items:center}.sgfold:hover{color:var(--ink)}.sgfold .ar{font-size:10px}.sgfold .kn{color:var(--faint);text-transform:none;margin-left:4px}
-.sgall{background:none;border:1px solid #3a3240;color:var(--mute);border-radius:999px;font:11px "Marcellus",Georgia,serif;padding:2px 8px;cursor:pointer}.sgall:hover{color:var(--ink);border-color:#5a4e62}
+.sgall{background:none;border:1px solid #34393e;color:var(--mute);border-radius:999px;font:11px "Marcellus",Georgia,serif;padding:2px 8px;cursor:pointer}.sgall:hover{color:var(--ink);border-color:#51585f}
 .sgbody{padding-left:6px}
 .hook{color:var(--ink);margin:2px 0 8px}.storybtn{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;cursor:pointer}
+
+/* ROUND-DEC19B: square, plain edges everywhere; no sound row; the panel rolls up to its title */
+#side,#legendbox,#infobox,.leaflet-popup-content-wrapper,.gpop .maplibregl-popup-content,#toast,#worldbtn,#viewsw,#viewsw button,.bm,.bm button,
+#pullbtn,#alltg,#shadetg,#pointtg,#aboutbtn,#infoclose,#q,.tl,#tlreset,.grp button,.sub2 button,.sub2 select,.yrbox input,.row,.laybar button,.sgall,
+.ch-pop .fig,.ch-pop .est,.ch-pop .tag,.leaflet-bar,.leaflet-bar a,.zb,#pbox,#pdet,.pitem,#pdetx{border-radius:2px!important}
+@media (max-width:760px){#side{border-radius:0!important}}
+#side.rolled header .lede,#side.rolled #aboutbtn{display:none}
+#side.rolled header{border-bottom:0;padding-bottom:6px}
+#side.rolled h1{margin:0}
+.glabel{pointer-events:auto;cursor:pointer}
+#tr .zb{background:#181b1f;color:var(--ink);border:1px solid var(--line);width:30px;height:30px;font:17px/1 "Marcellus",Georgia,serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+#tr .zb:hover{background:#21262b}
+#legendbox{max-height:min(40vh,420px)}
+#side h1 .cap{font-family:"Marcellus",Georgia,serif;font-size:1.08em;letter-spacing:0;margin-right:1px}
+/* the box of patterns behind the scenes and reference essays, at right */
+#pbox{position:absolute;right:10px;top:56px;z-index:710;width:330px;max-width:calc(100% - 20px);max-height:calc(56vh - 64px);display:flex;flex-direction:column;background:rgba(21,24,27,.96);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#pbox[hidden]{display:none}
+.psec{display:flex;flex-direction:column;min-height:0}
+.psec+.psec{border-top:1px solid var(--line)}
+.psec.open{flex:1 1 auto}
+.phead{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px "Marcellus",Georgia,serif;color:var(--ink)}
+.phead .ar{color:var(--mute);font-size:11px;width:10px}
+.phead .kn{margin-left:auto;color:var(--faint);font-size:12px}
+.pbody{overflow:auto;min-height:0;padding:0 6px 8px;scrollbar-width:thin}
+.pbody[hidden]{display:none}
+.pintro{color:var(--mute);font-size:12px;line-height:1.4;margin:0 6px 6px}
+.pitem{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;color:var(--ink);padding:6px 8px;font:13px/1.3 "Marcellus",Georgia,serif;cursor:pointer}
+.pitem small{display:block;color:var(--faint);font-size:11.5px;line-height:1.35;margin-top:2px}
+.pitem:hover{background:var(--panel2)}
+.pitem.on{background:var(--panel2);border-left-color:var(--acc)}
+#mapwrap.patmode #ptcanvas{opacity:.22}#mapwrap.patmode .glabel{opacity:.25}#mapwrap.patmode .leaflet-shade-pane{opacity:.18}
+#pdet{position:absolute;z-index:760;left:410px;right:352px;bottom:30px;max-height:min(38vh,430px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.55)}
+#pdet[hidden]{display:none}
+#pdetbar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
+#pdetbar .k{flex:1;color:var(--faint);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+#pdetx{background:none;border:1px solid var(--line);color:var(--mute);width:28px;height:26px;cursor:pointer;font-size:13px}
+#pdetx:hover{color:var(--ink)}
+#pdetbody{overflow:auto;padding:12px 20px 18px;font-size:13.5px;line-height:1.55}
+#pdetbody h3{font:400 19px/1.25 "Marcellus",Georgia,serif;margin:0 0 6px;color:var(--ink)}
+#pdetbody p{margin:7px 0}
+#pdetbody .hook{color:var(--ink);font-style:italic}
+#pdetbody a{color:var(--link)}
+#pdetbody details{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
+#pdetbody summary{cursor:pointer;color:var(--mute);font-size:12.5px}
+#pdetbody table.h{border-collapse:collapse;font-size:12.5px;margin-top:6px}
+#pdetbody table.h td,#pdetbody table.h th{padding:2px 12px 2px 0;text-align:left;vertical-align:top;font-weight:400}
+#pdetbody table.h th{color:var(--faint)}
+#pdetbody ul{margin:6px 0 0;padding-left:18px}
+#pdetbody li{margin:3px 0}
+#pdetbody .where{color:var(--faint);font-size:12px}
+.pkey{display:grid;grid-template-columns:14px 1fr;gap:4px 8px;align-items:center;font-size:12.5px;color:var(--mute);margin:8px 0 4px}
+.pkey i{width:12px;height:12px;display:block}
+.pkey i.ln{height:0;border-top:2px dashed var(--c);width:14px}
+.pkey i.dt{border-radius:50%;width:10px;height:10px}
+#pdetbody .ess b{color:var(--ink);font-weight:600}
+@media (max-width:1100px){#pdet{right:10px}}
+@media (max-width:760px){
+  #pbox{left:10px;right:10px;top:96px;width:auto;max-height:34vh}
+  #pdet{left:6px;right:6px;top:96px;bottom:auto;max-height:44vh}
+  #legendbox{top:146px}
+}
 </style>
 </head>
 <body>
@@ -209,7 +262,7 @@ label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background
   <aside id="side">
     <header>
       <button id="pullbtn" type="button" title="Pull the panel up out of the way, or bring it back">Pull up</button>
-      <h1>Hate Violence Map</h1>
+      <h1><span class="cap">H</span>ate Violence Map</h1>
       <p class="lede">Killings, attacks and other violence against people for who they are: hate crimes, violence against women, lynchings and police killings, massacres, camps and genocide, past and present.</p>
       <button id="aboutbtn" type="button">About this map and its sources</button>
     </header>
@@ -223,9 +276,9 @@ label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background
       <div id="groups"></div>
       <h2>How it is drawn</h2>
       <div class="key">
-        <i style="background:#8f6a98;box-shadow:0 0 0 1px rgba(246,240,244,.6);width:9px;height:9px"></i><span>Filled dot: placed where the source, or the address it gives, puts it</span>
-        <i style="border:1.5px solid #8f6a98;width:10px;height:10px;box-sizing:border-box"></i><span>Ring: an estimated or uncertain spot, usually a record spread inside the town, county or country its source names; the layer and its box say which</span>
-        <i style="background:#6e4f79;border-radius:2px;width:12px;height:12px"></i><span>Shaded country or area: one shading at a time; ticking another turns the first off</span>
+        <i style="background:#708092;box-shadow:0 0 0 1px rgba(245,241,241,.6);width:9px;height:9px"></i><span>Filled dot: placed where the source, or the address it gives, puts it</span>
+        <i style="border:1.5px solid #708092;width:10px;height:10px;box-sizing:border-box"></i><span>Ring: an estimated or uncertain spot, usually a record spread inside the town, county or country its source names; the layer and its box say which</span>
+        <i style="background:#556373;border-radius:2px;width:12px;height:12px"></i><span>Shaded country or area: one shading at a time; ticking another turns the first off</span>
       </div>
       <div class="note"><p>Where several records share one spot, they are drawn slightly apart in a small spiral so each can be clicked; each box says so. Where dots still overlap at a zoom, a click lists every one under it.</p></div>
     </div>
@@ -237,9 +290,11 @@ label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background
 <div id="tr">
 <button type="button" id="worldbtn" title="Back to the whole-world view"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>World view</button>
 <div id="viewsw"><button type="button" data-v="globe" class="on">Globe</button><button type="button" data-v="flat">Flat map</button></div>
+<button type="button" class="zb" id="zin" title="Zoom in" aria-label="Zoom in">+</button><button type="button" class="zb" id="zout" title="Zoom out" aria-label="Zoom out">−</button>
 <div class="bm" id="bm"><button type="button" data-b="atlas" class="on">Atlas</button><button type="button" data-b="jurassic">Jurassic</button><button type="button" data-b="night">Bioluminescent</button><button type="button" data-b="hell">Hell</button><button type="button" data-b="relief">Relief</button></div>
-<div class="snd" id="snd" hidden><label title="Play a recording suited to this basemap. Real recordings only: field recordings that may be shared, and spacecraft measurements turned into sound."><input type="checkbox" id="sndOn">Sound</label><input type="range" id="sndVol" min="0" max="100" step="5" title="How loud"><span class="cr" id="sndCr"></span></div>
 </div>
+<div id="pbox" hidden></div>
+<div id="pdet" hidden role="dialog" aria-label="Writeup"><div id="pdetbar"><span class="k" id="pdetk"></span><button type="button" id="pdetx" title="Close" aria-label="Close">✕</button></div><div id="pdetbody"></div></div>
 <div id="info" hidden>
   <div id="infobox" role="dialog" aria-modal="true" aria-labelledby="infoh">
     <div class="ihead"><h2 id="infoh">About this map and its sources</h2><button type="button" id="infoclose" aria-label="Close">✕</button></div>
@@ -255,6 +310,7 @@ label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script>
 "use strict";
+/* ROUND-DEC19B */
 const MAP_KIND = "viol";   // "disc" (Discrimination Map) or "viol" (Hate Violence Map), built from the same files
 /* ===================================================================
    Discrimination Map
@@ -279,8 +335,8 @@ const A = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t 
    unequal end. Points: a colour per row for each basemap, chosen to sit on
    that basemap (no orange, yellow or bright green). */
 const RAMP = {
-  plum: ["#e6dbe8", "#c7aecd", "#a283ab", "#7b5a86", "#53395e"],
-  rose: ["#ecd8dc", "#d0a3ae", "#ad7083", "#86445c", "#5b273b"],
+  plum: ["#e6ddd7", "#ccb0a6", "#a67b70", "#7a4942", "#4d2522"],   // oxblood (was plum)
+  rose: ["#dfe3d8", "#b9c2ab", "#8f9b7c", "#66724f", "#424b31"],   // sage (was rose)
   slate: ["#dbe1e8", "#adbccc", "#8095ad", "#58708c", "#3a4d66"],
   teal: ["#d6e3e3", "#a7c3c4", "#76a0a3", "#4d7a80", "#2f5359"],
   taupe: ["#e3d9cf", "#c9b3a5", "#ac8a7b", "#8a6356", "#5f3f36"],
@@ -289,13 +345,36 @@ const NEUTRAL = "#8d8892";   // varies by region, ambiguous, no provision
 let BASE = "atlas";
 /* a row's point colours: [main, then three more for the score bands where a row has them] per basemap */
 const PCOL = {
-  atlas:    { gea: ["#5e1f3f", "#86375d", "#ad6585", "#d3a3b9"], geb: ["#2c3e66", "#47608f", "#7690b8", "#b3c4de"], osce: "#4b2a63", fbi: "#23465e", wd: "#6a2333", tgeu: "#3d2f6e", epr: "#5b273b", xeno: "#2f4a57", spec: "#4a3a2a", pol: "#2a2f5e", fe: "#4a3346", dept: "#5e1a2a", lynch: "#3b1d1d", raid: "#55203f", camp: "#2b2b33", t4: "#3a2f4f", geno: "#4f1f2a", escape: "#2c3b4f" , mig: "#1f4a52", lang: "#4a3f2c" , wdg: "#4a2238", eeoc: ["#2a3d5c","#3f5a80","#6a85a8","#9fb2cc"], gpg: ["#cdb3c4","#a87d98","#7d4c6c","#4e1f40"], det: "#2d3f3a", rel: "#3d2a4f", polw: "#33284a", caste: "#4d2a2a" , mass: "#5a2a3a", wapo: "#2e3550", ucdp: "#4a2f3d" },
-  jurassic: { gea: ["#f0d3df", "#d9a6bd", "#b77a96", "#8d5470"], geb: ["#d6e2f2", "#a9bfdc", "#7e9bc4", "#5876a3"], osce: "#b48ad8", fbi: "#6aa9d6", wd: "#e47f95", tgeu: "#9a8be3", epr: "#c97f90", xeno: "#5fb3a6", spec: "#c7a47e", pol: "#8394e6", fe: "#d684c2", dept: "#e66f7c", lynch: "#c98a7c", raid: "#dc7fb4", camp: "#e2e2ea", t4: "#a284d9", geno: "#ea8389", escape: "#83a8de" , mig: "#5cc0c8", lang: "#8fae86" , wdg: "#e08fb0", eeoc: ["#d4e0f0","#a8bedc","#7f9cc6","#5d7aa6"], gpg: ["#f2dfe9","#dcb0c7","#c483a6","#a35a83"], det: "#8fc2b4", rel: "#b39ae0", polw: "#a99bdf", caste: "#e0a090" , mass: "#de8aa0", wapo: "#9aa6e4", ucdp: "#d395b0" },
-  night:    { gea: ["#f3c9dc", "#dca0bf", "#bf7ea3", "#97627f"], geb: ["#cfe0f6", "#9fbde6", "#7a9bcc", "#5c7aa8"], osce: "#c9a6e8", fbi: "#8fc4e6", wd: "#ef9fb0", tgeu: "#b5a8f0", epr: "#d99aa8", xeno: "#86cbc0", spec: "#d6bfa0", pol: "#a3b1f2", fe: "#e3a1d3", dept: "#f08f99", lynch: "#d8a59a", raid: "#e89cc6", camp: "#c9c9d6", t4: "#bba0e6", geno: "#f2a0a6", escape: "#9fbfe8" , mig: "#7fcfd6", lang: "#a9c2a0" , wdg: "#eaa6c3", eeoc: ["#d6e4f6","#b0c7e6","#8eaad2","#6f8cb6"], gpg: ["#f5e2ec","#e2bad0","#cd95b5","#b07397"], det: "#9fd1c4", rel: "#c6b0ec", polw: "#bfb2ee", caste: "#eab3a6" , mass: "#eb9fb3", wapo: "#adb6ee", ucdp: "#e2a8c0" },
-  relief:   { gea: ["#4e1430", "#7a2c52", "#a65a7c", "#cc98b0"], geb: ["#1f3159", "#3d5786", "#6c87b0", "#a9bcd8"], osce: "#3f1f57", fbi: "#173b52", wd: "#5c1a29", tgeu: "#30235f", epr: "#5b273b", xeno: "#1f3a46", spec: "#3d2f22", pol: "#1d2250", fe: "#3a2638", dept: "#4e1222", lynch: "#2e1414", raid: "#461833", camp: "#202028", t4: "#2e2440", geno: "#40141e", escape: "#1f2e40" , mig: "#173f47", lang: "#3a3220" , wdg: "#3e1a2e", eeoc: ["#1d3050","#344d73","#5c779c","#91a6c2"], gpg: ["#c0a2b6","#9a6c89","#6d3c5c","#3f1532"], det: "#22332f", rel: "#311f42", polw: "#271e3d", caste: "#3f1f1f" , mass: "#4a1f2f", wapo: "#232a44", ucdp: "#3d2232" },
+  atlas:    { gea: ["#58252c", "#7e3f47", "#a66c74", "#cea8ad"], geb: ["#2c3e66", "#47608f", "#7690b8", "#b3c4de"], osce: "#32455b", fbi: "#23465e", wd: "#6a2333", tgeu: "#384d65", epr: "#5b273b", xeno: "#2f4a57", spec: "#4a3a2a", pol: "#2a2f5e", fe: "#483538", dept: "#5e1a2a", lynch: "#3b1d1d", raid: "#50252b", camp: "#2b2b33", t4: "#333e4b", geno: "#4f1f2a", escape: "#2c3b4f" , mig: "#1f4a52", lang: "#4a3f2c" , wdg: "#46262a", eeoc: ["#2a3d5c","#3f5a80","#6a85a8","#9fb2cc"], gpg: ["#cab6b8","#a48186","#785156","#492429"], det: "#2d3f3a", rel: "#2f3c4a", polw: "#2d3845", caste: "#4d2a2a" , mass: "#5a2a3a", wapo: "#2e3550", ucdp: "#473235" },
+  jurassic: { gea: ["#edd6d9", "#d4abb1", "#b18087", "#875a60"], geb: ["#d6e2f2", "#a9bfdc", "#7e9bc4", "#5876a3"], osce: "#95afcd", fbi: "#6aa9d6", wd: "#e47f95", tgeu: "#97b5d7", epr: "#c97f90", xeno: "#5fb3a6", spec: "#c7a47e", pol: "#8394e6", fe: "#ce8c95", dept: "#e66f7c", lynch: "#c98a7c", raid: "#d38892", camp: "#e2e2ea", t4: "#90accd", geno: "#ea8389", escape: "#83a8de" , mig: "#5cc0c8", lang: "#8fae86" , wdg: "#d897a0", eeoc: ["#d4e0f0","#a8bedc","#7f9cc6","#5d7aa6"], gpg: ["#f0e1e3","#d8b4b9","#be8990","#9c6169"], det: "#8fc2b4", rel: "#a4bbd6", polw: "#a5bbd5", caste: "#e0a090" , mass: "#de8aa0", wapo: "#9aa6e4", ucdp: "#cd9ba2" },
+  night:    { gea: ["#efcdd2", "#d6a6ac", "#b9848b", "#92676d"], geb: ["#cfe0f6", "#9fbde6", "#7a9bcc", "#5c7aa8"], osce: "#afc5df", fbi: "#8fc4e6", wd: "#ef9fb0", tgeu: "#b2cae6", epr: "#d99aa8", xeno: "#86cbc0", spec: "#d6bfa0", pol: "#a3b1f2", fe: "#dca8af", dept: "#f08f99", lynch: "#d8a59a", raid: "#e0a4ac", camp: "#c9c9d6", t4: "#aac1dc", geno: "#f2a0a6", escape: "#9fbfe8" , mig: "#7fcfd6", lang: "#a9c2a0" , wdg: "#e3adb4", eeoc: ["#d6e4f6","#b0c7e6","#8eaad2","#6f8cb6"], gpg: ["#f3e4e6","#debec2","#c79ba1","#aa7980"], det: "#9fd1c4", rel: "#b8cde4", polw: "#bacfe6", caste: "#eab3a6" , mass: "#eb9fb3", wapo: "#adb6ee", ucdp: "#dcaeb4" },
+  relief:   { gea: ["#481a20", "#72343c", "#9e626a", "#c79da3"], geb: ["#1f3159", "#3d5786", "#6c87b0", "#a9bcd8"], osce: "#273a4f", fbi: "#173b52", wd: "#5c1a29", tgeu: "#2b4057", epr: "#5b273b", xeno: "#1f3a46", spec: "#3d2f22", pol: "#1d2250", fe: "#38282a", dept: "#4e1222", lynch: "#2e1414", raid: "#411d22", camp: "#202028", t4: "#28313c", geno: "#40141e", escape: "#1f2e40" , mig: "#173f47", lang: "#3a3220" , wdg: "#3a1e21", eeoc: ["#1d3050","#344d73","#5c779c","#91a6c2"], gpg: ["#bda5a8","#957176","#684146","#3b191e"], det: "#22332f", rel: "#24303d", polw: "#222d39", caste: "#3f1f1f" , mass: "#4a1f2f", wapo: "#232a44", ucdp: "#3a2528" },
 };PCOL.hell = PCOL.night;   // light dots on the dark red relief
 
 const pcol = (key, band) => { const c = PCOL[BASE][key]; return Array.isArray(c) ? c[band || 0] : c; };
+
+
+/* ROUND-DEC19B: the scale of every score, written under the figure in its box */
+const SCALE = {
+  wjp: "on a scale of 0 to 1, where 1 means the least discrimination",
+  wjp_2022: "on a scale of 0 to 1, where 1 means the least discrimination",
+  wjp_change: "change on WJP's 0 to 1 scale since 2015; below zero, the country scores worse (more discrimination)",
+  sigi: "on a scale of 0 to 100, where 0 means no discrimination and 100 the most",
+  lit: "a ratio: 1 means young women and men read equally; below 1, young women are behind",
+  land: "on a scale of 1 to 6, where 1 means no evidence of legal guarantees and 6 the highest guarantees",
+  vdem_wcl: "on a scale of 0 to 1, where 1 means the most civil liberties for women",
+  wbl: "on a scale of 0 to 100, where 100 means equal legal rights for women and men in all eight areas",
+  gii: "on a scale of 0 to 1, where 0 means women and men are equal and 1 the most unequal",
+  vdem_cl: "V-Dem's measurement scale has no fixed ends: 0 is roughly the average country, and higher means social groups enjoy civil liberties more equally",
+  landmark: "on a scale of 1 to 4, where 1 means the law fully protects indigenous and community land and 4 not at all",
+  pew_gri: "on a scale of 0 to 10, where 0 means no government restrictions on religion and 10 the most",
+  pew_shi: "on a scale of 0 to 10, where 0 means no social hostility to religion and 10 the most",
+  gdim: "on a scale of 0 to 1, where 0 means children's schooling does not follow their parents' and 1 that it follows it fully",
+  gea: "out of 100; 100 would mean the company meets every indicator WBA assesses",
+  geb: "out of 100; 100 would mean the company meets every indicator WBA assesses",
+};
+const scaleLine = (id) => SCALE[id] ? `<div class="meta">Score ${esc(SCALE[id])}</div>` : "";
+const withScale = (id, html) => SCALE[id] ? String(html).replace(/(<div class="big"[^>]*>[\s\S]*?<\/div>)/, `$1${scaleLine(id)}`) : html;
 
 /* ---------- embedded country shapes (Natural Earth, simplified) ---------- */
 let BOUNDS = null;
@@ -494,7 +573,7 @@ function drawUk(r, strand) {
     const col = v == null ? NEUTRAL : rp.colourOf(v);
     return { geometry: g.geometry, bb, name: `${name} police`, col, op: 0.7, box: ukBox(name, f).replace('<div class="meta">', `<div class="big">${v == null ? "no figure" : num(v, 0)}</div><div class="meta">${esc(strand === "Total offences" ? "all hate crimes" : strand)}, ${esc(y || "")}. `), p: {} };
   });
-  const layer = L.layerGroup(polys.map((f) => L.geoJSON(f.geometry, { interactive: false, pane: "shade", style: { color: "#0f0d11", weight: 0.7, fillColor: f.col, fillOpacity: 0.7 } })));
+  const layer = L.layerGroup(polys.map((f) => L.geoJSON(f.geometry, { interactive: false, pane: "shade", style: { color: "#0e0f10", weight: 0.7, fillColor: f.col, fillOpacity: 0.7 } })));
   SHADES[r.id] = { feats: polys, byIso: {}, layer, key: rp.key.map(([c, t]) => [c, `${t} offences`]), polys };
   legend(r.id, SHADES[r.id].key);
 }
@@ -537,7 +616,7 @@ async function loadGeo(r) {
     return { geometry: g.geometry, bb, name: r.nameOfArea ? r.nameOfArea(g.properties) : g.properties.name, col, op: lineOnly(g) ? 0 : r.op || 0.7, line: lineOnly(g), get box() { return r.box(g.properties, v); }, p: {} };
   });
   const layer = L.geoJSON({ type: "FeatureCollection", features: feats }, { interactive: false, pane: "shade",
-    style: (g) => lineOnly(g) ? { color: g.properties._c, weight: 2, opacity: 0.95 } : { color: r.edge || "#0f0d11", weight: r.edgeW || 0.7, fillColor: g.properties._c, fillOpacity: r.op || 0.7 } });
+    style: (g) => lineOnly(g) ? { color: g.properties._c, weight: 2, opacity: 0.95 } : { color: r.edge || "#0e0f10", weight: r.edgeW || 0.7, fillColor: g.properties._c, fillOpacity: r.op || 0.7 } });
   const key = r.legendKey ? r.legendKey() : rp.key.map(([c, t]) => [c, r.keyWord ? `${t} ${r.keyWord}` : t]);
   SHADES[r.id] = { feats: polys, byIso: {}, layer, key, polys }; legend(r.id, key);
   return { n: polys.length, made: r.made || "copy kept beside this map" };
@@ -641,7 +720,6 @@ function wdGroupBox(p) {
    A row's "sub" is the line under its title; "source" goes in the About
    window and at the foot of each box. */
 const GROUPS = [
-  ["patterns", "Patterns behind the scenes", "Who organises, inspires, funds, shelters and protects the people behind hate violence, and what may grow next. Each pattern colours the countries by their part in it and draws its documented links; click a country, a line or a dot, or open the story. Only what records confirm is stated as fact; one source's word and what is unproven are kept apart in each story."],
   ["all", "Every kind of discrimination together", ""],
   ["companies", "Companies scored on gender equality", "Each company is drawn at its own headquarters: the street address the global register of legal entities (GLEIF) gives, found on OpenStreetMap; or the coordinates Wikidata gives for its headquarters. Where neither could be found, the company is drawn inside its headquarters town, or postal code area, as a ring, and its box says so."],
   ["women", "Against women and girls", ""],
@@ -942,8 +1020,8 @@ const ROWS = [
     sub: "Every movement obstacle UN OCHA mapped. Some fields are number codes OCHA gives no key for; they are kept as they are.",
     source: "UN OCHA occupied Palestinian territory, Closures 2022, Humanitarian Data Exchange (CC BY)", link: "https://data.humdata.org/dataset/state-of-palestine-humanitarian-access" },
   { id: "wblines", g: "ethnic", kind: "geo", shape: "area", sw: RAMP.rose[3], file: "westbank_lines.json", unitWord: "lines", ramp: "rose", value: (p) => p.layer, order: ["Barrier_Jan2018", "LinearClosures"],
-    lineCol: (p) => p.layer === "Barrier_Jan2018" ? ((BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#f0c8d0" : "#6b1f33") : ((BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#d8ccee" : "#3a2f4f"),
-    legendKey: () => [[(BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#f0c8d0" : "#6b1f33", "The West Bank barrier (built, under construction or planned, January 2018)"], [(BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#d8ccee" : "#3a2f4f", "Other linear closures: road barriers, earth walls, trenches (2022)"]],
+    lineCol: (p) => p.layer === "Barrier_Jan2018" ? ((BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#f0c8d0" : "#6b1f33") : ((BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#d1dce9" : "#333e4b"),
+    legendKey: () => [[(BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#f0c8d0" : "#6b1f33", "The West Bank barrier (built, under construction or planned, January 2018)"], [(BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#d1dce9" : "#333e4b", "Other linear closures: road barriers, earth walls, trenches (2022)"]],
     box: () => "", title: "The West Bank barrier and other closures along roads (UN OCHA)",
     sub: "The route of Israel's barrier and other fences, earth walls and trenches that block Palestinians' roads, as lines. Zoom into the West Bank to see them.",
     source: "UN OCHA occupied Palestinian territory, barrier route (January 2018) and linear closures (2022), Humanitarian Data Exchange (CC BY)", link: "https://data.humdata.org/dataset/state-of-palestine-humanitarian-access" },
@@ -1615,26 +1693,13 @@ const ROWS = [
     title: "Egg-laying hens kept out of cages (European Commission, Defra, USDA and Welfare Footprint Institute)",
     sub: "The share of egg-laying hens in cage-free systems, in 68 countries. Darker: more hens in cages.", source: OWID_SRC("the European Commission, Defra, USDA and the Welfare Footprint Institute") },
 
-  /* PATTERNS-ROWS-START */
-  { id: "pat_manifesto-chain", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "manifesto-chain", unitWord: "countries", title: "The manifesto chain: attackers who copied attackers", sub: "Why did 23% of a Buffalo gunman's 2022 manifesto match, word for word, one written in New Zealand three years earlier? <a href=\"#\" class=\"storybtn\" data-story=\"pat_manifesto-chain\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_neo-nazi-accelerationist-networks", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "neo-nazi-accelerationist-networks", unitWord: "countries", title: "Neo-Nazi and accelerationist networks across borders", sub: "Why was the founder of a US neo-Nazi group that bought land for training camps living in St Petersburg? <a href=\"#\" class=\"storybtn\" data-story=\"pat_neo-nazi-accelerationist-networks\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_russia-far-right-ties", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "russia-far-right-ties", unitWord: "countries", title: "Russian ties to the far right abroad", sub: "How did two Swedish neo-Nazis who trained for 11 days in St Petersburg end up bombing a migrant centre in Gothenburg? <a href=\"#\" class=\"storybtn\" data-story=\"pat_russia-far-right-ties\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_far-right-in-police-and-armed-forces", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "far-right-in-police-and-armed-forces", unitWord: "countries", title: "Far-right extremists inside police and armies", sub: "Why were 48,000 rounds of ammunition unaccounted for at a German elite army unit in 2020? <a href=\"#\" class=\"storybtn\" data-story=\"pat_far-right-in-police-and-armed-forces\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_fourth-reich-what-is-real", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "fourth-reich-what-is-real", unitWord: "countries", title: "\"A Fourth Reich?\" What the records show", sub: "Why did a former Berlin judge lead two men through the Reichstag building while they recorded underground entrances? <a href=\"#\" class=\"storybtn\" data-story=\"pat_fourth-reich-what-is-real\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_havens-for-genocide-perpetrators", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "havens-for-genocide-perpetrators", unitWord: "countries", title: "Escape routes and havens for Nazi and genocide fugitives", sub: "How did a bishop in Rome, Red Cross travel papers and an Argentine president help wanted Nazis reach South America? <a href=\"#\" class=\"storybtn\" data-story=\"pat_havens-for-genocide-perpetrators\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_exporting-anti-lgbt-laws", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "exporting-anti-lgbt-laws", unitWord: "countries", title: "Exporting anti-LGBT laws and campaigns", sub: "Why did a US court in Massachusetts rule on a pastor's work in Uganda? <a href=\"#\" class=\"storybtn\" data-story=\"pat_exporting-anti-lgbt-laws\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_trigger-events-and-hate-spikes", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "trigger-events-and-hate-spikes", unitWord: "countries", title: "Triggers and spikes in hate crime", sub: "Why did police in Phoenix record 46 anti-Arab and anti-Muslim crimes after 11 September 2001, and none before? <a href=\"#\" class=\"storybtn\" data-story=\"pat_trigger-events-and-hate-spikes\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_mass-killing-risk-forecasts", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "mass-killing-risk-forecasts", unitWord: "countries", title: "What may rise next: mass killing risk forecasts", sub: "Which country not already in a mass killing ranks highest for the risk of one starting? <a href=\"#\" class=\"storybtn\" data-story=\"pat_mass-killing-risk-forecasts\">Open the story</a>", source: "Court rulings, official inquiries, government designations and reports, peer-reviewed studies and reputable reporting; every source is listed in the story", link: "" },
-  { id: "pat_overlap", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "overlap", unitWord: "countries", title: "Where different kinds of hate violence pile up", sub: "Which countries turn up in the most different kinds of hate violence on this map? <a href=\"#\" class=\"storybtn\" data-story=\"pat_overlap\">Open the story</a>", source: "Counted from this map's own layers", link: "" },
-  { id: "pat_peaks", g: "patterns", kind: "pattern", shape: "area", sw: RAMP.rose[4], pid: "peaks", unitWord: "countries", title: "When each country's recorded hate violence peaked", sub: "Is hate violence rising, or are we just recording more of it? <a href=\"#\" class=\"storybtn\" data-story=\"pat_peaks\">Open the story</a>", source: "Counted from this map's own layers", link: "" },
-  /* PATTERNS-ROWS-END */
 ];
 const ROW = Object.fromEntries(ROWS.map((r) => [r.id, r]));
 const ABOUT = `<p>This map shows violence against people for who they are: hate crimes recorded by police in every country that reports them, and attacks and killings motivated by race, ethnicity, religion, sexuality or gender; violence against women and girls, including killings by partners, femicide and genital cutting; attacks on migrants and foreigners; killings by police and lynchings, and how much more often minorities are killed; caste massacres; the Nazi killings of disabled people; and camps, massacres and genocides from 1900 to now. It sits beside the Discrimination Map, which shows the laws, surveys and culprits behind unequal treatment; both carry the World Justice Project's discrimination scores and the layers on other species. Within each group, layers are sorted into subcategories you can fold away.</p>
 <p>Every shaded country, area and dot is one record of a source, with that source in its box. Several shadings can be on together: each is then drawn see-through, so a country shows every layer that covers it, and clicking it lists them all. Every box names its layer, with buttons to find that layer in the menu or turn it off; the Layers on box does the same. On shadings that count records (crimes the police recorded, people killed, UN findings), darker means more; on scores and laws, darker is the more unequal or harsher end. Each layer's description says which.</p>
 <p><b>Live and kept copies.</b> Rows read live from their source each time they are ticked: the Our World in Data charts. Rows read from daily copies kept by Welcome to Your Galaxy: the World Justice Project scores. The other rows are copies taken on the build date and kept beside this map in the discrimination_data folder; their boxes and the list of sources say when.</p>
 <p><b>UN findings layers.</b> Where no source measures a kind of discrimination across the world (here, hate crimes and racist violence), a layer counts the records in the UN human rights office's Universal Human Rights Index (every recommendation and concern UN bodies raised about each country since 2006) that match that subject, with every record in full in the box. It measures UN attention, not the size of the problem, and the words used to pick the records are in each data file.</p>
-<p><b>Patterns behind the scenes.</b> These layers show structures behind the violence rather than single events: attackers who copied earlier attackers, networks that cross borders, extremists found inside police and armies, havens for fugitives, money and laws exported abroad, spikes after trigger events, and published forecasts of mass killing. Each colours the countries by their part in it, draws its documented links and key places, and opens a story with a timeline and every source. Only what court rulings, inquiries, official records, peer-reviewed studies or two reputable outlets confirm is stated as fact; what rests on one source, and what is suspected but unproven, are listed apart. Two patterns are counted from this map's own layers. Each pattern was researched and then checked by a second reader who opened every source.</p>
+<p><b>Patterns behind the scenes.</b> These are not layers. They sit in their own box at the right of the screen, and each shows a structure behind the violence rather than single events: attackers who copied earlier attackers, networks that cross borders, movements and militias of many kinds and the groups they target, extremists found inside police and armies, havens for fugitives, money and laws exported abroad, broadcasts and rumours that came before killings, spikes after trigger events, and published forecasts of mass killing. Opening one colours the countries by their part in it, draws its documented links and key places, and opens its writeup in a box low on the screen with a timeline and every source. Only what court rulings, inquiries, official records, peer-reviewed studies or two reputable outlets confirm is stated as fact; what rests on one source, and what is suspected but unproven, are listed apart. Two patterns are counted from this map's own layers.</p>
 <p><b>Licences.</b> Most layers are open (public domain, CC0, CC BY, open government licences). The Brazilian Forum on Public Security's crime records and The Washington Post's police shootings are non-commercial and share-alike (CC BY-NC-SA), and so are under that licence here too. These allow only non-commercial use, which this site is: the Atlas da Violência, Austria's interior ministry report, and the OSCE (held back until it is told). The Estimated Genocide figures are copied from Jim Woods's map (CSU Long Beach, 2008), which cites National Geographic. Each layer's source line gives its terms.</p>
 <p><b>Rings and solid dots.</b> A solid dot is where the source places the record. A ring marks a spot that is estimated or uncertain: a record spread inside the area its source names, coordinates that look wrong in the source. Each layer's description and each box say which.</p>
 <p><b>Places a source names only as an area.</b> Where a record names only a town, county, state or country, it is drawn as a ring at a spot inside that area, spread evenly so that records of one area do not pile up; the box names the area and says the spot inside it means nothing. Where a source gives the same point to many records that name only a district, town or country (IOM's reports of Afghans who died in Iran, towns in the German police list, Xenowatch's town-centre points, Wikidata items placed only in a country), they are spread inside the OpenStreetMap outline of that area, kept on land and inside the record's own country, and the source's point stays in the box's fields. Wikidata items were first moved to a better place wherever Wikidata, the linked Wikipedia article, or a single unambiguous place named in the item gives one.</p>
@@ -1655,7 +1720,7 @@ const VIOLENCE = new Set(["ipv", "iphom", "fgm", "mxfem", "vaw_law", "xeno", "et
   "fe", "lynch", "racehom", "brazil", "ushmm", "camps", "massacres", "genocides", "geno_est", "escaped", "xinjiang", "genocide_c", "wd_mass", "wapo", "ucdp_eth"]);
 for (let i = ROWS.length - 1; i >= 0; i--) {
   const r = ROWS[i], both = BOTH_MAPS.has(r.id) || r.g === "animals";
-  if (!both && (MAP_KIND === "viol") !== (VIOLENCE.has(r.id) || r.g === "patterns")) ROWS.splice(i, 1);
+  if (!both && (MAP_KIND === "viol") !== VIOLENCE.has(r.id)) ROWS.splice(i, 1);
 }
 if (MAP_KIND === "disc") {
   for (const r of ROWS) if (r.id === "apartheid_c") { r.g = "ethnic"; SUBG[r.id] = "Treaties the state has joined"; }
@@ -1668,17 +1733,18 @@ if (MAP_KIND === "disc") {
 for (let i = GROUPS.length - 1; i >= 0; i--) if (!ROWS.some((r) => r.g === GROUPS[i][0])) GROUPS.splice(i, 1);
 
 /* on at first: the main country-by-country layer and every point layer */
-for (const r of ROWS) r.on = r.id === "wjp" || (r.shape !== "area" && r.id !== "ucdp_eth");   // the 105,000 battle events are left off at first so the map opens quickly
+for (const r of ROWS) r.on = r.id === "wjp" || r.shape !== "area";   // every point layer is on from the start
 
 /* ---------- map and basemaps (as on the Wars, Militaries and Weapons map) ---------- */
-const map = L.map("map", { preferCanvas: true, worldCopyJump: false, zoomControl: false, minZoom: 1, zoomSnap: 0.5,
-  maxBounds: [[-89, -330], [89, 330]], maxBoundsViscosity: 0.3 }).setView([22, 10], 2);
-L.control.zoom({ position: "topright" }).addTo(map);
+const map = L.map("map", { preferCanvas: true, worldCopyJump: false, zoomControl: false, minZoom: 1, maxZoom: 18, zoomSnap: 0.5 }).setView([22, 10], 2);
+// boxes keep clear of the panel at left and the boxes at right when they open
+L.Popup.mergeOptions({ autoPanPaddingTopLeft: L.point(20, 70), autoPanPaddingBottomRight: L.point(20, 24), maxWidth: 380 });
 map.createPane("shade").style.zIndex = 300;
+map.createPane("patshade").style.zIndex = 310;   // PATMODE: a pattern's own colours, above the dimmed shadings
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
 const TILE = { noWrap: true, bounds: [[-85.05, -180], [85.05, 180]] };
 const BASES = {
-  relief: L.tileLayer(ESRI + "World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}", { ...TILE, maxZoom: 13, className: "relief", attribution: "Relief: Esri" }),
+  relief: L.tileLayer(ESRI + "World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}", { ...TILE, maxNativeZoom: 13, maxZoom: 18, className: "relief", attribution: "Relief: Esri" }),
   night: null, atlas: null, jurassic: null,
 };
 const NIGHT_RAMP = [[0, "#02040C"], [14, "#050918"], [34, "#0B1430"], [62, "#17295A"], [100, "#2E5390"],
@@ -1792,7 +1858,7 @@ const ATLAS_PLATE = L.imageOverlay("data:image/webp;base64,UklGRpjxAwBXRUJQVlA4W
   { attribution: "Atlas plate: Welcome to Your Galaxy", interactive: false, className: "atlasplate", pane: "tilePane" });
 BASES.atlas = L.layerGroup([ATLAS_IMG, ATLAS_PLATE]);
 function plateFade() { const z = map.getZoom(); ATLAS_PLATE.setOpacity(z <= 3 ? 1 : z >= 5 ? 0 : (5 - z) / 2); }
-const LABELS = L.tileLayer(ESRI + "Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { ...TILE, maxZoom: 16, pane: "shadowPane", opacity: 0.9, attribution: "Labels: Esri" });
+const LABELS = L.tileLayer(ESRI + "Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { ...TILE, maxNativeZoom: 16, maxZoom: 18, pane: "shadowPane", opacity: 0.9, attribution: "Labels: Esri" });
 let base = BASES.atlas.addTo(map); LABELS.addTo(map);
 map.on("zoomend", plateFade); ATLAS_IMG.bringToBack(); plateFade();
 /* ---------- Hell: a dark red relief drawn with MapLibre (as on the other standalone maps) ---------- */
@@ -1801,7 +1867,7 @@ const HELL = {
   ground: ["interpolate", ["linear"], ["elevation"],
     -8000, "#110407", -5000, "#18060A", -3000, "#20070C", -1500, "#2A0A0F", -500, "#360C11",
     -120, "#481116", -20, "#57151A", -1, "#5F181D",
-    0, "#131215", 200, "#151215", 600, "#1A1214", 1200, "#1F1416", 2000, "#241418",
+    0, "#121315", 200, "#151213", 600, "#1A1214", 1200, "#1F1416", 2000, "#241418",
     3000, "#2B151A", 4200, "#33161C", 5600, "#3B171E"],
   shade: { "hillshade-method": "multidirectional",
     "hillshade-illumination-direction": [315, 270, 0, 225], "hillshade-illumination-altitude": [40, 35, 35, 50],
@@ -1809,8 +1875,8 @@ const HELL = {
     "hillshade-shadow-color": ["rgba(0,0,0,0.8)", "rgba(0,0,0,0.45)", "rgba(0,0,0,0.45)", "rgba(0,0,0,0.25)"],
     "hillshade-accent-color": "rgba(0,0,0,0.3)", "hillshade-exaggeration": 1, "hillshade-illumination-anchor": "map" },
   coast: "#521419", lake: "#3A0C11", lakeEdge: "#5E171C", river: "#9C252B", riverGlow: "#6A1318",
-  grave: "#561519", graveEdge: "#74202A", town: "#1C1719", townWork: "#221C1E",
-  road: ["#2B1C1E", "#3A2124", "#4C2529"], rail: "#3A3034", building: "#201B1D",
+  grave: "#561519", graveEdge: "#74202A", town: "#1c1818", townWork: "#221C1E",
+  road: ["#2B1C1E", "#3A2124", "#4C2529"], rail: "#393132", building: "#201c1c",
   border: "rgba(170,58,62,0.32)",
 };
 const hzs = (...a) => ["interpolate", ["linear"], ["zoom"], ...a];
@@ -1860,111 +1926,9 @@ document.getElementById("bm").addEventListener("click", (e) => {
   map.removeLayer(base); if (b === "hell" && !BASES.hell) BASES.hell = makeHellFlat(); base = BASES[b].addTo(map);
   if (base.bringToBack) base.bringToBack(); else if (b === "atlas") { ATLAS_IMG.bringToBack(); plateFade(); } else if (b === "jurassic") { JUR_REL.bringToBack(); JUR_IMG.bringToBack(); }
   document.querySelectorAll("#bm button").forEach((x) => x.classList.toggle("on", x.dataset.b === b));
-  BASE = b; recolour(); sndFollow();
+  BASE = b; recolour();
 });
 
-
-/* ---------- the sound of each basemap ---------- */
-// Asked 11 November. Every recording here may be hosted: field recordings
-// from radio aporee, in the public domain or under Creative Commons
-// Attribution. Nothing is taken from a video-sharing site, whose terms forbid
-// copying the file out, and nothing is music whose rights are someone else's.
-// Each is a two-minute loop with its end crossfaded into its beginning, so it
-// joins itself without a seam, levelled to the same quiet loudness.
-// Off until asked for: a map that starts making noise is a map people close.
-const SND_FOR = {
-  // Round 178b: Atlas wanted a ship at sea, so three recordings are laid
-  // together - the swell, a hull and rigging working as the boat rolls, and
-  // gulls over it. Bioluminescent wanted a lagoon rather than a flat sound
-  // effect, so the karst lake carries the rising tones of Earth's radiation
-  // belts over it. A scene made of several recordings names each one.
-  atlas: { f: "atlas.mp3", what: "A ship at sea: the swell, a hull working, gulls overhead",
-           parts: [["sea, Trégastel", "https://archive.org/details/aporee_34700_39896"],
-                   ["swaying boat, Klaipėda", "https://archive.org/details/aporee_28237_32530"],
-                   ["gulls, Le Havre", "https://archive.org/details/aporee_32837_37737"]],
-           lic: "CC BY 3.0 and public domain" },
-  jurassic: { f: "jurassic.mp3", what: "Rainforest by night, Petén", by: "radio aporee",
-              at: "https://archive.org/details/aporee_31997_36745", lic: "public domain" },
-  night: { f: "bioluminescent.mp3", what: "A lagoon with something singing in it: under a karst lake, with the rising tones of Earth's own radiation belts",
-           parts: [["under a karst lake, Kirkilai", "https://archive.org/details/aporee_29435_33876"],
-                   ["chorus from the Van Allen Probes", "https://space-audio.org/"]],
-           lic: "public domain and CC BY 4.0" },
-  hell: { f: "hell.mp3", what: "Mount Yasur erupting, Tanna Island", by: "Felix Blume, radio aporee",
-          at: "https://archive.org/details/aporee_58757_67414", lic: "public domain" },
-  // Relief is left silent: nothing recorded belongs to it.
-};
-const SND = { on: false, vol: 0.45, el: null, now: null, want: null, timer: null, gen: 0 };
-try { const k = JSON.parse(localStorage.getItem("wtyg-sound") || "null");
-      if (k) { SND.on = !!k.on; if (k.vol >= 0 && k.vol <= 1) SND.vol = k.vol; } } catch (e) { /* kept */ }
-function sndKeep() { try { localStorage.setItem("wtyg-sound", JSON.stringify({ on: SND.on, vol: SND.vol })); } catch (e) { /* kept */ } }
-// One clock does all the moving: it walks the volume toward where it should
-// be and swaps the recording the moment the sound is down to nothing. Doing
-// it from a fade's callback instead loses the swap whenever a second basemap
-// change arrives mid-fade, and the map keeps playing the basemap before last.
-function sndEngine() {
-  if (SND.timer) return;
-  SND.timer = setInterval(() => {
-    const el = SND.el; if (!el) return;
-    const want = SND.on ? SND.want : null;
-    const target = want && want === SND.now ? SND.vol : 0;
-    // How far the volume moves is measured in time, not in ticks: on a busy
-    // map the clock is starved and a tick-sized step left the fade half done,
-    // so the swap waited and the map kept playing the basemap before last.
-    const now = (window.performance ? performance.now() : Date.now());
-    const dt = Math.min(500, Math.max(0, now - (SND.last || now)));
-    SND.last = now;
-    const step = Math.max(0.02, dt / 350);
-    let v = el.volume;
-    v = Math.abs(v - target) <= step ? target : v + (v < target ? step : -step);
-    try { el.volume = Math.max(0, Math.min(1, v)); } catch (e) { /* kept */ }
-    if (v > 0) return;
-    if (!want) { if (!el.paused) { try { el.pause(); } catch (e) { /* kept */ } } SND.now = null; return; }
-    if (SND.now === want) return;
-    SND.now = want;
-    const gen = ++SND.gen;
-    el.src = "audio/" + SND_FOR[want].f;
-    const go = el.play();
-    if (go && go.catch) go.catch((err) => {
-      // Swapping recordings rejects the call still in flight ("AbortError"),
-      // which says nothing about the new one, so answers from older swaps are
-      // dropped by their number. Only an outright refusal turns the tick off.
-      if (gen !== SND.gen) return;
-      if (err && err.name === "NotAllowedError") { SND.on = false; SND.now = null; sndKeep(); }
-      sndSay();
-    });
-    sndSay();
-  }, 45);
-}
-function sndSay() {
-  const row = document.getElementById("snd"); if (!row) return;
-  const rec = SND_FOR[BASE];
-  row.hidden = !rec;
-  if (!rec) return;
-  const t = document.getElementById("sndOn"); if (t) t.checked = SND.on;
-  const sl = document.getElementById("sndVol"); if (sl) sl.value = String(Math.round(SND.vol * 100));
-  const cr = document.getElementById("sndCr");
-  const who = rec.parts
-    ? rec.parts.map(function (q) { return '<a href="' + q[1] + '" target="_blank" rel="noopener">' + q[0] + "</a>"; }).join(", ")
-    : '<a href="' + rec.at + '" target="_blank" rel="noopener">' + rec.by + "</a>";
-  const dot = " " + String.fromCharCode(183) + " ";
-  if (cr) cr.innerHTML = SND.on ? rec.what + dot + who + dot + rec.lic : rec.what;
-}
-function sndFollow() {
-  if (!SND.el && SND.on) { SND.el = new Audio(); SND.el.loop = true; SND.el.preload = "none"; SND.el.volume = 0; sndEngine(); }
-  SND.want = SND.on ? (SND_FOR[BASE] ? BASE : null) : null;
-  sndSay();
-}
-document.getElementById("snd").addEventListener("change", (e) => {
-  if (e.target.id === "sndOn") {
-    SND.on = !!e.target.checked; sndKeep();
-    if (SND.on && !SND.el) { SND.el = new Audio(); SND.el.loop = true; SND.el.preload = "none"; SND.el.volume = 0; sndEngine(); }
-    sndFollow();
-  }
-  if (e.target.id === "sndVol") {
-    SND.vol = Math.max(0, Math.min(1, Number(e.target.value) / 100)); sndKeep();
-  }
-});
-sndSay();
 
 /* ---------- stars behind the globe and around the flat map ---------- */
 (() => {
@@ -1973,7 +1937,7 @@ sndSay();
   g.fillStyle = "#05060a"; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 900; i++) {
     const x = rnd() * W, y = H * 0.35 + (x / W) * H * 0.3 + (rnd() - 0.5) * H * 0.28, r = 30 + rnd() * 90;
-    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(128,122,148,0.018)"); gr.addColorStop(1, "rgba(128,122,148,0)");
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(126,134,144,0.018)"); gr.addColorStop(1, "rgba(126,134,144,0)");
     g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
   const tint = ["232,234,238", "222,214,236", "238,230,234", "206,210,232"];
@@ -2048,14 +2012,31 @@ function recolour() { for (const s of Object.values(STORES)) s.paint(); for (con
 /* ---------- the canvas that draws every point row (flat map) ---------- */
 const PtCanvas = L.Layer.extend({
   onAdd(m) {
-    this._cv = L.DomUtil.create("canvas", "", m.getPane("overlayPane")); this._cv.id = "ptcanvas";
+    this._cv = L.DomUtil.create("canvas", "leaflet-zoom-animated", m.getPane("overlayPane")); this._cv.id = "ptcanvas";
     this._g = this._cv.getContext("2d");
     m.on("moveend zoomend viewreset resize", this._reset, this);
+    // the dots follow the map while it zooms and pans, instead of waiting for it to stop
+    m.on("zoomanim", this._anim, this); m.on("zoom", this._onZoom, this); m.on("move", this._onMove, this);
     this._reset();
   },
-  onRemove(m) { m.off("moveend zoomend viewreset resize", this._reset, this); L.DomUtil.remove(this._cv); },
+  onRemove(m) { m.off("moveend zoomend viewreset resize", this._reset, this); m.off("zoomanim", this._anim, this); m.off("zoom", this._onZoom, this); m.off("move", this._onMove, this); L.DomUtil.remove(this._cv); },
+  _anim(e) { this._zooming = true; this._xform(e.center, e.zoom); },
+  _onZoom() { this._xform(this._map.getCenter(), this._map.getZoom()); },
+  _xform(center, zoom) {
+    if (this._c0 == null) return;
+    const m = this._map, scale = m.getZoomScale(zoom, this._z0), pad = 0.5;
+    const half = m.getSize().multiplyBy(0.5 + pad), cur = m.project(this._c0, zoom);
+    const off = half.multiplyBy(-scale).add(cur).subtract(m._getNewPixelOrigin(center, zoom));
+    L.DomUtil.setTransform(this._cv, off, scale);
+  },
+  _onMove() {   // panning: redraw once a frame so dots beyond the first screen appear at once
+    if (this._zooming || this._raf) return;
+    this._raf = L.Util.requestAnimFrame(() => { this._raf = null; if (!this._zooming && !this._map._animatingZoom) this._reset(); });
+  },
   _reset() {
+    this._zooming = false;
     const m = this._map, size = m.getSize(), pad = 0.5;
+    this._c0 = m.getCenter(); this._z0 = m.getZoom();
     const min = m.containerPointToLayerPoint(size.multiplyBy(-pad)).round();
     this._bounds = new L.Bounds(min, min.add(size.multiplyBy(1 + pad * 2)).round());
     const dpr = window.devicePixelRatio || 1;
@@ -2069,9 +2050,9 @@ const PtCanvas = L.Layer.extend({
     const m = this._map, g = this._g; if (!g) return;
     const z = m.getZoom(), scale = 256 * 2 ** z, org = m.getPixelOrigin(), b = this._bounds;
     const ox = org.x + b.min.x, oy = org.y + b.min.y, W = b.getSize().x, H = b.getSize().y, dpr = this._dpr;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); this._labs = [];
     const zf = z <= 2 ? 0.72 : z <= 4 ? 0.88 : z <= 7 ? 1 : 1.15;
-    const edge = (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "rgba(14,10,18,.7)" : "rgba(246,240,244,.78)";
+    const edge = (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "rgba(11,14,17,.7)" : "rgba(245,241,241,.78)";
     for (const row of drawOrder()) {
       const s = STORES[row.id]; if (!s || !ON.has(row.id) || !s.n) continue;
       const byCol = new Map();
@@ -2104,15 +2085,19 @@ const PtCanvas = L.Layer.extend({
           g.font = "600 12px Marcellus, Georgia, serif";
           const w = Math.max(...lines.map((t) => g.measureText(t).width)) + 4, box = [px - w / 2, y0 - 11, px + w / 2, y0 - 11 + lines.length * 13 + 2];
           if (taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
-          taken.push(box);
+          taken.push(box); this._labs.push([box[0], box[1], box[2], box[3], row, i]);
           lines.forEach((t, j) => {
             g.font = `${j ? "" : "600 "}${j ? 11 : 12}px Marcellus, Georgia, serif`;
-            g.strokeStyle = dark ? "rgba(10,8,14,.85)" : "rgba(250,246,240,.9)"; g.lineWidth = 3; g.strokeText(t, px, y0 + j * 13);
-            g.fillStyle = dark ? "#f3e6ec" : "#3a1420"; g.fillText(t, px, y0 + j * 13);
+            g.strokeStyle = dark ? "rgba(9,11,13,.85)" : "rgba(250,246,240,.9)"; g.lineWidth = 3; g.strokeText(t, px, y0 + j * 13);
+            g.fillStyle = dark ? "#f2e7e9" : "#3a1420"; g.fillText(t, px, y0 + j * 13);
           });
         }
       }
     }
+  },
+  labelHits(containerPt) {   // the names and figures written beside dots can be clicked like the dots
+    const lp = this._map.containerPointToLayerPoint(containerPt), x = lp.x - this._bounds.min.x, y = lp.y - this._bounds.min.y;
+    return (this._labs || []).filter((b) => x >= b[0] && x <= b[2] && y >= b[1] - 2 && y <= b[3] + 2 && ON.has(b[4].id)).map((b) => ({ row: b[4], i: b[5] }));
   },
   hits(containerPt, tol) {
     const m = this._map, z = m.getZoom(), scale = 256 * 2 ** z, org = m.getPixelOrigin();
@@ -2190,12 +2175,13 @@ document.getElementById("alltg").addEventListener("click", () => {
   if (!to) inputs.forEach((x) => (x.checked = false));
   tick();
 });
-let LAST_PTS = [];
-document.getElementById("pointtg").addEventListener("click", () => {   // every point layer off, or back to the ones that were on
+// Points on / off: every point layer on if any is off, otherwise every point layer off (round of 19 December:
+// it used to bring back only the last set that was on, which could be a single group)
+document.getElementById("pointtg").addEventListener("click", () => {
   const pts = [...document.querySelectorAll("input[data-row]")].filter((x) => !x.closest("label").hidden && !AREA(ROW[x.dataset.row]));
-  const on = pts.filter((x) => x.checked);
-  if (on.length) { LAST_PTS = on.map((x) => x.dataset.row); on.forEach((x) => (x.checked = false)); }
-  else { const ids = LAST_PTS.length ? LAST_PTS : pts.map((x) => x.dataset.row); pts.forEach((x) => { if (ids.includes(x.dataset.row)) x.checked = true; }); if (!LAST_PTS.length) toast("Every point layer is on; some large ones take a few seconds to appear."); }
+  const to = !pts.every((x) => x.checked);
+  pts.forEach((x) => (x.checked = to));
+  if (to) toast("Every point layer is on; the largest take a few seconds to appear.");
   tick();
 });
 /* Ticking a row reads it the first time. */
@@ -2281,7 +2267,7 @@ function shade(row, feats, key) {
   if (SHADES[row.id] && SHADES[row.id].layer) map.removeLayer(SHADES[row.id].layer);
   const byIso = Object.fromEntries(feats.map((f) => [f.iso3, f]));
   const layer = L.geoJSON(BOUNDS, { filter: (f) => !!byIso[f.properties.iso3], interactive: false, pane: "shade",
-    style: (f) => ({ color: "#0f0d11", weight: 0.7, fillColor: byIso[f.properties.iso3].col, fillOpacity: 0.7 }) });
+    style: (f) => ({ color: "#0e0f10", weight: 0.7, fillColor: byIso[f.properties.iso3].col, fillOpacity: 0.7 }) });
   SHADES[row.id] = { feats, byIso, layer, key };
   legend(row.id, key);
 }
@@ -2299,9 +2285,9 @@ async function loadWjp(r) {
     const rank = x[`rank_${ed}`] || "";
     const hist = String(x.every_edition || "").split(";").map((s) => s.trim()).filter(Boolean).map((s) => s.split(": "));
     const big = r.field === "change_since_2015" ? `${v > 0 ? "+" : ""}${num(v, 4)}` : num(v, 4);
-    feats.push({ iso3, name: x.name, v, col: rp.colourOf(v), box: `<div class="ch-pop"><h3>${esc(x.name)}</h3><div class="meta">${esc(r.boxTitle)}</div><div class="big">${esc(big)}</div>` +
+    feats.push({ iso3, name: x.name, v, col: rp.colourOf(v), box: `<div class="ch-pop"><h3>${esc(x.name)}</h3><div class="meta">${esc(r.boxTitle)}</div><div class="big">${esc(big)}${r.field === "change_since_2015" ? "" : ` <span style="font-size:13px;font-weight:400;color:var(--mute)">out of 1</span>`}</div>${scaleLine(r.id)}` +
       `<div class="meta">${r.field === "change_since_2015" ? `from ${num(x.score_2015, 4)} in 2015 to ${num(x.score, 4)} in ${esc(x.edition)}; below zero, the score fell (more discrimination)` : `${esc(ed)} edition${rank ? `; rank ${esc(rank)}` : ""}`}</div>` +
-      `<p class="where">${esc(x.measure || "")}. ${esc(x.scale || "")}.</p>` + histTable(hist) + srcBlock(r) + `</div>` });
+      `<p class="where">${esc(String(x.measure || "").replace(/^4\.1\s+/, ""))}: the World Justice Project's question 4.1 (the first question under Factor 4, Fundamental Rights, of its Rule of Law Index). The 4.1 is the question's number in WJP's index, not a score.</p>` + histTable(hist) + srcBlock(r) + `</div>` });
   }
   shade(r, feats, rp.key.map(([c, t]) => [c, r.keyWord ? `${t} ${r.keyWord}` : t]));
   return { n: feats.length, made: "read from the daily copy of WJP's data" };
@@ -2372,7 +2358,7 @@ function drawOwid(r, year) {
       pairs = []; let last = null;
       for (const h of hist) { if (h.v !== last) pairs.push([`from ${h.year}`, say(h.v)]); last = h.v; }
     } else pairs = hist.map((h) => [h.year, r.histSay ? r.histSay(h) : say(h.v)]);
-    feats.push({ iso3, name: x.name, v: x.v, col: rp.colourOf(x.v), box: `<div class="ch-pop"><h3>${esc(x.name)}</h3><div class="meta">${esc(title)}</div><div class="big">${esc(say(x.v))}</div>` +
+    feats.push({ iso3, name: x.name, v: x.v, col: rp.colourOf(x.v), box: `<div class="ch-pop"><h3>${esc(x.name)}</h3><div class="meta">${esc(title)}</div><div class="big">${esc(say(x.v))}</div>${scaleLine(r.id)}` +
       `<div class="meta">in ${x.year}${year === "latest" ? " (the latest year this country has)" : ""}</div>${r.extra ? r.extra(x) : ""}${note ? `<p class="where">${esc(note)}</p>` : ""}` + histTable(pairs) +
       `<div class="src">Source<ul><li>${A(chart, title + " (Our World in Data)")}</li>${cite ? `<li>${esc(cite)}</li>` : ""}</ul></div></div>` });
   }
@@ -2392,7 +2378,7 @@ async function loadCountry(r) {
   if (r.order) rp = rampCats(r.order, r.neutral, RAMP[r.ramp]);
   else if (r.linear) rp = rampLinear(r.linear[0], r.linear[1], RAMP[r.ramp], r.dir === "low");
   else rp = rampOf(vals.map((t) => t[2]).filter((v) => v != null), RAMP[r.ramp], r.dir === "low");
-  for (const [iso3, x, v] of vals) feats.push({ iso3, name: x.name || BOUNDS_NAME[iso3] || iso3, v, col: v == null || v === "" ? NEUTRAL : rp.colourOf(v), box: r.box(x, iso3, v) });
+  for (const [iso3, x, v] of vals) feats.push({ iso3, name: x.name || BOUNDS_NAME[iso3] || iso3, v, col: v == null || v === "" ? NEUTRAL : rp.colourOf(v), box: withScale(r.id, r.box(x, iso3, v)) });
   if (r.keepNull && vals.some((t) => t[2] == null)) rp.key.push([NEUTRAL, "no comparison published (figures in the box)"]);
   shade(r, feats, rp.key.map(([c, t]) => [c, r.keyWord && !r.order ? `${t} ${r.keyWord}` : t]));
   return { n: feats.length, made: r.made || "copy kept beside this map" };
@@ -2427,7 +2413,7 @@ async function loadCompanies(r) {
       sub: String(isFinite(sc) ? bandOf(sc) : 3), p: { ...p, _how: how, _place: place, _more: more } });
   }
   const s = new Store(r); s.load(list); STORES[r.id] = s;
-  chips(r.id, BANDS.map(([a, b], i) => [String(i), i === 3 ? `score ${a} or more` : `${a} to under ${b}`]), "Score in 2025");
+  chips(r.id, BANDS.map(([a, b], i) => [String(i), i === 3 ? `score ${a} or more` : `${a} to under ${b}`]), "Score in 2025, out of 100");
   return { n: list.length, made: "read from the daily copy of WBA's Data API", unit: "companies" };
 }
 function companyBox(row, p) {
@@ -2437,7 +2423,7 @@ function companyBox(row, p) {
   const links = [p.company_wba_website_url ? A(p.company_wba_website_url, "Its page at the World Benchmarking Alliance") : "", p.company_website ? A(p.company_website, "Its own website") : "",
     p.company_wikidata_qid ? A(`https://www.wikidata.org/wiki/${p.company_wikidata_qid}`, "Wikidata") : "", p.company_lei ? A(`https://search.gleif.org/#/record/${p.company_lei}`, "GLEIF record") : ""].filter(Boolean).join(" · ");
   return `<div class="ch-pop"><h3>${esc(p.company_name)}</h3><div class="meta">${esc([p.company_wba_industry, p.company_location_hq_country_name, p.company_ownership].filter(Boolean).join(" · "))}</div>` +
-    `<div class="meta">${esc(row.boxTitle)}, 2025</div><div class="big">${esc(num(sc, 1))}</div>` +
+    `<div class="meta">${esc(row.boxTitle)}, 2025</div><div class="big">${esc(num(sc, 1))} <span style="font-size:13px;font-weight:400;color:var(--mute)">out of 100</span></div>${scaleLine(row.id)}` +
     `<p class="where">The score the World Benchmarking Alliance gave this company in its ${esc(p["2025: methodology_name"] || row.boxTitle)} (${esc(p["2025: methodology_year"] || "2025")}).${yrs ? ` Assessed in ${esc(yrs)}.` : ""}</p>` +
     (p.company_full_name && p.company_full_name !== p.company_name ? `<p class="where">Full name: ${esc(p.company_full_name)}</p>` : "") +
     `<p class="${p._how === "a" || p._how === "w" ? "where" : "est"}">${p._how === "a" || p._how === "w" ? "" : "Location estimated. "}Drawn ${esc(how)}${p._place ? `: ${esc(p._place)}` : ""}.${p._more ? ` ${esc(p._more)}` : ""}</p>` +
@@ -2508,7 +2494,7 @@ function legendBox() {
   document.getElementById("legendbody").innerHTML = on.map((r) => {
     let extra = "";
     if (AREA(r) && SHADES[r.id]) extra = sub(SHADES[r.id].key, "sq");
-    else if (r.kind === "companies") extra = sub([...BANDS.map(([a, b], i) => [pcol(r.pc, i), i === 3 ? `score ${a} or more` : `score ${a} to under ${b}`]), [pcol(r.pc, 0), "at its headquarters"], [pcol(r.pc, 0), "headquarters town only, or no address found", "rg"]]);
+    else if (r.kind === "companies") extra = sub([...BANDS.map(([a, b], i) => [pcol(r.pc, i), i === 3 ? `score ${a} or more (out of 100)` : `score ${a} to under ${b} (out of 100)`]), [pcol(r.pc, 0), "at its headquarters"], [pcol(r.pc, 0), "headquarters town only, or no address found", "rg"]]);
     else if (r.legendKey) extra = sub(r.legendKey());
     const sw = AREA(r) ? r.sw : r.pc ? pcol(r.pc, 0) : r.sw;
     const n = ROW_EL[r.id].n.textContent, st = LOADING[r.id] ? " (reading…)" : "";
@@ -2518,7 +2504,22 @@ function legendBox() {
 }
 
 /* ---------- clicks on the flat map ---------- */
-function openBox(html, latlng) { L.popup({ maxWidth: 380, autoPanPaddingTopLeft: L.point(20, 70), autoPanPaddingBottomRight: L.point(20, 20) }).setLatLng(latlng).setContent(html).openOn(map); }
+function padTL() { const sd = document.getElementById("side"), r = sd.getBoundingClientRect(); return L.point(window.innerWidth > 760 && !sd.classList.contains("rolled") ? r.right + 16 : 16, 70); }
+function padBR() { const pd = document.getElementById("pdet"), pb = document.getElementById("pbox"); let x = 20, y = 24;
+  if (window.innerWidth > 760 && pb && !pb.hidden) x = Math.max(x, window.innerWidth - pb.getBoundingClientRect().left + 12);
+  if (pd && !pd.hidden && window.innerWidth > 760) y = Math.max(y, window.innerHeight - pd.getBoundingClientRect().top + 12); return L.point(x, y); }
+function openBox(html, latlng) { L.popup({ maxWidth: 380, autoPanPaddingTopLeft: padTL(), autoPanPaddingBottomRight: padBR() }).setLatLng(latlng).setContent(html).openOn(map); }
+// on the globe, a box that opens past an edge of the screen moves the globe until the whole box is in view
+function gFit(pop) {
+  const go = () => { const el = pop.getElement(); if (!el || !GLOBE.map) return;
+    const r = el.getBoundingClientRect(), c = GLOBE.map.getContainer().getBoundingClientRect(), tl = padTL(), m = 14;
+    const L0 = c.left + tl.x, T0 = c.top + 60, R0 = c.right - m, B0 = c.bottom - m;
+    let dx = 0, dy = 0;
+    if (r.width < R0 - L0) { if (r.left < L0) dx = r.left - L0; else if (r.right > R0) dx = r.right - R0; }
+    if (r.top < T0) dy = r.top - T0; else if (r.bottom > B0) dy = Math.min(r.bottom - B0, r.top - T0);
+    if (dx || dy) GLOBE.map.panBy([dx, dy], { duration: 350 }); };
+  requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 700);
+}
 function pointIn(poly, lon, lat) {
   let inside = false;
   for (const ring of poly) { let hit = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) hit = !hit; } if (hit) inside = !inside; }
@@ -2527,7 +2528,7 @@ function pointIn(poly, lon, lat) {
 function inGeom(g, lon, lat) { const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []; return polys.some((p) => pointIn(p, lon, lat)); }
 function countryAt(lon, lat) { for (const f of BOUNDS.features) if (inGeom(f.geometry, lon, lat)) return f.properties.iso3; return null; }
 function areasAt(lon, lat) {   // every shaded area under the spot
-  const out = [];
+  const out = patAreasAt(lon, lat);
   for (const row of ROWS) {
     const sh = SHADES[row.id]; if (!sh || !ON.has(row.id)) continue;
     if (sh.polys) { for (const f of sh.polys) { const b = f.bb; if (lon < b[0] || lon > b[2] || lat < b[1] || lat > b[3]) continue; if (inGeom(f.geometry, lon, lat)) out.push({ id: row.id, name: f.name, kind: row.title, html: () => f.box }); } }
@@ -2540,13 +2541,14 @@ function listBox(here) {
     here.slice(0, 300).map((m, i) => `<li><a href="#" data-i="${i}">${esc(m.name)}</a><span>${esc(m.kind)}</span></li>`).join("") + `</ol>${here.length > 300 ? `<p class="where">Showing the first 300; zoom in for the rest.</p>` : ""}</div>`;
 }
 async function mapClick(e) {
-  let here = PTS.hits(e.containerPoint, 6).map((h) => ({ id: h.row.id, name: nameOf(h.row, STORES[h.row.id].p[h.i]), kind: h.row.title, rank: STORES[h.row.id].n, html: () => boxOf(h.row, h.i) }));
+  const lab = PTS.labelHits(e.containerPoint);
+  let here = (lab.length ? lab : PTS.hits(e.containerPoint, 6)).map((h) => ({ id: h.row.id, name: nameOf(h.row, STORES[h.row.id].p[h.i]), kind: h.row.title, rank: STORES[h.row.id].n, html: () => boxOf(h.row, h.i) }));
   if (!here.length) here = areasAt(e.latlng.lng, e.latlng.lat);
   if (!here.length) return;
   const show = async (h) => { let html; try { html = await h.html(); } catch (err) { html = `<div class="ch-pop"><p class="where">This record's box could not be built (${esc(err.message)}).</p></div>`; } openBox(withLayerBar(html, h.id), e.latlng); };
   if (here.length === 1) return show(here[0]);
   here.sort((x, y) => ((x.rank || 0) - (y.rank || 0)) || (x.kind + x.name).localeCompare(y.kind + y.name));
-  const pop = L.popup({ maxWidth: 360 }).setLatLng(e.latlng).setContent(listBox(here)).openOn(map);
+  const pop = L.popup({ maxWidth: 360, autoPanPaddingTopLeft: padTL(), autoPanPaddingBottomRight: padBR() }).setLatLng(e.latlng).setContent(listBox(here)).openOn(map);
   pop.getElement().querySelector("ol").addEventListener("click", (ev) => { const a = ev.target.closest("a[data-i]"); if (!a) return; ev.preventDefault(); show(here[+a.dataset.i]); });
 }
 map.on("click", mapClick);
@@ -2619,56 +2621,7 @@ async function loadPoints(r) {
   return { n: list.length, made: r.made || `copy taken ${D._made || BUILT}` };
 }
 
-/* PATTERNS-CODE-START: patterns behind the scenes: countries coloured by role, documented links as arcs, key places as dots */
-const PAT_PAL = () => [RAMP.rose[4], RAMP.teal[3], RAMP.plum[2], RAMP.slate[3]];
-function gcArc(a, b, n = 40) {
-  const r = Math.PI / 180, l1 = a[0] * r, p1 = a[1] * r, l2 = b[0] * r, p2 = b[1] * r;
-  const d = 2 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2)); if (!d) return [a, b];
-  const out = []; for (let i = 0; i <= n; i++) { const f = i / n, A1 = Math.sin((1 - f) * d) / Math.sin(d), B1 = Math.sin(f * d) / Math.sin(d);
-    const x = A1 * Math.cos(p1) * Math.cos(l1) + B1 * Math.cos(p2) * Math.cos(l2), y = A1 * Math.cos(p1) * Math.sin(l1) + B1 * Math.cos(p2) * Math.sin(l2), z = A1 * Math.sin(p1) + B1 * Math.sin(p2);
-    out.push([Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]); }
-  for (let i = 1; i < out.length; i++) { while (out[i][0] - out[i - 1][0] > 180) out[i][0] -= 360; while (out[i][0] - out[i - 1][0] < -180) out[i][0] += 360; }
-  return out;
-}
-const linkOrSrc = (u, t) => u ? A(u, t) : esc(t);
-function patternStory(P) {
-  const sec = (t, h) => h ? `<details><summary>${esc(t)}</summary>${h}</details>` : "";
-  return `<p class="hook"><i>${esc(P.hook || "")}</i></p>` + String(P.summary || "").split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join("") +
-    sec(`Timeline (${(P.timeline || []).length})`, (P.timeline || []).length ? tbl(["Year", "What happened"], P.timeline.map((t) => [esc(t.year), t.source_url ? `${esc(t.event)} ${A(t.source_url, "source")}` : esc(t.event)])) : "") +
-    sec(`Confirmed by (${(P.confirmed_by || []).length})`, (P.confirmed_by || []).length ? `<ul>${P.confirmed_by.map((c) => `<li>${linkOrSrc(c.url, c.title)}</li>`).join("")}</ul>` : "") +
-    sec(`One source's word only (${(P.claims_per_author || []).length})`, (P.claims_per_author || []).length ? `<ul>${P.claims_per_author.map((c) => `<li><b>${esc(c.author)}</b>${c.work ? `, ${esc(c.work)}` : ""}: ${esc(c.claim)}${c.status ? ` <span class="where">${esc(c.status)}</span>` : ""}</li>`).join("")}</ul>` : "") +
-    sec(`Not proven (${(P.uncertain || []).length})`, (P.uncertain || []).length ? `<ul>${P.uncertain.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : "");
-}
-const PATTERNS = {};
-async function loadPattern(r) {
-  const D = await dataFile("hate_patterns.json"); const P = D.patterns.find((p) => p.id === r.pid); if (!P) throw new Error("pattern not found");
-  PATTERNS[r.id] = P;
-  const roles = [...new Set((P.countries || []).map((c) => c.role))], pal = PAT_PAL(), story = patternStory(P);
-  const feats = (P.countries || []).map((c) => { const nm = BOUNDS_NAME[c.iso3] || c.iso3; return { iso3: c.iso3, name: nm, col: pal[roles.indexOf(c.role) % 4],
-    box: `<div class="ch-pop"><h3>${esc(nm)}</h3><div class="meta">${esc(P.title)} · ${esc(c.role)}</div><p>${esc(c.note || "")}</p><details><summary>The whole pattern</summary>${story}</details></div>` }; });
-  shade(r, feats, roles.map((t, i) => [pal[i % 4], t]));
-  const dark = BASE === "night" || BASE === "jurassic" || BASE === "hell", lc = dark ? "#f0c8d0" : "#5a1f33";
-  const g = L.layerGroup(), lines = [], places = [];
-  for (const l of P.links || []) { if (!l.a || !l.b) continue; const arc = gcArc(l.a, l.b); lines.push({ arc, l });
-    const pop = `<div class="ch-pop"><h3>${esc(l.from)} → ${esc(l.to)}</h3><div class="meta">${esc(l.years || "")}</div><p>${esc(l.label || "")}</p><p class="where">Part of: ${esc(P.title)}</p></div>`;
-    const shifts = [0]; if (arc.some(([x]) => x > 180)) shifts.push(-360); if (arc.some(([x]) => x < -180)) shifts.push(360);   // an arc across the date line is drawn on both sides
-    for (const sh of shifts) L.polyline(arc.map(([x, y]) => [y, x + sh]), { color: lc, weight: 1.6, opacity: 0.85, dashArray: "4 3", bubblingMouseEvents: false }).bindPopup(pop, { maxWidth: 360 }).addTo(g); }
-  for (const p of P.places || []) { if (p.lat == null || p.lon == null) continue; places.push(p);
-    L.circleMarker([p.lat, p.lon], { radius: 5.5, color: dark ? "#1a1216" : "#f6f0f4", weight: 1, fillColor: lc, fillOpacity: 0.95, bubblingMouseEvents: false }).bindPopup(`<div class="ch-pop"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.year || "")}</div><p>${esc(p.note || "")}</p>${p.source_url ? `<p>${A(p.source_url, "Source")}</p>` : ""}<p class="where">Part of: ${esc(P.title)}</p></div>`, { maxWidth: 360 }).addTo(g); }
-  Object.assign(SHADES[r.id], { extra: g, lines, places, story });
-  return { n: feats.length, made: `${lines.length} links, ${places.length} places` };
-}
-function showStory(id) {
-  const P = PATTERNS[id]; if (!P) return;
-  const html = `<div class="ch-pop"><h3>${esc(P.title)}</h3>${patternStory(P)}</div>`;
-  if (GLOBE.on && GLOBE.map) new maplibregl.Popup({ maxWidth: "420px", className: "gpop" }).setLngLat(GLOBE.map.getCenter()).setHTML(html).addTo(GLOBE.map);
-  else L.popup({ maxWidth: 420 }).setLatLng(map.getCenter()).setContent(html).openOn(map);
-}
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-story]"); if (!b) return; e.preventDefault(); const id = b.dataset.story;
-  const inp = ROW_EL[id] && ROW_EL[id].lab.querySelector("input"); if (inp && !inp.checked) { inp.checked = true; tick(); }
-  let n = 0; const go = () => PATTERNS[id] ? showStory(id) : n++ < 60 && setTimeout(go, 200); go(); });
-/* PATTERNS-CODE-END */
-const LOADERS = { geo: loadGeo, pattern: loadPattern, uk: loadUk, wjp: loadWjp, owid: loadOwid, country: loadCountry, companies: loadCompanies, epr: loadEpr, points: loadPoints, none: async () => ({ n: 0 }) };
+const LOADERS = { geo: loadGeo, uk: loadUk, wjp: loadWjp, owid: loadOwid, country: loadCountry, companies: loadCompanies, epr: loadEpr, points: loadPoints, none: async () => ({ n: 0 }) };
 
 
 /* ---------- years shown: one range for every layer, and one under each layer ---------- */
@@ -2779,7 +2732,7 @@ function globeStyle() {
       pts: empty, areas: JSON.parse(JSON.stringify(empty)),
     },
     layers: [
-      { id: "space", type: "background", paint: { "background-color": "#0d0b10" } },
+      { id: "space", type: "background", paint: { "background-color": "#0c0d0f" } },
       { id: "b-img", type: "raster", source: "img", paint: { "raster-saturation": 0.12, "raster-contrast": 0.06, "raster-brightness-max": 0.94 } },
       { id: "b-plate", type: "raster", source: "plate", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 2.5, 1, 4.5, 0] } },
       { id: "b-jur", type: "raster", source: "jur", layout: { visibility: "none" } },
@@ -2789,7 +2742,7 @@ function globeStyle() {
       { id: "b-labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.9 } },
       { id: "areas", type: "fill", source: "areas", paint: { "fill-color": ["get", "c"], "fill-opacity": ["get", "o"] } },
       { id: "areas-line", type: "line", source: "areas", paint: { "line-color": ["get", "lc"], "line-width": ["case", ["==", ["geometry-type"], "LineString"], 2, 0.7], "line-opacity": 0.85 } },
-      { id: "pts", type: "circle", source: "pts", paint: { "circle-radius": ["get", "r"], "circle-color": ["get", "c"], "circle-opacity": ["get", "fo"], "circle-stroke-color": ["get", "sc"], "circle-stroke-width": ["get", "sw"], "circle-stroke-opacity": 0.95, "circle-pitch-alignment": "map" } },
+      { id: "pts", type: "circle", source: "pts", paint: { "circle-radius": ["get", "r"], "circle-color": ["get", "c"], "circle-opacity": ["get", "fo"], "circle-stroke-color": ["get", "sc"], "circle-stroke-width": ["get", "sw"], "circle-stroke-opacity": ["coalesce", ["get", "so"], 0.95], "circle-pitch-alignment": "map" } },
     ],
   };
 }
@@ -2797,26 +2750,22 @@ const GBASE = { atlas: ["b-img", "b-plate"], jurassic: ["b-img", "b-jur"], night
 let globeBase = "atlas";
 function globeSetBase(b) { globeBase = b; if (!GLOBE.ready) return; for (const id of ["b-img", "b-plate", "b-jur", "b-night", "b-relief", ...HELL_IDS]) GLOBE.map.setLayoutProperty(id, "visibility", GBASE[b].includes(id) ? "visible" : "none"); if (b === "hell" && BOUNDS) GLOBE.map.getSource("h-bounds").setData(BOUNDS); globeData(); }
 function globeData() {
-  const pts = [], areas = [], zf = 0.9;
-  const edge = (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "rgba(14,10,18,.7)" : "rgba(246,240,244,.78)";
+  const pts = [], areas = [], zf = 0.9, PK = PAT.cur ? 0.2 : 1;
+  const edge = (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "rgba(11,14,17,.7)" : "rgba(245,241,241,.78)";
   for (const row of drawOrder()) {
     const s = STORES[row.id]; if (!s || !ON.has(row.id)) continue;
     for (let i = 0; i < s.n; i++) {
       if (!s.vis[i]) continue;
       const ring = !!s.ring[i];
-      pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [s.lon[i], s.lat[i]] }, properties: { r: s.r[i] * zf, c: s.col[i], fo: ring ? 0.14 : row.soft ? 0.62 : 0.95, sc: ring ? s.col[i] : edge, sw: ring ? 1.3 : 0.7 } });
+      pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [s.lon[i], s.lat[i]] }, properties: { r: s.r[i] * zf, c: s.col[i], fo: (ring ? 0.14 : row.soft ? 0.62 : 0.95) * PK, so: 0.95 * PK, sc: ring ? s.col[i] : edge, sw: ring ? 1.3 : 0.7 } });
     }
   }
   const shapeOf = {}; for (const f of BOUNDS.features) shapeOf[f.properties.iso3] = f.geometry;
   for (const row of ROWS) {
     const sh = SHADES[row.id]; if (!sh || !ON.has(row.id)) continue;
-    if (sh.polys) for (const f of sh.polys) areas.push({ type: "Feature", geometry: f.geometry, properties: { c: f.col, lc: f.line ? f.col : f.op ? "#0f0d11" : f.col, o: f.line ? 0 : (f.op || (f.p.latest_status === "DISCRIMINATED" ? 0.62 : 0.42)) * SHADE_K } });
-    else for (const f of sh.feats) if (shapeOf[f.iso3]) areas.push({ type: "Feature", geometry: shapeOf[f.iso3], properties: { c: f.col, lc: "#0f0d11", o: 0.7 * SHADE_K } });
+    if (sh.polys) for (const f of sh.polys) areas.push({ type: "Feature", geometry: f.geometry, properties: { c: f.col, lc: f.line ? f.col : f.op ? "#0e0f10" : f.col, o: f.line ? 0 : (f.op || (f.p.latest_status === "DISCRIMINATED" ? 0.62 : 0.42)) * SHADE_K } });
+    else for (const f of sh.feats) if (shapeOf[f.iso3]) areas.push({ type: "Feature", geometry: shapeOf[f.iso3], properties: { c: f.col, lc: "#0e0f10", o: 0.7 * SHADE_K } });
   }
-  for (const row of ROWS) { const sh = SHADES[row.id]; if (!sh || !ON.has(row.id) || !sh.lines) continue;   /* pattern lines and places */
-    const lc = (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#f0c8d0" : "#5a1f33";
-    for (const { arc } of sh.lines) areas.push({ type: "Feature", geometry: { type: "LineString", coordinates: arc }, properties: { c: lc, lc, o: 0 } });
-    for (const p of sh.places) pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { r: 5, c: lc, fo: 0.95, sc: "#1a1216", sw: 1 } }); }
   (GLOBE.labels || []).forEach((mk) => mk.remove()); GLOBE.labels = [];
   for (const row of drawOrder()) {
     const s = STORES[row.id]; if (!s || !ON.has(row.id) || !row.labelOf) continue;
@@ -2824,9 +2773,13 @@ function globeData() {
       if (!s.vis[i]) continue;
       const el = document.createElement("div"); el.className = "glabel" + ((BASE === "night" || BASE === "jurassic" || BASE === "hell") ? " dk" : "");
       el.innerHTML = row.labelOf(s.p[i], GLOBE.map.getZoom() + 1).map((t, j) => `<span class="${j ? "" : "l1"}">${esc(t)}</span>`).join("");
+      el.title = "Click for this record's box";
+      el.addEventListener("click", (ev) => { ev.stopPropagation(); const pop = new maplibregl.Popup({ maxWidth: "380px", className: "gpop" }).setLngLat([s.lon[i], s.lat[i]]).setHTML(withLayerBar(boxOf(row, i), row.id)).addTo(GLOBE.map); gFit(pop); });
       GLOBE.labels.push(new maplibregl.Marker({ element: el, anchor: "top", offset: [0, s.r[i] * zf + 3] }).setLngLat([s.lon[i], s.lat[i]]).addTo(GLOBE.map));
     }
   }
+  if (PAT.cur) for (const a of areas) a.properties.o *= 0.2;
+  patGlobe(areas, pts);
   GLOBE.map.getSource("pts").setData({ type: "FeatureCollection", features: pts });
   GLOBE.map.getSource("areas").setData({ type: "FeatureCollection", features: areas });
 }
@@ -2850,13 +2803,14 @@ async function globeClick(e) {
       if (Math.hypot(qp.x - e.point.x, qp.y - e.point.y) <= GTOL + s.r[i] * 0.9) here.push({ id: row.id, name: nameOf(row, s.p[i]), kind: row.title, rank: s.n, html: () => boxOf(row, i) });
     }
   }
+  if (!here.length) { const pp = patPlaceAt(m, e.point); if (pp) { const pop = new maplibregl.Popup({ maxWidth: "380px", className: "gpop" }).setLngLat([pp.lon, pp.lat]).setHTML(pp.html).addTo(m); gFit(pop); return; } }
   if (!here.length) here = areasAt(ll.lng, ll.lat);
   if (!here.length) return;
   const pop = new maplibregl.Popup({ maxWidth: "380px", className: "gpop" }).setLngLat(e.lngLat);
-  const show = async (h) => { pop.setHTML("<div class='ch-pop'><p class='where'>reading…</p></div>"); let html; try { html = await h.html(); } catch (err) { html = `<div class="ch-pop"><p class="where">This record's box could not be built (${esc(err.message)}).</p></div>`; } pop.setHTML(withLayerBar(html, h.id)); };
+  const show = async (h) => { pop.setHTML("<div class='ch-pop'><p class='where'>reading…</p></div>"); let html; try { html = await h.html(); } catch (err) { html = `<div class="ch-pop"><p class="where">This record's box could not be built (${esc(err.message)}).</p></div>`; } pop.setHTML(withLayerBar(html, h.id)); gFit(pop); };
   if (here.length === 1) { pop.addTo(GLOBE.map); show(here[0]); return; }
   here.sort((a, b) => ((a.rank || 0) - (b.rank || 0)) || (a.kind + a.name).localeCompare(b.kind + b.name));
-  pop.setHTML(listBox(here)).addTo(GLOBE.map);
+  pop.setHTML(listBox(here)).addTo(GLOBE.map); gFit(pop);
   pop.getElement().addEventListener("click", (ev) => { const a = ev.target.closest("a[data-i]"); if (!a) return; ev.preventDefault(); show(here[+a.dataset.i]); });
 }
 function globeMake() {
@@ -2866,8 +2820,7 @@ function globeMake() {
   const c = map.getCenter();
   GLOBE.map = new maplibregl.Map({ container: "globe", style: globeStyle(), center: [c.lng, c.lat], zoom: map.getZoom() <= 2 ? 1.7 : map.getZoom() - 1, minZoom: 0, maxZoom: 17, attributionControl: false, renderWorldCopies: false });
   GLOBE.map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
-  GLOBE.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-  GLOBE.map.on("style.load", () => { GLOBE.ready = true; globeSetBase(globeBase); });
+    GLOBE.map.on("style.load", () => { GLOBE.ready = true; globeSetBase(globeBase); });
   GLOBE.map.on("click", globeClick);
   GLOBE.map.on("zoomend", () => { if (ROWS.some((r) => r.labelOf && ON.has(r.id))) globeSoon(); });
   GLOBE.map.getCanvas().style.cursor = "pointer";
@@ -2893,6 +2846,8 @@ document.getElementById("worldbtn").addEventListener("click", () => {
   else map.flyTo(HOME.center, HOME.zoom, { duration: 0.8 });
 });
 document.getElementById("viewsw").addEventListener("click", (e) => { const v = e.target.dataset.v; if (v) setGlobe(v === "globe"); });
+document.getElementById("zin").addEventListener("click", () => { if (GLOBE.on && GLOBE.map) GLOBE.map.zoomIn(); else map.zoomIn(); });
+document.getElementById("zout").addEventListener("click", () => { if (GLOBE.on && GLOBE.map) GLOBE.map.zoomOut(); else map.zoomOut(); });
 document.getElementById("bm").addEventListener("click", (e) => { const b = e.target.dataset.b; if (b) globeSetBase(b); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && GLOBE.map) document.querySelectorAll(".maplibregl-popup").forEach((p) => p.remove()); });
 
@@ -2900,11 +2855,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && GLOBE.ma
 (() => {
   const side = document.getElementById("side"), grip = document.getElementById("grip"), btn = document.getElementById("pullbtn"), head = side.querySelector("header");
   const mobile = () => window.matchMedia("(max-width:760px)").matches;
-  const minH = () => head.offsetHeight + grip.offsetHeight + 2;
+  // rolled up, the panel keeps only its title: the line under it and the About button fold away
+  const minH = () => head.querySelector("h1").offsetHeight + 22 + grip.offsetHeight + 2;
   const maxH = () => (mobile() ? window.innerHeight - 60 : window.innerHeight - 20);
   let full = null;
-  const setH = (h) => { h = Math.max(minH(), Math.min(maxH(), h)); side.style.height = h + "px"; side.classList.toggle("rolled", h <= minH() + 4); btn.textContent = h <= minH() + 4 ? "Pull down" : "Pull up"; };
-  const toggle = () => { if (side.classList.contains("rolled")) { side.style.height = full || ""; side.classList.remove("rolled"); btn.textContent = "Pull up"; } else { full = side.style.height || ""; setH(0); } };
+  const setH = (h) => { h = Math.max(minH(), Math.min(maxH(), h)); side.style.height = h + "px"; side.classList.toggle("rolled", h <= minH() + 4); btn.textContent = h <= minH() + 4 ? "Pull down" : "Pull up"; setTimeout(placeBoxes, 260); };
+  const toggle = () => { if (side.classList.contains("rolled")) { side.style.height = full || ""; side.classList.remove("rolled"); btn.textContent = "Pull up"; } else { full = side.style.height || ""; side.classList.add("rolled"); setH(0); } setTimeout(placeBoxes, 260); };
   btn.addEventListener("click", toggle);
   let drag = null;
   grip.addEventListener("pointerdown", (e) => { drag = { y: e.clientY, h: side.offsetHeight, moved: false }; grip.setPointerCapture(e.pointerId); side.classList.add("dragging"); });
@@ -2913,6 +2869,180 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && GLOBE.ma
   grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
   window.addEventListener("resize", () => { if (side.style.height) setH(parseFloat(side.style.height)); });
 })();
+
+
+/* ---------- patterns behind the scenes, and reference essays: their own box at right (round of 19 December) ----------
+   Not layers: a pattern is opened from the box, colours the countries by their part in it, draws its documented
+   links and key places, and opens its writeup in a box low on the screen with the map moved into the space above.
+   Opening it again, or the box's ✕, closes it. An essay opens in the same box and leaves the map as it is. */
+const PAT_FILE = MAP_KIND === "viol" ? "hate_patterns.json" : "discrimination_patterns.json";
+const PAT = { D: null, cur: null, essay: null, open: "pat", layer: null };
+const PAT_PAL = () => [RAMP.plum[3], RAMP.teal[2], RAMP.taupe[1], RAMP.slate[2]];
+const PAT_LINE = () => (BASE === "night" || BASE === "jurassic" || BASE === "hell") ? "#e8cfc9" : "#4a1c22";
+function gcArc(a, b, n = 40) {
+  const r = Math.PI / 180, l1 = a[0] * r, p1 = a[1] * r, l2 = b[0] * r, p2 = b[1] * r;
+  const d = 2 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2)); if (!d) return [a, b];
+  const out = []; for (let i = 0; i <= n; i++) { const f = i / n, A1 = Math.sin((1 - f) * d) / Math.sin(d), B1 = Math.sin(f * d) / Math.sin(d);
+    const x = A1 * Math.cos(p1) * Math.cos(l1) + B1 * Math.cos(p2) * Math.cos(l2), y = A1 * Math.cos(p1) * Math.sin(l1) + B1 * Math.cos(p2) * Math.sin(l2), z = A1 * Math.sin(p1) + B1 * Math.sin(p2);
+    out.push([Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]); }
+  for (let i = 1; i < out.length; i++) { while (out[i][0] - out[i - 1][0] > 180) out[i][0] -= 360; while (out[i][0] - out[i - 1][0] < -180) out[i][0] += 360; }
+  return out;
+}
+const linkOrSrc = (u, t) => u ? A(u, t) : esc(t);
+const paras = (t) => String(t || "").split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join("");
+function patRoles(P) { return [...new Set((P.countries || []).map((c) => c.role))]; }
+function patWrite(P) {
+  const pal = PAT_PAL(), roles = patRoles(P), lc = PAT_LINE();
+  const sec = (t, h, open) => h ? `<details${open ? " open" : ""}><summary>${esc(t)}</summary>${h}</details>` : "";
+  const key = `<div class="pkey">${roles.map((r, i) => `<i style="background:${pal[i % 4]}"></i><span>${esc(r)}</span>`).join("")}` +
+    ((P.links || []).length ? `<i class="ln" style="--c:${lc}"></i><span>documented link (click a line for what it is)</span>` : "") +
+    ((P.places || []).length ? `<i class="dt" style="background:${lc}"></i><span>key place (click it for what happened there)</span>` : "") + `</div>`;
+  return `<h3>${esc(P.title)}</h3><p class="hook">${esc(P.hook || "")}</p>${key}<p class="where">The other layers are dimmed while this is open; close it with ✕ to bring them back.</p>${paras(P.summary)}` +
+    sec(`Country by country (${(P.countries || []).length})`, (P.countries || []).length ? `<ul>${P.countries.map((c) => `<li><b>${esc(BOUNDS_NAME[c.iso3] || c.iso3)}</b> · ${esc(c.role)}${c.note ? `: ${esc(c.note)}` : ""}</li>`).join("")}</ul>` : "") +
+    sec(`Timeline (${(P.timeline || []).length})`, (P.timeline || []).length ? tbl(["Year", "What happened"], P.timeline.map((t) => [esc(t.year), t.source_url ? `${esc(t.event)} ${A(t.source_url, "source")}` : esc(t.event)])) : "") +
+    sec(`Confirmed by (${(P.confirmed_by || []).length})`, (P.confirmed_by || []).length ? `<ul>${P.confirmed_by.map((c) => `<li>${linkOrSrc(c.url, c.title)}</li>`).join("")}</ul>` : "") +
+    sec(`One source's word only (${(P.claims_per_author || []).length})`, (P.claims_per_author || []).length ? `<ul>${P.claims_per_author.map((c) => `<li><b>${esc(c.author)}</b>${c.work ? `, ${esc(c.work)}` : ""}: ${esc(c.claim)}${c.status ? ` <span class="where">${esc(c.status)}</span>` : ""}</li>`).join("")}</ul>` : "") +
+    sec(`Not proven (${(P.uncertain || []).length})`, (P.uncertain || []).length ? `<ul>${P.uncertain.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : "") +
+    (P.made_from_layers ? `<p class="where">Counted from this map's own layers, not researched separately.</p>` : "");
+}
+function essayWrite(E) {
+  return `<h3>${esc(E.title)}</h3><p class="hook">${esc(E.kick || "")}</p><div class="ess">${E.html || ""}</div>` +
+    ((E.src || []).length ? `<details><summary>Sources (${E.src.length})</summary><ul>${E.src.map((x) => `<li>${linkOrSrc(x.u, x.t)}</li>`).join("")}</ul></details>` : "");
+}
+function patCountryBox(P, c) {
+  return `<div class="ch-pop"><h3>${esc(BOUNDS_NAME[c.iso3] || c.iso3)}</h3><div class="meta">${esc(P.title)} · ${esc(c.role)}</div><p>${esc(c.note || "")}</p><p><a href="#" data-patshow="1">Show the whole writeup</a></p></div>`;
+}
+function patAreasAt(lon, lat) {
+  const P = PAT.cur; if (!P) return [];
+  const iso = countryAt(lon, lat), c = iso && (P.countries || []).find((x) => x.iso3 === iso);
+  return c ? [{ id: null, name: BOUNDS_NAME[iso] || iso, kind: "Pattern: " + P.title, html: () => patCountryBox(P, c) }] : [];
+}
+function patDraw() {
+  if (PAT.layer) { map.removeLayer(PAT.layer); PAT.layer = null; }
+  const P = PAT.cur;
+  if (P) {
+    const pal = PAT_PAL(), roles = patRoles(P), lc = PAT_LINE(), by = {};
+    for (const c of P.countries || []) by[c.iso3] = pal[roles.indexOf(c.role) % 4];
+    const g = L.layerGroup();
+    L.geoJSON(BOUNDS, { filter: (f) => !!by[f.properties.iso3], interactive: false, pane: "patshade", style: (f) => ({ color: "#e8e4de", weight: 0.9, opacity: 0.7, fillColor: by[f.properties.iso3], fillOpacity: 0.82 }) }).addTo(g);
+    for (const l of P.links || []) { if (!l.a || !l.b) continue; const arc = gcArc(l.a, l.b);
+      const pop = `<div class="ch-pop"><h3>${esc(l.from)} \u2192 ${esc(l.to)}</h3><div class="meta">${esc(l.years || "")}</div><p>${esc(l.label || "")}</p>${l.source_url ? `<p>${A(l.source_url, "Source")}</p>` : ""}<p class="where">Part of: ${esc(P.title)}</p></div>`;
+      const shifts = [0]; if (arc.some(([x]) => x > 180)) shifts.push(-360); if (arc.some(([x]) => x < -180)) shifts.push(360);
+      for (const sh of shifts) L.polyline(arc.map(([x, y]) => [y, x + sh]), { color: lc, weight: 1.8, opacity: 0.9, dashArray: "5 4", bubblingMouseEvents: false }).bindPopup(pop, { maxWidth: 360 }).addTo(g); }
+    for (const p of P.places || []) { if (p.lat == null || p.lon == null) continue;
+      L.circleMarker([p.lat, p.lon], { radius: 5.5, color: lc === "#4a1c22" ? "#f3efe9" : "#141618", weight: 1.2, fillColor: lc, fillOpacity: 0.95, bubblingMouseEvents: false }).bindPopup(patPlaceHtml(P, p), { maxWidth: 360 }).addTo(g); }
+    PAT.layer = g.addTo(map);
+  }
+  document.getElementById("mapwrap").classList.toggle("patmode", !!P);
+  globeSoon();
+}
+const patPlaceHtml = (P, p) => `<div class="ch-pop"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.year || "")}</div><p>${esc(p.note || "")}</p>${p.source_url ? `<p>${A(p.source_url, "Source")}</p>` : ""}<p class="where">Part of: ${esc(P.title)}</p></div>`;
+function patGlobe(areas, pts) {
+  const P = PAT.cur; if (!P) return;
+  const pal = PAT_PAL(), roles = patRoles(P), lc = PAT_LINE(), shapeOf = {};
+  for (const f of BOUNDS.features) shapeOf[f.properties.iso3] = f.geometry;
+  for (const c of P.countries || []) if (shapeOf[c.iso3]) areas.push({ type: "Feature", geometry: shapeOf[c.iso3], properties: { c: pal[roles.indexOf(c.role) % 4], lc: "#e8e4de", o: 0.8 } });
+  for (const l of P.links || []) if (l.a && l.b) areas.push({ type: "Feature", geometry: { type: "LineString", coordinates: gcArc(l.a, l.b) }, properties: { c: lc, lc, o: 0 } });
+  for (const p of P.places || []) if (p.lat != null) pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { r: 5.5, c: lc, fo: 0.95, sc: lc === "#4a1c22" ? "#f3efe9" : "#141618", sw: 1.2 } });
+}
+function patPlaceAt(m, pt) {
+  const P = PAT.cur; if (!P) return null;
+  for (const p of P.places || []) { if (p.lat == null) continue; const q = globeOnScreen(m, p.lon, p.lat); if (q && Math.hypot(q.x - pt.x, q.y - pt.y) <= 10) return { lat: p.lat, lon: p.lon, html: patPlaceHtml(P, p) }; }
+  return null;
+}
+function patBounds(P) {
+  let w = 180, s = 90, e = -180, n = -90;
+  const add = (lon, lat) => { w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat); };
+  const isos = new Set((P.countries || []).map((c) => c.iso3));
+  for (const f of BOUNDS.features) if (isos.has(f.properties.iso3)) { const walk = (c) => { if (typeof c[0] === "number") add(c[0], c[1]); else c.forEach(walk); }; walk(f.geometry.coordinates); }
+  for (const p of P.places || []) if (p.lat != null) add(p.lon, p.lat);
+  if (e - w > 300) { w = -170; e = 190; }   // spread round the world: show it all
+  return w <= e ? [[Math.max(-60, s), w], [Math.min(78, n), e]] : null;
+}
+function patFit(P) {
+  const b = patBounds(P); if (!b) return;
+  const tl = padTL(), br = padBR();
+  if (GLOBE.on && GLOBE.map) {
+    const c = GLOBE.map.getContainer(), W = c.clientWidth, H = c.clientHeight;
+    let pl = tl.x, pr = br.x, pt = 70, pb = br.y + 10;
+    const kx = Math.min(1, (W - 160) / Math.max(1, pl + pr)), ky = Math.min(1, (H - 140) / Math.max(1, pt + pb));
+    pl *= kx; pr *= kx; pt *= ky; pb *= ky;
+    const padding = { top: pt, left: pl, right: pr, bottom: pb };
+    let cam = null; try { cam = GLOBE.map.cameraForBounds([[b[0][1], b[0][0]], [b[1][1], b[1][0]]], { padding, maxZoom: 4 }); } catch (err) { cam = null; }
+    // a pattern spread across the world: turn the globe to the middle of its countries at a whole-world zoom
+    if (!cam || cam.zoom < 1.3) { const cs = (P.countries || []).map((c) => { const f = BOUNDS.features.find((x) => x.properties.iso3 === c.iso3); if (!f) return null; let n = 0, X = 0, Y = 0, Z = 0; const walk = (q) => { if (typeof q[0] === "number") { const a = q[0] * Math.PI / 180, o = q[1] * Math.PI / 180; X += Math.cos(o) * Math.cos(a); Y += Math.cos(o) * Math.sin(a); Z += Math.sin(o); n++; } else q.forEach(walk); }; walk(f.geometry.coordinates); return n ? [X / n, Y / n, Z / n] : null; }).filter(Boolean);
+      const X = cs.reduce((a, v) => a + v[0], 0), Y = cs.reduce((a, v) => a + v[1], 0), Z = cs.reduce((a, v) => a + v[2], 0);
+      const lon = Math.atan2(Y, X) * 180 / Math.PI, lat = Math.max(-45, Math.min(55, Math.atan2(Z, Math.hypot(X, Y)) * 180 / Math.PI));
+      cam = { center: [lon, lat], zoom: 1.45 }; }
+    GLOBE.map.easeTo({ center: cam.center, zoom: Math.max(1.3, cam.zoom), padding, duration: 1200 });
+  }
+  else map.flyToBounds(b, { paddingTopLeft: [tl.x, 70], paddingBottomRight: [br.x, br.y + 10], maxZoom: 5, duration: 1.1 });
+}
+function showDet(kind, html) {
+  const el = document.getElementById("pdet");
+  document.getElementById("pdetk").textContent = kind;
+  const body = document.getElementById("pdetbody"); body.innerHTML = html; body.scrollTop = 0;
+  el.hidden = false;
+}
+function closeDet() {
+  document.getElementById("pdet").hidden = true;
+  const had = !!PAT.cur; PAT.cur = null; PAT.essay = null; patBuild();
+  if (had) patDraw();
+}
+async function patData() { if (!PAT.D) PAT.D = await dataFile(PAT_FILE); return PAT.D; }
+async function openPattern(id) {
+  const D = await patData(), P = (D.patterns || []).find((x) => x.id === id); if (!P) return;
+  if (PAT.cur && PAT.cur.id === id) return closeDet();
+  map.closePopup(); document.querySelectorAll(".maplibregl-popup").forEach((p) => p.remove());
+  PAT.cur = P; PAT.essay = null; PAT.open = "pat";
+  showDet("Pattern behind the scenes", patWrite(P)); patBuild(); patDraw();
+  setTimeout(() => patFit(P), 60);
+}
+async function openEssay(id) {
+  const D = await patData(), E = (D.essays || []).find((x) => x.id === id); if (!E) return;
+  if (PAT.essay && PAT.essay.id === id) return closeDet();
+  const had = !!PAT.cur; PAT.cur = null; PAT.essay = E; PAT.open = "essay";
+  showDet("Reference essay", essayWrite(E)); patBuild(); if (had) patDraw();
+}
+const PAT_INTRO = {
+  pat: MAP_KIND === "viol"
+    ? "The structures behind the violence rather than single events: who organises, inspires, funds, shelters and protects the people behind it, and what may grow next. Pick one to colour the countries by their part in it and draw its documented links; its writeup opens below. Click it again to close it."
+    : "The structures behind discrimination rather than single records: laws copied from country to country, policies that travelled, and the institutions that carried them. Pick one to colour the countries by their part in it and draw its documented links; its writeup opens below. Click it again to close it.",
+  essay: "Longer essays that each take one of the main criticisms made about discrimination and the law, gather the evidence for it from across this map's layers and sources, and give the reply usually made to it. The last sets out the case made against anti-discrimination law itself.",
+};
+function patBuild() {
+  const D = PAT.D, el = document.getElementById("pbox"); if (!D) return;
+  const secs = [["pat", "Patterns behind the scenes", D.patterns || []], ["essay", "Reference essays", D.essays || []]].filter((x) => x[2].length);
+  if (!secs.length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = secs.map(([k, t, list]) => { const open = PAT.open === k;
+    return `<div class="psec${open ? " open" : ""}" data-sec="${k}"><button type="button" class="phead" aria-expanded="${open}"><span class="ar">${open ? "\u25be" : "\u25b8"}</span>${esc(t)}<span class="kn">${list.length}</span></button>` +
+      `<div class="pbody"${open ? "" : " hidden"}><p class="pintro">${esc(PAT_INTRO[k])}</p>${list.map((x) => { const on = k === "pat" ? PAT.cur && PAT.cur.id === x.id : PAT.essay && PAT.essay.id === x.id;
+        return `<button type="button" class="pitem${on ? " on" : ""}" data-${k}="${esc(x.id)}" title="${on ? "Open now. Click to close it" : "Open it"}">${esc(x.title)}<small>${esc(x.hook || x.kick || "")}</small></button>`; }).join("")}</div></div>`; }).join("");
+  placeBoxes();
+}
+function placeBoxes() {
+  const tr = document.getElementById("tr"), pb = document.getElementById("pbox"), lg = document.getElementById("legendbox"); if (!tr || !pb) return;
+  const mobile = window.innerWidth <= 760, top = Math.round(tr.getBoundingClientRect().bottom + 8);
+  pb.style.top = mobile ? "" : top + "px";
+  if (!mobile && lg) { const free = window.innerHeight - top - 40; pb.style.maxHeight = Math.max(120, Math.round(free * 0.55)) + "px"; lg.style.maxHeight = Math.max(110, Math.round(free * 0.42)) + "px"; }
+  if (!mobile) { const sd = document.getElementById("side"), r = sd.getBoundingClientRect(), pd = document.getElementById("pdet");
+    pd.style.left = Math.round(r.right + 12) + "px"; pd.style.right = (window.innerWidth > 1100 ? Math.round(window.innerWidth - pb.getBoundingClientRect().left + 12) : 10) + "px"; }
+}
+window.addEventListener("resize", placeBoxes);
+document.addEventListener("click", (e) => {
+  const h = e.target.closest("#pbox .phead"); if (h) { const k = h.parentElement.dataset.sec; PAT.open = PAT.open === k ? "" : k; patBuild(); return; }
+  const p = e.target.closest("[data-pat]"); if (p) { e.preventDefault(); openPattern(p.dataset.pat); return; }
+  const s = e.target.closest("[data-essay]"); if (s) { e.preventDefault(); openEssay(s.dataset.essay); return; }
+  const w = e.target.closest("[data-patshow]"); if (w && PAT.cur) { e.preventDefault(); showDet("Pattern behind the scenes", patWrite(PAT.cur)); return; }
+});
+document.getElementById("pdetx").addEventListener("click", closeDet);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("pdet").hidden && INFO.hidden) closeDet(); });
+async function patInit() {
+  if (window.innerWidth <= 760) PAT.open = "";
+  try { await patData(); patBuild(); } catch (err) { /* no patterns file beside this map: the box stays hidden */ }
+  placeBoxes();
+}
 
 /* ---------- start ---------- */
 (async () => {
@@ -2926,6 +3056,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && GLOBE.ma
   document.querySelectorAll(".sg").forEach((w) => { const labs = [...w.querySelectorAll("label.row")]; w.hidden = labs.every((l) => l.hidden); const k = w.querySelector(".sgfold .kn"); if (k) k.textContent = String(labs.filter((l) => !l.hidden).length); });
   setGlobe(true);
   tick();
+  patInit();
 })();
 </script>
 </body>
