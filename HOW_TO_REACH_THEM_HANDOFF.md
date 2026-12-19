@@ -310,9 +310,21 @@ the City Assembly, so nothing is added).
 
 ### Completeness, this round
 
-The layer census (`completeness.py`) failed again: WDQS refused and
-QLever answered `429 Too Many Requests`. Seventh round running; run it
-from the MacBook and record rounds 35-40.
+The layer census (`completeness.py --quick`) answered on the second try,
+after the first run failed on QLever's `429`. It is not yet recorded in
+`tools/rounds.json`: run `--record 40` from the MacBook, where the
+county-tier count (refused here) also answers.
+
+| Layer | Units | Website | Email | Telephone | Street address | Lawmaking body |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Countries | 204 | 203 (100%) [84%] | 1 (0%) | 1 (0%) | 0 (0%) | 202 (99%) |
+| First-level divisions | 4,418 | 2,665 (60%) [56%] | 234 (5%) [5%] | 183 (4%) [4%] | 46 (1%) [1%] | 801 (18%) |
+| Municipalities | 183,316 | 109,639 (60%) [56%] | 66,714 (36%) [26%] | 46,195 (25%) [21%] | 77,975 (43%) [2%] | 2,115 (1%) |
+
+Each cell is what the page shows, Wikidata or the register record; a
+figure in brackets is Wikidata alone. The lawmaking-body column is
+Wikidata's and does not count the law's councils, which the table below
+does. Shards: 100,725 records across 16 sources, unchanged.
 
 New this round, `python3 -I tools/completeness.py --law`: the units of
 each rule class, and how many have a lawmaking body before and after the
