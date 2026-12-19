@@ -1,0 +1,1344 @@
+{
+ "round": "r49",
+ "rounds_covered": [
+  49,
+  50
+ ],
+ "batch": 8,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 10,
+ "leads": 11,
+ "countries": [
+  "Chile",
+  "Iraq",
+  "Pakistan",
+  "Papua New Guinea",
+  "Singapore",
+  "Yemen"
+ ],
+ "event_list": [
+  {
+   "event_key": "mapuche-williche-communities-from-the-pilmayken-territory-et-al-vs-statkraft",
+   "subtitle": "Statkraft’s hydroelectric projects in violation of Indigenous Peoples’ rights, including the right to FPIC, in Chile",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2023,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "mapuche-williche-communities-from-the-pilmayken-territory-et-al-vs-statkraft"
+   ],
+   "respondents": [
+    "Statkraft AS"
+   ],
+   "contact_points": [
+    "NCP Norway"
+   ],
+   "statuses": [
+    "Under review"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "mapuche-williche-communities-from-the-pilmayken-territory-et-al-vs-statkraft",
+     "url": "https://oecdwatch.org/complaint/mapuche-williche-communities-from-the-pilmayken-territory-et-al-vs-statkraft/",
+     "title": "Mapuche Williche communities from the Pilmayken territory et al. vs. Statkraft",
+     "subtitle": "Statkraft’s hydroelectric projects in violation of Indigenous Peoples’ rights, including the right to FPIC, in Chile",
+     "filed": "14 September 2023",
+     "countries": [
+      "Chile"
+     ],
+     "status": "Under review",
+     "sector": "Energy",
+     "ncp": "NCP Norway",
+     "allegations": "On 14 September 2023, three Indigenous Peoples’ groups, the Mapuche-Williche communities from the Pilmayken territory, represented by their autonomous organisation Aylla Rewe of the Ngen Mapu Kintuantü; ancestral authorities, the machi Millaray Huichalaf, spiritual authority of the Mapuche people; and the council of lonkos, representing more than 150 affected Indigenous communities, filed a complaint against Statkraft AS to the Norwegian NCP. This is the first complaint filed by indigenous communities in the Americas against a Norwegian company under the 2023 OECD Guidelines for Multinational Enterprises on Responsible Business Conduct. The communities represent thousands of Indigenous people who ancestrally inhabit and use the Pilmayken territory. The complainants are assisted by Colectivo de Acción por la Justicia Social (CAJE) and the Mexican human rights organisation ProDESC.\nAccording to the complainants, in 2009 Statkraft sought authorisation for hydropower projects without the indigenous communities being consulted and involved in the projects’ environmental, social, and cultural impact assessments. In 2015, Statkraft acquired the assets of a Chilean company and three hydroelectric projects on the Pilmaiquén River: Rucatayo, Osorno, and Los Lagos. However, the complainants argue that Statkraft failed to conduct adequate human rights due diligence on the acquisition and has continued to advance the projects without conducting due diligence in line with the OECD Guidelines. These projects have violated indigenous peoples’ rights to free, prior, and informed consent (FPIC), territory, cultural identity, and their human rights.\nThe complainants argue that, since 2011, when Indigenous Peoples started resisting the projects, Statkraft has refused to recognise the existence, territory, and ancestral practices of the Mapuche-Williche communities in the Pilmayken, as well as the cultural impacts of its activities and the right to FPIC. The company has also allegedly used its influence to advance the projects, such that the use by the Chilean government of force and criminalisation of community leaders, indigenous peoples, and defenders has been constant in order to guarantee the investments.\nStatkraft has also allegedly failed to provide sufficient information to the communities about the development of its projects. While the company has reportedly withdrawn from the Osorno project, the communities have no confirmation of the withdrawal of the relevant permits and authorisations.\nThe complainants call on Statkraft to recognise their rights as Indigenous Peoples and to prevent the continuation of activities that do not align with the OECD Guidelines. They call on Statkraft to generate mechanisms for genuine dialogue and participation, to use its influence to stop community division and the criminalisation and violence against Indigenous Peoples, and through due diligence to reconsider its investment in the Mapuche-Williche territory.",
+     "outcome": "On 19 September 2024, NCP Norway published its initial assessment, in which the NCP partially accepted the complaint. The accepted issues concern due diligence, meaningful stakeholder engagement, and the assessment of environmental impacts and disclosure.\nOn 20 August 2025, the NCP announced that mediation between the parties would soon commence in Geneva, facilitated by a mediation team appointed by the NCP in consultation with the parties. As part of the preparatory process, a delegation from the NCP, supported by the Chilean NCP, visited Chile in January 2025, meeting with both parties and other local groups in the affected areas.\nOn 26 August 2025, the NCP announced that the conditions for a constructive dialogue are currently not in place, and consequently the mediation would be postponed. The NCP stated: “In recent weeks, serious incidents have affected local communities. NCP Norway wishes to convey its heartfelt condolences to the families, friends and broader communities grieving the tragic accident on the Pilmaiquén river last week in which the lives of two persons were lost.” The NCP will discuss possible next steps with both parties in due course.",
+     "defendant": "Statkraft AS",
+     "company_in_violation": "Statkraft AS",
+     "other_companies": [
+      "Statkraft Chile Inversiones Eléctricas"
+     ],
+     "complainants": [
+      "Mapuche-Williche communities from the Pilmayken territory, represented by their autonomous organisation Aylla Rewe of the Ngen Mapu Kintuantü",
+      "The council of lonkos, representing more than 150 affected indigenous communities from the Pilmayken territory",
+      "The machi Millaray Huichalaf, spiritual authority of the Mapuche people"
+     ],
+     "affected": [
+      "Indigenous",
+      "Other NCP's where the complaint was filed",
+      "NCP Chile"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "detention",
+      "indigenous",
+      "water"
+     ],
+     "severe_flags": [
+      "detention"
+     ],
+     "year_filed": 2023,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 9,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 19 September 2024, NCP Norway published its initial assessment, in which the NCP partially accepted the complaint."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "The accepted issues concern due diligence, meaningful stakeholder engagement, and the assessment of environmental impacts and disclosure."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 20 August 2025, the NCP announced that mediation between the parties would soon commence in Geneva, facilitated by a mediation team appointed by the NCP in consultation with the parties."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "As part of the preparatory process, a delegation from the NCP, supported by the Chilean NCP, visited Chile in January 2025, meeting with both parties and other local groups in the affected areas."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 26 August 2025, the NCP announced that the conditions for a constructive dialogue are currently not in place, and consequently the mediation would be postponed."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated: “In recent weeks, serious incidents have affected local communities."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 14 September 2023, three Indigenous Peoples’ groups, the Mapuche-Williche communities from the Pilmayken territory, represented by their autonomous organisation Aylla Rewe of the Ngen Mapu Kintuantü; ancestral authorities, the machi Millaray Huichalaf, spiritual authority of the Mapuche people; and the council of lonkos, representing more than 150 affected Indigenous communities, filed a complaint against Statkraft AS to the Norwegian NCP."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The company has also allegedly used its influence to advance the projects, such that the use by the Chilean government of force and criminalisation of community leaders, indigenous peoples, and defenders has been constant in order to guarantee the investments."
+      },
+      {
+       "i": 13,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "They call on Statkraft to generate mechanisms for genuine dialogue and participation, to use its influence to stop community division and the criminalisation and violence against Indigenous Peoples, and through due diligence to reconsider its investment in the Mapuche-Williche territory."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "group-of-neighbours-of-villa-estadio-vs-minera-candelaria",
+   "subtitle": "Minera Candelaria’s mining activities in Tierra Amarilla, Chile",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2019,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "group-of-neighbours-of-villa-estadio-vs-minera-candelaria"
+   ],
+   "respondents": [
+    "Minera Candelaria"
+   ],
+   "contact_points": [
+    "NCP Chile"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "group-of-neighbours-of-villa-estadio-vs-minera-candelaria",
+     "url": "https://oecdwatch.org/complaint/group-of-neighbours-of-villa-estadio-vs-minera-candelaria/",
+     "title": "Group of neighbours of Villa Estadio vs. Minera Candelaria",
+     "subtitle": "Minera Candelaria’s mining activities in Tierra Amarilla, Chile",
+     "filed": "12 June 2019",
+     "countries": [
+      "Chile"
+     ],
+     "status": "No resolution",
+     "sector": "Mining",
+     "ncp": "NCP Chile",
+     "allegations": "On 12 June 2019, a group of 26 neighbours of Villa Estadio, a district in Tierra Amarilla Communie in Chile, filed a complaint against Minera Candelaria, a mining company, which is 80% owned by Canadian-based metal mining company Lundin Mining and 20% owned by Sumitomo.\nThe complaint alleges that the company’s operations had failed to observe the General Policies, Human Rights, and Environment Chapters of the Guidelines. Specifically, the complainants allege that the company’s operations have caused continuous blasting in close proximity to their residences, persistent pollution resulting from the activities conducted, an increase in truck road traffic, and an ongoing accumulation of waste generated throughout the operations. According to the complainants, the company’s activities have specifically generated insecurity among elders and children, created damage to dwellings, and dumped waste in areas affecting group of neighbours and school children.\nThe complainants are seeking the NCP’s good offices to resolve the issues between the community and company. The complainants specifically request for the company to build permanent and sustainable solutions to the issues affecting the community through a participatory, public, and regulated process that ensures transparency and soundness.",
+     "outcome": "In its October 2020 initial assessment, NCP Chile considered that the issues merited further examination. The NCP offered its good offices to the parties involved, which was accepted by complainants. According to the NCP, after extending the deadline twice, the company did not accept the offer of good offices, but instead proposed an improved, comprehensive Work Plan for community stakeholders with a specific focus on Villa Estadio area. This included:\nRound tables with Villa Estadio area residents\nParticipation of Villa Estadio residents in vibration monitoring campaigns\nMonthly meetings with residents and community leaders\nThe company maintaining relationship with community leaders and door-to-door approach to neighbours\nImproved communication to provide ongoing information about CMMC operations and activities.\nOn 18 August 2022, the NCP issued a final statement, in which the NCP concluded good offices between the parties without reaching agreement. In the final statement, the NCP made recommendations to the complainant and the company to maintain open and good faith communication in dialogue. The NCP recommended the enterprise to:\nPromote responsible business conduct aligned with the OECD Guidelines\nStrengthen the implementation of risk-based due diligence processes in managing the company\nMake the greatest efforts possible to prevent its operations, activities, products or services generating or contributing to generate a negative impact\nExerting its influence in regards to due diligence so that its business partners, including suppliers and subcontractors\nCreate meaningful stakeholder engagement\nThe NCP followed up with the parties 12 months after issuing its final statement. The NCP determined that the recommendations had been followed and closed the procedure.",
+     "defendant": "Minera Candelaria",
+     "company_in_violation": "Minera Candelaria",
+     "other_companies": [
+      "Lundin Mining Corporation",
+      "Sumitomo Corporation Group"
+     ],
+     "complainants": [
+      "Group of 26 neighbours at Villa Estadio, Tierra Amarilla, Chile"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "18 August 2022",
+     "harm_flags": [
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2019,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "In its October 2020 initial assessment, NCP Chile considered that the issues merited further examination."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP offered its good offices to the parties involved, which was accepted by complainants."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "According to the NCP, after extending the deadline twice, the company did not accept the offer of good offices, but instead proposed an improved, comprehensive Work Plan for community stakeholders with a specific focus on Villa Estadio area."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 18 August 2022, the NCP issued a final statement, in which the NCP concluded good offices between the parties without reaching agreement."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In the final statement, the NCP made recommendations to the complainant and the company to maintain open and good faith communication in dialogue."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP recommended the enterprise to: Promote responsible business conduct aligned with the OECD Guidelines Strengthen the implementation of risk-based due diligence processes in managing the company Make the greatest efforts possible to prevent its operations, activities, products or services generating or contributing to generate a negative impact Exerting its influence in regards to due diligence so that its business partners, including suppliers and subcontractors Create meaningful stakeholder engagement The NCP followed up with the parties 12 months after issuing its final statement."
+      },
+      {
+       "i": 7,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP determined that the recommendations had been followed and closed the procedure."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 12 June 2019, a group of 26 neighbours of Villa Estadio, a district in Tierra Amarilla Communie in Chile, filed a complaint against Minera Candelaria, a mining company, which is 80% owned by Canadian-based metal mining company Lundin Mining and 20% owned by Sumitomo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "chilean-community-members-vs-yamana-gold",
+   "subtitle": "Yamana Gold’s environmental and human rights impacts at the Pedro Valencia mine, Chile",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2022,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "chilean-community-members-vs-yamana-gold"
+   ],
+   "respondents": [
+    "Yamana Gold"
+   ],
+   "contact_points": [
+    "NCP Canada"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "chilean-community-members-vs-yamana-gold",
+     "url": "https://oecdwatch.org/complaint/chilean-community-members-vs-yamana-gold/",
+     "title": "Chilean community members vs. Yamana Gold",
+     "subtitle": "Yamana Gold’s environmental and human rights impacts at the Pedro Valencia mine, Chile",
+     "filed": "24 February 2022",
+     "countries": [
+      "Chile"
+     ],
+     "status": "Rejected",
+     "sector": "Mining",
+     "ncp": "NCP Canada",
+     "allegations": "On 24 February 2022, members from the El Asiento, Talami, and Villa Alhué communities in Chile, represented by law firm Justicia y Reparación, filed a complaint against Canadian company Yamana Gold at NCP Canada. The complaint concerns the operations of the company’s Chilean subsidiary Minera Florida.\nThe complainants allege environmental damage at Minera Florida’s Pedro Valencia mine. The company allegedly breached an existing environmental permit, negatively impacting water and air quality standards and causing loss of vegetation. The negative environmental impacts have also affected the human rights of the community members.\nThe complainants sought the NCP’s assistance to resolve the issues.",
+     "outcome": "On 25 October 2022, NCP Canada published its initial assessment, in which it rejected the complaint.\nThe NCP considered the environmental concerns raised in the complaint to be material and substantiated, but not the human rights issues. The NCP decided that consideration of the issues would not contribute to the purposes and effectiveness of the Guidelines because the complainant had not yet undertaken a dialogue with Minera Florida. The offer of good offices was considered to be premature.\nThe NCP recommended for the parties to engage in dialogue through the company’s grievance mechanism, with the presence of the NCP as an observer. The complainants had previously expressed a lack of trust in the company’s grievance mechanism. The NCP stated that if the parties could not reach a common understanding of the issue or, if the complainant was dissatisfied with the functioning of the company’s grievance mechanism, the NCP “remains open” to reconsidering the case. The NCP will actively follow-up on the case.\nOn 24 October 2023, the NCP published its follow-up statement. The NCP participated as an observer in three meetings between the parties in October, November, and December 2022, following which the NCP reiterated its recommendation for them to engage in dialogue to clarify the issues, including for the complainant to provide evidence of the alleged impacts and for the company to explain how its due diligence and compliance policies are implemented, given the then long-standing non-compliance situation. The NCP did not observe an agreement between the parties and was not contacted about observing further dialogue sessions.\nThe NCP’s follow-up statement also recounted that in March 2023, Yamana Gold was acquired by Pan-American Silver Corporation, also a Canadian company, and as a result, MFL became a wholly-owned subsidiary of Pan-American Silver. The NCP attempted to follow up with the complainants in April and May 2023, but did not receive a response to its outreach. Pan-American Silver did respond to the NCP’s outreach and, among other things, the company noted that MFL was in the midst of renewing environmental permits for the mine operation, and that it was undertaking community consultations and due diligence as part of that process, including with respect to the risks of adverse environmental impacts. The NCP concluded: “The NCP welcomes Pan-American Silver’s update on due diligence activities being undertaken at MFL’s operations, and encourages the enterprise to continue conducting due diligence in line with the OECD Guidelines, including to address the risk of overflows from waste rock storage facilities. The NCP also encourages the enterprise to remain engaged with local communities through meaningful stakeholder consultations, and to communicate proactively with them about due diligence processes and implementation.” The NCP concluded the follow-up process.",
+     "defendant": "Yamana Gold",
+     "company_in_violation": "Yamana Gold",
+     "other_companies": [
+      "Minera Florida"
+     ],
+     "complainants": [
+      "Members of El Asiento, Talami, and Villa Alhué communities in Chile"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP Chile"
+     ],
+     "concluded": "25 October 2022",
+     "harm_flags": [
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 7,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 25 October 2022, NCP Canada published its initial assessment, in which it rejected the complaint."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP considered the environmental concerns raised in the complaint to be material and substantiated, but not the human rights issues."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP decided that consideration of the issues would not contribute to the purposes and effectiveness of the Guidelines because the complainant had not yet undertaken a dialogue with Minera Florida."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP recommended for the parties to engage in dialogue through the company’s grievance mechanism, with the presence of the NCP as an observer."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated that if the parties could not reach a common understanding of the issue or, if the complainant was dissatisfied with the functioning of the company’s grievance mechanism, the NCP “remains open” to reconsidering the case."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 October 2023, the NCP published its follow-up statement."
+      },
+      {
+       "i": 9,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP participated as an observer in three meetings between the parties in October, November, and December 2022, following which the NCP reiterated its recommendation for them to engage in dialogue to clarify the issues, including for the complainant to provide evidence of the alleged impacts and for the company to explain how its due diligence and compliance policies are implemented, given the then long-standing non-compliance situation."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP did not observe an agreement between the parties and was not contacted about observing further dialogue sessions."
+      },
+      {
+       "i": 11,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP’s follow-up statement also recounted that in March 2023, Yamana Gold was acquired by Pan-American Silver Corporation, also a Canadian company, and as a result, MFL became a wholly-owned subsidiary of Pan-American Silver."
+      },
+      {
+       "i": 12,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP attempted to follow up with the complainants in April and May 2023, but did not receive a response to its outreach."
+      },
+      {
+       "i": 13,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Pan-American Silver did respond to the NCP’s outreach and, among other things, the company noted that MFL was in the midst of renewing environmental permits for the mine operation, and that it was undertaking community consultations and due diligence as part of that process, including with respect to the risks of adverse environmental impacts."
+      },
+      {
+       "i": 14,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP concluded: “The NCP welcomes Pan-American Silver’s update on due diligence activities being undertaken at MFL’s operations, and encourages the enterprise to continue conducting due diligence in line with the OECD Guidelines, including to address the risk of overflows from waste rock storage facilities."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP also encourages the enterprise to remain engaged with local communities through meaningful stakeholder consultations, and to communicate proactively with them about due diligence processes and implementation.” The NCP concluded the follow-up process."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 February 2022, members from the El Asiento, Talami, and Villa Alhué communities in Chile, represented by law firm Justicia y Reparación, filed a complaint against Canadian company Yamana Gold at NCP Canada."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns the operations of the company’s Chilean subsidiary Minera Florida."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "foe-netherlands-vs-nutreco",
+   "subtitle": "Nutreco/Marine Harvest’s salmon farming in Chile",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2002,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "foe-netherlands-vs-nutreco"
+   ],
+   "respondents": [
+    "Marine Harvest"
+   ],
+   "contact_points": [
+    "NCP Chile"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "foe-netherlands-vs-nutreco",
+     "url": "https://oecdwatch.org/complaint/foe-netherlands-vs-nutreco/",
+     "title": "FoE Netherlands vs. Nutreco",
+     "subtitle": "Nutreco/Marine Harvest’s salmon farming in Chile",
+     "filed": "22 August 2002",
+     "countries": [
+      "Chile"
+     ],
+     "status": "No resolution",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP Chile",
+     "allegations": "Nutreco’s subsidiary, Marine Harvest, is accused of harming the environment.  The company avoids adopting measures that could prevent or limit damage from its salmon farming. In addition, Marine Harvest does not respect the five-mile zone.  The company does environmental impact studies, not environmental assessments. There is no contact with stakeholders, free choice to join a union is not guaranteed and circumstances for workers appear not to be optimal.",
+     "outcome": "The Dutch NCP referred the case to the Chilean NCP, which the complainants protested.\nIn October 2003, the Chilean NCP issued a report that included recommendations and a proposal for dialogue. Among the recommendations were recognition of the rights of workers to join a trade union, collective bargaining and other core labour rights. The NCP also recommended that standards should progressively be brought into line with those found in the Netherlands.",
+     "defendant": "Nutreco Holding N.V",
+     "company_in_violation": "Marine Harvest",
+     "other_companies": [],
+     "complainants": [
+      "Centro Ecocéanos",
+      "Milieudefensie Friends of the Earth Netherlands"
+     ],
+     "affected": [
+      "Communities",
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP Netherlands"
+     ],
+     "concluded": "15 October 2003",
+     "harm_flags": [
+      "labour",
+      "livelihood"
+     ],
+     "severe_flags": [],
+     "year_filed": 2002,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "In October 2003, the Chilean NCP issued a report that included recommendations and a proposal for dialogue."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also recommended that standards should progressively be brought into line with those found in the Netherlands."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Nutreco’s subsidiary, Marine Harvest, is accused of harming the environment."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "There is no contact with stakeholders, free choice to join a union is not guaranteed and circumstances for workers appear not to be optimal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "chilean-indigenous-community-vs-anonymous-foreign-mining-company",
+   "subtitle": "Mining company’s lack of good faith engagement with Indigenous community",
+   "countries": [
+    "Chile"
+   ],
+   "year_filed": 2021,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "chilean-indigenous-community-vs-anonymous-foreign-mining-company"
+   ],
+   "respondents": [
+    "Anonymous foreign mining company (not Chilean)"
+   ],
+   "contact_points": [
+    "NCP Chile"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "chilean-indigenous-community-vs-anonymous-foreign-mining-company",
+     "url": "https://oecdwatch.org/complaint/chilean-indigenous-community-vs-anonymous-foreign-mining-company/",
+     "title": "Chilean Indigenous community vs. anonymous foreign mining company",
+     "subtitle": "Mining company’s lack of good faith engagement with Indigenous community",
+     "filed": "3 February 2021",
+     "countries": [
+      "Chile"
+     ],
+     "status": "Withdrawn",
+     "sector": "Mining",
+     "ncp": "NCP Chile",
+     "allegations": "On 3 February 2021, a Chilean Indigenous community filed a complaint to the Chilean NCP against an anonymous foreign mining company. The complainants alleged that the company had not met various expectations in the OECD Guidelines, including in relation to the Human Rights and Environment chapters, by failing to engage in good faith with the community regarding its extraction projects.\nAccording to the complainants, the company approached the community with the objective of obtaining a social license to carry out extractive projects in their ancestral territories (to obtain an Environmental Impact Assessment (EIA)), making commitments that they allegedly repudiated after withdrawing from the EIA process. Additionally, the complainants allege that the company violated equal conditions in formalising a socio-environmental agreement between the company and the community.\nThe complainants seek for the company to: (1) recognise the community’s role as an impacted stakeholder in generating the company’s revenues; (2) return to respecting the principles it allegedly violated during the community relations process, namely good faith, reciprocity, and transparency; (3) fulfil its commitment to sign the pending socio-environmental agreement based on the company’s responsibility to respect human rights; and (4) respond to the community’s counter-proposal for the closure phase agreement.",
+     "outcome": "On 28 April 2021, prior to the NCP’s completion of its initial assessment, the complainants informed the NCP of their request to withdraw from the process due to reaching an agreement with the company outside of the NCP process.\nOn 27 July 2023, the NCP published its final statement, officially rejecting the complaint, but noting the complainants withdrew from the complaint process. The NCP recommended that the company implement responsible business conduct standards and risk-based due diligence in accordance with the Guidelines and encourage its business partners to do the same, and promote meaningful engagement with stakeholders. The final statement ended the NCP process.\nNote: OECD Watch’s database records this complaint as ‘withdrawn’ despite the NCP’s official decision to reject/not accept the case. The complaint was withdrawn by the complainants on the basis that an agreement was reached with the company outside of the official NCP process.",
+     "defendant": "Anonymous foreign mining company (not Chilean)",
+     "company_in_violation": "Anonymous foreign mining company (not Chilean)",
+     "other_companies": [],
+     "complainants": [
+      "Chilean Indigenous community"
+     ],
+     "affected": [
+      "Indigenous"
+     ],
+     "concluded": "27 July 2023",
+     "harm_flags": [
+      "indigenous"
+     ],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 28 April 2021, prior to the NCP’s completion of its initial assessment, the complainants informed the NCP of their request to withdraw from the process due to reaching an agreement with the company outside of the NCP process."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 27 July 2023, the NCP published its final statement, officially rejecting the complaint, but noting the complainants withdrew from the complaint process."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP recommended that the company implement responsible business conduct standards and risk-based due diligence in accordance with the Guidelines and encourage its business partners to do the same, and promote meaningful engagement with stakeholders."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Note: OECD Watch’s database records this complaint as ‘withdrawn’ despite the NCP’s official decision to reject/not accept the case."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 3 February 2021, a Chilean Indigenous community filed a complaint to the Chilean NCP against an anonymous foreign mining company."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants seek for the company to: (1) recognise the community’s role as an impacted stakeholder in generating the company’s revenues; (2) return to respecting the principles it allegedly violated during the community relations process, namely good faith, reciprocity, and transparency; (3) fulfil its commitment to sign the pending socio-environmental agreement based on the company’s responsibility to respect human rights; and (4) respond to the community’s counter-proposal for the closure phase agreement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "labour-behind-the-label-et-al-vs-amazon-com-inc",
+   "subtitle": "Forced labour in Pakistani factories linked to Amazon via third-party sellers",
+   "countries": [
+    "Pakistan"
+   ],
+   "year_filed": 2025,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "labour-behind-the-label-et-al-vs-amazon-com-inc"
+   ],
+   "respondents": [
+    "Amazon.com, Inc."
+   ],
+   "contact_points": [
+    "NCP United Kingdom"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "labour-behind-the-label-et-al-vs-amazon-com-inc",
+     "url": "https://oecdwatch.org/complaint/labour-behind-the-label-et-al-vs-amazon-com-inc/",
+     "title": "Labour Behind the Label et al. vs. Amazon.com, Inc.",
+     "subtitle": "Forced labour in Pakistani factories linked to Amazon via third-party sellers",
+     "filed": "25 November 2025",
+     "countries": [
+      "Pakistan"
+     ],
+     "status": "Filed",
+     "sector": "Garment & Textile",
+     "ncp": "NCP United Kingdom",
+     "allegations": "On 25 November 2025, Labour Behind the Lavel, Labour Education Foundation Pakistan, and Pakistan Institute for Labour Education and Research filed a complaint against Amazon.com, Inc. to the UK NCP. The complaint alleges failures by Amazon to conduct due diligence on its UK-registered third-party fashion seller supply chains, resulting in harms under Chapters IV (Human Rights) and V (Employment and Industrial Relations) of the OECD Guidelines, including forced labour, to Pakistani workers in supplier factories linked to products sold via its marketplace.\nThe complaint is submitted to the UK NCP due to Amazon’s significant presence in the UK online retail market and its role as a key enabler of business relationships that give rise to the issues raised. According to the complainants\nAmazon.co.uk\nis the UK’s leading e-retail destination, and Amazon’s relevant third-party sellers are based in the UK and rely on the platform’s infrastructure to sell products directly to consumers. Amazon plays a critical enabling and intermediary role, facilitating sales and exerting significant influence over the conditions under which sellers conduct their business, including terms of participation, visibility, pricing structures, and fulfilment logistics. Accordingly, Amazon should carry out due diligence on these suppliers and exercise its leverage to address any harms arising.\nThe complainants are calling on Amazon to ensure remedy for the specific violations of workers rights detailed in the complaint, and to strengthen its due diligence requirements over all third-party seller supply chains.",
+     "outcome": "",
+     "defendant": "Amazon.com, Inc.",
+     "company_in_violation": "Amazon.com, Inc.",
+     "other_companies": [
+      "Amazon UK Services Ltd",
+      "Amazon EU SARL – UK Branch"
+     ],
+     "complainants": [
+      "Labour Behind the Label",
+      "Labour Education Foundation Pakistan",
+      "Pakistan Institute for Labour Education and Research"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2025,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 25 November 2025, Labour Behind the Lavel, Labour Education Foundation Pakistan, and Pakistan Institute for Labour Education and Research filed a complaint against Amazon.com, Inc. to the UK NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges failures by Amazon to conduct due diligence on its UK-registered third-party fashion seller supply chains, resulting in harms under Chapters IV (Human Rights) and V (Employment and Industrial Relations) of the OECD Guidelines, including forced labour, to Pakistani workers in supplier factories linked to products sold via its marketplace."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Accordingly, Amazon should carry out due diligence on these suppliers and exercise its leverage to address any harms arising."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants are calling on Amazon to ensure remedy for the specific violations of workers rights detailed in the complaint, and to strengthen its due diligence requirements over all third-party seller supply chains."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ecdhr-et-al-vs-boeing-lockheed-martin",
+   "subtitle": "Boeing & Lockheed Martin’s products in Yemen",
+   "countries": [
+    "Yemen"
+   ],
+   "year_filed": 2016,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ecdhr-et-al-vs-boeing-lockheed-martin"
+   ],
+   "respondents": [
+    "The Boeing Company"
+   ],
+   "contact_points": [
+    "NCP United States of America"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ecdhr-et-al-vs-boeing-lockheed-martin",
+     "url": "https://oecdwatch.org/complaint/ecdhr-et-al-vs-boeing-lockheed-martin/",
+     "title": "ECDHR et al vs Boeing & Lockheed Martin",
+     "subtitle": "Boeing & Lockheed Martin’s products in Yemen",
+     "filed": "23 June 2016",
+     "countries": [
+      "Yemen"
+     ],
+     "status": "Rejected",
+     "sector": "Security & Defense",
+     "ncp": "NCP United States of America",
+     "allegations": "On 23 June 2016, the European Centre for Democracy and Human Rights, Defenders for Medical Impartiality, and the Arabian Rights Watch Association filed a complaint with the US NCP against the Boeing Company and Lockheed Martin Corporation for their alleged breaches of the OECD Guidelines.  The companies products were alleged to have contributed to human rights violations in Yemen through their use by the government of Saudi Arabia between March 2015 and June 2016.\nThe complainants stated that the companies did not have a relevant human rights policy, did not carry out human rights due diligence in the sale of their products and failed to take appropriate steps to ensure that their products did not cause or contribute to human rights abuses.  As such, the complainants requested that the US NCP help identify whether the companies caused or contributed to adverse human rights impacts, make recommendations to the companies to uphold the Guidelines and for the companies to publish a human rights policy that includes human rights due diligence.\nAfter speaking with the parties involved in the compliant and consulting with relevant US government experts, the US NCP decided to not offer mediation, noting that the specific instance concerned the conduct of particular States [specifically Saudi Arabia and the United States], and would have entailed an examination of state conduct, which would not serve to advance the Guidelines.  The US NCP stated that the compliant was intertwined with the practices of Saudi Arabia and the United States, as arms sales must meet criteria outlined in the Conventional Arms Transfer (CAT) policy through the FMS program and Direct Commercial Sales (DCS), which NCPs are not designed to assess.\nThe US NCP issued a Final Statement on 18 November 2016 with no determination as to whether the Guidelines were violated.  However, the US NCP did offer several recommendations including:\nPer the Guidelines, companies in every sector should carry out human rights due diligence and avoid causing or contributing to adverse human rights impacts.\nCompanies should consider incorporating the Guidelines in to their existing public human rights commitments.  The Guidelines recommend that enterprises express their commitment to respect human rights through a statement of policy that is approved at the most senior level of an enterprise and is publicly available.\nThe US government regularly engages with civil society and other stakeholders regarding any concerns with US policy, including on the issues raised in the Specific Instance, and is available to discuss the issues further with the submitters.",
+     "outcome": "No mediation was offered, but the US NCP issued a Final Statement on 18 November 2016 with several general recommendations offered.",
+     "defendant": "Boeing Company",
+     "company_in_violation": "The Boeing Company",
+     "other_companies": [
+      "Lockheed Martin Corporation"
+     ],
+     "complainants": [
+      "Arabian Rights Watch Association",
+      "Defenders for Medical Impartiality",
+      "European Centre for Democracy and Human Rights"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "18 November 2016",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2016,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "No mediation was offered, but the US NCP issued a Final Statement on 18 November 2016 with several general recommendations offered."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 23 June 2016, the European Centre for Democracy and Human Rights, Defenders for Medical Impartiality, and the Arabian Rights Watch Association filed a complaint with the US NCP against the Boeing Company and Lockheed Martin Corporation for their alleged breaches of the OECD Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The companies products were alleged to have contributed to human rights violations in Yemen through their use by the government of Saudi Arabia between March 2015 and June 2016."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "As such, the complainants requested that the US NCP help identify whether the companies caused or contributed to adverse human rights impacts, make recommendations to the companies to uphold the Guidelines and for the companies to publish a human rights policy that includes human rights due diligence."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The US NCP stated that the compliant was intertwined with the practices of Saudi Arabia and the United States, as arms sales must meet criteria outlined in the Conventional Arms Transfer (CAT) policy through the FMS program and Direct Commercial Sales (DCS), which NCPs are not designed to assess."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "The US NCP issued a Final Statement on 18 November 2016 with no determination as to whether the Guidelines were violated."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "However, the US NCP did offer several recommendations including: Per the Guidelines, companies in every sector should carry out human rights due diligence and avoid causing or contributing to adverse human rights impacts."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The US government regularly engages with civil society and other stakeholders regarding any concerns with US policy, including on the issues raised in the Specific Instance, and is available to discuss the issues further with the submitters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:home-vs-panasonic-asia-pacific-pte-ltd",
+   "subtitle": "Abuse of migrant Chinese workers at Panasonic plant in Singa",
+   "countries": [
+    "Singapore"
+   ],
+   "year_filed": 2012,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "home-vs-panasonic-asia-pacific-pte-ltd",
+    "home-vs-panasonic-corporation"
+   ],
+   "respondents": [
+    "Panasonic Asia Pacific Pte Ltd",
+    "Panasonic Asia Pacific Pte Ltd"
+   ],
+   "contact_points": [
+    "NCP Japan"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "home-vs-panasonic-asia-pacific-pte-ltd",
+     "url": "https://oecdwatch.org/complaint/home-vs-panasonic-asia-pacific-pte-ltd/",
+     "title": "HOME vs Panasonic Asia Pacific Pte Ltd",
+     "subtitle": "Abuse of migrant Chinese workers at Panasonic plant in Singa",
+     "filed": "20 November 2012",
+     "countries": [
+      "Singapore"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Japan",
+     "allegations": "The complaint alleges that the wages paid to Chinese migrant workers at a Panasonic plant in Singapore are barely enough to meet their own basic needs and are below Singapores standard for similarly-employed workers. Additionally, because of remittances necessary to support families in China and high recruitment debts, workers are pressured to accept excessive overtime of up to 150 hours per month.\nAccording to the complaint, the high recruitment fees that bind workers to huge debts for long periods of time are a violation of Singapores Employment Agencies Act and the ILOs Private Employment Agencies Convention, which Japan has ratified. These debts cause many workers to stay in exploitative work situations and make them highly vulnerable to situations of forced labour since they fear losing their jobs.\nThe complaint further alleges that Panasonic has failed to conduct due diligence in ensuring the employment agencies it hires abide by ethical recruitment practices.\nAlthough media pressure in August 2012 forced Panasonic to slightly increase wages, return the migrant workers passports and make contracts available in Chinese, the complaint claims that these measures have had a limited impact on the workers rights and well-being.",
+     "outcome": "As part of its initial assessment, the Japanese NCP requested additional information from the complainants, which they provided. However, in September 2013, the NCP rejected the case without issuing a public statement or even informing the complainants directly. The complainants were informed of the NCP’s decision through the Japanese embassy in Singapore.",
+     "defendant": "Panasonic Asia Pacific Pte Ltd",
+     "company_in_violation": "Panasonic Asia Pacific Pte Ltd",
+     "other_companies": [],
+     "complainants": [
+      "Humanitarian Organisation for Migration Economics"
+     ],
+     "affected": [
+      "Workers",
+      "Related complaints",
+      "HOME vs Panasonic Corporation"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "labour",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2012,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "As part of its initial assessment, the Japanese NCP requested additional information from the complainants, which they provided."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "However, in September 2013, the NCP rejected the case without issuing a public statement or even informing the complainants directly."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that the wages paid to Chinese migrant workers at a Panasonic plant in Singapore are barely enough to meet their own basic needs and are below Singapores standard for similarly-employed workers."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Additionally, because of remittances necessary to support families in China and high recruitment debts, workers are pressured to accept excessive overtime of up to 150 hours per month."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Although media pressure in August 2012 forced Panasonic to slightly increase wages, return the migrant workers passports and make contracts available in Chinese, the complaint claims that these measures have had a limited impact on the workers rights and well-being."
+      }
+     ]
+    },
+    {
+     "slug": "home-vs-panasonic-corporation",
+     "url": "https://oecdwatch.org/complaint/home-vs-panasonic-corporation/",
+     "title": "HOME vs Panasonic Corporation",
+     "subtitle": "Abuse of migrant Chinese workers at Panasonic plant in Singa",
+     "filed": "20 November 2012",
+     "countries": [
+      "Singapore"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Japan",
+     "allegations": "The complaint alleges that the wages paid to Chinese migrant workers at a Panasonic plant in Singapore are barely enough to meet their own basic needs and are below Singapores standard for similarly-employed workers. Additionally, because of remittances necessary to support families in China and high recruitment debts, workers are pressured to accept excessive overtime of up to 150 hours per month.\nAccording to the complaint, the high recruitment fees that bind workers to huge debts for long periods of time are a violation of Singapores Employment Agencies Act and the ILOs Private Employment Agencies Convention, which Japan has ratified. These debts cause many workers to stay in exploitative work situations and make them highly vulnerable to situations of forced labour since they fear losing their jobs.\nThe complaint further alleges that Panasonic has failed to conduct due diligence in ensuring the employment agencies it hires abide by ethical recruitment practices.\nAlthough media pressure in August 2012 forced Panasonic to slightly increase wages, return the migrant workers passports and make contracts available in Chinese, the complaint claims that these measures have had a limited impact on the workers rights and well-being.",
+     "outcome": "As part of its initial assessment, the Japanese NCP requested additional information from the complainants, which they provided. However, in September 2013, the NCP rejected the case without issuing a public statement or even informing the complainants directly. The complainants were informed of the NCP’s decision through the Japanese embassy in Singapore.",
+     "defendant": "Panasonic Corporation",
+     "company_in_violation": "Panasonic Asia Pacific Pte Ltd",
+     "other_companies": [],
+     "complainants": [
+      "Humanitarian Organisation for Migration Economics"
+     ],
+     "affected": [
+      "Workers",
+      "Related complaints",
+      "HOME vs Panasonic Asia Pacific Pte Ltd"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "labour",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2012,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "As part of its initial assessment, the Japanese NCP requested additional information from the complainants, which they provided."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "However, in September 2013, the NCP rejected the case without issuing a public statement or even informing the complainants directly."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that the wages paid to Chinese migrant workers at a Panasonic plant in Singapore are barely enough to meet their own basic needs and are below Singapores standard for similarly-employed workers."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Additionally, because of remittances necessary to support families in China and high recruitment debts, workers are pressured to accept excessive overtime of up to 150 hours per month."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Although media pressure in August 2012 forced Panasonic to slightly increase wages, return the migrant workers passports and make contracts available in Chinese, the complaint claims that these measures have had a limited impact on the workers rights and well-being."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "transparency-international-germany-vs-57-german-companies",
+   "subtitle": "German companies’ involvement in UN Oil f. Food Scandal Iraq",
+   "countries": [
+    "Iraq"
+   ],
+   "year_filed": 2007,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "transparency-international-germany-vs-57-german-companies"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "transparency-international-germany-vs-57-german-companies",
+     "url": "https://oecdwatch.org/complaint/transparency-international-germany-vs-57-german-companies/",
+     "title": "Transparency International Germany vs. 57 German companies",
+     "subtitle": "German companies’ involvement in UN Oil f. Food Scandal Iraq",
+     "filed": "5 June 2007",
+     "countries": [
+      "Iraq"
+     ],
+     "status": "Rejected",
+     "sector": "Other",
+     "ncp": "NCP Germany",
+     "allegations": "In October 2005 the Independent Inquiry Committee (IIC) into United Nations’ Oil for Food Programme reported that 2,253 companies had paid a total of $1.8 billion in ‘kickbacks’ – illicit or disguised payments – to the Iraqi government to obtain contracts to supply food, medicines and other humanitarian goods to Iraq. At least 57 of those companies that allegedly participated in the extensive manipulation of the Oil for Food Programme are incorporated in Germany. The complaint is based on the substantial evidence presented in the Committee’s so-called ‘Volcker Report’.\nLegal investigations are continuing in Germany into the kickbacks – totalling $11.9 million – allegedly paid by German companies according to the Volcker Report. Many cases are still being pursued, some have settled out of court and a few cases have been dismissed. While recognizing that submitting a complaint against so many companies is unusual, TI-G submits that the alleged breaches of the OECD Guidelines by such a large number of companies may not be ignored, if the credibility of the Guidelines is not to be compromised. Nothing in the Guidelines’ Procedural Guidance precludes such a complaint. TI-G asked the NCP to examine whether the German companies had breached the Guidelines’ anti-bribery provisions and to ascertain whether, in view of the evidence presented in the Volcker Report, they had subsequently introduced appropriate precautionary measures to prevent such breaches from occurring in the future.",
+     "outcome": "After conducting an initial assessment, the NCP rejected the case on 5 September 2007. It put forward two reasons for dismissing the complaint: first, that the allegations of corruption were related to trade and not to investment activities; and, second, that the issue was under consideration by the German courts and therefore the NCP could not undertake parallel proceedings.\nTI-G believes the German NCP’s decision not to investigate the case reveals a highly-restrictive, one-size-fits-all approach to the OECD Guidelines. Despite numerous references to trade in the text of the Guidelines, some NCPs still argue that the Guidelines are intended to apply only to investment by MNEs. TI-G wrote to the German Minister for Economics and Technology requesting a review of the NCP’s rejection, but on 19 February 2008 TI-G was informed that the rejection was being upheld. TI-G believe the decision represents a missed opportunity to send a clear signal that German companies are expected to uphold the Guidelines.",
+     "defendant": "",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Transparency International - Germany"
+     ],
+     "affected": [
+      "Public"
+     ],
+     "concluded": "12 February 2008",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2007,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "After conducting an initial assessment, the NCP rejected the case on 5 September 2007."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "It put forward two reasons for dismissing the complaint: first, that the allegations of corruption were related to trade and not to investment activities; and, second, that the issue was under consideration by the German courts and therefore the NCP could not undertake parallel proceedings."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "TI-G believes the German NCP’s decision not to investigate the case reveals a highly-restrictive, one-size-fits-all approach to the OECD Guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Despite numerous references to trade in the text of the Guidelines, some NCPs still argue that the Guidelines are intended to apply only to investment by MNEs."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "TI-G wrote to the German Minister for Economics and Technology requesting a review of the NCP’s rejection, but on 19 February 2008 TI-G was informed that the rejection was being upheld."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "In October 2005 the Independent Inquiry Committee (IIC) into United Nations’ Oil for Food Programme reported that 2,253 companies had paid a total of $1.8 billion in ‘kickbacks’ – illicit or disguised payments – to the Iraqi government to obtain contracts to supply food, medicines and other humanitarian goods to Iraq."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Legal investigations are continuing in Germany into the kickbacks – totalling $11.9 million – allegedly paid by German companies according to the Volcker Report."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Many cases are still being pursued, some have settled out of court and a few cases have been dismissed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "green-party-of-new-zealand-vs-anz-bank",
+   "subtitle": "ANZ Bank’s facilitation of destructive forestry in PNG",
+   "countries": [
+    "Papua New Guinea"
+   ],
+   "year_filed": 2007,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "green-party-of-new-zealand-vs-anz-bank"
+   ],
+   "respondents": [
+    "ANZ Bank"
+   ],
+   "contact_points": [
+    "NCP New Zealand"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "green-party-of-new-zealand-vs-anz-bank",
+     "url": "https://oecdwatch.org/complaint/green-party-of-new-zealand-vs-anz-bank/",
+     "title": "Green Party of New Zealand vs. ANZ Bank",
+     "subtitle": "ANZ Bank’s facilitation of destructive forestry in PNG",
+     "filed": "1 October 2007",
+     "countries": [
+      "Papua New Guinea"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP New Zealand",
+     "allegations": "The complainants allege that ANZ Bank financially supports logging companies engaged in human rights abuses and environmental destruction in Papua New Guinea (PNG). Specifically, the complaints state that ANZ is “actively facilitating and supporting” the PNG operations of Malaysian logging giant Rimbunan Hijau (RH), a company whose operations involve “serious human rights abuses, environmentally devastating logging practices and repeated, serious illegal conduct” including:\nBy failing to take basic steps to ensure that its clients respect human rights, ANZ becomes closely associated with violations of those rights.\nWhile ANZ has discussed community concerns with RH on these issues, this engagement has not demonstrated positive outcomes and is likely to be ineffective, as it does not occur within an articulated and binding framework of acceptable minimum environmental and human rights standards required as a condition for doing business with the bank.\nANZ has not adopted a system of environmental management appropriate to its business in that it has not adopted forestry and human rights policies that set acceptable minimum standards for client engagement, in contrast to a number of other multinational financial institutions.\nTwo OECD Guidelines complaints against ANZ have been filed: the first at the Australian NCP (ANCP) by ACF et al. and the second at the New Zealand NCP (NZ NCP) by the Green Party of Aotearoa New Zealand.",
+     "outcome": "After filing the first complaint in August 2006, ACF submitted supplementary evidence to the ANCP regarding the existence of an investment nexus between ANZ and RH in September 2006.\nIn October 2006, the ANCP rejected the complaint, claiming that ANZ’s loans and guarantees do not constitute an “investment nexus” between the bank and the logging company. The ANCP also claimed it was unable to ascertain whether ANZ’s degree of influence is sufficient to trigger the supply chain provision in the Guidelines.\nACF responded by stating its disappointment in the ANCP’s highly restrictive interpretation of the “investment nexus”. According to ACF, the Australian NCP excluded consideration of the complaint despite an undisputed debt financing link between ANZ Bank and the logging company. In addition, the rejection appears to be inconsistent with other complaints in which debt financing relationships have triggered the Guidelines’ complaint procedure.\nThe second complaint in New Zealand was rejected by the NZ NCP in February 2008. The NCP argued that, given the lack of a sufficient link between RH and ANZ’s New Zealand-based business and the previous examination of the issue by the Australian Government, further examination of the complaint was not warranted and would not contribute to the purposes and effectiveness of the Guidelines.",
+     "defendant": "ANZ Bank",
+     "company_in_violation": "ANZ Bank",
+     "other_companies": [],
+     "complainants": [
+      "Green Party of Aotearoa New Zealand"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "20 February 2008, Related complaints, ACF et al.  vs ANZ Bank",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2007,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "After filing the first complaint in August 2006, ACF submitted supplementary evidence to the ANCP regarding the existence of an investment nexus between ANZ and RH in September 2006."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In October 2006, the ANCP rejected the complaint, claiming that ANZ’s loans and guarantees do not constitute an “investment nexus” between the bank and the logging company."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The ANCP also claimed it was unable to ascertain whether ANZ’s degree of influence is sufficient to trigger the supply chain provision in the Guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "ACF responded by stating its disappointment in the ANCP’s highly restrictive interpretation of the “investment nexus”."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "According to ACF, the Australian NCP excluded consideration of the complaint despite an undisputed debt financing link between ANZ Bank and the logging company."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In addition, the rejection appears to be inconsistent with other complaints in which debt financing relationships have triggered the Guidelines’ complaint procedure."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The second complaint in New Zealand was rejected by the NZ NCP in February 2008."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants allege that ANZ Bank financially supports logging companies engaged in human rights abuses and environmental destruction in Papua New Guinea (PNG)."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "While ANZ has discussed community concerns with RH on these issues, this engagement has not demonstrated positive outcomes and is likely to be ineffective, as it does not occur within an articulated and binding framework of acceptable minimum environmental and human rights standards required as a condition for doing business with the bank."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "ANZ has not adopted a system of environmental management appropriate to its business in that it has not adopted forestry and human rights policies that set acceptable minimum standards for client engagement, in contrast to a number of other multinational financial institutions."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

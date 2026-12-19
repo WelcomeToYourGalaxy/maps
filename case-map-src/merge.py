@@ -41,7 +41,9 @@ for f in sys.argv[1:]:
     byk = {m['k']: m for m in CM}
     for x in d.get('complaint_links', []):
         m = byk.get(x['k'])
-        if m and x['cs'] not in m.setdefault('cs', []): m['cs'].append(x['cs'])
+        # A link to a complaint with no record was dropped silently before round 49; say so.
+        if not m: print('link: no complaint record', x['k'], '- put the record in "complaints" with cs set'); continue
+        if x['cs'] not in m.setdefault('cs', []): m['cs'].append(x['cs'])
     for x in d.get('complaint_fixes', []):
         if x['k'] in byk: byk[x['k']].update(x.get('set') or {k: v for k, v in x.items() if k not in ('k', 'why')})
         else: print('fix: no complaint', x['k'])

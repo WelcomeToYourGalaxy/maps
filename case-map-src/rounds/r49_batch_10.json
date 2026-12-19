@@ -1,0 +1,1547 @@
+{
+ "round": "r49",
+ "rounds_covered": [
+  49,
+  50
+ ],
+ "batch": 10,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 9,
+ "leads": 12,
+ "countries": [
+  "Cameroon",
+  "Russian Federation",
+  "South Africa",
+  "Thailand",
+  "Uruguay"
+ ],
+ "event_list": [
+  {
+   "event_key": "swedwatch-vs-electrolux",
+   "subtitle": "Anti-union measures by Electrolux in Thailand",
+   "countries": [
+    "Thailand"
+   ],
+   "year_filed": 2013,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "swedwatch-vs-electrolux"
+   ],
+   "respondents": [
+    "Electrolux"
+   ],
+   "contact_points": [
+    "NCP Sweden"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "swedwatch-vs-electrolux",
+     "url": "https://oecdwatch.org/complaint/swedwatch-vs-electrolux/",
+     "title": "Swedwatch vs. Electrolux",
+     "subtitle": "Anti-union measures by Electrolux in Thailand",
+     "filed": "9 April 2013",
+     "countries": [
+      "Thailand"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Sweden",
+     "allegations": "Swedwatch reports  Electrolux to the Swedish NCP in order to ascertain whether the company is complying with the OECD Guidelines. The complaint concerns anti-union measures taken by the company’s wholly-owned subsidiary in Thailand following wage negotiations of workers at its Rayong plant in 2013.\nAfter increase of the minimum wage level in Thailand in 2012, causing new and more experienced workers  to earn the same wage, the local trade union started negotiations with Electrolux regarding adjustment of salaries based on seniority. The complaint alleges that negotiations did not result in adjustment of salaries, but instead that through its actions Electrolux Thailand has violated the freedom of association and the right to collective bargaining of workers at the Electrolux Rayong plant in Thailand. These actions include the removal and immediate suspension of the chairperson of the local trade union, detaining protesting workers against their will, terminating nearly a hundred employees and, conducting legal proceedings in order to terminate additional union representatives which participated in the demonstration.\nSwedwatch asks the company to follow the OECD Guidelines; withdraw the lawsuit against the suspended trade union members and allow them to return to work; carry through a verbal decision to offer the terminated employees reemployment at equally good conditions; and improve its guidelines and mechanisms for dealing with workers’ complaints and negotiation routines.",
+     "outcome": "In response to the allegations, Electrolux publicly dismissed the claims and said it had not breached the Guidelines.\nIn September 2013, the NCP rejected both complaints. The NCP said that the ongoing dialogue between Electrolux and the trade unions was the main reason for its rejection and that the parties should find a solution in this process.\nThe NCP also accepted Mölnlyckes argument that a social dialogue had been initiated between local management and trade unions and that the specific conflict had ended after workers and union members accepted settlements.\nSwedwatch said that after the complaints were filed, the social dialogue with the companies led to improvements in the labour conditions at the factories.\nIn November 2013, the NCP hosted a follow-up meeting with Swedwatch, Electrolux, and Mönlycke. The NCP reiterated its decision not to formally take on the cases because both companies had taken action to improve the situation. The NCP also said it would monitor developments.\nIn June 2014, Swedwatch noted that a report by the Swedish union, IF Metall, states that the Electrolux plant still does not have any union representatives because the workers are afraid to organise.",
+     "defendant": "Electrolux",
+     "company_in_violation": "Electrolux",
+     "other_companies": [],
+     "complainants": [
+      "SwedWatch"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Workers"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "detention",
+      "labour"
+     ],
+     "severe_flags": [
+      "detention"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "In response to the allegations, Electrolux publicly dismissed the claims and said it had not breached the Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In September 2013, the NCP rejected both complaints."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP said that the ongoing dialogue between Electrolux and the trade unions was the main reason for its rejection and that the parties should find a solution in this process."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP also accepted Mölnlyckes argument that a social dialogue had been initiated between local management and trade unions and that the specific conflict had ended after workers and union members accepted settlements."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In November 2013, the NCP hosted a follow-up meeting with Swedwatch, Electrolux, and Mönlycke."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In June 2014, Swedwatch noted that a report by the Swedish union, IF Metall, states that the Electrolux plant still does not have any union representatives because the workers are afraid to organise."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint concerns anti-union measures taken by the company’s wholly-owned subsidiary in Thailand following wage negotiations of workers at its Rayong plant in 2013."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "swedwatch-vs-molnlycke",
+   "subtitle": "Anti-union measures by Mölnlycke in Thailand",
+   "countries": [
+    "Thailand"
+   ],
+   "year_filed": 2013,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "swedwatch-vs-molnlycke"
+   ],
+   "respondents": [
+    "Mölnlycke"
+   ],
+   "contact_points": [
+    "NCP Sweden"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "swedwatch-vs-molnlycke",
+     "url": "https://oecdwatch.org/complaint/swedwatch-vs-molnlycke/",
+     "title": "Swedwatch vs. Mölnlycke",
+     "subtitle": "Anti-union measures by Mölnlycke in Thailand",
+     "filed": "9 April 2013",
+     "countries": [
+      "Thailand"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Sweden",
+     "allegations": "The complaint was filed simultaneously against the Swedish electronics companies Electrolux and Mönlycke for separate incidents of anti-union behaviour. The complaint against Electrolux alleges that a subsidiary engaged in anti-union practices in Thailand following wage negotiations with workers at its Rayong plant in 2012.Following the negotiations, Electrolux Thailand allegedly removed and suspended the chairperson of the local trade union, detained protesting workers against their will, terminated nearly one hundred employees who participated in demonstrations.\nIn the Mönlycke case, the complaint concerns action taken by the company at its Thai Factory 1 during wage negotiations with the local trade union in 2011. When the company refused to inform workers on the factory floor about the negotiations, the union arranged to inform the workers and solicit their opinions outside of the factory. In August 2011, Mölnlycke management suspended ten workers – all of whom were active in the union and several of whom were responsible for the distribution of information to the other workers – without explanation.\nAccording to the complaint, the issue was brought to the Thai Industrial Relations Committee (IRC), which concluded that the terminations violated Thai labour law and ordered Mölnlycke to reinstate all terminated employees. However, Mölnlycke appealed the decision, forcing the workers into protracted conciliation meetings. Though the workers initially resisted accepting compensation rather than the reinstatement ordered by the IRC, as time went by an increasing number of workers were forced to accept the companys conditions because they could not continue to provide for themselves or their families without income. The case dissolved in January 2013 when the last worker accepted compensation.\nSwedwatch requests that Electrolux and Mönlycke uphold the OECD Guidelines by allowing the suspended and dismissed trade union members to return to work and improving their guidelines and mechanisms for dealing with workers’ complaints and negotiation routines, especially in subsidiaries in countries where trade union discrimination is common, as in Thailand. Swedwatch requested the Swedish NCP determine whether the actions of Electrolux and Mölnlycke in Thailand constituted a breach of the OECD Guidelines  on trade union rights.",
+     "outcome": "In response to the allegations, Electrolux publicly dismissed the claims and said it had not breached the Guidelines.\nIn September 2013, the NCP rejected both complaints. The NCP said that the ongoing dialogue between Electrolux and the trade unions was the main reason for its rejection and that the parties should find a solution in this process.\nThe NCP also accepted Mölnlyckes argument that a social dialogue had been initiated between local management and trade unions and that the specific conflict had ended after workers and union members accepted settlements.\nSwedwatch said that after the complaints were filed, the social dialogue with the companies led to improvements in the labour conditions at the factories.\nIn November 2013, the NCP hosted a follow-up meeting with Swedwatch, Electrolux, and Mönlycke. The NCP reiterated its decision not to formally take on the cases because both companies had taken action to improve the situation. The NCP also said it would monitor developments.\nIn June 2014, Swedwatch noted that a report by the Swedish union, IF Metall, states that the Electrolux plant still does not have any union representatives because the workers are afraid to organise.",
+     "defendant": "Mölnlycke",
+     "company_in_violation": "Mölnlycke",
+     "other_companies": [],
+     "complainants": [
+      "SwedWatch"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Workers"
+     ],
+     "concluded": "23 September 2013",
+     "harm_flags": [
+      "detention",
+      "labour"
+     ],
+     "severe_flags": [
+      "detention"
+     ],
+     "year_filed": 2013,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "In response to the allegations, Electrolux publicly dismissed the claims and said it had not breached the Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In September 2013, the NCP rejected both complaints."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP said that the ongoing dialogue between Electrolux and the trade unions was the main reason for its rejection and that the parties should find a solution in this process."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP also accepted Mölnlyckes argument that a social dialogue had been initiated between local management and trade unions and that the specific conflict had ended after workers and union members accepted settlements."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In November 2013, the NCP hosted a follow-up meeting with Swedwatch, Electrolux, and Mönlycke."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In June 2014, Swedwatch noted that a report by the Swedish union, IF Metall, states that the Electrolux plant still does not have any union representatives because the workers are afraid to organise."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint against Electrolux alleges that a subsidiary engaged in anti-union practices in Thailand following wage negotiations with workers at its Rayong plant in 2012.Following the negotiations, Electrolux Thailand allegedly removed and suspended the chairperson of the local trade union, detained protesting workers against their will, terminated nearly one hundred employees who participated in demonstrations."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In August 2011, Mölnlycke management suspended ten workers – all of whom were active in the union and several of whom were responsible for the distribution of information to the other workers – without explanation."
+      },
+      {
+       "i": 7,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Though the workers initially resisted accepting compensation rather than the reinstatement ordered by the IRC, as time went by an increasing number of workers were forced to accept the companys conditions because they could not continue to provide for themselves or their families without income."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The case dissolved in January 2013 when the last worker accepted compensation."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "Swedwatch requests that Electrolux and Mönlycke uphold the OECD Guidelines by allowing the suspended and dismissed trade union members to return to work and improving their guidelines and mechanisms for dealing with workers’ complaints and negotiation routines, especially in subsidiaries in countries where trade union discrimination is common, as in Thailand."
+      },
+      {
+       "i": 10,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "Swedwatch requested the Swedish NCP determine whether the actions of Electrolux and Mölnlycke in Thailand constituted a breach of the OECD Guidelines on trade union rights."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "thai-and-filipino-labour-unions-vs-triumph-international",
+   "subtitle": "Labour rights at Triumph Thai & Philippine garment factories",
+   "countries": [
+    "Thailand"
+   ],
+   "year_filed": 2009,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "thai-and-filipino-labour-unions-vs-triumph-international"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP Switzerland"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "thai-and-filipino-labour-unions-vs-triumph-international",
+     "url": "https://oecdwatch.org/complaint/thai-and-filipino-labour-unions-vs-triumph-international/",
+     "title": "Thai and Filipino labour unions vs Triumph International",
+     "subtitle": "Labour rights at Triumph Thai & Philippine garment factories",
+     "filed": "3 December 2009",
+     "countries": [
+      "Thailand"
+     ],
+     "status": "No resolution",
+     "sector": "Garment & Textile",
+     "ncp": "NCP Switzerland",
+     "allegations": "A coalition of labour unions, NGOs and labour support groups filed a complaint against Swiss undergarment manufacturer Triumph International for carrying out massive layoffs without consulting unions in Thailand and the Philippines.\nIn August 2009, nearly 2,000 workers were suddenly retrenched at the companys Thai factory, cutting the factorys workforce in half. In the Philippines, 1,663 workers lost their jobs when the company closed two factories. In all three factories, the majority of the workers who were laid off were union members, including union leaders.\nThe complaint alleges that factory management repeatedly demonstrated anti-union behaviour and that the massive layoffs were managements retaliation in a long conflict with the unions. By not consulting the unions about the layoffs and failing to negotiate a social plan for the workers, the complainants contend Triumph has breached the OECD Guidelines.\nThe local unions attempts to contact top management at the company Swiss headquarters, including an invitation for direct talks with Triumph CEO Markus Spiesshofer, were rejected.",
+     "outcome": "The Swiss NCP accepted the case as a specific instance in February 2010 and then proceeded to consult with the parties to establish the terms for handling the case.\nIn subsequent developments, Triumph relinquished tenancy of one of its factories in the Philippines to Food Terminal Inc. (FTI). In April 2010, FTI obtained a temporary restraining order ordering the former Triumph workers to vacate their picket lines, while stating the workers’ actions were unlawful, illegal, and embarrassing. In response, the complainants have called on the Philippine government to stop the implementation of the restraining order. They also called on FTI and the Philippine government to support their call to operate the closed Triumph factory.\nTriumph initially appeared to be open to the NCP process, but later refused to enter any mediation meetings in which the issue at the core of the complaint would be discussed.\nSeeing the case as deadlocked, the Swiss NCP decided to closed the case in January 2011. In its final statement, the NCP does not make any assessment of whether Triumphs actions were in breach of the OECD Guidelines , nor does it make recommendations to enhance implementation of the Guidelines. Moreover, the NCP refused to hold meetings in Thailand or the Philippines and was also not willing to provide funding to help bring the victims to Switzerland or for translation of key documents. This made the involvement of the local complainants and the victims of the abuses more difficult and hindered their ability to access the mechanism.\nThe complainants and the Clean Clothes Campaign criticise the Swiss NCP for allowing the company’s refusal to enter into mediation to kill the process without resolution or even a single meeting between the parties. The complainants have expressed concerns about the willingness of the Swiss NCP to perform its role as an unbiased mediator.",
+     "defendant": "Triumph International",
+     "company_in_violation": "",
+     "other_companies": [],
+     "complainants": [
+      "Bagong Pagkakaisa ng mga Manggagawa sa Triumph Int’l. Phils. Inc.",
+      "Defend Job Philippines Organization Inc.",
+      "Thai Labour Campaign",
+      "Triumph International Thailand Labour Union"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "14 January 2011",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2009,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The Swiss NCP accepted the case as a specific instance in February 2010 and then proceeded to consult with the parties to establish the terms for handling the case."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In April 2010, FTI obtained a temporary restraining order ordering the former Triumph workers to vacate their picket lines, while stating the workers’ actions were unlawful, illegal, and embarrassing."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "Seeing the case as deadlocked, the Swiss NCP decided to closed the case in January 2011."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In its final statement, the NCP does not make any assessment of whether Triumphs actions were in breach of the OECD Guidelines , nor does it make recommendations to enhance implementation of the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In August 2009, nearly 2,000 workers were suddenly retrenched at the companys Thai factory, cutting the factorys workforce in half."
+      },
+      {
+       "i": 6,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The local unions attempts to contact top management at the company Swiss headquarters, including an invitation for direct talks with Triumph CEO Markus Spiesshofer, were rejected."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "trade-unions-vs-suzuki-motor-corporation",
+   "subtitle": "Violations of trade union rights in Thailand",
+   "countries": [
+    "Thailand"
+   ],
+   "year_filed": 2016,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "trade-unions-vs-suzuki-motor-corporation"
+   ],
+   "respondents": [
+    "Suzuki Motor Corporation"
+   ],
+   "contact_points": [
+    "NCP Japan"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "trade-unions-vs-suzuki-motor-corporation",
+     "url": "https://oecdwatch.org/complaint/trade-unions-vs-suzuki-motor-corporation/",
+     "title": "Trade Unions vs. Suzuki Motor Corporation",
+     "subtitle": "Violations of trade union rights in Thailand",
+     "filed": "10 May 2016",
+     "countries": [
+      "Thailand"
+     ],
+     "status": "No resolution",
+     "sector": "Manufacturing",
+     "ncp": "NCP Japan",
+     "allegations": "A Thai and Japanese coalition of\ntrade\nunions\nand NGOs filed a complaint on 10 May 2016 against Japanese\nSuzuki\nMotor\nCorporation\nfor labour rights abuses at a\nSuzuki\nmanufacturing facility in Thailand. The complainants allege that\nSuzuki\nMotor\n(Thailand) Co. Ltd. has violated its workers right to freedom of association and collective bargaining.\nThe complainants call on the Japanese NCP to bring\nSuzuki\nMotor\nCorporation\n‘s and its Thai subsidiary’s conduct and activities in line with the OECD Guidelines, by carrying out an investigation and facilitate mediation. The complainants would like\nSuzuki\nMotor\nCorporation\nto provide reparations for the adverse treatment suffered, develop and implement human and labour rights due diligence procedures and allow for the prosecution of incriminated employee representatives who carried out the labor rights violations.",
+     "outcome": "The Japanese NCP accepted the complaint for further consideration on 8 September 2016, stating most of the issues raised in the Specific Instance merited further examination apart from three points in the complaint related to the loss of training opportunities, the failure of the companies to foster a relation of mutual trust with the societies, and the request for the Japanese NCP to recommend that the Thai government should prosecute the case. On 28 September 2016 Suzuki Motor Corporation and Suzuki Motor (Thailand) Co. Ltd. informed the Japanese NCP that they had no intention to engage in dialogue with the complainants through the mediation of the Japanese NCP, but did state that they intended to respect the judicial procedures currently underway in Thailand around the case with an aim for resolution. As a result, the Japanese NCP concluded the case on 23 June 2017 with the recommendation that “The Japanese NCP recommends that Suzuki Motor Corporation and Suzuki Motor (Thailand) Co., Ltd. conduct activity while respecting the OECD Guidelines for Multinational Enterprises.”",
+     "defendant": "Suzuki Motor Corporation",
+     "company_in_violation": "Suzuki Motor Corporation",
+     "other_companies": [],
+     "complainants": [
+      "Anonymous trade unions and NGOs in Thailand"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "23 June 2017",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2016,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Japanese NCP accepted the complaint for further consideration on 8 September 2016, stating most of the issues raised in the Specific Instance merited further examination apart from three points in the complaint related to the loss of training opportunities, the failure of the companies to foster a relation of mutual trust with the societies, and the request for the Japanese NCP to recommend that the Thai government should prosecute the case."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 28 September 2016 Suzuki Motor Corporation and Suzuki Motor (Thailand) Co."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "As a result, the Japanese NCP concluded the case on 23 June 2017 with the recommendation that “The Japanese NCP recommends that Suzuki Motor Corporation and Suzuki Motor (Thailand) Co., Ltd. conduct activity while respecting the OECD Guidelines for Multinational Enterprises.”"
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "A Thai and Japanese coalition of trade unions and NGOs filed a complaint on 10 May 2016 against Japanese Suzuki Motor Corporation for labour rights abuses at a Suzuki manufacturing facility in Thailand."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants call on the Japanese NCP to bring Suzuki Motor Corporation ‘s and its Thai subsidiary’s conduct and activities in line with the OECD Guidelines, by carrying out an investigation and facilitate mediation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "sudwind-and-solidarity-center-thailand-vs-huber-holding",
+   "subtitle": "Unlawful dismissals and non-payment of legally mandated wages to former Thai workers",
+   "countries": [
+    "Thailand"
+   ],
+   "year_filed": 2026,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "sudwind-and-solidarity-center-thailand-vs-huber-holding"
+   ],
+   "respondents": [
+    "Huber Holding AG"
+   ],
+   "contact_points": [
+    ""
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "sudwind-and-solidarity-center-thailand-vs-huber-holding",
+     "url": "https://oecdwatch.org/complaint/sudwind-and-solidarity-center-thailand-vs-huber-holding/",
+     "title": "Südwind and Solidarity Center Thailand vs. Huber Holding",
+     "subtitle": "Unlawful dismissals and non-payment of legally mandated wages to former Thai workers",
+     "filed": "18 May 2026",
+     "countries": [
+      "Thailand"
+     ],
+     "status": "Filed",
+     "sector": "Garment & Textile",
+     "ncp": "",
+     "allegations": "On 18 May 2026, Südwind and Solidarity Center Thailand filed a complaint against private Austrian company Huber Holding AG at the Austrian NCP. The complaint alleges labour rights harms during the 2020 Covid pandemic, namely, unlawful dismissals of over 900 workers and non-payment of legally mandated wages, bonuses, and severance by Body Fashion Thailand Ltd., the owner of which is also the CEO and owner of Huber Holding. Body Fashion also manufactured garments for brands owned by Huber Holding AG, thereby forming part of its production structure and supply chain.\nAccording to the complainants, in 2021 and 2022, the Thai government issued several rulings in response to complaints filed by workers about the unpaid compensation. In every case, the government ruled in favor of the workers and affirmed the legal obligation of the company to pay them all owed. To date, Body Fashion has not complied with these rulings and the payments remain outstanding. As of August 2025, the total outstanding amount owed to workers is estimated at approximately EUR 6.5 million, plus additional interest owed to the workers in accordance with Thai law and the court rulings.\nThe complainants seek the full payment of all outstanding wages, severance pay, notice pay, bonuses, and other legally mandated entitlements owed to the affected workers of Body Fashion, including accrued interest. They also call on Huber Holding to implement a remediation mechanism to ensure the funds are distributed to the affected workers, and to improve its human rights due diligence processes.",
+     "outcome": "",
+     "defendant": "Huber Holding AG",
+     "company_in_violation": "Huber Holding AG",
+     "other_companies": [
+      "Body Fashion Thailand Ltd."
+     ],
+     "complainants": [
+      "Solidarity Center Thailand",
+      "Südwind Verein für Entwicklungspolitik und globale Gerechtigkeit"
+     ],
+     "affected": [],
+     "concluded": "",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2026,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 18 May 2026, Südwind and Solidarity Center Thailand filed a complaint against private Austrian company Huber Holding AG at the Austrian NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges labour rights harms during the 2020 Covid pandemic, namely, unlawful dismissals of over 900 workers and non-payment of legally mandated wages, bonuses, and severance by Body Fashion Thailand Ltd., the owner of which is also the CEO and owner of Huber Holding."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Body Fashion also manufactured garments for brands owned by Huber Holding AG, thereby forming part of its production structure and supply chain."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "As of August 2025, the total outstanding amount owed to workers is estimated at approximately EUR 6.5 million, plus additional interest owed to the workers in accordance with Thai law and the court rulings."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:cedha-and-bellona-vs-nordea",
+   "subtitle": "Botnia’s Orion pulp mill project in Uruguay",
+   "countries": [
+    "Uruguay"
+   ],
+   "year_filed": 2006,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 3,
+   "these_leads_are_one_event": [
+    "cedha-and-bellona-vs-nordea",
+    "cedha-vs-botnia-s-a",
+    "cedha-vs-finnvera-plc"
+   ],
+   "respondents": [
+    "Botnia",
+    "Botnia",
+    "Finnvera"
+   ],
+   "contact_points": [
+    "NCP Finland",
+    "NCP Sweden"
+   ],
+   "statuses": [
+    "No resolution",
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "cedha-and-bellona-vs-nordea",
+     "url": "https://oecdwatch.org/complaint/cedha-and-bellona-vs-nordea/",
+     "title": "CEDHA and Bellona vs. Nordea",
+     "subtitle": "Botnia’s Orion pulp mill project in Uruguay",
+     "filed": "28 June 2006",
+     "countries": [
+      "Uruguay"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP Sweden",
+     "allegations": "CEDHA’s complaint alleges that Botnia’s Orion pulp mill project will impact local communities’ economic livelihoods and human rights. The complainants maintain that the project is plagued with environmental problems, including the company’s failure to collect and provide reliable information about the project’s real and foreseeable impacts. The complaint also mentions problems regarding discloure and bribery and states that the project is straining regional diplomatic relations between Argentina and Uruguay.\nFinnvera, the Finnish Export Credit Agency, is supporting Botnia’s Orion pulp mill project. Nordea is a Swedish-Norwegian financial institution that is set to provide Botnia with a multi-million dollar package to finance the project The Nordea complaint alleges that the bank violated the Guidelines in two respects: first, through its partial financing of the Orion paper mill, and second, by refusing to provide information about its dealings with Botnia. Apart from providing $300,000 of its own funds towards the pulp mill, Nordea also helped arrange finance from other banks and financial intermediaries.\nThe Botnia and Finnvera cases were filed with the Finnish NCP, while the Nordea case was submitted to the Swedish and Norwegian NCPs.",
+     "outcome": "The Finnish NCP invited CEDHA to a meeting on 30 August 2006 in Helsinki to discuss this case and the two related complaints. In November 2006, the Swedish NCP, with support from the Norwegian NCP, accepted the complaint against Nordea.\nIn January 2008, the Swedish NCP responding for both Norway and Sweden, concluded the Nordea case by stating that the NCP found no “indications to support the complaints made about Nordea having violated the OECD Guidelines in its part-financing of Botnia’s pulp mill in Uruguay.” This conclusion was largely based on the dismissal of the Botnia specific instance by the Finnish NCP and on the IFC’s decision to finance the Botnia project, but the Swedish NCP made efforts to gather information by maintaining contact with the parties throughout the process and facilitating dialogue meetings and information exchanges.\nKey in the statement is the firm stance taken by the Swedish and Norwegian NCPs declaring “the Guidelines can and should be applied to the financial sector as well as to other multinational enterprises… [including], where practicable, business partners, including their suppliers and subcontractors, [and] to apply principles of corporate conduct compatible with the Guidelines”. However, on the issue of transparency and access to information, a key focus point of CEDHA’s complaint, the NCPs did not take a strong stance, but encouraged “Nordea and other actors in the financial sector to practice as much transparency and freedom of information as possible,” and that, “it is essential that companies be sensitive to the public’s increasing demand for information.”\nAnother interesting aspect of the NCP’s statement is the affirmation that NCPs should treat other CSR norms as applicable to companies if those norms are in the “spirit” of the OECD Guidelines.",
+     "defendant": "Nordea",
+     "company_in_violation": "Botnia",
+     "other_companies": [],
+     "complainants": [
+      "Center for Human Rights and Environment",
+      "The Bellona Foundation"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP Norway",
+      "NCP Finland"
+     ],
+     "concluded": "1 January 2008, Related complaints, CEDHA vs Botnia S.A., CEDHA vs Finnvera plc",
+     "harm_flags": [
+      "labour",
+      "livelihood",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The Finnish NCP invited CEDHA to a meeting on 30 August 2006 in Helsinki to discuss this case and the two related complaints."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In November 2006, the Swedish NCP, with support from the Norwegian NCP, accepted the complaint against Nordea."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "In January 2008, the Swedish NCP responding for both Norway and Sweden, concluded the Nordea case by stating that the NCP found no “indications to support the complaints made about Nordea having violated the OECD Guidelines in its part-financing of Botnia’s pulp mill in Uruguay.” This conclusion was largely based on the dismissal of the Botnia specific instance by the Finnish NCP and on the IFC’s decision to finance the Botnia project, but the Swedish NCP made efforts to gather information by maintaining contact with the parties throughout the process and facilitating dialogue meetings and information exchanges."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Key in the statement is the firm stance taken by the Swedish and Norwegian NCPs declaring “the Guidelines can and should be applied to the financial sector as well as to other multinational enterprises… [including], where practicable, business partners, including their suppliers and subcontractors, [and] to apply principles of corporate conduct compatible with the Guidelines”."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "However, on the issue of transparency and access to information, a key focus point of CEDHA’s complaint, the NCPs did not take a strong stance, but encouraged “Nordea and other actors in the financial sector to practice as much transparency and freedom of information as possible,” and that, “it is essential that companies be sensitive to the public’s increasing demand for information.” Another interesting aspect of the NCP’s statement is the affirmation that NCPs should treat other CSR norms as applicable to companies if those norms are in the “spirit” of the OECD Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Nordea is a Swedish-Norwegian financial institution that is set to provide Botnia with a multi-million dollar package to finance the project The Nordea complaint alleges that the bank violated the Guidelines in two respects: first, through its partial financing of the Orion paper mill, and second, by refusing to provide information about its dealings with Botnia."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Apart from providing $300,000 of its own funds towards the pulp mill, Nordea also helped arrange finance from other banks and financial intermediaries."
+      }
+     ]
+    },
+    {
+     "slug": "cedha-vs-botnia-s-a",
+     "url": "https://oecdwatch.org/complaint/cedha-vs-botnia-s-a/",
+     "title": "CEDHA vs Botnia S.A.",
+     "subtitle": "Botnia’s Orion pulp mill project in Uruguay",
+     "filed": "18 April 2006",
+     "countries": [
+      "Uruguay"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Finland",
+     "allegations": "CEDHA’s complaint alleges that Botnia’s Orion pulp mill project will impact local communities’ economic livelihoods and human rights. The complainants maintain that the project is plagued with environmental problems, including the company’s failure to collect and provide reliable information about the project’s real and foreseeable impacts. The complaint also mentions problems regarding discloure and bribery and states that the project is straining regional diplomatic relations between Argentina and Uruguay.\nFinnvera, the Finnish Export Credit Agency, is supporting Botnia’s Orion pulp mill project. Nordea is a Swedish-Norwegian financial institution that is set to provide Botnia with a multi-million dollar package to finance the project The Nordea complaint alleges that the bank violated the Guidelines in two respects: first, through its partial financing of the Orion paper mill, and second, by refusing to provide information about its dealings with Botnia. Apart from providing $300,000 of its own funds towards the pulp mill, Nordea also helped arrange finance from other banks and financial intermediaries.\nThe Botnia and Finnvera cases were filed with the Finnish NCP, while the Nordea case was submitted to the Swedish and Norwegian NCPs.",
+     "outcome": "The Finnish NCP invited CEDHA to a meeting on 30 August 2006 in Helsinki to discuss all three complaints. In a December 2006 statement, the Finnish NCP concluded that the evidence presented did not prove that Botnia had failed to comply with the Guidelines. B\notnia S.A/Metsä-Botnia Oy was thought to be committed to enhancing sustainable development in all of its business operations, improving its operations on a continuous basis, and doing business in a responsible manner. The Finnish NCP Reasoned that because Botnia S.A has stated it adheres to the principles of the UN Global Compact it is ensured that the company will use acceptable methods and adhere to internationally acceptable practices also in the future work on the project.\nAlso, the NCP found it important that the Uruguayan Government has not questioned the investment and instead has supported it because of economic and other benefits. In response, CEDHA lodged two complaints with the OECD’s Investment Committee and Finland’s Parliamentary Ombudsman concerning the Finnish NCP’s decision to reject the complaint in January 2007. In February 2007, the Finnish NCP refused to review its decision.",
+     "defendant": "Oy Metsä-Botnia",
+     "company_in_violation": "Botnia",
+     "other_companies": [],
+     "complainants": [
+      "Center for Human Rights and Environment"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "1 March 2007, Related complaints, CEDHA and Bellona vs. Nordea, CEDHA vs Finnvera plc",
+     "harm_flags": [
+      "livelihood"
+     ],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The Finnish NCP invited CEDHA to a meeting on 30 August 2006 in Helsinki to discuss all three complaints."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "In a December 2006 statement, the Finnish NCP concluded that the evidence presented did not prove that Botnia had failed to comply with the Guidelines."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Finnish NCP Reasoned that because Botnia S.A has stated it adheres to the principles of the UN Global Compact it is ensured that the company will use acceptable methods and adhere to internationally acceptable practices also in the future work on the project."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Also, the NCP found it important that the Uruguayan Government has not questioned the investment and instead has supported it because of economic and other benefits."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In response, CEDHA lodged two complaints with the OECD’s Investment Committee and Finland’s Parliamentary Ombudsman concerning the Finnish NCP’s decision to reject the complaint in January 2007."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2007, the Finnish NCP refused to review its decision."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Nordea is a Swedish-Norwegian financial institution that is set to provide Botnia with a multi-million dollar package to finance the project The Nordea complaint alleges that the bank violated the Guidelines in two respects: first, through its partial financing of the Orion paper mill, and second, by refusing to provide information about its dealings with Botnia."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Apart from providing $300,000 of its own funds towards the pulp mill, Nordea also helped arrange finance from other banks and financial intermediaries."
+      }
+     ]
+    },
+    {
+     "slug": "cedha-vs-finnvera-plc",
+     "url": "https://oecdwatch.org/complaint/cedha-vs-finnvera-plc/",
+     "title": "CEDHA vs Finnvera plc",
+     "subtitle": "Botnia’s Orion pulp mill project in Uruguay",
+     "filed": "8 June 2006",
+     "countries": [
+      "Uruguay"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Finland",
+     "allegations": "CEDHA’s complaint alleges that Botnia’s Orion pulp mill project will impact local communities’ economic livelihoods and human rights. The complainants maintain that the project is plagued with environmental problems, including the company’s failure to collect and provide reliable information about the project’s real and foreseeable impacts. The complaint also mentions problems regarding discloure and bribery and states that the project is straining regional diplomatic relations between Argentina and Uruguay.\nFinnvera, the Finnish Export Credit Agency, is supporting Botnia’s Orion pulp mill project. Nordea is a Swedish-Norwegian financial institution that is set to provide Botnia with a multi-million dollar package to finance the project The Nordea complaint alleges that the bank violated the Guidelines in two respects: first, through its partial financing of the Orion paper mill, and second, by refusing to provide information about its dealings with Botnia. Apart from providing $300,000 of its own funds towards the pulp mill, Nordea also helped arrange finance from other banks and financial intermediaries.\nThe Botnia and Finnvera cases were filed with the Finnish NCP, while the Nordea case was submitted to the Swedish and Norwegian NCPs.",
+     "outcome": "At the June 2006 annual meeting of NCPs, the Finnish NCP invited CEDHA to a meeting to discuss the Botnia and Finnvera cases in August 2006.\nIn August, the Finnish NCP informed CEDHA via email that the complaints against Botnia, Finnvera and Nordea will be discussed during the August 30 meeting in Helsinki. However, the Finnish NCP did not confirm it has accepted the Finnvera and Botnia cases.\nIn October 2006, the Finnish NCP rejected the Finnvera complaint citing the fact that the OECD Guidelines are not applicable because Finnvera is not a multinational enterprise and the Guidelines cannot be considered to refer to state’s export guarantee activities .\nIn response, CEDHA lodged two complaints with the OECD’s Investment Committee and Finland’s Parliamentary Ombudsman concerning the Finnish NCP’s decision to reject the complaint in January 2007.\nIn February 2007, the Finnish NCP refused to review its decision.",
+     "defendant": "Finnvera",
+     "company_in_violation": "Finnvera",
+     "other_companies": [
+      "Oy Metsä-Botnia"
+     ],
+     "complainants": [
+      "Center for Human Rights and Environment"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "1 March 2007, Related complaints, CEDHA and Bellona vs. Nordea, CEDHA vs Botnia S.A.",
+     "harm_flags": [
+      "livelihood"
+     ],
+     "severe_flags": [],
+     "year_filed": 2006,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "At the June 2006 annual meeting of NCPs, the Finnish NCP invited CEDHA to a meeting to discuss the Botnia and Finnvera cases in August 2006."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "However, the Finnish NCP did not confirm it has accepted the Finnvera and Botnia cases."
+      },
+      {
+       "i": 3,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In October 2006, the Finnish NCP rejected the Finnvera complaint citing the fact that the OECD Guidelines are not applicable because Finnvera is not a multinational enterprise and the Guidelines cannot be considered to refer to state’s export guarantee activities ."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "In response, CEDHA lodged two complaints with the OECD’s Investment Committee and Finland’s Parliamentary Ombudsman concerning the Finnish NCP’s decision to reject the complaint in January 2007."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2007, the Finnish NCP refused to review its decision."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Nordea is a Swedish-Norwegian financial institution that is set to provide Botnia with a multi-million dollar package to finance the project The Nordea complaint alleges that the bank violated the Guidelines in two respects: first, through its partial financing of the Orion paper mill, and second, by refusing to provide information about its dealings with Botnia."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Apart from providing $300,000 of its own funds towards the pulp mill, Nordea also helped arrange finance from other banks and financial intermediaries."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "greenpeace-vs-totalfinaelf",
+   "subtitle": "TotalFinaElf’s oil supply from Russia",
+   "countries": [
+    "Russian Federation"
+   ],
+   "year_filed": 2002,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "greenpeace-vs-totalfinaelf"
+   ],
+   "respondents": [
+    "Total Fina Elf"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "greenpeace-vs-totalfinaelf",
+     "url": "https://oecdwatch.org/complaint/greenpeace-vs-totalfinaelf/",
+     "title": "Greenpeace vs. TotalFinaElf",
+     "subtitle": "TotalFinaElf’s oil supply from Russia",
+     "filed": "10 April 2002",
+     "countries": [
+      "Russian Federation"
+     ],
+     "status": "Rejected",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Germany",
+     "allegations": "The complaint alleges TotalFinaElf and its Russian suppliers have committed environmental crimes.  The complainants maintain that oil production in Russia violates German water pollution laws.  By sourcing from Russian suppliers, TotalFinaElf is complicit the environmental destruction.\nGreenpeace contends that TotalFinaElf’s headquarters in Berlin is at fault, because it makes the business decisions.  In addition, Russian crude is delivered to the Leuna refinery in Germany.\nThe complaint also asks the German NCP to investigate leaking oil pipelines and the clean up of the tundra and taiga in Siberia, which is contaminated with oil.",
+     "outcome": "Although the NCP held several meetings Greenpeace and TotalFinaElf, the case was rejected in May 2003 due to the lack of an investment nexus.",
+     "defendant": "Total Fina Elf GmbH",
+     "company_in_violation": "Total Fina Elf",
+     "other_companies": [],
+     "complainants": [
+      "Greenpeace Germany"
+     ],
+     "affected": [
+      "Communities",
+      "Public"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "pollution"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2002,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 7,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "Although the NCP held several meetings Greenpeace and TotalFinaElf, the case was rejected in May 2003 due to the lack of an investment nexus."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges TotalFinaElf and its Russian suppliers have committed environmental crimes."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "By sourcing from Russian suppliers, TotalFinaElf is complicit the environmental destruction."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint also asks the German NCP to investigate leaking oil pipelines and the clean up of the tundra and taiga in Siberia, which is contaminated with oil."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "cluster:open-secrets-cals-vs-kbc-group",
+   "subtitle": "Banks violating arms embargo during apartheid South Africa",
+   "countries": [
+    "South Africa"
+   ],
+   "year_filed": 2018,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "open-secrets-cals-vs-kbc-group",
+    "open-secrets-cals-vs-kbl"
+   ],
+   "respondents": [
+    "",
+    "KBL"
+   ],
+   "contact_points": [
+    "NCP Belgium",
+    "NCP Luxembourg"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "open-secrets-cals-vs-kbc-group",
+     "url": "https://oecdwatch.org/complaint/open-secrets-cals-vs-kbc-group/",
+     "title": "Open Secrets & CALS vs. KBC Group",
+     "subtitle": "Banks violating arms embargo during apartheid South Africa",
+     "filed": "24 April 2018",
+     "countries": [
+      "South Africa"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Belgium",
+     "allegations": "On 24 April 2018\nOpen\nSecrets\nand the Centre for Applied Legal Studies filed a complaint with the Belgian and Luxembourg NCPs against Kredietbank Luxembourg (KBL) and Kredietbank (now called the\nKBC\nGroup\nor\nKBC\n) for their alleged breaches of the OECD Guidelines. The complaint alleges that in the 1970s and 1980s, the banks facilitated a series of clandestine financial transactions to sell arms to Armscor, the state-owned arms procurement and production company of the then-apartheid government of South Africa, in violation of the United Nations Security Council arms embargo. The complainants assert the banks provided multitudes of numbered bank accounts to Armscor and shell companies in foreign jurisdictions for the purpose of faciliating weapons deals between Armscor and global arms companies in violation of the embargo.\nIn the complaint\nOpen\nSecrets\nand\nCALS\nask the NCPs to determine whether the banks have breached the Guidelines and investigate the extent to which there should be punitive action taken against KBL and\nKBC\nGroup\nfor their role in facilitating the arms trade. The complainants hope that as a result of the complaint, KBL and\nKBC\nGroup\nwill issue an apology to South Africans and the South African government for their complicity in supporting the apartheid regime and violating the arms embargo during apartheid. Furthermore\nOpen\nSecrets\nand\nCALS\nhope the NCP process will encourage the European banking community to establish an oversight and accountability mechanism to ensure that financial institutions are not complicit in human rights violations as a result of their business activities.",
+     "outcome": "The Belgian and Luxembourg NCPs divided the complaints such that the Belgian handled the claims against KBC and the Luxembourgian handled the case against KBL.\nOn 28 May 2018, Mr. Juan Pablo Bohoslavsky, UN Independent Expert on Foreign Debt and Human Rights, submitted an amicus brief to the Belgian and Luxembourgian NCPs in support of the complaint.\nOn 6 June 2018 Open Secrets and CALS alerted the Belgian and Luxembourg authorities to a perceived conflict of interest within the National Contact Point in Belgium: several senior KBC executives hold influential positions within the Federation of Enterprises in Belgium, a key organization within the tripartite structure of the NCP. Open Secrets and CALS requested a recusal of those conflicted parties, concerned their involvement could derail the legitimacy of the process. The Belgian NCP declined to remove the conflicted parties.\nOn 12 July 2018, Open Secrets and CALS wrote the OECD Secretary-General about their concerns over the conflict of interest at the Belgian NCP. The OECD Investment Committee responded at the request of the Secretary-General, suggesting proposals to ensure impartiality of the NCP. On 4 September 2018, the Belgian NCP members reconsidered the conflict of interest request, but unanimously confirmed that they believed the NCP’s Rules of Procedure provided the necessary guarantees.\nOn 24 April 2019, Open Secrets and CALS penned an op-ed expressing frustration with the unacceptable delays in its processing. A full 12 months since the case’s filing, the NCPs had still not concluded the initial assessment phase.\nOn 24 June 2019, the Belgian NCP rejected the specific instance against KBC. The Belgian NCP asserted that seeking a public apology by KBC, taking punitive action against KBC, and helping to promote an EU-level monitoring mechanism to ensure that banks are not accomplices to human rights violations all fall outside the bounds of the scope and competence of the NCP. OECD Watch considers that the first two of these requests are indeed within the scope of NCPs: NCPs may seek apologies from a party, and they may also seek for other ministries to apply punitive sanctions to companies found to have violated the Guidelines or acted in poor faith toward the specific instance process. The Belgian NCP also rejected the request to consider whether KBC had breached the OECD Guidelines, on grounds of the long length of time (30/40 years) since the events under discussion, the unwillingness of the parties to mediate, and the ability of the NCP to offer good offices in such a setting.\nOf note, the three trade union representatives who sit in the Belgian NCP expressed deep disappointment that the request to consider whether KBC breached the Guidelines was not accepted, as they asserted that request could be accepted without prejudging whether or not KBC had breached the Guidelines.\nThe Luxembourg NCP found the complaint not material and substantiated and that the link to KBL was too tenuous. The Luxembourg NCP asserted that investigation of the complicated facts of so long ago “does not fit in the mandate of the NCP’s but would rather require a thorough investigation by competent authorities such as the attorney general in Belgium and/or Luxembourg (“Parquet du Procureur”) on alleged involvement of the banking entities that eventually became KBC Group and KBL European Private Bankers in the financing of illegal and clandestine weapons sale at the time.” Ultimately, the NCP concluded that “the Luxembourg NCP – which at this stage is not determining or trying to determine if KBL European Private Bankers has breached the OECD Guidelines, or even acted inconsistently with regard to them – has come to the conclusion that the consideration of the specific issue would not contribute to the purposes and effectiveness of the Guidelines.”\nOn 27 April 2020, the UN Independent Expert Bohoslavsky issued a news release about the cases, expressing shock that some of the Belgian NCP’s private sector participants involved KBC group and stating that “Being judge and judged at the same time is against basic legal principles.” The UN Expert urged that “OECD member states should consider establishing a mechanism to prevent conflict of interest of their National Contact Points (NPC’s) corporate review process to strengthen the procedure and its credibility.” He said he “agreed with [the] OECD that States should ensure National Contact Points operate impartially and without any risk of real or perceived conflict of interest.”\nThe complainants feel that, far from living up to their stated values of transparency and accountability, the NCPs in Belgium and Luxembourg, and the OECD more broadly, have instead made the complainants question the power and legitimacy of the mechanism itself.",
+     "defendant": "KBC Group",
+     "company_in_violation": "",
+     "other_companies": [
+      "KBL"
+     ],
+     "complainants": [
+      "Centre for Applied Legal Studies",
+      "Open Secrets"
+     ],
+     "affected": [
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP Luxembourg"
+     ],
+     "concluded": "24 June 2019, Related complaints, Open Secrets & CALS vs. KBL",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 6 June 2018 Open Secrets and CALS alerted the Belgian and Luxembourg authorities to a perceived conflict of interest within the National Contact Point in Belgium: several senior KBC executives hold influential positions within the Federation of Enterprises in Belgium, a key organization within the tripartite structure of the NCP."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Belgian NCP declined to remove the conflicted parties."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 12 July 2018, Open Secrets and CALS wrote the OECD Secretary-General about their concerns over the conflict of interest at the Belgian NCP."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The OECD Investment Committee responded at the request of the Secretary-General, suggesting proposals to ensure impartiality of the NCP."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 4 September 2018, the Belgian NCP members reconsidered the conflict of interest request, but unanimously confirmed that they believed the NCP’s Rules of Procedure provided the necessary guarantees."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 April 2019, Open Secrets and CALS penned an op-ed expressing frustration with the unacceptable delays in its processing."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "A full 12 months since the case’s filing, the NCPs had still not concluded the initial assessment phase."
+      },
+      {
+       "i": 10,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 24 June 2019, the Belgian NCP rejected the specific instance against KBC."
+      },
+      {
+       "i": 13,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Belgian NCP also rejected the request to consider whether KBC had breached the OECD Guidelines, on grounds of the long length of time (30/40 years) since the events under discussion, the unwillingness of the parties to mediate, and the ability of the NCP to offer good offices in such a setting."
+      },
+      {
+       "i": 14,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Of note, the three trade union representatives who sit in the Belgian NCP expressed deep disappointment that the request to consider whether KBC breached the Guidelines was not accepted, as they asserted that request could be accepted without prejudging whether or not KBC had breached the Guidelines."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The Luxembourg NCP found the complaint not material and substantiated and that the link to KBL was too tenuous."
+      },
+      {
+       "i": 16,
+       "why": [
+        "a date",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The Luxembourg NCP asserted that investigation of the complicated facts of so long ago “does not fit in the mandate of the NCP’s but would rather require a thorough investigation by competent authorities such as the attorney general in Belgium and/or Luxembourg (“Parquet du Procureur”) on alleged involvement of the banking entities that eventually became KBC Group and KBL European Private Bankers in the financing of illegal and clandestine weapons sale at the time.” Ultimately, the NCP concluded that “the Luxembourg NCP – which at this stage is not determining or trying to determine if KBL European Private Bankers has breached the OECD Guidelines, or even acted inconsistently with regard to them – has come to the conclusion that the consideration of the specific issue would not contribute to the purposes and effectiveness of the Guidelines.” On 27 April 2020, the UN Independent Expert Bohoslavsky issued a news release about the cases, expressing shock that some of the Belgian NCP’s private sector participants involved KBC group and stating that “Being judge and judged at the same time is against basic legal principles.” The UN Expert urged that “OECD member states should consider establishing a mechanism to prevent conflict of interest of their National Contact Points (NPC’s) corporate review process to strengthen the procedure and its credibility.” He said he “agreed with [the] OECD that States should ensure National Contact Points operate impartially and without any risk of real or perceived conflict of interest.” The complainants feel that, far from living up to their stated values of transparency and accountability, the NCPs in Belgium and Luxembourg, and the OECD more broadly, have instead made the complainants question the power and legitimacy of the mechanism itself."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 April 2018 Open Secrets and the Centre for Applied Legal Studies filed a complaint with the Belgian and Luxembourg NCPs against Kredietbank Luxembourg (KBL) and Kredietbank (now called the KBC Group or KBC ) for their alleged breaches of the OECD Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that in the 1970s and 1980s, the banks facilitated a series of clandestine financial transactions to sell arms to Armscor, the state-owned arms procurement and production company of the then-apartheid government of South Africa, in violation of the United Nations Security Council arms embargo."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In the complaint Open Secrets and CALS ask the NCPs to determine whether the banks have breached the Guidelines and investigate the extent to which there should be punitive action taken against KBL and KBC Group for their role in facilitating the arms trade."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Furthermore Open Secrets and CALS hope the NCP process will encourage the European banking community to establish an oversight and accountability mechanism to ensure that financial institutions are not complicit in human rights violations as a result of their business activities."
+      }
+     ]
+    },
+    {
+     "slug": "open-secrets-cals-vs-kbl",
+     "url": "https://oecdwatch.org/complaint/open-secrets-cals-vs-kbl/",
+     "title": "Open Secrets & CALS vs. KBL",
+     "subtitle": "Banks violating arms embargo during apartheid South Africa",
+     "filed": "24 April 2018",
+     "countries": [
+      "South Africa"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Luxembourg",
+     "allegations": "On 24 April 2018\nOpen\nSecrets\nand the Centre for Applied Legal Studies filed a complaint with the Belgian and Luxembourg NCPs against Kredietbank Luxembourg (KBL) and Kredietbank (now called the\nKBC\nGroup\nor\nKBC\n) for their alleged breaches of the OECD Guidelines. The complaint alleges that in the 1970s and 1980s, the banks facilitated a series of clandestine financial transactions to sell arms to Armscor, the state-owned arms procurement and production company of the then-apartheid government of South Africa, in violation of the United Nations Security Council arms embargo. The complainants assert the banks provided multitudes of numbered bank accounts to Armscor and shell companies in foreign jurisdictions for the purpose of faciliating weapons deals between Armscor and global arms companies in violation of the embargo.\nIn the complaint\nOpen\nSecrets\nand\nCALS\nask the NCPs to determine whether the banks have breached the Guidelines and investigate the extent to which there should be punitive action taken against KBL and\nKBC\nGroup\nfor their role in facilitating the arms trade. The complainants hope that as a result of the complaint, KBL and\nKBC\nGroup\nwill issue an apology to South Africans and the South African government for their complicity in supporting the apartheid regime and violating the arms embargo during apartheid. Furthermore\nOpen\nSecrets\nand\nCALS\nhope the NCP process will encourage the European banking community to establish an oversight and accountability mechanism to ensure that financial institutions are not complicit in human rights violations as a result of their business activities.",
+     "outcome": "The Belgian and Luxembourg NCPs divided the complaints such that the Belgian handled the claims against KBC and the Luxembourgian handled the case against KBL.\nOn 28 May 2018, Mr. Juan Pablo Bohoslavsky, UN Independent Expert on Foreign Debt and Human Rights, submitted an amicus brief to the Belgian and Luxembourgian NCPs in support of the complaint.\nOn 6 June 2018 Open Secrets and CALS alerted the Belgian and Luxembourg authorities to a perceived conflict of interest within the National Contact Point in Belgium: several senior KBC executives hold influential positions within the Federation of Enterprises in Belgium, a key organization within the tripartite structure of the NCP. Open Secrets and CALS requested a recusal of those conflicted parties, concerned their involvement could derail the legitimacy of the process. The Belgian NCP declined to remove the conflicted parties.\nOn 12 July 2018, Open Secrets and CALS wrote the OECD Secretary-General about their concerns over the conflict of interest at the Belgian NCP. The OECD Investment Committee responded at the request of the Secretary-General, suggesting proposals to ensure impartiality of the NCP. On 4 September 2018, the Belgian NCP members reconsidered the conflict of interest request, but unanimously confirmed that they believed the NCP’s Rules of Procedure provided the necessary guarantees.\nOn 24 April 2019, Open Secrets and CALS penned an op-ed expressing frustration with the unacceptable delays in its processing. A full 12 months since the case’s filing, the NCPs had still not concluded the initial assessment phase.\nOn 24 June 2019, the Belgian NCP rejected the specific instance against KBC. The Belgian NCP asserted that seeking a public apology by KBC, taking punitive action against KBC, and helping to promote an EU-level monitoring mechanism to ensure that banks are not accomplices to human rights violations all fall outside the bounds of the scope and competence of the NCP. OECD Watch considers that the first two of these requests are indeed within the scope of NCPs: NCPs may seek apologies from a party, and they may also seek for other ministries to apply punitive sanctions to companies found to have violated the Guidelines or acted in poor faith toward the specific instance process. The Belgian NCP also rejected the request to consider whether KBC had breached the OECD Guidelines, on grounds of the long length of time (30/40 years) since the events under discussion, the unwillingness of the parties to mediate, and the ability of the NCP to offer good offices in such a setting.\nOf note, the three trade union representatives who sit in the Belgian NCP expressed deep disappointment that the request to consider whether KBC breached the Guidelines was not accepted, as they asserted that request could be accepted without prejudging whether or not KBC had breached the Guidelines.\nThe Luxembourg NCP found the complaint not material and substantiated and that the link to KBL was too tenuous. The Luxembourg NCP asserted that investigation of the complicated facts of so long ago “does not fit in the mandate of the NCP’s but would rather require a thorough investigation by competent authorities such as the attorney general in Belgium and/or Luxembourg (“Parquet du Procureur”) on alleged involvement of the banking entities that eventually became KBC Group and KBL European Private Bankers in the financing of illegal and clandestine weapons sale at the time.” Ultimately, the NCP concluded that “the Luxembourg NCP – which at this stage is not determining or trying to determine if KBL European Private Bankers has breached the OECD Guidelines, or even acted inconsistently with regard to them – has come to the conclusion that the consideration of the specific issue would not contribute to the purposes and effectiveness of the Guidelines.”\nOn 27 April 2020, the UN Independent Expert Bohoslavsky issued a news release about the cases, expressing shock that some of the Belgian NCP’s private sector participants involved KBC group and stating that “Being judge and judged at the same time is against basic legal principles.” The UN Expert urged that “OECD member states should consider establishing a mechanism to prevent conflict of interest of their National Contact Points (NPC’s) corporate review process to strengthen the procedure and its credibility.” He said he “agreed with [the] OECD that States should ensure National Contact Points operate impartially and without any risk of real or perceived conflict of interest.”\nThe complainants feel that, far from living up to their stated values of transparency and accountability, the NCPs in Belgium and Luxembourg, and the OECD more broadly, have instead made the complainants question the power and legitimacy of the mechanism itself.",
+     "defendant": "KBL",
+     "company_in_violation": "KBL",
+     "other_companies": [
+      "KBC Bank NV"
+     ],
+     "complainants": [
+      "Centre for Applied Legal Studies",
+      "Open Secrets"
+     ],
+     "affected": [
+      "Communities",
+      "Public",
+      "Other NCP's where the complaint was filed",
+      "NCP Belgium"
+     ],
+     "concluded": "28 June 2019, Related complaints, Open Secrets & CALS vs. KBC Group",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 6 June 2018 Open Secrets and CALS alerted the Belgian and Luxembourg authorities to a perceived conflict of interest within the National Contact Point in Belgium: several senior KBC executives hold influential positions within the Federation of Enterprises in Belgium, a key organization within the tripartite structure of the NCP."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The Belgian NCP declined to remove the conflicted parties."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 12 July 2018, Open Secrets and CALS wrote the OECD Secretary-General about their concerns over the conflict of interest at the Belgian NCP."
+      },
+      {
+       "i": 6,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The OECD Investment Committee responded at the request of the Secretary-General, suggesting proposals to ensure impartiality of the NCP."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 4 September 2018, the Belgian NCP members reconsidered the conflict of interest request, but unanimously confirmed that they believed the NCP’s Rules of Procedure provided the necessary guarantees."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 April 2019, Open Secrets and CALS penned an op-ed expressing frustration with the unacceptable delays in its processing."
+      },
+      {
+       "i": 9,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "A full 12 months since the case’s filing, the NCPs had still not concluded the initial assessment phase."
+      },
+      {
+       "i": 10,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 24 June 2019, the Belgian NCP rejected the specific instance against KBC."
+      },
+      {
+       "i": 13,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Belgian NCP also rejected the request to consider whether KBC had breached the OECD Guidelines, on grounds of the long length of time (30/40 years) since the events under discussion, the unwillingness of the parties to mediate, and the ability of the NCP to offer good offices in such a setting."
+      },
+      {
+       "i": 14,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Of note, the three trade union representatives who sit in the Belgian NCP expressed deep disappointment that the request to consider whether KBC breached the Guidelines was not accepted, as they asserted that request could be accepted without prejudging whether or not KBC had breached the Guidelines."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The Luxembourg NCP found the complaint not material and substantiated and that the link to KBL was too tenuous."
+      },
+      {
+       "i": 16,
+       "why": [
+        "a date",
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "The Luxembourg NCP asserted that investigation of the complicated facts of so long ago “does not fit in the mandate of the NCP’s but would rather require a thorough investigation by competent authorities such as the attorney general in Belgium and/or Luxembourg (“Parquet du Procureur”) on alleged involvement of the banking entities that eventually became KBC Group and KBL European Private Bankers in the financing of illegal and clandestine weapons sale at the time.” Ultimately, the NCP concluded that “the Luxembourg NCP – which at this stage is not determining or trying to determine if KBL European Private Bankers has breached the OECD Guidelines, or even acted inconsistently with regard to them – has come to the conclusion that the consideration of the specific issue would not contribute to the purposes and effectiveness of the Guidelines.” On 27 April 2020, the UN Independent Expert Bohoslavsky issued a news release about the cases, expressing shock that some of the Belgian NCP’s private sector participants involved KBC group and stating that “Being judge and judged at the same time is against basic legal principles.” The UN Expert urged that “OECD member states should consider establishing a mechanism to prevent conflict of interest of their National Contact Points (NPC’s) corporate review process to strengthen the procedure and its credibility.” He said he “agreed with [the] OECD that States should ensure National Contact Points operate impartially and without any risk of real or perceived conflict of interest.” The complainants feel that, far from living up to their stated values of transparency and accountability, the NCPs in Belgium and Luxembourg, and the OECD more broadly, have instead made the complainants question the power and legitimacy of the mechanism itself."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 April 2018 Open Secrets and the Centre for Applied Legal Studies filed a complaint with the Belgian and Luxembourg NCPs against Kredietbank Luxembourg (KBL) and Kredietbank (now called the KBC Group or KBC ) for their alleged breaches of the OECD Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that in the 1970s and 1980s, the banks facilitated a series of clandestine financial transactions to sell arms to Armscor, the state-owned arms procurement and production company of the then-apartheid government of South Africa, in violation of the United Nations Security Council arms embargo."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In the complaint Open Secrets and CALS ask the NCPs to determine whether the banks have breached the Guidelines and investigate the extent to which there should be punitive action taken against KBL and KBC Group for their role in facilitating the arms trade."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Furthermore Open Secrets and CALS hope the NCP process will encourage the European banking community to establish an oversight and accountability mechanism to ensure that financial institutions are not complicit in human rights violations as a result of their business activities."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "former-employees-of-the-joint-venture-douala-international-terminal-s-a-vs-a-p-moeller-maersk-a-s",
+   "subtitle": "A.P. Moeller-Maersk’s practises of forced labour in Cameroon",
+   "countries": [
+    "Cameroon"
+   ],
+   "year_filed": 2021,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "former-employees-of-the-joint-venture-douala-international-terminal-s-a-vs-a-p-moeller-maersk-a-s"
+   ],
+   "respondents": [
+    "A.P. Moeller - Maersk A/S"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "former-employees-of-the-joint-venture-douala-international-terminal-s-a-vs-a-p-moeller-maersk-a-s",
+     "url": "https://oecdwatch.org/complaint/former-employees-of-the-joint-venture-douala-international-terminal-s-a-vs-a-p-moeller-maersk-a-s/",
+     "title": "Former employees of the Joint Venture Douala International Terminal S.A. vs. A.P. Moeller – Maersk A/S",
+     "subtitle": "A.P. Moeller-Maersk’s practises of forced labour in Cameroon",
+     "filed": "19 October 2021",
+     "countries": [
+      "Cameroon"
+     ],
+     "status": "No resolution",
+     "sector": "Other",
+     "ncp": "NCP Denmark",
+     "allegations": "On 19 October 2021, over 300 former employees of the joint venture Douala International Terminal S.A. (DIT) filed a complaint against shipping company A. P. Moeller – Maersk A/S (APPM) to NCP Denmark. The complaint relates to APPM’s joint venture with French company Bolloré regarding the port of Douala-Bonaberi in Cameroon. DIT’s operation of the port started in 2005 and ended in 2019, and APPM ceased to have shared in DIT in June 2022.\nThe complainants allege that APMM did not comply with the OECD Guidelines during its engagement in DIT, including that APMM did not exercise due diligence on its business relationship with DIT, that DIT imposed harsh working conditions on its workers, which they characterised as forced labour, and that the workers were embezzled of their shareholder rights.",
+     "outcome": "On 21 June 2023, the Danish NCP preliminarily accepted the allegations concerning APMM’s due diligence and labour rights violations. The NCP encouraged the parties to initiate a bilateral dialogue, which APMM declined. The NCP then undertook a preliminary investigation, following which it dismissed the allegations of forced labour (on the basis that the allegations were unfounded) and embezzlement of shareholder rights (on the basis that it had no competency to assess the relevant agreement or a company’s compliance with corporate law). Other aspects of the complaint were accepted for further examination. The NCP offered its good offices to the parties, which APMM rejected. Accordingly, the Danish NCP initiated an investigation of the complaint.\nOn 6 May 2024, the Danish NCP published its final statement. The NCP made several determinations:\nAPMM’s due diligence: The provided documentation did not substantiate non-observance by APMM of the Guidelines between 2004-2011, but from 2011, APMM did not carry out risk-based due diligence to identify, prevent, and mitigate actual and potential adverse impacts and account for how these impacts were addressed.\nAPMM’s leverage in DIT: APMM had a substantial degree of leverage in DIT which it was expected to use. However, APMM did not sufficiently encourage business partners to act in alignment with the Guidelines and, consequently, did not sufficiently observe the Guidelines as to prevent any potential adverse impact from occurring in DIT.\nAPMM’s involvement in potential and actual adverse impacts in DIT: The submitted documentation could not substantiate non-observance of the OECD Guidelines with regard to poor working conditions, consultation and co-operation with workers, and reasonable notice to workers.\nThe NCP made three recommendations to APMM. First, for APMM to update its Joint Venture Governance and Management Framework to include labour rights and human rights as well as risk-based due diligence practices in the mandatory training of board members appointed to JVs. Second, for APMM to actively consider its degree of leverage in business relationships and build additional leverage – if necessary – to promote responsible business conduct. Third, for APMM to review its due diligence procedure to ensure that the six steps of risk-based due diligence are included, especially regarding risk mitigation and proper communication on due diligence to ensure better observance of the Guidelines.\nThe Danish NCP will follow up on its recommendations in May 2025.",
+     "defendant": "A.P. Moeller - Maersk A/S",
+     "company_in_violation": "A.P. Moeller - Maersk A/S",
+     "other_companies": [
+      "Douala International Terminal S.A."
+     ],
+     "complainants": [
+      "Former employees of the joint venture Douala International Terminal S.A."
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "6 May 2024",
+     "harm_flags": [
+      "labour",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2021,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 21 June 2023, the Danish NCP preliminarily accepted the allegations concerning APMM’s due diligence and labour rights violations."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP encouraged the parties to initiate a bilateral dialogue, which APMM declined."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP then undertook a preliminary investigation, following which it dismissed the allegations of forced labour (on the basis that the allegations were unfounded) and embezzlement of shareholder rights (on the basis that it had no competency to assess the relevant agreement or a company’s compliance with corporate law)."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "Other aspects of the complaint were accepted for further examination."
+      },
+      {
+       "i": 4,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP offered its good offices to the parties, which APMM rejected."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Accordingly, the Danish NCP initiated an investigation of the complaint."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 6 May 2024, the Danish NCP published its final statement."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP made several determinations: APMM’s due diligence: The provided documentation did not substantiate non-observance by APMM of the Guidelines between 2004-2011, but from 2011, APMM did not carry out risk-based due diligence to identify, prevent, and mitigate actual and potential adverse impacts and account for how these impacts were addressed."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP made three recommendations to APMM."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "First, for APMM to update its Joint Venture Governance and Management Framework to include labour rights and human rights as well as risk-based due diligence practices in the mandatory training of board members appointed to JVs."
+      },
+      {
+       "i": 15,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "The Danish NCP will follow up on its recommendations in May 2025."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "On 19 October 2021, over 300 former employees of the joint venture Douala International Terminal S.A."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint relates to APPM’s joint venture with French company Bolloré regarding the port of Douala-Bonaberi in Cameroon."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "DIT’s operation of the port started in 2005 and ended in 2019, and APPM ceased to have shared in DIT in June 2022."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants allege that APMM did not comply with the OECD Guidelines during its engagement in DIT, including that APMM did not exercise due diligence on its business relationship with DIT, that DIT imposed harsh working conditions on its workers, which they characterised as forced labour, and that the workers were embezzled of their shareholder rights."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

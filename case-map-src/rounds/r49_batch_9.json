@@ -1,0 +1,1507 @@
+{
+ "round": "r49",
+ "rounds_covered": [
+  49,
+  50
+ ],
+ "batch": 9,
+ "of": 12,
+ "what": "One batch of the OECD Watch wide rounds. Each entry below is ONE EVENT. Where it carries more than one lead, those leads are the same event filed against different respondents - research the event once and write ONE case, naming every complaint in cx.",
+ "events": 11,
+ "leads": 12,
+ "countries": [
+  "El Salvador",
+  "India",
+  "Liberia",
+  "Mexico",
+  "Netherlands, the",
+  "Philippines",
+  "Western Sahara"
+ ],
+ "event_list": [
+  {
+   "event_key": "cluster:icn-vs-adidas-netherlands",
+   "subtitle": "Labour violations in Indian football production",
+   "countries": [
+    "India"
+   ],
+   "year_filed": 2001,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 2,
+   "these_leads_are_one_event": [
+    "icn-vs-adidas-netherlands",
+    "icn-vs-kubbinga"
+   ],
+   "respondents": [
+    "Mayor & Company",
+    "Mayor & Company"
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "No resolution",
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "icn-vs-adidas-netherlands",
+     "url": "https://oecdwatch.org/complaint/icn-vs-adidas-netherlands/",
+     "title": "ICN vs. Adidas Netherlands",
+     "subtitle": "Labour violations in Indian football production",
+     "filed": "20 June 2001",
+     "countries": [
+      "India"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP Netherlands",
+     "allegations": "The complaint states Adidas and Kubbinga’s Indian suppliers have violated labour rights in the production of footballs.  The complaint is based on the report, “The dark side of football – child and adult labour in India’s football industry and the role of FIFA” (June 2000) and subsequent fieldwork.\nICN reported that during a visit to the Indian supplier of Adidas and another Dutch company, it confirmed there were no unions active. Except for some “stitching centres”, there was no indication that home producers receive minimum wages. There are also occupational health and safety concerns.\nAccording to ICN’s data, the supplier outsourced production to Batala, which FIFA does not inspect.  In November 1999, there was strong evidence that this supplier was using child labourers.\nEven though Sports Goods Foundation of India stated no licensed production took place in Batala, Adidas has not provided any evidence to the contrary.  ICN raised these issues with the NCP after its efforts to raise these issues with Adidas failed.",
+     "outcome": "After accepting the case in November 2001, the NCP organized a meeting with the parties in March 2002. The meeting concluded with an agreement between Adidas and ICN and a joint NCP statement being released. In summary, the parties agreed there is a need for:\n1) a survey of relevant standards\n2) continuous transparency in implementing these standards\n3) a continuous process of external monitoring, diffusion and verification\n4) strengthening communications between stakeholders\n5) ICN to continue taking into consideration independent and reliable information provided by the sporting industry and other stakeholders.\nBased on information provided by Adidas, the NCP concluded that the company sufficiently encouraged its suppliers to operate in a socially responsible manner through its code of conduct. The NCP also stated that it had not found any evidence of the use of child labour. In December 2002, the NCP, ICN and Adidas issued a joint statement with some agreement on the need for monitoring of codes of conduct.",
+     "defendant": "Adidas Benelux b.v.",
+     "company_in_violation": "Mayor & Company",
+     "other_companies": [
+      "Mitre Sports International"
+     ],
+     "complainants": [
+      "India Committee of the Netherlands"
+     ],
+     "affected": [
+      "Children",
+      "Workers"
+     ],
+     "concluded": "12 December 2002, Related complaints, ICN vs. Kubbinga",
+     "harm_flags": [
+      "health",
+      "labour"
+     ],
+     "severe_flags": [
+      "health"
+     ],
+     "year_filed": 2001,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "After accepting the case in November 2001, the NCP organized a meeting with the parties in March 2002."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In summary, the parties agreed there is a need for: 1) a survey of relevant standards 2) continuous transparency in implementing these standards 3) a continuous process of external monitoring, diffusion and verification 4) strengthening communications between stakeholders 5) ICN to continue taking into consideration independent and reliable information provided by the sporting industry and other stakeholders."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "Based on information provided by Adidas, the NCP concluded that the company sufficiently encouraged its suppliers to operate in a socially responsible manner through its code of conduct."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP also stated that it had not found any evidence of the use of child labour."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In December 2002, the NCP, ICN and Adidas issued a joint statement with some agreement on the need for monitoring of codes of conduct."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint states Adidas and Kubbinga’s Indian suppliers have violated labour rights in the production of footballs."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint is based on the report, “The dark side of football – child and adult labour in India’s football industry and the role of FIFA” (June 2000) and subsequent fieldwork."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "ICN reported that during a visit to the Indian supplier of Adidas and another Dutch company, it confirmed there were no unions active."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to ICN’s data, the supplier outsourced production to Batala, which FIFA does not inspect."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "In November 1999, there was strong evidence that this supplier was using child labourers."
+      }
+     ]
+    },
+    {
+     "slug": "icn-vs-kubbinga",
+     "url": "https://oecdwatch.org/complaint/icn-vs-kubbinga/",
+     "title": "ICN vs. Kubbinga",
+     "subtitle": "Labour violations in Indian football production",
+     "filed": "20 June 2001",
+     "countries": [
+      "India"
+     ],
+     "status": "Rejected",
+     "sector": "",
+     "ncp": "NCP Netherlands",
+     "allegations": "The complaint states Adidas and Kubbinga’s Indian suppliers have violated labour rights in the production of footballs.  The complaint is based on the report, “The dark side of football – child and adult labour in India’s football industry and the role of FIFA” (June 2000) and subsequent fieldwork.\nICN reported that during a visit to the Indian supplier of Adidas and another Dutch company, it confirmed there were no unions active. Except for some “stitching centres”, there was no indication that home producers receive minimum wages. There are also occupational health and safety concerns.\nAccording to ICN’s data, the supplier outsourced production to Batala, which FIFA does not inspect.  In November 1999, there was strong evidence that this supplier was using child labourers.\nEven though Sports Goods Foundation of India stated no licensed production took place in Batala, Adidas has not provided any evidence to the contrary.  ICN raised these issues with the NCP after its efforts to raise these issues with Adidas failed.",
+     "outcome": "After one meeting with ICN and consulting with the OECD Investment Committee, the Dutch NCP rejected the complaint, citing the lack of an investment nexus.",
+     "defendant": "Ch.H. Kubbinga B.V.",
+     "company_in_violation": "Mayor & Company",
+     "other_companies": [],
+     "complainants": [
+      "India Committee of the Netherlands"
+     ],
+     "affected": [
+      "Children",
+      "Workers"
+     ],
+     "concluded": "27 October 2003, Related complaints, ICN vs. Adidas Netherlands",
+     "harm_flags": [
+      "health",
+      "labour"
+     ],
+     "severe_flags": [
+      "health"
+     ],
+     "year_filed": 2001,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "whether it was accepted",
+        "the respondent's stated role"
+       ],
+       "sentence": "After one meeting with ICN and consulting with the OECD Investment Committee, the Dutch NCP rejected the complaint, citing the lack of an investment nexus."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint states Adidas and Kubbinga’s Indian suppliers have violated labour rights in the production of footballs."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The complaint is based on the report, “The dark side of football – child and adult labour in India’s football industry and the role of FIFA” (June 2000) and subsequent fieldwork."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "ICN reported that during a visit to the Indian supplier of Adidas and another Dutch company, it confirmed there were no unions active."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "According to ICN’s data, the supplier outsourced production to Batala, which FIFA does not inspect."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "In November 1999, there was strong evidence that this supplier was using child labourers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "ccc-icn-vs-g-star",
+   "subtitle": "G-Star’s Indian supplier’s labour rights abuses",
+   "countries": [
+    "India"
+   ],
+   "year_filed": 2006,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "ccc-icn-vs-g-star"
+   ],
+   "respondents": [
+    "Fibres and Fabrics International"
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "ccc-icn-vs-g-star",
+     "url": "https://oecdwatch.org/complaint/ccc-icn-vs-g-star/",
+     "title": "CCC & ICN vs G-Star",
+     "subtitle": "G-Star’s Indian supplier’s labour rights abuses",
+     "filed": "13 October 2006",
+     "countries": [
+      "India"
+     ],
+     "status": "Withdrawn",
+     "sector": "Garment & Textile",
+     "ncp": "NCP Netherlands",
+     "allegations": "The complaint stated that G Star’s Indian suppliers, Fibres and Fabrics International (FFI) and Jeans Knit Pvt. Ltd. (JKPL), have violated labour rights, including freedom of association, the right to collective bargaining, payment of a living wage, discrimination in employment, working hours, overtime work, occupational health and safety, punishment, abuse, harassment, and lack of legally binding employment relations.\nThe NGOs requested that the Dutch NCP mediate a dialogue with G-Star and its Indian suppliers in order to develop a remediation plan to address the labour rights violations.  The complainants also encouraged FFI and JKPL to engage in a dialogue with local NGOs and labour support organisations about the remediation plan.\nAt the time of filing, FFI/JKPL were also producing for Ann Taylor, Armani, Gap, Guess, Mexx and RaRe.",
+     "outcome": "In November 2006 the NCP accepted the complaint after a number of informal meetings with the parties involved.. The NCP thereby agreed that an “investment nexus” exist given the parties’ direct and well-established relationship.\nThe NCP tried to bring the parties together for a mediation process. However, G-Star practically refused to enter into the NCP process in which all parties would have to agree on the outcome. Although no formal mediation could be started, the NCP nonetheless organised an informal meeting between the parties in June 2007. After the escalation of the situation in India, where an Indian court charged the Dutch NGOs and their internet providers with criminal defamation, it was suggested that a more prominent role for the Dutch government was required.\nIn December 2007, G-Star unexpectedly announced that it would sever relations with FFI, at which time CCC and ICN expressed their concerns that ‘cutting and running’ is not the solution of the problems at FFI/JKPL and urged G-Star to develop and implement a responsible exit strategy.\nIn February 2007, the NCP held further separate, informal meetings with the complainants and G-Star. Also in February 2007, a civil judge in Bangalore reinforced a restraining order on five Indian labour organisations that was first issued in July 2006. The restraining order was a heavy blow to the fundamental right to freedom of speech and freedom of association in India.\nSubsequently, upon request of the Dutch Minister for Economic Affairs, former Prime Minister Ruud Lubbers was involved as mediator. In January 2008, Mr Lubbers brokered an agreement between the parties. This agreement is to pave the way for a sustainable mechanism to solve possible future labour conflicts at FFI/JKPL. An important outcome of the mediation is that, with the consent of all parties, an ombudsman will be installed who will follow up on complaints from FFI/JKPL employees and labour rights organisations. After some deliberation, all parties concerned agreed upon Dr. Justice V.S. Malimath, former Chief Justice of Karnataka and Kerala High Courts and ex-member of the Indian National Human Rights Commission, to take the role of ombudsman. A “Committee of Custodians” will serve as a sounding board for the ombudsman and safeguard that all parties adhere to the agreement. The Committee will include Mr Lubbers, Mr Ashok Khosla, an Indian national who has previously worked for the Indian government and the United Nations, as well as Mr. A.P. Venkateswaran, former ambassador for India in China and Russia. The ombudsman will aim for solutions that are acceptable to all parties. When dealing with complaints confidentiality is crucial. The ombudsperson will regularly report on the processing of complaints.\nG-Star has repaired its relations with FFI/JKPL. CCC and ICN have put an end to their public campaigning against G-Star and its supplier FFI/JKPL. Another crucial element of the Lubbers-brokered agreement is the withdrawal of all court cases undertaken by FFI/JKPL against Indian and Dutch parties. So far, FFI/JKPL has withdrawn the case against CCC, ICN and their internet providers, and the cases against Indian organisations and individuals are supposed to be withdrawn very soon.\nThe Dutch NCP did not play a role in reaching this agreement. When Mr Lubbers got involved, the NCP announced that the mediation by Lubbers made the NCP procedure redundant. CCC and ICN did not agree with this point of view, and have expressed reservations against the position of the NCP.\nThe main arguments put forward by CCC and ICN are the following:\n– The NCP was asked to assess compliance with the OECD Guidelines in a specific instance; by ending the procedure in this way, this has not been done.\n– The complaint by CCC and ICN addressed the role of the Dutch buyer G-Star, while the mediation by Mr Lubbers focused on the conflict that had arisen between the garment producer FFI and CCC and ICN. This is a fundamental difference.\n– The complaint filed by ICN and CCC concerned a clear period in time (September 2005 to October 2006), whereas Mr Lubbers only started his mediation in December 2007;\n– Central to the compliant filed by CCC and ICN is the question of G-Star’s supply chain responsibility. The NCP could and should have offered a setting to address G-Star concerning this matter.\n– All parties concerned, including CCC, ICN, G-Star and the NCP itself, have invested a great deal of time and energy in the procedure. It is most unsatisfactory to end the procedure without an answer to the main question (whether or not the OECD Guidelines were complied with).\nDespite these arguments, CCC and ICN accepted the closure of the NCP procedure the light of the agreement reached on 28 January 2008. The NCP published a final statement concerning the procedural aspects of how the complaint was handled. The statement did not deal with the content of the complaint. Upon request, CCC and ICN provided input to the statement.",
+     "defendant": "G Star International BV",
+     "company_in_violation": "Fibres and Fabrics International",
+     "other_companies": [],
+     "complainants": [
+      "Civil Initiatives for Development and Peace",
+      "Clean Clothes Campaign",
+      "Garment and Textile Workers Union",
+      "India Committee of the Netherlands",
+      "Schone Kleren Campagne/ Clean Clothes Campagne"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Workers"
+     ],
+     "concluded": "28 January 2008",
+     "harm_flags": [
+      "health",
+      "labour",
+      "water"
+     ],
+     "severe_flags": [
+      "health"
+     ],
+     "year_filed": 2006,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In November 2006 the NCP accepted the complaint after a number of informal meetings with the parties involved.."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP thereby agreed that an “investment nexus” exist given the parties’ direct and well-established relationship."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Although no formal mediation could be started, the NCP nonetheless organised an informal meeting between the parties in June 2007."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In December 2007, G-Star unexpectedly announced that it would sever relations with FFI, at which time CCC and ICN expressed their concerns that ‘cutting and running’ is not the solution of the problems at FFI/JKPL and urged G-Star to develop and implement a responsible exit strategy."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In February 2007, the NCP held further separate, informal meetings with the complainants and G-Star."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date"
+       ],
+       "sentence": "Also in February 2007, a civil judge in Bangalore reinforced a restraining order on five Indian labour organisations that was first issued in July 2006."
+      },
+      {
+       "i": 11,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In January 2008, Mr Lubbers brokered an agreement between the parties."
+      },
+      {
+       "i": 19,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The ombudsman will aim for solutions that are acceptable to all parties."
+      },
+      {
+       "i": 23,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "CCC and ICN have put an end to their public campaigning against G-Star and its supplier FFI/JKPL."
+      },
+      {
+       "i": 29,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The main arguments put forward by CCC and ICN are the following: – The NCP was asked to assess compliance with the OECD Guidelines in a specific instance; by ending the procedure in this way, this has not been done. – The complaint by CCC and ICN addressed the role of the Dutch buyer G-Star, while the mediation by Mr Lubbers focused on the conflict that had arisen between the garment producer FFI and CCC and ICN."
+      },
+      {
+       "i": 30,
+       "why": [
+        "a date",
+        "the respondent's stated role"
+       ],
+       "sentence": "This is a fundamental difference. – The complaint filed by ICN and CCC concerned a clear period in time (September 2005 to October 2006), whereas Mr Lubbers only started his mediation in December 2007; – Central to the compliant filed by CCC and ICN is the question of G-Star’s supply chain responsibility."
+      },
+      {
+       "i": 31,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NCP could and should have offered a setting to address G-Star concerning this matter. – All parties concerned, including CCC, ICN, G-Star and the NCP itself, have invested a great deal of time and energy in the procedure."
+      },
+      {
+       "i": 33,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "Despite these arguments, CCC and ICN accepted the closure of the NCP procedure the light of the agreement reached on 28 January 2008."
+      },
+      {
+       "i": 34,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP published a final statement concerning the procedural aspects of how the complaint was handled."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint stated that G Star’s Indian suppliers, Fibres and Fabrics International (FFI) and Jeans Knit Pvt."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The NGOs requested that the Dutch NCP mediate a dialogue with G-Star and its Indian suppliers in order to develop a remediation plan to address the labour rights violations."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "indian-association-of-263-former-workers-vs-anonymous-indian-affiliate-of-german-company",
+   "subtitle": "Human and labour rights failures by an Indian company",
+   "countries": [
+    "India"
+   ],
+   "year_filed": 2022,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "indian-association-of-263-former-workers-vs-anonymous-indian-affiliate-of-german-company"
+   ],
+   "respondents": [
+    "Anonymous Indian affiliate of German company"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "indian-association-of-263-former-workers-vs-anonymous-indian-affiliate-of-german-company",
+     "url": "https://oecdwatch.org/complaint/indian-association-of-263-former-workers-vs-anonymous-indian-affiliate-of-german-company/",
+     "title": "Indian association of 263 former workers vs. Anonymous Indian affiliate of German company",
+     "subtitle": "Human and labour rights failures by an Indian company",
+     "filed": "21 September 2022",
+     "countries": [
+      "India"
+     ],
+     "status": "Rejected",
+     "sector": "Technology & Telecoms",
+     "ncp": "NCP Germany",
+     "allegations": "On 21 September 2022, an Indian association of 263 former workers filed a complaint against an Indian company affiliated to a German company at the German NCP. The association alleges that the Indian company failed to fulfil its obligations under the Human Rights and Employment and Industrial Relations chapters of the OECD Guidelines by failing to employ in accordance with national law, specifically not paying the basic minimum salary and withholding bonus payments to its workers, and by illegally retrenching them. They also allege that the company unlawfully colluded with relevant Indian government departments by fabricating settlement agreements between the company and former workers. The association also claims human rights violations on the basis that they have been deprived of the possibility to feed themselves and their families, and to educate their children due to the illegal retrenchment. They seek monetary restitution and reemployment.",
+     "outcome": "On 23 July 2024, the German NCP published its initial assessment rejecting the complaint on the basis of several pending parallel proceedings in India. The NCP stated that parallel proceedings did not per se provide grounds for dismissal of a complaint by the NCP, but that the NCP’s support should add value over and above the other proceedings. It referred to its limited fact-finding ability and inability to issue determinations on an issue that happened in the past, rather its purpose being to support the parties through a forward-looking mediation procedure to help them better implement the Guidelines in the future. Given the main objective of the NCP complaint was restitution and reemployment of the former employees, the NCP considered that acceptance of the complaint would “affect a prejudgment and interfere with the competence of the national courts of India already seized of the matter. In contrast to the German NCP, the national courts have the necessary investigative powers to examine the accused actions of the Respondent in addition to being close to scene.”",
+     "defendant": "Anonymous Indian affiliate of German company",
+     "company_in_violation": "Anonymous Indian affiliate of German company",
+     "other_companies": [],
+     "complainants": [
+      "Indian association of 263 former workers"
+     ],
+     "affected": [
+      "Workers"
+     ],
+     "concluded": "23 July 2024",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2022,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "On 23 July 2024, the German NCP published its initial assessment rejecting the complaint on the basis of several pending parallel proceedings in India."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP stated that parallel proceedings did not per se provide grounds for dismissal of a complaint by the NCP, but that the NCP’s support should add value over and above the other proceedings."
+      },
+      {
+       "i": 3,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "Given the main objective of the NCP complaint was restitution and reemployment of the former employees, the NCP considered that acceptance of the complaint would “affect a prejudgment and interfere with the competence of the national courts of India already seized of the matter."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "In contrast to the German NCP, the national courts have the necessary investigative powers to examine the accused actions of the Respondent in addition to being close to scene.”"
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 21 September 2022, an Indian association of 263 former workers filed a complaint against an Indian company affiliated to a German company at the German NCP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "germanwatch-vs-bayer",
+   "subtitle": "Bayer’s cotton seed production in India",
+   "countries": [
+    "India"
+   ],
+   "year_filed": 2004,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "germanwatch-vs-bayer"
+   ],
+   "respondents": [
+    "ProAgro"
+   ],
+   "contact_points": [
+    "NCP Germany"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "germanwatch-vs-bayer",
+     "url": "https://oecdwatch.org/complaint/germanwatch-vs-bayer/",
+     "title": "Germanwatch vs. Bayer",
+     "subtitle": "Bayer’s cotton seed production in India",
+     "filed": "11 October 2004",
+     "countries": [
+      "India"
+     ],
+     "status": "No resolution",
+     "sector": "",
+     "ncp": "NCP Germany",
+     "allegations": "Bayer suppliers in India are alleged to have violated the OECD Guidelines chapter on employment and industrial relations by using child labour.\nThe case is based on a 2003 study which found that cottonseed farms, largely in South India, employ children in large numbers, predominantly girls between 6 and 14 years of age. Many of them work in bonded labour. Because the use of large quantities of pesticides their health conditions are negatively affected all the time. The study found that around 2,000 children were working for suppliers of Proagro, a subsidiary of the German company Bayer AG. Bayer has failed to address these concerns, which form the basis of the complaint.",
+     "outcome": "On October 26, 2004, Bayer responded to the NGO complaint in a letter to the NCP that the complaint was unfounded. After an exchange of letters and having received comprehensive comments by both parties, the German NCP invited all parties to a meeting. Bayer objected to the participation of one of the NGO participants and thus refused to participate. Instead, Bayer stated that it had already taken constructive and concrete steps to solve the problems raised. Instead of a joint meeting, the NCP held separate meetings in which Bayer explained its plan on how to face the problem. The complainants felt that having separate meetings with the complainant and the company compromised the NCP’s (supposed) independent/objective nature because it put the NCP into the role of having to present the views and arguments of the company to the NGOs.\nIn December 2005, the complainants sent a letter to Bayer with questions regarding the company’s action plan. Despite a promise to do so, Bayer failed to respond. Independent research revealed that there were still 450-500 children working in the fields in the 2005/06 season producing for ProAgro/Bayer. After additional (separate) meetings in 2006 and 2007, the results of independent research indicating structural problems in Bayer’s implementation of the action plan were handed over, along with an analysis by the complainants, to the NCP in June 2007 for consideration.\nIn August 2007, the NCP concluded the complaint with a final statement. The complainants do not feel that the statement appropriately reflects their position. In order to further assess the outcome of the case, the complainants pledged to continue to monitor the situation on the ground and see how/whether the German NCP assumes the monitoring role that is foreseen in the final statement.",
+     "defendant": "Bayer",
+     "company_in_violation": "ProAgro",
+     "other_companies": [],
+     "complainants": [
+      "Coalition against BAYER dangers",
+      "Germanwatch",
+      "Global March Against Child Labour"
+     ],
+     "affected": [
+      "Children",
+      "Women"
+     ],
+     "concluded": "20 August 2007",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 1,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On October 26, 2004, Bayer responded to the NGO complaint in a letter to the NCP that the complaint was unfounded."
+      },
+      {
+       "i": 6,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In December 2005, the complainants sent a letter to Bayer with questions regarding the company’s action plan."
+      },
+      {
+       "i": 9,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "After additional (separate) meetings in 2006 and 2007, the results of independent research indicating structural problems in Bayer’s implementation of the action plan were handed over, along with an analysis by the complainants, to the NCP in June 2007 for consideration."
+      },
+      {
+       "i": 10,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "In August 2007, the NCP concluded the complaint with a final statement."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In order to further assess the outcome of the case, the complainants pledged to continue to monitor the situation on the ground and see how/whether the German NCP assumes the monitoring role that is foreseen in the final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "Bayer suppliers in India are alleged to have violated the OECD Guidelines chapter on employment and industrial relations by using child labour."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The study found that around 2,000 children were working for suppliers of Proagro, a subsidiary of the German company Bayer AG."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "union-hidalgo-vs-edf-group",
+   "subtitle": "EDF’s violation of FPIC at wind energy park in Mexico",
+   "countries": [
+    "Mexico"
+   ],
+   "year_filed": 2018,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "union-hidalgo-vs-edf-group"
+   ],
+   "respondents": [
+    ""
+   ],
+   "contact_points": [
+    "NCP France"
+   ],
+   "statuses": [
+    "Withdrawn"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "union-hidalgo-vs-edf-group",
+     "url": "https://oecdwatch.org/complaint/union-hidalgo-vs-edf-group/",
+     "title": "Union Hidalgo vs EDF Group",
+     "subtitle": "EDF’s violation of FPIC at wind energy park in Mexico",
+     "filed": "8 February 2018",
+     "countries": [
+      "Mexico"
+     ],
+     "status": "Withdrawn",
+     "sector": "Energy",
+     "ncp": "NCP France",
+     "allegations": "On 8 February 2018, representatives from the Zapotec community of\nUnion\nHidalgo\nin Oaxaca, Mexico filed a complaint with the French NCP against Electricity of France (\nEDF\nGroup\n) for breaching the OECD Guidelines. The complainants allege that\nEDF\nGroup\nand its subsidiary in Mexico, Eolica de Oaxaca, S.A.P.I de C.V., have violated the\nindigenous\ncommunity of\nUnion\nHidalgo\n’s right to free, prior and informed consent (FPIC), amongst other human rights, with the possible construction of the Gunaa Sicaru wind farm on their land, which would be the fourth wind park of\nEDF\nin Mexico. In the complainants’ press release on 12 February, they express concern over the critical voices regarding the French NCP’s state of ineffectiveness and express hope that the NCP operates in accordance to the OECD Guidelines and resolves the case in an impartial, equitable, accessible, transparent and participatory manner. The complainants are asking the NCP to offer mediation to discuss the human rights violations and ensure that\nEDF\nacts in compliance with the OECD Guidelines and with its responsibility to ensure dialogue with the community.",
+     "outcome": "On 2 May 2018, the French NCP accepted the complaint for further consideration. The French NCP engaged in dialogue with both parties.\nHowever, on 29 July 2019, having spent a year and a half in the mediation procedure while achieving no substantial results, the complainants withdrew from the process. The complainants published a statement explaining their withdrawal, which they said resulted from poor procedures of the French NCP.\nThe complainants felt the NCP spent too much time assessing issues that either were not at stake in the specific instance or are indicated as requirements by the Guidelines and the NCP’s bylaw. The NCP also required a very high level of confidentiality from the interested parties, limiting the predictability and equitability of the procedure. The complainants felt the NCP pushed the complainants to reach a superficial agreement with the company before any resolution of core issues had been achieved and only two meetings with the company held. Complainants were also concerned the NCP could not prompt a temporary cessation of the harms at the site while the complaint was ongoing, something they felt was necessary to ensure equitability in the procedure and preservation of the substance of the complaint under discussion. Finally, the complainants observed serious threats to human rights defenders in Union Hidalgo as a consequence of EDF’s installation of wind farms in the community. But when the complainants raised their security concerns to the French NCP, they asserted the French NCP did not address the issues or propose any responsive or preventative action as a part of its good offices.\nFollowing their withdrawal from the NCP proceedings, the complainants decided to file a complaint against EDF under the French Duty of Vigilance Law. The case is novel in France for several reasons: first, the law itself is new and, prior to this complaint filing, had been used just twice before. Second, this complaint raised some new issues and arguments around FPIC and other rights of the Indigenous communities. The court complaint seeks application of human rights standards to all industries, “green” (such as windfarms) or otherwise.\nOn 13 October 2020, complainants filed their complaint in court in Paris, France.",
+     "defendant": "Electricité de France",
+     "company_in_violation": "",
+     "other_companies": [
+      "Eolica de Oaxaca S.A.P.I de C.V."
+     ],
+     "complainants": [
+      "Project for Economic, Social and Cultural Rights",
+      "Union Hidalgo community"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Indigenous"
+     ],
+     "concluded": "29 July 2019",
+     "harm_flags": [
+      "indigenous",
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 2 May 2018, the French NCP accepted the complaint for further consideration."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "However, on 29 July 2019, having spent a year and a half in the mediation procedure while achieving no substantial results, the complainants withdrew from the process."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants felt the NCP spent too much time assessing issues that either were not at stake in the specific instance or are indicated as requirements by the Guidelines and the NCP’s bylaw."
+      },
+      {
+       "i": 14,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 13 October 2020, complainants filed their complaint in court in Paris, France."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 8 February 2018, representatives from the Zapotec community of Union Hidalgo in Oaxaca, Mexico filed a complaint with the French NCP against Electricity of France ( EDF Group ) for breaching the OECD Guidelines."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants allege that EDF Group and its subsidiary in Mexico, Eolica de Oaxaca, S.A.P.I de C.V., have violated the indigenous community of Union Hidalgo ’s right to free, prior and informed consent (FPIC), amongst other human rights, with the possible construction of the Gunaa Sicaru wind farm on their land, which would be the fourth wind park of EDF in Mexico."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "protest-toyota-campaign-vs-toyota",
+   "subtitle": "Toyota’s anti-trade union practices in the Philippines",
+   "countries": [
+    "Philippines"
+   ],
+   "year_filed": 2004,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "protest-toyota-campaign-vs-toyota"
+   ],
+   "respondents": [
+    "Toyota"
+   ],
+   "contact_points": [
+    "NCP Japan"
+   ],
+   "statuses": [
+    "Blocked"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "protest-toyota-campaign-vs-toyota",
+     "url": "https://oecdwatch.org/complaint/protest-toyota-campaign-vs-toyota/",
+     "title": "Protest Toyota Campaign vs. Toyota",
+     "subtitle": "Toyota’s anti-trade union practices in the Philippines",
+     "filed": "4 March 2004",
+     "countries": [
+      "Philippines"
+     ],
+     "status": "Blocked",
+     "sector": "Manufacturing",
+     "ncp": "NCP Japan",
+     "allegations": "TMPCWA filed a complaint against Toyota Motor Philippines Corporation (TMP) for labour rights violations. The complaint alleges TMP refused to recognize TMPCWA as the sole and exclusive bargaining agent, and the company has actively tried to hinder workers right to association and collective bargaining.\nIn addition, TMP refused to organize “Certification Elections”, as required by law. When elections were eventually held in March 2000, TMP challenged the favourable results for TMPCWA.\nIn March 2001, Philippine authorities reaffirmed TMPCWA’s legitimacy. On the same day, 227 leaders and members (who had participated in the previous month’s gathering) were unjustifiably dismissed.",
+     "outcome": "In September 2004, six months after the case was filed, the Japanese NCP announced it was still conducting an initial assessment and that in its opinion the case of TMPCWA is still at bar at Court of Appeals. The NCP again stated it was still conducting an initial assessment in 2007 after facing criticism in OECD meetings and by an International Solidarity Campaign.\nMeanwhile, TMPCWA and supporting groups have met with Toyota regularly every year at Toyotas headquarters in Tokyo and Toyota City. In 2008 the complainants filed a complaint with the ILO Committee on Freedom of Association alleging the Phlippine government failed to secure effective observance of trade union rights, thereby making the infringement on the right to organise and collective bargaining possible. In September 2009 an ILO High Level Mission was sent to the Philippines to do fact-finding at TMP.\nAlthough the complainants consider the case “blocked”, in October 2009 they received informal word the Japanese NCP was planning to (re)start the initial assessment on the case. The complainants sent a letter urging the NCP to start this assessment without further delay.\nIn March 2010, the Japanese NCP released its initial assessment and accepted the case, but no further progress has been made. In August 2010, TMP dismissed four TMPCWA leaders.\nThe Japanese NCP did not move the case forward, despite the complainants continued struggle for justice and freedom of association and collective bargaining and a meeting with the NCP in September 2015. In the meantime the Japanese Department of Labour and Employment (DOLE) is facilitating mediation between the parties.\nOn 11 April 2019, the NCP published its final statement.",
+     "defendant": "Toyota Motor Corporation",
+     "company_in_violation": "Toyota",
+     "other_companies": [],
+     "complainants": [
+      "Protest Toyota Campaign",
+      "Toyota Motor Philippines Corporation Workers' Association"
+     ],
+     "affected": [
+      "Human Rights Defenders ",
+      "Workers"
+     ],
+     "concluded": "11 April 2019",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2004,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 4,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In September 2004, six months after the case was filed, the Japanese NCP announced it was still conducting an initial assessment and that in its opinion the case of TMPCWA is still at bar at Court of Appeals."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP again stated it was still conducting an initial assessment in 2007 after facing criticism in OECD meetings and by an International Solidarity Campaign."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2009 an ILO High Level Mission was sent to the Philippines to do fact-finding at TMP."
+      },
+      {
+       "i": 5,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "Although the complainants consider the case “blocked”, in October 2009 they received informal word the Japanese NCP was planning to (re)start the initial assessment on the case."
+      },
+      {
+       "i": 7,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In March 2010, the Japanese NCP released its initial assessment and accepted the case, but no further progress has been made."
+      },
+      {
+       "i": 8,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "In August 2010, TMP dismissed four TMPCWA leaders."
+      },
+      {
+       "i": 9,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The Japanese NCP did not move the case forward, despite the complainants continued struggle for justice and freedom of association and collective bargaining and a meeting with the NCP in September 2015."
+      },
+      {
+       "i": 11,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 11 April 2019, the NCP published its final statement."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 3,
+       "why": [
+        "a date"
+       ],
+       "sentence": "When elections were eventually held in March 2000, TMP challenged the favourable results for TMPCWA."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In March 2001, Philippine authorities reaffirmed TMPCWA’s legitimacy."
+      },
+      {
+       "i": 5,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "On the same day, 227 leaders and members (who had participated in the previous month’s gathering) were unjustifiably dismissed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "fnv-et-al-vs-chevron-netherlands-bv-and-13-other-affiliated-entities",
+   "subtitle": "Chevron’s tax avoidance practices",
+   "countries": [
+    "Netherlands, the"
+   ],
+   "year_filed": 2018,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "fnv-et-al-vs-chevron-netherlands-bv-and-13-other-affiliated-entities"
+   ],
+   "respondents": [
+    "Chevron Netherlands BV"
+   ],
+   "contact_points": [
+    "NCP Netherlands"
+   ],
+   "statuses": [
+    "No resolution"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "fnv-et-al-vs-chevron-netherlands-bv-and-13-other-affiliated-entities",
+     "url": "https://oecdwatch.org/complaint/fnv-et-al-vs-chevron-netherlands-bv-and-13-other-affiliated-entities/",
+     "title": "FNV et al. vs Chevron Netherlands BV and 13 other affiliated entities",
+     "subtitle": "Chevron’s tax avoidance practices",
+     "filed": "8 October 2018",
+     "countries": [
+      "Netherlands, the"
+     ],
+     "status": "No resolution",
+     "sector": "Oil & Gas",
+     "ncp": "NCP Netherlands",
+     "allegations": "On 8 October 2018, the FNV, ITF, PSI, and IndustriALL Global Union, supported by Friends of the Earth, filed a specific instance against Chevron Netherlands BV and 13 other affiliated entities, all based in the Netherlands, to NCP Netherlands. The complaint concerns alleged breaches of the Disclosure and Taxation chapters of the OECD Guidelines.\nThe complainants state that tax avoidance is a serious problem resulting in reduced state revenues, limiting the state’s ability to fund essential public services such as health care and education. The complainants allege that Chevron conceals tax-related information of its Dutch subsidiaries in tax avoidance schemes as well as the amount of tax revenue it avoids paying to governments around the world.\nThe complainants seek disclosure by Chevron, including increased transparency of financial transactions entered into by the company, and the ending of Chevron’s practices primarily designed for the facilitation of tax avoidance by Chevron.",
+     "outcome": "NCP Netherlands coordinated this complaint with NCP United States, which agreed to act in a supportive capacity with NCP Netherlands taking the lead.\nOn 22 June 2021, NCP Netherlands accepted the complaint for further consideration and offered its good offices to the parties concerned.\nChevron and its related entities subsequently refused the NCP’s good offices. Subsequently, the NCP conducted an independent further examination.\nOn 24 March 2022, the Dutch NCP published its final statement. In relation to Chevron’s disclosure practices, the NCP determined:\n‘Considering the absence of information that on the basis of the Disclosure chapter and the commentary may be expected to be freely and publicly available, it is the NCP’s assessment that none of the 14 corporate entities of Chevron et al. seem to observe paragraphs 1-3 of the Disclosure chapter.’\nIn relation to Chevron’s tax practices, the NCP determined:\n‘Given the (absence of) information available, the NCP is unable to confirm that Chevron et al. have any economic activities in the Netherlands. Instead, the NCP assumes that these 14 corporate entities are administered merely by trust companies and therefore their sole function is to operate as letterbox companies for the purpose of tax planning. It is the NCP’s assessment that Chevron et al. have failed to demonstrate, either through freely and publicly available information or by providing answers to the NCP’s questions, that the 14 corporate entities at stake comply with the spirit of the law.’\nThe Dutch NCP could not conclude based on the information available whether Chevron’s approach to tax complied with the Taxation Chapter. The NCP made a further determination, in view of Chevron’s withdrawal of participation in the NCP procedure:\n‘… it is the NCP’s assessment that, regarding the issues raised under the Disclosure chapter, Chevron et al. have not acted as could have been expected from them under step six of the due diligence process, as elaborated in the OECD Due Diligence Guidance for Responsible Business Conduct, i.e. to “Provide for or cooperate in remediation when appropriate”, based on Chapter II General Policies, para A.10 of the Guidelines.’\nThe NCP also determined that Chevron and its affiliate company’s lack of responsiveness and genuine engagement in the NCP procedure meant that the companies had not acted as expected of them in terms of good faith behaviour involved in these procedures.\nThe NCP made several recommendations, including for Chevron to align its conduct with the Disclosure chapter and to adapt its tax policy in accordance with increasing worldwide consensus on responsible tax behaviour. The NCP also called for further guidance on the meaning and application of the Disclosure and Taxation chapters to better assist proper interpretation and implementation. The NCP also suggested the development of an OECD Tax Governance Code addressing the ethics of responsible tax behaviour by enterprises.\nThe NCP undertook to follow-up on its recommendations in one year.\nOn 18 December 2023, the Dutch NCP published its follow-up statement. The NCP observed that Chevron had not progressed in the implementation of its recommendations, including to increase its country-per-country tax transparency and to follow best practices in relation to the same, and to participate in legitimate remediation mechanisms (such as the NCP process at hand). The NCP concluded that Chevron “has not followed up on the recommendations.” It also expressed regret that Chevron had not cooperated in the follow-up procedure and that complainants remain without the prospect of a satisfactory resolution of its issues.\nThe NCP also referred to new expectations in the Disclosure and Taxation chapters of the 2023 version of the OECD Guidelines and recommended for Chevron to take steps to align its conduct with the updated text. Some of those expectations had clarified the 2011 text concerning public disclosure but, in the NCP’s opinion, “the expectations concerning public tax transparency still merits further addressing of and alignment with current developments and best practices. Therefore the NCP’s wish for further guidance on this particular matter remains relevant.”",
+     "defendant": "Chevron Netherlands BV",
+     "company_in_violation": "Chevron Netherlands BV",
+     "other_companies": [],
+     "complainants": [
+      "FNV",
+      "Friends of the Earth Nederland",
+      "IndustriALL Global Union",
+      "ITF",
+      "PSI"
+     ],
+     "affected": [
+      "Public",
+      "Workers",
+      "Other NCP's where the complaint was filed",
+      "NCP United States of America"
+     ],
+     "concluded": "24 March 2022",
+     "harm_flags": [
+      "labour",
+      "water"
+     ],
+     "severe_flags": [],
+     "year_filed": 2018,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 6,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 1,
+       "why": [
+        "a date",
+        "whether it was accepted",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 22 June 2021, NCP Netherlands accepted the complaint for further consideration and offered its good offices to the parties concerned."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date",
+        "the contact point's own finding"
+       ],
+       "sentence": "On 24 March 2022, the Dutch NCP published its final statement."
+      },
+      {
+       "i": 5,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "In relation to Chevron’s disclosure practices, the NCP determined: ‘Considering the absence of information that on the basis of the Disclosure chapter and the commentary may be expected to be freely and publicly available, it is the NCP’s assessment that none of the 14 corporate entities of Chevron et al. seem to observe paragraphs 1-3 of the Disclosure chapter.’ In relation to Chevron’s tax practices, the NCP determined: ‘Given the (absence of) information available, the NCP is unable to confirm that Chevron et al. have any economic activities in the Netherlands."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the contact point's own finding",
+        "the respondent's stated role"
+       ],
+       "sentence": "It is the NCP’s assessment that Chevron et al. have failed to demonstrate, either through freely and publicly available information or by providing answers to the NCP’s questions, that the 14 corporate entities at stake comply with the spirit of the law.’ The Dutch NCP could not conclude based on the information available whether Chevron’s approach to tax complied with the Taxation Chapter."
+      },
+      {
+       "i": 8,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP made a further determination, in view of Chevron’s withdrawal of participation in the NCP procedure: ‘… it is the NCP’s assessment that, regarding the issues raised under the Disclosure chapter, Chevron et al. have not acted as could have been expected from them under step six of the due diligence process, as elaborated in the OECD Due Diligence Guidance for Responsible Business Conduct, i.e. to “Provide for or cooperate in remediation when appropriate”, based on Chapter II General Policies, para A.10 of the Guidelines.’ The NCP also determined that Chevron and its affiliate company’s lack of responsiveness and genuine engagement in the NCP procedure meant that the companies had not acted as expected of them in terms of good faith behaviour involved in these procedures."
+      },
+      {
+       "i": 9,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP made several recommendations, including for Chevron to align its conduct with the Disclosure chapter and to adapt its tax policy in accordance with increasing worldwide consensus on responsible tax behaviour."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP undertook to follow-up on its recommendations in one year."
+      },
+      {
+       "i": 13,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 18 December 2023, the Dutch NCP published its follow-up statement."
+      },
+      {
+       "i": 14,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP observed that Chevron had not progressed in the implementation of its recommendations, including to increase its country-per-country tax transparency and to follow best practices in relation to the same, and to participate in legitimate remediation mechanisms (such as the NCP process at hand)."
+      },
+      {
+       "i": 15,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP concluded that Chevron “has not followed up on the recommendations.” It also expressed regret that Chevron had not cooperated in the follow-up procedure and that complainants remain without the prospect of a satisfactory resolution of its issues."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 8 October 2018, the FNV, ITF, PSI, and IndustriALL Global Union, supported by Friends of the Earth, filed a specific instance against Chevron Netherlands BV and 13 other affiliated entities, all based in the Netherlands, to NCP Netherlands."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants allege that Chevron conceals tax-related information of its Dutch subsidiaries in tax avoidance schemes as well as the amount of tax revenue it avoids paying to governments around the world."
+      },
+      {
+       "i": 4,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complainants seek disclosure by Chevron, including increased transparency of financial transactions entered into by the company, and the ending of Chevron’s practices primarily designed for the facilitation of tax avoidance by Chevron."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "norwegian-support-committee-for-western-sahara-vs-sjovik",
+   "subtitle": "Sjovik’s breaches of human rights in Western Sahara",
+   "countries": [
+    "Western Sahara"
+   ],
+   "year_filed": 2011,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "norwegian-support-committee-for-western-sahara-vs-sjovik"
+   ],
+   "respondents": [
+    "Sjovik AS"
+   ],
+   "contact_points": [
+    "NCP Norway"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "norwegian-support-committee-for-western-sahara-vs-sjovik",
+     "url": "https://oecdwatch.org/complaint/norwegian-support-committee-for-western-sahara-vs-sjovik/",
+     "title": "Norwegian Support Committee for Western Sahara vs Sjovik",
+     "subtitle": "Sjovik’s breaches of human rights in Western Sahara",
+     "filed": "5 December 2011",
+     "countries": [
+      "Western Sahara"
+     ],
+     "status": "Agreement",
+     "sector": "Agriculture & Food",
+     "ncp": "NCP Norway",
+     "allegations": "The NSCWS complaint accuses Sjovik AS of undermining the Sahrawi peoples right to self-determination and thereby breaching the Human Rights chapter of the OECD Guidelines.\nNSCWS alleges that two of Sjoviks African subsidiaries breached the OECD Guidelines by operating, leasing/operating a fish vessel and a fish processing plant in the Non-Self-Governing Territory of Western Sahara. The company is accused of failing to respect the right to self-determination of the Saharawi people, and failing to consult the Saharawi people in case of the exploitation of natural resources.\nNSCWS urges the company to withdraw from West Sahara and to recognize the status of Western Sahara as a Non-Self-Governing Territory, in which the inhabitants of the territory have the right to self-determination over their natural resources.",
+     "outcome": "After receiving the complaint, the NCP met with Sjøvik, which argued that it possesses the necessary fishing licenses to justify its activities. The company also argued that its activities contribute to employment and development in the region and that it has several agreements with the Sahrawi people relating to fishing quotas and delivery to Sahrawi factories.\nThe NCP accepted the case in March 2012. Mediation was led by an independent mediator and supported by an external consultant, who provided guidance to the NCP and extra assistance to the complainant in order to balance out the inequality of negotiating power between the parties.\nIn June 2013, the parties published a joint statement that underlined the parties very diverging opinions. Specifically, NSCWS urged the fishing company to respect international law, while Sjøvik stressed it did not wish to take a position on the status of the Non-Self-Governing Territory of Western Sahara in relation to Article 73 of the UN Charter.\nDespite their diverging positions, the parties agreed upon a recommendation to the Norwegian government and steps Sjøvik would take in Norway, including carrying out risk and environmental and social impact assessments for its operations overall. Sjøviks due diligence reports were to take into account the status and vulnerability of Western Sahara. The company also agreed to establish and maintain an internal grievance mechanism that meets the requirements set out in the OECD Guidelines.\nThe NCPs final statement did not comment on the specific allegations, but it underscored that there is a heightened requirement for companies to conduct thorough human rights due diligence when operating in or from areas in conflict.\nThe NCP invited both parties to a follow-up meeting in May 2014, including submitting a follow-up report on the implementation of the joint statement beforehand.\nThe parties met in May 2014, but Sjøvik is refusing to disclose the due diligence it agreed to conduct, claiming it has no obligation to do so. NSCWS therefore have no way of knowing if the agreement they signed has been honoured by Sjøvik.",
+     "defendant": "Sjovik AS",
+     "company_in_violation": "Sjovik AS",
+     "other_companies": [],
+     "complainants": [
+      "Norwegian Support Committee for Western Sahara"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "livelihood"
+     ],
+     "severe_flags": [],
+     "year_filed": 2011,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP accepted the case in March 2012."
+      },
+      {
+       "i": 4,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In June 2013, the parties published a joint statement that underlined the parties very diverging opinions."
+      },
+      {
+       "i": 10,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The NCP invited both parties to a follow-up meeting in May 2014, including submitting a follow-up report on the implementation of the joint statement beforehand."
+      },
+      {
+       "i": 11,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The parties met in May 2014, but Sjøvik is refusing to disclose the due diligence it agreed to conduct, claiming it has no obligation to do so."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "NSCWS alleges that two of Sjoviks African subsidiaries breached the OECD Guidelines by operating, leasing/operating a fish vessel and a fish processing plant in the Non-Self-Governing Territory of Western Sahara."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "trade-union-ngo-vs-telecommunications-mne",
+   "subtitle": "Violations of HR & corruption in El Salvador & Nicaragua",
+   "countries": [
+    "El Salvador"
+   ],
+   "year_filed": 2011,
+   "tier": 2,
+   "tier_means": "a harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "trade-union-ngo-vs-telecommunications-mne"
+   ],
+   "respondents": [
+    "Telecommunications MNE"
+   ],
+   "contact_points": [
+    "NCP Mexico"
+   ],
+   "statuses": [
+    "Rejected"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "trade-union-ngo-vs-telecommunications-mne",
+     "url": "https://oecdwatch.org/complaint/trade-union-ngo-vs-telecommunications-mne/",
+     "title": "Trade Union & NGO vs. Telecommunications MNE",
+     "subtitle": "Violations of HR & corruption in El Salvador & Nicaragua",
+     "filed": "21 September 2011",
+     "countries": [
+      "El Salvador"
+     ],
+     "status": "Rejected",
+     "sector": "Technology & Telecoms",
+     "ncp": "NCP Mexico",
+     "allegations": "In September 2012 the Mexican NCP received a request for review from a trade union and an NGO alleging that a telecommunications multinational enterprise had breached the concepts and principles, human rights and employment and industrial relations provisions of the Guidelines in El Salvador and Nicaragua.\nThese breaches allegedly arose from the company’s unfair dismissal of union directives and the promotion of the dissolution of the union in El Salvador and Nicaragua.\nThe NCP undertook an initial assessment of the issues to evaluate if they merited further examination and if good offices could contribute positively to their resolution.\nTo this end, the NCP:\nNotified the applicants’ submission to telecommunications multinational enterprise and requested its comments on the issue; and\nConsulted the Secretariat of Labor and Social Welfare.\nNotwithstanding, Mexican multinational enterprise expressed its refusal to participate in any mediation sponsored by the NCP and the analysis of the information gathered pointing out that:\nA substantial part of the issues raised by the applicants were controverted;\nThere were important issues related to the interpretation and implementation of El Salvador and Nicaragua laws; and\nThe difference between the parties was originated in administrative and judicial procedures, some of which were still ongoing.",
+     "outcome": "On 28 June 2012, the NCP issued its decision, abstaining from proceeding to the second phase of the specific instance.\nOn 4 March 2013, the trade union and NGO made another request for review on the same grounds and against the same multinational enterprise involved in the specific instance of September 21st, 2012. As a consequence, the NCP decided to ratify its original decision 28 June 2012, based on the fact that no new or different elements existed to initiate a new procedure under the Guidelines.",
+     "defendant": "Telecommunications MNE operating in El Salvador and Nicaragua",
+     "company_in_violation": "Telecommunications MNE",
+     "other_companies": [],
+     "complainants": [
+      "Trade Union and NGO"
+     ],
+     "affected": [
+      "Communities"
+     ],
+     "concluded": "28 June 2012",
+     "harm_flags": [
+      "labour"
+     ],
+     "severe_flags": [],
+     "year_filed": 2011,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 28 June 2012, the NCP issued its decision, abstaining from proceeding to the second phase of the specific instance."
+      },
+      {
+       "i": 1,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 4 March 2013, the trade union and NGO made another request for review on the same grounds and against the same multinational enterprise involved in the specific instance of September 21st, 2012."
+      },
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "As a consequence, the NCP decided to ratify its original decision 28 June 2012, based on the fact that no new or different elements existed to initiate a new procedure under the Guidelines."
+      }
+     ],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "In September 2012 the Mexican NCP received a request for review from a trade union and an NGO alleging that a telecommunications multinational enterprise had breached the concepts and principles, human rights and employment and industrial relations provisions of the Guidelines in El Salvador and Nicaragua."
+      },
+      {
+       "i": 1,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "These breaches allegedly arose from the company’s unfair dismissal of union directives and the promotion of the dissolution of the union in El Salvador and Nicaragua."
+      },
+      {
+       "i": 2,
+       "why": [
+        "whether it was accepted"
+       ],
+       "sentence": "The NCP undertook an initial assessment of the issues to evaluate if they merited further examination and if good offices could contribute positively to their resolution."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_key": "friends-of-the-earth-vs-arcelor-mittal",
+   "subtitle": "Mismanagement of community fund by ArcelorMittal Liberia",
+   "countries": [
+    "Liberia"
+   ],
+   "year_filed": 2011,
+   "tier": 3,
+   "tier_means": "no harm flag recorded, harm outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "friends-of-the-earth-vs-arcelor-mittal"
+   ],
+   "respondents": [
+    "ArcelorMittal"
+   ],
+   "contact_points": [
+    "NCP Luxembourg"
+   ],
+   "statuses": [
+    "Agreement"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "friends-of-the-earth-vs-arcelor-mittal",
+     "url": "https://oecdwatch.org/complaint/friends-of-the-earth-vs-arcelor-mittal/",
+     "title": "Friends of the Earth vs. Arcelor Mittal",
+     "subtitle": "Mismanagement of community fund by ArcelorMittal Liberia",
+     "filed": "24 January 2011",
+     "countries": [
+      "Liberia"
+     ],
+     "status": "Agreement",
+     "sector": "Mining",
+     "ncp": "NCP Luxembourg",
+     "allegations": "FoEE and Liberia-based SDI allege that ArcelorMittal has breached the OECD Guidelines with regard to its management of the County Social Development Fund (CSDF).\nAccording to the 25-year concession to develop the iron ore deposits that was negotiated in 2005, ArcelorMittal is obliged to provide approximately US$ 73 million over the 25-year span of the Mineral Development Agreement to support socio-economic development in Liberia via the CSDF. The benefits of this fund should go to the Nimba, Bong, and Grand Bassa counties, with specifically 20% of each countys allocation to be spent annually on communities classified as directly affected by ArcelorMittals operations.\nThe widespread allegations of misappropriation and misuse of the CSDF lead the complainants to conclude that the CSDF is failing to address the needs of communities impacted by the operations of ArcelorMittal. Moreover, the complainants argue that ArcelorMittal is not properly informing neighbouring communities about its operations and the possible impacts on these communities. Additionally, the complainants have concerns about the use of 100 pick-up trucks that were donated by ArcelorMittal to the Liberian government in 2008. Although the trucks were allegedly intended to support agricultural activities, the complainants found them to be mostly in the hands of Liberian government officials",
+     "outcome": "The complaint was originally filed with the Dutch NCP, but after consulting with the complainants it was forwarded to the Luxembourg NCP because ArcelorMittal is headquartered in Luxembourg.\nThe Dutch NCP offered to assist the Luxembourg NCP with the procedural and the mediation aspects of the process. (The Dutch NCP was prominently involved in the mediation discussions.)\nIn a related March 2012 development, the Government of Liberia announced that it was “gravely concerned” about the alleged mismanagement of the CSDF and that it would begin an independent and comprehensive audit of the fund. (According to the NCPs final statement, the CSDFs activities were later frozen “following the widespread allegations and several reports by the Auditor General of Liberia and the NGOs about the misuse of funds”.)\nWith regard to ArcelorMittals pick-up truck donation, the NCP concluded that this issue was “out of the mandate of the NCP to judge whether ArcelorMittal had acted in compliance with domestic and international laws”.\nThe parties therefore agreed that mediation would focus on the CSDF, and that an expert mediator would assist with drafting a proposal for improving the fund, which would be presented to the Liberian government.\nTwo fact finding missions took place. During the first, the NCP was accompanied by the mediator, an SDI representative, a Luxembourg foreign office diplomat and an ArcelorMittal representative. After meeting with stakeholders and visiting a number of projects, the mediation team concluded that the “high expectations of the communities combined with the low completion level of the projects had increased local distrust in the Government”.\nThe mediator conducted a second fact finding mission to explore how to set up a mechanism akin to a social fund, which other foreign companies that are facing similar issues to ArcelorMittal could potentially utilise.\nThe parties met multiple times throughout the process, including in June and July 2012 and again in March 2013. The final proposal for improving the CSDF that was proposed by the NCP and supported by both parties was communicated to the Liberian government in September 2013, at which time the Luxembourg NCP closed the case.\nThe NCP observed in its final statement, “Despite the fact of the positive outcome of the mediation, the process will not necessarily end in a significant change of the management of the Fund if the Liberian Government doesnt follow up on the recommendations. However, the bridges between SDI and ArcelorMittal open the potential for future dialogue between all stakeholders on this issue”.\nThe NCP also encouraged ArcelorMittal “to sustain management control systems that ensure that its operations anywhere in the world are in harmony with the OECD Guidelines”.\nThe Luxembourg NCP will not be monitoring implementation of the proposal.\nArcelorMittal and FoEEs support of the NCPs proposal to reform the fund was instrumental in the successful conclusion of this complaint.",
+     "defendant": "ArcelorMittal",
+     "company_in_violation": "ArcelorMittal",
+     "other_companies": [],
+     "complainants": [
+      "Friends of the Earth Europe",
+      "Sustainable Development Institute Liberia"
+     ],
+     "affected": [
+      "Communities",
+      "Other NCP's where the complaint was filed",
+      "NCP Netherlands"
+     ],
+     "concluded": "",
+     "harm_flags": [],
+     "severe_flags": [],
+     "year_filed": 2011,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [
+      "arcelormittal-temirtau-mines",
+      "arcelormittal-zenica-air"
+     ],
+     "score": 5,
+     "deciding_sentences_in_outcome": [
+      {
+       "i": 2,
+       "why": [
+        "a date"
+       ],
+       "sentence": "(The Dutch NCP was prominently involved in the mediation discussions.) In a related March 2012 development, the Government of Liberia announced that it was “gravely concerned” about the alleged mismanagement of the CSDF and that it would begin an independent and comprehensive audit of the fund."
+      },
+      {
+       "i": 3,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "(According to the NCPs final statement, the CSDFs activities were later frozen “following the widespread allegations and several reports by the Auditor General of Liberia and the NGOs about the misuse of funds”.) With regard to ArcelorMittals pick-up truck donation, the NCP concluded that this issue was “out of the mandate of the NCP to judge whether ArcelorMittal had acted in compliance with domestic and international laws”."
+      },
+      {
+       "i": 7,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "After meeting with stakeholders and visiting a number of projects, the mediation team concluded that the “high expectations of the communities combined with the low completion level of the projects had increased local distrust in the Government”."
+      },
+      {
+       "i": 9,
+       "why": [
+        "a date"
+       ],
+       "sentence": "The parties met multiple times throughout the process, including in June and July 2012 and again in March 2013."
+      },
+      {
+       "i": 10,
+       "why": [
+        "a date",
+        "whether it was accepted"
+       ],
+       "sentence": "The final proposal for improving the CSDF that was proposed by the NCP and supported by both parties was communicated to the Liberian government in September 2013, at which time the Luxembourg NCP closed the case."
+      },
+      {
+       "i": 11,
+       "why": [
+        "the contact point's own finding"
+       ],
+       "sentence": "The NCP observed in its final statement, “Despite the fact of the positive outcome of the mediation, the process will not necessarily end in a significant change of the management of the Fund if the Liberian Government doesnt follow up on the recommendations."
+      },
+      {
+       "i": 12,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "However, the bridges between SDI and ArcelorMittal open the potential for future dialogue between all stakeholders on this issue”."
+      }
+     ],
+     "deciding_sentences_in_allegations": []
+    }
+   ]
+  },
+  {
+   "event_key": "comite-ixtepecano-en-defensa-de-la-vida-y-el-territorio-et-al-vs-copenhagen-infrastructure-partners",
+   "subtitle": "Investment in the Helax Istmo wind turbine and solar cell park in Oaxaca, Mexico",
+   "countries": [
+    "Mexico"
+   ],
+   "year_filed": 2026,
+   "tier": 1,
+   "tier_means": "a severe harm flag, and the harm falls outside a rich country",
+   "n_leads": 1,
+   "these_leads_are_one_event": [
+    "comite-ixtepecano-en-defensa-de-la-vida-y-el-territorio-et-al-vs-copenhagen-infrastructure-partners"
+   ],
+   "respondents": [
+    "Copenhagen Infrastructure Partners P/S"
+   ],
+   "contact_points": [
+    "NCP Denmark"
+   ],
+   "statuses": [
+    "Filed"
+   ],
+   "r47_false_match": null,
+   "leads": [
+    {
+     "slug": "comite-ixtepecano-en-defensa-de-la-vida-y-el-territorio-et-al-vs-copenhagen-infrastructure-partners",
+     "url": "https://oecdwatch.org/complaint/comite-ixtepecano-en-defensa-de-la-vida-y-el-territorio-et-al-vs-copenhagen-infrastructure-partners/",
+     "title": "Comité Ixtepecano en Defensa de la Vida y el Territorio et al. vs. Copenhagen Infrastructure Partners",
+     "subtitle": "Investment in the Helax Istmo wind turbine and solar cell park in Oaxaca, Mexico",
+     "filed": "24 June 2026",
+     "countries": [
+      "Mexico"
+     ],
+     "status": "Filed",
+     "sector": "",
+     "ncp": "NCP Denmark",
+     "allegations": "On 24 June 2026, Mexican organizations Comité Ixtepecano en Defensa de la Vida y el Territorio, GeoComunes, and Observatorio Comunitario del Agua, as well as the international organisation Collaborative Research Center for Resilience, filed a complaint against Copenhagen Infrastructure Partners P/S (CIP) at the Danish NCP. CIP is a Danish investment company focusing on infrastructure developments, particularly green power, and is funded by several Danish pension funds.\nThe complaint alleges that CIP, including through its subsidiary Helax Istmo, failed to conduct adequate environmental and human rights due diligence, and failed to  disclose material information in relation to its investments in one of the largest green energy projects in Latin America – a wind turbine and solar cell park in the the Isthmus of Tehuantepec, Oaxaca, Mexico.\nAccording to a Danwatch media article: “\nThe complainants criticize CIP for the seizure of agricultural land, loss of water resources and deforestation, which they believe have negative consequences for the environment and the living conditions of the locals in Oaxaca in southern Mexico.\nAccording to the complaint, CIP has neglected to involve local communities and withheld information about possible impacts on nature and the environment, as well as ignoring the rights of several rural communities over the land.” (Translated from Danish)\nAccording to Coline Schupfer Galia, senior lawyer at the Collaborative Research Centre for Resilience and spokesperson for the complainants:\n“The case reflects a growing recognition that the green energy transition cannot happen at the expense of indigenous peoples’ rights. It also raises fundamental questions about ‘energy for what – and for whom?’ Who is the so-called green transition really for?” (Translated from Danish)",
+     "outcome": "",
+     "defendant": "Copenhagen Infrastructure Partners P/S",
+     "company_in_violation": "Copenhagen Infrastructure Partners P/S",
+     "other_companies": [],
+     "complainants": [
+      "Collaborative Research Centre for Resilience",
+      "Comité Ixtepecano en Defensa de la Vida y el Territorio",
+      "GeoComunes",
+      "Observatorio Comunitario del Agua"
+     ],
+     "affected": [
+      "Communities",
+      "Indigenous"
+     ],
+     "concluded": "",
+     "harm_flags": [
+      "indigenous",
+      "pollution",
+      "water"
+     ],
+     "severe_flags": [
+      "pollution"
+     ],
+     "year_filed": 2026,
+     "developed_country_only": false,
+     "already_on_map": null,
+     "company_appears_in_cases": [],
+     "score": 8,
+     "deciding_sentences_in_outcome": [],
+     "deciding_sentences_in_allegations": [
+      {
+       "i": 0,
+       "why": [
+        "a date"
+       ],
+       "sentence": "On 24 June 2026, Mexican organizations Comité Ixtepecano en Defensa de la Vida y el Territorio, GeoComunes, and Observatorio Comunitario del Agua, as well as the international organisation Collaborative Research Center for Resilience, filed a complaint against Copenhagen Infrastructure Partners P/S (CIP) at the Danish NCP."
+      },
+      {
+       "i": 1,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "CIP is a Danish investment company focusing on infrastructure developments, particularly green power, and is funded by several Danish pension funds."
+      },
+      {
+       "i": 2,
+       "why": [
+        "the respondent's stated role"
+       ],
+       "sentence": "The complaint alleges that CIP, including through its subsidiary Helax Istmo, failed to conduct adequate environmental and human rights due diligence, and failed to disclose material information in relation to its investments in one of the largest green energy projects in Latin America – a wind turbine and solar cell park in the the Isthmus of Tehuantepec, Oaxaca, Mexico."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
