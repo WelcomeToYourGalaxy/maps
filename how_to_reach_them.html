@@ -933,6 +933,9 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 /* what this body does, under the one line that names it */
 .entxt{font-size:11.6px;line-height:1.6;color:var(--dim);margin-top:7px}
 /* an office listed from the country's law, not from a record (round forty) */
+.lawpick{display:block;width:100%;text-align:left;margin:5px 0 0;padding:7px 10px;font:inherit;font-size:12.5px;
+  color:var(--ink,inherit);background:transparent;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:6px;cursor:pointer}
+.lawpick:hover{border-color:var(--accent,#8c5a52)}
 .lawrule{font-size:11.6px;line-height:1.6;color:var(--dim);margin-top:7px;padding:6px 9px;
   border-left:2px solid var(--line,#3a423d);background:rgba(255,255,255,.025)}
 .lawrule b{color:var(--ink);font-weight:600}
@@ -2428,7 +2431,7 @@ const B = [
   how:'Negotiates on the government\u2019s behalf rather than taking proposals from the public. Named here so it is not mistaken for a legislator: the word representative in this title means representing the state abroad or at an international body, not representing you. Whatever they agree still has to pass the legislature, which is where to put your effort.'},
 
  {br:'leg', k:'presiding',
-  rx:/\b(speaker|president of the (senate|assembly)|presiding officer|chair(man|woman|person)? of the (house|senate|council|committee|assembly|board|commission)|majority leader|minority leader|whip|leader of the house|deputy speaker)\b/i,
+  rx:/\b(speaker|president of the (senate|assembly)|presiding officer|chair(man|woman|person)? of the (house|senate|council|committee|assembly|board|commission)|chair(man|woman|person)? of (the )?([\w-]+ ){0,2}(rada|parliament|sejm|seimas|saeima|riigikogu|duma|majlis|mejlis|knesset|storting|riksdag|folketing|eduskunta|althing|sabor|skup\u0161tina|congress|national council|legislative council)|majority leader|minority leader|whip|leader of the house|deputy speaker)\b/i,
   what:'Controls what reaches a vote.',
   how:'The speaker, president or chair of a legislative chamber oversees its proceedings. Depending on the chamber’s rules, this office may control or influence the order of business, recognition of speakers, referrals and the scheduling of debates or votes. Contact the presiding officer when a bill has been introduced but is not being scheduled for consideration, provided that the office has authority over the relevant stage. A bill may have a sponsor and sufficient support but still fail to reach a vote because of scheduling decisions, procedural rules or competing business. The presiding officer’s powers vary considerably. In some legislatures, scheduling is controlled primarily by party leadership, a business committee, the government or another body. Identify who actually controls the timetable before directing a request to this office.'},
 
@@ -2447,6 +2450,9 @@ const B = [
   how:'A state religious body. Its rulings can shape what the government decides, but a law is still made by the body this country\u2019s constitution gives that power to, which is where a proposal has to go.'},
 
  {br:'leg', k:'member',
+  /* "Representative of the President in the Cabinet of Ministers" is
+     the president's agent in the government, not a lawmaker (Kyiv) */
+  no:/\brepresentative of the (president|government|cabinet)\b/i,
   rx:/\b(member of |senator|representative|congress(wo)?man|assembly ?(member|man|woman)|councill?or|council ?member|alderman|alderwoman|supervisor|legislator|delegate|MP|MLA|TD)\b/i,
   what:'An individual lawmaker.',
   how:'A councillor, representative, senator or member of parliament. Contact one if you want a bill introduced or an existing bill amended. In most legislatures, members of the public cannot introduce bills themselves: they need an elected member, government minister or another authorised office to sponsor or present the proposal under that legislature’s rules. The route varies by country. A bill can be drafted by the sponsoring member, government lawyers, a parliamentary drafting office, outside advisers or private interests. Whoever writes it, the proposal must enter the legislature through an authorised procedure. The member who formally introduces or sponsors it is usually the person to approach about its wording and progress. After introduction, a bill may be referred to a committee for examination. In many legislatures, this is where proposals are substantially revised, delayed or allowed to lapse before reaching a vote.'},
@@ -3740,6 +3746,20 @@ function inRing(pt, ring){
   }
   return inside;
 }
+/* Points spread over an outline: its vertices, thinned to about n, and
+   points a little way in from each toward the centre, so a long thin
+   coastline does not outvote the body of the place. */
+function geomSample(geom, n){
+  const ring=[]; const walk=c=>{ if(typeof c[0]==='number'){ ring.push(c); return; } c.forEach(walk); };
+  try{ walk(geom.coordinates); }catch(e){ return []; }
+  if(!ring.length) return [];
+  const step=Math.max(1, Math.floor(ring.length/n));
+  const c=centroid(geom), out=[];
+  for(let k=0;k<ring.length;k+=step){ const p=ring[k];
+    out.push([p[0]*0.8+c[0]*0.2, p[1]*0.8+c[1]*0.2]); }
+  out.push(c);
+  return out.filter(p=>inGeom(p, geom));
+}
 function inGeom(pt, geom){
   const polys = geom.type==='Polygon' ? [geom.coordinates] : geom.coordinates;
   for(const p of polys){
@@ -3997,8 +4017,16 @@ async function fromWorld(f, opts){
   }
   const lvl = STACK.length;
   const above = STACK.length ? STACK[STACK.length-1].q : null;
-  const hit2 = await resolveUnitIn(nm, cq, (f.properties.l||2)>=2 ? WANT_DISTRICT : WANT_REGION, above);
-  STACK.push({q:hit2?hit2.id:null, label:hit2?hit2.label:nm, iso3:iso3, level:lvl, feature:f});
+  /* Round forty-one. A city that is a region of its own (Kyiv, Sevastopol,
+     Bucharest) is in the boundary files twice, as the region and as the
+     unit inside it, with one name. Resolved separately the inner one
+     became a district of the same name (Kyiv District), so the chain read
+     Kyiv › Kyiv District › Kyiv. It is the same place. */
+  const same = mid && above && normExact(nm)===normExact(mid.properties.shapeName||mid.properties.n);
+  const hit2 = same ? {id:above, label:STACK[STACK.length-1].label}
+    : await resolveUnitIn(nm, cq, (f.properties.l||2)>=2 ? WANT_DISTRICT : WANT_REGION, above);
+  if(same) STACK[STACK.length-1].feature=f;
+  else STACK.push({q:hit2?hit2.id:null, label:hit2?hit2.label:nm, iso3:iso3, level:lvl, feature:f});
   if(!opts.noMuniScan){
     if(hit2){ openJuris(hit2.id, hit2.label); }
     else { openModal(nm,'Drawn from the boundary files'); renderNoEntity(nm, true); }
@@ -4197,7 +4225,8 @@ async function openJuris(q, label){
 }
 
 /* ---------- sort what Wikidata returned into offices ---------- */
-function buckets(){ return classifyRows(CUR && CUR.core, CUR && CUR.items); }
+function buckets(){ return classifyRows(CUR && CUR.core, CUR && CUR.items,
+  {national: !!(CUR && STACK[0] && CUR.q && CUR.q===STACK[0].q)}); }
 
 /* The same classification the diagram uses, taken out of `buckets()` so
    a level other than the one on screen can be classified too. That is
@@ -4242,8 +4271,18 @@ const RX_MILMEDIA = /\b(military|air force|army|navy|naval|marine corps|armed fo
    says "the record classes it as position". Not named, and no
    paragraph about what such a kind does. */
 const GENERIC_CLS = /^(position|political position|public office|office|post|role|organi[sz]ation|entity|legal person|juridical person|occupation|profession|social group|group of humans|institution|body|public body|government organi[sz]ation|government|class|type|legislator|official|public official|civil servant|public servant)$/i;
+/* Round forty-one: a description that gives the office a closed span of
+   years, "customs and tax authority of Ukraine in 2014-2019", is an
+   office that ended. Only a span whose end year is already past. */
+const RX_SPAN = /\b(?:in|from|during|between)?\s*(1[89]\d\d|20\d\d)\s*(?:[-\u2013\u2014]|to|and)\s*(1[89]\d\d|20\d\d)\b/i;
+function closedSpan(desc){
+  const m=RX_SPAN.exec(String(desc||'')); if(!m) return false;
+  const a=+m[1], b=+m[2];
+  return b>=a && b<new Date().getFullYear();
+}
 function isDefunct(desc, classes){
   if(desc && RX_DEFUNCT.test(String(desc))) return true;
+  if(desc && closedSpan(desc)) return true;
   return (classes||[]).some(c=>RX_DEFUNCT.test(String(c)));
 }
 
@@ -4288,7 +4327,16 @@ const NOTOFF_ALL = [
      amendment of 28 March 2001, and the three chambers of the Socialist
      Republic's Sabor, which ended in 1990. Wikidata has no end date on
      these records, so the date test above does not catch them. */
-  /\bchamber of counties\b|\b(social-political|associated labour|municipalities) council of croatia\b|\bsocial-political council\b/i
+  /\bchamber of counties\b|\b(social-political|associated labour|municipalities) council of croatia\b|\bsocial-political council\b/i,
+  /* Round forty-one. Ukraine's Secretariat of the President, liquidated
+     by presidential order No. 33/2010-rp of 18 March 2010 after the
+     decree of 25 February 2010 renamed it the Presidential
+     Administration (now the Office of the President). Its posts carry no
+     end date on Wikidata and sat under Head of Government in Kyiv. */
+  /\bsecretariat of the president of ukraine\b/i,
+  /* an account of a system, not a body: "Judicial system of Ukraine",
+     described on Wikidata as an overview of the country's courts */
+  /^(the )?(judicial|legal|court|political|electoral) system of\b/i
 ];
 /* dropped only when the title is a post (a role in front), so that the
    Croatian National Bank and the Security and Intelligence Agency stay as
@@ -4304,7 +4352,22 @@ function notAnOffice(label){
   return NOTOFF_ALL.some(rx=>rx.test(t));
 }
 
-function classifyRows(core, items){
+/* Round forty-one. A publication, a broadcaster or a website, named by
+   what its own description says it is: "Telegraf", an online publication,
+   sat under Ukraine's agencies because its record has no class the
+   map's tests read. */
+const RX_MEDIA_D = /\b(online (publication|newspaper|magazine|media)|news (website|agency|portal|outlet|site)|newspaper|magazine|periodical|television (channel|station|network)|radio station|web ?site|web portal|media outlet|publishing house)\b/i;
+/* Round forty-one. A body named after a county, a city or a municipality
+   is that place's, not the country's: Croatia's chart listed the County
+   Road Administration of Zadar County and the Development Agency of the
+   City of Benkovac among its national agencies, because their records
+   name Croatia as the place they apply to. Only used on a country's own
+   level. A court keeps its place, since the courts of a district are the
+   country's own judiciary, and so does the District of Columbia. */
+const RX_SUBNAT = /\b(?:[Cc]ounty|[Cc]ity|[Mm]unicipality|[Tt]own|[Vv]illage|[Cc]ommune|[Oo]blast|[Rr]aion|[Pp]arish|[Bb]orough)\s+of\s+(?:the\s+)?[A-Z\u00C0-\u017F]|\b[A-Z\u00C0-\u017F][\w'\u2019-]+(?:[ -][A-Z\u00C0-\u017F][\w'\u2019-]+){0,2}\s+County\b/;
+const RX_SUBNAT_KEEP = /\b(court|tribunal|judicia|district of columbia|counties)\b/i;
+function classifyRows(core, items, opts){
+  const national = !!(opts && opts.national);
   const out={leg:[],exec:[],jud:[],ag:[],other:[]}, byId={}, all=[];
   if(!core && !items) return {out:out, byId:byId, all:all};
   const merged={};
@@ -4342,6 +4405,12 @@ function classifyRows(core, items){
     if(isDefunct(m.row.itemDescription && m.row.itemDescription.value, m.classes)) return;
     if(RX_DIPLO.test(label+' '+cls)) return;
     if(notAnOffice(label)) return;
+    if(national && RX_SUBNAT.test(label) && !RX_SUBNAT_KEEP.test(label)) return;
+    {
+      const d0=(m.row.itemDescription && m.row.itemDescription.value) || '';
+      if(RX_MEDIA_D.test(d0) && !/\b(ministry|department|agency|commission|authority|council|regulator)\b/i.test(d0+' '+label)) return;
+      if(/^(an )?overview of\b/i.test(d0)) return;
+    }
     /* records are not offices, and this map is about offices */
     /* records, not offices. Tested on the label as well as the class,
        because Wikidata often returns no class and "2022 Kenyan general
@@ -4766,18 +4835,32 @@ function lawRefresh(){
   try{ if(CUR) render(); }catch(e){ console.warn('law refresh:', e&&e.message); }
   try{ govSync(); }catch(e){}
 }
+/* Round forty-one: federal countries. A rule can hold for some states
+   or provinces only. `in` lists the Wikidata ids of the units above it
+   where it holds (a county of Texas has a commissioners court, a county
+   of California a board of supervisors); `notin` the ones where it does
+   not (Connecticut and Rhode Island have no county government). The
+   first rule whose class matches and whose place test passes wins, so a
+   country's file lists its state rules before any national one. */
+function lawInPlace(l){
+  const up=new Set(STACK.map(st=>st && st.q).filter(Boolean));
+  if(l.in && !l.in.some(q=>up.has(q))) return false;
+  if(l.notin && l.notin.some(q=>up.has(q))) return false;
+  return true;
+}
+function lawPick(list){ return (list||[]).find(lawInPlace) || null; }
 /* the rule for level i of the chain, or null */
 function lawRuleFor(i){
   const c=lawCountry(), st=STACK[i];
   if(!c || !st || i===0) return null;
   if(st.q){
     const have=LEVELCLS[st.q]; if(!have || !have.size) return null;
-    return c.levels.find(l=>(l.cls||[]).some(x=>have.has(x))) || null;
+    return lawPick(c.levels.filter(l=>(l.cls||[]).some(x=>have.has(x))));
   }
   /* a municipality found on OpenStreetMap with no Wikidata record: the
      country's municipal rule, if the place is the bottom of the chain */
   if(i===STACK.length-1 && st.feature && st.feature.properties && st.feature.properties.osm)
-    return c.levels.find(l=>l.osm) || null;
+    return lawPick(c.levels.filter(l=>l.osm)) || null;
   return null;
 }
 /* what the record already holds for a level; null while it is still
@@ -7720,10 +7803,27 @@ function entxHtml(id){
   return h;
 }
 
+let NOENT=null;
 function renderNoEntity(nm, drawn){
+  NOENT={nm:nm, drawn:drawn};
+  /* Round forty-one. A municipality found only on OpenStreetMap still
+     has the council and the head its country's law gives every
+     municipality; round forty put them in the office index but this
+     page never listed them. */
+  let law=[];
+  try{ const last=STACK.length-1;
+    law=Object.values(lawOffices()).filter(e=>e.lvl===last).map(e=>e.o); }catch(e){}
+  const lawHtml = law.length ? '<div class="note"><b>From the law.</b> Every '+esc(law[0].lawrule.rule.unit)+
+    ' has these, whether or not a record names them:</div>'+
+    law.map(o=>'<button class="lawpick" data-id="'+esc(o.id)+'">'+esc(o.label)+'</button>').join('') : '';
   $('#mbody').innerHTML='<div class="note">'+(drawn
-    ? '<b>'+esc(nm)+'</b> is drawn on the map, but Wikidata holds no entity by that name inside this country, so there are no offices to list for it. The two sources name places differently more often than you would expect. The levels above it still work, and the next level down is drawn.'
-    : 'No Wikidata country entity is matched to this territory, usually because it is disputed, a dependency, or not a sovereign state.')+'</div>';
+    ? '<b>'+esc(nm)+'</b> is drawn on the map, but Wikidata holds no entity by that name inside this country, so '+
+      (law.length ? 'the offices below come from the law rather than from a record of this place.' : 'there are no offices to list for it.')+
+      ' The two sources name places differently more often than you would expect. The levels above it still work, and the next level down is drawn.'
+    : 'No Wikidata country entity is matched to this territory, usually because it is disputed, a dependency, or not a sovereign state.')+'</div>'+lawHtml;
+  $('#mbody').querySelectorAll('.lawpick').forEach(b=>b.addEventListener('click',()=>openPin(b.dataset.id)));
+  /* the rules file may still be on its way */
+  if(!LOCALLAW && drawn) loadLocalLaw().then(d=>{ if(d && NOENT && NOENT.nm===nm && !CUR) renderNoEntity(nm, drawn); });
 }
 
 /* ====================================================================
@@ -8723,7 +8823,7 @@ async function loadChainPins(){
       chainSlot(()=>sparql(qJuris(lv.q), 'juris:'+lv.q)).then(r=>{ items=r||[]; }).catch(()=>{}),
     ]);
     if(gen!==CHAIN_GEN) return;
-    const bk = classifyRows(core, items);
+    const bk = classifyRows(core, items, {national: lv.i===0});
     LEVELALL[lv.q] = bk.all;
     try{ govSync(); }catch(e){}
     /* a level's record is in: the law's council and head can now be
@@ -9566,8 +9666,13 @@ async function enterPlace(i){
   const wd=(r.extratags&&r.extratags.wikidata&&/^Q\d+$/.test(r.extratags.wikidata))
     ? r.extratags.wikidata : null;
   const feat={type:'Feature', geometry:r.geojson,
-    properties:{n:name, shapeName:name, wd:wd, muni:1}};
+    properties:{n:name, shapeName:name, wd:wd, muni:1, osm:sug.osm_id}};
 
+  /* Round forty-one: a search typed while the boundary file is still
+     loading found no unit around the point, so the chain began at the
+     place itself and Kyiv was drawn as a "National government". Wait for
+     the file (it is loading already; this only waits). */
+  for(let k=0; k<60 && !WORLD.length; k++) await new Promise(res=>setTimeout(res,500));
   /* which of the world file's lowest-level units contains this point */
   const host = WORLD.find(f=>{
     if(!f || !f.geometry) return false;   /* a few units carry no geometry */
@@ -9600,6 +9705,27 @@ async function enterPlace(i){
       return !(a>0 && a < placeA*0.5);
     });
   }catch(e){ console.warn('chain: could not compare areas', e); }
+  /* Round forty-one. A level found by where one point falls can also be
+     a neighbour rather than a parent: Hakone's point lies near the
+     Odawara line, and in the simplified boundary file it falls in
+     Odawara, so Hakone was drawn as part of Odawara; Bucha's falls in
+     the old Borodianka raion of a boundary file older than Ukraine's
+     2020 reform. A level that holds less than a third of the searched
+     place's own outline is not above it, and is dropped. The country is
+     never dropped. */
+  try{
+    const pts=geomSample(feat.geometry, 240);
+    if(pts.length>=8) STACK=STACK.filter((st,i)=>{
+      if(i===0 || !st.feature || !st.feature.geometry) return true;
+      const g=st.feature.geometry, b=bboxOf(g);
+      let n=0; pts.forEach(p=>{ if(p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3] && inGeom(p,g)) n++; });
+      return n/pts.length >= 0.34;
+    });
+  }catch(e){ console.warn('chain: could not test containment', e); }
+  /* the same place twice in a row, or the searched place itself above
+     its own page, is one level */
+  STACK=STACK.filter((st,i)=>!(i>0 && st.q && (st.q===wd || (STACK[i-1] && STACK[i-1].q===st.q))));
+  STACK.forEach((st,i)=>{ st.level=i; });
   /* then the place itself, as the deepest level */
   const top=STACK[STACK.length-1];
   STACK.push({q:wd, label:name, iso3:top?top.iso3:null,
@@ -9629,6 +9755,7 @@ async function enterPlace(i){
 const normName = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
   .replace(/\b(county|parish|borough|district|province|region|state|city|municipality|prefecture|department|governorate|oblast|canton|voivodeship)\b/g,'')
   .replace(/[^a-z0-9]/g,'');
+const normExact = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const SUFFIXES = ['', ' County', ' Province', ' District', ' Region', ' Municipality', ' City',
   ' Department', ' Governorate', ' Prefecture', ' State', ' Parish', ' Borough', ' Canton',
   ' Oblast', ' District Council', ' Metropolitan Municipality'];
@@ -9649,8 +9776,20 @@ async function resolveUnitIn(nm, countryQ, want, parentQ){
     try{
       const subs = await sparql(qSubdiv(parentQ), 'sub3:'+parentQ);
       const t = normName(nm);
+      /* Round forty-one. normName drops words like "Oblast" and "City",
+         so "Kyiv" matched Kyiv Oblast as readily as the city of Kyiv,
+         and whichever the list gave first won: Kyiv was placed inside
+         Kyiv Oblast. Among the names that match, the one that matches
+         without dropping anything wins, then one whose level word agrees
+         with the boundary's, then one with no level word at all. */
+      const lvw=x=>(String(x||'').toLowerCase().match(/\b(county|parish|borough|district|province|region|state|city|municipality|prefecture|department|governorate|oblast|canton|voivodeship)\b/g)||[]).sort().join(' ');
+      let best=null, bestS=9;
       for(const r of subs){ const l=(r.dLabel&&r.dLabel.value)||'';
-        if(t && normName(l)===t) return {id:qid(r.d.value), label:l, types:[]}; }
+        if(!t || normName(l)!==t) continue;
+        const sc = normExact(l)===normExact(nm) ? 0 : lvw(l)===lvw(nm) ? 1 : !lvw(l) ? 2 : 3;
+        if(sc<bestS){ best={id:qid(r.d.value), label:l, types:[]}; bestS=sc; }
+      }
+      if(best) return best;
     }catch(e){ console.warn('resolve: subdivisions of '+parentQ, e); }
   }
   const vals = SUFFIXES.map(s=>'"'+(nm+s).replace(/"/g,'\\"')+'"@en').join(' ');
@@ -11203,9 +11342,30 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
      the head of state or government is always kept. Missions abroad,
      police and religious posts are left off as well: tools/tidy_holders.py
      drops most of them from the files, and this catches the rest. */
+  /* Round forty-one. A post that names the body it belongs to after a
+     dash ("Training Directorate - Bureau of Diplomatic Security"), or that
+     comes from one department's own directory (the State Department's
+     list, ids "us-dos-…"; the Navy's, "us-navy-…"), goes under that body
+     where the chart has it, not into the country's Agencies group: 182
+     State Department posts sat there as if they were national agencies. */
+  const SRC_PARENT={'us-dos':['department of state','united states department of state'],
+                    'us-navy':['department of the navy','united states department of the navy']};
+  const parentOf=p=>{
+    const t=String(p.o||p.l||''); const m=/\s[-\u2013\u2014]\s([^-\u2013\u2014]+)$/.exec(t);
+    if(m){ const k=byName[holdKey(m[1])]; if(k && T[k]) return k; }
+    const id=(p.h&&p.h[0]&&p.h[0][1])||''; const src=id.split('-').slice(0,2).join('-');
+    for(const nm of (SRC_PARENT[src]||[])){ const k=byName[holdKey(nm)]; if(k && T[k]) return k; }
+    return null;
+  };
   rest.forEach((p,j)=>{
     const ks=new Set(p.h.map(x=>whose[x[1]]));
     if(ks.size===1 && !ks.has(undefined)){ put([...ks][0],p); return; }
+    const par=parentOf(p);
+    if(par && !notAnOffice(p.l) && !(p.o && notAnOffice(p.o))){
+      const nm=p.o || p.l, ok=par+':PS:'+(holdKey(nm)||nm).slice(0,90);
+      if(!T[ok]){ add(ok,{t:'body', br:T[par].br||'exe', l:nm, s:0, hp:1, law:false}); link(par,ok); }
+      put(ok,p); return;
+    }
     /* Classified by the body where the title names one ("Chairman,
        Central Provident Fund Board" is an agency, not a presiding
        officer), otherwise by the title. A head of state or government
