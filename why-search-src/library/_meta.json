@@ -595,6 +595,12 @@
    "date": "2026-12-19",
    "status": "Round 5 done: situations 37-53 (C. Prices) built, 133 reasons and 199 cases, all five bands in each. Page changed on Commander's notes: globe by default with a flat option, stars behind, squarer boxes, filters and records section removed, 'Where it is documented' list on each possibility. Five sources spot-checked against the live pages and matched.",
    "next": "Round 6: situations 54-69 (D. Jobs)."
+  },
+  {
+   "round": 6,
+   "date": "2026-12-19",
+   "status": "Round 6 done: situations 54-69 (D. Jobs) built, 130 reasons and 197 cases, all five bands in each. Page changed on Commander's notes: answer box on the right with the globe on the left, Jurassic as default basemap, place names button, example box with a back-to-answer button, 'not proven' in place of 'suspected'. Five sources spot-checked against the live pages and matched.",
+   "next": "Round 7: situations 71-88 (E. Companies; 70 is already built as a sample)."
   }
  ],
  "unverified": [
@@ -3939,6 +3945,726 @@
    "round": 5,
    "name": "Ballotpedia totals for Propositions 26 and 27",
    "why": "The page's sub-totals (Prop 27 support and opposition, Prop 26 total) do not add up to the stated $463.4 million combined figure; only figures stated on the page are used and not reconciled."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Goodyear Amiens-Nord plant closure (France, 832 former workers, court ruling 28 May 2020)",
+   "why": "Opened source (Tyrepress) confirms the Amiens court found 832 former employees were unfairly dismissed and that Goodyear 'reserves the right to appeal', but gives neither the court's grounds nor any motive or group profit figure, so it could not be tied to a WHY. Would need the judgment or a French news source."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Layoffs used to scare or discipline the remaining workers",
+   "why": "No opened source documents this as a motive; the Fortune article only describes low morale as an effect. Not included as a reason."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Layoffs timed around executive bonuses",
+   "why": "No source opened; search and page budget used up."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Companies copying competitors' layoffs",
+   "why": "No source opened that documents this; only a professor's remark that markets tend to reward job-cut announcements."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "US WARN Act rulings on mass layoffs without notice",
+   "why": "No source opened; budget used up."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "P&O Ferries as a proven illegal case",
+   "why": "The opened source shows the chief executive's own statement to lawmakers that the company chose not to consult, not a court or regulator finding; search snippets (not opened) say the UK Insolvency Service decided not to bring criminal proceedings. Placed in band 3 with the outcome worded as an admission."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Qantas High Court appeal outcome and year",
+   "why": "The law firm page mentions a High Court challenge that found adverse action but gives no year; not stated in the case text."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "TCS chief executive saying the cuts were 'not AI' but skill mismatch; union (NITES) reaction; TCS profit figures",
+   "why": "Seen only in search snippets; the opened Reuters article does not include them."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Qantas, Meta and TCS profit at the time of the cuts",
+   "why": "Opened sources do not give profit figures for these firms at the time; Qantas's outsourcing was during COVID-19, so 'while profits are high' is not shown for that case."
+  },
+  {
+   "situation": "D054",
+   "round": 6,
+   "name": "Lowe's layoffs: year and number",
+   "why": "The opened page has no date and says only 'thousands'; year set to null."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Land or building worth more than the business (band 2 lead)",
+   "why": "No source was opened for a specific case within the page-open budget, so no reason was written for it."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Hospital chains closing services to push patients to their other sites (band 3 lead)",
+   "why": "No source opened that states this motive; the Connecticut regulator's notice gives no reason for the closure."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Closing without required layoff notice, e.g. US WARN Act rulings (band 4 lead)",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Starbucks College Avenue store, Ithaca (2023 NLRB order to reopen)",
+   "why": "Only mentioned in passing in the Cornell Sun article opened; the 2023 ruling itself was not opened, and it is not known from the opened pages whether the 2024 judge's decision was appealed or upheld by the Board."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Kali-Fusionsvertrag (secret potash merger contract made public in 2014)",
+   "why": "Seen only in search results; the pages opened do not describe its content."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Wal-Mart Jonquière details (exact certification date, closure date 29 April 2005, 190 employees)",
+   "why": "The opened pages give only 'about 200' employees and '2005'; the Supreme Court judgment itself was not opened. Coordinates are for Saguenay, the city Jonquière belongs to."
+  },
+  {
+   "situation": "D055",
+   "round": 6,
+   "name": "Somerdale job numbers",
+   "why": "The opened article gives no job count; the Takeover Panel's own statement was not opened."
+  },
+  {
+   "situation": "D056",
+   "round": 6,
+   "name": "Moving to escape an investigation or lawsuits (band 5 lead)",
+   "why": "No source was opened that documents a relocation made to escape an investigation or lawsuits, so no such reason was written. The Tesla case (r4) shows a legal-home move after a court loss, reported as a legal shareholder vote."
+  },
+  {
+   "situation": "D056",
+   "round": 6,
+   "name": "How the NLRB Boeing case ended",
+   "why": "The two NLRB pages opened do not say how the case ended; the outcome is given only as of September 2011."
+  },
+  {
+   "situation": "D056",
+   "round": 6,
+   "name": "Moving to avoid environmental rules",
+   "why": "No source opened within the page budget."
+  },
+  {
+   "situation": "D056",
+   "round": 6,
+   "name": "Subsidy fraud or bribery tied to a relocation deal",
+   "why": "No source opened within the page budget."
+  },
+  {
+   "situation": "D056",
+   "round": 6,
+   "name": "Court of Justice press release No 133/24 (Apple)",
+   "why": "curia.europa.eu PDF could not be opened (client error); the case relies on a law firm summary of the judgment instead."
+  },
+  {
+   "situation": "D056",
+   "round": 6,
+   "name": "Foxconn factory town and Amglo plant town",
+   "why": "The pages opened do not name the town, so both cases are placed at state level."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "Reclassifying workers to block them from joining a lawsuit",
+   "why": "No source was opened that documents this motive; search budget was used up."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "Reclassifying workers to keep injuries out of company injury records",
+   "why": "No source opened shows this; the Amazon contractor report covers legal liability for crashes, not injury record-keeping."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "Australian and Indian court cases on contractor status",
+   "why": "Not searched because of the 10-search limit."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "US Department of Labor misclassification settlements",
+   "why": "No regulator page was opened for a specific case."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "FedEx Ground: Ninth Circuit ruling that drivers were employees",
+   "why": "The opened news report covers only the $240 million settlement and does not mention the appeals court ruling or the specific costs drivers paid."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "Massachusetts v. Uber and Lyft as a finding of misclassification",
+   "why": "The press release says the companies 'violated Massachusetts wage and hour laws' as the state's claim and does not say they admitted it, so the case is placed in band 3 for the ballot-initiative motive."
+  },
+  {
+   "situation": "D057",
+   "round": 6,
+   "name": "Spanish Supreme Court Glovo judgment number and official text",
+   "why": "Verified only through a legal news site (Legal Today); the court's own page was not opened."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "High-Tech Employee Antitrust class action settlement (about $415 million)",
+   "why": "No page opened for the class settlement; only the 2010 Justice Department release was opened. Whether the court later entered the 2010 final judgment was also not checked."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "California's ban on non-competes",
+   "why": "No source opened states it; the New York release only lists California among states that restrict non-competes."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "No-poach or wage-fixing cases in Brazil, Turkey, Canada, India",
+   "why": "Search budget ran out before any source was found or opened."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "Date of the New York Jimmy John's settlement",
+   "why": "The opened page shows no date (it refers to May 2016 reports), so year is null."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "UNC's separate settlement and whether the Duke-UNC agreement was unwritten",
+   "why": "Neither opened source says whether the alleged agreement was written, how it was discovered, or mentions a UNC settlement or any admission or denial by Duke."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "European Commission press release IP/25/1356",
+   "why": "Page opened but returned only metadata; the case uses the Commission decision PDF and a Eurofound summary instead."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "Whether the UK 3-month limit became law",
+   "why": "The 2023 response only says legislation would follow when parliamentary time allows; no later source was opened."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "Final status of the 2023 FTC consent orders",
+   "why": "The opened release says the consent agreements were subject to 30 days of public comment before a decision to make them final."
+  },
+  {
+   "situation": "D058",
+   "round": 6,
+   "name": "Texas district court named in Ryan LLC v. FTC",
+   "why": "FTC pages opened confirm a district court stopped the rule on 20 August 2024 but do not name the court."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "General Motors Silao (Mexico) contract vote under the USMCA rapid response mechanism, 2021",
+   "why": "The USTR fact sheet opened (https://ustr.gov/about-us/policy-offices/press-office/fact-sheets/2021/july/fact-sheet-biden-administration-reaches-agreement-mexico-gm-silao-rapid-response-action-and-delivers) confirms Mexico found a denial of workers' rights and a new vote was ordered, but it does not describe the irregularities or any company motive, so it could not be used as a 'why'."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "Tesla and Amazon NLRB rulings",
+   "why": "Not opened within the page budget."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "Ian Kerr's fine amount, the 3,213 names and the Droitwich office location in the Consulting Association case",
+   "why": "The ICO page opened does not give these details; only what the page states was used, at country precision."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "Samsung first-instance convictions of December 2019",
+   "why": "Only the 2021 Supreme Court report was opened; it does not give a city for the affected workplaces or the 2019 sentences."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "Motive 'so other sites do not follow' in the Walmart Jonquière case",
+   "why": "The sources opened give Walmart's stated reason (financial) and the court's finding, not a proven motive; the reason text states only what the sources say. The 2005 closure year comes from the Law of Work page; the August 2004 'first Walmart to unionize in North America' detail comes from Global News (https://globalnews.ca/news/1420291/supreme-court-rules-walmart-broke-quebec-labour-code-by-closing-store)."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "NPR report on Amazon and Pinkerton",
+   "why": "Page could not be opened (robots disallowed); the Business & Human Rights Resource Centre repost of the VICE story was used instead."
+  },
+  {
+   "situation": "D059",
+   "round": 6,
+   "name": "Germany and Bangladesh cases",
+   "why": "No source opened within the search and page budget."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Company statements that pay must rise because of 'competition for a small pool of executives'",
+   "why": "No company filing stating this was opened; the reason rests on the Bizjak, Lemmon and Naveen study, read only through its abstract page, which did not state the sample country (recorded as USA)."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Peer benchmarking ratcheting pay upward (CLS Blue Sky Blog, 'Reaching for the stars in CEO compensation', 2024)",
+   "why": "Page returned a redirect loop and was not read; not used."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Profits going to share buybacks instead of wages",
+   "why": "No source opened within the search and page budget; not included."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Bonuses tied to cost-cutting targets; pay raised during job or pension cuts or after bailouts",
+   "why": "No source opened within budget; not included."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Backdated stock option cases",
+   "why": "No source opened within budget; not included."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Germany, India and South Africa cases",
+   "why": "No sources opened within budget."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Final court approval and later class action in the 2010 high-tech hiring case",
+   "why": "The Justice Department release opened only describes a proposed settlement awaiting court approval, and does not discuss pay levels directly."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Penalties in Fair Work Ombudsman v Woolworths",
+   "why": "Sources opened say next steps and compensation were still to be decided; no penalty outcome seen. Executive pay at Woolworths or Coles was not checked."
+  },
+  {
+   "situation": "D060",
+   "round": 6,
+   "name": "Greg Kelly appeal result",
+   "why": "Source is from the day of the verdict (March 2022) and says the defense would appeal; the appeal outcome was not checked."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "Germany: Toennies meat plant COVID-19 outbreak as trigger for the 2021 ban",
+   "why": "The page opened on the ban did not mention Toennies or outbreak figures, so they were left out."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "Japan: 2004 law change allowing dispatch workers in manufacturing",
+   "why": "Not stated on the page opened; the Japan case uses only the ministry survey figures."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "South Korea: two-year limit in the dispatch law",
+   "why": "The article opened says only that the workers had worked 'for more than two years'; it does not state the legal rule."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "OSHA v. Bacardi Bottling final penalty",
+   "why": "The OSHA release gives citations and proposed penalties only; the final outcome was not checked."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "Labour trafficking or illegal recruitment fees by labour brokers",
+   "why": "No source opened within the page budget; no case included."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "Keeping temps out of the union or bargaining unit",
+   "why": "No source opened within the page budget; no reason included."
+  },
+  {
+   "situation": "D061",
+   "round": 6,
+   "name": "Illinois settlements with the three staffing agencies (2025)",
+   "why": "Seen only in search results, not opened."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "Signal International 2015 jury verdict in the workers' own trafficking lawsuit",
+   "why": "Not opened; the EEOC release I opened covers only the $5 million discrimination settlement and does not mention the jury verdict."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "US Department of Justice settlements over employers preferring visa workers to local workers",
+   "why": "Not searched or opened within the search and page budget; no case included."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "U.S.A. v. Patricio et al. (main Operation Blooming Onion indictment, 23 defendants)",
+   "why": "The 2022 release I opened says these defendants were awaiting trial; later outcomes were not checked, so only the three guilty pleas are used."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "Prison Legal News 2016 article on California agreeing to early release for prison workers",
+   "why": "Page open was refused because the shared page budget ran out; not used."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "Kafala in the UAE, forced prison or transfer labour in China, migrant worker debt in Malaysia",
+   "why": "Not researched within budget; no cases included."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "Japan intern figures (number of interns, runaways, rule against changing employer, new system start date)",
+   "why": "The two pages opened did not give these figures, so they are left out."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "State savings from California prison fire crews (dollar figure)",
+   "why": "The CDCR page opened gives no savings figure; not stated."
+  },
+  {
+   "situation": "D062",
+   "round": 6,
+   "name": "Qatar: date of the laws removing exit permits and no-objection certificates, and recruitment fee findings",
+   "why": "The ILO overview page opened gives no date for the change and no findings on recruitment fees."
+  },
+  {
+   "situation": "D063",
+   "round": 6,
+   "name": "Final result of the 2022 OSHA recordkeeping citations against Amazon",
+   "why": "The OSHA release opened shows the citations and proposed penalty, which Amazon could still contest. No page showing the final result (upheld, settled or withdrawn) was opened."
+  },
+  {
+   "situation": "D063",
+   "round": 6,
+   "name": "Details of the UK RIDDOR jail case (court, town, date of sentence, plea)",
+   "why": "Only a law firm summary was opened; it does not give the court, location, sentencing date or plea. The HSE press release was not found in search results."
+  },
+  {
+   "situation": "D063",
+   "round": 6,
+   "name": "Location and interview count for the 'Delicate dances' immigrant worker study",
+   "why": "The PubMed record indexes the study under Ontario but does not state the city or number of interviews; the full report was not opened."
+  },
+  {
+   "situation": "D063",
+   "round": 6,
+   "name": "UK HSE estimate of the share of reportable injuries that employers actually report",
+   "why": "No source page was found within the search budget, so it was left out."
+  },
+  {
+   "situation": "D063",
+   "round": 6,
+   "name": "Mine operators convicted over injury records; Australian cases; visa-linked fear of reporting",
+   "why": "Search budget ran out before a primary source could be found and opened; not included."
+  },
+  {
+   "situation": "D063",
+   "round": 6,
+   "name": "Dollar amount of the 2008 Shaw Group civil settlement",
+   "why": "The Justice Department release says the company agreed to repay twice the amount of the bonuses but gives no exact figure."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "CNIL's own press release on the Amazon France Logistique fine",
+   "why": "The cnil.fr page now says it 'is no longer available' and the EDPB copy returned only a news index; the case is sourced to a TechCrunch news report instead. Number of employees affected and warehouse locations not confirmed."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Full US Senate HELP Committee report on Amazon (time off task, automated discipline details)",
+   "why": "Only the committee's press release was opened; it mentions 'rates' and quotas but not 'time off task' or automatic discipline. Amazon's response is not on that page."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Business Insider original article on the Whole Foods heat map",
+   "why": "Not opened; the case relies on Computer Weekly's report of it."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Labour board (e.g. US NLRB) finding of illegal surveillance of union activity",
+   "why": "Search and page budget ran out before a ruling could be opened; not included."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Monitoring used to predict who will quit",
+   "why": "No source opened; not included."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Cases from China",
+   "why": "No source opened; not included."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Monitoring of remote workers and protection of company data as stated motives",
+   "why": "The GAO page opened lists productivity, performance, safety and health, and security, but does not name remote work or data protection specifically; no separate case opened."
+  },
+  {
+   "situation": "D064",
+   "round": 6,
+   "name": "Exact date of the ICO Serco Leisure notice",
+   "why": "The ICO page shows no date in the text; year 2024 is taken from the page's URL path (2024/02)."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "US Earned Income Tax Credit and UK Universal Credit / tax credits as band 1 cases",
+   "why": "No official page for either was opened (page-open budget ran out), so they appear only through the Rothstein study abstract (EITC) and not as band 1 cases."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "IW Köln study on German 'Aufstocker' (Holger Schäfer)",
+   "why": "Fetch refused for budget; not opened. The Bundestag summary page gave only the 810,000 figure and no breakdown by hours or reasons."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "GAO naming of Walmart and McDonald's",
+   "why": "The GAO product page opened does not name companies; the names and counts come from Senator Sanders' press release about the report, and are attributed to it."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "Walmart reports of pointing workers to public benefits",
+   "why": "No source opened."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "Illegal misreporting of hours or pay to qualify workers for benefits",
+   "why": "No source found or opened."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "Australia cases",
+   "why": "No searches or page opens left."
+  },
+  {
+   "situation": "D065",
+   "round": 6,
+   "name": "Year of the Upjohn ACA study",
+   "why": "The page opened shows no date; year left null."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "UK employment tribunal awards to NHS or bank whistleblowers",
+   "why": "No source page was opened for a specific award; search and page-open budgets ran out."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Cases from India",
+   "why": "Not searched; search budget used on other leads."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Antoine Deltour (LuxLeaks) outcome",
+   "why": "The page opened on Halet v. Luxembourg does not describe what happened to the second whistleblower."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Halet v. Luxembourg vote count, damages awarded, employer name and dismissal",
+   "why": "Not stated on the summary page opened; the ECHR judgment itself was not opened."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Final result of the 2017 OSHA order against Wells Fargo",
+   "why": "The release describes a preliminary order that the bank could appeal; the later result was not checked."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "SBM Offshore's response and any Dutch defamation suit against Jonathan Taylor",
+   "why": "The coalition statement opened does not include the company's view or mention such a suit."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Sentence given to the operator of The Consulting Association",
+   "why": "The ICO page says he was prosecuted but gives no fine or sentence."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Stated motive for the killing of Babita Deokaran",
+   "why": "The government statement opened does not state a motive; the link to her reports is therefore labeled not proven."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "Exact date of the Japanese Supreme Court ruling for Hamada",
+   "why": "The AP story gives no exact date and the page shows conflicting publication dates (2012 byline, 2015 metadata); year 2012 used from the byline."
+  },
+  {
+   "situation": "D066",
+   "round": 6,
+   "name": "A separate 'making an example so others stay quiet' case",
+   "why": "No opened source documented this motive on its own; the SEC's 'chilling effect' remark in the KBR case is the nearest and is used under reason 5."
+  },
+  {
+   "situation": "D067",
+   "round": 6,
+   "name": "New Jersey firms losing Grow NJ tax breaks unless workers come to the office (Bloomberg Tax)",
+   "why": "Page could not be opened (shared page-open budget refused four times)."
+  },
+  {
+   "situation": "D067",
+   "round": 6,
+   "name": "Executives ordering a return because of their own property investments",
+   "why": "No documented allegation or study was opened; search results showed only opinion pieces, so no reason was written."
+  },
+  {
+   "situation": "D067",
+   "round": 6,
+   "name": "US federal 2025 return-to-office presidential memo",
+   "why": "Not opened; only the November 2024 op-ed proposing it was verified."
+  },
+  {
+   "situation": "D067",
+   "round": 6,
+   "name": "UK, Irish, Dutch and Canadian tribunal rulings on return-to-office orders",
+   "why": "Not searched or opened within the 10-search limit; only the 2021 Irish government review of national laws was opened, and it predates later law changes in Ireland and the UK."
+  },
+  {
+   "situation": "D067",
+   "round": 6,
+   "name": "Exact order in Chandler v Westpac",
+   "why": "The law firm summary's headline ('ordered to grant') and text ('ordered to reconsider') differ; the Fair Work Commission decision itself was not opened."
+  },
+  {
+   "situation": "D068",
+   "round": 6,
+   "name": "Dutch childcare benefits scandal as a case of unlawful automated decisions",
+   "why": "The page opened (DutchNews, 8 Dec 2021, https://www.dutchnews.nl/news/2021/12/tax-office-fined-e2-7m-for-discriminating-against-dual-national-families/) confirms the Dutch data protection authority fined the tax service 2.7 million euros for keeping and using second-nationality records, but it does not mention an automated system or a replaced team, so the link to this situation is not shown."
+  },
+  {
+   "situation": "D068",
+   "round": 6,
+   "name": "Rio Tinto autonomous haul trucks in the Pilbara (safety and productivity motive)",
+   "why": "The Rio Tinto press release URL from search returned a 404 page; no other source was opened because the page-open budget ran out."
+  },
+  {
+   "situation": "D068",
+   "round": 6,
+   "name": "'AI' named as the reason when jobs actually moved to cheaper workers abroad",
+   "why": "The one article opened on AI-washing does not mention offshoring. No source for this specific allegation was opened."
+  },
+  {
+   "situation": "D068",
+   "round": 6,
+   "name": "National Labor Relations Board charge or ruling in the NEDA helpline case",
+   "why": "The NPR article opened does not mention any NLRB filing; a second article (The American Prospect) could not be opened because the page-open budget ran out."
+  },
+  {
+   "situation": "D068",
+   "round": 6,
+   "name": "IBM hiring pause (2023), Duolingo contractors (2024), Hollywood writers' and actors' strikes (2023), UK Post Office Horizon, layoffs without legally required consultation",
+   "why": "Not searched or opened within the search and page-open limits."
+  },
+  {
+   "situation": "D068",
+   "round": 6,
+   "name": "Klarna's Swedish headquarters as the case location",
+   "why": "The press release is datelined New York and does not name Stockholm, so the case is placed at the dateline."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "BHS parliamentary committee report (dividends to the Green family, 2016)",
+   "why": "Only the index page opened (publication date 25 July 2016); the report text was not read, so no dividend figures are used."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "Carillion dividends while pension schemes were short",
+   "why": "No page opened within the budget."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "Maxwell / Mirror Group pension theft",
+   "why": "No page opened within the budget."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "New Jersey skipped pension payments and 2010 SEC order",
+   "why": "Only mentioned in the Illinois SEC release as an earlier charge; no New Jersey source opened."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "Nortel pensions (Canada) and US PBGC plan takeovers after spin-offs",
+   "why": "No page opened within the budget."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "Apollo (private equity) ownership of Athene",
+   "why": "Neither AT&T article opened mentions it, so it is not stated in the entry."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "Year of the Sears Canada CBC article and of the Hevesi sentencing release",
+   "why": "The pages show no date; year set to null."
+  },
+  {
+   "situation": "D069",
+   "round": 6,
+   "name": "Status of State Street claims in Piercy v. AT&T",
+   "why": "The two articles opened differ: one says claims against State Street may proceed, the other says the claims were dismissed without saying what is pending."
   }
  ],
  "public_name": "Why Search"
