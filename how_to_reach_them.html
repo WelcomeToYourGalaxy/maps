@@ -11388,14 +11388,19 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
     for(const nm of (SRC_PARENT[src]||[])){ const k=byName[holdKey(nm)]; if(k && T[k]) return k; }
     return null;
   };
+  const psBy={};   /* a body already hung under its department, by name */
+  /* the posts that name their department first, so a post of the same
+     body without that clue lands on the same box */
+  rest.sort((a,b)=>(parentOf(b)?1:0)-(parentOf(a)?1:0));
   rest.forEach((p,j)=>{
     const ks=new Set(p.h.map(x=>whose[x[1]]));
     if(ks.size===1 && !ks.has(undefined)){ put([...ks][0],p); return; }
+    const pk0=holdKey(p.o||p.l); if(psBy[pk0] && T[psBy[pk0]]){ put(psBy[pk0],p); return; }
     const par=parentOf(p);
     if(par && !notAnOffice(p.l) && !(p.o && notAnOffice(p.o)) && !(lv===0 && subnatBody(p.o || p.l))){
       const nm=p.o || p.l, ok=par+':PS:'+(holdKey(nm)||nm).slice(0,90);
       if(!T[ok]){ add(ok,{t:'body', br:T[par].br||'exe', l:nm, s:0, hp:1, law:false}); link(par,ok); }
-      put(ok,p); return;
+      psBy[pk0]=ok; put(ok,p); return;
     }
     /* Classified by the body where the title names one ("Chairman,
        Central Provident Fund Board" is an agency, not a presiding

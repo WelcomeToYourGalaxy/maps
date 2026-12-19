@@ -7,8 +7,9 @@
 government chart per country, §0 round twenty-four), `contacts/` (670,845
 buildings in 2° cells, §11), and `tools/completeness.py` and
 `tools/keycheck.py`, which are the two measurements every round starts with
-(§0). `tools/local_bodies.json` (built by `tools/build_local_bodies.py`) is
-the council and head each country's law gives every local unit (round forty).
+(§0). `tools/local_bodies.json` (built by `tools/build_local_bodies.py` and
+`tools/build_local_bodies_41.py`) is the council and head each country's law
+gives every local unit (rounds forty and forty-one).
 
 `muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
 builds them, hold **100,725 records from sixteen sources** as of round
@@ -198,6 +199,150 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 0000000000000000000. Round forty-one: federal countries, and round forty's leftovers
+
+**Asked (18 December 2026):** check the Pages build, do round 41 (federal
+countries), fix the known leftovers, and update this handoff.
+
+**Pages build.** The last deploy before this round (06:29 UTC, commit
+`baa93a3`) carried round forty; the live page had the new code. Every push
+this round was checked with `gh run list` until its build finished.
+
+### Leftovers, fixed
+
+| Leftover | What was wrong | Fix |
+| --- | --- | --- |
+| Kyiv placed inside Kyiv Oblast | `normName` drops "Oblast", so the city and the oblast had the same key in Ukraine's subdivision list and the first won | `resolveUnitIn` scores the matches: exact name first at the region level, a name with a district word first at the district level (Maharashtra lists both Nashik the city and Nashik district) |
+| Kyiv › Kyiv District › Kyiv | the boundary file has the city twice, as region and as unit | `fromWorld` reuses the region when the unit has its name; the chain drops a level equal to the searched place or to the level above |
+| Hakone under Odawara; Bucha under Borodianka | a level found by one point can be a neighbour | `enterPlace` drops any level that holds less than a third of the searched place's outline (`geomSample`). Hakone now reads Japan › Kanagawa › Hakone. Bucha still has the old Borodianka raion above it: the boundary file is older than the 2020 reform, and that raion does hold most of the outline |
+| Searching before the boundary file loaded | the chain began at the place: Kyiv drawn as a "National government" | `enterPlace` waits for `WORLD` |
+| "City of Ballarat" | resolved to a cadastral parish called Ballarat | `normName` strips "City of", "Shire of" and the like before comparing |
+| "City of Zagreb" above Grad Zagreb above Zagreb | an unresolved level named for the place | dropped when its name, without "city of"/"grad", is the place's or a resolved level's |
+| Chairman of the Verkhovna Rada under Chambers | the chamber rule read "Rada" | the presiding-officer rule takes "chair of the … Rada/Sejm/Duma/…" |
+| Representative of the President in the Cabinet under Members | "representative" | the member rule's `no` excludes a representative of the president, government or cabinet |
+| Secretariat of the President of Ukraine | liquidated by presidential order No. 33/2010-rp of 18 March 2010, no end date on Wikidata | `notAnOffice` |
+| Telegraf (a news site), Judicial system of Ukraine, State Fiscal Service (2014–2019) | a publication, an overview, a finished office | `RX_MEDIA_D` and "overview of" on the description; `closedSpan` reads a past year range in the description as ended |
+| Croatian county and city bodies on the national chart | records, govtree nodes and holders posts that name a county or a city | `subnatBody` (`RX_SUBNAT`) on the national level in `classifyRows`, `govFromFile` and `govHolders`; courts and the District of Columbia are kept. Zagreb: 0 left, Agencies 208 → 113 |
+| Washington's Agencies: 82 entries | 182 State Department posts from the department's own directory (`us-dos-…`) and 36 Navy posts sat at the national level; "Uniformed service of the United States" | `govHolders` hangs a post under the body its title names after a dash, or under its source department (`SRC_PARENT`); uniformed services dropped. Agencies now 3 (ANSI, the Cabinet, one bureau) |
+| An OpenStreetMap-only municipality listed no offices | `renderNoEntity` never drew them, and `enterPlace` did not mark the feature `osm` | both fixed; the page lists the law's offices as buttons |
+
+New check found: Ladenburg sat under "Karlsruhe", which the resolver read
+as the city of Karlsruhe (the boundary is the Regierungsbezirk), and the
+town got a second municipal council from the city's rule. `lawOffices` now
+skips a rule that matches a deeper level of the same chain. The chain fault
+itself is not fixed (see below).
+
+### Shipped: rules that hold in some states only
+
+`tools/local_bodies.json` rules can carry `in` (the rule holds only inside
+these units; the place's own chain is tested, so a county's own id works),
+`notin` (left out) and `notcls` (a place that is also of this class is left
+out: consolidated city-counties, `Q3301053`, and the boroughs of New York
+City). `lawPick` takes the first rule whose class and place both match.
+`loadLevelClasses` asks for `notcls` classes too. The round-41 rules are in
+`tools/build_local_bodies_41.py`, run from `build_local_bodies.py`: edit
+those, not the JSON. 42 countries, 159 rules.
+
+| Country | Rules | Source read |
+| --- | ---: | --- |
+| Germany | 24 | Basic Law art. 28(1) for every Kreis and Gemeinde; each Land's Gemeindeordnung and Landkreisordnung for the names (13 Länder for municipalities, 10 for districts; Rhineland-Palatinate, Saarland and Saxony-Anhalt districts get the Basic Law's council only). Berlin, Hamburg and Bremen have no rule |
+| United States | 47 | county governing bodies state by state from the Census Bureau's *Individual State Descriptions: 2022*, which summarises each state's law (the statute itself is not cited yet). None for Connecticut, Rhode Island or Vermont; Massachusetts only for Bristol, Dukes, Norfolk and Plymouth. Heads only where the summary names one (Arkansas county judge, Kentucky county judge/executive) |
+| Canada | 9 | Ontario Municipal Act ss. 5, 224, 225; Quebec Municipal Code Title II and Cities and Towns Act; BC Community Charter ss. 114, 116; Alberta MGA; Saskatchewan Municipalities Act ss. 79, 93; Manitoba Municipal Act ss. 77–80; Nova Scotia MGA; New Brunswick Local Governance Act; Newfoundland and Labrador Towns and Local Service Districts Act. Toronto, Montreal, Vancouver and Winnipeg (own charters) left out; no PEI or territories |
+| Australia | 7 | each state's Local Government Act (NSW, Vic, Qld, SA, WA, Tas) and the NT's; the ACT has no local government |
+| India | 1 | Constitution arts. 243B, 243C(5), 243M: a district panchayat and its chairperson. Left out: Nagaland, Meghalaya, Mizoram, Manipur, Tripura, the union territories, Assam's Sixth Schedule districts, Darjeeling and Kalimpong, and the wholly urban districts (Kolkata, Mumbai City and Suburban, Chennai, Hyderabad) |
+| Nigeria | 1 | Constitution s. 7(1): a local government council in every LGA (no head: the constitution names none) |
+| Russia | 1 | Federal Law 33-FZ of 20 March 2025, art. 14(2): a representative body and a head in every municipal formation |
+| Norway | 2 | Local Government Act 2018 ss. 5-1, 6-1, 6-2 (regjeringen.no translation; Lovdata still refuses fetching) |
+| Philippines | 4 | Local Government Code (RA 7160) ss. 389–390, 443/446, 454/457, 463/467 |
+| Poland | +2 | powiat: ustawa o samorządzie powiatowym arts. 8, 26, 27; voivodeship: ustawa o samorządzie województwa arts. 15, 31, 32 |
+| Italy | +2 | provinces and metropolitan cities of the fifteen ordinary-statute regions: L. 56/2014 c. 7, 54, 55, 58 |
+
+**Not done:** Pakistan. Art. 140A leaves local government to four
+provincial acts, and Punjab's has been replaced several times since 2019;
+none was read. Prince Edward Island and the territories in Canada.
+
+### Checked live in Chrome
+
+Kyiv (Ukraine › Kyiv; Presiding Officers: Chairman of the Verkhovna Rada;
+no Telegraf, Secretariat or Fiscal Service), Washington (United States ›
+District of Columbia › Washington; the State Department's bureaus under the
+department), Zagreb (Croatia › Grad Zagreb › Zagreb; no county bodies),
+Hakone (Japan › Kanagawa › Hakone), Ladenburg (Gemeinderat and Bürgermeister
+from GemO BW § 23), Boise (Board of county commissioners of Ada County),
+Guelph (head of council from the Ontario act; the council is already on
+Wikidata), Ballarat (City of Ballarat resolved; council and mayor already on
+Wikidata), Nashik (district panchayat and chairperson), Tromsø (municipal
+council), Zakopane (marshal of the voivodeship; the gmina's council and
+mayor), Ikeja (council already on Wikidata), Lucca and Kazan (see below).
+
+### Completeness, this round
+
+The law census for the new rules (`completeness.py --law` now reads `in`,
+`notin` and `notcls`; counted here with one subclass hop and up to three
+P131 hops to the state):
+
+| Country | Rules | Units on Wikidata | Lawmaking body in the record | With the law applied | Head from the law too |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Australia | 7 | 710 | 267 (38%) | 710 (100%) | 710 |
+| Canada | 9 | 3,026 | 29 (1%) | 3,026 (100%) | 3,026 |
+| Germany | 24 | 11,818 | 82 (1%) | 11,818 (100%) | 11,750 |
+| India | 1 | 670 | 1 (0%) | 670 (100%) | 670 |
+| Italy (provinces, metropolitan cities) | 2 | 87 | 84 (97%) | 87 (100%) | 87 |
+| Nigeria | 1 | 824 | 118 (14%) | 824 (100%) | 0 |
+| Norway | 2 | 375 | 7 (2%) | 375 (100%) | 375 |
+| Philippines | 4 | 6,387 | 26 (0%) | 6,387 (100%) | 6,387 |
+| Poland (counties, regions) | 2 | 410 | 15 (4%) | 410 (100%) | 410 |
+| Russia | 1 | 21,651 | 3 (0%) | 21,651 (100%) | 21,651 |
+| United States (counties) | 47 | 3,033 | 24 (1%) | 3,033 (100%) | 195 |
+| **Round 41** | **100** | **48,991** | **656 (1.3%)** | **48,991 (100%)** | **45,261** |
+
+With round forty's 93,718 units, **142,709 local units** now get a
+lawmaking body on their page, from the law where the record has none.
+Massachusetts counts 0 in the census because its `in` list is the four
+counties themselves, which the P131 test does not reach; the page matches
+them. Russia is counted by direct instance only (the P279 walk timed out).
+
+The layer census (`completeness.py --quick`) was tried twice this round
+and refused both times: Wikidata's service gave up on the municipality
+layer and QLever answered `429`. This round added no records, so the layer
+figures are round forty's, measured the same day; run
+`python3 -I tools/completeness.py --record 41` (and `--record 40`) from the
+MacBook to put both rounds in `tools/rounds.json`.
+
+| Layer | Units | Website | Email | Telephone | Street address | Lawmaking body (Wikidata) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Countries | 204 | 203 (100%) | 1 (0%) | 1 (0%) | 0 (0%) | 202 (99%) |
+| First-level divisions | 4,418 | 2,665 (60%) | 234 (5%) | 183 (4%) | 46 (1%) | 801 (18%) |
+| Municipalities | 183,316 | 109,639 (60%) | 66,714 (36%) | 46,195 (25%) | 77,975 (43%) | 2,115 (1%) |
+
+### Known, not fixed
+
+- Boundary names in the local language do not resolve: "Toscana" (Tuscany),
+  "powiat tatrzański" (Tatra County). The P150 pass compares English labels
+  only; the fix is to ask for the country's language too. Italian province
+  rules need the region in the chain, so they wait on this.
+- "Karlsruhe" (the Regierungsbezirk) resolves to the city; Bucha keeps the
+  old Borodianka raion; "Troms og Finnmark" (split in 2024) is still a
+  boundary.
+- Russian cities are separate items from their urban okrugs, so Kazan gets
+  no rule: the municipal formation is a different item.
+- Washington's Agencies keep ANSI (a private standards body; its
+  description does not say so) and the Cabinet (should sit with the head of
+  government).
+- US county rules cite the Census Bureau's summary, not each statute.
+
+### Next, in order
+
+1. Resolve boundary names in the country's own language (P150 labels in
+   `lang` as well as English), then recheck Italy and Poland.
+2. Pakistan, province by province, once each act's current text is read;
+   Prince Edward Island; the Canadian territories.
+3. US: replace the Census summary with each state's statute or
+   constitution article, starting with the largest states.
+4. Round 42 as planned: audit and chart.
 
 ---
 

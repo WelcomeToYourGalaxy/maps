@@ -260,10 +260,21 @@ def law_table():
     for iso, c in sorted(law["c"].items()):
         for lv in c["levels"]:
             vals = " ".join("wd:" + q for q in lv["cls"])
+            # Round forty-one: rules limited to some states or provinces
+            # (`in`), with places or classes left out (`notin`, `notcls`).
+            # Up to three P131 hops reach a German Land from a municipality
+            # through its district and Amt.
+            where = ""
+            if lv.get("in"):
+                where += "VALUES ?s { %s } ?x wdt:P131/wdt:P131?/wdt:P131? ?s . " % " ".join("wd:" + q for q in lv["in"])
+            for q in lv.get("notin", []):
+                where += "FILTER NOT EXISTS { ?x wdt:P131/wdt:P131? wd:%s } FILTER(?x != wd:%s) " % (q, q)
+            for q in lv.get("notcls", []):
+                where += "FILTER NOT EXISTS { ?x wdt:P31/wdt:P279? wd:%s } " % q
             try:
                 b = ask("SELECT (COUNT(DISTINCT ?x) AS ?n) (COUNT(DISTINCT ?y) AS ?m) WHERE { "
-                        "VALUES ?k { %s } ?x wdt:P31/wdt:P279* ?k . FILTER NOT EXISTS { ?x wdt:P576 ?d } "
-                        "OPTIONAL { ?x wdt:P194 ?b . BIND(?x AS ?y) } }" % vals)
+                        "VALUES ?k { %s } ?x wdt:P31/wdt:P279* ?k . %s FILTER NOT EXISTS { ?x wdt:P576 ?d } "
+                        "OPTIONAL { ?x wdt:P194 ?b . BIND(?x AS ?y) } }" % (vals, where))
                 n, m = int(b[0]["n"]["value"]), int(b[0]["m"]["value"])
             except SystemExit as e:
                 rows.append(f"| {iso} | {lv['unit']} | not measured ({e}) | | |"); continue
