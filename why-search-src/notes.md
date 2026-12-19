@@ -98,3 +98,11 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - "All questions" button added in the box header. "See these examples on the map" sits beside the Examples title.
 - Band 5 labels say "(not proven)" where they said "(suspected)". "(alleged)" labels are unchanged.
 - "Where it is documented" lists countries only.
+
+## Round 6 (2026-12-19)
+- Situations 54-69 (D. Jobs) built: 130 reasons, 197 cases. 120 leads left out as unverified (in _meta.json, round 6).
+- Spot-checked against live pages, all matched: Qantas $90 million penalty (law firm summary), SEC v. KBR, Hamburg fine on H&M, Washington v. GEO Group, Deliveroo France.
+- Thin spots: D067 return-to-office is almost all USA; D065 mostly USA; D059 has 9 cases; D058 covers only USA, UK and EU.
+- Placement calls made by the research and kept: Tornetta v. Musk in band 3 (remedy reversed by the Delaware Supreme Court in December 2025); P&O Ferries in band 3 (chief executive's own statement, no court finding opened); proposed OSHA penalties (Bacardi, Amazon 2022) sit in band 4 with outcomes worded as proposed; EEOC consent decrees are worded as settlements.
+- The EU appears as "European Union" (code EUU) in one law note for D058.
+- Same case under two situations where it fits both: Walmart Jonquiere (D055, D059), Ikea France (D059, D064), the 2010 high-tech no-poach case (D058, D060), Consulting Association blacklist (D059, D066).
