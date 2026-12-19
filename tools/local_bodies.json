@@ -1,0 +1,1299 @@
+{
+ "about": "What the law itself says every local unit of a level has: its council and its head, with the article that requires them. Read by how_to_reach_them.html, which adds the council or the head to a place’s page only where the record for that place has none. Built by hand in round forty from each constitution’s own text (Constitute Project) and, where the constitution names no body, the national act. A field is left out where the cited text does not state it.",
+ "round": 40,
+ "c": {
+  "FRA": {
+   "levels": [
+    {
+     "unit": "commune of France",
+     "cls": [
+      "Q484170"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "conseil municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "maire"
+     },
+     "hs": "elected by the municipal council from among its members",
+     "law": [
+      {
+       "l": "Code général des collectivités territoriales, art. L2121-1 (the municipal council) and L2122-1 (the mayor)",
+       "u": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+      },
+      {
+       "l": "Constitution of France, art. 72 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/France_2024?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "department of France",
+     "cls": [
+      "Q6465"
+     ],
+     "c": {
+      "en": "Departmental council",
+      "loc": "conseil départemental"
+     },
+     "law": [
+      {
+       "l": "Constitution of France, art. 72 (communities administered by elected councils) (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/France_2024?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "region of France",
+     "cls": [
+      "Q36784"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "conseil régional"
+     },
+     "law": [
+      {
+       "l": "Constitution of France, art. 72 (communities administered by elected councils) (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/France_2024?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "ITA": {
+   "levels": [
+    {
+     "unit": "comune of Italy",
+     "cls": [
+      "Q747074"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "consiglio comunale"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "sindaco"
+     },
+     "law": [
+      {
+       "l": "Testo unico degli enti locali (D.Lgs. 267/2000), art. 36",
+       "u": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of Italy",
+     "cls": [
+      "Q16110"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "consiglio regionale"
+     },
+     "h": {
+      "en": "President of the region",
+      "loc": "presidente della regione"
+     },
+     "hs": "heads the Regional Executive",
+     "law": [
+      {
+       "l": "Constitution of Italy, art. 121 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Italy_2020?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "ESP": {
+   "levels": [
+    {
+     "unit": "municipality of Spain",
+     "cls": [
+      "Q2074737"
+     ],
+     "c": {
+      "en": "Town council",
+      "loc": "ayuntamiento (pleno)"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by the councillors or by the residents",
+     "law": [
+      {
+       "l": "Constitution of Spain, sec. 140 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Spain_2011?lang=en"
+      },
+      {
+       "l": "Ley 7/1985 Reguladora de las Bases del Régimen Local, art. 19",
+       "u": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of Spain",
+     "cls": [
+      "Q162620"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "diputación provincial"
+     },
+     "law": [
+      {
+       "l": "Constitution of Spain, sec. 141 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Spain_2011?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "POL": {
+   "levels": [
+    {
+     "unit": "gmina of Poland",
+     "cls": [
+      "Q15334",
+      "Q3504085",
+      "Q3491915",
+      "Q2616791"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "rada gminy"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "wójt, burmistrz or prezydent miasta"
+     },
+     "law": [
+      {
+       "l": "Ustawa o samorządzie gminnym (8 March 1990), art. 11a",
+       "u": "https://api.sejm.gov.pl/eli/acts/DU/2024/1465/text.html"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "BRA": {
+   "levels": [
+    {
+     "unit": "municipality of Brazil",
+     "cls": [
+      "Q3184121"
+     ],
+     "c": {
+      "en": "Municipal chamber",
+      "loc": "câmara municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "prefeito"
+     },
+     "hs": "elected directly with the deputy mayor for four years",
+     "law": [
+      {
+       "l": "Constitution of Brazil, art. 29 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Brazil_2017?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "MEX": {
+   "levels": [
+    {
+     "unit": "municipality of Mexico",
+     "cls": [
+      "Q1952852"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "ayuntamiento"
+     },
+     "h": {
+      "en": "Municipal president",
+      "loc": "presidente municipal"
+     },
+     "hs": "sits on the council with the councillors",
+     "law": [
+      {
+       "l": "Constitution of Mexico, art. 115 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Mexico_2015?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "COL": {
+   "levels": [
+    {
+     "unit": "municipality of Colombia",
+     "cls": [
+      "Q2555896"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by popular vote for four years",
+     "law": [
+      {
+       "l": "Constitution of Colombia, arts. 312 and 314 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Colombia_2015?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "department of Colombia",
+     "cls": [
+      "Q215655"
+     ],
+     "c": {
+      "en": "Departmental assembly",
+      "loc": "asamblea departamental"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "gobernador"
+     },
+     "law": [
+      {
+       "l": "Constitution of Colombia, arts. 299 and 303 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Colombia_2015?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "PER": {
+   "levels": [
+    {
+     "unit": "district of Peru",
+     "cls": [
+      "Q2179958"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by direct vote for four years",
+     "law": [
+      {
+       "l": "Constitution of Peru, art. 194 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Peru_2023?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of Peru",
+     "cls": [
+      "Q509686"
+     ],
+     "c": {
+      "en": "Provincial municipal council",
+      "loc": "concejo municipal provincial"
+     },
+     "h": {
+      "en": "Provincial mayor",
+      "loc": "alcalde provincial"
+     },
+     "hs": "elected by direct vote for four years",
+     "law": [
+      {
+       "l": "Constitution of Peru, art. 194 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Peru_2023?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "CHL": {
+   "levels": [
+    {
+     "unit": "commune of Chile",
+     "cls": [
+      "Q1840161"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by universal suffrage for four years",
+     "law": [
+      {
+       "l": "Constitution of Chile, art. 118 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Chile_2021?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of Chile",
+     "cls": [
+      "Q590080"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "consejo regional"
+     },
+     "h": {
+      "en": "Regional governor",
+      "loc": "gobernador regional"
+     },
+     "law": [
+      {
+       "l": "Constitution of Chile, arts. 111 and 113 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Chile_2021?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "ECU": {
+   "levels": [
+    {
+     "unit": "canton of Ecuador",
+     "cls": [
+      "Q1724017"
+     ],
+     "c": {
+      "en": "Canton council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by universal suffrage; chairs the council",
+     "law": [
+      {
+       "l": "Constitution of Ecuador, art. 253 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ecuador_2021?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of Ecuador",
+     "cls": [
+      "Q719987"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "consejo provincial"
+     },
+     "h": {
+      "en": "Prefect",
+      "loc": "prefecto"
+     },
+     "hs": "elected by universal suffrage in the province",
+     "law": [
+      {
+       "l": "Constitution of Ecuador, art. 252 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ecuador_2021?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "BOL": {
+   "levels": [
+    {
+     "unit": "municipality of Bolivia",
+     "cls": [
+      "Q1062710"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "presides over the municipal executive",
+     "law": [
+      {
+       "l": "Constitution of Bolivia, arts. 283 and 284 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Bolivia_2009?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "department of Bolivia",
+     "cls": [
+      "Q250050"
+     ],
+     "c": {
+      "en": "Departmental assembly",
+      "loc": "asamblea departamental"
+     },
+     "law": [
+      {
+       "l": "Constitution of Bolivia, arts. 277 and 278 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Bolivia_2009?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "BGR": {
+   "levels": [
+    {
+     "unit": "municipality of Bulgaria",
+     "cls": [
+      "Q1906268"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "общински съвет"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "кмет"
+     },
+     "hs": "elected for four years by the residents or by the municipal council, as the law provides",
+     "law": [
+      {
+       "l": "Constitution of Bulgaria, arts. 138 and 139 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Bulgaria_2015?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "ROU": {
+   "levels": [
+    {
+     "unit": "commune, town or municipality of Romania",
+     "cls": [
+      "Q659103",
+      "Q16858213",
+      "Q640364"
+     ],
+     "c": {
+      "en": "Local council",
+      "loc": "consiliul local"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "primar"
+     },
+     "hs": "elected, as the law provides",
+     "law": [
+      {
+       "l": "Constitution of Romania, art. 121 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Romania_2003?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "county of Romania",
+     "cls": [
+      "Q1776764"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "consiliul județean"
+     },
+     "law": [
+      {
+       "l": "Constitution of Romania, art. 122 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Romania_2003?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "SVK": {
+   "levels": [
+    {
+     "unit": "municipality of Slovakia",
+     "cls": [
+      "Q6784672"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "obecné zastupiteľstvo"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "starosta"
+     },
+     "hs": "elected directly for four years; the municipality’s executive body",
+     "law": [
+      {
+       "l": "Constitution of Slovakia, art. 69 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Slovakia_2017?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "self-governing region of Slovakia",
+     "cls": [
+      "Q15057583",
+      "Q12775789"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "zastupiteľstvo samosprávneho kraja"
+     },
+     "h": {
+      "en": "Chair of the region",
+      "loc": "predseda samosprávneho kraja"
+     },
+     "hs": "elected directly",
+     "law": [
+      {
+       "l": "Constitution of Slovakia, art. 69 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Slovakia_2017?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "HUN": {
+   "levels": [
+    {
+     "unit": "municipality of Hungary",
+     "cls": [
+      "Q2590631",
+      "Q13218690"
+     ],
+     "c": {
+      "en": "Local representative body",
+      "loc": "képviselő-testület"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "polgármester"
+     },
+     "hs": "elected directly; heads the representative body",
+     "law": [
+      {
+       "l": "Constitution of Hungary, arts. 33 and 35 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Hungary_2016?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "county of Hungary",
+     "cls": [
+      "Q188604"
+     ],
+     "c": {
+      "en": "County assembly",
+      "loc": "megyei közgyűlés"
+     },
+     "h": {
+      "en": "President of the county assembly",
+      "loc": "a megyei közgyűlés elnöke"
+     },
+     "hs": "elected by the county assembly from among its members",
+     "law": [
+      {
+       "l": "Constitution of Hungary, art. 33 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Hungary_2016?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "CZE": {
+   "levels": [
+    {
+     "unit": "municipality of the Czech Republic",
+     "cls": [
+      "Q5153359"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "zastupitelstvo obce"
+     },
+     "law": [
+      {
+       "l": "Constitution of the Czech Republic, arts. 101 and 102 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Czech_Republic_2013?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of the Czech Republic",
+     "cls": [
+      "Q38911"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "zastupitelstvo kraje"
+     },
+     "law": [
+      {
+       "l": "Constitution of the Czech Republic, arts. 101 and 102 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Czech_Republic_2013?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "PRT": {
+   "levels": [
+    {
+     "unit": "municipality of Portugal",
+     "cls": [
+      "Q13217644"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "assembleia municipal"
+     },
+     "law": [
+      {
+       "l": "Constitution of Portugal, arts. 250 and 251 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Portugal_2005?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "parish of Portugal",
+     "cls": [
+      "Q1131296"
+     ],
+     "c": {
+      "en": "Parish assembly",
+      "loc": "assembleia de freguesia"
+     },
+     "law": [
+      {
+       "l": "Constitution of Portugal, arts. 244 and 245 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Portugal_2005?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "NLD": {
+   "levels": [
+    {
+     "unit": "municipality of the Netherlands",
+     "cls": [
+      "Q2039348"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "gemeenteraad"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "burgemeester"
+     },
+     "hs": "appointed by Royal Decree",
+     "law": [
+      {
+       "l": "Constitution of the Netherlands, arts. 125 and 131 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Netherlands_2008?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of the Netherlands",
+     "cls": [
+      "Q134390"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "Provinciale Staten"
+     },
+     "h": {
+      "en": "King’s Commissioner",
+      "loc": "Commissaris van de Koning"
+     },
+     "hs": "appointed by Royal Decree",
+     "law": [
+      {
+       "l": "Constitution of the Netherlands, arts. 125 and 131 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Netherlands_2008?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "JPN": {
+   "levels": [
+    {
+     "unit": "city of Japan",
+     "cls": [
+      "Q494721"
+     ],
+     "c": {
+      "en": "City assembly",
+      "loc": "市議会"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "市長"
+     },
+     "hs": "elected by direct popular vote",
+     "law": [
+      {
+       "l": "Constitution of Japan, art. 93 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Japan_1946?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "town of Japan",
+     "cls": [
+      "Q1059478"
+     ],
+     "c": {
+      "en": "Town assembly",
+      "loc": "町議会"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "町長"
+     },
+     "hs": "elected by direct popular vote",
+     "law": [
+      {
+       "l": "Constitution of Japan, art. 93 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Japan_1946?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "village of Japan",
+     "cls": [
+      "Q4174776"
+     ],
+     "c": {
+      "en": "Village assembly",
+      "loc": "村議会"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "村長"
+     },
+     "hs": "elected by direct popular vote",
+     "law": [
+      {
+       "l": "Constitution of Japan, art. 93 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Japan_1946?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "special ward of Tokyo",
+     "cls": [
+      "Q5327704"
+     ],
+     "c": {
+      "en": "Ward assembly",
+      "loc": "区議会"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "区長"
+     },
+     "hs": "elected by direct popular vote",
+     "law": [
+      {
+       "l": "Constitution of Japan, art. 93 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Japan_1946?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "prefecture of Japan",
+     "cls": [
+      "Q50337"
+     ],
+     "c": {
+      "en": "Prefectural assembly",
+      "loc": "議会"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "知事"
+     },
+     "hs": "elected by direct popular vote",
+     "law": [
+      {
+       "l": "Constitution of Japan, art. 93 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Japan_1946?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "KOR": {
+   "levels": [
+    {
+     "unit": "province of South Korea",
+     "cls": [
+      "Q4925355"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "도의회"
+     },
+     "law": [
+      {
+       "l": "Constitution of the Republic of Korea, art. 118 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Republic_of_Korea_1987?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "metropolitan city of South Korea",
+     "cls": [
+      "Q482821"
+     ],
+     "c": {
+      "en": "Metropolitan council",
+      "loc": "시의회"
+     },
+     "law": [
+      {
+       "l": "Constitution of the Republic of Korea, art. 118 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Republic_of_Korea_1987?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "IDN": {
+   "levels": [
+    {
+     "unit": "regency of Indonesia",
+     "cls": [
+      "Q3191695"
+     ],
+     "c": {
+      "en": "Regency council",
+      "loc": "DPRD Kabupaten"
+     },
+     "h": {
+      "en": "Regent",
+      "loc": "bupati"
+     },
+     "hs": "elected democratically",
+     "law": [
+      {
+       "l": "Constitution of Indonesia, art. 18 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Indonesia_2002?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "city of Indonesia",
+     "cls": [
+      "Q3199141"
+     ],
+     "c": {
+      "en": "City council",
+      "loc": "DPRD Kota"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "wali kota"
+     },
+     "hs": "elected democratically",
+     "law": [
+      {
+       "l": "Constitution of Indonesia, art. 18 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Indonesia_2002?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "province of Indonesia",
+     "cls": [
+      "Q5098"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "DPRD Provinsi"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "gubernur"
+     },
+     "hs": "elected democratically",
+     "law": [
+      {
+       "l": "Constitution of Indonesia, art. 18 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Indonesia_2002?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "UKR": {
+   "levels": [
+    {
+     "unit": "hromada of Ukraine",
+     "cls": [
+      "Q104841013"
+     ],
+     "c": {
+      "en": "Hromada council",
+      "loc": "сільська, селищна або міська рада"
+     },
+     "h": {
+      "en": "Head of the hromada",
+      "loc": "сільський, селищний або міський голова"
+     },
+     "hs": "elected directly; leads the council’s executive body and presides at its meetings",
+     "law": [
+      {
+       "l": "Constitution of Ukraine, art. 141 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ukraine_2019?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "oblast of Ukraine",
+     "cls": [
+      "Q3348196"
+     ],
+     "c": {
+      "en": "Oblast council",
+      "loc": "обласна рада"
+     },
+     "law": [
+      {
+       "l": "Constitution of Ukraine, art. 141 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ukraine_2019?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "SRB": {
+   "levels": [
+    {
+     "unit": "municipality or city of Serbia",
+     "cls": [
+      "Q783930"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "скупштина општине / skupština opštine"
+     },
+     "law": [
+      {
+       "l": "Constitution of Serbia, art. 191 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Serbia_2006?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "HRV": {
+   "levels": [
+    {
+     "unit": "municipality or town of Croatia",
+     "cls": [
+      "Q57058",
+      "Q15105893"
+     ],
+     "c": {
+      "en": "Municipal or town council",
+      "loc": "općinsko vijeće / gradsko vijeće"
+     },
+     "law": [
+      {
+       "l": "Constitution of Croatia, art. 128 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Croatia_2013?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "county of Croatia",
+     "cls": [
+      "Q57053"
+     ],
+     "c": {
+      "en": "County assembly",
+      "loc": "županijska skupština"
+     },
+     "law": [
+      {
+       "l": "Constitution of Croatia, art. 128 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Croatia_2013?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "LTU": {
+   "levels": [
+    {
+     "unit": "municipality of Lithuania",
+     "cls": [
+      "Q1363145",
+      "Q17301072",
+      "Q17166803"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "savivaldybės taryba"
+     },
+     "law": [
+      {
+       "l": "Constitution of Lithuania, art. 119 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Lithuania_2022?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "SWE": {
+   "levels": [
+    {
+     "unit": "municipality of Sweden",
+     "cls": [
+      "Q127448"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "kommunfullmäktige"
+     },
+     "law": [
+      {
+       "l": "Constitution of Sweden, ch. 14, art. 1 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Sweden_2012?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of Sweden",
+     "cls": [
+      "Q200547"
+     ],
+     "c": {
+      "en": "Regional assembly",
+      "loc": "regionfullmäktige"
+     },
+     "law": [
+      {
+       "l": "Constitution of Sweden, ch. 14, art. 1 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Sweden_2012?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "KEN": {
+   "levels": [
+    {
+     "unit": "county of Kenya",
+     "cls": [
+      "Q269218"
+     ],
+     "c": {
+      "en": "County assembly",
+      "loc": "county assembly"
+     },
+     "h": {
+      "en": "County governor",
+      "loc": "county governor"
+     },
+     "hs": "sits on the county executive committee with the deputy governor and members the governor appoints with the assembly’s approval",
+     "law": [
+      {
+       "l": "Constitution of Kenya, arts. 176 and 179 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Kenya_2010?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "ZAF": {
+   "levels": [
+    {
+     "unit": "local municipality of South Africa",
+     "cls": [
+      "Q1500352"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "municipal council"
+     },
+     "law": [
+      {
+       "l": "Constitution of South Africa, secs. 43 and 156 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/South_Africa_2012?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "ALB": {
+   "levels": [
+    {
+     "unit": "municipality of Albania",
+     "cls": [
+      "Q768307"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "këshilli bashkiak"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "kryetari i bashkisë"
+     },
+     "hs": "elected directly",
+     "law": [
+      {
+       "l": "Constitution of Albania, art. 109 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Albania_2016?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "DOM": {
+   "levels": [
+    {
+     "unit": "municipality of the Dominican Republic",
+     "cls": [
+      "Q6005581"
+     ],
+     "c": {
+      "en": "Council of aldermen",
+      "loc": "concejo de regidores"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "heads the mayor’s office, the town council’s executive organ",
+     "law": [
+      {
+       "l": "Constitution of the Dominican Republic, art. 201 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Dominican_Republic_2015?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "CRI": {
+   "levels": [
+    {
+     "unit": "canton of Costa Rica",
+     "cls": [
+      "Q953822"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "law": [
+      {
+       "l": "Constitution of Costa Rica, art. 169 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Costa_Rica_2020?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "SLV": {
+   "levels": [
+    {
+     "unit": "municipality of El Salvador",
+     "cls": [
+      "Q3556889"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "sits on the council, which is elected for three years",
+     "law": [
+      {
+       "l": "Constitution of El Salvador, art. 202 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/El_Salvador_2014?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "URY": {
+   "levels": [
+    {
+     "unit": "department of Uruguay",
+     "cls": [
+      "Q56059"
+     ],
+     "c": {
+      "en": "Departmental board",
+      "loc": "junta departamental"
+     },
+     "h": {
+      "en": "Intendant",
+      "loc": "intendente"
+     },
+     "law": [
+      {
+       "l": "Constitution of Uruguay, art. 262 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Uruguay_2004?lang=en"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

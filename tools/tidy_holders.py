@@ -57,7 +57,12 @@ DROP = [
                             r"coast ?guard|marine corps|defen[cs]e force|national guard|"
                             r"brigadier|admiral|colonel|lieutenant|major general|"
                             r"chief of (the )?(general|defen[cs]e|joint|army|naval|air) staff|"
-                            r"commander)\b", re.I)),
+                            r"commander|fleet|carrier strike|strike group|task force|navy region|petty officer|joint staff|"
+                            # round forty: commands and staff codes the words above missed
+                            # ("Director, Maritime Operations, U.S. Pacific Fleet", "J3, U.S. Cyber Command")
+                            r"(cyber|africa|central|european|indo-pacific|northern|southern|space|special operations|"
+                            r"strategic|transportation|fleet forces|recruiting|personnel|reserve forces|installations|"
+                            r"systems) command|N\d{1,3}|J\d)\b", re.I)),
     ("police", re.compile(r"\b(police|policing|constabulary|sheriff|law enforcement|"
                           r"border guard|prison service|penitentiary)\b", re.I)),
     ("intelligence", re.compile(r"(?<!artificial )(?<!threat )\b(intelligence|security service|state security|secret service|"
@@ -131,7 +136,8 @@ def org_of(name):
 STAFF = re.compile(r"\b(private|personal|press|executive|special|confidential|principal private) "
                    r"(secretary|assistant)s?\b|\bpersonal assistants?\b|\bassistant to\b|"
                    r"\badvis[eo]r to\b|\bchief of staff to\b|(?<!parliamentary )\bsecretary to\b|"
-                   r"\bphysician\b|\baide[- ]de[- ]camp\b|\b(senior )?aide to\b", re.I)
+                   r"\bphysician\b|\baide[- ]de[- ]camp\b|\bADC to\b|\b(senior )?aide to\b|"
+                   r"\b(spouse|wife|husband) of\b|\bfirst (lady|gentleman)\b", re.I)
 
 
 def why_drop(title):
