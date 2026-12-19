@@ -5444,28 +5444,1357 @@
       "id": "C049",
       "number": 49,
       "domain": "C",
+      "draft_number": 49,
       "title": "Products made to break or be hard to repair",
       "question": "Why are products made to break or be hard to repair?",
-      "draft_number": 49,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "A phone, laptop, printer, tractor or appliance fails early, cannot be opened, rejects other brands' parts or ink, or stops getting updates. The reasons run from design trade-offs to selling more replacements to conduct that regulators have fined.",
+      "search_phrases": [
+        "why do phones break right after the warranty ends",
+        "why is my phone battery glued in",
+        "why can't I open my laptop to fix it",
+        "why does my printer reject cheap ink",
+        "why won't my printer take non-original cartridges",
+        "why are printer ink cartridges blocked after an update",
+        "why did my phone get slow after an update",
+        "why do companies stop updating old phones",
+        "why are things not built to last anymore",
+        "why are earbuds impossible to repair",
+        "why can't farmers fix their own tractors",
+        "planned obsolescence is it real",
+        "built to break products",
+        "designed to fail after warranty",
+        "right to repair why do companies fight it",
+        "why does my phone say unknown part after screen repair",
+        "what is parts pairing",
+        "does fixing it myself void the warranty",
+        "warranty void if removed sticker is that legal",
+        "why is it cheaper to buy a new one than repair",
+        "why do light bulbs burn out so fast",
+        "why are appliances not lasting like they used to",
+        "why is my mobile slower after software update",
+        "why do they make stuff you can't mend",
+        "is my phone made to die on purpose",
+        "why can't I get spare parts for my washing machine",
+        "why are companies making repairs so hard"
+      ],
+      "actors": [
+        "consumer electronics maker",
+        "printer maker",
+        "farm equipment maker",
+        "vehicle or appliance maker",
+        "authorized dealer or repair network",
+        "independent repair shop",
+        "consumer protection regulator",
+        "consumer group",
+        "lawmakers"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "legislative",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "international",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C049-r1",
+          "short": "Design trade-offs and stated safety reasons",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "The maker says sealed, glued or locked designs come from design choices buyers want and from safety, security and protecting its own inventions.",
+          "how_it_works": "In a 2021 US Federal Trade Commission report, makers gave these reasons for repair limits: protecting intellectual property, safety, cybersecurity, liability and harm to their name, design choices driven by consumer demand, and quality of service. The report notes that glued-in lithium battery cells raise the risk of a puncture when someone removes them. It also said there was scant evidence for the makers' reasons; on safety, makers pointed to one 2011 phone fire and gave no data showing that repairs by owners or independent shops cause injuries.",
+          "cases": [
+            {
+              "name": "FTC 'Nixing the Fix' report: makers' stated reasons for repair limits",
+              "year": 2021,
+              "country": "USA",
+              "place": "Washington, DC (Federal Trade Commission)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "consumer protection regulator reporting on manufacturers",
+              "what_happened": "The FTC collected 68 comments and 22 research responses on repair limits. Makers said limits protect intellectual property, safety, cybersecurity and service quality, and reflect design choices buyers want. The FTC listed eight kinds of limits, including glue, unavailable parts and software locks, and found scant evidence for the makers' reasons.",
+              "outcome": "report to Congress published; no legal action against any company in the report",
+              "source_title": "Nixing the Fix: An FTC Report to Congress on Repair Restrictions (May 2021)",
+              "source_url": "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The product is very thin or sold as water-resistant, and the case is glued shut",
+            "The maker's support pages give a safety reason for not opening it, such as the battery",
+            "The maker sells parts and manuals to anyone, even if the repair is fiddly",
+            "Very cheap products from many brands fail in similar ways"
+          ],
+          "rules_out": [
+            "If the maker sells spare parts, tools and manuals to owners and independent shops, the design is less likely to be about blocking repair",
+            "If a part works physically but the software refuses it, a design trade-off does not explain it"
+          ]
+        },
+        {
+          "id": "C049-r2",
+          "short": "Shorter product life sells more replacements",
+          "band": 2,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "A product that wears out sooner has to be bought again sooner, so the maker sells more.",
+          "how_it_works": "The best documented case is the Phoebus light bulb cartel. In 1924 the largest bulb makers agreed that a household bulb should last 1,000 hours, when bulbs then commonly lasted 1,500 to 2,000 hours. Factories sent samples to a test lab in Switzerland and paid fines if bulbs lasted longer or shorter than the set life. The cartel's sales rose from 335.7 million bulbs in 1926-27 to 420.8 million four years later. This took an agreement between rivals; a single firm that makes weak products risks losing buyers to a competitor.",
+          "cases": [
+            {
+              "name": "Phoebus light bulb cartel",
+              "year": 1924,
+              "country": "CHE",
+              "place": "Geneva, Switzerland",
+              "lat": 46.2018,
+              "lon": 6.1466,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "group of light bulb manufacturers",
+              "what_happened": "Osram, Philips, Compagnie des Lampes, Tungsram, Associated Electrical Industries, Tokyo Electric and others formed a cartel in Geneva on 23 December 1924. It set household bulb life at 1,000 hours and fined member factories whose bulbs missed that target. Average life of a reference bulb fell from 1,800 hours in 1926 to 1,205 hours in 1933-34. The members said the shorter-lived bulbs were brighter and more efficient.",
+              "outcome": "historical account based on company archives; the cartel's 1924 agreement, meant to run until 1955, was nullified in 1940",
+              "source_title": "The Great Lightbulb Conspiracy (Markus Krajewski, IEEE Spectrum, 24 September 2014)",
+              "source_url": "https://spectrum.ieee.org/the-great-lightbulb-conspiracy",
+              "source_type": "investigative report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "All the main brands of a product last about the same short time",
+            "Older versions of the same product lasted clearly longer",
+            "The maker earns most of its money from repeat purchases, not the first sale",
+            "A longer-lasting version exists but is not sold in your market"
+          ],
+          "rules_out": [
+            "Internal records or test rules that set a maximum life would confirm it; the Phoebus evidence came from company archives",
+            "If rival brands sell longer-lasting versions at a similar price, a market-wide plan is unlikely"
+          ]
+        },
+        {
+          "id": "C049-r3",
+          "short": "Software locks keep parts sales in-house",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Tying each part to one device by software means replacement parts and repairs must come through the maker.",
+          "how_it_works": "With 'parts pairing', a device checks whether a replacement part is one the maker approved, and can switch off features if it is not. The maker then controls who can sell parts and do repairs. In March 2024 Oregon passed a law that addresses it; the same law makes makers of phones and other consumer electronics provide repair tools and know-how, and supporters said the parts-pairing rule set it apart from at least three other states' laws. Apple, which uses parts pairing on iPhones, opposed that part of the law.",
+          "cases": [
+            {
+              "name": "Oregon right-to-repair law restricting parts pairing",
+              "year": 2024,
+              "country": "USA",
+              "place": "Oregon",
+              "lat": 43.9793,
+              "lon": -120.7373,
+              "place_precision": "region",
+              "level": "state-province",
+              "branch": "legislative",
+              "actor_type": "state lawmakers and governor",
+              "what_happened": "Oregon's governor signed a law requiring makers of cellphones and other consumer electronics to provide the tools and know-how to repair their devices. It also addresses parts pairing, where a device disables functions when an unapproved replacement part is used. Apple opposed the parts-pairing provision. The law takes effect in 2025 with enforcement from 2027.",
+              "outcome": "bill signed into law",
+              "source_title": "With Kotek's signature, Oregon now has one of the nation's strongest 'right to repair' laws (OPB)",
+              "source_url": "https://www.opb.org/article/2024/03/28/oregon-governor-kotek-signs-strong-tech-right-to-repair-bill/",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "After a repair, the device shows a warning such as 'unknown part' or a feature stops working",
+            "A part swapped from an identical device does not work until the maker's software approves it",
+            "Only the maker or its authorized shops can finish the repair",
+            "The maker lobbies against repair laws where you live"
+          ],
+          "rules_out": [
+            "If a genuine part taken from another identical device works fully without any software step, parts pairing is not in play"
+          ]
+        },
+        {
+          "id": "C049-r4",
+          "short": "Keeping repair work inside the dealer network",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Holding back repair software, codes and manuals sends owners to the maker's own dealers, which costs owners time and money.",
+          "how_it_works": "Modern machines need software tools to read fault codes and to finish many repairs. If only authorized dealers get the full tool, owners and independent shops cannot complete the job. The FTC's 2021 report said such limits leave owners fewer repair choices and hurt independent shops, and cited an estimate that repair could save a family about $330 a year. With farm machinery, waiting for a dealer at harvest can be costly. In 2023 John Deere signed an agreement with the American Farm Bureau Federation to give farmers access to codes, manuals and tools. In 2025 the FTC and five states still sued, alleging the full repair tool went only to dealers.",
+          "cases": [
+            {
+              "name": "American Farm Bureau Federation and John Deere repair memorandum",
+              "year": 2023,
+              "country": "USA",
+              "place": "San Juan, Puerto Rico (2023 AFBF Convention)",
+              "lat": 18.3842,
+              "lon": -66.0534,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "farm equipment maker and farmers' organization",
+              "what_happened": "The farm group and John Deere signed a memorandum giving farmers and independent repair shops access to diagnostic and repair codes, manuals and product guides, and the chance to buy diagnostic tools directly from Deere. The page says the agreement protects Deere's intellectual property and ensures equipment safety.",
+              "outcome": "memorandum of understanding signed (a private agreement, not a law)",
+              "source_title": "AFBF Signs Right to Repair Memorandum of Understanding with John Deere",
+              "source_url": "https://fb.org/newsroom/afbf-signs-right-to-repair-memorandum-of-understanding-with-john-deere",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC, Illinois, Arizona, Michigan, Minnesota and Wisconsin v. Deere & Company",
+              "year": 2026,
+              "country": "USA",
+              "place": "Illinois (US District Court for the Northern District of Illinois)",
+              "lat": 40.0797,
+              "lon": -89.4337,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "farm equipment maker",
+              "what_happened": "A January 2025 complaint alleged that Deere made the only software tools able to do all electronic repairs on its equipment and gave them only to authorized dealers, causing delays and higher costs. In July 2026 the FTC announced a settlement: for 10 years Deere must offer farmers and independent shops repair resources equal to those its dealers get, including reading fault codes and pairing parts. The page mentions no payment and does not say Deere admitted anything.",
+              "outcome": "settlement announced; the Commission voted 2-0 to issue the proposed stipulated order, which has the force of law once a district court judge approves and signs it (the complaint's claims are allegations)",
+              "source_title": "FTC, States Secure Settlement with Deere & Company, Advancing Farmers' Right to Repair",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-states-secure-settlement-deere-company-advancing-farmers-right-repair",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A fault code can only be read or cleared by an authorized dealer",
+            "Independent shops say they cannot buy the diagnostic software",
+            "The machine drops into a low-power mode until a dealer resets it",
+            "The nearest authorized dealer is far away or booked for weeks"
+          ],
+          "rules_out": [
+            "If the maker sells the same diagnostic tool and manuals to owners that its dealers use, this reason does not fit"
+          ]
+        },
+        {
+          "id": "C049-r5",
+          "short": "Hidden update effects push owners to upgrade",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "The maker pushes software updates that make older phones work worse and does not tell owners, and many owners then replace the phone.",
+          "how_it_works": "Italy's competition authority found that Samsung urged Galaxy Note 4 owners to install an update built for a newer model, and Apple urged iPhone 6 owners to install iOS 10, built for the iPhone 7, without warning of malfunctions, shutdowns or slowdowns. It fined Samsung 5 million euros and Apple 10 million. In France, Apple agreed to pay 25 million euros because it had not told users that updates could slow phones with worn batteries. Apple's stated reason for the slowdown was to stop sudden shutdowns on aging batteries. Regulators acted after owner complaints and tests; the French regulator said the offence was the failure to inform users, not the slowdown itself.",
+          "cases": [
+            {
+              "name": "Italian competition authority fines on Apple and Samsung over phone updates",
+              "year": 2018,
+              "country": "ITA",
+              "place": "Italy (Autorità Garante della Concorrenza e del Mercato)",
+              "lat": 42.6384,
+              "lon": 12.6743,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "smartphone makers",
+              "what_happened": "The authority found that from May 2016 Samsung pressed Galaxy Note 4 owners to install an update made for the Note 7, and from September 2016 Apple pressed iPhone 6 and 6s owners to install iOS 10, made for the iPhone 7, without warning of the problems this could cause. Apple also gave no key facts about lithium batteries until December 2017. Samsung was fined 5 million euros and Apple 10 million.",
+              "outcome": "fined; the authority found unfair commercial practices in breach of the Italian Consumer Code and ordered both to publish a notice on their Italian websites",
+              "source_title": "AGCM press release PS11009-PS11039 on Apple and Samsung (24 October 2018)",
+              "source_url": "https://en.agcm.it/en/media/press-releases/2018/10/PS11009-PS11039",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "French consumer fraud office fine on Apple over slowed iPhones",
+              "year": 2020,
+              "country": "FRA",
+              "place": "Paris, France",
+              "lat": 48.8535,
+              "lon": 2.3484,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "smartphone maker",
+              "what_happened": "France's DGCCRF said Apple did not tell users that iOS updates 10.2.1 and 11.2 could slow older phones. The regulator called this a misleading business practice by omission. Apple said the updates capped peak performance on phones with aging batteries to prevent abrupt shutdowns.",
+              "outcome": "agreed to pay a fine of 25 million euros and to post a statement on its website for a month",
+              "source_title": "Apple fined $27 million in France for throttling old iPhones without telling users (TechCrunch, 7 February 2020)",
+              "source_url": "https://techcrunch.com/2020/02/07/apple-fined-27-million-for-throttling-old-iphones-without-telling-users",
+              "source_type": "news report",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "An older phone gets much slower or shuts down right after a big update",
+            "The update notes say nothing about effects on older models",
+            "The maker keeps prompting you to install an update made for a newer model",
+            "A new battery brings the speed back",
+            "Out-of-warranty repair is priced close to a new phone"
+          ],
+          "rules_out": [
+            "A battery health check or battery swap that restores speed points to battery wear plus a software limit, not a broken phone",
+            "If the maker clearly warned about the effect before the update and let you turn it off, the conduct fined in these cases is absent"
+          ]
+        },
+        {
+          "id": "C049-r6",
+          "short": "Forcing owners to buy the maker's own parts",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Blocking other brands' ink or parts, or saying outside repair cancels the warranty, makes owners buy supplies and service from the maker.",
+          "how_it_works": "Regulators acted where the block was hidden from buyers or tied to the warranty. Italy fined HP 10 million euros over 'Dynamic Security' firmware that let printers reject non-original cartridges without telling buyers at the point of sale, and over refusing service to printers that had used them. In Australia, HP sold about 220,000 printers; ten models carried the feature, and HP agreed to pay $50 each to affected customers. In the US, the FTC said Harley-Davidson and the maker of Westinghouse generators wrote warranties that were void if owners used independent dealers or other brands' parts, which a US warranty law bans. These came to light through customer complaints and regulators reading firmware behaviour and warranty terms.",
+          "cases": [
+            {
+              "name": "Italian competition authority fine on HP over printer cartridges",
+              "year": 2020,
+              "country": "ITA",
+              "place": "Italy (Autorità Garante della Concorrenza e del Mercato)",
+              "lat": 42.6384,
+              "lon": 12.6743,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "printer maker",
+              "what_happened": "The authority said HP limited the use of non-original ink and toner in many consumer printers through firmware called Dynamic Security, without telling buyers at the point of sale. It said HP also recorded cartridge use data without telling consumers and denied service to printers that had used non-original cartridges.",
+              "outcome": "fined 10 million euros for misleading and aggressive commercial practices; ordered to change printer packaging within 120 days",
+              "source_title": "AGCM press release PS11144 on HP (9 December 2020)",
+              "source_url": "https://en.agcm.it/en/media/press-releases/2020/12/PS11144",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "ACCC undertaking from HP over blocked ink cartridges",
+              "year": 2018,
+              "country": "AUS",
+              "place": "Australia",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "printer maker",
+              "what_happened": "The regulator said ten HP OfficeJet models had an undisclosed Dynamic Security Feature that blocked non-HP ink. In September 2016 some owners had cartridges rejected, often with a message saying the cartridge was damaged when it was not. HP agreed to pay $50 to each customer who was blocked; more than 2,000 were likely affected.",
+              "outcome": "HP gave a court-enforceable undertaking and admitted it was likely to have engaged in false, misleading or deceptive conduct under the Australian Consumer Law",
+              "source_title": "HP to compensate printer customers (ACCC media release, 3 May 2018)",
+              "source_url": "https://www.accc.gov.au/media-release/hp-to-compensate-printer-customers",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC action against Harley-Davidson and Westinghouse generator maker MWE Investments",
+              "year": 2022,
+              "country": "USA",
+              "place": "Wisconsin (Harley-Davidson) and Ohio (MWE Investments)",
+              "lat": 44.4309,
+              "lon": -89.6885,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "motorcycle maker and generator maker",
+              "what_happened": "The FTC said both companies' warranties stated that using independent dealers or non-branded parts would void the warranty, in violation of the Magnuson-Moss Warranty Act. The orders make them stop, add wording that outside repair and third-party parts do not void the warranty, and tell customers.",
+              "outcome": "the Commission voted 5-0 to accept the consent agreement, open to public comment before being made final",
+              "source_title": "FTC Takes Action Against Harley-Davidson and Westinghouse for Illegally Restricting Customers' Right to Repair",
+              "source_url": "https://www.ftc.gov/node/79269",
+              "source_type": "regulator",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A printer suddenly rejects a cartridge that worked before a firmware update",
+            "An error says a cartridge is 'damaged' when it is new",
+            "The warranty booklet says repairs elsewhere or other brands' parts cancel the warranty",
+            "The box or shop listing never mentioned that only the maker's supplies work",
+            "Service is refused after you used another brand's part"
+          ],
+          "rules_out": [
+            "If the limit was stated clearly on the box and at the point of sale, the hidden-restriction conduct in the HP cases is absent, though local law may still apply",
+            "A warranty claim refused because the outside part actually caused the damage is a different matter from a blanket ban"
+          ]
+        },
+        {
+          "id": "C049-r7",
+          "short": "Secretly built to fail after the warranty (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some owners suspect the maker deliberately designs the product to fail soon after the warranty so they must buy another.",
+          "how_it_works": "This is hard to prove, because early failure also comes from cheap parts, worn batteries and normal wear. A deliberate plan has been documented once at large scale: the Phoebus cartel records show bulb makers set and enforced a 1,000-hour life from 1925. In the modern Apple case in France, a consumer association's 2018 complaint alleged planned obsolescence, but the investigators' finding was narrower: users were not told that updates could slow phones. The settlement was for a misleading practice by omission.",
+          "cases": [
+            {
+              "name": "Paris complaint alleging planned obsolescence of older iPhones",
+              "year": 2018,
+              "country": "FRA",
+              "place": "Paris, France (Public Prosecutor's Office)",
+              "lat": 48.8535,
+              "lon": 2.3484,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "consumer association and smartphone maker",
+              "what_happened": "On 5 January 2018 a consumer association filed a complaint with the Paris prosecutor alleging that Apple deliberately slowed older iPhones to speed up replacement. The consumer fraud office investigated and found users were not told that updates could slow devices with worn batteries (iPhone 6, SE and 7). It said the problem was the failure to inform, not the reduced performance.",
+              "outcome": "allegation of planned obsolescence not the basis of the result; Apple agreed to settle for a 25 million euro fine for a misleading commercial practice by omission",
+              "source_title": "Apple Settles with French Authorities over €25 Million Fine (Jones Day, March 2020)",
+              "source_url": "https://www.jonesday.com/en/insights/2020/03/apple-settles-with-french-authorities-over-25-mill",
+              "source_type": "law firm summary",
+              "flows": [],
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many units of the same model fail in the same way just after the warranty ends",
+            "The part that fails is cheap but cannot be replaced on its own",
+            "The maker has no explanation for the failure pattern",
+            "Earlier models from the same maker lasted clearly longer"
+          ],
+          "rules_out": [
+            "Confirmed by: internal documents, test rules or a regulator's finding that a life limit was set on purpose, as the Phoebus archives showed",
+            "Ruled out or weakened by: independent teardowns that trace the failure to ordinary wear, such as battery aging",
+            "Ruled out or weakened by: the same failure rate across many brands at that price, which points to cost limits, not a secret plan",
+            "One early failure, or stories from friends, cannot show intent either way"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C050",
       "number": 50,
       "domain": "C",
+      "draft_number": 51,
       "title": "Concert and game ticket prices soaring",
       "question": "Why are concert and game ticket prices soaring?",
-      "draft_number": 51,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "Tickets for big concerts and games cost several times what they used to, sell out in minutes and reappear at much higher resale prices. The documented reasons run from simple demand to pricing strategy, market power, illegal bots and misleading fees.",
+      "search_phrases": [
+        "why are concert tickets so expensive",
+        "why are tickets so expensive now",
+        "why do tickets sell out in minutes",
+        "why are resale tickets so much",
+        "ticketmaster fees why so high",
+        "why is ticketmaster so expensive",
+        "dynamic pricing tickets",
+        "what are platinum tickets",
+        "why did ticket price go up in the queue",
+        "scalpers buying all the tickets",
+        "ticket touts buying all the tickets",
+        "bots buying concert tickets",
+        "why are football tickets so expensive",
+        "why are nba tickets so expensive",
+        "why are gig tickets so dear",
+        "tickets sold out instantly then on stubhub",
+        "viagogo prices rip off",
+        "why are there so many fees on tickets",
+        "who gets the ticket service fee",
+        "is ticketmaster a monopoly",
+        "why does live nation own everything",
+        "ticket presale sold out before general sale",
+        "cant afford concert tickets anymore",
+        "why are tour tickets like 500 dollars",
+        "is ticket scalping illegal",
+        "is ticket touting illegal uk",
+        "why do resale tickets show up straight away",
+        "ticket prices insane",
+        "hidden fees at checkout tickets",
+        "why are match tickets so expensive"
+      ],
+      "actors": [
+        "artist or performer",
+        "sports team",
+        "concert promoter",
+        "venue operator",
+        "ticketing company",
+        "ticket resale website",
+        "professional ticket reseller",
+        "consumer protection regulator",
+        "competition regulator",
+        "prosecutor"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "legislative",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "state-province",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C050-r1",
+          "short": "More fans than seats",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A venue has a fixed number of seats, and for popular events far more people want to go than can fit.",
+          "how_it_works": "The US Government Accountability Office found that tickets to popular events are sometimes priced below what the market would pay, partly because performers want tickets to stay affordable and want to keep fans' goodwill. That makes them sell out fast. The same tickets are then often resold above face value, so fans who missed the first sale may have to buy on resale, in the report's words, 'at a substantial markup'.",
+          "cases": [
+            {
+              "name": "GAO report on event ticket sales",
+              "year": 2018,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "government audit office",
+              "what_happened": "The US Government Accountability Office studied how event tickets are sold. It found that popular events are sometimes priced below market on the first sale, partly because performers want affordable tickets and fan goodwill, and that tickets are often resold above face value.",
+              "outcome": "report published (audit study, no legal action)",
+              "flows": [],
+              "source_title": "Event Ticket Sales: Market Characteristics and Consumer Protection Issues (GAO-18-347)",
+              "source_url": "https://www.gao.gov/products/gao-18-347",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The event is one night only, or the artist or team is at a peak of popularity",
+            "Face-value tickets are gone within minutes while cheaper events at the same venue stay on sale",
+            "Resale prices fall close to the event date if demand turns out lower than expected",
+            "Less popular nights or seats for the same tour cost much less"
+          ]
+        },
+        {
+          "id": "C050-r2",
+          "short": "Pricing seats by what fans will pay",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Artists, teams and ticket companies set prices closer to what fans will pay, to bring in more money from each seat.",
+          "how_it_works": "A US Congressional Research Service report says first-sale tickets are 'often priced to maximize revenue based on supply and anticipated demand'. Dynamic pricing changes the price automatically as demand changes, and Ticketmaster's Official Platinum program lets artists and organizers use it. For the 2025 Oasis reunion sale in the UK, the regulator said some 'platinum' tickets cost almost 2.5 times the standard price with no extra benefits, and standing tickets were sold at 2 prices. The regulator said it had not found evidence that dynamic pricing was used in that sale.",
+          "cases": [
+            {
+              "name": "CMA investigation of Ticketmaster's Oasis ticket sale",
+              "year": 2025,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "ticketing company",
+              "what_happened": "The UK Competition and Markets Authority said Ticketmaster sold some 'platinum' Oasis tickets at almost 2.5 times the standard price without enough explanation that they gave no extra benefits. It also sold standing tickets at 2 prices and did not tell fans in long queues that the price would rise once the cheaper ones sold out. Ticketmaster agreed to give 24 hours' notice of tiered pricing and to show price ranges in the queue.",
+              "outcome": "undertakings given 'without any admission of wrongdoing or liability'; the CMA 'has not made any findings about whether consumer law has been infringed'",
+              "flows": [],
+              "source_title": "CMA secures changes from Ticketmaster following Oasis tickets investigation",
+              "source_url": "https://www.gov.uk/government/news/cma-secures-changes-from-ticketmaster-following-oasis-tickets-investigation",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Congressional Research Service report on live event tickets",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "legislative research service",
+              "what_happened": "The report explains that first-sale tickets are often priced to maximize revenue based on supply and expected demand. It describes dynamic pricing as a system that 'automatically adjusts prices based on real-time changes in supply and demand', offered to artists and organizers through Ticketmaster's Official Platinum program.",
+              "outcome": "report published (no legal action)",
+              "flows": [],
+              "source_title": "Tickets for Live Entertainment Events (CRS report R48179)",
+              "source_url": "https://www.everycrsreport.com/files/2025-04-22_R48179_cd0e6982c75e41850c007457526ff96c2371fa63.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The same kind of seat is sold at two or more prices with labels like 'platinum' or 'in demand'",
+            "The price changes while you wait in the online queue",
+            "The seller says in advance that tiered or demand-based pricing will be used",
+            "The cheapest tier sells out first and only the dearer tiers are left"
+          ]
+        },
+        {
+          "id": "C050-r3",
+          "short": "Service fees are an income source",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Fees added on top of the ticket price bring in extra money for the ticket company, and part of it is shared with venues.",
+          "how_it_works": "In a sample of events checked by the US Government Accountability Office, fees averaged 27% of the ticket price on first sale and 31% on resale. Some resale sites charged fees of more than 40%. A Congressional Research Service report says some fee revenue is shared with others such as venues, and venues usually keep the whole 'facility' fee. A fee does not appear in the headline price, so the ticket looks cheaper than it is.",
+          "cases": [
+            {
+              "name": "GAO findings on ticket fees",
+              "year": 2018,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "government audit office",
+              "what_happened": "In a sample of events that the GAO said cannot be generalized, total fees averaged 27% of the ticket price on the primary market and 31% on the secondary market. Some sites showed fees only after buyers entered payment details, and some 'white-label' resale sites charged fees 'in excess of 40 percent of the ticket price'.",
+              "outcome": "report published (audit study, no legal action)",
+              "flows": [],
+              "source_title": "Event Ticket Sales: Market Characteristics and Consumer Protection Issues (GAO-18-347)",
+              "source_url": "https://www.gao.gov/products/gao-18-347",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The total at checkout is a quarter or more above the price first shown",
+            "Several separate fees appear: service, facility, order processing",
+            "The same fee is charged even when the ticket is delivered to your phone",
+            "The venue's own box office sells the same seat with lower fees"
+          ]
+        },
+        {
+          "id": "C050-r4",
+          "short": "One company controls much of the business",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "When one company promotes tours, runs venues and sells the tickets, venues and fans have fewer other sellers to turn to, which gives that company more power over prices and fees.",
+          "how_it_works": "Ticketmaster and concert promoter Live Nation merged in 2010 under a court order with conditions. The US Justice Department estimated the merged company's share of first-sale ticketing at 66.4%, down from Ticketmaster's 82.9%. Ticketing contracts with venues typically run three to five years, and a rival told Congress some exclusive deals last as long as 10 years. In 2020 a court extended the conditions by five and a half years after the Department said Live Nation 'broke the promises' it made at the merger. A 2024 lawsuit by the Department and 30 states alleges further anticompetitive conduct; those are allegations.",
+          "cases": [
+            {
+              "name": "United States v. Ticketmaster and Live Nation: amended consent decree",
+              "year": 2020,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "concert promoter and ticketing company",
+              "what_happened": "The Justice Department said Live Nation 'broke the promises they made to the court and the American people when they merged with Ticketmaster in 2010'. A court entered an amended judgment that extended the 2010 conditions by five and a half years, set up an independent monitor and required Live Nation to pay enforcement costs and fees.",
+              "outcome": "court entered an Amended Final Judgment that 'significantly modifies and extends' the consent decree; the release does not say Live Nation admitted a violation",
+              "flows": [],
+              "source_title": "Court Enters Judgment that Significantly Modifies and Extends Consent Decree with Live Nation/Ticketmaster",
+              "source_url": "https://www.justice.gov/opa/pr/court-enters-judgment-significantly-modifies-and-extends-consent-decree-live",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "Congressional Research Service findings on ticketing market shares and contracts",
+              "year": 2025,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "legislative",
+              "actor_type": "legislative research service",
+              "what_happened": "The report says the Justice Department estimated that after the 2010 merger Ticketmaster's share of primary ticketing fell from 82.9% to 66.4%. Ticketing agreements with venues are 'typically for three to five years', and a rival testified that exclusive agreements are 'sometimes as long as 10 years'. It also describes the May 2024 antitrust lawsuit by the Department and attorneys general of 30 states and D.C., which it lists as ongoing.",
+              "outcome": "report published; the 2024 lawsuit is described as alleged violations and ongoing as of April 2025",
+              "flows": [],
+              "source_title": "Tickets for Live Entertainment Events (CRS report R48179)",
+              "source_url": "https://www.everycrsreport.com/files/2025-04-22_R48179_cd0e6982c75e41850c007457526ff96c2371fa63.html",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Almost every large venue near you sells through the same ticket company",
+            "The tour promoter, the venue operator and the ticket seller belong to one corporate group",
+            "A venue has a multi-year exclusive deal with one ticket seller",
+            "There is no other official site where the same ticket is sold with different fees"
+          ]
+        },
+        {
+          "id": "C050-r5",
+          "short": "Resellers grabbing tickets with bots",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Professional resellers buy up large numbers of tickets the moment they go on sale so they can sell them on at a markup, and some break the law to get past purchase limits.",
+          "how_it_works": "Purchase limits are meant to spread tickets among fans. In the first US cases under the BOTS Act, three New York ticket brokers were said to have used automated software, hidden IP addresses and hundreds of fictitious accounts to buy more than 150,000 tickets. In England, two resellers spent about £4 million on tickets and took in over £10.8 million between June 2015 and December 2017. The US case was brought by the FTC and the Justice Department, and the English case ended in a jury conviction. Fewer face-value tickets reach fans, and the rest reappear at higher resale prices.",
+          "cases": [
+            {
+              "name": "FTC's first BOTS Act cases against three ticket brokers",
+              "year": 2021,
+              "country": "USA",
+              "place": "New York (US District Court, Eastern District of New York)",
+              "lat": 43.1562,
+              "lon": -75.845,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "ticket brokers",
+              "what_happened": "The FTC said three New York-based ticket brokers used automated software, concealed IP addresses and hundreds of fictitious Ticketmaster accounts and credit cards to get around ticket limits. They bought more than 150,000 tickets for popular events. Judgments totalled more than $31 million, partly suspended, with over $3.7 million to be paid.",
+              "outcome": "proposed settlement; proposed consent decrees filed for court approval",
+              "flows": [],
+              "source_title": "FTC Brings First-Ever Cases Under the BOTS Act",
+              "source_url": "https://www.ftc.gov/news-events/news/press-releases/2021/01/ftc-brings-first-ever-cases-under-bots-act",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "R v Peter Hunter and David Smith",
+              "year": 2021,
+              "country": "GBR",
+              "place": "United Kingdom (Court of Appeal)",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "ticket resellers",
+              "what_happened": "A jury convicted two ticket resellers of carrying on a business for a fraudulent purpose. They bulk-bought tickets using bots and false names and addresses, breaking organisers' purchase limits and resale bans, spending about £4 million and taking in over £10.8 million between June 2015 and December 2017. Hunter was sentenced to 4 years and Smith to 2 years 6 months.",
+              "outcome": "convicted by a jury; on appeal 'the Court concluded that the Judge acted properly in all relevant respects and that the convictions are safe and lawful'",
+              "flows": [],
+              "source_title": "R v Hunter and Smith: Court of Appeal summary, 26 November 2021",
+              "source_url": "https://www.judiciary.uk/wp-content/uploads/2022/07/R-v-Hunter-Smith-summary-261121.pdf",
+              "source_type": "court",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Tickets sell out in seconds, then hundreds appear on resale sites within minutes",
+            "One resale seller lists many seats in the same block",
+            "Resale listings appear before the general sale has even opened",
+            "The event had a ticket limit per buyer, yet sellers offer far more than that"
+          ]
+        },
+        {
+          "id": "C050-r6",
+          "short": "Hiding the real price until checkout",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "Some ticket sellers advertise a lower price than the buyer can actually pay, or make tickets look scarcer or more official than they are, so people commit before seeing the full cost.",
+          "how_it_works": "In Canada, the Competition Bureau concluded that Ticketmaster's advertised prices could not be had because mandatory fees added late often raised the price by more than 20%, and in some cases by more than 65%. In Australia, the Federal Court found resale site viagogo claimed to be an 'official' seller, suggested tickets were scarce, and left out fees including a 27.6% booking fee shown late in the purchase. In both cases the regulator compared the advertised price with the amount charged at the end.",
+          "cases": [
+            {
+              "name": "Competition Bureau v. Ticketmaster (misleading pricing)",
+              "year": 2019,
+              "country": "CAN",
+              "place": "Ottawa, Ontario",
+              "lat": 45.4209,
+              "lon": -75.6901,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "ticketing company",
+              "what_happened": "Canada's Competition Bureau concluded that Ticketmaster's advertised ticket prices were not attainable because mandatory fees were added later in the purchase. The fees often added more than 20%, and in some cases over 65%, to the advertised price. Ticketmaster agreed to pay a $4 million penalty and $500,000 in costs.",
+              "outcome": "consent agreement registered with the Competition Tribunal; $4.5 million to settle the case",
+              "flows": [],
+              "source_title": "Ticketmaster to pay $4.5 million to settle misleading pricing case",
+              "source_url": "https://www.canada.ca/en/competition-bureau/news/2019/06/ticketmaster-to-pay-45-million-to-settle-misleading-pricing-case.html",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "ACCC v viagogo AG",
+              "year": 2020,
+              "country": "AUS",
+              "place": "Australia (Federal Court of Australia)",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "ticket resale website",
+              "what_happened": "The Federal Court found viagogo misled buyers by claiming to be the 'official' seller, suggesting tickets were scarce, and advertising prices without fees such as a 27.6% booking fee. One ticket advertised at $135 cost $177.45 with fees. The judge said one group of misrepresentations was made on 'an industrial scale'.",
+              "outcome": "Federal Court ordered viagogo to pay a $7 million penalty, with an injunction and a compliance program",
+              "flows": [],
+              "source_title": "viagogo to pay $7 million for misleading consumers",
+              "source_url": "https://www.accc.gov.au/media-release/viagogo-to-pay-7-million-for-misleading-consumers",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The price jumps on the last screen before you pay",
+            "A resale site appears at the top of search results and calls itself 'official'",
+            "Pop-ups say only a few tickets are left or that many people are looking right now",
+            "The full fee is shown only after you have entered your details",
+            "A countdown clock pushes you to finish the purchase quickly"
+          ]
+        },
+        {
+          "id": "C050-r7",
+          "short": "Breaking the law to weaken a rival",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A dominant ticket company may try to push out a competitor so that artists and venues keep using its service, and in one case it did so illegally.",
+          "how_it_works": "With fewer rivals, a ticket company faces less pressure on fees. US prosecutors said Ticketmaster employees repeatedly got into a competitor's computer systems from about November 2013 to December 2015, using passwords kept by a former employee of that competitor. An executive's stated goal was to 'choke off' the competitor and 'steal back' one of its clients. The FBI investigated, and Ticketmaster paid a $10 million criminal penalty.",
+          "cases": [
+            {
+              "name": "United States v. Ticketmaster L.L.C. (computer intrusions)",
+              "year": 2020,
+              "country": "USA",
+              "place": "Brooklyn, New York (US District Court, Eastern District of New York)",
+              "lat": 40.6526,
+              "lon": -73.9497,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "ticketing company",
+              "what_happened": "Prosecutors said Ticketmaster repeatedly accessed a competitor's computer systems without authorization between 2013 and 2015, using a former employee's usernames and passwords, to learn about the rival's presale ticketing business. A former Ticketmaster division head pleaded guilty in a related case in 2019.",
+              "outcome": "entered into a deferred prosecution agreement and agreed to pay a $10 million fine to resolve charges",
+              "flows": [],
+              "source_title": "Ticketmaster Pays $10 Million Criminal Fine for Intrusions into Competitor's Computer Systems",
+              "source_url": "https://www.justice.gov/usao-edny/pr/ticketmaster-pays-10-million-criminal-fine-intrusions-competitor-s-computer-systems-0",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A smaller ticket company that artists were using suddenly loses clients or closes",
+            "News reports of charges or settlements involving a ticket company and a competitor",
+            "Artists who tried a different ticket seller return to the largest one"
+          ]
+        },
+        {
+          "id": "C050-r8",
+          "short": "Ticket company quietly helping resellers (alleged)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect a ticket company lets professional resellers break its own ticket limits because it earns fees on the first sale and again on the resale.",
+          "how_it_works": "This has not been proven in court. In 2018, CBC and Toronto Star reporters went undercover at a ticket industry event in Las Vegas and recorded Ticketmaster staff describing its TradeDesk resale tool; one said brokers had 'a couple of hundred accounts'. CBC worked out that Ticketmaster collects $25.75 on a $209.50 ticket and another $76 if it is resold for $400. Ticketmaster called it 'categorically untrue' that it has a program to help resellers get large volumes of tickets. In September 2025 the FTC and seven states sued Live Nation and Ticketmaster, alleging they coordinate with brokers who get around ticket limits. That is a complaint, not a court finding.",
+          "cases": [
+            {
+              "name": "CBC and Toronto Star undercover report on Ticketmaster's TradeDesk",
+              "year": 2018,
+              "country": "USA",
+              "place": "Las Vegas, Nevada (Ticket Summit 2018)",
+              "lat": 36.1674,
+              "lon": -115.1484,
+              "place_precision": "city",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "ticketing company",
+              "what_happened": "Undercover reporters recorded Ticketmaster representatives at a ticket industry convention. One said 'I have brokers that have literally a couple of hundred accounts' and that this is 'not something that we look at or report'. The report said about 100 resellers in North America used the TradeDesk tool.",
+              "outcome": "investigative report published; Ticketmaster said it is 'categorically untrue that Ticketmaster has any program in place to enable resellers to acquire large volumes of tickets' and that it had begun an internal review",
+              "flows": [],
+              "source_title": "'A public relations nightmare': Ticketmaster recruits pros for secret scalper program",
+              "source_url": "https://www.cbc.ca/lite/story/1.4828535",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FTC and seven states v. Live Nation and Ticketmaster (allegation)",
+              "year": 2025,
+              "country": "USA",
+              "place": "California (US District Court, Central District of California)",
+              "lat": 36.7015,
+              "lon": -118.756,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "concert promoter and ticketing company",
+              "what_happened": "The FTC and seven states filed a lawsuit alleging that the companies advertised lower prices than buyers must pay and falsely claimed to enforce strict ticket limits. The complaint alleges Ticketmaster coordinates with brokers who use fake accounts to get around limits and resell at a markup on its platform, where it collects fees again.",
+              "outcome": "lawsuit filed; allegations only, no court finding reported",
+              "flows": [],
+              "source_title": "FTC sues Ticketmaster, saying it uses illegal tactics to make fans pay more for live events",
+              "source_url": "https://www.pbs.org/newshour/nation/ftc-sues-ticketmaster-saying-it-uses-illegal-tactics-to-make-fans-pay-more-for-live-events",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The official ticket site also runs its own resale marketplace for the same event",
+            "Resale listings on the official site far exceed the ticket limit per buyer",
+            "The company earns a fee on both the first sale and the resale",
+            "The company does not publish how many tickets went on general sale"
+          ],
+          "rules_out": [
+            "Confirmed if a court rules for the FTC, or a settlement or order names the conduct as a violation",
+            "Confirmed for one event if records show the seller allowed accounts to go over the stated limit",
+            "Ruled out for an event if the seller cancels over-limit orders and bans resale above face value, and that can be checked",
+            "A high resale price alone does not show this: ordinary demand and bot-using resellers acting without the company's help produce the same pattern",
+            "Check the court docket for the outcome of the FTC case before treating the allegations as fact"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C051",
       "number": 51,
       "domain": "C",
+      "draft_number": 52,
       "title": "Credit scores, loan rates or fees varying by neighborhood",
       "question": "Why do credit scores, loan rates or fees vary by neighborhood?",
-      "draft_number": 52,
-      "status": "stub"
+      "status": "built",
+      "plain_summary": "People in one neighborhood get lower credit scores, more loan denials, or higher interest rates and fees than people in a nearby neighborhood. The reasons run from how scores are built, to how lenders and car dealers set prices, to illegal discrimination.",
+      "search_phrases": [
+        "why are credit scores lower in my neighborhood",
+        "why is it harder to get a loan where I live",
+        "why do banks charge more in poor areas",
+        "why are loan rates higher in my area",
+        "why do people on my side of town get denied for mortgages",
+        "does my zip code affect my credit score",
+        "does my postcode affect my credit rating",
+        "postcode lottery loans",
+        "why is car finance more expensive for us",
+        "why did the car dealer give my mum a higher interest rate",
+        "why are there no banks in my neighbourhood",
+        "why are there only payday lenders near me",
+        "what is redlining",
+        "is redlining still happening",
+        "do banks discriminate by neighborhood",
+        "why do Black neighborhoods get fewer home loans",
+        "why do Latino borrowers pay higher mortgage rates",
+        "why was my family's home loan rejected",
+        "banks won't lend in the township",
+        "why can't people in the hood get a mortgage",
+        "is the credit score system rigged",
+        "are loan algorithms racist",
+        "why do my parents have no credit score",
+        "what is credit invisible",
+        "why are bank fees higher in some areas",
+        "why is the bank closing its branch in our area",
+        "bad credit area",
+        "why do lenders treat our estate differently"
+      ],
+      "actors": [
+        "bank",
+        "mortgage lender",
+        "credit scoring company",
+        "credit bureau",
+        "car dealer",
+        "car finance company",
+        "online lender",
+        "financial regulator"
+      ],
+      "typical_branches": [
+        "agency-regulator",
+        "police-prosecution",
+        "judicial",
+        "not government"
+      ],
+      "typical_levels": [
+        "national",
+        "not government"
+      ],
+      "reasons": [
+        {
+          "id": "C051-r1",
+          "short": "Scores follow credit records, which differ by area",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Scoring companies build scores from each person's record of borrowing and repaying, and those records differ between neighborhoods with different incomes and ages.",
+          "how_it_works": "A 2007 Federal Reserve report to the US Congress studied scores calculated only from people's credit records, using 301,536 anonymous records. It found that people living in low-income or mostly minority census tracts had lower scores on average, and that people under 30 had lower scores than older people. It found that the items in the score did not act as stand-ins for race to any real degree, though some partly stood in for age. The gaps got smaller, but did not always disappear, once where people lived and local income were taken into account.",
+          "cases": [
+            {
+              "name": "Federal Reserve report to Congress on credit scoring",
+              "year": 2007,
+              "country": "USA",
+              "place": "Washington, DC (Federal Reserve Board)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank",
+              "what_happened": "The Federal Reserve studied 301,536 anonymous credit records for the US Congress. It found lower average scores for people in low-income or mostly minority census tracts, for Black and Hispanic people, and for people under 30. It concluded the items in the score did not serve, to any substantive degree, as stand-ins for race or ethnicity.",
+              "outcome": "report submitted to Congress in August 2007 (study, no legal action)",
+              "flows": [],
+              "source_title": "Report to the Congress on Credit Scoring and Its Effects on the Availability and Affordability of Credit: Executive Summary",
+              "source_url": "https://www.federalreserve.gov/boarddocs/rptcongress/creditscore/executivesummary.htm",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Many people in the area are young or new to borrowing",
+            "Incomes in the area are lower, and more people have missed payments or debts in collection",
+            "Your own free credit report shows the same late payments or debts that the lender gave as its reason",
+            "Neighbors with long, clean payment records get normal rates from the same lender"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r2",
+          "short": "Many residents have no credit file to score",
+          "band": 1,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Lenders turn people down or charge more because many residents have little or no credit history, so there is no score to go on.",
+          "how_it_works": "A score needs a record of past borrowing. In 2015 the US Consumer Financial Protection Bureau counted 26 million adults with no credit record at all and 19 million more whose records were too thin or too old to score. In low-income neighborhoods almost 30% of adults had no record and another 15% could not be scored. In upper-income neighborhoods the figures were 4% and 5%.",
+          "cases": [
+            {
+              "name": "CFPB report on 'credit invisible' consumers",
+              "year": 2015,
+              "country": "USA",
+              "place": "Washington, DC (Consumer Financial Protection Bureau)",
+              "lat": 38.8951,
+              "lon": -77.0364,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "consumer finance regulator",
+              "what_happened": "The regulator found 26 million US adults, about 1 in 10, had no credit record, and 19 million more had records that could not be scored. Almost 30% of adults in low-income neighborhoods had no record, against 4% in upper-income neighborhoods. About 15% of Black and Hispanic consumers had no record, against 9% of White consumers.",
+              "outcome": "report published (study, no legal action)",
+              "flows": [],
+              "source_title": "CFPB Report Finds 26 Million Consumers Are Credit Invisible",
+              "source_url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-report-finds-26-million-consumers-are-credit-invisible/",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The lender says there is 'not enough credit history' or 'no score available'",
+            "Many adults nearby pay in cash and have never had a credit card or bank loan",
+            "People are asked for a co-signer or a large deposit instead of being given a rate",
+            "A credit report request comes back empty or with only one or two old entries"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r3",
+          "short": "Few bank branches, so borrowing costs more",
+          "band": 2,
+          "tone": "neutral",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Banks keep branches where they expect enough business, and people in areas left with no branch face higher costs and more hassle to get loans and other services.",
+          "how_it_works": "A bank decides branch by branch whether a location is worth keeping. A 2017 St. Louis Fed analysis found 1,055 US branches that were more than 10 miles from any other branch, so closing one would leave the area with no bank at all. About 3.9 million people lived in those areas, and their median household incomes were $46,717 in urban cases and $41,259 in rural ones. The analysis said residents of areas with no branch face higher costs and more hassle for check cashing, accounts and loans. The branches at risk were mostly small ones run by small banks.",
+          "cases": [
+            {
+              "name": "St. Louis Fed analysis of potential 'banking deserts'",
+              "year": 2017,
+              "country": "USA",
+              "place": "United States (analysis by the Federal Reserve Bank of St. Louis)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "central bank research team",
+              "what_happened": "A policy analyst counted 1,055 branches (204 urban, 851 rural) that were more than 10 miles from any other branch in 2014. About 2 million urban and 1.9 million rural residents would be left with no branch if they closed. The author said lower-income people would be most affected, and that minorities made up a smaller share there (9.8% urban, 4.0% rural) than in existing deserts.",
+              "outcome": "analysis published (no legal action)",
+              "flows": [],
+              "source_title": "Who Would Be Affected by More Banking Deserts?",
+              "source_url": "https://www.stlouisfed.org/on-the-economy/2017/july/who-affected-more-banking-deserts",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The nearest bank branch is many miles away or has recently closed",
+            "The lenders with shopfronts nearby are check cashers or high-cost loan shops",
+            "People travel to another town to open an account or ask for a loan",
+            "The area is thinly populated or has lower incomes than places that kept their branches"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r4",
+          "short": "Dealers earn more by raising your loan rate",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [
+            {
+              "country": "AUS",
+              "status": "banned: the regulator ASIC banned 'flex commissions' in car finance; lenders and dealers had until November 2018 to comply",
+              "source_url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2017-releases/17-301mr-asic-bans-flex-commissions-in-car-finance-market/"
+            },
+            {
+              "country": "GBR",
+              "status": "banned: the regulator FCA banned discretionary commission models in motor finance from 28 January 2021",
+              "source_url": "https://www.fca.org.uk/news/press-releases/fca-ban-motor-finance-discretionary-commission-models"
+            }
+          ],
+          "reason": "Car dealers and loan brokers are paid more commission when they set a customer's interest rate higher, so customers who bargain less end up with dearer loans.",
+          "how_it_works": "The lender sets a base rate, and the dealer is allowed to add to it and keep part of the extra interest. Australia's regulator said the dealer picked a rate with no set criteria and could keep up to 80% of the extra interest charges, and it was most worried about less financially experienced customers. The UK regulator said the broker 'can effectively set the interest rate' and estimated its ban would save customers £165 million a year. Both countries have now banned the practice.",
+          "cases": [
+            {
+              "name": "ASIC ban on 'flex commissions' in car finance",
+              "year": 2017,
+              "country": "AUS",
+              "place": "Australia",
+              "lat": -24.7761,
+              "lon": 134.755,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "car dealers and car finance lenders",
+              "what_happened": "The regulator found that commissions letting car dealers set the loan rate led to customers paying excessive interest. The higher the rate, the bigger the dealer's commission, and the dealer's share could be up to 80% of the interest charges. Lenders and dealers had until November 2018 to change.",
+              "outcome": "\"ASIC has formally banned flex commissions in the car finance market\"",
+              "flows": [],
+              "source_title": "17-301MR ASIC bans flex commissions in car finance market",
+              "source_url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2017-releases/17-301mr-asic-bans-flex-commissions-in-car-finance-market/",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "FCA ban on discretionary commission in motor finance",
+              "year": 2020,
+              "country": "GBR",
+              "place": "United Kingdom",
+              "lat": 54.7024,
+              "lon": -3.2766,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "car retailers and motor finance brokers",
+              "what_happened": "The regulator banned commission that is linked to the interest rate a customer pays. It said this pay model created an incentive to sell more expensive credit to some customers. It estimated the change would save customers £165 million a year.",
+              "outcome": "ban announced 28 July 2020; took effect 28 January 2021",
+              "flows": [],
+              "source_title": "FCA to ban motor finance discretionary commission models",
+              "source_url": "https://www.fca.org.uk/news/press-releases/fca-ban-motor-finance-discretionary-commission-models",
+              "source_type": "regulator",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The loan is arranged at the car dealership, not directly with a bank",
+            "Two buyers with similar credit get different rates from the same dealer",
+            "The dealer lowers the rate quickly when a buyer pushes back or shows another offer",
+            "The dealer will not say how it is paid for arranging the loan"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r5",
+          "short": "Higher rates where borrowers have fewer choices",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "Lenders can charge more to borrowers who have few lenders competing for them or who are less likely to shop around.",
+          "how_it_works": "A study of US home loans found Latino and African-American borrowers paid about 7.9 basis points (0.079 percentage points) more on purchase mortgages than comparable borrowers, adding up to about $765 million a year. Loans priced by computer through online lenders still showed a gap of 5.3 basis points, about 40% less. The authors said the pattern fits lenders earning extra profit where competition is weak, or charging more to borrowers unlikely to shop around. Face-to-face lenders also rejected minority applicants about 6% more often, while computer-based lenders showed no difference in rejections.",
+          "cases": [
+            {
+              "name": "Bartlett, Morse, Stanton and Wallace study of mortgage pricing",
+              "year": 2019,
+              "country": "USA",
+              "place": "United States",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "university researchers",
+              "what_happened": "Researchers found minority borrowers paid on average 7.9 basis points more for home-purchase mortgages and 3.6 more for refinancing, about $765 million a year. Online lenders using algorithms charged a smaller gap of 5.3 basis points. The authors estimated 0.74 to 1.3 million minority applicants were rejected from 2009 to 2015 who would otherwise have been accepted.",
+              "outcome": "working paper published and summarized by the National Bureau of Economic Research (study, no legal action)",
+              "flows": [],
+              "source_title": "Minority Borrowers Pay More, Even under Algorithmic Lending (NBER Digest, on Working Paper 25943)",
+              "source_url": "https://www.nber.org/digest/oct19/minority-borrowers-pay-more-even-under-algorithmic-lending",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Only one or two lenders advertise or have offices in the area",
+            "People take the first offer because they do not expect a better one elsewhere",
+            "A quote from a lender outside the area comes back lower for the same person and loan",
+            "The gap is in the rate offered, even for people who are approved"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r6",
+          "short": "Old government risk maps still shape areas",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "Lenders see some neighborhoods as riskier today partly because 1930s government maps graded them as risky, and decades of less lending lowered home ownership and home values there.",
+          "how_it_works": "Between 1935 and 1940 a US government agency, the Home Owners' Loan Corporation, drew maps of 239 cities that graded neighborhoods from A (least risky) to D (most risky). D areas were shaded red, which is where the word 'redlining' comes from. Chicago Fed researchers compared streets on each side of the map borders in 149 cities. The lower-graded side had home ownership about 3 to 4 percentage points lower through 1980 and house values about 27% lower by 1980, and it became more segregated. Many effects weakened after 1970, which the authors suggest may reflect new fair-lending laws.",
+          "cases": [
+            {
+              "name": "Chicago Fed study of the 1930s HOLC 'redlining' maps",
+              "year": 2020,
+              "country": "USA",
+              "place": "United States (149 mapped cities; study by the Federal Reserve Bank of Chicago)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "federal housing agency (1930s) studied by central bank researchers",
+              "what_happened": "Researchers studied maps drawn in 1935-1940 that graded city neighborhoods from A to D for lending risk. They found the maps reduced home ownership, house values and rents on the lower-graded side and increased racial segregation in later decades. They attribute this to reduced access to credit and later disinvestment.",
+              "outcome": "working paper published in 2017 and revised August 2020; the authors conclude the maps \"had meaningful and lasting effects on the development of urban neighborhoods\"",
+              "flows": [],
+              "source_title": "The Effects of the 1930s HOLC 'Redlining' Maps (Federal Reserve Bank of Chicago WP 2017-12)",
+              "source_url": "https://www.chicagofed.org/~/media/publications/working-papers/2017/wp2017-12-pdf",
+              "source_type": "study",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "The dividing line between the two neighborhoods matches an old road, rail line or map boundary",
+            "The area was marked red or yellow on a 1930s lending map of your city",
+            "Fewer families own their homes on one side, and homes there are worth less",
+            "The pattern has lasted for generations, across many different lenders"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r7",
+          "short": "Lender avoids certain neighborhoods (redlining)",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A lender chooses to seek customers in majority-white areas and to avoid majority-Black and Hispanic neighborhoods, which US law forbids.",
+          "how_it_works": "The lender does not have to refuse anyone outright. The US Justice Department said City National Bank opened or acquired 11 branches from 2017 to 2020 but had opened only one in a majority-Black and Hispanic neighborhood in 20 years, and assigned no staff there to bring in home-loan applications. Investigators compared it with other banks, which received more than six times as many applications from those neighborhoods each year. The case came under a federal anti-redlining drive launched in October 2021.",
+          "cases": [
+            {
+              "name": "United States v. City National Bank",
+              "year": 2023,
+              "country": "USA",
+              "place": "Los Angeles County, California",
+              "lat": 34.3155,
+              "lon": -118.2097,
+              "place_precision": "region",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "bank",
+              "what_happened": "The Justice Department alleged that from 2017 through at least 2020 the bank avoided home lending in majority-Black and Hispanic neighborhoods in Los Angeles County and discouraged residents there from applying. The bank agreed to more than $31 million in relief, including at least $29.5 million for a loan subsidy fund for those neighborhoods, and to open a new branch there.",
+              "outcome": "agreed to a proposed consent order, subject to court approval, to resolve the redlining allegations; the release says the bank \"worked cooperatively with the Department to remedy the redlining allegations\" and does not say it admitted them",
+              "flows": [],
+              "source_title": "Justice Department Secures Over $31 Million from City National Bank to Address Lending Discrimination Allegations",
+              "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-over-31-million-city-national-bank-address-lending-discrimination",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "A bank has many branches in nearby majority-white areas and none in yours",
+            "The bank does not advertise home loans in your area or send loan officers there",
+            "Public lending data shows the bank gets far fewer applications from your area than other banks do",
+            "Staff steer people from your area away from applying"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r8",
+          "short": "Unchecked dealer markups hit minority borrowers",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A lender pays dealers more for higher loan rates and does not check who gets charged the extra, and minority borrowers end up paying more, which regulators treated as illegal discrimination.",
+          "how_it_works": "Ally set a base rate and let car dealers raise it, paying dealers more on loans with higher markups. Two US agencies said this 'subjective and unguided pricing discretion' led to about 235,000 African-American, Hispanic and Asian/Pacific Islander borrowers paying more than white borrowers, on average $200 to $300 extra over the loan. It came to light through coordinated investigations by the two agencies. They said Ally only began monitoring markups after it learned of the regulator's early findings.",
+          "cases": [
+            {
+              "name": "Justice Department and CFPB v. Ally Financial and Ally Bank",
+              "year": 2013,
+              "country": "USA",
+              "place": "Detroit, Michigan (US District Court, Eastern District of Michigan)",
+              "lat": 42.3316,
+              "lon": -83.0466,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "car finance lender",
+              "what_happened": "The agencies said the lender's system of dealer markups led to about 235,000 minority borrowers paying higher interest on car loans than white borrowers. The lender agreed to pay $80 million to those borrowers and $18 million to a civil penalty fund, and to refund future overcharges for three years unless it significantly reduced the gaps.",
+              "outcome": "$98 million settlement; the Justice Department settlement was filed in court \"subject to court approval\" and the CFPB resolved its claims through \"a public administrative settlement\"; the release does not say whether the lender admitted or denied the claims",
+              "flows": [],
+              "source_title": "Justice Department and Consumer Financial Protection Bureau Reach $98 Million Settlement to Resolve Allegations of Auto Lending Discrimination by Ally",
+              "source_url": "https://justice.gov/archives/opa/pr/justice-department-and-consumer-financial-protection-bureau-reach-98-million-settlementto",
+              "source_type": "government",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "Car loans arranged at dealerships cost a few hundred dollars more for some groups of buyers with similar credit",
+            "The dealer cannot explain why the rate is above the lender's base rate",
+            "The lender keeps no record of why a dealer raised a rate",
+            "A regulator has announced refunds to borrowers of that lender"
+          ],
+          "rules_out": []
+        },
+        {
+          "id": "C051-r9",
+          "short": "Hidden bias inside secret loan formulas (suspected)",
+          "band": 5,
+          "tone": "negative",
+          "legality": "unproven",
+          "legality_by_country": [],
+          "reason": "Some people suspect that lenders' approval formulas, which are kept secret, still treat applicants from some groups or areas worse in ways that income and debts do not explain.",
+          "how_it_works": "This is a suspicion, not a finding. In 2021 the news site The Markup studied more than 2 million US home-loan applications from 2019 and reported that lenders were 80% more likely to reject Black applicants, and 40% more likely to reject Latino applicants, than similar white applicants. Its data had no credit scores, because the regulator removes them from the public files, and bank groups said the numbers could not explain why the gaps exist. The approval software's formulas are 'closely held secrets', so outsiders cannot check them. In South Africa in 2024 a minister called home-loan rejection rates for previously disadvantaged people 'concerning', while banks pointed to poor credit records and affordability.",
+          "cases": [
+            {
+              "name": "The Markup analysis of US mortgage denials",
+              "year": 2021,
+              "country": "USA",
+              "place": "United States (national analysis; gaps reported in 89 metro areas)",
+              "lat": 39.7837,
+              "lon": -100.4459,
+              "place_precision": "country",
+              "level": "not government",
+              "branch": "not government",
+              "actor_type": "mortgage lenders and loan-approval software owners",
+              "what_happened": "Reporters held 17 financial factors constant and reported that lenders were more likely to deny Latino (40%), Asian/Pacific Islander (50%), Native American (70%) and Black (80%) applicants than similar white applicants. In Chicago, Black applicants were 150% more likely to be denied. The analysis could not include credit scores, and Fannie Mae said its software analyzes applications 'without regard to race'.",
+              "outcome": "investigation published; allegation not tested in court. The American Bankers Association said \"the numbers are not sufficient on their own to explain why those disparities exist\"",
+              "flows": [],
+              "source_title": "The Secret Bias Hidden in Mortgage-Approval Algorithms (The Markup, republished by WFAE)",
+              "source_url": "https://www.wfae.org/race-equity/2021-08-25/the-secret-bias-hidden-in-mortgage-approval-algorithms",
+              "source_type": "investigative report",
+              "accessed": "2026-12-18"
+            },
+            {
+              "name": "South African minister's call for more home-loan disclosure by banks",
+              "year": 2024,
+              "country": "ZAF",
+              "place": "Pretoria, South Africa",
+              "lat": -25.7459,
+              "lon": 28.1879,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "banks and a national housing ministry",
+              "what_happened": "The Human Settlements Minister said the government wants to change the Home Loan and Mortgage Disclosure Act of 2000 so the state can investigate complaints and raise penalties. She called the home-loan rejection rate for previously disadvantaged people 'concerning'. She said banks give poor credit records and affordability as the main reasons for rejections.",
+              "outcome": "review of the law called for; no finding against any bank",
+              "flows": [],
+              "source_title": "South Africa weighs tightening bank-disclosure laws on mortgages",
+              "source_url": "https://www.polity.org.za/article/south-africa-weighs-tightening-bank-disclosure-laws-on-mortgages-2024-08-27",
+              "source_type": "news report",
+              "accessed": "2026-12-18"
+            }
+          ],
+          "signs": [
+            "People with similar incomes and debts get different answers, and no one will explain the formula",
+            "Denial letters give only general reasons",
+            "Published studies show gaps for your city, but they lack credit scores",
+            "Lenders say the software does not look at race or address"
+          ],
+          "rules_out": [
+            "Would confirm it: a regulator or court with access to full loan files, including credit scores, finds the gap remains and names the lender (as in the settlements under the illegal reasons above)",
+            "Would rule it out for a lender: a regulator's review with credit scores and full applications finds the gap is explained by credit records, income and debts",
+            "A gap in public data alone does not prove it: the 2021 analysis had no credit scores, and a 2007 Federal Reserve study found the items in credit-record scores did not act as stand-ins for race to any substantive degree",
+            "Check your own case first: get your free credit report and ask the lender for the specific reasons for a denial"
+          ]
+        }
+      ],
+      "related": []
     },
     {
       "id": "C052",
