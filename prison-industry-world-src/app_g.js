@@ -5,11 +5,12 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const D = DATA, R = D.R, SECT = D.SECT, BUY = D.B, FAC = D.F, CN = D.CN, TT = D.T;
 const fmt = (n) => Number(n).toLocaleString("en-US");
 const money = (v, cur) => (cur ? cur + " " : "") + Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
-const SRC = { EU: ["EU tender awards", "Contract awards published in the EU's Tenders Electronic Daily by prison and probation services, November 2022 to December 2026."],
+const SRC = { EU: ["EU tender awards", "Contract awards published in the EU's Tenders Electronic Daily by prison and probation services, 2016 to December 2026. Until 2020 this includes the United Kingdom's prisons."],
   UK: ["UK contract awards", "Contract awards on the UK government's Contracts Finder linked to prisons, probation, youth custody and immigration detention, 2015 to 2026."],
   CA: ["Canada contract disclosures", "Contracts over C$10,000 disclosed by the Correctional Service of Canada and the Parole Board of Canada."],
+  AU: ["Australian contract records", "Contracts over A$10,000 disclosed by Queensland Corrective Services, and Australian federal contracts on AusTender tied to immigration detention or corrections, 2016 to 2026."],
   OP: ["Runs, built or financed a facility", "Companies named in official or press sources as running, building or financing a prison or immigration detention centre."] };
-const SRCK = ["EU", "UK", "CA", "OP"];
+const SRCK = ["EU", "UK", "CA", "AU", "OP"];
 const KIND = { prison: "Prison", immigration: "Immigration detention" };
 const STAT = { current: "Running now", former: "Returned to the state", unknown: "Current status not checked" };
 R.forEach((r, i) => { r.k = i; r.sec = r.sec || [14]; r.s = r.s || []; r.lc = r.n.toLowerCase(); r.b = r.b || []; r.C = r.C || []; r.op = r.op || []; });
@@ -44,7 +45,7 @@ const PAL = {
 // fifteen sector colours, muted and earthy; no orange, yellow or neon
 const SC_DARK = ["#bba590", "#9fcfbc", "#c2a79a", "#a9b8c9", "#8ea6d4", "#c6b6da", "#b4c69a", "#d79b97", "#c47f7f", "#88bfd1", "#cfb0c4", "#a3a08a", "#7fb8a4", "#a68bb5", "#958f84"];
 const SC_LIGHT = ["#6e5644", "#2f6e5c", "#6a4a3e", "#4f5f72", "#34507f", "#5e4e7c", "#4c5b39", "#873a3a", "#7a2e2e", "#2a6178", "#7a4b64", "#5b5a40", "#1f5e4e", "#5a3f6a", "#5a5348"];
-const SR_DARK = { EU: "#8ea6d4", UK: "#c6b6da", CA: "#9fcfbc", OP: "#c47f7f" }, SR_LIGHT = { EU: "#34507f", UK: "#5e4e7c", CA: "#2f6e5c", OP: "#7a2e2e" };
+const SR_DARK = { EU: "#8ea6d4", UK: "#c6b6da", CA: "#9fcfbc", AU: "#b4c69a", OP: "#c47f7f" }, SR_LIGHT = { EU: "#34507f", UK: "#5e4e7c", CA: "#2f6e5c", AU: "#4c5b39", OP: "#7a2e2e" };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => { if (!b) return a; const x = hex(a), y = hex(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
 let curBase = "satellite", P = PAL.satellite;
@@ -93,6 +94,7 @@ const IDS = [];
 function order() { const st = map.getStyle(); if (!st) return; const mine = new Set(IDS); const first = st.layers.find((l) => !mine.has(l.id) && (l.type === "symbol" || l.id === "labels")); IDS.forEach((id) => { if (map.getLayer(id)) map.moveLayer(id, first ? first.id : undefined); }); }
 const BOUND_URL = "https://welcometoyourgalaxy.github.io/culprits/data/boundaries.geojson";
 const SHADE_EXPR = () => ["match", ["coalesce", ["feature-state", "b"], -1], 0, P.shade[0], 1, P.shade[1], 2, P.shade[2], 3, P.shade[3], 4, P.shade[4], "rgba(0,0,0,0)"];
+const STROKE = () => ["case", ["==", ["get", "p"], 1], P.dot, ["get", "c"]];
 const ZR = (plus) => ["interpolate", ["linear"], ["zoom"]].concat([[1, 0.55], [2.5, 0.75], [4, 0.95], [6, 1.25], [9, 1.7]].flatMap(([z, m]) => [z, ["+", plus, ["*", ["get", "r"], m]]]));
 function addLayers() {
   const T = (spec) => { map.addLayer(spec); IDS.push(spec.id); };
@@ -104,8 +106,8 @@ function addLayers() {
   map.addSource("buy", { type: "geojson", data: FC([]) });
   T({ id: "buy", type: "circle", source: "buy", paint: { "circle-radius": 3.2, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": P.ln, "circle-stroke-width": 1.2, "circle-stroke-opacity": 0.9 } });
   map.addSource("co", { type: "geojson", data: FC([]) });
-  T({ id: "co", type: "circle", source: "co", paint: { "circle-color": ["get", "c"], "circle-radius": ZR(0), "circle-opacity": 0.9,
-      "circle-stroke-color": P.dot, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 2, 0.3, 6, 0.8], "circle-stroke-opacity": 0.85 } });
+  T({ id: "co", type: "circle", source: "co", paint: { "circle-color": ["case", ["==", ["get", "p"], 1], ["get", "c"], "rgba(0,0,0,0)"], "circle-radius": ZR(0), "circle-opacity": 0.9,
+      "circle-stroke-color": STROKE(), "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "p"], 1], 0.3, 1.0], 6, ["case", ["==", ["get", "p"], 1], 0.8, 1.6]], "circle-stroke-opacity": ["case", ["==", ["get", "p"], 1], 0.85, 0.6] } });
   map.addSource("fac", { type: "geojson", data: FC([]) });
   T({ id: "fac", type: "circle", source: "fac", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 7, 9, 10], "circle-color": P.dot, "circle-opacity": 0.85,
       "circle-stroke-color": ["get", "c"], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 6, 2.6] } });
@@ -116,11 +118,11 @@ function addLayers() {
 const facCol = (f) => f.k === "immigration" ? (P.light ? "#5e4e7c" : mix("#c6b6da", P.tint, 0.1)) : (P.light ? "#7a2e2e" : mix("#d79b97", P.tint, 0.1));
 function paint() {
   if (!ready) return;
-  const f = SHOWN.map((r) => ({ type: "Feature", properties: { k: r.k, c: colOf(r), r: radOf(r) }, geometry: { type: "Point", coordinates: [r.x, r.y] } }));
+  const f = SHOWN.map((r) => ({ type: "Feature", properties: { k: r.k, c: colOf(r), r: radOf(r), p: r.lo === "country" ? 0 : 1 }, geometry: { type: "Point", coordinates: [r.x, r.y] } }));
   f.sort((a, b) => a.properties.r - b.properties.r);
   map.getSource("co").setData(FC(f));
   map.getSource("fac").setData(FC(S.showFac && S.src.has("OP") ? FAC.map((x) => ({ type: "Feature", properties: { k: x.k, c: facCol(x) }, geometry: { type: "Point", coordinates: [x.x, x.y] } })) : []));
-  map.setPaintProperty("co", "circle-stroke-color", P.dot); map.setPaintProperty("fac", "circle-color", P.dot);
+  map.setPaintProperty("co", "circle-stroke-color", STROKE()); map.setPaintProperty("fac", "circle-color", P.dot);
   map.setPaintProperty("sel-ring", "circle-stroke-color", P.ln); map.setPaintProperty("buy", "circle-stroke-color", P.ln);
   map.setPaintProperty("cty-fill", "fill-color", SHADE_EXPR()); map.setLayoutProperty("cty-fill", "visibility", S.shade ? "visible" : "none");
   shadeRegions(); drawLines();
@@ -169,7 +171,7 @@ document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.
 function apply(noPaint) { SHOWN = R.filter(pass); if (!noPaint) paint(); buildList(); buildCounts(); lede2(); }
 function lede2() {
   $("#lede2").innerHTML = (SHOWN.length === R.length ? "Showing all " + fmt(R.length) + " companies" : "Showing <b style='color:#f0ece4;font-weight:400'>" + fmt(SHOWN.length) + "</b> of " + fmt(R.length) + " companies") + " and " + FAC.length + " privately run facilities. " +
-    "Coverage: the prison systems searched here hold roughly 5% of the world's prisoners, and even there only contracts large enough to be published appear. Most countries publish no usable record.";
+    "Coverage: the prison systems searched here hold roughly 5% of the world's prisoners, and even there only contracts large enough to be published appear. China, Brazil, India, Russia and Turkey, among the largest prison systems, publish nothing that could be collected in bulk. About half of the Canadian companies have no address in the federal records, so they appear as rings spread across Canada. For the United States see <a href='prison_industry.html' target='_blank' rel='noopener'>The Captive Market</a>.";
 }
 const VIEWS = [
   ["Everything", () => {}],
@@ -215,8 +217,10 @@ function buildCounts() {
   document.querySelectorAll("[data-flag]").forEach((e) => e.onchange = () => { S[e.dataset.flag] = e.checked; apply(); });
   buildLeg();
 }
-const SORTS = { nC: ["Number of contracts", (a, b) => b.nC - a.nC || a.n.localeCompare(b.n)], az: ["Name", (a, b) => a.n.localeCompare(b.n)], cc: ["Country", (a, b) => (CN[a.cc] || "").localeCompare(CN[b.cc] || "") || b.nC - a.nC] };
-const rowVal = (r) => S.sort === "cc" ? esc(CN[r.cc] || r.cc) : r.s.indexOf("OP") >= 0 && !r.nC ? "runs a facility" : fmt(r.nC) + (r.nC === 1 ? " contract" : " contracts");
+const MXEUR = { EUR: 1, GBP: 1.17, CAD: 0.68, AUD: 0.61 };
+const mxv = (r) => r.mx ? r.mx[0] * (MXEUR[r.mx[1]] || 1) : 0;
+const SORTS = { nC: ["Number of contracts", (a, b) => b.nC - a.nC || a.n.localeCompare(b.n)], mx: ["Largest contract", (a, b) => mxv(b) - mxv(a) || b.nC - a.nC], az: ["Name", (a, b) => a.n.localeCompare(b.n)], cc: ["Country", (a, b) => (CN[a.cc] || "").localeCompare(CN[b.cc] || "") || b.nC - a.nC] };
+const rowVal = (r) => S.sort === "mx" ? (r.mx ? money(r.mx[0], r.mx[1]) : "") : S.sort === "cc" ? esc(CN[r.cc] || r.cc) : r.s.indexOf("OP") >= 0 && !r.nC ? "runs a facility" : fmt(r.nC) + (r.nC === 1 ? " contract" : " contracts");
 const rowsHtml = (list) => list.map((r) => '<div class="fi" data-co="' + r.k + '"><span class="sw" style="background:' + swatchOf(r) + '"></span><span class="nm">' + esc(r.n) + '</span><span class="v">' + rowVal(r) + "</span></div>").join("");
 function buildList() {
   if (!$("#flist")) return;
@@ -258,7 +262,10 @@ function buildLeg() {
     '<label class="chk" data-tip="Joins each facility to the companies that run, built or financed it."><input type="checkbox" id="facLnChk"' + (S.facLines ? " checked" : "") + "> Lines from companies to their facilities</label>" +
     '<label class="chk" data-tip="Joins companies that belong to the same multinational group, such as the Sodexo or Serco companies in different countries."><input type="checkbox" id="grpChk"' + (S.grpLines ? " checked" : "") + "> Lines within multinational groups</label>" +
     '<label class="chk" data-tip="When a company box is open, lines run to the prison services that bought from it, ringed at the town of each buyer."><input type="checkbox" id="buyChk"' + (S.buyLines ? " checked" : "") + "> Lines to the open company's buyers</label>" +
-    '<p class="mute" style="font-size:11.2px;margin:8px 0 0;line-height:1.45">Companies are placed at their postcode or town where the record gives one; the rest are spread across their country for counting. Facilities sit at their town.</p>';
+    '<div class="psec" style="margin-top:10px">Where the dot sits</div>' +
+    '<div class="li"><span class="sw" style="background:' + secSw(3) + '"></span>Solid: at the postcode or town in the record<span class="n">' + fmt(R.filter((r) => r.lo !== "country").length) + '</span></div>' +
+    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(3) + '"></span>Ring: no address in the record<span class="n">' + fmt(R.filter((r) => r.lo === "country").length) + '</span></div>' +
+    '<p class="mute" style="font-size:11.2px;margin:6px 0 0;line-height:1.45">Rings are spread across their country for counting; a ring is not an address. Most are Canadian: ' + fmt(R.filter((r) => r.lo === "country" && r.cc === "CA").length) + ' of the ' + fmt(R.filter((r) => r.cc === "CA").length) + ' Canadian companies have no postal code in the federal records. Facilities sit at their town.</p>';
   $("#legBody").innerHTML = h;
   document.querySelectorAll("[data-lsec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.lsec); apply(); });
   document.querySelectorAll("[data-lsrc]").forEach((e) => e.onclick = () => { tg(S.src, e.dataset.lsrc); apply(); });
@@ -272,7 +279,7 @@ function buildLeg() {
 /* ---------- boxes ---------- */
 const shortUrl = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, ""); } catch (e) { return u; } };
 const link = (u, l) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l || shortUrl(u)) + "</a>";
-const cLink = (src, id) => src === "EU" ? "https://ted.europa.eu/en/notice/-/detail/" + id : src === "UK" ? "https://www.contractsfinder.service.gov.uk/Notice/" + id : "https://search.open.canada.ca/contracts/record/" + id;
+const cLink = (src, id) => src === "EU" ? "https://ted.europa.eu/en/notice/-/detail/" + id : src === "UK" ? "https://www.contractsfinder.service.gov.uk/Notice/" + id : src === "AU" ? (String(id).indexOf("CN:") === 0 ? "https://api.tenders.gov.au/ocds/findById/" + String(id).slice(3) : "https://www.data.qld.gov.au/dataset/contract-disclosure-for-queensland-corrective-services") : "https://search.open.canada.ca/contracts/record/" + id;
 function dragable() {
   const det = $("#det"), grip = $("#detGrip"); let sx, sy, ox, oy, on = false;
   grip.addEventListener("pointerdown", (e) => { on = true; const r = det.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; det.style.transform = "none"; det.style.left = ox + "px"; det.style.top = oy + "px"; e.preventDefault(); });
@@ -294,6 +301,7 @@ function openCo(k) {
   if (r.nC) {
     const yrs = r.y0 ? (r.y0 === r.y1 ? r.y0 : r.y0 + "–" + r.y1) : "";
     h += '<div class="hp-h">Contracts with prison and detention services</div><p>' + fmt(r.nC) + (r.nC === 1 ? " contract or award notice" : " contracts or award notices") + (yrs ? ", " + yrs : "") + ".";
+    if (r.mx) h += " Largest single contract in the records: " + money(r.mx[0], r.mx[1]) + ".";
     h += "</p>";
     if (r.b.length) h += '<p class="m" style="margin-bottom:2px">Bought by</p><div class="chips">' + r.b.slice(0, 12).map(([bi, n]) => '<span class="nolink" data-tip="' + esc(CN[BUY[bi][1]] || "") + '">' + esc(BUY[bi][0].length > 70 ? BUY[bi][0].slice(0, 68) + "…" : BUY[bi][0]) + (n > 1 ? " (" + n + ")" : "") + "</span>").join("") + (r.b.length > 12 ? '<span class="nolink">and ' + (r.b.length - 12) + " more</span>" : "") + "</div>";
     h += '<p class="m" style="margin-bottom:2px">' + (r.nC > r.C.length ? "The " + r.C.length + " most recent" : "Each one") + '</p><table class="kv">' + r.C.map((c) => {
@@ -343,10 +351,11 @@ function pages() {
   $("#about").innerHTML = "<h2>About this map</h2>" +
     "<p>This is the worldwide companion to <a href='prison_industry.html'>The Captive Market</a>, which maps the companies Worth Rises has found doing business with prisons, jails and immigration detention in the United States. Worth Rises' database stops at the U.S. border. This map builds a comparable list for other countries from the public records that can be gathered in bulk: the contracts prison services publish when they buy something, and the official and press records of prisons and detention centres run by companies.</p>" +
     "<h3>What is on it</h3>" +
-    "<p>" + fmt(R.length) + " companies based in " + Object.keys(CCOUNT).length + " countries, most of them in " + topC + ". They come from three sets of contract records and one hand-checked list:</p><ul>" +
-    "<li><b style='font-weight:400;color:#f0ece4'>European Union.</b> " + fmt(TOT.src.EU) + " companies named as winners in award notices that prison and probation services published in the EU's official tenders journal from November 2022 (when notices began to name winners in a form that can be read in bulk) to December 2026. The prison services publishing the most awards are in " + euTop + ".</li>" +
+    "<p>" + fmt(R.length) + " companies based in " + Object.keys(CCOUNT).length + " countries, most of them in " + topC + ". They come from four sets of contract records and one hand-checked list:</p><ul>" +
+    "<li><b style='font-weight:400;color:#f0ece4'>European Union.</b> " + fmt(TOT.src.EU) + " companies named as winners in award notices that prison and probation services published in the EU's official tenders journal from 2016 to December 2026. Until 2020 the United Kingdom's prisons published there too. The prison services publishing the most awards are in " + euTop + ".</li>" +
     "<li><b style='font-weight:400;color:#f0ece4'>United Kingdom.</b> " + fmt(TOT.src.UK) + " companies named in contract awards on the government's Contracts Finder site that concern prisons, probation, youth custody or immigration removal centres, 2015 to 2026.</li>" +
     "<li><b style='font-weight:400;color:#f0ece4'>Canada.</b> " + fmt(TOT.src.CA) + " companies in the contracts over C$10,000 that the Correctional Service of Canada and the Parole Board of Canada disclose. These cover the federal prisons only, not the provincial jails.</li>" +
+    "<li><b style='font-weight:400;color:#f0ece4'>Australia.</b> " + fmt(TOT.src.AU || 0) + " companies in the contracts over A$10,000 that Queensland Corrective Services discloses, and in Australian federal contracts on AusTender tied to immigration detention or corrections. Prisons in the other Australian states are not yet included.</li>" +
     "<li><b style='font-weight:400;color:#f0ece4'>Privately run facilities.</b> " + FAC.length + " prisons and immigration detention centres in " + facCountries.length + " countries (" + facCountries.join(", ") + ") that companies run, built or financed, each checked against the government, audit, inspection, company or press sources linked in its box.</li></ul>" +
     "<h3>What the contracts show</h3>" +
     "<p>Sorted by what they sell, the largest groups are " + secTop + ". In Canada the single largest name is McKesson Canada, a drug distributor, with " + fmt((R.find((r) => r.n === "MCKESSON CANADA") || { nC: 0 }).nC) + " disclosed contracts. Among European suppliers the most frequent winners are " + mostEU.map((r) => '<a href="#" data-co="' + r.k + '">' + esc(r.n) + "</a> (" + esc(CN[r.cc]) + ", " + r.nC + ")").join(", ") + ".</p>" +
@@ -355,16 +364,17 @@ function pages() {
     "<li>Each dot is one company. Its colour shows what it sells, worked out from the subject of its contracts; switch to <i>Where they were found</i> to colour by record. Bigger dots appear in more contracts.</li>" +
     "<li>Ringed points are facilities that a company runs, built or financed. Lines join them to those companies.</li>" +
     "<li>Click a company to see its contracts, each linked to the official notice, with lines to the prison services that bought from it. Click a country for everything based there.</li>" +
-    "<li>A dot sits at the company's postcode or town when the record gives one. Most Canadian records give none, so those companies are spread across Canada for counting.</li></ul>" +
+    "<li>A solid dot sits at the company's postcode or town as the record gives it. A ring means the record gives no address: the ring is spread across the company's country for counting and is not an address. Most rings are Canadian, because most of the Canadian federal records give no postal code.</li></ul>" +
     "<h3>How much of the world is here</h3>" +
     "<p>Roughly 5%. The United Nations estimates that 11.5 million people were held in prisons worldwide in 2022. The systems searched here hold roughly 600,000 of them: about 509,000 in the EU's members in 2024, and roughly another 100,000 in the United Kingdom and Canada's federal prisons together. Even inside those systems only purchases above the publishing thresholds appear, and EU prisons that buy through a central ministry show up under that ministry. Large prison systems outside the United States, such as those of China, Brazil, India, Russia and Turkey, publish nothing this map can gather in bulk: Brazil appears through one hand-checked facility, and the others not at all.</p>";
   $("#method").innerHTML = "<h2>Method and sources</h2>" +
-    "<h3>EU tender awards</h3><p>From the <a href='https://ted.europa.eu' target='_blank' rel='noopener'>Tenders Electronic Daily</a> search service: every result notice published from 1 November 2022 to 18 December 2026 whose buyer's name contains a prison, probation or correctional term in one of the EU's languages, about 60 terms in all (for example Justizvollzugsanstalt, pénitentiaire, Służba Więzienna, Penitenciarul, Kriminalvården). Notices were kept only if the buyer's name or the notice title matched a strict list of those terms, which removed about 2,100 matches on unrelated bodies. 236 notices that named no winner were left out. Each named winner is a company here, with the postcode and town from the notice. A notice's total value is shown as a notice total, because it is shared between all winners and lots.</p>" +
+    "<h3>EU tender awards</h3><p>Notices from 2016 to October 2022 come from the EU's <a href='https://data.europa.eu/data/datasets/ted-csv' target='_blank' rel='noopener'>yearly bulk files of contract award notices</a>, kept when the buyer's name or the contract title named a prison, probation or correctional service; one company winning several lots of one notice counts once. From November 2022 they come from the <a href='https://ted.europa.eu' target='_blank' rel='noopener'>Tenders Electronic Daily</a> search service: every result notice published from 1 November 2022 to 18 December 2026 whose buyer's name contains a prison, probation or correctional term in one of the EU's languages, about 60 terms in all (for example Justizvollzugsanstalt, pénitentiaire, Służba Więzienna, Penitenciarul, Kriminalvården). Notices were kept only if the buyer's name or the notice title matched a strict list of those terms, which removed about 2,100 matches on unrelated bodies. 236 notices that named no winner were left out. Each named winner is a company here, with the postcode and town from the notice. A notice's total value is shown as a notice total, because it is shared between all winners and lots.</p>" +
     "<h3>UK contract awards</h3><p>From the <a href='https://www.contractsfinder.service.gov.uk' target='_blank' rel='noopener'>Contracts Finder</a> service: awarded contracts from 2015 to 2026 found by keywords such as prison, HMP, HMPPS, probation, young offender, immigration removal centre, electronic monitoring and prisoner escort, kept when the buyer was the Ministry of Justice, the prison and probation service, the Youth Custody Service or the Home Office and the subject concerned custody. Supplier addresses come from each notice. UK contracts above the higher thresholds published on Find a Tender since 2021 are not yet included.</p>" +
     "<h3>Canada contract disclosures</h3><p>From the Government of Canada's <a href='https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b' target='_blank' rel='noopener'>proactive disclosure of contracts</a>, all records of the Correctional Service of Canada and the Parole Board of Canada. " + "Records whose vendor is written as a person's name (Surname, First name) were left out, 190 in all, because they are individual people such as contracted psychologists or elders rather than companies. Vendor names were merged when they differ only in punctuation or legal endings (Inc, Ltd, Corporation).</p>" +
+    "<h3>Australian contract records</h3><p>Queensland Corrective Services' <a href='https://www.data.qld.gov.au/dataset/contract-disclosure-for-queensland-corrective-services' target='_blank' rel='noopener'>contract disclosure files</a> for 2018–19 to 2026–27, with each supplier's postcode taken from its address. Australian federal contracts come from the <a href='https://www.tenders.gov.au' target='_blank' rel='noopener'>AusTender</a> open-data service, 2016 to 2026, kept when the contract or the buying agency concerned immigration detention, corrections or prisons.</p>" +
     "<h3>Privately run facilities</h3><p>Checked one by one against the sources linked in each box: UK Ministry of Justice and Home Office answers and notices, the Migration Observatory, state audit offices, operators' own pages, parliamentary records and national press. A facility is marked <i>Current status not checked</i> where the contract term in the source has ended or no recent source was found.</p>" +
     "<h3>Sectors</h3><p>EU and UK contracts are sorted by their Common Procurement Vocabulary code (for example 15 food, 33 medical equipment, 45 construction, 7523 prison services). Canadian contracts are sorted by keywords in their description. A company takes the colour of the sector most of its contracts fall in.</p>" +
-    "<h3>Placement</h3><p>Postcodes and towns were matched to GeoNames postal-code and place tables. Companies with neither are spread across their country; for Canada, Australia, the Nordic countries and a few others the spread is kept to the populated south. Where several companies share a postcode they are set on a small spiral around it so each can be clicked. Multinational groups are matched by name (Sodexo, Serco, G4S, GEO, Mitie, MTC and others), which can miss companies trading under unrelated names.</p>" +
+    "<h3>Placement</h3><p>Postcodes and towns were matched to GeoNames postal-code and place tables. Companies with neither are drawn as rings spread across their country; for Canada, Australia, the Nordic countries and a few others the spread is kept to the populated south. Where several companies share a postcode they are set on a small spiral around it so each can be clicked. Multinational groups are matched by name (Sodexo, Serco, G4S, GEO, Mitie, MTC and others), which can miss companies trading under unrelated names.</p>" +
     "<h3>Coverage figure</h3><p>World prison population: <a href='https://unodc.org/documents/data-and-analysis/briefs/Prison_brief_2024.pdf' target='_blank' rel='noopener'>UNODC, Prison Matters 2024</a> (11.5 million in 2022); the World Prison Population List (14th edition, 2024) gives a similar total. EU prisoners: <a href='https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260507-1' target='_blank' rel='noopener'>Eurostat</a> (508,746 in 2024). The UK and Canadian figure is a rounded estimate. The 5% figure is a rough ratio of those totals and should be read as an order of magnitude.</p>" +
     "<h3>Basemaps</h3><p>The house basemaps: imagery © Esri, Maxar; hillshade © Esri; labels © CARTO and OpenStreetMap contributors; vector tiles from OpenFreeMap. Place and postal tables © GeoNames (CC BY 4.0).</p>";
 }
@@ -383,7 +393,7 @@ function regionAt(pt) { const c = map.queryRenderedFeatures(pt, { layers: ["cty-
 const hit = (pt, layers) => map.queryRenderedFeatures([[pt.x - 3, pt.y - 3], [pt.x + 3, pt.y + 3]], { layers });
 function init() {
   addLayers(); ready = true; order();
-  $("#lede").textContent = "Companies that sell to prisons, probation and immigration detention outside the United States, gathered from public contract records in Europe and Canada, and prisons and detention centres run by companies worldwide. Each dot is one company.";
+  $("#lede").textContent = "Companies that sell to prisons, probation and immigration detention outside the United States, gathered from public contract records in Europe, the United Kingdom, Canada and Australia, and prisons and detention centres run by companies worldwide. Each dot is one company: solid where the record gives its postcode or town, a ring where it gives none.";
   buildTr(); buildKey(); buildLeg(); pages(); apply(); dragable();
   Object.assign(ISO3, D.I3 || {}); shadeRegions();
   let ctyDone = false; map.on("sourcedata", (e) => { if (!ctyDone && e.sourceId === "cty" && map.isSourceLoaded("cty")) { ctyDone = true; shadeRegions(); } });
