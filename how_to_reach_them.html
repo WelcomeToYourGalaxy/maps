@@ -932,6 +932,11 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 
 /* what this body does, under the one line that names it */
 .entxt{font-size:11.6px;line-height:1.6;color:var(--dim);margin-top:7px}
+/* an office listed from the country's law, not from a record (round forty) */
+.lawrule{font-size:11.6px;line-height:1.6;color:var(--dim);margin-top:7px;padding:6px 9px;
+  border-left:2px solid var(--line,#3a423d);background:rgba(255,255,255,.025)}
+.lawrule b{color:var(--ink);font-weight:600}
+.lawrule .lawsrc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .entxs{font-size:10px;line-height:1.45;color:var(--faint);margin-top:5px;
   padding-top:4px;border-top:1px solid var(--line)}
 .entxw{display:block;font-size:10.6px;color:var(--faint);margin-top:6px;font-style:italic}
@@ -4242,6 +4247,62 @@ function isDefunct(desc, classes){
   return (classes||[]).some(c=>RX_DEFUNCT.test(String(c)));
 }
 
+/* Round forty: what round thirty-nine's cleanup of holders/ could not
+   reach. Opening Zagreb, Kyiv, Washington and Singapore after that round
+   showed the same kinds of entry still on the national charts, and none
+   of them came from holders/: they are records on Wikidata itself, most
+   imported from lists of politically exposed people, which name their
+   country as the place they apply to. Croatia's chart had 86 municipal
+   companies under Agencies ("... d.o.o.", "... Ltd."), Ukraine's a draft
+   law and the Rada's rules of procedure, the United States' carrier
+   strike groups and fleet commands, Singapore's the President's
+   aide-de-camp.
+
+   `notAnOffice` applies the rules tools/tidy_holders.py applies to the
+   files, to every title the page reads: the live offices in
+   `classifyRows` (so the panel and the markers lose them as well), the
+   bodies in a country's govtree/ file, and the posts in `govHolders`.
+   A minister, a secretary of a department or a ministry itself is never
+   dropped, whatever its portfolio. */
+const NOTOFF_KEEP = /\bminist|\bsecretary (of|for)\b|\bsecretary of state\b|\bcabinet\b|\bprime minister\b|\bpremier\b|\bdepartment of\b|\bhead of (state|government)\b/i;
+const NOTOFF_STAFF = /\b(private|personal|press|special|confidential|principal private) (secretary|assistant)s?\b|\bassistant to\b|\badvis[eo]r to\b|\bchief of staff to\b|(?<!parliamentary )\bsecretary to\b|\bphysician\b|\baide[- ]de[- ]camp\b|\bADC to\b|\b(senior )?aide to\b|\b(spouse|wife|husband) of\b|\bfirst (lady|gentleman)\b/i;
+const NOTOFF_ALL = [
+  /* a company, by its legal form */
+  /\b(d\.o\.o|d\.d|ltd|plc|llc|gmbh|jsc|ojsc|pjsc|s\.p\.a)\b\.?|\blimited liability company\b|\bjoint[- ]stock company\b|\btravel agency\b/i,
+  /* a document, a law in draft or a computer system, not a body */
+  /\bdraft law\b|\brules of procedure\b|^decree\b|\bdecree of the\b|^law no\b|\b(electronic|information) system\b|(^|\s)систем[аиі](\s|$)/i,
+  /* a class of office, not an office: "Mayor of a place in Croatia",
+     "Member of a local council (Ukraine)" */
+  /\b(of|in) a (local council|place|municipality|city|town|village|commune|county|region|community)\b|^precinct election commission$/i,
+  /* a military unit or command; the ministry or department over the
+     armed forces is kept by NOTOFF_KEEP */
+  /\b(fleet|carrier strike|strike group|task force|navy region|petty officer|joint staff|(cyber|africa|central|european|indo-pacific|pacific|northern|southern|space|special operations|strategic|transportation|fleet forces|recruiting|personnel|reserve forces|installations|systems|sea systems|air systems|supply systems) command)\b|\bN\d{1,3}\b|\bJ\d\b/i,
+  /* a religious council, which round thirty-nine already leaves off
+     when it comes as a post: Singapore's Majlis Ugama Islam sat under
+     Chambers because its posts are titled "Council Members" */
+  /\bmajlis ugama\b|\bislamic religious council\b/i,
+  /* an international body, not the country's own */
+  /^independent international commission\b/i,
+  /* Croatia's Chamber of Counties, abolished by the constitutional
+     amendment of 28 March 2001, and the three chambers of the Socialist
+     Republic's Sabor, which ended in 1990. Wikidata has no end date on
+     these records, so the date test above does not catch them. */
+  /\bchamber of counties\b|\b(social-political|associated labour|municipalities) council of croatia\b|\bsocial-political council\b/i
+];
+/* dropped only when the title is a post (a role in front), so that the
+   Croatian National Bank and the Security and Intelligence Agency stay as
+   bodies while their governors and directors go, as round thirty-nine
+   took them out of holders/ */
+const NOTOFF_POST = /^(?:(?:first|deputy|vice|acting|assistant|chief|senior)[ -])*(governor|director|head|chief|chair(?:man|woman|person)?|commander|president|member)\b.*\b((central|national|reserve) bank|intelligence|security service|state security)\b/i;
+function notAnOffice(label){
+  const t=String(label||'');
+  if(!t) return false;
+  if(NOTOFF_STAFF.test(t)) return true;
+  if(NOTOFF_KEEP.test(t)) return false;
+  if(NOTOFF_POST.test(t)) return true;
+  return NOTOFF_ALL.some(rx=>rx.test(t));
+}
+
 function classifyRows(core, items){
   const out={leg:[],exec:[],jud:[],ag:[],other:[]}, byId={}, all=[];
   if(!core && !items) return {out:out, byId:byId, all:all};
@@ -4279,6 +4340,7 @@ function classifyRows(core, items){
        name: a Historic Preservation Commission is a sitting body. */
     if(isDefunct(m.row.itemDescription && m.row.itemDescription.value, m.classes)) return;
     if(RX_DIPLO.test(label+' '+cls)) return;
+    if(notAnOffice(label)) return;
     /* records are not offices, and this map is about offices */
     /* records, not offices. Tested on the label as well as the class,
        because Wikidata often returns no class and "2022 Kenyan general
@@ -4646,6 +4708,136 @@ const SUBJECTKINDS = new Set(['exec/minister','ag/agency','leg/committee']);
    carry their own office record for every level above it, which is what
    lets a destination list the county's offices and the country's side
    by side, and lets the level question mean anything. */
+/* ====================================================================
+   THE COUNCIL AND THE HEAD, FROM EACH COUNTRY'S LAW  (round forty)
+
+   The panel's offices are read live from Wikidata, and Wikidata records
+   a lawmaking body for about one municipality in a hundred and one
+   first-level region in six. Most municipal and county pages said "No
+   office of any of these kinds is recorded for this place". The
+   councils exist; nobody has entered them.
+
+   tools/local_bodies.json states, country by country, what the law
+   itself says every unit of a level has: the council and the head, in
+   English and in the local language, and the article that requires
+   them. A level is recognised by its Wikidata class (commune of France,
+   comune of Italy, municipality of Brazil), asked once for every level
+   of the chain. Where the record for that level has no legislative
+   office, the law's council is added; where it has no head of
+   government, the law's head is added. Never where the record already
+   has one. Each is marked on its page as drawn from the law, with the
+   law linked, and carries the level's own website, email and telephone
+   from the registers (muni/), which reach the council and the head as
+   much as anyone.
+   ==================================================================== */
+const LOCALLAW_URL='tools/local_bodies.json';
+let LOCALLAW=null, LOCALLAW_P=null;
+const LEVELCLS={};     /* jurisdiction q -> Set of the rule classes it is an instance of */
+let LAWOFF={};         /* office id -> {o, lvl}, rebuilt by lawOffices() */
+function loadLocalLaw(){
+  if(!LOCALLAW_P) LOCALLAW_P=fetch(LOCALLAW_URL).then(r=>r.ok?r.json():null)
+    .then(d=>{ LOCALLAW=d; return d; }).catch(e=>{ console.warn('local law:', e&&e.message); return null; });
+  return LOCALLAW_P;
+}
+function lawCountry(){
+  const iso=(STACK[0]&&STACK[0].iso3)||'';
+  return (LOCALLAW && LOCALLAW.c && LOCALLAW.c[iso]) || null;
+}
+/* One query for every level of the chain: which of this country's rule
+   classes each level is an instance of, subclasses included (a
+   municipality of Catalonia is a municipality of Spain). */
+async function loadLevelClasses(){
+  await loadLocalLaw();
+  const c=lawCountry(); if(!c) return;
+  const cls=[...new Set([].concat(...c.levels.map(l=>l.cls||[])))].filter(isQ);
+  const qs=[...new Set(STACK.slice(1).map(st=>st.q).filter(q=>isQ(q) && !LEVELCLS[q]))];
+  if(cls.length && qs.length){
+    try{
+      const rows=await sparql('SELECT ?j ?c WHERE { VALUES ?j { '+qs.map(q=>'wd:'+q).join(' ')+' } VALUES ?c { '+
+        cls.map(q=>'wd:'+q).join(' ')+' } ?j wdt:P31/wdt:P279* ?c }', 'lvcls:'+qs.join(',')+'|'+cls.join(','));
+      qs.forEach(q=>{ LEVELCLS[q]=new Set(); });
+      (rows||[]).forEach(r=>{ const j=qid(r.j.value); if(LEVELCLS[j]) LEVELCLS[j].add(qid(r.c.value)); });
+    }catch(e){ console.warn('level classes:', e&&e.message); return; }
+  }
+  lawRefresh();
+}
+function lawRefresh(){
+  try{ if(CUR) render(); }catch(e){ console.warn('law refresh:', e&&e.message); }
+  try{ govSync(); }catch(e){}
+}
+/* the rule for level i of the chain, or null */
+function lawRuleFor(i){
+  const c=lawCountry(), st=STACK[i];
+  if(!c || !st || i===0) return null;
+  if(st.q){
+    const have=LEVELCLS[st.q]; if(!have || !have.size) return null;
+    return c.levels.find(l=>(l.cls||[]).some(x=>have.has(x))) || null;
+  }
+  /* a municipality found on OpenStreetMap with no Wikidata record: the
+     country's municipal rule, if the place is the bottom of the chain */
+  if(i===STACK.length-1 && st.feature && st.feature.properties && st.feature.properties.osm)
+    return c.levels.find(l=>l.osm) || null;
+  return null;
+}
+/* what the record already holds for a level; null while it is still
+   being read, so nothing is added and then taken away again */
+function lawLevelOffices(i){
+  const st=STACK[i]; if(!st) return null;
+  if(!st.q) return [];
+  if(CUR && CUR.q===st.q) return CUR.state==='done' ? ((BK&&BK.all)||[]) : null;
+  return (typeof LEVELALL!=='undefined' && LEVELALL[st.q]) || null;
+}
+function lawContacts(q){
+  const row={};
+  const m=(q && typeof MUNI!=='undefined' && MUNI[q]) || null;
+  const site=(q && LEVELSITE[q]) || (m && m.u) || '';
+  const one=v=>Array.isArray(v)?v[0]:v;
+  if(site) row.site={value:site};
+  if(m && m.e) row.email={value:one(m.e)};
+  if(m && m.p) row.phone={value:one(m.p)};
+  return row;
+}
+function lawOffices(){
+  const out={};
+  if(!lawCountry()) { LAWOFF=out; return out; }
+  STACK.forEach((st,i)=>{
+    const r=lawRuleFor(i); if(!r) return;
+    const offs=lawLevelOffices(i); if(offs===null) return;
+    const hasLeg=offs.some(o=>/^leg\//.test(o.kind||''));
+    const hasHead=offs.some(o=>o.kind==='exec/head');
+    const place=st.label||'';
+    const mk=(part, kind)=>{
+      const t=r[part]; if(!t || !t.en) return;
+      const id='LAW:'+(st.q||('osm'+i))+':'+part;
+      const loc=(t.loc && t.loc.toLowerCase()!==t.en.toLowerCase()) ? t.loc : '';
+      const c=classifyOffice(t.en, []);
+      const o={id:id, label:officeLabel(t.en+(place?' of '+place:'')), cls:'', kind:kind, br:kind.split('/')[0],
+        what:'', how:c.how||'', row:lawContacts(st.q),
+        desc:(loc?capFirst(loc)+' \u2014 ':'')+'every '+r.unit+' has one by law',
+        wiki:'', lawrule:{rule:r, part:part, law:(r.law||[])}};
+      o.law=LAWKINDS.has(kind); o.onmap=true; o.theme='';
+      out[id]={o:o, lvl:i};
+    };
+    if(!hasLeg) mk('c','leg/chamber');
+    if(!hasHead) mk('h','exec/head');
+  });
+  LAWOFF=out;
+  return out;
+}
+/* The block on an office page that says where the office came from. */
+function lawRuleHtml(o){
+  const L=o && o.lawrule; if(!L) return '';
+  const r=L.rule, t=r[L.part]||{};
+  const laws=(L.law||[]).map(x=>x.u ? '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l)+'</a>' : esc(x.l));
+  let h='<div class="lawrule"><b>Listed from the law.</b> No record of this office was found for '+
+    esc(placeOf(o)||'this place')+', so it is shown because the law gives every '+esc(r.unit)+' '+
+    (L.part==='c' ? 'a council' : 'a head')+(t.loc?' (<i>'+esc(t.loc)+'</i>)':'')+'.';
+  if(L.part==='h' && r.hs) h+=' '+esc(capFirst(r.hs))+'.';
+  if(laws.length) h+=' <span class="lawsrc">'+laws.join('; ')+'</span>';
+  return h+'</div>';
+}
+loadLocalLaw();
+
 function officeIndex(){
   const idx={}; STACK.forEach((s,i)=>{ if(s.q) idx[s.q]=i; });
   const out={};
@@ -4657,6 +4849,8 @@ function officeIndex(){
     const lv = CUR && CUR.q!=null && idx[CUR.q]!=null ? idx[CUR.q] : STACK.length-1;
     Object.values(BK.byId).forEach(o=>{ if(!out[o.id]) out[o.id]={o:o, lvl:lv}; });
   }
+  /* the council and the head the law requires, where the record has none */
+  try{ Object.values(lawOffices()).forEach(e=>{ if(!out[e.o.id]) out[e.o.id]=e; }); }catch(e){}
   return out;
 }
 /* Which offices the answers so far still leave on the table.
@@ -6727,6 +6921,7 @@ function renderOffice(o){
         published an account of it. The element is always drawn, even
         empty, because the text arrives after the page does and
         `entxArrived` writes into it. */
+     lawRuleHtml(o)+
      '<div id="entx">'+entxHtml(o.id)+'</div>'+
      '<div id="holdwd"'+(holdHtml(o.id)?' style="display:none"':'')+'>'+holderLine(holder)+'</div>'+
      '<div id="holdx">'+holdHtml(o.id)+'</div>'+'<div class="meta">';
@@ -7424,6 +7619,8 @@ async function entFactsText(id){
    nothing the second time. */
 async function entDetail(o){
   if(!o || !o.id) return null;
+  /* an office listed from the law has no record to read */
+  if(o.lawrule){ ENTX[o.id]={t:'', src:'none'}; return ENTX[o.id]; }
   const have=ENTX[o.id];
   if(have && !have.pend && (have.t || have.src==='none')) return have;
   /* Mark it pending before the first await, so anything drawn in the
@@ -8145,6 +8342,9 @@ function showOffice(o){
 
 function openPin(id){
   if(LOCAL[id]) return openLocal(id);
+  if(LAWOFF[id]){ const o=LAWOFF[id].o;
+    openModal(CUR ? CUR.label : (STACK.length ? STACK[STACK.length-1].label : o.label));
+    SEL=o; renderOffice(o); return; }
   const o = BK && BK.byId && BK.byId[id];
   if(o){ openModal(CUR?CUR.label:''); showOffice(o); return; }
   const p = PINS[id]; if(!p) return;
@@ -8494,6 +8694,8 @@ async function fitToLevel(upTo){
 }
 
 async function loadChainPins(){
+  /* which level of the country's local-government law each level is */
+  loadLevelClasses().catch(e=>console.warn('level classes:', e&&e.message));
   const levels = STACK.map((s,i)=>({q:s.q, i:i})).filter(x=>x.q).reverse();
   const gen=++CHAIN_GEN;
   /* The registers first, and for every level of the chain rather than
@@ -8523,6 +8725,9 @@ async function loadChainPins(){
     const bk = classifyRows(core, items);
     LEVELALL[lv.q] = bk.all;
     try{ govSync(); }catch(e){}
+    /* a level's record is in: the law's council and head can now be
+       added, or left off, for it */
+    if(lawCountry()) lawRefresh();
     const ids = Object.keys(bk.byId);
     if(!ids.length) return;
     const batches=[]; for(let k=0;k<ids.length;k+=180) batches.push([k, ids.slice(k,k+180)]);
@@ -11005,8 +11210,9 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
        officer), otherwise by the title. A head of state or government
        is always kept; one the source also marks as a minister stays a
        minister. */
+    if(notAnOffice(p.l) || (p.o && notAnOffice(p.o))) return;
     const r=classifyOffice(p.o || p.l, []);
-    let kd=r.br+'/'+r.k;
+    let kd=govNationalKind(r.br+'/'+r.k, p.o || p.l, lv);
     if(p.hd && kd!=='exec/minister') kd='exec/head';
     if(kd==='other/other' || kd==='exec/envoy' || kd==='ag/police' || kd==='exec/religious') return;
     const kk=govKindGroup(T, add, link, top, pre, kd, lv), br=T[kk].br;
@@ -11024,7 +11230,19 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
    once per level. Shared by govOffices and govHolders so an office and a
    post of the same kind land in the same group, in the same order. */
 function govBranchOf(kd){ const b=kd.split('/')[0]; return b==='exec'||b==='ag' ? 'exe' : (b==='leg'||b==='jud' ? b : 'other'); }
+/* A national Secretary of State is a minister: the United States' sat
+   under "Clerks and Registrars", the kind a state's Secretary of State is,
+   because the classifier reads the title without its level. */
+function govNationalKind(kd, label, lv){
+  return (lv===0 && kd==='exec/clerk' && /\bsecretary of state\b/i.test(label||'')) ? 'exec/minister' : kd;
+}
 function govKindGroup(T, add, link, top, pre, kd, lv){
+  /* Ministers and departments go in the country file's own "Ministries
+     and departments" group where it has one. There were two groups side
+     by side, "Ministries and departments" from the file and "Departments"
+     from the record, with the Ministry of Health in one and the Minister
+     of Health in the other. */
+  if(kd==='exec/minister' && T[pre+'G:min']) return pre+'G:min';
   const br=govBranchOf(kd), bk=pre+'B:'+br;
   if(!T[bk]){ add(bk,{t:'branch', br:br, l:(GOV_BR[br]||GOV_BR.other).nm, sub:(GOV_BR[br]||GOV_BR.other).sub, lv:lv}); link(top,bk); }
   const kk=pre+'K:'+kd;
@@ -11220,6 +11438,9 @@ function govFromFile(T, add, link, top, pre, d, lv){
   (d.heads||[]).forEach(h=>{ const k=pre+'H:'+h.q;
     add(k,{t:'body', br:'exe', l:h.l, sub:h.r, q:h.q, s:99, c:h.c||null}); link(pre+'B:exe',k); alias[h.q]=k; });
   const N=d.n||{};
+  /* a body that is not an office of this government (notAnOffice) is
+     not drawn; anything under it hangs on its branch instead */
+  Object.keys(N).forEach(q=>{ if(notAnOffice(N[q].l)) delete N[q]; });
   Object.keys(N).forEach(q=>{ const e=N[q];
     add(pre+'N:'+q,{t:'body', br:e.b, l:e.l, q:q, d:e.d||'', w:e.w||'', s:e.s||0, a:e.a||[], u:!!e.u, c:e.c||null, src:e.src||'',
       sub:e.on||''});
@@ -11255,7 +11476,8 @@ function govOffices(T, add, link, top, pre, alias, offs, lv){
        chart is not the place for what the map cannot say anything about
        (round thirty-nine). */
     if(o.kind==='other/other') return;
-    (kinds[o.kind]=kinds[o.kind]||[]).push(o);
+    const kd=govNationalKind(o.kind, o.label, lv);
+    (kinds[kd]=kinds[kd]||[]).push(o);
   });
   const order=[].concat((KINDORDER.leg||[]),(KINDORDER.exec||[]),(KINDORDER.jud||[]),(KINDORDER.ag||[]));
   Object.keys(kinds).sort((x,y)=>{ const a=order.indexOf(x), c=order.indexOf(y); return (a<0?99:a)-(c<0?99:c); })
