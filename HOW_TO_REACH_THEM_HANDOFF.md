@@ -200,6 +200,133 @@ no email still moves a column nobody else is filling.
 
 ---
 
+## 000000000000000. Round thirty-seven: regional and local heads, read by hand
+
+**Asked:** continue round thirty-six's list (step 1: military-rule countries,
+the 27 small states V-Dem skips, a dozen spot checks).
+
+**The census** (`tools/completeness.py`) was refused again, QLever HTTP 429,
+the fourth round running. Run it from the MacBook: `python3 -I
+tools/completeness.py`, then `--record 37`. No website, email or telephone
+field was touched this round.
+
+**The build cache** rebuilt in about five minutes and the rebuilt profile
+matched the deployed one exactly before any change.
+
+### New: `tools/govprofile/sub_hand.py`
+
+Hand readings of whether regional and local heads are elected, applied by
+`compose.py` on top of V-Dem (`subnational.json`). Each entry carries its own
+sentence (`text`), V-Dem-style codes for the data, and its sources, which go on
+the country's source list. An entry here is shown even under military or
+one-party rule. 39 countries, in three groups:
+
+- **Military and transitional rule (6).** Mali (councils being dissolved one by
+  one; bills of 9 December 2026 would put appointed special delegations in every
+  local government), Burkina Faso (all councils dissolved by Decree
+  2022-004/PRES/MPSR of 1 February 2022), Guinea (municipal councils elected 31
+  May 2026, mayors chosen July 2026, first regional councils chosen indirectly 29
+  November 2026), Guinea-Bissau (no local government ever elected; first
+  municipal elections promised for 2027), Madagascar (mayors elected December
+  2024 still in most places; Antananarivo and Toliara put under appointed
+  delegations in 2026), Myanmar (state and region assemblies elected 2025-26,
+  met 20 March 2026; chief ministers appointed by the President).
+- **The 27 small states and territories V-Dem does not cover, plus Barbados**
+  (V-Dem codes it as having no local government, which hides its 30 appointed
+  councils). Sources: the Commonwealth Local Government Forum country profiles
+  for 12 of them and Barbados, the constitutions in the build cache for Andorra (Art 79),
+  Monaco (Arts 78-80), Liechtenstein (Art 110), Palau (Art XI), Micronesia (Art
+  VII) and the Marshall Islands (Art IX), and national sources for the rest.
+  Vatican City, Curaçao and Sint Maarten carry no source beyond the Factbook:
+  they have one tier of government, which the Factbook's "administrative
+  divisions: none" already says.
+- **Spot checks, twelve countries against national sources.** Togo, Ghana,
+  Egypt, Liberia, Gabon, Benin and Sierra Leone match V-Dem and are not in the
+  file. Four did not: **Chad** (V-Dem: nothing elected; provincial and municipal
+  councils were elected 29 December 2024), **Tunisia** (V-Dem: councils
+  elected; dissolved by Decree-Law 2023-9 in March 2023 and still run by
+  special delegations in September 2026), **Zimbabwe** (V-Dem: heads appointed;
+  mayors are elected by the councillors, Urban Councils Act s. 103, which
+  V-Dem's own rule counts as elected) and **Senegal** (V-Dem: regional head
+  appointed; departmental council presidents have been elected with the
+  winning list since 2022, and the regions are administrative). Cameroon needed
+  a qualifier: its regional councils were elected indirectly. Four wrong in
+  twelve, on top of two in two last round, so **treat V-Dem's coding as a
+  starting point for any country whose local government changed after 2020.**
+
+### Profiles that had gone out of date
+
+The research turned up four hand-written profiles describing a state of
+affairs that ended in 2026:
+
+- **Guinea**: said laws were passed by the appointed Transitional Council
+  "until a new National Assembly is elected". The Assembly (147 members) was
+  elected on 31 May 2026 and sat on 17 July 2026. Class moved from `mil` to
+  `pres`, so the page no longer says Guinea "has no elected national government".
+  The 2025 constitution also creates a Senate; whether it has been set up was
+  not confirmed, so the text names it without saying it sits.
+- **Myanmar**: stopped at the December 2025 election. Rewritten: the Assembly
+  of the Union met 16 March 2026, a quarter of the seats held by the military;
+  Min Aung Hlaing was elected President on 3 April 2026. Class moved to `pres`;
+  `elections='restricted'` keeps the route text saying the elections are run by
+  the military and parties banned. The 2008 constitution's veto (Art 106) was
+  not read; left unset.
+- **Guinea-Bissau**: said the transition was "for one year". The August 2026
+  referendum and the postponement of elections to 26 November 2028 are in.
+  Still `mil`. The constitution on its source list is the 1996 one; the 2026
+  text is not on the Constitute Project.
+- **Burkina Faso**: 13 regions, now 17 since July 2025.
+
+### Page fault fixed
+
+Liberia's upper chamber is stored by Parline as "The Liberian Senate", so the
+page read "the The Liberian Senate". `emit_profile.py` now drops a leading
+"The" from chamber names.
+
+### Test now kept in the repo: `tools/test_govtext.js`
+
+`node tools/test_govtext.js` slices the deployed page from `KINDWHEN` to the end
+of `routeHere()`, runs it in Node with stubs for the DOM, and runs every
+country-text function (profile, citizens, kind texts, stages, "when", routes)
+for every country in `govprofile.json`. It fails on "undefined"/"null",
+doubled brackets, doubled words, double full stops and spaces before
+punctuation. This round: 202 countries, 6,097 texts, 0 problems. Not looked at
+in a browser.
+
+**Completeness, government profiles**
+
+| Field | Round 36 | Round 37 |
+| --- | ---: | ---: |
+| Constitution cited | 191 | 191 of 202 (95%) |
+| Veto rule (positive evidence only) | 119 | 119 of 202 (59%) |
+| Override vote, or a sentence of its own | 107 | 107 of 202 (53%) |
+| Citizens' initiative, each read by hand | 35 of 35 | 35 of 35 |
+| Regional and local heads, elected or appointed | 154 | **188 of 202 (93%)** |
+| Countries described as under military rule | 12 | 10 |
+
+The 14 still blank: the six one-party states (China, Cuba, North Korea, Laos,
+Vietnam, Eritrea; left out on purpose, see round thirty-six), Haiti, Yemen,
+Syria, Libya and Sudan (war or no functioning government; each needs a hand
+reading), and Singapore, Kuwait and Qatar (V-Dem codes no local government;
+Singapore's mayors and Qatar's Central Municipal Council need a sentence each).
+
+**Next**
+
+1. **Close step 2** — under one round. Hand readings for Haiti, Yemen, Syria,
+   Libya, Sudan, Singapore, Kuwait and Qatar. Read Myanmar's veto (2008
+   constitution, Art 106) and, once texts are found, Guinea's 2025 and
+   Guinea-Bissau's 2026 constitutions (neither is on the Constitute Project;
+   try the Digithèque MJP, which had Chad, the Central African Republic and
+   Gabon). Check whether Guinea's Senate is sitting. Burkina Faso's chamber is
+   listed as the People's Legislative Assembly while the profile says
+   Transitional Legislative Assembly; find which is current.
+2. **Run the census from the MacBook** and record rounds 35-37.
+3. **Deploy and audit** in Chrome, with `node tools/test_govtext.js` first.
+
+**Total: one more round** for round thirty-three's list.
+
+---
+
 ## 00000000000000. Round thirty-six: veto and initiative closed out; regional and local heads
 
 **Asked:** continue round thirty-five's list. This round closed step 1 and

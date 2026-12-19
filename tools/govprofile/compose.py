@@ -398,9 +398,17 @@ def court_sentence(r, t):
 
 # ---------------------------------------------------------------- regional and local heads (round thirty-six)
 SUB = json.load(open(os.path.join(HERE, 'subnational.json')))
+sys.path.insert(0, HERE)
+from sub_hand import SUB_HAND   # round thirty-seven: hand readings, applied over V-Dem
 def sub_facts(iso, cls):
     """{'reg','loc','rg','lg'} from V-Dem, or None where the page should say nothing:
-    countries V-Dem does not cover, and military rule unless a hand reading says what happened."""
+    countries V-Dem does not cover, and military rule unless a hand reading says what happened.
+    A SUB_HAND entry wins over both and carries its own sentence ('text')."""
+    h = SUB_HAND.get(iso)
+    if h:
+        sf = {k: h[k] for k in ('rg', 'reg', 'lg', 'loc') if h.get(k) is not None}
+        sf['text'] = h['text']
+        return sf
     v = SUB['c'].get(iso)
     if not v: return None
     if cls == 'mil' and not v.get('hand'): return None
@@ -416,6 +424,7 @@ HAND_SAYS_REG = {'KAZ', 'SAU', 'AFG'}
 
 def sub_sentence(sf, party=None):
     if not sf: return ''
+    if sf.get('text'): return sf['text']
     R0 = 'run by appointed officials; no office at that level is elected'
     out = []
     reg = sf.get('reg') if sf.get('rg') == 1 else None
@@ -537,13 +546,19 @@ def compose(iso, r):
     sf = sub_facts(iso, rec['cls'])
     st = sub_sentence(sf, f.get('party') if rec['cls'] == 'party' else None)
     if st:
-        f['sub'] = sf; f['subtext'] = st
+        f['sub'] = {k: v for k, v in sf.items() if k != 'text'}; f['subtext'] = st
         i = next((n for n, x in enumerate(rec['parts']) if x.startswith('Below the ')), None)
         if i is None: rec['parts'].append(st)
         else: rec['parts'][i] = rec['parts'][i] + ' ' + st
-        src = dict(SUB['src']); 
-        if (SUB['c'].get(iso) or {}).get('hand'): src['l'] += ', corrected by hand'
-        rec['src'].append(src)
+        if iso in SUB_HAND:
+            rec['src'].extend(x for x in SUB_HAND[iso]['src'] if x not in rec['src'])
+            if iso in SUB['c']:
+                src = dict(SUB['src']); src['l'] += ', read against national sources (round thirty-seven)'
+                rec['src'].append(src)
+        else:
+            src = dict(SUB['src'])
+            if (SUB['c'].get(iso) or {}).get('hand'): src['l'] += ', corrected by hand'
+            rec['src'].append(src)
     return rec
 
 if __name__ == '__main__':
