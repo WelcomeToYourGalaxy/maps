@@ -194,7 +194,7 @@ def main():
 .cmp-bar{position:relative;height:9px;margin:7px 0 6px;border-radius:5px;
   background:rgba(163,161,180,.16);overflow:hidden}
 .cmp-fill{position:absolute;inset:0 auto 0 0;border-radius:5px;
-  background:linear-gradient(90deg,#5600DC,#a99cff)}
+  background:linear-gradient(90deg,var(--accent,#5f7a5c),var(--accent-hi,#b3c7a4))}
 .cmp-den{color:var(--mute,#a3a1b4);font-size:12px}
 .cmp-note{color:var(--mute,#a3a1b4);font-size:12.5px;line-height:1.45;margin-top:3px}
 .cmp-caveat .cmp-fill{background:linear-gradient(90deg,#4a5568,#8b93a7)}
