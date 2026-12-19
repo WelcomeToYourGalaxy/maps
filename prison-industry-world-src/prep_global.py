@@ -346,18 +346,35 @@ for f in B["features"]:
 if "XK" not in CSH:
     for f in B["features"]:
         if "Kosovo" in f["properties"]["name"]: CSH["XK"] = shape(f["geometry"]).buffer(0)
-CLIP = {"CA": box(-130, 42, -52, 54), "US": box(-125, 25, -67, 49), "AU": box(113, -39, 154, -26), "FR": box(-5, 41, 10, 52), "NO": box(4, 57, 16, 64),
+CLIP = {"CA": box(-141, 41, -52, 60), "US": box(-125, 25, -67, 49), "AU": box(113, -39, 154, -26), "FR": box(-5, 41, 10, 52), "NO": box(4, 57, 16, 64),
         "SE": box(11, 55, 20, 61), "FI": box(20, 59.5, 30, 64), "RU": box(30, 50, 60, 60), "CN": box(97, 20, 125, 42), "NL": box(3, 50, 8, 54), "DK": box(8, 54.5, 13, 58), "ES": box(-9.5, 36, 3.5, 44), "PT": box(-9.7, 36.8, -6, 42.2)}
 def spread_pts(cc, n, seed):
+    """An even, slightly jittered grid over the country (its main landmass), so rings read as 'somewhere in this country'."""
     g = CSH.get(cc)
     if g is None: return None
     if cc in CLIP: g = g.intersection(CLIP[cc])
     if g.geom_type == "MultiPolygon":
         parts = sorted(g.geoms, key=lambda p: -p.area); g = parts[0]
-    rnd = random.Random(seed); pg = prep(g); minx, miny, maxx, maxy = g.bounds; out = []; tries = 0
-    while len(out) < n and tries < n * 400:
-        tries += 1; p = (rnd.uniform(minx, maxx), rnd.uniform(miny, maxy))
-        if pg.contains(Point(p)): out.append(p)
+    rnd = random.Random(seed); pg = prep(g); minx, miny, maxx, maxy = g.bounds
+    def grid(step):
+        pts = []; row = 0; y = miny + step / 2
+        while y < maxy:
+            dx = step / max(0.2, math.cos(math.radians(y))); x = minx + (dx / 2 if row % 2 else 0)
+            while x < maxx:
+                if pg.contains(Point(x, y)): pts.append((x, y, dx))
+                x += dx
+            y += step * 0.866; row += 1
+        return pts
+    area = g.area * math.cos(math.radians((miny + maxy) / 2)); step = math.sqrt(area / max(1, n)) * 1.1
+    pts = grid(step)
+    while len(pts) < n: step *= 0.92; pts = grid(step)
+    rnd.shuffle(pts); out = []
+    for x, y, dx in pts[:n]:
+        for _ in range(6):
+            q = (x + rnd.uniform(-0.3, 0.3) * dx, y + rnd.uniform(-0.3, 0.3) * step)
+            if pg.contains(Point(q)): break
+        else: q = (x, y)
+        out.append(q)
     return out
 # Canadian companies with no postal code: look the name up in the federal corporations registry
 need = {key(c["n"]) for c in CO.values() if c["cc"] == "CA" and not c["pc"]}

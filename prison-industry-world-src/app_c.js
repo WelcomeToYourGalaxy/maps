@@ -150,6 +150,14 @@ const BOUND_URL = "https://welcometoyourgalaxy.github.io/culprits/data/boundarie
 const SHADE_EXPR = () => ["match", ["coalesce", ["feature-state", "b"], -1], 0, P.shade[0], 1, P.shade[1], 2, P.shade[2], 3, P.shade[3], 4, P.shade[4], "rgba(0,0,0,0)"];
 const ZR = (plus) => ["interpolate", ["linear"], ["zoom"]].concat([[1, 0.55], [2.5, 0.75], [4, 0.95], [6, 1.25], [9, 1.7]].flatMap(([z, m]) => [z, ["+", plus, ["*", ["get", "r"], m]]]));
 const STROKE = () => ["case", ["==", ["get", "p"], 1], P.dot, ["get", "c"]];
+// facilities are drawn as diamonds so they can't be mistaken for the rings of companies with no address
+function addDia() {
+  if (map.hasImage("fac-dia")) return;
+  const n = 64, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(n / 2, 2); g.lineTo(n - 2, n / 2); g.lineTo(n / 2, n - 2); g.lineTo(2, n / 2); g.closePath(); g.fill();
+  map.addImage("fac-dia", g.getImageData(0, 0, n, n), { sdf: true, pixelRatio: 2 });
+}
+const DIA = (c) => '<span class="sw dia" style="background:radial-gradient(circle,' + c + ' 0 22%,' + P.dot + ' 27%);box-shadow:0 0 0 1.6px ' + c + '"></span>';
 function addLayers() {
   const T = (spec) => { map.addLayer(spec); IDS.push(spec.id); };
   map.addSource("cty", { type: "geojson", data: BOUND_URL, promoteId: "iso3" });
@@ -162,16 +170,18 @@ function addLayers() {
   map.addSource("lines", { type: "geojson", data: FC([]) });
   T({ id: "lines", type: "line", source: "lines", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": ["get", "o"], "line-dasharray": [2, 1.2] } });
   map.addSource("buy", { type: "geojson", data: FC([]) });
-  T({ id: "buy", type: "circle", source: "buy", paint: { "circle-radius": 3.2, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": P.ln, "circle-stroke-width": 1.2, "circle-stroke-opacity": 0.9 } });
+  T({ id: "buy", type: "circle", source: "buy", paint: { "circle-radius": 2.6, "circle-color": P.ln, "circle-stroke-color": P.dot, "circle-stroke-width": 1, "circle-opacity": 0.95 } });
   map.addSource("co", { type: "geojson", data: FC([]) });
   T({ id: "co", type: "circle", source: "co", paint: { "circle-color": ["case", ["==", ["get", "p"], 1], ["get", "c"], "rgba(0,0,0,0)"], "circle-radius": ZR(0),
       "circle-opacity": ["case", ["==", ["get", "a"], 1], 0.92, 0.5],
       "circle-stroke-color": STROKE(), "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "p"], 1], 0.3, 1.0], 6, ["case", ["==", ["get", "p"], 1], 0.8, 1.6]],
       "circle-stroke-opacity": ["case", ["==", ["get", "a"], 1], 0.85, 0.45] } });
   map.addSource("fac", { type: "geojson", data: FC([]) });
-  T({ id: "fac", type: "circle", source: "fac", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 7, 9, 10], "circle-color": P.dot, "circle-opacity": 0.85,
-      "circle-stroke-color": ["get", "c"], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 6, 2.6] } });
-  T({ id: "fac-core", type: "circle", source: "fac", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.3, 5, 2.2, 9, 3.2], "circle-color": ["get", "c"] } });
+  addDia();
+  const DS = (k) => ["interpolate", ["linear"], ["zoom"], 1, 0.3 * k, 5, 0.46 * k, 9, 0.66 * k];
+  T({ id: "fac", type: "symbol", source: "fac", layout: { "icon-image": "fac-dia", "icon-size": DS(1), "icon-allow-overlap": true, "icon-ignore-placement": true }, paint: { "icon-color": ["get", "c"] } });
+  T({ id: "fac-in", type: "symbol", source: "fac", layout: { "icon-image": "fac-dia", "icon-size": DS(0.66), "icon-allow-overlap": true, "icon-ignore-placement": true }, paint: { "icon-color": P.dot, "icon-opacity": 0.9 } });
+  T({ id: "fac-core", type: "circle", source: "fac", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.2, 5, 1.9, 9, 2.8], "circle-color": ["get", "c"] } });
   map.addSource("sel", { type: "geojson", data: FC([]) });
   T({ id: "sel-ring", type: "circle", source: "sel", paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": ZR(5), "circle-stroke-color": P.ln, "circle-stroke-width": 1.6 } });
   const nr = R.filter((r) => r.lo === "none"); if (nr.length) {
@@ -186,8 +196,8 @@ function paint() {
   f.sort((a, b) => a.properties.r - b.properties.r);
   map.getSource("co").setData(FC(f));
   map.getSource("fac").setData(FC(S.showFac && S.src.has("OP") ? FAC.map((x) => ({ type: "Feature", properties: { k: x.id, c: facCol(x) }, geometry: { type: "Point", coordinates: [x.x, x.y] } })) : []));
-  map.setPaintProperty("co", "circle-stroke-color", STROKE()); map.setPaintProperty("fac", "circle-color", P.dot);
-  map.setPaintProperty("sel-ring", "circle-stroke-color", P.ln); map.setPaintProperty("buy", "circle-stroke-color", P.ln);
+  map.setPaintProperty("co", "circle-stroke-color", STROKE()); addDia(); map.setPaintProperty("fac-in", "icon-color", P.dot);
+  map.setPaintProperty("sel-ring", "circle-stroke-color", P.ln); map.setPaintProperty("buy", "circle-color", P.ln); map.setPaintProperty("buy", "circle-stroke-color", P.dot);
   ["cty-fill", "us-fill"].forEach((id) => { map.setPaintProperty(id, "fill-color", SHADE_EXPR()); map.setLayoutProperty(id, "visibility", S.shade ? "visible" : "none"); });
   shadeRegions(); drawLines();
 }
@@ -374,15 +384,19 @@ function buildTr() {
   document.querySelectorAll("[data-size]").forEach((b) => b.onclick = () => { S.size = b.dataset.size; buildTr(); paint(); buildLeg(); });
 }
 function buildLeg() {
-  let h = "";
+  const where = '<div class="psec" style="margin-top:0">Where the dot sits</div>' +
+    '<div class="li"><span class="sw" style="background:' + secSw(3) + '"></span>Solid: at its address, postcode or town<span class="n">' + fmt(R.length - TOT.rings) + "</span></div>" +
+    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(3) + '"></span>Ring: no address found<span class="n">' + fmt(TOT.rings) + "</span></div>" +
+    '<p class="mute" style="font-size:11.2px;margin:6px 0 10px;line-height:1.45">Rings are spread across their U.S. state or their country for counting; a ring is not an address. Worth Rises records only the state of each U.S. headquarters, so addresses for ' + fmt(TOT.wrAd) + " of its " + fmt(TOT.wr) + " companies were gathered from their websites, SEC filings and corrections. " + fmt(TOT.caRings) + " of the " + fmt(TOT.ca) + " Canadian companies have no address in the records either. Facilities sit at their town.</p>";
+  let h = where;
   const li = (on, data, sw, label, n, tipTxt) => '<div class="li' + (on ? "" : " off") + '" ' + data + (tipTxt ? ' data-tip="' + esc(tipTxt) + '"' : "") + '><span class="sw" style="background:' + sw + '"></span>' + esc(label) + '<span class="n">' + fmt(n) + "</span></div>";
   if (S.colour === "sector") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: what the company sells. Click to hide or show.</div>' + SECT.map((s, i) => li(S.sec.has(i), 'data-lsec="' + i + '"', secSw(i), s, TOT.sec[i], SECT_TIP[s])).join("");
   else if (S.colour === "source") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: the record the company was found in.</div>' + SRCK.map((s) => li(S.src.has(s), 'data-lsrc="' + s + '"', srcCol(s, 1), SRC[s][0], TOT.src[s], SRC[s][1])).join("");
   else if (S.colour === "harm") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: Worth Rises\' harm score, 3 to 15 (U.S. database only).</div>' + li(S.harm.has(-1), 'data-lharm="-1"', harmCol(0, 1), "Not scored", TOT.harm[0]) + HARM_BANDS.map((b, i) => li(S.harm.has(i), 'data-lharm="' + i + '"', harmCol([7, 9, 10, 12, 13, 15][i], 1), b + (i >= 3 ? " · divestment target" : ""), TOT.harm[i + 1])).join("");
   else h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: who owns the company (U.S. database only).</div>' + TIER.map((t, i) => li(S.tier.has(i), 'data-ltier="' + i + '"', tierCol(i, 1), t[0], TOT.tier[i], (t[1] ? t[1] + ": " : "") + t[2])).join("");
-  h += '<div class="psec" style="margin-top:10px">Ringed points: privately run facilities</div>' +
-    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 2px ' + facCol({ k: "prison" }) + '"></span>Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
-    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 2px ' + facCol({ k: "immigration" }) + '"></span>Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
+  h += '<div class="psec" style="margin-top:10px">Diamonds: privately run facilities</div>' +
+    '<div class="li">' + DIA(facCol({ k: "prison" })) + 'Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
+    '<div class="li">' + DIA(facCol({ k: "immigration" })) + 'Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
   if (S.size !== "equal") {
     const sz = S.size === "contracts" ? [[1, "1"], [10, "10"], [100, "100"], [1000, "1,000"]] : [[10, "$10M"], [1000, "$1B"], [100000, "$100B"]];
     const rr = (v) => S.size === "contracts" ? 2.1 + 1.45 * Math.log10(1 + v) : 2.4 + 1.25 * Math.log10(1 + v);
@@ -397,11 +411,7 @@ function buildLeg() {
     '<label class="chk"><input type="checkbox" id="facChk"' + (S.showFac ? " checked" : "") + "> Privately run facilities</label>" +
     '<label class="chk" data-tip="Joins each facility to the companies that run, built or financed it."><input type="checkbox" id="facLnChk"' + (S.facLines ? " checked" : "") + "> Lines from companies to their facilities</label>" +
     '<label class="chk" data-tip="Joins companies that belong to the same multinational group, such as the Sodexo or Serco companies in different countries."><input type="checkbox" id="grpChk"' + (S.grpLines ? " checked" : "") + "> Lines within multinational groups</label>" +
-    '<label class="chk" data-tip="When a company box is open, lines run to the prison services that bought from it, ringed at the town of each buyer."><input type="checkbox" id="buyChk"' + (S.buyLines ? " checked" : "") + "> Lines to the open company's buyers</label>" +
-    '<div class="psec" style="margin-top:10px">Where the dot sits</div>' +
-    '<div class="li"><span class="sw" style="background:' + secSw(3) + '"></span>Solid: at its address, postcode or town<span class="n">' + fmt(R.length - TOT.rings) + "</span></div>" +
-    '<div class="li"><span class="sw" style="background:transparent;box-shadow:0 0 0 1.5px ' + secSw(3) + '"></span>Ring: no address found<span class="n">' + fmt(TOT.rings) + "</span></div>" +
-    '<p class="mute" style="font-size:11.2px;margin:6px 0 0;line-height:1.45">Rings are spread across their U.S. state or their country for counting; a ring is not an address. Worth Rises records only the state of each U.S. headquarters, so addresses for ' + fmt(TOT.wrAd) + " of its " + fmt(TOT.wr) + " companies were gathered from their websites, SEC filings and corrections. " + fmt(TOT.caRings) + " of the " + fmt(TOT.ca) + " Canadian companies have no address in the records either. Facilities sit at their town.</p>";
+    '<label class="chk" data-tip="When a company box is open, lines run to the prison services that bought from it, each marked by a small pale dot at its town."><input type="checkbox" id="buyChk"' + (S.buyLines ? " checked" : "") + "> Lines to the open company's buyers</label>";
   $("#legBody").innerHTML = h;
   document.querySelectorAll("[data-lsec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.lsec); apply(); });
   document.querySelectorAll("[data-lsrc]").forEach((e) => e.onclick = () => { tg(S.src, e.dataset.lsrc); apply(); });
@@ -450,13 +460,13 @@ function boxify(el) {
   document.addEventListener("pointermove", (e) => {
     if (!mode) return;
     const dx = e.clientX - sx, dy = e.clientY - sy, MW = 200, MH = 70;
-    if (mode === "move") { el.style.left = Math.min(innerWidth - 60, Math.max(-r0.width + 60, r0.left + dx)) + "px"; el.style.top = Math.min(innerHeight - 30, Math.max(0, r0.top + dy)) + "px"; return; }
+    if (mode === "move") { el.style.left = Math.min(innerWidth - 60, Math.max(-r0.width + 60, r0.left + dx)) + "px"; el.style.top = Math.min(innerHeight - 30, Math.max(0, r0.top + dy)) + "px"; fitBoxes(); return; }
     let L = r0.left, T = r0.top, W = r0.width, H = r0.height;
     if (mode.indexOf("e") >= 0) W = Math.max(MW, r0.width + dx);
     if (mode.indexOf("w") >= 0) { W = Math.max(MW, r0.width - dx); L = r0.right - W; }
     if (mode.indexOf("s") >= 0) H = Math.max(MH, r0.height + dy);
     if (mode.indexOf("n") >= 0) { H = Math.max(MH, r0.height - dy); T = r0.bottom - H; }
-    Object.assign(el.style, { left: L + "px", top: T + "px", width: W + "px", height: H + "px" });
+    Object.assign(el.style, { left: L + "px", top: T + "px", width: W + "px", height: H + "px" }); fitBoxes();
   });
   document.addEventListener("pointerup", () => { if (mode) { mode = null; el.classList.remove("acting"); fitBoxes(); } });
 }
@@ -464,11 +474,17 @@ function boxify(el) {
 function fitBoxes() {
   const leg = $("#legBox"), key = $("#key"), lib = $("#lib"), tr = $("#tr");
   if (innerWidth <= 760) return;
+  const ov = (a, b) => a.left < b.right && b.left < a.right;
   if (!leg.classList.contains("moved")) {
-    const top = tr.classList.contains("moved") ? $("#rcol").getBoundingClientRect().bottom : tr.getBoundingClientRect().bottom;
-    leg.style.maxHeight = Math.max(60, innerHeight - 34 - top - 10) + "px";
+    const L = leg.getBoundingClientRect(), T = tr.getBoundingClientRect(), base = innerHeight - 34;
+    let top = $("#rcol").getBoundingClientRect().bottom;
+    if (ov(L, T) && T.bottom < base - 60) top = Math.max(top, T.bottom);
+    leg.style.maxHeight = Math.max(60, base - top - 10) + "px";
   }
-  if (!key.classList.contains("moved") && !lib.classList.contains("moved")) key.style.bottom = (34 + lib.getBoundingClientRect().height + 8) + "px";
+  if (!key.classList.contains("moved")) {
+    const K = key.getBoundingClientRect(), B = lib.getBoundingClientRect();
+    key.style.bottom = (ov(K, B) && B.top > innerHeight * 0.35 ? innerHeight - B.top + 8 : 34) + "px";
+  }
 }
 function boxes() {
   ["key", "tr", "legBox", "lib", "det"].forEach((id) => boxify($("#" + id)));
@@ -484,7 +500,7 @@ const LOC = { street: "placed at its street address", zip: "placed at its ZIP co
   state: "no address found, so the ring is placed somewhere in its state, not at the company", country: "no address in the records, so the ring is placed somewhere in its country, not at the company",
   none: "headquarters not recorded; shown in the labelled block in the Atlantic" };
 const ADS = { website: "the company's own website", SEC: "its filings with the U.S. Securities and Exchange Commission", correction: "a correction added by hand" };
-function facRow(f, role) { return '<div class="fi" data-fac="' + f.id + '"><span class="sw" style="background:transparent;box-shadow:0 0 0 2px ' + facCol(f) + '"></span><span class="nm">' + esc(f.n) + (role ? '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span>" : "") + '</span><span class="v">' + esc(CN[f.cc] || f.cc) + "</span></div>"; }
+function facRow(f, role) { return '<div class="fi" data-fac="' + f.id + '">' + DIA(facCol(f)) + '<span class="nm">' + esc(f.n) + (role ? '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span>" : "") + '</span><span class="v">' + esc(CN[f.cc] || f.cc) + "</span></div>"; }
 function openCo(k) {
   const r = R[k], w = r.w; S.region = null; setSel(k, null); hiRegion(null);
   const place = [r.ci, r.st, r.cc === "US" && r.st ? "" : CN[r.cc] || r.cc].filter(Boolean).join(", ") || "Headquarters not recorded";
@@ -661,7 +677,7 @@ function pages() {
     "<h3>How to read the map</h3><ul>" +
     "<li>Each dot is one company. Its colour shows what it sells; switch to <i>Where they were found</i>, <i>Harm score</i> or <i>Who owns them</i> in the Basemap box. The last two come from Worth Rises and apply only to U.S. records. Dots can also be sized by number of contracts or by revenue.</li>" +
     "<li>A solid dot sits at the company's address, postcode or town. A ring means no address was found: it is spread across the company's U.S. state or its country for counting and is not an address. Worth Rises records only the state of each U.S. headquarters, so the U.S. addresses were gathered for this map; most of the other rings are Canadian companies whose records give no postal code.</li>" +
-    "<li>Ringed points with a dark centre are facilities that a company runs, built or financed. Lines join them to those companies.</li>" +
+    "<li>Diamonds are facilities that a company runs, built or financed; lines join them to those companies. When a company box is open, small pale dots mark the towns of the prison services that bought from it.</li>" +
     "<li>Faded dots are companies Worth Rises records as closed, merged or bought.</li>" +
     "<li>Click a company for its record, a facility for its sources, or a U.S. state or other country for everything based there. Clicking a company named inside a box flies close enough to pick it out.</li>" +
     "<li>The <i>Reference library</i> box at the lower left holds " + ESSAYS.length + " short essays. Each takes one charge made against these companies, such as the price of prison phone calls, occupancy guarantees or deaths in immigration detention, and can narrow the map to the companies involved. The last sets out the companies' defence.</li>" +
@@ -679,7 +695,7 @@ function pages() {
     "<h3>Privately run facilities</h3><p>Checked one by one against the sources linked in each box: UK Ministry of Justice and Home Office answers and notices, the Migration Observatory, state audit offices, operators' own pages, parliamentary records and national press. A facility is marked <i>Current status not checked</i> where the contract term in the source has ended or no recent source was found.</p>" +
     "<h3>Joining the records</h3><p>A Worth Rises company and a company in the contract records are shown as one dot when their names match after punctuation and legal endings (Inc, Ltd, Corporation) are removed and they are based in the same country; " + both + " matched. Multinational groups (Sodexo, Serco, G4S, GEO, Mitie, MTC and others) are matched by name, which can miss companies trading under unrelated names.</p>" +
     "<h3>Sectors</h3><p>EU and UK contracts are sorted by their Common Procurement Vocabulary code (for example 15 food, 33 medical equipment, 45 construction, 7523 prison services); Canadian and Australian contracts by keywords in their description. Worth Rises' own sectors are folded into the same groups: Equipment into Equipment & Supplies, Architecture & Construction into Construction & Maintenance, Data & Information Systems and Telecom into Technology & Telecom, Programs & Labor into Programmes, Education & Work, Personnel into Staffing & Business Services, Operations & Management into Prison & Detention Operators, Community Corrections into Community Supervision; Investors keep a group of their own. Worth Rises' narrower subsectors stay in each U.S. company's box and in the subsector filter.</p>" +
-    "<h3>Placement</h3><p>Postcodes and towns were matched to GeoNames postal-code and place tables; U.S. state outlines come from the U.S. Census Bureau's cartographic boundaries via the us-atlas package. Companies with no address are drawn as rings: U.S. ones on an even, slightly jittered grid inside their state, the rest spread across their country, kept to the populated band in Canada, Australia, the Nordic countries and a few others. Where several companies share a postcode they are set on a small spiral around it so each can be clicked. The " + cnt((r) => r.lo === "none") + " Worth Rises records with no headquarters sit in a labelled block in the Atlantic.</p>" +
+    "<h3>Placement</h3><p>Postcodes and towns were matched to GeoNames postal-code and place tables; U.S. state outlines come from the U.S. Census Bureau's cartographic boundaries via the us-atlas package. Companies with no address are drawn as rings: U.S. ones on an even, slightly jittered grid inside their state, the rest on the same kind of even grid across their country's main landmass, kept to the provinces (south of 60°N) in Canada and to the more populated parts of Australia, the Nordic countries and a few others. Where several companies share a postcode they are set on a small spiral around it so each can be clicked. The " + cnt((r) => r.lo === "none") + " Worth Rises records with no headquarters sit in a labelled block in the Atlantic.</p>" +
     "<h3>Coverage figure</h3><p>World prison population: <a href='https://unodc.org/documents/data-and-analysis/briefs/Prison_brief_2024.pdf' target='_blank' rel='noopener'>UNODC, Prison Matters 2024</a> (11.5 million in 2022); the World Prison Population List (14th edition, 2024) gives a similar total. EU prisoners: <a href='https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260507-1' target='_blank' rel='noopener'>Eurostat</a> (508,746 in 2024). The UK, Canadian and Queensland figure is a rounded estimate. The 5% figure is a rough ratio of those totals and should be read as an order of magnitude.</p>" +
     "<h3>Known gaps and quirks</h3><ul><li>Worth Rises' purchase records come from only five states plus federal sources.</li><li>ABB Group's political spending equals GEO Group's to the dollar ($27,859,866) in the source.</li><li>Some names are written in capitals or with repeated words because that is how the contract record gives them.</li><li>Contract values are not added up: the records use different currencies, some give only a total shared by several winners, and amended contracts repeat their full value. The largest single contract is shown instead.</li></ul>" +
     "<h3>Basemaps</h3><p>The house basemaps: imagery © Esri, Maxar; hillshade © Esri; labels © CARTO and OpenStreetMap contributors; vector tiles from OpenFreeMap. Place and postal tables © GeoNames (CC BY 4.0).</p>";
