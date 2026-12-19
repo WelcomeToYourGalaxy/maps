@@ -1,0 +1,1062 @@
+{
+"about": "Whether regional and local offices are elected. V-Dem (Varieties of Democracy) dataset, CC BY-SA 4.0, variables v2elreggov, v2elsrgel, v2ellocgov, v2ellocelc, year 2025, with hand corrections marked \"hand\". Built by tools/govprofile/vdem_sub.py.",
+"year": 2025,
+"src": {
+"l": "V-Dem dataset, year 2025 (regional and local elections)",
+"u": "https://www.v-dem.net/data/the-v-dem-dataset/"
+},
+"c": {
+"MEX": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"SUR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"SWE": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"CHE": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"GHA": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"ZAF": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"JPN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"MMR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 0
+},
+"RUS": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 2
+},
+"ALB": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"EGY": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"YEM": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"COL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"POL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"BRA": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"USA": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"PRT": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"SLV": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"BGD": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"BOL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"HTI": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"HND": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"MLI": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"PAK": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"PER": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"SEN": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"SSD": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"SDN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"VNM": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"AFG": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"ARG": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"ETH": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"IND": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"KEN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"PRK": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"KOR": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"XKS": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"LBN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"NGA": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"PHL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"TZA": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"TWN": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"THA": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"UGA": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"VEN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"BEN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"BTN": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"BFA": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"KHM": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"IDN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"MOZ": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"NPL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"NIC": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"NER": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0,
+"hand": "Ordinance of 4 April 2024 dissolving all municipal, town and regional councils; administrators appointed by decree the same day (AFP, Xinhua, BBC reports of 4-5 April 2024)."
+},
+"ZMB": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"ZWE": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"GIN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"CIV": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"MRT": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"CAN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"AUS": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"BWA": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 2
+},
+"BDI": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"CPV": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"CAF": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"CHL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"CRI": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"TLS": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"ECU": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"FRA": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"DEU": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"GTM": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"IRN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"IRQ": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"IRL": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 2
+},
+"ITA": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"JOR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"LVA": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"LSO": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"LBR": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"MWI": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"MDV": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"MNG": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"MAR": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"NLD": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"PAN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"PNG": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"QAT": {
+"rg": 0,
+"reg": null,
+"lg": 0,
+"loc": null
+},
+"SLE": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"ESP": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"SYR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"TUN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"TUR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"UKR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"GBR": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"URY": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"DZA": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"AGO": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"ARM": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"AZE": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"BLR": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"CMR": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"TCD": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"CHN": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"COD": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"COG": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"DJI": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"DOM": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"ERI": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"GAB": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"GMB": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"GEO": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"GNB": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"JAM": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"KAZ": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"KGZ": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"LAO": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"LBY": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 2
+},
+"MDG": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"MDA": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"NAM": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 5
+},
+"PSE": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"RWA": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"SOM": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"LKA": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5,
+"hand": "No provincial council election since the councils' terms ran out (2017-2019); the provinces are run by governors the President appoints. Still delayed in 2026 (Election Commission, 26 May 2026; Centre for Policy Alternatives statement, 25 May 2026)."
+},
+"SWZ": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"TJK": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"TGO": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"TTO": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"TKM": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"UZB": {
+"rg": 1,
+"reg": 2,
+"lg": 1,
+"loc": 2
+},
+"AUT": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"BHR": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 2
+},
+"BRB": {
+"rg": 0,
+"reg": null,
+"lg": 0,
+"loc": null
+},
+"BEL": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"BIH": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"BGR": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"COM": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"HRV": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"CUB": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"CYP": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"CZE": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"DNK": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"GNQ": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 5
+},
+"EST": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"FJI": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"FIN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"GRC": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"GUY": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"ISL": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"ISR": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"KWT": {
+"rg": 0,
+"reg": null,
+"lg": 0,
+"loc": null
+},
+"LTU": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"LUX": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"MKD": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"MYS": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 0
+},
+"MLT": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"MUS": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"MNE": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"NZL": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"NOR": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"OMN": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 2
+},
+"PRY": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"ROU": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"STP": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"SAU": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 2
+},
+"SRB": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"SYC": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 0
+},
+"SGP": {
+"rg": 0,
+"reg": null,
+"lg": 0,
+"loc": null
+},
+"SVK": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+},
+"SVN": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"SLB": {
+"rg": 1,
+"reg": 5,
+"lg": 0,
+"loc": null
+},
+"VUT": {
+"rg": 0,
+"reg": null,
+"lg": 1,
+"loc": 5
+},
+"ARE": {
+"rg": 1,
+"reg": 0,
+"lg": 1,
+"loc": 0
+},
+"HUN": {
+"rg": 1,
+"reg": 5,
+"lg": 1,
+"loc": 5
+}
+}
+}

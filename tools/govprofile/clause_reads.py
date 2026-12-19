@@ -14,9 +14,12 @@ Fields (all optional):
   vby   'hog'           the veto belongs to the head of government, not the head of state
   vtext str             a sentence that replaces the standard veto sentence, where it would be wrong
   ini   True / False    whether citizens themselves can put a bill to the legislature
+  itext str             a sentence that replaces the standard initiative sentence, where citizens'
+                        route is not a bill to the legislature (a constitutional change, a direct vote)
   inin  str             how many, written to follow "with "
   iart  str             the article that says so
   note  str             why, for whoever reads this file next; not shown on the page
+  src   dict            {'l': label, 'u': url}: the text read, where it is not the Constitute one
 
 A reading overrides the automatic tag. Countries with no sitting legislature
 (Sudan, Guinea-Bissau, Haiti, Yemen, Kuwait while its Assembly is suspended)
@@ -99,7 +102,7 @@ R = {
     'SWZ': dict(note='The King refers provisions to a joint sitting. Absolute monarchy class; left unset.'),
 
     # ---------------------------------------------------------------- initiative wording with no tag
-    'AUT': dict(ini=True, iart='Article 41', inin='the signatures of 100,000 voters (or of one sixth of the voters in each of three states)'),
+    'AUT': dict(ini=True, iart='Article 41', inin='the signatures of 100,000 voters, or of one sixth of the voters in each of three states'),
     'ROU': dict(vart='Article 77', ovr=SAME, note='Only once per law.', ini=True, iart='Article 74',
                 inin='the signatures of 100,000 voters, from at least a quarter of the counties with 5,000 in each'),
     'ALB': dict(ini=True, iart='Article 81', inin='the signatures of 20,000 voters'),
@@ -133,9 +136,15 @@ R = {
     'NGA': dict(veto=True, vart='Section 58', ovr='a two-thirds vote in each house'),
     'TWN': dict(veto=True, vart='Additional Articles, Article 3',
                 vtext='In Taiwan the Executive Yuan, with the President\'s approval, can ask the Legislative Yuan to reconsider a bill (a veto); if more than half of all members uphold it, the Premier must accept it.'),
-    'TCD': dict(note='No current constitution in the Constitute cache (2023 text); read from another source.'),
-    'CAF': dict(note='No current constitution in the Constitute cache (2023 text); read from another source.'),
-    'GAB': dict(note='No current constitution in the Constitute cache (2024 text); read from another source.'),
+    'TCD': dict(veto=True, vart='Article 87', ovr=None, ini=False,
+                src={'l': 'Constitution of Chad (2023, as revised 3 October 2025), French text, via the Digithèque MJP', 'u': 'https://mjp.univ-perp.fr/constit/td2023.htm'},
+                note='Not in the Constitute cache. Art 87: the President may ask Parliament for a new deliberation, which cannot be refused; no special majority is set. Art 142: bills come from the Government and members of Parliament only.'),
+    'CAF': dict(veto=True, vart='Article 74', ovr='a two-thirds vote of all members of the National Assembly', ini=False,
+                src={'l': 'Constitution of the Central African Republic (30 August 2023), French text, via the Digithèque MJP', 'u': 'https://mjp.univ-perp.fr/constit/cf2023.htm'},
+                note='Not in the Constitute cache. Art 74: the new deliberation cannot be refused and must happen in the same session. Art 118: bills come from the Government and deputies only.'),
+    'GAB': dict(veto=True, vart='Article 52', ovr='a two-thirds vote of the members of Parliament (if it is passed unchanged, the President then sends it to the Constitutional Court before signing)', ini=False,
+                src={'l': 'Constitution of Gabon (19 December 2024), French text, via the Digithèque MJP', 'u': 'https://mjp.univ-perp.fr/constit/ga2024.htm'},
+                note='Not in the Constitute cache. Art 52: the new deliberation cannot be refused; two thirds of members are needed. Art 100: bills come from the President and Parliament only.'),
 }
 
 # Belarus is both a tagged veto and an initiative; keep its two readings in one entry.
@@ -143,3 +152,84 @@ R['BLR'] = dict(vart='Article 100', ovr='a two-thirds vote of all members of eac
                 ini=True, iart='Article 99', inin='the signatures of 50,000 voters')
 for k in ('BGD', 'GNB', 'CIV', 'SWZ', 'YEM'):
     R.setdefault(k, {}).setdefault('ini', False)
+
+# ---------------------------------------------------------------- round thirty-six: the 32 initiatives the automatic test passed, read one by one
+# The test only looked for citizens' words in a clause tagged "initiative". Each was read for whether
+# citizens put a bill to the national legislature, or only ask for a referendum, or act only locally.
+V = 'the signatures of '
+INI36 = {
+    'FIN': dict(iart='Section 53', inin=V + '50,000 voters'),
+    'LTU': dict(iart='Article 68', inin=V + '50,000 voters, and the Seimas must consider it'),
+    'ITA': dict(iart='Article 71', inin=V + '50,000 voters'),
+    'URY': dict(iart='Article 79', inin=V + 'a quarter of all registered voters'),
+    'LVA': dict(iart='Article 78', inin=V + 'a tenth of the electorate; if the Saeima does not adopt it unchanged, it goes to a vote of the people'),
+    'SVN': dict(iart='Article 88', inin=V + '5,000 voters'),
+    'MKD': dict(iart='Article 71', inin=V + '10,000 voters'),
+    'AZE': dict(iart='Article 96', inin=V + '40,000 voters'),
+    'MNE': dict(iart='Article 93', inin=V + '6,000 voters, through a member of Parliament they authorise'),
+    'UZB': dict(iart='Article 98', inin=V + '100,000 voters'),
+    'LIE': dict(iart='Article 64', inin=V + '1,000 voters, or resolutions of three communes'),
+    'SRB': dict(iart='Article 107', inin=V + '30,000 voters'),
+    'ARG': dict(iart='Article 39', inin='the signatures the law requires, which may not exceed 3% of the national voter register and must come from across the provinces; Congress must deal with it within twelve months'),
+    'PER': dict(iart='Article 107', inin='the number of signatures set by law'),
+    'VEN': dict(iart='Article 204', inin=V + '0.1% of registered voters'),
+    'PRY': dict(iart='Article 123', inin='the number of signatures set by law'),
+    'ECU': dict(iart='Article 103', inin='the backing of 0.25% of registered voters; the Assembly must deal with it within 180 days, or it takes effect'),
+    'COL': dict(iart='Article 155', inin=V + '5% of the electoral roll'),
+    'HND': dict(iart='Article 213', inin=V + '3,000 citizens'),
+    'DOM': dict(iart='Article 97', inin=V + '2% of registered voters'),
+    'CRI': dict(iart='Article 123', inin=V + '5% of registered voters, except on tax, budget, loan or administrative matters'),
+    'NIC': dict(iart='Article 140', inin=V + '5,000 citizens, except for organic, tax or international laws and amnesties'),
+    'MAR': dict(iart='Article 14', inin='the number of signatures set by organic law'),
+    'XKS': dict(iart='Article 79', inin=V + '10,000 citizens'),
+    # a route of a different kind: one sentence of its own
+    'CHE': dict(iart='Article 139', itext='100,000 voters can propose a change to the federal constitution, which then goes to a vote of the people and the cantons; there is no citizens\' initiative for an ordinary federal law (Article 139).'),
+    'KEN': dict(iart='Article 257', itext='One million registered voters can also propose an amendment to the constitution, which then goes to the county assemblies and to Parliament (Article 257).'),
+    'PLW': dict(iart='Article XIII, Section 3', itext='Citizens can make or repeal a national law themselves, except spending laws: a petition signed by 10% of registered voters puts it to the voters at the next general election, and the President cannot veto the result (Article XIII, Section 3).'),
+    'PHL': dict(iart='Article VI, Section 32', itext='Citizens can propose and pass a national law themselves: a petition signed by 10% of registered voters, with at least 3% in every legislative district, puts it to a vote of the people (Article VI, Section 32).'),
+}
+NOT36 = {
+    'UKR': 'Art 72 lets three million voters call a referendum; Art 93 gives the right to propose laws to the President, deputies, the Cabinet and the National Bank only.',
+    'UGA': 'Art 255 lets citizens demand a referendum, which is not a proposal to Parliament.',
+    'PAN': 'The clause covers municipal councils only; no national citizens\' initiative.',
+    'TWN': 'Art 17 names initiative as a right, and the clause tagged is about county matters. Nationally, citizens propose referendums under the Referendum Act, not bills to the Legislative Yuan.',
+}
+for k, v in INI36.items():
+    R.setdefault(k, {}).update(dict(v, ini=True))
+for k, n in NOT36.items():
+    e = R.setdefault(k, {}); e['ini'] = False
+    e['note'] = (e['note'] + ' ' if e.get('note') else '') + n
+
+# ---------------------------------------------------------------- round thirty-six: the screen over parliamentary and other classes
+# Countries with no veto recorded, read from the full constitution text rather than the tagged clauses.
+VETO36 = {
+    'GRC': dict(vart='Article 42', ovr='a majority of all members'),
+    'SVK': dict(vart='Article 87', ovr='a majority of all members', note='Art 84(3) sets the majority; Art 102(1)(o) gives the return.'),
+    'RUS': dict(vart='Article 107', ovr='a two-thirds vote of all members of both the State Duma and the Council of the Federation'),
+    'GEO': dict(vart='Article 46', ovr='a majority of all members (two thirds for some organic laws)', note='Parliament first votes on the President\'s remarks; the original text needs a majority of all members.'),
+    'MDA': dict(vart='Article 93', ovr=SAME, note='Returned once; if Parliament keeps its decision the President must promulgate.'),
+    'NPL': dict(vart='Article 113', ovr=SAME, note='Not for finance bills; once both houses pass it again the President must certify it within 15 days.'),
+    'XKS': dict(vart='Article 80', ovr='a majority of all deputies', note='Returned once per law.'),
+    'JOR': dict(vart='Article 93', ovr='a two-thirds vote of all members of each chamber (without it, not until the next ordinary session)'),
+    'GUY': dict(vart='Article 170', ovr='a two-thirds vote of all elected members within six months, after which the President must sign it within ninety days'),
+    'MWI': dict(vart='Section 73', ovr='a majority of the National Assembly, no sooner than 21 days and no later than three months after it was returned', note='The Constitute 2017 text says "a majority"; earlier texts said two thirds.'),
+    'BWA': dict(vart='Section 87', vtext='The President can withhold assent from a bill (a veto); if the National Assembly resolves within six months to present it again, the President must sign it within 21 days or dissolve Parliament (Section 87).'),
+    'LIE': dict(vart='Article 65', vtext='Every law needs the Prince Regnant\'s sanction (Article 9). A law he has not sanctioned within six months counts as refused, and no vote can overturn that (Article 65).'),
+    'MCO': dict(vart='Article 66', vtext='Every law needs the Prince\'s sanction to take effect (Article 66), and the constitution sets no vote that overturns a refusal.'),
+    'ZAF': dict(vart='Section 79', vtext='The President can send a bill back to the National Assembly only over doubts that it is constitutional; if those doubts are not met, the President must sign it or refer it to the Constitutional Court (Section 79).'),
+}
+NOVETO36 = {
+    'ARM': 'Art 129: the President signs within 21 days or applies to the Constitutional Court. Art 139 returns apply to appointments, not laws.',
+    'AUT': 'The Federal President certifies that a law was passed constitutionally (Art 47); no return for reconsideration.',
+    'HRV': 'Art 89: the President must promulgate within eight days and may ask the Constitutional Court to review the law; no return.',
+    'DEU': 'Art 82: the Federal President certifies and signs; the refusal power is limited to constitutional defects and is not a veto.',
+    'BRB': 'The President acts on Cabinet advice and the constitution sets no procedure after assent is withheld.',
+}
+for k, v in VETO36.items():
+    e = R.setdefault(k, {})
+    n = v.pop('note', None)
+    e.update(dict(v, veto=True))
+    if n: e['note'] = (e['note'] + ' ' if e.get('note') else '') + n
+for k, n in NOVETO36.items():
+    e = R.setdefault(k, {}); e['veto'] = False
+    e['note'] = (e['note'] + ' ' if e.get('note') else '') + n
