@@ -86,11 +86,11 @@ button.chip:hover{border-color:rgba(47,106,69,.5);color:var(--ink)}
 /* the answer: a box over the middle of the map */
 #modal{position:fixed;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:min(84vh,calc(100vh - 96px));display:none;flex-direction:column;background:var(--panel)}
 #modal.on{display:flex}
-#modal.min{top:66px;transform:translateX(-50%);width:min(520px,94vw)}
-#modal.min #mbody,#modal.min #mpicks{display:none}
+#modal.min{display:none}
+@media (min-width:1000px){#modal{left:auto;right:18px;top:66px;transform:none;width:min(600px,46vw);max-height:calc(100vh - 136px)}}
 #mtop{padding:15px 20px 13px;border-bottom:1px solid var(--line);border-top:3px solid var(--accent);flex:none;position:relative}
 #modal.min #mtop{border-bottom:0;padding:10px 14px}
-#mtitle{font-family:'Marcellus',Georgia,serif;font-size:21px;line-height:1.22;padding-right:200px}
+#mtitle{font-family:'Marcellus',Georgia,serif;font-size:21px;line-height:1.22;margin-top:34px}
 #modal.min #mtitle{font-size:15px;padding-right:210px}
 #mnav{position:absolute;top:12px;right:14px;display:flex;gap:4px}
 #modal.min #mnav{top:7px}
@@ -127,7 +127,8 @@ button.chip:hover{border-color:rgba(47,106,69,.5);color:var(--ink)}
 .case{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:3px;background:var(--panel2);padding:7px 10px;margin-bottom:5px;cursor:pointer}
 .case:hover{border-color:rgba(47,106,69,.5);background:rgba(74,124,89,.1)}
 .case b{font-weight:500}
-.onmap{margin-top:4px;border:1px solid var(--line);background:none;border-radius:3px;padding:5px 11px;cursor:pointer;color:var(--accent-hi);font-size:12.5px}
+.exh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px} .exh h4{margin:0!important}
+.onmap{border:1px solid var(--line);background:none;border-radius:3px;padding:5px 11px;cursor:pointer;color:var(--accent-hi);font-size:12.5px}
 .onmap:hover{background:rgba(74,124,89,.14)}
 .rec{border-top:1px solid var(--line);padding:8px 0}
 details.dom{border-top:1px solid var(--line)} details.dom:last-of-type{border-bottom:1px solid var(--line)}
@@ -145,6 +146,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 #card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #card .nav{display:flex;gap:4px;align-items:center;font-size:11.5px;color:var(--dim);white-space:nowrap}
 #card .nav button{height:26px;min-width:26px;border-radius:3px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer;font-size:15px;line-height:1;padding:0 6px}
+#card .nav button.txt{font-size:12px;padding:0 9px;color:var(--accent-hi)}
 #card .nav button:hover:not(:disabled){color:var(--ink)} #card .nav button:disabled{opacity:.3;cursor:default}
 #card .src{display:block;margin-top:8px;font-size:12.5px}
 
@@ -167,7 +169,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
   #toprow{right:8px;top:6px;height:30px} #toprow #habout{display:none}
   #start{padding:18px 16px 16px;max-height:80vh} h2{font-size:20px}
   #modal{max-height:calc(100vh - 100px);top:calc(50% + 14px)} #modal.min{top:44px}
-  #mtitle{font-size:18px;padding-right:0;margin-top:34px} #mbody{padding:12px 14px 18px} #mtop{padding:12px 14px 10px}
+  #mtitle{font-size:18px;margin-top:34px} #mbody{padding:12px 14px 18px} #mtop{padding:12px 14px 10px}
   #modal.min #mtitle{padding-right:0;margin-top:30px}
   #picks{flex-wrap:wrap} #picks select{flex:1 1 30%}
   #card{bottom:76px;max-height:50vh}
@@ -191,7 +193,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
   <h2>What are you seeing?</h2>
   <p class="lede">Why a company, government, official or other powerful group is doing something. Get every documented possibility, from everyday to illegal to unproven, each tied to a real past case on the map.</p>
   <form id="srow" autocomplete="off">
-    <input id="q" type="text" spellcheck="false" aria-label="Describe what you see" placeholder="Why is a big company buying houses near me?">
+    <input id="q" type="text" spellcheck="false" aria-label="Describe what you see" placeholder="Why did a city council approve a project residents opposed?">
     <button id="go" type="submit">Search</button>
   </form>
   <p class="tip" id="stip">Describe the kind of thing being done, in plain words: <i>company buying up houses</i>, <i>city closing a library</i>. Leave out the names of companies and people. The search matches kinds of situations, not names or news.</p>
@@ -203,6 +205,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
   <div id="mtop">
     <div id="mnav">
       <button type="button" id="mshow" class="txt"></button>
+      <button type="button" id="mall" class="txt" title="Back to the list of all questions">All questions</button>
       <button type="button" id="mprev" title="Back" aria-label="Back">&lsaquo;</button>
       <button type="button" id="mnext" title="Forward" aria-label="Forward">&rsaquo;</button>
       <button type="button" id="mclose" title="Close and start a new search" aria-label="Close">&times;</button>
@@ -225,6 +228,7 @@ details.dom li button{background:none;border:0;padding:0;cursor:pointer;color:va
 <div id="mapctl">
   <button type="button" id="zfit" class="txt" title="Show every case for this answer">Cases</button>
   <button type="button" id="zworld" class="txt" title="Show the whole world">Whole world</button>
+  <button type="button" id="znames" class="txt" title="Show or hide place names on the map">Hide place names</button>
   <button type="button" id="zproj" class="txt" title="Switch between the globe and the flat map">Flat map</button>
   <button type="button" id="zin" title="Zoom in" aria-label="Zoom in">+</button>
   <button type="button" id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
@@ -265,15 +269,29 @@ function setPicks() {}
 
 /* ---------- map ---------- */
 var map = null, mapReady = false, markers = [], DARK = { night: 1, hell: 1, satellite: 1 };
-var BM = CulpritsBasemaps.create("map", { initial: "atlas", projection: "globe", center: WORLD.center, zoom: WORLD.zoom, plate: "atlas-plate-why-search.webp?v=1",
+var BM = CulpritsBasemaps.create("map", { initial: "satellite", projection: "globe", center: WORLD.center, zoom: WORLD.zoom, plate: "atlas-plate-why-search.webp?v=1",
   onApply: function (k) {
     var rs = document.documentElement.style, dark = !!DARK[k];
     rs.setProperty("--ring", dark ? "#efe9dd" : "#14110e"); rs.setProperty("--flow", dark ? "#e9e1d0" : "#3a332b");
-    paintFlows(); liftFlows();
+    paintFlows(); liftFlows(); if (!NAMES) hideNames();
   },
   onReady: function () { ensureFlowLayers(); sky(); } });
 map = BM.maplibre;
 map.on("style.load", function () { ensureFlowLayers(); sky(); });
+/* place names can be switched off: every text layer of the basemap, and the picture-of-names layer */
+var NAMES = true;
+function hideNames() { try { map.getStyle().layers.forEach(function (l) { if (l.type === "symbol" || l.id === "labels" || l.id === "outline-places-dot") map.setLayoutProperty(l.id, "visibility", "none"); }); } catch (e) {} }
+function setNames(on) {
+  NAMES = on; $("znames").textContent = on ? "Hide place names" : "Show place names";
+  if (on) { BM.set(BM.current()); ["outline-places-dot", "outline-places-name"].forEach(function (id) { try { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible"); } catch (e) {} }); }
+  else hideNames();
+}
+$("znames").onclick = function () { setNames(!NAMES); };
+/* the answer box sits on the right of a wide screen, so the map is centred in the space left of it */
+function boxPad() {
+  var m = $("modal"), on = m.classList.contains("on") && !m.classList.contains("min") && innerWidth >= 1000;
+  return { top: 0, bottom: 0, left: 0, right: on ? Math.round(m.getBoundingClientRect().width + 30) : 0 };
+}
 /* stars: MapLibre paints the space round a globe with the style's sky, and the page behind the map shows past the edge of the flat map */
 function sky() {
   try { map.setSky({ "sky-color": "#05070c", "sky-horizon-blend": 0.2, "horizon-color": "#0a0f14", "horizon-fog-blend": 0.5, "fog-color": "#0a0f14", "fog-ground-blend": 0.7,
@@ -305,16 +323,16 @@ $("zproj").onclick = function () { setFlat(!FLAT); };
 map.on("click", function (e) {
   if (!cur || !cur.id) return;
   try { if (mapReady && map.queryRenderedFeatures(e.point, { layers: ["ws-flows-hit"] }).length) return; } catch (x) {}
-  if (cur.type === "map") { if (!cur.reason && !cur.k) return; cur.reason = null; cur.k = null; $("card").style.display = "none"; }
+  if (cur.type === "map") { if (!cur.reason && !cur.k) return; cur.reason = null; cur.k = null; mapHint(cur, BYID[cur.id]); }
   else showAll = true;
   highlight();
 });
 map.on("error", function () {});
-$("base").value = "atlas";
+$("base").value = "satellite";
 $("base").addEventListener("change", function () { BM.set(this.value); });
 $("zin").onclick = function () { map.zoomIn({ duration: 300 }); };
 $("zout").onclick = function () { map.zoomOut({ duration: 300 }); };
-$("zworld").onclick = function () { map.easeTo({ center: WORLD.center, zoom: WORLD.zoom, duration: 800 }); };
+$("zworld").onclick = function () { map.easeTo({ center: WORLD.center, zoom: WORLD.zoom, padding: boxPad(), duration: 800 }); };
 $("zfit").onclick = function () { fit(cur && cur.reason ? CASES.filter(function (x) { return x.r.id === cur.reason; }) : CASES); };
 
 function flowColor() { return getComputedStyle(document.documentElement).getPropertyValue("--flow").trim() || "#3a332b"; }
@@ -402,8 +420,8 @@ function fit(list) {
   if (!pts.length) return;
   var w = 180, e = -180, s = 90, n = -90;
   pts.forEach(function (p) { w = Math.min(w, p[0]); e = Math.max(e, p[0]); s = Math.min(s, p[1]); n = Math.max(n, p[1]); });
-  var small = window.innerWidth < 760, pad = { top: small ? 90 : 120, bottom: small ? 60 : 80, left: small ? 30 : 70, right: small ? 30 : 70 };
-  if (e - w < 0.5 && n - s < 0.5) map.flyTo({ center: [(w + e) / 2, (s + n) / 2], zoom: 5, duration: 900 });
+  var small = window.innerWidth < 760, bp = boxPad(), pad = { top: small ? 90 : 120, bottom: small ? 60 : 80, left: small ? 30 : 70, right: (small ? 30 : 70) + bp.right };
+  if (e - w < 0.5 && n - s < 0.5) map.flyTo({ center: [(w + e) / 2, (s + n) / 2], zoom: 5, padding: bp, duration: 900 });
   else map.fitBounds([[w, Math.max(-75, s)], [e, Math.min(80, n)]], { padding: pad, maxZoom: 6, duration: 900 });
 }
 
@@ -417,6 +435,7 @@ function navState() { $("mprev").disabled = hi <= 0; $("mnext").disabled = hi >=
 $("mprev").onclick = function () { navGo(-1); };
 $("mnext").onclick = function () { navGo(1); };
 $("mclose").onclick = function () { go({ type: "start" }); };
+$("mall").onclick = function () { go({ type: "browse" }); };
 $("sopen").onclick = function () { go({ type: "start" }); $("q").focus(); };
 $("habout").onclick = function () { $("about").classList.toggle("on"); };
 $("aclose").onclick = function () { $("about").classList.remove("on"); };
@@ -445,6 +464,8 @@ function render(v, keepScroll) {
   $("legend").style.display = sit ? "block" : "none";
   $("zfit").style.display = sit ? "" : "none";
   drawSit(sit);
+  if (!isStart && v.type !== "map" && v.type !== "browse") map.easeTo({ padding: boxPad(), duration: 400 });
+  $("mall").style.display = v.type === "browse" ? "none" : "";
   if (isStart) return renderStart();
   if (v.type === "browse") return renderBrowse();
   $("legend").innerHTML = [1, 2, 3, 4, 5].map(function (b) { return '<div><span class="dot c' + b + '">' + b + '</span><span class="n">' + esc(BANDS[b].name) + "</span></div>"; }).join("") + (FLOWS.length ? '<div><span class="fl"></span><span class="n">Flow named in a source</span></div>' : "");
@@ -457,7 +478,7 @@ function render(v, keepScroll) {
 function renderStart() {
   highlight();
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  map.easeTo({ center: WORLD.center, zoom: WORLD.zoom, duration: 700 });
+  map.easeTo({ center: WORLD.center, zoom: WORLD.zoom, padding: boxPad(), duration: 700 });
   listHits();
 }
 function listHits() {
@@ -503,6 +524,7 @@ function renderBrowse() {
   $("bq").value = cur.bq || "";
   $("bq").addEventListener("input", function () { cur.bq = $("bq").value; draw(); });
   draw(); $("mbody").scrollTop = cur.scroll || 0; highlight();
+  map.easeTo({ padding: boxPad(), duration: 500 });
 }
 function ctxBits() { var k = ctx, bits = []; if (k.country) bits.push(cname(k.country)); if (k.level) bits.push(LEVEL_LABEL[k.level]); if (k.branch) bits.push(BRANCH_LABEL[k.branch].replace(/ \(.*/, "")); return bits; }
 function listRow(x) {
@@ -543,19 +565,16 @@ function renderReason(v, s, keepScroll) {
   else if ((r.legality_by_country || []).length) h += '<p class="small dim">The law differs by country. ' + r.legality_by_country.map(function (l) { return "<b>" + esc(cname(l.country)) + "</b>: " + esc(l.status) + ' (<a href="' + esc(l.source_url) + '" target="_blank" rel="noopener">source</a>)'; }).join("; ") + ".</p>";
   h += '<p class="dim">' + esc(r.how_it_works) + "</p>";
   if (r.band > 1) {
-    var tally = function (key, label, skip) { var n = {}, o = []; r.cases.forEach(function (c) { var v = c[key]; if (v && v !== skip) { if (!n[v]) o.push(v); n[v] = (n[v] || 0) + 1; } }); o.sort(function (a, b) { return n[b] - n[a]; }); return o.map(label); };
-    var wc = tally("country", cname), wl = tally("level", function (x) { return LEVEL_LABEL[x] || x; }, "not government"), wb = tally("branch", function (x) { return (BRANCH_LABEL[x] || x).replace(/ \(.*/, ""); }, "not government");
-    h += "<h4>Where it is documented</h4><ul>" + (wc.length ? "<li><b>Countries:</b> " + esc(wc.join(", ")) + "</li>" : "") + (wl.length ? "<li><b>Levels of government:</b> " + esc(wl.join(", ")) + "</li>" : "") + (wb.length ? "<li><b>Branches involved:</b> " + esc(wb.join(", ")) + "</li>" : "") + "</ul>" +
-      '<p class="small dim">Drawn from the examples on file below, most frequent first. It can happen elsewhere too.</p>';
+    var n = {}, wc = []; r.cases.forEach(function (c) { if (!n[c.country]) wc.push(c.country); n[c.country] = (n[c.country] || 0) + 1; }); wc.sort(function (a, b) { return n[b] - n[a]; });
+    if (wc.length) h += "<h4>Where it is documented</h4><p>" + esc(wc.map(cname).join(", ")) + '.</p><p class="small dim">Countries in the examples on file below, most frequent first. It can happen elsewhere too.</p>';
   }
   h += "<h4>Signs that point toward it</h4><ul>" + r.signs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   if (r.rules_out && r.rules_out.length) h += "<h4>What would confirm it or rule it out</h4><ul>" + r.rules_out.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   var cases = r.cases.map(function (c, i) { return { c: c, k: r.id + "/" + i, x: rank(c) }; }).sort(function (a, z) { return z.x - a.x; });
-  h += "<h4>Examples</h4>";
+  h += '<div class="exh"><h4>Examples</h4><button type="button" class="onmap" data-m="' + r.id + '">See these examples on the map</button></div>';
   if (bits.length) h += '<p class="small dim">Examples matching ' + esc(bits.join(", ")) + " are listed first.</p>";
   h += cases.map(function (y) {
-    return '<button type="button" class="case" data-k="' + y.k + '"><b>' + esc(y.c.name) + "</b>" + (k.country && y.c.country === k.country ? '<span class="tag">your country</span>' : "") + '<br><span class="small dim">' + esc(where(y.c)) + "</span></button>"; }).join("") +
-    '<button type="button" class="onmap" data-m="' + r.id + '">See these examples on the map</button></div>';
+    return '<button type="button" class="case" data-k="' + y.k + '"><b>' + esc(y.c.name) + "</b>" + (k.country && y.c.country === k.country ? '<span class="tag">your country</span>' : "") + '<br><span class="small dim">' + esc(where(y.c)) + "</span></button>"; }).join("") + "</div>";
   h += '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">' + (at > 0 ? '<button type="button" class="linkbtn" data-r="' + sorted[at - 1].id + '">&lsaquo; ' + esc(sorted[at - 1].short) + "</button>" : "<span></span>") +
     (at < sorted.length - 1 ? '<button type="button" class="linkbtn" style="text-align:right" data-r="' + sorted[at + 1].id + '">' + esc(sorted[at + 1].short) + " &rsaquo;</button>" : "<span></span>") + "</div>";
   var top = keepScroll ? $("mbody").scrollTop : (v.scroll || 0);
@@ -567,12 +586,18 @@ function renderReason(v, s, keepScroll) {
   highlight();
   if (!keepScroll && v.scroll == null) setTimeout(function () { fit(CASES.filter(function (x) { return x.r.id === r.id; })); }, 120);
 }
+function backToAnswer() { var v = cur, b = (v && v.back) || { type: "sit", id: v.id, reason: null }; go({ type: b.type, id: b.id, reason: b.reason, scroll: b.scroll || 0 }); }
+function mapHint(v, s) {
+  var r = v.reason ? s.reasons.filter(function (x) { return x.id === v.reason; })[0] : null;
+  $("card").innerHTML = '<div class="row"><div class="nav"><button type="button" id="cback" class="txt">&lsaquo; Back to the answer</button></div></div>' +
+    "<h3>" + esc(qt(s)) + "</h3><p class='small dim'>" + (r ? "The highlighted icons are the examples for: " + esc(r.short) + ". " : "") + "Click a numbered icon to read that example.</p>";
+  $("card").style.display = "block"; $("cback").onclick = backToAnswer;
+}
 function renderMap(v, s) {
-  $("mshow").style.display = ""; $("mshow").textContent = "Open answer"; $("mshow").title = "Reopen the answer where you left off";
-  $("mshow").onclick = function () { var b = v.back || { type: "sit", id: s.id, reason: null }; go({ type: b.type, id: b.id, reason: b.reason, scroll: b.scroll || 0 }); };
+  map.easeTo({ padding: boxPad(), duration: 300 });
   highlight();
   if (v.k) showCase(v.k);
-  else setTimeout(function () { fit(v.reason ? CASES.filter(function (x) { return x.r.id === v.reason; }) : CASES); }, 80);
+  else { mapHint(v, s); setTimeout(function () { fit(v.reason ? CASES.filter(function (x) { return x.r.id === v.reason; }) : CASES); }, 80); }
 }
 /* a marker or a flow line was clicked */
 function pickCase(k) {
@@ -584,8 +609,9 @@ function flowLine(f) { return "<li><b>" + esc(f.amount) + "</b> (" + esc(f.what_
 function showCase(k) {
   var x = CASES.filter(function (y) { return y.k === k; })[0]; if (!x) return;
   var c = x.c, sib = CASES.filter(function (y) { return y.r.id === x.r.id; }), at = sib.indexOf(x);
-  var h = '<div class="row"><div class="small dim" style="display:flex;gap:7px;align-items:center"><span class="dot c' + x.r.band + '">' + x.r.band + "</span><span>" + esc(x.r.short) + "</span></div>" +
-    '<div class="nav"><button type="button" id="cprev" aria-label="Previous case"' + (at ? "" : " disabled") + ">&lsaquo;</button><span>" + (at + 1) + " of " + sib.length + '</span><button type="button" id="cnext" aria-label="Next case"' + (at < sib.length - 1 ? "" : " disabled") + '>&rsaquo;</button><button type="button" id="cclose" aria-label="Close">&times;</button></div></div>' +
+  var h = '<div class="row"><div class="nav"><button type="button" id="cback" class="txt">&lsaquo; Back to the answer</button></div>' +
+    '<div class="nav"><button type="button" id="cprev" class="txt" title="Previous example"' + (at ? "" : " disabled") + ">Previous</button><span>Example " + (at + 1) + " of " + sib.length + '</span><button type="button" id="cnext" class="txt" title="Next example"' + (at < sib.length - 1 ? "" : " disabled") + '>Next</button></div></div>' +
+    '<div class="small dim" style="display:flex;gap:7px;align-items:center;margin-top:8px"><span class="dot c' + x.r.band + '">' + x.r.band + "</span><span>" + esc(x.r.short) + "</span></div>" +
     "<h3>" + esc(c.name) + "</h3><div class='small dim'>" + esc(where(c)) + "</div>" +
     "<p>" + esc(c.what_happened) + "</p><p><b>Outcome:</b> " + esc(c.outcome) + "</p>";
   if (c.flows && c.flows.length) h += "<p class='small'><b>What moved, as the source gives it</b></p><ul class='small' style='padding-left:18px'>" + c.flows.map(flowLine).join("") + "</ul>";
@@ -593,7 +619,7 @@ function showCase(k) {
   $("card").innerHTML = h; $("card").style.display = "block"; $("card").scrollTop = 0;
   $("cprev").onclick = function () { pickCase(sib[at - 1].k); };
   $("cnext").onclick = function () { pickCase(sib[at + 1].k); };
-  $("cclose").onclick = function () { if (cur) cur.k = null; $("card").style.display = "none"; highlight(); };
+  $("cback").onclick = backToAnswer;
   var z = Math.max(map.getZoom(), c.place_precision === "country" ? 3 : 4.2);
   map.easeTo({ center: [c.lon, c.lat], zoom: Math.min(z, 7), offset: [0, -Math.round(window.innerHeight * 0.2)], duration: 700 });
 }
@@ -605,7 +631,7 @@ $("q").addEventListener("input", function () { clearTimeout(timer); timer = setT
 document.addEventListener("keydown", function (e) {
   if (e.key !== "Escape") return;
   if ($("about").classList.contains("on")) $("about").classList.remove("on");
-  else if (cur && cur.type === "map" && cur.k) $("cclose").click();
+  else if (cur && cur.type === "map") backToAnswer();
   else if (cur && cur.type !== "start") go({ type: "start" });
 });
 window.addEventListener("hashchange", function () { var m = /^#s=([A-Z]\d{3})$/.exec(location.hash); if (m && BYID[m[1]] && !(cur && cur.id === m[1])) go({ type: "sit", id: m[1], reason: null }); });
