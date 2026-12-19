@@ -93,12 +93,11 @@ def place_key(s):
     return "".join(w for w in re.split(r"[^\w]+", s) if w and w not in STOP)
 
 def org_of(name):
-    m = RX_PAREN.search(name)
-    if m and "," in m.group(1): return m.group(1).split(",")[-1].strip()
-    m = RX_ORG.match(name)
-    if m: return m.group(1).strip()
-    m = RX_PAREN.search(name)
-    return m.group(1).strip() if m else ""
+    # the stricter rule of round thirty-nine: a list of portfolios after a
+    # comma is not a body ("Minister of Communications, Innovation, &
+    # Digital Economy" used to give "Innovation, & Digital Economy")
+    import tidy_holders as TH
+    return TH.org_of(name)
 
 def dumps(x): return json.dumps(x, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
@@ -335,6 +334,21 @@ def main():
                                    "url": RNE_PAGE, "lic": "Licence Ouverte 2.0", "h": n_rne})
         except Exception as e:
             print("RNE skipped:", e, flush=True)
+
+    # round thirty-nine: drop posts that are not part of the government
+    # (missions abroad, armed forces, police, intelligence, central banks,
+    # companies), merge the same post written twice, and move a town's
+    # mayor filed under the whole country to the town (tools/tidy_holders.py)
+    import tidy_holders as TH
+    tcount = {}
+    for cq in set(nat) | set(area):
+        stay, move = TH.relocate(TH.tidy(nat.get(cq, []), tcount), cq, tcount)
+        nat[cq] = stay
+        for k, r in move: area[cq][k].append(r)
+        for k in list(area.get(cq, {})):
+            area[cq][k] = TH.tidy(area[cq][k], tcount)
+            if not area[cq][k]: del area[cq][k]
+    print("tidied:", sorted(tcount.items(), key=lambda x: -x[1]), flush=True)
 
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)

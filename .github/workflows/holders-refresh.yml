@@ -12,6 +12,7 @@ on:
   push:
     paths:
       - "tools/build_holders.py"
+      - "tools/tidy_holders.py"
       - ".github/workflows/holders-refresh.yml"
 
 permissions:

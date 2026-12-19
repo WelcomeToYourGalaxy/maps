@@ -10983,22 +10983,57 @@ function govHolders(T, add, link, top, pre, alias, posts, lv){
   const whose={}, rest=[];
   posts.forEach(p=>{ const k=where(p); if(!k){ rest.push(p); return; }
     put(k,p); p.h.forEach(x=>{ if(!whose[x[1]]) whose[x[1]]=k; }); });
+  /* A post with no box of its own goes in the group of its kind —
+     Departments, Head of Government, Members, Agencies — classified by
+     the same rules as every office on the map (classifyOffice), so the
+     chart has one set of groups rather than a second, catch-all one.
+     There used to be a group per branch called "Posts named in public
+     records", and it filled up with whatever the title-matching could
+     not place: ministries cut at a comma, embassies, army commands,
+     hospital directors. A post whose body, or title where it names no
+     body, the map cannot place is left off, as an office with such a
+     title is (round thirty-nine) — staff filed only under a ministry's
+     initials ("MOH") go that way;
+     the head of state or government is always kept. Missions abroad,
+     police and religious posts are left off as well: tools/tidy_holders.py
+     drops most of them from the files, and this catches the rest. */
   rest.forEach((p,j)=>{
     const ks=new Set(p.h.map(x=>whose[x[1]]));
     if(ks.size===1 && !ks.has(undefined)){ put([...ks][0],p); return; }
-    const br=GOV_BR[p.b] ? p.b : 'exe', bk=pre+'B:'+br;
-    if(!T[bk]){ add(bk,{t:'branch', br:br, l:(GOV_BR[br]||GOV_BR.other).nm, sub:(GOV_BR[br]||GOV_BR.other).sub, lv:lv}); link(top,bk); }
-    const gk=pre+'P:'+br;
-    if(!T[gk]){ add(gk,{t:'group', br:br, l:'Posts named in public records', s:-30, lv:lv}); link(bk,gk); }
+    /* Classified by the body where the title names one ("Chairman,
+       Central Provident Fund Board" is an agency, not a presiding
+       officer), otherwise by the title. A head of state or government
+       is always kept; one the source also marks as a minister stays a
+       minister. */
+    const r=classifyOffice(p.o || p.l, []);
+    let kd=r.br+'/'+r.k;
+    if(p.hd && kd!=='exec/minister') kd='exec/head';
+    if(kd==='other/other' || kd==='exec/envoy' || kd==='ag/police' || kd==='exec/religious') return;
+    const kk=govKindGroup(T, add, link, top, pre, kd, lv), br=T[kk].br;
     if(p.o){
-      const ok=pre+'PO:'+br+':'+(holdKey(p.o)||p.o).slice(0,90);
-      if(!T[ok]){ add(ok,{t:'body', br:br, l:p.o, s:0, hp:1}); link(gk,ok); }
+      const ok=pre+'PO:'+kd+':'+(holdKey(p.o)||p.o).slice(0,90);
+      if(!T[ok]){ add(ok,{t:'body', br:br, l:p.o, s:0, hp:1, law:LAWKINDS.has(kd)}); link(kk,ok); }
       put(ok,p);
     } else {
-      const pk=pre+'PP:'+br+':'+j;
-      add(pk,{t:'body', br:br, l:p.l, s:(p.hd?40:0), hp:1}); link(gk,pk); put(pk,p);
+      const pk=pre+'PP:'+kd+':'+j;
+      add(pk,{t:'body', br:br, l:p.l, s:(p.hd?40:0), hp:1, law:LAWKINDS.has(kd)}); link(kk,pk); put(pk,p);
     }
   });
+}
+/* The group a kind of office or post hangs from, under its branch, made
+   once per level. Shared by govOffices and govHolders so an office and a
+   post of the same kind land in the same group, in the same order. */
+function govBranchOf(kd){ const b=kd.split('/')[0]; return b==='exec'||b==='ag' ? 'exe' : (b==='leg'||b==='jud' ? b : 'other'); }
+function govKindGroup(T, add, link, top, pre, kd, lv){
+  const br=govBranchOf(kd), bk=pre+'B:'+br;
+  if(!T[bk]){ add(bk,{t:'branch', br:br, l:(GOV_BR[br]||GOV_BR.other).nm, sub:(GOV_BR[br]||GOV_BR.other).sub, lv:lv}); link(top,bk); }
+  const kk=pre+'K:'+kd;
+  if(!T[kk]){
+    const order=[].concat((KINDORDER.leg||[]),(KINDORDER.exec||[]),(KINDORDER.jud||[]),(KINDORDER.ag||[]));
+    const j=order.indexOf(kd);
+    add(kk,{t:'group', br:br, l:(KINDLABEL[kd]||kd), kind:kd, lv:lv, s:-10-(j<0?99:j)}); link(bk,kk);
+  }
+  return kk;
 }
 /* the line under a box that has posts on it */
 function govHoldLine(n){
@@ -11215,16 +11250,17 @@ function govOffices(T, add, link, top, pre, alias, offs, lv){
   const kinds={};
   offs.forEach(o=>{
     if(alias[o.id]){ GOV_OFF[o.id]={k:alias[o.id], o:o}; return; }
+    /* An office whose title the map could not place used to get a branch
+       of its own, "Other offices". The panel never listed them, and the
+       chart is not the place for what the map cannot say anything about
+       (round thirty-nine). */
+    if(o.kind==='other/other') return;
     (kinds[o.kind]=kinds[o.kind]||[]).push(o);
   });
-  const brOf=k=>{ const b=k.split('/')[0]; return b==='exec'||b==='ag' ? 'exe' : (b==='leg'||b==='jud' ? b : 'other'); };
   const order=[].concat((KINDORDER.leg||[]),(KINDORDER.exec||[]),(KINDORDER.jud||[]),(KINDORDER.ag||[]));
   Object.keys(kinds).sort((x,y)=>{ const a=order.indexOf(x), c=order.indexOf(y); return (a<0?99:a)-(c<0?99:c); })
-  .forEach((kd,j)=>{
-    const br=brOf(kd), bk=pre+'B:'+br;
-    if(!T[bk]){ add(bk,{t:'branch', br:br, l:(GOV_BR[br]||GOV_BR.other).nm, sub:(GOV_BR[br]||GOV_BR.other).sub, lv:lv}); link(top,bk); }
-    const kk=pre+'K:'+kd;
-    if(!T[kk]){ add(kk,{t:'group', br:br, l:(KINDLABEL[kd]||kd), kind:kd, lv:lv, s:-10-j}); link(bk,kk); }
+  .forEach(kd=>{
+    const kk=govKindGroup(T, add, link, top, pre, kd, lv), br=T[kk].br;
     kinds[kd].forEach(o=>{
       const ok='O:'+o.id;
       if(T[ok]) return;
