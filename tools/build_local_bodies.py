@@ -2,12 +2,21 @@ import json
 def cp(cid, name, arts):
     return {'l': 'Constitution of %s, %s (Constitute Project translation)' % (name, arts),
             'u': 'https://www.constituteproject.org/constitution/%s?lang=en' % cid}
-def L(unit, cls, c, h=None, hs='', law=(), osm=False):
+def L(unit, cls, c, h=None, hs='', law=(), osm=False, inn=None, notin=None, notcls=None):
+    """One level's rule. Round forty-one: `inn` (written `in` in the JSON)
+    limits the rule to places inside one of these units, so a federal
+    country can state its rule state by state; `notin` leaves places inside
+    these units out; `notcls` leaves out a place that is also an instance of
+    one of these classes (a consolidated city-county is a county on
+    Wikidata, but its council is the city's)."""
     d={'unit':unit,'cls':cls,'c':{'en':c[0],'loc':c[1]}}
     if h: d['h']={'en':h[0],'loc':h[1]}
     if hs: d['hs']=hs
     d['law']=list(law)
     if osm: d['osm']=True
+    if inn: d['in']=list(inn)
+    if notin: d['notin']=list(notin)
+    if notcls: d['notcls']=list(notcls)
     return d
 CGCT='https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633'
 C={}
@@ -151,10 +160,11 @@ C['DOM']=[L('municipality of the Dominican Republic',['Q6005581'],('Council of a
 C['CRI']=[L('canton of Costa Rica',['Q953822'],('Municipal council','concejo municipal'),law=[cp('Costa_Rica_2020','Costa Rica','art. 169')],osm=True)]
 C['SLV']=[L('municipality of El Salvador',['Q3556889'],('Municipal council','concejo municipal'),('Mayor','alcalde'),'sits on the council, which is elected for three years',[cp('El_Salvador_2014','El Salvador','art. 202')],osm=True)]
 C['URY']=[L('department of Uruguay',['Q56059'],('Departmental board','junta departamental'),('Intendant','intendente'),'',[cp('Uruguay_2004','Uruguay','art. 262')])]
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'build_local_bodies_41.py'),encoding='utf-8').read())
 out={'about':'What the law itself says every local unit of a level has: its council and its head, with the article that requires them. '
      'Read by how_to_reach_them.html, which adds the council or the head to a place\u2019s page only where the record for that place has none. '
      'Built by hand in round forty from each constitution\u2019s own text (Constitute Project) and, where the constitution names no body, the national act. '
      'A field is left out where the cited text does not state it.',
-     'round':40,'c':{k:{'levels':v} for k,v in C.items()}}
+     'round':41,'c':{k:{'levels':v} for k,v in C.items()}}
 json.dump(out,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'local_bodies.json'),'w'),ensure_ascii=False,indent=1)
 print(len(C),'countries',sum(len(v) for v in C.values()),'levels')

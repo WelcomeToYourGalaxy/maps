@@ -4819,7 +4819,7 @@ function lawCountry(){
 async function loadLevelClasses(){
   await loadLocalLaw();
   const c=lawCountry(); if(!c) return;
-  const cls=[...new Set([].concat(...c.levels.map(l=>l.cls||[])))].filter(isQ);
+  const cls=[...new Set([].concat(...c.levels.map(l=>(l.cls||[]).concat(l.notcls||[]))))].filter(isQ);
   const qs=[...new Set(STACK.slice(1).map(st=>st.q).filter(q=>isQ(q) && !LEVELCLS[q]))];
   if(cls.length && qs.length){
     try{
@@ -4855,7 +4855,7 @@ function lawRuleFor(i){
   if(!c || !st || i===0) return null;
   if(st.q){
     const have=LEVELCLS[st.q]; if(!have || !have.size) return null;
-    return lawPick(c.levels.filter(l=>(l.cls||[]).some(x=>have.has(x))));
+    return lawPick(c.levels.filter(l=>(l.cls||[]).some(x=>have.has(x)) && !(l.notcls||[]).some(x=>have.has(x))));
   }
   /* a municipality found on OpenStreetMap with no Wikidata record: the
      country's municipal rule, if the place is the bottom of the chain */
