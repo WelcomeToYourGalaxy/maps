@@ -2,7 +2,7 @@
 
 Source for `drug_trade.html`, a story map of the illegal drug trade worldwide, told from the top down: the market as a whole, the world level, the national level, the business that crosses every level, the local level, and why the system lasts. It is built on the shared story-map engine (taken from `shadow_banks.html`, so it carries the read-aloud control, the reference library box, the place-names switch, the starfield and the hover glossary).
 
-- `story.py` — the six parts, 11 chapters and 36 slides; every slide that states a measured fact carries its source link in `src`. Figures about the case records and groups are written in from the data at build time.
+- `story.py` — the six parts, 11 chapters and 39 slides; every slide that states a measured fact carries its source link in `src`. Figures about the case records and groups are written in from the data at build time.
 - `common.py` — slide and chapter helpers, the places used for the camera, pins and lines, and the shared source links
 - `essays.py` — the reference library: 13 long essays, each with its sources and the chapters it draws on
 - `orgs.py` — the directory of bodies, each at its head-office city (criminal organisations at their home ground)
@@ -13,3 +13,5 @@ Source for `drug_trade.html`, a story map of the illegal drug trade worldwide, t
 Engine changes made in `build.py`: the ring layer becomes the small dots (groups) with a new thin-line layer (routes), shown on narrative slides and hidden on data slides; class maps can have four classes; world-scale slides without pins are framed like the data slides and carry no stray place label; the key, tooltip and country card are reworded; five record-status labels are added.
 
 Four records in the source dataset had lost a dollar figure (García Luna, Yarrington, MSC Gayane, Kaloti). `build.py` restores the first from the court judgment and rewords the other three without the figure; see `FIX`.
+
+Later additions: `engine_extra.py` (run by `build.py`) makes the dots and routes larger and outlined, and opens a card with the dataset's note when a dot or route is clicked; `engine_cards.js` holds those two card functions; country cards carry the dataset's country account. The national chapter maps each kind of law with its own dataset (death penalty, compulsory centres, decriminalisation from Release 2016, legal cannabis). The capture map (`/capture/`) has a Play the story button that opens this map over it.
