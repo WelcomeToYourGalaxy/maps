@@ -1,19 +1,20 @@
 # Globalization Case Map: handoff for a new chat
 
-Last updated: 19 Nov 2026 — **the owner narrowed the programme to the five OECD Watch rounds only.
-That job runs from its own handoff, `docs/HANDOFF_OECDW.md`. Read that one to run a round.** The last
-round of work on the map was 47, the extends desk round: the OECD Watch extend queue is now empty,
-and the matcher that built it was wrong 11 times in 28.
+Last updated: 22 Dec 2026 — **the OECD Watch register is worked, and that was the whole remaining
+programme.** Rounds 48 to 52 went through all 503 complaints (rounds 49-52 as two passes of twelve
+writers and twelve checkers each, 19-22 Dec). **There is no research queue left on this map.** The
+record of that work — the method, the tests, the precedent chain, the hosts and the three leads still
+open on unreachable documents — is in `docs/HANDOFF_OECDW.md`; read it before working any OECD Watch
+lead, but nothing now needs commissioning.
 
-**BEFORE COMMISSIONING ANYTHING, READ `docs/HANDOFF_OECDW.md`.** The remaining research work is the
-five wide rounds on the 389 unworked OECD Watch leads, and nothing else: **all five, or do not
-start.** No register is to be worked partway. That file carries the queue, the tests, the precedent
-chain, the round method, the costs and the defects to clear. The `SUPERSEDED` section below records
-what the 17 Nov programme covered and why it was narrowed.
+The map stands at **1,231 cases in 143 countries**, 29 patterns, 31 suspected patterns, 26.0 MB,
+`loan-condition cases matched 173 of 173`, zero page and zero console errors, 683 `documented`
+against 548 `contested`. OECD Watch complaints named in a case: **207 of 503**. Read off the rendered
+page after round 52.
 
-The map stands at **1,189 cases in 137 countries**, 29 patterns, 31 suspected patterns, 26.0 MB,
-`loan-condition cases matched 173 of 173`, zero page and zero console errors, 676 `documented`
-against 513 `contested`.
+What could still move the map is the registers the owner put out of scope on 19 Nov 2026 (the ICIJ
+possible-displacement rows, BankTrack, the BHRRC Chinese-company allegations); `ceiling.py` sizes
+them. They stay out of scope until the owner says otherwise.
 
 ## Round 47 — the extends desk round, merged, built and tested
 
