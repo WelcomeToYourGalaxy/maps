@@ -1,5 +1,12 @@
 # Handoff: finishing the OECD Watch register in five wide rounds
 
+> **Status, 22 December 2026: the register is worked.** Rounds 49 to 52 ran as two passes of
+> twelve writers and twelve checkers each, followed by second reviews of everything handed on. All
+> 503 complaints now carry a recorded outcome in `docs/leads_oecdwatch.json`: **207 are named in a
+> case**, the rest dropped with the test and the reason, and **3 left open**, each waiting on a named
+> document nobody could reach (see *Rounds 49 to 52* below). The work sits on branch
+> `oecdw-r49-52`; it reaches the live page only when the owner merges it to `main`.
+
 This file governs one job and nothing else: **turning the unworked OECD Watch complaints into
 cases on the Globalization Case Map, or dropping them, across five wide rounds.** The queue stood at
 389 when this file was written and stands at **387** since 20 Nov 2026, when two leads already named
@@ -607,6 +614,180 @@ unique and slug-shaped, all 143 named complaints resolving to a record, no non-s
 
 ---
 
+## Rounds 49 to 52, run 19 to 22 December 2026 as two passes
+
+**Why two passes and not four rounds.** The owner asked for the fewest rounds that keep the quality.
+A batch of 8 to 12 events per writer, one checker per writer and a collision check before the
+checkers are what carry the quality; the size of a "round" carries none. So rounds 49 and 50 ran as
+one pass of twelve batches, and rounds 51 and 52 as a second, which took the first pass's rulings
+into its brief (`docs/BRIEF51.md`). Items checkers handed on went to separate writers and checkers
+(the follow-ons, files `r49f_*` and `r51f_*`).
+
+### What came out
+
+| | Rounds 49-50 | Rounds 51-52 | Follow-ons | Total |
+| --- | --- | --- | --- | --- |
+| Leads | 151 | 148 | (re-reviewed) | 299 |
+| New cases on the map | 22 | 11 | +3, minus 2 cut | 34 net |
+| Leads linked to a case already on the map | 7 | 4 | +2 | 13 |
+| Cases cut by checkers or second reviewers | 2 | 1 | 2 | 5 |
+| Leads left open | 3 | 4 | 3 after review | **3** |
+
+Cases 1,197 to **1,231**; countries 136 to 143; OECD Watch complaints named in a case **143 to
+207 of 503**; documented 683, contested 548. Every figure here was read off the rendered page:
+zero page and console errors, `loan-condition cases matched 173 of 173`, and `coverage_chart.py
+--rendered` printed `every row matches the page`. **Correction to round 48's figures:** round 48
+reported 360 open leads after it; the true figure was 299, because it subtracted its conversions
+and not its 61 drops.
+
+The five cuts: Banco del Trabajo, Peru (dismissals only in the complainants' account); Marine
+Harvest, Chile (the 2005 diver death is not the complaint's event); Amazon's Québec closures (nothing
+beyond a lawful closure shown); **round 48's Jerusalem light rail case** (the land takings belong
+to a different line from CAF's contract); and McDonald's UK (no document ties the harassment to the
+restaurants McDonald's runs itself rather than its franchisees).
+
+### Conversion, per event and per lead, on genuinely new ground
+
+| | Per event | Per lead |
+| --- | --- | --- |
+| Round 48 | 15% | 15% |
+| Rounds 49-50 (harm outside rich countries) | 22% (24 of 108) | 17% (25 of 144) |
+| Rounds 51-52 (rich-country tiers, no harm flag) | 10% (12 of 115) | 10% (15 of 144) |
+
+`ceiling.py` now carries the measured yield (10-22%) and the 7 leads open when it was written (now
+3), not the assumed 30-60%.
+
+### The checkers
+
+About 190 corrections in the first pass and 145 in the second, almost all the family round 48
+named: **a claim reaching past the document cited for it** — a date credited to a document that
+does not carry it, an NGO's relay of an official finding written as the finding, a quote of exactly
+fifteen words, an invented head-office coordinate. Checkers also opened the documents behind drops,
+which writers often had not, and changed nine verdicts: four drops became links, one drop became
+unresolved, one unresolved lead became a drop, and three drops changed test.
+
+**Three decisions reversed on the evidence.** The seven Cesar coal complaints are about the
+1996-2006 paramilitary displacement around Drummond's and Prodeco's mines, not the 2010 resettlement
+already on the map; they became a case of their own
+(`cesar-coal-parcelaciones-paramilitary-displacement`), which passes test 3 because both companies
+operated beside the communities from 1988 and 1995 and the land was never returned. Santa Fe was
+taken off that card (Glencore arrived in 2004, after the sales). Round 48's Jerusalem case was cut.
+
+### New rulings, all written into BRIEF51
+
+The linking rule (a failing respondent's complaint goes on the case that already carries its
+operation), the operation's foreign owner counting even when the respondent fails, a privatised
+utility operator passing test 1, and about twenty named respondent classes and test-2 readings.
+Read BRIEF51's three class sections before working any lead.
+
+### Round 48's open items, all closed
+
+- **Xolobeni**: Wikipedia removed; the 56% stake, the 2015 attack, the 2018 judgment and the 2007
+  start re-sourced; both accounts of where Rhadebe was shot are on the card.
+- **Shell Dock Sud**: re-sourced to academic studies and the Nizkor report; the pin moved to the
+  position Argentina's ports office gives; Wikipedia removed.
+- **POSCO Merauke**: each concession size dated to its permit.
+- **Nitta Gelatin**: the Japanese parent's 2016 loan recorded in `lenders`; the KSIDC and SBI loans
+  are for other plants or unnamed assets, so they stay off.
+- **Xayaburi**: the Pöyry and Andritz complaints linked.
+- **Cesar**: see above.
+- **The `ap` definition**: BRIEF49 and BRIEF51 define it as approximate placement.
+- **Round 46's drops**: all already settled in round 48; none sat in the remaining queue.
+- **19 cases** named a complaint office in `cx` that was missing from `cp`; `fix_cp_from_cx.py`
+  adds them and is safe to rerun.
+- **The About panel** no longer says there is no harm register for foreign companies, or that most
+  cases rest on lenders' reports (three in five cite one; 63 rest on them alone). The coverage brief
+  no longer calls OECD Watch "not yet worked through".
+
+### The three open leads, and what would settle each
+
+- `forum-and-friends-of-the-earth-norway-vs-cermaq-asa`: Cermaq admits its Chilean farms were too
+  dense before the 2007 fish-disease crisis. Needs an outside record of harm to people or a named
+  ecosystem: Sernapesca outbreak records, inspections of the divers' deaths, or Mainstream Chile job
+  cuts in Cermaq's 2008-09 annual reports.
+- `uwua-fww-vs-united-water`: passes test 1 as a privatised utility operator (Suez-owned). Needs the
+  2014 consent decree or complaint in N.D. Ind. 2:14-cv-00193 (PACER), or EPA ICIS/ECHO or IDEM
+  records for permit IN0022977 showing discharges actually happened.
+- `mayor-of-docelles-et-al-vs-pm-kymmene`: UPM's Docelles mill closure. Needs the French contact
+  point's final statement of 24 Feb 2015 (`tresor.economie.gouv.fr/File/427414`), which reset or
+  returned 503 on every try.
+
+### Pipeline changes
+
+- `merge.py`: a new case's own `cx` sets `cs` on existing complaint records; a link to a complaint
+  with no record now prints a warning instead of vanishing.
+- `build_oecdw_batches.py` cuts batches from the plan, keeps events whole and balances by research
+  effort. `oecdw_pass_tools.py` does the collision check, the verdict audit and the lead-file
+  bookkeeping.
+- `cut_case.py` removes a case cut after merging. `apply_scalar_structural.py` applies pin moves and
+  removes lenders, which no merge script can. `fix_cp_from_cx.py` as above.
+- **A checker may return per-lead verdicts for a cluster.** `oecdw_pass_tools.py audit` will not
+  catch a whole cluster marked `already_on_map` when only some of its leads were linked; round
+  51's batch 1 did this and was split by hand. Check `lead_verdicts` before booking.
+- **The web-search allowance is shared across all agents** and ran out mid-pass. Checkers worked
+  from direct fetches of cited documents, which is the stronger check anyway.
+
+### Hosts
+
+Refusing plain curl and serving through WebFetch: `business-humanrights.org`, `mofa.go.jp`, the
+Chilean *Diario Oficial*, La Jornada, the Inquirer, Mining Weekly, `bayer.in`, `bundeswirtschafts
+ministerium.de`, the Japanese contact point's PDFs. Chile's SNIFA serves PDFs through WebFetch and
+its search grid answers plain POSTs at `/Sancionatorio/ObtenerResultadosGrid`. The gov.uk APIs
+(`/api/search.json`, `/api/content/...`) answer curl and list every UK contact point statement.
+The D.D.C. court's `show_public_doc` URLs serve PDFs to curl; CourtListener refuses. Refused both
+ways: `bverwg.de`, `tem.fi`, `seco.admin.ch` (404s), IJGlobal (now behind a login), the Belgian
+contact point (bot challenge). `ncp.or.kr` presents a certificate for the wrong name; do not bypass
+it. OECD database pages fetched through WebFetch often show their content only from about
+character 100,000. `web.archive.org` is blocked by the egress policy.
+
+### The completeness chart, after round 52
+
+Rows 49 and 51 carry each pass's additions, including the follow-ons, which are filed under round
+49. Rows 50 and 52 are empty because each pair ran as one pass.
+
+| round | cases | World Bank projects, all years | IMF arrangements | Chinese state loans, 2000-2021 | Foreign company projects, 2021-2023 | Treaty lawsuits | Aid activities | Private bank and bond lending | Payment services | documented | contested |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15 ~ | 586 | 177 (1.1%) | 147 (8.7%) | 1 (1 in 20,985) | 5 (0.02%) | 3 (0.23%) | 0 (1 in 1,500,000) | 1 | 0 | -- | -- |
+| 16 ~ | 587 | 177 (1.1%) | 148 (8.7%) | 1 (1 in 20,985) | 5 (0.02%) | 3 (0.23%) | 0 (1 in 1,500,000) | 1 | 0 | -- | -- |
+| 17 ~ | 621 | 181 (1.2%) | 152 (9.0%) | 14 (0.07%) | 6 (0.03%) | 3 (0.23%) | 2 (1 in 750,000) | 4 | 0 | -- | -- |
+| 18 ~ | 621 | 181 (1.2%) | 152 (9.0%) | 14 (0.07%) | 6 (0.03%) | 3 (0.23%) | 2 (1 in 750,000) | 4 | 0 | -- | -- |
+| 19 ~ | 621 | 181 (1.2%) | 152 (9.0%) | 14 (0.07%) | 6 (0.03%) | 3 (0.23%) | 2 (1 in 750,000) | 4 | 0 | -- | -- |
+| 20 ~ | 648 | 182 (1.2%) | 152 (9.0%) | 18 (0.09%) | 8 (0.04%) | 4 (0.30%) | 2 (1 in 750,000) | 4 | 0 | -- | -- |
+| 21 ~ | 666 | 182 (1.2%) | 152 (9.0%) | 18 (0.09%) | 8 (0.04%) | 4 (0.30%) | 12 (1 in 125,000) | 8 | 3 | -- | -- |
+| 22 ~ | 666 | 182 (1.2%) | 152 (9.0%) | 18 (0.09%) | 8 (0.04%) | 4 (0.30%) | 12 (1 in 125,000) | 8 | 3 | -- | -- |
+| 23 ~ | 691 | 182 (1.2%) | 152 (9.0%) | 20 (0.10%) | 8 (0.04%) | 4 (0.30%) | 12 (1 in 125,000) | 11 | 3 | -- | -- |
+| 24 ~ | 712 | 182 (1.2%) | 152 (9.0%) | 20 (0.10%) | 8 (0.04%) | 4 (0.30%) | 22 (1 in 68,182) | 14 | 5 | -- | -- |
+| 25 ~ | 928 | 211 (1.3%) | 159 (9.4%) | 83 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 26 ~ | 1086 | 353 (2.2%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 27 ~ | 1086 | 353 (2.2%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 28 ~ | 1086 | 353 (2.2%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 29 ~ | 1086 | 353 (2.2%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 30 ~ | 1086 | 353 (2.2%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 31 | 1130 | 397 (2.5%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 32 | 1165 | 432 (2.7%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 33 | 1165 | 432 (2.7%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 34 | 1167 | 434 (2.8%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 35 | 1167 | 434 (2.8%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 36 | 1167 | 434 (2.8%) | 159 (9.4%) | 84 (0.40%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 37 | 1174 | 434 (2.8%) | 159 (9.4%) | 91 (0.43%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 38 | 1180 | 434 (2.8%) | 159 (9.4%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 39 | 1180 | 434 (2.8%) | 159 (9.4%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 40 | 1180 | 434 (2.8%) | 159 (9.4%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 41 | 1182 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | 674 (57%) | 508 |
+| 42 | 1182 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 43 | 1182 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | 674 (57%) | 508 |
+| 44 | 1182 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | 674 (57%) | 508 |
+| 45 | 1182 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 9 (0.04%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 46 | 1189 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 11 (0.05%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | -- | -- |
+| 47 | 1189 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 11 (0.05%) | 4 (0.30%) | 35 (1 in 42,857) | 80 | 5 | 676 (57%) | 513 |
+| 48 | 1196 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 12 (0.06%) | 4 (0.30%) | 35 (1 in 42,857) | 81 | 5 | 677 (57%) | 520 |
+| 49 | 1220 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 12 (0.06%) | 4 (0.30%) | 35 (1 in 42,857) | 83 | 5 | -- | -- |
+| 50 | 1220 | 435 (2.8%) | 160 (9.5%) | 97 (0.46%) | 12 (0.06%) | 4 (0.30%) | 35 (1 in 42,857) | 83 | 5 | -- | -- |
+| 51 | 1231 | 435 (2.8%) | 160 (9.5%) | 98 (0.47%) | 12 (0.06%) | 4 (0.30%) | 35 (1 in 42,857) | 85 | 5 | -- | -- |
+| 52 | 1231 | 435 (2.8%) | 160 (9.5%) | 98 (0.47%) | 12 (0.06%) | 4 (0.30%) | 35 (1 in 42,857) | 85 | 5 | 683 (55%) | 548 |
+
+---
+
 ## Leads already characterised, worth putting at the front of round 48
 
 Round 47 closed eleven wrong pairings and left the leads open. Six came back with the operation
@@ -655,5 +836,10 @@ A round that does not leave these behind has made the next one pay for its work 
 | **The 141 missing complaint records, staged by round** | **`docs/oecdw_cmp_stubs.json`** |
 | Round 45's brief, for this register | `docs/BRIEF45.md` |
 | Round 47's brief and check brief — note the `ap` definition in both is wrong | `docs/BRIEF47.md`, `docs/CHECK47.md` |
+| **Rounds 49-50 and 51-52: briefs** | **`docs/BRIEF49.md`, `docs/CHECK49.md`, `docs/BRIEF51.md`, `docs/CHECK51.md`** |
+| **Their batches, drafts and checked files** | **`rounds/r49_{batch,out,chk}_1..12.json`, `rounds/r51_{batch,out,chk}_1..12.json`** |
+| **Second reviews and follow-ons** | **`rounds/r48_review_*.json`, `rounds/r49f_*`, `rounds/r51f_*`** |
+| Batch cutting, collision check, audit, bookkeeping | `build_oecdw_batches.py`, `oecdw_pass_tools.py` |
+| Post-merge fixes | `cut_case.py`, `apply_scalar_structural.py`, `fix_cp_from_cx.py` |
 | The second-pass dedupe | `dedupe_oecdw2.py` |
 | The map's general handoff and round history | `docs/HANDOFF.md` |
