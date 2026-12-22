@@ -1,0 +1,575 @@
+{
+ "cases": [],
+ "complaints": [],
+ "whole": {},
+ "ct": {},
+ "complaint_links": [
+  {
+   "k": "ncp:raid-vs-alex-stewart-assayers-ltd",
+   "cs": "drc-war-economy-bank-channels"
+  },
+  {
+   "k": "ncp:11-11-11-et-al-vs-cogecom",
+   "cs": "drc-war-economy-bank-channels"
+  }
+ ],
+ "extend": [
+  {
+   "id": "drc-war-economy-bank-channels",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "sources_add": [
+    {
+     "title": "RAID vs. Alex Stewart (Assayers) Ltd",
+     "publisher": "OECD Watch",
+     "year": 2007,
+     "url": "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/"
+    },
+    {
+     "title": "11.11.11 et al vs. Cogecom",
+     "publisher": "OECD Watch",
+     "year": 2005,
+     "url": "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/"
+    },
+    {
+     "title": "Letter to the UK National Contact Point requesting specific instances, 28 June 2004",
+     "publisher": "Rights and Accountability in Development (RAID)",
+     "year": 2004,
+     "url": "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf"
+    }
+   ],
+   "fields_add": {
+    "outcome": "The same paragraph of the April 2001 report names Cogecom among Gulamali's coltan clients (S/2001/357, para 92), and the October 2002 report lists Cogecom as a Belgian coltan trading company (S/2002/1146, annex III); a 2004 complaint by Belgian NGOs to Belgium's OECD contact point was rejected because legal proceedings were under way (OECD Watch). In June 2004 RAID asked the UK contact point to examine Alex Stewart (Assayers) Ltd, which it said had been accused of acting as assayer for Eagle Wings; RAID withdrew after the contact point said the UN Panel had resolved the matter (RAID letter of 28 June 2004; OECD Watch). Cogecom was a buyer and Alex Stewart an assayer, not funders, and neither is listed as one."
+   },
+   "complaint_h": [
+    {
+     "k": "ncp:raid-vs-alex-stewart-assayers-ltd",
+     "h": true
+    },
+    {
+     "k": "ncp:11-11-11-et-al-vs-cogecom",
+     "h": true
+    }
+   ]
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:raid-vs-alex-stewart-assayers-ltd",
+   "set": {
+    "lat": -2.50611,
+    "lng": 28.86083,
+    "ap": true,
+    "pt": "Bukavu, the point of the linked case drc-war-economy-bank-channels; placed approximately. Eagle Wings, whose coltan the complaint says Alex Stewart assayed, was a coltan comptoir in Bukavu (S/2002/1146, para 79)."
+   }
+  },
+  {
+   "k": "ncp:11-11-11-et-al-vs-cogecom",
+   "set": {
+    "lat": -2.50611,
+    "lng": 28.86083,
+    "ap": true,
+    "pt": "Bukavu, the point of the linked case drc-war-economy-bank-channels; placed approximately, standing for the Rwanda-controlled east where the dealer the UN Panel names as Cogecom's supplier traded coltan (S/2001/357, para 92)."
+   }
+  },
+  {
+   "k": "ncp:11-11-11-et-al-vs-george-forrest-international-sa",
+   "set": {
+    "pt": "Kinshasa (capital), placed approximately. The complaint concerns the Forrest Group's plant in Lubumbashi and the STL 'Big Hill' project there (Belgian NCP statement), not trade from the eastern DRC; no document opened gives the plant's coordinates."
+   }
+  }
+ ],
+ "textfix": {},
+ "events": [
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "why": "assayer (paid technical service, the certifier class fails test 1); linked, not a test-1 finding. One RAID filing (letter of 28 June 2004) against six UK-registered companies, covering different operations. Alex Stewart (Assayers) Ltd is linked: RAID's letter says it was accused of acting as assayer for Eagle Wings, a coltan trader in Rwanda-controlled eastern DRC, and of facilitating a trade 'ultimately based on conflict and forced labour'; the harvested lead names EWRI as the company in violation; and drc-war-economy-bank-channels already carries Eagle Wings, the Bukavu comptoir that the UN Panel says collaborates with the Rwandan army for privileged access to coltan sites and captive labour (S/2002/1146 paras 76, 79-80), with the H.C. Starck complaint linked on that footing in round 49. Same operation, same harm, overlapping period (card 1997-2001; Panel's Eagle Wings consignment September 2001). The assayer fails test 1, so this is a link, not a test-1 finding, and Alex Stewart is not added to lenders or companies. The other five drop. Oryx (49% of Sengamines, held for ZDF's OSLEG, S/2002/1146 paras 37-38), Tremalt (80% of Kababankola Mining Company on six Gecamines concessions, para 39) and Ridgepoint (the previous foreign investor in those concessions, para 46) are owners. The harm the Panel documents at their operations is to state assets: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53). The Panel does record harm to people from such diversions: in Kasai it says diversion from state companies contributed to the loss of public services, with four of five water plants in Kasai Oriental not working (para 59), and in Katanga it calls child malnutrition and mortality (an MSF study at Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts (para 64). That attribution is to the diversion as a whole, never to Sengamines, KMC or Ridgepoint, so the harm is documented but these respondents' tie to it is not: test 1, as in the UBS precedent (handed to a second reviewer under reshaped). Ridgepoint also left the concessions in 2000 (RAID letter, citing S/2001/1072), before the Kilwa study. Amnesty's Making a Killing (October 2002) documents shootings of diggers at MIBA's polygone concession, which it says, unlike the Sengamines concessions, is still run by a largely state-owned company, so it does not attach to Oryx. The UK NCP's June 2005 Oryx statement mentions no death, injury or displacement and reaches no conclusion (OECD Watch copy; OECD database uk0006). Avient was a private military company that, per the Panel, brokered the sale of six attack helicopters to the Kinshasa government and was contracted to organise bombing raids in 1999-2000 (para 55); RAID says the raids' consequences are unknown. Das Air was an airline carrying coltan (annex III; RAID says for the Uganda-backed RCD-ML); no document cited by drc-war-economy-bank-channels names it, so it is not linked. Neither is an owner or funder.",
+   "note": "Writer's lead for a later round stands and is now partly on the map: S/2002/1146 para 76 says Rwanda-linked comptoirs including Eagle Wings obtained their own mining sites and conscripted their own workers, and para 79 makes Eagle Wings a subsidiary of Trinitech International Inc., Ohio. Whether Eagle Wings/Trinitech belongs in the card's companies is handed on (reshaped). A further lead not in this register: Amnesty (2002) says MIBA, where its delegates documented shootings of diggers at the polygone concession, is 20% owned by SIBEKA (De Beers 19.56%, Umicore 80.44%); no case on the map carries MIBA's polygone.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, paras 72-77, 92, 159-165)",
+    "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ],
+   "leads": [
+    "raid-vs-alex-stewart-assayers-ltd"
+   ],
+   "verdict": "already_on_map",
+   "case_id": "drc-war-economy-bank-channels",
+   "fails": null,
+   "split_from_cluster": "cluster:raid-vs-alex-stewart-assayers-ltd"
+  },
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "why": "One RAID filing (letter of 28 June 2004) against six UK-registered companies, covering different operations. Alex Stewart (Assayers) Ltd is linked: RAID's letter says it was accused of acting as assayer for Eagle Wings, a coltan trader in Rwanda-controlled eastern DRC, and of facilitating a trade 'ultimately based on conflict and forced labour'; the harvested lead names EWRI as the company in violation; and drc-war-economy-bank-channels already carries Eagle Wings, the Bukavu comptoir that the UN Panel says collaborates with the Rwandan army for privileged access to coltan sites and captive labour (S/2002/1146 paras 76, 79-80), with the H.C. Starck complaint linked on that footing in round 49. Same operation, same harm, overlapping period (card 1997-2001; Panel's Eagle Wings consignment September 2001). The assayer fails test 1, so this is a link, not a test-1 finding, and Alex Stewart is not added to lenders or companies. The other five drop. Oryx (49% of Sengamines, held for ZDF's OSLEG, S/2002/1146 paras 37-38), Tremalt (80% of Kababankola Mining Company on six Gecamines concessions, para 39) and Ridgepoint (the previous foreign investor in those concessions, para 46) are owners. The harm the Panel documents at their operations is to state assets: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53). The Panel does record harm to people from such diversions: in Kasai it says diversion from state companies contributed to the loss of public services, with four of five water plants in Kasai Oriental not working (para 59), and in Katanga it calls child malnutrition and mortality (an MSF study at Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts (para 64). That attribution is to the diversion as a whole, never to Sengamines, KMC or Ridgepoint, so the harm is documented but these respondents' tie to it is not: test 1, as in the UBS precedent (handed to a second reviewer under reshaped). Ridgepoint also left the concessions in 2000 (RAID letter, citing S/2001/1072), before the Kilwa study. Amnesty's Making a Killing (October 2002) documents shootings of diggers at MIBA's polygone concession, which it says, unlike the Sengamines concessions, is still run by a largely state-owned company, so it does not attach to Oryx. The UK NCP's June 2005 Oryx statement mentions no death, injury or displacement and reaches no conclusion (OECD Watch copy; OECD database uk0006). Avient was a private military company that, per the Panel, brokered the sale of six attack helicopters to the Kinshasa government and was contracted to organise bombing raids in 1999-2000 (para 55); RAID says the raids' consequences are unknown. Das Air was an airline carrying coltan (annex III; RAID says for the Uganda-backed RCD-ML); no document cited by drc-war-economy-bank-channels names it, so it is not linked. Neither is an owner or funder.",
+   "note": "Writer's lead for a later round stands and is now partly on the map: S/2002/1146 para 76 says Rwanda-linked comptoirs including Eagle Wings obtained their own mining sites and conscripted their own workers, and para 79 makes Eagle Wings a subsidiary of Trinitech International Inc., Ohio. Whether Eagle Wings/Trinitech belongs in the card's companies is handed on (reshaped). A further lead not in this register: Amnesty (2002) says MIBA, where its delegates documented shootings of diggers at the polygone concession, is 20% owned by SIBEKA (De Beers 19.56%, Umicore 80.44%); no case on the map carries MIBA's polygone.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, paras 72-77, 92, 159-165)",
+    "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ],
+   "leads": [
+    "raid-vs-avient"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1; precedent: contractor, and seller of goods to a state (brokered six attack helicopters)",
+   "split_from_cluster": "cluster:raid-vs-alex-stewart-assayers-ltd"
+  },
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "why": "One RAID filing (letter of 28 June 2004) against six UK-registered companies, covering different operations. Alex Stewart (Assayers) Ltd is linked: RAID's letter says it was accused of acting as assayer for Eagle Wings, a coltan trader in Rwanda-controlled eastern DRC, and of facilitating a trade 'ultimately based on conflict and forced labour'; the harvested lead names EWRI as the company in violation; and drc-war-economy-bank-channels already carries Eagle Wings, the Bukavu comptoir that the UN Panel says collaborates with the Rwandan army for privileged access to coltan sites and captive labour (S/2002/1146 paras 76, 79-80), with the H.C. Starck complaint linked on that footing in round 49. Same operation, same harm, overlapping period (card 1997-2001; Panel's Eagle Wings consignment September 2001). The assayer fails test 1, so this is a link, not a test-1 finding, and Alex Stewart is not added to lenders or companies. The other five drop. Oryx (49% of Sengamines, held for ZDF's OSLEG, S/2002/1146 paras 37-38), Tremalt (80% of Kababankola Mining Company on six Gecamines concessions, para 39) and Ridgepoint (the previous foreign investor in those concessions, para 46) are owners. The harm the Panel documents at their operations is to state assets: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53). The Panel does record harm to people from such diversions: in Kasai it says diversion from state companies contributed to the loss of public services, with four of five water plants in Kasai Oriental not working (para 59), and in Katanga it calls child malnutrition and mortality (an MSF study at Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts (para 64). That attribution is to the diversion as a whole, never to Sengamines, KMC or Ridgepoint, so the harm is documented but these respondents' tie to it is not: test 1, as in the UBS precedent (handed to a second reviewer under reshaped). Ridgepoint also left the concessions in 2000 (RAID letter, citing S/2001/1072), before the Kilwa study. Amnesty's Making a Killing (October 2002) documents shootings of diggers at MIBA's polygone concession, which it says, unlike the Sengamines concessions, is still run by a largely state-owned company, so it does not attach to Oryx. The UK NCP's June 2005 Oryx statement mentions no death, injury or displacement and reaches no conclusion (OECD Watch copy; OECD database uk0006). Avient was a private military company that, per the Panel, brokered the sale of six attack helicopters to the Kinshasa government and was contracted to organise bombing raids in 1999-2000 (para 55); RAID says the raids' consequences are unknown. Das Air was an airline carrying coltan (annex III; RAID says for the Uganda-backed RCD-ML); no document cited by drc-war-economy-bank-channels names it, so it is not linked. Neither is an owner or funder.",
+   "note": "Writer's lead for a later round stands and is now partly on the map: S/2002/1146 para 76 says Rwanda-linked comptoirs including Eagle Wings obtained their own mining sites and conscripted their own workers, and para 79 makes Eagle Wings a subsidiary of Trinitech International Inc., Ohio. Whether Eagle Wings/Trinitech belongs in the card's companies is handed on (reshaped). A further lead not in this register: Amnesty (2002) says MIBA, where its delegates documented shootings of diggers at the polygone concession, is 20% owned by SIBEKA (De Beers 19.56%, Umicore 80.44%); no case on the map carries MIBA's polygone.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, paras 72-77, 92, 159-165)",
+    "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ],
+   "leads": [
+    "raid-vs-das-air"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1; precedent: cargo handler",
+   "split_from_cluster": "cluster:raid-vs-alex-stewart-assayers-ltd"
+  },
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "why": "One RAID filing (letter of 28 June 2004) against six UK-registered companies, covering different operations. Alex Stewart (Assayers) Ltd is linked: RAID's letter says it was accused of acting as assayer for Eagle Wings, a coltan trader in Rwanda-controlled eastern DRC, and of facilitating a trade 'ultimately based on conflict and forced labour'; the harvested lead names EWRI as the company in violation; and drc-war-economy-bank-channels already carries Eagle Wings, the Bukavu comptoir that the UN Panel says collaborates with the Rwandan army for privileged access to coltan sites and captive labour (S/2002/1146 paras 76, 79-80), with the H.C. Starck complaint linked on that footing in round 49. Same operation, same harm, overlapping period (card 1997-2001; Panel's Eagle Wings consignment September 2001). The assayer fails test 1, so this is a link, not a test-1 finding, and Alex Stewart is not added to lenders or companies. The other five drop. Oryx (49% of Sengamines, held for ZDF's OSLEG, S/2002/1146 paras 37-38), Tremalt (80% of Kababankola Mining Company on six Gecamines concessions, para 39) and Ridgepoint (the previous foreign investor in those concessions, para 46) are owners. The harm the Panel documents at their operations is to state assets: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53). The Panel does record harm to people from such diversions: in Kasai it says diversion from state companies contributed to the loss of public services, with four of five water plants in Kasai Oriental not working (para 59), and in Katanga it calls child malnutrition and mortality (an MSF study at Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts (para 64). That attribution is to the diversion as a whole, never to Sengamines, KMC or Ridgepoint, so the harm is documented but these respondents' tie to it is not: test 1, as in the UBS precedent (handed to a second reviewer under reshaped). Ridgepoint also left the concessions in 2000 (RAID letter, citing S/2001/1072), before the Kilwa study. Amnesty's Making a Killing (October 2002) documents shootings of diggers at MIBA's polygone concession, which it says, unlike the Sengamines concessions, is still run by a largely state-owned company, so it does not attach to Oryx. The UK NCP's June 2005 Oryx statement mentions no death, injury or displacement and reaches no conclusion (OECD Watch copy; OECD database uk0006). Avient was a private military company that, per the Panel, brokered the sale of six attack helicopters to the Kinshasa government and was contracted to organise bombing raids in 1999-2000 (para 55); RAID says the raids' consequences are unknown. Das Air was an airline carrying coltan (annex III; RAID says for the Uganda-backed RCD-ML); no document cited by drc-war-economy-bank-channels names it, so it is not linked. Neither is an owner or funder.",
+   "note": "Writer's lead for a later round stands and is now partly on the map: S/2002/1146 para 76 says Rwanda-linked comptoirs including Eagle Wings obtained their own mining sites and conscripted their own workers, and para 79 makes Eagle Wings a subsidiary of Trinitech International Inc., Ohio. Whether Eagle Wings/Trinitech belongs in the card's companies is handed on (reshaped). A further lead not in this register: Amnesty (2002) says MIBA, where its delegates documented shootings of diggers at the polygone concession, is 20% owned by SIBEKA (De Beers 19.56%, Umicore 80.44%); no case on the map carries MIBA's polygone.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, paras 72-77, 92, 159-165)",
+    "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ],
+   "leads": [
+    "raid-vs-oryx"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1",
+   "split_from_cluster": "cluster:raid-vs-alex-stewart-assayers-ltd"
+  },
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "why": "One RAID filing (letter of 28 June 2004) against six UK-registered companies, covering different operations. Alex Stewart (Assayers) Ltd is linked: RAID's letter says it was accused of acting as assayer for Eagle Wings, a coltan trader in Rwanda-controlled eastern DRC, and of facilitating a trade 'ultimately based on conflict and forced labour'; the harvested lead names EWRI as the company in violation; and drc-war-economy-bank-channels already carries Eagle Wings, the Bukavu comptoir that the UN Panel says collaborates with the Rwandan army for privileged access to coltan sites and captive labour (S/2002/1146 paras 76, 79-80), with the H.C. Starck complaint linked on that footing in round 49. Same operation, same harm, overlapping period (card 1997-2001; Panel's Eagle Wings consignment September 2001). The assayer fails test 1, so this is a link, not a test-1 finding, and Alex Stewart is not added to lenders or companies. The other five drop. Oryx (49% of Sengamines, held for ZDF's OSLEG, S/2002/1146 paras 37-38), Tremalt (80% of Kababankola Mining Company on six Gecamines concessions, para 39) and Ridgepoint (the previous foreign investor in those concessions, para 46) are owners. The harm the Panel documents at their operations is to state assets: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53). The Panel does record harm to people from such diversions: in Kasai it says diversion from state companies contributed to the loss of public services, with four of five water plants in Kasai Oriental not working (para 59), and in Katanga it calls child malnutrition and mortality (an MSF study at Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts (para 64). That attribution is to the diversion as a whole, never to Sengamines, KMC or Ridgepoint, so the harm is documented but these respondents' tie to it is not: test 1, as in the UBS precedent (handed to a second reviewer under reshaped). Ridgepoint also left the concessions in 2000 (RAID letter, citing S/2001/1072), before the Kilwa study. Amnesty's Making a Killing (October 2002) documents shootings of diggers at MIBA's polygone concession, which it says, unlike the Sengamines concessions, is still run by a largely state-owned company, so it does not attach to Oryx. The UK NCP's June 2005 Oryx statement mentions no death, injury or displacement and reaches no conclusion (OECD Watch copy; OECD database uk0006). Avient was a private military company that, per the Panel, brokered the sale of six attack helicopters to the Kinshasa government and was contracted to organise bombing raids in 1999-2000 (para 55); RAID says the raids' consequences are unknown. Das Air was an airline carrying coltan (annex III; RAID says for the Uganda-backed RCD-ML); no document cited by drc-war-economy-bank-channels names it, so it is not linked. Neither is an owner or funder.",
+   "note": "Writer's lead for a later round stands and is now partly on the map: S/2002/1146 para 76 says Rwanda-linked comptoirs including Eagle Wings obtained their own mining sites and conscripted their own workers, and para 79 makes Eagle Wings a subsidiary of Trinitech International Inc., Ohio. Whether Eagle Wings/Trinitech belongs in the card's companies is handed on (reshaped). A further lead not in this register: Amnesty (2002) says MIBA, where its delegates documented shootings of diggers at the polygone concession, is 20% owned by SIBEKA (De Beers 19.56%, Umicore 80.44%); no case on the map carries MIBA's polygone.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, paras 72-77, 92, 159-165)",
+    "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ],
+   "leads": [
+    "raid-vs-ridgepoint"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1",
+   "split_from_cluster": "cluster:raid-vs-alex-stewart-assayers-ltd"
+  },
+  {
+   "event_key": "cluster:raid-vs-alex-stewart-assayers-ltd",
+   "why": "One RAID filing (letter of 28 June 2004) against six UK-registered companies, covering different operations. Alex Stewart (Assayers) Ltd is linked: RAID's letter says it was accused of acting as assayer for Eagle Wings, a coltan trader in Rwanda-controlled eastern DRC, and of facilitating a trade 'ultimately based on conflict and forced labour'; the harvested lead names EWRI as the company in violation; and drc-war-economy-bank-channels already carries Eagle Wings, the Bukavu comptoir that the UN Panel says collaborates with the Rwandan army for privileged access to coltan sites and captive labour (S/2002/1146 paras 76, 79-80), with the H.C. Starck complaint linked on that footing in round 49. Same operation, same harm, overlapping period (card 1997-2001; Panel's Eagle Wings consignment September 2001). The assayer fails test 1, so this is a link, not a test-1 finding, and Alex Stewart is not added to lenders or companies. The other five drop. Oryx (49% of Sengamines, held for ZDF's OSLEG, S/2002/1146 paras 37-38), Tremalt (80% of Kababankola Mining Company on six Gecamines concessions, para 39) and Ridgepoint (the previous foreign investor in those concessions, para 46) are owners. The harm the Panel documents at their operations is to state assets: concessions worth over US$1 billion transferred for US$400,000, a secret profit-sharing agreement, declared losses, smuggling and illegal foreign exchange (paras 22, 36-46, 52-53). The Panel does record harm to people from such diversions: in Kasai it says diversion from state companies contributed to the loss of public services, with four of five water plants in Kasai Oriental not working (para 59), and in Katanga it calls child malnutrition and mortality (an MSF study at Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts (para 64). That attribution is to the diversion as a whole, never to Sengamines, KMC or Ridgepoint, so the harm is documented but these respondents' tie to it is not: test 1, as in the UBS precedent (handed to a second reviewer under reshaped). Ridgepoint also left the concessions in 2000 (RAID letter, citing S/2001/1072), before the Kilwa study. Amnesty's Making a Killing (October 2002) documents shootings of diggers at MIBA's polygone concession, which it says, unlike the Sengamines concessions, is still run by a largely state-owned company, so it does not attach to Oryx. The UK NCP's June 2005 Oryx statement mentions no death, injury or displacement and reaches no conclusion (OECD Watch copy; OECD database uk0006). Avient was a private military company that, per the Panel, brokered the sale of six attack helicopters to the Kinshasa government and was contracted to organise bombing raids in 1999-2000 (para 55); RAID says the raids' consequences are unknown. Das Air was an airline carrying coltan (annex III; RAID says for the Uganda-backed RCD-ML); no document cited by drc-war-economy-bank-channels names it, so it is not linked. Neither is an owner or funder.",
+   "note": "Writer's lead for a later round stands and is now partly on the map: S/2002/1146 para 76 says Rwanda-linked comptoirs including Eagle Wings obtained their own mining sites and conscripted their own workers, and para 79 makes Eagle Wings a subsidiary of Trinitech International Inc., Ohio. Whether Eagle Wings/Trinitech belongs in the card's companies is handed on (reshaped). A further lead not in this register: Amnesty (2002) says MIBA, where its delegates documented shootings of diggers at the polygone concession, is 20% owned by SIBEKA (De Beers 19.56%, Umicore 80.44%); no case on the map carries MIBA's polygone.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+    "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+    "https://www.oecdwatch.org/download/29445/ (WebFetch: UK NCP statement on Oryx Natural Resources, June 2005)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, read from offset 100000)",
+    "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf (S/2003/1027; names no company in the body)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, paras 72-77, 92, 159-165)",
+    "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/download/29445/ - plain curl 403 (served through WebFetch)",
+    "http://webarchive.nationalarchives.gov.uk/20121205150610/http:/www.bis.gov.uk/files/file47359.pdf (UK NCP Oryx statement, archived) - curl 405"
+   ],
+   "leads": [
+    "raid-vs-tremalt"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1",
+   "split_from_cluster": "cluster:raid-vs-alex-stewart-assayers-ltd"
+  },
+  {
+   "event_key": "cluster:11-11-11-et-al-vs-belgolaise",
+   "why": "One filing (24 November 2004, Belgian NCP) against four Belgian companies. Cogecom is linked: S/2001/357 para 92 (scanned UN file, OCR) says of Aziza Kulsum Gulamali, a coltan dealer in Rwanda-controlled territory, that 'her clients include Starck, Cogecom and Sogem', the same sentence on which round 49 linked the H.C. Starck complaint to drc-war-economy-bank-channels; S/2002/1146 annex III lists Cogecom as a Belgian coltan trading company. Same war economy, same harm, overlapping period. A buyer fails test 1, so this is a link, not a test-1 finding, and Cogecom is not added to lenders or companies. George Forrest International drops. The Panel puts Groupe George Forrest at 25% of the STL 'Big Hill' venture in Lubumbashi beside OM Group (55%) and Gecamines (20%) (S/2002/1146 para 43), and Global Witness (2006) gives Gecamines 20% and OMG and Forrest the other 80%. The Belgian NCP's statement (Document 3 of the 2006 annual meeting report) records the complaint as no steps to ensure healthy and safe working conditions at the group's Lubumbashi plant, which processed radioactive minerals, a conflict of interest, lost revenue for Gecamines on STL, and non-disclosure; it found the group had complied as best it can, made disclosure recommendations, and noted the parties' intention to ask bodies such as the WHO for independent studies. It makes no finding on exposure or illness, and no outside document opened shows harm at the plant: test 2. Gecamines' lost STL revenue (paras 43-44) reaches people only through the Panel's general para 64 attribution of Katanga child mortality 'in part' to diversion from state companies such as Gecamines, which is a tie question handed to a second reviewer with the RAID owners. Groupe Forrest is already an owner on kawama-luiswishi-demolitions, but that case is the 2009 Luiswishi demolitions by CMSK; the 2004 complaint concerns the Lubumbashi plant and STL and closed in 2005, so it is not the same operation or period and is not linked. Nami Gems is listed in annex III as a diamond trader; para 112 says the Kampala focal point of the Ugandan network's Victoria Group diamond operations used the capital and marketing services of its proprietor, which is finance and marketing for a trader, below a buyer, and the NCP rejected it for lack of an investment nexus (OECD Watch); no case on the map carries Victoria Group. Belgolaise is listed in annex III under banking; the Panel records an Oryx account at Banque Belgolaise (para 55) and RAID's 2004 letter reports a Belgian criminal investigation finding MIBA money laundered through Belgolaise accounts, some used to buy weapons; drc-war-economy-bank-channels names Belgolaise only to say Banque commerciale du Congo is linked to it, with no finding, so it is not linked.",
+   "note": "The record ncp:11-11-11-et-al-vs-george-forrest-international-sa is pinned on Kinshasa with a pt about eastern DRC trade; the complaint concerns the Lubumbashi plant (Belgian NCP statement; S/2002/1146 para 43). No document I opened gives the plant's coordinates, so no complaint_fixes is returned; a later pass could move the pin to Lubumbashi. Checker: the record's pt text (eastern DRC trade) was wrong for this complaint and is corrected under complaint_fixes; the pin stays on Kinshasa with ap true.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2004_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf",
+    "https://cdn2.globalwitness.org/archive/files/import/kat-doc-fr-lowres.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/be0004.html (WebFetch, read from offset 100000)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, para 92)",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/ (WebFetch)"
+   ],
+   "refused": [
+    "https://economie.fgov.be/fr/binaries/Forrest_DR_CCongo_fr_tcm326-58239.pdf (Belgian NCP Forrest statement) - curl and WebFetch both return a CAPTCHA page; not attempted. The English text was read in the 2006 NCP annual meeting report instead.",
+    "https://congoforum.be/Upldocs/Rapport%20de%20Lutundula-Pages%20113-163.pdf (Lutundula commission report) - curl 403, WebFetch client_error"
+   ],
+   "leads": [
+    "11-11-11-et-al-vs-belgolaise"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1; precedent: bank providing accounts and payments (nearest settled class: lender or payment bank to a state's arms purchases)",
+   "split_from_cluster": "cluster:11-11-11-et-al-vs-belgolaise"
+  },
+  {
+   "event_key": "cluster:11-11-11-et-al-vs-belgolaise",
+   "why": "coltan buyer, fails test 1; linked, not a test-1 finding. One filing (24 November 2004, Belgian NCP) against four Belgian companies. Cogecom is linked: S/2001/357 para 92 (scanned UN file, OCR) says of Aziza Kulsum Gulamali, a coltan dealer in Rwanda-controlled territory, that 'her clients include Starck, Cogecom and Sogem', the same sentence on which round 49 linked the H.C. Starck complaint to drc-war-economy-bank-channels; S/2002/1146 annex III lists Cogecom as a Belgian coltan trading company. Same war economy, same harm, overlapping period. A buyer fails test 1, so this is a link, not a test-1 finding, and Cogecom is not added to lenders or companies. George Forrest International drops. The Panel puts Groupe George Forrest at 25% of the STL 'Big Hill' venture in Lubumbashi beside OM Group (55%) and Gecamines (20%) (S/2002/1146 para 43), and Global Witness (2006) gives Gecamines 20% and OMG and Forrest the other 80%. The Belgian NCP's statement (Document 3 of the 2006 annual meeting report) records the complaint as no steps to ensure healthy and safe working conditions at the group's Lubumbashi plant, which processed radioactive minerals, a conflict of interest, lost revenue for Gecamines on STL, and non-disclosure; it found the group had complied as best it can, made disclosure recommendations, and noted the parties' intention to ask bodies such as the WHO for independent studies. It makes no finding on exposure or illness, and no outside document opened shows harm at the plant: test 2. Gecamines' lost STL revenue (paras 43-44) reaches people only through the Panel's general para 64 attribution of Katanga child mortality 'in part' to diversion from state companies such as Gecamines, which is a tie question handed to a second reviewer with the RAID owners. Groupe Forrest is already an owner on kawama-luiswishi-demolitions, but that case is the 2009 Luiswishi demolitions by CMSK; the 2004 complaint concerns the Lubumbashi plant and STL and closed in 2005, so it is not the same operation or period and is not linked. Nami Gems is listed in annex III as a diamond trader; para 112 says the Kampala focal point of the Ugandan network's Victoria Group diamond operations used the capital and marketing services of its proprietor, which is finance and marketing for a trader, below a buyer, and the NCP rejected it for lack of an investment nexus (OECD Watch); no case on the map carries Victoria Group. Belgolaise is listed in annex III under banking; the Panel records an Oryx account at Banque Belgolaise (para 55) and RAID's 2004 letter reports a Belgian criminal investigation finding MIBA money laundered through Belgolaise accounts, some used to buy weapons; drc-war-economy-bank-channels names Belgolaise only to say Banque commerciale du Congo is linked to it, with no finding, so it is not linked.",
+   "note": "The record ncp:11-11-11-et-al-vs-george-forrest-international-sa is pinned on Kinshasa with a pt about eastern DRC trade; the complaint concerns the Lubumbashi plant (Belgian NCP statement; S/2002/1146 para 43). No document I opened gives the plant's coordinates, so no complaint_fixes is returned; a later pass could move the pin to Lubumbashi. Checker: the record's pt text (eastern DRC trade) was wrong for this complaint and is corrected under complaint_fixes; the pin stays on Kinshasa with ap true.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2004_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf",
+    "https://cdn2.globalwitness.org/archive/files/import/kat-doc-fr-lowres.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/be0004.html (WebFetch, read from offset 100000)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, para 92)",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/ (WebFetch)"
+   ],
+   "refused": [
+    "https://economie.fgov.be/fr/binaries/Forrest_DR_CCongo_fr_tcm326-58239.pdf (Belgian NCP Forrest statement) - curl and WebFetch both return a CAPTCHA page; not attempted. The English text was read in the 2006 NCP annual meeting report instead.",
+    "https://congoforum.be/Upldocs/Rapport%20de%20Lutundula-Pages%20113-163.pdf (Lutundula commission report) - curl 403, WebFetch client_error"
+   ],
+   "leads": [
+    "11-11-11-et-al-vs-cogecom"
+   ],
+   "verdict": "already_on_map",
+   "case_id": "drc-war-economy-bank-channels",
+   "fails": null,
+   "split_from_cluster": "cluster:11-11-11-et-al-vs-belgolaise"
+  },
+  {
+   "event_key": "cluster:11-11-11-et-al-vs-belgolaise",
+   "why": "One filing (24 November 2004, Belgian NCP) against four Belgian companies. Cogecom is linked: S/2001/357 para 92 (scanned UN file, OCR) says of Aziza Kulsum Gulamali, a coltan dealer in Rwanda-controlled territory, that 'her clients include Starck, Cogecom and Sogem', the same sentence on which round 49 linked the H.C. Starck complaint to drc-war-economy-bank-channels; S/2002/1146 annex III lists Cogecom as a Belgian coltan trading company. Same war economy, same harm, overlapping period. A buyer fails test 1, so this is a link, not a test-1 finding, and Cogecom is not added to lenders or companies. George Forrest International drops. The Panel puts Groupe George Forrest at 25% of the STL 'Big Hill' venture in Lubumbashi beside OM Group (55%) and Gecamines (20%) (S/2002/1146 para 43), and Global Witness (2006) gives Gecamines 20% and OMG and Forrest the other 80%. The Belgian NCP's statement (Document 3 of the 2006 annual meeting report) records the complaint as no steps to ensure healthy and safe working conditions at the group's Lubumbashi plant, which processed radioactive minerals, a conflict of interest, lost revenue for Gecamines on STL, and non-disclosure; it found the group had complied as best it can, made disclosure recommendations, and noted the parties' intention to ask bodies such as the WHO for independent studies. It makes no finding on exposure or illness, and no outside document opened shows harm at the plant: test 2. Gecamines' lost STL revenue (paras 43-44) reaches people only through the Panel's general para 64 attribution of Katanga child mortality 'in part' to diversion from state companies such as Gecamines, which is a tie question handed to a second reviewer with the RAID owners. Groupe Forrest is already an owner on kawama-luiswishi-demolitions, but that case is the 2009 Luiswishi demolitions by CMSK; the 2004 complaint concerns the Lubumbashi plant and STL and closed in 2005, so it is not the same operation or period and is not linked. Nami Gems is listed in annex III as a diamond trader; para 112 says the Kampala focal point of the Ugandan network's Victoria Group diamond operations used the capital and marketing services of its proprietor, which is finance and marketing for a trader, below a buyer, and the NCP rejected it for lack of an investment nexus (OECD Watch); no case on the map carries Victoria Group. Belgolaise is listed in annex III under banking; the Panel records an Oryx account at Banque Belgolaise (para 55) and RAID's 2004 letter reports a Belgian criminal investigation finding MIBA money laundered through Belgolaise accounts, some used to buy weapons; drc-war-economy-bank-channels names Belgolaise only to say Banque commerciale du Congo is linked to it, with no finding, so it is not linked.",
+   "note": "The record ncp:11-11-11-et-al-vs-george-forrest-international-sa is pinned on Kinshasa with a pt about eastern DRC trade; the complaint concerns the Lubumbashi plant (Belgian NCP statement; S/2002/1146 para 43). No document I opened gives the plant's coordinates, so no complaint_fixes is returned; a later pass could move the pin to Lubumbashi. Checker: the record's pt text (eastern DRC trade) was wrong for this complaint and is corrected under complaint_fixes; the pin stays on Kinshasa with ap true.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2004_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf",
+    "https://cdn2.globalwitness.org/archive/files/import/kat-doc-fr-lowres.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/be0004.html (WebFetch, read from offset 100000)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, para 92)",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/ (WebFetch)"
+   ],
+   "refused": [
+    "https://economie.fgov.be/fr/binaries/Forrest_DR_CCongo_fr_tcm326-58239.pdf (Belgian NCP Forrest statement) - curl and WebFetch both return a CAPTCHA page; not attempted. The English text was read in the 2006 NCP annual meeting report instead.",
+    "https://congoforum.be/Upldocs/Rapport%20de%20Lutundula-Pages%20113-163.pdf (Lutundula commission report) - curl 403, WebFetch client_error"
+   ],
+   "leads": [
+    "11-11-11-et-al-vs-george-forrest-international-sa"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 2",
+   "split_from_cluster": "cluster:11-11-11-et-al-vs-belgolaise"
+  },
+  {
+   "event_key": "cluster:11-11-11-et-al-vs-belgolaise",
+   "why": "One filing (24 November 2004, Belgian NCP) against four Belgian companies. Cogecom is linked: S/2001/357 para 92 (scanned UN file, OCR) says of Aziza Kulsum Gulamali, a coltan dealer in Rwanda-controlled territory, that 'her clients include Starck, Cogecom and Sogem', the same sentence on which round 49 linked the H.C. Starck complaint to drc-war-economy-bank-channels; S/2002/1146 annex III lists Cogecom as a Belgian coltan trading company. Same war economy, same harm, overlapping period. A buyer fails test 1, so this is a link, not a test-1 finding, and Cogecom is not added to lenders or companies. George Forrest International drops. The Panel puts Groupe George Forrest at 25% of the STL 'Big Hill' venture in Lubumbashi beside OM Group (55%) and Gecamines (20%) (S/2002/1146 para 43), and Global Witness (2006) gives Gecamines 20% and OMG and Forrest the other 80%. The Belgian NCP's statement (Document 3 of the 2006 annual meeting report) records the complaint as no steps to ensure healthy and safe working conditions at the group's Lubumbashi plant, which processed radioactive minerals, a conflict of interest, lost revenue for Gecamines on STL, and non-disclosure; it found the group had complied as best it can, made disclosure recommendations, and noted the parties' intention to ask bodies such as the WHO for independent studies. It makes no finding on exposure or illness, and no outside document opened shows harm at the plant: test 2. Gecamines' lost STL revenue (paras 43-44) reaches people only through the Panel's general para 64 attribution of Katanga child mortality 'in part' to diversion from state companies such as Gecamines, which is a tie question handed to a second reviewer with the RAID owners. Groupe Forrest is already an owner on kawama-luiswishi-demolitions, but that case is the 2009 Luiswishi demolitions by CMSK; the 2004 complaint concerns the Lubumbashi plant and STL and closed in 2005, so it is not the same operation or period and is not linked. Nami Gems is listed in annex III as a diamond trader; para 112 says the Kampala focal point of the Ugandan network's Victoria Group diamond operations used the capital and marketing services of its proprietor, which is finance and marketing for a trader, below a buyer, and the NCP rejected it for lack of an investment nexus (OECD Watch); no case on the map carries Victoria Group. Belgolaise is listed in annex III under banking; the Panel records an Oryx account at Banque Belgolaise (para 55) and RAID's 2004 letter reports a Belgian criminal investigation finding MIBA money laundered through Belgolaise accounts, some used to buy weapons; drc-war-economy-bank-channels names Belgolaise only to say Banque commerciale du Congo is linked to it, with no finding, so it is not linked.",
+   "note": "The record ncp:11-11-11-et-al-vs-george-forrest-international-sa is pinned on Kinshasa with a pt about eastern DRC trade; the complaint concerns the Lubumbashi plant (Belgian NCP statement; S/2002/1146 para 43). No document I opened gives the plant's coordinates, so no complaint_fixes is returned; a later pass could move the pin to Lubumbashi. Checker: the record's pt text (eastern DRC trade) was wrong for this complaint and is corrected under complaint_fixes; the pin stays on Kinshasa with ap true.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2004_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf",
+    "https://cdn2.globalwitness.org/archive/files/import/kat-doc-fr-lowres.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/be0004.html (WebFetch, read from offset 100000)",
+    "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf (checker: scanned UN file, OCR, para 92)",
+    "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+    "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/ (WebFetch)"
+   ],
+   "refused": [
+    "https://economie.fgov.be/fr/binaries/Forrest_DR_CCongo_fr_tcm326-58239.pdf (Belgian NCP Forrest statement) - curl and WebFetch both return a CAPTCHA page; not attempted. The English text was read in the 2006 NCP annual meeting report instead.",
+    "https://congoforum.be/Upldocs/Rapport%20de%20Lutundula-Pages%20113-163.pdf (Lutundula commission report) - curl 403, WebFetch client_error"
+   ],
+   "leads": [
+    "11-11-11-et-al-vs-nami-gems"
+   ],
+   "verdict": "drop",
+   "case_id": null,
+   "fails": "test 1; precedent: buyer",
+   "split_from_cluster": "cluster:11-11-11-et-al-vs-belgolaise"
+  },
+  {
+   "event_key": "cluster:italian-csos-vs-stellantis-italy-and-stellantis-nv",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "italian-csos-vs-stellantis-italy-and-stellantis-nv",
+    "italian-csos-vs-stellantis-nv-and-fca-italy"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "Both leads are one filing (21 July 2022, NCP Netherlands, accepted 13 February 2023) against Stellantis NV and its Italian subsidiary as car makers sourcing cobalt and other minerals from DR Congo through suppliers; the complaint asks for disclosure of their supply-chain due diligence, naming Huayou Cobalt. A buyer fails test 1, and a disclosure request records no harm on the ground. The complaint names no mine or site, so there is no foreign-owned operation to write the case on instead, and no case on the map carries a Huayou operation in DR Congo (the only Huayou card is iwip-weda-bay-halmahera in Indonesia). Checker: the OECD Watch page names no mine, site or supplier other than Huayou Cobalt and alleges no specific harm; no case on the map carries Huayou's or its subsidiaries' DR Congo operations.",
+   "fetched": [
+    "https://www.oecdwatch.org/complaint/italian-csos-vs-stellantis-nv-and-fca-italy/ (WebFetch, checker)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/complaint/italian-csos-vs-stellantis-nv-and-fca-italy/ - plain curl 403 Cloudflare (checker; served through WebFetch)"
+   ]
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-french-mne-operating-in-drc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "un-panel-of-experts-vs-french-mne-operating-in-drc"
+   ],
+   "fails": "test 1; precedent: cargo handler",
+   "why": "The 2006 NCP annual meeting report (section V) names the company: Transami, 'a commercial transport company with activities in the DRC', placed by the 2003 Panel in category 5 and providing services for the Belgian trader Specialty Metals Company. A transport company paid to move another firm's goods is below a buyer. The French and Belgian NCPs both closed the matter for lack of information, and no harm is recorded.",
+   "fetched": [
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "un-panel-of-experts-vs-israeli-mne-operating-in-the-drc"
+   ],
+   "fails": "test 1; precedent: anonymous respondent; buyer",
+   "why": "The Israeli NCP never named the company; the 2005 NCP annual meeting report quotes it only as saying that after its enquiry 'the accused company stopped illegitimate sourcing from the DRC'. The role is sourcing, i.e. a buyer, and no owner or site can be identified.",
+   "fetched": [
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "un-panel-of-experts-vs-speciality-metals-company",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "un-panel-of-experts-vs-speciality-metals-company"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "Speciality Metals Company is listed in S/2002/1146 annex III as a Belgian 'Coltan trading' business, a buyer. OECD Watch's outcome says the Panel's information was too vague for the Belgian NCP to examine and that the NCP issued a general recommendation; the 2006 NCP annual meeting report says the Belgian NCP was not in a position to pursue the matter because of incomplete information from the Panel and from SMC, and the 2005 and 2006 tables record it concluded with a 2004 press release. No site, owner role or harm is recorded, and none of drc-war-economy-bank-channels' documents names SMC, so there is nothing to link.",
+   "fetched": [
+    "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "ngo-vs-mining-company-operating-in-the-drc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "ngo-vs-mining-company-operating-in-the-drc"
+   ],
+   "fails": "test 1; precedent: anonymous respondent",
+   "why": "The Swiss NCP named neither the NGO nor the company, which was alleged to provide logistical support to mining in conflict zones, and concluded the issues were not related in any relevant way to a Swiss-based company (harvested outcome). No owner or site can be identified, and the alleged role is a service provider, not an owner or funder. Checker: the 2006 NCP annual meeting report's table records the instance (Switzerland, consulting with Austria and Germany, 2005) as concluded with no final statement, the issues not related in any relevant way to a Swiss-based enterprise; it names no company.",
+   "fetched": [
+    "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf (checker)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "finnwatch-vs-kpmg-oy-ab",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "finnwatch-vs-kpmg-oy-ab"
+   ],
+   "fails": "test 1; precedent: consultant; domestic company in its own country",
+   "why": "KPMG Oy Ab is a Finnish firm that marketed share-swap tax arrangements to Finnish small business operators; the complainants themselves say the arrangements were not unlawful. A paid tax adviser fails test 1 as a consultant, the company acted in its own country with no foreign owner or funder tied to it, and forfeited tax income is not harm to people or an ecosystem. No complaint record exists; none is built for a drop.",
+   "fetched": [],
+   "refused": []
+  }
+ ],
+ "check": {
+  "corrections": [
+   {
+    "case_id": "cluster:raid-vs-alex-stewart-assayers-ltd",
+    "field": "verdict (lead raid-vs-alex-stewart-assayers-ltd)",
+    "was": "drop (whole cluster)",
+    "now": "already_on_map, linked to drc-war-economy-bank-channels; complaint_links, extend, complaint_h and complaint_fixes added",
+    "document": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf paras 76, 79-80 (Eagle Wings, captive labour); https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf (Alex Stewart accused of assaying for Eagle Wings; forced labour); card outcome and round-49 Starck link"
+   },
+   {
+    "case_id": "cluster:11-11-11-et-al-vs-belgolaise",
+    "field": "verdict (lead 11-11-11-et-al-vs-cogecom)",
+    "was": "drop (whole cluster)",
+    "now": "already_on_map, linked to drc-war-economy-bank-channels",
+    "document": "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf para 92 (OCR): 'her clients include Starck, Cogecom and Sogem'"
+   },
+   {
+    "case_id": "cluster:raid-vs-alex-stewart-assayers-ltd",
+    "field": "why",
+    "was": "RAID's own letter frames every allegation as disclosure, bribery, competition and political involvement",
+    "now": "removed; the letter invokes human rights (Chapter II.2) for Oryx, Avient, Das Air and Tremalt and forced labour (IV.1c) for Alex Stewart",
+    "document": "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf"
+   },
+   {
+    "case_id": "cluster:raid-vs-alex-stewart-assayers-ltd",
+    "field": "fails (Oryx, Tremalt, Ridgepoint)",
+    "was": "test 2",
+    "now": "test 1: the Panel records harm to people from diversion of state-company resources (paras 59, 63-64) but ties it to the diversion as a whole, not to these operations",
+    "document": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf paras 59-64"
+   },
+   {
+    "case_id": "cluster:raid-vs-alex-stewart-assayers-ltd",
+    "field": "fails (Avient)",
+    "was": "precedent: seller of services to a state (not a settled class)",
+    "now": "test 1; precedent: contractor, and seller of goods to a state (brokered six attack helicopters)",
+    "document": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf para 55"
+   },
+   {
+    "case_id": "cluster:raid-vs-alex-stewart-assayers-ltd",
+    "field": "why (Sengamines)",
+    "was": "two former MIBA diamond concessions south of Mbuji-Mayi (S/2002/1146 paras 37-38)",
+    "now": "para 37 gives one 800 km2 concession just south of Mbuji Mayi carved out of MIBA's; 'two concessions' is Amnesty's and S/2001/357 para 161's wording",
+    "document": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf para 37; https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf; https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf para 161"
+   },
+   {
+    "case_id": "cluster:11-11-11-et-al-vs-belgolaise",
+    "field": "why (Nami Gems)",
+    "was": "para 109",
+    "now": "para 112",
+    "document": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf para 112"
+   },
+   {
+    "case_id": "cluster:11-11-11-et-al-vs-belgolaise",
+    "field": "why (George Forrest)",
+    "was": "so no exposure or illness was established",
+    "now": "it makes no finding on exposure or illness",
+    "document": "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf Document 3, Belgian NCP statement"
+   },
+   {
+    "case_id": "cluster:11-11-11-et-al-vs-belgolaise",
+    "field": "why (omission)",
+    "was": "(no mention) Groupe Forrest is already an owner on kawama-luiswishi-demolitions",
+    "now": "addressed: different operation (Luiswishi/CMSK, 2009) and period from the 2004 complaint (Lubumbashi plant, STL), so not linked",
+    "document": "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf Document 3; base.html card kawama-luiswishi-demolitions"
+   },
+   {
+    "case_id": "cluster:11-11-11-et-al-vs-belgolaise",
+    "field": "fails (Belgolaise)",
+    "was": "precedent: payment bank",
+    "now": "test 1; nearest settled class named (lender or payment bank to a state's arms purchases); what the complaint alleged against Belgolaise is not in any document opened beyond annex III's banking entry",
+    "document": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf annex III, para 55; https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf"
+   },
+   {
+    "case_id": "ncp:11-11-11-et-al-vs-george-forrest-international-sa",
+    "field": "pt (complaint record)",
+    "was": "Kinshasa (capital); the complaint covers trade in resources from the eastern DRC, no single site",
+    "now": "Kinshasa (capital), placed approximately; the complaint concerns the Lubumbashi plant and STL",
+    "document": "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf Document 3"
+   },
+   {
+    "case_id": "un-panel-of-experts-vs-speciality-metals-company",
+    "field": "why (attribution)",
+    "was": "found the Panel's information too vague ... closed with a general recommendation (2005 and 2006 NCP annual meeting reports)",
+    "now": "'too vague' and the general recommendation are OECD Watch's; the 2006 report says the NCP could not pursue it because of incomplete information",
+    "document": "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf section V; https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf table"
+   }
+  ],
+  "cuts": [],
+  "reshaped": [
+   {
+    "case_id": "(new) Gecamines and MIBA asset transfers: KMC/Tremalt, STL (OM Group 55%, Groupe George Forrest 25%), Sengamines/Oryx",
+    "why_a_second_reviewer_is_needed": "S/2002/1146 para 64 calls Katanga child malnutrition and mortality (MSF, Kilwa, para 63) 'the consequence, in part' of diverting resources from state companies such as Gecamines into private accounts, and para 59 says diversion contributed to the collapse of Kasai's public services; paras 39 and 43-44 say the KMC and STL deals gave Gecamines no or marginal benefit. Whether that two-step chain ties a foreign owner to harm closely enough for a privatization case is a judgment, not a correction; drc-war-economy-bank-channels was accepted on a similarly general tie. Filed here as test 1 drops."
+   },
+   {
+    "case_id": "drc-war-economy-bank-channels",
+    "why_a_second_reviewer_is_needed": "The card now carries three complaints about Eagle Wings and Gulamali's coltan chain but companies is empty. S/2002/1146 para 76 says Eagle Wings obtained its own mining sites and conscripted its own workers, and para 79 makes it a subsidiary of Trinitech International Inc. (Ohio), a foreign owner of an operation with forced labour. Whether Eagle Wings/Trinitech belongs on the card (and whether the card's title and mechanism still fit) is a reshaping. The checker's fields_add outcome sentences for the two new links also need that reviewer's read."
+   }
+  ],
+  "opened": [
+   "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/DRC%20S%202002%201146.pdf",
+   "https://raid-uk.org/wp-content/uploads/2023/04/raid-uk-ncp-request.pdf",
+   "https://raid-uk.org/wp-content/uploads/2023/04/consult-ukncp-update.pdf",
+   "https://amnesty.org/en/wp-content/uploads/2021/06/afr620172002en.pdf",
+   "https://www.cancilleria.gob.ar/userfiles/ut/2004_annual_meeting_report_by_the_chair.pdf",
+   "https://www.cancilleria.gob.ar/userfiles/ut/2005_annual_meeting_report_by_the_chair.pdf",
+   "https://www.cancilleria.gob.ar/userfiles/ut/2006_annual_meeting_report_by_the_chair.pdf",
+   "https://cdn2.globalwitness.org/archive/files/import/kat-doc-fr-lowres.pdf",
+   "https://documents.un.org/doc/undoc/gen/n03/567/36/pdf/n0356736.pdf",
+   "https://digitallibrary.un.org/record/437576/files/S_2001_357-EN.pdf",
+   "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/ (WebFetch)",
+   "https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/ (WebFetch)",
+   "https://www.oecdwatch.org/complaint/italian-csos-vs-stellantis-nv-and-fca-italy/ (WebFetch)",
+   "https://www.oecdwatch.org/download/29445/ (WebFetch)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0006.html (WebFetch, offset 100000)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0008.html (WebFetch, offset 100000; Airbus, not a DRC instance)",
+   "base.html window.CASES and window.CMP (local)",
+   "rounds/r49_out_4.json and r49_chk_4.json (local: Starck link precedent)"
+  ],
+  "refused": [
+   "https://dcmpx.remotevs.com/org/globalsecurity/www/SL/military/library/report/2001/357e.pdf - curl connection reset (UN digitallibrary scan used instead, OCR)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0005.html to uk0013.html - plain curl 403 Cloudflare challenge; WebFetch served uk0006 and uk0008",
+   "https://oecdwatch.org/complaint/raid-vs-alex-stewart-assayers-ltd/, https://oecdwatch.org/complaint/11-11-11-et-al-vs-cogecom/, https://www.oecdwatch.org/complaint/italian-csos-vs-stellantis-nv-and-fca-italy/ - plain curl 403 Cloudflare; served through WebFetch (metadata read from the batch's harvested leads)",
+   "No web search was made (allowance exhausted). Unsettled for want of one: an outside source on worker health at the Forrest Group's Lubumbashi plant; any outside account of harm to people at KMC or Sengamines sites; the UK NCP's July 2008 Das Air final statement (its URL is not in any document opened). None changes a verdict here on the documents read."
+  ],
+  "brief_notes": [
+   "BRIEF51's one-event-one-case framing does not fit the RAID and 11.11.11 clusters: one filing covers several different operations, so one event-level verdict cannot record a link for one lead and drops for the rest; per-lead verdicts are given under lead_verdicts.",
+   "No settled class names a private military contractor (Avient) or an assayer (Alex Stewart); the nearest classes (contractor/seller of goods to a state; certifier) were applied and named as such."
+  ]
+ }
+}
