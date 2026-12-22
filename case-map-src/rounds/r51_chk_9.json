@@ -1,0 +1,399 @@
+{
+ "cases": [
+  {
+   "id": "a1-belarus-minsk-mobile-internet-2020",
+   "title": "A1 Belarus: Mobile Internet Cut in Minsk on State Orders, 2020",
+   "place": "Minsk, Belarus",
+   "iso3": "BLR",
+   "lat": 53.9025,
+   "lng": 27.5618,
+   "point": "Minsk, at OpenStreetMap's point for the city (relation 59195). The restrictions on A1 Belarus's network were ordered for areas of Minsk that none of the documents read names, so the pin stands for the city and is approximate.",
+   "start": 2020,
+   "end": 2020,
+   "mechanism": "project",
+   "lenders": [
+    {
+     "name": "Telekom Austria AG (A1 Group), Austria, sole owner of A1 Belarus (foreign investor)",
+     "role": "Owner. The A1 Group's statement of 13 August 2020, reproduced in the complaint's annex, describes A1 Belarus as 'a 100% subsidiary of A1 Telekom Austria AG'. The complaint records, citing A1's own press release, that Telekom Austria entered Belarus in 2007 by buying 70% of the operator Velcom and bought the remaining 30% in 2010. The OECD's contact-point database describes Telekom Austria AG as a subsidiary of the Mexican telecommunications group América Móvil."
+    }
+   ],
+   "conditions": "No lender stands above the network and no lending condition is recorded: the capital was Telekom Austria's own. The one obligation on the record is the host state's. A1 told the Austrian contact point that the state authorities ordered A1 Belarus to reduce mobile internet speeds, that it had to carry out such orders within minutes, and that refusing would have had severe consequences; it said it complied because local law required it (Austrian NCP initial assessment, 1 August 2023, and the OECD database summary). Its 2020 annual report says all operators were 'ordered to reduce capacity of their mobile network in Minsk' for limited periods, and that A1 Belarus complied.",
+   "companies": [
+    {
+     "name": "Telekom Austria AG (A1 Group)",
+     "role": "Parent of A1 Belarus; respondent at the Austrian contact point",
+     "hq": "Lassallestraße 9, 1020 Vienna, Austria",
+     "hq_lat": 48.2235,
+     "hq_lng": 16.3986,
+     "desc": "Austrian telecommunications group with operations in several Central and Eastern European countries, Belarus among them. The OECD database names it a subsidiary of América Móvil. Its 2020 combined annual report gives A1 Belarus 4,916.1 thousand wireless subscribers at the end of 2020 and a Belarusian mobile market share of 41.9%."
+    },
+    {
+     "name": "A1 Belarus (formerly Velcom)",
+     "role": "Mobile network operator in Belarus whose network was throttled on state orders",
+     "hq": "Minsk, Belarus",
+     "hq_lat": 53.9025,
+     "hq_lng": 27.5618,
+     "desc": "The A1 Group's communications director told the Wiener Zeitung in August 2020, as quoted in the complaint, that A1 owns and controls its own 2G and 3G networks in Belarus, while 4G and the international data gateway must be bought from state agencies. On 23 August 2020 A1 Belarus announced that, at the request of state authorities, the bandwidth of its 3G network had been significantly reduced in some districts of Minsk (A1 Belarus press release, quoted in the complaint and confirmed by NetBlocks' measurements)."
+    }
+   ],
+   "community": "The people affected were A1 Belarus's mobile customers in Minsk, during the protests that followed the presidential election of 9 August 2020. A1's own account to the Austrian contact point is that from 23 August to 29 November 2020 the state authorities ordered it to reduce mobile internet speeds for customers in certain areas of Minsk, while wi-fi, fixed internet, calls and text messages stayed available. NetBlocks' network measurements record that on the evening of Sunday 23 August MTS and A1 'fell offline in Minsk as protesters approached the presidential palace', for about three hours twenty minutes, and that on 26 August mobile and some fixed-line access in Minsk was again restricted on state orders for about an hour, with A1 disclosing that the shutdown had been ordered by the authorities. The OSCE's Moscow Mechanism rapporteur found that on the weekends of protest after the election mobile internet was restricted at particular places and times tied to the protests, on the requests of state bodies, and that the blockades prevented people meeting online and so violated the freedom of assembly. Before that, from 9 to 12 August, internet access was cut across the country; A1's annual report says customers of all providers were affected and attributes that outage to the state-owned operators that hold the only external gateways, so the nationwide blackout is not counted against A1's network here.",
+   "suppression": "The restrictions were themselves a means of suppression: by NetBlocks' and the OSCE rapporteur's accounts they were timed and placed to coincide with protests in Minsk. The OSCE rapporteur, in a report transmitted to the OSCE participating States on 29 October 2020, found the allegations of human rights abuses in the crackdown 'massive and systematic and proven beyond doubt', including well-documented torture and ill-treatment by the security forces for which nobody had been held accountable. Those abuses were the state's own acts; no document read ties any particular arrest or injury to the network restrictions. The complaint argues, citing a NATO Strategic Communications Centre report that was not opened here, that the outages kept protesters and journalists from sending out footage of the violence.",
+   "killed": 0,
+   "killed_note": "No death is attributed to the network restrictions or to A1 by any document read. The OSCE rapporteur's report records deaths during the crackdown, among them Denis Kuznetsov, who died in hospital on 3 October 2020 after being admitted from the Okrestina street detention centre with multiple fractures; those are the security forces' acts and no document links them to A1's network.",
+   "outcome": "A1 Belarus compensated customers. On 12 August 2020 it offered private and business customers an adjustment of subscription fees for the disruptions of 9 to 11 August (A1 Belarus notice, quoted in the complaint's annex); its 2020 annual report says it refunded mobile customers for the restricted service in proportion to their monthly fees, and it told the contact point the compensation was voluntary and paid in cash and/or data packages. The Open Society Justice Initiative complained to the Austrian contact point on 16 March 2022. The contact point accepted the complaint on 1 August 2023, finding that 'there seems to be a link' between the company's conduct and the issues raised because A1 Belarus complied with the government order, while stressing that this was not a conclusion on whether the Guidelines were observed. Three meetings were held, in October 2023 and February and May 2024, and the parties signed a confidential memorandum of understanding 'furthering the implementation of the OECD Guidelines'; the final statement of 25 July 2024 closed the case with agreement and set a follow-up after 18 months. The content of the agreement is not public.",
+   "sources": [
+    {
+     "title": "The Open Society Justice Initiative & Telekom Austria AG (specific instance AT0006)",
+     "publisher": "OECD, database of National Contact Point specific instances",
+     "year": 2024,
+     "url": "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/at0006.html"
+    },
+    {
+     "title": "Initial Assessment: Open Society Justice Initiative and Telekom Austria AG",
+     "publisher": "Austrian National Contact Point for the OECD Guidelines",
+     "year": 2023,
+     "url": "https://www.bmaw.gv.at/dam/jcr:90714528-9f67-42ab-896e-3891b3112e2f/Beilage_1_Austrian_NCP_Initial_Assessment_Open_Society_Justice_Initiative_and_Telekom_Austria_AG_bf.pdf"
+    },
+    {
+     "title": "A1 Telekom Austria Group Combined Annual Report 2020 (Group Management Report)",
+     "publisher": "A1 Telekom Austria Group",
+     "year": 2021,
+     "url": "https://cdn1.a1.group/final/en/media/pdf/Group%20Management%20Report_2021.pdf"
+    },
+    {
+     "title": "Internet disruption hits Belarus on election day",
+     "publisher": "NetBlocks",
+     "year": 2020,
+     "url": "https://netblocks.org/reports/internet-disruption-hits-belarus-on-election-day-YAE2jKB3"
+    },
+    {
+     "title": "OSCE Rapporteur's Report under the Moscow Mechanism on Alleged Human Rights Violations related to the Presidential Elections of 9 August 2020 in Belarus (Wolfgang Benedek)",
+     "publisher": "OSCE Office for Democratic Institutions and Human Rights",
+     "year": 2020,
+     "url": "https://www.osce.org/files/f/documents/2/b/469539.pdf"
+    },
+    {
+     "title": "Telekom Austria's violations of the OECD Guidelines for Multinational Enterprises in the context of 2020 Belarus internet shutdowns (complaint)",
+     "publisher": "Open Society Justice Initiative",
+     "year": 2022,
+     "url": "https://www.justiceinitiative.org/uploads/d0b3c043-f6be-41ae-b80a-ec159f1f5e2a/justice-initiative-oecd-complaint-belarus-internet-shutdown-03162022.pdf"
+    },
+    {
+     "title": "Open Society Justice Initiative vs. A1 Telekom Austria",
+     "publisher": "OECD Watch",
+     "year": 2024,
+     "url": "https://oecdwatch.org/complaint/open-society-justice-initiative-vs-a1-telekom-austria/"
+    }
+   ],
+   "confidence": "documented",
+   "confidence_note": "The restrictions and A1 Belarus's part in them are established outside the complaint: by A1's own 2020 annual report and its account to the contact point, by A1 Belarus's announcement of 23 August 2020, by NetBlocks' independent network measurements and by the OSCE rapporteur's report. A1 does not dispute that its network was throttled. What it disputes is responsibility: it told the contact point the orders had to be met within minutes under Belarusian law, that refusal would have had severe consequences, that it did not support the outages and that it respects human rights where national law allows. The harm recorded here is the deliberate restriction of communications for a city's mobile users during protests; it is not a physical injury, and no document ties a particular arrest or injury to it. The 9-12 August nationwide blackout is attributed by A1 to the state-owned gateway operators, and the operators blamed foreign cyberattacks; the OSCE rapporteur found the president's foreign-cyberattack explanation not credible. The Austrian contact point made no finding on whether the Guidelines were observed, and the settlement is confidential. The OSCE report dates the complete blackout to the nights of 9 to 12 September 2020, apparently a slip for August, since its own preceding paragraph and A1's report place it at the election. Sources differ on when the ownership began: the company's own account in the contact point's initial assessment describes A1 Belarus as wholly owned by Telekom Austria since 1999, while the complaint, citing A1's 2010 press release, dates the purchase of 70% of Velcom to 2007 and of the remaining 30% to 2010. Either way Telekom Austria owned all of it throughout 2020.",
+   "lk": [
+    "fdi"
+   ],
+   "cp": [
+    "ncp"
+   ],
+   "rg": "Europe and Central Asia",
+   "levers": [
+    "project"
+   ],
+   "lvwhy": {
+    "project": "An Austrian telecom group's wholly-owned Belarusian mobile network, which throttled its own customers' internet in Minsk on state orders during the 2020 protests"
+   },
+   "cx": [
+    [
+     "ncp",
+     "open-society-justice-initiative-vs-a1-telekom-austria",
+     "A1 Telekom Austria’s involvement in politically-motivated internet shutdowns in Belarus",
+     2022,
+     "https://oecdwatch.org/complaint/open-society-justice-initiative-vs-a1-telekom-austria/"
+    ]
+   ]
+  }
+ ],
+ "complaints": [],
+ "whole": {
+  "a1-belarus-minsk-mobile-internet-2020": {
+   "whole": "The network was large and profitable for its owner: A1's 2020 annual report counts 4,916.1 thousand wireless subscribers in Belarus at the end of 2020, up from 4,890.1 thousand a year earlier, and a mobile market share of 41.9%, down from 42.0%. In the same year the company refunded mobile customers for the restricted service in proportion to their monthly fees, and on 12 August 2020 offered private and business customers an adjustment of fees for the blackout of 9 to 11 August. Against that, the restrictions it carried out on state orders ran from 23 August to 29 November 2020 by its own account, in parts of Minsk, at the times of the weekend protests. NetBlocks timed the first of them, on 23 August, at about three hours twenty minutes and a second, on 26 August, at about an hour. The OSCE rapporteur found that the blockades kept people from meeting online and so violated the freedom of assembly. No figure for the number of A1 customers affected in Minsk, or for the sum refunded, appears in any document read. The settlement reached at the Austrian contact point in 2024 is confidential, so what A1 undertook to do about future shutdown orders is not public.",
+   "sources_add": []
+  }
+ },
+ "ct": {
+  "a1-belarus-minsk-mobile-internet-2020": {
+   "ct": [
+    "none"
+   ],
+   "why": "Telekom Austria's own equity in a wholly-owned subsidiary; no lender, guarantor or lending condition is on the record. The obligation to throttle came from the Belarusian state, not from any funder."
+  }
+ },
+ "complaint_links": [],
+ "extend": [],
+ "complaint_fixes": [
+  {
+   "k": "ncp:justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd",
+   "set": {
+    "h": true
+   }
+  },
+  {
+   "k": "ncp:iranian-center-for-international-criminal-law-v-molnlycke-health-care",
+   "set": {
+    "h": true
+   }
+  },
+  {
+   "k": "ncp:open-society-justice-initiative-vs-a1-telekom-austria",
+   "set": {
+    "h": true,
+    "pt": "Minsk, where A1 Belarus throttled mobile internet in certain districts on state orders in August-November 2020; the case's own site, at OpenStreetMap's point for the city",
+    "ap": true,
+    "lat": 53.9025,
+    "lng": 27.5618
+   }
+  }
+ ],
+ "textfix": {},
+ "events": [
+  {
+   "event_key": "open-society-justice-initiative-vs-a1-telekom-austria",
+   "verdict": "case",
+   "case_id": "a1-belarus-minsk-mobile-internet-2020",
+   "leads": [
+    "open-society-justice-initiative-vs-a1-telekom-austria"
+   ],
+   "fails": null,
+   "why": "All three tests hold. Test 1: A1 Belarus was a 100% subsidiary of the Austrian Telekom Austria AG (A1 Group statement of 13 August 2020; OECD database at0006), so this is a foreign owner's own network, not a supplier. Test 2 is met outside the complaint: A1's own 2020 annual report and its account to the Austrian NCP (initial assessment, 1 August 2023) record that on state orders it reduced mobile internet in certain Minsk areas from 23 August to 29 November 2020 and refunded customers; NetBlocks measured the 23 and 26 August outages; the OSCE Moscow Mechanism rapporteur found the protest-time restrictions violated the freedom of assembly. Test 3: ownership since 2007/2010 spans the harm. The harm is a deliberate restriction of communications. Checker, on the coordinator's 19 December ruling (a deliberate cut is harm when an outside document records it as done to identified people over a defined period and records its effect on them): met. A1's own account to the NCP names the people and period (its mobile customers in certain areas of Minsk, 23 August-29 November 2020) and its annual report records refunds to them for the lost service; NetBlocks measured the 23 and 26 August outages as protesters approached the presidential palace; the OSCE rapporteur (report of 29 October 2020, section II.C.2) found mobile internet restricted at protest locations and times on state bodies' requests and that the blockades prevented people meeting online, violating freedom of assembly. None of these traces to the complainants (the complaint post-dates them). The 9-12 August nationwide blackout is left off A1's account because A1 and the documents attribute it to state-owned gateways.",
+   "fetched": [
+    "https://www.justiceinitiative.org/uploads/d0b3c043-f6be-41ae-b80a-ec159f1f5e2a/justice-initiative-oecd-complaint-belarus-internet-shutdown-03162022.pdf",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/at0006.html",
+    "https://www.bmaw.gv.at/dam/jcr:90714528-9f67-42ab-896e-3891b3112e2f/Beilage_1_Austrian_NCP_Initial_Assessment_Open_Society_Justice_Initiative_and_Telekom_Austria_AG_bf.pdf (through WebFetch)",
+    "https://cdn1.a1.group/final/en/media/pdf/Group%20Management%20Report_2021.pdf (through WebFetch)",
+    "https://netblocks.org/reports/internet-disruption-hits-belarus-on-election-day-YAE2jKB3",
+    "https://www.osce.org/files/f/documents/2/b/469539.pdf",
+    "https://nominatim.openstreetmap.org/search?q=Minsk, Belarus",
+    "https://nominatim.openstreetmap.org/search?q=Lassallestraße 9, 1020 Wien",
+    "https://oecdwatch.org/complaint/open-society-justice-initiative-vs-a1-telekom-austria/ (checker, WebFetch stored copy; its outcome stops at the August 2023 acceptance, so the meetings and MoU rest on the batch's harvested outcome and the OECD database)"
+   ],
+   "refused": [
+    "https://www.bmaw.gv.at/dam/jcr:90714528-9f67-42ab-896e-3891b3112e2f/Beilage_1_Austrian_NCP_Initial_Assessment_Open_Society_Justice_Initiative_and_Telekom_Austria_AG_bf.pdf - curl: proxy 502 connect_unreachable (read through WebFetch instead)",
+    "https://www.bmaw.gv.at/dam/jcr:f65c170a-9612-48b9-94be-40f6d5739a42/Final_Statement_Austrian_NCP_Open_Society_Justice_Initiative_Telekom_Austria_AG_bf_25072024.pdf - curl: proxy 502 connect_unreachable; WebFetch: ROBOTS_UNREACHABLE (final statement's content taken from the OECD database summary at at0006)",
+    "https://cdn1.a1.group/final/en/media/pdf/Group%20Management%20Report_2021.pdf - curl: TLS certificate verification failed against the proxy CA bundle; not bypassed (read through WebFetch)",
+    "https://cdn1.a1.group/final/en/media/pdf/A1_TAG_Combined-Annual-Report_2020-EN.pdf - curl: TLS certificate verification failed; not bypassed, not read",
+    "https://www.a1.group/en/newsroom - WebFetch: client_error after redirect to a1.com (sought later news of A1's Belarus business; none found)"
+   ]
+  },
+  {
+   "event_key": "hou-friesland-mooi-vs-nuon",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "hou-friesland-mooi-vs-nuon"
+   ],
+   "fails": "test 2",
+   "why": "The complaint concerns the planning of Nij Hiddum-Houw, an onshore wind farm in Friesland to replace the existing Hiddum-Houw farm, initiated by Nuon and a group of local enterprises. Test 1 would hold: the Dutch NCP's initial assessment of 19 June 2018 records Nuon as part of the Swedish Vattenfall. But nothing happened to anyone: the notification is about engagement in the planning phase, an environmental management system and the 'potential' health effects of turbine noise, and asks for research and agreements for a future situation in which residents might suffer; Nuon replied that no health effects were known or reported at its existing parks (final statement of 18 December 2018, in Dutch). The NCP's finding is about communication of Nuon's role relative to the Province. A consultation shortfall with prospective risk is not harm. The complaint has no record in the complaints layer and, as a drop, none is built for it here.",
+   "fetched": [
+    "https://www.oecdwatch.org/complaint/hou-friesland-mooi-vs-nuon/ (WebFetch)",
+    "https://www.oecdguidelines.nl/notifications",
+    "https://www.oecdguidelines.nl/notifications/overview-notifications",
+    "https://www.oecdguidelines.nl/notifications/overview-notifications/closed-procedures",
+    "https://www.oecdguidelines.nl/site/binaries/site-content/collections/documents/2018/06/19/180619-ia-notification-stichting-hou-friesland-mooi-vs.-nuon-energy-n.v.-and-or-nuon-wind-development-b.v/180619+NUON+HFM+IA+EN.pdf",
+    "https://www.oecdguidelines.nl/site/binaries/site-content/collections/documents/2018/12/18/fs-hou-friesland-mooi-vs-nuon-energy-n.v.-en/20181218+Hou+Friesland+Mooi+vs+NUON+-+FS+%28WCAG%29.pdf",
+    "https://nominatim.openstreetmap.org/search?q=Hiddum-Houw (no result)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/complaint/hou-friesland-mooi-vs-nuon/ - curl: 403 Cloudflare"
+   ]
+  },
+  {
+   "event_key": "several-individuals-vs-nokia",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "several-individuals-vs-nokia"
+   ],
+   "fails": "test 2",
+   "why": "Test 1 would hold on substance: the OECD database entry fi0006 names Nokia's local subsidiary in Argentina as the entity involved. But the only harm alleged is that the company did not meet reporting obligations on tax and social security payments and raised unspecified issues about the two complainants' employment relationships; nothing outside the complaint records harm to anyone, and the Finnish NCP, having examined both parties' evidence, concluded the allegations did not show a breach (OECD database summary; OECD Watch outcome). A lead with nothing behind it but the complaint is a drop. The final statement itself refused; it would add the NCP's reasoning but, on its own summary, no finding of harm.",
+   "fetched": [
+    "https://www.oecdwatch.org/complaint/several-individuals-vs-nokia/ (WebFetch)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0006.html (WebFetch, offset 100000)"
+   ],
+   "refused": [
+    "https://www.oecdwatch.org/complaint/several-individuals-vs-nokia/ - curl: 403 Cloudflare",
+    "https://tem.fi/documents/1410877/0/Final+Statement+231020_Argentine.pdf/7b1e14bb-aac2-ea79-ec15-123b4967a04a/Final+Statement+231020_Argentine.pdf?t=1603712568266 - curl: 403; WebFetch: client_error",
+    "https://mneguidelines.oecd.org/database/instances/fi0001.htm to fi0013.htm - curl: 403 Cloudflare challenge",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0005.html to fi0011.html - curl: 403 Cloudflare challenge",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0009.html and fi0010.html - WebFetch: client_error (ids tried while locating the instance)",
+    "https://tem.fi/en/national-contact-point-for-oecd-guidelines, /en/specific-instances, /en/oecd-guidelines-for-multinational-enterprises - curl: 403"
+   ]
+  },
+  {
+   "event_key": "fidh-jfi-and-redress-vs-italtel",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "fidh-jfi-and-redress-vs-italtel"
+   ],
+   "fails": "test 1; precedent: seller of goods to a state",
+   "why": "Italtel, an Italian company, signed a memorandum of understanding on 13 April 2016 to supply technologies and services to the Telecommunications Company of Iran; the complainants argued this 'would risk contributing' to censorship (OECD Watch allegations). That is a seller of equipment and services to a state-linked operator, the class round 48 settled. Nothing happened either: the Italian NCP rejected the complaint on 21 May 2018 because the project was narrower than announced, interception had been disabled and the memorandum was not yet a contract (OECD Watch outcome), so test 2 also fails.",
+   "fetched": [],
+   "refused": [
+    "https://www.oecdwatch.org/complaint/fidh-jfi-and-redress-vs-italtel/ - curl: 403 Cloudflare (the batch's harvested text was used, per the brief)"
+   ]
+  },
+  {
+   "event_key": "iranian-center-for-international-criminal-law-v-molnlycke-health-care",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "iranian-center-for-international-criminal-law-v-molnlycke-health-care"
+   ],
+   "fails": "test 1; precedent: supplier",
+   "why": "The complaint is that Mölnlycke, a Swedish maker of wound dressings, stopped selling a dressing in Iran because of US sanctions, harming Epidermolysis Bullosa patients (OECD Watch allegations). A company's decision to stop selling goods into a country is a supplier's decision: it had no capital, stake or site in Iran on any document read. The Swedish NCP found the call to resume sales and pay reparation outside the scope of the Guidelines and limited itself to due-diligence recommendations (outcome of 15 November 2021). The complaint records harm to patients, so its record is set to h true through complaint_fixes.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd"
+   ],
+   "fails": "test 1; precedent: seller of goods to a state",
+   "why": "Jino Motors, a Korean maker of special-purpose vehicles, sold water cannon vehicles to Iran in 2010 that the complainants say were used to suppress protests; the company told the Korean NCP it made no further sale (OECD Watch allegations and outcome of 25 February 2025). A seller of crowd-control equipment to a state that uses it on its own population is the settled supplier class; no further research spent. The complaint records harm on the ground (the vehicles used against protesters), so its record is set to h true through complaint_fixes.",
+   "fetched": [],
+   "refused": [
+    "Korean NCP site ncp.or.kr not tried: the brief records that it presents a certificate for the wrong name"
+   ]
+  },
+  {
+   "event_key": "justice-beyond-borders-justice-for-iran-vs-genetec",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "justice-beyond-borders-justice-for-iran-vs-genetec"
+   ],
+   "fails": "test 1; precedent: seller of goods to a state",
+   "why": "Genetec, a Canadian maker of a video-surveillance and licence-plate-recognition platform, is alleged to have reached Iranian state end-users through Iran-based partners and distributors; the company told the Canadian NCP it had no partners in Iran and stopped selling or servicing the market in 2018 (OECD Watch allegations and outcome; final statement of 5 May 2025). A seller of surveillance systems to a state is the settled supplier class; on its own account it sold into the Iranian market until 2018 and has had no authorised partners there since.",
+   "fetched": [],
+   "refused": [
+    "https://www.international.gc.ca/trade-commerce/rbc-cre/ncp-pcn/statements-declarations.aspx?lang=eng and /index.aspx?lang=eng - curl: 404 (looking for the final statement; not needed for the verdict)"
+   ]
+  },
+  {
+   "event_key": "justice-for-iran-justice-beyond-borders-vs-axis-communications",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "justice-for-iran-justice-beyond-borders-vs-axis-communications"
+   ],
+   "fails": "test 1; precedent: seller of goods to a state",
+   "why": "Axis Communications, a Swedish camera maker, is alleged to have had its CCTV cameras used by the Iranian government to identify protesters and women defying the compulsory hijab; the company told the Swedish NCP it sold until 2020 to a distributor whose territory included Iran and has no business there now (OECD Watch outcome). A seller of surveillance cameras through a distributor is the settled supplier class.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "danish-ngo-vs-danish-company",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "danish-ngo-vs-danish-company"
+   ],
+   "fails": "test 1; precedent: domestic company acting in its own country; anonymous respondent",
+   "why": "An unnamed Danish company is alleged to have polluted in Denmark and not cleaned it up, and to have sold hazardous products abroad (OECD Watch allegations). The pollution is a domestic company's conduct in its own country, and selling products abroad is a seller's role; neither identity nor further research would change that. The Danish NCP rejected the historical pollution as outside its five-year limit and the rest as not supported by reasonable documentation.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "time-et-al-vs-french-mne-operating-in-gabon",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "time-et-al-vs-french-mne-operating-in-gabon"
+   ],
+   "fails": "test 1; anonymous respondent",
+   "why": "The French NCP's statement of 18 July 2014 does not name the company, says its rules bar it from doing so, and finds the referral itself did not clearly identify which enterprise was targeted among a French multinational, a French entity and Gabonese subsidiaries and partners. The allegation is anti-competitive practice under a 2007 government contract in Gabon's transport sector, said to have impoverished the population; the NCP found the material old, general and partly contradicted by public information. No owner or site can be identified from the documents, so this drops on test 1; the competition allegation would also fail test 2.",
+   "fetched": [
+    "https://www.oecdwatch.org/complaint/time-et-al-vs-french-mne-operating-in-gabon/ (WebFetch)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fr0021.html (WebFetch; a different instance, Alsetex/Bahrain, opened while locating this one)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fr0018.html (WebFetch)",
+    "https://www.tresor.economie.gouv.fr/Ressources/File/427405 (WebFetch)"
+   ],
+   "refused": []
+  }
+ ],
+ "check": {
+  "corrections": [
+   {
+    "case_id": "a1-belarus-minsk-mobile-internet-2020",
+    "field": "suppression",
+    "was": "reporting in November 2020",
+    "now": "in a report transmitted to the OSCE participating States on 29 October 2020",
+    "document": "https://www.osce.org/files/f/documents/2/b/469539.pdf (ODIHR note verbale dated Warsaw, 29 October 2020; the 5 November 2020 copy is a re-distribution, 'text remains unchanged'; the report was due 13 October 2020)"
+   },
+   {
+    "case_id": "a1-belarus-minsk-mobile-internet-2020",
+    "field": "sources",
+    "was": "Final Statement, Austrian NCP, 25 July 2024 (https://www.bmaw.gv.at/dam/jcr:f65c170a-9612-48b9-94be-40f6d5739a42/Final_Statement_Austrian_NCP_Open_Society_Justice_Initiative_Telekom_Austria_AG_bf_25072024.pdf)",
+    "now": "removed: neither writer nor checker could open it (curl 502 CONNECT; WebFetch ROBOTS_UNREACHABLE). Everything the card says of the final statement (date, agreement, confidential MoU, 18-month follow-up) is carried by the OECD database entry at0006, which stays in sources and links the statement",
+    "document": "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/at0006.html"
+   },
+   {
+    "case_id": "a1-belarus-minsk-mobile-internet-2020",
+    "field": "confidence_note",
+    "was": "(no account of the conflicting ownership start dates)",
+    "now": "Sources differ on when the ownership began: the company's own account in the contact point's initial assessment describes A1 Belarus as wholly owned by Telekom Austria since 1999, while the complaint, citing A1's 2010 press release, dates the purchase of 70% of Velcom to 2007 and of the remaining 30% to 2010. Either way Telekom Austria owned all of it throughout 2020.",
+    "document": "https://www.bmaw.gv.at/dam/jcr:90714528-9f67-42ab-896e-3891b3112e2f/Beilage_1_Austrian_NCP_Initial_Assessment_Open_Society_Justice_Initiative_and_Telekom_Austria_AG_bf.pdf (through WebFetch: '100% subsidiary of Telekom Austria AG since 1999'); complaint PDF p.4 paras 7 and fn 3"
+   },
+   {
+    "case_id": "a1-belarus-minsk-mobile-internet-2020",
+    "field": "events[a1].why",
+    "was": "The harm is a deliberate restriction of communications, not physical injury; the brief has no class for it and I read it as harm done to people, and flag it for a ruling.",
+    "now": "test-2 ruling applied from the documents (see entry)",
+    "document": "https://www.osce.org/files/f/documents/2/b/469539.pdf"
+   },
+   {
+    "case_id": "(drop) justice-beyond-borders-justice-for-iran-vs-genetec",
+    "field": "events.why",
+    "was": "the respondent here is not even the seller of record",
+    "now": "on its own account it sold into the Iranian market until 2018 and has had no authorised partners there since",
+    "document": "batch harvested outcome (oecdwatch.org page refused: WebFetch client_error)"
+   }
+  ],
+  "cuts": [],
+  "reshaped": [],
+  "opened": [
+   "https://www.justiceinitiative.org/uploads/d0b3c043-f6be-41ae-b80a-ec159f1f5e2a/justice-initiative-oecd-complaint-belarus-internet-shutdown-03162022.pdf (curl, pdftotext)",
+   "https://www.osce.org/files/f/documents/2/b/469539.pdf (curl, pdftotext)",
+   "https://netblocks.org/reports/internet-disruption-hits-belarus-on-election-day-YAE2jKB3 (curl)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/at0006.html (WebFetch, offsets 0 and 100000)",
+   "https://www.bmaw.gv.at/dam/jcr:90714528-9f67-42ab-896e-3891b3112e2f/Beilage_1_Austrian_NCP_Initial_Assessment_Open_Society_Justice_Initiative_and_Telekom_Austria_AG_bf.pdf (WebFetch)",
+   "https://cdn1.a1.group/final/en/media/pdf/Group%20Management%20Report_2021.pdf (WebFetch, offsets 0 and 100000)",
+   "https://oecdwatch.org/complaint/open-society-justice-initiative-vs-a1-telekom-austria/ (WebFetch, stale stored copy)",
+   "https://nominatim.openstreetmap.org/search?q=Minsk,+Belarus (relation 59195, 53.9024716, 27.5618225)",
+   "https://nominatim.openstreetmap.org/search?q=Lassallestraße 9, 1020 Wien (48.2234821, 16.3986064)",
+   "https://www.oecdguidelines.nl/site/binaries/site-content/collections/documents/2018/06/19/180619-ia-notification-stichting-hou-friesland-mooi-vs.-nuon-energy-n.v.-and-or-nuon-wind-development-b.v/180619+NUON+HFM+IA+EN.pdf (curl)",
+   "https://www.oecdguidelines.nl/site/binaries/site-content/collections/documents/2018/12/18/fs-hou-friesland-mooi-vs-nuon-energy-n.v.-en/20181218+Hou+Friesland+Mooi+vs+NUON+-+FS+%28WCAG%29.pdf (curl)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/fi0006.html (WebFetch, offset 100000)",
+   "https://www.tresor.economie.gouv.fr/Ressources/File/427405 (WebFetch)",
+   "https://oecdwatch.org/complaint/danish-ngo-vs-danish-company/ (WebFetch)",
+   "https://oecdwatch.org/complaint/iranian-center-for-international-criminal-law-v-molnlycke-health-care/ (WebFetch)",
+   "https://oecdwatch.org/complaint/justice-for-iran-justice-beyond-borders-vs-axis-communications/ (WebFetch)"
+  ],
+  "refused": [
+   "https://www.bmaw.gv.at/dam/jcr:f65c170a-9612-48b9-94be-40f6d5739a42/Final_Statement_Austrian_NCP_Open_Society_Justice_Initiative_Telekom_Austria_AG_bf_25072024.pdf - curl: proxy 502 CONNECT; WebFetch: ROBOTS_UNREACHABLE (same as writer)",
+   "https://www.bmaw.gv.at/dam/jcr:90714528-9f67-42ab-896e-3891b3112e2f/Beilage_1_Austrian_NCP_Initial_Assessment_Open_Society_Justice_Initiative_and_Telekom_Austria_AG_bf.pdf - curl: proxy 502 CONNECT (read through WebFetch)",
+   "https://cdn1.a1.group/final/en/media/pdf/Group%20Management%20Report_2021.pdf - curl: TLS failure, not bypassed (read through WebFetch)",
+   "https://oecdwatch.org/complaint/open-society-justice-initiative-vs-a1-telekom-austria/ - curl: 403 Cloudflare; WebFetch served a stale copy",
+   "https://oecdwatch.org/complaint/fidh-jfi-and-redress-vs-italtel/ - WebFetch: client_error (batch harvest used)",
+   "https://oecdwatch.org/complaint/justice-beyond-borders-and-justice-for-iran-vs-jino-motors-co-ltd/ - WebFetch: client_error (batch harvest used)",
+   "https://oecdwatch.org/complaint/justice-beyond-borders-justice-for-iran-vs-genetec/ - WebFetch: client_error (batch harvest used)",
+   "Web search not available (shared allowance exhausted): no search made for later news of the Nuon wind farm's operation or for the Italian, Korean, Canadian and Swedish NCP statements; none was needed to settle a verdict"
+  ],
+  "notes": [
+   "Test 2 on a1-belarus-minsk-mobile-internet-2020 passes on the coordinator's ruling; all three tests hold; every figure on the card (4,916.1 / 4,890.1 thousand subscribers, 41.9% / 42.0%, ~3:20h, ~1 hour, 70%/30%, 2007/2010, dates 9-12 Aug, 12 Aug, 13 Aug, 23 Aug, 26 Aug, 29 Nov 2020, 16 Mar 2022, 1 Aug 2023, Oct 2023/Feb/May 2024, 25 Jul 2024, 18 months, 3 Oct 2020) found in a document opened. Quotes: six, one per source, all under 15 words.",
+   "All nine drops confirmed on the test named. complaint_fixes h:true on Molnlycke and Jino kept (harm to patients and protesters recorded by the complaints); Axis and Genetec left h:false - the complaints describe use of the products, not harm to identified people.",
+   "Brief gap: the Initial Assessment PDF carries no adoption date (header reads 16/03/2022, the filing date); 1 August 2023 comes from the OECD database and OECD Watch."
+  ]
+ }
+}

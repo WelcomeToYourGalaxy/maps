@@ -1,0 +1,297 @@
+{
+ "cases": [],
+ "complaints": [],
+ "whole": {},
+ "ct": {},
+ "complaint_links": [
+  {
+   "k": "ncp:kyauk-phyu-community-member-et-al-vs-hatch-associates",
+   "cs": "kyaukphyu-sez-citic-land"
+  }
+ ],
+ "extend": [
+  {
+   "id": "kyaukphyu-sez-citic-land",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [
+    "fdi"
+   ],
+   "sources_add": [
+    {
+     "title": "Specific Instance Request to the National Contact Point of Canada: Hatch Associates Ltd. and the Kyauk Phyu Special Economic Zone Deep Sea Port Project",
+     "publisher": "EarthRights International, International Commission of Jurists and University of Toronto International Human Rights Program",
+     "year": 2026,
+     "url": "https://earthrights.org/wp-content/uploads/2026/06/20260603_NCP-Complaint_Hatch_Final-2-1.pdf"
+    },
+    {
+     "title": "“Consultations in a War Zone”: Rights Groups File Complaint Against Canadian Firm Over Myanmar’s Kyauk Phyu Port Project",
+     "publisher": "International Commission of Jurists",
+     "year": 2026,
+     "url": "https://www.icj.org/consultations-in-a-war-zone-rights-groups-file-complaint-against-canadian-firm-over-myanmars-kyauk-phyu-port-project/"
+    },
+    {
+     "title": "Despite sanctions, Canadians stay on as consultants for Myanmar development project",
+     "publisher": "Myanmar Now",
+     "year": 2025,
+     "url": "https://myanmar-now.org/en/news/despite-sanctions-canadians-stay-on-as-consultants-for-myanmar-development-project/"
+    },
+    {
+     "title": "Kyauk Phyu community member et al. vs. Hatch Associates",
+     "publisher": "OECD Watch",
+     "year": 2026,
+     "url": "https://oecdwatch.org/complaint/kyauk-phyu-community-member-et-al-vs-hatch-associates/"
+    }
+   ],
+   "fields_add": {
+    "community": "CITIC Consortium's own scoping report for the deep-sea port's impact assessment (October 2023), as cited in the 2026 complaint to Canada's contact point, places five villages on Made Island and 11 on Yanbye Island inside the port's 'Direct Impact Zone'.",
+    "outcome": "On 3 June 2026 a community member from Kyauk Phyu, EarthRights International, the International Commission of Jurists and the University of Toronto's International Human Rights Program filed a complaint with Canada's National Contact Point against Hatch Associates Ltd., the Canadian firm that CITIC Consortium Myanmar Port Investment Ltd. retained in 2019 as project management consultant and technical adviser for the deep-sea port's environmental impact assessment. The complaint records that the scoping reports Hatch oversaw were approved by the junta's environment ministry on 30 November 2023 and published on 9 January 2024. The complainants allege the project is already encouraging land grabs in the project area and that a legitimate assessment, with meaningful consultation, cannot be carried out while the area is an active conflict zone; they ask Hatch to seek suspension of the assessment or to disengage responsibly. Myanmar Now reported in March 2025, citing sources familiar with the project, that Hatch staff were still advising on contractor selection and site management. The complaint records that Hatch replied by email on 20 March 2024 that it would conduct an internal review of the risks EarthRights and the ICJ had raised and respond shortly, and that follow-up emails of 17 September and 15 October 2025 went unanswered. OECD Watch lists the complaint as filed, with no outcome yet; Hatch is a paid consultant and is not counted as a funder on this card."
+   }
+  }
+ ],
+ "complaint_fixes": [
+  {
+   "k": "ncp:kyauk-phyu-community-member-et-al-vs-hatch-associates",
+   "set": {
+    "t": "Hatch Associates' oversight of the Kyauk Phyu deep-sea port impact assessment",
+    "al": "On 3 June 2026 a community member from Kyauk Phyu, EarthRights International, the International Commission of Jurists and the University of Toronto's International Human Rights Program filed a complaint at the Canadian NCP against Hatch Associates Ltd., which CITIC Consortium retained in 2019 as project management consultant and technical adviser for the environmental impact assessment of the Kyauk Phyu Special Economic Zone deep-sea port. The complainants allege that the project is already encouraging land grabs, that past land acquisition for the zone left families worse off, and that meaningful consultation is impossible in an active conflict zone.",
+    "h": true,
+    "lat": 19.42639,
+    "lng": 93.54583,
+    "pt": "Kyaukphyu town, the site of the case kyaukphyu-sez-citic-land; the Made Island and Yanbye Island port terminals are not separately located, so the pin is approximate",
+    "ap": true
+   },
+   "why": "The stored t ('Date filed') and al ('.') are harvest artefacts: OECD Watch publishes no subtitle or allegation text for this complaint. Text taken from the complaint PDF (sections 1 and 2.2.2) and the ICJ release. h true: the complaint records land grabbing and past displacement, and the case records farmland taken. Coordinates moved onto the case's own."
+  },
+  {
+   "k": "ncp:lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint concerns demolition of Palestinian homes and property in the occupied West Bank, including East Jerusalem, harm on the ground recorded by the complaint. The UK NCP's final statement (12 November 2021) itself refers to 'the evidence of JCB products used in demolition of houses in OPT' when finding JCB did no due diligence. Harm is recorded; the drop is on test 1, not test 2."
+  },
+  {
+   "k": "ncp:an-anonymous-myanmar-cso-vs-airbus",
+   "set": {
+    "h": true
+   },
+   "why": "The complaint records the Myanmar Air Force's airstrikes on civilian areas since February 2021, harm on the ground. The drop is on test 1."
+  }
+ ],
+ "events": [
+  {
+   "event_key": "justice-for-myanmar-vs-nordic-aviation-capital",
+   "verdict": "drop",
+   "leads": [
+    "justice-for-myanmar-vs-nordic-aviation-capital"
+   ],
+   "fails": "test 1; precedent: seller of goods to a state (aircraft sold and leased to commercial buyers, alleged diversion to the air force)",
+   "why": "Nordic Aviation Capital sold and leased ATR aircraft to Air KBZ and other Myanmar buyers in 2013; the harm alleged is the Myanmar Air Force's use of diverted aircraft. The Danish NCP's final statement (February 2026, conclusions p. 2 and section 4.4.2) says the claim that NAC aircraft came into military possession and were used for violations is not sufficiently substantiated; its findings against NAC are on policy and due diligence, not harm. NAC is at most a seller/lessor of moveable goods whose buyers' onward conduct is the harm, and the only outside finder declines the link, so test 1 fails; the airstrikes themselves are documented far outside the complaint.",
+   "fetched": [
+    "https://buttondown.com/justiceformyanmar/archive/danish-national-contact-point-finds-aircraft",
+    "https://ncp-danmark.dk/sites/default/files/2026-02/Final-statement-on-Nordic-Aviation-Capital-a_WA.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "an-anonymous-myanmar-cso-vs-airbus",
+   "verdict": "drop",
+   "leads": [
+    "an-anonymous-myanmar-cso-vs-airbus"
+   ],
+   "fails": "test 1; precedent: seller of goods to a state, reached through a minority shareholding and partnerships",
+   "why": "On the complaint's own account (OECD Watch allegations text in the batch), AVIC and AviChina companies supply military aircraft to the Myanmar military, and Airbus's tie is partnership with AVIC and being the largest international shareholder in listed AviChina. The supplier fails test 1 under the seller-of-goods-to-a-state class, and a minority listed stake in and partnerships with that supplier sit further from the harm still (portfolio-investor class). No outcome yet; harm on the ground is recorded by the complaint, so h set true by complaint_fixes.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "committee-seeking-justice-for-alethankyaw-vs-telenor",
+   "verdict": "drop",
+   "leads": [
+    "committee-seeking-justice-for-alethankyaw-vs-telenor"
+   ],
+   "fails": "test 1; precedent: tenant/lessee of infrastructure used by the perpetrator (platform/service-provider class)",
+   "why": "Desk note answered: this is the Alethankyaw killings of 25-26 August 2017 in Maungdaw, not the 2021-22 data handover carried by telenor-myanmar-user-data, so it is not that case. The Norwegian NCP final statement (29 August 2022, pp. 2-3 and 15-18) records that the tower was owned and operated by the vendor Irrawaddy Green Towers, not Telenor, was inactive (operational only from March 2018, citing Telenor's response), and sets out Telenor's statement that the military use was 'completely unauthorised'; it found Telenor neither caused nor contributed and that the risk was not reasonably foreseeable. Telenor's tie is as a customer of the tower company, and the tower company's (Singapore holding owned by Alcazar and M1 Group, IFC and FMO support) tie is only that its structure was used by soldiers; the harm is the military's own conduct, so neither passes test 1. The killings are documented outside the complaint (UN Special Rapporteur A/HRC/40/68 para 36, quoted in the statement), and the record already stands at h true.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/no0017.html",
+    "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2022/08/Final-statement_CSJA_Telenor_FNL_NCP.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "kyauk-phyu-community-member-et-al-vs-hatch-associates",
+   "verdict": "already_on_map",
+   "case_id": "kyaukphyu-sez-citic-land",
+   "leads": [
+    "kyauk-phyu-community-member-et-al-vs-hatch-associates"
+   ],
+   "fails": null,
+   "why": "Hatch Associates is the paid project management consultant and technical adviser to CITIC Consortium for the Kyauk Phyu SEZ deep-sea port's impact assessment (complaint section 2.2.2; ICJ release; Myanmar Now 2025), so it fails test 1 as a consultant and is not added to lenders or companies. The complaint concerns the same CITIC-led port and zone, the same harm (land taken or grabbed, fishing grounds) and an overlapping period (Hatch retained 2019, still active 2025; case from 2015, open), so it is linked to kyaukphyu-sez-citic-land per the 19 December rule. Notes: the complaint dates Hatch's retention to 15 May 2019 in its timeline and to November 2019 in its executive summary, so the extend says 2019; the stored complaint record carried t 'Date filed' and al '.', harvest artefacts, now replaced via complaint_fixes; lk_add fdi because the card's only funder is CITIC's own equity.",
+   "fetched": [
+    "https://earthrights.org/wp-content/uploads/2026/06/20260603_NCP-Complaint_Hatch_Final-2-1.pdf",
+    "https://www.icj.org/consultations-in-a-war-zone-rights-groups-file-complaint-against-canadian-firm-over-myanmars-kyauk-phyu-port-project/",
+    "https://myanmar-now.org/en/news/despite-sanctions-canadians-stay-on-as-consultants-for-myanmar-development-project/"
+   ],
+   "refused": [
+    "https://oecdwatch.org/complaint/kyauk-phyu-community-member-et-al-vs-hatch-associates/ (WebFetch: client_error, nothing retrieved; not tried by curl, which 403s at Cloudflare per brief)",
+    "Myanmar Now article: body past the opening is paywalled, so only the opening was read"
+   ]
+  },
+  {
+   "event_key": "lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd",
+   "verdict": "drop",
+   "leads": [
+    "lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd"
+   ],
+   "fails": "test 1; precedent: supplier (manufacturer selling through its sole Israeli dealer, Comasco; the UK NCP could not trace the machines in the demolitions to that dealer)",
+   "why": "JCB manufactures the machines and sells them in Israel through Comasco, which the UK NCP final statement (12 November 2021) records is JCB's only dealer there but not an exclusive one; the NCP found Comasco could have sold to third parties, contractors or the government, that machines could come from the second-hand market, and that the demolitions 'cannot be conclusively linked to JCB' through Comasco. Its initial assessment did not take up the contribution claim. A manufacturer selling through a dealer is a supplier under the settled class; no case on the map carries West Bank demolitions to link to (searched CASES and CMP for West Bank, East Jerusalem, demolition, Comasco). Harm is recorded by the complaint and noted by the NCP, so h set true by complaint_fixes.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb/final-statement-lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "nepenthes-vs-dalhoff-larsen-hornemann-dlh",
+   "verdict": "drop",
+   "leads": [
+    "nepenthes-vs-dalhoff-larsen-hornemann-dlh"
+   ],
+   "fails": "test 1; precedent: buyer",
+   "why": "Nepenthes's complaint (OECD Watch text in the batch) is that DLH, a Danish timber trader, bought timber from Burma and parts of Africa including Liberia without checking legality; DLH is a buyer and the complaint names no concession, site or operation DLH owned or funded. The Danish NCP closed the case in February 2010 without deciding whether the Guidelines were breached. No case on the map carries Liberian or Burmese conflict logging to link to (searched for Liberia timber, Oriental Timber, conflict timber, Burma teak).",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "municipality-vs-capital-mining-company-operating-in-chile",
+   "verdict": "drop",
+   "leads": [
+    "municipality-vs-capital-mining-company-operating-in-chile"
+   ],
+   "fails": "test 1; anonymous respondent",
+   "why": "The OECD database entry for the instance (cl0010, 'Mining in Chile', received 6 November 2014) names neither the municipality nor the multinational nor the region; the applicant told the NCP it was negotiating with the company before the NCP had contacted it, and the NCP closed the case. No owner or site can be identified, so per the anonymous-respondent rule this is a drop on test 1. The NCP's final statement PDF, the one document that might name the parties, refused (see refused); the database entry's own summary withholds the names.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0010.html",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0013.html (checked to place the 2014 instance; it is Teck-Quebrada Blanca, 2017)"
+   ],
+   "refused": [
+    "https://www.subrei.gob.cl/wp-content/uploads/2014/06/DF-Municipalidad.pdf%20 (the URL as published in the OECD database: curl 403 text/html; WebFetch client_error). The same address without the trailing %20 also returned curl 403.",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0001.html to cl0025.html by plain curl: 403 Cloudflare 'Just a moment' (served through WebFetch instead)",
+    "https://mneguidelines.oecd.org/database/searchresults/?q=(Country:Chile): 302 redirect to the database search page, not followed"
+   ]
+  },
+  {
+   "event_key": "action-aid-denmark-vs-arla-foods",
+   "verdict": "drop",
+   "leads": [
+    "action-aid-denmark-vs-arla-foods"
+   ],
+   "fails": "test 1; precedent: seller of goods (exporter whose subsidised milk powder is sold into the markets harmed)",
+   "why": "The complaint (OECD Watch text in the batch) is that Arla, a Danish-Swedish dairy cooperative, exports EU-subsidised milk powder at low prices into the Global South, undercutting local dairy; no site, operation or investment of Arla in a harmed country is named, and the harm is described only in general terms. An exporter selling into a market is a seller of goods, below the line. The parties reached an agreement within four months on a human rights policy and due diligence; no harm was recorded by the NCP.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa",
+   "verdict": "drop",
+   "leads": [
+    "committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa"
+   ],
+   "fails": "test 1; no BRIEF51 class fits exactly: the respondent is the Geneva trading subsidiary of the perpetrator state's own oil company, so no outside funder or foreign owner stands behind the harm; nearest is the domestic-company-or-state-body class",
+   "why": "Socar Trading is the Geneva trading subsidiary of Azerbaijan's state oil company SOCAR, and the harm alleged is the Azerbaijani state's conduct against the Armenian population of Nagorno-Karabakh. The Swiss NCP's initial assessment (26 August 2026, as given in OECD Watch's outcome text in the batch) rejected the complaint, finding no sufficiently direct link between Socar Trading's operations and the impacts and no substantiated control over how SOCAR or the state uses the revenue. The trading operation itself harmed no one; this sits with the perpetrator's-business-arm and domestic-state classes.",
+   "fetched": [],
+   "refused": []
+  },
+  {
+   "event_key": "development-yes-open-pit-mines-no-vs-group-pzu-s-a",
+   "verdict": "drop",
+   "leads": [
+    "development-yes-open-pit-mines-no-vs-group-pzu-s-a"
+   ],
+   "fails": "test 1; domestic company in its own country",
+   "why": "Group PZU is a Polish insurer and bank group complained against in Poland over its 2017 non-financial report's treatment of its indirect climate impact (OECD Watch text in the batch); there is no foreign company, no site and no harm on the ground, only disclosure, which also fails test 2. Agreement reached on 17 April 2019. The complaint has no record and none is built for a drop.",
+   "fetched": [],
+   "refused": []
+  }
+ ],
+ "check": {
+  "corrections": [
+   {
+    "case_id": "kyaukphyu-sez-citic-land",
+    "field": "extend.fields_add.outcome",
+    "was": "No account of Hatch's own response, though the complaint in sources_add records it.",
+    "now": "Sentence added before the last: Hatch's 20 March 2024 email promising an internal review, and no reply to the September and October 2025 follow-ups (complaint pp. 20 and the section on stakeholder engagement, 'In an email dated 20 March 2024').",
+    "document": "https://earthrights.org/wp-content/uploads/2026/06/20260603_NCP-Complaint_Hatch_Final-2-1.pdf"
+   },
+   {
+    "case_id": "ncp:lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd",
+    "field": "complaint_fixes.why",
+    "was": "The complaint concerns demolition of Palestinian homes and property in the occupied West Bank; Amnesty International's November 2021 report, cited in OECD Watch's outcome text, documents demolitions carried out with JCB machines. Harm on the ground is recorded; the drop is on test 1, not test 2.",
+    "now": "The complaint concerns demolition of Palestinian homes and property in the occupied West Bank, including East Jerusalem, harm on the ground recorded by the complaint. The UK NCP's final statement (12 November 2021) itself refers to 'the evidence of JCB products used in demolition of houses in OPT' when finding JCB did no due diligence. Harm is recorded; the drop is on test 1, not test 2.",
+    "document": "https://www.gov.uk/government/publications/lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb/final-statement-lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb"
+   },
+   {
+    "case_id": "event:lawyers-for-palestinian-human-rights-vs-j-c-bamford-ltd",
+    "field": "events.fails and why",
+    "was": "test 1; precedent: seller of goods to a state (machinery sold through an exclusive dealer and used by Israeli authorities and contractors) || JCB manufactures the machines and sells them in Israel through its sole dealer Comasco; the demolitions are carried out by Israeli authorities or contractors. The UK NCP final statement (12 November 2021, as quoted in OECD Watch's outcome text in the batch) found JCB in breach on policy and due diligence but held the machines shown could not be conclusively linked to JCB through Comasco, and did not take up contribution. A manufacturer-seller is a supplier under the settled class; no case on the map carries West Bank demolitions to link to (searched CASES and CMP for West Bank, East Jerusalem, demolition, Comasco). Harm is recorded (Amnesty's 2021 report), so h set true by complaint_fixes.",
+    "now": "Class corrected from seller of goods to a state to supplier: the NCP could not establish that the state, rather than contractors or second-hand buyers, held the machines; 'exclusive dealer' corrected to 'only dealer, not exclusive' (final statement, JCB's response section); why now cites the final statement itself rather than OECD Watch's quotation of it.",
+    "document": "https://www.gov.uk/government/publications/lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb/final-statement-lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb"
+   },
+   {
+    "case_id": "event:committee-seeking-justice-for-alethankyaw-vs-telenor",
+    "field": "events.why",
+    "was": "...the NCP final statement ... records that ... snipers used it without authorisation",
+    "now": "...sets out Telenor's statement that the military use was 'completely unauthorised' (the NCP quotes Telenor's response; it makes no finding of its own on authorisation)",
+    "document": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2022/08/Final-statement_CSJA_Telenor_FNL_NCP.pdf"
+   },
+   {
+    "case_id": "event:committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa",
+    "field": "events.fails",
+    "was": "test 1; precedent: business arm of the perpetrator state (trading subsidiary; harm is the state's own conduct)",
+    "now": "test 1; no BRIEF51 class fits exactly: the respondent is the Geneva trading subsidiary of the perpetrator state's own oil company, so no outside funder or foreign owner stands behind the harm; nearest is the domestic-company-or-state-body class",
+    "document": "https://oecdwatch.org/complaint/committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa/ (WebFetch, stored copy) and BRIEF51 lines 177-216"
+   }
+  ],
+  "cuts": [],
+  "reshaped": [],
+  "notes": [
+   "Hatch link upheld: the complaint (pp. 5-6, 13-17, 21-22, 28-29) concerns the CITIC-led Kyauk Phyu deep-sea port and zone carried by kyaukphyu-sez-citic-land, the same harm (land taken or grabbed, fishing grounds) and an overlapping period (Hatch retained 15 May 2019 per the timeline and section 2.2.2, 'November 2019' in the executive summary; still active March 2025 per Myanmar Now). Hatch is a paid consultant (test 1 fail), correctly kept out of lenders and companies.",
+   "Hatch complaint_fixes checked against the complaint: t (no OECD Watch subtitle exists in the harvest; the wording 'oversight' follows the complaint's 'overseen the completion of three composite Scoping Reports'), al (3 June 2026 from the harvest's filed date; the PDF's cover is dated 2 June, the ICJ release 4 June; 'already encouraging land grabs' is EarthRights' wording in the ICJ release; 'left families worse off' rests on the complaint's account of the 2014 reservoir acquisition affecting about 26 families, p. 28), h true, coordinates equal to the case's own. Approved.",
+   "The 'Direct Impact Zone' figures (five villages on Made Island, 11 on Yanbye Island) are on complaint p. 13, citing CITIC's Made Island scoping report of 4 October 2023, p. 493; the scoping report itself could not be opened (web.archive.org reset the connection), so the card correctly attributes the figure through the complaint.",
+   "Telenor at Alethankyaw is a different event from telenor-myanmar-user-data: 25-26 August 2017 killings at a tower owned by Irrawaddy Green Towers in Maungdaw (Norwegian NCP final statement 29 August 2022, pp. 1-2, 16-17), against the 2021-22 handover of customer data and the sale to M1 Group. OECD Watch's own page (WebFetch, stored copy) mentions neither IGT nor the data handover. Drop upheld; the record already stands at h true.",
+   "Missing class for the coordinator: the statement (p. 17) records that IGT, the tower's owner, 'received support from the International Finance Corporation and the Dutch development bank, FMO'. A development lender to the owner of physical infrastructure that a state's forces used without the owner's consent has no class in BRIEF51; I read it as failing test 1 by the platform-class reasoning (the harm is the perpetrator's own conduct and the NCP found it not reasonably foreseeable), but did not verify the IFC/FMO financing itself, which would need a search.",
+   "Writer's Chile entry records trying the subrei.gob.cl final-statement URL without its published trailing %20, an altered URL; it also returned 403, so nothing turned on it. I tried only the URL as published (curl 403, WebFetch client_error). The anonymous-respondent drop on test 1 stands on the OECD database entry cl0010, which names neither party nor region.",
+   "Existing case myanmar-junta-foreign-banks carries junta airstrikes through banks' payments for arms purchases; it is a different operation from Airbus/AVIC aircraft supply and NAC's leasing, so no link. That case's own funders sit in the 19 December class 'lender or payment bank to a state's arms purchases' (fails test 1); flagged, not acted on.",
+   "Drops on NAC, Airbus, DLH, Arla, PZU, Chile, Socar and JCB re-applied and upheld on test 1. Airbus: AVIC/AviChina are sellers of aircraft to the state and Airbus's tie is a minority listed stake and partnerships (complaint text). NAC: the Danish NCP final statement p. 2 and section 4.4.2 does not find the military use substantiated. DLH: OECD Watch describes DLH only as a buyer. Arla: exporter, no site named. PZU: domestic insurer, disclosure only (agreement 17 April 2019 confirmed on OECD Watch page)."
+  ],
+  "opened": [
+   "https://earthrights.org/wp-content/uploads/2026/06/20260603_NCP-Complaint_Hatch_Final-2-1.pdf",
+   "https://www.icj.org/consultations-in-a-war-zone-rights-groups-file-complaint-against-canadian-firm-over-myanmars-kyauk-phyu-port-project/ (WebFetch)",
+   "https://myanmar-now.org/en/news/despite-sanctions-canadians-stay-on-as-consultants-for-myanmar-development-project/ (WebFetch; dated 29 March 2025; body past the opening paywalled)",
+   "https://files.nettsteder.regjeringen.no/wpuploads01/sites/263/2022/08/Final-statement_CSJA_Telenor_FNL_NCP.pdf",
+   "https://ncp-danmark.dk/sites/default/files/2026-02/Final-statement-on-Nordic-Aviation-Capital-a_WA.pdf",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/cl0010.html (WebFetch, both halves)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/dk0001.html (WebFetch; unrelated 2002 Malaysia instance, not DLH)",
+   "https://www.gov.uk/api/search.json?q=JCB+Lawyers+for+Palestinian+Human+Rights+final+statement",
+   "https://www.gov.uk/api/content/government/publications/lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb",
+   "https://www.gov.uk/api/content/government/publications/lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb/final-statement-lawyers-for-palestinian-human-rights-complaint-to-uk-ncp-about-jcb (the final statement's text)",
+   "https://oecdwatch.org/complaint/committee-seeking-justice-for-alethankyaw-vs-telenor/ (WebFetch, stored copy)",
+   "https://oecdwatch.org/complaint/nepenthes-vs-dalhoff-larsen-hornemann-dlh/ (WebFetch, stored copy)",
+   "https://oecdwatch.org/complaint/action-aid-denmark-vs-arla-foods/ (WebFetch, stored copy; metadata fields render blank through WebFetch, harvest used)",
+   "https://oecdwatch.org/complaint/committee-for-the-defense-of-the-fundamental-rights-of-the-nagorno-karabakh-people-et-al-vs-socar-trading-sa/ (WebFetch, stored copy)",
+   "https://oecdwatch.org/complaint/development-yes-open-pit-mines-no-vs-group-pzu-s-a/ (WebFetch, stored copy)",
+   "base.html window.CASES and window.CMP (kyaukphyu-sez-citic-land, telenor-myanmar-user-data, myanmar-junta-foreign-banks; complaint records for all ten slugs; searched for Rohingya, Alethankyaw, Irrawaddy Green, AVIC, Airbus, West Bank, Comasco, Liberia timber, Arla, Nagorno-Karabakh, PZU)",
+   "docs/oecdw_cmp_stubs.json (Chile, Arla and PZU have no record; none needed for drops)"
+  ],
+  "refused": [
+   "https://oecdwatch.org/complaint/kyauk-phyu-community-member-et-al-vs-hatch-associates/ - WebFetch client_error; curl 403 Cloudflare 'Just a moment'",
+   "https://oecdwatch.org/complaint/committee-seeking-justice-for-alethankyaw-vs-telenor/ - curl 403 Cloudflare (served through WebFetch instead)",
+   "https://oecdwatch.org/complaint/an-anonymous-myanmar-cso-vs-airbus/ - WebFetch client_error; Airbus drop rests on the harvested complaint text",
+   "https://www.subrei.gob.cl/wp-content/uploads/2014/06/DF-Municipalidad.pdf%20 (as published) - curl 403 text/html; WebFetch client_error",
+   "https://web.archive.org/web/20250327201015/https://www.citicmyanmar.com/uploadfile/2024/0109/20240109083001112.pdf (CITIC scoping report) - curl connection reset by peer",
+   "No web search made (shared allowance exhausted): the IFC/FMO support for Irrawaddy Green Towers, the Amnesty 'JCB Off Track' report, the Swiss NCP's initial assessment document on Socar Trading and the Dutch NCP's handling of the Airbus complaint were not located"
+  ]
+ }
+}

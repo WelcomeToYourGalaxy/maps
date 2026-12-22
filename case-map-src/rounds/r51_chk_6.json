@@ -1,0 +1,294 @@
+{
+ "cases": [],
+ "complaints": [],
+ "whole": {},
+ "ct": {},
+ "complaint_links": [
+  {
+   "k": "ncp:greenpeace-germany-vs-west-lb",
+   "cs": "ocp-pipeline-westlb-spills"
+  }
+ ],
+ "extend": [
+  {
+   "id": "ocp-pipeline-westlb-spills",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "complaint_h": [
+    {
+     "k": "ncp:greenpeace-germany-vs-west-lb",
+     "h": true
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "Declaration by the German National Contact Point regarding a complaint filed by Greenpeace against West LB",
+     "publisher": "German National Contact Point (Federal Ministry for Economic Affairs and Energy)",
+     "year": 2021,
+     "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.pdf?__blob=publicationFile&v=1"
+    },
+    {
+     "title": "Greenpeace Germany vs. West LB",
+     "publisher": "OECD Watch",
+     "year": 2003,
+     "url": "https://oecdwatch.org/complaint/greenpeace-germany-vs-west-lb/"
+    }
+   ],
+   "fields_add": {
+    "outcome": "On 15 May 2003 Greenpeace Germany complained to Germany's OECD contact point that WestLB had taken part as a creditor in a syndicated loan to finance the pipeline, and that the pipeline project violated the human rights and environmental standards in the Guidelines (German NCP declaration). The contact point rejected the complaint because the Guidelines “apply only to investments and not to mere loans” (German NCP declaration); OECD Watch dates the rejection to October 2003."
+   }
+  }
+ ],
+ "events": [
+  {
+   "event_key": "cluster:wecan-vs-earthquake-commission-eqc",
+   "verdict": "drop",
+   "leads": [
+    "wecan-vs-earthquake-commission-eqc",
+    "wecan-vs-fletcher-construction-company-limited",
+    "wecan-vs-iag-new-zealand-limited",
+    "wecan-vs-southern-response",
+    "wecan-vs-tower-insurance",
+    "wecan-vs-vero-insurance-new-zealand-limited"
+   ],
+   "fails": "test 1; precedent: disaster response (HANDOFF_OECDW: an earthquake caused the harm and the money responded to it, failing tests 1 and 3); domestic company or state body acting in its own country",
+   "why": "Checked first: no case or complaint record on the map carries the Canterbury claims (searched CASES and CMP for Christchurch, Canterbury, earthquake, the six respondents and the slugs). The harm is shown outside the complaint: RNZ (10 December 2013) reports the Human Rights Commission finding high levels of psychological harm after the earthquakes. But four of the six respondents are New Zealand bodies acting in New Zealand. OECD Watch's outcome text records the contact point rejecting EQC and Southern Response as not multinational enterprises. Fletcher's reply to the Business & Human Rights Resource Centre (21 July 2014) says its subsidiary Fletcher EQR managed the Canterbury Home Repair Programme as agent for EQC, a government entity, which makes it a domestic contractor to the state; Fletcher Building's own site says it has 'called New Zealand home since 1909'. Tower's own site calls it 'New Zealand's only Kiwi owned and operated general insurer', but that is a present-day statement; the same page says Tower listed on the Australian and New Zealand exchanges in 1999, and nothing opened settles who owned it in 2010-2014. The earthquake precedent decides Tower regardless. Only Vero is shown to have a foreign owner: vero.co.nz says it is part of Suncorp Group, ASX-listed. IAG's ownership page returned 403, so I could not confirm IAG New Zealand's foreign ownership from a document. For Vero and IAG, nothing outside the complaint ties their claim handling to harm to named people. RNZ's figure of 11% of households in broken housing comes from the complainants' own door-knock (WeCan/CanCERN), so it does not count as outside evidence. The NZ contact point did examine one insurer's handling of an earthquake claim (final statement Mr and Mrs G v MNE I, July 2024, insurer unnamed). It found the issues unsubstantiated, partly because factors outside the insurer limited how quickly it could act. Under the UBS precedent, harm documented outside the complaint with no documented tie to the foreign-owned respondent is a test 1 failure. Note: the mechanism list (privatization, austerity, project, land, trade, debt) also has no fit for claim handling by insurers. Checker: the round 48 handoff (HANDOFF_OECDW.md line 140) had already named these six complaints as failing on precedent; the earthquake caused the harm and the insurers' and contractors' money responded to it.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/wecan-vs-iag-new-zealand-limited/ (via search snippet only; lead text used from batch)",
+    "https://business-humanrights.org/en/new-zealand-ngo-files-complaints-under-oecd-guidelines-against-construction-insurance-companies-alleges-housing-health-abuses-due-to-inadequate-response-after-2010-earthquake",
+    "https://www.business-humanrights.org/en/latest-news/fletcher-construction-responded/",
+    "https://www.rnz.co.nz/news/national/230374/commission-sees-psychological-damage-in-canterbury",
+    "https://www.vero.co.nz/about-vero.html",
+    "https://www.tower.co.nz/about-us/",
+    "https://www.fletcherbuilding.com/about-us/",
+    "https://mbie.govt.nz/dmsdocument/29107-mr-and-mrs-g-v-mne-i-final-statement",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/nz0007.html"
+   ],
+   "refused": [
+    "https://www.mbie.govt.nz/dmsdocument/29103, 29105, 29107, 29108, 29110, 29111 (curl): Incapsula JavaScript challenge page in place of the PDF",
+    "https://mbie.govt.nz/dmsdocument/29110-mr-c-v-mne-a-final-statement (WebFetch): denied by the auto-mode permission classifier; not retried",
+    "https://www.iag.co.nz/about-us/ (curl): HTTP 403",
+    "WebSearch: shared search budget exhausted mid-batch, so no further search for IAG's ownership or insurer-specific court records"
+   ]
+  },
+  {
+   "event_key": "wecan-vs-arrow-international",
+   "verdict": "drop",
+   "leads": [
+    "wecan-vs-arrow-international"
+   ],
+   "fails": "test 1; precedent: contractor; disaster response (HANDOFF_OECDW: an earthquake caused the harm and the money responded to it)",
+   "why": "Checked first: no case or complaint record on the map. The complaint is about Arrow's repair of earthquake-damaged homes in Canterbury (OECD Watch allegations), so Arrow's role is a repair contractor, which fails test 1 whatever its ownership. Arrow's reply to the Business & Human Rights Resource Centre (22 July 2014) speaks of delays in settling policyholder claims and says nothing of capital or ownership. The NZ contact point's anonymised 'MNE F' statements describe a firm with a 'contracted project management role' over repairs (final statement Mr and Mrs T v MNE F, July 2024), but they do not name Arrow. No document I opened identifies a foreign owner. arrow.co.nz is now a domain-for-sale page, and the search budget ran out before I could look further. No case on the map carries these repairs, so this is a drop, not a link.",
+   "fetched": [
+    "https://www.business-humanrights.org/en/latest-news/arrow-international-group-responded/",
+    "https://business-humanrights.org/en/new-zealand-ngo-files-complaints-under-oecd-guidelines-against-construction-insurance-companies-alleges-housing-health-abuses-due-to-inadequate-response-after-2010-earthquake",
+    "https://mbie.govt.nz/dmsdocument/29103-mr-and-mrs-t-v-mne-f-final-statement",
+    "https://www.arrow.co.nz/"
+   ],
+   "refused": [
+    "https://www.arrow.co.nz/ (curl): HTTP 403; through WebFetch it is a domain-for-sale listing",
+    "WebSearch: shared search budget exhausted before an ownership search"
+   ]
+  },
+  {
+   "event_key": "wecan-vs-southern-response-nz-permanent-trustees-ltd",
+   "verdict": "drop",
+   "leads": [
+    "wecan-vs-southern-response-nz-permanent-trustees-ltd"
+   ],
+   "fails": "test 1; precedent: domestic company or state body acting in its own country; disaster response (HANDOFF_OECDW: an earthquake caused the harm and the money responded to it)",
+   "why": "Checked first: not on the map. The respondents are Southern Response (successor to AMI, recorded as Allied Mutual Insurance) and NZ Permanent Trustees. OECD Watch's outcome text records the NZ contact point rejecting the complaint against both because they are not multinational enterprises. The Business & Human Rights Resource Centre (22 July 2014) lists Southern Response Earthquake Services among the government entities it invited to respond. Southern Response's own homepage says it is a Crown-owned company with the Crown as sole shareholder, set up to settle AMI policyholders' Canterbury earthquake claims for damage before 5 April 2012, the date AMI was sold to IAG. No foreign owner or funder of Southern Response or NZ Permanent Trustees appears in any document opened. The allegations text describes only the earthquakes and names no harm caused by the respondents.",
+   "fetched": [
+    "https://business-humanrights.org/en/new-zealand-ngo-files-complaints-under-oecd-guidelines-against-construction-insurance-companies-alleges-housing-health-abuses-due-to-inadequate-response-after-2010-earthquake",
+    "https://www.southernresponse.co.nz/ (checker, curl 200)"
+   ],
+   "refused": [
+    "https://www.southernresponse.co.nz/about-us/ (curl): HTTP 404",
+    "WebSearch: shared search budget exhausted before a search on Southern Response's Crown ownership"
+   ]
+  },
+  {
+   "event_key": "soul-vs-fletchers",
+   "verdict": "drop",
+   "leads": [
+    "soul-vs-fletchers"
+   ],
+   "fails": "test 1; precedent: domestic company or state body acting in its own country",
+   "why": "Checked first: no case or complaint record on the map mentions Ihumātao or Fletcher. The respondent is Fletcher Building, a New Zealand company; its own site says it has 'called New Zealand home since 1909' and says it is dual listed on the NZX and ASX. The complaint concerns its planned housing on land at Ihumātao in Auckland. That is a domestic company acting in its own country, and no foreign owner or funder of the development appears in the lead or in anything I opened. The contact point closed the case in August 2021 after the December 2020 memorandum between the Kīngitanga, the government and Auckland Council (OECD Watch outcome text).",
+   "fetched": [
+    "https://www.fletcherbuilding.com/about-us/"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "ngo-vs-us-mne-operating-in-liberia",
+   "verdict": "drop",
+   "leads": [
+    "ngo-vs-us-mne-operating-in-liberia"
+   ],
+   "fails": "test 1; precedent: anonymous respondent",
+   "why": "The respondent is anonymous. The OECD database entry (us0003) describes it only as a US multinational enterprise in transportation and storage (shipping and logistics) in Liberia. The complaint cites the bribery, disclosure and general policies chapters, and the contact point did not accept it because UN Security Council Resolution 1408 was dealing with the conduct. Neither the OECD entry nor OECD Watch names the company, a site or a harm to people. Identifying a firm from the sector and the sanctions regime would be a guess. The complaint record exists, and h stays false.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0003.html"
+   ],
+   "refused": [
+    "WebSearch: shared search budget exhausted, so no further press search"
+   ]
+  },
+  {
+   "event_key": "justicia-y-reparacion-on-behalf-of-affected-individuals-vs-australian-mining-company",
+   "verdict": "drop",
+   "leads": [
+    "justicia-y-reparacion-on-behalf-of-affected-individuals-vs-australian-mining-company"
+   ],
+   "fails": "test 1; precedent: anonymous respondent",
+   "why": "The AusNCP final statement (23 March 2023) withholds the company's name: paragraph 11 says the enterprise was not publicly identified, consistent with AusNCP procedures. The complainants withdrew in October 2022 after in-country talks and asked that the initial assessment not be published, and paragraph 25 says the statement makes no finding on the merits. The statement names no mine or site. A search turned up the same law firm's separate Canadian complaint against Yamana Gold (Minera Florida, Alhué), which is a different respondent and a different contact point, and nothing that names the Australian enterprise. With no owner or site identifiable, this is a test 1 drop.",
+   "fetched": [
+    "https://ausncp.gov.au/sites/default/files/2023-03/complaint-26-final-statement.pdf"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "legalita-per-il-clima-on-behalf-of-38-others-vs-gruppo-veronesi",
+   "verdict": "drop",
+   "leads": [
+    "legalita-per-il-clima-on-behalf-of-38-others-vs-gruppo-veronesi"
+   ],
+   "fails": "test 1; precedent: domestic company or state body acting in its own country",
+   "why": "Checked first: not on the map. The respondent is Gruppo Veronesi, an Italian livestock and food group whose holding company, Veronesi Holding S.p.A., is registered in Verona (company website). The complaint concerns its farming in Italy, filed with the Italian contact point, so this is a domestic company acting in its own country. The complaint is about the sector's contribution to climate change and asks for emissions data. The contact point's final statement (24 February 2025, as summarised by OECD Watch) records the disagreement as being over disclosure of greenhouse-gas data. That names no harm to people or to a named ecosystem, so test 2 would fail as well.",
+   "fetched": [
+    "https://www.gruppoveronesi.it/en/"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "greenpeace-germany-vs-west-lb",
+   "verdict": "already_on_map",
+   "case_id": "ocp-pipeline-westlb-spills",
+   "leads": [
+    "greenpeace-germany-vs-west-lb"
+   ],
+   "fails": null,
+   "why": "The complaint is about WestLB's part in the syndicated loan for the OCP heavy crude pipeline in Ecuador. That operation and lender are already on the map at ocp-pipeline-westlb-spills, which names WestLB as lead arranger and records the August 2003 spill into the Cayambe-Coca reserve during construction. The complaint (15 May 2003) falls within that period. The German contact point's declaration says it rejected the complaint because the Guidelines apply only to investments and not to loans. That is a finding on scope, not on harm, and a lender passes this map's test 1. The link attaches the existing complaint record, sets h true on the harm the case records, and adds ncp to cp. The outcome sentence I added comes from the declaration and the OECD Watch page. Checker: confirmed the link. EJAtlas (API record for the same conflict) records that on 8 August 2003 an incident during construction poured 15,000 barrels into the Cayambe Coca Reserve, three months after the complaint, within WestLB's construction financing; the declaration confirms WestLB's role as creditor in the syndicated loan and rejects on scope, not on the link. The OECD database entry de0003 gives the reason as the Guidelines applying to investments and not to loans.",
+   "fetched": [
+    "https://oecdwatch.org/complaint/greenpeace-germany-vs-west-lb/",
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.html",
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.pdf?__blob=publicationFile&v=1",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/de0003.html"
+   ],
+   "refused": [
+    "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.html (curl): Radware browser-verification page; it served through WebFetch, and the PDF downloaded by curl",
+    "https://mneguidelines.oecd.org/database/instances/de0003.htm: 302 to oecd.org; the content past the navigation was cut off"
+   ]
+  },
+  {
+   "event_key": "greenpeace-luxembourg-vs-fonds-de-compensation-de-la-securite-sociale-sicav-fis",
+   "verdict": "drop",
+   "leads": [
+    "greenpeace-luxembourg-vs-fonds-de-compensation-de-la-securite-sociale-sicav-fis"
+   ],
+   "fails": "test 1; precedent: portfolio investor or asset manager",
+   "why": "Checked first: not on the map. The respondent is the investment vehicle of Luxembourg's public pension reserve. Its own site describes a strategic allocation across asset classes, run by external asset managers on its behalf, with a reserve of about EUR 30.7 billion at the end of 2025. That is a portfolio investor taking no decisions in any operation. The complaint (OECD Watch) is about the fund's lack of due-diligence policy, Paris alignment and grievance mechanism, and about sustainability claims. It names no operation, site or harm to people, so test 2 fails as well. The Luxembourg contact point's December 2024 acceptance treats the fund as a multinational enterprise because of its commercial form, which under this brief says nothing about test 1.",
+   "fetched": [
+    "https://www.fdc.lu/"
+   ],
+   "refused": []
+  }
+ ],
+ "check": {
+  "corrections": [
+   {
+    "case_id": "ocp-pipeline-westlb-spills",
+    "field": "extend.fields_add.outcome",
+    "was": "On 15 May 2003 Greenpeace Germany complained to Germany's OECD contact point that WestLB had taken part as a creditor in the syndicated loan for the pipeline, which in Greenpeace's view breached the Guidelines' human rights and environmental standards (German NCP declaration). The contact point rejected the complaint in October 2003 because the Guidelines “apply only to investments and not to mere loans” (German NCP declaration; OECD Watch).",
+    "now": "On 15 May 2003 Greenpeace Germany complained to Germany's OECD contact point that WestLB had taken part as a creditor in a syndicated loan to finance the pipeline, and that the pipeline project violated the human rights and environmental standards in the Guidelines (German NCP declaration). The contact point rejected the complaint because the Guidelines “apply only to investments and not to mere loans” (German NCP declaration); OECD Watch dates the rejection to October 2003.",
+    "document": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.pdf?__blob=publicationFile&v=1",
+    "note": "The declaration says the pipeline project, in Greenpeace's view, violated the Guidelines' standards; the draft's 'which in Greenpeace's view breached' attached the breach to the loan. The declaration carries no date for the rejection: 'October 2003' is OECD Watch's (https://oecdwatch.org/complaint/greenpeace-germany-vs-west-lb/), and the quotation is the declaration's alone, so the joint attribution is split."
+   },
+   {
+    "case_id": "event:cluster:wecan-vs-earthquake-commission-eqc",
+    "field": "events.fails",
+    "was": "test 1; precedent: domestic company or state body acting in its own country",
+    "now": "test 1; precedent: disaster response (HANDOFF_OECDW: an earthquake caused the harm and the money responded to it, failing tests 1 and 3); domestic company or state body acting in its own country",
+    "document": "case-map-src/docs/HANDOFF_OECDW.md, line 140 (repository file)",
+    "note": "The handoff already names these six complaints as failing on precedent; the drop should cite it rather than rest on respondent-by-respondent ownership, which the writer could not settle for IAG."
+   },
+   {
+    "case_id": "event:cluster:wecan-vs-earthquake-commission-eqc",
+    "field": "events.why",
+    "was": "Tower's own site calls it 'New Zealand's only Kiwi owned and operated general insurer'.",
+    "now": "Tower's own site calls it 'New Zealand's only Kiwi owned and operated general insurer', but that is a present-day statement; the same page says Tower listed on the Australian and New Zealand exchanges in 1999, and nothing opened settles who owned it in 2010-2014. The earthquake precedent decides Tower regardless.",
+    "document": "https://www.tower.co.nz/about-us/",
+    "note": "A current ownership statement was used for 2013 ownership (timing). Verdict unchanged."
+   },
+   {
+    "case_id": "event:wecan-vs-arrow-international",
+    "field": "events.fails",
+    "was": "test 1; precedent: contractor",
+    "now": "test 1; precedent: contractor; disaster response (HANDOFF_OECDW: an earthquake caused the harm and the money responded to it)",
+    "document": "case-map-src/docs/HANDOFF_OECDW.md, line 140 (repository file)",
+    "note": "Same Canterbury earthquake repairs; the handoff's precedent covers it as well as the contractor class."
+   },
+   {
+    "case_id": "event:wecan-vs-southern-response-nz-permanent-trustees-ltd",
+    "field": "events.fails",
+    "was": "test 1; precedent: domestic company or state body acting in its own country",
+    "now": "test 1; precedent: domestic company or state body acting in its own country; disaster response (HANDOFF_OECDW: an earthquake caused the harm and the money responded to it)",
+    "document": "case-map-src/docs/HANDOFF_OECDW.md, line 140 (repository file)"
+   },
+   {
+    "case_id": "event:wecan-vs-southern-response-nz-permanent-trustees-ltd",
+    "field": "events.why",
+    "was": "No foreign owner or funder appears in any document.",
+    "now": "Southern Response's own homepage says it is a Crown-owned company with the Crown as sole shareholder, set up to settle AMI policyholders' Canterbury earthquake claims for damage before 5 April 2012, the date AMI was sold to IAG. No foreign owner or funder of Southern Response or NZ Permanent Trustees appears in any document opened.",
+    "document": "https://www.southernresponse.co.nz/",
+    "note": "The writer recorded the about-us page as 404 and no ownership document; the homepage carries the Crown ownership. Verdict unchanged."
+   },
+   {
+    "case_id": "event:soul-vs-fletchers",
+    "field": "events.why",
+    "was": "lists its shares on the NZX.",
+    "now": "says it is dual listed on the NZX and ASX.",
+    "document": "https://www.fletcherbuilding.com/about-us/",
+    "note": "The page gives both listings; an ASX listing does not make it a foreign owner. Verdict unchanged."
+   }
+  ],
+  "cuts": [],
+  "reshaped": [],
+  "opened": [
+   "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.pdf?__blob=publicationFile&v=1",
+   "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/greenpeace-westlb.html (WebFetch; page dated 17/05/2021)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/de0003.html (WebFetch, offset 100000)",
+   "https://oecdwatch.org/complaint/greenpeace-germany-vs-west-lb/ (WebFetch, stored copy)",
+   "https://ejatlas.org/api/v1/conflicts/ocp-heavy-crude-oil-pipeline-ecuador/en/ (curl, after the site's own 301 to the trailing slash)",
+   "https://ejatlas.org/main.js (curl, to find the API route the page itself calls)",
+   "https://www.business-humanrights.org/en/latest-news/fletcher-construction-responded/",
+   "https://business-humanrights.org/en/new-zealand-ngo-files-complaints-under-oecd-guidelines-against-construction-insurance-companies-alleges-housing-health-abuses-due-to-inadequate-response-after-2010-earthquake",
+   "https://www.business-humanrights.org/en/latest-news/arrow-international-group-responded/",
+   "https://www.rnz.co.nz/news/national/230374/commission-sees-psychological-damage-in-canterbury (WebFetch, stored copy)",
+   "https://www.vero.co.nz/about-vero.html",
+   "https://www.tower.co.nz/about-us/",
+   "https://www.fletcherbuilding.com/about-us/",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/nz0007.html (WebFetch, offset 100000)",
+   "https://mbie.govt.nz/dmsdocument/29107-mr-and-mrs-g-v-mne-i-final-statement (WebFetch)",
+   "https://mbie.govt.nz/dmsdocument/29103-mr-and-mrs-t-v-mne-f-final-statement (WebFetch)",
+   "https://www.arrow.co.nz/ (WebFetch: domain-for-sale page)",
+   "https://www.southernresponse.co.nz/ (curl)",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0003.html (WebFetch, offset 100000, stored copy)",
+   "https://ausncp.gov.au/sites/default/files/2023-03/complaint-26-final-statement.pdf (curl, pdftotext)",
+   "https://www.gruppoveronesi.it/en/ (WebFetch)",
+   "https://fdc.public.lu/en.html (WebFetch, after fdc.lu's own 302)",
+   "case-map-src/docs/HANDOFF_OECDW.md (repository)"
+  ],
+  "refused": [
+   "https://ejatlas.org/conflict/ocp-heavy-crude-oil-pipeline-ecuador: client-side render, empty shell to curl and WebFetch; read through the API route the page's own script calls",
+   "https://www.iag.co.nz/about-us/: curl 403; WebFetch client_error. IAG New Zealand's 2013 ownership not settled from a document; the earthquake precedent makes it immaterial",
+   "https://www.southernresponse.co.nz/about-us/: curl 404 (homepage served)",
+   "WebSearch: shared allowance exhausted; no search made for Arrow International's ownership, Tower's 2013 shareholders, or the Liberia and Chile respondents' identities. None would change a verdict: Arrow and Tower fall under the earthquake precedent; Liberia and Chile remain anonymous in their contact points' own records"
+  ]
+ }
+}

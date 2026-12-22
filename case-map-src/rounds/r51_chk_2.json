@@ -1,0 +1,273 @@
+{
+ "cases": [],
+ "complaints": [],
+ "whole": {},
+ "ct": {},
+ "complaint_links": [],
+ "extend": [],
+ "events": [
+  {
+   "event_key": "cluster:corner-house-vs-airbus",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "corner-house-vs-airbus",
+    "corner-house-vs-bae-systems",
+    "corner-house-vs-rolls-royce"
+   ],
+   "fails": "test 2",
+   "why": "The three complaints are one grievance: that BAE Systems, Rolls-Royce and Airbus refused to give the UK export credit agency (ECGD) the names of their sales agents when applying for support between November 2003 and October 2004 (the BAE statement covers a November 2003 application and May to October 2004; the Airbus statement April to October 2004). The UK NCP's final statements of November 2010 (read in full from the gov.uk PDFs) say it lacked sufficient evidence to find a refusal because ECGD kept no central record of applications in that period and unsuccessful or withdrawn applications will have been destroyed, and found that seeking a confidentiality assurance was not itself a breach. Withholding agents' names from a credit agency is a disclosure failure with no site and no people harmed, so test 2 fails; the BAE statement's only named deal, Al Yamamah, is an arms sale to a state, which would fail test 1 as a seller of goods to a state in any case.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/corner-house-complaint-to-uk-ncp-about-airbus-sas",
+    "https://www.gov.uk/government/publications/corner-house-complaint-to-uk-ncp-about-bae-systems-plc",
+    "https://www.gov.uk/government/publications/corner-house-complaint-to-uk-ncp-about-rolls-royce-group-plc",
+    "https://assets.publishing.service.gov.uk/media/5dd7dc59e5274a7939e525bd/UK-NCP-final-statement-ncp-corner-house-airbus.pdf",
+    "https://assets.publishing.service.gov.uk/media/5dd7ce5340f0b6517965eb99/UK-NCP-final-statement-corner-house-bae-systems.pdf",
+    "https://assets.publishing.service.gov.uk/media/5dd7bdbee5274a7976a42e62/UK-NCP-final-statement-corner-house-rolls-royce.pdf",
+    "https://www.gov.uk/api/search.json?q=corner+house+ncp"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:possible-vs-british-airways-and-virgin-atlantic",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "possible-vs-british-airways-and-virgin-atlantic",
+    "possible-vs-virgin-atlantic-and-british-airways"
+   ],
+   "fails": "test 2",
+   "why": "Both complaints concern the airlines' public statements on emissions, fuels and net zero. The UK NCP initial assessments (16 March 2026 for British Airways, 1 May 2026 for Virgin Atlantic, read on gov.uk) accept parts of them under the Environment paragraphs on public information and the Consumer Interests chapter, and describe the allegation as misleading statements, not harm at any site. A misleading claim is not harm to people or a named ecosystem, so test 2 fails. Both respondents are UK airlines complained of in the UK; no foreign-owned operation abroad is in issue.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/complaint-to-uk-ncp-by-possible-about-british-airways-plc",
+    "https://www.gov.uk/government/publications/complaint-to-uk-ncp-by-possible-about-british-airways-plc/initial-assessment-a-complaint-against-british-airways-plc-by-possible-the-1010-foundation",
+    "https://www.gov.uk/government/publications/complaint-to-uk-ncp-by-possible-about-virgin-atlantic-ltd",
+    "https://www.gov.uk/government/publications/complaint-to-uk-ncp-by-possible-about-virgin-atlantic-ltd/initial-assessment-a-complaint-against-virgin-atlantic-ltd-by-possible-the-1010-foundation"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "cluster:bird-vs-jaguar-land-rover",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "bird-vs-jaguar-land-rover",
+    "bird-vs-rolex"
+   ],
+   "fails": "test 1; precedent: event sponsor",
+   "why": "Jaguar Land Rover and Rolex were sponsors of the Royal Windsor Horse Show, a UK event that the Bahraini authorities also sponsored. The UK NCP initial assessment of 8 November 2018 (gov.uk, where they appear as Company A and Company B) rejects them at paragraph 26 as not sufficiently linked to the party causing the alleged harm, and at paragraph 24 finds no infringement of human rights by any of the companies shown. An event sponsor sits below a buyer, and the money ran from Bahrain into a UK event rather than into Bahrain, so test 1 fails. This is the same complaint as event bird-vs-hpg, filed once against three respondents.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b",
+    "https://www.gov.uk/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b/initial-assessment-bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b",
+    "https://www.gov.uk/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b/final-statement-bahrain-institute-for-rights-and-democracy-bird-complaint-to-the-uk-ncp-about-hpower-group-limited-hpg"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "global-witness-vs-afrimex",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "global-witness-vs-afrimex"
+   ],
+   "fails": "test 1; precedent: buyer (licensed buying house / comptoir class)",
+   "why": "Afrimex (UK) Ltd imported coltan and cassiterite from eastern DRC; the OECD database summary of the UK NCP's 28 August 2008 final statement says it sourced from an associated company and two independent comptoirs, and the NCP's findings as relayed by Global Witness and the government press notice are that suppliers (SOCOMI, with family and business ties to Afrimex, and two comptoirs) paid taxes and licence fees to RCD-Goma and that Afrimex bought from mines using child and forced labour. The harm is outside the complaint and real (the government notice says rebel soldiers extracted money from the supply chain), but no document shows Afrimex owning, funding or insuring a mine or comptoir: it was the export customer, and SOCOMI is described in the NCP findings relayed by Global Witness as having close business and family ties to Afrimex, and in the OECD database as an associated company. ASIL relays the complaint as alleging payments through 'subsidiary corporations' (Société Kotecha and SOCOMI); that is the complainant's allegation, and no document read records the NCP finding ownership. A buyer, and a comptoir buying from mines, fail test 1 under the settled precedent; the NCP holding Afrimex responsible for SOCOMI's payments is the Guidelines' wider business-relationship reach, which says nothing about test 1. Not the same operation as drc-war-economy-bank-channels (Kigali bank channels, 1997-2001), so no link. The NCP final statement itself could not be read (see refused); if read, it would settle whether Afrimex held equity in SOCOMI or Société Kotecha, though either is still a buyer for mine harm.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0016.html",
+    "https://archive.globalpolicy.org/security/issues/congo/2008/0828afrimex.htm",
+    "https://www.wired-gov.net/wg/wg-news-1.nsf/print/Mineral+trade+helped+fund+rebels+28082008000200",
+    "https://www.business-humanrights.org/en/latest-news/doc-final-statement-by-the-uk-national-contact-point-for-the-oecd-guidelines-for-multinational-enterprises-afrimex-uk-ltd-includes-afrimex-response/",
+    "https://asil.org/insights/volume-13-issue-1/",
+    "https://www.gov.uk/api/search.json?q=global+witness+afrimex"
+   ],
+   "refused": [
+    "http://www.berr.gov.uk/files/file47555.doc (the NCP final statement): HTTP 410 Gone, host retired",
+    "http://web.archive.org/web/20140710002054/http://www.berr.gov.uk/files/file47555.doc: curl 403 'Blocked by egress policy'; WebFetch SITE_BLOCKED",
+    "https://globalwitness.org/library/uk-company-afrimex-broke-international-guidelines-says-british-government: redirects to a 404 (press release read from the Global Policy Forum copy instead)",
+    "https://globalwitness.org/library/complaint-against-afrimex-uk-ltd-under-specific-instance-procedure-oecd-guidelines: 404",
+    "https://www.asil.org/insights/volume/13/issue/1/global-witness-v-afrimex-ltd-decision-applying-oecd-guidelines-corporate: curl served a verification page; read through WebFetch at asil.org/insights/volume-13-issue-1/",
+    "WebSearch: shared search budget exhausted before the Global Witness complaint PDF could be located",
+    "https://webarchive.nationalarchives.gov.uk/20090608233228/http://www.berr.gov.uk/files/file47555.doc (link offered by the berr.gov.uk 410 page): curl 405 AWS WAF human-verification page; WebFetch robots_disallowed. Checker 2, not bypassed."
+   ]
+  },
+  {
+   "event_key": "lifescape-et-al-vs-drax",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "lifescape-et-al-vs-drax"
+   ],
+   "fails": "test 2",
+   "why": "The UK NCP initial assessment of 27 July 2022 (gov.uk) describes the complaint as alleging misleading or inaccurate statements by Drax about its carbon emissions and environmental impacts, and accepts it only under the Environment information paragraphs and the Consumer Interests chapter; the March 2026 procedural review (corrected 10 December 2026) concerns how the NCP handled the case and remits it for reconsideration. The initial assessment says Drax has an international supply chain operation in Canada, Estonia and the United States for sourcing wood pellets; it does not say which sites Drax owns. The complainants supplied third-party photographs (2015-2021) of four sites reportedly in that supply chain (Pinnacle Renewable Energy's pellet mill at Burns Lake, British Columbia; Enviva's Sampson County mill and a clearcut at Potocasi Creek, North Carolina; Osula Graanul's mill at Sömerpalu, Estonia), offered as evidence that the statements mislead; the accepted grievance is the statements, and no source outside the complaint on harm at those sites was opened. Misleading statements are not harm, so test 2 fails. No Drax, pellet-mill or Enviva case is on the map to link to. Checker's note: the UK NCP final statement of 17 May 2024 is not on the gov.uk publication page or in the UK NCP statements collection (content API); its content is known here only from the procedural review. Whether Drax owns the Burns Lake mill and whether harm there is documented outside the complaint could not be searched (shared search allowance exhausted); if the coordinator wants it, that is new ground on a foreign owner, not a reason to reopen this statements complaint.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc",
+    "https://www.gov.uk/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc/initial-assessment-group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc",
+    "https://www.gov.uk/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc/procedural-review-of-group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "clientearth-vs-bp",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "clientearth-vs-bp"
+   ],
+   "fails": "test 2",
+   "why": "The complaint is about BP's 2019 'Possibilities Everywhere' / 'Keep Advancing' corporate advertising campaign run in the UK, Germany and the US. The UK NCP initial assessment of 16 June 2020 (gov.uk) rejected it as not contributing to the purposes or effectiveness of the Guidelines, because BP had committed on 12 February 2020 to end the campaign and not replace it. Advertising that misleads is not harm to people or a named ecosystem, so test 2 fails; no site or operation is in issue.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/client-earth-complaint-to-the-uk-ncp-about-bp",
+    "https://www.gov.uk/government/publications/client-earth-complaint-to-the-uk-ncp-about-bp/initial-assessment-clientearth-complaint-to-the-uk-ncp-about-bp"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "global-witness-vs-uk-export-finance",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "global-witness-vs-uk-export-finance"
+   ],
+   "fails": "test 1; precedent: lender to an asset class rather than a named project",
+   "why": "Global Witness complained about UK Export Finance's support for fossil fuels across its whole portfolio and its failure to disclose indirect emissions. The UK NCP initial assessment of 9 September 2020 (gov.uk) rejected it because UKEF, a government department, is not a multinational enterprise; the evidence it summarises is portfolio-wide (CAFOD/ODI analysis, BBC Newsnight) and names no project or site. With no document tying the money to one site and its harm, test 1 fails under the asset-class precedent, and the remaining grievance (disclosure, climate alignment) would fail test 2. UKEF already appears as a lender on mozambique-lng-afungi, but this complaint is not about that project, so no link.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/global-witness-complaint-to-the-uk-ncp-about-uk-export-finance",
+    "https://www.gov.uk/government/publications/global-witness-complaint-to-the-uk-ncp-about-uk-export-finance/initial-assessment-global-witness-complaint-to-the-uk-ncp-about-uk-export-finance"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "adfree-cities-and-the-new-weather-institute-vs-wpp-plc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "adfree-cities-and-the-new-weather-institute-vs-wpp-plc"
+   ],
+   "fails": "test 1; precedent: consultant / service provider",
+   "why": "The complaint (filed February 2025, no NCP decision; the gov.uk search API returns no UK NCP publication for WPP) concerns WPP's advertising work for high-emitting clients and its own sustainability statements. WPP is a paid agency providing a service to clients whose products cause the harm: it puts no capital into, holds no stake in and insures no operation, so it sits with the consultant and platform classes below a buyer and test 1 fails. The harm alleged is climate change in general, at no named site, so test 2 fails as well. Checker's note: the UK NCP statements collection on gov.uk (content API, 62 publications) lists no WPP complaint either; the drop rests on the harvested lead, as the OECD Watch page refused.",
+   "fetched": [
+    "https://www.gov.uk/api/search.json?q=complaint+to+the+uk+ncp+about+wpp",
+    "https://www.gov.uk/api/search.json?q=adfree+cities+complaint"
+   ],
+   "refused": [
+    "https://oecdwatch.org/complaint/adfree-cities-and-the-new-weather-institute-vs-wpp-plc/: WebFetch client_error; curl 403 Cloudflare interstitial (checker 2)"
+   ]
+  },
+  {
+   "event_key": "bird-vs-hpg",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "bird-vs-hpg"
+   ],
+   "fails": "test 1; precedent: event promoter / rights-holder",
+   "why": "HPower Group is the UK organiser of the Royal Windsor Horse Show, which took sponsorship from the Bahraini authorities. The UK NCP initial assessment of 8 November 2018 (gov.uk) finds at paragraph 24 that the information does not show any company infringed human rights, and accepts only a due-diligence question about HPG's business relationship (paragraph 25); the 2020 mediated outcome was a human rights policy. An event organiser taking a state's sponsorship receives money from the state rather than putting capital, a loan or insurance into anything in Bahrain, so it sits with promoters and rights-holders below a buyer and test 1 fails. Same complaint as cluster:bird-vs-jaguar-land-rover; the two event keys should be read together.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b",
+    "https://www.gov.uk/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b/initial-assessment-bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b",
+    "https://www.gov.uk/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b/final-statement-bahrain-institute-for-rights-and-democracy-bird-complaint-to-the-uk-ncp-about-hpower-group-limited-hpg"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "the-lead-group-vs-xstrata-plc",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "the-lead-group-vs-xstrata-plc"
+   ],
+   "fails": "test 1; precedent: supplier",
+   "why": "The UK NCP initial assessment of 16 December 2011 and final statement of 31 May 2012 (gov.uk PDFs) record the allegation that Xstrata's UK subsidiary Britannia Refined Metals smelted Mount Isa lead and supplied it to Innospec, which made tetraethyl lead for petrol used in Afghanistan, Algeria, Burma, Iraq, North Korea and Yemen; Xstrata confirmed BRM supplied Innospec. The complaint ended in a mediated agreement and withdrawal, with no examination or finding. Xstrata is a supplier of a raw material to the manufacturer, and no harm at a named place is documented, so test 1 fails as a supplier (and test 2 is unmet). Xstrata's existing cases (Tampakan, Tintaya, Cerrejón and others) are different operations.",
+   "fetched": [
+    "https://www.gov.uk/government/publications/lead-group-inc-complaint-to-uk-ncp-about-xstrata-plc",
+    "https://assets.publishing.service.gov.uk/media/5dc958e2e5274a5c5016cf6b/UK-NCP-initial-assessment-LEAD-Group-against-Xstrata.pdf",
+    "https://assets.publishing.service.gov.uk/media/5dc9592aed915d4e8a98bdb2/UK-NCP-final-statement-LEAD-Group-Xstrata.pdf"
+   ],
+   "refused": []
+  }
+ ],
+ "notes": "All ten events checked against window.CASES and window.CMP (site, company, country, slug, title) by a parsed-JSON search: none on the map, none of the fourteen slugs has a complaint record. Ten drops, no cases, no links. Afrimex records harm on the ground (child and forced labour, armed-group taxation found by the NCP); if the coordinator ever builds its stub without a case, h should be true, but there is no case coordinate to give it.",
+ "check": {
+  "corrections": [
+   {
+    "case_id": "cluster:corner-house-vs-airbus",
+    "field": "events.why",
+    "was": "when applying for support in 2004",
+    "now": "when applying for support between November 2003 and October 2004 (the BAE statement covers a November 2003 application and May to October 2004; the Airbus statement April to October 2004)",
+    "document": "https://assets.publishing.service.gov.uk/media/5dd7ce5340f0b6517965eb99/UK-NCP-final-statement-corner-house-bae-systems.pdf (paras 34-38, summary); https://assets.publishing.service.gov.uk/media/5dd7dc59e5274a7939e525bd/UK-NCP-final-statement-ncp-corner-house-airbus.pdf (summary, para 36)"
+   },
+   {
+    "case_id": "cluster:corner-house-vs-airbus",
+    "field": "events.why",
+    "was": "because ECGD had destroyed the application records",
+    "now": "because ECGD kept no central record of applications in that period and unsuccessful or withdrawn applications will have been destroyed",
+    "document": "https://assets.publishing.service.gov.uk/media/5dd7ce5340f0b6517965eb99/UK-NCP-final-statement-corner-house-bae-systems.pdf (para 36)"
+   },
+   {
+    "case_id": "clientearth-vs-bp",
+    "field": "events.why",
+    "was": "rejected it because BP withdrew the campaign on 12 February 2020",
+    "now": "rejected it as not contributing to the purposes or effectiveness of the Guidelines, because BP had committed on 12 February 2020 to end the campaign and not replace it",
+    "document": "https://www.gov.uk/government/publications/client-earth-complaint-to-the-uk-ncp-about-bp/initial-assessment-clientearth-complaint-to-the-uk-ncp-about-bp (summary of decision)"
+   },
+   {
+    "case_id": "lifescape-et-al-vs-drax",
+    "field": "events.why",
+    "was": "Drax does own a pellet supply operation in Canada, Estonia and the United States, but the complaint documents no harm at a named site from it; the grievance is the statements.",
+    "now": "The initial assessment says Drax has an international supply chain operation in Canada, Estonia and the United States for sourcing wood pellets; it does not say which sites Drax owns. The complainants supplied third-party photographs (2015-2021) of four sites reportedly in that supply chain (Pinnacle Renewable Energy's pellet mill at Burns Lake, British Columbia; Enviva's Sampson County mill and a clearcut at Potocasi Creek, North Carolina; Osula Graanul's mill at Sömerpalu, Estonia), offered as evidence that the statements mislead; the accepted grievance is the statements, and no source outside the complaint on harm at those sites was opened.",
+    "document": "https://www.gov.uk/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc/initial-assessment-group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc (substance of the complaint; evidence)"
+   },
+   {
+    "case_id": "global-witness-vs-afrimex",
+    "field": "events.why",
+    "was": "and SOCOMI is linked by family ties, not shown ownership.",
+    "now": "and SOCOMI is described in the NCP findings relayed by Global Witness as having close business and family ties to Afrimex, and in the OECD database as an associated company. ASIL relays the complaint as alleging payments through 'subsidiary corporations' (Société Kotecha and SOCOMI); that is the complainant's allegation, and no document read records the NCP finding ownership.",
+    "document": "https://asil.org/insights/volume-13-issue-1/; https://archive.globalpolicy.org/security/issues/congo/2008/0828afrimex.htm; https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0016.html (offset 100000)"
+   }
+  ],
+  "cuts": [],
+  "reshaped": [],
+  "opened": [
+   "https://assets.publishing.service.gov.uk/media/5dd7dc59e5274a7939e525bd/UK-NCP-final-statement-ncp-corner-house-airbus.pdf",
+   "https://assets.publishing.service.gov.uk/media/5dd7ce5340f0b6517965eb99/UK-NCP-final-statement-corner-house-bae-systems.pdf",
+   "https://assets.publishing.service.gov.uk/media/5dd7bdbee5274a7976a42e62/UK-NCP-final-statement-corner-house-rolls-royce.pdf",
+   "https://www.gov.uk/api/content/government/publications/corner-house-complaint-to-uk-ncp-about-airbus-sas",
+   "https://www.gov.uk/api/content/government/publications/corner-house-complaint-to-uk-ncp-about-bae-systems-plc",
+   "https://www.gov.uk/api/content/government/publications/corner-house-complaint-to-uk-ncp-about-rolls-royce-group-plc",
+   "https://www.gov.uk/api/content/government/publications/complaint-to-uk-ncp-by-possible-about-british-airways-plc/initial-assessment-a-complaint-against-british-airways-plc-by-possible-the-1010-foundation",
+   "https://www.gov.uk/api/content/government/publications/complaint-to-uk-ncp-by-possible-about-virgin-atlantic-ltd/initial-assessment-a-complaint-against-virgin-atlantic-ltd-by-possible-the-1010-foundation",
+   "https://www.gov.uk/api/content/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b",
+   "https://www.gov.uk/api/content/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b/initial-assessment-bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b",
+   "https://www.gov.uk/api/content/government/publications/bird-complaint-to-uk-ncp-about-hpower-group-limited-hpg-company-a-and-company-b/final-statement-bahrain-institute-for-rights-and-democracy-bird-complaint-to-the-uk-ncp-about-hpower-group-limited-hpg",
+   "https://www.gov.uk/api/content/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc",
+   "https://www.gov.uk/api/content/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc/initial-assessment-group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc",
+   "https://www.gov.uk/api/content/government/publications/group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc/procedural-review-of-group-of-ngos-complaint-to-the-uk-ncp-about-drax-group-plc",
+   "https://www.gov.uk/api/content/government/publications/client-earth-complaint-to-the-uk-ncp-about-bp/initial-assessment-clientearth-complaint-to-the-uk-ncp-about-bp",
+   "https://www.gov.uk/api/content/government/publications/global-witness-complaint-to-the-uk-ncp-about-uk-export-finance/initial-assessment-global-witness-complaint-to-the-uk-ncp-about-uk-export-finance",
+   "https://www.gov.uk/api/content/government/publications/lead-group-inc-complaint-to-uk-ncp-about-xstrata-plc",
+   "https://assets.publishing.service.gov.uk/media/5dc958e2e5274a5c5016cf6b/UK-NCP-initial-assessment-LEAD-Group-against-Xstrata.pdf",
+   "https://assets.publishing.service.gov.uk/media/5dc9592aed915d4e8a98bdb2/UK-NCP-final-statement-LEAD-Group-Xstrata.pdf",
+   "https://www.gov.uk/api/content/government/collections/uk-national-contact-point-statements",
+   "https://www.gov.uk/api/search.json?filter_organisations=uk-national-contact-point&count=200",
+   "https://www.gov.uk/api/search.json?q=drax+final+statement+ncp",
+   "https://www.gov.uk/api/search.json?q=wpp+ncp",
+   "https://www.gov.uk/api/search.json?q=adfree+cities",
+   "https://www.gov.uk/api/search.json?q=afrimex",
+   "https://archive.globalpolicy.org/security/issues/congo/2008/0828afrimex.htm",
+   "https://www.wired-gov.net/wg/wg-news-1.nsf/print/Mineral+trade+helped+fund+rebels+28082008000200",
+   "https://asil.org/insights/volume-13-issue-1/",
+   "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/uk0016.html (WebFetch, offsets 0 and 100000)",
+   "http://www.berr.gov.uk/files/file47555.doc (410 page)",
+   "base.html window.CASES and window.CMP (parsed), docs/oecdw_cmp_stubs.json"
+  ],
+  "refused": [
+   "https://www.business-humanrights.org/en/latest-news/doc-final-statement-by-the-uk-national-contact-point-for-the-oecd-guidelines-for-multinational-enterprises-afrimex-uk-ltd-includes-afrimex-response/: curl 403 Cloudflare interstitial (not retried by WebFetch; the writer records reading it only as a listing)",
+   "http://www.berr.gov.uk/files/file47555.doc: HTTP 410 Gone",
+   "https://webarchive.nationalarchives.gov.uk/20090608233228/http://www.berr.gov.uk/files/file47555.doc: curl 405 AWS WAF human verification; WebFetch robots_disallowed",
+   "https://oecdwatch.org/complaint/adfree-cities-and-the-new-weather-institute-vs-wpp-plc/: WebFetch client_error; curl 403 Cloudflare",
+   "WebSearch not used: shared allowance exhausted. Unsearched: Drax ownership of Pinnacle's Burns Lake mill and outside reporting of harm there; the Global Witness Afrimex complaint PDF."
+  ],
+  "verdicts_changed": [],
+  "map_check": "Re-ran a parsed search of window.CASES and window.CMP for every respondent, site and slug (Afrimex, SOCOMI, Kotecha, coltan, cassiterite, RCD-Goma, Kivu, Bahrain, Windsor, HPower, ECGD, Al Yamamah, Mount Isa, Innospec, Xstrata, Britannia Refined, Drax, Pinnacle, Enviva, pellet, WPP, BAE, Rolls-Royce, Airbus, Jaguar, Rolex, UKEF): no case carries any of the ten events, and none of the fourteen slugs has a complaint record (all are stubs in groups 51/52). drc-war-economy-bank-channels is a different operation (BCDI Kigali banking, 1997-2001); mozambique-lng-afungi is not named in the UKEF initial assessment; Xstrata's cases are other operations. All ten drops stand on the test the writer named."
+ }
+}
