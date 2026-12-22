@@ -1,0 +1,39 @@
+{
+ "cesar-coal-parcelaciones-paramilitary-displacement": {
+  "applies_to": "rounds/r49f_chk_A.json cases[] (the case is new in that file, not yet in base.html)",
+  "authority": "CNMH, La maldita tierra (2016), pp. 99-102: Santa Fe's parcels passed through Percy Díazgranados to Carbones del Caribe and sit under Ruiseco's title GEI-141, not Glencore's; Glencore's only tie is the 2004 La Jagua purchase. Santa Fe fails tests 1 and 3 (check.santa_fe_ruling).",
+  "edits": [
+   {
+    "field": "title",
+    "old": ", El Platanal, Santa Fe)",
+    "new": ", El Platanal)"
+   },
+   {
+    "field": "place",
+    "old": "(La Jagua de Ibirico), El Platanal (Agustín Codazzi) and Santa Fe (Becerril),",
+    "new": "(La Jagua de Ibirico) and El Platanal (Agustín Codazzi),"
+   },
+   {
+    "field": "point",
+    "old": "The case also covers El Platanal in Agustín Codazzi and Santa Fe in Becerril, so",
+    "new": "The case also covers El Platanal in Agustín Codazzi, so"
+   },
+   {
+    "field": "lenders[0].role",
+    "old": " Carbones del Caribe, which had bought the Santa Fe parcels through a former manager of Prodeco's mine, sold the La Jagua mine to Glencore in 2004; CNMH places the Santa Fe parcels with restitution claims under a mining title held by Juan Manuel Ruiseco, long head of Carbones del Caribe, not under a Glencore title (CNMH).",
+    "new": ""
+   },
+   {
+    "field": "community",
+    "old": " Santa Fe (Becerril): Incora gave 30 families parcels in 1991. After paramilitaries began killing in neighbouring villages in 1997 and the teacher Weimar Navarro was murdered, the families sold cheaply to Edgardo Percy Díazgranados, a former manager of Prodeco's mine, who resold to Carbones del Caribe; Carbones del Caribe sold the La Jagua mine to Glencore in 2004. The parcels are now waste dumps and a 14-hectare oil palm plantation (CNMH, citing VerdadAbierta, 2013).",
+    "new": ""
+   },
+   {
+    "field": "killed_note",
+    "old": " and Eriberto Castillo (2006); at El Platanal, Darío Valencia (1999); at Santa Fe, the teacher Weimar Navarro.",
+    "new": " and Eriberto Castillo (2006); and at El Platanal, Darío Valencia (1999)."
+   }
+  ],
+  "note": "Untouched on purpose: community's Victims Unit figure for Becerril, Chiriguaná, La Jagua de Ibirico and El Paso (regional, Truth Commission); confidence_note's Mancuso statement naming Carbones del Caribe among payers (general, not Santa Fe); whole, ct, lvwhy and conditions, which do not mention Santa Fe. killed (18) is El Prado's Procuraduría count and does not change. Checker A's events why for this case also names Santa Fe as handed on; the coordinator should record it as removed on tests 1 and 3."
+ }
+}

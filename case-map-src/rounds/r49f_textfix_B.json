@@ -1,0 +1,91 @@
+{
+ "sominki-kalima-unpaid-final-accounts": {
+  "edits": [
+   {
+    "field": "confidence_note",
+    "old": "what this card says of them comes from the OECD database's summaries of those statements and from OECD Watch.",
+    "new": "what this card says of them comes from the OECD database's summaries of those statements and from OECD Watch. Gramercy and Strategos are named as later holders and complaint respondents, not as funders of the harm: funds managed by Gramercy bought US$40 million of exchangeable preferred shares issued by two Barbados subsidiaries of Banro on 28 February 2014 (Norton Rose Fulbright), long after SOMINKI's dissolution in March 1997, and the US contact point found the original issues predated Gramercy as a company; Strategos bought Banro's DRC mining assets in January 2023. Neither funded, owned or ran SOMINKI or its liquidation, and they overlap with the harm only because the money was still unpaid while they held their stakes."
+   }
+  ],
+  "sources_add": [
+   {
+    "title": "Banro Corporation completes US$40 million private placement (28 February 2014)",
+    "publisher": "Norton Rose Fulbright",
+    "year": 2014,
+    "url": "https://www.nortonrosefulbright.com/en-ca/about/client-work/522c6e03/banro-corporation-completes-us40-million-private-placement"
+   }
+  ]
+ },
+ "drc-war-economy-bank-channels": {
+  "edits": [
+   {
+    "field": "confidence_note",
+    "old": "This account rests on a mirror copy that ends at paragraph 156; the rest of the report, including its conclusions, was not checked against the UN file.",
+    "new": "The paragraphs cited here were checked against a full text of S/2001/357 from the UN's own files, which runs to paragraph 242. Past paragraph 156, the Panel concludes that the increase in the Rwandan army's revenue from coltan sales was made easy by three factors, the first being the passive role of some private companies, among them Citibank for the financial transaction as BCDI's correspondent bank (para 184), and recommends that member states have their public and private financial institutions stop doing business with banks named in the report that are located in Burundi, Rwanda and Uganda (para 222)."
+   }
+  ],
+  "sources_remove_urls": [
+   "https://en.wikipedia.org/wiki/Bukavu"
+  ],
+  "sources_add": [
+   {
+    "title": "Bukavu, Sud-Kivu (OpenStreetMap boundary relation 5327777, via Nominatim)",
+    "publisher": "OpenStreetMap contributors",
+    "year": null,
+    "url": "https://nominatim.openstreetmap.org/search?q=Bukavu&countrycodes=cd&format=json&limit=3"
+   }
+  ]
+ },
+ "xolobeni-titanium-rhadebe": {
+  "edits": [
+   {
+    "field": "community",
+    "old": "was shot eight times outside his house in Lurholweni, Mbizana, after a year of threats against mine opponents; a committee member had given police a statement on 11 February warning that community members feared for their lives (GroundUp).",
+    "new": "was shot dead after a year of threats against mine opponents; a committee member had given police a statement on 11 February warning that community members feared for their lives (GroundUp). Accounts of where he was shot differ. GroundUp reported in February 2018 that he was shot eight times outside his house in Lurholweni, Mbizana, and Amnesty International also places the shooting at his home there. GroundUp's follow-up of 30 March 2016, republished by Daily Maverick, says that contrary to earlier reports he was not at home but at a mechanical workshop and scrapyard he owned near the Wild Coast Casino, citing what investigators told committee member Nonhle Mbuthuma; amaBhungane (Daily Maverick, 9 May 2023) also says the two men came to his workshop."
+   }
+  ],
+  "sources_add": [
+   {
+    "title": "Bazooka assassination: Anti-mining activist knew his life was in danger (Kimon de Greef for GroundUp)",
+    "publisher": "Daily Maverick / GroundUp",
+    "year": 2016,
+    "url": "https://www.dailymaverick.co.za/article/2016-03-30-bazooka-assassination-anti-mining-activist-knew-his-life-was-in-danger/"
+   },
+   {
+    "title": "Murder of 'Bazooka' Radebe in Xolobeni: Hawks general accused of shutting down investigation (amaBhungane)",
+    "publisher": "Daily Maverick",
+    "year": 2023,
+    "url": "https://www.dailymaverick.co.za/article/2023-05-09-murder-of-bazooka-radebe-in-xolobeni-hawks-general-accused-of-shutting-down-investigation/"
+   },
+   {
+    "title": "Dirty deeds: how to stop Australian miners abroad being linked to death and destruction (Julia Dehm; first published by The Conversation)",
+    "publisher": "Right Now",
+    "year": 2019,
+    "url": "https://rightnow.org.au/news/dirty-deeds-stop-australian-miners-abroad-linked-death-destruction/"
+   }
+  ]
+ },
+ "shell-dock-sud-villa-inflamable": {
+  "edits": [],
+  "sources_remove_urls": [
+   "https://es.wikipedia.org/wiki/Dock_Sud"
+  ],
+  "sources_add": [
+   {
+    "title": "Dock Sud (port record: location and berths)",
+    "publisher": "Argentina, Ministerio de Economía, Puertos, Vías Navegables y Marina Mercante",
+    "year": 2026,
+    "url": "https://www.argentina.gob.ar/node/138141"
+   }
+  ]
+ },
+ "cana-brava-dam-tractebel-minacu": {
+  "edits": [
+   {
+    "field": "lenders[0].role",
+    "old": "fully prepaid in May 2005 (IDB).",
+    "new": "fully prepaid in May 2005 (IDB). The project page also lists the second operation, 1260B/OC-BR, as 'Participant Financing', with no amount shown (IDB project page)."
+   }
+  ]
+ }
+}
