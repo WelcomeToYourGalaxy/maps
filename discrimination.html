@@ -710,6 +710,7 @@ const hivBoxAs = (row) => (x, iso, v) => hivBox(x, iso, v).replace(/<div class="
 function wdGroupBox(p) {
   return `<p class="where">Listed because Wikidata records: ${esc((p.why || []).join("; "))}.${(p.ideology || []).length ? ` Every ideology Wikidata gives it: ${esc(p.ideology.join(", "))}.` : ""}</p>` +
     `<p>${esc([(p.kinds || []).join(", "), p.inception ? `founded ${p.inception.slice(0, 4)}` : "", p.dissolved ? `ended ${p.dissolved.slice(0, 4)}` : ""].filter(Boolean).join(" · "))}</p>` +
+    (p.spread_why === "its title names only a country" ? `<p class="where">Wikidata gives it no place or country; drawn in ${esc(p.spread_in)}, the country its title names.</p>` : "") +
     (p.spread_in ? "" : `<p class="where">Placed at ${esc(p.placed || "")}${p.area ? `: ${esc(p.area)}` : ""}.</p>`) +
     (p.wikipedia ? `<p>${A(p.wikipedia, "Its Wikipedia article")}</p>` : "");
 }
@@ -1246,7 +1247,7 @@ const ROWS = [
     extraBox: (p) => wdGroupBox(p),
     text: (x) => [x.name, x.description, x.country, (x.kinds || []).join(" "), (x.why || []).join(" ")].join(" "),
     title: "Eugenics organisations and programmes, as Wikidata classes them (Wikidata)",
-    sub: "Wikidata items (not people) whose recorded ideology is eugenics. Very few are recorded this way. At its headquarters town where Wikidata gives one; rings are placed only by town, or spread inside the country when Wikidata gives only that. Each box says why it is listed. This is how Wikidata's editors classify them, not a court finding; Wikidata is edited by anyone and covers some countries far better than others.",
+    sub: "Wikidata items (not people) that are eugenics or forced-sterilisation organisations, institutes, courts, laws and programmes: those Wikidata links to eugenics or compulsory sterilisation in any of its statements, and those it names as eugenic. Widened in December 2026 from the one item whose recorded ideology is eugenics; books, films, articles and parliamentary questions are left out. Programmes Wikidata ties only to a country are rings spread inside it. At its headquarters town where Wikidata gives one; rings are placed only by town, or spread inside the country when Wikidata gives only that. Each box says why it is listed. This is how Wikidata's editors classify them, not a court finding; Wikidata is edited by anyone and covers some countries far better than others.",
     source: "Wikidata (CC0)", link: "https://www.wikidata.org/" },
   { id: "eeoc_dis", g: "disability", kind: "points", pc: "eeoc", file: "eeoc_cases.json", unitWord: "cases",
     pick: (D) => pts()(D).filter((x) => (x.bases || []).some((b) => ["disability", "genetic information"].includes(b))).map((x) => ({ ...x, ring: !/^text/.test(x.geo_source || "") })),
