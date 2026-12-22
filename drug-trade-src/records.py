@@ -137,9 +137,9 @@ R = [
   "Drug trafficking is the second most valuable criminal market measured, after counterfeit goods.",
   "Global Financial Integrity estimated the value of eleven kinds of transnational crime in its 2017 report Transnational Crime and the Developing World. It put drug trafficking at 426 to 652 billion dollars a year, second to counterfeiting at 923 billion to 1.13 trillion, and all eleven together at 1.6 to 2.2 trillion dollars a year.",
   "Global Financial Integrity, Transnational Crime and the Developing World (March 2017)", GFI, "gfi", "Global Financial Integrity"),
- ("wdrtreat", "Only one person in twelve with a drug use disorder is in treatment", "Austria", "Vienna", 2026, "official",
+ ("wdrtreat", "Only one person in twelve who needs drug treatment receives it", "Austria", "Vienna", 2026, "official",
   "Most people who need treatment for drug use do not get it, and women least of all.",
-  "The World Drug Report 2026 found that only one in twelve people with drug use disorders were in treatment, and only one in twenty-three women against one in nine men. It estimated that nearly half a million people died from drug use in 2023, and that about 7 million people who inject drugs, 48 per cent of them, were living with hepatitis C in 2024.",
+  "The World Drug Report 2026 found that only one in twelve people who need treatment for their drug use were receiving it, and only one in twenty-three women against one in nine men. It estimated that nearly half a million people died from drug use in 2023, and that about 7 million people who inject drugs, 48 per cent of them, were living with hepatitis C in 2024.",
   "UNODC, World Drug Report 2026, key findings and data pages", WDR26F, "unodc", "UNODC"),
  ("incb92", "92 per cent of the world's morphine is used by 17 per cent of its people", "Austria", "Vienna", 2021, "official",
   "Most of the world has little or no access to strong pain relief.",
@@ -160,7 +160,6 @@ R = [
 ]
 
 GLOSS = {
- "drug use disorder": "A condition in which a person cannot control their use of a drug even though it is harming their health or their life.",
  "decriminalisation": "Ending criminal punishment for an act, usually having a drug for personal use. The act may still bring a fine or a referral to health services.",
  "Decriminalisation": "Ending criminal punishment for an act, usually having a drug for personal use. The act may still bring a fine or a referral to health services.",
  "opioid agonist therapy": "Treatment that replaces street opioids with a prescribed medicine, usually methadone or buprenorphine, taken under medical care.",
