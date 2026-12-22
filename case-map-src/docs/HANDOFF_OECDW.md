@@ -730,8 +730,8 @@ Read BRIEF51's three class sections before working any lead.
 ### Hosts
 
 Refusing plain curl and serving through WebFetch: `business-humanrights.org`, `mofa.go.jp`, the
-Chilean *Diario Oficial*, La Jornada, the Inquirer, Mining Weekly, `bayer.in`, `bundeswirtschafts
-ministerium.de`, the Japanese contact point's PDFs. Chile's SNIFA serves PDFs through WebFetch and
+Chilean *Diario Oficial*, La Jornada, the Inquirer, Mining Weekly, `bayer.in`,
+`bundeswirtschaftsministerium.de`, the Japanese contact point's PDFs. Chile's SNIFA serves PDFs through WebFetch and
 its search grid answers plain POSTs at `/Sancionatorio/ObtenerResultadosGrid`. The gov.uk APIs
 (`/api/search.json`, `/api/content/...`) answer curl and list every UK contact point statement.
 The D.D.C. court's `show_public_doc` URLs serve PDFs to curl; CourtListener refuses. Refused both
