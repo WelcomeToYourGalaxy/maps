@@ -224,6 +224,31 @@ Writers and checkers met these and the coordinator ruled on them on 19 December 
   company in the contact point's own statement and the press. If no owner or site can be identified,
   drop on test 1 and spend no more.
 
+### Rulings made during the rounds 51-52 pass (20-22 December 2026)
+
+Made by the coordinator as writers and checkers raised them, and applied in that pass's checks:
+
+- **A foreign company running a public utility under a privatisation, concession or operating
+  contract is the operator and passes test 1.** It is not the "contractor on a state-funded project"
+  class, which is a builder paid to construct something. Running privatised services is this map's
+  core subject.
+- **Disaster response is not a funding tie** (round 48's handoff): where an earthquake, flood or fire
+  caused the harm, the insurer, rebuilder or lender that responded to it fails tests 1 and 3.
+- **An insurance broker, an advertising or PR agency, an assayer, and a private military
+  contractor** sit with consultant, certifier and contractor; all fail test 1.
+- **General corporate lending to a named company with no site tied** fails test 1 unless a document
+  ties the money to the site and the harm.
+- **A part-owner of a company that sells goods to a state** fails with the seller-to-a-state class.
+- **A franchise system** passes test 1 only where a document ties the harm to the outlets the owner
+  runs itself, or to the owner as employer of the people harmed.
+- **Test 2 readings:** a labour authority's or court's finding that a named worker was penalised for
+  union activity is harm; closing a whole workplace is harm only where something beyond a lawful
+  closure is shown; a deliberate cut to a population's communications is harm where a document
+  records it done to identified people over a defined period and records its effect on them; harm to
+  animals' welfare and a financial loss to a state are not harm under test 2.
+- **Where a lender joined after the harm and an owner carries tests 1 and 3,** the lender may stay
+  in `lenders` with its dates stated, and the card must not say or imply that it financed the harm.
+
 ### When the respondent fails but the operation is already a case: link it
 
 **Settled on 19 December 2026.** A complaint whose respondent fails test 1 — a buyer, a supplier, a
