@@ -209,11 +209,11 @@ label.row.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,40%{background
 #legendbox{max-height:min(40vh,420px)}
 #side h1 .cap{font-family:"Marcellus",Georgia,serif;font-size:1.08em;letter-spacing:0;margin-right:1px}
 /* the box of patterns behind the scenes and reference essays, at right */
-#pbox{position:absolute;right:10px;top:56px;z-index:710;width:330px;max-width:calc(100% - 20px);max-height:calc(56vh - 64px);display:flex;flex-direction:column;background:rgba(21,24,27,.96);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#pbox{position:absolute;right:10px;top:56px;z-index:710;width:330px;max-width:calc(100% - 20px);max-height:calc(56vh - 64px);display:flex;flex-direction:column;background:rgba(21,24,27,.96);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.45);overflow:hidden}
 #pbox[hidden]{display:none}
-.psec{display:flex;flex-direction:column;min-height:0}
+.psec{display:flex;flex-direction:column;min-height:0;flex:0 0 auto}
 .psec+.psec{border-top:1px solid var(--line)}
-.psec.open{flex:1 1 auto}
+.psec.open{flex:1 1 auto;min-height:40px}
 .phead{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px "Marcellus",Georgia,serif;color:var(--ink)}
 .phead .ar{color:var(--mute);font-size:11px;width:10px}
 .phead .kn{margin-left:auto;color:var(--faint);font-size:12px}
@@ -316,7 +316,7 @@ const MAP_KIND = "viol";   // "disc" (Discrimination Map) or "viol" (Hate Violen
    Discrimination Map
    A standalone map of discrimination worldwide: laws, surveys, hate
    crimes and the culprits behind them. Rows marked live are read from
-   their source (or from daily copies kept by Welcome to Your Galaxy)
+   their source (or from daily copies kept beside this map)
    each time they are ticked; the others are copies taken on the build
    date, kept beside this map.
    =================================================================== */
@@ -741,7 +741,7 @@ const ROWS = [
   { id: "wjp", g: "all", kind: "wjp", shape: "area", sw: RAMP.plum[3], on: true, field: "score", linear: [0.2, 0.9], boxTitle: "Equal treatment and absence of discrimination, latest edition (WJP)",
     title: "Discrimination, country by country: how far people are treated unequally, latest year (World Justice Project)",
     sub: "The World Justice Project's score for equal treatment and absence of discrimination (its Rule of Law Index, sub-factor 4.1), from its surveys of the public and of experts: whether people are free of discrimination by the state and in public services, work and justice, on grounds such as income, gender, ethnicity, religion, national origin, sexual orientation or gender identity. Darker: a lower score, more discrimination.",
-    source: "World Justice Project, Rule of Law Index, sub-factor 4.1, every edition; read from a daily copy of WJP's data file kept by Welcome to Your Galaxy", link: "https://worldjusticeproject.org/rule-of-law-index/" },
+    source: "World Justice Project, Rule of Law Index, sub-factor 4.1, every edition; read from a daily copy of WJP's data file kept beside this map", link: "https://worldjusticeproject.org/rule-of-law-index/" },
   { id: "wjp_change", g: "all", kind: "wjp", shape: "area", sw: RAMP.plum[3], field: "change_since_2015", linear: [-0.12, 0.12], boxTitle: "Change in the equal treatment score since 2015 (WJP)",
     title: "Discrimination getting worse or better: change in each country's equal treatment score since 2015 (World Justice Project)",
     sub: "The latest score less the 2015 edition's. Darker: the score fell, discrimination got worse; paler, it rose. Countries first scored after 2015 are left clear.",
@@ -1697,7 +1697,7 @@ const ROWS = [
 const ROW = Object.fromEntries(ROWS.map((r) => [r.id, r]));
 const ABOUT = `<p>This map shows violence against people for who they are: hate crimes recorded by police in every country that reports them, and attacks and killings motivated by race, ethnicity, religion, sexuality or gender; violence against women and girls, including killings by partners, femicide and genital cutting; attacks on migrants and foreigners; killings by police and lynchings, and how much more often minorities are killed; caste massacres; the Nazi killings of disabled people; and camps, massacres and genocides from 1900 to now. It sits beside the Discrimination Map, which shows the laws, surveys and culprits behind unequal treatment; both carry the World Justice Project's discrimination scores and the layers on other species. Within each group, layers are sorted into subcategories you can fold away.</p>
 <p>Every shaded country, area and dot is one record of a source, with that source in its box. Several shadings can be on together: each is then drawn see-through, so a country shows every layer that covers it, and clicking it lists them all. Every box names its layer, with buttons to find that layer in the menu or turn it off; the Layers on box does the same. On shadings that count records (crimes the police recorded, people killed, UN findings), darker means more; on scores and laws, darker is the more unequal or harsher end. Each layer's description says which.</p>
-<p><b>Live and kept copies.</b> Rows read live from their source each time they are ticked: the Our World in Data charts. Rows read from daily copies kept by Welcome to Your Galaxy: the World Justice Project scores. The other rows are copies taken on the build date and kept beside this map in the discrimination_data folder; their boxes and the list of sources say when.</p>
+<p><b>Live and kept copies.</b> Rows read live from their source each time they are ticked: the Our World in Data charts. Rows read from daily copies kept beside this map: the World Justice Project scores. The other rows are copies taken on the build date and kept beside this map in the discrimination_data folder; their boxes and the list of sources say when.</p>
 <p><b>UN findings layers.</b> Where no source measures a kind of discrimination across the world (here, hate crimes and racist violence), a layer counts the records in the UN human rights office's Universal Human Rights Index (every recommendation and concern UN bodies raised about each country since 2006) that match that subject, with every record in full in the box. It measures UN attention, not the size of the problem, and the words used to pick the records are in each data file.</p>
 <p><b>Patterns behind the scenes.</b> These are not layers. They sit in their own box at the right of the screen, and each shows a structure behind the violence rather than single events: attackers who copied earlier attackers, networks that cross borders, movements and militias of many kinds and the groups they target, extremists found inside police and armies, havens for fugitives, money and laws exported abroad, broadcasts and rumours that came before killings, spikes after trigger events, and published forecasts of mass killing. Opening one colours the countries by their part in it, draws its documented links and key places, and opens its writeup in a box low on the screen with a timeline and every source. Only what court rulings, inquiries, official records, peer-reviewed studies or two reputable outlets confirm is stated as fact; what rests on one source, and what is suspected but unproven, are listed apart. Two patterns are counted from this map's own layers.</p>
 <p><b>Licences.</b> Most layers are open (public domain, CC0, CC BY, open government licences). The Brazilian Forum on Public Security's crime records and The Washington Post's police shootings are non-commercial and share-alike (CC BY-NC-SA), and so are under that licence here too. These allow only non-commercial use, which this site is: the Atlas da Violência, Austria's interior ministry report, and the OSCE (held back until it is told). The Estimated Genocide figures are copied from Jim Woods's map (CSU Long Beach, 2008), which cites National Geographic. Each layer's source line gives its terms.</p>
@@ -3008,7 +3008,7 @@ const PAT_INTRO = {
   pat: MAP_KIND === "viol"
     ? "The structures behind the violence rather than single events: who organises, inspires, funds, shelters and protects the people behind it, and what may grow next. Pick one to colour the countries by their part in it and draw its documented links; its writeup opens below. Click it again to close it."
     : "The structures behind discrimination rather than single records: laws copied from country to country, policies that travelled, and the institutions that carried them. Pick one to colour the countries by their part in it and draw its documented links; its writeup opens below. Click it again to close it.",
-  essay: "Longer essays that each take one of the main criticisms made about discrimination and the law, gather the evidence for it from across this map's layers and sources, and give the reply usually made to it. The last sets out the case made against anti-discrimination law itself.",
+  essay: "Longer essays that each take one of the main criticisms made about discrimination and the law, gather the evidence for it from across this map's layers and sources, then set out what those who defend the law say back.",
 };
 function patBuild() {
   const D = PAT.D, el = document.getElementById("pbox"); if (!D) return;

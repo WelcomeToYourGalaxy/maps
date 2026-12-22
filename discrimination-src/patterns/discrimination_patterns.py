@@ -412,20 +412,6 @@ E.append({"id": "built_into_the_system", "title": "Built into the system",
          {"t": "DutchNews, Tax office fined \u20ac2.7m for discriminating against dual national families, December 2021", "u": "https://www.dutchnews.nl/news/2021/12/tax-office-fined-e2-7m-for-discriminating-against-dual-national-families/"},
          {"t": "Open Society Justice Initiative, D.H. and Others v. Czech Republic", "u": "https://www.justiceinitiative.org/litigation/dh-and-others-v-czech-republic"}]})
 
-E.append({"id": "case_against", "title": "The case against anti-discrimination law",
- "kick": "The arguments made by those who say these laws go too far, and the replies.",
- "html": "<p>Not everyone agrees that more anti-discrimination law is the answer. These are the main arguments made against it, set out as its critics make them.</p>"
- "<p><b>Freedom of association and contract.</b> The legal scholar Richard Epstein argued in Forbidden Grounds (Harvard University Press, 1992) that private employers should be free to hire whom they choose, and that competition, not law, would punish employers who turn away good workers for irrelevant reasons. On this view, the law should bind the state but not private choices.</p>"
- "<p><b>Conscience and speech.</b> In 303 Creative v. Elenis (2023), the US Supreme Court ruled that Colorado could not compel a website designer to create wedding websites for same-sex couples against her beliefs, because the designs were her own speech. Religious groups argue that broad laws force believers to choose between their faith and their work.</p>"
- "<p><b>Colour-blind rules.</b> In Students for Fair Admissions v. Harvard (2023), the Supreme Court ruled that race-conscious university admissions violated the Constitution's equal protection clause. Critics of affirmative action argue that sorting people by race to remedy discrimination repeats the wrong it means to cure. In Ames v. Ohio Department of Youth Services (2025), the court ruled unanimously that people from majority groups need not meet a higher bar to bring discrimination claims.</p>"
- "<p><b>Unintended effects.</b> Economists Jennifer Doleac and Benjamin Hansen found that 'ban the box' laws, which stop employers asking about criminal records early in hiring, reduced employment of young Black and Hispanic men without degrees, apparently because some employers guessed at records from race instead. Critics also point to the veto of California's caste bill, where the governor said existing law already covered caste, as an example of new categories adding conflict without adding protection.</p>"
- "<p><b>The reply.</b> Supporters answer that markets did not end segregation in the US South or apartheid in South Africa, both of which were enforced by law and custom together; that conscience exemptions, if they spread, can leave groups unable to get services in whole regions; that the ban-the-box finding shows employers discriminating by race, which is an argument for enforcing the law better; and that the record on this map, from the Roma classrooms to the Dutch tax algorithm, shows what happens where rules are weak or unenforced.</p>",
- "src": [{"t": "Richard A. Epstein, Forbidden Grounds: The Case Against Employment Discrimination Laws (Harvard University Press, 1992)"},
-         {"t": "US Supreme Court, 303 Creative LLC v. Elenis (2023)", "u": "https://www.supremecourt.gov/opinions/22pdf/21-476_c185.pdf"},
-         {"t": "US Supreme Court, Students for Fair Admissions v. Harvard (2023)", "u": "https://www.supremecourt.gov/opinions/22pdf/20-1199_hgdj.pdf"},
-         {"t": "US Supreme Court, Ames v. Ohio Department of Youth Services (2025)", "u": "https://www.supremecourt.gov/opinions/24pdf/23-1039_c0n2.pdf"},
-         {"t": "Jennifer L. Doleac and Benjamin Hansen, The Unintended Consequences of 'Ban the Box' (NBER working paper 22469)", "u": "https://www.nber.org/papers/w22469"},
-         {"t": "Bloomberg Law, Newsom vetoes California's first-in-nation ban on caste bias, October 2023", "u": "https://news.bloomberglaw.com/states-of-play/newsom-vetoes-californias-first-in-nation-ban-on-caste-bias"}]})
 
 
 def main():
