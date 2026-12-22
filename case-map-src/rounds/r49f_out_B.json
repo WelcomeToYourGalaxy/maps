@@ -1,0 +1,309 @@
+{
+ "round": "49f",
+ "writer": "B",
+ "cases": [],
+ "complaints": [],
+ "complaint_links": [
+  {
+   "k": "ncp:milieudefensie-et-al-vs-ing",
+   "cs": "socfin-malen-2019",
+   "why": "Second case for the same complaint: the complainants' filing release names Socfin abuses in Sierra Leone, and Socfin's only Sierra Leone subsidiary is SAC, the Malen plantation this card carries. The existing link to socapalm-cameroon-palm stays."
+  }
+ ],
+ "complaint_fixes": [],
+ "extend": [
+  {
+   "id": "socfin-malen-2019",
+   "cp_add": [
+    "ncp"
+   ],
+   "lenders_add": [],
+   "companies_add": [],
+   "lk_add": [],
+   "sources_add": [
+    {
+     "title": "Friends of the Earth groups and supporters file OECD complaint against ING for financing palm oil abuses (press release, 5 July 2019)",
+     "publisher": "Milieudefensie, Sustainable Development Institute and WALHI (via farmlandgrab.org)",
+     "year": 2019,
+     "url": "https://farmlandgrab.org/29032"
+    },
+    {
+     "title": "Final statement: Milieudefensie/Friends of the Earth Netherlands, WALHI/Friends of the Earth Indonesia and SDI/Friends of the Earth Liberia versus ING",
+     "publisher": "Dutch National Contact Point for the OECD Guidelines",
+     "year": 2022,
+     "url": "https://www.oecdguidelines.nl/site/binaries/site-content/collections/documents/2022/04/07/foe-ing-final-statement/FoE-ING+-+Final+Statement.pdf"
+    },
+    {
+     "title": "Our locations (subsidiaries by country)",
+     "publisher": "Socfin",
+     "year": 2026,
+     "url": "https://socfin.com/en/locations/"
+    },
+    {
+     "title": "Milieudefensie et al vs. ING",
+     "publisher": "OECD Watch",
+     "year": 2022,
+     "url": "https://oecdwatch.org/complaint/milieudefensie-et-al-vs-ing/"
+    }
+   ],
+   "fields_add": {
+    "outcome": "On 5 July 2019 Friends of the Earth groups in the Netherlands, Indonesia and Liberia complained to the Dutch contact point that ING, through repeated loans to Socfin and two other palm oil groups, had come to contribute to harm caused by their subsidiaries. Their press release at filing says abuses on Bolloré/Socfin plantations had been documented in Cameroon and Sierra Leone, including violations of land rights and of the right to safety and privacy (Milieudefensie, SDI and WALHI). Socfin lists one subsidiary in Sierra Leone, SAC, with an 18,473-hectare concession, the Malen plantation (Socfin). The contact point's final statement of 7 April 2022 made no finding on the impacts; the Socfin case taken up in the dialogue was its Cameroon plantations, and ING left the dialogue in 2021 (Dutch contact point)."
+   }
+  }
+ ],
+ "whole": {},
+ "ct": {
+  "sominki-kalima-unpaid-final-accounts": {
+   "ct": [
+    "none"
+   ],
+   "why": "Banro's own equity in SOMINKI and SAKIMA. The undertakings that bear on the workers are in Banro's mining conventions and settlements with the Congolese state, not conditions set by a lender. Gramercy's later financing (from February 2014) and Strategos's 2023 purchase went to Banro and its gold-mining subsidiaries, not to SOMINKI or its liquidation; see structural_fixes."
+  }
+ },
+ "structural_fixes": {
+  "sominki-kalima-unpaid-final-accounts": {
+   "what": "Move Gramercy and Strategos from lenders to companies. merge.py's extend has no lenders_remove and merge_textfix cannot delete a list element, so this needs applying by hand (or a lenders_remove key). Remove both lender entries, then append the two company records below; the cx rows for their complaints stay.",
+   "lenders_remove_names": [
+    "Gramercy Funds Management LLC (United States)",
+    "Strategos Group LLC (Delaware, office in Bogotá)"
+   ],
+   "companies_add": [
+    {
+     "name": "Gramercy Funds Management LLC",
+     "role": "Later financier and minority shareholder of Banro; respondent in the 2021 complaint to the US contact point",
+     "hq": "United States",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "On 28 February 2014 funds managed by Gramercy bought US$40 million of exchangeable preferred shares issued by two Barbados subsidiaries of Banro (Norton Rose Fulbright, Banro's counsel). The US contact point records that Gramercy invested in Banro as a bondholder and that its debt was converted into a significant minority equity share after Banro's bankruptcy and move to the Cayman Islands; the French contact point dates its entry into Banro's capital to the 2018 restructuring, and the complaint says two Banro directors were appointed by and from Gramercy. The US contact point did not accept the complaint on 29 August 2023: the original issues took place before Gramercy existed as a company, and after Banro sold its DRC subsidiaries in January 2023 Gramercy had no ownership interest left in the DRC mines and no leverage over the new owner."
+    },
+    {
+     "name": "Strategos Group LLC",
+     "role": "Acquirer of Banro's DRC mining assets in January 2023; respondent in the 2023 complaint to the US contact point",
+     "hq": "Delaware incorporation; office in Bogotá, Colombia",
+     "hq_lat": null,
+     "hq_lng": null,
+     "desc": "The US contact point found that Strategos appeared to be directly linked to the workers' issue through its January 2023 acquisition of Banro's DRC mining assets; the complainants had identified it from notices to mine employees dated November 2022 and March 2023, and the French contact point records that Banro sold the shares of its DRC subsidiaries in January 2023. The US contact point found its only US tie was its Delaware incorporation and mailing address, and neither it nor the Colombian contact point could get any reply from the company."
+    }
+   ],
+   "documents": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0056.html",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0058.html",
+    "https://www.nortonrosefulbright.com/en-ca/about/client-work/522c6e03/banro-corporation-completes-us40-million-private-placement"
+   ]
+  }
+ },
+ "textfix": {
+  "sominki-kalima-unpaid-final-accounts": {
+   "edits": [
+    {
+     "field": "confidence_note",
+     "old": "what this card says of them comes from the OECD database's summaries of those statements and from OECD Watch.",
+     "new": "what this card says of them comes from the OECD database's summaries of those statements and from OECD Watch. Gramercy and Strategos are named as later holders and complaint respondents, not as funders of the harm: Gramercy's money went into Banro and two of its Barbados subsidiaries from February 2014, seventeen years after SOMINKI's dissolution, and the US contact point found the original issues predated Gramercy as a company; Strategos bought Banro's DRC mining assets in January 2023. Neither funded, owned or ran SOMINKI or its liquidation, and they overlap with the harm only because the money was still unpaid while they held their stakes."
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "Banro Corporation completes US$40 million private placement (28 February 2014)",
+     "publisher": "Norton Rose Fulbright",
+     "year": 2014,
+     "url": "https://www.nortonrosefulbright.com/en-ca/about/client-work/522c6e03/banro-corporation-completes-us40-million-private-placement"
+    }
+   ]
+  },
+  "drc-war-economy-bank-channels": {
+   "edits": [
+    {
+     "field": "confidence_note",
+     "old": "This account rests on a mirror copy that ends at paragraph 156; the rest of the report, including its conclusions, was not checked against the UN file.",
+     "new": "The paragraphs cited here were checked against a full text of the scanned UN file of S/2001/357, which runs to paragraph 242. Past paragraph 156, the Panel concludes that Citibank's role as BCDI's correspondent bank was passive, one of three factors that made the Rwandan army's revenue from coltan easy to raise (para 184), and recommends that member states have their financial institutions stop doing business with banks named in the report that are located in Burundi, Rwanda and Uganda (para 222)."
+    }
+   ],
+   "sources_remove_urls": [
+    "https://en.wikipedia.org/wiki/Bukavu"
+   ],
+   "sources_add": [
+    {
+     "title": "Bukavu, Sud-Kivu (OpenStreetMap boundary relation 5327777, via Nominatim)",
+     "publisher": "OpenStreetMap contributors",
+     "year": null,
+     "url": "https://nominatim.openstreetmap.org/search?q=Bukavu&countrycodes=cd&format=json&limit=3"
+    }
+   ]
+  },
+  "xolobeni-titanium-rhadebe": {
+   "edits": [
+    {
+     "field": "community",
+     "old": "was shot eight times outside his house in Lurholweni, Mbizana, after a year of threats against mine opponents; a committee member had given police a statement on 11 February warning that community members feared for their lives (GroundUp).",
+     "new": "was shot dead after a year of threats against mine opponents; a committee member had given police a statement on 11 February warning that community members feared for their lives (GroundUp). Accounts of where he was shot differ. GroundUp reported in February 2018 that he was shot eight times outside his house in Lurholweni, Mbizana, and Amnesty International also places the shooting at his home there. GroundUp's follow-up of 30 March 2016, republished by Daily Maverick, says that contrary to earlier reports he was not at home but at a mechanical workshop and scrapyard he owned near the Wild Coast Casino, citing what investigators told committee member Nonhle Mbuthuma; amaBhungane (Daily Maverick, 9 May 2023) also says the two men came to his workshop."
+    }
+   ],
+   "sources_add": [
+    {
+     "title": "Bazooka assassination: Anti-mining activist knew his life was in danger (Kimon de Greef for GroundUp)",
+     "publisher": "Daily Maverick / GroundUp",
+     "year": 2016,
+     "url": "https://www.dailymaverick.co.za/article/2016-03-30-bazooka-assassination-anti-mining-activist-knew-his-life-was-in-danger/"
+    },
+    {
+     "title": "Murder of 'Bazooka' Radebe in Xolobeni: Hawks general accused of shutting down investigation (amaBhungane)",
+     "publisher": "Daily Maverick",
+     "year": 2023,
+     "url": "https://www.dailymaverick.co.za/article/2023-05-09-murder-of-bazooka-radebe-in-xolobeni-hawks-general-accused-of-shutting-down-investigation/"
+    },
+    {
+     "title": "Dirty deeds: how to stop Australian miners abroad being linked to death and destruction (Julia Dehm; first published by The Conversation)",
+     "publisher": "Right Now",
+     "year": 2019,
+     "url": "https://rightnow.org.au/news/dirty-deeds-stop-australian-miners-abroad-linked-death-destruction/"
+    }
+   ]
+  },
+  "shell-dock-sud-villa-inflamable": {
+   "edits": [],
+   "sources_remove_urls": [
+    "https://es.wikipedia.org/wiki/Dock_Sud"
+   ],
+   "sources_add": [
+    {
+     "title": "Dock Sud (port record: location and berths)",
+     "publisher": "Argentina, Ministerio de Economía, Puertos, Vías Navegables y Marina Mercante",
+     "year": 2026,
+     "url": "https://www.argentina.gob.ar/node/138141"
+    }
+   ]
+  },
+  "cana-brava-dam-tractebel-minacu": {
+   "edits": [
+    {
+     "field": "lenders[0].role",
+     "old": "fully prepaid in May 2005 (IDB).",
+     "new": "fully prepaid in May 2005 (IDB). The project page lists the second operation, 1260B/OC-BR, as 'Participant Financing', an IDB B loan, without an amount; a 2001 project-finance report gives the A loan as US$75 million and the B loan as US$90 million (IJGlobal, 2001)."
+    }
+   ]
+  }
+ },
+ "scalar_fixes": {
+  "drc-war-economy-bank-channels": {
+   "lat": -2.5056,
+   "lng": 28.8595,
+   "point": "Bukavu, from the OpenStreetMap boundary relation for the city (relation 5327777); the pin stands for the city, not for a bank office or a mining site.",
+   "document": "https://nominatim.openstreetmap.org/search?q=Bukavu&countrycodes=cd&format=json&limit=3"
+  },
+  "shell-dock-sud-villa-inflamable": {
+   "lat": -34.6351,
+   "lng": -58.3501,
+   "point": "The Port of Dock Sud, at the position Argentina's national ports and waterways office gives for it (34°38'06.3\"S, 58°21'00.4\"W; Av. Ingeniero Huergo 1539). Villa Inflamable lies on the south bank of the mouth of the Riachuelo, surrounded by the petrochemical complex (Auyero and Swistun, 2006); the pin stands for the port area, not for Shell's refinery or a point in the neighbourhood.",
+   "document": "https://www.argentina.gob.ar/node/138141"
+  },
+  "xolobeni-titanium-rhadebe": {
+   "lat": -31.12,
+   "lng": 30.15,
+   "point": "Xolobeni dunes on the Wild Coast (approximate). Where Rhadebe was shot is reported two ways: outside his house in Lurholweni, Mbizana (GroundUp, 2018; Amnesty International), or at his workshop and scrapyard near the Wild Coast Casino (GroundUp, 30 March 2016; amaBhungane, 2023).",
+   "document": "https://www.dailymaverick.co.za/article/2016-03-30-bazooka-assassination-anti-mining-activist-knew-his-life-was-in-danger/"
+  }
+ },
+ "events": [
+  {
+   "event_key": "cluster:foe-us-raid-vs-cabot-corporation",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "foe-us-raid-vs-cabot-corporation",
+    "foe-us-raid-vs-om-group-inc",
+    "foe-us-raid-vs-trinitech"
+   ],
+   "fails": "test 1; precedent: buyer (licensed comptoir)",
+   "lead_fails": {
+    "foe-us-raid-vs-cabot-corporation": "test 1; precedent: buyer",
+    "foe-us-raid-vs-trinitech": "test 1; precedent: buyer (licensed comptoir)",
+    "foe-us-raid-vs-om-group-inc": "test 2"
+   },
+   "why": "Drop confirmed for Trinitech. Trinitech was EWRI's owner (Panel, S/2002/1146 para 79: a subsidiary of Trinitech International), so the question is whether EWRI itself ran a site where people were harmed. Only the Panel says so, in two unparticularised sentences naming no site, worker or date (para 76 lists Eagle Wings among comptoirs that obtained their own mining sites and conscript workers; para 79 says it collaborates with the RPA for privileged access to coltan sites and captive labour). Every other document opened describes a buying house: the Dutch contact point's statement (Kamerstuk 29439 nr 5) records that suppliers brought small shipments of ore to EWRI's offices in Bukavu, Bujumbura and Kigali to be inspected and paid for; IPIS (January 2002) records EWR's own account that it hardly had any direct business in the DRC and could not say which trading posts its Kigali representative bought from; RAID (May 2004) records an RCD licence of 12 April 2001 authorising EWRI to act as a buying and export comptoir, and cites a prospecting authorisation of 12 March 2001 only second-hand from the NiZA complaint, which places no site; the Belgian Senate records that EWRI denied the charges; and the Panel's 2003 report put Trinitech and Eagle Wings in the resolved category. A licensed comptoir, for harm at mines it buys from, is a buyer under the rounds 49-50 ruling. A document placing an EWRI-run mining site and its workforce would reopen this. OM Group's test-2 drop is unchanged.",
+   "fetched": [
+    "/tmp/r49_c4/1146.txt (S/2002/1146, paras 76-81 and annexes, from https://documents.un.org/api/symbol/access?s=S/2002/1146&l=en&t=pdf)",
+    "https://raid-uk.org/wp-content/uploads/2023/03/unanswered-qq.pdf (curl, pdftotext, pp. 22-24)",
+    "/tmp/r49_c3/ipis.txt (IPIS, Supporting the war economy, January 2002)",
+    "/tmp/r49_c3/kst.html (https://zoek.officielebekendmakingen.nl/kst-29439-5.html, NCP statement annex)",
+    "/tmp/r49_c4/357_ocr.txt and 1027_ocr.txt (Eagle Wings mentions)"
+   ],
+   "refused": [
+    "https://www.senate.be/www/?MIval=/publications/viewPub.html&COLL=S&LEG=2&NR=942&VOLGNR=1&LANG=fr (curl 403; WebFetch client_error): the Belgian Senate report itself, cited here through RAID",
+    "https://www.senate.be/crv/GR/gr-27.pdf (curl 403)"
+   ]
+  },
+  {
+   "event_key": "former-employees-of-sominki-vs-gramercy-funds-llp+strategos (checker 3 question)",
+   "verdict": "already_on_map",
+   "case_id": "sominki-kalima-unpaid-final-accounts",
+   "leads": [
+    "former-employees-of-sominki-vs-gramercy-funds-llp",
+    "former-employees-of-sominki-vs-strategos-group-llc"
+   ],
+   "fails": null,
+   "why": "Gramercy and Strategos do not belong in lenders. Test 1 asks for a funder or owner tied to what happened, which is SOMINKI's 1997 dissolution without paying final accounts and the liquidation that stalled under Banro. Gramercy's money went into Banro and two Barbados subsidiaries from February 2014 (Norton Rose Fulbright), later becoming minority equity, and the US contact point found the original issues predated Gramercy as a company (OECD database us0056). Strategos bought Banro's DRC mining assets in January 2023 (us0058). Neither funded, owned or ran SOMINKI or its liquidation; the US contact point's 'directly linked' finding for Strategos is the Guidelines' business-relationship reach, which the brief says is wider than test 1. Both stay on the card as later holders in companies, like Auplata, with their complaints in cx. The case itself still passes on Banro. Returned as structural_fixes (a move merge.py cannot make), a ct why update and a confidence_note textfix.",
+   "fetched": [
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0056.html (WebFetch, offset 100000)",
+    "https://www.oecd.org/en/networks/national-contact-points-for-responsible-business-conduct/database/us0058.html (WebFetch, offset 100000)",
+    "https://www.nortonrosefulbright.com/en-ca/about/client-work/522c6e03/banro-corporation-completes-us40-million-private-placement (curl)"
+   ],
+   "refused": [
+    "US contact point statements on state.gov for Gramercy and Strategos (curl 403; WebFetch client_error)",
+    "https://www.globenewswire.com/news-release/2014/02/28/1341574/0/en/Banro-Closes-US-40-Million-Financing.html (curl 403 Access Denied)",
+    "https://www.newswire.ca/news-releases/gramercy-funds-management-llc-announces-filing-of-an-amended-early-warning-report-related-to-the-entering-into-of-a-support-agreement-in-respect-of-recapitalization-transactions-of-banro-corporation-612413913.html (curl 403)",
+    "https://www.sec.gov/Archives/edgar/data/1286597/000106299317001658/exhibit8-1.htm (curl 403; sent with a generic research user-agent string, not retried)"
+   ]
+  },
+  {
+   "event_key": "adimed-vs-pharmakina-s-a",
+   "verdict": "drop",
+   "case_id": null,
+   "leads": [
+    "adimed-vs-pharmakina-s-a"
+   ],
+   "fails": "test 1",
+   "why": "Checker 3's test-1 drop confirmed. The German contact point (statement of 18 October 2018, para 4) records a Canadian company with 75% and a Luxembourg holding with 24.99% until the 1999 management buyout. The 2004 ISDR-Bukavu thesis (Wandarhasina Magayane) gives departures at the Bukavu plant of 273 in 1996, 313 in 1997, 210 in 1998 and 892 in 1999, but calls only the 1999 amicable separation abusive; for the whole period 68.6% of the workers it surveyed said notice, inspectorate and compensation rules were met. So the 1996-98 departures under the foreign owners have no outside record of unlawfulness. On the 1999 wave, the thesis records the employer itself giving the withdrawal of the former large foreign shareholders as one cause of the cuts, ties the separation to the 1999 restructuring, and quotes workers that the employer remained the same; no document opened shows the Canadian owner deciding, funding or staffing it, and after the buyout the Luxembourg holding is the managers' vehicle round 48 found was not an owner. A document showing the Canadian shareholder ordering the 1999 separation, or recording unlawful dismissals in 1996-98, would reopen it.",
+   "fetched": [
+    "/tmp/r49_c3/de_pharmakina.pdf (German NCP statement, from https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Beschwerdefaelle-NKS/Erklaerung/adimed-against-pharmakina-sa.pdf?__blob=publicationFile&v=1)",
+    "https://www.memoireonline.com/08/11/4772/m_Du-licenciement-collectif-et-du-recrutement-des-temporaires-dans-les-entreprises-privees.html and pages 0-6 (curl)"
+   ],
+   "refused": []
+  },
+  {
+   "event_key": "milieudefensie-et-al-vs-ing",
+   "verdict": "already_on_map",
+   "case_id": "socfin-malen-2019",
+   "leads": [
+    "milieudefensie-et-al-vs-ing"
+   ],
+   "fails": null,
+   "why": "Link to socfin-malen-2019 as well as socapalm-cameroon-palm. The complainants' press release at filing (5 July 2019) says abuses on Bolloré/Socfin plantations were documented in Cameroon and Sierra Leone, including violations of land rights and the right to safety and privacy. No document names Malen, but Socfin's own locations page lists a single Sierra Leone subsidiary, SAC, with an 18,473-hectare concession (the figure this card gives for Malen), and SAC's page places it in Malen chiefdom; so 'Socfin plantations in Sierra Leone' is the Malen operation. The harm (land rights; the January 2019 raids on homes) and period (card 2011-2019; complaint July 2019) match. ING is a lender, so test 1 holds on the chain, but as on the Cameroon link no loan amount or date was found outside the complaint, so ING is not added to lenders. The Dutch contact point's final statement shows the dialogue took up Socfin's Cameroon plantations, not Sierra Leone, which the outcome text says.",
+   "fetched": [
+    "https://farmlandgrab.org/29032 (curl; full press release)",
+    "/tmp/r49_c1/ing_fs.pdf (Dutch NCP final statement, pdftotext)",
+    "https://socfin.com/en/locations/ (curl)",
+    "https://socfin.com/en/locations/sac/ (curl)",
+    "https://document.rspo.org/2024/SOCFIN_SA_ACOP2024.pdf (curl)"
+   ],
+   "refused": []
+  }
+ ],
+ "fixes_log": [
+  {
+   "case_id": "drc-war-economy-bank-channels",
+   "what": "Wikipedia source for Bukavu replaced with the OpenStreetMap boundary relation (no official gazetteer could be opened: geonames.nga.mil closed the curl tunnel and WebFetch could not read its robots.txt); pin moves about 150 m to -2.5056, 28.8595 (scalar_fixes). confidence_note corrected from the full OCR of S/2001/357 (/tmp/r49_c4/357_ocr.txt, paras 1-242): paras 184 and 222 bear on the card's banks and are now in the note."
+  },
+  {
+   "case_id": "xolobeni-titanium-rhadebe",
+   "what": "Start year 2007 stands, now on a non-Wikipedia source: Julia Dehm (The Conversation, 2019, via Right Now) says Transworld first sought the right to mine Xolobeni in 2007, as MRC's subsidiary; Amnesty (AFR 53/4058/2016) is consistent, with the committee formed in 2007 to block the licence applications and the licence secured in 2008. No Wikipedia source is left on the card. Where Rhadebe was shot: the card's single version is replaced by both accounts with their sources (community textfix; point in scalar_fixes, lat/lng unchanged)."
+  },
+  {
+   "case_id": "shell-dock-sud-villa-inflamable",
+   "what": "Verified: argentina.gob.ar/node/138141 (Ministerio de Economía, Puertos, Vías Navegables y Marina Mercante) gives Dock Sud at 34°38'06.3\"S, 58°21'00.4\"W, which is -34.6351, -58.3501 in decimals. Spanish Wikipedia removed; new lat/lng/point in scalar_fixes."
+  },
+  {
+   "case_id": "cana-brava-dam-tractebel-minacu",
+   "what": "The IDB project page (BR0304, WebFetch) lists 1260B/OC-BR as 'Participant Financing' with no separate amount; the US$90m figure is IJGlobal 2001's, already a source on the card and read by checker 5. IJGlobal now redirects to a Greenstreet login (curl), so I could not reopen it; the International Rivers 2006 archive PDF did not answer. The B loan is added to the IDB's own lender role rather than as a new lender, because the IDB is lender of record and the participants are unnamed (a lenders_append under the IDB's name would be skipped as a duplicate)."
+  }
+ ]
+}

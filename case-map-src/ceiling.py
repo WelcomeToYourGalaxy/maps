@@ -35,11 +35,13 @@ POSSIBLE_YIELD = (0.10, 0.25)                        # [a]
 # round 38 showed the arrest bucket held nothing. Lower than the measured 0.12.
 AIDDATA_RESIDUE_YIELD = (0.05, 0.10)                 # [a]
 # OECD Watch publishes 503 complaints against companies under the OECD
-# Guidelines (counted on its database page, 17 Nov 2026). Unworked. They are
-# complaints about company conduct, so test 1 is usually satisfied; test 2
-# (actual harm, not feared) and test 3 (timing) will cut.
-OECD_WATCH_COMPLAINTS = 503                          # [m] from the page
-OECD_WATCH_YIELD = (0.30, 0.60)                      # [a]
+# Guidelines (counted on its database page, 17 Nov 2026). Rounds 48 to 52
+# (20-22 Dec 2026) worked every one of them; only the leads left unresolved on a
+# named document are still open. The yield is no longer assumed: new-ground
+# conversion per event measured 15% (round 48), 22% (rounds 49-50, the tiers with
+# harm outside rich countries) and 10% (rounds 51-52, the rich-country tiers).
+OECD_WATCH_COMPLAINTS = 7                            # [m] open leads after round 52
+OECD_WATCH_YIELD = (0.10, 0.22)                      # [m] rounds 48-52
 # Share of those whose harm began 2021-2023, which is the only window the
 # foreign-company row counts. The map's own 305 foreign-company cases have 9 in
 # that window, so 3% is the measured precedent for how such a register spreads.
@@ -107,8 +109,7 @@ def main():
       "wb":    (round(546 / ROWS_PER_WIDE_ROUND) + 1, round(546 / ROWS_PER_WIDE_ROUND) + 2),
       "imf":   (1, 2),
       "cn":    (3, 4),
-      "fdi":   (round(OECD_WATCH_COMPLAINTS / ROWS_PER_WIDE_ROUND),
-                round(OECD_WATCH_COMPLAINTS / ROWS_PER_WIDE_ROUND) + 2),
+      "fdi":   (0, 1),                          # the register is worked; 7 leads open
       "icsid": (0, 0),
       "gra":   (0, 1),
     }
@@ -182,10 +183,11 @@ def main():
     tot_add_hi = sum(adds[k][1] for k in adds) + complaints[1] + oecd[1]
     print("cases now: %d" % len(C))
     print("probably attainable: %d-%d cases" % (len(C) + tot_add_lo, len(C) + tot_add_hi))
-    print("  the spread is almost all OECD Watch: %d-%d cases, of which only %d-%d fall in"
-          % (oecd[0], oecd[1], oecd_in_window[0], oecd_in_window[1]))
-    print("  the window the foreign-company row counts. The register moves the map a lot and")
-    print("  that row almost not at all.")
+    print("  OECD Watch is worked (rounds 48-52): its %d open leads can add %d-%d cases, of which"
+          % (OECD_WATCH_COMPLAINTS, oecd[0], oecd[1]))
+    print("  %d-%d fall in the window the foreign-company row counts. The rest of the spread is"
+          % (oecd_in_window[0], oecd_in_window[1]))
+    print("  the ICIJ and AidData rows and the other complaint offices, which this script also counts.")
 
 if __name__ == "__main__":
     main()
