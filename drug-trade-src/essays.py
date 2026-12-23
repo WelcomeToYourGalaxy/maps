@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The Banned Market: the reference library. Thirteen essays, each gathering one criticism of world drug policy (or the defence of it) from across the chapters."""
+"""Illegal Drugs Worldwide: the reference library. Twelve essays, each gathering one criticism of world drug policy from across the chapters."""
 from common import *
 
 
@@ -117,13 +117,4 @@ ESSAYS = [
     """<b>What is left out.</b> The UN's report of 2026, according to the campaign group Transform, did not mention human rights or harm reduction. Executions in China, Vietnam and North Korea are state secrets. Deaths in drug-war violence are not counted as drug deaths, and pain left untreated for lack of morphine is counted nowhere.""",
     """<b>Why it matters.</b> A problem that cannot be measured is easy to deny. The case records on this map show that something happens at every rank and in every kind of company. They are no guide to how often."""],
    [T_GI, ("Transform Drug Policy Foundation on the World Drug Report 2026", TRANSFORM26), ("Global Financial Integrity, Transnational Crime and the Developing World (2017)", GFI)], ["state", "stay"]),
- E("defence", "The Defence of Prohibition",
-   "The case made for keeping the present system, set out as its supporters make it.",
-   ["""A reference library of criticisms should include the other side. These are the main arguments for prohibition, with what the record says about each.""",
-    """<b>It holds use down.</b> About 6 per cent of adults used an illegal drug in 2024. Supporters argue the figure would be higher without the law. The evidence is mixed: Portugal removed penalties for use in 2001 without a surge, while a legal painkiller in the United States produced an epidemic.""",
-    """<b>It expresses a judgment.</b> Many societies, and most religions, hold that intoxication is wrong and want the law to say so. This is a moral position and cannot be settled by figures.""",
-    """<b>The alternatives are untested or worse.</b> Commercial legal markets are run by companies that profit from heavy users, as tobacco shows. Oregon's removal of penalties was reversed after three years.""",
-    """<b>Crime would continue.</b> The groups that sell drugs also extort and kidnap, and would turn to other business.""",
-    """<b>What the defence leaves out.</b> None of these arguments answers the findings of this map: that supply and deaths are at their highest after fifty years, that the system punishes by rank, that it has placed the trade inside governments and banks, and that it has left most of the world without pain relief. A defence of prohibition has to show that those costs are worth what it prevents."""],
-   [T_WDR, ("Transform Drug Policy Foundation on Portugal", PORTUGAL), ("Global Commission on Drug Policy, War on Drugs (2011)", GCDP)], ["stay", "market"]),
 ]

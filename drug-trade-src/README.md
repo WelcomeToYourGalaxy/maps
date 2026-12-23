@@ -1,10 +1,10 @@
-# drug_trade.html — The Banned Market: Illegal Drugs Worldwide
+# Illegal Drugs Worldwide: the story on the Drug Underworld Map
 
-Source for `drug_trade.html`, a story map of the illegal drug trade worldwide, told from the top down: the market as a whole, the world level, the national level, the business that crosses every level, the local level, and why the system lasts. It is built on the shared story-map engine (taken from `shadow_banks.html`, so it carries the read-aloud control, the reference library box, the place-names switch, the starfield and the hover glossary).
+Source of the story played on the Drug Underworld Map (WelcomeToYourGalaxy/capture). The build still writes a stand-alone `drug_trade.html`, which is no longer published, and `capture_story.json`, which the map uses. It is a story of the illegal drug trade worldwide, told from the top down: the market as a whole, the world level, the national level, the business that crosses every level, the local level, and why the system lasts. It is built on the shared story-map engine (taken from `shadow_banks.html`, so it carries the read-aloud control, the reference library box, the place-names switch, the starfield and the hover glossary).
 
 - `story.py` — the six parts, 11 chapters and 39 slides; every slide that states a measured fact carries its source link in `src`. Figures about the case records and groups are written in from the data at build time.
 - `common.py` — slide and chapter helpers, the places used for the camera, pins and lines, and the shared source links
-- `essays.py` — the reference library: 13 long essays, each with its sources and the chapters it draws on
+- `essays.py` — the reference library: 12 long essays, each with its sources and the chapters it draws on
 - `orgs.py` — the directory of bodies, each at its head-office city (criminal organisations at their home ground)
 - `records.py` — the 38 documented records written for the story, and the hover glossary
 - `build.py` — assembles everything into `drug_trade.html`, writes the About and Method text from the counts, letters the Atlas plate and checks the text for banned words (paths inside are those of the build machine and need adjusting)

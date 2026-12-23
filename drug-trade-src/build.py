@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Builds drug_trade.html (The Banned Market: Illegal Drugs Worldwide) on the shared story-map engine, taken from shadow_banks.html.
+"""Builds drug_trade.html (Illegal Drugs Worldwide) on the shared story-map engine, taken from shadow_banks.html.
 Run:  python3 build.py [out.html]   (paths below are those of the build machine and need adjusting)"""
 import json, re, sys, os, base64, io, math, collections, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
@@ -10,7 +10,7 @@ REPO = "/home/claude/repos/maps/"; TEMPLATE = REPO + "shadow_banks.html"
 DATA = HERE + "data/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/out/drug_trade.html"
 BUILT = "18 December 2026"; BUILT_ISO = "2026-12-18"
-TITLE = "The Banned Market: Illegal Drugs Worldwide"
+TITLE = "Illegal Drugs Worldwide"
 LEDE = "How the world's illegal drug trade works, from the treaties written at the United Nations down to the farm, the port and the street: who sets the rules, who profits and who pays."
 
 h = open(TEMPLATE, encoding="utf-8").read()
@@ -359,7 +359,7 @@ ABOUT = """
 
 <h3>The Index, the Story and the Reference Library</h3>
 
-<p>The Index sits below the search box. It lists every organisation in the directory, every country named in the story and every documented record, in alphabetical order. Beneath it is the story, chapter by chapter. The Reference Library of %(ness)d long essays has its own box at the lower left of the screen. The essays are not a second telling of the story. Each takes one of the main criticisms made of world drug policy, such as punishment by rank, the protection of banks, the lack of pain medicines or the rise of laboratory drugs, and gathers the case for it from across the chapters, with the reply usually made to it. The last essay sets out the defence of prohibition.</p>
+<p>The Index sits below the search box. It lists every organisation in the directory, every country named in the story and every documented record, in alphabetical order. Beneath it is the story, chapter by chapter. The Reference Library of %(ness)d long essays has its own box at the lower left of the screen. The essays are not a second telling of the story. Each takes one of the main criticisms made of world drug policy, such as punishment by rank, the protection of banks, the lack of pain medicines or the rise of laboratory drugs, and gathers the case for it from across the chapters, with the reply usually made to it.</p>
 
 
 <h3>How to Read It</h3>
@@ -437,7 +437,7 @@ METHOD = """
 <tr><td><b>The national level</b><div class="mute">The range of national laws, the death penalty, numbers arrested, convicted and imprisoned, and officials inside the trade. Missing: the law of each country, and prison figures country by country.</div></td><td>Moderate</td></tr>
 <tr><td><b>The business</b><div class="mute">Four products and their routes, kinds of group, conflict funding, laundering, bank cases, chemical, shipping and drug companies. Missing: online drug markets, encrypted phones, retail prices and the internal workings of any group.</div></td><td>Moderate</td></tr>
 <tr><td><b>The local level</b><div class="mute">Growing regions, forest loss, ports and border crossings, laws that differ inside a country, street enforcement, the strength of the supply and harm reduction services. Missing: treatment systems in detail, children and young people, and the experience of people who use drugs in their own words.</div></td><td>Partial</td></tr>
-<tr><td><b>Alternatives</b><div class="mute">Portugal, Oregon, Uruguay, Canada and the Afghan ban, and the arguments for prohibition. Missing: detailed proposals for reform. The map describes the system as it is.</div></td><td>Brief</td></tr>
+<tr><td><b>Alternatives</b><div class="mute">Portugal, Oregon, Uruguay, Canada and the Afghan ban. Missing: the case made for keeping prohibition, and detailed proposals for reform. The map describes the system as it is.</div></td><td>Brief</td></tr>
 </table>
 
 <p>Many of the measured examples are from the United States, because its courts, auditors and agencies publish the most. That reflects where records are open, not where the trade is largest.</p>
@@ -501,7 +501,7 @@ rep("<h1>The Shadow Half</h1>", "<h1>" + TITLE + "</h1>")
 resub(r'<p class="lede">.*?</p>', '<p class="lede">' + LEDE + "</p>")
 resub(r'(?<=<div id="story" class="card scroll">).*?(?=</div>\s*<button id="storyClose")', ABOUT)
 resub(r'(?<=<div id="info" class="card scroll">).*?(?=</div>\s*<button id="infoClose")', METHOD)
-resub(r"/\* The Shadow Half:.*?\*/", "/* The Banned Market: illegal drugs worldwide, told from the top down, from the treaties to the farm, the port and the street.\n   Built on the shared story-map engine. The map is organised by flows: chapters that play as a story on the map.\n   Players sit at their head-office cities; the records are evidence inside the flows; the dots and thin lines are named criminal groups and trafficking routes. */")
+resub(r"/\* The Shadow Half:.*?\*/", "/* Illegal Drugs Worldwide, told from the top down, from the treaties to the farm, the port and the street.\n   Built on the shared story-map engine. The map is organised by flows: chapters that play as a story on the map.\n   Players sit at their head-office cities; the records are evidence inside the flows; the dots and thin lines are named criminal groups and trafficking routes. */")
 rep("const D = window.SHADOW_DATA;", "const D = window.DRUG_DATA;")
 rep('vote: "Public vote", official: "Official figures", study: "Research study" };',
     'vote: "Public vote", official: "Official figures", study: "Research study", convicted: "Conviction", indicted: "Indictment", designated: "Sanctions listing", investigation: "Investigation", acquitted: "Acquittal" };')
