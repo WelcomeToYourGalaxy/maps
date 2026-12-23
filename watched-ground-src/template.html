@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cinzel:wght@500;600&display=swap">
 <style>
-:root{--bg:#0c1012;--card:rgba(14,18,20,.94);--line:#2c3640;--line2:rgba(255,255,255,.07);--ink:#e6e4de;--mute:#9aa4a6;--accent:#4f6f8f;--accent-hi:#a9c4dc;--head:#f0ece4;--legH:200px}
+:root{--bg:#0c1012;--card:rgba(14,18,20,.94);--line:#2c3640;--line2:rgba(255,255,255,.07);--ink:#e6e4de;--mute:#9aa4a6;--accent:#4f6f8f;--accent-hi:#a9c4dc;--head:#f0ece4}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 'Marcellus',Georgia,serif;overflow:hidden}
 #map{position:absolute;inset:0;background-color:#05070c;background-image:/*STARS*/}
 body.lightbase{--line2:rgba(0,0,0,.08);--ink:#1d2426;--mute:#5d6a6c;--head:#131a1c}
@@ -21,9 +21,8 @@ body.lightbase .card{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 a{color:var(--accent-hi)}
 button{font:inherit;color:inherit}
 
-#lcol{position:absolute;z-index:800;top:12px;left:12px;bottom:12px;width:344px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#lcol{position:absolute;z-index:800;top:12px;left:12px;bottom:82px;width:344px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 #lcol>*{pointer-events:auto;position:relative;box-sizing:border-box}
-body.keymin #lcol{bottom:82px}
 #key{flex:0 1 auto;min-height:44px;overflow:auto;padding:14px 16px}
 /* the wire box takes whatever height the main box leaves: a fixed share while the main box is open, all of it once that box is collapsed */
 #wireBox{flex:1 1 38%;min-height:38%;padding:10px 14px 9px;display:flex;flex-direction:column}
@@ -62,6 +61,10 @@ select.inp option{background:#12181b;color:#e6e4de}
 .sw.ring{background:transparent!important;border:2px solid var(--head);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 6px var(--head)}
 .sw.sq{border-radius:2px}
 body.lightbase .sw{border-color:rgba(0,0,0,.3)}
+/* dark-ink marks (Atlas) get the same white edge in the boxes that they have on the map */
+body.inkmarks .sw{border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+body.inkmarks .sw.dia.hol{background:rgba(255,255,255,.9)!important}
+body.inkmarks .sw.ring{border-color:#1a2616;background:#fff!important;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 6px #1a2616,0 0 0 1.5px #fff}
 input.inp{background:rgba(127,140,145,.12);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 8px;font:inherit;font-size:12.6px;box-sizing:border-box;width:100%}
 input.inp:focus{outline:none;border-color:var(--accent-hi)}
 .btn{background:rgba(127,140,145,.12);border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:12.2px;cursor:pointer}
@@ -73,7 +76,7 @@ input.inp:focus{outline:none;border-color:var(--accent-hi)}
 .fi .sw{margin-top:4px}
 .hint{font-size:11px;color:var(--mute);line-height:1.45;margin:4px 0 0}
 
-#rcol{position:absolute;z-index:800;top:12px;right:12px;width:320px;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:flex-end}
+#rcol{position:absolute;z-index:800;top:12px;right:12px;bottom:112px;width:320px;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:flex-end}
 #rcol>*{pointer-events:auto;position:relative;box-sizing:border-box}
 .btnrow{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end}
 .btnrow .card{white-space:nowrap}
@@ -81,13 +84,18 @@ input.inp:focus{outline:none;border-color:var(--accent-hi)}
 .btnrow .card:hover{border-color:var(--accent-hi);color:var(--head)}
 #tr{padding:11px 14px;width:100%}
 #tr.min .body{display:none}
-#tr .bh{display:flex;align-items:center;gap:14px}#tr .bh .psec{margin:0;flex:1}
+#tr{flex:none}
+#tr .bh{display:flex;align-items:center;gap:6px}#tr .bh .psec{margin:0 8px 0 0;flex:1}
+#tr .bh .btn{padding:2px 8px;font-size:11.6px;white-space:nowrap}
+#tr .names{display:flex;gap:6px;align-items:center;cursor:pointer;font-size:12.6px;margin:7px 0 0;padding-top:7px;border-top:1px solid var(--line2)}
 #tr.min{width:auto}
 .bases{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12.6px;margin:4px 0 2px}
 .bases label{cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
 input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 
-#legBox{right:12px;bottom:12px;width:320px;max-height:var(--legH);min-height:36px;display:flex;flex-direction:column;box-sizing:border-box}
+/* On the Map sits directly under the Basemap box and follows it up when that box is collapsed */
+#legBox{width:100%;flex:0 1 auto;min-height:36px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+#legBox.min{flex:none}
 #legBox .bh{display:flex;align-items:center;padding:9px 14px 4px}
 #legBox .bh .psec{margin:0;flex:1}
 #legBody{overflow:auto;padding:0 14px 12px;font-size:12px}
@@ -103,22 +111,24 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 .chips a{display:inline-block;margin:0 5px 4px 0;padding:1px 8px;border:1px solid var(--line);border-radius:10px;font-size:11.8px;text-decoration:none;color:var(--ink)}
 .chips a:hover{border-color:var(--accent-hi);color:var(--head)}
 #swCtl{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin:6px 0}
-#worldBtn,#flatBtn{position:absolute;z-index:800;right:12px;padding:6px 11px;background:var(--card)}
-#worldBtn{bottom:calc(var(--legH) + 56px)}#flatBtn{bottom:calc(var(--legH) + 22px)}
-.maplibregl-ctrl-bottom-left{z-index:810;left:356px;bottom:64px;transition:left .25s}
+.maplibregl-ctrl-bottom-left{z-index:810;left:356px;bottom:72px;transition:left .25s}
 /* the zoom buttons move to the left edge only when both left boxes are collapsed; otherwise the wire box fills that column */
 body.keymin.wiremin .maplibregl-ctrl-bottom-left{left:2px}
 .maplibregl-ctrl-group{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line2)!important}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.85)}
 body.lightbase .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:none}
-/* the basemap credit sits in the bottom right corner, behind the On the Map box; it shows when that box is collapsed, and the same credits are in Method and Sources */
-.maplibregl-ctrl-bottom-right{right:16px;bottom:14px;z-index:1;width:290px;overflow:hidden}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0}.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:100%!important;box-sizing:border-box}
-#tick{left:368px;right:344px;bottom:12px;height:58px;overflow:hidden;padding:0;transition:left .25s}
-body.keymin #tick{left:12px}
-#tickTrack{display:flex;white-space:nowrap;width:max-content;animation:tick 300s linear infinite;will-change:transform}
-#tick:hover #tickTrack{animation-play-state:paused}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* the basemap credit sits bottom right, just above the bottom bar; the same credits are in Method and Sources */
+.maplibregl-ctrl-bottom-right{right:12px;bottom:76px;z-index:1;width:290px;overflow:hidden}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0}.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:100%!important;box-sizing:border-box}
+.maplibregl-ctrl-attrib{background:var(--card)!important;color:var(--mute);border:1px solid var(--line);font-size:10.6px}.maplibregl-ctrl-attrib a{color:var(--mute)!important}.maplibregl-ctrl-attrib-button{filter:invert(.85);background-color:transparent!important}
+.maplibregl-ctrl-bottom-right{display:flex;justify-content:flex-end}
+/* the bottom bar runs the full width of the map; the arrows at its ends step it back and forward */
+#tick{left:12px;right:12px;bottom:12px;height:58px;overflow:hidden;padding:0;display:flex}
+#tickView{flex:1 1 auto;min-width:0;overflow:hidden}
+#tickTrack{display:flex;white-space:nowrap;width:max-content;will-change:transform}
+.tkb{flex:none;width:34px;height:58px;background:none;border:0;cursor:pointer;font-size:20px;line-height:1;color:var(--mute);padding:0}
+.tkb:hover{color:var(--head);background:rgba(157,189,192,.1)}
+#tickL{border-right:1px solid var(--line2)}#tickR{border-left:1px solid var(--line2)}
 .ti{display:flex;align-items:center;gap:10px;padding:0 18px 0 14px;height:58px;border-right:1px solid var(--line2);cursor:pointer;background:none;border-top:0;border-bottom:0;border-left:0;text-align:left}
 .ti:hover{background:rgba(157,189,192,.1);color:var(--head)}
 .ti b{font-weight:400;font-size:13px;display:block;line-height:1.25}
@@ -184,14 +194,12 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
 #ttip small{color:var(--mute);display:block}
 #load{position:fixed;z-index:1300;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;font-size:13px}
 @media (max-width:760px){
- #tick{left:12px;right:12px;bottom:104px}
- body.keymin #tick{left:12px}
+ #tick{bottom:104px}
  #lcol{width:calc(100% - 24px);bottom:auto;max-height:46%}
- body.keymin #lcol{bottom:auto}
  #wireBox,#topc{display:none}
  .monly{display:block}
  #rcol{top:auto;bottom:12px;left:12px;right:12px;width:auto;align-items:stretch}
- #tr,#legBox,#flatBtn,#worldBtn{display:none}
+ #tr,#legBox{display:none}
  .btnrow{justify-content:flex-start;flex-wrap:wrap}
  .maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{display:none}
 }
@@ -232,16 +240,13 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
     <div class="card" role="button" tabindex="0" data-open="method">Method and Sources</div>
   </div>
   <div id="tr" class="card">
-    <div class="bh"><span class="psec">Basemap</span><button id="toggleTr" class="tog" type="button" title="Collapse">&minus;</button></div>
-    <div class="body"><div class="bases" id="baseList"></div></div>
+    <div class="bh"><span class="psec">Basemap</span><button id="worldBtn" class="btn" type="button" title="Zoom back out to the whole world">Whole world</button><button id="flatBtn" class="btn" type="button" title="Switch to a flat map">Flat map</button><button id="toggleTr" class="tog" type="button" title="Collapse">&minus;</button></div>
+    <div class="body"><div class="bases" id="baseList"></div><label class="names"><input type="checkbox" id="namesChk" checked> Place names</label></div>
   </div>
+  <div id="legBox" class="card"><div class="bh"><span class="psec">On the Map</span><button id="toggleLeg" class="tog" type="button">&minus;</button></div><div id="legBody" class="scroll"></div></div>
 </div>
-<button id="worldBtn" class="btn card" type="button" title="Zoom back out to the whole world">Whole world</button>
-<button id="flatBtn" class="btn card" type="button" title="Switch to a flat map">Flat map</button>
 
-<div id="tick" class="card" title="Frontline technology: hover to pause, click for the entry"><div id="tickTrack"></div></div>
-
-<div id="legBox" class="card"><div class="bh"><span class="psec">On the Map</span><button id="toggleLeg" class="tog" type="button">&minus;</button></div><div id="legBody" class="scroll"></div></div>
+<div id="tick" class="card"><button id="tickL" class="tkb" type="button" title="Back" aria-label="Scroll back">&lsaquo;</button><div id="tickView" title="Frontline technology: hover to pause, click for the entry"><div id="tickTrack"></div></div><button id="tickR" class="tkb" type="button" title="Forward" aria-label="Scroll forward">&rsaquo;</button></div>
 
 <div id="det" class="card scroll hp"><div id="detGrip" title="Drag to move"></div><button id="detX" class="xbtn" type="button" title="Close">&times;</button><div id="detBody"></div></div>
 <div id="info" class="card scroll"><button id="infoX" class="xbtn" type="button" title="Close">&times;</button><div id="infoBody"></div></div>
@@ -289,10 +294,11 @@ var BASEPAL={
   c:{covert:"#dc97a8",registry:"#b89fd6",network:"#bccbe6",alpr:"#7fd0c0",drone:"#b3c9a0",bodycam:"#cdbfae",face:"#c27ba0",acoustic:"#9db08a",procurement:"#a3adb8",stats:"#cbc6e8",other:"#c9a199",osm:"#a9d6dc",osma:"#6fc7b8"}},
  hell:{ui:["#8e3a3e","#e8aaa4","#14080a"],card:"rgba(22,9,11,.94)",edge:"#4a2226",halo:"#0c0405",ring:"#f2dcd6",
   c:{covert:"#ecccd4",registry:"#b9a6dc",network:"#8fb4dc",alpr:"#6fc0b6",drone:"#b6cca3",bodycam:"#d6d0c6",face:"#d0abd8",acoustic:"#a3b490",procurement:"#a6b3c0",stats:"#bdbbe0",other:"#d3c7bd",osm:"#a6d3da",osma:"#63bdb2"}},
- atlas:{ui:["#3f6b45","#2f5236","#0c140e"],card:"rgba(248,246,241,.95)",edge:"#c7ccc9",light:true,halo:"#ffffff",ring:"#1a2616",
+ /* Atlas: the boxes are dark like every other basemap; the marks stay dark ink with a white edge because the painted plate under them is pale */
+ atlas:{ui:["#5a7358","#bccfb0","#0d130e"],card:"rgba(13,19,14,.94)",edge:"#2c3b2e",ink:true,mk:"#2f5236",halo:"#ffffff",ring:"#1a2616",
   c:{covert:"#9a3f5a",registry:"#5f4690",network:"#2f5f8f",alpr:"#1f6f68",drone:"#4f6b3a",bodycam:"#6b6257",face:"#7a2f5c",acoustic:"#5d6b3f",procurement:"#4a5663",stats:"#4f4a86",other:"#7a4f47",osm:"#2b6a78",osma:"#17574f"}}
 };
-var P=BASEPAL.satellite;
+var P=BASEPAL.atlas;
 
 /* ---------- helpers ---------- */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -376,10 +382,10 @@ function diamond(kind){
   var n=44,cv=document.createElement("canvas");cv.width=cv.height=n;var x=cv.getContext("2d"),m=n/2,r=kind===0?n/2-7:kind===1?n/2-10:n/2-13;
   function path(){x.beginPath();x.moveTo(m,m-r);x.lineTo(m+r,m);x.lineTo(m,m+r);x.lineTo(m-r,m);x.closePath()}
   path();
-  if(kind===0){x.fillStyle=P.ui[1];x.fill();x.lineWidth=4;x.strokeStyle=P.halo;x.stroke();x.beginPath();x.arc(m,m,2.6,0,6.3);x.fillStyle=P.halo;x.fill()}
+  if(kind===0){x.fillStyle=(P.mk||P.ui[1]);x.fill();x.lineWidth=4;x.strokeStyle=P.halo;x.stroke();x.beginPath();x.arc(m,m,2.6,0,6.3);x.fillStyle=P.halo;x.fill()}
   else{
     x.globalAlpha=.5;x.fillStyle=P.halo;x.fill();x.globalAlpha=1;
-    x.lineWidth=6.5;x.strokeStyle=P.halo;x.stroke();path();x.lineWidth=2.8;x.strokeStyle=kind===1?P.ring:P.ui[1];x.stroke();
+    x.lineWidth=6.5;x.strokeStyle=P.halo;x.stroke();path();x.lineWidth=2.8;x.strokeStyle=kind===1?P.ring:(P.mk||P.ui[1]);x.stroke();
     if(kind===1){x.beginPath();x.arc(m,m,2.3,0,6.3);x.fillStyle=P.ring;x.fill()}
   }
   var d=x.getImageData(0,0,n,n);return {width:n,height:n,data:new Uint8Array(d.data.buffer)};
@@ -393,17 +399,20 @@ function frontGeo(){
 /* ---------- map ---------- */
 var map=null,ready=false,proj="globe";
 var PLATE_URLS="watched-ground-atlas-plate.webp";
-var BM=CulpritsBasemaps.create("map",{initial:"satellite",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
+var BM=CulpritsBasemaps.create("map",{initial:"atlas",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
   onApply:function(k){
     P=BASEPAL[k]||BASEPAL.outlines;
     var rs=document.documentElement.style;
     rs.setProperty("--accent",P.ui[0]);rs.setProperty("--accent-hi",P.ui[1]);rs.setProperty("--bg",P.ui[2]);rs.setProperty("--card",P.card);rs.setProperty("--line",P.edge);
-    document.body.classList.toggle("lightbase",!!P.light);
+    document.body.classList.toggle("lightbase",!!P.light);document.body.classList.toggle("inkmarks",!!P.ink);
     if(ready){paint();drawKey();drawLeg();drawBase()}
   },
   onReady:function(){boot()}});
 map=window.watchedMap=BM.maplibre;
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");
+/* the credit starts folded to its small button; a click opens it */
+function foldCredit(){var a=document.querySelector(".maplibregl-ctrl-attrib");if(a){a.classList.remove("maplibregl-compact-show");a.removeAttribute("open")}}
+map.once("load",foldCredit);map.once("idle",foldCredit);setTimeout(foldCredit,2500);
 
 function colorExpr(){var e=["match",["get","l"]];LAYERS.forEach(function(l){e.push(l[0],P.c[l[0]])});e.push("#999999");return e}
 function paint(){
@@ -732,10 +741,10 @@ function drawKey(){
   h+="<div class='row"+(S.front?"":" off")+"' data-f='1'><span class='sw ring'></span><span>Where the newest tools were built, tested or used</span><span class='n'>"+C.front.filter(function(e){return e[6]!=null}).length+"</span></div>";
   h+="<p class='hint'>Each has its sources, limits and status. The strip along the bottom scrolls through them.</p>";
   h+="<div class='psec'>Who is behind it <span class='mini' data-open='who'>open the list of "+fmt(C.ents.length+(SW?SW.ents.length+SW.funders.length:0))+"</span></div>";
-  h+="<div class='row"+(S.ent?"":" off")+"' data-e='1'>"+sym(DIA,P.ui[1])+"<span>Agencies and companies with a written entry</span><span class='n'>"+C.ents.filter(function(e){return e[4]!=null}).length+"</span></div>";
+  h+="<div class='row"+(S.ent?"":" off")+"' data-e='1'>"+sym(DIA,(P.mk||P.ui[1]))+"<span>Agencies and companies with a written entry</span><span class='n'>"+C.ents.filter(function(e){return e[4]!=null}).length+"</span></div>";
   if(SW){
     h+="<div class='row"+(S.sw?"":" off")+"' data-sw='1'>"+sym(DIAH,P.ring)+"<span>Surveillance companies in the Surveillance Watch database</span><span class='n'>"+fmt(SW.ents.length)+"</span></div>";
-    h+="<div class='row"+(S.swf?"":" off")+"' data-swf='1'>"+sym(DIAS,P.ui[1])+"<span>Their funders and investors</span><span class='n'>"+fmt(SW.funders.length)+"</span></div>";
+    h+="<div class='row"+(S.swf?"":" off")+"' data-swf='1'>"+sym(DIAS,(P.mk||P.ui[1]))+"<span>Their funders and investors</span><span class='n'>"+fmt(SW.funders.length)+"</span></div>";
   }
   if(REC.length){
     h+="<div class='psec'>Documented on the ground <span class='mini' data-all='0'>none</span><span class='mini' data-all='1'>all</span></div>";
@@ -768,9 +777,9 @@ function drawHits(){
   var sws=[],swf=[];
   if(SW&&S.q.length>1){SW.ents.forEach(function(e,i){if((e[1]+" "+e[2]).toLowerCase().indexOf(S.q)>=0)sws.push(i)});SW.funders.forEach(function(f,i){if(f[1].toLowerCase().indexOf(S.q)>=0)swf.push(i)})}
   var h="<p class='hint'>"+fmt(S.hits.length)+" record"+(S.hits.length===1?"":"s")+(S.hits.length<=30000?"; the map shows only these":"")+(fr.length?", "+fr.length+" in Frontline technology":"")+(en.length+sws.length+swf.length?", "+(en.length+sws.length+swf.length)+" in Who is behind it":"")+".</p>";
-  h+=en.map(function(e){return "<div class='fi' data-ek='"+e[0]+"'>"+sym(DIA,P.ui[1])+"<span>"+esc(e[2])+"<span class='fm'>Who is behind it</span></span></div>"}).join("");
+  h+=en.map(function(e){return "<div class='fi' data-ek='"+e[0]+"'>"+sym(DIA,(P.mk||P.ui[1]))+"<span>"+esc(e[2])+"<span class='fm'>Who is behind it</span></span></div>"}).join("");
   h+=sws.slice(0,30).map(function(i){var e=SW.ents[i];return "<div class='fi' data-swe='"+i+"'>"+sym(DIAH,P.ring)+"<span>"+esc(e[1])+"<span class='fm'>Surveillance company · "+esc(swWhere(e[3],e[6],e[7]))+"</span></span></div>"}).join("");
-  h+=swf.slice(0,15).map(function(i){var f=SW.funders[i];return "<div class='fi' data-swf='"+i+"'>"+sym(DIAS,P.ui[1])+"<span>"+esc(f[1])+"<span class='fm'>Funder or investor · "+esc(swWhere(f[2],f[5],f[6]))+"</span></span></div>"}).join("");
+  h+=swf.slice(0,15).map(function(i){var f=SW.funders[i];return "<div class='fi' data-swf='"+i+"'>"+sym(DIAS,(P.mk||P.ui[1]))+"<span>"+esc(f[1])+"<span class='fm'>Funder or investor · "+esc(swWhere(f[2],f[5],f[6]))+"</span></span></div>"}).join("");
   h+=fr.map(function(e){return "<div class='fi' data-k='"+e[0]+"'><span class='sw ring'></span><span>"+esc(e[4])+"<span class='fm'>Frontline technology</span></span></div>"}).join("");
   h+=S.hits.slice(0,80).map(recRow).join("");
   if(S.hits.length>80)h+="<p class='hint'>First 80 listed. Add a word to narrow it.</p>";
@@ -784,10 +793,10 @@ function drawLeg(){
   function dot(c,extra){return "<span class='sw' style='background:"+c+(extra||"")+"'></span>"}
   var h="<p class='hint' style='margin:0 0 4px'>Click a line to show or hide it.</p>";
   h+=lg("data-f='1'",S.front,"<span class='sw ring'></span>","Frontline technology: where it was built, tested or used");
-  h+=lg("data-e='1'",S.ent,sym(DIA,P.ui[1]),"Agency or company with a written entry, at its headquarters");
+  h+=lg("data-e='1'",S.ent,sym(DIA,(P.mk||P.ui[1])),"Agency or company with a written entry, at its headquarters");
   if(SW){
     h+=lg("data-sw='1'",S.sw,sym(DIAH,P.ring),"Surveillance company (Surveillance Watch)");
-    h+=lg("data-swf='1'",S.swf,sym(DIAS,P.ui[1]),"Funder or investor (Surveillance Watch)");
+    h+=lg("data-swf='1'",S.swf,sym(DIAS,(P.mk||P.ui[1])),"Funder or investor (Surveillance Watch)");
   }
   h+=lg("data-w='1'",S.wire,dot(P.ring,";border-color:"+P.halo),"News stories from the live wire");
   if(REC.length){
@@ -798,16 +807,14 @@ function drawLeg(){
   h+="<p class='hint'>One dot is one record from a named source. Only device-level data, such as the leaked ShotSpotter sensor list, sits at the device. Agency records sit at their address, town, county seat or capital and are fanned out around it."+(S.wire?" A hollow news mark means the headline names no place and sits on the country that published it.":"")+" Click any mark for its source.</p>";
   var el=$("legBody");el.innerHTML=h;
   Array.prototype.forEach.call(el.querySelectorAll(".lgrow"),function(n){n.onclick=function(){flip(n.dataset)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(n.dataset)}}});
-  sizeLeg();
 }
-function sizeLeg(){document.documentElement.style.setProperty("--legH",($("legBox").classList.contains("min")?38:Math.round(Math.min(innerHeight*0.36,270)))+"px")}
 function drawBase(){
   var el=$("baseList");
   el.innerHTML=CulpritsBasemaps.list.map(function(b){return "<label><input type='radio' name='bm' value='"+b[0]+"'"+(BM.current()===b[0]?" checked":"")+"> "+esc(b[1])+"</label>"}).join("");
   Array.prototype.forEach.call(el.querySelectorAll("input"),function(r){r.onchange=function(){BM.set(r.value)}});
 }
-addEventListener("resize",drawLeg);
-function tog(btn,box){$(btn).onclick=function(){var b=$(box);b.classList.toggle("min");this.innerHTML=b.classList.contains("min")?"+":"&minus;";sizeLeg()}}
+$("namesChk").onchange=function(){BM.names(this.checked)};
+function tog(btn,box){$(btn).onclick=function(){var b=$(box);b.classList.toggle("min");this.innerHTML=b.classList.contains("min")?"+":"&minus;"}}
 tog("toggleKey","key");tog("toggleTr","tr");tog("toggleLeg","legBox");tog("toggleWire","wireBox");
 /* when the main box is collapsed the left side of the map is free: the zoom buttons and the ticker move into it */
 $("toggleKey").addEventListener("click",function(){document.body.classList.toggle("keymin",$("key").classList.contains("min"));setTimeout(function(){try{map.resize()}catch(e){}},260)});
@@ -822,12 +829,35 @@ function setProj(p){
 $("flatBtn").onclick=function(){setProj(proj==="globe"?"mercator":"globe")};
 
 /* ---------- ticker ---------- */
+/* The bar drifts left on its own, stops while the pointer is on it, and the arrows (or a sideways scroll, or a drag) move it either way.
+   The list is laid out twice so it can wrap without a seam. */
+var TK={x:0,half:0,v:32,hold:false,from:0,to:null,t0:0,last:0};
 function drawTick(){
   var one=C.front.map(function(e){return "<button class='ti' type='button' data-k='"+e[0]+"'>"+pic(e[0],36)+"<span><b>"+esc(e[4])+"</b><small>"+esc(C.status[e[2]])+(e[3]?" <i>· "+esc(e[3])+"</i>":"")+"</small></span></button>"}).join("");
-  var t=$("tickTrack");t.innerHTML=one+one;t.style.animationDuration=(C.front.length*7)+"s";
-  Array.prototype.forEach.call(t.querySelectorAll(".ti"),function(n){n.onclick=function(){var e=frontById(n.dataset.k);openFront(e[0]);if(e[6]!=null&&ready){S.front=true;applyFilter();map.flyTo({center:[e[7],e[6]],zoom:Math.max(map.getZoom(),4.5),duration:1600})}}});
+  var t=$("tickTrack");t.innerHTML=one+one;
+  Array.prototype.forEach.call(t.querySelectorAll(".ti"),function(n){n.onclick=function(){if(TK.dragged)return;var e=frontById(n.dataset.k);openFront(e[0]);if(e[6]!=null&&ready){S.front=true;applyFilter();map.flyTo({center:[e[7],e[6]],zoom:Math.max(map.getZoom(),4.5),duration:1600})}}});
+  TK.half=t.scrollWidth/2;
 }
-drawTick();
+function tickPut(){var h=TK.half||1;TK.x=((TK.x%h)+h)%h;$("tickTrack").style.transform="translate3d("+(-TK.x).toFixed(1)+"px,0,0)"}
+function tickStep(ts){
+  var dt=Math.min(.1,(ts-(TK.last||ts))/1000);TK.last=ts;
+  if(!TK.half)TK.half=$("tickTrack").scrollWidth/2;
+  if(TK.to!=null){var k=Math.min(1,(ts-TK.t0)/420),e=1-Math.pow(1-k,3);TK.x=TK.from+(TK.to-TK.from)*e;if(k>=1)TK.to=null;tickPut()}
+  else if(!TK.hold&&!TK.drag){TK.x+=TK.v*dt;tickPut()}
+  requestAnimationFrame(tickStep);
+}
+function tickJump(dir){var w=$("tickView").clientWidth*0.8;TK.from=TK.x;TK.to=(TK.to!=null?TK.to:TK.x)+dir*w;TK.from=TK.x;TK.t0=performance.now()}
+(function(){
+  var bar=$("tick"),view=$("tickView");
+  bar.addEventListener("mouseenter",function(){TK.hold=true});bar.addEventListener("mouseleave",function(){TK.hold=false});
+  $("tickL").onclick=function(){tickJump(-1)};$("tickR").onclick=function(){tickJump(1)};
+  view.addEventListener("wheel",function(e){var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();TK.to=null;TK.x+=d;tickPut()},{passive:false});
+  view.addEventListener("pointerdown",function(e){TK.drag={x:e.clientX,at:TK.x};TK.dragged=false;TK.to=null});
+  addEventListener("pointermove",function(e){if(!TK.drag)return;var d=e.clientX-TK.drag.x;if(Math.abs(d)>5)TK.dragged=true;if(TK.dragged){TK.x=TK.drag.at-d;tickPut()}});
+  addEventListener("pointerup",function(){if(TK.drag){TK.drag=null;setTimeout(function(){TK.dragged=false},0)}});
+  addEventListener("resize",function(){TK.half=$("tickTrack").scrollWidth/2});
+})();
+drawTick();requestAnimationFrame(tickStep);
 
 /* ---------- long panels ---------- */
 var TABS=[["front","Frontline technology"],["who","Who Is Behind It"],["story","The Writeup"],["nums","The Numbers"],["method","Method and Sources"]];

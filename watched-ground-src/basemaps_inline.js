@@ -13,7 +13,7 @@ var LIST = [["satellite", "Jurassic"], ["atlas", "Atlas"],
 
 /* ---------- settings, as in Culprits ---------- */
 var PLATE = { url: ROOT + "atlas-plate.webp?v=207",
-  top: 85.05112877980659, bottom: -85.05112877980659, fadeIn: 3, fadeOut: 5 };   /* the plate image
+  top: 85.05112877980659, bottom: -80.55, fadeIn: 3, fadeOut: 5 };   /* the plate image
   stops at -80.55, not at the Mercator limit; 1600x1435 is exactly that span, and mapping
   it to -85.05 stretched the picture out of register against the country outlines */
 var ATLAS_TUNE = { sat: .15, con: .05, lift: .03, hue: -6, sea: .55, green: .30, warm: .22 };
@@ -777,7 +777,7 @@ function create(container, opts) {
   opts = opts || {};
   if (opts.plate) PLATE.url = opts.plate;
   addProtocols();
-  const state = { kind: null, want: opts.initial || "night", ready: false, stacks: {}, attribution: "" };
+  const state = { kind: null, want: opts.initial || "night", ready: false, stacks: {}, attribution: "", names: true };
   const map = new maplibregl.Map({
     container: container, center: opts.center || [10, 18], zoom: opts.zoom == null ? 1.6 : opts.zoom, minZoom: 0, maxZoom: 16,
     attributionControl: false, renderWorldCopies: false, fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false,
@@ -844,10 +844,25 @@ function create(container, opts) {
     // CARTO's picture of names only where the basemap has no names of its own.
     show("labels", k === "night" || k === "outlines");
     for (const n of ["atlas", "satellite"]) for (const l of nameLayers(n)) show(l.id, n === k);
+    if (!state.names) names(false);
     vig.style.display = k === "satellite" ? "block" : "none";
     map.triggerRepaint();
     attribution();
     if (opts.onApply) opts.onApply(k);
+  }
+  // Place names on or off, for whichever basemap is showing. The names are faded out, not removed,
+  // so each basemap's own choice of which name layers to show is left alone.
+  const kept = {};
+  function names(on) {
+    state.names = on;
+    const put = (id, p) => { const key = id + "|" + p; if (!(key in kept)) kept[key] = map.getPaintProperty(id, p);
+      map.setPaintProperty(id, p, on ? (kept[key] === undefined ? null : kept[key]) : 0); };
+    for (const l of map.getStyle().layers) {
+      if (l.id === "labels") put(l.id, "raster-opacity");
+      else if (!/^outline-/.test(l.id)) continue;
+      else if (l.type === "symbol") { put(l.id, "text-opacity"); put(l.id, "icon-opacity"); }
+      else if (l.id === "outline-places-dot") { put(l.id, "circle-opacity"); put(l.id, "circle-stroke-opacity"); }
+    }
   }
   function attribution() {}
   map.on("load", () => {
@@ -866,6 +881,7 @@ function create(container, opts) {
   return {
     set(k) { if (!build[k]) throw new Error("unknown basemap " + k); state.want = k; if (state.ready) apply(k); },
     current() { return state.ready ? state.kind : state.want; },
+    names(on) { if (state.ready) names(!!on); else state.names = !!on; },
     maplibre: map,
   };
 }
