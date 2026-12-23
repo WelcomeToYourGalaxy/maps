@@ -3,14 +3,29 @@
 Last updated: 22 Dec 2026 — **the OECD Watch register is worked, and that was the whole remaining
 programme.** Rounds 48 to 52 went through all 503 complaints (rounds 49-52 as two passes of twelve
 writers and twelve checkers each, 19-22 Dec). **There is no research queue left on this map.** The
-record of that work — the method, the tests, the precedent chain, the hosts and the three leads still
-open on unreachable documents — is in `docs/HANDOFF_OECDW.md`; read it before working any OECD Watch
+record of that work — the method, the tests, the precedent chain, the hosts and how the last three leads
+were settled — is in `docs/HANDOFF_OECDW.md`; read it before working any OECD Watch
 lead, but nothing now needs commissioning.
 
-The map stands at **1,231 cases in 143 countries**, 29 patterns, 31 suspected patterns, 26.0 MB,
+The map stands at **1,233 cases in 144 countries**, 29 patterns, 31 suspected patterns, 26.0 MB,
 `loan-condition cases matched 173 of 173`, zero page and zero console errors, 683 `documented`
-against 548 `contested`. OECD Watch complaints named in a case: **207 of 503**. Read off the rendered
-page after round 52.
+against 550 `contested`. OECD Watch complaints named in a case: **209 of 503**. Read off the rendered
+page after round 53.
+
+### Page changes made with round 53, 22 December 2026 (the owner's requests)
+
+- **Cases that are not about a loan now say why they are here.** The card shows "Not a loan: why this
+  is on the map" near the top. Hand-written reasons are in `docs/why_not_loan.json`, embedded by
+  `build.py` as `window.WHY`; any other case whose `lk` is only `fdi` gets a standard sentence from
+  `whyHere()` in `base.html`. **A new case paid for by a grant, shares, insurance, advice or a bank
+  transfer needs an entry in that file.** `termsText()` drops an opening "No lender is documented."
+- **"[Country] and the lenders" is now "[Country] in general"** and sits last, after About the evidence
+  and just above Sources.
+- **The flat view drags and zooms past the map's edges** (down to zoom -2). `PinMarker` stops MapLibre
+  moving pins a whole world sideways; use it for any new marker.
+- **Stars** are a fixed canvas (`#stars`) behind the map, in both views.
+- **Stale text fixed** in the coverage brief, the About panel and five dated cards
+  (`rounds/r53_textfix.json`). The Lundin ruling is due 17 February 2027: update that card then.
 
 What could still move the map is the registers the owner put out of scope on 19 Nov 2026 (the ICIJ
 possible-displacement rows, BankTrack, the BHRRC Chinese-company allegations); `ceiling.py` sizes
