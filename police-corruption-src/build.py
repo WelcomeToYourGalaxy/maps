@@ -1,0 +1,284 @@
+# -*- coding: utf-8 -*-
+"""Builds police_corruption.html (Standard Procedure) on the shared story-map engine, taken from religion.html.
+Run:  python3 build.py [out.html]"""
+import json, re, sys, os, base64
+HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
+sys.path.insert(0, HERE)
+import common as S, s1, s2, s3, orgs as OG, records as RC, pages as PG
+
+REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "religion.html"
+OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "police_corruption.html"
+BUILT = "22 December 2026"
+
+h = open(TEMPLATE, encoding="utf-8").read()
+a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
+old = json.loads(h[a:b].rstrip(";"))
+CTY = {n: {"iso": v["iso"], "r": v["r"], "flows": [], "players": [], "ex": []} for n, v in old["cty"].items()}
+ISO2NAME = {v["iso"]: n for n, v in CTY.items()}
+REG = old["regions"]; CEN = old["cen"]
+
+# ---------------------------------------------------------------- country series
+raw = json.load(open(DATA + "series.json")); LY = json.load(open(DATA + "layers.json"))
+SER = {}
+SER["bribe"] = {"label": "People in contact with the police who paid a bribe, per cent", "unit": "%", "fmt": "int", "breaks": [10, 30, 50], "src": S.AB112,
+                "srcname": "Afrobarometer 2024/2025 and Transparency International, Global Corruption Barometer regional editions, 2016 to 2021",
+                "v": {i: [v[0], v[1]] for i, v in raw["bribe"].items() if i in ISO2NAME}, "tip": {i: "source: " + v[2] for i, v in raw["bribe"].items() if i in ISO2NAME}}
+SER["wjp23"] = {"label": "Police and military do not use office for private gain, score out of 100 (lower is more corrupt)", "unit": "", "fmt": "int", "breaks": [33, 50, 67], "invert": True, "src": S.WJP,
+                "srcname": "World Justice Project, Rule of Law Index 2025, sub-factor 2.3", "v": {i: [int(round(v[0] * 100)), v[1]] for i, v in raw["wjp23"].items() if i in ISO2NAME}}
+SER["pkill"] = {"label": "People killed by police, for every 10 million people", "unit": "", "fmt": "d1", "breaks": [5, 30, 100], "src": S.WP_POL,
+                "srcname": "Wikipedia, List of countries with annual rates and counts for killings by law enforcement officers",
+                "v": {i: [round(v[0], 1), v[1]] for i, v in raw["pkill"].items() if i in ISO2NAME}, "tip": {i: v[2] + " people killed" for i, v in raw["pkill"].items() if i in ISO2NAME}}
+SER["sea"] = {"label": "Influence of criminal actors inside the state, score from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 8], "src": S.GITOC,
+              "srcname": "Global Initiative Against Transnational Organized Crime, Global Organized Crime Index 2025, state-embedded actors", "v": {i: [v[0], v[1]] for i, v in raw["sea"].items() if i in ISO2NAME}}
+V = lambda k, i: SER[k]["v"][i][0]
+def cnt(k, f): return sum(1 for v in SER[k]["v"].values() if f(v[0]))
+# figures quoted in the text, checked against the data
+assert [V("bribe", i) for i in ["LBR", "GIN", "VEN", "MEX", "THA", "IND", "IDN", "BGR", "TWN", "NGA", "KEN", "UGA", "TCD", "COG"]] == [75, 71, 62, 52, 47, 42, 41, 15, 67, 54, 54, 59, 65, 65]
+eu = ["AUT", "BEL", "BGR", "HRV", "CYP", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
+assert max(V("bribe", i) for i in eu) == 15 and sum(1 for i in eu if V("bribe", i) <= 5) >= 20
+for i in ["USA", "CAN", "RUS", "AUS", "SAU", "CZE"]: assert i not in SER["bribe"]["v"], i
+over50 = sorted(ISO2NAME[i] for i, v in SER["bribe"]["v"].items() if v[0] > 50 and CTY[ISO2NAME[i]]["r"] == CTY["Kenya"]["r"])
+assert [V("wjp23", i) for i in ["COD", "KHM", "CMR", "KEN", "UGA", "MEX", "NGA", "IND", "DNK", "FIN"]] == [20, 21, 25, 26, 26, 31, 35, 43, 97, 97]
+PKC = lambda i: raw["pkill"][i][2]
+assert [PKC(i) for i in ["VEN", "PHL", "BRA", "SLV", "USA", "GBR", "JPN"]] == ["5286", "6069+", "6602", "1087", "1096", "3", "2"]
+for i in ["CHN", "RUS", "SAU"]: assert i not in SER["pkill"]["v"], i
+assert V("pkill", "BRA") / V("pkill", "GBR") > 600
+assert [V("sea", i) for i in ["RUS", "TUR", "SAU", "BRA", "NGA", "IDN", "PHL", "ZAF", "MEX", "IND", "CHN", "USA", "GBR"]] == [9, 9, 9, 8.5, 8, 8, 8, 8, 7.5, 7, 7, 4.5, 3]
+SETTLE = LY["settle"]; ENF = LY["enf"]; FEP = LY["fe"]
+st_tot = sum(s[3] for s in SETTLE); SM = {s[2]: s[3] for s in SETTLE}
+assert len(SETTLE) == 29 and round(st_tot / 1e9, 2) == 2.98 and round(SM["New York"] / 1e9, 1) == 1.7 and round(SM["Chicago"] / 1e6) == 468 and round(SM["Los Angeles"] / 1e6) == 304
+assert len(FEP) == 31496 and len(ENF) == 73
+N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30), bribe_50=cnt("bribe", lambda x: x >= 50), wjp_n=len(SER["wjp23"]["v"]), wjp_low=cnt("wjp23", lambda x: x < 50),
+         pk_rows=raw["pkill_rows"], sea_n=len(SER["sea"]["v"]), sea_6=cnt("sea", lambda x: x >= 6), sea_8=cnt("sea", lambda x: x >= 8),
+         fe_n=format(len(FEP), ","), enf_n=len(ENF), settle_n=len(SETTLE), settle_total="2.98 billion")
+assert N["bribe_n"] == 105 and N["bribe_30"] == 44 and N["wjp_n"] == 142 and N["wjp_low"] == 52 and N["pk_rows"] == 65 and N["sea_n"] == 193 and N["sea_6"] == 118 and N["sea_8"] == 61, N
+print("counts", N, "| over half in Africa:", over50)
+TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
+def f(x): return x % N if "%(" in x else x
+
+# ---------------------------------------------------------------- the bodies
+PLAY = []
+for o in OG.B:
+    q = dict(o); q.pop("src", None); PLAY.append(q)
+for q in PLAY:
+    assert q["c"] in CTY, q["c"]
+    q["own"] = []; q["prec"] = "city"; q["links"] = OG.LINKS.get(q["k"], []); q["flows"] = []; q["r"] = CTY[q["c"]]["r"]
+PBY = {p["k"]: p for p in PLAY}; assert len(PBY) == len(PLAY)
+for k in OG.TOP: PBY[k]["top"] = 1
+for k, ls in OG.LINKS.items():
+    for k2, _ in ls: assert k2 in PBY and k in PBY, (k, k2)
+TK = {t[0] for t in OG.TYPES}
+for p in PLAY: assert p["t"] in TK
+
+# ---------------------------------------------------------------- records
+EXK = list(RC.R.keys()); EX = []
+for k in EXK:
+    r_ = dict(RC.R[k]); assert r_["c"] in CTY, r_["c"]; assert (not r_["org"]) or r_["org"] in PBY, r_["org"]; EX.append(r_)
+EXI = {k: i for i, k in enumerate(EXK)}
+
+# ---------------------------------------------------------------- the story
+def nice(c): return {"Turkiye": "Türkiye", "Korea, Rep.": "South Korea", "Czech Republic": "Czechia", "Congo, Rep.": "Congo-Brazzaville"}.get(c, c)
+def join(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+def region_of(ll):
+    best, bd = None, 1e9
+    for r in REG:
+        d = ((ll[0] - r["ll"][0]) ** 2 + (ll[1] - r["ll"][1]) ** 2) ** .5
+        if d < bd: best, bd = r["k"], d
+    return best
+FLOWS = []; used_ex = set(); used_pl = set()
+for fl in S.FLOWS:
+    fl = dict(fl)
+    for k in TXT: fl[k] = f(fl[k])
+    steps = []; xs, ys = [], []; fcty = {}; fpl = []; fex = []; regs = set()
+    for s in fl["steps"]:
+        s = dict(s); s["t"] = re.sub(r"</?b>", "", f(s["t"]).replace("<br><br>", "\n\n")); assert "%(" not in s["t"] and "<" not in s["t"], s["cap"]
+        if s["note"]: s["note"] = f(s["note"])
+        for c in s["add"]: assert c in CTY, c
+        for k in s["pl"]: assert k in PBY, k
+        used_pl.update(s["pl"]); exi = [EXI[k] for k in s["ex"]]; used_ex.update(s["ex"])
+        ser = SER[s["data"]["k"]] if s["data"] else None
+        if ser:
+            m = s["note"] or ("Every country with a published figure is shaded, in four bands shown in the key, using the most recent year the source gives; countries left clear have no figure. Nothing is left out. Each figure is also written on its country, and hovering shows the year. Source: " + ser["srcname"] + ".")
+            regs.update(r["k"] for r in REG)
+        else:
+            bits = []
+            for ri, role in enumerate(fl["roles"]):
+                cs = [nice(c) for c, r in s["add"].items() if r == ri]
+                if cs and not s["note"]: bits.append(role + ": " + join(cs) + ".")
+            if s["pins"] and not s["note"]: bits.append("Labelled points: " + ", ".join(p[2] for p in s["pins"]) + ".")
+            if s["pl"] and not s["note"]: bits.append("Ringed circles: the bodies named in this slide, each at its headquarters.")
+            if exi and not s["note"]: bits.append("Diamonds: where the documented records behind this slide are placed.")
+            bits.append(s["note"] or "Only places named in this slide's source are drawn.")
+            m = " ".join(bits)
+            if not s["w"]:
+                xs.append(s["ll"][0]); ys.append(s["ll"][1]); regs.add(region_of(s["ll"]))
+            for p in s["pins"]: xs.append(p[0]); ys.append(p[1])
+            for c in s["add"]: regs.add(CTY[c]["r"])
+        steps.append({"y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
+                      "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": s["pins"], "pl": [] if s["data"] else s["pl"], "pts": s.get("pts", 0), "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
+        assert bool(s["reg"]) == s["t"].startswith("Regional Example: ") == s["cap"].startswith("Regional Example: "), s["cap"]
+        for c, r in s["add"].items(): fcty[c] = r
+        for k in s["pl"]:
+            if k not in fpl: fpl.append(k)
+        for i in exi:
+            if i not in fex: fex.append(i)
+    bb = [min(xs), min(ys), max(xs), max(ys)] if xs else [-170, -50, 170, 70]
+    if not steps: regs.update(r["k"] for r in REG)
+    order = [r["k"] for r in REG]
+    FLOWS.append({"id": fl["id"], "part": fl["part"], "scope": fl["scope"], "title": fl["title"], "kick": fl["kick"], "sum": fl["sum"], "out": fl["out"], "roles": fl["roles"], "steps": steps,
+                  "players": fpl, "src": fl["src"], "rec": fl["rec"], "bridge": fl["bridge"], "cty": fcty, "ex": fex, "bb": bb, "regs": [k for k in order if k in regs]})
+    for k in fpl: PBY[k]["flows"].append(fl["id"])
+    for c, r in fcty.items(): CTY[c]["flows"].append([fl["id"], r])
+assert used_ex == set(EXK), ("records not used in any slide", set(EXK) - used_ex, set(used_ex) - set(EXK))
+assert used_pl == set(PBY), ("bodies not named in any slide", set(PBY) - used_pl)
+for p in PLAY: CTY[p["c"]]["players"].append(p["k"])
+for i, r_ in enumerate(EX): CTY[r_["c"]]["ex"].append(i)
+ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
+
+mx = max(s[3] for s in SETTLE)
+PTS = [[s[0], s[1], s[2], "%d|%d" % (s[3], s[4]), round((s[3] / mx) ** 0.5, 3)] for s in SETTLE]
+DATA_OUT = {"meta": {"built": "2026-12-22", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": None, "flows": FLOWS, "players": PLAY, "ex": EX,
+            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "xl": {"fe": FEP, "enf": ENF}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
+PARTS = [
+ {"t": "Whom the Police Serve", "d": "What courts say the police owe a person in danger, how much crime is solved, and how often officers take bribes."},
+ {"t": "The Money", "d": "Bribes country by country, property taken without a charge, towns that live on fines, and officers who sell what they seize."},
+ {"t": "The Evidence", "d": "Lying under oath, planted drugs and weapons, forced confessions, and records that were rewritten."},
+ {"t": "The Violence", "d": "Killings by police, officers who use the job to rape, stalk and spy, and police units that work as organised crime."},
+ {"t": "The Wall", "d": "The code of silence, and who pays when wrongdoing is proved."},
+ {"t": "The Whole Chain", "d": "Everything in the story, in one view."},
+]
+DATA_OUT["parts"] = PARTS
+assert max(x["part"] for x in FLOWS) == len(PARTS) - 1
+nslides = sum(len(x["steps"]) for x in FLOWS)
+words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
+print(len(PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", words, "story words")
+alltext = json.dumps(FLOWS, ensure_ascii=False) + PG.ABOUT + PG.METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False)
+for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", " I ", "middlem", "investigator", " he ", " his own "]:
+    if bad in alltext.replace("%(", ""): print("  CHECK WORD:", repr(bad), "|", alltext[max(0, alltext.find(bad) - 70):alltext.find(bad) + 50].replace("\n", " "))
+
+# ---------------------------------------------------------------- the page
+PN = dict(N); PN.update(parts=len(PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), recs=len(EX), built=BUILT)
+def sub(a, b, count=1):
+    global h
+    assert h.count(a) >= 1, "not found: " + a[:70]
+    assert count == 0 or h.count(a) == count, ("count", h.count(a), a[:70])
+    h = h.replace(a, b)
+# the template's dot layer becomes the settlement circles
+sub("""map.addSource("schools", { type: "vector", url: "pmtiles://" + new URL(GIGA.file, location.href).href, attribution: 'Places of worship © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });""",
+    """map.addSource("schools", { type: "geojson", data: { type: "FeatureCollection", features: D.pts.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], h: p[3], s: p[4] } })) }, attribution: 'Settlements: <a href="https://github.com/fivethirtyeight/police-settlements" target="_blank" rel="noopener">FiveThirtyEight and The Marshall Project</a>' });""")
+sub("""addL({ id: "schools", type: "circle", source: "schools", "source-layer": "pow",
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.55, 3, 0.7, 5, 1.0, 7, 1.5, 9, 2.3, 13, 4],
+                 "circle-color": P.sch[0],
+                 "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.4, 4, 0.5, 7, 0.7, 10, 0.9], "circle-pitch-alignment": "map" } });""",
+    """const xfc = (a) => ({ type: "FeatureCollection", features: a.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], h: p[3] } })) });
+      map.addSource("fe", { type: "geojson", data: xfc(D.xl.fe), attribution: 'Police encounters: <a href="https://fatalencounters.org/" target="_blank" rel="noopener">Fatal Encounters</a>' });
+      map.addSource("enf", { type: "geojson", data: { type: "FeatureCollection", features: D.xl.enf.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { i: i } })) } });
+      const BT = "https://welcometoyourgalaxy.github.io/culprits-buildings/tiles/buildings/";
+      map.addSource("pol", { type: "vector", url: "pmtiles://" + BT + "police_stations.pmtiles", attribution: "Police stations: the building files used across this series" });
+      addL({ id: "pol", type: "circle", source: "pol", "source-layer": "buildings", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.9, 2, 1.15, 4, 1.6, 8, 2.6, 11, 3.8, 14, 5], "circle-color": P.sch[0], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 4, 0.7, 7, 0.85, 10, 0.95], "circle-pitch-alignment": "map" } });
+      addL({ id: "fe", type: "circle", source: "fe", layout: { visibility: "none" },
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 3, 1.1, 5, 1.7, 7, 2.6, 10, 4.2], "circle-color": P.sch[1], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.35, 4, 0.45, 7, 0.7, 10, 0.9], "circle-pitch-alignment": "map" } });
+      addL({ id: "enf", type: "circle", source: "enf", layout: { visibility: "none" },
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 2.6, 3, 3.4, 6, 4.8, 10, 6.5], "circle-color": P.sch[0], "circle-opacity": 0.88, "circle-stroke-color": P.halo, "circle-stroke-width": 0.8, "circle-pitch-alignment": "map" } });
+      addL({ id: "schools", type: "circle", source: "schools",
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, ["+", 1.6, ["*", 9, ["get", "s"]]], 3, ["+", 2.6, ["*", 22, ["get", "s"]]], 6, ["+", 4, ["*", 40, ["get", "s"]]], 10, ["+", 6, ["*", 60, ["get", "s"]]]],
+                 "circle-color": P.sch[1], "circle-opacity": 0.5, "circle-stroke-color": P.halo, "circle-stroke-width": 0.8, "circle-stroke-opacity": 0.8, "circle-pitch-alignment": "map" } });""")
+sub("""if (map.getLayer("schools")) map.setPaintProperty("schools", "circle-color", P.sch[0]);""",
+    """if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]); map.setPaintProperty("enf", "circle-color", P.sch[0]); map.setPaintProperty("enf", "circle-stroke-color", P.halo); map.setPaintProperty("pol", "circle-color", P.sch[0]); }
+  if (map.getLayer("schools")) { map.setPaintProperty("schools", "circle-color", P.sch[1]); map.setPaintProperty("schools", "circle-stroke-color", P.halo); }""")
+a = h.index("function schoolHtml(p) {"); b = h.index("\n}\n", a) + 3
+h = h[:a] + """function schoolHtml(p) {
+  const a = String(p.h || "").split("|"), amt = +a[0] || 0, n = +a[1] || 0;
+  const money = amt >= 1e9 ? (amt / 1e9).toFixed(2) + " billion dollars" : amt >= 1e6 ? (amt / 1e6).toFixed(1) + " million dollars" : Math.round(amt).toLocaleString("en") + " dollars";
+  return '<b>' + esc(p.n) + '</b><br>Paid to settle police misconduct claims, 2010 to 2019: <b>' + money + '</b><br>Payments: ' + n.toLocaleString("en") + '<br><span class="mute">Source: FiveThirtyEight and The Marshall Project</span>';
+}
+function hasPts(k) { return String(SHOWPTS || "").split(",").indexOf(k) >= 0; }
+function visX() { ["fe", "enf", "pol"].forEach((k) => vis(k, !!S[k] || !!(STORY.f && hasPts(k)))); }
+function feHtml(p) { const a = String(p.h || "").split("|"); return '<b>' + esc(p.n || "Name not given") + '</b><br><span class="mute">' + esc(a[0] || "") + (a[1] ? ' · ' + esc(a[1]) : '') + '</span>' + (a[2] ? '<br>Highest force recorded: ' + esc(a[2]) : '') + (a[3] ? '<br>Agency: ' + esc(a[3]) : '') + '<br><span class="mute">Source: Fatal Encounters</span>'; }
+const ENFST = { convicted: "Convicted", indicted: "Indicted", investigation: "Official inquiry or investigation", alleged: "Alleged", designated: "Named in official sanctions", acquitted: "Acquitted" };
+function enfHtml(p) { const e = D.xl.enf[p.i]; if (!e) return ""; return '<b>' + esc(e[2]) + '</b><br><span class="mute">' + esc(e[3]) + (e[4] ? ' · ' + e[4] : '') + ' · ' + esc(ENFST[e[5]] || e[5] || "") + '</span><br>' + esc(e[6] || "") + '<br><span class="mute">Source: ' + esc(e[7] || "") + '</span>'; }
+function bHtml(kind, p) { return '<b>' + esc(p.name || kind + " (no name in the file)") + '</b><br><span class="mute">' + kind + '</span>'; }
+""" + h[b:]
+sub("""function wireMap() {""", """function wireMap() {
+  [["fe", feHtml], ["enf", enfHtml], ["schools", schoolHtml]].forEach(([id, fn]) => map.on("click", id, (e) => { const f = e.features && e.features[0]; if (f) setTimeout(() => tip(fn(f.properties), e.originalEvent.clientX, e.originalEvent.clientY), 30); }));""")
+sub("""const S = { flows: true, players: true, schools: true,""", """const S = { flows: true, players: true, schools: false, fe: false, enf: false, pol: false,""")
+sub("""vis("schools", S.schools);""", """vis("schools", S.schools || !!(STORY.f && hasPts("settle"))); visX();""")
+sub("""function enterSeg(k, ms) {
+  TL.seg = k; const s = STORY.steps[k]; lastPaint = "";""", """let SHOWPTS = false;
+function enterSeg(k, ms) {
+  TL.seg = k; const s = STORY.steps[k]; lastPaint = "";
+  SHOWPTS = s.pts || false; vis("schools", S.schools || hasPts("settle")); visX();""")
+sub(""" + " places of worship from OpenStreetMap")""", """ + " cities with published settlement totals")""")
+sub("""Places of worship, from OpenStreetMap <span""", """Misconduct settlements, American cities <span""")
+sub("""Every church, mosque, temple, synagogue and shrine that OpenStreetMap volunteers have mapped, apart from those tagged as schools or town halls. Zoom in to separate them and hover for the name and religion. Remember the first chapter while you look: each dot is a collection point.""",
+    """One circle for each American city with published totals of what it paid to settle claims of police misconduct from 2010 to 2019, sized by the amount. Hover or click for the city, the amount and the number of payments.""")
+sub("""  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""", """  h += '<label class="chk"><input type="checkbox" data-lay="enf"' + (S.enf ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[0] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Documented cases against police in the drug trade <span class="n" style="margin-left:auto">' + D.xl.enf.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Cases in which police, customs, border or other enforcement officials were convicted, charged or named by an official inquiry in connection with the drug trade. Click a dot for the case, its status and the court record or official source.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="fe"' + (S.fe ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[1] + '"></span>Deaths in police encounters, United States <span class="n" style="margin-left:auto">' + D.xl.fe.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Every death during an encounter with police that Fatal Encounters recorded from 2000 to 2021, one dot each. It includes deaths in car chases and suicides during standoffs. Hover or click for the name, date, place and agency.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="pol"' + (S.pol ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[0] + '"></span>Police stations worldwide <span class="n" style="margin-left:auto">tiles</span></label>' +
+    '<div class="desc">Every police station in the building files used across this series. Zoom in to separate them.</div>';
+  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""")
+sub("""const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools"];""", """const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "enf", "fe", "pol"];""")
+sub("""    else if (f.layer.id === "schools") tip(schoolHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "schools") tip(schoolHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "fe") tip(feHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "pol") tip(bHtml("Police station", p), oe.clientX, oe.clientY);""")
+sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, enf: 2, schools: 2, fe: 3, pol: 4 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
+    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""")
+# each slide lights only the countries it names itself (the template keeps earlier slides' countries lit)
+sub("""function litUpTo(k) { const lit = {}; for (let j = 0; j <= k; j++) if""", """function litUpTo(k) { const lit = {}; for (let j = Math.max(0, k); j <= k; j++) if""")
+# the camera goes to the slide's own centre and zoom (the template's box-fitting misplaces slides with labelled points on the globe), and a slide with its own labels gets no extra place label
+sub("""  if (x1 - x0 < 1 && y1 - y0 < 1) { moveCam({ center: s.ll, zoom: zc, padding: pad(), duration: ms }); return; }
+  frameBox(x0, y0, x1, y1, s.ll, ms, zc);""", """  moveCam({ center: s.ll, zoom: zc, padding: pad(), duration: ms });""")
+sub("""if (s.p && !s.w && !s.data && !s.net && !s.pins.some(""", """if (s.p && !s.w && !s.data && !s.net && !s.pins.length && !s.pins.some(""")
+# a record without a link shows its citation alone
+sub("""h += '<div class="hp-src">' + esc(e.cite) + ' — <a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(host(e.url)) + '</a></div>';""",
+    """h += '<div class="hp-src">' + esc(e.cite) + (e.url ? ' — <a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(host(e.url)) + '</a>' : '') + '</div>';""")
+# ---------------------------------------------------------------- title, text and wording
+sub("<title>The Business of Belief</title>", "<title>" + PG.TITLE + "</title>")
+sub("<h1>The Business of Belief</h1>", "<h1>" + PG.TITLE + "</h1>")
+a = h.index('  <p class="lede">'); b = h.index("</p>", a) + 4
+h = h[:a] + '  <p class="lede">' + PG.LEDE + "</p>" + h[b:]
+a = h.index('<div id="story" class="card scroll">') + len('<div id="story" class="card scroll">'); b = h.index('</div>\n<button id="storyClose"')
+h = h[:a] + PG.ABOUT % PN + "\n" + h[b:]
+a = h.index('<div id="info" class="card scroll">') + len('<div id="info" class="card scroll">'); b = h.index('</div>\n<button id="infoClose"')
+h = h[:a] + PG.METHOD % PN + "\n" + h[b:]
+a = h.index("window.RELIGION_DATA = "); b = h.index("\n", a)
+h = h[:a] + "window.POLICE_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";" + h[b:]
+sub("const D = window.RELIGION_DATA;", "const D = window.POLICE_DATA;")
+a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_IMG = "data:image/webp;base64,'); b = h.index('"', a)
+h = h[:a] + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + h[b:]
+sub("""/* The Business of Belief: who runs organised religion, who holds its money, what governments use it for.""", """/* Standard Procedure: police corruption behind the scenes, and how common each practice is.""")
+LINE = """It starts with what the police owe the public, then follows the money, the evidence, the violence and the wall of silence around them."""
+for old_ in ["""It starts with what every major religion has in common and how that was built, then works down: who commands, how governments enforce it, what they get back, where the money goes, and what happens to the member.""",
+             """It starts with a short overview, then works down: how governments enforce belief and choose the leaders, what those in power get back, where the money goes, and what happens to the member."""]:
+    if old_ in h: h = h.replace(old_, LINE)
+    else: print("  (not in template: " + old_[:50] + ")")
+sub("The major organisations in organised religion, good or bad, and the courts, inquiries and researchers the story rests on, each in its headquarters city.",
+    "The police forces and ministries named in the story, the international bodies that measure corruption, and the courts, inspectorates, researchers and news organisations the story rests on, each in its home city.")
+sub("Being on this map says only that this body is a significant part of organised religion, or of the record about it, not that it has done anything wrong.",
+    "Being on this map says only that this body is part of the subject, or of the record about it, not that it has done anything wrong.")
+sub("Ticked, the map hides the smaller bodies that are here only because the story names them, such as a single ministry or a local campaign group, and leaves every large one.",
+    "Ticked, the map hides the smaller bodies that are here only because the story names them, such as the police of a single town or one university, and leaves every large one.")
+sub("""Show only the bodies most responsible <span""", """Show only the largest bodies <span""")
+sub("""Bodies that direct a very large membership from one centre, hold a government\\'s power over a religion, link such bodies across borders, or pay and lobby for their aims, whether or not the story names them.""",
+    """The international organisations, the national police forces and ministries, the largest city forces and the highest courts.""")
+sub("""The Story, From the Top of the System Down</div>""", """The Story, Part by Part</div>""")
+sub("""<div class="hp-h">Owns, controls or funds</div>""", """<div class="hp-h">Examines, inspects or runs</div>""")
+sub("""<div class="hp-h">Owned, controlled or funded by</div>""", """<div class="hp-h">Examined, inspected or run by</div>""")
+sub("map = window.religionMapGL = BM.maplibre;", "map = window.policeMapGL = BM.maplibre;")
+sub("window.religionMap = {", "window.policeMap = {")
+# dead code from the template's own data layer is removed, so none of its wording stays in this file
+m = re.search(r"  if \(D\.ba && D\.ba\.n\) h \+= .*?</div>';\n", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
+m = re.search(r"(else )?if \(f\.layer\.id === \"ba\"\) tip\(.*?oe\.clientX, oe\.clientY\);\s*", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
+open(OUT, "w", encoding="utf-8").write(h)
+print("wrote", OUT, len(h), "bytes")
+js = h[h.index("const D = window.POLICE_DATA;"):]
+for w in ["religio", "worship", "church", "belief", "faith", "clergy", "bishop", "pray", "congregation", "accused", "OpenStreetMap"]:
+    hits = [m.start() for m in re.finditer(w, js, flags=re.I)]
+    if hits: print("left in code:", w, len(hits), "|", js[max(0, hits[0] - 90):hits[0] + 110].replace("\n", " "))
+head = h[:h.index("window.PLATE_IMG")]
+for w in ["religio", "worship", "church", "Belief", "faith"]:
+    hits = [m.start() for m in re.finditer(w, head, flags=re.I)]
+    if hits: print("left in head:", w, len(hits), "|", head[max(0, hits[0] - 90):hits[0] + 110].replace("\n", " "))
