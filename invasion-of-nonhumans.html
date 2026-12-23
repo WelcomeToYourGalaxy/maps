@@ -746,7 +746,7 @@
         // Round nh17 (asked 2 December): "in the past" and "now" added to
         // these three headings; the World Heritage in Danger row taken out.
         { sub: "legal", t: "Legal threats inside and near protected areas now", items: ["lawlist", "lawrun", "lawlive"] },
-        { sub: "threats", t: "Physical threats inside and near protected areas now", items: ["mines", "oilgas", "paxin", "conc"] },
+        { sub: "threats", t: "Physical threats inside and near protected areas now", items: ["mines", "oilgas", "paxin", "ejatlas", "conc"] },
       ] },
     ];
     const root = document.createElement("div");
@@ -2391,6 +2391,126 @@
       },
     });
 
+    // Environmental Justice Atlas cases inside or touching a protected area
+    // (asked 22 December). The cases, their kinds and their case sheets are
+    // read from EJAtlas live; only which protected area each falls in is
+    // worked out weekly (pa-laws-src/ejatlas_weekly.py, pa-ejatlas.yml).
+    const EJA = "https://ejatlas.org";
+    part({
+      id: "ejatlas", sec: "pa", mark: "LIVE + WEEKLY",
+      title: "Environmental conflicts recorded inside or within 1 km of a protected area (Environmental Justice Atlas)",
+      copy: "The cases are read from EJAtlas live each time the row is ticked. Which protected area each case falls in is worked out once a week by pa-laws-src/ejatlas_weekly.py, automatically. Not read by a person or an AI.",
+      about: `<p>Every case in the Global Environmental Justice Atlas whose point lies inside a protected or conserved area of the World Database on Protected Areas, or within 1 km of one. Each case is a conflict over a project or a use of land or water (a mine, dam, road, plantation, dump, resort, the making of a park and the rest), written up by researchers and activists with its dates, the companies and government bodies involved, its impacts and how people resisted. Tick the kinds and the project stages to show. Click a case for the protected areas it falls in and its case sheet, read from EJAtlas.</p>
+<details><summary>Pitfalls</summary>
+<p>A case's point is where EJAtlas placed it, not the project's outline. EJAtlas rates each point's accuracy: high (the site itself), medium (the area or district) or low (the country). A case placed at a town or district centre can fall inside or beside a protected area its project never touches, and a project that runs through a protected area can be placed outside it. The accuracy is shown in each case's box.</p>
+<p>The test is done on points, so a case can be missed when its point lies just outside an area that the project crosses. Distances are measured on the globe to an area's boundary; areas the database gives only as a point are measured to that point.</p>
+<p>The atlas holds the cases someone has written up, not every conflict, so countries differ by how much has been written up as well as by how much is happening. Of its 4,625 cases on 22 December 2026, 377 were in India, 346 in the United States, 231 in Mexico, 194 in Brazil and 183 in China.</p>
+<p>Some cases are about the protected area itself: people pushed out when a park was made, or a conservation project they oppose. They are kept, as EJAtlas files them under "Biodiversity conservation conflicts".</p>
+<p>New cases on EJAtlas appear here at the next weekly test (Thursdays). Every case is tested again when Protected Planet publishes its monthly release.</p>
+</details>
+<p>Sources: Global Environmental Justice Atlas (ejatlas.org), Institute of Environmental Science and Technology, Autonomous University of Barcelona; content under Creative Commons Attribution-NonCommercial-ShareAlike 3.0. Protected areas: UNEP-WCMC and IUCN, Protected Planet, the World Database on Protected Areas (public release; only each area's id, name, designation and IUCN category are kept). Outlines on the map: the same database, as served by Global Forest Watch.</p>`,
+      async build(p) {
+        const [pa, feed, man] = await Promise.all([json(PAL + "ejatlas_pa.json"), json(`${EJA}/api/v1/conflicts/?format=geojson`, 90000),
+          json(`${EJA}/api/v1/manifest/`).catch(() => null)]);
+        p.pa = pa;
+        const legend = {};
+        for (const g of ((man && man.legend && man.legend.values) || [])) legend[g.name] = Object.fromEntries((g.values || []).map((v) => [String(v.id), v.label]));
+        p.legend = legend;
+        const lab = (k, v) => (legend[k] && legend[k][String(v)]) || (v == null ? "Not given" : `${k.replace("_", " ")} ${v}`);
+        const feats = [];
+        for (const f of (feed.features || [])) {
+          const q = f.properties || {};
+          const rows = pa.cases[String(q.id)];
+          if (!rows || !f.geometry) continue;
+          const inside = rows.some((r) => r[0] !== "+" && Number(r[5]) === 0);
+          feats.push({ type: "Feature", geometry: f.geometry, properties: { _id: String(q.id), _name: q.name || q.slug, _slug: q.slug,
+            _cat: lab("category", q.category), _stage: lab("project_status", q.project_status), _band: inside ? "inside" : "near",
+            _int: lab("status", q.status), _country: q.country || "" } });
+        }
+        if (!feats.length) throw new Error("EJAtlas returned no cases that match this week's test");
+        p.feats = feats;
+        const ids = [...new Set(Object.values(pa.cases).flat().filter((r) => r[0] !== "+" && r[6] !== "point").map((r) => Number(r[0])).filter((x) => isFinite(x)))];
+        try {
+          const a = await gfwVector("wdpa_licensed_protected_areas");
+          addSource("ejatlas-pa", { type: "vector", tiles: [a.uri], minzoom: a.minzoom, maxzoom: a.maxzoom, attribution: "UNEP-WCMC and IUCN (WDPA), via Global Forest Watch" });
+          for (const sl of ["wdpa_licensed_protected_areas", "default"]) {
+            const f = ["in", ["to-number", ["coalesce", ["get", "wdpaid"], ["get", "WDPAID"], -1]], ["literal", ids]];
+            addLayer(p, { id: `ejatlas-pa-fill-${sl}`, type: "fill", source: "ejatlas-pa", "source-layer": sl, filter: f, paint: { "fill-color": "#7E92B8", "fill-opacity": 0.22 } }, firstAbove());
+            addLayer(p, { id: `ejatlas-pa-edge-${sl}`, type: "line", source: "ejatlas-pa", "source-layer": sl, filter: f, paint: { "line-color": "#A9C4D2", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.5, 8, 1.4] } });
+          }
+        } catch (e) { stateOf(p, `the protected areas could not be outlined (${e.message})`, true); }
+        addSource("ejatlas", { type: "geojson", data: { type: "FeatureCollection", features: feats }, attribution: "EJAtlas (CC BY-NC-SA 3.0); WDPA (UNEP-WCMC and IUCN)" });
+        const cats = [...new Set(feats.map((f) => f.properties._cat))].sort();
+        const stages = [...new Set(feats.map((f) => f.properties._stage))].sort();
+        const ccol = (c) => POINT[(cats.indexOf(c) + 1) % POINT.length];
+        const colour = ["match", ["get", "_cat"]];
+        cats.forEach((c) => colour.push(c, ccol(c)));
+        colour.push(POINT[0]);
+        // Inside: a full dot. Within 1 km only: a ring of the same colour.
+        dots(p, id("ejatlas"), colour, { name: "in", filter: ["==", ["get", "_band"], "inside"] });
+        const r = ["interpolate", ["linear"], ["zoom"], 1, 2.2, 5, 3.4, 9, 5.5, 13, 8];
+        addLayer(p, { id: "ejatlas-near", type: "circle", source: id("ejatlas"), filter: ["==", ["get", "_band"], "near"],
+          paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": r, "circle-stroke-color": colour, "circle-stroke-width": 1.6, "circle-stroke-opacity": 0.95 } });
+        p.bands = new Set(["inside", "near"]);
+        p.cats = new Set(cats);
+        p.stages = new Set(stages);
+        const apply = () => {
+          const base = ["all", ["in", ["get", "_cat"], ["literal", [...p.cats]]], ["in", ["get", "_stage"], ["literal", [...p.stages]]]];
+          const f1 = p.bands.has("inside") ? base.concat([["==", ["get", "_band"], "inside"]]) : ["==", 1, 0];
+          const f2 = p.bands.has("near") ? base.concat([["==", ["get", "_band"], "near"]]) : ["==", 1, 0];
+          for (const l of layersOf.get(p.id) || []) {
+            if (!map.getLayer(l)) continue;
+            if (/ejatlas-in/.test(l)) map.setFilter(l, f1);
+            else if (/ejatlas-near/.test(l)) map.setFilter(l, f2);
+          }
+        };
+        const count = (key, v) => feats.filter((f) => f.properties[key] === v).length;
+        const box = bodyOf(p);
+        const head = (t) => { const h = document.createElement("div"); h.className = "nh-note"; h.textContent = t; box.appendChild(h); };
+        head("Where the case's point lies");
+        checks(box, [["inside", `Inside a protected or conserved area (${num(count("_band", "inside"))})`], ["near", `Outside, within 1 km of one (${num(count("_band", "near"))})`]], (s) => { p.bands = s; apply(); });
+        head("Kind of conflict, as EJAtlas files it");
+        checks(box, cats.map((c) => [c, `${c} (${num(count("_cat", c))})`, ccol(c)]), (s) => { p.cats = s; apply(); });
+        head("Stage of the project, as EJAtlas gives it");
+        checks(box, stages.map((s2) => [s2, `${s2} (${num(count("_stage", s2))})`]), (s) => { p.stages = s; apply(); });
+        keyBox(p).innerHTML = keyHtml([["#B8B2A7", "Full dot: the case's point is inside a protected or conserved area"], ["transparent", "Ring: the point is outside, within 1 km of one"],
+          ["#7E92B8", "Shaded: the protected areas these cases fall in or beside"]]).replace('style="background:transparent;color:transparent"', 'style="background:transparent;border:1.6px solid #B8B2A7;box-sizing:border-box"');
+        const missing = Object.keys(pa.cases).length - feats.length;
+        stateOf(p, `${num(feats.length)} cases (${num(count("_band", "inside"))} inside) of ${num((feed.features || []).length)} read from EJAtlas just now; protected areas tested ${esc(pa.made)} against ${esc(pa.wdpa || "the database")}` +
+          (missing > 0 ? `; ${num(missing)} tested cases are no longer on EJAtlas's map` : "") + (pa.untested ? `; ${num(pa.untested)} cases not yet tested` : ""));
+      },
+      async box(f) {
+        const q = f.properties;
+        if (!q._id) return `<h3>${esc(q.name || q.NAME || "Protected area")}</h3><div class="src">A protected area with Environmental Justice Atlas cases inside it or within 1 km; click the dots for each case</div>`;
+        const rows = (this.pa.cases[q._id] || []);
+        const seen = (this.pa.seen || {})[q._id];
+        const areas = rows.map((r) => r[0] === "+" ? `<div>and ${num(r[1])} more</div>` :
+          `<div>${Number(r[5]) === 0 ? "Inside" : `${num(r[5], 2)} km from`} <a href="https://www.protectedplanet.net/${esc(r[0])}" target="_blank" rel="noopener">${esc(r[1] || "an unnamed area")}</a>` +
+          ` · ${esc(r[2] || "designation not given")}${r[3] && !/^not (reported|applicable|assigned)$/i.test(r[3]) ? ` · IUCN ${esc(r[3])}` : ""}${r[4] === "OECM" ? " · other conserved area (OECM)" : ""}${r[6] === "point" ? " · the database gives this area as a point only" : ""}</div>`).join("");
+        let sheet = "";
+        try {
+          const d = await json(`${EJA}/api/v1/conflicts/${encodeURIComponent(q._slug)}/en/`, 30000);
+          const b = d.basic_data || {}, da = d.details_and_actors || {}, oc = d.outcome || {}, mo = d.mobilization || {}, me = d.metainformation || {};
+          const names = (a) => (a || []).map((x) => x && (x.name || x)).filter(Boolean).join(", ");
+          sheet = table([["Where", [b.location || b.site, b.province, b.country && b.country.name].filter(Boolean).join(", ") || null],
+            ["Accuracy of the point", b.accuracy_level || null], ["Started", da.start_date || null], ["Ended", da.end_date || null],
+            ["Project stage", oc.project_status && oc.project_status.name], ["Intensity", mo.intensity && mo.intensity.name],
+            ["Companies", names(da.companies) || null], ["Government bodies", names(da.government_actors) || null],
+            ["Case sheet last updated", me.last_update || null]].filter((r) => r[1]));
+        } catch (e) { sheet = `<div class="note">The case sheet did not load from EJAtlas (${esc(e.message)}).</div>`; }
+        // Cases EJAtlas places at the same point (often a region's or a
+        // country's centre) share one dot, so the others are listed here.
+        const at = (f.geometry && f.geometry.coordinates || []).map((v) => Number(v).toFixed(5)).join(",");
+        const same = (this.feats || []).filter((g) => g.properties._id !== q._id && g.geometry.coordinates.map((v) => Number(v).toFixed(5)).join(",") === at);
+        const others = same.length ? `<details><summary>${num(same.length)} other case${same.length === 1 ? "" : "s"} placed at this same point</summary><div class="lst">` +
+          same.map((g) => `<div><a href="${EJA}/conflict/${esc(g.properties._slug)}" target="_blank" rel="noopener">${esc(g.properties._name)}</a> · ${esc(g.properties._cat)}</div>`).join("") + `</div></details>` : "";
+        return `<h3>${esc(q._name)}</h3><div class="src">${esc(q._cat)} · ${esc(q._stage)} (Environmental Justice Atlas, live)</div>` +
+          `<div class="nh-note">Protected areas (tested ${esc(this.pa.made)})</div><div class="lst">${areas}</div>` + sheet +
+          (seen && !/^before/.test(seen) ? `<div class="note">First found by the weekly test on ${esc(seen)} (new to EJAtlas's map that week, or moved there).</div>` : "") +
+          `<div class="more"><a href="${EJA}/conflict/${esc(q._slug)}" target="_blank" rel="noopener">The full case sheet on EJAtlas</a></div>` + others;
+      },
+    });
+
     // A concession dataset's map squares: the fixed squares Global Forest
     // Watch makes when it says which zooms they cover, else the squares it
     // draws on request (round nh11: some fixed sets have zooms missing, such
@@ -3377,7 +3497,7 @@
       plants_us: "US pesticide plants", plants_eu: "EU pesticide plants", pesttrade: "pesticide trade", panbans: "pesticide bans", bannedexp: "banned pesticides sold abroad",
       lawrun: "threat rundowns of chosen laws, each with its live feed", lawlist: "the full list of protected-area and public-land laws", lawlive: "live feed by country of new bills, rules, threats and news",
       pa: "protected areas", gsn: "Global Safety Net", papress: "how much the land inside protected areas has changed", paddd: "protection taken away (PADDD)",
-      mines: "mines near protected areas", oilgas: "oil and gas near protected areas", paxin: "oil, gas and coal projects inside protected areas",
+      mines: "mines near protected areas", oilgas: "oil and gas near protected areas", paxin: "oil, gas and coal projects inside protected areas", ejatlas: "environmental conflicts inside and beside protected areas",
       conc: "land licensed to companies (concessions)" };
     const nowEl = document.getElementById("now");
     const showNow = () => {
