@@ -11,6 +11,7 @@ import base64, gzip, json, random, re, sys, datetime, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import content as C
+from pics import PICS
 
 def stars(n=46, seed=7):
     rnd = random.Random(seed); parts = []; sizes = []
@@ -36,7 +37,7 @@ def main():
     content = {
         "sources": C.SOURCES, "cats": C.CATS, "status": C.STATUS, "front": C.FRONT,
         "wtitle": C.WRITEUP_TITLE, "wsub": C.WRITEUP_SUB, "writeup": C.WRITEUP, "numbers": C.NUMBERS,
-        "methods": methods, "built": datetime.date.today().strftime("%-d %B %Y"),
+        "pics": {f[0]: PICS[f[0]] for f in C.FRONT}, "methods": methods, "built": datetime.date.today().strftime("%-d %B %Y"),
     }
     cj = json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     bm = (HERE / "basemaps_inline.js").read_text(encoding="utf8")
