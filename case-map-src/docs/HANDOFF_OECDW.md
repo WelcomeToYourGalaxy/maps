@@ -1,11 +1,8 @@
 # Handoff: finishing the OECD Watch register in five wide rounds
 
-> **Status, 22 December 2026: the register is worked.** Rounds 49 to 52 ran as two passes of
-> twelve writers and twelve checkers each, followed by second reviews of everything handed on. All
-> 503 complaints now carry a recorded outcome in `docs/leads_oecdwatch.json`: **207 are named in a
-> case**, the rest dropped with the test and the reason, and **3 left open**, each waiting on a named
-> document nobody could reach (see *Rounds 49 to 52* below). The work sits on branch
-> `oecdw-r49-52`; it reaches the live page only when the owner merges it to `main`.
+> **Status, 22 December 2026: the register is finished. No lead is open.** All 503 complaints carry a
+> recorded outcome in `docs/leads_oecdwatch.json`: **209 are named in a case**, the rest dropped with
+> the test and the reason. The last three were settled in round 53 (see *The three open leads* below).
 
 This file governs one job and nothing else: **turning the unworked OECD Watch complaints into
 cases on the Globalization Case Map, or dropping them, across five wide rounds.** The queue stood at
@@ -699,18 +696,22 @@ Read BRIEF51's three class sections before working any lead.
   cases rest on lenders' reports (three in five cite one; 63 rest on them alone). The coverage brief
   no longer calls OECD Watch "not yet worked through".
 
-### The three open leads, and what would settle each
+### The three open leads: all settled in round 53, 22 December 2026
 
-- `forum-and-friends-of-the-earth-norway-vs-cermaq-asa`: Cermaq admits its Chilean farms were too
-  dense before the 2007 fish-disease crisis. Needs an outside record of harm to people or a named
-  ecosystem: Sernapesca outbreak records, inspections of the divers' deaths, or Mainstream Chile job
-  cuts in Cermaq's 2008-09 annual reports.
-- `uwua-fww-vs-united-water`: passes test 1 as a privatised utility operator (Suez-owned). Needs the
-  2014 consent decree or complaint in N.D. Ind. 2:14-cv-00193 (PACER), or EPA ICIS/ECHO or IDEM
-  records for permit IN0022977 showing discharges actually happened.
-- `mayor-of-docelles-et-al-vs-pm-kymmene`: UPM's Docelles mill closure. Needs the French contact
-  point's final statement of 24 Feb 2015 (`tresor.economie.gouv.fr/File/427414`), which reset or
-  returned 503 on every try.
+One writer, one independent checker (25 corrections, no cuts). Files `rounds/r53_*`.
+
+- **United Water, Gary: now a case** (`united-water-gary-sewage-grand-calumet`, contested). PACER was not
+  needed: the federal complaint of December 2016 against the city and its sanitary district is free on
+  justice.gov, says United Water ran the works until about 15 July 2010, and sets out over-limit
+  discharges and dry-weather overflows from the district's own reports. The Federal Register says the
+  2014 settlement with United Water covered the same set of violations.
+- **Cermaq, Chile: now a case** (`cermaq-mainstream-calbuco-pregnant-workers`, contested), about pregnant
+  workers, not fish disease or divers. Test 2 rests on Labour Inspectorate fines and court rulings as
+  reported by Yemaya (July 2009) and a 2012 bill in the Chamber of Deputies. **It is the thinner of the
+  two:** most of the detail traces to one group, Ecoceanos, which the complaint also cites, and no
+  inspectorate or court file was opened. The card says so. If one is ever found, use it.
+- **UPM Docelles: dropped, test 2.** A lawful closure. The contact point's findings were read in its own
+  activity table and in Graphiline; its final statement still refuses.
 
 ### Pipeline changes
 

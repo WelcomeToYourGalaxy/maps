@@ -39,7 +39,10 @@ LICN = sum(1 for c in _W if c['incomeLevel']['id'] == 'LIC')
 blob = base64.b64encode(gzip.compress(json.dumps(D, separators=(',', ':')).encode(), 9, mtime=0)).decode()
 app_at = s.index('const CASES = window.CASES')
 app_tag = s.rindex('<script>', 0, app_at)
-s = s[:app_tag] + '<script>window.LC_DATA_GZ = "' + blob + '";window.LCH = ' + json.dumps(LCH) + ';window.LICN = ' + str(LICN) + ';</script>\n' + s[app_tag:]
+WHY = {k: v for k, v in json.load(open(R + 'docs/why_not_loan.json')).items() if k != '_note'}
+_bad = [k for k in WHY if k not in _ids]
+assert not _bad, ('why_not_loan.json names cases that do not exist', _bad)
+s = s[:app_tag] + '<script>window.LC_DATA_GZ = "' + blob + '";window.LCH = ' + json.dumps(LCH) + ';window.WHY = ' + json.dumps(WHY, ensure_ascii=False) + ';window.LICN = ' + str(LICN) + ';</script>\n' + s[app_tag:]
 
 # ---- module
 L = open(R + 'lc.js').read().split('\n')
