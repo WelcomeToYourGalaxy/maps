@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watched Ground</title>
-<meta name="description" content="A world map of documented police and government surveillance, a sourced rundown of the newest surveillance technology, and a live news wire.">
+<meta name="description" content="A world map of documented police and government surveillance, a sourced rundown of the newest surveillance technology, the agencies and companies behind it, and a live news wire.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,22 @@ body.lightbase .card{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 a{color:var(--accent-hi)}
 button{font:inherit;color:inherit}
 
-#key{top:12px;left:12px;width:344px;max-height:calc(100% - 24px);overflow:auto;padding:14px 16px;box-sizing:border-box}
+#lcol{position:absolute;z-index:800;top:12px;left:12px;bottom:12px;width:344px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#lcol>*{pointer-events:auto;position:relative;box-sizing:border-box}
+body.keymin #lcol{bottom:82px}
+#key{flex:0 1 auto;min-height:44px;overflow:auto;padding:14px 16px}
+#wireBox{flex:0 0 auto;margin-top:auto;padding:10px 14px 11px;max-height:46%;display:flex;flex-direction:column}
+body.keymin #wireBox{margin-top:0}
+#wireBox .bh{display:flex;align-items:center;gap:8px}#wireBox .bh .psec{margin:0;flex:1}
+#wireBox.min .body{display:none}
+#wireBox .body{display:flex;flex-direction:column;min-height:0}
+#wireMapBtn,.widebtn{display:block;width:100%;margin:7px 0 0;padding:6px 10px;text-align:center;box-sizing:border-box}
+#wireMapBtn.on,.widebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#wireList{overflow:auto;margin-top:6px;min-height:0;max-height:132px}
+#wireList .wi{padding:5px 0}#wireList .wi a{font-size:12.4px;line-height:1.35;display:block}#wireList .wi .wm{font-size:10.6px}
+#topc{left:50%;top:12px;transform:translateX(-50%);padding:7px 16px;cursor:pointer;letter-spacing:.3px;font-size:13.2px;white-space:nowrap}
+#topc:hover{border-color:var(--accent-hi);color:var(--head)}
+.monly{display:none}
 #key h1{font:600 20px/1.15 'Cinzel','Marcellus',serif;margin:0 0 5px;letter-spacing:.5px;color:var(--head)}
 #key .lede{color:var(--mute);margin:0 0 4px;font-size:12.6px}
 #key.min .body,#key.min .lede{display:none}
@@ -67,13 +82,16 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 .lgrow{display:flex;align-items:center;gap:7px;padding:2px 0}
 #worldBtn,#flatBtn{position:absolute;z-index:800;right:12px;padding:6px 11px;background:var(--card)}
 #worldBtn{bottom:calc(var(--legH) + 56px)}#flatBtn{bottom:calc(var(--legH) + 22px)}
-.maplibregl-ctrl-bottom-left{z-index:810;left:356px;bottom:64px}
+.maplibregl-ctrl-bottom-left{z-index:810;left:356px;bottom:64px;transition:left .25s}
+body.keymin .maplibregl-ctrl-bottom-left{left:2px}
 .maplibregl-ctrl-group{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line2)!important}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.85)}
 body.lightbase .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:none}
-.maplibregl-ctrl-bottom-right{right:340px;bottom:64px}
-#tick{left:368px;right:344px;bottom:12px;height:58px;overflow:hidden;padding:0}
+/* the basemap credit sits in the bottom right corner, behind the On the Map box; it shows when that box is collapsed, and the same credits are in Method and Sources */
+.maplibregl-ctrl-bottom-right{right:16px;bottom:14px;z-index:1;width:290px;overflow:hidden}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0}.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:100%!important;box-sizing:border-box}
+#tick{left:368px;right:344px;bottom:12px;height:58px;overflow:hidden;padding:0;transition:left .25s}
+body.keymin #tick{left:12px}
 #tickTrack{display:flex;white-space:nowrap;width:max-content;animation:tick 300s linear infinite;will-change:transform}
 #tick:hover #tickTrack{animation-play-state:paused}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -113,7 +131,7 @@ table.kv td{padding:3px 0;vertical-align:top}
 #info .xbtn{position:sticky;float:right;top:0;margin:-8px -14px 0 0;font-size:26px}
 sup.rf{font-size:10px;line-height:0;margin-left:1px}sup.rf a{text-decoration:none;padding:0 1px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;position:sticky;top:-20px;background:var(--card);padding:8px 0;z-index:2}
-.tabs .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs .btn.on,#infoBody .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .catblk{margin:18px 0 0;border-top:1px solid var(--line);padding-top:8px}
 .catblk .fh{font:600 14.5px/1.3 'Cinzel','Marcellus',serif;color:var(--head);margin-bottom:4px}
 .mech{margin:4px 0 0;border-left:3px solid var(--accent);border-radius:0 4px 4px 0;background:rgba(157,189,192,.05)}
@@ -142,8 +160,12 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
 #ttip small{color:var(--mute);display:block}
 #load{position:fixed;z-index:1300;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;font-size:13px}
 @media (max-width:760px){
- #tick{left:12px;right:12px;bottom:64px}
- #key{width:calc(100% - 24px);max-height:46%}
+ #tick{left:12px;right:12px;bottom:104px}
+ body.keymin #tick{left:12px}
+ #lcol{width:calc(100% - 24px);bottom:auto;max-height:46%}
+ body.keymin #lcol{bottom:auto}
+ #wireBox,#topc{display:none}
+ .monly{display:block}
  #rcol{top:auto;bottom:12px;left:12px;right:12px;width:auto;align-items:stretch}
  #tr,#legBox,#flatBtn,#worldBtn{display:none}
  .btnrow{justify-content:flex-start}
@@ -154,19 +176,31 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
 <body>
 <div id="map"></div>
 
+<div id="lcol">
 <div id="key" class="card scroll">
   <button id="toggleKey" class="tog" type="button" title="Collapse">&minus;</button>
   <h1>Watched Ground</h1>
   <p class="lede">Where police and governments are documented to be watching, what the newest surveillance technology can do, and which claims about it hold up.</p>
   <div class="body" id="keyBody"></div>
 </div>
+<div id="wireBox" class="card">
+  <div class="bh"><span class="psec">Live Wire</span><button id="toggleWire" class="tog" type="button" title="Collapse">&minus;</button></div>
+  <div class="body">
+    <p class="hint" id="wireSay">Loading the latest headlines&hellip;</p>
+    <button id="wireMapBtn" class="btn" type="button" aria-pressed="false">Show all stories on the map</button>
+    <div id="wireList" class="scroll"></div>
+    <button class="btn widebtn" type="button" data-open="wire">Open the full wire</button>
+  </div>
+</div>
+</div>
+<div id="topc" class="card" role="button" tabindex="0" data-open="story">Read the Writeup</div>
 
 <div id="rcol">
   <div class="btnrow">
-    <div class="card" role="button" tabindex="0" data-open="front">The Frontline</div>
-    <div class="card" role="button" tabindex="0" data-open="story">Read the Writeup</div>
+    <div class="card monly" role="button" tabindex="0" data-open="story">Read the Writeup</div>
+    <div class="card monly" role="button" tabindex="0" data-open="wire">Live Wire</div>
+    <div class="card" role="button" tabindex="0" data-open="who">Who Is Behind It</div>
     <div class="card" role="button" tabindex="0" data-open="nums">The Numbers</div>
-    <div class="card" role="button" tabindex="0" data-open="wire">Live Wire</div>
     <div class="card" role="button" tabindex="0" data-open="method">Method and Sources</div>
   </div>
   <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Collapse">&minus;</button>
@@ -177,7 +211,7 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
 <button id="worldBtn" class="btn card" type="button" title="Zoom back out to the whole world">Whole world</button>
 <button id="flatBtn" class="btn card" type="button" title="Switch to a flat map">Flat map</button>
 
-<div id="tick" class="card" title="The Frontline: hover to pause, click for the entry"><div id="tickTrack"></div></div>
+<div id="tick" class="card" title="Frontline technology: hover to pause, click for the entry"><div id="tickTrack"></div></div>
 
 <div id="legBox" class="card"><div class="bh"><span class="psec">On the Map</span><button id="toggleLeg" class="tog" type="button">&minus;</button></div><div id="legBody" class="scroll"></div></div>
 
@@ -247,7 +281,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 // R: [layer, name, place, country, lat, lon, precision, access, cameras, metric, value, year, summary, source_title, source_url, url2, dataset, tech]
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
-var S={layers:{},access:{},front:true,osm:false,q:"",hits:null};
+var S={layers:{},access:{},front:true,ent:true,osm:true,wire:false,q:"",hits:null};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -279,6 +313,19 @@ function recGeo(){
     f.push({type:"Feature",id:i,properties:{i:i,l:r[L_],a:r[ACC]},geometry:{type:"Point",coordinates:POS[i]}})}
   return {type:"FeatureCollection",features:f};
 }
+function entGeo(){
+  return {type:"FeatureCollection",features:C.ents.filter(function(e){return e[4]!=null}).map(function(e){
+    return {type:"Feature",properties:{k:e[0]},geometry:{type:"Point",coordinates:[e[5],e[4]]}}})};
+}
+/* the organisation marker: a small diamond in the basemap's own accent colour, redrawn when the basemap changes */
+function diamond(){
+  var n=44,cv=document.createElement("canvas");cv.width=cv.height=n;var x=cv.getContext("2d"),m=n/2,r=n/2-7;
+  x.beginPath();x.moveTo(m,m-r);x.lineTo(m+r,m);x.lineTo(m,m+r);x.lineTo(m-r,m);x.closePath();
+  x.fillStyle=P.ui[1];x.fill();x.lineWidth=4;x.strokeStyle=P.halo;x.stroke();
+  x.beginPath();x.arc(m,m,2.6,0,6.3);x.fillStyle=P.halo;x.fill();
+  var d=x.getImageData(0,0,n,n);return {width:n,height:n,data:new Uint8Array(d.data.buffer)};
+}
+function setDiamond(){try{if(map.hasImage("wg-diamond"))map.updateImage("wg-diamond",diamond());else map.addImage("wg-diamond",diamond(),{pixelRatio:2})}catch(e){}}
 function frontGeo(){
   return {type:"FeatureCollection",features:C.front.filter(function(e){return e[6]!=null}).map(function(e){
     return {type:"Feature",properties:{k:e[0]},geometry:{type:"Point",coordinates:[e[7],e[6]]}}})};
@@ -310,6 +357,18 @@ function paint(){
   map.setPaintProperty("osm-dot","circle-color",["case",["==",["get","t"],"ALPR"],P.c.osma,P.c.osm]);
   map.setPaintProperty("osm-dot","circle-stroke-color",P.halo);
   map.setPaintProperty("osm-snap","circle-color",["case",["==",["get","t"],1],P.c.osma,P.c.osm]);
+  setDiamond();wirePaint();
+}
+function wirePaint(){
+  if(!map.getLayer("wire-dot"))return;
+  var dim=S.wire?.22:1;
+  map.setPaintProperty("rec-dot","circle-opacity",S.wire?.2:["interpolate",["linear"],["zoom"],0,.78,8,.92]);
+  map.setPaintProperty("rec-dot","circle-stroke-opacity",.7*dim);
+  map.setPaintProperty("osm-snap","circle-opacity",.8*dim);
+  map.setPaintProperty("wire-dot","circle-color",["case",["==",["get","ed"],1],"rgba(0,0,0,0)",P.ring]);
+  map.setPaintProperty("wire-dot","circle-stroke-color",["case",["==",["get","ed"],1],P.ring,P.halo]);
+  map.setPaintProperty("wire-halo","circle-color",P.halo);
+  map.setPaintProperty("wire-n","text-color",["case",["==",["get","ed"],1],P.ring,P.halo]);
 }
 function recFilter(){
   var ls=LAYERS.map(function(l){return l[0]}).filter(function(k){return S.layers[k]});
@@ -324,6 +383,8 @@ function applyFilter(){
   ["front-halo","front-ring","front-dot"].forEach(function(id){map.setLayoutProperty(id,"visibility",S.front?"visible":"none")});
   map.setLayoutProperty("osm-dot","visibility",S.osm?"visible":"none");
   map.setLayoutProperty("osm-snap","visibility",S.osm?"visible":"none");
+  map.setLayoutProperty("ent-mark","visibility",S.ent?"visible":"none");
+  ["wire-halo","wire-dot","wire-n"].forEach(function(id){map.setLayoutProperty(id,"visibility",S.wire?"visible":"none")});
 }
 function boot(){
   unpack("wg-data").then(function(t){
@@ -343,8 +404,17 @@ function boot(){
     map.addLayer({id:"front-halo",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,7,6,10],"circle-color":P.halo,"circle-opacity":.45}});
     map.addLayer({id:"front-ring",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,6,6,9],"circle-color":"rgba(0,0,0,0)","circle-stroke-width":1.4,"circle-stroke-color":P.ring}});
     map.addLayer({id:"front-dot",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,2.2,6,3.2],"circle-color":P.ring}});
+    setDiamond();
+    map.addSource("wg-ent",{type:"geojson",data:entGeo()});
+    map.addLayer({id:"ent-mark",type:"symbol",source:"wg-ent",layout:{"icon-image":"wg-diamond","icon-allow-overlap":true,"icon-ignore-placement":true,
+      "icon-size":["interpolate",["linear"],["zoom"],0,.62,5,.8,10,1]}});
+    map.addSource("wg-wire",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+    var wr=["interpolate",["linear"],["get","n"],1,5.2,4,7.5,12,10.5,40,14];
+    map.addLayer({id:"wire-halo",type:"circle",source:"wg-wire",layout:{visibility:"none"},paint:{"circle-radius":["+",wr,2.2],"circle-color":P.halo,"circle-opacity":.5}});
+    map.addLayer({id:"wire-dot",type:"circle",source:"wg-wire",layout:{visibility:"none"},paint:{"circle-radius":wr,"circle-color":P.ring,"circle-stroke-width":1.5,"circle-stroke-color":P.halo}});
+    map.addLayer({id:"wire-n",type:"symbol",source:"wg-wire",layout:{visibility:"none","text-field":["get","lab"],"text-font":["Jost-Regular"],"text-size":10.5,"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":P.halo}});
     ready=true;$("load").style.display="none";
-    applyFilter();drawKey();drawLeg();drawBase();hook();
+    applyFilter();wirePaint();drawKey();drawLeg();drawBase();hook();wirePlot();osmLoad();
   }).catch(function(e){$("load").textContent="The records could not be unpacked in this browser ("+e.message+"). The technology rundown, writeup and wire still work."; drawKey();drawBase()});
 }
 
@@ -353,10 +423,12 @@ var tt=$("ttip");
 function tip(e,html){tt.innerHTML=html;tt.style.display="block";var x=e.originalEvent.clientX+14,y=e.originalEvent.clientY+12;tt.style.left=Math.min(innerWidth-310,x)+"px";tt.style.top=Math.min(innerHeight-70,y)+"px"}
 function hook(){
   map.on("mousemove",function(e){
-    var fs=map.queryRenderedFeatures(e.point,{layers:["front-ring","front-halo","rec-dot","osm-dot","osm-snap"]});
+    var fs=map.queryRenderedFeatures(e.point,{layers:["wire-dot","ent-mark","front-ring","front-halo","rec-dot","osm-dot","osm-snap"]});
     if(!fs.length){tt.style.display="none";map.getCanvas().style.cursor="";return}
     map.getCanvas().style.cursor="pointer";var f=fs[0];
-    if(f.layer.id.indexOf("front")===0){var en=frontById(f.properties.k);tip(e,"<small>Frontline technology</small>"+esc(en[4]))}
+    if(f.layer.id==="wire-dot"){tip(e,wireTip(WIRE_PTS[f.properties.i]))}
+    else if(f.layer.id==="ent-mark"){var en2=entById(f.properties.k);tip(e,"<small>Who is behind it · "+esc(EK[en2[1]])+"</small>"+esc(en2[2]))}
+    else if(f.layer.id.indexOf("front")===0){var en=frontById(f.properties.k);tip(e,"<small>Frontline technology</small>"+esc(en[4]))}
     else if(f.layer.id==="osm-snap"){tip(e,"<small>OpenStreetMap snapshot</small>"+(f.properties.t===1?"Licence-plate reader":"Surveillance camera")+"<small>zoom in for details</small>")}
     else if(f.layer.id==="osm-dot"){tip(e,"<small>OpenStreetMap, live</small>"+esc(osmTitle(f.properties)))}
     else{var r=REC[f.properties.i],more=fs.filter(function(x){return x.layer.id==="rec-dot"}).length-1;
@@ -365,6 +437,10 @@ function hook(){
   map.on("mouseout",function(){tt.style.display="none"});
   map.on("click",function(e){
     var box=[[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]];
+    var wf=map.queryRenderedFeatures(box,{layers:["wire-dot"]});
+    if(wf.length){openWirePt(wf[0].properties.i);return}
+    var ef=map.queryRenderedFeatures(box,{layers:["ent-mark"]});
+    if(ef.length){openEnt(ef[0].properties.k);return}
     var fr=map.queryRenderedFeatures(box,{layers:["front-ring","front-halo"]});
     if(fr.length){openFront(fr[0].properties.k);return}
     var os=map.queryRenderedFeatures(box,{layers:["osm-dot"]});
@@ -421,6 +497,23 @@ function openFront(k){
   openDet("<div class='hp-k'>Frontline technology · "+esc(C.status[e[2]])+"</div><h3>"+esc(e[4])+"</h3><div class='picbox'>"+pic(e[0],84)+"</div><table class='kv' style='width:auto'><tr><th>Where</th><td>"+esc(e[5])+"</td></tr><tr><th>When</th><td>"+esc(e[3])+"</td></tr></table>"+frontHtml(e,false)+"<p style='margin-top:10px'><button class='btn' type='button' id='allFront'>Open the full rundown</button></p>");
   $("allFront").onclick=function(){openInfo("front")};
 }
+var EK={};C.ekinds.forEach(function(k){EK[k[0]]=k[1]});
+function entById(k){for(var i=0;i<C.ents.length;i++)if(C.ents[i][0]===k)return C.ents[i];return null}
+function entHtml(e,inPanel){
+  var h="<p>"+esc(e[6])+"</p>";
+  if(e[7])h+="<div class='lim'><b>Limits and response</b>"+esc(e[7])+"</div>";
+  var rel=e[9].map(frontById).filter(Boolean);
+  if(rel.length)h+="<div class='hp-h'>Its tools on this page</div><p>"+rel.map(function(f){return "<a href='#' data-front='"+f[0]+"'>"+esc(f[4])+"</a>"}).join(" · ")+"</p>";
+  h+=srcList(e[8]);
+  if(inPanel&&e[4]!=null)h+="<p style='margin-top:9px!important'><button class='btn' type='button' data-flyent='"+e[0]+"'>Show on the map</button></p>";
+  return h;
+}
+function bindFront(el){Array.prototype.forEach.call(el.querySelectorAll("[data-front]"),function(n){n.onclick=function(ev){ev.preventDefault();$("info").classList.remove("open");openFront(n.dataset.front)}})}
+function openEnt(k){
+  var e=entById(k);if(!e)return;
+  openDet("<div class='hp-k'>Who is behind it · "+esc(EK[e[1]])+"</div><h3>"+esc(e[2])+"</h3><table class='kv' style='width:auto'><tr><th>Based</th><td>"+esc(e[3])+"</td></tr></table>"+entHtml(e,false)+"<p style='margin-top:10px'><button class='btn' type='button' id='allEnt'>Open the full list</button></p>");
+  $("allEnt").onclick=function(){openInfo("who")};bindFront($("detBody"));
+}
 /* drag the detail panel */
 (function(){
   var d=$("det"),g=$("detGrip"),dr=false,ox=0,oy=0,sx=0,sy=0;
@@ -449,7 +542,7 @@ function snapLoad(){
     fetch(SNAP_URLS[n]).then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()}).then(function(j){
       SNAP=j;var p=j.pts,f=new Array(p.length/3);
       for(var i=0,k=0;i<p.length;i+=3,k++)f[k]={type:"Feature",properties:{t:p[i+2]},geometry:{type:"Point",coordinates:[p[i]/1e4,p[i+1]/1e4]}};
-      map.getSource("wg-snap").setData({type:"FeatureCollection",features:f});snapBusy=false;osmLoad();
+      map.getSource("wg-snap").setData({type:"FeatureCollection",features:f});snapBusy=false;osmLoad();drawKey();
     }).catch(function(){if(n+1<SNAP_URLS.length)attempt(n+1);else{snapBusy=false;SNAP={pts:[],count:0};osmLoad()}});
   })(0);
 }
@@ -457,7 +550,7 @@ function osmLoad(){
   if(!S.osm||!ready)return;
   if(!SNAP){snapLoad();return}
   var z=map.getZoom();
-  if(z<11.5){osmSay(SNAP.count?fmt(SNAP.count)+" cameras worldwide, "+fmt(SNAP.alpr)+" of them plate readers, as mapped on "+(SNAP.updated||"").slice(0,10)+". Zoom to street level for live detail on each one.":"Zoom in to street level to load cameras here.");return}
+  if(z<11.5){osmSay(SNAP.count?fmt(SNAP.count)+" cameras worldwide, "+fmt(SNAP.alpr)+" of them plate readers, as mapped on "+(SNAP.updated||"").slice(0,10)+". Zoom to street level for live detail on each one.":"On. Zoom in to street level and the cameras mapped there are fetched live. The worldwide snapshot for zoomed-out views has not been built yet.");return}
   var b=map.getBounds(),bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(function(v){return v.toFixed(4)}).join(",");
   if(bb===osmKey)return;osmKey=bb;
   if(osmCtl)osmCtl.abort();osmCtl=new AbortController();
@@ -479,22 +572,25 @@ function drawKey(){
   var el=$("keyBody"),h="";
   h+="<div class='psec'>Frontline technology</div>";
   h+="<div class='row"+(S.front?"":" off")+"' data-f='1'><span class='sw ring'></span><span>Where the newest tools were built, tested or used</span><span class='n'>"+C.front.filter(function(e){return e[6]!=null}).length+"</span></div>";
-  h+="<p class='hint'>"+C.front.length+" technologies with sources, limits and status in <a href='#' data-open='front'>The Frontline</a>.</p>";
+  h+="<button class='btn widebtn' type='button' data-open='front'>Open all "+C.front.length+" entries and writeups</button>";
+  h+="<p class='hint'>Each has its sources, limits and status. The strip along the bottom scrolls through them.</p>";
+  h+="<div class='psec'>Who is behind it</div>";
+  h+="<div class='row"+(S.ent?"":" off")+"' data-e='1'><span class='sw sq' style='background:"+P.ui[1]+";transform:rotate(45deg) scale(.82)'></span><span>Agencies and companies that build, sell or run it</span><span class='n'>"+C.ents.filter(function(e){return e[4]!=null}).length+"</span></div>";
+  h+="<button class='btn widebtn' type='button' data-open='who'>Open the list of "+C.ents.length+"</button>";
   if(REC.length){
     h+="<div class='psec'>Documented on the ground <span class='mini' data-all='0'>none</span><span class='mini' data-all='1'>all</span></div>";
     LAYERS.forEach(function(l){h+="<div class='row"+(S.layers[l[0]]?"":" off")+"' data-l='"+l[0]+"'><span class='sw' style='background:"+P.c[l[0]]+"'></span><span>"+esc(l[1])+"</span><span class='n'>"+fmt(COUNT[l[0]]||0)+"</span></div>"});
+    h+="<div class='row"+(S.osm?"":" off")+"' data-o='1'><span class='sw' style='background:"+P.c.osm+"'></span><span>Street cameras and plate readers mapped on OpenStreetMap</span><span class='n'>"+(SNAP&&SNAP.count?fmt(SNAP.count):"live")+"</span></div>";
+    h+="<p class='hint' id='osmSay'>"+esc(S.osm?(osmState||"Loading…"):"Off. Mapped by volunteers; at street level the page asks OpenStreetMap for the latest detail.")+"</p>";
     h+="<div class='psec'>Can police see the feed?</div>";
     ACCESS.forEach(function(a){h+="<div class='row"+(S.access[a[0]]?"":" off")+"' data-a='"+a[0]+"'><span class='sw sq' style='background:var(--accent-hi)'></span><span>"+esc(a[1])+"</span><span class='n'>"+fmt(ACOUNT[a[0]]||0)+"</span></div>"});
-    h+="<div class='psec'>Street cameras, fetched live</div>";
-    h+="<div class='row"+(S.osm?"":" off")+"' data-o='1'><span class='sw' style='background:"+P.c.osm+"'></span><span>Cameras and plate readers mapped on OpenStreetMap</span></div>";
-    h+="<p class='hint' id='osmSay'>"+esc(osmState||"Off. Turn on to see every camera volunteers have mapped worldwide; at street level the page asks OpenStreetMap for the latest detail.")+"</p>";
     h+="<div class='psec'>Find a place, agency or technology</div><input id='q' class='inp' type='search' placeholder='Try: drone, Chicago, face recognition, Flock' value='"+esc(S.q)+"'><div id='flist' class='scroll'></div>";
   }
   el.innerHTML=h;
   Array.prototype.forEach.call(el.querySelectorAll(".row"),function(n){n.onclick=function(){
-    var d=n.dataset;if(d.l)S.layers[d.l]=!S.layers[d.l];else if(d.a)S.access[d.a]=!S.access[d.a];else if(d.f)S.front=!S.front;else if(d.o){S.osm=!S.osm;osmKey="";if(S.osm)osmLoad();else osmSay("")}
+    var d=n.dataset;if(d.l)S.layers[d.l]=!S.layers[d.l];else if(d.a)S.access[d.a]=!S.access[d.a];else if(d.f)S.front=!S.front;else if(d.e)S.ent=!S.ent;else if(d.o){S.osm=!S.osm;osmKey="";if(S.osm)osmLoad();else osmSay("")}
     applyFilter();drawKey();drawLeg()}});
-  Array.prototype.forEach.call(el.querySelectorAll("[data-all]"),function(n){n.onclick=function(){var on=n.dataset.all==="1";LAYERS.forEach(function(l){S.layers[l[0]]=on});applyFilter();drawKey();drawLeg()}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-all]"),function(n){n.onclick=function(){var on=n.dataset.all==="1";LAYERS.forEach(function(l){S.layers[l[0]]=on});S.osm=on;osmKey="";if(on)osmLoad();applyFilter();drawKey();drawLeg()}});
   Array.prototype.forEach.call(el.querySelectorAll("[data-open]"),function(n){n.onclick=function(e){e.preventDefault();openInfo(n.dataset.open)}});
   var q=$("q");if(q){var t=null;q.oninput=function(){clearTimeout(t);t=setTimeout(function(){S.q=q.value.trim().toLowerCase();search()},260)};drawHits()}
 }
@@ -510,15 +606,20 @@ function drawHits(){
   var el=$("flist");if(!el)return;
   if(!S.hits){el.innerHTML="";return}
   var fr=C.front.filter(function(e){return (e[4]+" "+e[5]+" "+e[8]).toLowerCase().indexOf(S.q)>=0});
-  var h="<p class='hint'>"+fmt(S.hits.length)+" record"+(S.hits.length===1?"":"s")+(S.hits.length<=30000?"; the map shows only these":"")+(fr.length?", and "+fr.length+" in The Frontline":"")+".</p>";
+  var en=C.ents.filter(function(e){return (e[2]+" "+e[3]+" "+e[6]).toLowerCase().indexOf(S.q)>=0});
+  var h="<p class='hint'>"+fmt(S.hits.length)+" record"+(S.hits.length===1?"":"s")+(S.hits.length<=30000?"; the map shows only these":"")+(fr.length?", "+fr.length+" in Frontline technology":"")+(en.length?", "+en.length+" in Who is behind it":"")+".</p>";
+  h+=en.map(function(e){return "<div class='fi' data-ek='"+e[0]+"'><span class='sw sq' style='background:"+P.ui[1]+";transform:rotate(45deg) scale(.82)'></span><span>"+esc(e[2])+"<span class='fm'>Who is behind it</span></span></div>"}).join("");
   h+=fr.map(function(e){return "<div class='fi' data-k='"+e[0]+"'><span class='sw ring'></span><span>"+esc(e[4])+"<span class='fm'>Frontline technology</span></span></div>"}).join("");
   h+=S.hits.slice(0,80).map(recRow).join("");
   if(S.hits.length>80)h+="<p class='hint'>First 80 listed. Add a word to narrow it.</p>";
   el.innerHTML=h;bindRows(el);
   Array.prototype.forEach.call(el.querySelectorAll(".fi[data-k]"),function(n){n.onclick=function(){openFront(n.dataset.k)}});
+  Array.prototype.forEach.call(el.querySelectorAll(".fi[data-ek]"),function(n){n.onclick=function(){openEnt(n.dataset.ek)}});
 }
 function drawLeg(){
   var h="<div class='lgrow'><span class='sw ring'></span><span>Frontline technology: where it was built, tested or used</span></div>";
+  if(S.ent)h+="<div class='lgrow'><span class='sw sq' style='background:"+P.ui[1]+";transform:rotate(45deg) scale(.82)'></span><span>Who is behind it: an agency or company, at its headquarters</span></div>";
+  if(S.wire)h+="<div class='lgrow'><span class='sw' style='background:"+P.ring+";border-color:"+P.halo+"'></span><span>News story, at the place its headline names</span></div><div class='lgrow'><span class='sw' style='background:transparent;border:1.5px solid "+P.ring+"'></span><span>News story that names no place, at the country that published it</span></div>";
   LAYERS.forEach(function(l){if(S.layers[l[0]]&&COUNT[l[0]])h+="<div class='lgrow'><span class='sw' style='background:"+P.c[l[0]]+"'></span><span>"+esc(l[1])+"</span></div>"});
   if(S.osm)h+="<div class='lgrow'><span class='sw' style='background:"+P.c.osm+"'></span><span>Camera on OpenStreetMap</span></div><div class='lgrow'><span class='sw' style='background:"+P.c.osma+"'></span><span>Plate reader on OpenStreetMap</span></div>";
   h+="<p class='hint'>One dot is one record from a named source. Only device-level data, such as the leaked ShotSpotter sensor list, sits at the device. Agency records sit at their address, town, county seat or capital and are fanned out around it. Click any dot for its source.</p>";
@@ -533,7 +634,10 @@ function drawBase(){
 }
 addEventListener("resize",drawLeg);
 function tog(btn,box){$(btn).onclick=function(){var b=$(box);b.classList.toggle("min");this.innerHTML=b.classList.contains("min")?"+":"&minus;";sizeLeg()}}
-tog("toggleKey","key");tog("toggleTr","tr");tog("toggleLeg","legBox");
+tog("toggleKey","key");tog("toggleTr","tr");tog("toggleLeg","legBox");tog("toggleWire","wireBox");
+/* when the main box is collapsed the left side of the map is free: the zoom buttons and the ticker move into it */
+$("toggleKey").addEventListener("click",function(){document.body.classList.toggle("keymin",$("key").classList.contains("min"));setTimeout(function(){try{map.resize()}catch(e){}},260)});
+Array.prototype.forEach.call(document.querySelectorAll("#topc,#wireBox [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 $("worldBtn").onclick=function(){map.flyTo({center:[-40,28],zoom:proj==="globe"?1.7:1.2,duration:1200,essential:true})};
 function setProj(p){
   proj=p;try{map.setProjection({type:p})}catch(e){}
@@ -551,15 +655,17 @@ function drawTick(){
 drawTick();
 
 /* ---------- long panels ---------- */
-var TABS=[["front","The Frontline"],["story","The Writeup"],["nums","The Numbers"],["wire","Live Wire"],["method","Method and Sources"]];
+var TABS=[["front","Frontline technology"],["who","Who Is Behind It"],["story","The Writeup"],["nums","The Numbers"],["wire","Live Wire"],["method","Method and Sources"]];
 function tabsHtml(cur){return "<div class='tabs'>"+TABS.map(function(t){return "<button class='btn"+(t[0]===cur?" on":"")+"' type='button' data-open='"+t[0]+"'>"+t[1]+"</button>"}).join("")+"</div>"}
 function openInfo(which){
   var b=$("infoBody"),h=tabsHtml(which);
-  if(which==="front")h+=frontPanel();else if(which==="story")h+=storyPanel();else if(which==="nums")h+=numsPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
+  if(which==="front")h+=frontPanel();else if(which==="who")h+=whoPanel();else if(which==="story")h+=storyPanel();else if(which==="nums")h+=numsPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
   b.innerHTML=h;$("info").classList.add("open");$("info").scrollTop=0;$("det").classList.remove("open");
   Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
   Array.prototype.forEach.call(b.querySelectorAll(".mhead"),function(n){n.onclick=function(){n.parentNode.classList.toggle("open")}});
   Array.prototype.forEach.call(b.querySelectorAll("[data-fly]"),function(n){n.onclick=function(){var e=frontById(n.dataset.fly);$("info").classList.remove("open");S.front=true;applyFilter();drawKey();map.flyTo({center:[e[7],e[6]],zoom:Math.max(map.getZoom(),12.5),duration:2600,essential:true});openFront(e[0])}});
+  Array.prototype.forEach.call(b.querySelectorAll("[data-flyent]"),function(n){n.onclick=function(){var e=entById(n.dataset.flyent);$("info").classList.remove("open");S.ent=true;applyFilter();drawKey();drawLeg();map.flyTo({center:[e[5],e[4]],zoom:Math.max(map.getZoom(),11),duration:2400,essential:true});openEnt(e[0])}});
+  bindFront(b);
   var ex=b.querySelector("#expAll");if(ex)ex.onclick=function(){var ms=b.querySelectorAll(".mech"),open=!ms[0].classList.contains("open");Array.prototype.forEach.call(ms,function(m){m.classList.toggle("open",open)});ex.textContent=open?"Close all":"Open all"};
   if(which==="wire")loadWire();
 }
@@ -568,7 +674,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"){$("info").classList.
 Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 
 function frontPanel(){
-  var h="<h2>The Frontline</h2><p class='sub'>"+C.front.length+" surveillance technologies, newest first within each group. Each entry says what the tool does, a figure for it, how far along it is, and what limits it. <button class='btn' type='button' id='expAll'>Open all</button></p>";
+  var h="<h2>Frontline technology</h2><p class='sub'>"+C.front.length+" surveillance technologies, newest first within each group. Each entry says what the tool does, a figure for it, how far along it is, and what limits it. <button class='btn' type='button' id='expAll'>Open all</button></p>";
   h+="<p class='caveat' style='margin:0 0 6px'>Status tags: <b>In use</b> means documented in real operations. <b>Field tests</b> and <b>Prototype</b> have been shown working outside or inside a lab but not put into routine use. <b>Lab result</b> is a published experiment. <b>Company claim</b> has not been independently tested. <b>Claim checked</b> is a widely repeated claim compared with its sources.</p>";
   C.cats.forEach(function(c){
     var es=C.front.filter(function(e){return e[1]===c[0]});if(!es.length)return;
@@ -576,6 +682,17 @@ function frontPanel(){
     es.forEach(function(e){
       h+="<div class='mech'><button class='mhead' type='button'><span class='mcar'>&rsaquo;</span>"+pic(e[0],34)+"<span class='mn'>"+esc(e[4])+"<span class='my'>"+esc([e[3],e[5]].filter(Boolean).join(" · "))+"</span></span><span class='tag s-"+e[2]+"'>"+esc(C.status[e[2]])+"</span></button><div class='mbody'>"+frontHtml(e,true)+"</div></div>";
     });
+    h+="</div>";
+  });
+  return h;
+}
+function whoPanel(){
+  var h="<h2>Who Is Behind It</h2><p class='sub'>"+C.ents.length+" agencies and companies that build, sell, run or pay for the systems on this page. <button class='btn' type='button' id='expAll'>Open all</button></p>";
+  h+="<p class='caveat' style='margin:0 0 6px'>An organisation is listed when a source cited here documents its part: a contract, a court or regulator's finding, a leaked document or its own figures. The list is not a ranking and is not complete. The map marks each one with a diamond at its headquarters.</p>";
+  C.ekinds.forEach(function(k){
+    var es=C.ents.filter(function(e){return e[1]===k[0]});if(!es.length)return;
+    h+="<div class='catblk'><div class='fh'>"+esc(k[1])+"</div>";
+    es.forEach(function(e){h+="<div class='mech'><button class='mhead' type='button'><span class='mcar'>&rsaquo;</span><span class='mn'>"+esc(e[2])+"<span class='my'>"+esc(e[3])+"</span></span></button><div class='mbody'>"+entHtml(e,true)+"</div></div>"});
     h+="</div>";
   });
   return h;
@@ -603,41 +720,86 @@ function numsPanel(){
 function dsCount(){var o={};REC.forEach(function(r){o[r[DS]]=(o[r[DS]]||0)+1});return o}
 function methodPanel(){
   var h="<h2>Method and Sources</h2><p class='sub'>What is on the page, where it came from, and what was left out.</p>";
-  h+="<h3>The rule</h3><p>Nothing here is estimated or filled in. Every dot is a record from a named dataset and opens to its source. Every statement in The Frontline, the writeup and The Numbers links to the report, court ruling, paper or news investigation it came from, and each of those sources was looked up while the page was written in December 2026.</p>";
+  h+="<h3>The rule</h3><p>Nothing here is estimated or filled in. Every dot is a record from a named dataset and opens to its source. Every statement in Frontline technology, Who Is Behind It, the writeup and The Numbers links to the report, court ruling, paper or news investigation it came from, and each of those sources was looked up while the page was written in December 2026.</p>";
   h+="<h3>What was left out of the writeup</h3><p>Earlier drafts of the writeup carried figures that could not be traced to a source and were dropped: phones logging breathing during sleep for stress profiling, conversations rebuilt from window vibrations at 500 metres, vein scanners in public handrails, bank accounts frozen over book purchases with a 99% error rate, Facebook predicting protest organisers with 85% accuracy, Chinese court sentences set by a behaviour score, and Stingrays installing spyware. Where a real finding sits behind a claim, the real finding is used with its own numbers. The light-bulb eavesdropping at 25 metres is one example.</p>";
   h+="<h3>Reading the map</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, and are placed at its street address or town, at the county seat for county agencies, or at the capital for statewide and national ones. Records sharing a spot are fanned out in a spiral so each one can be clicked, and the record says which kind of placement it has. </p>";
   h+="<p>The street-camera layer is different in kind. Zoomed out, it draws a snapshot of every object tagged as surveillance on OpenStreetMap, refreshed weekly by a script in the repository. At street level the page asks OpenStreetMap's public query service directly and draws the answer with each camera's details. This is the data behind Surveillance under Surveillance and DeFlock. It depends on volunteers, so coverage is uneven.</p>";
   h+="<h3>The live wire</h3><p>A script in the repository runs every six hours on GitHub, reads news feeds and Google News searches in several languages for surveillance-technology stories, and saves the matches. Headlines are shown as published and link to the publisher. Nothing on the wire is checked here; it is a reading list.</p>";
+  h+="<p>The same script gives a story a map position when its headline names a place: a town, a state or province, or a country. A story that names only a country sits at a point inside that country. A story that names no place, but came from a Google News edition for a single country, is drawn as a hollow mark on that country, and says so. Stories from the direct feeds and from the Russian, Arabic and Chinese searches get no such fallback, because those reach across many countries. The placing is automatic and reads only the headline, so some marks will be wrong: a town can share its name with a bigger one, and a headline can name a place the story is not about.</p>";
+  h+="<h3>Who is behind it</h3><p>The diamonds mark agencies and companies at their headquarters. Each is on the list because a source cited in its entry documents its part: a contract, a regulator's or court's finding, a leaked document, or the organisation's own figures. It is not a ranking, and absence from it means only that the entry has not been written yet.</p>";
+  h+="<h3>Basemap credits</h3><p>Satellite imagery &copy; Esri, Maxar. Terrain: &copy; Mapterhorn and AWS Terrain Tiles. Streets and labels: OpenFreeMap, &copy; OpenStreetMap contributors. Other basemaps: Sentinel-2 cloudless by EOX IT Services (contains modified Copernicus Sentinel data 2024); NASA Black Marble 2016 via GIBS. The same credit sits in the bottom right corner of the map, behind the On the Map box.</p>";
   if(REC.length){
     var dc=dsCount();
     h+="<h3>Datasets behind the dots</h3><ul>"+Object.keys(dc).sort(function(a,b){return dc[b]-dc[a]}).map(function(k){return "<li>"+esc(k)+": "+fmt(dc[k])+" records</li>"}).join("")+"</ul>";
   }
   h+="<h3>Notes on each dataset</h3>";
   C.methods.forEach(function(m){h+="<p><b>"+esc(m.h)+".</b> "+esc(m.p)+"</p>"});
-  h+="<h3>Every source cited in The Frontline and the writeup</h3><ol class='srcs' style='padding-left:22px'>"+Object.keys(C.sources).map(function(id){var s=C.sources[id];return "<li><a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a></li>"}).join("")+"</ol>";
+  h+="<h3>Every source cited on this page</h3><ol class='srcs' style='padding-left:22px'>"+Object.keys(C.sources).map(function(id){var s=C.sources[id];return "<li><a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a></li>"}).join("")+"</ol>";
   h+="<p class='caveat'>Basemaps and globe from the Culprits map of Welcome to Your Galaxy. Built "+esc(C.built)+".</p>";
   return h;
 }
 
 /* ---------- wire ---------- */
-var WIRE=null,wireTopic="";
-function loadWire(){
-  if(WIRE){drawWire();return}
+var WIRE=null,wireTopic="",WIRE_PTS=[],wireFail=false,wireWait=[];
+function wireItems(){var items=(WIRE&&WIRE.items)||[];return wireTopic?items.filter(function(i){return (i.topics||[]).indexOf(wireTopic)>=0}):items}
+function wireGet(){
   (function attempt(n){
-    fetch(WIRE_URLS[n]+"?t="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){WIRE=j;drawWire()})
-    .catch(function(){if(n+1<WIRE_URLS.length)attempt(n+1);else{var b=$("infoBody");b.innerHTML=tabsHtml("wire")+"<h2>Live Wire</h2><p class='sub'>The wire could not be loaded right now. It is harvested every six hours; try again shortly.</p>";Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(x){x.onclick=function(){openInfo(x.dataset.open)}})}});
+    fetch(WIRE_URLS[n]+"?t="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){WIRE=j;wireBox();wirePlot();wireWait.splice(0).forEach(function(f){f()})})
+    .catch(function(){if(n+1<WIRE_URLS.length)attempt(n+1);else{wireFail=true;$("wireSay").textContent="The wire could not be loaded right now. It is harvested every six hours.";wireWait.splice(0).forEach(function(f){f()})}});
   })(0);
 }
+function loadWire(){
+  if(WIRE){drawWire();return}
+  if(wireFail){var b=$("infoBody");b.innerHTML=tabsHtml("wire")+"<h2>Live Wire</h2><p class='sub'>The wire could not be loaded right now. It is harvested every six hours; try again shortly.</p>";Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(x){x.onclick=function(){openInfo(x.dataset.open)}});return}
+  wireWait.push(loadWire);
+}
+function wireRow(i){var u=safeUrl(i.link);return "<div class='wi'><a href='"+esc(u)+"' target='_blank' rel='noopener'"+(i.lang&&i.lang!=="en"?" lang='"+esc(i.lang)+"'":"")+">"+esc(i.title)+"</a><span class='wm'>"+esc(i.source||host(u))+" · "+esc((i.date||"").slice(0,10))+(i.lang&&i.lang!=="en"?" · "+esc(i.lang):"")+(i.ll?" · "+esc(i.lvl==="edition"?"published in "+i.place:i.place):"")+"</span></div>"}
+/* the box in the bottom left corner */
+function wireBox(){
+  if(!WIRE)return;
+  var items=WIRE.items||[],placed=items.filter(function(i){return i.ll}).length;
+  $("wireSay").textContent=fmt(items.length)+" stories from the last "+(WIRE.days||45)+" days, harvested "+(WIRE.updated||"").replace("T"," ").slice(0,16)+" UTC. "+(S.wire?fmt(placed)+" are on the map, at "+fmt(WIRE_PTS.length)+" places; the rest name no place.":fmt(placed)+" can be placed on the map.");
+  $("wireList").innerHTML=items.slice(0,12).map(wireRow).join("");
+  var b=$("wireMapBtn");b.textContent=S.wire?"Take the stories off the map":"Show all stories on the map";b.classList.toggle("on",S.wire);b.setAttribute("aria-pressed",S.wire?"true":"false");
+}
+/* Stories that resolve to the same place share one mark, drawn on that place; the mark carries the number of stories and opens all of them. */
+function wirePlot(){
+  if(!ready||!map.getSource("wg-wire"))return;
+  var at={};WIRE_PTS=[];
+  if(S.wire)wireItems().forEach(function(it){
+    if(!it.ll||it.ll.length!==2)return;
+    var k=it.ll.join(),g=at[k];
+    if(!g){g=at[k]={ll:it.ll,place:it.place||"",lvl:it.lvl||"country",items:[]};WIRE_PTS.push(g)}
+    g.items.push(it);
+  });
+  map.getSource("wg-wire").setData({type:"FeatureCollection",features:WIRE_PTS.map(function(p,i){
+    return {type:"Feature",properties:{i:i,n:p.items.length,ed:p.lvl==="edition"?1:0,lab:p.items.length>1?String(p.items.length):""},geometry:{type:"Point",coordinates:[p.ll[1],p.ll[0]]}}})});
+  wireBox();
+}
+function setWire(on){S.wire=!!on;applyFilter();wirePaint();wirePlot();drawLeg();if($("info").classList.contains("open")&&$("wireMapBtn2"))drawWire()}
+var LVL={town:"placed at the town its headline names",region:"placed at the state or province its headline names",country:"placed inside the country its headline names",edition:"the headline names no place; placed at the country whose news edition carried it"};
+function wireTip(p){
+  if(!p)return "";
+  return p.items.length>1?"<small>Live wire · "+esc(p.lvl==="edition"?"published in "+p.place:p.place)+"</small>"+p.items.length+" stories":"<small>Live wire · "+esc(p.lvl==="edition"?"published in "+p.place:p.place)+"</small>"+esc(p.items[0].title);
+}
+function openWirePt(i){
+  var p=WIRE_PTS[i];if(!p)return;
+  openDet("<div class='hp-k'>From the live wire · "+p.items.length+(p.items.length===1?" story":" stories")+"</div><h3>"+esc(p.place)+"</h3>"+p.items.map(wireRow).join("")+"<p class='caveat'>Unchecked headlines, "+esc(LVL[p.lvl]||LVL.country)+". The placing is automatic and can be wrong.</p>");
+}
+$("wireMapBtn").onclick=function(){setWire(!S.wire);if(S.wire)$("worldBtn").click()};
+wireGet();
 function drawWire(){
   var items=WIRE.items||[],topics={};items.forEach(function(i){(i.topics||[]).forEach(function(t){topics[t]=(topics[t]||0)+1})});
-  var shown=wireTopic?items.filter(function(i){return (i.topics||[]).indexOf(wireTopic)>=0}):items;
+  var shown=wireItems(),placed=shown.filter(function(i){return i.ll}).length;
   var h=tabsHtml("wire")+"<h2>Live Wire</h2><p class='sub'>"+fmt(items.length)+" stories on surveillance technology from the last "+esc(WIRE.days||45)+" days, harvested "+esc((WIRE.updated||"").replace("T"," ").slice(0,16))+" UTC. Headlines as published, not checked here.</p>";
   h+="<div class='tabs' style='position:static;padding:0 0 8px'><button class='btn"+(wireTopic?"":" on")+"' type='button' data-t=''>All</button>"+Object.keys(topics).sort(function(a,b){return topics[b]-topics[a]}).map(function(t){return "<button class='btn"+(wireTopic===t?" on":"")+"' type='button' data-t='"+esc(t)+"'>"+esc(t)+" "+topics[t]+"</button>"}).join("")+"</div>";
-  h+=shown.slice(0,300).map(function(i){var u=safeUrl(i.link);return "<div class='wi'><a href='"+esc(u)+"' target='_blank' rel='noopener'"+(i.lang&&i.lang!=="en"?" lang='"+esc(i.lang)+"'":"")+">"+esc(i.title)+"</a><span class='wm'>"+esc(i.source||host(u))+" · "+esc((i.date||"").slice(0,10))+(i.lang&&i.lang!=="en"?" · "+esc(i.lang):"")+"</span></div>"}).join("");
+  h+="<p style='margin:0 0 8px'><button class='btn"+(S.wire?" on":"")+"' type='button' id='wireMapBtn2'>"+(S.wire?"Take the stories off the map":"Show these stories on the map")+"</button> <span class='hint'>"+fmt(placed)+" of "+fmt(shown.length)+" name a place and can be drawn.</span></p>";
+  h+=shown.slice(0,300).map(wireRow).join("");
   if(!shown.length)h+="<p>No stories in this group yet.</p>";
   var b=$("infoBody");b.innerHTML=h;
   Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
-  Array.prototype.forEach.call(b.querySelectorAll("[data-t]"),function(n){n.onclick=function(){wireTopic=n.dataset.t;drawWire()}});
+  Array.prototype.forEach.call(b.querySelectorAll("[data-t]"),function(n){n.onclick=function(){wireTopic=n.dataset.t;wirePlot();drawWire()}});
+  $("wireMapBtn2").onclick=function(){var on=!S.wire;setWire(on);if(on){$("info").classList.remove("open");$("worldBtn").click()}};
 }
 })();
 </script>

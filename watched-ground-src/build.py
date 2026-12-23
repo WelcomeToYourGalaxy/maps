@@ -49,7 +49,7 @@ def main():
     methods.insert(0, {"h": "Records with no map position", "p": "%d records have no usable coordinates in their source, %d of them sensors in the leaked ShotSpotter list (blank or 0,0 in the leak). They are counted and searchable but not drawn. One ShotSpotter point with a flipped longitude is drawn where the leak puts it." % (len(nopos), sum(1 for r in nopos if D["dict"][r[0]] == "acoustic"))})
     data = base64.b64encode(gzip.compress(json.dumps({"dict": D["dict"], "records": D["records"]}, ensure_ascii=False, separators=(",", ":")).encode("utf8"), 9)).decode("ascii")
     content = {
-        "sources": C.SOURCES, "cats": C.CATS, "status": C.STATUS, "front": C.FRONT,
+        "sources": C.SOURCES, "cats": C.CATS, "status": C.STATUS, "front": C.FRONT, "ents": C.ENTITIES, "ekinds": C.EKINDS,
         "wtitle": C.WRITEUP_TITLE, "wsub": C.WRITEUP_SUB, "writeup": C.WRITEUP, "numbers": C.NUMBERS,
         "pics": {f[0]: PICS[f[0]] for f in C.FRONT}, "methods": methods, "built": datetime.date.today().strftime("%-d %B %Y"),
     }
@@ -62,7 +62,7 @@ def main():
         t = t.replace(token, val)
     out = HERE.parent / "watched-ground.html"
     out.write_text(t, encoding="utf8")
-    print("wrote", out, "%.2f MB" % (out.stat().st_size / 1e6), "| records", len(D["records"]), "| no position", len(nopos), "| frontline", len(C.FRONT))
+    print("wrote", out, "%.2f MB" % (out.stat().st_size / 1e6), "| records", len(D["records"]), "| no position", len(nopos), "| frontline", len(C.FRONT), "| organisations", len(C.ENTITIES))
 
 if __name__ == "__main__":
     main()
