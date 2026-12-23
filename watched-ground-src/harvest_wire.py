@@ -36,6 +36,11 @@ TOPICS = {
 GATE = sorted({t for ts in TOPICS.values() for t in ts if t not in (" ai ", "algorithm", "court", "ruling", "lawsuit", "warrant", "ban ", "bill ", "regulation", "tribunal", "gericht", "裁判", "法院", "суд", "dna", "ring ", "artificial intelligence", "balloon", "predator", "graphite", "drone", "drones", "dron ", "drohne", "uav", "flock", "ドローン", "无人机", "беспилот")}
               | {"surveillance", "surveil", "vigilancia", "vigilância", "überwachung", "sorveglianza", "слежк", "監視", "监视", "감시", "gözetim", "pengawasan", "مراقبة", "निगरानी", "police drone", "drone as first responder", "flock safety"})
 
+# "surveillance" in the sense of disease, markets, food, weather or sport: not this wire's subject
+NOISE = ["sanitaria", "epidemiol", "epidémiol", "disease surveillance", "health surveillance", "dengue", "influenza", "gripe", "vacun", "vaccin", "market surveillance",
+         "vigilancia de la salud", "vigilância sanit", "vigilância em saúde", "sorveglianza sanitaria", "sous surveillance médicale", "météo", "weather", "volcan", "glucose",
+         "pharmacovigil", "farmacovigil", "wildfire", "incendi", "seguridad privada", "vigilante de seguridad", "blood pressure", "cancer", "covid", "bird flu", "avian", "aviar"]
+
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
@@ -65,14 +70,16 @@ def read_feed(name, url, lang, gate):
             continue
         text = title + " " + clean(e.get("summary"))[:400]
         low = " " + text.lower() + " "
-        if gate and not any(g in low for g in GATE):
+        if not any(g in low for g in GATE) or any(x in low for x in NOISE):
             continue
         src = name
         if not gate:  # Google News: publisher is in <source> and at the end of the title
             s = e.get("source") or {}
             src = clean(s.get("title") if hasattr(s, "get") else "") or name
             if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
-        tp = topics(text) or ["Other"]
+        tp = topics(text)
+        if not tp or tp == ["Law and courts"]:
+            continue   # names no surveillance technology: leave it out
         out.append({"title": title[:240], "link": link, "date": dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": src[:80], "lang": lang.split("-")[0], "topics": tp})
         if len(out) >= PER_SOURCE: break
     print("  %3d  %s" % (len(out), name))
