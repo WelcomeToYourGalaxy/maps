@@ -1,0 +1,63 @@
+name: protected-land EJAtlas cases
+
+# The "Conflicts recorded inside and beside protected areas (EJAtlas)" row of
+# invasion-of-nonhumans.html. Once a week this reads every case on the
+# Global Environmental Justice Atlas's public map and tests the new or moved
+# ones (every case when Protected Planet has published a new monthly release)
+# against the World Database on Protected Areas: inside an area, or within
+# 1 km of one. It writes pa-laws/ejatlas_pa.json (which cases, and which
+# areas) and pa-laws/ejatlas_state.json (where each case stood when tested).
+# The map reads the cases themselves from EJAtlas live. No person or AI.
+# pa-laws-src/ejatlas_weekly.py says how.
+
+on:
+  schedule:
+    - cron: "17 8 * * 4"        # Thursdays
+  workflow_dispatch:
+  push:
+    paths:
+      - "pa-laws-src/ejatlas_weekly.py"
+      - ".github/workflows/pa-ejatlas.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pa-ejatlas
+  cancel-in-progress: false
+
+jobs:
+  ejatlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: libraries
+        run: python3 -m pip install -q geopandas pyogrio "shapely>=2" pyproj pandas pyarrow
+      - name: test the cases against the protected areas
+        run: python3 pa-laws-src/ejatlas_weekly.py pa-laws
+      - name: commit the results
+        run: |
+          git config user.name  "pa-laws-bot"
+          git config user.email "pa-laws-bot@users.noreply.github.com"
+          # Set aside, move to whatever main is now, put back and push, so a
+          # push made while this job ran cannot collide with it.
+          mkdir -p "$RUNNER_TEMP/out"
+          cp pa-laws/ejatlas_pa.json pa-laws/ejatlas_state.json "$RUNNER_TEMP/out/"
+          pushed=0
+          for try in 1 2 3 4; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp "$RUNNER_TEMP/out/"* pa-laws/
+            git add pa-laws/ejatlas_pa.json pa-laws/ejatlas_state.json
+            if git diff --staged --quiet; then pushed=1; break; fi
+            git commit -m "protected-land EJAtlas cases refreshed $(date -u +%Y-%m-%d)"
+            if git push; then pushed=1; break; fi
+            sleep $((try * 20))
+          done
+          [ "$pushed" = 1 ]
