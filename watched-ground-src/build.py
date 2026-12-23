@@ -3,8 +3,8 @@
 
     python3 watched-ground-src/build.py
 
-The records file is the Watched Ground version 8 record set (48,276 records, 23 datasets) exactly as
-exported from the original page. To add records, extend that file and rebuild.
+records_v8.json.gz is the Watched Ground version 8 record set (48,276 records) exactly as exported from the
+original page. records.json.gz is the same set with non-device records re-placed (placement/place_records.py).
 """
 import base64, gzip, json, random, re, sys, datetime, pathlib
 
@@ -22,14 +22,28 @@ def stars(n=46, seed=7):
         sizes.append("%dpx %dpx" % (rnd.randint(390, 730), rnd.randint(300, 600)))
     return ",".join(parts) + ";background-size:" + ",".join(sizes) + ";background-repeat:repeat"
 
+PLACED = ("Most datasets give a town, county or state, not coordinates. Since version 11 (December 2026) a record is placed, "
+          "in this order: at the street address the source publishes (US Census geocoder, used for 580 Ring partner addresses); "
+          "at the town the source names, or the town in the agency's own name, checked against the county where the source gives one "
+          "(GeoNames town centres, then US Census place points); at the county seat when only a county is known, so a sheriff or county "
+          "program sits in the town the county is run from; at the state capital for statewide records and the national capital for "
+          "national ones; and federal court districts at the city where the district court sits. Earlier versions put county, state "
+          "and national records at the middle of the area, which often fell in forest, desert or open land, and put some agencies in a "
+          "same-name town elsewhere in the state; 4,750 records were moved. Device-level points, such as the leaked ShotSpotter sensors, "
+          "were not touched. One source error was corrected: an EFF Atlas row lists the Cobb County Sheriff in Florida; it is placed in "
+          "Marietta, Georgia. Each popup says which kind of placement a record has. The scripts are in watched-ground-src/placement.")
+
 def main():
-    raw = gzip.decompress((HERE / "records_v8.json.gz").read_bytes())
+    # records.json.gz is records_v8.json.gz with non-device records re-placed by placement/place_records.py
+    raw = gzip.decompress((HERE / "records.json.gz").read_bytes())
     D = json.loads(raw)
     methods = []
     for m in D["methods"]:
         if m["h"].startswith("How the map avoids overlap"):
             continue
         fix = lambda s: s.replace("(your October 2026 download)", "(October 2026 download)").replace("your 2026 Atlas download", "the 2026 Atlas download").replace("your October 2026 download", "the October 2026 download")
+        if m["h"] == "How places were located":
+            m = {"h": m["h"], "p": PLACED}
         methods.append({"h": fix(m["h"]), "p": fix(m["p"])})
     nopos = [r for r in D["records"] if not isinstance(r[4], (int, float)) or not isinstance(r[5], (int, float)) or abs(r[4]) > 90 or abs(r[5]) > 180 or (r[4] == 0 and r[5] == 0)]
     methods.insert(0, {"h": "Records with no map position", "p": "%d records have no usable coordinates in their source, %d of them sensors in the leaked ShotSpotter list (blank or 0,0 in the leak). They are counted and searchable but not drawn. One ShotSpotter point with a flipped longitude is drawn where the leak puts it." % (len(nopos), sum(1 for r in nopos if D["dict"][r[0]] == "acoustic"))})
