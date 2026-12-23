@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watched Ground</title>
+<meta name="description" content="A world map of documented police and government surveillance, a sourced rundown of the newest surveillance technology, and a live news wire.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cinzel:wght@500;600&display=swap">
+<style>
+:root{--bg:#0c1012;--card:rgba(14,18,20,.94);--line:#2c3640;--line2:rgba(255,255,255,.07);--ink:#e6e4de;--mute:#9aa4a6;--accent:#4f6f8f;--accent-hi:#a9c4dc;--head:#f0ece4;--legH:200px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 'Marcellus',Georgia,serif;overflow:hidden}
+#map{position:absolute;inset:0;background-color:#05070c;background-image:/*STARS*/}
+body.lightbase #map{background-color:#e9e7e0;background-image:none}
+body.lightbase{--line2:rgba(0,0,0,.08);--ink:#1d2426;--mute:#5d6a6c;--head:#131a1c}
+.card{position:absolute;z-index:800;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+body.lightbase .card{box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.scroll{scrollbar-width:thin;scrollbar-color:rgba(140,150,155,.4) transparent}
+.scroll::-webkit-scrollbar{width:8px}.scroll::-webkit-scrollbar-thumb{background:rgba(140,150,155,.35);border-radius:4px}
+a{color:var(--accent-hi)}
+button{font:inherit;color:inherit}
+
+#key{top:12px;left:12px;width:344px;max-height:calc(100% - 24px);overflow:auto;padding:14px 16px;box-sizing:border-box}
+#key h1{font:600 20px/1.15 'Cinzel','Marcellus',serif;margin:0 0 5px;letter-spacing:.5px;color:var(--head)}
+#key .lede{color:var(--mute);margin:0 0 4px;font-size:12.6px}
+#key.min .body,#key.min .lede{display:none}
+.tog{float:right;cursor:pointer;font-size:12px;background:none;border:1px solid var(--line);border-radius:4px;padding:1px 8px}
+.tog:hover{border-color:var(--accent-hi)}
+.psec{margin:15px 0 4px;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-hi)}
+.psec .mini{float:right;letter-spacing:.3px;text-transform:none;font-size:11px;cursor:pointer;border-bottom:1px dotted var(--accent-hi)}
+.psec .mini+.mini{margin-right:10px}
+.row{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line2);font-size:12.9px;cursor:pointer;user-select:none}
+.row:hover{color:var(--head)}.row.off{opacity:.38}
+.row .n{margin-left:auto;color:var(--mute);font-size:11.4px;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.35)}
+.sw.ring{background:transparent!important;border:2px solid var(--head);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 6px var(--head)}
+.sw.sq{border-radius:2px}
+body.lightbase .sw{border-color:rgba(0,0,0,.3)}
+input.inp{background:rgba(127,140,145,.12);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 8px;font:inherit;font-size:12.6px;box-sizing:border-box;width:100%}
+input.inp:focus{outline:none;border-color:var(--accent-hi)}
+.btn{background:rgba(127,140,145,.12);border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:12.2px;cursor:pointer}
+.btn:hover{border-color:var(--accent-hi);color:var(--head)}
+#flist{max-height:230px;overflow:auto;margin-top:5px}
+.fi{padding:5px 3px;border-top:1px solid var(--line2);font-size:12.6px;cursor:pointer;display:flex;gap:7px;align-items:flex-start}
+.fi:hover{background:rgba(157,189,192,.1)}
+.fi .fm{color:var(--mute);font-size:11px;display:block}
+.fi .sw{margin-top:4px}
+.hint{font-size:11px;color:var(--mute);line-height:1.45;margin:4px 0 0}
+
+#rcol{position:absolute;z-index:800;top:12px;right:12px;width:320px;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:flex-end}
+#rcol>*{pointer-events:auto;position:relative;box-sizing:border-box}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btnrow .card{position:relative;padding:7px 12px;cursor:pointer;letter-spacing:.2px;font-size:12.8px}
+.btnrow .card:hover{border-color:var(--accent-hi);color:var(--head)}
+#tr{padding:11px 14px;width:100%}
+#tr.min .body{display:none}
+.bases{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12.6px;margin:4px 0 2px}
+.bases label{cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+
+#legBox{right:12px;bottom:12px;width:320px;max-height:var(--legH);display:flex;flex-direction:column;box-sizing:border-box}
+#legBox .bh{display:flex;align-items:center;padding:9px 14px 4px}
+#legBox .bh .psec{margin:0;flex:1}
+#legBody{overflow:auto;padding:0 14px 12px;font-size:12px}
+#legBox.min #legBody{display:none}
+.lgrow{display:flex;align-items:center;gap:7px;padding:2px 0}
+#worldBtn,#flatBtn{position:absolute;z-index:800;right:12px;padding:6px 11px}
+#worldBtn{bottom:calc(var(--legH) + 56px)}#flatBtn{bottom:calc(var(--legH) + 22px)}
+.maplibregl-ctrl-bottom-left{z-index:810;left:356px}
+.maplibregl-ctrl-group{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+.maplibregl-ctrl-group button+button{border-top:1px solid var(--line2)!important}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.85)}
+body.lightbase .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:none}
+.maplibregl-ctrl-bottom-right{right:340px}
+
+#det{display:none;position:fixed;z-index:950;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 32px));max-height:min(84vh,860px);overflow:auto;padding:16px 22px 20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.72)}
+#det.open{display:block}
+#detGrip{position:sticky;top:-16px;margin:-16px -22px 4px;height:18px;cursor:grab;display:flex;justify-content:center;align-items:center;background:var(--card);z-index:3;touch-action:none}
+#detGrip::after{content:"";width:42px;height:4px;border-radius:2px;background:rgba(140,150,155,.4)}
+.xbtn{position:absolute;z-index:4;top:5px;right:9px;background:none;border:0;color:var(--mute);font-size:21px;cursor:pointer;line-height:1}
+.xbtn:hover{color:var(--head)}
+.hp-k{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-hi);padding-right:22px}
+.hp h3{margin:3px 0 7px;font:600 20px/1.22 'Cinzel','Marcellus',serif;color:var(--head);border-bottom:1px solid var(--line);padding:0 18px 8px 0}
+.hp-h{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-hi);margin:14px 0 4px}
+.hp p{margin:0 0 8px;font-size:13.3px;line-height:1.62}
+table.kv{border-collapse:collapse;font-size:12.8px;width:100%;margin:2px 0 4px}
+table.kv th{text-align:left;color:var(--mute);font-weight:400;vertical-align:top;padding:3px 12px 3px 0;width:34%}
+table.kv td{padding:3px 0;vertical-align:top}
+.caveat{font-size:12px;color:var(--mute);line-height:1.5;margin:6px 0 0;border-left:2px solid var(--line);padding-left:9px}
+.multi .fi{font-size:13px}
+
+#info{display:none;position:fixed;z-index:960;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100% - 28px));height:min(88vh,940px);overflow:auto;padding:20px 28px 26px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.72)}
+#info.open{display:block}
+#info h2{font:600 23px/1.2 'Cinzel','Marcellus',serif;color:var(--head);margin:0 0 2px;padding-right:30px}
+#info .sub{color:var(--mute);font-size:13.4px;margin:0 0 12px}
+#info h3{font:600 15px/1.3 'Cinzel','Marcellus',serif;color:var(--head);margin:22px 0 6px;letter-spacing:.3px}
+#info p,#info li{font-size:14px;line-height:1.68}
+#info p{margin:0 0 11px}
+#info ul{padding-left:20px;margin:6px 0 12px}#info li{margin-bottom:7px}
+#info .xbtn{position:sticky;float:right;top:0;margin:-8px -14px 0 0;font-size:26px}
+sup.rf{font-size:10px;line-height:0;margin-left:1px}sup.rf a{text-decoration:none;padding:0 1px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;position:sticky;top:-20px;background:var(--card);padding:8px 0;z-index:2}
+.tabs .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.catblk{margin:18px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.catblk .fh{font:600 14.5px/1.3 'Cinzel','Marcellus',serif;color:var(--head);margin-bottom:4px}
+.mech{margin:4px 0 0;border-left:3px solid var(--accent);border-radius:0 4px 4px 0;background:rgba(157,189,192,.05)}
+body.lightbase .mech{background:rgba(63,100,112,.055)}
+.mhead{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:none;border:0;font-size:14px;line-height:1.38;padding:8px 10px;cursor:pointer}
+.mhead:hover{color:var(--head)}
+.mcar{flex:none;color:var(--accent-hi);transition:transform .15s;font-size:15px;line-height:1.2}
+.mech.open .mcar{transform:rotate(90deg)}
+.mhead .mn{flex:1}.mhead .my{color:var(--mute);font-size:11.6px;display:block}
+.tag{flex:none;font-size:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--line);border-radius:10px;padding:1px 8px;color:var(--accent-hi);white-space:nowrap;margin-top:2px}
+.tag.s-use{color:var(--head);border-color:var(--accent-hi)}
+.mbody{display:none;padding:0 12px 11px 26px}
+.mech.open .mbody{display:block}
+.mbody p{font-size:13.6px!important;margin:0 0 8px!important}
+.lim{padding:8px 10px;background:rgba(157,189,192,.09);border-radius:4px;font-size:13.2px;line-height:1.6;margin:0 0 8px}
+.lim b{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-hi);margin-bottom:3px;font-weight:400}
+.srcs{font-size:12px;line-height:1.5;color:var(--mute);margin:0;padding-left:16px}.srcs li{font-size:12px!important;margin:0 0 2px!important;line-height:1.5!important}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.num{border:1px solid var(--line);border-radius:5px;padding:10px 12px;background:rgba(157,189,192,.045)}
+.num b{display:block;font:600 22px/1.15 'Cinzel','Marcellus',serif;color:var(--head);font-variant-numeric:tabular-nums}
+.num span{font-size:12.6px;line-height:1.5;display:block;margin-top:4px}
+.wi{padding:8px 0;border-top:1px solid var(--line2)}
+.wi a{font-size:14px;text-decoration:none;color:var(--ink)}.wi a:hover{color:var(--head);text-decoration:underline}
+.wi .wm{font-size:11.6px;color:var(--mute);display:block;margin-top:1px}
+#ttip{position:fixed;z-index:1200;display:none;padding:6px 9px;font-size:12.4px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:none;max-width:300px}
+#ttip small{color:var(--mute);display:block}
+#load{position:fixed;z-index:1300;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;font-size:13px}
+@media (max-width:760px){
+ #key{width:calc(100% - 24px);max-height:46%}
+ #rcol{top:auto;bottom:12px;left:12px;right:12px;width:auto;align-items:stretch}
+ #tr,#legBox,#flatBtn,#worldBtn{display:none}
+ .btnrow{justify-content:flex-start}
+ .maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{display:none}
+}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="key" class="card scroll">
+  <button id="toggleKey" class="tog" type="button" title="Collapse">&minus;</button>
+  <h1>Watched Ground</h1>
+  <p class="lede">Where police and governments are documented to be watching, what the newest surveillance technology can do, and which claims about it hold up.</p>
+  <div class="body" id="keyBody"></div>
+</div>
+
+<div id="rcol">
+  <div class="btnrow">
+    <div class="card" role="button" tabindex="0" data-open="front">The Frontline</div>
+    <div class="card" role="button" tabindex="0" data-open="story">Read the Writeup</div>
+    <div class="card" role="button" tabindex="0" data-open="nums">The Numbers</div>
+    <div class="card" role="button" tabindex="0" data-open="wire">Live Wire</div>
+    <div class="card" role="button" tabindex="0" data-open="method">Method and Sources</div>
+  </div>
+  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Collapse">&minus;</button>
+    <div class="psec" style="margin:0">Basemap</div>
+    <div class="body"><div class="bases" id="baseList"></div></div>
+  </div>
+</div>
+<button id="worldBtn" class="btn card" type="button" title="Zoom back out to the whole world">Whole world</button>
+<button id="flatBtn" class="btn card" type="button" title="Switch to a flat map">Flat map</button>
+
+<div id="legBox" class="card"><div class="bh"><span class="psec">On the Map</span><button id="toggleLeg" class="tog" type="button">&minus;</button></div><div id="legBody" class="scroll"></div></div>
+
+<div id="det" class="card scroll hp"><div id="detGrip" title="Drag to move"></div><button id="detX" class="xbtn" type="button" title="Close">&times;</button><div id="detBody"></div></div>
+<div id="info" class="card scroll"><button id="infoX" class="xbtn" type="button" title="Close">&times;</button><div id="infoBody"></div></div>
+<div id="ttip"></div>
+<div id="load" class="card">Unpacking the records&hellip;</div>
+
+<script type="text/plain" id="wg-data">/*DATA_B64*/</script>
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+/*BASEMAPS_JS*/
+</script>
+<script>
+(function(){
+"use strict";
+var C=/*CONTENT_JSON*/;
+var WIRE_URLS=["watched_ground_wire.json","https://welcometoyourgalaxy.github.io/maps/watched_ground_wire.json"];
+var OVERPASS=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+
+/* ---------- vocabulary ---------- */
+var LAYERS=[
+ ["covert","Hidden police cameras"],
+ ["registry","Private cameras registered with or shared to police"],
+ ["network","Police camera networks and crime centers"],
+ ["alpr","Licence-plate reader cameras"],
+ ["drone","Police drones and aircraft"],
+ ["bodycam","Body-worn cameras"],
+ ["face","Face recognition"],
+ ["acoustic","Gunshot-detection microphones (ShotSpotter)"],
+ ["procurement","Purchases and spending"],
+ ["stats","Official covert-surveillance counts"],
+ ["other","Other surveillance technology"]];
+var LNAME={};LAYERS.forEach(function(l){LNAME[l[0]]=l[1]});
+var ACCESS=[["live","Police can watch live"],["on-request","Police get footage on request"],["unknown","Not stated"],["n/a","Not a camera feed"]];
+var ANAME={};ACCESS.forEach(function(a){ANAME[a[0]]=a[1]});
+var PRECNOTE={point:"Mapped at the device's own published location.",zip:"Placed in its ZIP code, not at the device.",city:"Placed at the town or city, not at the device.",county:"Placed in its county, not at the device.",region:"Placed in its region, not at the device.",state:"Placed in its state or province, not at the device.",national:"A national record, placed inside the country.","":"Location precision not recorded."};
+
+/* ---------- palettes: one family per basemap, markers matched to it ---------- */
+var BASEPAL={
+ outlines:{ui:["#4f6f8f","#a9c4dc","#0c1012"],card:"rgba(14,18,20,.94)",edge:"#2c3640",halo:"#0a0d10",ring:"#f0ece4",
+  c:{covert:"#d08a9a",registry:"#a98fc9",network:"#7ea3cc",alpr:"#5faaa1",drone:"#a7bd93",bodycam:"#b9b1a4",face:"#b56f93",acoustic:"#8fa07a",procurement:"#8d9aa8",stats:"#aaa6cf",other:"#b9928b",osm:"#9ccbd2",osma:"#5fb7ae"}},
+ satellite:{ui:["#4f7a52","#b3d39a","#0a120c"],card:"rgba(10,18,12,.94)",edge:"#2a3d2c",halo:"#050a06",ring:"#eef3e6",
+  c:{covert:"#e3a3b3",registry:"#bda6dc",network:"#9dbde3",alpr:"#86cfd3",drone:"#d3dfc3",bodycam:"#cfc8bb",face:"#cf8fb0",acoustic:"#bcc8a8",procurement:"#a9b6c3",stats:"#c3c0e3",other:"#d3b0a9",osm:"#b3dbe0",osma:"#7fd0c9"}},
+ night:{ui:["#326c9f","#95c6e4","#06101c"],card:"rgba(8,16,26,.94)",edge:"#1d3147",halo:"#030912",ring:"#e6eef5",
+  c:{covert:"#dc97a8",registry:"#b89fd6",network:"#bccbe6",alpr:"#7fd0c0",drone:"#b3c9a0",bodycam:"#cdbfae",face:"#c27ba0",acoustic:"#9db08a",procurement:"#a3adb8",stats:"#cbc6e8",other:"#c9a199",osm:"#a9d6dc",osma:"#6fc7b8"}},
+ hell:{ui:["#8e3a3e","#e8aaa4","#14080a"],card:"rgba(22,9,11,.94)",edge:"#4a2226",halo:"#0c0405",ring:"#f2dcd6",
+  c:{covert:"#ecccd4",registry:"#b9a6dc",network:"#8fb4dc",alpr:"#6fc0b6",drone:"#b6cca3",bodycam:"#d6d0c6",face:"#d0abd8",acoustic:"#a3b490",procurement:"#a6b3c0",stats:"#bdbbe0",other:"#d3c7bd",osm:"#a6d3da",osma:"#63bdb2"}},
+ atlas:{ui:["#3f6b45","#2f5236","#0c140e"],card:"rgba(248,246,241,.95)",edge:"#c7ccc9",light:true,halo:"#ffffff",ring:"#1a2616",
+  c:{covert:"#9a3f5a",registry:"#5f4690",network:"#2f5f8f",alpr:"#1f6f68",drone:"#4f6b3a",bodycam:"#6b6257",face:"#7a2f5c",acoustic:"#5d6b3f",procurement:"#4a5663",stats:"#4f4a86",other:"#7a4f47",osm:"#2b6a78",osma:"#17574f"}}
+};
+var P=BASEPAL.satellite;
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return n==null||n===""?"":Number(n).toLocaleString("en-US")}
+function $(id){return document.getElementById(id)}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}}
+function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:""}
+var refN={},refList=[];
+function refNum(id){if(!refN[id]){refList.push(id);refN[id]=refList.length}return refN[id]}
+function withRefs(t){return esc(t).replace(/\{(\w+)\}/g,function(_,id){var s=C.sources[id];if(!s)return "";return "<sup class='rf'><a href='"+esc(s[1])+"' target='_blank' rel='noopener' title='"+esc(s[0])+"'>"+refNum(id)+"</a></sup>"})}
+function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.sources[id];return s?"<li><a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a></li>":""}).join("")+"</ul>"}
+
+/* ---------- records ---------- */
+// R: [layer, name, place, country, lat, lon, precision, access, cameras, metric, value, year, summary, source_title, source_url, url2, dataset, tech]
+var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
+var REC=[],POS=[],COUNT={},ACOUNT={};
+var S={layers:{},access:{},front:true,osm:false,q:"",hits:null};
+LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
+
+function unpack(id){
+  var s=$(id).textContent.replace(/\s+/g,""),bin=atob(s),u=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  var st=new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(st).text();
+}
+function prepare(D){
+  var di=D.dict,idx=[L_,PREC,ACC,DS,CTRY,TECH];
+  REC=D.records.map(function(r){var o=r.slice();idx.forEach(function(i){o[i]=di[r[i]]});return o});
+  // Records that share one published coordinate (a whole city's entries, for instance) are fanned out
+  // in a spiral around it so each can be seen and clicked. Device-level points are never moved.
+  var seen={},GA=2.399963229728653;
+  REC.forEach(function(r,i){
+    COUNT[r[L_]]=(COUNT[r[L_]]||0)+1;ACOUNT[r[ACC]]=(ACOUNT[r[ACC]]||0)+1;
+    var la=r[LAT],lo=r[LON];
+    if(typeof la!=="number"||typeof lo!=="number"||la<-90||la>90||lo<-180||lo>180||(la===0&&lo===0)){POS[i]=null;return}
+    if(r[PREC]==="point"){POS[i]=[lo,la];return}
+    var k=la.toFixed(4)+","+lo.toFixed(4),n=seen[k]||0;seen[k]=n+1;
+    if(!n){POS[i]=[lo,la];return}
+    var wide=(r[PREC]==="national"||r[PREC]==="state"||r[PREC]==="region"),rad=(wide?0.03:0.0038)*Math.sqrt(n),a=n*GA;
+    POS[i]=[lo+rad*Math.cos(a)/Math.max(.25,Math.cos(la*Math.PI/180)),Math.max(-85,Math.min(85,la+rad*Math.sin(a)))];
+  });
+}
+function recGeo(){
+  var f=[];
+  for(var i=0;i<REC.length;i++){if(!POS[i])continue;var r=REC[i];
+    f.push({type:"Feature",id:i,properties:{i:i,l:r[L_],a:r[ACC]},geometry:{type:"Point",coordinates:POS[i]}})}
+  return {type:"FeatureCollection",features:f};
+}
+function frontGeo(){
+  return {type:"FeatureCollection",features:C.front.filter(function(e){return e[6]!=null}).map(function(e){
+    return {type:"Feature",properties:{k:e[0]},geometry:{type:"Point",coordinates:[e[7],e[6]]}}})};
+}
+
+/* ---------- map ---------- */
+var map=null,ready=false,proj="globe";
+var BM=CulpritsBasemaps.create("map",{initial:"satellite",projection:"globe",center:[-40,28],zoom:1.7,
+  onApply:function(k){
+    P=BASEPAL[k]||BASEPAL.outlines;
+    var rs=document.documentElement.style;
+    rs.setProperty("--accent",P.ui[0]);rs.setProperty("--accent-hi",P.ui[1]);rs.setProperty("--bg",P.ui[2]);rs.setProperty("--card",P.card);rs.setProperty("--line",P.edge);
+    document.body.classList.toggle("lightbase",!!P.light);
+    if(ready){paint();drawKey();drawLeg();drawBase()}
+  },
+  onReady:function(){boot()}});
+map=window.watchedMap=BM.maplibre;
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");
+
+function colorExpr(){var e=["match",["get","l"]];LAYERS.forEach(function(l){e.push(l[0],P.c[l[0]])});e.push("#999999");return e}
+function paint(){
+  if(!map.getLayer("rec-dot"))return;
+  map.setPaintProperty("rec-dot","circle-color",colorExpr());
+  map.setPaintProperty("rec-dot","circle-stroke-color",P.halo);
+  map.setPaintProperty("front-ring","circle-stroke-color",P.ring);
+  map.setPaintProperty("front-dot","circle-color",P.ring);
+  map.setPaintProperty("front-halo","circle-color",P.halo);
+  map.setPaintProperty("osm-dot","circle-color",["case",["==",["get","t"],"ALPR"],P.c.osma,P.c.osm]);
+  map.setPaintProperty("osm-dot","circle-stroke-color",P.halo);
+}
+function recFilter(){
+  var ls=LAYERS.map(function(l){return l[0]}).filter(function(k){return S.layers[k]});
+  var as=ACCESS.map(function(a){return a[0]}).filter(function(k){return S.access[k]});
+  var f=["all",["in",["get","l"],["literal",ls]],["in",["get","a"],["literal",as]]];
+  if(S.hits&&S.hits.length<=30000)f.push(["in",["get","i"],["literal",S.hits]]);
+  return f;
+}
+function applyFilter(){
+  if(!ready)return;
+  map.setFilter("rec-dot",recFilter());
+  ["front-halo","front-ring","front-dot"].forEach(function(id){map.setLayoutProperty(id,"visibility",S.front?"visible":"none")});
+  map.setLayoutProperty("osm-dot","visibility",S.osm?"visible":"none");
+}
+function boot(){
+  unpack("wg-data").then(function(t){
+    prepare(JSON.parse(t));
+    map.addSource("wg-rec",{type:"geojson",data:recGeo()});
+    map.addSource("wg-osm",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+    map.addSource("wg-front",{type:"geojson",data:frontGeo()});
+    map.addLayer({id:"rec-dot",type:"circle",source:"wg-rec",paint:{
+      "circle-radius":["interpolate",["linear"],["zoom"],0,1,3,1.5,6,2.1,9,2.6,12,4,15,6.5],
+      "circle-color":colorExpr(),"circle-opacity":["interpolate",["linear"],["zoom"],0,.78,8,.92],
+      "circle-stroke-width":["interpolate",["linear"],["zoom"],0,0,5,.4,10,.9],"circle-stroke-color":P.halo,"circle-stroke-opacity":.7}});
+    map.addLayer({id:"osm-dot",type:"circle",source:"wg-osm",layout:{visibility:"none"},paint:{
+      "circle-radius":["interpolate",["linear"],["zoom"],10,2.6,14,4.4,16,6],"circle-color":P.c.osm,"circle-opacity":.95,"circle-stroke-width":1,"circle-stroke-color":P.halo}});
+    map.addLayer({id:"front-halo",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,7,6,10],"circle-color":P.halo,"circle-opacity":.45}});
+    map.addLayer({id:"front-ring",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,6,6,9],"circle-color":"rgba(0,0,0,0)","circle-stroke-width":1.4,"circle-stroke-color":P.ring}});
+    map.addLayer({id:"front-dot",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,2.2,6,3.2],"circle-color":P.ring}});
+    ready=true;$("load").style.display="none";
+    applyFilter();drawKey();drawLeg();drawBase();hook();
+  }).catch(function(e){$("load").textContent="The records could not be unpacked in this browser ("+e.message+"). The technology rundown, writeup and wire still work."; drawKey();drawBase()});
+}
+
+/* ---------- pointer ---------- */
+var tt=$("ttip");
+function tip(e,html){tt.innerHTML=html;tt.style.display="block";var x=e.originalEvent.clientX+14,y=e.originalEvent.clientY+12;tt.style.left=Math.min(innerWidth-310,x)+"px";tt.style.top=Math.min(innerHeight-70,y)+"px"}
+function hook(){
+  map.on("mousemove",function(e){
+    var fs=map.queryRenderedFeatures(e.point,{layers:["front-ring","front-halo","rec-dot","osm-dot"]});
+    if(!fs.length){tt.style.display="none";map.getCanvas().style.cursor="";return}
+    map.getCanvas().style.cursor="pointer";var f=fs[0];
+    if(f.layer.id.indexOf("front")===0){var en=frontById(f.properties.k);tip(e,"<small>Frontline technology</small>"+esc(en[4]))}
+    else if(f.layer.id==="osm-dot"){tip(e,"<small>OpenStreetMap, live</small>"+esc(osmTitle(f.properties)))}
+    else{var r=REC[f.properties.i],more=fs.filter(function(x){return x.layer.id==="rec-dot"}).length-1;
+      tip(e,"<small>"+esc(LNAME[r[L_]]||r[L_])+"</small>"+esc(r[NAME])+(more>0?"<small>and "+more+" more here</small>":""))}
+  });
+  map.on("mouseout",function(){tt.style.display="none"});
+  map.on("click",function(e){
+    var box=[[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]];
+    var fr=map.queryRenderedFeatures(box,{layers:["front-ring","front-halo"]});
+    if(fr.length){openFront(fr[0].properties.k);return}
+    var os=map.queryRenderedFeatures(box,{layers:["osm-dot"]});
+    var fs=map.queryRenderedFeatures(box,{layers:["rec-dot"]}),ids=[],seen={};
+    fs.forEach(function(f){var i=f.properties.i;if(!seen[i]){seen[i]=1;ids.push(i)}});
+    if(!ids.length&&os.length){showOsm(os[0].properties);return}
+    if(ids.length===1)showRec(ids[0]);else if(ids.length>1)showMany(ids);
+  });
+  var mt=null;map.on("moveend",function(){clearTimeout(mt);mt=setTimeout(osmLoad,500)});
+}
+
+/* ---------- detail panel ---------- */
+function openDet(html){$("detBody").innerHTML=html;var d=$("det");d.classList.add("open");d.scrollTop=0}
+function showRec(i){
+  var r=REC[i],h="<div class='hp-k'>"+esc(LNAME[r[L_]]||r[L_])+"</div><h3>"+esc(r[NAME])+"</h3>";
+  h+="<table class='kv'>";
+  function row(k,v){if(v!==""&&v!=null)h+="<tr><th>"+k+"</th><td>"+v+"</td></tr>"}
+  row("Place",esc([r[PLACE],r[CTRY]].filter(Boolean).join(", ")));
+  row("Technology",esc(r[TECH]));
+  row("Police access",esc(ANAME[r[ACC]]||r[ACC]));
+  if(r[CAMS]!=null&&r[CAMS]!=="")row("Cameras or devices",fmt(r[CAMS]));
+  if(r[VAL]!=null&&r[VAL]!=="")row(esc(r[METRIC]||"Figure"),fmt(r[VAL]));else row("Detail",esc(r[METRIC]));
+  row("Year",esc(r[YEAR]));
+  h+="</table>";
+  if(r[SUM])h+="<div class='hp-h'>What the source says</div><p>"+esc(r[SUM])+"</p>";
+  h+="<div class='hp-h'>Source</div><ul class='srcs'>";
+  var u1=safeUrl(r[SURL]),u2=safeUrl(r[URL2]);
+  if(u1)h+="<li><a href='"+esc(u1)+"' target='_blank' rel='noopener'>"+esc(r[STITLE]||host(u1))+"</a></li>";else if(r[STITLE])h+="<li>"+esc(r[STITLE])+"</li>";
+  if(u2)h+="<li><a href='"+esc(u2)+"' target='_blank' rel='noopener'>"+esc(host(u2))+"</a></li>";
+  h+="<li>Dataset: "+esc(r[DS])+"</li></ul>";
+  h+="<p class='caveat'>"+esc(PRECNOTE[r[PREC]]||"")+(POS[i]&&r[PREC]!=="point"&&(POS[i][0]!==r[LON]||POS[i][1]!==r[LAT])?" Records sharing that spot are fanned out around it so each can be opened.":"")+"</p>";
+  h+="<p style='margin-top:10px'><button class='btn' type='button' id='zoomRec'>Zoom to it</button></p>";
+  openDet(h);
+  var z=$("zoomRec");if(z)z.onclick=function(){if(POS[i])map.flyTo({center:POS[i],zoom:Math.max(map.getZoom(),r[PREC]==="point"?14:10),duration:1100})};
+}
+function recRow(i){var r=REC[i];return "<div class='fi' data-i='"+i+"'><span class='sw' style='background:"+P.c[r[L_]]+"'></span><span>"+esc(r[NAME])+"<span class='fm'>"+esc([r[PLACE],r[CTRY]].filter(Boolean).join(", "))+(r[YEAR]?" · "+esc(r[YEAR]):"")+"</span></span></div>"}
+function bindRows(el){Array.prototype.forEach.call(el.querySelectorAll(".fi[data-i]"),function(n){n.onclick=function(){showRec(+n.getAttribute("data-i"))}})}
+function showMany(ids){
+  var h="<div class='hp-k'>"+ids.length+" records at this spot</div><h3>Choose one</h3><div class='multi'>"+ids.slice(0,200).map(recRow).join("")+"</div>";
+  if(ids.length>200)h+="<p class='caveat'>Showing the first 200. Zoom in to separate the rest.</p>";
+  openDet(h);bindRows($("detBody"));
+}
+function frontById(k){for(var i=0;i<C.front.length;i++)if(C.front[i][0]===k)return C.front[i];return null}
+function frontHtml(e,inPanel){
+  var h="<p>"+esc(e[8])+"</p>";
+  if(e[9])h+="<div class='lim'><b>Limits and status</b>"+esc(e[9])+"</div>";
+  h+=srcList(e[10]);
+  if(inPanel&&e[6]!=null)h+="<p style='margin-top:9px!important'><button class='btn' type='button' data-fly='"+e[0]+"'>Show on the map</button></p>";
+  return h;
+}
+function openFront(k){
+  var e=frontById(k);if(!e)return;
+  openDet("<div class='hp-k'>Frontline technology · "+esc(C.status[e[2]])+"</div><h3>"+esc(e[4])+"</h3><table class='kv'><tr><th>Where</th><td>"+esc(e[5])+"</td></tr><tr><th>When</th><td>"+esc(e[3])+"</td></tr></table>"+frontHtml(e,false)+"<p style='margin-top:10px'><button class='btn' type='button' id='allFront'>Open the full rundown</button></p>");
+  $("allFront").onclick=function(){openInfo("front")};
+}
+/* drag the detail panel */
+(function(){
+  var d=$("det"),g=$("detGrip"),dr=false,ox=0,oy=0,sx=0,sy=0;
+  function xy(e){return e.touches?e.touches[0]:e}
+  function start(e){var p=xy(e),r=d.getBoundingClientRect();dr=true;sx=p.clientX;sy=p.clientY;ox=r.left;oy=r.top;d.style.transform="none";d.style.left=ox+"px";d.style.top=oy+"px";e.preventDefault()}
+  function move(e){if(!dr)return;var p=xy(e);d.style.left=Math.max(4,Math.min(innerWidth-80,ox+p.clientX-sx))+"px";d.style.top=Math.max(4,Math.min(innerHeight-60,oy+p.clientY-sy))+"px";e.preventDefault()}
+  g.addEventListener("mousedown",start);g.addEventListener("touchstart",start,{passive:false});
+  addEventListener("mousemove",move);addEventListener("touchmove",move,{passive:false});
+  addEventListener("mouseup",function(){dr=false});addEventListener("touchend",function(){dr=false});
+})();
+$("detX").onclick=function(){$("det").classList.remove("open")};
+
+/* ---------- live OpenStreetMap cameras ---------- */
+var osmState="",osmKey="",osmCtl=null;
+function osmTitle(p){return (p.t==="ALPR"?"Licence-plate reader":p.t==="guard"?"Guard post":"Surveillance camera")+(p.op?" · "+p.op:"")}
+function showOsm(p){
+  var h="<div class='hp-k'>Mapped on OpenStreetMap · fetched just now</div><h3>"+esc(osmTitle(p))+"</h3><table class='kv'>";
+  [["Kind",p.t||"camera"],["Watches",p.z],["Operator",p.op],["Maker",p.mk],["Camera type",p.ct],["Mounted on",p.mt]].forEach(function(r){if(r[1])h+="<tr><th>"+r[0]+"</th><td>"+esc(r[1])+"</td></tr>"});
+  h+="</table><ul class='srcs'><li><a href='https://www.openstreetmap.org/node/"+encodeURIComponent(p.id)+"' target='_blank' rel='noopener'>OpenStreetMap node "+esc(p.id)+"</a></li></ul><p class='caveat'>Volunteers add these by hand, so a blank area means nobody has mapped it yet, not that nothing is there. Licence-plate readers shown here are the same entries DeFlock collects.</p>";
+  openDet(h);
+}
+function osmLoad(){
+  if(!S.osm||!ready)return;
+  var z=map.getZoom();
+  if(z<11.5){osmSay("Zoom in to street level to load cameras here.");return}
+  var b=map.getBounds(),bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(function(v){return v.toFixed(4)}).join(",");
+  if(bb===osmKey)return;osmKey=bb;
+  if(osmCtl)osmCtl.abort();osmCtl=new AbortController();
+  osmSay("Asking OpenStreetMap…");
+  var q='[out:json][timeout:25];node["man_made"="surveillance"]('+bb+');out body 5000;';
+  (function attempt(n){
+    fetch(OVERPASS[n]+"?data="+encodeURIComponent(q),{signal:osmCtl.signal}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){
+      var f=(j.elements||[]).map(function(e){var t=e.tags||{};return {type:"Feature",properties:{id:e.id,t:t["surveillance:type"]||"camera",z:t["surveillance:zone"]||t.surveillance||"",op:t.operator||"",mk:t.manufacturer||t.brand||"",ct:t["camera:type"]||"",mt:t["camera:mount"]||""},geometry:{type:"Point",coordinates:[e.lon,e.lat]}}});
+      map.getSource("wg-osm").setData({type:"FeatureCollection",features:f});
+      var al=f.filter(function(x){return x.properties.t==="ALPR"}).length;
+      osmSay(fmt(f.length)+" mapped in this view"+(al?", "+fmt(al)+" of them plate readers":"")+(f.length>=5000?" (first 5,000 shown; zoom in)":"")+".");
+    }).catch(function(e){if(e.name==="AbortError")return;if(n+1<OVERPASS.length)attempt(n+1);else osmSay("OpenStreetMap's query server is busy right now. Move the map a little to try again.")});
+  })(0);
+}
+function osmSay(t){osmState=t;var el=$("osmSay");if(el)el.textContent=t}
+
+/* ---------- key ---------- */
+function drawKey(){
+  var el=$("keyBody"),h="";
+  h+="<div class='psec'>Frontline technology</div>";
+  h+="<div class='row"+(S.front?"":" off")+"' data-f='1'><span class='sw ring'></span><span>Where the newest tools were built, tested or used</span><span class='n'>"+C.front.filter(function(e){return e[6]!=null}).length+"</span></div>";
+  h+="<p class='hint'>"+C.front.length+" technologies with sources, limits and status in <a href='#' data-open='front'>The Frontline</a>.</p>";
+  if(REC.length){
+    h+="<div class='psec'>Documented on the ground <span class='mini' data-all='0'>none</span><span class='mini' data-all='1'>all</span></div>";
+    LAYERS.forEach(function(l){h+="<div class='row"+(S.layers[l[0]]?"":" off")+"' data-l='"+l[0]+"'><span class='sw' style='background:"+P.c[l[0]]+"'></span><span>"+esc(l[1])+"</span><span class='n'>"+fmt(COUNT[l[0]]||0)+"</span></div>"});
+    h+="<div class='psec'>Can police see the feed?</div>";
+    ACCESS.forEach(function(a){h+="<div class='row"+(S.access[a[0]]?"":" off")+"' data-a='"+a[0]+"'><span class='sw sq' style='background:var(--accent-hi)'></span><span>"+esc(a[1])+"</span><span class='n'>"+fmt(ACOUNT[a[0]]||0)+"</span></div>"});
+    h+="<div class='psec'>Street cameras, fetched live</div>";
+    h+="<div class='row"+(S.osm?"":" off")+"' data-o='1'><span class='sw' style='background:"+P.c.osm+"'></span><span>Cameras and plate readers mapped on OpenStreetMap</span></div>";
+    h+="<p class='hint' id='osmSay'>"+esc(osmState||"Off. Turn on and zoom to street level; the page asks OpenStreetMap for what is mapped in view at that moment.")+"</p>";
+    h+="<div class='psec'>Find a place, agency or technology</div><input id='q' class='inp' type='search' placeholder='Try: drone, Chicago, face recognition, Flock' value='"+esc(S.q)+"'><div id='flist' class='scroll'></div>";
+  }
+  el.innerHTML=h;
+  Array.prototype.forEach.call(el.querySelectorAll(".row"),function(n){n.onclick=function(){
+    var d=n.dataset;if(d.l)S.layers[d.l]=!S.layers[d.l];else if(d.a)S.access[d.a]=!S.access[d.a];else if(d.f)S.front=!S.front;else if(d.o){S.osm=!S.osm;osmKey="";if(S.osm)osmLoad();else osmSay("")}
+    applyFilter();drawKey();drawLeg()}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-all]"),function(n){n.onclick=function(){var on=n.dataset.all==="1";LAYERS.forEach(function(l){S.layers[l[0]]=on});applyFilter();drawKey();drawLeg()}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-open]"),function(n){n.onclick=function(e){e.preventDefault();openInfo(n.dataset.open)}});
+  var q=$("q");if(q){var t=null;q.oninput=function(){clearTimeout(t);t=setTimeout(function(){S.q=q.value.trim().toLowerCase();search()},260)};drawHits()}
+}
+function search(){
+  if(!S.q){S.hits=null;applyFilter();drawHits();return}
+  var words=S.q.split(/\s+/),hits=[];
+  for(var i=0;i<REC.length;i++){var r=REC[i],t=(r[NAME]+" "+r[PLACE]+" "+r[CTRY]+" "+r[TECH]+" "+r[METRIC]+" "+(LNAME[r[L_]]||"")+" "+r[SUM]).toLowerCase(),ok=true;
+    for(var w=0;w<words.length;w++)if(t.indexOf(words[w])<0){ok=false;break}
+    if(ok)hits.push(i)}
+  S.hits=hits;applyFilter();drawHits();
+}
+function drawHits(){
+  var el=$("flist");if(!el)return;
+  if(!S.hits){el.innerHTML="";return}
+  var fr=C.front.filter(function(e){return (e[4]+" "+e[5]+" "+e[8]).toLowerCase().indexOf(S.q)>=0});
+  var h="<p class='hint'>"+fmt(S.hits.length)+" record"+(S.hits.length===1?"":"s")+(S.hits.length<=30000?"; the map shows only these":"")+(fr.length?", and "+fr.length+" in The Frontline":"")+".</p>";
+  h+=fr.map(function(e){return "<div class='fi' data-k='"+e[0]+"'><span class='sw ring'></span><span>"+esc(e[4])+"<span class='fm'>Frontline technology</span></span></div>"}).join("");
+  h+=S.hits.slice(0,80).map(recRow).join("");
+  if(S.hits.length>80)h+="<p class='hint'>First 80 listed. Add a word to narrow it.</p>";
+  el.innerHTML=h;bindRows(el);
+  Array.prototype.forEach.call(el.querySelectorAll(".fi[data-k]"),function(n){n.onclick=function(){openFront(n.dataset.k)}});
+}
+function drawLeg(){
+  var h="<div class='lgrow'><span class='sw ring'></span><span>Frontline technology: where it was built, tested or used</span></div>";
+  LAYERS.forEach(function(l){if(S.layers[l[0]]&&COUNT[l[0]])h+="<div class='lgrow'><span class='sw' style='background:"+P.c[l[0]]+"'></span><span>"+esc(l[1])+"</span></div>"});
+  if(S.osm)h+="<div class='lgrow'><span class='sw' style='background:"+P.c.osm+"'></span><span>Camera on OpenStreetMap</span></div><div class='lgrow'><span class='sw' style='background:"+P.c.osma+"'></span><span>Plate reader on OpenStreetMap</span></div>";
+  h+="<p class='hint'>One dot is one record from a named source. Only device-level data, such as the leaked ShotSpotter sensor list, sits at the device. Agency records sit at the town and are fanned out around it. Click any dot for its source.</p>";
+  $("legBody").innerHTML=h;
+  document.documentElement.style.setProperty("--legH",Math.round(Math.min(innerHeight*0.36,270))+"px");
+}
+function drawBase(){
+  var el=$("baseList");
+  el.innerHTML=CulpritsBasemaps.list.map(function(b){return "<label><input type='radio' name='bm' value='"+b[0]+"'"+(BM.current()===b[0]?" checked":"")+"> "+esc(b[1])+"</label>"}).join("");
+  Array.prototype.forEach.call(el.querySelectorAll("input"),function(r){r.onchange=function(){BM.set(r.value)}});
+}
+addEventListener("resize",drawLeg);
+function tog(btn,box){$(btn).onclick=function(){var b=$(box);b.classList.toggle("min");this.innerHTML=b.classList.contains("min")?"+":"&minus;"}}
+tog("toggleKey","key");tog("toggleTr","tr");tog("toggleLeg","legBox");
+$("worldBtn").onclick=function(){map.flyTo({center:[-40,28],zoom:proj==="globe"?1.7:1.2,duration:1200,essential:true})};
+function setProj(p){
+  proj=p;try{map.setProjection({type:p})}catch(e){}
+  try{map.setMinZoom(p==="globe"?0.25:0)}catch(e){}
+  var b=$("flatBtn");b.textContent=p==="globe"?"Flat map":"Globe";b.title=p==="globe"?"Switch to a flat map":"Switch back to the globe";
+}
+$("flatBtn").onclick=function(){setProj(proj==="globe"?"mercator":"globe")};
+
+/* ---------- long panels ---------- */
+var TABS=[["front","The Frontline"],["story","The Writeup"],["nums","The Numbers"],["wire","Live Wire"],["method","Method and Sources"]];
+function tabsHtml(cur){return "<div class='tabs'>"+TABS.map(function(t){return "<button class='btn"+(t[0]===cur?" on":"")+"' type='button' data-open='"+t[0]+"'>"+t[1]+"</button>"}).join("")+"</div>"}
+function openInfo(which){
+  var b=$("infoBody"),h=tabsHtml(which);
+  if(which==="front")h+=frontPanel();else if(which==="story")h+=storyPanel();else if(which==="nums")h+=numsPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
+  b.innerHTML=h;$("info").classList.add("open");$("info").scrollTop=0;$("det").classList.remove("open");
+  Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
+  Array.prototype.forEach.call(b.querySelectorAll(".mhead"),function(n){n.onclick=function(){n.parentNode.classList.toggle("open")}});
+  Array.prototype.forEach.call(b.querySelectorAll("[data-fly]"),function(n){n.onclick=function(){var e=frontById(n.dataset.fly);$("info").classList.remove("open");S.front=true;applyFilter();drawKey();map.flyTo({center:[e[7],e[6]],zoom:Math.max(map.getZoom(),5.5),duration:1400});openFront(e[0])}});
+  var ex=b.querySelector("#expAll");if(ex)ex.onclick=function(){var ms=b.querySelectorAll(".mech"),open=!ms[0].classList.contains("open");Array.prototype.forEach.call(ms,function(m){m.classList.toggle("open",open)});ex.textContent=open?"Close all":"Open all"};
+  if(which==="wire")loadWire();
+}
+$("infoX").onclick=function(){$("info").classList.remove("open")};
+addEventListener("keydown",function(e){if(e.key==="Escape"){$("info").classList.remove("open");$("det").classList.remove("open")}});
+Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
+
+function frontPanel(){
+  var h="<h2>The Frontline</h2><p class='sub'>"+C.front.length+" surveillance technologies, newest first within each group. Each entry says what the tool does, a figure for it, how far along it is, and what limits it. <button class='btn' type='button' id='expAll'>Open all</button></p>";
+  h+="<p class='caveat' style='margin:0 0 6px'>Status tags: <b>In use</b> means documented in real operations. <b>Field tests</b> and <b>Prototype</b> have been shown working outside or inside a lab but not put into routine use. <b>Lab result</b> is a published experiment. <b>Company claim</b> has not been independently tested. <b>Claim checked</b> is a widely repeated claim compared with its sources.</p>";
+  C.cats.forEach(function(c){
+    var es=C.front.filter(function(e){return e[1]===c[0]});if(!es.length)return;
+    h+="<div class='catblk'><div class='fh'>"+esc(c[1])+"</div>";
+    es.forEach(function(e){
+      h+="<div class='mech'><button class='mhead' type='button'><span class='mcar'>&rsaquo;</span><span class='mn'>"+esc(e[4])+"<span class='my'>"+esc([e[3],e[5]].filter(Boolean).join(" · "))+"</span></span><span class='tag s-"+e[2]+"'>"+esc(C.status[e[2]])+"</span></button><div class='mbody'>"+frontHtml(e,true)+"</div></div>";
+    });
+    h+="</div>";
+  });
+  return h;
+}
+function storyPanel(){
+  refN={};refList=[];
+  var h="<h2>"+esc(C.wtitle)+"</h2><p class='sub'>"+esc(C.wsub)+"</p>";
+  C.writeup.forEach(function(b){
+    if(b[0]==="h")h+="<h3>"+esc(b[1])+"</h3>";else if(b[0]==="p")h+="<p>"+withRefs(b[1])+"</p>";else h+="<ul>"+b[1].map(function(x){return "<li>"+withRefs(x)+"</li>"}).join("")+"</ul>";
+  });
+  h+="<h3>Sources</h3><ol class='srcs' style='padding-left:22px'>"+refList.map(function(id){var s=C.sources[id];return "<li><a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a></li>"}).join("")+"</ol>";
+  return h;
+}
+function numsPanel(){
+  var h="<h2>The Numbers</h2><p class='sub'>Each figure links to where it was published.</p><div class='numgrid'>";
+  C.numbers.forEach(function(n){h+="<div class='num'><b>"+esc(n[0])+"</b><span>"+esc(n[1])+"</span>"+srcList(n[2])+"</div>"});
+  h+="</div>";
+  if(REC.length){
+    h+="<h3>On this map</h3><div class='numgrid'><div class='num'><b>"+fmt(REC.length)+"</b><span>records from "+Object.keys(dsCount()).length+" named datasets.</span></div>";
+    LAYERS.forEach(function(l){if(COUNT[l[0]])h+="<div class='num'><b>"+fmt(COUNT[l[0]])+"</b><span>"+esc(l[1])+"</span></div>"});
+    h+="</div>";
+  }
+  return h;
+}
+function dsCount(){var o={};REC.forEach(function(r){o[r[DS]]=(o[r[DS]]||0)+1});return o}
+function methodPanel(){
+  var h="<h2>Method and Sources</h2><p class='sub'>What is on the page, where it came from, and what was left out.</p>";
+  h+="<h3>The rule</h3><p>Nothing here is estimated or filled in. Every dot is a record from a named dataset and opens to its source. Every statement in The Frontline, the writeup and The Numbers links to the report, court ruling, paper or news investigation it came from, and each of those sources was looked up while the page was written in December 2026.</p>";
+  h+="<h3>What was left out of the writeup</h3><p>Earlier drafts of the writeup carried figures that could not be traced to a source and were dropped: phones logging breathing during sleep for stress profiling, conversations rebuilt from window vibrations at 500 metres, vein scanners in public handrails, bank accounts frozen over book purchases with a 99% error rate, Facebook predicting protest organisers with 85% accuracy, Chinese court sentences set by a behaviour score, and Stingrays installing spyware. Where a real finding sits behind a claim, the real finding is used with its own numbers. The light-bulb eavesdropping at 25 metres is one example.</p>";
+  h+="<h3>Reading the map</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, and are placed at its town, county or state. Records sharing a spot are fanned out in a spiral so each one can be clicked, and the record says which kind of placement it has. </p>";
+  h+="<p>The street-camera layer is different in kind. It is not stored in this page. When switched on and zoomed in, the page asks OpenStreetMap's public query service for every object tagged as surveillance in view and draws the answer. This is the data behind Surveillance under Surveillance and DeFlock. It depends on volunteers, so coverage is uneven.</p>";
+  h+="<h3>The live wire</h3><p>A script in the repository runs every six hours on GitHub, reads news feeds and Google News searches in several languages for surveillance-technology stories, and saves the matches. Headlines are shown as published and link to the publisher. Nothing on the wire is checked by this site; it is a reading list.</p>";
+  if(REC.length){
+    var dc=dsCount();
+    h+="<h3>Datasets behind the dots</h3><ul>"+Object.keys(dc).sort(function(a,b){return dc[b]-dc[a]}).map(function(k){return "<li>"+esc(k)+": "+fmt(dc[k])+" records</li>"}).join("")+"</ul>";
+  }
+  h+="<h3>Notes on each dataset</h3>";
+  C.methods.forEach(function(m){h+="<p><b>"+esc(m.h)+".</b> "+esc(m.p)+"</p>"});
+  h+="<h3>Every source cited in The Frontline and the writeup</h3><ol class='srcs' style='padding-left:22px'>"+Object.keys(C.sources).map(function(id){var s=C.sources[id];return "<li><a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a></li>"}).join("")+"</ol>";
+  h+="<p class='caveat'>Basemaps and globe from the Culprits map of Welcome to Your Galaxy. Built "+esc(C.built)+".</p>";
+  return h;
+}
+
+/* ---------- wire ---------- */
+var WIRE=null,wireTopic="";
+function loadWire(){
+  if(WIRE){drawWire();return}
+  (function attempt(n){
+    fetch(WIRE_URLS[n]+"?t="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){WIRE=j;drawWire()})
+    .catch(function(){if(n+1<WIRE_URLS.length)attempt(n+1);else{var b=$("infoBody");b.innerHTML=tabsHtml("wire")+"<h2>Live Wire</h2><p class='sub'>The wire could not be loaded right now. It is harvested every six hours; try again shortly.</p>";Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(x){x.onclick=function(){openInfo(x.dataset.open)}})}});
+  })(0);
+}
+function drawWire(){
+  var items=WIRE.items||[],topics={};items.forEach(function(i){(i.topics||[]).forEach(function(t){topics[t]=(topics[t]||0)+1})});
+  var shown=wireTopic?items.filter(function(i){return (i.topics||[]).indexOf(wireTopic)>=0}):items;
+  var h=tabsHtml("wire")+"<h2>Live Wire</h2><p class='sub'>"+fmt(items.length)+" stories on surveillance technology from the last "+esc(WIRE.days||45)+" days, harvested "+esc((WIRE.updated||"").replace("T"," ").slice(0,16))+" UTC. Headlines as published; not checked by this site.</p>";
+  h+="<div class='tabs' style='position:static;padding:0 0 8px'><button class='btn"+(wireTopic?"":" on")+"' type='button' data-t=''>All</button>"+Object.keys(topics).sort(function(a,b){return topics[b]-topics[a]}).map(function(t){return "<button class='btn"+(wireTopic===t?" on":"")+"' type='button' data-t='"+esc(t)+"'>"+esc(t)+" "+topics[t]+"</button>"}).join("")+"</div>";
+  h+=shown.slice(0,300).map(function(i){var u=safeUrl(i.link);return "<div class='wi'><a href='"+esc(u)+"' target='_blank' rel='noopener'"+(i.lang&&i.lang!=="en"?" lang='"+esc(i.lang)+"'":"")+">"+esc(i.title)+"</a><span class='wm'>"+esc(i.source||host(u))+" · "+esc((i.date||"").slice(0,10))+(i.lang&&i.lang!=="en"?" · "+esc(i.lang):"")+"</span></div>"}).join("");
+  if(!shown.length)h+="<p>No stories in this group yet.</p>";
+  var b=$("infoBody");b.innerHTML=h;
+  Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
+  Array.prototype.forEach.call(b.querySelectorAll("[data-t]"),function(n){n.onclick=function(){wireTopic=n.dataset.t;drawWire()}});
+}
+})();
+</script>
+</body>
+</html>
