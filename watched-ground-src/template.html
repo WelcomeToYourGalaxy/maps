@@ -215,7 +215,7 @@ var LAYERS=[
 var LNAME={};LAYERS.forEach(function(l){LNAME[l[0]]=l[1]});
 var ACCESS=[["live","Police can watch live"],["on-request","Police get footage on request"],["unknown","Not stated"],["n/a","Not a camera feed"]];
 var ANAME={};ACCESS.forEach(function(a){ANAME[a[0]]=a[1]});
-var PRECNOTE={point:"Mapped at the device's own published location.",zip:"Placed in its ZIP code, not at the device.",city:"Placed at the town or city, not at the device.",county:"Placed in its county, not at the device.",region:"Placed in its region, not at the device.",state:"Placed in its state or province, not at the device.",national:"A national record, placed inside the country.","":"Location precision not recorded."};
+var PRECNOTE={point:"Mapped at the device's own published location.",address:"Placed at the street address the source gives for the agency, not at the device.",seat:"Placed at the county seat (or the city the district court sits in), not at the device.",capital:"A statewide or national record, placed at the capital.",zip:"Placed in its ZIP code, not at the device.",city:"Placed at the town or city, not at the device.",county:"Placed in its county, not at the device.",region:"Placed in its region, not at the device.",state:"Placed in its state or province, not at the device.",national:"A national record, placed at a city in the country.","":"Location precision not recorded."};
 
 /* ---------- palettes: one family per basemap, markers matched to it ---------- */
 var BASEPAL={
@@ -269,7 +269,7 @@ function prepare(D){
     if(r[PREC]==="point"){POS[i]=[lo,la];return}
     var k=la.toFixed(4)+","+lo.toFixed(4),n=seen[k]||0;seen[k]=n+1;
     if(!n){POS[i]=[lo,la];return}
-    var wide=(r[PREC]==="national"||r[PREC]==="state"||r[PREC]==="region"),rad=(wide?0.03:0.0038)*Math.sqrt(n),a=n*GA;
+    var wide=(r[PREC]==="national"||r[PREC]==="state"||r[PREC]==="region"||r[PREC]==="capital"),rad=(wide?0.012:0.0038)*Math.sqrt(n),a=n*GA;
     POS[i]=[lo+rad*Math.cos(a)/Math.max(.25,Math.cos(la*Math.PI/180)),Math.max(-85,Math.min(85,la+rad*Math.sin(a)))];
   });
 }
@@ -398,7 +398,7 @@ function showRec(i){
   h+="<p class='caveat'>"+esc(PRECNOTE[r[PREC]]||"")+(POS[i]&&r[PREC]!=="point"&&(POS[i][0]!==r[LON]||POS[i][1]!==r[LAT])?" Records sharing that spot are fanned out around it so each can be opened.":"")+"</p>";
   h+="<p style='margin-top:10px'><button class='btn' type='button' id='zoomRec'>Zoom to it</button></p>";
   openDet(h);
-  var z=$("zoomRec");if(z)z.onclick=function(){if(POS[i])map.flyTo({center:POS[i],zoom:Math.max(map.getZoom(),r[PREC]==="point"?14:10),duration:1100})};
+  var z=$("zoomRec");if(z)z.onclick=function(){if(POS[i])map.flyTo({center:POS[i],zoom:Math.max(map.getZoom(),(r[PREC]==="point"||r[PREC]==="address")?14:10),duration:1100})};
 }
 function recRow(i){var r=REC[i];return "<div class='fi' data-i='"+i+"'><span class='sw' style='background:"+P.c[r[L_]]+"'></span><span>"+esc(r[NAME])+"<span class='fm'>"+esc([r[PLACE],r[CTRY]].filter(Boolean).join(", "))+(r[YEAR]?" · "+esc(r[YEAR]):"")+"</span></span></div>"}
 function bindRows(el){Array.prototype.forEach.call(el.querySelectorAll(".fi[data-i]"),function(n){n.onclick=function(){showRec(+n.getAttribute("data-i"))}})}
@@ -521,7 +521,7 @@ function drawLeg(){
   var h="<div class='lgrow'><span class='sw ring'></span><span>Frontline technology: where it was built, tested or used</span></div>";
   LAYERS.forEach(function(l){if(S.layers[l[0]]&&COUNT[l[0]])h+="<div class='lgrow'><span class='sw' style='background:"+P.c[l[0]]+"'></span><span>"+esc(l[1])+"</span></div>"});
   if(S.osm)h+="<div class='lgrow'><span class='sw' style='background:"+P.c.osm+"'></span><span>Camera on OpenStreetMap</span></div><div class='lgrow'><span class='sw' style='background:"+P.c.osma+"'></span><span>Plate reader on OpenStreetMap</span></div>";
-  h+="<p class='hint'>One dot is one record from a named source. Only device-level data, such as the leaked ShotSpotter sensor list, sits at the device. Agency records sit at the town and are fanned out around it. Click any dot for its source.</p>";
+  h+="<p class='hint'>One dot is one record from a named source. Only device-level data, such as the leaked ShotSpotter sensor list, sits at the device. Agency records sit at their address, town, county seat or capital and are fanned out around it. Click any dot for its source.</p>";
   $("legBody").innerHTML=h;
   sizeLeg();
 }
@@ -605,7 +605,7 @@ function methodPanel(){
   var h="<h2>Method and Sources</h2><p class='sub'>What is on the page, where it came from, and what was left out.</p>";
   h+="<h3>The rule</h3><p>Nothing here is estimated or filled in. Every dot is a record from a named dataset and opens to its source. Every statement in The Frontline, the writeup and The Numbers links to the report, court ruling, paper or news investigation it came from, and each of those sources was looked up while the page was written in December 2026.</p>";
   h+="<h3>What was left out of the writeup</h3><p>Earlier drafts of the writeup carried figures that could not be traced to a source and were dropped: phones logging breathing during sleep for stress profiling, conversations rebuilt from window vibrations at 500 metres, vein scanners in public handrails, bank accounts frozen over book purchases with a 99% error rate, Facebook predicting protest organisers with 85% accuracy, Chinese court sentences set by a behaviour score, and Stingrays installing spyware. Where a real finding sits behind a claim, the real finding is used with its own numbers. The light-bulb eavesdropping at 25 metres is one example.</p>";
-  h+="<h3>Reading the map</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, and are placed at its town, county or state. Records sharing a spot are fanned out in a spiral so each one can be clicked, and the record says which kind of placement it has. </p>";
+  h+="<h3>Reading the map</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, and are placed at its street address or town, at the county seat for county agencies, or at the capital for statewide and national ones. Records sharing a spot are fanned out in a spiral so each one can be clicked, and the record says which kind of placement it has. </p>";
   h+="<p>The street-camera layer is different in kind. Zoomed out, it draws a snapshot of every object tagged as surveillance on OpenStreetMap, refreshed weekly by a script in the repository. At street level the page asks OpenStreetMap's public query service directly and draws the answer with each camera's details. This is the data behind Surveillance under Surveillance and DeFlock. It depends on volunteers, so coverage is uneven.</p>";
   h+="<h3>The live wire</h3><p>A script in the repository runs every six hours on GitHub, reads news feeds and Google News searches in several languages for surveillance-technology stories, and saves the matches. Headlines are shown as published and link to the publisher. Nothing on the wire is checked here; it is a reading list.</p>";
   if(REC.length){
