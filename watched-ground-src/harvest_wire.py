@@ -5,6 +5,12 @@ Reads wire_feeds.json. Direct feeds are filtered by a surveillance keyword gate;
 are already on subject. Items are tagged with topics, de-duplicated by title, capped, newest first.
 Nothing here decides what is true: the page shows headlines as published and links to the publisher.
 
+Each item is also given a map position where its headline allows one (wire_places.py, the same placer
+the other news feeds on this site use): "ll" [lat, lon], "place", and "lvl", which says how the point
+was arrived at: town, region or country named in the headline, or edition, meaning the headline names
+no place and the point is the country whose Google News edition carried it. Items from the direct
+feeds, and from editions whose language is spoken across many countries, get no edition point.
+
     pip install feedparser && python watched-ground-src/harvest_wire.py
 """
 import json, re, html, sys, socket, pathlib
@@ -17,6 +23,27 @@ except ImportError:
     sys.exit("pip install feedparser")
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import wire_places
+# Google News edition -> country, used to settle same-name towns and as the fallback point.
+# Russian (run in the Ukraine edition), Arabic (Egypt) and Chinese (Hong Kong) are left out: those
+# editions carry stories from many countries, so the edition says little about where a story is.
+EDITION = {"US": "USA", "GB": "GBR", "IN": "IND", "MX": "MEX", "ES": "ESP", "FR": "FRA", "DE": "DEU", "BR": "BRA",
+           "IT": "ITA", "JP": "JPN", "KR": "KOR", "TR": "TUR", "ID": "IDN"}
+# words that are a number or a common noun in one language and a city in another
+LANG_STOP = {"id": {"lima", "dua", "tiga"}, "en": {"flock", "ring", "meta"}}
+
+def locate(item, edition):
+    t = item["title"]
+    for w in LANG_STOP.get(item["lang"], ()):
+        t = re.sub(r"\b%s\b" % w, "\u0001" * len(w), t, flags=re.I)
+    try:
+        p = wire_places.place(t, "", edition, item["source"], item["lang"])   # the headline only
+    except Exception:
+        p = None
+    if p and p.get("ll"):
+        item["ll"] = [round(p["ll"][0], 3), round(p["ll"][1], 3)]; item["place"] = p["place"]; item["lvl"] = p["level"]
+    return item
 OUT = HERE.parent / "watched_ground_wire.json"
 MAX_AGE_DAYS, MAX_ITEMS, PER_SOURCE = 45, 600, 40
 UA = "watched-ground-wire/1.0 (+https://welcometoyourgalaxy.com)"
@@ -56,7 +83,7 @@ def topics(text):
     t = " " + text.lower() + " "
     return [k for k, terms in TOPICS.items() if any(x in t for x in terms)]
 
-def read_feed(name, url, lang, gate):
+def read_feed(name, url, lang, gate, edition=""):
     out = []
     try:
         d = feedparser.parse(url, agent=UA)
@@ -80,20 +107,20 @@ def read_feed(name, url, lang, gate):
         tp = topics(text)
         if not tp or tp == ["Law and courts"]:
             continue   # names no surveillance technology: leave it out
-        out.append({"title": title[:240], "link": link, "date": dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": src[:80], "lang": lang.split("-")[0], "topics": tp})
+        out.append(locate({"title": title[:240], "link": link, "date": dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": src[:80], "lang": lang.split("-")[0], "topics": tp}, edition))
         if len(out) >= PER_SOURCE: break
     print("  %3d  %s" % (len(out), name))
     return out
 
 def main():
     cfg = json.loads((HERE / "wire_feeds.json").read_text(encoding="utf8"))
-    jobs = [(n, u, l, True) for n, u, l in cfg["feeds"]]
+    jobs = [(n, u, l, True, "") for n, u, l in cfg["feeds"]]
     for hl, gl, q in cfg["searches"]:
         # Google News edition codes are irregular; these are the ones that differ from "<gl>:<language>"
         ghl, ceid = {("es", "MX"): ("es-419", "MX:es-419"), ("pt-BR", "BR"): ("pt-BR", "BR:pt-419"), ("zh-CN", "HK"): ("zh-CN", "HK:zh-Hans"),
                      ("en", "IN"): ("en-IN", "IN:en"), ("en", "GB"): ("en-GB", "GB:en"), ("en", "US"): ("en-US", "US:en")}.get((hl, gl), (hl, "%s:%s" % (gl, hl)))
         url = "https://news.google.com/rss/search?q=%s+when:14d&hl=%s&gl=%s&ceid=%s" % (quote_plus(q), ghl, gl, ceid)
-        jobs.append(("Google News %s-%s" % (hl, gl), url, hl, False))
+        jobs.append(("Google News %s-%s" % (hl, gl), url, hl, False, EDITION.get(gl, "")))
     items = []
     with ThreadPoolExecutor(8) as ex:
         for r in ex.map(lambda j: read_feed(*j), jobs): items += r
@@ -106,7 +133,7 @@ def main():
     if len(uniq) < 5 and OUT.exists():
         sys.exit("only %d items harvested; keeping the previous file" % len(uniq))
     OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "days": MAX_AGE_DAYS, "items": uniq}, ensure_ascii=False, indent=0), encoding="utf8")
-    print("wrote", OUT, len(uniq), "items")
+    print("wrote", OUT, len(uniq), "items,", sum(1 for i in uniq if i.get("ll")), "with a map position")
 
 if __name__ == "__main__":
     main()
