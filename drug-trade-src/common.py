@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared helpers and source links for the story of drug_trade.html (The Banned Market: Illegal Drugs Worldwide)."""
+"""Shared helpers and source links for the story Illegal Drugs Worldwide, played on the Drug Underworld Map."""
 import re
 
 # ---- places used for the camera, pins and lines (longitude, latitude)

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""The Banned Market: the story. Six parts, eleven chapters, told from the top down: the market as a whole, the world level,
+"""Illegal Drugs Worldwide: the story. Six parts, eleven chapters, told from the top down: the market as a whole, the world level,
 the national level, the business that crosses every level, the local level, and why the system lasts."""
 from common import *
 
-HOWTO = "<br><br><b>How to move through the map:</b> press Play the story to begin. The buttons along the bottom pause, go back or forward one slide, and jump between chapters. Any box can be closed with its \u00d7."
+HOWTO = "<br><br><b>How to move through the story:</b> press Begin the chapter. The bar along the bottom pauses, goes back or forward one slide, jumps between chapters and closes the story."
 
 FLOWS = [
 # ============================================================ PART 1: THE WHOLE PICTURE
