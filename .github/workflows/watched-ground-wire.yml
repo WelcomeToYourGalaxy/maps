@@ -1,0 +1,42 @@
+name: watched ground wire
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"      # every six hours
+  workflow_dispatch:
+  push:
+    paths:
+      - "watched-ground-src/harvest_wire.py"
+      - "watched-ground-src/wire_feeds.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watched-ground-wire
+  cancel-in-progress: false
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            watched-ground-src
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser
+      - run: python watched-ground-src/harvest_wire.py
+      - name: commit watched_ground_wire.json
+        run: |
+          git config user.name  "wire-bot"
+          git config user.email "wire-bot@users.noreply.github.com"
+          git add watched_ground_wire.json
+          git diff --staged --quiet || git commit -m "watched ground wire: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push
