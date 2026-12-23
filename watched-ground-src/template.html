@@ -23,9 +23,9 @@ button{font:inherit;color:inherit}
 
 #lcol{position:absolute;z-index:800;top:12px;left:12px;bottom:82px;width:344px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 #lcol>*{pointer-events:auto;position:relative;box-sizing:border-box}
-#key{flex:0 1 auto;min-height:44px;overflow:auto;padding:14px 16px}
+#key{flex:0 1 auto;min-height:44px;max-height:44%;overflow:auto;padding:11px 14px}
 /* the wire box takes whatever height the main box leaves: a fixed share while the main box is open, all of it once that box is collapsed */
-#wireBox{flex:1 1 38%;min-height:38%;padding:10px 14px 9px;display:flex;flex-direction:column}
+#wireBox{flex:1 1 56%;min-height:50%;padding:10px 14px 9px;display:flex;flex-direction:column}
 #wireBox.min{flex:0 0 auto;min-height:0}
 #wireBox .bh{display:flex;align-items:center;gap:8px;flex:none}#wireBox .bh .psec{margin:0;flex:1}
 #wireBox.min .body{display:none}
@@ -46,8 +46,8 @@ select.inp option{background:#12181b;color:#e6e4de}
 #topc{left:50%;top:12px;transform:translateX(-50%);padding:7px 16px;cursor:pointer;letter-spacing:.3px;font-size:13.2px;white-space:nowrap}
 #topc:hover{border-color:var(--accent-hi);color:var(--head)}
 .monly{display:none}
-#key h1{font:600 20px/1.15 'Cinzel','Marcellus',serif;margin:0 0 5px;letter-spacing:.5px;color:var(--head)}
-#key .lede{color:var(--mute);margin:0 0 4px;font-size:12.6px}
+#key h1{font:600 18px/1.15 'Cinzel','Marcellus',serif;margin:0 0 4px;letter-spacing:.5px;color:var(--head)}
+#key .lede{color:var(--mute);margin:0 0 2px;font-size:12px;line-height:1.4}
 #key.min .body,#key.min .lede{display:none}
 .tog{float:right;cursor:pointer;font-size:12px;background:none;border:1px solid var(--line);border-radius:4px;padding:1px 8px}
 .tog:hover{border-color:var(--accent-hi)}
@@ -183,6 +183,10 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
 .lim{padding:8px 10px;background:rgba(157,189,192,.09);border-radius:4px;font-size:13.2px;line-height:1.6;margin:0 0 8px}
 .lim b{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-hi);margin-bottom:3px;font-weight:400}
 .srcs{font-size:12px;line-height:1.5;color:var(--mute);margin:0;padding-left:16px}.srcs li{font-size:12px!important;margin:0 0 2px!important;line-height:1.5!important}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:2px 0 12px}
+.fig{border-left:2px solid var(--accent-hi);padding:3px 0 3px 10px}
+.fig b{display:block;font:600 19px/1.15 'Cinzel','Marcellus',serif;color:var(--head);letter-spacing:.3px}
+.fig span{display:block;font-size:12.6px;color:var(--mute);line-height:1.4;margin-top:2px}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .num{border:1px solid var(--line);border-radius:5px;padding:10px 12px;background:rgba(157,189,192,.045)}
 .num b{display:block;font:600 22px/1.15 'Cinzel','Marcellus',serif;color:var(--head);font-variant-numeric:tabular-nums}
@@ -236,7 +240,6 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
   <div class="btnrow">
     <div class="card monly" role="button" tabindex="0" data-open="story">Read the Writeup</div>
     <div class="card monly" role="button" tabindex="0" data-open="wire">Live Wire</div>
-    <div class="card" role="button" tabindex="0" data-open="nums">The Numbers</div>
     <div class="card" role="button" tabindex="0" data-open="method">Method and Sources</div>
   </div>
   <div id="tr" class="card">
@@ -426,6 +429,7 @@ function paint(){
   map.setPaintProperty("osm-dot","circle-stroke-color",P.halo);
   map.setPaintProperty("osm-snap","circle-color",["case",["==",["get","t"],1],P.c.osma,P.c.osm]);
   map.setPaintProperty("osm-snap","circle-stroke-color",P.halo);
+  if(map.getLayer("hl-ring"))map.setPaintProperty("hl-ring","circle-stroke-color",P.ring||P.halo);
   setDiamond();wirePaint();
 }
 function wirePaint(){
@@ -433,7 +437,7 @@ function wirePaint(){
   var dim=S.wire?.22:1;
   map.setPaintProperty("rec-dot","circle-opacity",S.wire?.2:["interpolate",["linear"],["zoom"],0,.78,8,.92]);
   map.setPaintProperty("rec-dot","circle-stroke-opacity",.7*dim);
-  map.setPaintProperty("osm-snap","circle-opacity",S.wire?.18:["interpolate",["linear"],["zoom"],0,.6,6,.82]);
+  map.setPaintProperty("osm-snap","circle-opacity",S.wire?.18:.86);
   map.setPaintProperty("wire-dot","circle-color",["case",["==",["get","ed"],1],"rgba(0,0,0,0)",P.ring]);
   map.setPaintProperty("wire-dot","circle-stroke-color",["case",["==",["get","ed"],1],P.ring,P.halo]);
   map.setPaintProperty("wire-halo","circle-color",P.halo);
@@ -470,16 +474,19 @@ function boot(){
     map.addSource("wg-snap",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
     /* zoomed out, one mark stands for the OpenStreetMap cameras around it (see snapDraw); its size follows how many */
     map.addLayer({id:"osm-snap",type:"circle",source:"wg-snap",layout:{visibility:"none"},paint:{
-      "circle-radius":["get","r"],"circle-color":["case",["==",["get","t"],1],P.c.osma,P.c.osm],"circle-opacity":["interpolate",["linear"],["zoom"],0,.6,6,.82],
-      "circle-stroke-width":.6,"circle-stroke-color":P.halo,"circle-stroke-opacity":.55}});
+      "circle-radius":["get","r"],"circle-color":["case",["==",["get","t"],1],P.c.osma,P.c.osm],"circle-opacity":.86,
+      "circle-stroke-width":["interpolate",["linear"],["zoom"],0,.8,8,1],"circle-stroke-color":P.halo,"circle-stroke-opacity":.9}});
     map.addLayer({id:"osm-dot",type:"circle",source:"wg-osm",minzoom:11.5,layout:{visibility:"none"},paint:{
       "circle-radius":["interpolate",["linear"],["zoom"],10,2.6,14,4.4,16,6],"circle-color":P.c.osm,"circle-opacity":.95,"circle-stroke-width":1,"circle-stroke-color":P.halo}});
+    map.moveLayer("osm-snap","rec-dot");map.moveLayer("osm-dot","rec-dot");
     map.addLayer({id:"front-halo",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,7,6,10],"circle-color":P.halo,"circle-opacity":.45}});
     map.addLayer({id:"front-ring",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,6,6,9],"circle-color":"rgba(0,0,0,0)","circle-stroke-width":1.4,"circle-stroke-color":P.ring}});
     map.addLayer({id:"front-dot",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,2.2,6,3.2],"circle-color":P.ring}});
     setDiamond();
+    map.addLayer({id:"hl-ring",type:"circle",source:"wg-hl",paint:{"circle-radius":17,"circle-color":"rgba(0,0,0,0)","circle-stroke-width":2.2,"circle-stroke-color":P.halo,"circle-stroke-opacity":.95}});
     var dsz=["interpolate",["linear"],["zoom"],0,.56,5,.76,10,1];
     var ssz=["interpolate",["linear"],["zoom"],0,["*",.56,["get","s"]],5,["*",.76,["get","s"]],10,["get","s"]];
+    map.addSource("wg-hl",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
     map.addSource("wg-sw",{type:"geojson",data:swGeo()});
     map.addLayer({id:"swf-mark",type:"symbol",source:"wg-sw",filter:["==",["get","f"],1],layout:{visibility:"none","icon-image":"wg-diamond-f","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":ssz}});
     map.addLayer({id:"sw-mark",type:"symbol",source:"wg-sw",filter:["==",["get","f"],0],layout:{"icon-image":"wg-diamond-c","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":ssz}});
@@ -568,9 +575,25 @@ function showMany(ids){
   openDet(h);bindRows($("detBody"));
 }
 function pic(k,sz){return "<svg class='pic' viewBox='0 0 64 64' width='"+sz+"' height='"+sz+"' aria-hidden='true'>"+(C.pics[k]||"")+"</svg>"}
+/* The figures (once a separate page) sit at the top of the entry whose sources they share, and in the writeup at the end of the section they belong to. */
+var NUMF={},NUME={};
+(function(){
+  var fs={},es={};
+  C.front.forEach(function(f){f[10].forEach(function(s){(fs[s]=fs[s]||[]).push(f[0])})});
+  C.ents.forEach(function(e){e[8].forEach(function(s){(es[s]=es[s]||[]).push(e[0])})});
+  C.numbers.forEach(function(n,i){
+    var hitF={},hitE={};n[2].forEach(function(s){(fs[s]||[]).forEach(function(k){hitF[k]=1});(es[s]||[]).forEach(function(k){hitE[k]=1})});
+    var kf=Object.keys(hitF);kf.forEach(function(k){(NUMF[k]=NUMF[k]||[]).push(i)});
+    if(!kf.length)Object.keys(hitE).forEach(function(k){(NUME[k]=NUME[k]||[]).push(i)});
+  });
+})();
+function figsHtml(ix,ref){
+  if(!ix||!ix.length)return "";
+  return "<div class='figs'>"+ix.map(function(i){var n=C.numbers[i];return "<div class='fig'><b>"+esc(n[0])+"</b><span>"+(ref?withRefs(n[1]+n[2].map(function(s){return "{"+s+"}"}).join("")):esc(n[1]))+"</span></div>"}).join("")+"</div>";
+}
 function frontById(k){for(var i=0;i<C.front.length;i++)if(C.front[i][0]===k)return C.front[i];return null}
 function frontHtml(e,inPanel){
-  var h="<p>"+esc(e[8])+"</p>";
+  var h=figsHtml(NUMF[e[0]])+"<p>"+esc(e[8])+"</p>";
   if(e[9])h+="<div class='lim'><b>Limits and status</b>"+esc(e[9])+"</div>";
   h+=srcList(e[10]);
   if(inPanel&&e[6]!=null)h+="<p style='margin-top:9px!important'><button class='btn' type='button' data-fly='"+e[0]+"'>Show on the map</button></p>";
@@ -584,7 +607,7 @@ function openFront(k){
 var EK={};C.ekinds.forEach(function(k){EK[k[0]]=k[1]});
 function entById(k){for(var i=0;i<C.ents.length;i++)if(C.ents[i][0]===k)return C.ents[i];return null}
 function entHtml(e,inPanel){
-  var h="<p>"+esc(e[6])+"</p>";
+  var h=figsHtml(NUME[e[0]])+"<p>"+esc(e[6])+"</p>";
   if(e[7])h+="<div class='lim'><b>Limits and response</b>"+esc(e[7])+"</div>";
   var rel=e[9].map(frontById).filter(Boolean);
   if(rel.length)h+="<div class='hp-h'>Its tools on this page</div><p>"+rel.map(function(f){return "<a href='#' data-front='"+f[0]+"'>"+esc(f[4])+"</a>"}).join(" · ")+"</p>";
@@ -624,7 +647,7 @@ function openSw(i){
   var pos=SWPOS[i]||(we&&we[4]!=null?[we[5],we[4]]:null);
   if(pos)h+="<p style='margin-top:10px'><button class='btn' type='button' id='zoomSw'>Show on the map</button></p>";
   openDet(h);bindSw($("detBody"));
-  if(pos)$("zoomSw").onclick=function(){if(SWPOS[i]){S.sw=true}else{S.ent=true}applyFilter();drawKey();drawLeg();$("info").classList.remove("open");map.flyTo({center:pos,zoom:Math.max(map.getZoom(),e[6]===0?11:8.5),duration:1800,essential:true})};
+  if(pos)$("zoomSw").onclick=function(){if(SWPOS[i]){S.sw=true}else{S.ent=true}applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(pos,e[6]===0?11:9)};
 }
 function openSwF(i){
   var f=SW&&SW.funders[i];if(!f)return;
@@ -635,7 +658,21 @@ function openSwF(i){
   h+="<p class='caveat'>"+SWPREC[f[5]]+" A funder is listed when Surveillance Watch records it as having invested in or paid for at least one of the companies; the listing does not say how much or when. As published on "+esc(niceDate(SW.fetched))+".</p>";
   if(SWFPOS[i])h+="<p style='margin-top:10px'><button class='btn' type='button' id='zoomSw'>Show on the map</button></p>";
   openDet(h);bindSw($("detBody"));
-  if(SWFPOS[i])$("zoomSw").onclick=function(){S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");map.flyTo({center:SWFPOS[i],zoom:Math.max(map.getZoom(),f[5]===0?11:8.5),duration:1800,essential:true})};
+  if(SWFPOS[i])$("zoomSw").onclick=function(){S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(SWFPOS[i],f[5]===0?11:9)};
+}
+/* fly to a point and ring it for a few seconds, so a mark among many can be found */
+var hlT=null;
+function flyMark(ll,z){
+  if(!ready)return;map.flyTo({center:ll,zoom:z,duration:1800,essential:true});
+  var src=map.getSource("wg-hl");if(src)src.setData({type:"FeatureCollection",features:[{type:"Feature",properties:{},geometry:{type:"Point",coordinates:ll}}]});
+  if(map.getLayer("hl-ring"))map.moveLayer("hl-ring");
+  clearTimeout(hlT);hlT=setTimeout(function(){var s=map.getSource("wg-hl");if(s)s.setData({type:"FeatureCollection",features:[]})},7000);
+}
+/* clicking a company or funder in the long list opens it and takes the map there */
+function swGo(i,fund){
+  if(fund){var p=SWFPOS[i];if(!p)return;S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(p,SW.funders[i][5]===0?11:9);return}
+  var e=SW.ents[i],wk=SWHIDE[e[0]],we=wk&&entById(wk),p=SWPOS[i]||(we&&we[4]!=null?[we[5],we[4]]:null);if(!p)return;
+  if(SWPOS[i])S.sw=true;else S.ent=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(p,e[6]===0?11:9);
 }
 function bindSw(el){
   Array.prototype.forEach.call(el.querySelectorAll("[data-swe]"),function(n){n.onclick=function(ev){ev.preventDefault();openSw(+n.dataset.swe)}});
@@ -686,7 +723,7 @@ function snapDraw(){
   if(!ready||!map.getSource("wg-snap"))return;
   var src=map.getSource("wg-snap"),z=map.getZoom();
   if(!S.osm||!SNAPI||!SNAPI.length||(z>=11.5&&liveOK)){if(snapKey!=="off"){snapKey="off";src.setData({type:"FeatureCollection",features:[]})}return}
-  var zs=Math.min(16,Math.floor(z*2)/2),cell=360*13/(512*Math.pow(2,zs)),b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
+  var zs=Math.min(16,Math.floor(z*2)/2),px=z<5?15:z<9?12:9,cell=360*px/(512*Math.pow(2,zs)),b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
   var all=z<3||!(e>w)||e-w>=340,wrap=false,pad=cell*2;
   if(!all){w-=pad;e+=pad;s-=pad;n+=pad;if(w<-180){w+=360;wrap=true}if(e>180){e-=360;wrap=true}}
   var key=zs+"|"+(all?"all":[w,e,s,n].map(function(v){return Math.round(v/cell)}).join());
@@ -699,7 +736,7 @@ function snapDraw(){
     g=m.get(k);if(!g){g=[0,0,0,0];m.set(k,g)}
     g[0]++;g[1]+=x;g[2]+=y;if(Q[i+2]===1)g[3]++;
   }
-  var zk=z<4?.7:z<7?.85:1,f=[];m.forEach(function(g){f.push({type:"Feature",properties:{n:g[0],a:g[3],t:g[3]*2>g[0]?1:0,r:+((1.5+Math.log(g[0])*0.4343*1.05)*zk).toFixed(2)},geometry:{type:"Point",coordinates:[g[1]/g[0]/1e4,g[2]/g[0]/1e4]}})});
+  var rmax=px*.46,f=[];m.forEach(function(g){f.push({type:"Feature",properties:{n:g[0],a:g[3],t:g[3]*2>g[0]?1:0,r:+Math.min(rmax,2.1+Math.log(g[0])*0.4343*1.5).toFixed(2)},geometry:{type:"Point",coordinates:[g[1]/g[0]/1e4,g[2]/g[0]/1e4]}})});
   src.setData({type:"FeatureCollection",features:f});
 }
 function osmLoad(){
@@ -860,16 +897,16 @@ function tickJump(dir){var w=$("tickView").clientWidth*0.8;TK.from=TK.x;TK.to=(T
 drawTick();requestAnimationFrame(tickStep);
 
 /* ---------- long panels ---------- */
-var TABS=[["front","Frontline technology"],["who","Who Is Behind It"],["story","The Writeup"],["nums","The Numbers"],["method","Method and Sources"]];
-function tabsHtml(cur){return "<div class='tabs'>"+TABS.map(function(t){return "<button class='btn"+(t[0]===cur?" on":"")+"' type='button' data-open='"+t[0]+"'>"+t[1]+"</button>"}).join("")+"</div>"}
+/* each long panel opens on its own, with no row of links to the others */
+function tabsHtml(cur){return ""}
 function openInfo(which){
   var b=$("infoBody"),h=tabsHtml(which);
-  if(which==="front")h+=frontPanel();else if(which==="who")h+=whoPanel();else if(which==="story")h+=storyPanel();else if(which==="nums")h+=numsPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
+  if(which==="front")h+=frontPanel();else if(which==="who")h+=whoPanel();else if(which==="story")h+=storyPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
   b.innerHTML=h;$("info").classList.add("open");$("info").scrollTop=0;$("det").classList.remove("open");
   Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
   Array.prototype.forEach.call(b.querySelectorAll(".mhead"),function(n){n.onclick=function(){n.parentNode.classList.toggle("open")}});
-  Array.prototype.forEach.call(b.querySelectorAll("[data-fly]"),function(n){n.onclick=function(){var e=frontById(n.dataset.fly);$("info").classList.remove("open");S.front=true;applyFilter();drawKey();map.flyTo({center:[e[7],e[6]],zoom:Math.max(map.getZoom(),12.5),duration:2600,essential:true});openFront(e[0])}});
-  Array.prototype.forEach.call(b.querySelectorAll("[data-flyent]"),function(n){n.onclick=function(){var e=entById(n.dataset.flyent);$("info").classList.remove("open");S.ent=true;applyFilter();drawKey();drawLeg();map.flyTo({center:[e[5],e[4]],zoom:Math.max(map.getZoom(),11),duration:2400,essential:true});openEnt(e[0])}});
+  Array.prototype.forEach.call(b.querySelectorAll("[data-fly]"),function(n){n.onclick=function(){var e=frontById(n.dataset.fly);$("info").classList.remove("open");S.front=true;applyFilter();drawKey();flyMark([e[7],e[6]],12.5);openFront(e[0])}});
+  Array.prototype.forEach.call(b.querySelectorAll("[data-flyent]"),function(n){n.onclick=function(){var e=entById(n.dataset.flyent);$("info").classList.remove("open");S.ent=true;applyFilter();drawKey();drawLeg();flyMark([e[5],e[4]],11);openEnt(e[0])}});
   bindFront(b);bindSw(b);if(which==="who")swLists(b);
   var ex=b.querySelector("#expAll");if(ex)ex.onclick=function(){var ms=b.querySelectorAll(".mech"),open=!ms[0].classList.contains("open");Array.prototype.forEach.call(ms,function(m){m.classList.toggle("open",open)});ex.textContent=open?"Close all":"Open all"};
   if(which==="wire")loadWire();
@@ -921,7 +958,7 @@ function swLists(b){
       n++;h+="<div class='swrow' data-swe='"+i+"'>"+esc(e[1])+"<small>"+esc(swWhere(e[3],e[6],e[7]))+(e[8].length?" · "+esc(e[8].map(function(x){return SW.types[x]}).join(", ")):"")+(e[9].length?" · supplies "+e[9].length+(e[9].length===1?" country":" countries"):"")+"</small></div>";
     });
     b.querySelector("#swN").textContent=fmt(n)+" of "+fmt(SW.ents.length)+" companies";
-    var L=b.querySelector("#swList");L.innerHTML=h;bindSw(L);
+    var L=b.querySelector("#swList");L.innerHTML=h;bindSw(L);Array.prototype.forEach.call(L.querySelectorAll("[data-swe]"),function(n){n.onclick=function(ev){ev.preventDefault();openSw(+n.dataset.swe);swGo(+n.dataset.swe,false)}});
   }
   function drawF(){
     var q=b.querySelector("#swfQ").value.trim().toLowerCase(),h="",n=0;
@@ -931,7 +968,7 @@ function swLists(b){
       h+="<div class='swrow' data-swf='"+i+"'>"+esc(f[1])+"<small>"+esc(swWhere(f[2],f[5],f[6]))+(k?" · funds "+k+(k===1?" company":" companies")+" on the list":"")+"</small></div>";
     });
     b.querySelector("#swfN").textContent=fmt(n)+" of "+fmt(SW.funders.length)+" funders";
-    var L=b.querySelector("#swfList");L.innerHTML=h;bindSw(L);
+    var L=b.querySelector("#swfList");L.innerHTML=h;bindSw(L);Array.prototype.forEach.call(L.querySelectorAll("[data-swf]"),function(n){n.onclick=function(ev){ev.preventDefault();openSwF(+n.dataset.swf);swGo(+n.dataset.swf,true)}});
   }
   var tm=null;function later(fn){return function(){clearTimeout(tm);tm=setTimeout(fn,180)}}
   b.querySelector("#swQ").oninput=later(draw);b.querySelector("#swT").onchange=draw;b.querySelector("#swC").onchange=draw;b.querySelector("#swfQ").oninput=later(drawF);
@@ -939,22 +976,13 @@ function swLists(b){
 }
 function storyPanel(){
   refN={};refList=[];
-  var h="<h2>"+esc(C.wtitle)+"</h2><p class='sub'>"+esc(C.wsub)+"</p>";
+  var h="<h2>"+esc(C.wtitle)+"</h2>"+(C.wsub?"<p class='sub'>"+esc(C.wsub)+"</p>":""),sec=0;
+  function secFigs(){var ix=((C.wfigs||{})[sec]||[]).map(function(f){for(var i=0;i<C.numbers.length;i++)if(C.numbers[i][0]===f)return i;return -1}).filter(function(i){return i>=0});return ix.length?"<div class='hp-h' style='margin-top:14px'>In figures</div>"+figsHtml(ix,true):""}
   C.writeup.forEach(function(b){
-    if(b[0]==="h")h+="<h3>"+esc(b[1])+"</h3>";else if(b[0]==="p")h+="<p>"+withRefs(b[1])+"</p>";else h+="<ul>"+b[1].map(function(x){return "<li>"+withRefs(x)+"</li>"}).join("")+"</ul>";
+    if(b[0]==="h"){h+=secFigs();sec++;h+="<h3>"+esc(b[1])+"</h3>"}else if(b[0]==="p")h+="<p>"+withRefs(b[1])+"</p>";else h+="<ul>"+b[1].map(function(x){return "<li>"+withRefs(x)+"</li>"}).join("")+"</ul>";
   });
+  h+=secFigs();
   h+="<h3>Sources</h3><ol class='srcs' style='padding-left:22px'>"+refList.map(function(id){var s=C.sources[id];return "<li><a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a></li>"}).join("")+"</ol>";
-  return h;
-}
-function numsPanel(){
-  var h="<h2>The Numbers</h2><p class='sub'>Each figure links to where it was published.</p><div class='numgrid'>";
-  C.numbers.forEach(function(n){h+="<div class='num'><b>"+esc(n[0])+"</b><span>"+esc(n[1])+"</span>"+srcList(n[2])+"</div>"});
-  h+="</div>";
-  if(REC.length){
-    h+="<h3>On this map</h3><div class='numgrid'><div class='num'><b>"+fmt(REC.length)+"</b><span>records from "+Object.keys(dsCount()).length+" named datasets.</span></div>";
-    LAYERS.forEach(function(l){if(COUNT[l[0]])h+="<div class='num'><b>"+fmt(COUNT[l[0]])+"</b><span>"+esc(l[1])+"</span></div>"});
-    h+="</div>";
-  }
   return h;
 }
 function dsCount(){var o={};REC.forEach(function(r){o[r[DS]]=(o[r[DS]]||0)+1});return o}
@@ -967,7 +995,7 @@ function methodPanel(){
   h+="<li><b>Rings.</b> Places where one of the "+C.front.length+" frontline technologies was built, tested or used.</li>";
   h+="<li><b>Diamonds.</b> The organisations behind it: "+C.ents.length+" agencies and companies with a written entry"+(SW?", and the "+fmt(SW.ents.length)+" surveillance companies and "+fmt(SW.funders.length)+" funders in the Surveillance Watch database":"")+".</li>";
   h+="<li><b>News marks.</b> Recent news stories about surveillance technology, when the wire is switched onto the map.</li></ul>";
-  h+="<h3>The rule for every entry</h3><p>Nothing on the page is estimated or filled in. Every dot is one record from a named dataset and opens to its source. Every statement in Frontline technology, Who Is Behind It, the writeup and The Numbers links to the report, court ruling, research paper or news investigation it comes from. A claim with no traceable source is not included, however widely it is repeated. Where a well-known claim differs from its source, the entry is tagged Claim checked and gives the source's own figures.</p>";
+  h+="<h3>The rule for every entry</h3><p>Nothing on the page is estimated or filled in. Every dot is one record from a named dataset and opens to its source. Every statement and figure in Frontline technology, Who Is Behind It and the writeup links to the report, court ruling, research paper or news investigation it comes from. A claim with no traceable source is not included, however widely it is repeated. Where a well-known claim differs from its source, the entry is tagged Claim checked and gives the source's own figures.</p>";
   h+="<h3>Where a dot sits</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, not a device, and name a town, county or state. Such a record is placed, in this order: at the street address the source gives for the agency; at the town the source names; at the county seat when only a county is known, so that a sheriff's record sits in the town the county is run from; at the state capital for statewide records and the national capital for national ones. Federal court districts sit at the city where the court sits. Records that share a spot are fanned out in a spiral so each can be clicked, and every record says which kind of placement it has.</p>";
   h+="<h3>Can police see the feed?</h3><p>Each camera record is marked live, on request or not stated, following the source's own description. Live means the source describes real-time or streaming access, or a platform that links private cameras into a police video wall. On request means police must ask the owner for footage, as with camera registries and Ring's Neighbors app. Records that are not camera feeds, such as purchases and official counts, are marked as such.</p>";
   h+="<h3>Street cameras</h3><p>This layer is different in kind from the dots. It shows every object tagged as surveillance on OpenStreetMap, the same data behind Surveillance under Surveillance and DeFlock. A worldwide copy is refreshed every week. From a distance, one mark stands for the cameras around it and grows with their number; the marks split apart as you zoom in. At street level the page asks OpenStreetMap directly and shows each camera with its details. Volunteers add these by hand, so a blank area means nobody has mapped it yet, not that nothing is there.</p>";
