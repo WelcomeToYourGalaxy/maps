@@ -1,0 +1,68 @@
+name: watched ground signals
+
+# Refreshes the "Signals and satellites" layers of watched-ground.html.
+# Weekly: radio and phone masts (OpenStreetMap via QLever) and GPS interference (GPSJam).
+# Monthly (first Wednesday): radio interference (ESA SMOS, 30 days of daily files), satellite scene counts
+# (NASA CMR), and mobile network reach (Ookla, latest quarter).
+on:
+  schedule:
+    - cron: "23 6 * * 3"      # Wednesdays
+  workflow_dispatch:
+    inputs:
+      monthly:
+        description: "Also run the monthly layers now"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "watched-ground-src/fetch_osm_masts.py"
+      - "watched-ground-src/extra/gps_interference.py"
+      - ".github/workflows/watched-ground-signals.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watched-ground-signals
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /watched-ground-src/
+            /watched_ground_masts.json.gz
+            /watched_ground_gnss.json.gz
+            /watched_ground_rfi.json.gz
+            /watched_ground_satscenes.json.gz
+            /watched_ground_mobile.webp
+            /watched_ground_mobile.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install h3 numpy netCDF4 pyarrow Pillow
+      - name: weekly
+        run: |
+          python watched-ground-src/fetch_osm_masts.py || echo "masts failed; keeping the previous file"
+          python watched-ground-src/extra/gps_interference.py || echo "gps interference failed; keeping the previous file"
+      - name: monthly
+        run: |
+          if [ "${{ github.event.inputs.monthly }}" = "true" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%-d)" -le 7 ]; }; then
+            python watched-ground-src/extra/smos_rfi.py 30 || echo "SMOS failed; keeping the previous file"
+            python watched-ground-src/extra/satellite_scenes.py || echo "satellite scenes failed; keeping the previous file"
+            python watched-ground-src/extra/ookla_mobile.py || echo "Ookla failed; keeping the previous file"
+          fi
+      - name: commit
+        run: |
+          git config user.name  "wire-bot"
+          git config user.email "wire-bot@users.noreply.github.com"
+          git add watched_ground_masts.json.gz watched_ground_gnss.json.gz watched_ground_rfi.json.gz watched_ground_satscenes.json.gz watched_ground_mobile.webp watched_ground_mobile.json
+          git diff --staged --quiet || git commit -m "watched ground signals: $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push

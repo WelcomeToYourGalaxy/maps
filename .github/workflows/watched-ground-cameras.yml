@@ -2,11 +2,12 @@ name: watched ground cameras
 
 on:
   schedule:
-    - cron: "17 5 * * 1"      # Mondays
+    - cron: "17 5 * * *"      # daily (QLever answers in seconds)
   workflow_dispatch:
   push:
     paths:
       - "watched-ground-src/fetch_osm_cameras.py"
+      - "watched-ground-src/qlever.py"
 
 permissions:
   contents: write
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:

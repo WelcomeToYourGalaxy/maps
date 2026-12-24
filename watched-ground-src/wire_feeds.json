@@ -1,43 +1,275 @@
 {
  "_comment": "Sources for the Watched Ground live wire. 'feeds' are read whole and filtered by the keyword gate in harvest_wire.py. 'searches' are Google News queries run in the listed country edition; Google News ANDs bare words, so each query is one parenthesised OR group of technology terms plus one of actors.",
  "feeds": [
-  ["EFF Deeplinks", "https://www.eff.org/rss/updates.xml", "en"],
-  ["404 Media", "https://www.404media.co/rss/", "en"],
-  ["Techdirt", "https://www.techdirt.com/feed/", "en"],
-  ["The Record", "https://therecord.media/feed", "en"],
-  ["Biometric Update", "https://www.biometricupdate.com/feed", "en"],
-  ["The Intercept", "https://theintercept.com/feed/?rss", "en"],
-  ["Wired Security", "https://www.wired.com/feed/category/security/latest/rss", "en"],
-  ["Ars Technica Policy", "https://feeds.arstechnica.com/arstechnica/tech-policy", "en"],
-  ["Citizen Lab", "https://citizenlab.ca/feed/", "en"],
-  ["Privacy International", "https://privacyinternational.org/rss.xml", "en"],
-  ["Access Now", "https://www.accessnow.org/feed/", "en"],
-  ["EPIC", "https://epic.org/feed/", "en"],
-  ["Statewatch", "https://www.statewatch.org/news/feed/", "en"],
-  ["netzpolitik.org", "https://netzpolitik.org/feed/", "de"],
-  ["La Quadrature du Net", "https://www.laquadrature.net/feed/", "fr"],
-  ["Rest of World", "https://restofworld.org/feed/latest/", "en"],
-  ["TechCrunch Security", "https://techcrunch.com/category/security/feed/", "en"],
-  ["DroneXL", "https://dronexl.co/feed/", "en"]
+  [
+   "EFF Deeplinks",
+   "https://www.eff.org/rss/updates.xml",
+   "en"
+  ],
+  [
+   "404 Media",
+   "https://www.404media.co/rss/",
+   "en"
+  ],
+  [
+   "Techdirt",
+   "https://www.techdirt.com/feed/",
+   "en"
+  ],
+  [
+   "The Record",
+   "https://therecord.media/feed",
+   "en"
+  ],
+  [
+   "Biometric Update",
+   "https://www.biometricupdate.com/feed",
+   "en"
+  ],
+  [
+   "The Intercept",
+   "https://theintercept.com/feed/?rss",
+   "en"
+  ],
+  [
+   "Wired Security",
+   "https://www.wired.com/feed/category/security/latest/rss",
+   "en"
+  ],
+  [
+   "Ars Technica Policy",
+   "https://feeds.arstechnica.com/arstechnica/tech-policy",
+   "en"
+  ],
+  [
+   "Citizen Lab",
+   "https://citizenlab.ca/feed/",
+   "en"
+  ],
+  [
+   "Privacy International",
+   "https://privacyinternational.org/rss.xml",
+   "en"
+  ],
+  [
+   "Access Now",
+   "https://www.accessnow.org/feed/",
+   "en"
+  ],
+  [
+   "EPIC",
+   "https://epic.org/feed/",
+   "en"
+  ],
+  [
+   "Statewatch",
+   "https://www.statewatch.org/news/feed/",
+   "en"
+  ],
+  [
+   "netzpolitik.org",
+   "https://netzpolitik.org/feed/",
+   "de"
+  ],
+  [
+   "La Quadrature du Net",
+   "https://www.laquadrature.net/feed/",
+   "fr"
+  ],
+  [
+   "Rest of World",
+   "https://restofworld.org/feed/latest/",
+   "en"
+  ],
+  [
+   "TechCrunch Security",
+   "https://techcrunch.com/category/security/feed/",
+   "en"
+  ],
+  [
+   "DroneXL",
+   "https://dronexl.co/feed/",
+   "en"
+  ]
  ],
  "searches": [
-  ["en", "US", "(surveillance OR \"facial recognition\" OR \"license plate reader\" OR spyware OR \"police drone\" OR \"cell-site simulator\") (police OR government OR agency OR court OR lawmakers)"],
-  ["en", "US", "(\"gait recognition\" OR \"Wi-Fi sensing\" OR \"wide-area surveillance\" OR \"emotion recognition\" OR \"brain-computer interface\" OR \"data broker\") (surveillance OR privacy OR police)"],
-  ["en", "GB", "(\"live facial recognition\" OR surveillance OR spyware OR \"police drone\" OR ANPR) (police OR \"Home Office\" OR court OR privacy)"],
-  ["en", "IN", "(surveillance OR \"facial recognition\" OR spyware OR Aadhaar OR \"police drone\") (police OR government OR court OR privacy)"],
-  ["es", "MX", "(vigilancia OR \"reconocimiento facial\" OR \"programa espía\" OR spyware OR \"lectores de placas\" OR drones) (policía OR gobierno OR tribunal OR privacidad)"],
-  ["es", "ES", "(videovigilancia OR \"reconocimiento facial\" OR \"programa espía\" OR Pegasus OR biometría) (policía OR gobierno OR tribunal OR privacidad)"],
-  ["fr", "FR", "(vidéosurveillance OR \"reconnaissance faciale\" OR \"logiciel espion\" OR \"surveillance algorithmique\" OR drones) (police OR gouvernement OR justice OR CNIL)"],
-  ["de", "DE", "(Überwachung OR Gesichtserkennung OR Staatstrojaner OR Spyware OR Videoüberwachung OR Polizeidrohne) (Polizei OR Regierung OR Gericht OR Datenschutz)"],
-  ["pt-BR", "BR", "(vigilância OR \"reconhecimento facial\" OR spyware OR \"software espião\" OR drones) (polícia OR governo OR tribunal OR privacidade)"],
-  ["it", "IT", "(sorveglianza OR \"riconoscimento facciale\" OR spyware OR Paragon OR videosorveglianza) (polizia OR governo OR tribunale OR privacy)"],
-  ["ru", "UA", "(слежка OR \"распознавание лиц\" OR видеонаблюдение OR \"шпионское ПО\") (полиция OR власти OR суд)"],
-  ["ar", "EG", "(مراقبة OR \"التعرف على الوجوه\" OR \"برامج تجسس\" OR بيغاسوس) (الشرطة OR الحكومة OR المحكمة)"],
-  ["ja", "JP", "(監視カメラ OR 顔認証 OR スパイウェア OR 監視技術) (警察 OR 政府 OR 裁判所)"],
-  ["zh-CN", "HK", "(监控 OR 人脸识别 OR 间谍软件 OR 监视) (警方 OR 政府 OR 法院)"],
-  ["hi", "IN", "(निगरानी OR \"फेशियल रिकग्निशन\" OR स्पाइवेयर OR पेगासस) (पुलिस OR सरकार OR अदालत)"],
-  ["tr", "TR", "(gözetim OR \"yüz tanıma\" OR \"casus yazılım\" OR MOBESE) (polis OR hükümet OR mahkeme)"],
-  ["ko", "KR", "(감시 OR 안면인식 OR 스파이웨어 OR CCTV) (경찰 OR 정부 OR 법원)"],
-  ["id", "ID", "(pengawasan OR \"pengenalan wajah\" OR spyware OR penyadapan) (polisi OR pemerintah OR pengadilan)"]
+  [
+   "en",
+   "US",
+   "(surveillance OR \"facial recognition\" OR \"license plate reader\" OR spyware OR \"police drone\" OR \"cell-site simulator\") (police OR government OR agency OR court OR lawmakers)"
+  ],
+  [
+   "en",
+   "US",
+   "(\"gait recognition\" OR \"Wi-Fi sensing\" OR \"wide-area surveillance\" OR \"emotion recognition\" OR \"brain-computer interface\" OR \"data broker\") (surveillance OR privacy OR police)"
+  ],
+  [
+   "en",
+   "GB",
+   "(\"live facial recognition\" OR surveillance OR spyware OR \"police drone\" OR ANPR) (police OR \"Home Office\" OR court OR privacy)"
+  ],
+  [
+   "en",
+   "IN",
+   "(surveillance OR \"facial recognition\" OR spyware OR Aadhaar OR \"police drone\") (police OR government OR court OR privacy)"
+  ],
+  [
+   "es",
+   "MX",
+   "(vigilancia OR \"reconocimiento facial\" OR \"programa espía\" OR spyware OR \"lectores de placas\" OR drones) (policía OR gobierno OR tribunal OR privacidad)"
+  ],
+  [
+   "es",
+   "ES",
+   "(videovigilancia OR \"reconocimiento facial\" OR \"programa espía\" OR Pegasus OR biometría) (policía OR gobierno OR tribunal OR privacidad)"
+  ],
+  [
+   "fr",
+   "FR",
+   "(vidéosurveillance OR \"reconnaissance faciale\" OR \"logiciel espion\" OR \"surveillance algorithmique\" OR drones) (police OR gouvernement OR justice OR CNIL)"
+  ],
+  [
+   "de",
+   "DE",
+   "(Überwachung OR Gesichtserkennung OR Staatstrojaner OR Spyware OR Videoüberwachung OR Polizeidrohne) (Polizei OR Regierung OR Gericht OR Datenschutz)"
+  ],
+  [
+   "pt-BR",
+   "BR",
+   "(vigilância OR \"reconhecimento facial\" OR spyware OR \"software espião\" OR drones) (polícia OR governo OR tribunal OR privacidade)"
+  ],
+  [
+   "it",
+   "IT",
+   "(sorveglianza OR \"riconoscimento facciale\" OR spyware OR Paragon OR videosorveglianza) (polizia OR governo OR tribunale OR privacy)"
+  ],
+  [
+   "ru",
+   "UA",
+   "(слежка OR \"распознавание лиц\" OR видеонаблюдение OR \"шпионское ПО\") (полиция OR власти OR суд)"
+  ],
+  [
+   "ar",
+   "EG",
+   "(مراقبة OR \"التعرف على الوجوه\" OR \"برامج تجسس\" OR بيغاسوس) (الشرطة OR الحكومة OR المحكمة)"
+  ],
+  [
+   "ja",
+   "JP",
+   "(監視カメラ OR 顔認証 OR スパイウェア OR 監視技術) (警察 OR 政府 OR 裁判所)"
+  ],
+  [
+   "zh-CN",
+   "HK",
+   "(监控 OR 人脸识别 OR 间谍软件 OR 监视) (警方 OR 政府 OR 法院)"
+  ],
+  [
+   "hi",
+   "IN",
+   "(निगरानी OR \"फेशियल रिकग्निशन\" OR स्पाइवेयर OR पेगासस) (पुलिस OR सरकार OR अदालत)"
+  ],
+  [
+   "tr",
+   "TR",
+   "(gözetim OR \"yüz tanıma\" OR \"casus yazılım\" OR MOBESE) (polis OR hükümet OR mahkeme)"
+  ],
+  [
+   "ko",
+   "KR",
+   "(감시 OR 안면인식 OR 스파이웨어 OR CCTV) (경찰 OR 정부 OR 법원)"
+  ],
+  [
+   "id",
+   "ID",
+   "(pengawasan OR \"pengenalan wajah\" OR spyware OR penyadapan) (polisi OR pemerintah OR pengadilan)"
+  ]
+ ],
+ "_comment_drones": "'drone_searches' feed the separate drone-news stream (any kind of drone: police, military, commercial, hobby), shown as its own map layer. Items need a drone word in the headline or summary; no surveillance gate.",
+ "drone_searches": [
+  [
+   "en",
+   "US",
+   "(drone OR drones OR UAV) (police OR military OR FAA OR attack OR strike OR surveillance OR ban OR sighting)"
+  ],
+  [
+   "en",
+   "GB",
+   "(drone OR drones OR UAV) (police OR military OR attack OR airport OR surveillance OR ban)"
+  ],
+  [
+   "en",
+   "IN",
+   "(drone OR drones OR UAV) (police OR army OR border OR attack OR surveillance)"
+  ],
+  [
+   "es",
+   "MX",
+   "(dron OR drones) (policía OR ejército OR ataque OR cártel OR vigilancia OR frontera)"
+  ],
+  [
+   "es",
+   "ES",
+   "(dron OR drones) (policía OR ejército OR ataque OR vigilancia OR aeropuerto)"
+  ],
+  [
+   "fr",
+   "FR",
+   "(drone OR drones) (police OR armée OR attaque OR surveillance OR aéroport)"
+  ],
+  [
+   "de",
+   "DE",
+   "(Drohne OR Drohnen) (Polizei OR Bundeswehr OR Angriff OR Überwachung OR Flughafen)"
+  ],
+  [
+   "pt-BR",
+   "BR",
+   "(drone OR drones) (polícia OR exército OR ataque OR vigilância OR fronteira)"
+  ],
+  [
+   "it",
+   "IT",
+   "(drone OR droni) (polizia OR esercito OR attacco OR sorveglianza OR aeroporto)"
+  ],
+  [
+   "ru",
+   "UA",
+   "(беспилотник OR беспилотники OR дрон OR дроны) (атака OR удар OR ПВО OR полиция)"
+  ],
+  [
+   "ar",
+   "EG",
+   "(مسيرة OR مسيرات OR درون) (هجوم OR الجيش OR الشرطة)"
+  ],
+  [
+   "ja",
+   "JP",
+   "(ドローン) (警察 OR 自衛隊 OR 攻撃 OR 規制)"
+  ],
+  [
+   "zh-CN",
+   "HK",
+   "(无人机) (警方 OR 军队 OR 袭击 OR 监管)"
+  ],
+  [
+   "tr",
+   "TR",
+   "(dron OR İHA OR SİHA) (polis OR ordu OR saldırı)"
+  ],
+  [
+   "ko",
+   "KR",
+   "(드론) (경찰 OR 군 OR 공격 OR 규제)"
+  ],
+  [
+   "id",
+   "ID",
+   "(drone OR nirawak) (polisi OR TNI OR serangan)"
+  ],
+  [
+   "hi",
+   "IN",
+   "(ड्रोन) (पुलिस OR सेना OR हमला OR सीमा)"
+  ]
  ]
 }

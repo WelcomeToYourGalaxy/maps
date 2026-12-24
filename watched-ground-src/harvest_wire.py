@@ -83,7 +83,9 @@ def topics(text):
     t = " " + text.lower() + " "
     return [k for k, terms in TOPICS.items() if any(x in t for x in terms)]
 
-def read_feed(name, url, lang, gate, edition=""):
+DRONE = ["drone", "dron ", "drones", "droni", "drohne", "uav", "unmanned aerial", "quadcopter", "беспилот", "дрон", "مسير", "درون", "ドローン", "无人机", "드론", "iha", "i̇ha", "siha", "nirawak", "ड्रोन"]
+
+def read_feed(name, url, lang, gate, edition="", drone=False):
     out = []
     try:
         d = feedparser.parse(url, agent=UA)
@@ -97,7 +99,10 @@ def read_feed(name, url, lang, gate, edition=""):
             continue
         text = title + " " + clean(e.get("summary"))[:400]
         low = " " + text.lower() + " "
-        if not any(g in low for g in GATE) or any(x in low for x in NOISE):
+        if drone:
+            if not any(g in low for g in DRONE):
+                continue
+        elif not any(g in low for g in GATE) or any(x in low for x in NOISE):
             continue
         src = name
         if not gate:  # Google News: publisher is in <source> and at the end of the title
@@ -105,12 +110,27 @@ def read_feed(name, url, lang, gate, edition=""):
             src = clean(s.get("title") if hasattr(s, "get") else "") or name
             if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
         tp = topics(text)
-        if not tp or tp == ["Law and courts"]:
+        if drone:
+            tp = ["Drones and aircraft"]
+        elif not tp or tp == ["Law and courts"]:
             continue   # names no surveillance technology: leave it out
         out.append(locate({"title": title[:240], "link": link, "date": dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": src[:80], "lang": lang.split("-")[0], "topics": tp}, edition))
         if len(out) >= PER_SOURCE: break
     print("  %3d  %s" % (len(out), name))
     return out
+
+def gnews(hl, gl, q):
+    ghl, ceid = {("es", "MX"): ("es-419", "MX:es-419"), ("pt-BR", "BR"): ("pt-BR", "BR:pt-419"), ("zh-CN", "HK"): ("zh-CN", "HK:zh-Hans"),
+                 ("en", "IN"): ("en-IN", "IN:en"), ("en", "GB"): ("en-GB", "GB:en"), ("en", "US"): ("en-US", "US:en")}.get((hl, gl), (hl, "%s:%s" % (gl, hl)))
+    return "https://news.google.com/rss/search?q=%s+when:14d&hl=%s&gl=%s&ceid=%s" % (quote_plus(q), ghl, gl, ceid)
+
+def dedupe(items, cap):
+    seen, uniq = set(), []
+    for it in sorted(items, key=lambda x: x["date"], reverse=True):
+        k = re.sub(r"\W+", "", it["title"].lower())[:70]
+        if k in seen or it["link"] in seen: continue
+        seen.add(k); seen.add(it["link"]); uniq.append(it)
+    return uniq[:cap]
 
 def main():
     cfg = json.loads((HERE / "wire_feeds.json").read_text(encoding="utf8"))
@@ -124,16 +144,18 @@ def main():
     items = []
     with ThreadPoolExecutor(8) as ex:
         for r in ex.map(lambda j: read_feed(*j), jobs): items += r
-    seen, uniq = set(), []
-    for it in sorted(items, key=lambda x: x["date"], reverse=True):
-        k = re.sub(r"\W+", "", it["title"].lower())[:70]
-        if k in seen or it["link"] in seen: continue
-        seen.add(k); seen.add(it["link"]); uniq.append(it)
-    uniq = uniq[:MAX_ITEMS]
+    uniq = dedupe(items, MAX_ITEMS)
+    # the separate drone-news stream: any drone story, placed by its headline
+    djobs = [("Google News drones %s-%s" % (hl, gl), gnews(hl, gl, q), hl, False, EDITION.get(gl, ""), True) for hl, gl, q in cfg.get("drone_searches", [])]
+    djobs += [(n + " (drones)", u, l, True, "", True) for n, u, l in cfg["feeds"] if "drone" in n.lower() or "dronexl" in u]
+    ditems = []
+    with ThreadPoolExecutor(8) as ex:
+        for r in ex.map(lambda j: read_feed(*j), djobs): ditems += r
+    drones = dedupe(ditems, 500)
     if len(uniq) < 5 and OUT.exists():
         sys.exit("only %d items harvested; keeping the previous file" % len(uniq))
-    OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "days": MAX_AGE_DAYS, "items": uniq}, ensure_ascii=False, indent=0), encoding="utf8")
-    print("wrote", OUT, len(uniq), "items,", sum(1 for i in uniq if i.get("ll")), "with a map position")
+    OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "days": MAX_AGE_DAYS, "items": uniq, "drones": drones}, ensure_ascii=False, indent=0), encoding="utf8")
+    print("wrote", OUT, len(uniq), "items,", sum(1 for i in uniq if i.get("ll")), "with a map position;", len(drones), "drone stories,", sum(1 for i in drones if i.get("ll")), "placed")
 
 if __name__ == "__main__":
     main()
