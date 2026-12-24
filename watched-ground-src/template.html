@@ -138,10 +138,23 @@ svg.pic{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .picbox{float:right;margin:0 0 8px 14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:rgba(157,189,192,.06)}
 .mhead svg.pic{margin-top:1px}
 
-#det{display:none;position:fixed;z-index:970;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 32px));max-height:min(84vh,860px);overflow:auto;padding:16px 22px 20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.72)}
-#det.open{display:block}
-#detGrip{position:sticky;top:-16px;margin:-16px -22px 4px;height:18px;cursor:grab;display:flex;justify-content:center;align-items:center;background:var(--card);z-index:3;touch-action:none}
-#detGrip::after{content:"";width:42px;height:4px;border-radius:2px;background:rgba(140,150,155,.4)}
+#det{display:none;position:fixed;z-index:970;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 32px));max-height:min(84vh,860px);overflow:hidden;padding:0;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.72)}
+#det.open{display:flex}
+/* the pop-up boxes: a bar with back, forward, a grip to move the box and close; the body scrolls; any corner resizes */
+.box{flex-direction:column}
+.bbar{flex:none;display:flex;align-items:center;gap:2px;height:30px;padding:0 6px;border-bottom:1px solid var(--line2);touch-action:none}
+.bbar .grip{flex:1;align-self:stretch;cursor:grab;display:flex;justify-content:center;align-items:center}
+.bbar .grip::after{content:"";width:42px;height:4px;border-radius:2px;background:rgba(140,150,155,.4)}
+.bbar .nb{width:28px;height:24px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.bbar .nb:hover:not(:disabled){background:rgba(157,189,192,.12)}
+.bbar .nb:disabled{opacity:.4;cursor:default}
+.bbar .xbtn{position:static;float:none;margin:0;font-size:24px}
+.bscroll{flex:1 1 auto;min-height:0;overflow:auto}
+#detScroll{padding:12px 22px 20px}#infoScroll{padding:14px 28px 26px}
+.rz{position:absolute;width:16px;height:16px;z-index:5;touch-action:none}
+.rz.nw{left:0;top:0;cursor:nwse-resize}.rz.se{right:0;bottom:0;cursor:nwse-resize}
+.rz.ne{right:0;top:0;cursor:nesw-resize}.rz.sw{left:0;bottom:0;cursor:nesw-resize}
+.rz.se::after{content:"";position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-right:2px solid rgba(140,150,155,.5);border-bottom:2px solid rgba(140,150,155,.5)}
 .xbtn{position:absolute;z-index:4;top:5px;right:9px;background:none;border:0;color:var(--mute);font-size:21px;cursor:pointer;line-height:1}
 .xbtn:hover{color:var(--head)}
 .hp-k{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-hi);padding-right:22px}
@@ -154,15 +167,14 @@ table.kv td{padding:3px 0;vertical-align:top}
 .caveat{font-size:12px;color:var(--mute);line-height:1.5;margin:6px 0 0;border-left:2px solid var(--line);padding-left:9px}
 .multi .fi{font-size:13px}
 
-#info{display:none;position:fixed;z-index:960;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100% - 28px));height:min(88vh,940px);overflow:auto;padding:20px 28px 26px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.72)}
-#info.open{display:block}
+#info{display:none;position:fixed;z-index:960;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100% - 28px));height:min(88vh,940px);overflow:hidden;padding:0;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.72)}
+#info.open{display:flex}
 #info h2{font:600 23px/1.2 'Cinzel','Marcellus',serif;color:var(--head);margin:0 0 2px;padding-right:30px}
 #info .sub{color:var(--mute);font-size:13.4px;margin:0 0 12px}
 #info h3{font:600 15px/1.3 'Cinzel','Marcellus',serif;color:var(--head);margin:22px 0 6px;letter-spacing:.3px}
 #info p,#info li{font-size:14px;line-height:1.68}
 #info p{margin:0 0 11px}
 #info ul{padding-left:20px;margin:6px 0 12px}#info li{margin-bottom:7px}
-#info .xbtn{position:sticky;float:right;top:0;margin:-8px -14px 0 0;font-size:26px}
 sup.rf{font-size:10px;line-height:0;margin-left:1px}sup.rf a{text-decoration:none;padding:0 1px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;position:sticky;top:-20px;background:var(--card);padding:8px 0;z-index:2}
 .tabs .btn.on,#infoBody .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -251,8 +263,8 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
 
 <div id="tick" class="card"><button id="tickL" class="tkb" type="button" title="Back" aria-label="Scroll back">&lsaquo;</button><div id="tickView" title="Frontline technology: hover to pause, click for the entry"><div id="tickTrack"></div></div><button id="tickR" class="tkb" type="button" title="Forward" aria-label="Scroll forward">&rsaquo;</button></div>
 
-<div id="det" class="card scroll hp"><div id="detGrip" title="Drag to move"></div><button id="detX" class="xbtn" type="button" title="Close">&times;</button><div id="detBody"></div></div>
-<div id="info" class="card scroll"><button id="infoX" class="xbtn" type="button" title="Close">&times;</button><div id="infoBody"></div></div>
+<div id="det" class="card hp box"><div class="bbar"><button class="nb nbBack" type="button" title="Back" aria-label="Back">&lsaquo;</button><button class="nb nbFwd" type="button" title="Forward" aria-label="Forward">&rsaquo;</button><div class="grip" id="detGrip" title="Drag to move"></div><button id="detX" class="xbtn" type="button" title="Close">&times;</button></div><div class="bscroll scroll" id="detScroll"><div id="detBody"></div></div><i class="rz nw"></i><i class="rz ne"></i><i class="rz sw"></i><i class="rz se"></i></div>
+<div id="info" class="card box"><div class="bbar"><button class="nb nbBack" type="button" title="Back" aria-label="Back">&lsaquo;</button><button class="nb nbFwd" type="button" title="Forward" aria-label="Forward">&rsaquo;</button><div class="grip" id="infoGrip" title="Drag to move"></div><button id="infoX" class="xbtn" type="button" title="Close">&times;</button></div><div class="bscroll scroll" id="infoScroll"><div id="infoBody"></div></div><i class="rz nw"></i><i class="rz ne"></i><i class="rz sw"></i><i class="rz se"></i></div>
 <div id="ttip"></div>
 <div id="load" class="card">Unpacking the records&hellip;</div>
 
@@ -544,7 +556,7 @@ function hook(){
 }
 
 /* ---------- detail panel ---------- */
-function openDet(html){$("detBody").innerHTML=html;var d=$("det");d.classList.add("open");d.scrollTop=0}
+function openDet(html){$("detBody").innerHTML=html;var d=$("det");d.classList.add("open");$("detScroll").scrollTop=0;navBtns()}
 function showRec(i){
   var r=REC[i],h="<div class='hp-k'>"+esc(LNAME[r[L_]]||r[L_])+"</div><h3>"+esc(r[NAME])+"</h3>";
   h+="<table class='kv'>";
@@ -647,7 +659,7 @@ function openSw(i){
   var pos=SWPOS[i]||(we&&we[4]!=null?[we[5],we[4]]:null);
   if(pos)h+="<p style='margin-top:10px'><button class='btn' type='button' id='zoomSw'>Show on the map</button></p>";
   openDet(h);bindSw($("detBody"));
-  if(pos)$("zoomSw").onclick=function(){if(SWPOS[i]){S.sw=true}else{S.ent=true}applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(pos,e[6]===0?11:9)};
+  if(pos)$("zoomSw").onclick=function(){if(SWPOS[i]){S.sw=true}else{S.ent=true}applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(pos,e[6]===0?14:13)};
 }
 function openSwF(i){
   var f=SW&&SW.funders[i];if(!f)return;
@@ -658,7 +670,7 @@ function openSwF(i){
   h+="<p class='caveat'>"+SWPREC[f[5]]+" A funder is listed when Surveillance Watch records it as having invested in or paid for at least one of the companies; the listing does not say how much or when. As published on "+esc(niceDate(SW.fetched))+".</p>";
   if(SWFPOS[i])h+="<p style='margin-top:10px'><button class='btn' type='button' id='zoomSw'>Show on the map</button></p>";
   openDet(h);bindSw($("detBody"));
-  if(SWFPOS[i])$("zoomSw").onclick=function(){S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(SWFPOS[i],f[5]===0?11:9)};
+  if(SWFPOS[i])$("zoomSw").onclick=function(){S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(SWFPOS[i],f[5]===0?14:13)};
 }
 /* fly to a point and ring it for a few seconds, so a mark among many can be found */
 var hlT=null;
@@ -670,9 +682,9 @@ function flyMark(ll,z){
 }
 /* clicking a company or funder in the long list opens it and takes the map there */
 function swGo(i,fund){
-  if(fund){var p=SWFPOS[i];if(!p)return;S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(p,SW.funders[i][5]===0?11:9);return}
+  if(fund){var p=SWFPOS[i];if(!p)return;S.swf=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(p,SW.funders[i][5]===0?14:13);return}
   var e=SW.ents[i],wk=SWHIDE[e[0]],we=wk&&entById(wk),p=SWPOS[i]||(we&&we[4]!=null?[we[5],we[4]]:null);if(!p)return;
-  if(SWPOS[i])S.sw=true;else S.ent=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(p,e[6]===0?11:9);
+  if(SWPOS[i])S.sw=true;else S.ent=true;applyFilter();drawKey();drawLeg();$("info").classList.remove("open");flyMark(p,e[6]===0?14:13);
 }
 function bindSw(el){
   Array.prototype.forEach.call(el.querySelectorAll("[data-swe]"),function(n){n.onclick=function(ev){ev.preventDefault();openSw(+n.dataset.swe)}});
@@ -685,16 +697,29 @@ function openEnt(k){
   openDet("<div class='hp-k'>Who is behind it · "+esc(EK[e[1]])+"</div><h3>"+esc(e[2])+"</h3><table class='kv' style='width:auto'><tr><th>Based</th><td>"+esc(e[3])+"</td></tr></table>"+entHtml(e,false)+"<p style='margin-top:10px'><button class='btn' type='button' id='allEnt'>Open the full list</button></p>");
   $("allEnt").onclick=function(){openInfo("who")};bindFront($("detBody"));bindSw($("detBody"));
 }
-/* drag the detail panel */
-(function(){
-  var d=$("det"),g=$("detGrip"),dr=false,ox=0,oy=0,sx=0,sy=0;
+/* move a box by its grip, resize it from any corner */
+function boxify(d){
+  var g=d.querySelector(".grip"),mode=null,sx=0,sy=0,r0=null;
   function xy(e){return e.touches?e.touches[0]:e}
-  function start(e){var p=xy(e),r=d.getBoundingClientRect();dr=true;sx=p.clientX;sy=p.clientY;ox=r.left;oy=r.top;d.style.transform="none";d.style.left=ox+"px";d.style.top=oy+"px";e.preventDefault()}
-  function move(e){if(!dr)return;var p=xy(e);d.style.left=Math.max(4,Math.min(innerWidth-80,ox+p.clientX-sx))+"px";d.style.top=Math.max(4,Math.min(innerHeight-60,oy+p.clientY-sy))+"px";e.preventDefault()}
-  g.addEventListener("mousedown",start);g.addEventListener("touchstart",start,{passive:false});
+  function fix(){var r=d.getBoundingClientRect();d.style.transform="none";d.style.left=r.left+"px";d.style.top=r.top+"px";d.style.width=r.width+"px";d.style.height=r.height+"px";d.style.maxHeight="none";return r}
+  function start(m){return function(e){var p=xy(e);mode=m;sx=p.clientX;sy=p.clientY;r0=fix();e.preventDefault();e.stopPropagation()}}
+  g.addEventListener("mousedown",start("move"));g.addEventListener("touchstart",start("move"),{passive:false});
+  Array.prototype.forEach.call(d.querySelectorAll(".rz"),function(h){var m=h.className.split(" ")[1];h.addEventListener("mousedown",start(m));h.addEventListener("touchstart",start(m),{passive:false})});
+  function move(e){
+    if(!mode)return;var p=xy(e),dx=p.clientX-sx,dy=p.clientY-sy,L=r0.left,T=r0.top,W=r0.width,H=r0.height,mw=300,mh=180;
+    if(mode==="move"){L=Math.max(4-W+80,Math.min(innerWidth-80,L+dx));T=Math.max(4,Math.min(innerHeight-40,T+dy))}
+    else{
+      if(mode.indexOf("e")>=0)W=Math.max(mw,W+dx);
+      if(mode.indexOf("w")>=0){var w=Math.max(mw,W-dx);L=L+W-w;W=w}
+      if(mode.indexOf("s")>=0)H=Math.max(mh,H+dy);
+      if(mode.indexOf("n")>=0){var h=Math.max(mh,H-dy);T=Math.max(0,T+H-h);H=h}
+    }
+    d.style.left=L+"px";d.style.top=T+"px";d.style.width=W+"px";d.style.height=H+"px";e.preventDefault();
+  }
   addEventListener("mousemove",move);addEventListener("touchmove",move,{passive:false});
-  addEventListener("mouseup",function(){dr=false});addEventListener("touchend",function(){dr=false});
-})();
+  addEventListener("mouseup",function(){mode=null});addEventListener("touchend",function(){mode=null});
+}
+boxify($("det"));boxify($("info"));
 $("detX").onclick=function(){$("det").classList.remove("open")};
 
 /* ---------- live OpenStreetMap cameras ---------- */
@@ -902,7 +927,7 @@ function tabsHtml(cur){return ""}
 function openInfo(which){
   var b=$("infoBody"),h=tabsHtml(which);
   if(which==="front")h+=frontPanel();else if(which==="who")h+=whoPanel();else if(which==="story")h+=storyPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
-  b.innerHTML=h;$("info").classList.add("open");$("info").scrollTop=0;$("det").classList.remove("open");
+  b.innerHTML=h;$("info").classList.add("open");$("infoScroll").scrollTop=0;$("det").classList.remove("open");navBtns();
   Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
   Array.prototype.forEach.call(b.querySelectorAll(".mhead"),function(n){n.onclick=function(){n.parentNode.classList.toggle("open")}});
   Array.prototype.forEach.call(b.querySelectorAll("[data-fly]"),function(n){n.onclick=function(){var e=frontById(n.dataset.fly);$("info").classList.remove("open");S.front=true;applyFilter();drawKey();flyMark([e[7],e[6]],12.5);openFront(e[0])}});
@@ -912,6 +937,16 @@ function openInfo(which){
   if(which==="wire")loadWire();
 }
 $("infoX").onclick=function(){$("info").classList.remove("open")};
+/* Every box that opens is remembered in order, so Back and Forward step through what was looked at,
+   across both boxes. Going back and then opening something new drops the forward steps, as in a browser. */
+var NAV={list:[],i:-1,replay:false};
+function navWrap(fn){return function(){var a=Array.prototype.slice.call(arguments);if(!NAV.replay){NAV.list=NAV.list.slice(0,NAV.i+1);NAV.list.push([fn,a]);if(NAV.list.length>80)NAV.list.shift();NAV.i=NAV.list.length-1}var r=fn.apply(this,a);navBtns();return r}}
+function navGo(step){var j=NAV.i+step;if(j<0||j>=NAV.list.length)return;NAV.i=j;NAV.replay=true;if(NAV.list[j][0]!==NAV.info)$("info").classList.remove("open");try{NAV.list[j][0].apply(null,NAV.list[j][1])}finally{NAV.replay=false}navBtns()}
+function navBtns(){Array.prototype.forEach.call(document.querySelectorAll(".nbBack"),function(b){b.disabled=NAV.i<=0});Array.prototype.forEach.call(document.querySelectorAll(".nbFwd"),function(b){b.disabled=NAV.i>=NAV.list.length-1})}
+Array.prototype.forEach.call(document.querySelectorAll(".nbBack"),function(b){b.onclick=function(){navGo(-1)}});
+Array.prototype.forEach.call(document.querySelectorAll(".nbFwd"),function(b){b.onclick=function(){navGo(1)}});
+NAV.info=openInfo;openInfo=navWrap(openInfo);showRec=navWrap(showRec);showMany=navWrap(showMany);openFront=navWrap(openFront);openEnt=navWrap(openEnt);
+openSw=navWrap(openSw);openSwF=navWrap(openSwF);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);navBtns();
 addEventListener("keydown",function(e){if(e.key==="Escape"){if($("det").classList.contains("open"))$("det").classList.remove("open");else $("info").classList.remove("open")}});
 Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 
