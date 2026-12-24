@@ -27,6 +27,7 @@ button{font:inherit;color:inherit}
 /* the wire box takes whatever height the main box leaves: a fixed share while the main box is open, all of it once that box is collapsed */
 #wireBox{flex:1 1 56%;min-height:50%;padding:10px 14px 9px;display:flex;flex-direction:column}
 #wireBox.min{flex:0 0 auto;min-height:0}
+body.wiremin #key{max-height:none}
 #wireBox .bh{display:flex;align-items:center;gap:8px;flex:none}#wireBox .bh .psec{margin:0;flex:1}
 #wireBox.min .body{display:none}
 #wireBox .body{display:flex;flex-direction:column;min-height:0;flex:1}
@@ -780,7 +781,7 @@ function osmLoad(){
       map.getSource("wg-osm").setData({type:"FeatureCollection",features:f});
       var al=f.filter(function(x){return x.properties.t==="ALPR"}).length;
       osmSay(fmt(f.length)+" mapped in this view"+(al?", "+fmt(al)+" of them plate readers":"")+(f.length>=5000?" (first 5,000 shown; zoom in)":"")+".");
-      liveOK=true;snapDraw();
+      liveOK=f.length<5000;snapKey="";snapDraw();
     }).catch(function(e){if(e.name==="AbortError")return;if(n+1<OVERPASS.length)attempt(n+1);else{liveOK=false;snapKey="";snapDraw();osmSay("OpenStreetMap's query server is busy right now"+(SNAPI&&SNAPI.length?", so the stored snapshot is shown instead":"")+". Move the map a little to try again.")}});
   })(0);
 }
