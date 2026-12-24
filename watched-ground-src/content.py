@@ -1647,3 +1647,98 @@ WRITEUP_FIGS[2].append("age 6")
 WRITEUP_FIGS[4].append("$445 million")
 WRITEUP_FIGS[5].append("200+")
 WRITEUP_FIGS[6].append("90%")
+
+
+# ---------------------------------------------------------------------------------------------
+# Version 16 (2026-12-23 night): 5 more Frontline entries, 7 more organisations, 4 more figures.
+# ---------------------------------------------------------------------------------------------
+SOURCES.update({
+ "nist_8280": ["NIST: Face Recognition Vendor Test Part 3, Demographic Effects (NISTIR 8280, December 2019)", "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf"],
+ "nist_news": ["NIST: Study evaluates effects of race, age, sex on face recognition software (December 2019)", "https://www.nist.gov/node/1603646"],
+ "nist_mit": ["MIT Technology Review: A US government study confirms most face recognition systems are racist (20 December 2019)", "https://www.technologyreview.com/2019/12/20/79/ai-face-recognition-racist-us-government-nist-study/"],
+ "nist_cbc": ["CBC News: Black and Asian faces misidentified more often by facial recognition software", "https://www.cbc.ca/news/science/facial-recognition-race-1.5403899"],
+ "thm_jud": ["Judiciary of England and Wales: summary of judgment, Thompson and Carlo v Metropolitan Police Commissioner (21 April 2026)", "https://www.judiciary.uk/wp-content/uploads/2026/04/Summary-of-judgment-Thomson-and-Carlo-v-Metropolitan-Police-Commmissioner-AC-2024-LON-001764-21-04-2026.pdf"],
+ "thm_cms": ["CMS: High Court upholds Metropolitan Police's live facial recognition policy", "https://cms.law/en/gbr/legal-updates/high-court-upholds-metropolitan-police-s-live-facial-recognition-policy-thompson-anor-r-on-the-application-of-v-commissioner-of-police-of-the"],
+ "thm_cw": ["Computer Weekly: UK High Court dismisses facial-recognition judicial review case (April 2026)", "https://www.computerweekly.com/news/366642736/UK-High-Court-dismisses-facial-recognition-judicial-review-case"],
+ "thm_bbw": ["Big Brother Watch: statement on the Thompson and Carlo judgment (April 2026)", "https://bigbrotherwatch.org.uk/?p=40579"],
+ "thm_lgl": ["Local Government Lawyer: High Court upholds Metropolitan Police live facial recognition policy", "https://localgovernmentlawyer.co.uk/community-safety/393-community-safety-news/100296-high-court-upholds-metropolitan-police-live-facial-recognition-policy"],
+ "sfh_npr": ["NPR: Facebook bans 7 'surveillance-for-hire' companies that spied on 50,000 users (16 December 2021)", "https://www.npr.org/2021/12/16/1064628654/facebook-bans-surveillance-firms-that-spied-on-50000-people"],
+ "sfh_rec": ["The Record: Facebook takes down accounts for seven cyber mercenary firms", "https://therecord.media/facebook-takes-down-accounts-for-seven-cyber-mercenary-firms/"],
+ "sfh_rnz": ["Reuters via RNZ: Facebook exposes spy firms accused of targeting thousands on its platforms (17 December 2021)", "https://www.rnz.co.nz/news/world/458158/facebook-exposes-spy-firms-accused-of-targeting-thousands-on-its-platforms"],
+ "sfh_cs": ["CyberScoop: Meta takes down 7 hacking-for-hire operations that targeted 50,000 users", "https://cyberscoop.com/meta-takes-down-7-hacking-for-hire-operations-that-targeted-50000-users/"],
+ "bsa_fin": ["FinCEN: Year in Review for fiscal year 2023 (June 2024)", "https://fincen.gov/sites/default/files/shared/FinCEN_Infographic_Public_508FINAL_2024_June_7.pdf"],
+ "bsa_aba": ["ABA Banking Journal: FinCEN releases FY 2023 Bank Secrecy Act data (7 June 2024)", "https://bankingjournal.aba.com/2024/06/fincen-releases-fy-2023-bank-secrecy-act-data/"],
+ "bsa_cato": ["Cato Institute: An update on anti-money laundering data from FinCEN (September 2024)", "https://www.cato.org/blog/update-anti-money-laundering-data-fincen"],
+ "bsa_gao": ["US Government Accountability Office: law enforcement use of currency transaction reports (GAO-25-106500)", "https://files.gao.gov/reports/GAO-25-106500/index.html"],
+ "bsa_fin24": ["FinCEN: Year in Review for fiscal year 2024", "https://www.fincen.gov/sites/default/files/shared/FinCEN-Infographic-Public-2025-508.pdf"],
+ "dji_eng": ["Engadget: DJI can no longer buy components from the US for its drones (December 2020)", "https://www.engadget.com/dji-entity-list-trade-china-us-commerce-department-171243815.html"],
+ "dji_giz": ["Gizmodo: Drone giant DJI added to US blacklist (18 December 2020)", "https://gizmodo.com/drone-giant-dji-added-to-u-s-blacklist-1845912158"],
+ "dji_axios": ["Axios: US blacklists world's largest commercial drone firm for Uyghur surveillance (16 December 2021)", "https://www.axios.com/2021/12/16/dji-drones-china-surveillance"],
+ "dji_ddj": ["DroneDJ: DJI placed on US Department of Commerce Entity List; issues response", "https://dronedj.com/2020/12/18/dji-added-to-us-dept-of-commerce-entity-list-bad-news-for-chinese-company/"],
+})
+
+FRONT += [
+ ["nistface", "body", "lab", "2019", "The same face search, ten to a hundred times more wrong", "Gaithersburg, Maryland (NIST)", 39.1336, -77.2153,
+  "The US National Institute of Standards and Technology tested almost 200 face recognition algorithms from industry and universities in 2019. When checking whether two photos showed the same person, many algorithms wrongly matched Asian and African American faces 10 to 100 times more often than white faces. Algorithms developed in the United States did worst on Native American faces. When searching a database for a person, the highest false-match rates were for African American women.",
+  "Algorithms developed in Asian countries showed very little difference between Asian and white faces. NIST tested the algorithms on their own, not the full systems police buy, and results vary widely from one algorithm to the next.",
+  ["nist_8280", "nist_news", "nist_mit", "nist_cbc"]],
+ ["thompson", "street", "use", "2024 to 2026", "Matched to his brother by a street face scanner, then the High Court case", "London, United Kingdom (High Court)", 51.5136, -0.1134,
+  "In February 2024 a live facial recognition van in London matched Shaun Thompson, an anti-knife-crime youth worker, to an image of his brother on a police watchlist. He was stopped, questioned and asked to prove who he was. With Silkie Carlo of Big Brother Watch he brought the first legal challenge in Europe by someone misidentified this way. Big Brother Watch says the Metropolitan Police scanned 4.2 million faces in London in the year before the ruling.",
+  "On 21 April 2026 the High Court ruled that the Met's 2024 policy on live facial recognition was lawful. The Met had revised its policy after the case began and paid Thompson a settlement. He and Carlo said they would appeal.",
+  ["thm_jud", "thm_cms", "thm_cw", "thm_bbw", "thm_lgl"]],
+ ["sfh", "phone", "banned", "2021", "Seven surveillance-for-hire firms removed from Facebook and Instagram", "Menlo Park, California (Meta)", 37.4848, -122.1484,
+  "In December 2021 Meta removed about 1,500 accounts on Facebook and Instagram run by seven firms it described as surveillance for hire: Cobwebs Technologies, Cognyte, Black Cube, Bluehawk CI, BellTroX, Cytrox and an unnamed entity in China. It said they had targeted about 50,000 people in more than 100 countries, using fake profiles to win targets' trust, gather information and in some cases send links that installed spyware. Meta sent the firms cease-and-desist letters.",
+  "Removing accounts does not stop a firm working on other platforms. Cobwebs said its products draw on open sources and are not intrusive.",
+  ["sfh_npr", "sfh_rec", "sfh_rnz", "sfh_cs"]],
+ ["bsa", "score", "use", "2023 to 2024", "4.6 million bank reports of suspicious customers in a year", "United States", None, None,
+  "US banks, casinos and money-transfer firms must report cash transactions over $10,000 and any activity they find suspicious to FinCEN, part of the Treasury. In fiscal year 2023 FinCEN received about 4.6 million suspicious activity reports, about 12,600 a day, and 27.56 million reports of all kinds. More than 25,000 authorised people can search the database, and they ran over 2.3 million searches that year. The customer is not told.",
+  "FinCEN says these reports are linked to 15.4% of active FBI investigations. The Government Accountability Office found that law enforcement looked at only about 5.4% of the cash transaction reports filed from 2014 to 2023.",
+  ["bsa_fin", "bsa_aba", "bsa_cato", "bsa_gao"]],
+ ["dji", "sky", "law", "2020 to 2021", "The world's largest drone maker blacklisted over Xinjiang surveillance", "Xinjiang, China", None, None,
+  "In December 2020 the US Commerce Department added DJI, the world's largest maker of consumer drones, to its Entity List, which bars American companies from selling it technology without a licence. It said DJI had enabled wide-scale human rights abuses in China through high-technology surveillance. Xinjiang's public security bureau has reportedly used DJI drones to watch Uyghurs. In December 2021 the Treasury added DJI to an investment blacklist for supporting the surveillance and tracking of ethnic minorities.",
+  "DJI said it was disappointed by the decision. The listing restricts trade with DJI; it does not stop police in China from using its drones.",
+  ["dji_eng", "dji_giz", "dji_axios", "dji_ddj"]],
+]
+
+ENTITIES += [
+ ["dea", "gov", "Drug Enforcement Administration and the White House drug office (United States)", "United States", None, None,
+  "Under the program first called Hemisphere and later Data Analytical Services, the White House Office of National Drug Control Policy pays AT&T, through a regional drug-task-force grant, to search its customers' call records going back to 1987 for federal, state, local and tribal police. Senator Ron Wyden wrote in 2023 that the searches usually happen without a warrant and are open to cases that have nothing to do with drugs.",
+  "AT&T says the information is provided only under a subpoena, warrant or court order.",
+  ["hem_wyden", "hem_reg", "hem_404"], ["hemisphere"]],
+ ["fincen", "gov", "Financial Crimes Enforcement Network, FinCEN (United States)", "United States", None, None,
+  "The Treasury bureau collects the reports that US banks and other financial firms must file under the Bank Secrecy Act: 27.56 million in fiscal year 2023, including about 4.6 million reports of suspicious activity. Hundreds of federal, state and local agencies can search them.",
+  "The people reported on are not told. FinCEN says the reports support a large share of IRS and FBI investigations.",
+  ["bsa_fin", "bsa_cato", "bsa_fin24"], ["bsa"]],
+ ["cognyteco", "spy", "Cognyte (spun off from Verint Systems)", "Israel", None, None,
+  "Cognyte was spun off from Verint Systems in February 2021. Meta said in December 2021 that the company sold a platform for running fake social media accounts to trick people into revealing information, with customers in Israel, Serbia, Colombia, Kenya, Morocco, Mexico, Jordan, Thailand and Indonesia, and removed about 100 accounts linked to it.",
+  "Cognyte and Verint did not answer Reuters' request for comment.",
+  ["sfh_rec", "sfh_rnz", "sfh_npr"], ["sfh"]],
+ ["blackcube", "spy", "Black Cube", "Israel", None, None,
+  "The private intelligence firm ran fake personas on Facebook and Instagram that posed as graduate students, aid workers and others to arrange calls with targets, according to Meta, which removed about 300 accounts linked to it in December 2021.",
+  "It is one of seven firms Meta banned that month.",
+  ["sfh_cs", "sfh_npr"], ["sfh"]],
+ ["djico", "cam", "DJI", "China", None, None,
+  "The world's largest commercial drone maker was put on the US Entity List in December 2020 for enabling human rights abuses in China through high-technology surveillance, and on a Treasury investment blacklist in December 2021. Police in Xinjiang have reportedly used its drones.",
+  "DJI said it was disappointed by the Commerce Department's decision.",
+  ["dji_eng", "dji_giz", "dji_axios"], ["dji"]],
+ ["watrixco", "cam", "Watrix", "China", None, None,
+  "The company's gait recognition software, which the Associated Press reported in 2018 was used by police in Beijing and Shanghai, identifies a person by body shape and walk at up to 50 metres, with the face covered or turned away.",
+  "The 94% accuracy figure is the company's own.",
+  ["watrix_ap", "watrix_itpro"], ["gait"]],
+ ["nist", "gov", "National Institute of Standards and Technology (United States)", "Gaithersburg, Maryland", None, None,
+  "The US government's standards laboratory runs the main independent tests of face recognition algorithms. Its 2019 study of almost 200 algorithms found many falsely matched Asian and African American faces 10 to 100 times more often than white faces.",
+  "NIST tests algorithms, not the products police deploy; it does not regulate their use.",
+  ["nist_8280", "nist_news", "nist_mit"], ["nistface"]],
+]
+SWLINK.update({"cognyteco": ["cognyte", "verint"], "blackcube": ["black-cube"], "djico": ["sz-dji"], "watrixco": ["watrix-technology"]})
+
+NUMBERS += [
+ ["10 to 100 times", "more false matches for Asian and African American faces than for white faces, in many of the almost 200 algorithms NIST tested in 2019.", ["nist_news", "nist_mit"]],
+ ["4.2 million", "faces scanned by London's Metropolitan Police with live facial recognition in one year, according to Big Brother Watch.", ["thm_bbw"]],
+ ["50,000 people", "in more than 100 countries targeted by seven surveillance-for-hire firms whose accounts Meta removed in December 2021.", ["sfh_npr", "sfh_cs"]],
+ ["4.6 million", "suspicious activity reports filed by US banks and other financial firms in fiscal year 2023, about 12,600 a day.", ["bsa_aba", "bsa_fin"]],
+]
+WRITEUP_FIGS[2].append("10 to 100 times")
+WRITEUP_FIGS[6].append("4.2 million")
+WRITEUP_FIGS[3].append("50,000 people")
+WRITEUP_FIGS[5].append("4.6 million")
