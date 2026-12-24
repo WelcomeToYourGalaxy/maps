@@ -331,7 +331,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 // R: [layer, name, place, country, lat, lon, precision, access, cameras, metric, value, year, summary, source_title, source_url, url2, dataset, tech]
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
-var S={layers:{},access:{},front:true,ent:true,sw:true,swf:false,osm:true,wire:false,q:"",hits:null};
+var S={layers:{},access:{},front:true,ent:true,sw:true,swf:true,osm:true,wire:false,q:"",hits:null};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -501,7 +501,7 @@ function boot(){
     var ssz=["interpolate",["linear"],["zoom"],0,["*",.56,["get","s"]],5,["*",.76,["get","s"]],10,["get","s"]];
     map.addSource("wg-hl",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
     map.addSource("wg-sw",{type:"geojson",data:swGeo()});
-    map.addLayer({id:"swf-mark",type:"symbol",source:"wg-sw",filter:["==",["get","f"],1],layout:{visibility:"none","icon-image":"wg-diamond-f","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":ssz}});
+    map.addLayer({id:"swf-mark",type:"symbol",source:"wg-sw",filter:["==",["get","f"],1],layout:{visibility:"visible","icon-image":"wg-diamond-f","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":ssz}});
     map.addLayer({id:"sw-mark",type:"symbol",source:"wg-sw",filter:["==",["get","f"],0],layout:{"icon-image":"wg-diamond-c","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":ssz}});
     map.addSource("wg-ent",{type:"geojson",data:entGeo()});
     map.addLayer({id:"ent-mark",type:"symbol",source:"wg-ent",layout:{"icon-image":"wg-diamond","icon-allow-overlap":true,"icon-ignore-placement":true,
@@ -964,9 +964,15 @@ function frontPanel(){
   });
   return h;
 }
+function whyThese(){
+  var n=C.ents.length,gov=C.ents.filter(function(e){return e[1]==="gov"}).length,co=n-gov;
+  var inSw=C.ents.filter(function(e){return e[1]!=="gov"&&((C.swlink||{})[e[0]]||[]).length}).length;
+  var tied=C.ents.filter(function(e){return e[9]&&e[9].length}).length;
+  return "<b>Why these "+n+"?</b> They are not picked as the biggest or the worst. They are the organisations behind the cases this page tells: "+tied+" of them are tied to at least one Frontline technology entry, and each has a written entry because a source cited in it documents its part, such as a contract, a court or regulator's finding, a leaked document or the organisation's own figures. "+gov+" are government agencies, which Surveillance Watch does not list, since it covers companies. "+inSw+" of the other "+co+" are also in the Surveillance Watch list below"+(SW?", which holds "+fmt(SW.ents.length)+" companies":"")+". A company that is only in that list has no written entry because none of the cases here is about it yet, not because it matters less. The list is not a ranking and is not complete.";
+}
 function whoPanel(){
   var h="<h2>Who Is Behind It</h2><p class='sub'>The agencies and companies that build, sell, run or pay for the systems on this page: "+C.ents.length+" with a written entry here"+(SW?", then all "+fmt(SW.ents.length)+" companies and "+fmt(SW.funders.length)+" funders in the Surveillance Watch database":"")+". <button class='btn' type='button' id='expAll'>Open all</button></p>";
-  h+="<p class='caveat' style='margin:0 0 6px'>A written entry is given when a source cited in it documents the organisation's part: a contract, a court or regulator's finding, a leaked document or its own figures. The list is not a ranking. The map marks each one with a filled diamond at its headquarters.</p>";
+  h+="<p class='caveat' style='margin:0 0 6px'>"+whyThese()+" The map marks each one with a filled diamond at its headquarters.</p>";
   C.ekinds.forEach(function(k){
     var es=C.ents.filter(function(e){return e[1]===k[0]});if(!es.length)return;
     h+="<div class='catblk'><div class='fh'>"+esc(k[1])+"</div>";
@@ -977,7 +983,7 @@ function whoPanel(){
     h+="<div class='catblk'><div class='fh'>Every company in the Surveillance Watch database</div>";
     h+="<p class='caveat' style='margin:0 0 6px'><a href='https://www.surveillancewatch.io/' target='_blank' rel='noopener'>Surveillance Watch</a> is an independent database of companies that make or sell surveillance technology, the countries they supply and who funds them. All "+fmt(SW.ents.length)+" of its companies are listed here as it published them on "+esc(niceDate(SW.fetched))+". Click one for what it does, where it sells, its funders and the sources Surveillance Watch cites. On the map each is a hollow diamond.</p>";
     h+="<div id='swCtl'><input id='swQ' class='inp' type='search' placeholder='Search the companies'><select id='swT' class='inp'><option value=''>Any kind</option>"+SW.types.map(function(x,i){return [x,i]}).sort(function(a,b){return a[0]<b[0]?-1:1}).map(function(x){return "<option value='"+x[1]+"'>"+esc(x[0])+"</option>"}).join("")+"</select><select id='swC' class='inp'><option value=''>Any country</option></select></div><p class='hint' id='swN'></p><div id='swList'></div></div>";
-    h+="<div class='catblk'><div class='fh'>Funders and investors</div><p class='caveat' style='margin:0 0 6px'>The "+fmt(SW.funders.length)+" investors, parent companies and public bodies Surveillance Watch records as having funded at least one of those companies. They are switched off on the map to begin with; turn them on in the main box or the On the Map box.</p><div style='margin:6px 0'><input id='swfQ' class='inp' type='search' placeholder='Search the funders'></div><p class='hint' id='swfN'></p><div id='swfList'></div></div>";
+    h+="<div class='catblk'><div class='fh'>Funders and investors</div><p class='caveat' style='margin:0 0 6px'>The "+fmt(SW.funders.length)+" investors, parent companies and public bodies Surveillance Watch records as having funded at least one of those companies. On the map each is a small hollow diamond; turn them off in the main box or the On the Map box.</p><div style='margin:6px 0'><input id='swfQ' class='inp' type='search' placeholder='Search the funders'></div><p class='hint' id='swfN'></p><div id='swfList'></div></div>";
   }
   return h;
 }
@@ -1036,7 +1042,7 @@ function methodPanel(){
   h+="<h3>Can police see the feed?</h3><p>Each camera record is marked live, on request or not stated, following the source's own description. Live means the source describes real-time or streaming access, or a platform that links private cameras into a police video wall. On request means police must ask the owner for footage, as with camera registries and Ring's Neighbors app. Records that are not camera feeds, such as purchases and official counts, are marked as such.</p>";
   h+="<h3>Street cameras</h3><p>This layer is different in kind from the dots. It shows every object tagged as surveillance on OpenStreetMap, the same data behind Surveillance under Surveillance and DeFlock. A worldwide copy is refreshed every week. From a distance, one mark stands for the cameras around it and grows with their number; the marks split apart as you zoom in. At street level the page asks OpenStreetMap directly and shows each camera with its details. Volunteers add these by hand, so a blank area means nobody has mapped it yet, not that nothing is there.</p>";
   h+="<h3>Frontline technology</h3><p>Each entry says what the tool does, gives a figure for it, and states its limits. The tag shows how far along it is. <b>In use</b>: documented in real operations. <b>Field tests</b> and <b>Prototype</b>: shown working, not in routine use. <b>Lab result</b>: a published experiment. <b>Company claim</b>: not independently tested. <b>Used, then stopped</b> and <b>Program ended</b>: no longer running. <b>Limited by law</b>: restricted by a statute, regulator or court. <b>Proposed law</b>: not yet passed. <b>Alleged in court</b>: claimed in a lawsuit, not yet decided. <b>Banned by the platform</b>: barred by the company that hosts it. <b>Claim checked</b>: a widely repeated claim compared with its sources.</p>";
-  h+="<h3>Who is behind it</h3><p>A filled diamond is an agency or company with a written entry, at its headquarters. It has an entry because a source cited there documents its part: a contract, a regulator's or court's finding, a leaked document, or its own figures. It is not a ranking.</p>";
+  h+="<h3>Who is behind it</h3><p>A filled diamond is an agency or company with a written entry, at its headquarters.</p><p>"+whyThese()+"</p>";
   if(SW)h+="<p>Hollow diamonds come from <a href='https://www.surveillancewatch.io/' target='_blank' rel='noopener'>Surveillance Watch</a>, an independent database of surveillance companies, the countries they supply and their funders. Every company and funder it lists is included, as published on "+esc(niceDate(SW.fetched))+". Each opens to its categories, countries, funders and the sources Surveillance Watch cites, with a link to its full profile there. Surveillance Watch gives a headquarters country for almost every entry and a town for few. An entry with a town sits at that town; the rest sit at their country's capital, fanned out around it, and say so. The harm rating shown is Surveillance Watch's own, on its scale of 1 to 4.</p>";
   h+="<h3>The live wire</h3><p>Every six hours the page's news list is refreshed from news feeds and Google News searches in several languages, keeping stories that name a surveillance technology. Headlines are shown as published and link to the publisher. Nothing on the wire is checked here; it is a reading list.</p>";
   h+="<p>A story gets a map position when its headline names a place: a town, a state or province, or a country. A story that names only a country sits at a point inside it. A story that names no place, but came from a Google News edition for a single country, is drawn as a hollow mark on that country. The placing is automatic and reads only the headline, so some marks will be wrong: a town can share its name with a bigger one, and a headline can name a place the story is not about.</p>";
