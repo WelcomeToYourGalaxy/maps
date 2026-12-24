@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Uncial+Antiqua&display=swap">
 <style>
-:root{--bg:#06071a;--card:rgba(8,9,24,.94);--line:#24264a;--line2:rgba(255,255,255,.07);--ink:#e8e6e1;--mute:#a3a1b4;--accent:#5600DC;--accent-hi:#a99cff}
+:root{--bg:#0b1017;--card:rgba(8,9,24,.94);--line:#24264a;--line2:rgba(255,255,255,.07);--ink:#e8e6e1;--mute:#a3a1b4;--accent:#4b6075;--accent-hi:#b9c8d8}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 'Marcellus','Georgia',serif;overflow:hidden}
 #map{position:absolute;inset:0;background:#03040a}
 .card{position:absolute;z-index:800;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
@@ -1154,7 +1154,7 @@ function paletteUI(kind, n, fixedHues) {
 function frame(o) {
   const H = new URLSearchParams((location.hash || "").replace(/^#/, ""));
   let proj = H.get("v") === "flat" ? "mercator" : "globe", ready = false;
-  const startBase = UI[H.get("b")] ? H.get("b") : (o.base || "night");
+  const startBase = UI[H.get("b")] ? H.get("b") : (o.base || "atlas");
   const hc = (H.get("c") || "").split(",").map(Number), hasC = hc.length === 3 && hc.every(isFinite);
   const F = { H, names: H.get("n") !== "0", proj: () => proj, onBase: [], onProj: [], hashExtra: () => ({}) };
   const BM = CulpritsBasemaps.create("map", { initial: startBase, projection: proj, plate: window.PLATE_IMG,
@@ -1770,7 +1770,7 @@ function netDraw() {
 })();
 
 F = MapCore.frame({
-  base: "night",
+  base: "atlas",
   ready(Fr) {
     F = Fr; map = F.map; const H = F.H;
     recolour(F.BM.current());
