@@ -1,0 +1,41 @@
+name: watched ground rangers
+
+on:
+  schedule:
+    - cron: "41 7 * * 2"      # Tuesdays
+  workflow_dispatch:
+  push:
+    paths:
+      - "watched-ground-src/fetch_osm_rangers.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watched-ground-rangers
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /watched-ground-src/fetch_osm_rangers.py
+            /watched_ground_rangers.json.gz
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python watched-ground-src/fetch_osm_rangers.py
+      - name: commit watched_ground_rangers.json.gz
+        run: |
+          git config user.name  "wire-bot"
+          git config user.email "wire-bot@users.noreply.github.com"
+          git add watched_ground_rangers.json.gz
+          git diff --staged --quiet || git commit -m "watched ground ranger stations: $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push
