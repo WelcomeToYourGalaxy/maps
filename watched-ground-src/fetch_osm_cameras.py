@@ -4,7 +4,8 @@
 The world is asked for in 20-degree tiles from the public Overpass servers, one request per tile, as
 latitude, longitude and surveillance:type rows. Nothing is filtered out. The busiest tiles are asked
 first; a tile that gets no answer is asked for again in smaller pieces, and any piece that still fails keeps
-the previous snapshot's cameras. The run stops asking after 150 minutes so the workflow always finishes. Output: {"updated", "count", "alpr", "pts": [lon*1e4, lat*1e4, kind, ...]} with kind 1 for
+the previous snapshot's cameras. Every answer must end with the server's own count
+of what it sent, or it counts as no answer. The run stops asking after 150 minutes so the workflow always finishes. Output: {"updated", "count", "alpr", "pts": [lon*1e4, lat*1e4, kind, ...]} with kind 1 for
 a plate reader and 0 for anything else. The page draws this when zoomed out and asks OpenStreetMap
 live for full details at street level.
 
@@ -34,25 +35,61 @@ def ask(q, tries=3):
     raise RuntimeError("no answer: %s" % last)
 
 def rows(s, w, n, e):
-    """[(lon*1e4, lat*1e4, is_plate_reader)] for one tile."""
-    q = '[out:csv(::lat,::lon,"surveillance:type";false)][timeout:170];node["man_made"="surveillance"](%d,%d,%d,%d);out;' % (s, w, n, e)
-    out = []
+    """[(lon*1e4, lat*1e4, is_plate_reader)] for one tile.
+
+    The query ends with a count line from the server. Overpass does not report errors in CSV output, so an
+    overloaded server can answer with an empty or cut-off list and an OK status; without the count line
+    that would read as "no cameras here". An answer without the count line, or with a count that does not
+    match the rows received, is treated as no answer."""
+    q = ('[out:csv(::lat,::lon,"surveillance:type",::count;false)][timeout:170];'
+         'node["man_made"="surveillance"](%d,%d,%d,%d)->.a;.a out;.a out count;' % (s, w, n, e))
+    out, total = [], None
     for line in ask(q).splitlines():
         a = line.split("\t")
-        if len(a) >= 2:
-            try: out.append((round(float(a[1]) * 1e4), round(float(a[0]) * 1e4), 1 if len(a) > 2 and a[2].strip() == "ALPR" else 0))
+        if len(a) < 4:
+            continue
+        if a[0].strip() and a[1].strip():
+            try: out.append((round(float(a[1]) * 1e4), round(float(a[0]) * 1e4), 1 if a[2].strip() == "ALPR" else 0))
             except ValueError: pass
+        elif a[3].strip().isdigit():
+            total = int(a[3])
+    if total is None:
+        raise RuntimeError("answer has no count line (cut off)")
+    if total != len(out):
+        raise RuntimeError("server counted %d, received %d" % (total, len(out)))
     return out
+
+def previous():
+    """The last snapshot's points as {(lon, lat): kind}, or {} if there is none."""
+    if not OUT.exists():
+        return {}
+    q = json.loads(gzip.decompress(OUT.read_bytes())).get("pts", [])
+    return {(q[i], q[i + 1]): q[i + 2] for i in range(0, len(q), 3)}
+
+def in_box(lo, la, s, w, z):
+    return s * 1e4 <= la < (s + z) * 1e4 and w * 1e4 <= lo < (w + z) * 1e4
 
 def main():
     """20-degree tiles first. A tile that gets no answer is cut into four 10-degree tiles, and those into
     four 5-degree tiles, so a crowded or slow area is asked for in pieces small enough to answer.
+    A tile that comes back with under half the cameras the previous snapshot had there (and the previous
+    snapshot had at least 2,000) is asked for again in pieces before its answer is believed.
     Any piece that still gets no answer keeps the cameras the previous snapshot had there, so a busy
-    server never leaves a hole in the map. The boxes that kept old points are listed in the file."""
+    server never leaves a hole in the map. The boxes that kept old points are listed in the file.
+    If the new total is under 85% of the previous one, nothing is written and the run fails, so the
+    page keeps the last good snapshot."""
     t0 = time.time(); budget = 150 * 60
+    prev = previous()
+    print("previous snapshot:", len(prev), "points", flush=True)
+    # Check the count line is understood before asking for the world (a small, busy box in central London).
+    try:
+        probe = rows(51, -1, 52, 0)
+        print("probe ok:", len(probe), "points", flush=True)
+    except Exception as ex:
+        sys.exit("probe failed, not running: %s" % ex)
     tiles = [(s, w, 20) for s in (40, 20, 60, 0, -20, -40, -60) for w in range(-180, 180, 20)]   # busiest latitudes first
     pts = {}
-    def run(batch):
+    def run(batch, check_drop):
         bad = []
         for s, w, z in batch:
             if time.time() - t0 > budget:
@@ -61,31 +98,32 @@ def main():
                 a = rows(s, w, s + z, w + z)
             except Exception as ex:
                 bad.append((s, w, z)); print("  no answer", s, w, z, ex, flush=True); continue
+            if check_drop and z > 5:
+                was = sum(1 for lo, la in prev if in_box(lo, la, s, w, z))
+                if was >= 2000 and len(a) < was / 2:
+                    bad.append((s, w, z)); print("  suspect", s, w, z, "got", len(a), "had", was, flush=True); continue
             for lo, la, k in a: pts[(lo, la)] = max(k, pts.get((lo, la), 0))
             if a: print("  %6d (%5d plate readers)  lat %d lon %d size %d" % (len(a), sum(x[2] for x in a), s, w, z), flush=True)
             time.sleep(2)
         return bad
     def split(batch):
-        h = batch[0][2] // 2 if batch else 0
         return [(s + i * (z // 2), w + j * (z // 2), z // 2) for s, w, z in batch for i in (0, 1) for j in (0, 1)]
-    failed = run(tiles)
+    failed = run(tiles, True)
     for _ in range(2):            # 20 -> 10 -> 5 degrees
         if not failed: break
-        failed = run(split(failed))
-    if failed: failed = run(failed)   # one last try at the smallest size
+        failed = run(split(failed), True)
+    if failed: failed = run(failed, False)   # one last try at the smallest size
     kept = 0
     if failed:
-        if OUT.exists():
-            old = json.loads(gzip.decompress(OUT.read_bytes()))
-            q = old.get("pts", [])
-            boxes = [(s * 1e4, w * 1e4, (s + z) * 1e4, (w + z) * 1e4) for s, w, z in failed]
-            for i in range(0, len(q), 3):
-                lo, la, k = q[i], q[i + 1], q[i + 2]
-                if any(bs <= la < bn and bw <= lo < be for bs, bw, bn, be in boxes) and (lo, la) not in pts:
+        if prev:
+            for (lo, la), k in prev.items():
+                if (lo, la) not in pts and any(in_box(lo, la, s, w, z) for s, w, z in failed):
                     pts[(lo, la)] = k; kept += 1
             print("kept", kept, "points from the previous snapshot in", len(failed), "unanswered boxes", flush=True)
         elif sum(z * z for _, _, z in failed) > 0.1 * 126 * 400:
             sys.exit("%d boxes got no answer and there is no previous snapshot; not writing" % len(failed))
+    if prev and len(pts) < 0.85 * len(prev):
+        sys.exit("new snapshot has %d points, previous had %d; not writing" % (len(pts), len(prev)))
     flat = []
     for (lo, la), k in sorted(pts.items()):
         flat += [lo, la, k]
