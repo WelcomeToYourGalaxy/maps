@@ -11,6 +11,8 @@ Inputs (all in extra/raw unless noted):
   ca_geocoded.json                    positions for those brokers (US Census geocoder, then OpenStreetMap Nominatim)
   unodc_police_counts.csv / _rate.csv UNODC Criminal Justice Personnel, police personnel, total, every year
   us_border_zone_100mi.json           made by border_zone.py
+  border_zones_world.json             made by border_zones_world.py (other countries' legal border strips, and OSM border zones)
+  other_registries.json               made by brokers_other.py (Vermont, Texas, Oregon and California AG data broker registries)
   ranger_station_overpass_2023-11-25.kml   the user's Overpass Turbo export of amenity=ranger_station
   ../../wars_militaries_weapons.data.json  (repo root) military sites already compiled for the wars map
   ne_50m_admin_0_countries.geojson    Natural Earth, for the police-per-person shading (downloaded to /tmp/src if missing)
@@ -135,8 +137,21 @@ def brokers():
         if not g: continue
         flags = [j for j, (i, lab) in enumerate(qcols) if i < len(x) and yes(x[i])]
         addr = ", ".join(v.strip().replace("\n", " ") for v in (x[6], x[7], x[8], x[9]) if v.strip())
-        rows.append([r5(g[1]), r5(g[0]), 0 if g[2] == "address" else 1, x[1].strip(), x[2].strip(), x[3].strip(), addr, x[10].strip().title(), flags, x[11].strip(), x[0]])
-    return {"flags": labels, "rows": rows, "registry": "California Privacy Protection Agency data broker registry"}
+        rows.append([r5(g[1]), r5(g[0]), 0 if g[2] == "address" else 1, x[1].strip(), x[2].strip(), x[3].strip(), addr, x[10].strip().title(), flags, x[11].strip(), x[0], [0], []])
+    # the other state registries (Vermont, Texas, Oregon, California's earlier Attorney General registry), from the
+    # Privacy Rights Clearinghouse / EFF compilation of April 2025 (made by brokers_other.py)
+    o = json.load(open(RAW / "other_registries.json"))
+    byid = {r[10]: r for r in rows}
+    for c in o["companies"]:
+        if c["ca"] and c["ca"] in byid:
+            r = byid[c["ca"]]
+            r[11] = sorted(set(r[11]) | set(c["regs"]) | {0}); r[12] = c["flags"]
+            continue
+        if not c.get("ll"): continue
+        addr = ", ".join(v for v in (c["street"], c["city"], " ".join(x for x in (c["state"], c["zip"]) if x)) if v)
+        rows.append([r5(c["ll"][1]), r5(c["ll"][0]), 0 if c["ll"][2] == "address" else 1, c["name"], "", c["web"], addr, c["country"], [], c["optout"], "", c["regs"], c["flags"]])
+    return {"flags": labels, "rows": rows, "registry": "California Privacy Protection Agency data broker registry",
+            "registries": o["registries"], "pflags": o["flags"], "other_source": o["source"]}
 
 # ---------------- police per person (UNODC) ----------------
 def police():
@@ -231,6 +246,7 @@ def main():
         "border": eff(), "facerec": facerec(), "brokers": brokers(), "rangers": rangers(),
         "police": pol, "countries": countries(set(pol)),
         "zone": json.load(open(RAW / "us_border_zone_100mi.json")),
+        "zones": json.load(open(RAW / "border_zones_world.json")),    # made by border_zones_world.py
     }
     b = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf8")
     (ROOT / "watched_ground_extra.json.gz").write_bytes(gzip.compress(b, 9))
