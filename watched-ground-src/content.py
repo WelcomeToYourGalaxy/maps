@@ -1742,3 +1742,35 @@ WRITEUP_FIGS[2].append("10 to 100 times")
 WRITEUP_FIGS[6].append("4.2 million")
 WRITEUP_FIGS[3].append("50,000 people")
 WRITEUP_FIGS[5].append("4.6 million")
+
+# ---------- Version 17: sources for headquarters towns that had been placed from general knowledge ----------
+SOURCES.update({
+ "hq_sst": ["SoundThinking investor relations: headquarters, 39300 Civic Center Dr., Fremont, California", "https://ir.soundthinking.com/"],
+ "hq_clbt": ["Cellebrite DI Ltd., SEC registration statement: principal executive offices, 94 Shlomo Shmelzer Road, Petah Tikva", "https://www.sec.gov/Archives/edgar/data/1854587/000121390022016257/posam2022_cellebrit.htm"],
+ "hq_babel": ["Babel Street job listing: headquartered in Reston, Virginia", "https://job-boards.greenhouse.io/babelstreet/jobs/7824135"],
+ "hq_fog": ["AP (via OregonLive): Fog Data Science is headquartered in Leesburg, Virginia (Sept 2022)", "https://www.oregonlive.com/business/2022/09/tool-gives-police-sweeping-location-data-from-popular-apps-sometimes-without-warrants.html"],
+ "hq_fog_reg": ["OpenCorporates: Fog Data Science LLC, Virginia company S6526398, Leesburg", "https://opencorporates.com/companies/us_va/S6526398"],
+ "hq_venntel": ["FTC complaint, Gravy Analytics and Venntel: Venntel's principal office, 2201 Cooperative Way, Herndon, Virginia", "https://ftc.gov/system/files/ftc_gov/pdf/2123035gravyanalyticscomplaint.pdf"],
+ "hq_lexis": ["RELX: LexisNexis Risk Solutions, headquartered in Alpharetta, Georgia", "https://www.relx.com/our-business/market-segments/risk"],
+ "hq_bi": ["BI Incorporated: designs and manufactures its monitoring units in Boulder, Colorado", "https://bi.com/about-us"],
+ "hq_bi_ars": ["GEO Group annual report 2024 (SEC): BI Incorporated, Boulder, Colorado", "https://www.sec.gov/Archives/edgar/data/923796/000119312525059375/d910128dars.pdf"],
+ "hq_cjis": ["Federal Register, 10 Sept 2019: FBI CJIS Division, 1000 Custer Hollow Road, Clarksburg, West Virginia", "https://www.govinfo.gov/content/pkg/FR-2019-09-10/html/2019-19449.htm"],
+ "hq_darpa": ["DARPA: visitor information, 675 North Randolph St., Arlington, Virginia", "https://www.darpa.mil/policy/visitor-information"],
+ "hq_swift": ["Swift: contact us, Avenue Adele 1, La Hulpe, Belgium", "https://www.swift.com/contact-us"],
+ "hq_cdot": ["C-DOT: corporate profile, C-DOT Campus, Mehrauli, New Delhi", "https://www.cdot.in/cdotweb/web/aboutus.php"],
+ "hq_cse": ["CSE: where we work, Edward Drake Building, Ottawa", "https://www.cse-cst.gc.ca/en/culture-and-community/life-cse/where-we-work"],
+ "hq_fsb": ["Wikipedia: Lubyanka Building, FSB headquarters on Lubyanka Square, Moscow", "https://en.wikipedia.org/wiki/Lubyanka_Building"],
+})
+_HQ = {"soundthinking": ["hq_sst"], "cellebriteco": ["hq_clbt"], "babel": ["hq_babel"], "fogds": ["hq_fog", "hq_fog_reg"],
+       "gravy": ["hq_venntel"], "lexis": ["hq_lexis"], "bi": ["hq_bi", "hq_bi_ars"], "fbi": ["hq_cjis"], "darpa": ["hq_darpa"],
+       "cdot": ["hq_cdot"], "cse": ["hq_cse"], "fsb": ["hq_fsb"]}
+for _e in ENTITIES:
+    if _e[0] in _HQ:
+        _e[8] += [k for k in _HQ[_e[0]] if k not in _e[8]]
+    if _e[0] == "gravy":
+        _e[3] = "Herndon, Virginia (Venntel's principal office)"
+    if _e[0] == "fsb":                       # marker moved from central Moscow to the Lubyanka building
+        _e[3], _e[4], _e[5] = "Lubyanka Square, Moscow, Russia", 55.7600, 37.6277
+for _f in FRONT:
+    if _f[0] == "tftp" and "hq_swift" not in _f[-1]:
+        _f[-1].append("hq_swift")
