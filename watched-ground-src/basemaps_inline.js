@@ -871,7 +871,8 @@ function create(container, opts) {
       paint: { "raster-opacity": zs(PLATE.fadeIn, 1, PLATE.fadeOut, 0), "raster-fade-duration": 0 } });
     share("osm", OSM_SOURCE);
     add(placeLayers());
-    for (const id of ["outline-places-dot", "outline-places-name"]) show(id, true);
+    // Watched Ground: no point-of-interest dots (shops, cafes); at street level they looked like camera dots. Names stay.
+    show("outline-places-name", true);
     map.addLayer({ id: "labels", type: "raster", source: "labels", layout: { visibility: "none" }, paint: { "raster-opacity": .92 } });
     add(nameLayers("atlas")); add(nameLayers("satellite"));
     state.ready = true;

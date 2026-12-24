@@ -16,10 +16,13 @@ from datetime import datetime, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / "watched_ground_osm.json.gz"
-SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+# overpass-api.de timed out (HTTP 504) on almost every tile on the night of 23-24 Dec 2026; the Mail.ru copy answered
+# quickly, so it is asked first.
+SERVERS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter",
+           "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 UA = "watched-ground-cameras/1.0 (+https://welcometoyourgalaxy.com)"
 
-def ask(q, tries=3):
+def ask(q, tries=4):
     last = None
     for attempt in range(tries):
         url = SERVERS[attempt % len(SERVERS)]
