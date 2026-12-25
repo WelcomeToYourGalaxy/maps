@@ -1787,3 +1787,63 @@ FRONT += [
 for _e in ENTITIES:
     if _e[0] == "sandvineco" and "dpi" not in _e[-1]: _e[-1].append("dpi")
     if _e[0] == "idemia" and "huduma" not in _e[-1]: _e[-1].append("huduma")
+
+# ---------------- Version 25 (2026-12-24) ----------------
+# Four more Frontline entries, two more organisations, two more figures.
+SOURCES.update({
+ "elfr_essex": ["University of Essex: New report raises concerns over Met Police trials of live facial recognition technology (3 July 2019)", "https://essex.ac.uk/news/2019/07/03/met-police-live-facial-recognition-trial-concerns"],
+ "elfr_rep": ["Fussey and Murray: Independent Report on the London Metropolitan Police Service's Trial of Live Facial Recognition Technology (University of Essex Human Rights Centre, 2019)", "https://repository.essex.ac.uk/24946/1/London-Met-Police-Trial-of-Facial-Recognition-Tech-Report-2.pdf"],
+ "elfr_reg": ["The Register: Metropolitan Police's facial recognition tech of dubious legality, report says (4 July 2019)", "https://www.theregister.com/2019/07/04/met_police_slammed_for_facial_recognition_practice/"],
+ "elfr_pp": ["Police Professional: MPS facial recognition system inaccurate in four out of five cases (4 July 2019)", "https://policeprofessional.com/news/mps-facial-recognition-system-inaccurate-in-four-out-of-five-cases/"],
+ "cbpf_fr": ["Federal Register: Collection of Biometric Data From Aliens Upon Entry to and Departure From the United States, final rule (27 October 2025)", "https://www.federalregister.gov/documents/2025/10/27/2025-19655/collection-of-biometric-data-from-aliens-upon-entry-to-and-departure-from-the-united-states"],
+ "cbpf_cbp": ["US Customs and Border Protection: Where is CBP using biometrics today?", "https://www.cbp.gov/travel/biometrics/locations"],
+ "cbpf_reg": ["The Register: US to photograph foreign travellers on the way out as well as in (29 October 2025)", "https://theregister.com/2025/10/29/us_foreigner_facial_scans/"],
+ "cbpf_ipt": ["Immigration Policy Tracking Project: CBP issues final rule to collect biometric information from noncitizens at ports of entry", "https://immpolicytracking.org/policies/cbp-issues-rule-to-collect-facial-images-and-biometric-information-of-noncitizens-at-ports-of-entry/"],
+ "sat_sn": ["SpaceNews: Albedo wins license to sell 10-centimeter imagery (December 2021)", "https://spacenews.com/albedo-wins-license-to-sell-10-centimeter-imagery/"],
+ "sat_pl": ["Payload: Albedo granted NOAA license to sell 10cm satellite imagery", "https://payloadspace.com/albedo-granted-license-10cm-imagery/"],
+ "sat_alb": ["Albedo: Approved for 10cm (30 December 2021)", "https://albedo.com/post/approved-for-10cm"],
+ "clr_npr": ["NPR: She raised concerns about her company's contracts with ICE. Then she lost her job (21 April 2026)", "https://www.npr.org/2026/04/21/nx-s1-5786915/ice-immigration-enforcement-data-thomson-reuters"],
+ "clr_ca": ["ClassAction.org: Thomson Reuters settles CLEAR privacy lawsuit for $27.5 million", "https://classaction.org/news/thomson-reuters-settles-clear-privacy-lawsuit-for-27.5-million"],
+ "clr_bw": ["Business Wire: Californians can file claims in $27.5 million class action settlement against Thomson Reuters (24 October 2024)", "https://businesswire.com/news/home/20241024350787/en"],
+ "clr_fl": ["FindLaw: Thomson Reuters faces whistleblower suit over licence plate reader data", "https://www.findlaw.com/?p=213914"],
+ "sky_cm": ["CalMatters: Californians revolt against police drones after rapid adoption (October 2026)", "https://calmatters.org/economy/technology/2026/10/californians-revolt-against-police-drones-after-rapid-adoption/"],
+ "sky_faa": ["Skydio: FAA issues approval to NYPD to conduct Drone as First Responder operations with no visual observers", "https://www.skydio.com/blog/faa-issues-revolutionary-approval-to-nypd-to-conduct-drone-as-first-responder-operations"],
+ "sky_p1": ["Police1: Skydio company listing (address and the company's own agency count)", "https://www.police1.com/skydio"],
+})
+
+STATUS["lic"] = "Licensed for sale"
+
+FRONT += [
+ ["essexlfr", "street", "test", "2018 to 2019", "The street face scanner checked by outsiders: 8 right out of 42", "Stratford, London (one of the trial sites)", 51.5433, -0.0064,
+  "London's Metropolitan Police tested live face recognition on ten occasions, including twice at Notting Hill Carnival. Two University of Essex researchers, Peter Fussey and Daragh Murray, were let in to watch the last six, between June 2018 and February 2019, in Soho, Romford and the Westfield shopping centre in Stratford. Across those six the system flagged 42 people as matches to a watchlist. The researchers could confirm 8 as correct. Their report said it was \"highly possible\" the trials would be held unlawful if challenged in court, and called for live trials to stop until its concerns were dealt with.",
+  "The Met counts accuracy differently, against every face the cameras processed, which gives a far lower error rate. Forty-two matches from six outings is a small sample, and it describes the system as it was in 2018 and 2019.",
+  ["elfr_essex", "elfr_rep", "elfr_reg", "elfr_pp"]],
+ ["cbpface", "body", "use", "2025 to 2026", "A face photo of every foreign traveller, entering and leaving", "United States ports of entry", None, None,
+  "A Department of Homeland Security rule published on 27 October 2025, in force from 26 December 2025, lets Customs and Border Protection require every non-citizen to be photographed when entering and when leaving the United States, including groups that were exempt before, at airports, seaports and land crossings. A cloud service called the Traveler Verification Service compares each live photo with stored images. The agency's own page says it has processed over 697 million travellers this way, at every international airport on arrival, 55 airports on departure and 39 seaports, and has stopped more than 2,184 impostors.",
+  "US citizens can opt out of the photo. The traveller and impostor counts are the agency's own and its page gives no date for them.",
+  ["cbpf_fr", "cbpf_cbp", "cbpf_reg", "cbpf_ipt"]],
+ ["sat10", "sky", "lic", "2021", "Satellite pictures at 10 cm a pixel, cleared for sale", "Denver, Colorado (Albedo; also Austin, Texas)", 39.7392, -104.9903,
+  "In December 2021 the US regulator NOAA licensed the startup Albedo to sell satellite photographs at 10 centimetres per pixel, sharper than any commercial satellite imagery on the market at the time, along with heat images at four metres. The company planned refrigerator-size satellites flying in very low orbits so that small telescopes could reach that sharpness. The licence was the first of its kind.",
+  "A licence is not a satellite: when it was granted the company still had to build and launch. The licence lets the Pentagon or US intelligence agencies have sales limited for a time. This entry does not cover what has flown since.",
+  ["sat_sn", "sat_pl", "sat_alb"]],
+ ["clear", "phone", "use", "2020 to 2026", "One search across billions of records, sold to police and immigration agents", "United States", None, None,
+  "CLEAR, sold by Thomson Reuters, pulls billions of data points about individuals from public and proprietary records and social media into one search, and includes pictures from a network of licence plate readers. Immigration and Customs Enforcement signed a contract of nearly $5 million with the company in May 2025 for plate reader data. A class action filed in 2020 said the company had sold Californians' personal information through CLEAR, to agencies including ICE and police departments, without their knowledge; Thomson Reuters agreed in 2024 to pay $27.5 million and to change how CLEAR handles California residents' data.",
+  "Much of what CLEAR holds comes from other sources and is already public in part, as the plaintiffs' own filing said. The company has said CLEAR was not meant to help deport undocumented immigrants with no criminal record, and it disputes a 2026 lawsuit by a former employee who says she lost her job after raising the ICE contracts.",
+  ["clr_npr", "clr_ca", "clr_bw"]],
+]
+
+ENTITIES += [
+ ["skydio", "cam", "Skydio", "San Mateo, California", 37.5345, -122.3313,
+  "The drone maker's aircraft are used in \"drone as first responder\" programmes, in which a drone is sent to an emergency call ahead of officers. San Francisco and Los Angeles police both rely on its hardware, and the Federal Aviation Administration has approved the New York Police Department to fly its first-responder drones with no observer watching the sky.",
+  "The company's figure of more than 1,500 public safety agencies as customers is its own.",
+  ["sky_cm", "sky_faa", "sky_p1"], ["dfr"]],
+ ["trclear", "data", "Thomson Reuters (CLEAR)", "Toronto, Canada", 43.6532, -79.3832,
+  "The news and legal-data company sells CLEAR, a search tool that combines billions of records about individuals with licence plate reader pictures, to police and to Immigration and Customs Enforcement, which signed a contract of nearly $5 million in May 2025 for plate reader data. It paid $27.5 million in 2024 to settle a California class action over selling residents' information through CLEAR.",
+  "The company disputes a former employee's 2026 lawsuit over the ICE contracts.",
+  ["clr_npr", "clr_ca", "clr_fl"], ["clear"]],
+]
+
+NUMBERS += [
+ ["8 of 42", "face matches in six Metropolitan Police street trials that independent researchers could confirm as correct.", ["elfr_reg", "elfr_rep"]],
+ ["697 million", "travellers US Customs and Border Protection says it has processed with face comparison.", ["cbpf_cbp"]],
+]
