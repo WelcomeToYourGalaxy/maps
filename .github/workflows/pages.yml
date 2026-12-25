@@ -1,0 +1,79 @@
+name: publish the site
+
+# Puts the site together and publishes it: the repository's files, with the
+# latest output of every automatic job laid over them (tools/live.py). The
+# automatic jobs then no longer commit their output, so the repository stops
+# growing with every update. Addresses on the site do not change.
+#
+# It does nothing until the repository's setting
+#   Settings > Pages > Build and deployment > Source
+# is "GitHub Actions". While that setting is "Deploy from a branch", GitHub
+# publishes the main branch as before and the jobs commit as before.
+# To go back, set it to "Deploy from a branch" (main, / root) again.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "52 9 * * *"        # daily, in case a rebuild request was missed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One at a time; a newer waiting run replaces an older waiting one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      on: ${{ steps.m.outputs.on }}
+    steps:
+      - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)
+          echo "Pages source: ${t:-unknown}"
+          if [ "$t" = "workflow" ]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "on=false" >> "$GITHUB_OUTPUT"; echo "Published from the branch by GitHub; nothing to do here." >> "$GITHUB_STEP_SUMMARY"; fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.on == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: lay the latest automatic output over the files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/live.py overlay
+      - uses: actions/configure-pages@v5
+      # The same build GitHub runs for "Deploy from a branch", so pages come
+      # out exactly as they did.
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

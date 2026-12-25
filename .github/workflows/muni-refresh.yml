@@ -18,6 +18,8 @@ on:
 
 permissions:
   contents: write
+  pages: read       # tools/live.py asks how the site is published
+  actions: write    # and asks for the site to be rebuilt
 
 concurrency:
   group: muni-refresh
@@ -31,6 +33,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      # Automatic updates are kept out of the repository's history once the
+      # site is published by GitHub Actions; see tools/live.py.
+      - name: latest stored output
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 4 --retry-delay 5 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/tools/live.py" -o "$RUNNER_TEMP/live.py"
+          python3 "$RUNNER_TEMP/live.py" pull muni-refresh muni
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -43,6 +54,7 @@ jobs:
       - name: the chart, in the run log
         run: python3 -I tools/completeness.py --quick
       - name: commit the shards
+        if: steps.live.outputs.mode != 'release'
         run: |
           git config user.name  "muni-bot"
           git config user.email "muni-bot@users.noreply.github.com"
@@ -54,3 +66,8 @@ jobs:
             git pull --rebase origin main && git push && break
             sleep 15
           done
+      - name: store the output outside the repository's history
+        if: steps.live.outputs.mode == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$RUNNER_TEMP/live.py" push muni-refresh muni

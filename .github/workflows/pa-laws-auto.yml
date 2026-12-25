@@ -25,6 +25,8 @@ on:
 
 permissions:
   contents: write
+  pages: read       # tools/live.py asks how the site is published
+  actions: write    # and asks for the site to be rebuilt
 
 # Its own queue (6 December): the three protected-land jobs shared one, and a
 # newer queued run replaced an older queued one, so a push that touched two
@@ -41,6 +43,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      # Automatic updates are kept out of the repository's history once the
+      # site is published by GitHub Actions; see tools/live.py.
+      - name: latest stored output
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 4 --retry-delay 5 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/tools/live.py" -o "$RUNNER_TEMP/live.py"
+          python3 "$RUNNER_TEMP/live.py" pull pa-laws-auto pa-laws
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -49,6 +60,7 @@ jobs:
       - name: which rundowns are most overdue
         run: python3 pa-laws-src/upkeep_queue.py pa-laws 20 >> "$GITHUB_STEP_SUMMARY"
       - name: commit
+        if: steps.live.outputs.mode != 'release'
         run: |
           git config user.name  "pa-laws-bot"
           git config user.email "pa-laws-bot@users.noreply.github.com"
@@ -70,3 +82,8 @@ jobs:
             sleep $((try * 20))
           done
           [ "$pushed" = 1 ]
+      - name: store the output outside the repository's history
+        if: steps.live.outputs.mode == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$RUNNER_TEMP/live.py" push pa-laws-auto pa-laws/auto.json pa-laws/upkeep.json pa-laws/feed.xml pa-laws/archive.json pa-laws/place_names.json

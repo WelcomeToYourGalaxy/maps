@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pages: read       # tools/live.py asks how the site is published
+  actions: write    # and asks for the site to be rebuilt
 
 concurrency:
   group: watched-ground-cameras
@@ -29,12 +31,22 @@ jobs:
             /watched-ground-src/
             /watched_ground_osm.json.gz
           sparse-checkout-cone-mode: false
+      # Automatic updates are kept out of the repository's history once the
+      # site is published by GitHub Actions; see tools/live.py.
+      - name: latest stored output
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 4 --retry-delay 5 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/tools/live.py" -o "$RUNNER_TEMP/live.py"
+          python3 "$RUNNER_TEMP/live.py" pull watched-ground-cameras watched_ground_osm.json.gz
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       # QLever first (seconds); if it refuses or fails, the slower tile-by-tile Overpass fetch
       - run: python watched-ground-src/fetch_osm_cameras.py || python watched-ground-src/fetch_osm_cameras_overpass.py
       - name: commit watched_ground_osm.json.gz
+        if: steps.live.outputs.mode != 'release'
         run: |
           git config user.name  "wire-bot"
           git config user.email "wire-bot@users.noreply.github.com"
@@ -42,3 +54,8 @@ jobs:
           git diff --staged --quiet || git commit -m "watched ground cameras: $(date -u +%Y-%m-%d)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push
+      - name: store the output outside the repository's history
+        if: steps.live.outputs.mode == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$RUNNER_TEMP/live.py" push watched-ground-cameras watched_ground_osm.json.gz
