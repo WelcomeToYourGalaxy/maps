@@ -167,6 +167,8 @@ ul.plain{margin:2px 0 8px;padding-left:18px;font-size:12.8px}ul.plain li{margin:
 .polkey{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;margin:6px 0 2px}.polkey i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
 table.kv th{text-align:left;color:var(--mute);font-weight:400;vertical-align:top;padding:3px 12px 3px 0;width:34%}
 table.kv td{padding:3px 0;vertical-align:top}
+.gcases{margin:4px 0 0;padding-left:18px}.gcases li{margin:0 0 9px;font-size:13px;line-height:1.5}.gcases small{color:var(--mute)}.gcases .srcs{margin-top:3px}
+.gsel{background:var(--card);color:var(--ink,inherit);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;max-width:60%}
 .caveat{font-size:12px;color:var(--mute);line-height:1.5;margin:6px 0 0;border-left:2px solid var(--line);padding-left:9px}
 .multi .fi{font-size:13px}
 
@@ -263,6 +265,7 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
   <div class="btnrow">
     <div class="card monly" role="button" tabindex="0" data-open="story">Read the Writeup</div>
     <div class="card monly" role="button" tabindex="0" data-open="wire">Live Wire</div>
+    <div class="card" role="button" tabindex="0" data-open="guide">What Can Be Done</div>
     <div class="card" role="button" tabindex="0" data-open="method">Method and Sources</div>
   </div>
   <div id="tr" class="card">
@@ -294,7 +297,7 @@ var EXTRA_URLS=["watched_ground_extra.json.gz","https://welcometoyourgalaxy.gith
 var RANGER_URLS=["watched_ground_rangers.json.gz","https://welcometoyourgalaxy.github.io/maps/watched_ground_rangers.json.gz"];
 var MIL_URLS=["watched_ground_military.json.gz","https://welcometoyourgalaxy.github.io/maps/watched_ground_military.json.gz"];
 function U(f){return [f,"https://welcometoyourgalaxy.github.io/maps/"+f]}
-var LAZY_URLS={mast:U("watched_ground_masts.json.gz"),sat:U("watched_ground_satscenes.json.gz"),wires:U("watched_ground_wires.json.gz")};
+var LAZY_URLS={mast:U("watched_ground_masts.json.gz"),sat:U("watched_ground_satscenes.json.gz"),wires:U("watched_ground_wires.json.gz"),guide:U("watched_ground_guide.json.gz")};
 var MOBILE_URL=(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+"watched_ground_mobile.webp";
 var OVERPASS=["https://overpass-api.de/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter","https://overpass.private.coffee/api/interpreter"];
 
@@ -319,16 +322,16 @@ var PRECNOTE={point:"Mapped at the device's own published location.",address:"Pl
 /* ---------- palettes: one family per basemap, markers matched to it ---------- */
 var BASEPAL={
  outlines:{ui:["#4f6f8f","#a9c4dc","#0c1012"],card:"rgba(14,18,20,.94)",edge:"#2c3640",halo:"#0a0d10",ring:"#f0ece4",
-  c:{covert:"#d08a9a",registry:"#a98fc9",network:"#7ea3cc",alpr:"#5faaa1",drone:"#a7bd93",bodycam:"#b9b1a4",face:"#b56f93",acoustic:"#8fa07a",procurement:"#8d9aa8",stats:"#aaa6cf",other:"#b9928b",osm:"#9ccbd2",osma:"#5fb7ae"},x:{border:"#c9d3e3",face:"#d39ab3",faceok:"#a9c6a4",broker:"#b9a7d8",ranger:"#bcc79c",mil:"#a2a8b1",zone:"#c98585",pol:["#26303a","#33495a","#43637a","#5a7f96","#7a9db0"],mast:"#c2bcb3",aigs:"#c98f9c",dri:"#9a93c9",sat:"#8fc1b0",drone:"#a7bd93",mob:1,cable:"#7fb0c4",ix:"#c7a6c9",dc:"#9aa7b8"}},
+  c:{covert:"#d08a9a",registry:"#a98fc9",network:"#7ea3cc",alpr:"#5faaa1",drone:"#a7bd93",bodycam:"#b9b1a4",face:"#b56f93",acoustic:"#8fa07a",procurement:"#8d9aa8",stats:"#aaa6cf",other:"#b9928b",osm:"#9ccbd2",osma:"#5fb7ae"},x:{nid:"#9a8fbd",border:"#c9d3e3",face:"#d39ab3",faceok:"#a9c6a4",broker:"#b9a7d8",ranger:"#bcc79c",mil:"#a2a8b1",zone:"#c98585",pol:["#26303a","#33495a","#43637a","#5a7f96","#7a9db0"],mast:"#c2bcb3",aigs:"#c98f9c",dri:"#9a93c9",sat:"#8fc1b0",drone:"#a7bd93",mob:1,cable:"#7fb0c4",ix:"#c7a6c9",dc:"#9aa7b8"}},
  satellite:{ui:["#4f7a52","#b3d39a","#0a120c"],card:"rgba(10,18,12,.94)",edge:"#2a3d2c",halo:"#050a06",ring:"#eef3e6",
-  c:{covert:"#e3a3b3",registry:"#bda6dc",network:"#9dbde3",alpr:"#86cfd3",drone:"#d3dfc3",bodycam:"#cfc8bb",face:"#cf8fb0",acoustic:"#bcc8a8",procurement:"#a9b6c3",stats:"#c3c0e3",other:"#d3b0a9",osm:"#b3dbe0",osma:"#7fd0c9"},x:{border:"#dfe6f0",face:"#e6aac4",faceok:"#c3ddb9",broker:"#cdbde6",ranger:"#d6dfb0",mil:"#c4c8cf",zone:"#e29a9a",pol:["#1d2a22","#2c4436","#3d5f4a","#567d62","#7a9c80"],mast:"#d8d2c8",aigs:"#e0a3ae",dri:"#b3abe0",sat:"#a9dcc9",drone:"#d3dfc3",mob:1,cable:"#a8d2e0",ix:"#dcc0e0",dc:"#c0cad6"}},
+  c:{covert:"#e3a3b3",registry:"#bda6dc",network:"#9dbde3",alpr:"#86cfd3",drone:"#d3dfc3",bodycam:"#cfc8bb",face:"#cf8fb0",acoustic:"#bcc8a8",procurement:"#a9b6c3",stats:"#c3c0e3",other:"#d3b0a9",osm:"#b3dbe0",osma:"#7fd0c9"},x:{nid:"#bdb1dc",border:"#dfe6f0",face:"#e6aac4",faceok:"#c3ddb9",broker:"#cdbde6",ranger:"#d6dfb0",mil:"#c4c8cf",zone:"#e29a9a",pol:["#1d2a22","#2c4436","#3d5f4a","#567d62","#7a9c80"],mast:"#d8d2c8",aigs:"#e0a3ae",dri:"#b3abe0",sat:"#a9dcc9",drone:"#d3dfc3",mob:1,cable:"#a8d2e0",ix:"#dcc0e0",dc:"#c0cad6"}},
  night:{ui:["#326c9f","#95c6e4","#06101c"],card:"rgba(8,16,26,.94)",edge:"#1d3147",halo:"#030912",ring:"#e6eef5",
-  c:{covert:"#dc97a8",registry:"#b89fd6",network:"#bccbe6",alpr:"#7fd0c0",drone:"#b3c9a0",bodycam:"#cdbfae",face:"#c27ba0",acoustic:"#9db08a",procurement:"#a3adb8",stats:"#cbc6e8",other:"#c9a199",osm:"#a9d6dc",osma:"#6fc7b8"},x:{border:"#c6d6ea",face:"#d79fb8",faceok:"#a6c9b0",broker:"#b5a8db",ranger:"#b6c7a0",mil:"#9fa9b8",zone:"#cf8c96",pol:["#0f1c2c","#1a3049","#284766","#3a6185","#5480a6"],mast:"#cbc4ba",aigs:"#d69aa6",dri:"#aaa3dc",sat:"#9fd4c4",drone:"#b3c9a0",mob:1,cable:"#86bcd6",ix:"#c9aede",dc:"#a4b2c6"}},
+  c:{covert:"#dc97a8",registry:"#b89fd6",network:"#bccbe6",alpr:"#7fd0c0",drone:"#b3c9a0",bodycam:"#cdbfae",face:"#c27ba0",acoustic:"#9db08a",procurement:"#a3adb8",stats:"#cbc6e8",other:"#c9a199",osm:"#a9d6dc",osma:"#6fc7b8"},x:{nid:"#a79bd3",border:"#c6d6ea",face:"#d79fb8",faceok:"#a6c9b0",broker:"#b5a8db",ranger:"#b6c7a0",mil:"#9fa9b8",zone:"#cf8c96",pol:["#0f1c2c","#1a3049","#284766","#3a6185","#5480a6"],mast:"#cbc4ba",aigs:"#d69aa6",dri:"#aaa3dc",sat:"#9fd4c4",drone:"#b3c9a0",mob:1,cable:"#86bcd6",ix:"#c9aede",dc:"#a4b2c6"}},
  hell:{ui:["#8e3a3e","#e8aaa4","#14080a"],card:"rgba(22,9,11,.94)",edge:"#4a2226",halo:"#0c0405",ring:"#f2dcd6",
-  c:{covert:"#ecccd4",registry:"#b9a6dc",network:"#8fb4dc",alpr:"#6fc0b6",drone:"#b6cca3",bodycam:"#d6d0c6",face:"#d0abd8",acoustic:"#a3b490",procurement:"#a6b3c0",stats:"#bdbbe0",other:"#d3c7bd",osm:"#a6d3da",osma:"#63bdb2"},x:{border:"#d9d2e6",face:"#ecc0cf",faceok:"#bcd0b0",broker:"#c9b8e2",ranger:"#cfd2a8",mil:"#bdb4b4",zone:"#e8a6a6",pol:["#2a1214","#40191c","#5a2427","#763337","#94474b"],mast:"#d9cfc6",aigs:"#e8b0b8",dri:"#c0b6e2",sat:"#b0d0c4",drone:"#b6cca3",mob:1,cable:"#a9c7d6",ix:"#dcbfe0",dc:"#c4bcc6"}},
+  c:{covert:"#ecccd4",registry:"#b9a6dc",network:"#8fb4dc",alpr:"#6fc0b6",drone:"#b6cca3",bodycam:"#d6d0c6",face:"#d0abd8",acoustic:"#a3b490",procurement:"#a6b3c0",stats:"#bdbbe0",other:"#d3c7bd",osm:"#a6d3da",osma:"#63bdb2"},x:{nid:"#d1aec3",border:"#d9d2e6",face:"#ecc0cf",faceok:"#bcd0b0",broker:"#c9b8e2",ranger:"#cfd2a8",mil:"#bdb4b4",zone:"#e8a6a6",pol:["#2a1214","#40191c","#5a2427","#763337","#94474b"],mast:"#d9cfc6",aigs:"#e8b0b8",dri:"#c0b6e2",sat:"#b0d0c4",drone:"#b6cca3",mob:1,cable:"#a9c7d6",ix:"#dcbfe0",dc:"#c4bcc6"}},
  /* Atlas: the boxes are dark like every other basemap; the marks stay dark ink with a white edge because the painted plate under them is pale */
  atlas:{ui:["#5a7358","#bccfb0","#0d130e"],card:"rgba(13,19,14,.94)",edge:"#2c3b2e",ink:true,mk:"#2f5236",halo:"#ffffff",ring:"#1a2616",
-  c:{covert:"#9a3f5a",registry:"#5f4690",network:"#2f5f8f",alpr:"#1f6f68",drone:"#4f6b3a",bodycam:"#6b6257",face:"#7a2f5c",acoustic:"#5d6b3f",procurement:"#4a5663",stats:"#4f4a86",other:"#7a4f47",osm:"#2b6a78",osma:"#17574f"},x:{border:"#3a4d6b",face:"#6c2948",faceok:"#3e6a49",broker:"#563f7c",ranger:"#4d5a2a",mil:"#33373e",zone:"#8a3b3b",pol:["#d3d0bd","#a9b5a8","#7f9a93","#567a7a","#355a60"],mast:"#4b4540",aigs:"#8a3647",dri:"#4a3f86",sat:"#1f5e52",drone:"#4f6b3a",mob:0,cable:"#2a5b74",ix:"#6a3f7c",dc:"#3d4756"}}
+  c:{covert:"#9a3f5a",registry:"#5f4690",network:"#2f5f8f",alpr:"#1f6f68",drone:"#4f6b3a",bodycam:"#6b6257",face:"#7a2f5c",acoustic:"#5d6b3f",procurement:"#4a5663",stats:"#4f4a86",other:"#7a4f47",osm:"#2b6a78",osma:"#17574f"},x:{nid:"#4f4379",border:"#3a4d6b",face:"#6c2948",faceok:"#3e6a49",broker:"#563f7c",ranger:"#4d5a2a",mil:"#33373e",zone:"#8a3b3b",pol:["#d3d0bd","#a9b5a8","#7f9a93","#567a7a","#355a60"],mast:"#4b4540",aigs:"#8a3647",dri:"#4a3f86",sat:"#1f5e52",drone:"#4f6b3a",mob:0,cable:"#2a5b74",ix:"#6a3f7c",dc:"#3d4756"}}
 };
 var P=BASEPAL.atlas;
 
@@ -348,7 +351,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
 var S={layers:{},access:{},front:true,ent:true,sw:true,swf:true,osm:true,wire:false,q:"",hits:null,
-  x:{border:true,face:true,broker:true,police:false,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:true,drone:false,aigs:false,dri:false,ccops:true,cable:true,ix:true,dc:false}};
+  x:{border:true,face:true,broker:true,police:false,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:false,drone:false,aigs:false,dri:false,nid:true,ccops:true,cable:true,ix:true,dc:true}};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -432,7 +435,7 @@ function frontGeo(){
 /* ---------- map ---------- */
 var map=null,ready=false,proj="globe";
 var PLATE_URLS="watched-ground-atlas-plate.webp";
-var BM=CulpritsBasemaps.create("map",{initial:"satellite",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
+var BM=CulpritsBasemaps.create("map",{initial:"outlines",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
   onApply:function(k){
     P=BASEPAL[k]||BASEPAL.outlines;
     var rs=document.documentElement.style;
@@ -546,7 +549,7 @@ var tt=$("ttip");
 function tip(e,html){tt.innerHTML=html;tt.style.display="block";var x=e.originalEvent.clientX+14,y=e.originalEvent.clientY+12;tt.style.left=Math.min(innerWidth-310,x)+"px";tt.style.top=Math.min(innerHeight-70,y)+"px"}
 function hook(){
   map.on("mousemove",function(e){
-    var fs=map.queryRenderedFeatures(e.point,{layers:["wire-dot","ent-mark","front-ring","front-halo","sw-mark","swf-mark"].concat(XLAYERS,["rec-dot","osm-dot","osm-snap","x-mast-dot","x-cable-hit","x-zonew-fill","x-zone-fill","x-sat-fill","x-aigs-fill","x-dri-fill","x-pol-fill"]).filter(function(id){return map.getLayer(id)})});
+    var fs=map.queryRenderedFeatures(e.point,{layers:["wire-dot","ent-mark","front-ring","front-halo","sw-mark","swf-mark"].concat(XLAYERS,["rec-dot","osm-dot","osm-snap","x-mast-dot","x-cable-hit","x-zonew-fill","x-zone-fill","x-sat-fill","x-aigs-fill","x-dri-fill","x-pol-fill","x-nid-fill"]).filter(function(id){return map.getLayer(id)})});
     if(!fs.length||/-fill$|-hit$/.test(fs[0].layer.id)){var cp=cloudPick(e.point);if(cp){map.getCanvas().style.cursor="pointer";tip(e,cloudTip(cp));return}}
     if(!fs.length){tt.style.display="none";map.getCanvas().style.cursor="";return}
     var f=fs[0];
@@ -555,6 +558,7 @@ function hook(){
     if(f.layer.id==="x-zonew-fill"&&XD){var zw=XD.zones[f.properties.wi];tip(e,"<small>Border zone · "+esc(zw.kind==="law"?zw.country:"mapped on OpenStreetMap")+"</small>"+esc(zw.label||"Border zone"));return}
     if(f.layer.id==="x-aigs-fill"&&XD&&XD.aigs){var ag=XD.aigs.aigs[f.properties.iso];if(ag){map.getCanvas().style.cursor="pointer";tip(e,"<small>AI surveillance · Carnegie index, 2022</small>"+esc(ag[0])+"<small>"+f.properties.n+" of 4 kinds documented</small>");return}}
     if(f.layer.id==="x-dri-fill"&&XD&&XD.aigs){var dg=XD.aigs.dri[f.properties.iso];if(dg){map.getCanvas().style.cursor="pointer";tip(e,"<small>Digital repression index, 2021</small>"+esc(dg[0])+": "+sgn(dg[6]));return}}
+    if(f.layer.id==="x-nid-fill"&&XL.guide){map.getCanvas().style.cursor="pointer";var nb=nidBio(XL.guide,f.properties.iso);tip(e,"<small>"+(nb.n<0?"What can be done here":"National ID · World Bank, 2021 to 2022")+"</small>"+esc(XL.guide.names[f.properties.iso]||f.properties.iso)+(nb.n<0?"":"<small>"+esc(nb.say)+"</small>"));return}
     if(f.layer.id==="x-sat-fill"&&XL.sat){tip(e,"<small>Sharpest satellite photographs</small>"+fmt(f.properties.n)+" scenes in this 2° square");return}
     if(f.layer.id==="x-pol-fill"||f.layer.id==="x-zone-fill"){map.getCanvas().style.cursor="";
       if(f.layer.id==="x-pol-fill"&&XD&&f.properties.sub){var ps=XD.polsub[f.properties.sub];tip(e,"<small>Police officers per 1,000 people · "+POLSRC[ps[5]][0]+"</small>"+esc(ps[0])+": "+(ps[3]/100).toFixed(2)+"<small>"+ps[2]+"</small>")}
@@ -597,6 +601,7 @@ function hook(){
       var zw=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zonew-fill"]}):[];if(zw.length){zoneOpen(zw[0].properties.wi);return}
       var zf=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zone-fill"]}):[];if(zf.length){zoneOpen();return}
       var af=(S.x.aigs||S.x.dri)?map.queryRenderedFeatures(e.point,{layers:["x-aigs-fill","x-dri-fill"]}):[];if(af.length){ctryOpen(af[0].properties.iso);return}
+      var nf=S.x.nid&&XL.guide?map.queryRenderedFeatures(e.point,{layers:["x-nid-fill"]}):[];if(nf.length){if(nidBio(XL.guide,nf[0].properties.iso).n<0)guideOpen(nf[0].properties.iso);else nidOpen(nf[0].properties.iso);return}
       var sf2=S.x.sat&&XL.sat?map.queryRenderedFeatures(e.point,{layers:["x-sat-fill"]}):[];if(sf2.length){satOpen(sf2[0].properties.i);return}
       var pf=S.x.police?map.queryRenderedFeatures(e.point,{layers:["x-pol-fill"]}):[];if(pf.length){if(pf[0].properties.sub)polSubOpen(pf[0].properties.sub);else polOpen(pf[0].properties.iso)}}
   });
@@ -605,7 +610,7 @@ function hook(){
 }
 
 /* ---------- detail panel ---------- */
-function openDet(html){$("detBody").innerHTML=html;var d=$("det");d.classList.add("open");$("detScroll").scrollTop=0;navBtns()}
+function openDet(html){$("detBody").innerHTML=html;var d=$("det");d.classList.add("open");$("detScroll").scrollTop=0;navBtns();bindGuide($("detBody"))}
 function showRec(i){
   var r=REC[i],h="<div class='hp-k'>"+esc(LNAME[r[L_]]||r[L_])+"</div><h3>"+esc(r[NAME])+"</h3>";
   h+="<table class='kv'>";
@@ -871,6 +876,7 @@ var XDEF=[
  ["drone","wide","Drone news from the last 45 days, placed by headline (Live Wire)"],
  ["aigs","wide","Countries where AI surveillance is documented, and whose technology (Carnegie index, 2022)"],
  ["dri","wide","Digital repression score, by country (Feldstein and V-Dem, 2021)"],
+ ["nid","wide","National ID and biometric programs, by country (World Bank, 2021 to 2022)"],
  ["police","wide","Police per 1,000 people, by country (UN figures; US and Canada by state and province)"],
  ["zone","wide","Border zones: the US 100-mile zone and others worldwide"],
  ["mil","wide","Military sites"],
@@ -883,6 +889,7 @@ function xN(k){
   if(k==="police")return Object.keys(XD.police).length;
   if(k==="aigs")return XD.aigs?Object.keys(XD.aigs.aigs).length:0;
   if(k==="dri")return XD.aigs?Object.keys(XD.aigs.dri).length:0;
+  if(k==="nid")return XL.guide?Object.keys(XL.guide.id).length:175;
   if(k==="zone"||k==="mobile")return 0;
   if(k==="mast")return XL.mast?XL.mast.count:622915;
   if(k==="sat")return XL.sat?XL.sat.cells.length/4:0;
@@ -1023,6 +1030,10 @@ function lazyBuild(k){
     map.getSource("x-ix").setData(pts(j.ix,function(r,i){return {i:i,n:r[5],tw:r[8]===2?1:0}}));
     map.getSource("x-dc").setData(pts(j.fac,function(r,i){return {i:i,n:r[5]}}));
     return}
+  if(k==="guide"){
+    j.col={};j.idcols.forEach(function(c,ci){j.col[c]=ci});
+    map.getSource("x-nid").setData({type:"FeatureCollection",features:j.shapes.map(function(sf){var iso=sf.properties.iso;return {type:"Feature",properties:{iso:iso,nb:nidBio(j,iso).n},geometry:sf.geometry}})});
+    var q=withGuide.q||[];withGuide.q=[];q.forEach(function(fn){fn()});return}
   if(k==="sat"){var d=j.cells,st=j.step;for(i=0;i<d.length;i+=4)f.push(boxF(d[i],d[i+1],d[i]+st,d[i+1]+st,{i:i/4,n:d[i+2],lg:Math.log(d[i+2])/Math.LN10}));map.getSource("x-sat").setData({type:"FeatureCollection",features:f});return}
 }
 /* masts: drawn the same way as the street cameras (see makeCloud and snapDraw): every one up to zoom 11.5, then the ones in view as ordinary dots */
@@ -1102,6 +1113,8 @@ function satOpen(i){
 /* the area layers thin out toward street level so the basemap underneath stays readable */
 function mobOp(o){return ["interpolate",["linear"],["zoom"],7,o,9.5,o*.35,11.5,0]}
 /* index shading. AI surveillance: 1, 2, 3 or all 4 kinds documented. Digital repression: below -1, -1 to 0, 0 to 1, 1 to 2, above 2 */
+/* national ID layer: nb = how many of fingerprints, face and iris the ID system collects; -1 = no row in the World Bank file (drawn clear, still clickable for the country guide) */
+var NIDOP=["step",["get","nb"],0,0,.1,1,.24,2,.4,3,.58],NIDKEY=[.1,.24,.4,.58];
 var AIGSOP=["step",["get","n"],.1,1,.2,2,.36,3,.54,4,.74],AIGSKEY=[.2,.36,.54,.74];
 var DRIOP=["step",["get","d"],.06,-1,.2,0,.38,1,.58,2,.78],DRIKEY=[.06,.2,.38,.58,.78];
 function sgn(v){return v==null?"":(v>0?"+":"")+v.toFixed(2)}
@@ -1112,7 +1125,7 @@ function xAddLayers(){
   var E={type:"FeatureCollection",features:[]};
   ["x-border","x-face","x-broker","x-ccops","x-ranger","x-mil","x-pol"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-zone",{type:"geojson",data:E});
-  ["x-zonew","x-ctry","x-sat","x-mast","x-drone","x-cable","x-land","x-ix","x-dc"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
+  ["x-zonew","x-ctry","x-nid","x-sat","x-mast","x-drone","x-cable","x-land","x-ix","x-dc"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-mobile",{type:"image",url:MOBILE_URL,coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});
   var below="osm-snap";
   map.addLayer({id:"x-pol-fill",type:"fill",source:"x-pol",layout:{visibility:"none"},paint:{"fill-color":polColor(),"fill-opacity":["interpolate",["linear"],["zoom"],8,.62,11,.3,13,.1]}},below);
@@ -1120,6 +1133,8 @@ function xAddLayers(){
   /* country shading from the AI & Big Data Global Surveillance Index: one colour each, darker = more */
   map.addLayer({id:"x-dri-fill",type:"fill",source:"x-ctry",filter:["==",["get","hd"],1],layout:{visibility:"none"},paint:{"fill-color":P.x.dri,"fill-opacity":["interpolate",["linear"],["zoom"],8,DRIOP,11,["*",.5,DRIOP],13,["*",.2,DRIOP]]}},below);
   map.addLayer({id:"x-aigs-fill",type:"fill",source:"x-ctry",filter:["==",["get","ai"],1],layout:{visibility:"none"},paint:{"fill-color":P.x.aigs,"fill-opacity":["interpolate",["linear"],["zoom"],8,AIGSOP,11,["*",.5,AIGSOP],13,["*",.2,AIGSOP]]}},below);
+  map.addLayer({id:"x-nid-fill",type:"fill",source:"x-nid",layout:{visibility:"none"},paint:{"fill-color":P.x.nid,"fill-opacity":["interpolate",["linear"],["zoom"],8,NIDOP,11,["*",.5,NIDOP],13,["*",.2,NIDOP]]}},below);
+  map.addLayer({id:"x-nid-line",type:"line",source:"x-nid",filter:[">=",["get","nb"],0],layout:{visibility:"none"},paint:{"line-color":P.halo,"line-opacity":.3,"line-width":.5}},below);
   map.addLayer({id:"x-ctry-line",type:"line",source:"x-ctry",layout:{visibility:"none"},paint:{"line-color":P.halo,"line-opacity":.35,"line-width":.5}},below);
   map.addLayer({id:"x-sat-fill",type:"fill",source:"x-sat",layout:{visibility:"none"},paint:{"fill-color":P.x.sat,"fill-antialias":false,"fill-opacity":["interpolate",["linear"],["zoom"],6,["interpolate",["linear"],["get","lg"],1,.03,2,.07,3,.16,3.5,.32,4,.52,4.5,.76],9,["*",.45,["interpolate",["linear"],["get","lg"],1,.03,2,.07,3,.16,3.5,.32,4,.52,4.5,.76]],12,0]}},below);
   map.addLayer({id:"x-mob-ras",type:"raster",source:"x-mobile",layout:{visibility:"none"},paint:{"raster-opacity":mobOp(.7),"raster-fade-duration":0}},below);
@@ -1158,10 +1173,11 @@ function xVis(){
   function v(id,on){map.setLayoutProperty(id,"visibility",on?"visible":"none")}
   v("x-border-dot",S.x.border);v("x-ccops-dot",S.x.ccops);v("x-face-dot",S.x.face);v("x-broker-dot",S.x.broker);v("x-ranger-dot",S.x.ranger);v("x-mil-dot",S.x.mil);
   v("x-pol-fill",S.x.police);v("x-pol-line",S.x.police);v("x-zone-fill",S.x.zone);v("x-zone-line",S.x.zone);v("x-zonew-fill",S.x.zone);v("x-zonew-line",S.x.zone);v("x-zoneo-line",S.x.zone);
-  v("x-mast-dot",S.x.mast);v("x-mob-ras",S.x.mobile);v("x-aigs-fill",S.x.aigs);v("x-dri-fill",S.x.dri);v("x-ctry-line",S.x.aigs||S.x.dri);v("x-sat-fill",S.x.sat);v("x-drone-dot",S.x.drone);v("x-drone-n",S.x.drone);
+  v("x-mast-dot",S.x.mast);v("x-mob-ras",S.x.mobile);v("x-aigs-fill",S.x.aigs);v("x-dri-fill",S.x.dri);v("x-ctry-line",S.x.aigs||S.x.dri);v("x-nid-fill",S.x.nid);v("x-nid-line",S.x.nid);v("x-sat-fill",S.x.sat);v("x-drone-dot",S.x.drone);v("x-drone-n",S.x.drone);
   if(S.x.mil)milLoad();
   ["mast","sat"].forEach(function(k){if(S.x[k])lazyLoad(k)});
   if(S.x.cable||S.x.ix||S.x.dc)lazyLoad("wires");
+  if(S.x.nid)lazyLoad("guide");
   v("x-cable-line",S.x.cable);v("x-cable-plan",S.x.cable);v("x-cable-hit",S.x.cable);v("x-land-dot",S.x.cable);v("x-ix-dot",S.x.ix);v("x-dc-dot",S.x.dc);
   mastKey="";mastDraw();if(S.x.drone)dronePlot();
 }
@@ -1179,7 +1195,7 @@ function xPaint(){
   /* the phone-network layer is white: on the pale Atlas plate it is turned into dark ink */
   map.setPaintProperty("x-mob-ras","raster-brightness-max",X.mob?1:.12);map.setPaintProperty("x-mob-ras","raster-opacity",mobOp(X.mob?.7:.78));
   map.setPaintProperty("x-zonew-fill","fill-color",X.zone);map.setPaintProperty("x-zonew-line","line-color",X.zone);map.setPaintProperty("x-zoneo-line","line-color",X.zone);
-  map.setPaintProperty("x-aigs-fill","fill-color",X.aigs);map.setPaintProperty("x-dri-fill","fill-color",X.dri);map.setPaintProperty("x-ctry-line","line-color",P.halo);map.setPaintProperty("x-sat-fill","fill-color",X.sat);
+  map.setPaintProperty("x-aigs-fill","fill-color",X.aigs);map.setPaintProperty("x-dri-fill","fill-color",X.dri);map.setPaintProperty("x-ctry-line","line-color",P.halo);map.setPaintProperty("x-nid-fill","fill-color",X.nid);map.setPaintProperty("x-nid-line","line-color",P.halo);map.setPaintProperty("x-sat-fill","fill-color",X.sat);
   map.setPaintProperty("x-mast-dot","circle-color",X.mast);map.setPaintProperty("x-mast-dot","circle-stroke-color",["case",[">",["get","ra"],0],P.ring,P.halo]);
   map.setPaintProperty("x-drone-dot","circle-color",["case",["==",["get","ed"],1],"rgba(0,0,0,0)",X.drone]);map.setPaintProperty("x-drone-dot","circle-stroke-color",["case",["==",["get","ed"],1],X.drone,P.halo]);
   map.setPaintProperty("x-drone-n","text-color",["case",["==",["get","ed"],1],X.drone,P.halo]);
@@ -1278,16 +1294,119 @@ function ctryOpen(iso){
     h+="<p class='caveat'>The lines under the index are ratings by country experts surveyed for V-Dem, as given in the index's file. On each, higher means more of it.</p>";
   }
   if(XD.police[iso])h+="<p><span id='ctryPol' style='cursor:pointer;border-bottom:1px dotted var(--accent-hi)'>Police per person in this country</span></p>";
+  h+=guideLinks(iso,"ctry");
   h+="<ul class='srcs'><li><a href='https://data.mendeley.com/datasets/gjhf5y4xjp/4' target='_blank' rel='noopener'>Steven Feldstein, AI &amp; Big Data Global Surveillance Index, 2022 update (Mendeley Data, CC BY 4.0)</a></li></ul>";
   h+="<p class='caveat'>The index records presence from open sources, as published in March 2022. It does not judge whether a use is lawful, and it names companies as its sources reported them.</p>";
   openDet(h);
   var b=document.getElementById("ctryPol");if(b)b.onclick=function(){polOpen(iso)};
+}
+/* ---------- national ID systems and the country guide (watched_ground_guide.json.gz, loaded on demand) ---------- */
+function withGuide(fn){if(XL.guide)return fn();(withGuide.q=withGuide.q||[]).push(fn);lazyLoad("guide")}
+function nidBio(G,iso){
+  var r=G.id[iso];if(!r)return {n:-1,say:""};
+  var c=G.col,got=[],unk=[];[["data_fp_c","fingerprints"],["data_face_c","face image"],["data_iris_c","iris scan"]].forEach(function(x){var v=r[c[x[0]]];if(/^Yes/.test(v))got.push(x[1]);else if(v!=="No")unk.push(x[1])});
+  return {n:got.length,say:got.length?"Collects "+got.join(", "):(unk.length?"Biometrics not known":"No biometrics collected")};
+}
+function guideLinks(iso,from){
+  var h="<p style='margin-top:10px'><button class='btn' type='button' data-giso='"+esc(iso)+"'>What can be done here</button>";
+  if(from!=="nid")h+=" <button class='btn' type='button' data-niso='"+esc(iso)+"'>National ID and biometrics</button>";
+  return h+"</p>";
+}
+function bindGuide(el){
+  Array.prototype.forEach.call(el.querySelectorAll("[data-giso]"),function(n){n.onclick=function(){guideOpen(n.dataset.giso)}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-niso]"),function(n){n.onclick=function(){nidOpen(n.dataset.niso)}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-gall]"),function(n){n.onclick=function(){openInfo("guide")}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-pol]"),function(n){n.onclick=function(){polOpen(n.dataset.pol)}});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-ctry]"),function(n){n.onclick=function(){ctryOpen(n.dataset.ctry)}});
+  bindFront(el);
+}
+function nidOpen(iso){
+  if(!XL.guide){withGuide(function(){nidOpen(iso)});return}
+  var G=XL.guide,r=G.id[iso],nm=G.names[iso]||iso;
+  if(!r){openDet("<div class='hp-k'>National ID and biometrics · World Bank ID4D, 2021 to 2022</div><h3>"+esc(nm)+"</h3><p>The World Bank's file has no row for this country. It covers 175 countries with a government ID system of the kind it surveys; a missing row is not a finding that no one's fingerprints or face are held here.</p>"+guideLinks(iso,"nid"));return}
+  var c=G.col;function v(k){return r[c[k]]||""}
+  function show(k){var x=v(k);return x&&x!=="Unknown"?esc(x):"<span style='opacity:.6'>Not known</span>"}
+  var nb=nidBio(G,iso),site=safeUrl(v("ID_website"));
+  var h="<div class='hp-k'>National ID and biometrics · World Bank ID4D, 2021 to 2022</div><h3>"+esc(nm)+"</h3><p>"+esc(v("ID_system"))+(v("ID_credential")?". The document people carry: "+esc(v("ID_credential"))+".":"")+"</p>";
+  h+="<div class='hp-h'>What is taken at registration</div>"+kv([["Fingerprints",show("data_fp_c")+(/^\d+$/.test(v("fp_total"))?" ("+v("fp_total")+" finger"+(v("fp_total")==="1"?"":"s")+")":"")],["Face image",show("data_face_c")],["Iris scan",show("data_iris_c")],
+    ["Checked against everyone already enrolled, to find duplicates",show("any_dedup")],["Race or ethnicity",show("data_race_c")],["Religion",show("data_religion_c")],["Current address",show("data_address_c")]]);
+  h+="<div class='hp-h'>Who must have it</div>"+kv([["Registration and the document",show("mandatory")],["Age from which the document is compulsory",show("ID_mandatory_age")],["Open to non-nationals",show("nonnat_eligible")]]);
+  h+="<div class='hp-h'>Where the number and the biometrics go</div>"+kv([["Chip in the document",show("IDcard_chip")],["Fingerprints stored on the document",show("fp_store")],["Fingerprints used to check identity in transactions",show("fp_va")],["Face used to check identity in transactions",show("face_va")],
+    ["The ID number links a person's records across government databases",show("ID_number_govreg")],["The number stays the same for life",show("ID_number_perm")],["Records kept in an electronic database",show("db_electronic")],["People can view their own record",show("db_ind_view")]]);
+  h+="<div class='hp-h'>Needed by law to</div>"+kv([["Activate a SIM card",show("use_sim_m")],["Open a bank account",show("use_bank_m")],["Register for social assistance",show("use_social_m")],["Use public health care",show("use_health_m")]]);
+  h+="<div class='hp-h'>Run by</div>"+kv([["Authority",esc(v("ID_authority"))],["Part of",esc(v("ID_home"))+(v("ID_home_type")?" ("+esc(v("ID_home_type"))+")":"")],["Website",site?"<a href='"+esc(site)+"' target='_blank' rel='noopener'>"+esc(host(site))+"</a>":""]]);
+  h+="<details class='catdd'><summary><span class='ddc'>&rsaquo;</span>Every column in the World Bank's file for "+esc(nm)+" ("+G.idcols.length+")</summary>"+kv(G.idcols.map(function(k,i){return [esc(G.idlab[i]),esc(r[i])]}))+"</details>";
+  h+=guideLinks(iso,"nid");
+  if(XD&&XD.aigs&&(XD.aigs.aigs[iso]||XD.aigs.dri[iso]))h+="<p><span data-ctry='"+esc(iso)+"' style='cursor:pointer;border-bottom:1px dotted var(--accent-hi)'>AI surveillance and digital repression scores for this country</span></p>";
+  if(XD&&XD.police[iso])h+="<p><span data-pol='"+esc(iso)+"' style='cursor:pointer;border-bottom:1px dotted var(--accent-hi)'>Police per person in this country</span></p>";
+  h+=srcList(["g_id4d"])+"<p class='caveat'>As the World Bank recorded each system in 2021 and 2022, from a survey of ID authorities and its own reading of public documents. Systems have changed since. 'Not known' is the file's own 'Unknown'. The file describes what a system collects and requires; it does not say who else can search it.</p>";
+  openDet(h);
+}
+var DPSAY={6:"The EU's General Data Protection Regulation applies here (EU or EEA member).",5:"The EU recognises this country's data protection law as adequate, meaning close to its own.",4:"The EU recognises part of this country's data protection rules as adequate.",3:"The country has data protection law and an independent authority to enforce it.",2:"The country has data protection law or provisions. CNIL lists no independent authority for it.",1:"CNIL lists no specific data protection law here."};
+var CTSAY={echr:["European Court of Human Rights","A party to the European Convention on Human Rights. After the national courts have been tried, a person can apply to the European Court of Human Rights in Strasbourg, whose judgments bind the state.","g_coe"],
+ iac:["Inter-American Court of Human Rights","One of the twenty states that accept the Inter-American Court of Human Rights. A person petitions the Inter-American Commission first; the Commission can send the case on to the Court.","g_iac"],
+ afd:["African Court on Human and Peoples' Rights","One of seven states that let individuals and rights groups file a case directly at the African Court on Human and Peoples' Rights.","g_afc_amn"],
+ afp:["African Court on Human and Peoples' Rights","A party to the African Court's Protocol, but without the declaration that lets individuals file there directly. Cases against it reach the Court through the African Commission on Human and Peoples' Rights.","g_afc_rep"]};
+function caseHtml(c){
+  if(c[8]){var f=frontById(c[8]);if(!f)return "";return "<li><a href='#' data-front='"+esc(f[0])+"'>"+esc(f[4])+"</a><small> · "+esc(f[5])+(f[3]?", "+esc(f[3]):"")+" · "+esc(C.status[f[2]]||"")+"</small></li>"}
+  return "<li><b>"+esc(c[5])+"</b><small> · "+esc(c[4])+(c[3]?", "+esc(c[3]):"")+"</small><br>"+esc(c[6])+srcList(c[7])+"</li>";
+}
+function casesFor(iso,sec){return C.gcases.filter(function(c){return c[1]===sec&&(iso?c[2].indexOf(iso)>=0:true)})}
+function guideOpen(iso){
+  if(!XL.guide){withGuide(function(){guideOpen(iso)});return}
+  var G=XL.guide,m=G.rem[iso]||{},nm=G.names[iso]||iso,src=[];
+  function sec(key,title,body){var cs=casesFor(iso,key);return "<div class='hp-h'>"+title+"</div>"+body+(cs.length?"<p style='margin:8px 0 2px'><b>Done here</b></p><ul class='gcases'>"+cs.map(caseHtml).join("")+"</ul>":"")}
+  var h="<div class='hp-k'>What can be done here</div><h3>"+esc(nm)+"</h3><p>Four routes have ended or limited surveillance somewhere in the world. This is what each one rests on here, from public datasets, and what is documented as done here.</p>";
+  // 1 records
+  var b="";
+  if(m.rti){var law=safeUrl(m.rti[3]),pg=safeUrl(encodeURI(m.rti[4]));src.push("g_rti");
+    b+="<p>There is a national right-to-information law or regulation here, dated "+esc(m.rti[0])+" in the Global RTI Rating. The rating scores its text "+m.rti[1]+" out of 150, rank "+m.rti[2]+" of 142 rated countries. The score judges what the text says, not how requests are answered."+(law?" <a href='"+esc(law)+"' target='_blank' rel='noopener'>Read the law</a>.":"")+(pg?" <a href='"+esc(pg)+"' target='_blank' rel='noopener'>Its scores point by point</a>.":"")+"</p>";
+  }else b+="<p>The Global RTI Rating lists no national right-to-information law here among the 142 countries it has rated. Local or sector rules may still give access to some records.</p>";
+  if(m.ci){b+="<p>The constitution's text includes a right to information.</p>";src.push("g_constitute")}
+  h+=sec("records","1 · Ask what they hold",b);
+  // 2 vote
+  b="<p>Contracts for cameras, plate readers and similar tools are approved by whichever elected body pays for them. "+(casesFor(iso,"vote").length?"":"No vote that ended a surveillance contract or program here is documented on this page yet. That is a gap in this page's sources, not a finding that none has happened.")+"</p>";
+  h+=sec("vote","2 · End the contract by vote",b);
+  // 3 limits
+  b="";
+  if(m.dp){src.push("g_cnil");var ds=safeUrl(m.dp[1]);b+="<p>"+DPSAY[m.dp[0]]+(m.dp[2]?" Complaints go to: "+esc(m.dp[2])+(ds?" (<a href='"+esc(ds)+"' target='_blank' rel='noopener'>"+esc(host(ds))+"</a>)":"")+".":"")+"</p>";
+    if(m.dp[0]>=3)b+="<p>Data protection laws often set separate, looser rules for police and intelligence agencies. The authority can say which rules cover a given camera or database.</p>";}
+  else b+="<p>CNIL's world map of data protection has no entry for this country.</p>";
+  h+=sec("limits","3 · Limit how long data is kept and who gets it",b);
+  // 4 court
+  b="";
+  if(m.con){src.push("g_constitute");var cu="https://www.constituteproject.org/constitution/"+encodeURIComponent(m.con[0]);
+    b+="<p>"+(m.cp?"The constitution's text includes a right to privacy":"The constitution's text has no right to privacy that the Constitute Project records. Courts sometimes read one in from other rights")+" (<a href='"+esc(cu)+"' target='_blank' rel='noopener'>"+esc(m.con[1])+"</a>).</p>"}
+  if(m.ct){var ct=CTSAY[m.ct];b+="<p>"+ct[1]+"</p>";src.push(ct[2])}
+  if(m.op1){b+="<p>A party to the First Optional Protocol to the International Covenant on Civil and Political Rights (since "+esc(m.op1)+"): after national remedies run out, a person can complain to the UN Human Rights Committee, which publishes its findings but cannot enforce them.</p>";src.push("g_untc")}
+  else b+="<p>Not a party to the UN protocol that lets individuals complain to the Human Rights Committee.</p>",src.push("g_untc");
+  h+=sec("court","4 · Challenge it in court",b);
+  var mo=casesFor(iso,"more");if(mo.length)h+="<div class='hp-h'>Other routes used here</div><ul class='gcases'>"+mo.map(caseHtml).join("")+"</ul>";
+  h+="<p style='margin-top:12px'><button class='btn' type='button' data-gall='1'>How each route works, with every documented case</button> <button class='btn' type='button' data-niso='"+esc(iso)+"'>National ID and biometrics</button></p>";
+  var seen={};h+="<div class='hp-h'>Where these facts come from</div>"+srcList(src.filter(function(x){if(seen[x])return false;seen[x]=1;return true}));
+  h+="<p class='caveat'>This is general information about what exists, not legal advice. The datasets describe laws and treaties on paper. Whether a request is answered or a judgment obeyed differs from country to country.</p>";
+  openDet(h);
+}
+function guidePanel(){
+  var h="<h2>What Can Be Done</h2><p class='sub'>The routes by which surveillance has been ended or limited, how each works, and the documented cases. Pick a country for what each route rests on there.</p>";
+  h+="<p><select id='gSel' class='gsel'><option value=''>Choose a country…</option></select> <button class='btn' type='button' id='expAll'>Open all</button></p>";
+  C.guide.forEach(function(g,gi){var cs=casesFor(null,g[0]);
+    h+="<div class='mech"+(gi===0?" open":"")+"'><button class='mhead' type='button'><span class='mcar'>&rsaquo;</span><span class='mn'>"+(gi<4?(gi+1)+" · ":"")+esc(g[1])+"<span class='my'>"+cs.length+" documented case"+(cs.length===1?"":"s")+"</span></span></button><div class='mbody'><p>"+esc(g[2])+"</p><ul>"+g[3].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>"+(cs.length?"<div class='hp-h'>Documented cases</div><ul class='gcases'>"+cs.map(caseHtml).join("")+"</ul>":"")+"</div></div>"});
+  h+="<p class='caveat' style='margin-top:14px'>General information, not legal advice. Each case links to its source. The list holds what has been found and checked so far and will grow. A route that worked in one country may not exist in another: the country guide says what each rests on.</p>";
+  return h;
+}
+function guideBind(b){
+  bindGuide(b);var sel=b.querySelector("#gSel");if(!sel)return;
+  withGuide(function(){var G=XL.guide,ks=Object.keys(G.names).sort(function(a,c){return G.names[a]<G.names[c]?-1:1});
+    sel.insertAdjacentHTML("beforeend",ks.map(function(k){return "<option value='"+esc(k)+"'>"+esc(G.names[k])+"</option>"}).join(""))});
+  sel.onchange=function(){if(sel.value)guideOpen(sel.value)};
 }
 function polOpen(iso){
   var p=XD.police[iso];if(!p)return;
   var ser=p[4].slice(-8).map(function(s){return s[0]+": "+(s[1]/100).toFixed(2)}).join(" · ");
   var h="<div class='hp-k'>Police per person · UNODC</div><h3>"+esc(p[0])+"</h3>"+kv([["Police per 1,000 people",(p[2]/100).toFixed(2)],["Per 100,000",fmt(Math.round(p[2]))],["Police personnel",p[3]!=null?fmt(p[3]):""],["Year",p[1]],["Earlier years (per 1,000)",esc(ser)]]);
   h+="<p class='caveat'>Police personnel as reported by the government to the UN Survey of Crime Trends and Operations of Criminal Justice Systems, from the <a href='https://data.unodc.org/datareport/cjs-personnel' target='_blank' rel='noopener'>UNODC data portal</a>. Countries count police differently (some include border guards or gendarmes, some leave out support staff), so small differences between countries mean little. The latest year each country reported is shown; some are old.</p>";
+  h+=guideLinks(iso,"pol");
   openDet(h);
 }
 // Police below country level (US states, Canadian provinces and territories). POLSRC: source code -> [short name, note, link, link text]
@@ -1366,7 +1485,7 @@ function xSw(k){
   if(k==="police")return "<span class='sw sq' style='background:linear-gradient(90deg,"+X.pol[0]+","+X.pol[2]+","+X.pol[4]+")'></span>";
   if(k==="zone")return "<span class='sw sq' style='background:"+X.zone+";opacity:.75'></span>";
   if(k==="mobile")return "<span class='sw sq' style='background:radial-gradient(circle,"+(X.mob?"#fff":"#222")+" 1px,transparent 1.5px) 0 0/4px 4px'></span>";
-  if(k==="aigs"||k==="dri"||k==="sat")return "<span class='sw sq' style='background:"+X[k]+";opacity:.8'></span>";
+  if(k==="aigs"||k==="dri"||k==="sat"||k==="nid")return "<span class='sw sq' style='background:"+X[k]+";opacity:.8'></span>";
   if(k==="ccops")return "<span class='sw' style='background:"+X.faceok+";box-shadow:0 0 0 1.5px "+P.ring+"'></span>";
   if(k==="cable"||k==="land")return "<span class='sw sq' style='background:"+X.cable+";height:3px;border-radius:2px'></span>";
   if(k==="face")return "<span class='sw' style='background:"+X.face+"'></span><span class='sw' style='background:"+X.faceok+";margin-left:-6px'></span>";
@@ -1473,6 +1592,7 @@ function drawLeg(){
   if(S.x.ix)h+="<p class='hint'>Exchanges: a bigger mark has more networks connected; a hollow mark is placed at the town, not a building.</p>";
   if(S.x.mast)h+="<p class='hint'>Masts: every one is drawn, at every zoom; radars are the pale dots.</p>";
   if(S.x.mobile)h+="<p class='hint'>Phone networks: each lit square (about 10 km wide at the equator) had at least one speed test over a mobile network with a GPS fix in July to September 2026; brighter means more devices. China, where the app is little used, looks emptier than it is.</p>";
+  if(S.x.nid)h+="<div class='polkey'>"+NIDKEY.map(function(o,i){return "<span><i style='background:"+P.x.nid+";opacity:"+o+"'></i>"+["none","1","2","3 kinds"][i]+"</span>"}).join("")+"</div><p class='hint'>National ID: how many of fingerprints, face image and iris scan the country's ID system collects at registration, as the World Bank recorded it in 2021 to 2022. Land with no shading has no row in that file (the United States, the United Kingdom, Canada and Australia among them). Click any country for its ID system and for what can be done there.</p>";
   if(S.x.aigs)h+="<div class='polkey'>"+AIGSKEY.map(function(o,i){return "<span><i style='background:"+P.x.aigs+";opacity:"+o+"'></i>"+(i+1)+(i===3?" of 4":"")+"</span>"}).join("")+"</div><p class='hint'>AI surveillance: how many of four kinds the index found in use (safe-city platforms, face recognition, smart policing, social media monitoring). Unshaded land is outside the index's 97 countries, which is not a finding that none is used there.</p>";
   if(S.x.dri){var dl=["under −1","−1 to 0","0 to 1","1 to 2","over 2"];h+="<div class='polkey'>"+DRIKEY.map(function(o,i){return "<span><i style='background:"+P.x.dri+";opacity:"+o+"'></i>"+dl[i]+"</span>"}).join("")+"</div><p class='hint'>Digital repression: the index's score for 2021, listed with eight expert ratings from the V-Dem survey (monitoring social media, censoring, filtering, shutdowns, disinformation, arrests). Higher means more.</p>"}
   if(S.x.sat)h+="<p class='hint'>Satellite photographs: darker squares were photographed more often (2° squares, log scale, up to about 30,000 scenes).</p>";
@@ -1543,13 +1663,13 @@ drawTick();requestAnimationFrame(tickStep);
 function tabsHtml(cur){return ""}
 function openInfo(which){
   var b=$("infoBody"),h=tabsHtml(which);
-  if(which==="front")h+=frontPanel();else if(which==="who")h+=whoPanel();else if(which==="story")h+=storyPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else h+=methodPanel();
+  if(which==="front")h+=frontPanel();else if(which==="who")h+=whoPanel();else if(which==="story")h+=storyPanel();else if(which==="wire")h+="<h2>Live Wire</h2><p class='sub'>Loading the latest harvest…</p>";else if(which==="guide")h+=guidePanel();else h+=methodPanel();
   b.innerHTML=h;$("info").classList.add("open");$("infoScroll").scrollTop=0;$("det").classList.remove("open");navBtns();
   Array.prototype.forEach.call(b.querySelectorAll("[data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)}});
   Array.prototype.forEach.call(b.querySelectorAll(".mhead"),function(n){n.onclick=function(){n.parentNode.classList.toggle("open")}});
   Array.prototype.forEach.call(b.querySelectorAll("[data-fly]"),function(n){n.onclick=function(){var e=frontById(n.dataset.fly);$("info").classList.remove("open");S.front=true;applyFilter();drawKey();flyMark([e[7],e[6]],12.5);openFront(e[0])}});
   Array.prototype.forEach.call(b.querySelectorAll("[data-flyent]"),function(n){n.onclick=function(){var e=entById(n.dataset.flyent);$("info").classList.remove("open");S.ent=true;applyFilter();drawKey();drawLeg();flyMark([e[5],e[4]],11);openEnt(e[0])}});
-  bindFront(b);bindSw(b);if(which==="who")swLists(b);
+  bindFront(b);bindSw(b);if(which==="who")swLists(b);if(which==="guide")guideBind(b);
   var ex=b.querySelector("#expAll");if(ex)ex.onclick=function(){var ms=b.querySelectorAll(".mech"),open=!ms[0].classList.contains("open");Array.prototype.forEach.call(ms,function(m){m.classList.toggle("open",open)});Array.prototype.forEach.call(b.querySelectorAll("details.catdd"),function(d){d.open=open});ex.textContent=open?"Close all":"Open all"};
   if(which==="wire")loadWire();
 }
@@ -1563,7 +1683,7 @@ function navBtns(){Array.prototype.forEach.call(document.querySelectorAll(".nbBa
 Array.prototype.forEach.call(document.querySelectorAll(".nbBack"),function(b){b.onclick=function(){navGo(-1)}});
 Array.prototype.forEach.call(document.querySelectorAll(".nbFwd"),function(b){b.onclick=function(){navGo(1)}});
 NAV.info=openInfo;openInfo=navWrap(openInfo);showRec=navWrap(showRec);showMany=navWrap(showMany);openFront=navWrap(openFront);openEnt=navWrap(openEnt);
-openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);satOpen=navWrap(satOpen);cableOpen=navWrap(cableOpen);navBtns();
+openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);nidOpen=navWrap(nidOpen);guideOpen=navWrap(guideOpen);satOpen=navWrap(satOpen);cableOpen=navWrap(cableOpen);navBtns();
 addEventListener("keydown",function(e){if(e.key==="Escape"){if($("det").classList.contains("open"))$("det").classList.remove("open");else $("info").classList.remove("open")}});
 Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 
@@ -1676,6 +1796,9 @@ function methodPanel(){
   h+="<p><b>Where phones connect.</b> <a href='https://registry.opendata.aws/speedtest-global-performance/' target='_blank' rel='noopener'>Speedtest by Ookla Global Fixed and Mobile Network Performance Maps</a>, mobile tiles for July to September 2026 (CC BY-NC-SA 4.0; Ookla trademarks used under licence). Each lit square had at least one speed test over a mobile network from a phone with a GPS fix. It shows where people use mobile data, which is where the network can place them; it undercounts places where the app is little used, China above all.</p>";
   h+="<p><b>AI surveillance by country, and digital repression.</b> Both sheets of Steven Feldstein's <a href='https://data.mendeley.com/datasets/gjhf5y4xjp/4' target='_blank' rel='noopener'>AI &amp; Big Data Global Surveillance Index</a> (2022 update, Carnegie Endowment for International Peace; CC BY 4.0), every column. The first sheet lists 97 countries where the index found at least one of four kinds of AI surveillance in use, with the origin of the technology and the companies named. The index records that a technology is present, from open sources; it does not say whether the use is lawful or abusive, and a country missing from it was not necessarily checked and found clear. The second sheet scores 179 countries and territories on digital repression for 2021 and lists eight expert ratings from the V-Dem dataset beside each score; Zanzibar is scored but has no outline here, and Gaza and the West Bank are scored separately. One row of the published file has a garbled country name and is read as the United States.</p>";
   h+="<p><b>Satellite photographs.</b> For each 2° square, the number of scenes taken by Maxar's (now Vantor's) WorldView-1 to -4 and GeoEye-1, the sharpest commercial satellites, that the US National Geospatial-Intelligence Agency licensed under its NextView agreement, as listed in <a href='https://cmr.earthdata.nasa.gov/search/' target='_blank' rel='noopener'>NASA's Common Metadata Repository</a> for its Commercial Satellite Data Acquisition program. About 19 million scenes; only where and when each was taken is public. Esri, Google and Bing do not publish where their own basemap imagery is sharpest in a form that can be mapped whole.</p>";
+  h+="<h3>National ID systems and what can be done</h3><p><b>National ID and biometrics.</b> The World Bank's <a href='https://id4d.worldbank.org/global-dataset' target='_blank' rel='noopener'>ID4D Global Dataset 2021, Volume 3</a> (CC BY 3.0 IGO): one row for each of 175 countries, gathered in 2021 and 2022 from a survey of ID authorities and from public documents. A country is shaded by how many of fingerprints, face image and iris scan its ID system collects at registration. Each country's box shows the main answers and, under 'Every column', all 115 columns of the file with the labels from the Bank's codebook. 'Not known' is the file's own 'Unknown'. Countries with no row, among them the United States, the United Kingdom, Canada and Australia, are left unshaded; that is not a finding that no biometrics are held there. Systems have changed since the survey.</p>";
+  h+="<p><b>What can be done, country by country.</b> The country guide joins public sources and adds nothing of its own: the <a href='https://www.rti-rating.org/country-data/' target='_blank' rel='noopener'>Global Right to Information Rating</a> (142 countries: the date and score of each law); the French data protection authority CNIL's <a href='https://www.cnil.fr/en/data-protection-around-the-world' target='_blank' rel='noopener'>world map of data protection</a> (data of 3 February 2026: whether a law and an independent authority exist, and the authority's name); the <a href='https://www.constituteproject.org/' target='_blank' rel='noopener'>Constitute Project</a> (whether the constitution's text has a right to privacy or to information); the <a href='https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-5&chapter=4&clang=_en' target='_blank' rel='noopener'>UN Treaty Collection</a> (the 116 parties to the protocol allowing individual complaints to the Human Rights Committee); and the membership of the three regional human rights courts, from the Council of Europe, the Inter-American Court and the African Court's activity report, with Amnesty International's July 2026 count of the seven African states that allow direct filing. All of these describe laws and treaties as written. None measures whether a request is answered or a judgment obeyed.</p>";
+  h+="<p>The cases listed under each route are sourced one by one. A case shown with a status tag is a Frontline entry and opens it. No worldwide dataset of local votes on surveillance contracts exists; the cancellations of plate-reader contracts are summarised from news reports and the Institute for Justice's list, and are all from the United States. The guide is general information, not legal advice.</p>";
   h+="<h3>What the map cannot show</h3><p>Most of the datasets are American, because US public-records laws and US researchers have produced the most open data. A country with few dots has published less; it has not necessarily watched less. Covert surveillance is under-recorded everywhere by its nature. Each dataset carries its own date, shown in the record, and an agency may have added or dropped a tool since. Counts inside a record are the source's own.</p>";
   h+="<h3>Basemap credits</h3><p>Satellite imagery &copy; Esri, Maxar. Terrain: &copy; Mapterhorn and AWS Terrain Tiles. Streets and labels: OpenFreeMap, &copy; OpenStreetMap contributors. Other basemaps: Sentinel-2 cloudless by EOX IT Services (contains modified Copernicus Sentinel data 2024); NASA Black Marble 2016 via GIBS. Street cameras: &copy; OpenStreetMap contributors.</p>";
   if(REC.length){
