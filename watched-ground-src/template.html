@@ -239,6 +239,7 @@ body.lightbase .mech{background:rgba(63,100,112,.055)}
   <button id="toggleKey" class="tog" type="button" title="Collapse">&minus;</button>
   <h1>Watched Ground</h1>
   <p class="lede">Where police and governments are documented to be watching, what the newest surveillance technology can do, and which claims about it hold up.</p>
+  <p class="lede" id="cover"></p>
   <div class="body" id="keyBody"></div>
 </div>
 <div id="wireBox" class="card">
@@ -347,7 +348,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
 var S={layers:{},access:{},front:true,ent:true,sw:true,swf:true,osm:true,wire:false,q:"",hits:null,
-  x:{border:true,face:true,broker:true,police:true,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:true,drone:false,aigs:false,dri:false}};
+  x:{border:true,face:true,broker:true,police:true,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:true,drone:false,aigs:false,dri:false,ccops:true}};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -654,10 +655,13 @@ function openFront(k){
   $("allFront").onclick=function(){openInfo("front")};
 }
 var EK={};C.ekinds.forEach(function(k){EK[k[0]]=k[1]});
+function usd(v){return v>=1e9?"$"+(v/1e9).toFixed(2)+" billion":v>=1e6?"$"+(v/1e6).toFixed(1)+" million":"$"+fmt(Math.round(v))}
 function entById(k){for(var i=0;i<C.ents.length;i++)if(C.ents[i][0]===k)return C.ents[i];return null}
 function entHtml(e,inPanel){
   var h=figsHtml(NUME[e[0]])+"<p>"+esc(e[6])+"</p>";
   if(e[7])h+="<div class='lim'><b>Limits and response</b>"+esc(e[7])+"</div>";
+  var fd=(C.fed&&C.fed.rows||{})[e[0]];
+  if(fd&&fd.total>0)h+="<div class='hp-h'>US federal contracts</div>"+kv([["Committed since October 2007",usd(fd.total)]].concat(fd.names.map(function(n){return [esc(n[0]),usd(n[1])]})))+"<p class='caveat'>Direct contracts recorded on <a href='https://www.usaspending.gov' target='_blank' rel='noopener'>USAspending.gov</a> as of "+esc(C.fed.asof)+", under the contractor names shown. Sales through resellers and to states, cities and other countries are not counted.</p>";
   var rel=e[9].map(frontById).filter(Boolean);
   if(rel.length)h+="<div class='hp-h'>Its tools on this page</div><p>"+rel.map(function(f){return "<a href='#' data-front='"+f[0]+"'>"+esc(f[4])+"</a>"}).join(" · ")+"</p>";
   var sl=SW?((C.swlink||{})[e[0]]||[]).filter(function(s){return SWIDX[s]!=null}):[];
@@ -768,12 +772,17 @@ function showOsm(p){
   h+="</table><ul class='srcs'><li><a href='https://www.openstreetmap.org/node/"+encodeURIComponent(p.id)+"' target='_blank' rel='noopener'>OpenStreetMap node "+esc(p.id)+"</a></li></ul><p class='caveat'>Volunteers add these by hand, so a blank area means nobody has mapped it yet, not that nothing is there. Licence-plate readers shown here are the same entries DeFlock collects.</p>";
   openDet(h);
 }
+/* the one share that can be worked out: mapped street cameras against the industry estimate of all installed surveillance cameras */
+var WORLD_CAMS=1e9,WORLD_CAMS_SRC="https://www.cnbc.com/2019/12/06/one-billion-surveillance-cameras-will-be-watching-globally-in-2021.html";
+function coverPct(){return SNAP&&SNAP.count?(SNAP.count/WORLD_CAMS*100).toFixed(2)+"%":""}
+function coverSay(){var el=$("cover");if(!el||!SNAP||!SNAP.count)return;
+  el.innerHTML="The "+fmt(SNAP.count)+" street cameras mapped here are about <b>"+coverPct()+"</b> of the 1 billion surveillance cameras <a href='"+WORLD_CAMS_SRC+"' target='_blank' rel='noopener'>estimated worldwide</a>. No count exists for surveillance as a whole."}
 var SNAP=null,SNAPI=null,snapBusy=false,snapKey="",liveOK=false;
 function snapLoad(){
   if(SNAP||snapBusy)return;snapBusy=true;osmSay("Loading the worldwide snapshot…");
   (function attempt(n){
     fetch(SNAP_URLS[n]).then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()}).then(function(j){
-      SNAP=j;SNAPI=Int32Array.from(j.pts||[]);snapBusy=false;snapDraw();osmLoad();drawKey();drawLeg();
+      SNAP=j;SNAPI=Int32Array.from(j.pts||[]);snapBusy=false;coverSay();snapDraw();osmLoad();drawKey();drawLeg();
     }).catch(function(){if(n+1<SNAP_URLS.length)attempt(n+1);else{snapBusy=false;SNAP={pts:[],count:0};osmLoad()}});
   })(0);
 }
@@ -830,6 +839,7 @@ var XDEF=[
  ["border","others","EFF: border surveillance towers, aerostats, plate readers and face recognition"],
  ["face","others","Fight for the Future: where face recognition is used, and where it is banned or limited"],
  ["broker","others","Data brokers registered with US states (California, Vermont, Texas, Oregon)"],
+ ["ccops","others","ACLU: places where police surveillance tools need a public vote first (CCOPS laws)"],
  ["mast","sig","Radio, phone and radar masts (OpenStreetMap)"],
  ["mobile","sig","Where phones connect to a mobile network (Ookla speed tests)"],
  ["sat","sig","How often the sharpest satellites sold to the US government photographed each area"],
@@ -841,7 +851,7 @@ var XDEF=[
  ["mil","wide","Military sites"],
  ["ranger","wide","Ranger stations (OpenStreetMap)"]
 ];
-var XPOINT=["border","face","broker","ranger","mil"];
+var XPOINT=["border","face","broker","ccops","ranger","mil"];
 function xN(k){
   if(k==="mil")return XMIL?XMIL.rows.length:52664;
   if(!XD)return 0;
@@ -871,6 +881,7 @@ function xLoad(){
     map.getSource("x-face").setData(ptGeo(XD.facerec.rows,function(r,i){return {i:i,k:r[2],ok:r[2]<=2?1:0}}));
     map.getSource("x-broker").setData(ptGeo(XD.brokers.rows,function(r,i){return {i:i,le:r[8].indexOf(13)>=0?1:0}}));
     map.getSource("x-ranger").setData(ptGeo(XD.rangers.rows,function(r,i){return {i:i}}));
+    if(XD.ccops)map.getSource("x-ccops").setData(ptGeo(XD.ccops.rows,function(r,i){return {i:i}}));
     map.getSource("x-zone").setData({type:"Feature",properties:{},geometry:XD.zone});
     map.getSource("x-zonew").setData({type:"FeatureCollection",features:(XD.zones||[]).map(function(z,i){return {type:"Feature",properties:{wi:i,osm:z.kind==="osm"?1:0},geometry:z.geom}})});
     map.getSource("x-pol").setData({type:"FeatureCollection",features:XD.countries.filter(function(f){return XD.police[f.properties.iso]}).map(function(f){var p=XD.police[f.properties.iso];return {type:"Feature",properties:{iso:f.properties.iso,r:p[2]/100},geometry:f.geometry}})});
@@ -978,7 +989,7 @@ var POLBR=[2,3,4,5];
 function polColor(){var c=P.x.pol;return ["step",["get","r"],c[0],POLBR[0],c[1],POLBR[1],c[2],POLBR[2],c[3],POLBR[3],c[4]]}
 function xAddLayers(){
   var E={type:"FeatureCollection",features:[]};
-  ["x-border","x-face","x-broker","x-ranger","x-mil","x-pol"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
+  ["x-border","x-face","x-broker","x-ccops","x-ranger","x-mil","x-pol"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-zone",{type:"geojson",data:E});
   ["x-zonew","x-ctry","x-sat","x-mast","x-drone"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-mobile",{type:"image",url:MOBILE_URL,coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});
@@ -1005,6 +1016,7 @@ function xAddLayers(){
   var mid=["interpolate",["linear"],["zoom"],0,2,5,2.8,9,3.8,13,5.6];
   map.addLayer({id:"x-broker-dot",type:"circle",source:"x-broker",paint:{"circle-radius":mid,"circle-color":P.x.broker,"circle-stroke-width":["case",["==",["get","le"],1],2,.9],"circle-stroke-color":["case",["==",["get","le"],1],P.ring,P.halo]}});
   map.addLayer({id:"x-face-dot",type:"circle",source:"x-face",paint:{"circle-radius":mid,"circle-color":["case",["==",["get","ok"],1],P.x.faceok,P.x.face],"circle-stroke-width":.9,"circle-stroke-color":P.halo,"circle-opacity":.9}});
+  map.addLayer({id:"x-ccops-dot",type:"circle",source:"x-ccops",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,3,5,4.2,9,5.6,13,7.5],"circle-color":P.x.faceok,"circle-stroke-width":2,"circle-stroke-color":P.ring}});
   var dr=["interpolate",["linear"],["get","n"],1,4.2,4,6,12,8.5,40,11];
   map.addLayer({id:"x-drone-dot",type:"circle",source:"x-drone",layout:{visibility:"none"},paint:{"circle-radius":dr,"circle-color":["case",["==",["get","ed"],1],"rgba(0,0,0,0)",P.x.drone],"circle-stroke-width":1.3,"circle-stroke-color":["case",["==",["get","ed"],1],P.x.drone,P.halo]}});
   map.addLayer({id:"x-drone-n",type:"symbol",source:"x-drone",layout:{visibility:"none","text-field":["get","lab"],"text-font":["Jost-Regular"],"text-size":9.5,"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":["case",["==",["get","ed"],1],P.x.drone,P.halo]}});
@@ -1014,7 +1026,7 @@ function xAddLayers(){
 function xVis(){
   if(!ready||!map.getLayer("x-border-dot"))return;
   function v(id,on){map.setLayoutProperty(id,"visibility",on?"visible":"none")}
-  v("x-border-dot",S.x.border);v("x-face-dot",S.x.face);v("x-broker-dot",S.x.broker);v("x-ranger-dot",S.x.ranger);v("x-mil-dot",S.x.mil);
+  v("x-border-dot",S.x.border);v("x-ccops-dot",S.x.ccops);v("x-face-dot",S.x.face);v("x-broker-dot",S.x.broker);v("x-ranger-dot",S.x.ranger);v("x-mil-dot",S.x.mil);
   v("x-pol-fill",S.x.police);v("x-pol-line",S.x.police);v("x-zone-fill",S.x.zone);v("x-zone-line",S.x.zone);v("x-zonew-fill",S.x.zone);v("x-zonew-line",S.x.zone);v("x-zoneo-line",S.x.zone);
   v("x-mast-dot",S.x.mast);v("x-mob-ras",S.x.mobile);v("x-aigs-fill",S.x.aigs);v("x-dri-fill",S.x.dri);v("x-ctry-line",S.x.aigs||S.x.dri);v("x-sat-fill",S.x.sat);v("x-drone-dot",S.x.drone);v("x-drone-n",S.x.drone);
   if(S.x.mil)milLoad();
@@ -1029,6 +1041,7 @@ function xPaint(){
   map.setPaintProperty("x-mil-dot","circle-color",["case",["==",["get","c"],1],"rgba(0,0,0,0)",X.mil]);map.setPaintProperty("x-mil-dot","circle-stroke-color",["case",["==",["get","c"],1],X.mil,P.halo]);
   map.setPaintProperty("x-ranger-dot","circle-color",X.ranger);map.setPaintProperty("x-ranger-dot","circle-stroke-color",P.halo);
   map.setPaintProperty("x-broker-dot","circle-color",X.broker);map.setPaintProperty("x-broker-dot","circle-stroke-color",["case",["==",["get","le"],1],P.ring,P.halo]);
+  map.setPaintProperty("x-ccops-dot","circle-color",X.faceok);map.setPaintProperty("x-ccops-dot","circle-stroke-color",P.ring);
   map.setPaintProperty("x-face-dot","circle-color",["case",["==",["get","ok"],1],X.faceok,X.face]);map.setPaintProperty("x-face-dot","circle-stroke-color",P.halo);
   map.setPaintProperty("x-border-dot","circle-color",["match",["get","k"],[1,2,7],"rgba(0,0,0,0)",X.border]);map.setPaintProperty("x-border-dot","circle-stroke-color",["match",["get","k"],[1,2,7],X.border,P.halo]);
   /* the phone-network layer is white: on the pale Atlas plate it is turned into dark ink */
@@ -1039,13 +1052,14 @@ function xPaint(){
   map.setPaintProperty("x-drone-dot","circle-color",["case",["==",["get","ed"],1],"rgba(0,0,0,0)",X.drone]);map.setPaintProperty("x-drone-dot","circle-stroke-color",["case",["==",["get","ed"],1],X.drone,P.halo]);
   map.setPaintProperty("x-drone-n","text-color",["case",["==",["get","ed"],1],X.drone,P.halo]);
 }
-var XLAYERS=["x-drone-dot","x-border-dot","x-face-dot","x-broker-dot","x-ranger-dot","x-mil-dot"];
+var XLAYERS=["x-drone-dot","x-ccops-dot","x-border-dot","x-face-dot","x-broker-dot","x-ranger-dot","x-mil-dot"];
 function xTip(f){
   var id=f.layer.id,i=f.properties.i,r;
   if(id==="x-border-dot"){r=XD.border.rows[i];return "<small>EFF border surveillance · "+esc(XD.border.kinds[r[2]])+"</small>"+esc(r[4]||r[3])+(r[6]?"<small>"+esc(r[6])+"</small>":"")}
   if(id==="x-face-dot"){r=XD.facerec.rows[i];return "<small>Face recognition · "+esc(XD.facerec.cats[r[2]])+"</small>"+esc(r[3])+"<small>"+esc(r[4])+"</small>"}
   if(id==="x-broker-dot"){r=XD.brokers.rows[i];return "<small>Data broker · registered in "+esc(regNames(r[11]))+"</small>"+esc(r[3])+"<small>"+esc(r[7]==="United States"?r[6]:r[6]+", "+r[7])+"</small>"}
   if(id==="x-drone-dot")return droneTip(DRONE_PTS[i]);
+  if(id==="x-ccops-dot"){r=XD.ccops.rows[i];return "<small>Surveillance oversight law · ACLU</small>"+esc(r[2])}
   if(id==="x-ranger-dot"){r=XD.rangers.rows[i];return "<small>Ranger station · OpenStreetMap</small>"+esc(r[2]||"No name given")+(r[3]?"<small>"+esc(r[3])+"</small>":"")}
   if(id==="x-mil-dot"){r=XMIL.rows[i];return "<small>Military site · "+esc(XMIL.kinds[r[2]])+"</small>"+esc(r[3]||"No name given")}
   return "";
@@ -1059,6 +1073,9 @@ function xOpen(kind,i){
   if(kind==="border"){r=XD.border.rows[i];
     h="<div class='hp-k'>Border surveillance · Electronic Frontier Foundation</div><h3>"+esc(r[4]&&r[4]!=="Unknown"?r[4]:r[3])+"</h3>"+kv([["What",esc(XD.border.kinds[r[2]])],["Type",esc(r[5])],["Vendor or agency",esc(r[6])],["Where",esc(r[7])],["EFF reference",esc(r[3])],["Position",r[1].toFixed(5)+", "+r[0].toFixed(5)]]);
     h+=linksHtml(r[8])+"<p class='caveat'>From EFF's U.S.-Mexico Border Surveillance Data, updated "+esc(XD.border.updated)+", licensed CC BY 3.0. EFF located each item from procurement and environmental documents, satellite and street-level imagery and visits. <a href='https://www.eff.org/document/us-mexico-border-surveillance-data' target='_blank' rel='noopener'>Dataset and map</a>.</p>"}
+  else if(kind==="ccops"){r=XD.ccops.rows[i];
+    h="<div class='hp-k'>Surveillance oversight law · ACLU</div><h3>"+esc(r[2])+"</h3><p>Listed by the American Civil Liberties Union as having adopted a Community Control Over Police Surveillance (CCOPS) law. Under the ACLU's model, police and other local agencies need the elected council's approval before they buy or use a surveillance tool, with a written policy for each and public reporting on its use.</p>"+(r[3]?kv([["Note",esc(r[3])]]):"");
+    h+="<ul class='srcs'><li><a href='"+esc(XD.ccops.url)+"' target='_blank' rel='noopener'>"+esc(XD.ccops.source)+"</a></li></ul><p class='caveat'>The ACLU's map names "+XD.ccops.rows.length+" places and gives no dates or ordinance texts; each local law differs from the model. Marked at the town centre.</p>"}
   else if(kind==="face"){r=XD.facerec.rows[i];
     h="<div class='hp-k'>Face recognition · Fight for the Future</div><h3>"+esc(r[3])+"</h3>"+kv([["Listed as",esc(XD.facerec.cats[r[2]])],["Place",esc(r[4])]]);
     h+=linksHtml(r[5])+"<p class='caveat'>As listed on Fight for the Future's <a href='https://www.banfacialrecognition.com/map/' target='_blank' rel='noopener'>Ban Facial Recognition map</a>; the links are the sources that listing cites. "+(r[2]===7?"Clearview AI listings come from BuzzFeed News's 2021 investigation of agencies whose staff used the tool. ":"")+(r[2]===8?"A Ring partnership means the agency can request footage through Ring's Neighbors app; Fight for the Future lists them because Ring has filed patents for face recognition. ":"")+"Their own wording for each listing is on their map.</p>"}
@@ -1141,12 +1158,13 @@ function xSearch(q){
   add("broker",XD.brokers.rows,[3,4,6],function(r){return [r[3],"Data broker · "+r[6]]});
   if(S.x.drone)add("drone",DRONE_PTS.map(function(p){return [p.ll[1],p.ll[0],p.place+" "+p.items.map(function(x){return x.title}).join(" ")]}),[2],function(r){return [r[2].split(" ").slice(0,4).join(" "),"Drone news"]});
   add("border",XD.border.rows,[3,4,5,6,7],function(r){return [r[4]||r[3],"Border surveillance · "+XD.border.kinds[r[2]]]});
+  if(XD.ccops)add("ccops",XD.ccops.rows,[2],function(r){return [r[2],"Surveillance oversight law (ACLU)"]});
   add("face",XD.facerec.rows,[3,4],function(r){return [r[3],"Face recognition · "+XD.facerec.cats[r[2]]]});
   add("ranger",XD.rangers.rows,[2,3,4],function(r){return [r[2]||"Ranger station","Ranger station · "+(r[4]||r[3])]});
   if(XMIL)add("mil",XMIL.rows,[3],function(r){return [r[3],"Military site · "+XMIL.kinds[r[2]]]});
   return out;
 }
-function xFly(kind,i){var rows=kind==="mil"?XMIL.rows:kind==="drone"?DRONE_PTS.map(function(p){return [p.ll[1],p.ll[0]]}):XD[{border:"border",face:"facerec",broker:"brokers",ranger:"rangers"}[kind]].rows,r=rows[i];if(!S.x[kind]){S.x[kind]=true;xVis();drawKey();drawLeg()}flyMark([r[0],r[1]],12.5)}
+function xFly(kind,i){var rows=kind==="mil"?XMIL.rows:kind==="drone"?DRONE_PTS.map(function(p){return [p.ll[1],p.ll[0]]}):XD[{border:"border",face:"facerec",broker:"brokers",ranger:"rangers",ccops:"ccops"}[kind]].rows,r=rows[i];if(!S.x[kind]){S.x[kind]=true;xVis();drawKey();drawLeg()}flyMark([r[0],r[1]],12.5)}
 
 /* ---------- key ---------- */
 var DIA="<span class='sw dia' style='background:{c}'></span>",DIAH="<span class='sw dia hol' style='border-color:{c}'></span>",DIAS="<span class='sw dia hol sm' style='border-color:{c}'></span>";
@@ -1166,6 +1184,7 @@ function xSw(k){
   if(k==="zone")return "<span class='sw sq' style='background:"+X.zone+";opacity:.75'></span>";
   if(k==="mobile")return "<span class='sw sq' style='background:radial-gradient(circle,"+(X.mob?"#fff":"#222")+" 1px,transparent 1.5px) 0 0/4px 4px'></span>";
   if(k==="aigs"||k==="dri"||k==="sat")return "<span class='sw sq' style='background:"+X[k]+";opacity:.8'></span>";
+  if(k==="ccops")return "<span class='sw' style='background:"+X.faceok+";box-shadow:0 0 0 1.5px "+P.ring+"'></span>";
   if(k==="face")return "<span class='sw' style='background:"+X.face+"'></span><span class='sw' style='background:"+X.faceok+";margin-left:-6px'></span>";
   return "<span class='sw' style='background:"+X[k]+"'></span>";
 }
@@ -1193,7 +1212,7 @@ function drawKey(){
     h+="<div class='psec'>Can police see the feed?</div>";
     ACCESS.forEach(function(a){h+="<div class='row"+(S.access[a[0]]?"":" off")+"' data-a='"+a[0]+"'><span class='sw sq' style='background:var(--accent-hi)'></span><span>"+esc(a[1])+"</span><span class='n'>"+fmt(ACOUNT[a[0]]||0)+"</span></div>"});
     h+="<div class='psec'>Mapped by others</div>"+xRows("others");
-    h+="<p class='hint'>Other groups' maps of the same machinery, each shown in full. A broker with a bold outline told California it sold data to police in the past year.</p>";
+    h+="<p class='hint'>Other groups' maps of the same machinery, each shown in full. A ringed mark is a place whose council must approve police surveillance tools. A broker with a bold outline told California it sold data to police in the past year.</p>";
     h+="<div class='psec'>Signals and satellites</div>"+xRows("sig");
     h+="<p class='hint'>How far watching reaches through the air: the masts that place every phone, where phones connect, and how often the sharpest satellites take pictures.</p>";
     h+="<div class='psec'>The wider picture</div>"+xRows("wide");
@@ -1451,6 +1470,9 @@ function methodPanel(){
   h+="<h3>The live wire</h3><p>Every six hours the page's news list is refreshed from news feeds and Google News searches in several languages, keeping stories that name a surveillance technology. Headlines are shown as published and link to the publisher. Nothing on the wire is checked here; it is a reading list.</p>";
   h+="<p>A story gets a map position when its headline names a place: a town, a state or province, or a country. A story that names only a country sits at a point inside it. A story that names no place, but came from a Google News edition for a single country, is drawn as a hollow mark on that country. The placing is automatic and reads only the headline, so some marks will be wrong: a town can share its name with a bigger one, and a headline can name a place the story is not about.</p>";
   h+="<h3>Mapped by others</h3><p><b>Border surveillance.</b> The Electronic Frontier Foundation's <a href='https://www.eff.org/document/us-mexico-border-surveillance-data' target='_blank' rel='noopener'>U.S.-Mexico Border Surveillance Data</a> (CC BY 3.0, updated 26 September 2026): every sheet of the workbook is included, namely surveillance towers by type and vendor, proposed towers, towers since removed, aerostats, plate readers at checkpoints and ports of entry, covert plate readers hidden in road furniture, and face recognition at land ports of entry. Each opens to EFF's source documents.</p>";
+  h+="<p><b>How much of the world's surveillance is on this map.</b> No one has counted surveillance as a whole, so no overall share can be given. Cameras are the one part with a world estimate: the research firm IHS Markit forecast in 2019 that <a href='"+WORLD_CAMS_SRC+"' target='_blank' rel='noopener'>1 billion surveillance cameras</a> would be installed worldwide by the end of 2021, up from 770 million."+(SNAP&&SNAP.count?" The "+fmt(SNAP.count)+" cameras and plate readers that volunteers have mapped on OpenStreetMap are about "+coverPct()+" of that.":"")+" The two counts are not like for like: the estimate covers every professionally installed camera, indoors and out, and is several years old; OpenStreetMap holds only cameras someone has seen and added. The share shows how little of the real total any public map holds.</p>";
+  h+="<p><b>Surveillance oversight laws.</b> The 26 cities, counties and one transit district named on the ACLU's <a href='https://www.aclu.org/issues/privacy-technology/surveillance-technologies/community-control-over-police-surveillance' target='_blank' rel='noopener'>map of adopted CCOPS laws</a> (image dated 21 November 2024), each marked at its town centre; Santa Clara County at San Jose, the transit district beside Oakland.</p>";
+  h+="<p><b>US federal contracts.</b> Where a company with a written entry appears as a contractor on <a href='https://www.usaspending.gov' target='_blank' rel='noopener'>USAspending.gov</a>, its entry gives the contract money committed to it from October 2007 to "+esc(C.fed.asof)+", with the contractor names as registered. Only names that begin with the company's name are counted. Sales through resellers, grants, and sales to states, cities and other countries are not in these figures, so they understate what each company earns from government. Large firms that sell mostly unrelated goods (Microsoft, Google, Apple, Amazon, AT&amp;T, Meta, Motorola Solutions, NEC, Huawei, LexisNexis) were not looked up.</p>";
   h+="<p><b>Face recognition.</b> Every listing on Fight for the Future's <a href='https://www.banfacialrecognition.com/map/' target='_blank' rel='noopener'>Ban Facial Recognition map</a>, in its own categories: bans, other state and local laws, use by airports and police, agencies whose staff used Clearview AI, and Ring partnerships. Titles, places and the sources each listing links to are shown; their descriptions are not copied. Many US agencies here also appear as dots from the Atlas of Surveillance, since both draw on the same records.</p>";
   h+="<p><b>Data brokers.</b> Every company in the <a href='https://cppa.ca.gov/data_broker_registry/' target='_blank' rel='noopener'>California Privacy Protection Agency's data broker registry</a>, with its own yes-or-no answers on what it collects (precise location, biometrics, children's data and more) and whether it sold data to police, federal or other state governments, foreign actors or AI developers in the past year. Registered street addresses were matched with the US Census geocoder and, where that failed or the company is abroad, with OpenStreetMap; those that could only be matched to a town say so. Companies registered in Vermont, Texas, Oregon and California's earlier Attorney General registry (2019 to 2024) come from the <a href='https://www.eff.org/document/appendix-b-databrokerfullregistry2025' target='_blank' rel='noopener'>unified registry compiled by Privacy Rights Clearinghouse and EFF</a> from every state registry in April 2025: 750 companies, 314 of them not in California's current list. Those states publish only search pages (Vermont's now asks for a reCAPTCHA on every search), so this compilation is the most complete public list. A company in several registries is one dot, listing them all. Connecticut opened a registry in December 2026; it is not yet included.</p>";
   h+="<h3>The wider picture</h3><p><b>Police per person.</b> Police personnel per 100,000 people as each government reported it to the UN, from the <a href='https://data.unodc.org/datareport/cjs-personnel' target='_blank' rel='noopener'>UNODC data portal</a>, shown per 1,000 people for the latest year each country reported. 132 countries and jurisdictions report; the UK reports England and Wales, Scotland and Northern Ireland separately, and Iraq's figure covers Central Iraq only. Definitions differ between countries.</p>";
