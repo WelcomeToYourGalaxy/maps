@@ -2284,6 +2284,149 @@ GUIDE_CASES = [
  ["f_sfh", "more", ["USA"], "", "", "", "", [], "sfh"],
  ["f_airbnb", "more", [], "", "", "", "", [], "airbnb"],
 ]
+# Version 29 (2026-12-25): local votes outside the United States, the BJS plate-reader figure, Mind's Eye,
+# and the French, Australian and Indian signals agencies. Sources are the pages web search returned; statements are
+# limited to what those pages showed.
+SOURCES.update({
+ "bjs_lpd20": ["Bureau of Justice Statistics: Local Police Departments, Procedures, Policies, and Technology, 2020, Statistical Tables (NCJ 307405, Nov 2023), table 14", "https://bjs.ojp.gov/document/lpdppt20st.pdf"],
+ "bjs_lpd13": ["Bureau of Justice Statistics: Local Police Departments, 2013: Equipment and Technology, summary (NCJ 248767)", "https://bjs.ojp.gov/content/pub/pdf/lpd13et_sum.pdf"],
+ "bjs_crs": ["Congressional Research Service: Law Enforcement and Technology: Use of Automated License Plate Readers (R48160, 19 Aug 2024)", "https://www.everycrsreport.com/reports/R48160.html"],
+ "me_cacm": ["Communications of the ACM: Seeing Is Not Enough (the Mind's Eye program)", "https://cacm.acm.org/?p=39383"],
+ "me_upi": ["UPI: Military contracts for visual intel system (5 Jan 2011)", "https://www.upi.com/Defense-News/2011/01/05/Military-contracts-for-visual-intel-system/65861294229967/"],
+ "me_signal": ["AFCEA Signal: Seeing Eye Systems Learn to Discern", "https://www.afcea.org/signal-media/seeing-eye-systems-learn-discern"],
+ "me_cso": ["CSO: Mind's Eye surveillance to watch, identify and predict human behavior from video", "https://www.csoonline.com/article/2223400/mind-s-eye-surveillance-to-watch--identify-and-predict-human-behavior-from-video.html"],
+ "dgse_aj": ["Al Jazeera: France runs vast electronic spying operation (4 July 2013, reporting Le Monde)", "https://www.aljazeera.com/amp/news/2013/7/4/france-runs-vast-electronic-spying-operation"],
+ "dgse_next": ["Next: Espionnage de la NSA via un câble sous-marin, Orange réagit (quoting Le Monde on the DGSE)", "https://next.ink/26061/85134-espionnage-nsa-via-cable-sous-marin-orange-reagit/"],
+ "dgse_tq": ["TelQuel: Après les satellites, la France utilise les câbles sous-marins pour espionner le Maroc (7 July 2015, reporting L'Obs)", "https://telquel.ma/2015/07/07/apres-les-satellites-france-utilise-les-cables-marins-espionner-maroc_1454840"],
+ "dgse_gr": ["Gabon Review: Espionnage, la France écoute l'Afrique via le câble ACE (reporting L'Obs)", "https://www.gabonreview.com/espionnage-la-france-ecoute-lafrique-via-le-cable-ace/"],
+ "asd_reu": ["Reuters: Australian spies tried to tap Indonesian president's phone calls, media reports (18 Nov 2013)", "https://www.yahoo.com/news/australian-spies-tried-tap-indonesian-presidents-phone-calls-035018243--business.html"],
+ "asd_itn": ["iTnews: Australia spied on Indonesian President", "https://www.itnews.com.au/news/australia-spied-on-indonesian-president-364595"],
+ "asd_itn2": ["iTnews: Australia tracked Indonesian president's phone", "https://www.itnews.com.au/news/australia-tracked-indonesian-presidents-phone-364592"],
+ "asd_sbs": ["SBS News: Spying scandal, Australia labelled bad, dangerous and untrustworthy in Indonesia", "https://www.sbs.com.au/news/article/spying-scandal-australia-labelled-bad-dangerous-and-untrustworthy-in-indonesia/jlocba0mb"],
+ "asd_sw": ["SecurityWeek (AFP): Australia spy agency offered to share data on citizens, report", "https://www.securityweek.com/australia-spy-agency-offered-share-data-citizens-report/"],
+ "asd_jp": ["The Jakarta Post: Australia reportedly spies on Indonesia president (18 Nov 2013)", "https://www.thejakartapost.com/news/2013/11/18/australia-reportedly-spies-indonesia-president"],
+ "ntro_out": ["Outlook India: A Fox On A Fishing Expedition", "https://www.outlookindia.com/national/a-fox-on-a-fishing-expedition-news-265192"],
+ "ntro_dh": ["Deccan Herald: Govt will protect citizens' privacy: PC", "https://www.deccanherald.com/india/govt-protect-citizens-privacy-pc-2486730"],
+ "ntro_oi": ["Oneindia: NTRO to soon have satellite monitoring capability (27 May 2007)", "https://www.oneindia.com/2007/05/27/ntro-to-soon-have-satellite-monitoring-capability-1180304869.html"],
+ "ntro_wiki": ["Wikipedia: National Technical Research Organisation (headquarters)", "https://en.wikipedia.org/wiki/National_Technical_Research_Organisation"],
+ "v_nerac": ["La Gazette des communes: Les habitants de Nérac disent non, par référendum, à un projet de vidéosurveillance", "https://www.lagazettedescommunes.com/83253/les-habitants-de-nerac-disent-non-par-referendum-a-un-projet-de-videosurveillance/"],
+ "v_cogny": ["LyonMag: Près de Lyon, un référendum organisé, la population de ce village rejette le déploiement de nouvelles caméras", "https://www.lyonmag.com/article/146432/pres-de-lyon-un-referendum-organise-la-population-de-ce-village-rejette-le-deploiement-de-nouvelles-cameras"],
+ "v_vevey": ["La Télé (ATS): Vevey: non aux caméras de la gare", "https://latele.ch/articles/vevey-refuse-les-cameras-de-surveillance-a-la-gare"],
+ "v_vevey24": ["24 heures: Votation communale, Vevey dit non aux caméras de surveillance", "https://www.24heures.ch/votation-communale-vevey-dit-non-aux-cameras-de-surveillance-818625429928"],
+ "v_vevey_ville": ["Ville de Vevey: référendum spontané sur la vidéosurveillance (28 March 2025)", "https://vevey.ch/sites/default/files/2025-03/2025-03-28%20-%20INFORMATION%20-%20R%C3%A9f%C3%A9rendum%20spontan%C3%A9%20-%20Videosurveillance.pdf"],
+ "v_arbresle": ["Lyon Capitale: L'Arbresle déploie un système de vidéosurveillance après un référendum", "https://www.lyoncapitale.fr/?p=481040"],
+ "v_quimp": ["France 3 Bretagne: Faut-il installer 30 caméras de surveillance ? Un référendum à Quimperlé", "https://france3-regions.franceinfo.fr/bretagne/morbihan/lorient/faut-il-installer-30-cameras-de-surveillance-un-referendum-a-quimperle-pour-departager-une-population-divisee-3453507.html"],
+ "v_quimp2": ["France 3 Bretagne: Caméras de surveillance, c'est décidé, Quimperlé bientôt équipée", "https://france3-regions.franceinfo.fr/bretagne/finistere/quimper/cameras-de-surveillance-c-est-decide-quimperle-bientot-equipee-3469076.html"],
+ "v_luz": ["Luzerner Zeitung: Abstimmung, jetzt werden die neuen Kameras installiert", "https://www.luzernerzeitung.ch/nachrichten/zentralschweiz/luzern/Jetzt-werden-die-neuen-Kameras-installiert;art92,19758"],
+ "v_luz_regl": ["Stadt Luzern: Reglement über die Videoüberwachung im öffentlichen Raum (24 Jan 2008)", "https://www.stadtluzern.ch/_doc/4033051"],
+ "v_sg05": ["Swiss Federal Supreme Court, BGE 133 I 77 (St. Gallen video surveillance; the 5 June 2005 vote is in the facts)", "https://www.servat.unibe.ch/dfr/c1133077.html"],
+ "v_krak": ["Radio Kraków: Krok w stronę monitoringu w Krakowie, urzędnicy zamawiają kolejne kamery", "https://www.radiokrakow.pl/aktualnosci/krakow/krok-w-strone-monitoringu-w-krakowie-urzednicy-zamawiaja-kolejne-kamery"],
+ "v_pfaff": ["Zürcher Oberländer: Videoüberwachung an Schulen sorgt für Unmut in Pfäffikon (7 July 2026)", "https://www.zo-online.ch/politik/2026-07-07/videoueberwachung-an-schulen-sorgt-fuer-unmut-in-pfaeffikon"],
+ "v_karls": ["netzpolitik.org: Karlsruhe, Gemeinderat stimmt gegen automatisierte Videoüberwachung (2021)", "https://netzpolitik.org/2021/karlsruhe-gemeinderat-stimmt-gegen-automatisierte-videoueberwachung/"],
+ "v_karls2": ["Die Linke, Karlsruhe council group: report on the council meeting of 18 May 2021", "https://www.dielinke-fraktion-karlsruhe.de/start/berichte/berichte-aus-dem-gemeinderat/bericht-von-der-gemeinderatssitzung-am-18052021/"],
+ "v_sgface": ["Netzwoche: Stadt St. Gallen verbietet automatische Gesichtserkennung in der Öffentlichkeit (15 Sept 2022)", "https://www.netzwoche.ch/news/2022-09-15/stadt-st-gallen-verbietet-automatische-gesichtserkennung-in-der-oeffentlichkeit"],
+ "v_sgface_srf": ["SRF: Schweizer Städte wollen keine automatische Gesichtserkennung", "https://www.srf.ch/news/schweiz/kameras-im-oeffentlichen-raum-schweizer-staedte-wollen-keine-automatische-gesichtserkennung"],
+ "v_zhface": ["Netzwoche: Zürcher Gemeinderat stellt sich gegen biometrische Überwachungssysteme (3 June 2022)", "https://www.netzwoche.ch/news/2022-06-03/zuercher-gemeinderat-stellt-sich-gegen-biometrische-ueberwachungssysteme"],
+ "v_zhcam": ["Tages-Anzeiger: Kameras in der Stadt Zürich, Links-Grün schränkt Videoüberwachung stark ein", "https://www.tagesanzeiger.ch/kameras-in-der-stadt-zuerich-links-gruen-schraenkt-videoueberwachung-stark-ein-110832690167"],
+ "v_winface": ["Netzwoche: Initiative fordert Verbot biometrischer Gesichtserkennung (Winterthur, 18 Sept 2025)", "https://www.netzwoche.ch/news/2025-09-18/initiative-fordert-verbot-biometrischer-gesichtserkennung"],
+ "v_zhkr": ["Netzwoche: Zürcher Kantonsrat will kein Verbot von Massenüberwachung (5 March 2024)", "https://www.netzwoche.ch/news/2024-03-05/zuercher-kantonsrat-will-kein-verbot-von-massenueberwachung"],
+ "v_amn_ch": ["Amnesty Schweiz: Verbot Gesichtserkennung, Vorstösse in Städten und Kantonen (2023)", "https://www.amnesty.ch/de/laender/europa-zentralasien/schweiz/dok/2023/mehrere-staedte-und-kantone-wollen-gesichtserkennung-verbieten/vorstoesse-in-staedten-und-kantonen.pdf"],
+ "v_eff_ballot": ["EFF: Voters Reject ALPRs and Surveillance Tech at the Ballot Box (Nov 2026)", "https://www.eff.org/deeplinks/2026/11/voters-reject-alprs-and-surveillance-tech-ballot-box"],
+ "v_league": ["Newsweek: Voters in Texas City Reject Flock Cameras", "https://www.newsweek.com/voters-in-texas-city-reject-flock-cameras-12661591"],
+ "v_league_tt": ["Texas Tribune: League City voters reject Flock cameras (3 Nov 2026)", "https://www.texastribune.org/2026/11/03/texas-flock-cameras-league-city-results-2026-elections/"],
+ "v_tech": ["TechTimes UK: Flock cuts 28% of staff as US communities turn against its number plate cameras", "https://www.techtimes.co.uk/flock-safety-cuts-workforce-amid-contract-cancellations-1810668"],
+})
+
+STATUS.update({"press": "Reported by the press"})
+
+FRONT += [
+ ["mindseye", "street", "proto", "From 2010", "Mind's Eye: a camera that writes down what people are doing", "Arlington, Virginia (DARPA)", 38.8799, -77.1081,
+  "DARPA asked researchers in March 2010 for a camera that describes the actions it sees. The Mind's Eye program began that September, and in January 2011 the agency named twelve research teams plus three teams to fit the software to camera-carrying ground robots. The software was to turn video into short written descriptions built on 48 verbs, such as one person giving an object to another, and then judge whether the activity was suspicious. It was meant to sit on a pole or an unmanned ground vehicle and take over watch duty from Army scouts. Carnegie Mellon researchers in the program went on to build software that recognises actions in video and predicts what will happen next.",
+  "A research program. The sources here describe laboratory demonstrations and name no system put into use. The account in Communications of the ACM raises the case where the computer misreads what a person is doing.",
+  ["me_cacm", "me_upi", "me_signal", "me_cso"]],
+ ["dgsecable", "phone", "press", "2008 to 2015", "France's dragnet: the bunker under the spy agency and the undersea cables", "Paris, France (DGSE headquarters)", 48.8744, 2.4067,
+  "Le Monde reported on 4 July 2013 that France's foreign intelligence service, the DGSE, collects data on emails, text messages, phone calls and Facebook and Twitter posts, and stores it on three underground floors at its Paris headquarters. That November the paper, citing a US National Security Agency note from the Snowden files, wrote that the DGSE intercepts much of the traffic between France and abroad that crosses the undersea cables landing in France. In July 2015 the weekly L'Obs reported that the cable interception began as a secret plan under President Sarkozy about seven years earlier, covered about 40 countries, among them the Maghreb, the Middle East and sub-Saharan Africa, and was written into law on 24 June 2015.",
+  "All three accounts are press investigations, read here through other outlets' reports of them. The sources give no official figure for how much is collected or kept.",
+  ["dgse_aj", "dgse_next", "dgse_tq", "dgse_gr"]],
+ ["dsd3g", "phone", "use", "2009 (disclosed 2013)", "A president's mobile phone on the target list (Australia)", "Canberra, Australia (Australian Signals Directorate)", -35.2955, 149.1505,
+  "A November 2009 slide presentation from Australia's Defence Signals Directorate, now the Australian Signals Directorate, lists Indonesian 'leadership targets' and their phones. It was among the Snowden files and was published by Guardian Australia and the ABC in November 2013. The agency logged calls to and from President Susilo Bambang Yudhoyono's mobile for 15 days in August 2009, and targeted the phones of his wife and senior ministers. Notes from 2008, also from the Snowden files, record the agency telling its Five Eyes partners it could share 'bulk, unselected, unminimised metadata' so long as there was no intent to target an Australian. A further document describes 'Stateroom', listening equipment housed in US, British, Australian and Canadian embassies.",
+  "The ABC reported that the one attempt to listen to a call by the president failed: it lasted under a minute and could not be tapped. Prime Minister Tony Abbott declined to comment on the reports.",
+  ["asd_reu", "asd_itn", "asd_itn2", "asd_sbs", "asd_sw", "asd_jp"]],
+ ["offair", "phone", "press", "2006 to 2010", "Pulling mobile calls out of the air (India)", "New Delhi, India", 28.6139, 77.2090,
+  "Outlook magazine reported that India began buying 'off-the-air' monitoring systems around 2005 to 2006. The device, codenamed Fox and costing about 7 crore rupees, picks up the radio signal between a handset and the nearest tower, so no request goes to the phone company. The magazine dates the first such interception to 7 January 2006 in New Delhi, by the National Technical Research Organisation. It also described a room in south Mumbai where 18 of the agency's operators read data arriving on undersea cables at an international gateway in Malad. Home Minister P. Chidambaram then told the upper house of parliament that the government was investigating whether politicians had been tapped without authority, and would review whether the agency should answer to a minister accountable to parliament.",
+  "This rests on one magazine investigation. What the government's inquiry found is not in the sources here.",
+  ["ntro_out", "ntro_dh", "ntro_oi"]],
+]
+
+ENTITIES += [
+ ["dgse", "gov", "Direction générale de la Sécurité extérieure (France)", "Paris, France", 48.8744, 2.4067,
+  "France's foreign intelligence service. Le Monde reported in 2013 that it gathers data on emails, texts, calls and social media posts and stores it under its Paris headquarters, and L'Obs reported in 2015 that it taps the undersea cables that land in France under a plan dating from about 2008.",
+  "What is known comes from press investigations. The cable interception was written into French law on 24 June 2015, L'Obs reported.",
+  ["dgse_aj", "dgse_next", "dgse_tq", "dgse_gr"], ["dgsecable"]],
+ ["asd", "gov", "Australian Signals Directorate", "Canberra, Australia", -35.2955, 149.1505,
+  "Australia's signals intelligence agency, formerly the Defence Signals Directorate, and a member of Five Eyes. Snowden documents show it targeted the Indonesian president's mobile phone in 2009 and told its partners in 2008 that it could share bulk metadata that had not been stripped of Australians' details.",
+  "The Australian government declined to comment on the documents when they were published.",
+  ["asd_reu", "asd_itn", "asd_sw", "asd_jp"], ["dsd3g", "fiveeyes"]],
+ ["ntro", "gov", "National Technical Research Organisation (India)", "New Delhi, India", 28.6139, 77.2090,
+  "India's technical intelligence agency, set up in 2004, which reports to the National Security Adviser in the Prime Minister's Office. By 2007 it could monitor GSM mobile and high-frequency radio traffic and was adding satellite monitoring. Outlook magazine reported that it made India's first off-the-air interception of a mobile call in January 2006.",
+  "It does not answer to a minister in parliament. After the tapping reports the Home Minister said the government would review that.",
+  ["ntro_oi", "ntro_out", "ntro_dh", "ntro_wiki"], ["offair"]],
+]
+
+NUMBERS += [
+ ["21.8%", "of US local police departments regularly used licence-plate readers in 2020, up from 17% in 2013. They are the large ones: together they employ 65.4% of local police officers, and every department serving a million people or more used them.", ["bjs_lpd20", "bjs_lpd13", "bjs_crs"]],
+]
+# the figure appears at the top of the Flock entry, which shares its source
+for _f in FRONT:
+    if _f[0] == "flock" and "bjs_lpd20" not in _f[10]:
+        _f[10].append("bjs_lpd20")
+
+# The York case of version 27 named no state; the Electronic Frontier Foundation's account does, and adds League City.
+for _i, _c in enumerate(GUIDE_CASES):
+    if _c[0] == "yorkballot":
+        GUIDE_CASES[_i] = ["yorkballot", "vote", ["USA"], "3 November 2026", "York, Maine, and League City, Texas", "Voters remove plate readers at the ballot box",
+          "In York, Maine, residents gathered signatures to put a 'Stop ALPRs' ordinance on the ballot. It passed with 72.5% of the vote: the town's plate readers come down, and any future ones need voters' approval first. The same day nearly 54% of voters in League City, Texas, voted against the police keeping 55 Flock cameras. That vote was advisory, but the council had agreed unanimously in October to follow it, and staff covered the cameras within days.",
+          ["v_eff_ballot", "v_league", "v_league_tt", "v_tech", "g_ij_db"], None]
+
+GUIDE_CASES += [
+ ["vevey", "vote", ["CHE"], "29 June 2025", "Vevey, Switzerland", "A town votes down 44 cameras at its station",
+  "Vevey's council approved 44 cameras around the railway station in March 2025 to deter street drug dealing, and chose in the same sitting to put its decision to the town's voters. On 29 June 2025 they rejected it, 3,008 votes to 1,888 (60.6% against), on a turnout of 36.4%. The mayor had broken with the rest of the town executive to oppose the plan as too costly and ineffective.",
+  ["v_vevey", "v_vevey24", "v_vevey_ville"], None],
+ ["nerac", "vote", ["FRA"], "6 November 2011", "Nérac, France", "Residents vote against seven cameras, and the mayor drops them",
+  "Nérac, a town of about 6,900 in Lot-et-Garonne, held a local referendum on a council plan for seven surveillance cameras. 58.76% voted no. The result was advisory, and the mayor said the cameras would not be installed.",
+  ["v_nerac"], None],
+ ["cogny", "vote", ["FRA"], "2025", "Cogny, France", "A village votes 226 to 131 against six more cameras",
+  "The council of Cogny, in the Beaujolais, could not agree on six new cameras for the village centre, so the mayor called a local referendum. Residents voted 226 to 131 against, with 36% of registered voters taking part. The plan was priced at close to 50,000 euros. LyonMag reported the result at the start of September 2025.",
+  ["v_cogny"], None],
+ ["frayes", "vote", ["FRA"], "2025 to 2026", "L'Arbresle and Quimperlé, France", "Two French towns vote for cameras",
+  "The same vote can go the other way. L'Arbresle, near Lyon, put its camera plan to residents on 25 February 2025 after its own council split: 53.62% voted in favour on a turnout of about 31%, and installation followed. In Quimperlé, Brittany, 57.5% voted on 29 November 2026 for about 30 cameras at roundabouts. A French local referendum binds the council only if half the registered voters take part; turnout fell short, and the council then approved 34 cameras by 18 votes to 14.",
+  ["v_arbresle", "v_quimp", "v_quimp2"], None],
+ ["chyes", "vote", ["CHE"], "2005 to 2008", "St. Gallen and Lucerne, Switzerland", "Swiss cities approve camera rules at the ballot box",
+  "St. Gallen's voters approved a new police regulation, including its article on camera surveillance of public ground, on 5 June 2005. A resident then took the rule on how long recordings are kept to the Federal Supreme Court. In Lucerne, youth groups on the left forced a public vote on the city's camera regulation of January 2008; voters approved it by 14,406 to 6,216.",
+  ["v_sg05", "v_luz", "v_luz_regl"], None],
+ ["pfaffikon", "vote", ["CHE"], "2021", "Pfäffikon, canton of Zurich, Switzerland", "A town meeting strikes cameras from the police ordinance",
+  "Pfäffikon is governed by an open meeting of its residents. In 2021, revising the police ordinance, the meeting approved a motion to delete its article on video surveillance. In 2026 cameras went up at two school sites anyway, under a regulation based on the canton's school law, which the local paper reported had caused resentment.",
+  ["v_pfaff"], None],
+ ["krakow", "vote", ["POL"], "May 2014", "Kraków, Poland", "A city referendum backs more cameras",
+  "Kraków asked residents four questions in a referendum held with the European elections of May 2014, one of them on expanding the city's camera network. 69.7% voted for and 30.3% against. The city has since counted more than 10,000 municipal cameras, including 3,854 in schools and 4,299 on public transport.",
+  ["v_krak"], None],
+ ["karlsruhe", "vote", ["DEU"], "18 May 2021", "Karlsruhe, Germany", "A tied council vote stops software-watched cameras",
+  "Karlsruhe's administration wanted a trial at Europaplatz in which software from the energy company EnBW would analyse camera footage. The city council split 23 to 23. Under its rules a tie defeats the proposal, and the trial did not go ahead. The local Chaos Computer Club had filed objections beforehand.",
+  ["v_karls", "v_karls2"], None],
+ ["chface", "local", ["CHE"], "2022 to 2025", "St. Gallen, Zurich and Winterthur, Switzerland", "Swiss city parliaments ban face recognition in public space",
+  "St. Gallen's city parliament voted in September 2022 to ban automatic face recognition in public space, the first Swiss city to do so, on a motion from the Social Democrats, Greens and allied groups. Zurich's parliament had sent a motion against biometric surveillance to the city executive on 1 June 2022 and later wrote into its camera rules that the city may not use face recognition software. Winterthur's parliament voted 44 to 12 on 15 September 2025 to ask the canton for a ban. The canton of Zurich's parliament had rejected a ban in March 2024.",
+  ["v_sgface", "v_sgface_srf", "v_zhface", "v_zhcam", "v_winface", "v_zhkr", "v_amn_ch"], None],
+]
+
+# route texts: local votes and local laws are no longer all from the United States
+for _g in GUIDE:
+    if _g[0] == "vote":
+        _g[3].append("Residents have also voted on cameras directly, and the vote can go either way. Voters rejected them in Vevey, Switzerland, and in Nérac and Cogny, France; they approved them in L'Arbresle, France, in Lucerne and in Kraków. A French local referendum binds the council only when half the registered voters take part, so most of these results were advice the council chose to follow.")
+    if _g[0] == "local":
+        _old = "Every local law documented on this page is from the United States; how much a council can decide elsewhere depends on the powers national or state law leaves it."
+        assert _old in _g[2]
+        _g[2] = _g[2].replace(_old, "Nearly every local law documented on this page is from the United States. The exception is Switzerland, where the city parliaments of St. Gallen and Zurich have banned face recognition in public space. How much a council can decide elsewhere depends on the powers national or state law leaves it.")
+
 _fids = {f[0] for f in FRONT}
 for _c in GUIDE_CASES:
     assert all(s in SOURCES for s in _c[7]), _c[0]

@@ -118,6 +118,7 @@ body.keymin.wiremin .maplibregl-ctrl-bottom-left{left:2px}
 .maplibregl-ctrl-group{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line2)!important}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.85)}
+#worldZoom{display:flex;align-items:center;justify-content:center;color:var(--ink)}#worldZoom:hover{color:var(--head)}
 body.lightbase .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:none}
 /* the basemap credit sits bottom right, just above the bottom bar; the same credits are in Method and Sources */
 .maplibregl-ctrl-bottom-right{right:12px;bottom:76px;z-index:1;width:290px;overflow:hidden}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0}.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{max-width:100%!important;box-sizing:border-box}
@@ -353,7 +354,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
 var S={layers:{},access:{},front:true,ent:true,sw:true,swf:true,osm:true,wire:false,q:"",hits:null,
-  x:{border:true,face:true,broker:true,police:false,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:false,drone:false,aigs:false,dri:false,nid:true,ccops:true,cable:true,ix:true,dc:true}};
+  x:{border:true,face:true,broker:true,police:false,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:false,drone:false,aigs:false,dri:false,nid:false,ccops:true,cable:true,ix:true,dc:true}};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -448,6 +449,8 @@ var BM=CulpritsBasemaps.create("map",{initial:"outlines",projection:"globe",plat
   onReady:function(){boot()}});
 map=window.watchedMap=BM.maplibre;
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");
+/* a third button under zoom in / zoom out: back out to the whole world (same action as the Whole world button in the Basemap box) */
+(function(){var g=document.querySelector(".maplibregl-ctrl-bottom-left .maplibregl-ctrl-group");if(!g)return;var b=document.createElement("button");b.type="button";b.id="worldZoom";b.title="Zoom back out to the whole world";b.setAttribute("aria-label","Zoom back out to the whole world");b.innerHTML="<svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><circle cx='12' cy='12' r='8.5'/><ellipse cx='12' cy='12' rx='3.6' ry='8.5'/><path d='M3.5 12 L20.5 12'/></svg>";b.onclick=function(){document.getElementById("worldBtn").click()};g.appendChild(b)})();
 /* the credit starts folded to its small button; a click opens it */
 function foldCredit(){var a=document.querySelector(".maplibregl-ctrl-attrib");if(a){a.classList.remove("maplibregl-compact-show");a.removeAttribute("open")}}
 map.once("load",foldCredit);map.once("idle",foldCredit);setTimeout(foldCredit,2500);
@@ -548,23 +551,12 @@ function boot(){
 
 /* ---------- pointer ---------- */
 var tt=$("ttip");
-/* the basemap's own places (shops, schools, stations...) drawn as small dots from zoom 14: not surveillance records, but they answer a hover and a click so that is clear */
-function poiAt(pt){if(map.getZoom()<14||!map.getLayer("outline-places-dot"))return null;var f=map.queryRenderedFeatures([[pt.x-4,pt.y-4],[pt.x+4,pt.y+4]],{layers:["outline-places-dot"]});return f.length?f[0]:null}
-function poiName(p){return p.name_en||p["name:latin"]||p.name||"Unnamed place"}
-function poiKind(p){var k=(p.subclass&&p.subclass!==p["class"]?p.subclass:p["class"])||"place";return k.replace(/_/g," ")}
-function poiOpen(p,ll){
-  var h="<div class='hp-k'>Place on the basemap · OpenStreetMap</div><h3>"+esc(poiName(p))+"</h3>"+kv([["Kind",esc(poiKind(p))]]);
-  h+="<p>The small dots that appear at street level belong to the basemap. They are ordinary things mapped on OpenStreetMap, from shops, cafés, schools and stations down to litter bins, shown so a street can be recognised. They are not surveillance records.</p><p>Cameras, plate readers, masts and the other surveillance layers are listed with their colours in the On the Map box.</p>";
-  if(ll)h+="<ul class='srcs'><li><a href='https://www.openstreetmap.org/?mlat="+ll[1].toFixed(6)+"&mlon="+ll[0].toFixed(6)+"#map=19/"+ll[1].toFixed(6)+"/"+ll[0].toFixed(6)+"' target='_blank' rel='noopener'>This spot on OpenStreetMap</a></li></ul>";
-  openDet(h);
-}
 function tip(e,html){tt.innerHTML=html;tt.style.display="block";var x=e.originalEvent.clientX+14,y=e.originalEvent.clientY+12;tt.style.left=Math.min(innerWidth-310,x)+"px";tt.style.top=Math.min(innerHeight-70,y)+"px"}
 function hook(){
   map.on("mousemove",function(e){
     var hb=[[e.point.x-3,e.point.y-3],[e.point.x+3,e.point.y+3]];
     var fs=map.queryRenderedFeatures(hb,{layers:["wire-dot","ent-mark","front-ring","front-halo","sw-mark","swf-mark"].concat(XLAYERS,["rec-dot","osm-dot","osm-snap","x-mast-dot","x-cable-hit","x-zonew-fill","x-zone-fill","x-sat-fill","x-aigs-fill","x-dri-fill","x-pol-fill","x-nid-fill"]).filter(function(id){return map.getLayer(id)})});
     if(!fs.length||/-fill$|-hit$/.test(fs[0].layer.id)){var cp=cloudPick(e.point);if(cp){map.getCanvas().style.cursor="pointer";tip(e,cloudTip(cp));return}}
-    if(!fs.length||/-fill$|-hit$/.test(fs[0].layer.id)){var po=poiAt(e.point);if(po){map.getCanvas().style.cursor="pointer";tip(e,"<small>Place on the basemap · OpenStreetMap</small>"+esc(poiName(po.properties))+"<small>"+esc(poiKind(po.properties))+" · not a surveillance record</small>");return}}
     if(!fs.length){tt.style.display="none";map.getCanvas().style.cursor="";return}
     var f=fs[0];
     if(f.layer.id==="x-mast-dot"){map.getCanvas().style.cursor="pointer";tip(e,mastTip(f.properties));return}
@@ -612,7 +604,6 @@ function hook(){
       var sp=map.queryRenderedFeatures(box,{layers:["osm-snap"]});if(sp.length){map.flyTo({center:sp[0].geometry.coordinates,zoom:Math.min(16,map.getZoom()+(sp[0].properties.n>1?2:4)),duration:900});return}
       var mf=S.x.mast?map.queryRenderedFeatures(box,{layers:["x-mast-dot"]}):[];if(mf.length){var mp=mf[0].properties;if(mp.n>1)map.flyTo({center:mf[0].geometry.coordinates,zoom:Math.min(17,map.getZoom()+2),duration:900});else mastOpen(mp,mf[0].geometry.coordinates);return}
       var cbf=S.x.cable&&XL.wires?map.queryRenderedFeatures(box,{layers:["x-cable-hit"]}):[];if(cbf.length){cableOpen(cbf[0].properties.i);return}
-      var po=poiAt(e.point);if(po){poiOpen(po.properties,po.geometry.coordinates);return}
       var zw=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zonew-fill"]}):[];if(zw.length){zoneOpen(zw[0].properties.wi);return}
       var zf=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zone-fill"]}):[];if(zf.length){zoneOpen();return}
       var af=(S.x.aigs||S.x.dri)?map.queryRenderedFeatures(e.point,{layers:["x-aigs-fill","x-dri-fill"]}):[];if(af.length){ctryOpen(af[0].properties.iso);return}
@@ -1194,7 +1185,7 @@ function xVis(){
   if(S.x.mil)milLoad();
   ["mast","sat"].forEach(function(k){if(S.x[k])lazyLoad(k)});
   if(S.x.cable||S.x.ix||S.x.dc)lazyLoad("wires");
-  if(S.x.nid)lazyLoad("guide");
+  lazyLoad("guide");
   v("x-cable-line",S.x.cable);v("x-cable-plan",S.x.cable);v("x-cable-hit",S.x.cable);v("x-land-dot",S.x.cable);v("x-ix-dot",S.x.ix);v("x-dc-dot",S.x.dc);
   mastKey="";mastDraw();if(S.x.drone)dronePlot();
 }
@@ -1707,7 +1698,7 @@ function navBtns(){Array.prototype.forEach.call(document.querySelectorAll(".nbBa
 Array.prototype.forEach.call(document.querySelectorAll(".nbBack"),function(b){b.onclick=function(){navGo(-1)}});
 Array.prototype.forEach.call(document.querySelectorAll(".nbFwd"),function(b){b.onclick=function(){navGo(1)}});
 NAV.info=openInfo;openInfo=navWrap(openInfo);showRec=navWrap(showRec);showMany=navWrap(showMany);openFront=navWrap(openFront);openEnt=navWrap(openEnt);
-openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);nidOpen=navWrap(nidOpen);guideOpen=navWrap(guideOpen);poiOpen=navWrap(poiOpen);satOpen=navWrap(satOpen);cableOpen=navWrap(cableOpen);navBtns();
+openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);nidOpen=navWrap(nidOpen);guideOpen=navWrap(guideOpen);satOpen=navWrap(satOpen);cableOpen=navWrap(cableOpen);navBtns();
 addEventListener("keydown",function(e){if(e.key==="Escape"){if($("det").classList.contains("open"))$("det").classList.remove("open");else $("info").classList.remove("open")}});
 Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 
@@ -1821,8 +1812,8 @@ function methodPanel(){
   h+="<p><b>Satellite photographs.</b> For each 2° square, the number of scenes taken by Maxar's (now Vantor's) WorldView-1 to -4 and GeoEye-1, the sharpest commercial satellites, that the US National Geospatial-Intelligence Agency licensed under its NextView agreement, as listed in <a href='https://cmr.earthdata.nasa.gov/search/' target='_blank' rel='noopener'>NASA's Common Metadata Repository</a> for its Commercial Satellite Data Acquisition program. About 19 million scenes; only where and when each was taken is public. Esri, Google and Bing do not publish where their own basemap imagery is sharpest in a form that can be mapped whole.</p>";
   h+="<h3>National ID systems and what can be done</h3><p><b>National ID and biometrics.</b> The World Bank's <a href='https://id4d.worldbank.org/global-dataset' target='_blank' rel='noopener'>ID4D Global Dataset 2021, Volume 3</a> (CC BY 3.0 IGO): one row for each of 175 countries, gathered in 2021 and 2022 from a survey of ID authorities and from public documents. A country is shaded by how many of fingerprints, face image and iris scan its ID system collects at registration. Each country's box shows the main answers and, under 'Every column', all 115 columns of the file with the labels from the Bank's codebook. 'Not known' is the file's own 'Unknown'. Countries with no row, among them the United States, the United Kingdom, Canada and Australia, are left unshaded; that is not a finding that no biometrics are held there. Systems have changed since the survey.</p>";
   h+="<p><b>What can be done, country by country.</b> The country guide joins public sources and adds nothing of its own: the <a href='https://www.rti-rating.org/country-data/' target='_blank' rel='noopener'>Global Right to Information Rating</a> (142 countries: the date and score of each law); the French data protection authority CNIL's <a href='https://www.cnil.fr/en/data-protection-around-the-world' target='_blank' rel='noopener'>world map of data protection</a> (data of 3 February 2026: whether a law and an independent authority exist, and the authority's name); the <a href='https://www.constituteproject.org/' target='_blank' rel='noopener'>Constitute Project</a> (whether the constitution's text has a right to privacy or to information); the <a href='https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-5&chapter=4&clang=_en' target='_blank' rel='noopener'>UN Treaty Collection</a> (the 116 parties to the protocol allowing individual complaints to the Human Rights Committee); and the membership of the three regional human rights courts, from the Council of Europe, the Inter-American Court and the African Court's activity report, with Amnesty International's July 2026 count of the seven African states that allow direct filing. All of these describe laws and treaties as written. None measures whether a request is answered or a judgment obeyed.</p>";
-  h+="<p><b>Getting a local law passed.</b> The steps come from the toolkit written by the ACLU of Northern California and Oakland Privacy, the ACLU's model bill and the Electronic Frontier Foundation's reviews of the laws passed so far. Each reason offered for a council to say no is a documented case, with its source beside it. Every local law found for this section is from the United States.</p><p><b>Small dots at street level.</b> From close zoom the basemap shows its own places from OpenStreetMap (shops, schools, stations, down to litter bins) as small dots. They are not surveillance records; hovering over one or clicking it says what it is.</p>";
-  h+="<p>The cases listed under each route are sourced one by one. A case shown with a status tag is a Frontline entry and opens it. No worldwide dataset of local votes on surveillance contracts exists; the cancellations of plate-reader contracts are summarised from news reports and the Institute for Justice's list, and are all from the United States. The guide is general information, not legal advice.</p>";
+  h+="<p><b>Getting a local law passed.</b> The steps come from the toolkit written by the ACLU of Northern California and Oakland Privacy, the ACLU's model bill and the Electronic Frontier Foundation's reviews of the laws passed so far. Each reason offered for a council to say no is a documented case, with its source beside it. Nearly every local law found for this section is from the United States; the exceptions are the Swiss city parliaments that banned face recognition.</p>";
+  h+="<p>The cases listed under each route are sourced one by one. A case shown with a status tag is a Frontline entry and opens it. No worldwide dataset of local votes on surveillance exists. The cancellations of plate-reader contracts are summarised from news reports and the Institute for Justice's list, and are all from the United States. The public votes on cameras in France, Switzerland and Poland, and the council votes in Germany and Switzerland, were found one at a time in local news and official records; they include votes that approved cameras as well as votes that refused them, and they are examples, not a count. The guide is general information, not legal advice.</p>";
   h+="<h3>What the map cannot show</h3><p>Most of the datasets are American, because US public-records laws and US researchers have produced the most open data. A country with few dots has published less; it has not necessarily watched less. Covert surveillance is under-recorded everywhere by its nature. Each dataset carries its own date, shown in the record, and an agency may have added or dropped a tool since. Counts inside a record are the source's own.</p>";
   h+="<h3>Basemap credits</h3><p>Satellite imagery &copy; Esri, Maxar. Terrain: &copy; Mapterhorn and AWS Terrain Tiles. Streets and labels: OpenFreeMap, &copy; OpenStreetMap contributors. Other basemaps: Sentinel-2 cloudless by EOX IT Services (contains modified Copernicus Sentinel data 2024); NASA Black Marble 2016 via GIBS. Street cameras: &copy; OpenStreetMap contributors.</p>";
   if(REC.length){
