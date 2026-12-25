@@ -10,6 +10,8 @@ Inputs (all in extra/raw unless noted):
   ca_data_broker_registry.csv         California Privacy Protection Agency, data broker registry (registry.csv)
   ca_geocoded.json                    positions for those brokers (US Census geocoder, then OpenStreetMap Nominatim)
   unodc_police_counts.csv / _rate.csv UNODC Criminal Justice Personnel, police personnel, total, every year
+  aclu_ccops_2024-11.json             the 26 jurisdictions named on the ACLU's map image of adopted CCOPS laws (21 Nov 2024),
+                                      placed at the town centre by OpenStreetMap Nominatim
   us_border_zone_100mi.json           made by border_zone.py
   border_zones_world.json             made by border_zones_world.py (other countries' legal border strips, and OSM border zones)
   other_registries.json               made by brokers_other.py (Vermont, Texas, Oregon and California AG data broker registries)
@@ -307,6 +309,7 @@ def main():
         "made": datetime.date.today().isoformat(),
         "border": eff(), "facerec": facerec(), "brokers": brokers(), "rangers": rangers(),
         "police": pol, "aigs": ai, "countries": countries(set(pol) | set(ai["aigs"]) | {k for k in ai["dri"] if not k.startswith("_")}),
+        "ccops": json.load(open(RAW / "aclu_ccops_2024-11.json")),    # the 26 jurisdictions on the ACLU's map of adopted CCOPS laws
         "zone": json.load(open(RAW / "us_border_zone_100mi.json")),
         "zones": json.load(open(RAW / "border_zones_world.json")),    # made by border_zones_world.py
     }

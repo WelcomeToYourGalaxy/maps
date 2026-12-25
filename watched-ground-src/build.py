@@ -72,7 +72,7 @@ def main():
     data = base64.b64encode(gzip.compress(json.dumps({"dict": D["dict"], "records": D["records"], "sw": sw}, ensure_ascii=False, separators=(",", ":")).encode("utf8"), 9)).decode("ascii")
     content = {
         "sources": C.SOURCES, "cats": C.CATS, "status": C.STATUS, "front": C.FRONT, "ents": C.ENTITIES, "ekinds": C.EKINDS, "swlink": C.SWLINK,
-        "wtitle": C.WRITEUP_TITLE, "wsub": C.WRITEUP_SUB, "writeup": C.WRITEUP, "numbers": C.NUMBERS, "wfigs": getattr(C, "WRITEUP_FIGS", {}),
+        "wtitle": C.WRITEUP_TITLE, "wsub": C.WRITEUP_SUB, "writeup": C.WRITEUP, "numbers": C.NUMBERS, "wfigs": getattr(C, "WRITEUP_FIGS", {}), "fed": json.loads((HERE / "extra" / "raw" / "fed_contracts.json").read_text()),
         "pics": {f[0]: PICS[f[0]] for f in C.FRONT}, "dsnotes": dsnotes, "nopos": nopos_note, "built": datetime.date.today().strftime("%-d %B %Y"),
     }
     cj = json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
