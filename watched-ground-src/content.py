@@ -370,8 +370,7 @@ WRITEUP = [
  ["p", "The pressure does not have to take the form of a direct threat. It can arise from uncertainty: not knowing what is being recorded, what conclusions are being drawn, or what consequences might follow."],
  ["p", "A surveillance system therefore does not need to watch every person constantly to influence their behaviour. It needs to make people believe that their actions could be observed, recorded, and interpreted at any time."],
  ["p", "Two-thirds of Americans say they understand little or nothing about what companies do with their personal data. Three-quarters say the same about what the government does with it.{pew1}"],
- ["p", "The central problem is the imbalance of knowledge and power. Institutions can collect information about individuals, combine it, and use it to make decisions. The individuals being monitored may not know what information exists, how it has been interpreted, or how to challenge the resulting decisions."],
- ["p", "The danger is not limited to a system that catches people after they break a rule. It is a system that can identify people as potential problems before they have done anything wrong, and that can make the possibility of opposition increasingly costly."],
+ ["p", "The central problem is the imbalance of knowledge and power. Institutions can collect information about individuals, combine it, and use it to make decisions. The individuals being monitored may not know what information exists, how it has been interpreted, or how to challenge the resulting decisions, especially at point blank."],
  ["p", "The walls have ears. The streets have eyes. Your devices create records of your life. And when those records are combined with systems that classify and predict behaviour, surveillance becomes something more than observation."],
  ["p", "It becomes a means of shaping what people feel safe doing, saying, and thinking."],
  ["p", "The perfect panopticon does not simply watch dissent. It creates the conditions in which dissent becomes harder to organise, harder to express, and increasingly dangerous to attempt."],
@@ -1491,7 +1490,6 @@ SWLINK.update({"geedge": ["geedge-networks"], "hackingteamco": ["hacking-team", 
 NUMBERS += [
  ["12,898", "location points from one man's phone company, over 127 days, obtained without a warrant in the case that became Carpenter v. United States.", ["carp_op"]],
  ["181 million", "records copied in 30 days from the private links between Google's and Yahoo's data centres, by the agency's own tally of January 2013.", ["musc_reg", "musc_ieee"]],
- ["20.5 million", "reports of suspected child sexual exploitation sent to the US CyberTipline in 2024, most of them by online platforms.", ["ncm_2024", "ncm_thorn"]],
  ["45 million+", "border crossings recorded with fingerprints and a face image during the roll-out of the European Union's Entry/Exit System.", ["ees_ec"]],
  ["$289 million to $1.4 billion", "the range the Department of Homeland Security gave when the US Senate asked what fusion centers had cost.", ["fus_npr", "fus_ieee"]],
  ["600 GB", "of internal files leaked in September 2025 from the company that sells a version of China's Great Firewall abroad.", ["gfw_gt"]],
@@ -1502,13 +1500,12 @@ NUMBERS += [
 # text are not repeated. Every figure in NUMBERS also shows at the top of the Frontline or Who entry that shares its source.
 WRITEUP_FIGS = {
  2: ["20 billion", "1.383 billion", "45 million+"],
- 3: ["50,000", "21 petabytes a day", "181 million", "700 servers", "20.5 million"],
- 4: ["80,000+", "100 billion", "more than 9 billion", "about 60 million a day", "45 million", "747 times a day"],
+ 3: ["50,000", "21 petabytes a day", "181 million", "700 servers", "600 GB"],
+ 4: ["80,000+", "100 billion", "more than 9 billion", "about 60 million a day", "45 million", "747 times a day", "73% and 79%"],
  5: ["9 companies", "17 billion signals a day", "700 million", "73 agreements, 52 countries", "12,898"],
  6: ["86%", "183,884", "1,686", "9,254"],
  7: ["under 0.5%", "37,000", "$289 million to $1.4 billion"],
  8: ["25 of 25", "800,000+", "40,000+", "about 1,500"],
- 9: ["73% and 79%", "600 GB"],
 }
 
 
