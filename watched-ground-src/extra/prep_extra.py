@@ -175,6 +175,67 @@ def police():
         res[iso] = [name, y, round(rate, 1), int(cnt) if cnt is not None else None, series]
     return res
 
+# ---------------- police per person below country level ----------------
+# United States: sworn officers of state and local governments, by state. US Census Bureau, Annual Survey of Public
+#   Employment & Payroll 2023 (state and local file), row "Police Protection - Persons with Power of Arrest",
+#   full-time equivalent employment, March 2023; divided here by the Bureau's 1 July 2023 population estimate
+#   (NST-EST2024-ALLDATA). Federal officers are not in it.
+# Canada: Statistics Canada table 35-10-0076-01, "Police officers per 100,000 population" and "Total number of
+#   police officers", every year the table has, by province and territory.
+US_ABBR = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia",
+ "FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland",
+ "MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey",
+ "NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina",
+ "SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming"}
+CA_CODE = {"Alberta":"AB","British Columbia":"BC","Manitoba":"MB","New Brunswick":"NB","Newfoundland and Labrador":"NL","Nova Scotia":"NS","Northwest Territories":"NT",
+ "Nunavut":"NU","Ontario":"ON","Prince Edward Island":"PE","Quebec":"QC","Saskatchewan":"SK","Yukon":"YT"}
+
+def police_sub():
+    """{key: [name, country iso3, year, per 100,000, officers, source code, [[year, rate], ...], national rate]}"""
+    import openpyxl, zipfile, io
+    res = {}
+    pop = {x["NAME"]: int(x["POPESTIMATE2023"]) for x in csv.DictReader(open(RAW / "us_census_NST-EST2024-ALLDATA.csv", encoding="utf-8-sig")) if x["SUMLEV"] in ("040", "010")}
+    ws = openpyxl.load_workbook(RAW / "us_census_aspep_2023_state_and_local.xlsx", read_only=True).worksheets[0]
+    us = {}
+    for r in ws.iter_rows(values_only=True):
+        if r[1] == "Police Protection - Persons with Power of Arrest" and r[0]:
+            us[r[0]] = float(r[10])                    # full-time equivalent employment
+    nat = round(us["US"] / pop["United States"] * 1e5, 1)
+    for ab, name in US_ABBR.items():
+        res["US-" + ab] = [name, "USA", 2023, round(us[ab] / pop[name] * 1e5, 1), int(round(us[ab])), "us", [], nat]
+    z = zipfile.ZipFile(RAW / "statcan_35100076-eng.zip")
+    rows = list(csv.DictReader(io.TextIOWrapper(z.open("35100076.csv"), encoding="utf-8-sig")))
+    rate, cnt = {}, {}
+    for x in rows:
+        if not x["VALUE"]: continue
+        if x["Statistics"] == "Police officers per 100,000 population": rate.setdefault(x["GEO"], {})[int(x["REF_DATE"])] = float(x["VALUE"])
+        if x["Statistics"] == "Total number of police officers": cnt.setdefault(x["GEO"], {})[int(x["REF_DATE"])] = int(float(x["VALUE"]))
+    cy = max(rate["Canada"]); cnat = rate["Canada"][cy]
+    for name, code in CA_CODE.items():
+        ys = rate[name]; y = max(ys)
+        res["CA-" + code] = [name, "CAN", y, ys[y], cnt.get(name, {}).get(y), "ca", [[yy, ys[yy]] for yy in sorted(ys)], cnat if y == cy else None]
+    return res
+
+def regions(keys):
+    p = pathlib.Path("/tmp/src/ne_50m_admin_1_states_provinces.geojson")
+    if not p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/" + p.name, p)
+    from shapely.geometry import shape, mapping
+    def rnd(c):
+        if isinstance(c[0], (int, float)): return [round(c[0], 2), round(c[1], 2)]
+        return [rnd(v) for v in c]
+    feats = []
+    for f in json.load(open(p))["features"]:
+        k = f["properties"].get("iso_3166_2")
+        if k not in keys: continue
+        gm = mapping(shape(f["geometry"]).simplify(0.02, preserve_topology=True))
+        feats.append({"type": "Feature", "properties": {"k": k}, "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])}})
+    missing = sorted(set(keys) - {f["properties"]["k"] for f in feats})
+    assert not missing, missing
+    return feats
+
+
 # UNODC codes with no country of their own in Natural Earth: the UK reports by jurisdiction, so those are drawn from
 # Natural Earth's map units (England and Wales together); Kosovo is KOS there; Central Iraq is shaded on Iraq.
 UNITS = {"GBR_E_W": ("ENG", "WLS"), "GBR_S": ("SCT",), "GBR_NI": ("NIR",), "XKX": ("KOS",), "IRQ_C": ("IRQ",),
@@ -304,11 +365,12 @@ def military():
 
 def main():
     pol = police()
+    psub = police_sub()
     ai = aigs()
     out = {
         "made": datetime.date.today().isoformat(),
         "border": eff(), "facerec": facerec(), "brokers": brokers(), "rangers": rangers(),
-        "police": pol, "aigs": ai, "countries": countries(set(pol) | set(ai["aigs"]) | {k for k in ai["dri"] if not k.startswith("_")}),
+        "police": pol, "polsub": psub, "regions": regions(set(psub)), "aigs": ai, "countries": countries(set(pol) | set(ai["aigs"]) | {k for k in ai["dri"] if not k.startswith("_")}),
         "ccops": json.load(open(RAW / "aclu_ccops_2024-11.json")),    # the 26 jurisdictions on the ACLU's map of adopted CCOPS laws
         "zone": json.load(open(RAW / "us_border_zone_100mi.json")),
         "zones": json.load(open(RAW / "border_zones_world.json")),    # made by border_zones_world.py
@@ -322,6 +384,7 @@ def main():
     for k in ("border", "facerec", "brokers", "rangers"):
         print(k, len(out[k]["rows"]))
     print("AI surveillance index", len(ai["aigs"]), "| digital repression", len(ai["dri"]), "| no shape", ai["notdrawn"])
+    print("police below country level", len(psub), "| shapes", len(out["regions"]))
     print("police countries", len(pol), "shapes", len(out["countries"]), "| brokers flags", out["brokers"]["flags"])
 
 if __name__ == "__main__":

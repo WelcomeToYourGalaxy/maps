@@ -549,7 +549,8 @@ function hook(){
     if(f.layer.id==="x-dri-fill"&&XD&&XD.aigs){var dg=XD.aigs.dri[f.properties.iso];if(dg){map.getCanvas().style.cursor="pointer";tip(e,"<small>Digital repression index, 2021</small>"+esc(dg[0])+": "+sgn(dg[6]));return}}
     if(f.layer.id==="x-sat-fill"&&XL.sat){tip(e,"<small>Sharpest satellite photographs</small>"+fmt(f.properties.n)+" scenes in this 2° square");return}
     if(f.layer.id==="x-pol-fill"||f.layer.id==="x-zone-fill"){map.getCanvas().style.cursor="";
-      if(f.layer.id==="x-pol-fill"&&XD){var pp=XD.police[f.properties.iso];tip(e,"<small>Police per 1,000 people · UNODC</small>"+esc(pp[0])+": "+(pp[2]/100).toFixed(2)+"<small>"+pp[1]+"</small>")}
+      if(f.layer.id==="x-pol-fill"&&XD&&f.properties.sub){var ps=XD.polsub[f.properties.sub];tip(e,"<small>Police officers per 1,000 people · "+POLSRC[ps[5]][0]+"</small>"+esc(ps[0])+": "+(ps[3]/100).toFixed(2)+"<small>"+ps[2]+"</small>")}
+      else if(f.layer.id==="x-pol-fill"&&XD){var pp=XD.police[f.properties.iso];tip(e,"<small>Police per 1,000 people · UNODC</small>"+esc(pp[0])+": "+(pp[2]/100).toFixed(2)+"<small>"+pp[1]+"</small>")}
       else tip(e,"<small>The US 100-mile border zone</small>Within 100 miles of a border or coast");return}
     map.getCanvas().style.cursor="pointer";
     if(XLAYERS.indexOf(f.layer.id)>=0){tip(e,xTip(f))}
@@ -587,7 +588,7 @@ function hook(){
       var zf=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zone-fill"]}):[];if(zf.length){zoneOpen();return}
       var af=(S.x.aigs||S.x.dri)?map.queryRenderedFeatures(e.point,{layers:["x-aigs-fill","x-dri-fill"]}):[];if(af.length){ctryOpen(af[0].properties.iso);return}
       var sf2=S.x.sat&&XL.sat?map.queryRenderedFeatures(e.point,{layers:["x-sat-fill"]}):[];if(sf2.length){satOpen(sf2[0].properties.i);return}
-      var pf=S.x.police?map.queryRenderedFeatures(e.point,{layers:["x-pol-fill"]}):[];if(pf.length)polOpen(pf[0].properties.iso)}
+      var pf=S.x.police?map.queryRenderedFeatures(e.point,{layers:["x-pol-fill"]}):[];if(pf.length){if(pf[0].properties.sub)polSubOpen(pf[0].properties.sub);else polOpen(pf[0].properties.iso)}}
   });
   var mt=null,zt=0;map.on("moveend",function(){snapDraw();mastDraw();clearTimeout(mt);mt=setTimeout(osmLoad,500)});
   map.on("zoom",function(){var n=Date.now();if(n-zt>140){zt=n;snapDraw();mastDraw()}});
@@ -846,7 +847,7 @@ var XDEF=[
  ["drone","wide","Drone news from the last 45 days, placed by headline (Live Wire)"],
  ["aigs","wide","Countries where AI surveillance is documented, and whose technology (Carnegie index, 2022)"],
  ["dri","wide","Digital repression score, by country (Feldstein and V-Dem, 2021)"],
- ["police","wide","Police per 1,000 people, by country (UN figures)"],
+ ["police","wide","Police per 1,000 people, by country (UN figures; US and Canada by state and province)"],
  ["zone","wide","Border zones: the US 100-mile zone and others worldwide"],
  ["mil","wide","Military sites"],
  ["ranger","wide","Ranger stations (OpenStreetMap)"]
@@ -884,7 +885,7 @@ function xLoad(){
     if(XD.ccops)map.getSource("x-ccops").setData(ptGeo(XD.ccops.rows,function(r,i){return {i:i}}));
     map.getSource("x-zone").setData({type:"Feature",properties:{},geometry:XD.zone});
     map.getSource("x-zonew").setData({type:"FeatureCollection",features:(XD.zones||[]).map(function(z,i){return {type:"Feature",properties:{wi:i,osm:z.kind==="osm"?1:0},geometry:z.geom}})});
-    map.getSource("x-pol").setData({type:"FeatureCollection",features:XD.countries.filter(function(f){return XD.police[f.properties.iso]}).map(function(f){var p=XD.police[f.properties.iso];return {type:"Feature",properties:{iso:f.properties.iso,r:p[2]/100},geometry:f.geometry}})});
+    map.getSource("x-pol").setData({type:"FeatureCollection",features:XD.countries.filter(function(f){return XD.police[f.properties.iso]&&!polSubOf(f.properties.iso)}).map(function(f){var p=XD.police[f.properties.iso];return {type:"Feature",properties:{iso:f.properties.iso,r:p[2]/100},geometry:f.geometry}}).concat((XD.regions||[]).map(function(f){var p=XD.polsub[f.properties.k];return {type:"Feature",properties:{iso:p[1],sub:f.properties.k,r:p[3]/100},geometry:f.geometry}}))});
     if(XD.aigs)map.getSource("x-ctry").setData({type:"FeatureCollection",features:XD.countries.filter(function(f){var k=f.properties.iso;return XD.aigs.aigs[k]||XD.aigs.dri[k]}).map(function(f){var k=f.properties.iso,a=XD.aigs.aigs[k],d=XD.aigs.dri[k];
       return {type:"Feature",properties:{iso:k,n:a?a[11]+a[12]+a[13]+a[14]:0,ai:a?1:0,d:d&&d[6]!=null?d[6]:-9,hd:d&&d[6]!=null?1:0},geometry:f.geometry}})});
     drawKey();drawLeg();
@@ -1132,6 +1133,22 @@ function polOpen(iso){
   h+="<p class='caveat'>Police personnel as reported by the government to the UN Survey of Crime Trends and Operations of Criminal Justice Systems, from the <a href='https://data.unodc.org/datareport/cjs-personnel' target='_blank' rel='noopener'>UNODC data portal</a>. Countries count police differently (some include border guards or gendarmes, some leave out support staff), so small differences between countries mean little. The latest year each country reported is shown; some are old.</p>";
   openDet(h);
 }
+// Police below country level (US states, Canadian provinces and territories). POLSRC: source code -> [short name, note, link, link text]
+var POLSRC={
+ us:["US Census Bureau","Sworn officers (\"persons with power of arrest\") employed by the state government and every local government in the state, as full-time equivalents in March 2023, from the US Census Bureau's Annual Survey of Public Employment & Payroll. The rate is worked out here by dividing by the Bureau's population estimate for 1 July 2023. Federal officers (FBI, Border Patrol and others) are not counted, and the survey is a sample, so small states carry a wider margin.","https://www.census.gov/programs-surveys/apes.html","Annual Survey of Public Employment & Payroll"],
+ ca:["Statistics Canada","Police officers per 100,000 people as published by Statistics Canada (table 35-10-0076-01). The table lists the RCMP's headquarters, training academy and forensic laboratories on a line of their own, outside any province or territory.","https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510007601","Table 35-10-0076-01"]};
+function polSubOf(iso){if(!XD||!XD.polsub)return false;if(!polSubOf.m){polSubOf.m={};Object.keys(XD.polsub).forEach(function(k){polSubOf.m[XD.polsub[k][1]]=1})}return !!polSubOf.m[iso]}
+function polSubOpen(k){
+  var p=XD.polsub[k];if(!p)return;var s=POLSRC[p[5]],nat=XD.police[p[1]];
+  var rows=[["Police officers per 1,000 people",(p[3]/100).toFixed(2)],["Per 100,000",fmt(Math.round(p[3]))],["Officers",p[4]!=null?fmt(p[4]):""],["Year",p[2]]];
+  if(p[7]!=null)rows.push(["Whole country, same source",(p[7]/100).toFixed(2)+" per 1,000"]);
+  if(p[6]&&p[6].length>1)rows.push(["Earlier years (per 1,000)",esc(p[6].slice(-8).map(function(x){return x[0]+": "+(x[1]/100).toFixed(2)}).join(" · "))]);
+  var h="<div class='hp-k'>Police per person · "+s[0]+"</div><h3>"+esc(p[0])+"</h3>"+kv(rows);
+  h+="<p class='caveat'>"+s[1]+" <a href='"+s[2]+"' target='_blank' rel='noopener'>"+s[3]+"</a>.</p>";
+  if(nat)h+="<p><span id='subNat' style='cursor:pointer;border-bottom:1px dotted var(--accent-hi)'>"+esc(nat[0])+" as reported to the UN: "+(nat[2]/100).toFixed(2)+" per 1,000 ("+nat[1]+")</span></p>";
+  openDet(h);
+  var b=document.getElementById("subNat");if(b)b.onclick=function(){polOpen(p[1])};
+}
 function zoneOpen(wi){
   if(wi!=null&&XD&&XD.zones&&XD.zones[wi]){zoneWorldOpen(wi);return}
   var h="<div class='hp-k'>The US 100-mile border zone</div><h3>Within 100 miles of a border or coast</h3><p>US federal rules let Border Patrol agents board vehicles and set up checkpoints without a warrant within a \"reasonable distance\" of the border, defined as 100 air miles from any external boundary, coasts included (8 CFR 287.1). Roughly two in three people in the US live inside this zone. Searches of the person or a car's contents still need consent or probable cause.</p>";
@@ -1277,7 +1294,7 @@ function drawLeg(){
   XDEF.forEach(function(d){if(d[1]==="sig")h+=lg("data-x='"+d[0]+"'",S.x[d[0]],xSw(d[0]),esc(d[2]))});
   h+="<div class='lghead'>The wider picture</div>";
   XDEF.forEach(function(d){if(d[1]==="wide")h+=lg("data-x='"+d[0]+"'",S.x[d[0]],xSw(d[0]),esc(d[2]))});
-  if(S.x.police){var pc=P.x.pol,lab=["under 2","2 to 3","3 to 4","4 to 5","5 or more"];h+="<div class='polkey'>"+pc.map(function(c,i){return "<span><i style='background:"+c+"'></i>"+lab[i]+"</span>"}).join("")+"</div><p class='hint'>Police per 1,000 people, latest year each country reported to the UN. Unshaded land: no figure reported.</p>"}
+  if(S.x.police){var pc=P.x.pol,lab=["under 2","2 to 3","3 to 4","4 to 5","5 or more"];h+="<div class='polkey'>"+pc.map(function(c,i){return "<span><i style='background:"+c+"'></i>"+lab[i]+"</span>"}).join("")+"</div><p class='hint'>Police per 1,000 people, latest year each country reported to the UN. US states and Canadian provinces: officers only, from each country's statistics office. Unshaded land: no figure reported.</p>"}
   if(S.x.border)h+="<p class='hint'>Border surveillance: a hollow ring is a proposed tower or one since removed.</p>";
   if(S.x.face)h+="<p class='hint'>Face recognition: the paler colour marks bans and other limits; the darker marks use, Clearview searches and Ring partnerships.</p>";
   if(S.x.mil)h+="<p class='hint'>Military sites: a hollow mark is a site recorded as closed.</p>";
@@ -1373,7 +1390,7 @@ function navBtns(){Array.prototype.forEach.call(document.querySelectorAll(".nbBa
 Array.prototype.forEach.call(document.querySelectorAll(".nbBack"),function(b){b.onclick=function(){navGo(-1)}});
 Array.prototype.forEach.call(document.querySelectorAll(".nbFwd"),function(b){b.onclick=function(){navGo(1)}});
 NAV.info=openInfo;openInfo=navWrap(openInfo);showRec=navWrap(showRec);showMany=navWrap(showMany);openFront=navWrap(openFront);openEnt=navWrap(openEnt);
-openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);satOpen=navWrap(satOpen);navBtns();
+openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);satOpen=navWrap(satOpen);navBtns();
 addEventListener("keydown",function(e){if(e.key==="Escape"){if($("det").classList.contains("open"))$("det").classList.remove("open");else $("info").classList.remove("open")}});
 Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 
@@ -1475,7 +1492,7 @@ function methodPanel(){
   h+="<p><b>US federal contracts.</b> Where a company with a written entry appears as a contractor on <a href='https://www.usaspending.gov' target='_blank' rel='noopener'>USAspending.gov</a>, its entry gives the contract money committed to it from October 2007 to "+esc(C.fed.asof)+", with the contractor names as registered. Only names that begin with the company's name are counted. Sales through resellers, grants, and sales to states, cities and other countries are not in these figures, so they understate what each company earns from government. Large firms that sell mostly unrelated goods (Microsoft, Google, Apple, Amazon, AT&amp;T, Meta, Motorola Solutions, NEC, Huawei, LexisNexis) were not looked up.</p>";
   h+="<p><b>Face recognition.</b> Every listing on Fight for the Future's <a href='https://www.banfacialrecognition.com/map/' target='_blank' rel='noopener'>Ban Facial Recognition map</a>, in its own categories: bans, other state and local laws, use by airports and police, agencies whose staff used Clearview AI, and Ring partnerships. Titles, places and the sources each listing links to are shown; their descriptions are not copied. Many US agencies here also appear as dots from the Atlas of Surveillance, since both draw on the same records.</p>";
   h+="<p><b>Data brokers.</b> Every company in the <a href='https://cppa.ca.gov/data_broker_registry/' target='_blank' rel='noopener'>California Privacy Protection Agency's data broker registry</a>, with its own yes-or-no answers on what it collects (precise location, biometrics, children's data and more) and whether it sold data to police, federal or other state governments, foreign actors or AI developers in the past year. Registered street addresses were matched with the US Census geocoder and, where that failed or the company is abroad, with OpenStreetMap; those that could only be matched to a town say so. Companies registered in Vermont, Texas, Oregon and California's earlier Attorney General registry (2019 to 2024) come from the <a href='https://www.eff.org/document/appendix-b-databrokerfullregistry2025' target='_blank' rel='noopener'>unified registry compiled by Privacy Rights Clearinghouse and EFF</a> from every state registry in April 2025: 750 companies, 314 of them not in California's current list. Those states publish only search pages (Vermont's now asks for a reCAPTCHA on every search), so this compilation is the most complete public list. A company in several registries is one dot, listing them all. Connecticut opened a registry in December 2026; it is not yet included.</p>";
-  h+="<h3>The wider picture</h3><p><b>Police per person.</b> Police personnel per 100,000 people as each government reported it to the UN, from the <a href='https://data.unodc.org/datareport/cjs-personnel' target='_blank' rel='noopener'>UNODC data portal</a>, shown per 1,000 people for the latest year each country reported. 132 countries and jurisdictions report; the UK reports England and Wales, Scotland and Northern Ireland separately, and Iraq's figure covers Central Iraq only. Definitions differ between countries.</p>";
+  h+="<h3>The wider picture</h3><p><b>Police per person.</b> Police personnel per 100,000 people as each government reported it to the UN, from the <a href='https://data.unodc.org/datareport/cjs-personnel' target='_blank' rel='noopener'>UNODC data portal</a>, shown per 1,000 people for the latest year each country reported. 132 countries and jurisdictions report; the UK reports England and Wales, Scotland and Northern Ireland separately, and Iraq's figure covers Central Iraq only. Definitions differ between countries. Two countries are shown by state or province instead, from their own statistics offices: the United States (sworn officers of state and local governments, US Census Bureau Annual Survey of Public Employment & Payroll, March 2023, divided here by the Bureau's 2023 population estimates; federal officers are not counted) and Canada (police officers per 100,000 people, Statistics Canada table 35-10-0076-01). These count officers only and are not like for like with the UN figures next door; click a state or province for the national figure from both sources.</p>";
   h+="<p><b>Border zones.</b> The US 100-mile zone: land within 100 air miles of a land border, ocean coast or Great Lakes shore, where federal rules (8 CFR 287.1) let Border Patrol run checkpoints and board vehicles without a warrant, drawn from Natural Earth outlines following the ACLU's map. Drawn the same way from distances written in law: Germany (30 km from the land border and 50 km from the sea boundary, where Federal Police may check identity without suspicion), France (20 km from borders with other Schengen states, and in French Guiana), the Netherlands (20 km from the Belgian and German borders, for the Marechaussee's mobile checks) and India (the Border Security Force's 50 km belt in five border states and its whole-state powers in seven others). Added as mapped on OpenStreetMap: border zones tagged boundary=border_zone, chiefly Russia's FSB zones region by region, Belarus, Finland and Hong Kong. Edges are approximate.</p>";
   h+="<p><b>Military sites.</b> The bases, airfields, naval stations, ranges, academies, nuclear test and launch sites and other military places compiled from Wikidata and OpenStreetMap for the <a href='https://welcometoyourgalaxy.github.io/maps/wars_militaries_weapons.html' target='_blank' rel='noopener'>Wars, Militaries and Weapons map</a>. Historic forts are left to that map. Loaded only when switched on.</p>";
   h+="<p><b>Ranger stations.</b> Everything tagged as a ranger station on OpenStreetMap, refreshed worldwide every week; until the first weekly copy exists, an export of the Americas taken 25 November 2023 is shown. Park rangers carry police powers in many places. Volunteers add these by hand, so coverage is patchy.</p>";
