@@ -15,7 +15,9 @@ Inputs (all in extra/raw unless noted):
   other_registries.json               made by brokers_other.py (Vermont, Texas, Oregon and California AG data broker registries)
   ranger_station_overpass_2023-11-25.kml   the user's Overpass Turbo export of amenity=ranger_station
   ../../wars_militaries_weapons.data.json  (repo root) military sites already compiled for the wars map
-  ne_50m_admin_0_countries.geojson    Natural Earth, for the police-per-person shading (downloaded to /tmp/src if missing)
+  AI_Global_Surveillance_Index_09Mar2022.xlsx   Steven Feldstein, AI & Big Data Global Surveillance Index, 2022 update
+                                      (Mendeley Data, doi 10.17632/gjhf5y4xjp.4, CC BY 4.0), both sheets, every column
+  ne_50m_admin_0_countries.geojson    Natural Earth, for the country shading (downloaded to /tmp/src if missing)
 
 Outputs (repo root): watched_ground_extra.json.gz, watched_ground_military.json.gz
 """
@@ -173,12 +175,71 @@ def police():
 
 # UNODC codes with no country of their own in Natural Earth: the UK reports by jurisdiction, so those are drawn from
 # Natural Earth's map units (England and Wales together); Kosovo is KOS there; Central Iraq is shaded on Iraq.
-UNITS = {"GBR_E_W": ("ENG", "WLS"), "GBR_S": ("SCT",), "GBR_NI": ("NIR",), "XKX": ("KOS",), "IRQ_C": ("IRQ",)}
+UNITS = {"GBR_E_W": ("ENG", "WLS"), "GBR_S": ("SCT",), "GBR_NI": ("NIR",), "XKX": ("KOS",), "IRQ_C": ("IRQ",),
+         "PSE_GAZA": ("GAZ",), "PSE_WB": ("WEB",)}      # the index scores Gaza and the West Bank separately
+
+# ---------------- AI & Big Data Global Surveillance Index (Feldstein, 2022) ----------------
+def ne_download():
+    d = pathlib.Path("/tmp/src"); d.mkdir(parents=True, exist_ok=True)
+    for f in ("ne_50m_admin_0_map_units.geojson", "ne_50m_admin_0_countries.geojson"):
+        if not (d / f).exists():
+            urllib.request.urlretrieve("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/" + f, d / f)
+
+# Names the workbook spells differently from Natural Earth. The United States row of the first sheet reads
+# "UnitElectoral Democracy States of AmeriClosed Autocracy" in the published file (a find-and-replace of the
+# regime codes ED and CA ran over the country column); it is the United States.
+AIGS_ALIAS = {"burma/myanmar": "MMR", "unitelectoral democracy states of americlosed autocracy": "USA",
+              "palestine/gaza": "PSE_GAZA", "palestine/west bank": "PSE_WB"}
+AIGS_NAME = {"USA": "United States of America"}
+
+def aigs():
+    ne_download()
+    G = json.load(open("/tmp/src/ne_50m_admin_0_countries.geojson"))
+    names = {}
+    for f in G["features"]:
+        pr = f["properties"]
+        iso = pr["ISO_A3"] if pr["ISO_A3"] not in (None, "-99") else pr["ADM0_A3"]
+        for k in ("NAME", "NAME_LONG", "ADMIN", "BRK_NAME", "FORMAL_EN", "NAME_EN"):
+            if pr.get(k): names[pr[k].lower()] = iso
+    def iso_of(n):
+        k = str(n).strip().lower()
+        return AIGS_ALIAS.get(k) or names.get(k)
+    def num(v, nd=3):
+        return None if v is None or v == "" else round(float(v), nd)
+    def flag(v):
+        return 1 if v not in (None, "") else 0
+    wb = openpyxl.load_workbook(RAW / "AI_Global_Surveillance_Index_09Mar2022.xlsx", read_only=True, data_only=True)
+    a, d, nomap = {}, {}, []
+    rows = list(wb["AIGS 2022"].iter_rows(values_only=True))
+    assert [str(x) for x in rows[0][:23]] == ["Country", "Region", "V-Dem Electoral Democracy Index 2021", "V-Dem Regime Type 2021",
+        "Feldstein Digital Repression Index 2021", "Freedom on the Net 2021 Status", "Freedom on the Net 2021 Score", "Military Expenditures (USD) 2018",
+        "Military Expenditures Ranking (2018)", "Member of Belt & Road Initiative", "China ODI Rank (EIU)", "Safe City System", "Facial Recognition System",
+        "Smart Policing", "Social Media Surveillance", "China Tech", "US Tech", "Other Countries", "Company 1", "Company 2", "Company 3", "Company 4", "Company 5"], rows[0]
+    for r in rows[1:]:
+        if not r[0]: continue
+        iso = iso_of(r[0])
+        name = AIGS_NAME.get(iso, str(r[0]).strip())
+        comp = [str(c).strip() for c in r[18:] if c not in (None, "")]      # Company 1 to 5 and the unnamed columns after them
+        rec = [name, r[1], num(r[2]), r[3], num(r[4]), (r[5] or ""), num(r[6], 0), num(r[7], 1), num(r[8], 0), flag(r[9]), num(r[10], 0),
+               flag(r[11]), flag(r[12]), flag(r[13]), flag(r[14]), flag(r[15]), flag(r[16]), (str(r[17]).strip() if r[17] else ""), comp]
+        if iso: a[iso] = rec
+        else: nomap.append(name)
+    name2 = [n for n in wb.sheetnames if n != "AIGS 2022"][0]
+    rows = list(wb[name2].iter_rows(values_only=True))
+    assert [str(x) for x in rows[0][:16]] == ["Country", "Region", "Year", "v2x_polyarchy", "v2x_libdem", "v2x_regime", "Digital Repression Index 2021",
+        "Gov SM surveillance v2smgovsmmon", "Gov disinfo v2smgovdom", "Pol party disinfo v2smpardom", "Gov filtering v2smgovfilprc",
+        "Gov internet shutdowns v2smgovshut", "Gov SM Shutdown v2smgovsm", "Gov SM censorship v2smgovsmcenprc", "Arrests online users (v2smarrest)", "AIGS?"], rows[0]
+    for r in rows[1:]:
+        if not r[0]: continue
+        iso = iso_of(r[0])
+        rec = [str(r[0]).strip(), r[1], r[2], num(r[3]), num(r[4]), r[5], num(r[6]), [num(v) for v in r[7:15]], flag(r[15])]
+        if iso: d[iso] = rec
+        else: nomap.append(rec[0]); d["_" + rec[0]] = rec     # scored by the index but with no shape to draw (Zanzibar)
+    return {"aigs": a, "dri": d, "notdrawn": nomap}
 
 def countries(isos):
+    ne_download()
     p = pathlib.Path("/tmp/src/ne_50m_admin_0_map_units.geojson")
-    if not p.exists():
-        urllib.request.urlretrieve("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_map_units.geojson", p)
     from shapely.geometry import shape, mapping
     from shapely.ops import unary_union
     G = json.load(open(p))
@@ -201,7 +262,7 @@ def countries(isos):
         pr = f["properties"]
         iso = pr.get("ISO_A3") if pr.get("ISO_A3") not in (None, "-99") else pr.get("ADM0_A3")
         if iso not in isos: continue
-        if iso == "IRQ" and "IRQ_C" in isos and not pr.get("_u"): continue
+        if iso == "IRQ" and "IRQ_C" in isos and "IRQ" not in isos and not pr.get("_u"): continue
         g = shape(f["geometry"]).simplify(0.03, preserve_topology=True)
         gm = mapping(g)
         feats.append({"type": "Feature", "properties": {"iso": iso}, "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])}})
@@ -241,10 +302,11 @@ def military():
 
 def main():
     pol = police()
+    ai = aigs()
     out = {
         "made": datetime.date.today().isoformat(),
         "border": eff(), "facerec": facerec(), "brokers": brokers(), "rangers": rangers(),
-        "police": pol, "countries": countries(set(pol)),
+        "police": pol, "aigs": ai, "countries": countries(set(pol) | set(ai["aigs"]) | {k for k in ai["dri"] if not k.startswith("_")}),
         "zone": json.load(open(RAW / "us_border_zone_100mi.json")),
         "zones": json.load(open(RAW / "border_zones_world.json")),    # made by border_zones_world.py
     }
@@ -256,6 +318,7 @@ def main():
           (ROOT / "watched_ground_military.json.gz").stat().st_size / 1e3, len(m) / 1e3))
     for k in ("border", "facerec", "brokers", "rangers"):
         print(k, len(out[k]["rows"]))
+    print("AI surveillance index", len(ai["aigs"]), "| digital repression", len(ai["dri"]), "| no shape", ai["notdrawn"])
     print("police countries", len(pol), "shapes", len(out["countries"]), "| brokers flags", out["brokers"]["flags"])
 
 if __name__ == "__main__":
