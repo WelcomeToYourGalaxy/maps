@@ -25,6 +25,8 @@ def ask(q, tries=6, timeout=900):
             body = ex.read().decode("utf8", "replace")
             m = re.search(r"retry in (\d+)s", body)
             last = "%s %s" % (ex, body[:300])
+            if ex.code == 403:      # refused outright (seen from GitHub runners): waiting does not help
+                raise RuntimeError("QLever refused the request: %s" % last)
             time.sleep(min(int(m.group(1)) + 5, 900) if m else 30 * (attempt + 1))
         except Exception as ex:
             last = ex

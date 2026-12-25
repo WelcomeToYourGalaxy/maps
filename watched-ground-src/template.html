@@ -347,7 +347,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
 var S={layers:{},access:{},front:true,ent:true,sw:true,swf:true,osm:true,wire:false,q:"",hits:null,
-  x:{border:true,face:false,broker:true,police:false,zone:false,mil:false,ranger:false,mast:false,mobile:false,rfi:false,gnss:false,sat:false,drone:false}};
+  x:{border:true,face:true,broker:true,police:true,zone:true,mil:true,ranger:true,mast:true,mobile:true,rfi:false,gnss:false,sat:true,drone:false}};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -431,7 +431,7 @@ function frontGeo(){
 /* ---------- map ---------- */
 var map=null,ready=false,proj="globe";
 var PLATE_URLS="watched-ground-atlas-plate.webp";
-var BM=CulpritsBasemaps.create("map",{initial:"atlas",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
+var BM=CulpritsBasemaps.create("map",{initial:"night",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
   onApply:function(k){
     P=BASEPAL[k]||BASEPAL.outlines;
     var rs=document.documentElement.style;
@@ -988,6 +988,8 @@ function satOpen(i){
   openDet(h);
 }
 
+/* the area layers thin out toward street level so the basemap underneath stays readable */
+function mobOp(o){return ["interpolate",["linear"],["zoom"],7,o,9.5,o*.35,11.5,0]}
 /* police shading: five classes of police per 1,000 people */
 var POLBR=[2,3,4,5];
 function polColor(){var c=P.x.pol;return ["step",["get","r"],c[0],POLBR[0],c[1],POLBR[1],c[2],POLBR[2],c[3],POLBR[3],c[4]]}
@@ -998,10 +1000,10 @@ function xAddLayers(){
   ["x-zonew","x-rfi","x-gnss","x-sat","x-mast","x-drone"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-mobile",{type:"image",url:MOBILE_URL,coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});
   var below="osm-snap";
-  map.addLayer({id:"x-pol-fill",type:"fill",source:"x-pol",layout:{visibility:"none"},paint:{"fill-color":polColor(),"fill-opacity":.62}},below);
+  map.addLayer({id:"x-pol-fill",type:"fill",source:"x-pol",layout:{visibility:"none"},paint:{"fill-color":polColor(),"fill-opacity":["interpolate",["linear"],["zoom"],8,.62,11,.3,13,.1]}},below);
   map.addLayer({id:"x-pol-line",type:"line",source:"x-pol",layout:{visibility:"none"},paint:{"line-color":P.halo,"line-opacity":.35,"line-width":.5}},below);
-  map.addLayer({id:"x-sat-fill",type:"fill",source:"x-sat",layout:{visibility:"none"},paint:{"fill-color":P.x.sat,"fill-antialias":false,"fill-opacity":["interpolate",["linear"],["get","lg"],1,.03,2,.07,3,.16,3.5,.32,4,.52,4.5,.76]}},below);
-  map.addLayer({id:"x-mob-ras",type:"raster",source:"x-mobile",layout:{visibility:"none"},paint:{"raster-opacity":.8,"raster-fade-duration":0}},below);
+  map.addLayer({id:"x-sat-fill",type:"fill",source:"x-sat",layout:{visibility:"none"},paint:{"fill-color":P.x.sat,"fill-antialias":false,"fill-opacity":["interpolate",["linear"],["zoom"],6,["interpolate",["linear"],["get","lg"],1,.03,2,.07,3,.16,3.5,.32,4,.52,4.5,.76],9,["*",.45,["interpolate",["linear"],["get","lg"],1,.03,2,.07,3,.16,3.5,.32,4,.52,4.5,.76]],12,0]}},below);
+  map.addLayer({id:"x-mob-ras",type:"raster",source:"x-mobile",layout:{visibility:"none"},paint:{"raster-opacity":mobOp(.7),"raster-fade-duration":0}},below);
   map.addLayer({id:"x-rfi-fill",type:"fill",source:"x-rfi",layout:{visibility:"none"},paint:{"fill-color":P.x.rfi,"fill-antialias":false,"fill-opacity":["step",["get","p"],.16,5,.36,20,.58,50,.8]}},below);
   map.addLayer({id:"x-gnss-fill",type:"fill",source:"x-gnss",layout:{visibility:"none"},paint:{"fill-color":P.x.gnss,"fill-opacity":["step",["get","hi"],.14,1,.3,5,.5,15,.72]}},below);
   map.addLayer({id:"x-gnss-line",type:"line",source:"x-gnss",layout:{visibility:"none"},paint:{"line-color":P.x.gnss,"line-width":.5,"line-opacity":.5}},below);
@@ -1046,7 +1048,7 @@ function xPaint(){
   map.setPaintProperty("x-face-dot","circle-color",["case",["==",["get","ok"],1],X.faceok,X.face]);map.setPaintProperty("x-face-dot","circle-stroke-color",P.halo);
   map.setPaintProperty("x-border-dot","circle-color",["match",["get","k"],[1,2,7],"rgba(0,0,0,0)",X.border]);map.setPaintProperty("x-border-dot","circle-stroke-color",["match",["get","k"],[1,2,7],X.border,P.halo]);
   /* the phone-network layer is white: on the pale Atlas plate it is turned into dark ink */
-  map.setPaintProperty("x-mob-ras","raster-brightness-max",X.mob?1:.12);map.setPaintProperty("x-mob-ras","raster-opacity",X.mob?.7:.78);
+  map.setPaintProperty("x-mob-ras","raster-brightness-max",X.mob?1:.12);map.setPaintProperty("x-mob-ras","raster-opacity",mobOp(X.mob?.7:.78));
   map.setPaintProperty("x-zonew-fill","fill-color",X.zone);map.setPaintProperty("x-zonew-line","line-color",X.zone);map.setPaintProperty("x-zoneo-line","line-color",X.zone);
   map.setPaintProperty("x-rfi-fill","fill-color",X.rfi);map.setPaintProperty("x-gnss-fill","fill-color",X.gnss);map.setPaintProperty("x-gnss-line","line-color",X.gnss);map.setPaintProperty("x-sat-fill","fill-color",X.sat);
   map.setPaintProperty("x-mast-dot","circle-color",X.mast);map.setPaintProperty("x-mast-dot","circle-stroke-color",["case",[">",["get","ra"],0],P.ring,P.halo]);
@@ -1183,9 +1185,9 @@ function drawKey(){
     h+="<div class='psec'>Mapped by others</div>"+xRows("others");
     h+="<p class='hint'>Other groups' maps of the same machinery, each shown in full. A broker with a bold outline told California it sold data to police in the past year.</p>";
     h+="<div class='psec'>Signals and satellites</div>"+xRows("sig");
-    h+="<p class='hint'>How far watching reaches through the air: the masts that place every phone, where phones connect, where radar and jammers crowd the radio spectrum, and how often the sharpest satellites take pictures. Off to begin with; each loads when switched on.</p>";
+    h+="<p class='hint'>How far watching reaches through the air: the masts that place every phone, where phones connect, where radar and jammers crowd the radio spectrum, and how often the sharpest satellites take pictures.</p>";
     h+="<div class='psec'>The wider picture</div>"+xRows("wide");
-    h+="<p class='hint'>Context, off to begin with: drone stories from the news, how heavily each country is policed, border strips where police hold extra powers, and military and ranger posts.</p>";
+    h+="<p class='hint'>Context: drone stories from the news, how heavily each country is policed, border strips where police hold extra powers, and military and ranger posts.</p>";
     h+="<div class='psec'>Find a place, agency, company or technology</div><input id='q' class='inp' type='search' placeholder='Try: drone, Chicago, face recognition, Flock' value='"+esc(S.q)+"'><div id='flist' class='scroll'></div>";
   }
   el.innerHTML=h;
@@ -1275,7 +1277,12 @@ $("toggleWire").addEventListener("click",function(){document.body.classList.togg
 Array.prototype.forEach.call(document.querySelectorAll("#topc"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 $("worldBtn").onclick=function(){map.flyTo({center:[-40,28],zoom:proj==="globe"?1.7:1.2,duration:1200,essential:true})};
 function setProj(p){
-  proj=p;try{map.setProjection({type:p})}catch(e){}
+  proj=p;
+  /* on the flat map the view may be dragged and zoomed past the map's edges (the stars show behind it) */
+  var free=p==="globe"?null:function(c,z){return {center:new maplibregl.LngLat(Math.max(-180,Math.min(180,c.lng)),Math.max(-85,Math.min(85,c.lat))),zoom:Math.max(0,Math.min(16,z))}};
+  map.transformConstrain=free;
+  try{map.setProjection({type:p})}catch(e){}
+  try{map.transform.setConstrainOverride(free)}catch(e){}
   try{map.setMinZoom(p==="globe"?0.25:0)}catch(e){}
   var b=$("flatBtn");b.textContent=p==="globe"?"Flat map":"Globe";b.title=p==="globe"?"Switch to a flat map":"Switch back to the globe";
 }
@@ -1423,7 +1430,7 @@ function methodPanel(){
   h+="<li><b>News marks.</b> Recent news stories about surveillance technology, when the wire is switched onto the map.</li>";
   h+="<li><b>Mapped by others.</b> Three outside datasets shown whole: EFF's border surveillance map, Fight for the Future's face recognition map, and the US state data broker registries.</li>";
   h+="<li><b>Signals and satellites.</b> Radio, phone and radar masts, where phones reach a mobile network, where man-made radio swamps a satellite band reserved for science, where GPS is jammed, and how often the sharpest commercial satellites photograph each area.</li>";
-  h+="<li><b>The wider picture.</b> Background layers, off at first: drone news, police per person by country, border zones where police hold extra powers, military sites and ranger stations.</li></ul>";
+  h+="<li><b>The wider picture.</b> Background layers: drone news, police per person by country, border zones where police hold extra powers, military sites and ranger stations.</li></ul>";
   h+="<h3>The rule for every entry</h3><p>Nothing on the page is estimated or filled in. Every dot is one record from a named dataset and opens to its source. Every statement and figure in Frontline technology, Who Is Behind It and the writeup links to the report, court ruling, research paper or news investigation it comes from. A claim with no traceable source is not included, however widely it is repeated. Where a well-known claim differs from its source, the entry is tagged Claim checked and gives the source's own figures.</p>";
   h+="<h3>Where a dot sits</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, not a device, and name a town, county or state. Such a record is placed, in this order: at the street address the source gives for the agency; at the town the source names; at the county seat when only a county is known, so that a sheriff's record sits in the town the county is run from; at the state capital for statewide records and the national capital for national ones. Federal court districts sit at the city where the court sits. Records that share a spot are fanned out in a spiral so each can be clicked, and every record says which kind of placement it has.</p>";
   h+="<h3>Can police see the feed?</h3><p>Each camera record is marked live, on request or not stated, following the source's own description. Live means the source describes real-time or streaming access, or a platform that links private cameras into a police video wall. On request means police must ask the owner for footage, as with camera registries and Ring's Neighbors app. Records that are not camera feeds, such as purchases and official counts, are marked as such.</p>";
