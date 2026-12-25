@@ -851,7 +851,8 @@ function create(container, opts) {
     if (opts.onApply) opts.onApply(k);
   }
   // Place names on or off, for whichever basemap is showing. The names are faded out, not removed,
-  // so each basemap's own choice of which name layers to show is left alone.
+  // so each basemap's own choice of which name layers to show is left alone. Only text goes: the street-level
+  // place dots (outline-places-dot) are marks, not names, and stay.
   const kept = {};
   function names(on) {
     state.names = on;
@@ -861,7 +862,6 @@ function create(container, opts) {
       if (l.id === "labels") put(l.id, "raster-opacity");
       else if (!/^outline-/.test(l.id)) continue;
       else if (l.type === "symbol") { put(l.id, "text-opacity"); put(l.id, "icon-opacity"); }
-      else if (l.id === "outline-places-dot") { put(l.id, "circle-opacity"); put(l.id, "circle-stroke-opacity"); }
     }
   }
   function attribution() {}
