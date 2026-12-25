@@ -294,7 +294,7 @@ var EXTRA_URLS=["watched_ground_extra.json.gz","https://welcometoyourgalaxy.gith
 var RANGER_URLS=["watched_ground_rangers.json.gz","https://welcometoyourgalaxy.github.io/maps/watched_ground_rangers.json.gz"];
 var MIL_URLS=["watched_ground_military.json.gz","https://welcometoyourgalaxy.github.io/maps/watched_ground_military.json.gz"];
 function U(f){return [f,"https://welcometoyourgalaxy.github.io/maps/"+f]}
-var LAZY_URLS={mast:U("watched_ground_masts.json.gz"),sat:U("watched_ground_satscenes.json.gz")};
+var LAZY_URLS={mast:U("watched_ground_masts.json.gz"),sat:U("watched_ground_satscenes.json.gz"),wires:U("watched_ground_wires.json.gz")};
 var MOBILE_URL=(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+"watched_ground_mobile.webp";
 var OVERPASS=["https://overpass-api.de/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter","https://overpass.private.coffee/api/interpreter"];
 
@@ -319,16 +319,16 @@ var PRECNOTE={point:"Mapped at the device's own published location.",address:"Pl
 /* ---------- palettes: one family per basemap, markers matched to it ---------- */
 var BASEPAL={
  outlines:{ui:["#4f6f8f","#a9c4dc","#0c1012"],card:"rgba(14,18,20,.94)",edge:"#2c3640",halo:"#0a0d10",ring:"#f0ece4",
-  c:{covert:"#d08a9a",registry:"#a98fc9",network:"#7ea3cc",alpr:"#5faaa1",drone:"#a7bd93",bodycam:"#b9b1a4",face:"#b56f93",acoustic:"#8fa07a",procurement:"#8d9aa8",stats:"#aaa6cf",other:"#b9928b",osm:"#9ccbd2",osma:"#5fb7ae"},x:{border:"#c9d3e3",face:"#d39ab3",faceok:"#a9c6a4",broker:"#b9a7d8",ranger:"#bcc79c",mil:"#a2a8b1",zone:"#c98585",pol:["#26303a","#33495a","#43637a","#5a7f96","#7a9db0"],mast:"#c2bcb3",aigs:"#c98f9c",dri:"#9a93c9",sat:"#8fc1b0",drone:"#a7bd93",mob:1}},
+  c:{covert:"#d08a9a",registry:"#a98fc9",network:"#7ea3cc",alpr:"#5faaa1",drone:"#a7bd93",bodycam:"#b9b1a4",face:"#b56f93",acoustic:"#8fa07a",procurement:"#8d9aa8",stats:"#aaa6cf",other:"#b9928b",osm:"#9ccbd2",osma:"#5fb7ae"},x:{border:"#c9d3e3",face:"#d39ab3",faceok:"#a9c6a4",broker:"#b9a7d8",ranger:"#bcc79c",mil:"#a2a8b1",zone:"#c98585",pol:["#26303a","#33495a","#43637a","#5a7f96","#7a9db0"],mast:"#c2bcb3",aigs:"#c98f9c",dri:"#9a93c9",sat:"#8fc1b0",drone:"#a7bd93",mob:1,cable:"#7fb0c4",ix:"#c7a6c9",dc:"#9aa7b8"}},
  satellite:{ui:["#4f7a52","#b3d39a","#0a120c"],card:"rgba(10,18,12,.94)",edge:"#2a3d2c",halo:"#050a06",ring:"#eef3e6",
-  c:{covert:"#e3a3b3",registry:"#bda6dc",network:"#9dbde3",alpr:"#86cfd3",drone:"#d3dfc3",bodycam:"#cfc8bb",face:"#cf8fb0",acoustic:"#bcc8a8",procurement:"#a9b6c3",stats:"#c3c0e3",other:"#d3b0a9",osm:"#b3dbe0",osma:"#7fd0c9"},x:{border:"#dfe6f0",face:"#e6aac4",faceok:"#c3ddb9",broker:"#cdbde6",ranger:"#d6dfb0",mil:"#c4c8cf",zone:"#e29a9a",pol:["#1d2a22","#2c4436","#3d5f4a","#567d62","#7a9c80"],mast:"#d8d2c8",aigs:"#e0a3ae",dri:"#b3abe0",sat:"#a9dcc9",drone:"#d3dfc3",mob:1}},
+  c:{covert:"#e3a3b3",registry:"#bda6dc",network:"#9dbde3",alpr:"#86cfd3",drone:"#d3dfc3",bodycam:"#cfc8bb",face:"#cf8fb0",acoustic:"#bcc8a8",procurement:"#a9b6c3",stats:"#c3c0e3",other:"#d3b0a9",osm:"#b3dbe0",osma:"#7fd0c9"},x:{border:"#dfe6f0",face:"#e6aac4",faceok:"#c3ddb9",broker:"#cdbde6",ranger:"#d6dfb0",mil:"#c4c8cf",zone:"#e29a9a",pol:["#1d2a22","#2c4436","#3d5f4a","#567d62","#7a9c80"],mast:"#d8d2c8",aigs:"#e0a3ae",dri:"#b3abe0",sat:"#a9dcc9",drone:"#d3dfc3",mob:1,cable:"#a8d2e0",ix:"#dcc0e0",dc:"#c0cad6"}},
  night:{ui:["#326c9f","#95c6e4","#06101c"],card:"rgba(8,16,26,.94)",edge:"#1d3147",halo:"#030912",ring:"#e6eef5",
-  c:{covert:"#dc97a8",registry:"#b89fd6",network:"#bccbe6",alpr:"#7fd0c0",drone:"#b3c9a0",bodycam:"#cdbfae",face:"#c27ba0",acoustic:"#9db08a",procurement:"#a3adb8",stats:"#cbc6e8",other:"#c9a199",osm:"#a9d6dc",osma:"#6fc7b8"},x:{border:"#c6d6ea",face:"#d79fb8",faceok:"#a6c9b0",broker:"#b5a8db",ranger:"#b6c7a0",mil:"#9fa9b8",zone:"#cf8c96",pol:["#0f1c2c","#1a3049","#284766","#3a6185","#5480a6"],mast:"#cbc4ba",aigs:"#d69aa6",dri:"#aaa3dc",sat:"#9fd4c4",drone:"#b3c9a0",mob:1}},
+  c:{covert:"#dc97a8",registry:"#b89fd6",network:"#bccbe6",alpr:"#7fd0c0",drone:"#b3c9a0",bodycam:"#cdbfae",face:"#c27ba0",acoustic:"#9db08a",procurement:"#a3adb8",stats:"#cbc6e8",other:"#c9a199",osm:"#a9d6dc",osma:"#6fc7b8"},x:{border:"#c6d6ea",face:"#d79fb8",faceok:"#a6c9b0",broker:"#b5a8db",ranger:"#b6c7a0",mil:"#9fa9b8",zone:"#cf8c96",pol:["#0f1c2c","#1a3049","#284766","#3a6185","#5480a6"],mast:"#cbc4ba",aigs:"#d69aa6",dri:"#aaa3dc",sat:"#9fd4c4",drone:"#b3c9a0",mob:1,cable:"#86bcd6",ix:"#c9aede",dc:"#a4b2c6"}},
  hell:{ui:["#8e3a3e","#e8aaa4","#14080a"],card:"rgba(22,9,11,.94)",edge:"#4a2226",halo:"#0c0405",ring:"#f2dcd6",
-  c:{covert:"#ecccd4",registry:"#b9a6dc",network:"#8fb4dc",alpr:"#6fc0b6",drone:"#b6cca3",bodycam:"#d6d0c6",face:"#d0abd8",acoustic:"#a3b490",procurement:"#a6b3c0",stats:"#bdbbe0",other:"#d3c7bd",osm:"#a6d3da",osma:"#63bdb2"},x:{border:"#d9d2e6",face:"#ecc0cf",faceok:"#bcd0b0",broker:"#c9b8e2",ranger:"#cfd2a8",mil:"#bdb4b4",zone:"#e8a6a6",pol:["#2a1214","#40191c","#5a2427","#763337","#94474b"],mast:"#d9cfc6",aigs:"#e8b0b8",dri:"#c0b6e2",sat:"#b0d0c4",drone:"#b6cca3",mob:1}},
+  c:{covert:"#ecccd4",registry:"#b9a6dc",network:"#8fb4dc",alpr:"#6fc0b6",drone:"#b6cca3",bodycam:"#d6d0c6",face:"#d0abd8",acoustic:"#a3b490",procurement:"#a6b3c0",stats:"#bdbbe0",other:"#d3c7bd",osm:"#a6d3da",osma:"#63bdb2"},x:{border:"#d9d2e6",face:"#ecc0cf",faceok:"#bcd0b0",broker:"#c9b8e2",ranger:"#cfd2a8",mil:"#bdb4b4",zone:"#e8a6a6",pol:["#2a1214","#40191c","#5a2427","#763337","#94474b"],mast:"#d9cfc6",aigs:"#e8b0b8",dri:"#c0b6e2",sat:"#b0d0c4",drone:"#b6cca3",mob:1,cable:"#a9c7d6",ix:"#dcbfe0",dc:"#c4bcc6"}},
  /* Atlas: the boxes are dark like every other basemap; the marks stay dark ink with a white edge because the painted plate under them is pale */
  atlas:{ui:["#5a7358","#bccfb0","#0d130e"],card:"rgba(13,19,14,.94)",edge:"#2c3b2e",ink:true,mk:"#2f5236",halo:"#ffffff",ring:"#1a2616",
-  c:{covert:"#9a3f5a",registry:"#5f4690",network:"#2f5f8f",alpr:"#1f6f68",drone:"#4f6b3a",bodycam:"#6b6257",face:"#7a2f5c",acoustic:"#5d6b3f",procurement:"#4a5663",stats:"#4f4a86",other:"#7a4f47",osm:"#2b6a78",osma:"#17574f"},x:{border:"#3a4d6b",face:"#6c2948",faceok:"#3e6a49",broker:"#563f7c",ranger:"#4d5a2a",mil:"#33373e",zone:"#8a3b3b",pol:["#d3d0bd","#a9b5a8","#7f9a93","#567a7a","#355a60"],mast:"#4b4540",aigs:"#8a3647",dri:"#4a3f86",sat:"#1f5e52",drone:"#4f6b3a",mob:0}}
+  c:{covert:"#9a3f5a",registry:"#5f4690",network:"#2f5f8f",alpr:"#1f6f68",drone:"#4f6b3a",bodycam:"#6b6257",face:"#7a2f5c",acoustic:"#5d6b3f",procurement:"#4a5663",stats:"#4f4a86",other:"#7a4f47",osm:"#2b6a78",osma:"#17574f"},x:{border:"#3a4d6b",face:"#6c2948",faceok:"#3e6a49",broker:"#563f7c",ranger:"#4d5a2a",mil:"#33373e",zone:"#8a3b3b",pol:["#d3d0bd","#a9b5a8","#7f9a93","#567a7a","#355a60"],mast:"#4b4540",aigs:"#8a3647",dri:"#4a3f86",sat:"#1f5e52",drone:"#4f6b3a",mob:0,cable:"#2a5b74",ix:"#6a3f7c",dc:"#3d4756"}}
 };
 var P=BASEPAL.atlas;
 
@@ -348,7 +348,7 @@ function srcList(ids){return "<ul class='srcs'>"+ids.map(function(id){var s=C.so
 var L_=0,NAME=1,PLACE=2,CTRY=3,LAT=4,LON=5,PREC=6,ACC=7,CAMS=8,METRIC=9,VAL=10,YEAR=11,SUM=12,STITLE=13,SURL=14,URL2=15,DS=16,TECH=17;
 var REC=[],POS=[],COUNT={},ACOUNT={};
 var S={layers:{},access:{},front:true,ent:true,sw:true,swf:true,osm:true,wire:false,q:"",hits:null,
-  x:{border:true,face:true,broker:true,police:true,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:true,drone:false,aigs:false,dri:false,ccops:true}};
+  x:{border:true,face:true,broker:true,police:false,zone:true,mil:true,ranger:true,mast:true,mobile:true,sat:true,drone:false,aigs:false,dri:false,ccops:true,cable:true,ix:true,dc:false}};
 LAYERS.forEach(function(l){S.layers[l[0]]=true});ACCESS.forEach(function(a){S.access[a[0]]=true});
 
 function unpack(id){
@@ -432,7 +432,7 @@ function frontGeo(){
 /* ---------- map ---------- */
 var map=null,ready=false,proj="globe";
 var PLATE_URLS="watched-ground-atlas-plate.webp";
-var BM=CulpritsBasemaps.create("map",{initial:"night",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
+var BM=CulpritsBasemaps.create("map",{initial:"satellite",projection:"globe",plate:(location.protocol==="file:"?"https://welcometoyourgalaxy.github.io/maps/":"")+PLATE_URLS+"?v=1",center:[-40,28],zoom:1.7,
   onApply:function(k){
     P=BASEPAL[k]||BASEPAL.outlines;
     var rs=document.documentElement.style;
@@ -462,7 +462,12 @@ function paint(){
   if(map.getLayer("hl-ring"))map.setPaintProperty("hl-ring","circle-stroke-color",P.ring||P.halo);
   setDiamond();wirePaint();xPaint();
 }
+function cloudPaint(){
+  if(CAMC)CAMC.paint([P.c.osm,P.c.osma,P.c.osm,P.c.osm],P.halo,S.wire?.18:.86);
+  if(MASTC)MASTC.paint([P.x.mast,P.x.mast,P.ring,P.x.mast],P.halo,S.wire?.16:.72);
+}
 function wirePaint(){
+  cloudPaint();
   if(!map.getLayer("wire-dot"))return;
   var dim=S.wire?.22:1;
   map.setPaintProperty("rec-dot","circle-opacity",S.wire?.2:["interpolate",["linear"],["zoom"],0,.78,8,.92]);
@@ -503,13 +508,14 @@ function boot(){
       "circle-color":colorExpr(),"circle-opacity":["interpolate",["linear"],["zoom"],0,.78,8,.92],
       "circle-stroke-width":["interpolate",["linear"],["zoom"],0,0,5,.4,10,.9],"circle-stroke-color":P.halo,"circle-stroke-opacity":.7}});
     map.addSource("wg-snap",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-    /* zoomed out, one mark stands for the OpenStreetMap cameras around it (see snapDraw); its size follows how many */
+    /* up to zoom 11.5 every OpenStreetMap camera is drawn by the osm-cloud layer (see makeCloud); this layer holds the same cameras as ordinary dots from there on */
     map.addLayer({id:"osm-snap",type:"circle",source:"wg-snap",layout:{visibility:"none"},paint:{
       "circle-radius":["get","r"],"circle-color":["case",["==",["get","t"],1],P.c.osma,P.c.osm],"circle-opacity":.86,
       "circle-stroke-width":["interpolate",["linear"],["zoom"],0,.8,8,1],"circle-stroke-color":P.halo,"circle-stroke-opacity":.9}});
     map.addLayer({id:"osm-dot",type:"circle",source:"wg-osm",minzoom:11.5,layout:{visibility:"none"},paint:{
       "circle-radius":["interpolate",["linear"],["zoom"],10,2.6,14,4.4,16,6],"circle-color":P.c.osm,"circle-opacity":.95,"circle-stroke-width":1,"circle-stroke-color":P.halo}});
     map.moveLayer("osm-snap","rec-dot");map.moveLayer("osm-dot","rec-dot");
+    CAMC=makeCloud("osm-cloud");map.addLayer(CAMC,"osm-snap");
     map.addLayer({id:"front-halo",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,7,6,10],"circle-color":P.halo,"circle-opacity":.45}});
     map.addLayer({id:"front-ring",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,6,6,9],"circle-color":"rgba(0,0,0,0)","circle-stroke-width":1.4,"circle-stroke-color":P.ring}});
     map.addLayer({id:"front-dot",type:"circle",source:"wg-front",paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,2.2,6,3.2],"circle-color":P.ring}});
@@ -540,10 +546,12 @@ var tt=$("ttip");
 function tip(e,html){tt.innerHTML=html;tt.style.display="block";var x=e.originalEvent.clientX+14,y=e.originalEvent.clientY+12;tt.style.left=Math.min(innerWidth-310,x)+"px";tt.style.top=Math.min(innerHeight-70,y)+"px"}
 function hook(){
   map.on("mousemove",function(e){
-    var fs=map.queryRenderedFeatures(e.point,{layers:["wire-dot","ent-mark","front-ring","front-halo","sw-mark","swf-mark"].concat(XLAYERS,["rec-dot","osm-dot","osm-snap","x-mast-dot","x-zonew-fill","x-zone-fill","x-sat-fill","x-aigs-fill","x-dri-fill","x-pol-fill"]).filter(function(id){return map.getLayer(id)})});
+    var fs=map.queryRenderedFeatures(e.point,{layers:["wire-dot","ent-mark","front-ring","front-halo","sw-mark","swf-mark"].concat(XLAYERS,["rec-dot","osm-dot","osm-snap","x-mast-dot","x-cable-hit","x-zonew-fill","x-zone-fill","x-sat-fill","x-aigs-fill","x-dri-fill","x-pol-fill"]).filter(function(id){return map.getLayer(id)})});
+    if(!fs.length||/-fill$|-hit$/.test(fs[0].layer.id)){var cp=cloudPick(e.point);if(cp){map.getCanvas().style.cursor="pointer";tip(e,cloudTip(cp));return}}
     if(!fs.length){tt.style.display="none";map.getCanvas().style.cursor="";return}
     var f=fs[0];
     if(f.layer.id==="x-mast-dot"){map.getCanvas().style.cursor="pointer";tip(e,mastTip(f.properties));return}
+    if(f.layer.id==="x-cable-hit"&&XL.wires){var cb=XL.wires.cables[f.properties.i];map.getCanvas().style.cursor="pointer";tip(e,"<small>Undersea cable"+(cb[5]?", planned":"")+" · TeleGeography</small>"+esc(cb[1])+(cb[2]?"<small>"+esc(cb[2].length>90?cb[2].slice(0,88)+"…":cb[2])+"</small>":""));return}
     if(f.layer.id==="x-zonew-fill"&&XD){var zw=XD.zones[f.properties.wi];tip(e,"<small>Border zone · "+esc(zw.kind==="law"?zw.country:"mapped on OpenStreetMap")+"</small>"+esc(zw.label||"Border zone"));return}
     if(f.layer.id==="x-aigs-fill"&&XD&&XD.aigs){var ag=XD.aigs.aigs[f.properties.iso];if(ag){map.getCanvas().style.cursor="pointer";tip(e,"<small>AI surveillance · Carnegie index, 2022</small>"+esc(ag[0])+"<small>"+f.properties.n+" of 4 kinds documented</small>");return}}
     if(f.layer.id==="x-dri-fill"&&XD&&XD.aigs){var dg=XD.aigs.dri[f.properties.iso];if(dg){map.getCanvas().style.cursor="pointer";tip(e,"<small>Digital repression index, 2021</small>"+esc(dg[0])+": "+sgn(dg[6]));return}}
@@ -582,8 +590,10 @@ function hook(){
     fs.forEach(function(f){var i=f.properties.i;if(!seen[i]){seen[i]=1;ids.push(i)}});
     if(!ids.length&&os.length){showOsm(os[0].properties);return}
     if(ids.length===1)showRec(ids[0]);else if(ids.length>1)showMany(ids);
-    else{var sp=map.queryRenderedFeatures(box,{layers:["osm-snap"]});if(sp.length){map.flyTo({center:sp[0].geometry.coordinates,zoom:Math.min(16,map.getZoom()+(sp[0].properties.n>1?2:4)),duration:900});return}
+    else{var cp=cloudPick(e.point);if(cp){map.flyTo({center:e.lngLat,zoom:Math.min(cp.n>1?12.6:14,map.getZoom()+(cp.n>40?3:4)),duration:900});return}
+      var sp=map.queryRenderedFeatures(box,{layers:["osm-snap"]});if(sp.length){map.flyTo({center:sp[0].geometry.coordinates,zoom:Math.min(16,map.getZoom()+(sp[0].properties.n>1?2:4)),duration:900});return}
       var mf=S.x.mast?map.queryRenderedFeatures(box,{layers:["x-mast-dot"]}):[];if(mf.length){var mp=mf[0].properties;if(mp.n>1)map.flyTo({center:mf[0].geometry.coordinates,zoom:Math.min(17,map.getZoom()+2),duration:900});else mastOpen(mp,mf[0].geometry.coordinates);return}
+      var cbf=S.x.cable&&XL.wires?map.queryRenderedFeatures(box,{layers:["x-cable-hit"]}):[];if(cbf.length){cableOpen(cbf[0].properties.i);return}
       var zw=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zonew-fill"]}):[];if(zw.length){zoneOpen(zw[0].properties.wi);return}
       var zf=S.x.zone?map.queryRenderedFeatures(e.point,{layers:["x-zone-fill"]}):[];if(zf.length){zoneOpen();return}
       var af=(S.x.aigs||S.x.dri)?map.queryRenderedFeatures(e.point,{layers:["x-aigs-fill","x-dri-fill"]}):[];if(af.length){ctryOpen(af[0].properties.iso);return}
@@ -783,18 +793,29 @@ function snapLoad(){
   if(SNAP||snapBusy)return;snapBusy=true;osmSay("Loading the worldwide snapshot…");
   (function attempt(n){
     fetch(SNAP_URLS[n]).then(function(r){if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()}).then(function(j){
-      SNAP=j;SNAPI=Int32Array.from(j.pts||[]);snapBusy=false;coverSay();snapDraw();osmLoad();drawKey();drawLeg();
+      SNAP=j;SNAPI=Int32Array.from(j.pts||[]);if(CAMC&&SNAPI.length){CAMC.set(SNAPI);cloudPaint()}snapBusy=false;coverSay();snapDraw();osmLoad();drawKey();drawLeg();
     }).catch(function(){if(n+1<SNAP_URLS.length)attempt(n+1);else{snapBusy=false;SNAP={pts:[],count:0};osmLoad()}});
   })(0);
 }
-/* The snapshot holds every camera OpenStreetMap has (hundreds of thousands), far too many to draw one by one from a distance.
-   So the view is cut into squares about 13 pixels across and each square that holds cameras gets one mark, placed at the middle
-   of its own cameras and sized by how many there are. Only the squares in view are worked out, each time the map stops or
-   crosses a half zoom level, so the cost does not grow with the size of the snapshot. Zooming in splits the marks apart. */
+/* The snapshot holds every camera OpenStreetMap has (hundreds of thousands). Up to zoom 11.5 the osm-cloud layer draws every one
+   of them (see makeCloud). From there on this function lists the cameras in view as ordinary dots, one each, unless the live
+   street-level layer has answered. Only if the graphics card cannot run the cloud does it fall back to the old way: one mark
+   per small square of the view, sized by how many cameras the square holds. */
+function inView(Q,z,kindsN){
+  var b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth(),pad=(e-w)*.06;w-=pad;e+=pad;s-=pad;n+=pad;
+  var W=w*1e4,E=e*1e4,So=s*1e4,No=n*1e4,f=[],x,y,r=+cloudRad(z).toFixed(2);
+  for(var i=0;i<Q.length;i+=3){y=Q[i+1];if(y<So||y>No)continue;x=Q[i];if(x<W||x>E)continue;f.push([x/1e4,y/1e4,Q[i+2]]);if(f.length>=60000)break}
+  return {f:f,r:r,key:[w,e,s,n].map(function(v){return v.toFixed(3)}).join()+"|"+r};
+}
 function snapDraw(){
   if(!ready||!map.getSource("wg-snap"))return;
   var src=map.getSource("wg-snap"),z=map.getZoom();
+  if(CAMC){CAMC.show(!!S.osm&&!!SNAPI&&SNAPI.length>0)}
   if(!S.osm||!SNAPI||!SNAPI.length||(z>=11.5&&liveOK)){if(snapKey!=="off"){snapKey="off";src.setData({type:"FeatureCollection",features:[]})}return}
+  if(CAMC&&CAMC.usable()){
+    if(z<CLOUD_Z){if(snapKey!=="cloud"){snapKey="cloud";src.setData({type:"FeatureCollection",features:[]})}return}
+    var v=inView(SNAPI,z);if(v.key===snapKey)return;snapKey=v.key;
+    src.setData({type:"FeatureCollection",features:v.f.map(function(q){return {type:"Feature",properties:{n:1,a:q[2]===1?1:0,t:q[2]===1?1:0,r:v.r},geometry:{type:"Point",coordinates:[q[0],q[1]]}}})});return}
   var zs=Math.min(16,Math.floor(z*2)/2),px=z<5?15:z<9?12:9,cell=360*px/(512*Math.pow(2,zs)),b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
   var all=z<3||!(e>w)||e-w>=340,wrap=false,pad=cell*2;
   if(!all){w-=pad;e+=pad;s-=pad;n+=pad;if(w<-180){w+=360;wrap=true}if(e>180){e-=360;wrap=true}}
@@ -815,7 +836,7 @@ function osmLoad(){
   if(!S.osm||!ready)return;
   if(!SNAP){snapLoad();return}
   var z=map.getZoom();
-  if(z<11.5){osmSay(SNAP.count?fmt(SNAP.count)+" cameras worldwide, "+fmt(SNAP.alpr)+" of them plate readers, as mapped on "+(SNAP.updated||"").slice(0,10)+". From a distance one mark stands for the cameras around it; the marks split as you zoom in, and at street level each camera is fetched live with its details.":"On. At street level the cameras mapped there are fetched live. The worldwide set for zoomed-out views is not available yet.");return}
+  if(z<11.5){osmSay(SNAP.count?fmt(SNAP.count)+" cameras worldwide, "+fmt(SNAP.alpr)+" of them plate readers, as mapped on "+(SNAP.updated||"").slice(0,10)+". Every one is drawn, at every zoom; at street level each camera is fetched live with its details.":"On. At street level the cameras mapped there are fetched live. The worldwide set for zoomed-out views is not available yet.");return}
   var b=map.getBounds(),bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(function(v){return v.toFixed(4)}).join(",");
   if(bb===osmKey)return;osmKey=bb;
   if(osmCtl)osmCtl.abort();osmCtl=new AbortController();
@@ -844,6 +865,9 @@ var XDEF=[
  ["mast","sig","Radio, phone and radar masts (OpenStreetMap)"],
  ["mobile","sig","Where phones connect to a mobile network (Ookla speed tests)"],
  ["sat","sig","How often the sharpest satellites sold to the US government photographed each area"],
+ ["cable","net","Undersea internet cables and where they come ashore (TeleGeography)"],
+ ["ix","net","Internet exchanges, where networks hand traffic to each other (PeeringDB)"],
+ ["dc","net","Data centres where networks interconnect (PeeringDB)"],
  ["drone","wide","Drone news from the last 45 days, placed by headline (Live Wire)"],
  ["aigs","wide","Countries where AI surveillance is documented, and whose technology (Carnegie index, 2022)"],
  ["dri","wide","Digital repression score, by country (Feldstein and V-Dem, 2021)"],
@@ -862,6 +886,9 @@ function xN(k){
   if(k==="zone"||k==="mobile")return 0;
   if(k==="mast")return XL.mast?XL.mast.count:622915;
   if(k==="sat")return XL.sat?XL.sat.cells.length/4:0;
+  if(k==="cable")return XL.wires?XL.wires.cables.length:716;
+  if(k==="ix")return XL.wires?XL.wires.ix.length:1334;
+  if(k==="dc")return XL.wires?XL.wires.fac.length:5913;
   if(k==="drone")return WIRE&&WIRE.drones?WIRE.drones.filter(function(x){return x.ll}).length:0;
   return (XD[k==="face"?"facerec":k==="broker"?"brokers":k==="ranger"?"rangers":k]||{rows:[]}).rows.length;
 }
@@ -898,8 +925,88 @@ function milLoad(){
   gunzipJson(MIL_URLS).then(function(j){XMIL=j;milBusy=false;map.getSource("x-mil").setData(ptGeo(XMIL.rows,function(r,i){return {i:i,k:r[2],c:r[8]}}));drawKey();drawLeg()})
   .catch(function(){milBusy=false;drawKey()});
 }
+
+/* ---------- every point, at every zoom ----------
+   The street cameras and the masts are each more than half a million points. Earlier versions stood one mark in for the points
+   around it, which read as a grid. Here every point is drawn as itself: the positions are handed to the graphics card once, and
+   it redraws all of them in a single pass each frame, so panning and zooming cost the same whether the view holds ten points
+   or all of them. Above zoom 11.5 a view holds few enough points for ordinary map dots, which can be clicked one by one. */
+var CLOUD_Z=11.5,CAMC=null,MASTC=null;
+function cloudRad(z){var s=[[0,.75],[3,.95],[6,1.35],[9,2],[10,2.3],[12,3.2],[14,4.4],[17,6.5]];if(z<=0)return s[0][1];for(var i=1;i<s.length;i++)if(z<=s[i][0]){var a=s[i-1],b=s[i];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 6.5}
+function rgb01(h){h=String(h||"#ffffff");var n=parseInt(h.slice(1),16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+function makeCloud(id){
+  return {id:id,type:"custom",renderingMode:"2d",n:0,on:false,alpha:.86,sc:1,cols:[[1,1,1],[1,1,1],[1,1,1],[1,1,1]],halo:[0,0,0],progs:new Map(),failed:false,pos:null,kind:null,dirty:false,
+    onAdd:function(m,gl){this.map=m;this.bp=gl.createBuffer();this.bk=gl.createBuffer();this.dirty=true},
+    usable:function(){return !this.failed&&this.n>0},
+    set:function(Q){
+      var n=Q.length/3,p=new Float32Array(n*2),k=new Uint8Array(n),D=Math.PI/360,la;
+      for(var i=0,j=0;i<Q.length;i+=3,j++){la=Q[i+1]/1e4;if(la>85)la=85;else if(la<-85)la=-85;
+        p[2*j]=(Q[i]/1e4+180)/360;p[2*j+1]=.5-Math.log(Math.tan(Math.PI/4+la*D))/(2*Math.PI);k[j]=Q[i+2]}
+      this.pos=p;this.kind=k;this.n=n;this.dirty=true;if(this.map)this.map.triggerRepaint()},
+    show:function(on){if(this.on!==on){this.on=on;if(this.map)this.map.triggerRepaint()}},
+    paint:function(cols,halo,alpha){this.cols=cols.map(rgb01);this.halo=rgb01(halo);if(alpha!=null)this.alpha=alpha;if(this.map)this.map.triggerRepaint()},
+    program:function(gl,sd){
+      if(this.progs.has(sd.variantName))return this.progs.get(sd.variantName);
+      function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+      var p=gl.createProgram();
+      gl.attachShader(p,sh(gl.VERTEX_SHADER,"#version 300 es\n"+sd.vertexShaderPrelude+"\n"+sd.define+"\nin vec2 a_pos;\nin float a_kind;\nuniform float u_size;\nuniform vec3 u_c0;\nuniform vec3 u_c1;\nuniform vec3 u_c2;\nuniform vec3 u_c3;\nout vec3 v_col;\nvoid main(){gl_Position=projectTile(a_pos);gl_PointSize=u_size;v_col=a_kind<.5?u_c0:a_kind<1.5?u_c1:a_kind<2.5?u_c2:u_c3;}"));
+      gl.attachShader(p,sh(gl.FRAGMENT_SHADER,"#version 300 es\nprecision mediump float;\nin vec3 v_col;\nuniform vec3 u_halo;\nuniform float u_alpha;\nuniform float u_px;\nout vec4 colour;\nvoid main(){float d=length(gl_PointCoord-.5)*2.;float aa=min(1.,2./u_px);float a=(1.-smoothstep(1.-aa,1.,d))*u_alpha;float e=u_px>5.5?smoothstep(.6,.82,d)*.8:0.;colour=vec4(mix(v_col,u_halo,e)*a,a);}"));
+      gl.linkProgram(p);
+      if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+      function u(n){return gl.getUniformLocation(p,n)}
+      var g={p:p,aPos:gl.getAttribLocation(p,"a_pos"),aKind:gl.getAttribLocation(p,"a_kind"),uSize:u("u_size"),uPx:u("u_px"),uC:[u("u_c0"),u("u_c1"),u("u_c2"),u("u_c3")],uHalo:u("u_halo"),uAlpha:u("u_alpha"),
+        uMatrix:u("u_projection_matrix"),uFallback:u("u_projection_fallback_matrix"),uTile:u("u_projection_tile_mercator_coords"),uClip:u("u_projection_clipping_plane"),uTransition:u("u_projection_transition")};
+      this.progs.set(sd.variantName,g);return g},
+    render:function(gl,o){
+      if(this.failed||!this.on||!this.n||!o||!o.shaderData)return;
+      var z=this.map.getZoom(),fade=z<=CLOUD_Z?1:z>=CLOUD_Z+.5?0:1-(z-CLOUD_Z)*2;if(fade<=0)return;
+      var g;try{g=this.program(gl,o.shaderData)}catch(e){this.failed=true;console.warn("[points] drawing every point is unavailable:",e.message||e);snapKey="";mastKey="";setTimeout(function(){snapDraw();mastDraw()},0);return}
+      if(gl.bindVertexArray)gl.bindVertexArray(null);
+      gl.disable(gl.DEPTH_TEST);gl.disable(gl.STENCIL_TEST);gl.disable(gl.CULL_FACE);
+      gl.useProgram(g.p);
+      var d=o.defaultProjectionData;
+      if(g.uMatrix)gl.uniformMatrix4fv(g.uMatrix,false,d.mainMatrix);
+      if(g.uFallback)gl.uniformMatrix4fv(g.uFallback,false,d.fallbackMatrix);
+      if(g.uTile)gl.uniform4f(g.uTile,d.tileMercatorCoords[0],d.tileMercatorCoords[1],d.tileMercatorCoords[2],d.tileMercatorCoords[3]);
+      if(g.uClip)gl.uniform4f(g.uClip,d.clippingPlane[0],d.clippingPlane[1],d.clippingPlane[2],d.clippingPlane[3]);
+      if(g.uTransition)gl.uniform1f(g.uTransition,d.projectionTransition);
+      var px=Math.max(1.3,cloudRad(z)*2*this.sc*(window.devicePixelRatio||1));gl.uniform1f(g.uSize,px);gl.uniform1f(g.uPx,px);
+      for(var i=0;i<4;i++)gl.uniform3f(g.uC[i],this.cols[i][0],this.cols[i][1],this.cols[i][2]);
+      gl.uniform3f(g.uHalo,this.halo[0],this.halo[1],this.halo[2]);gl.uniform1f(g.uAlpha,this.alpha*fade);
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.bp);if(this.dirty)gl.bufferData(gl.ARRAY_BUFFER,this.pos,gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(g.aPos);gl.vertexAttribPointer(g.aPos,2,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.bk);if(this.dirty)gl.bufferData(gl.ARRAY_BUFFER,this.kind,gl.STATIC_DRAW);
+      if(g.aKind>=0){gl.enableVertexAttribArray(g.aKind);gl.vertexAttribPointer(g.aKind,1,gl.UNSIGNED_BYTE,false,0,0)}
+      this.dirty=false;
+      gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.drawArrays(gl.POINTS,0,this.n);
+      if(g.aKind>=0)gl.disableVertexAttribArray(g.aKind);
+    }};
+}
+/* what lies under the pointer while every point is drawn by the graphics card: a count by kind within a few pixels */
+function cloudNear(Q,pt,r,kinds){
+  var a=map.unproject([pt.x-r,pt.y+r]),b=map.unproject([pt.x+r,pt.y-r]);
+  var w=Math.min(a.lng,b.lng),e=Math.max(a.lng,b.lng),s=Math.min(a.lat,b.lat),n=Math.max(a.lat,b.lat);
+  if(!(e-w<8)||!(n-s<8))return null;
+  var W=w*1e4,E=e*1e4,So=s*1e4,No=n*1e4,c=[0,0,0,0],t=0,x,y;
+  for(var i=0;i<Q.length;i+=3){y=Q[i+1];if(y<So||y>No)continue;x=Q[i];if(x<W||x>E)continue;c[Q[i+2]]++;t++}
+  return t?{n:t,c:c}:null;
+}
+var cloudLast={t:0,x:-9,y:-9,v:null};
+function cloudPick(pt){
+  var z=map.getZoom();if(z>=CLOUD_Z+.25)return null;
+  var now=Date.now();if(now-cloudLast.t<45&&Math.abs(pt.x-cloudLast.x)<2&&Math.abs(pt.y-cloudLast.y)<2)return cloudLast.v;
+  var r=Math.max(3,cloudRad(z)+2),v=null,h;
+  if(S.osm&&SNAPI&&CAMC&&CAMC.usable()){h=cloudNear(SNAPI,pt,r);if(h)v={k:"cam",n:h.n,c:h.c}}
+  if(!v&&S.x.mast&&MASTI&&MASTC&&MASTC.usable()){h=cloudNear(MASTI,pt,r);if(h)v={k:"mast",n:h.n,c:h.c}}
+  cloudLast={t:now,x:pt.x,y:pt.y,v:v};return v;
+}
+function cloudTip(v){
+  if(v.k==="cam")return "<small>Mapped on OpenStreetMap</small>"+(v.n>1?fmt(v.n)+" cameras under the pointer"+(v.c[1]?", "+fmt(v.c[1])+" of them plate readers":""):(v.c[1]?"Licence-plate reader":"Surveillance camera"))+"<small>click to zoom in to street level, where each one opens</small>";
+  return mastTip({n:v.n,ph:v.c[0],br:v.c[1],ra:v.c[2],un:v.c[3],cloud:1});
+}
 /* ---------- signals and satellites: loaded only when switched on ---------- */
-var XL={mast:null,sat:null},XLB={},MASTI=null,mastKey="",DRONE_PTS=[],DRONE_N=0;
+var XL={mast:null,sat:null,wires:null},XLB={},WIREK={cable:1,ix:1,dc:1},MASTI=null,mastKey="",DRONE_PTS=[],DRONE_N=0;
 function lazyLoad(k){
   if(XL[k]||XLB[k])return;XLB[k]=1;drawKey();
   gunzipJson(LAZY_URLS[k]).then(function(j){XL[k]=j;XLB[k]=0;lazyBuild(k);drawKey();drawLeg()}).catch(function(){XLB[k]=0;drawKey()});
@@ -907,14 +1014,27 @@ function lazyLoad(k){
 function boxF(w,s,e,n,props){return {type:"Feature",properties:props,geometry:{type:"Polygon",coordinates:[[[w,s],[e,s],[e,n],[w,n],[w,s]]]}}}
 function lazyBuild(k){
   var j=XL[k],f=[],i;
-  if(k==="mast"){MASTI=Int32Array.from(j.pts||[]);mastKey="";mastDraw();return}
+  if(k==="mast"){MASTI=Int32Array.from(j.pts||[]);if(MASTC&&MASTI.length){MASTC.set(MASTI);cloudPaint()}mastKey="";mastDraw();return}
+  if(k==="wires"){
+    var cf=[];j.cables.forEach(function(c,ci){if(c[8]&&c[8].length)cf.push({type:"Feature",properties:{i:ci,pl:c[5]},geometry:{type:"MultiLineString",coordinates:c[8]}})});
+    map.getSource("x-cable").setData({type:"FeatureCollection",features:cf});
+    map.getSource("x-land").setData(ptGeo(j.landings,function(r,i){return {i:i}}));
+    function pts(rows,fn){var o=[];rows.forEach(function(r,i){if(r[0]!=null&&r[1]!=null)o.push({type:"Feature",properties:fn(r,i),geometry:{type:"Point",coordinates:[r[0],r[1]]}})});return {type:"FeatureCollection",features:o}}
+    map.getSource("x-ix").setData(pts(j.ix,function(r,i){return {i:i,n:r[5],tw:r[8]===2?1:0}}));
+    map.getSource("x-dc").setData(pts(j.fac,function(r,i){return {i:i,n:r[5]}}));
+    return}
   if(k==="sat"){var d=j.cells,st=j.step;for(i=0;i<d.length;i+=4)f.push(boxF(d[i],d[i+1],d[i]+st,d[i+1]+st,{i:i/4,n:d[i+2],lg:Math.log(d[i+2])/Math.LN10}));map.getSource("x-sat").setData({type:"FeatureCollection",features:f});return}
 }
-/* masts: the same grouping as the zoomed-out street cameras (see snapDraw), with a count for each kind */
+/* masts: drawn the same way as the street cameras (see makeCloud and snapDraw): every one up to zoom 11.5, then the ones in view as ordinary dots */
 function mastDraw(){
   if(!ready||!map.getSource("x-mast"))return;
   var src=map.getSource("x-mast"),z=map.getZoom();
+  if(MASTC)MASTC.show(!!S.x.mast&&!!MASTI&&MASTI.length>0);
   if(!S.x.mast||!MASTI||!MASTI.length){if(mastKey!=="off"){mastKey="off";src.setData({type:"FeatureCollection",features:[]})}return}
+  if(MASTC&&MASTC.usable()){
+    if(z<CLOUD_Z){if(mastKey!=="cloud"){mastKey="cloud";src.setData({type:"FeatureCollection",features:[]})}return}
+    var v=inView(MASTI,z);if(v.key===mastKey)return;mastKey=v.key;
+    src.setData({type:"FeatureCollection",features:v.f.map(function(q){var k=q[2];return {type:"Feature",properties:{n:1,ph:k===0?1:0,br:k===1?1:0,ra:k===2?1:0,un:k===3?1:0,r:v.r},geometry:{type:"Point",coordinates:[q[0],q[1]]}}})});return}
   var zs=Math.min(17,Math.floor(z*2)/2),px=z<5?15:z<9?12:z<13?9:6,cell=360*px/(512*Math.pow(2,zs)),b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
   var all=z<3||!(e>w)||e-w>=340,wrap=false,pad=cell*2;
   if(!all){w-=pad;e+=pad;s-=pad;n+=pad;if(w<-180){w+=360;wrap=true}if(e>180){e-=360;wrap=true}}
@@ -933,9 +1053,9 @@ function mastDraw(){
 }
 var MKIND=["Phone mast","Radio or television mast","Radar","Mast (what it carries is not recorded)"];
 function mastTip(p){
-  if(p.n===1)return "<small>OpenStreetMap</small>"+MKIND[p.ph?0:p.br?1:p.ra?2:3]+"<small>click for the OpenStreetMap record</small>";
+  if(p.n===1)return "<small>OpenStreetMap</small>"+MKIND[p.ph?0:p.br?1:p.ra?2:3]+"<small>"+(p.cloud?"click to zoom in":"click for the OpenStreetMap record")+"</small>";
   var parts=[];if(p.ph)parts.push(fmt(p.ph)+" phone");if(p.br)parts.push(fmt(p.br)+" radio or TV");if(p.ra)parts.push(fmt(p.ra)+" radar");if(p.un)parts.push(fmt(p.un)+" not specified");
-  return "<small>Mapped on OpenStreetMap</small>"+fmt(p.n)+" masts around here<small>"+parts.join(" · ")+"; click to zoom in</small>";
+  return "<small>Mapped on OpenStreetMap</small>"+fmt(p.n)+(p.cloud?" masts under the pointer<small>":" masts around here<small>")+parts.join(" · ")+"; click to zoom in</small>";
 }
 function mastOpen(p,ll){
   var kind=MKIND[p.ph?0:p.br?1:p.ra?2:3],la=ll[1].toFixed(5),lo=ll[0].toFixed(5);
@@ -992,7 +1112,7 @@ function xAddLayers(){
   var E={type:"FeatureCollection",features:[]};
   ["x-border","x-face","x-broker","x-ccops","x-ranger","x-mil","x-pol"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-zone",{type:"geojson",data:E});
-  ["x-zonew","x-ctry","x-sat","x-mast","x-drone"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
+  ["x-zonew","x-ctry","x-sat","x-mast","x-drone","x-cable","x-land","x-ix","x-dc"].forEach(function(id){map.addSource(id,{type:"geojson",data:E})});
   map.addSource("x-mobile",{type:"image",url:MOBILE_URL,coordinates:[[-180,85.0511287798],[180,85.0511287798],[180,-85.0511287798],[-180,-85.0511287798]]});
   var below="osm-snap";
   map.addLayer({id:"x-pol-fill",type:"fill",source:"x-pol",layout:{visibility:"none"},paint:{"fill-color":polColor(),"fill-opacity":["interpolate",["linear"],["zoom"],8,.62,11,.3,13,.1]}},below);
@@ -1009,8 +1129,17 @@ function xAddLayers(){
   map.addLayer({id:"x-zone-fill",type:"fill",source:"x-zone",layout:{visibility:"none"},paint:{"fill-color":P.x.zone,"fill-opacity":.2}},below);
   map.addLayer({id:"x-zone-line",type:"line",source:"x-zone",layout:{visibility:"none"},paint:{"line-color":P.x.zone,"line-width":1.2,"line-opacity":.85}},below);
   var small=["interpolate",["linear"],["zoom"],0,1.1,4,1.6,8,2.6,12,4.2];
+  /* the physical internet: cables (planned ones dashed), where they land, exchanges (hollow = placed at the town centre) and data centres */
+  map.addLayer({id:"x-cable-line",type:"line",source:"x-cable",filter:["!=",["get","pl"],1],layout:{visibility:"none","line-cap":"round","line-join":"round"},paint:{"line-color":P.x.cable,"line-width":["interpolate",["linear"],["zoom"],0,.7,4,1.1,8,1.8],"line-opacity":.8}},below);
+  map.addLayer({id:"x-cable-plan",type:"line",source:"x-cable",filter:["==",["get","pl"],1],layout:{visibility:"none"},paint:{"line-color":P.x.cable,"line-width":["interpolate",["linear"],["zoom"],0,.7,4,1.1,8,1.8],"line-opacity":.7,"line-dasharray":[2,2.5]}},below);
+  map.addLayer({id:"x-cable-hit",type:"line",source:"x-cable",layout:{visibility:"none"},paint:{"line-color":"#000","line-width":9,"line-opacity":.01}},below);
+  map.addLayer({id:"x-land-dot",type:"circle",source:"x-land",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,1.3,4,2.2,8,3.6,12,5],"circle-color":P.halo,"circle-stroke-width":1.1,"circle-stroke-color":P.x.cable}},below);
+  map.addLayer({id:"x-dc-dot",type:"circle",source:"x-dc",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,1.4,4,2,8,3.2,12,4.8],"circle-color":P.x.dc,"circle-stroke-width":.6,"circle-stroke-color":P.halo,"circle-opacity":.9}},below);
+  map.addLayer({id:"x-ix-dot",type:"circle",source:"x-ix",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,["interpolate",["linear"],["get","n"],0,2,100,3.2,1000,5.5],8,["interpolate",["linear"],["get","n"],0,3.6,100,5.5,1000,9]],
+    "circle-color":["case",["==",["get","tw"],1],"rgba(0,0,0,0)",P.x.ix],"circle-stroke-width":["case",["==",["get","tw"],1],1.3,.8],"circle-stroke-color":["case",["==",["get","tw"],1],P.x.ix,P.halo]}},below);
   map.addLayer({id:"x-mil-dot",type:"circle",source:"x-mil",layout:{visibility:"none"},paint:{"circle-radius":small,"circle-color":["case",["==",["get","c"],1],"rgba(0,0,0,0)",P.x.mil],
     "circle-stroke-width":["interpolate",["linear"],["zoom"],0,["case",["==",["get","c"],1],.9,0],6,["case",["==",["get","c"],1],.9,.4]],"circle-stroke-color":["case",["==",["get","c"],1],P.x.mil,P.halo],"circle-opacity":.85}},below);
+  MASTC=makeCloud("x-mast-cloud");MASTC.sc=.85;map.addLayer(MASTC,below);
   map.addLayer({id:"x-mast-dot",type:"circle",source:"x-mast",layout:{visibility:"none"},paint:{"circle-radius":["get","r"],"circle-color":P.x.mast,"circle-opacity":.82,
     "circle-stroke-width":["case",[">",["get","ra"],0],1.4,.7],"circle-stroke-color":["case",[">",["get","ra"],0],P.ring,P.halo]}},below);
   map.addLayer({id:"x-ranger-dot",type:"circle",source:"x-ranger",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],0,2,6,3,12,5],"circle-color":P.x.ranger,"circle-stroke-width":.8,"circle-stroke-color":P.halo}},below);
@@ -1032,6 +1161,8 @@ function xVis(){
   v("x-mast-dot",S.x.mast);v("x-mob-ras",S.x.mobile);v("x-aigs-fill",S.x.aigs);v("x-dri-fill",S.x.dri);v("x-ctry-line",S.x.aigs||S.x.dri);v("x-sat-fill",S.x.sat);v("x-drone-dot",S.x.drone);v("x-drone-n",S.x.drone);
   if(S.x.mil)milLoad();
   ["mast","sat"].forEach(function(k){if(S.x[k])lazyLoad(k)});
+  if(S.x.cable||S.x.ix||S.x.dc)lazyLoad("wires");
+  v("x-cable-line",S.x.cable);v("x-cable-plan",S.x.cable);v("x-cable-hit",S.x.cable);v("x-land-dot",S.x.cable);v("x-ix-dot",S.x.ix);v("x-dc-dot",S.x.dc);
   mastKey="";mastDraw();if(S.x.drone)dronePlot();
 }
 function xPaint(){
@@ -1052,14 +1183,22 @@ function xPaint(){
   map.setPaintProperty("x-mast-dot","circle-color",X.mast);map.setPaintProperty("x-mast-dot","circle-stroke-color",["case",[">",["get","ra"],0],P.ring,P.halo]);
   map.setPaintProperty("x-drone-dot","circle-color",["case",["==",["get","ed"],1],"rgba(0,0,0,0)",X.drone]);map.setPaintProperty("x-drone-dot","circle-stroke-color",["case",["==",["get","ed"],1],X.drone,P.halo]);
   map.setPaintProperty("x-drone-n","text-color",["case",["==",["get","ed"],1],X.drone,P.halo]);
+  map.setPaintProperty("x-cable-line","line-color",X.cable);map.setPaintProperty("x-cable-plan","line-color",X.cable);
+  map.setPaintProperty("x-land-dot","circle-color",P.halo);map.setPaintProperty("x-land-dot","circle-stroke-color",X.cable);
+  map.setPaintProperty("x-dc-dot","circle-color",X.dc);map.setPaintProperty("x-dc-dot","circle-stroke-color",P.halo);
+  map.setPaintProperty("x-ix-dot","circle-color",["case",["==",["get","tw"],1],"rgba(0,0,0,0)",X.ix]);map.setPaintProperty("x-ix-dot","circle-stroke-color",["case",["==",["get","tw"],1],X.ix,P.halo]);
+  cloudPaint();
 }
-var XLAYERS=["x-drone-dot","x-ccops-dot","x-border-dot","x-face-dot","x-broker-dot","x-ranger-dot","x-mil-dot"];
+var XLAYERS=["x-drone-dot","x-ccops-dot","x-border-dot","x-face-dot","x-broker-dot","x-ix-dot","x-land-dot","x-dc-dot","x-ranger-dot","x-mil-dot"];
 function xTip(f){
   var id=f.layer.id,i=f.properties.i,r;
   if(id==="x-border-dot"){r=XD.border.rows[i];return "<small>EFF border surveillance · "+esc(XD.border.kinds[r[2]])+"</small>"+esc(r[4]||r[3])+(r[6]?"<small>"+esc(r[6])+"</small>":"")}
   if(id==="x-face-dot"){r=XD.facerec.rows[i];return "<small>Face recognition · "+esc(XD.facerec.cats[r[2]])+"</small>"+esc(r[3])+"<small>"+esc(r[4])+"</small>"}
   if(id==="x-broker-dot"){r=XD.brokers.rows[i];return "<small>Data broker · registered in "+esc(regNames(r[11]))+"</small>"+esc(r[3])+"<small>"+esc(r[7]==="United States"?r[6]:r[6]+", "+r[7])+"</small>"}
   if(id==="x-drone-dot")return droneTip(DRONE_PTS[i]);
+  if(id==="x-ix-dot"){r=XL.wires.ix[i];return "<small>Internet exchange · PeeringDB</small>"+esc(r[2])+"<small>"+esc([r[3],r[4]].filter(Boolean).join(", "))+(r[5]?" · "+fmt(r[5])+" networks":"")+"</small>"}
+  if(id==="x-land-dot"){r=XL.wires.landings[i];return "<small>Cable landing point · TeleGeography</small>"+esc(r[2])+"<small>"+r[4].length+(r[4].length===1?" cable":" cables")+" come ashore here</small>"}
+  if(id==="x-dc-dot"){r=XL.wires.fac[i];return "<small>Data centre · PeeringDB</small>"+esc(r[2])+"<small>"+esc([r[3],r[4]].filter(Boolean).join(", "))+(r[5]?" · "+fmt(r[5])+" networks":"")+"</small>"}
   if(id==="x-ccops-dot"){r=XD.ccops.rows[i];return "<small>Surveillance oversight law · ACLU</small>"+esc(r[2])}
   if(id==="x-ranger-dot"){r=XD.rangers.rows[i];return "<small>Ranger station · OpenStreetMap</small>"+esc(r[2]||"No name given")+(r[3]?"<small>"+esc(r[3])+"</small>":"")}
   if(id==="x-mil-dot"){r=XMIL.rows[i];return "<small>Military site · "+esc(XMIL.kinds[r[2]])+"</small>"+esc(r[3]||"No name given")}
@@ -1069,9 +1208,27 @@ var REGSHORT=["California","California (to 2024)","Vermont","Texas","Oregon"];
 function regNames(regs){var seen={},out=[];(regs||[0]).forEach(function(j){var n=REGSHORT[j].replace(" (to 2024)","");if(!seen[n]){seen[n]=1;out.push(n)}});return out.join(", ")}
 function linksHtml(ls){return ls&&ls.length?"<ul class='srcs'>"+ls.map(function(u){u=safeUrl(u);return u?"<li><a href='"+esc(u)+"' target='_blank' rel='noopener'>"+esc(host(u)||u)+"</a></li>":""}).join("")+"</ul>":""}
 function kv(rows){var h="<table class='kv'>";rows.forEach(function(r){if(r[1]!==""&&r[1]!=null)h+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>"});return h+"</table>"}
+var WIRE_WHY="<p>Nearly all traffic between continents runs through undersea cables, and most traffic inside a country passes through a few exchanges and the buildings that house them. That makes these the places where traffic can be copied in bulk. The tapping programs written up in Frontline technology worked from points like these: taps on the cables where they come ashore, and a room inside a phone company building where the traffic was split off and copied.</p>";
+function wireSrc(k){var s=XL.wires.sources[k];return "<a href='"+esc(s[1])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a>"}
+function cableOpen(i){
+  var W=XL.wires,c=W.cables[i];
+  var h="<div class='hp-k'>Undersea cable · TeleGeography</div><h3>"+esc(c[1])+"</h3>"+kv([["Status",c[5]?"Planned":"In service"],["Ready for service",esc(c[3])],["Length",esc(c[6])],["Owners",esc(c[2])],["Comes ashore at",esc(c[7].map(function(j){return W.landings[j][2]}).join("; "))]]);
+  h+=WIRE_WHY+"<ul class='srcs'><li><a href='https://www.submarinecablemap.com/submarine-cable/"+encodeURIComponent(c[0])+"' target='_blank' rel='noopener'>This cable on TeleGeography's Submarine Cable Map</a></li></ul>";
+  h+="<p class='caveat'>From TeleGeography's Submarine Cable Map (CC BY-NC-SA 3.0), copied "+esc((W.updated||"").slice(0,10))+". The line is TeleGeography's drawn route, not the surveyed path on the seabed. Being on this map says nothing about whether a particular cable is tapped.</p>";
+  openDet(h);
+}
 function xOpen(kind,i){
   var h="",r;
-  if(kind==="border"){r=XD.border.rows[i];
+  if(kind==="ix"){r=XL.wires.ix[i];
+    h="<div class='hp-k'>Internet exchange · PeeringDB</div><h3>"+esc(r[2])+"</h3>"+kv([["Where",esc([r[3],r[4]].filter(Boolean).join(", "))],["Networks connected",fmt(r[5])],["Buildings it runs in",fmt(r[6])]]);
+    h+=WIRE_WHY+"<ul class='srcs'><li><a href='https://www.peeringdb.com/ix/"+r[7]+"' target='_blank' rel='noopener'>This exchange on PeeringDB</a></li></ul><p class='caveat'>From PeeringDB, the register network operators keep of where they connect, copied "+esc((XL.wires.updated||"").slice(0,10))+". "+(r[8]===2?"PeeringDB lists no building with coordinates for this exchange, so it is marked at the centre of the town it names (hollow mark). ":"Marked at one of the buildings it runs in. ")+"Being listed says nothing about whether traffic here is intercepted.</p>"}
+  else if(kind==="land"){r=XL.wires.landings[i];
+    h="<div class='hp-k'>Cable landing point · TeleGeography</div><h3>"+esc(r[2])+"</h3>"+kv([["Cables that come ashore here",esc(r[4].map(function(j){return XL.wires.cables[j][1]+(XL.wires.cables[j][5]?" (planned)":"")}).join("; "))]]);
+    h+=WIRE_WHY+"<ul class='srcs'><li><a href='https://www.submarinecablemap.com/landing-point/"+encodeURIComponent(r[3])+"' target='_blank' rel='noopener'>This landing point on TeleGeography's Submarine Cable Map</a></li></ul><p class='caveat'>From TeleGeography's Submarine Cable Map (CC BY-NC-SA 3.0). The mark is the town, not the exact beach or station.</p>"}
+  else if(kind==="dc"){r=XL.wires.fac[i];
+    h="<div class='hp-k'>Data centre · PeeringDB</div><h3>"+esc(r[2])+"</h3>"+kv([["Operator",esc(r[7])],["Where",esc([r[3],r[4]].filter(Boolean).join(", "))],["Networks present",fmt(r[5])],["Exchanges present",fmt(r[6])]]);
+    h+=WIRE_WHY+"<ul class='srcs'><li><a href='https://www.peeringdb.com/fac/"+r[8]+"' target='_blank' rel='noopener'>This building on PeeringDB</a></li></ul><p class='caveat'>From PeeringDB, copied "+esc((XL.wires.updated||"").slice(0,10))+". It lists buildings where networks connect to each other, at the coordinates the operator entered; a company's private data centres are mostly not in it.</p>"}
+  else if(kind==="border"){r=XD.border.rows[i];
     h="<div class='hp-k'>Border surveillance · Electronic Frontier Foundation</div><h3>"+esc(r[4]&&r[4]!=="Unknown"?r[4]:r[3])+"</h3>"+kv([["What",esc(XD.border.kinds[r[2]])],["Type",esc(r[5])],["Vendor or agency",esc(r[6])],["Where",esc(r[7])],["EFF reference",esc(r[3])],["Position",r[1].toFixed(5)+", "+r[0].toFixed(5)]]);
     h+=linksHtml(r[8])+"<p class='caveat'>From EFF's U.S.-Mexico Border Surveillance Data, updated "+esc(XD.border.updated)+", licensed CC BY 3.0. EFF located each item from procurement and environmental documents, satellite and street-level imagery and visits. <a href='https://www.eff.org/document/us-mexico-border-surveillance-data' target='_blank' rel='noopener'>Dataset and map</a>.</p>"}
   else if(kind==="ccops"){r=XD.ccops.rows[i];
@@ -1179,9 +1336,18 @@ function xSearch(q){
   add("face",XD.facerec.rows,[3,4],function(r){return [r[3],"Face recognition · "+XD.facerec.cats[r[2]]]});
   add("ranger",XD.rangers.rows,[2,3,4],function(r){return [r[2]||"Ranger station","Ranger station · "+(r[4]||r[3])]});
   if(XMIL)add("mil",XMIL.rows,[3],function(r){return [r[3],"Military site · "+XMIL.kinds[r[2]]]});
+  if(XL.wires){var W=XL.wires;
+    add("cable",W.cables,[1,2],function(r){return [r[1],"Undersea cable"+(r[2]?" · "+r[2]:"")]});
+    add("ix",W.ix,[2,3],function(r){return [r[2],"Internet exchange · "+[r[3],r[4]].filter(Boolean).join(", ")]});
+    add("land",W.landings,[2],function(r){return [r[2],"Cable landing point"]});
+    add("dc",W.fac,[2,3,7],function(r){return [r[2],"Data centre · "+[r[3],r[4]].filter(Boolean).join(", ")]});}
   return out;
 }
-function xFly(kind,i){var rows=kind==="mil"?XMIL.rows:kind==="drone"?DRONE_PTS.map(function(p){return [p.ll[1],p.ll[0]]}):XD[{border:"border",face:"facerec",broker:"brokers",ranger:"rangers",ccops:"ccops"}[kind]].rows,r=rows[i];if(!S.x[kind]){S.x[kind]=true;xVis();drawKey();drawLeg()}flyMark([r[0],r[1]],12.5)}
+function xFly(kind,i){
+  if(kind==="cable"||kind==="ix"||kind==="land"||kind==="dc"){var W=XL.wires;if(!W)return;var sk=kind==="land"?"cable":kind;if(!S.x[sk]){S.x[sk]=true;xVis();drawKey();drawLeg()}
+    if(kind==="cable"){var ln=W.cables[i][8];if(ln&&ln.length){var seg=ln[0],mid=seg[Math.floor(seg.length/2)];flyMark(mid,5)}return}
+    var rr=(kind==="ix"?W.ix:kind==="dc"?W.fac:W.landings)[i];if(rr[0]!=null)flyMark([rr[0],rr[1]],12.5);return}
+  var rows=kind==="mil"?XMIL.rows:kind==="drone"?DRONE_PTS.map(function(p){return [p.ll[1],p.ll[0]]}):XD[{border:"border",face:"facerec",broker:"brokers",ranger:"rangers",ccops:"ccops"}[kind]].rows,r=rows[i];if(!S.x[kind]){S.x[kind]=true;xVis();drawKey();drawLeg()}flyMark([r[0],r[1]],12.5)}
 
 /* ---------- key ---------- */
 var DIA="<span class='sw dia' style='background:{c}'></span>",DIAH="<span class='sw dia hol' style='border-color:{c}'></span>",DIAS="<span class='sw dia hol sm' style='border-color:{c}'></span>";
@@ -1202,12 +1368,13 @@ function xSw(k){
   if(k==="mobile")return "<span class='sw sq' style='background:radial-gradient(circle,"+(X.mob?"#fff":"#222")+" 1px,transparent 1.5px) 0 0/4px 4px'></span>";
   if(k==="aigs"||k==="dri"||k==="sat")return "<span class='sw sq' style='background:"+X[k]+";opacity:.8'></span>";
   if(k==="ccops")return "<span class='sw' style='background:"+X.faceok+";box-shadow:0 0 0 1.5px "+P.ring+"'></span>";
+  if(k==="cable"||k==="land")return "<span class='sw sq' style='background:"+X.cable+";height:3px;border-radius:2px'></span>";
   if(k==="face")return "<span class='sw' style='background:"+X.face+"'></span><span class='sw' style='background:"+X.faceok+";margin-left:-6px'></span>";
   return "<span class='sw' style='background:"+X[k]+"'></span>";
 }
 function xRows(grp){
   return XDEF.filter(function(d){return d[1]===grp}).map(function(d){var n=xN(d[0]);
-    var busy=(d[0]==="mil"&&!XMIL&&milBusy)||XLB[d[0]];
+    var busy=(d[0]==="mil"&&!XMIL&&milBusy)||XLB[d[0]]||(WIREK[d[0]]&&XLB.wires);
     return "<div class='row"+(S.x[d[0]]?"":" off")+"' data-x='"+d[0]+"'>"+xSw(d[0])+"<span>"+esc(d[2])+"</span><span class='n'>"+(busy?"loading":n?fmt(n):"")+"</span></div>"}).join("");
 }
 function drawKey(){
@@ -1232,6 +1399,8 @@ function drawKey(){
     h+="<p class='hint'>Other groups' maps of the same machinery, each shown in full. A ringed mark is a place whose council must approve police surveillance tools. A broker with a bold outline told California it sold data to police in the past year.</p>";
     h+="<div class='psec'>Signals and satellites</div>"+xRows("sig");
     h+="<p class='hint'>How far watching reaches through the air: the masts that place every phone, where phones connect, and how often the sharpest satellites take pictures.</p>";
+    h+="<div class='psec'>Cables and exchanges</div>"+xRows("net");
+    h+="<p class='hint'>The physical internet: the undersea cables that carry traffic between continents, where they come ashore, the exchanges where networks hand traffic to each other, and the buildings that house them. Bulk tapping programs work from points like these.</p>";
     h+="<div class='psec'>The wider picture</div>"+xRows("wide");
     h+="<p class='hint'>Context: drone stories from the news, which countries are documented using AI surveillance and how far each government goes in policing the internet, how heavily each country is policed, border strips where police hold extra powers, and military and ranger posts.</p>";
     h+="<div class='psec'>Find a place, agency, company or technology</div><input id='q' class='inp' type='search' placeholder='Try: drone, Chicago, face recognition, Flock' value='"+esc(S.q)+"'><div id='flist' class='scroll'></div>";
@@ -1269,7 +1438,7 @@ function drawHits(){
   el.innerHTML=h;bindRows(el);
   Array.prototype.forEach.call(el.querySelectorAll(".fi[data-k]"),function(n){n.onclick=function(){openFront(n.dataset.k)}});
   Array.prototype.forEach.call(el.querySelectorAll(".fi[data-ek]"),function(n){n.onclick=function(){openEnt(n.dataset.ek)}});
-  Array.prototype.forEach.call(el.querySelectorAll(".fi[data-xk]"),function(n){n.onclick=function(){var k=n.dataset.xk,i=+n.dataset.xi;xOpen(k,i);xFly(k,i)}});
+  Array.prototype.forEach.call(el.querySelectorAll(".fi[data-xk]"),function(n){n.onclick=function(){var k=n.dataset.xk,i=+n.dataset.xi;if(k==="cable")cableOpen(i);else xOpen(k,i);xFly(k,i)}});
   bindSw(el);
 }
 function drawLeg(){
@@ -1292,13 +1461,17 @@ function drawLeg(){
   XDEF.forEach(function(d){if(d[1]==="others")h+=lg("data-x='"+d[0]+"'",S.x[d[0]],xSw(d[0]),esc(d[2]))});
   h+="<div class='lghead'>Signals and satellites</div>";
   XDEF.forEach(function(d){if(d[1]==="sig")h+=lg("data-x='"+d[0]+"'",S.x[d[0]],xSw(d[0]),esc(d[2]))});
+  h+="<div class='lghead'>Cables and exchanges</div>";
+  XDEF.forEach(function(d){if(d[1]==="net")h+=lg("data-x='"+d[0]+"'",S.x[d[0]],xSw(d[0]),esc(d[2]))});
   h+="<div class='lghead'>The wider picture</div>";
   XDEF.forEach(function(d){if(d[1]==="wide")h+=lg("data-x='"+d[0]+"'",S.x[d[0]],xSw(d[0]),esc(d[2]))});
   if(S.x.police){var pc=P.x.pol,lab=["under 2","2 to 3","3 to 4","4 to 5","5 or more"];h+="<div class='polkey'>"+pc.map(function(c,i){return "<span><i style='background:"+c+"'></i>"+lab[i]+"</span>"}).join("")+"</div><p class='hint'>Police per 1,000 people, latest year each country reported to the UN. US states and Canadian provinces: officers only, from each country's statistics office. Unshaded land: no figure reported.</p>"}
   if(S.x.border)h+="<p class='hint'>Border surveillance: a hollow ring is a proposed tower or one since removed.</p>";
   if(S.x.face)h+="<p class='hint'>Face recognition: the paler colour marks bans and other limits; the darker marks use, Clearview searches and Ring partnerships.</p>";
   if(S.x.mil)h+="<p class='hint'>Military sites: a hollow mark is a site recorded as closed.</p>";
-  if(S.x.mast)h+="<p class='hint'>Masts: from a distance one mark stands for the masts around it; a ring marks a group with a radar.</p>";
+  if(S.x.cable)h+="<p class='hint'>Cables: a dashed line is a cable that is planned and not yet in service; the small rings are landing points.</p>";
+  if(S.x.ix)h+="<p class='hint'>Exchanges: a bigger mark has more networks connected; a hollow mark is placed at the town, not a building.</p>";
+  if(S.x.mast)h+="<p class='hint'>Masts: every one is drawn, at every zoom; radars are the pale dots.</p>";
   if(S.x.mobile)h+="<p class='hint'>Phone networks: each lit square (about 10 km wide at the equator) had at least one speed test over a mobile network with a GPS fix in July to September 2026; brighter means more devices. China, where the app is little used, looks emptier than it is.</p>";
   if(S.x.aigs)h+="<div class='polkey'>"+AIGSKEY.map(function(o,i){return "<span><i style='background:"+P.x.aigs+";opacity:"+o+"'></i>"+(i+1)+(i===3?" of 4":"")+"</span>"}).join("")+"</div><p class='hint'>AI surveillance: how many of four kinds the index found in use (safe-city platforms, face recognition, smart policing, social media monitoring). Unshaded land is outside the index's 97 countries, which is not a finding that none is used there.</p>";
   if(S.x.dri){var dl=["under −1","−1 to 0","0 to 1","1 to 2","over 2"];h+="<div class='polkey'>"+DRIKEY.map(function(o,i){return "<span><i style='background:"+P.x.dri+";opacity:"+o+"'></i>"+dl[i]+"</span>"}).join("")+"</div><p class='hint'>Digital repression: the index's score for 2021, listed with eight expert ratings from the V-Dem survey (monitoring social media, censoring, filtering, shutdowns, disinformation, arrests). Higher means more.</p>"}
@@ -1390,7 +1563,7 @@ function navBtns(){Array.prototype.forEach.call(document.querySelectorAll(".nbBa
 Array.prototype.forEach.call(document.querySelectorAll(".nbBack"),function(b){b.onclick=function(){navGo(-1)}});
 Array.prototype.forEach.call(document.querySelectorAll(".nbFwd"),function(b){b.onclick=function(){navGo(1)}});
 NAV.info=openInfo;openInfo=navWrap(openInfo);showRec=navWrap(showRec);showMany=navWrap(showMany);openFront=navWrap(openFront);openEnt=navWrap(openEnt);
-openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);satOpen=navWrap(satOpen);navBtns();
+openSw=navWrap(openSw);openSwF=navWrap(openSwF);xOpen=navWrap(xOpen);polOpen=navWrap(polOpen);polSubOpen=navWrap(polSubOpen);zoneOpen=navWrap(zoneOpen);showOsm=navWrap(showOsm);openWirePt=navWrap(openWirePt);openDronePt=navWrap(openDronePt);mastOpen=navWrap(mastOpen);ctryOpen=navWrap(ctryOpen);satOpen=navWrap(satOpen);cableOpen=navWrap(cableOpen);navBtns();
 addEventListener("keydown",function(e){if(e.key==="Escape"){if($("det").classList.contains("open"))$("det").classList.remove("open");else $("info").classList.remove("open")}});
 Array.prototype.forEach.call(document.querySelectorAll("#rcol [data-open]"),function(n){n.onclick=function(){openInfo(n.dataset.open)};n.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")openInfo(n.dataset.open)}});
 
@@ -1476,11 +1649,12 @@ function methodPanel(){
   h+="<li><b>News marks.</b> Recent news stories about surveillance technology, when the wire is switched onto the map.</li>";
   h+="<li><b>Mapped by others.</b> Three outside datasets shown whole: EFF's border surveillance map, Fight for the Future's face recognition map, and the US state data broker registries.</li>";
   h+="<li><b>Signals and satellites.</b> Radio, phone and radar masts, where phones reach a mobile network, and how often the sharpest commercial satellites photograph each area.</li>";
+  h+="<li><b>Cables and exchanges.</b> The undersea cables that carry internet traffic, where they come ashore, the exchanges where networks connect and the data centres that house them.</li>";
   h+="<li><b>The wider picture.</b> Background layers: drone news, the AI surveillance index and digital repression score by country, police per person by country, border zones where police hold extra powers, military sites and ranger stations.</li></ul>";
   h+="<h3>The rule for every entry</h3><p>Nothing on the page is estimated or filled in. Every dot is one record from a named dataset and opens to its source. Every statement and figure in Frontline technology, Who Is Behind It and the writeup links to the report, court ruling, research paper or news investigation it comes from. A claim with no traceable source is not included, however widely it is repeated. Where a well-known claim differs from its source, the entry is tagged Claim checked and gives the source's own figures.</p>";
   h+="<h3>Where a dot sits</h3><p>Device-level data sits where the device is. That applies to the leaked ShotSpotter sensor list and to anything published with coordinates. Most other records describe an agency, not a device, and name a town, county or state. Such a record is placed, in this order: at the street address the source gives for the agency; at the town the source names; at the county seat when only a county is known, so that a sheriff's record sits in the town the county is run from; at the state capital for statewide records and the national capital for national ones. Federal court districts sit at the city where the court sits. Records that share a spot are fanned out in a spiral so each can be clicked, and every record says which kind of placement it has.</p>";
   h+="<h3>Can police see the feed?</h3><p>Each camera record is marked live, on request or not stated, following the source's own description. Live means the source describes real-time or streaming access, or a platform that links private cameras into a police video wall. On request means police must ask the owner for footage, as with camera registries and Ring's Neighbors app. Records that are not camera feeds, such as purchases and official counts, are marked as such.</p>";
-  h+="<h3>Street cameras</h3><p>This layer is different in kind from the dots. It shows every object tagged as surveillance on OpenStreetMap, the same data behind Surveillance under Surveillance and DeFlock. A worldwide copy is refreshed every week. From a distance, one mark stands for the cameras around it and grows with their number; the marks split apart as you zoom in. At street level the page asks OpenStreetMap directly and shows each camera with its details. Volunteers add these by hand, so a blank area means nobody has mapped it yet, not that nothing is there.</p>";
+  h+="<h3>Street cameras</h3><p>This layer is different in kind from the dots. It shows every object tagged as surveillance on OpenStreetMap, the same data behind Surveillance under Surveillance and DeFlock. A worldwide copy is refreshed every week. Every camera in it is drawn as its own dot at every zoom, so a dense city reads as a solid patch from far away. At street level the page asks OpenStreetMap directly and shows each camera with its details. Volunteers add these by hand, so a blank area means nobody has mapped it yet, not that nothing is there.</p>";
   h+="<h3>Frontline technology</h3><p>Each entry says what the tool does, gives a figure for it, and states its limits. The tag shows how far along it is. <b>In use</b>: documented in real operations. <b>Field tests</b> and <b>Prototype</b>: shown working, not in routine use. <b>Lab result</b>: a published experiment. <b>Company claim</b>: not independently tested. <b>Used, then stopped</b> and <b>Program ended</b>: no longer running. <b>Limited by law</b>: restricted by a statute, regulator or court. <b>Proposed law</b>: not yet passed. <b>Alleged in court</b>: claimed in a lawsuit, not yet decided. <b>Banned by the platform</b>: barred by the company that hosts it. <b>Claim checked</b>: a widely repeated claim compared with its sources.</p>";
   h+="<h3>Who is behind it</h3><p>A filled diamond is an agency or company with a written entry, at its headquarters. It has an entry because a source cited there documents its part: a contract, a regulator's or court's finding, a leaked document, or its own figures. It is not a ranking.</p>";
   if(SW)h+="<p>Hollow diamonds come from <a href='https://www.surveillancewatch.io/' target='_blank' rel='noopener'>Surveillance Watch</a>, an independent database of surveillance companies, the countries they supply and their funders. Every company and funder it lists is included, as published on "+esc(niceDate(SW.fetched))+". Each opens to its categories, countries, funders and the sources Surveillance Watch cites, with a link to its full profile there. Surveillance Watch gives a headquarters country for almost every entry and a town for few. An entry with a town sits at that town; the rest sit at their country's capital, fanned out around it, and say so. The harm rating shown is Surveillance Watch's own, on its scale of 1 to 4.</p>";
@@ -1492,6 +1666,7 @@ function methodPanel(){
   h+="<p><b>US federal contracts.</b> Where a company with a written entry appears as a contractor on <a href='https://www.usaspending.gov' target='_blank' rel='noopener'>USAspending.gov</a>, its entry gives the contract money committed to it from October 2007 to "+esc(C.fed.asof)+", with the contractor names as registered. Only names that begin with the company's name are counted. Sales through resellers, grants, and sales to states, cities and other countries are not in these figures, so they understate what each company earns from government. Large firms that sell mostly unrelated goods (Microsoft, Google, Apple, Amazon, AT&amp;T, Meta, Motorola Solutions, NEC, Huawei, LexisNexis) were not looked up.</p>";
   h+="<p><b>Face recognition.</b> Every listing on Fight for the Future's <a href='https://www.banfacialrecognition.com/map/' target='_blank' rel='noopener'>Ban Facial Recognition map</a>, in its own categories: bans, other state and local laws, use by airports and police, agencies whose staff used Clearview AI, and Ring partnerships. Titles, places and the sources each listing links to are shown; their descriptions are not copied. Many US agencies here also appear as dots from the Atlas of Surveillance, since both draw on the same records.</p>";
   h+="<p><b>Data brokers.</b> Every company in the <a href='https://cppa.ca.gov/data_broker_registry/' target='_blank' rel='noopener'>California Privacy Protection Agency's data broker registry</a>, with its own yes-or-no answers on what it collects (precise location, biometrics, children's data and more) and whether it sold data to police, federal or other state governments, foreign actors or AI developers in the past year. Registered street addresses were matched with the US Census geocoder and, where that failed or the company is abroad, with OpenStreetMap; those that could only be matched to a town say so. Companies registered in Vermont, Texas, Oregon and California's earlier Attorney General registry (2019 to 2024) come from the <a href='https://www.eff.org/document/appendix-b-databrokerfullregistry2025' target='_blank' rel='noopener'>unified registry compiled by Privacy Rights Clearinghouse and EFF</a> from every state registry in April 2025: 750 companies, 314 of them not in California's current list. Those states publish only search pages (Vermont's now asks for a reCAPTCHA on every search), so this compilation is the most complete public list. A company in several registries is one dot, listing them all. Connecticut opened a registry in December 2026; it is not yet included.</p>";
+  h+="<h3>Cables and exchanges</h3><p><b>Undersea cables and landing points.</b> Every cable and landing point on TeleGeography's <a href='https://www.submarinecablemap.com/' target='_blank' rel='noopener'>Submarine Cable Map</a> (CC BY-NC-SA 3.0), with each cable's owners, length and in-service date as TeleGeography gives them. Planned cables are included and drawn dashed. The lines are drawn routes, not surveyed paths.</p><p><b>Internet exchanges and data centres.</b> Every exchange and every building in <a href='https://www.peeringdb.com/' target='_blank' rel='noopener'>PeeringDB</a>, the register network operators keep of where they connect to each other. A building is marked at the coordinates its operator entered; an exchange at one of its buildings, or at the centre of its town (from GeoNames) when PeeringDB lists no building with coordinates. Those with no usable position are not drawn but can be found by searching. PeeringDB covers places where networks interconnect; most private company data centres are not in it.</p><p>These layers show where traffic physically passes, which is where it can be copied in bulk. They do not show that any particular cable, exchange or building is tapped.</p>";
   h+="<h3>The wider picture</h3><p><b>Police per person.</b> Police personnel per 100,000 people as each government reported it to the UN, from the <a href='https://data.unodc.org/datareport/cjs-personnel' target='_blank' rel='noopener'>UNODC data portal</a>, shown per 1,000 people for the latest year each country reported. 132 countries and jurisdictions report; the UK reports England and Wales, Scotland and Northern Ireland separately, and Iraq's figure covers Central Iraq only. Definitions differ between countries. Two countries are shown by state or province instead, from their own statistics offices: the United States (sworn officers of state and local governments, US Census Bureau Annual Survey of Public Employment & Payroll, March 2023, divided here by the Bureau's 2023 population estimates; federal officers are not counted) and Canada (police officers per 100,000 people, Statistics Canada table 35-10-0076-01). These count officers only and are not like for like with the UN figures next door; click a state or province for the national figure from both sources.</p>";
   h+="<p><b>Border zones.</b> The US 100-mile zone: land within 100 air miles of a land border, ocean coast or Great Lakes shore, where federal rules (8 CFR 287.1) let Border Patrol run checkpoints and board vehicles without a warrant, drawn from Natural Earth outlines following the ACLU's map. Drawn the same way from distances written in law: Germany (30 km from the land border and 50 km from the sea boundary, where Federal Police may check identity without suspicion), France (20 km from borders with other Schengen states, and in French Guiana), the Netherlands (20 km from the Belgian and German borders, for the Marechaussee's mobile checks) and India (the Border Security Force's 50 km belt in five border states and its whole-state powers in seven others). Added as mapped on OpenStreetMap: border zones tagged boundary=border_zone, chiefly Russia's FSB zones region by region, Belarus, Finland and Hong Kong. Edges are approximate.</p>";
   h+="<p><b>Military sites.</b> The bases, airfields, naval stations, ranges, academies, nuclear test and launch sites and other military places compiled from Wikidata and OpenStreetMap for the <a href='https://welcometoyourgalaxy.github.io/maps/wars_militaries_weapons.html' target='_blank' rel='noopener'>Wars, Militaries and Weapons map</a>. Historic forts are left to that map. Loaded only when switched on.</p>";
