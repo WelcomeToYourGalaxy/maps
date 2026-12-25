@@ -851,8 +851,7 @@ function create(container, opts) {
     if (opts.onApply) opts.onApply(k);
   }
   // Place names on or off, for whichever basemap is showing. The names are faded out, not removed,
-  // so each basemap's own choice of which name layers to show is left alone. Only text goes: the street-level
-  // place dots (outline-places-dot) are marks, not names, and stay.
+  // so each basemap's own choice of which name layers to show is left alone.
   const kept = {};
   function names(on) {
     state.names = on;
@@ -871,7 +870,9 @@ function create(container, opts) {
       paint: { "raster-opacity": zs(PLATE.fadeIn, 1, PLATE.fadeOut, 0), "raster-fade-duration": 0 } });
     share("osm", OSM_SOURCE);
     add(placeLayers());
-    for (const id of ["outline-places-dot", "outline-places-name"]) show(id, true);
+    // Watched Ground: the basemap's own points of interest (shops, schools, litter bins) are not surveillance and are left off,
+    // dots and their names both. Street, town and country names are separate layers and stay.
+    for (const id of ["outline-places-dot", "outline-places-name"]) show(id, false);
     map.addLayer({ id: "labels", type: "raster", source: "labels", layout: { visibility: "none" }, paint: { "raster-opacity": .92 } });
     add(nameLayers("atlas")); add(nameLayers("satellite"));
     state.ready = true;
