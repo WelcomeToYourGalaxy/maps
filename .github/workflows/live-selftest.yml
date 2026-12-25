@@ -1,0 +1,49 @@
+name: live data self-test
+
+# Run by hand. Checks that this repository's own token can do everything
+# tools/live.py needs (make the live-data release, add a file to it, read
+# it back, remove it, ask for a site rebuild), whatever the Pages setting
+# is. It stores one small test file and removes it again.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: read
+  actions: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LIVE_MODE: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+          sparse-checkout-cone-mode: true
+      - name: what the Pages setting is now
+        run: LIVE_MODE= python3 tools/live.py mode
+      - name: store a test file
+        run: |
+          python3 tools/live.py pull selftest tools/.live-selftest.txt
+          date -u +%s > tools/.live-selftest.txt
+          cp tools/.live-selftest.txt "$RUNNER_TEMP/want.txt"
+          python3 tools/live.py push selftest tools/.live-selftest.txt
+      - name: read it back into a clean checkout
+        run: |
+          rm tools/.live-selftest.txt
+          python3 tools/live.py pull selftest tools/.live-selftest.txt
+          cmp tools/.live-selftest.txt "$RUNNER_TEMP/want.txt"
+          echo "stored and read back: OK" >> "$GITHUB_STEP_SUMMARY"
+      - name: remove the test file from the release
+        if: always()
+        run: |
+          for a in $(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/live-data" --jq '.assets[].name' | grep '^live-selftest-' || true); do
+            gh release delete-asset live-data "$a" -R "$GITHUB_REPOSITORY" -y
+          done
