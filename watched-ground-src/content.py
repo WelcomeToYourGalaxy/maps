@@ -1771,3 +1771,19 @@ for _e in ENTITIES:
 for _f in FRONT:
     if _f[0] == "tftp" and "hq_swift" not in _f[-1]:
         _f[-1].append("hq_swift")
+
+# ---------------- Version 23 ----------------
+# Two Frontline entries for organisations that had a written entry but no technology entry. Sources as on their organisation entries.
+FRONT += [
+ ["dpi", "net", "use", "2024", "A box on the network that reads and blocks a country's web traffic", "Egypt (documented use)", 30.0444, 31.2357,
+  "Deep packet inspection equipment sits inside a phone or internet company's network and looks inside the traffic passing through, so the operator can log it, block it or redirect it. In February 2024 the US Commerce Department put the Canadian maker Sandvine on its export blacklist for supplying the technology to Egypt's government, where it was used for mass web monitoring, blocking news and targeting political figures and human rights activists. Bloomberg had reported sales of more than $30 million in Egypt.",
+  "The department later took Sandvine off the list, citing changes to its ownership and leadership and its withdrawal from non-democratic countries.",
+  ["snd_reg", "snd_bnn", "snd_reu", "snd_cpj"]],
+ ["huduma", "body", "use", "2019 to 2022", "Fingerprints and faces for a whole country's ID card", "Nairobi, Kenya", -1.2864, 36.8172,
+  "Kenya's Huduma Namba national ID system registered residents' fingerprints and faces with 35,000 biometric kits supplied by the French company IDEMIA; more than 15 million people had been registered by May 2019. By its own figures the same company enrols travellers for the US TSA PreCheck program and manages more than 400 million facial images for the US State Department.",
+  "Kenya's National Assembly voted in 2019 to bar the company from government contracts for ten years over its registration and the conduct of elections; the ministry said the ID contract was already complete. Rights groups sued the company in France in 2022 over the Kenyan ID.",
+  ["idm_na", "idm_bu1", "idm_bu2", "idm_bu3"]],
+]
+for _e in ENTITIES:
+    if _e[0] == "sandvineco" and "dpi" not in _e[-1]: _e[-1].append("dpi")
+    if _e[0] == "idemia" and "huduma" not in _e[-1]: _e[-1].append("huduma")
