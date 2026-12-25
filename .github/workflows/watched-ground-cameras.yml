@@ -8,6 +8,7 @@ on:
     paths:
       - "watched-ground-src/fetch_osm_cameras.py"
       - "watched-ground-src/qlever.py"
+      - "watched-ground-src/fetch_osm_cameras_overpass.py"
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python watched-ground-src/fetch_osm_cameras.py
+      # QLever first (seconds); if it refuses or fails, the slower tile-by-tile Overpass fetch
+      - run: python watched-ground-src/fetch_osm_cameras.py || python watched-ground-src/fetch_osm_cameras_overpass.py
       - name: commit watched_ground_osm.json.gz
         run: |
           git config user.name  "wire-bot"
