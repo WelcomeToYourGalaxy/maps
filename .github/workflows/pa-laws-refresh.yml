@@ -21,6 +21,8 @@ on:
 
 permissions:
   contents: write
+  pages: read       # tools/live.py asks how the site is published
+  actions: write    # and asks for the site to be rebuilt
   issues: write
 
 concurrency:
@@ -40,6 +42,15 @@ jobs:
           repository: WelcomeToYourGalaxy/enviro-atlas
           path: _atlas
           fetch-depth: 1
+      # Automatic updates are kept out of the repository's history once the
+      # site is published by GitHub Actions; see tools/live.py.
+      - name: latest stored output
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 4 --retry-delay 5 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/tools/live.py" -o "$RUNNER_TEMP/live.py"
+          python3 "$RUNNER_TEMP/live.py" pull pa-laws-refresh pa-laws
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -59,6 +70,7 @@ jobs:
           mv pa-laws/flags.md "$RUNNER_TEMP/flags.md"
           cat "$RUNNER_TEMP/flags.md" >> "$GITHUB_STEP_SUMMARY"
       - name: commit the lists and flags
+        if: steps.live.outputs.mode != 'release'
         run: |
           rm -rf _atlas
           git config user.name  "pa-laws-bot"
@@ -67,6 +79,11 @@ jobs:
           git diff --staged --quiet || git commit -m "protected-land laws: lists and flags refreshed $(date -u +%Y-%m-%d)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push
+      - name: store the output outside the repository's history
+        if: steps.live.outputs.mode == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$RUNNER_TEMP/live.py" push pa-laws-refresh pa-laws
       - name: one issue listing what to review
         env:
           GH_TOKEN: ${{ github.token }}
