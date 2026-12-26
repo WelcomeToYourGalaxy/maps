@@ -17,7 +17,15 @@ b("interpol", "Interpol", "intl", "France", "Lyon", 45.7821, 4.8483, "https://ww
 b("ti", "Transparency International", "intl", "Germany", "Berlin", 52.5244, 13.3437, "https://www.transparency.org/", 0,
   "An anti-corruption organisation. Its Global Corruption Barometer surveys ask people in each country whether they paid a bribe to the police and other services.")
 b("afro", "Afrobarometer", "intl", "Ghana", "Accra", 5.6508, -0.1870, "https://www.afrobarometer.org/", 0,
-  "A research network that surveys the public in African countries. Its 2024/2025 round asked people in 38 countries whether they had to pay a bribe to the police.")
+  "A research network that surveys the public in African countries. Its 2024/2025 round asked people in 38 countries whether they had to pay a bribe to the police, and how many police officers they think are corrupt.")
+b("unodc", "United Nations Office on Drugs and Crime", "intl", "Austria", "Vienna", 48.2350, 16.4170, "https://www.unodc.org/", 0,
+  "The United Nations body that collects crime and justice figures from governments. Its Global Study on Homicide gives the number of people convicted for every ten homicide victims, by region.")
+b("echr", "European Court of Human Rights", "over", "France", "Strasbourg", 48.5967, 7.7740, "https://www.echr.coe.int/", 0,
+  "The court of the 46 member states of the Council of Europe. In Osman v. United Kingdom (1998) it ruled that a state must act when its authorities know, or ought to know, of a real and immediate risk to a person's life.")
+b("iacthr", "Inter-American Court of Human Rights", "over", "Costa Rica", "San José", 9.9281, -84.0907, "https://www.corteidh.or.cr/", 0,
+  "The human rights court of the Americas, whose jurisdiction 20 countries accept. In the Cotton Field case (2009) it held Mexico responsible for failing to act when three young women were reported missing.")
+b("uksc", "Supreme Court of the United Kingdom", "over", "United Kingdom", "London", 51.5005, -0.1283, "https://www.supremecourt.uk/", 0,
+  "The highest court of the United Kingdom. In Michael v. Chief Constable of South Wales Police (2015) it ruled that police owed no duty of care in negligence to a woman who had called the emergency number.")
 b("wjp", "World Justice Project", "intl", "United States", "Washington", 38.9007, -77.0288, "https://worldjusticeproject.org/", 0,
   "A research body that publishes the Rule of Law Index, scoring 142 countries from household and expert surveys, including on whether police and military officials use office for private gain.")
 b("gitoc", "Global Initiative Against Transnational Organized Crime", "intl", "Switzerland", "Geneva", 46.2044, 6.1432, "https://globalinitiative.net/", 0,
@@ -25,7 +33,7 @@ b("gitoc", "Global Initiative Against Transnational Organized Crime", "intl", "S
 b("amnesty", "Amnesty International", "intl", "United Kingdom", "London", 51.5246, -0.1098, "https://www.amnesty.org/", 0,
   "A human rights organisation. Its 2020 report documented torture and killings by Nigeria's Special Anti-Robbery Squad.")
 b("hrw", "Human Rights Watch", "intl", "United States", "New York", 40.7484, -73.9857, "https://www.hrw.org/", 0,
-  "A human rights organisation. Its reports are the source here for informant-led terrorism prosecutions in the United States and enforced disappearances in Bangladesh.")
+  "A human rights organisation. Its reports are the source here for informant-led terrorism prosecutions in the United States, enforced disappearances in Bangladesh, and evidence planted beside people shot by police in the Philippines.")
 
 # ---------------------------------------------------------------- police forces and ministries
 b("nypd", "New York City Police Department", "police", "United States", "New York", 40.7122, -74.0019, "https://www.nyc.gov/nypd", 0,
@@ -131,7 +139,7 @@ b("marshall", "FiveThirtyEight and The Marshall Project", "watch", "United State
 b("loompanics", "Loompanics Unlimited", "watch", "United States", "Port Townsend", 48.1170, -122.7604, "https://search.worldcat.org/search?q=bn%3A1559501014", 1,
   "The publisher of Dirty Tricks Cops Use (And Why They Use Them), by Bart Rommel, a 1993 handbook that says it is written for the new police officer.")
 
-TOP = ["interpol", "ti", "gitoc", "nypd", "cpd", "lapd", "lasd", "fbi", "dea", "met", "mvd", "mps", "pnp", "polri", "rtp", "npf", "saps", "sspmx", "pmerj", "scotus", "doj"]
+TOP = ["interpol", "ti", "gitoc", "unodc", "echr", "iacthr", "uksc", "nypd", "cpd", "lapd", "lasd", "fbi", "dea", "met", "mvd", "mps", "pnp", "polri", "rtp", "npf", "saps", "sspmx", "pmerj", "scotus", "doj"]
 LINKS = {
  "doj": [["fergpd", "examined"], ["nij", "runs"], ["bjs", "runs"], ["fbi", "runs"], ["dea", "runs"]],
  "hmic": [["met", "inspects"], ["syp", "inspects"], ["wmp", "inspects"]],

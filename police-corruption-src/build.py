@@ -8,7 +8,7 @@ import common as S, s1, s2, s3, orgs as OG, records as RC, pages as PG
 
 REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "religion.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "police_corruption.html"
-BUILT = "22 December 2026"
+BUILT = "25 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -30,6 +30,18 @@ SER["pkill"] = {"label": "People killed by police, for every 10 million people",
                 "v": {i: [round(v[0], 1), v[1]] for i, v in raw["pkill"].items() if i in ISO2NAME}, "tip": {i: v[2] + " people killed" for i, v in raw["pkill"].items() if i in ISO2NAME}}
 SER["sea"] = {"label": "Influence of criminal actors inside the state, score from 1 to 10", "unit": "", "fmt": "d1", "breaks": [4, 6, 8], "src": S.GITOC,
               "srcname": "Global Initiative Against Transnational Organized Crime, Global Organized Crime Index 2025, state-embedded actors", "v": {i: [v[0], v[1]] for i, v in raw["sea"].items() if i in ISO2NAME}}
+raw2 = json.load(open(DATA + "series2.json"))
+SER["polcor"] = {"label": "People who say most or all police are corrupt, per cent", "unit": "%", "fmt": "int", "breaks": [10, 33, 50], "src": S.AB112,
+                 "srcname": "Afrobarometer 2024/2025 and Transparency International, Global Corruption Barometer country cards, 2019 to 2021",
+                 "v": {i: [v[0], v[1]] for i, v in raw2["polcor"].items() if i in ISO2NAME}, "tip": {i: "source: " + v[2] for i, v in raw2["polcor"].items() if i in ISO2NAME}}
+SER["duty"] = {"label": "Court rulings on a police duty to protect a person", "unit": "", "fmt": "int", "breaks": [2, 3, 4], "cat": True, "mc": True, "src": S.WP_CASTLE,
+               "cats": ["A national court has held the police or the state liable", "Bound by an international human rights court to act on a known, immediate risk", "No duty of care in national law; a European human rights claim can be brought", "Highest court: no constitutional right to police protection"],
+               "none": "Not examined for this map", "srcname": "the court rulings named on the slide",
+               "v": {i: [v[0], v[1]] for i, v in raw2["duty"].items() if i in ISO2NAME}, "tip": {i: v[2] for i, v in raw2["duty"].items() if i in ISO2NAME}}
+SER["solved"] = {"label": "People convicted for every ten homicide victims, by region", "unit": "", "fmt": "int", "breaks": [2, 3, 4], "cat": True, "mc": True, "src": S.GSH,
+                 "cats": ["Europe: about 8 convicted for every 10 victims", "Asia: about 6", "Americas: fewer than 2"], "none": "No regional figure published",
+                 "srcname": "UNODC, Global Study on Homicide 2023 (regional figures for 2021)",
+                 "v": {i: [v[0], v[1]] for i, v in raw2["solved"].items() if i in ISO2NAME}, "tip": {i: "regional figure for " + v[2] + ", not a figure for this country" for i, v in raw2["solved"].items() if i in ISO2NAME}}
 V = lambda k, i: SER[k]["v"][i][0]
 def cnt(k, f): return sum(1 for v in SER[k]["v"].values() if f(v[0]))
 # figures quoted in the text, checked against the data
@@ -44,13 +56,19 @@ assert [PKC(i) for i in ["VEN", "PHL", "BRA", "SLV", "USA", "GBR", "JPN"]] == ["
 for i in ["CHN", "RUS", "SAU"]: assert i not in SER["pkill"]["v"], i
 assert V("pkill", "BRA") / V("pkill", "GBR") > 600
 assert [V("sea", i) for i in ["RUS", "TUR", "SAU", "BRA", "NGA", "IDN", "PHL", "ZAF", "MEX", "IND", "CHN", "USA", "GBR"]] == [9, 9, 9, 8.5, 8, 8, 8, 8, 7.5, 7, 7, 4.5, 3]
+assert [V("polcor", i) for i in ["SLE", "CMR", "NGA", "VEN", "MEX", "ARG", "IND", "THA", "FIN", "SWE", "DEU"]] == [73, 70, 70, 82, 69, 44, 46, 37, 2, 2, 3]
+for i in ["USA", "CAN", "GBR", "RUS", "AUS"]: assert i not in SER["polcor"]["v"], i
+assert [V("duty", i) for i in ["USA", "GBR", "CAN", "ZAF", "FRA", "MEX", "TUR"]] == [4, 3, 1, 1, 2, 2, 2] and "RUS" not in SER["duty"]["v"]
+assert [V("solved", i) for i in ["FRA", "IND", "BRA", "USA", "JPN"]] == [1, 2, 3, 3, 2] and "NGA" not in SER["solved"]["v"] and "AUS" not in SER["solved"]["v"]
 SETTLE = LY["settle"]; ENF = LY["enf"]; FEP = LY["fe"]
 st_tot = sum(s[3] for s in SETTLE); SM = {s[2]: s[3] for s in SETTLE}
 assert len(SETTLE) == 29 and round(st_tot / 1e9, 2) == 2.98 and round(SM["New York"] / 1e9, 1) == 1.7 and round(SM["Chicago"] / 1e6) == 468 and round(SM["Los Angeles"] / 1e6) == 304
 assert len(FEP) == 31496 and len(ENF) == 73
 N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30), bribe_50=cnt("bribe", lambda x: x >= 50), wjp_n=len(SER["wjp23"]["v"]), wjp_low=cnt("wjp23", lambda x: x < 50),
          pk_rows=raw["pkill_rows"], sea_n=len(SER["sea"]["v"]), sea_6=cnt("sea", lambda x: x >= 6), sea_8=cnt("sea", lambda x: x >= 8),
-         fe_n=format(len(FEP), ","), enf_n=len(ENF), settle_n=len(SETTLE), settle_total="2.98 billion")
+         fe_n=format(len(FEP), ","), enf_n=len(ENF), settle_n=len(SETTLE), settle_total="2.98 billion",
+         polcor_n=len(SER["polcor"]["v"]), polcor_33=cnt("polcor", lambda x: x >= 33), polcor_50=cnt("polcor", lambda x: x >= 50), duty_n=len(SER["duty"]["v"]), enf_c=len({e[3] for e in ENF}))
+assert N["polcor_n"] == 96 and N["duty_n"] == 69, N
 assert N["bribe_n"] == 105 and N["bribe_30"] == 44 and N["wjp_n"] == 142 and N["wjp_low"] == 52 and N["pk_rows"] == 65 and N["sea_n"] == 193 and N["sea_6"] == 118 and N["sea_8"] == 61, N
 print("counts", N, "| over half in Africa:", over50)
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
@@ -73,7 +91,9 @@ for p in PLAY: assert p["t"] in TK
 # ---------------------------------------------------------------- records
 EXK = list(RC.R.keys()); EX = []
 for k in EXK:
-    r_ = dict(RC.R[k]); assert r_["c"] in CTY, r_["c"]; assert (not r_["org"]) or r_["org"] in PBY, r_["org"]; EX.append(r_)
+    r_ = dict(RC.R[k])
+    for kk in ("n", "d", "inside"): r_[kk] = r_[kk] % N if "%(" in r_[kk] else r_[kk]
+    assert r_["c"] in CTY, r_["c"]; assert (not r_["org"]) or r_["org"] in PBY, r_["org"]; EX.append(r_)
 EXI = {k: i for i, k in enumerate(EXK)}
 
 # ---------------------------------------------------------------- the story
@@ -115,7 +135,7 @@ for fl in S.FLOWS:
             for p in s["pins"]: xs.append(p[0]); ys.append(p[1])
             for c in s["add"]: regs.add(CTY[c]["r"])
         steps.append({"y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
-                      "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": s["pins"], "pl": [] if s["data"] else s["pl"], "pts": s.get("pts", 0), "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
+                      "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": s["pins"], "pl": [] if s["data"] else s["pl"], "fn": s.get("fn", []), "pts": s.get("pts", 0), "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
         assert bool(s["reg"]) == s["t"].startswith("Regional Example: ") == s["cap"].startswith("Regional Example: "), s["cap"]
         for c, r in s["add"].items(): fcty[c] = r
         for k in s["pl"]:
@@ -140,7 +160,7 @@ PTS = [[s[0], s[1], s[2], "%d|%d" % (s[3], s[4]), round((s[3] / mx) ** 0.5, 3)] 
 DATA_OUT = {"meta": {"built": "2026-12-22", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": None, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "xl": {"fe": FEP, "enf": ENF}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 PARTS = [
- {"t": "Whom the Police Serve", "d": "What courts say the police owe a person in danger, how much crime is solved, and how often officers take bribes."},
+ {"t": "What the Police Have Become", "d": "What the public says about its police, the largest proved cases in every region, what courts say the police owe a person in danger, and how much crime is solved."},
  {"t": "The Money", "d": "Bribes country by country, property taken without a charge, towns that live on fines, and officers who sell what they seize."},
  {"t": "The Evidence", "d": "Lying under oath, planted drugs and weapons, forced confessions, and records that were rewritten."},
  {"t": "The Violence", "d": "Killings by police, officers who use the job to rape, stalk and spy, and police units that work as organised crime."},
@@ -174,7 +194,7 @@ sub("""addL({ id: "schools", type: "circle", source: "schools", "source-layer": 
       map.addSource("fe", { type: "geojson", data: xfc(D.xl.fe), attribution: 'Police encounters: <a href="https://fatalencounters.org/" target="_blank" rel="noopener">Fatal Encounters</a>' });
       map.addSource("enf", { type: "geojson", data: { type: "FeatureCollection", features: D.xl.enf.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { i: i } })) } });
       const BT = "https://welcometoyourgalaxy.github.io/culprits-buildings/tiles/buildings/";
-      map.addSource("pol", { type: "vector", url: "pmtiles://" + BT + "police_stations.pmtiles", attribution: "Police stations: the building files used across this series" });
+      map.addSource("pol", { type: "vector", url: "pmtiles://" + BT + "police_stations.pmtiles", attribution: "Police station buildings" });
       addL({ id: "pol", type: "circle", source: "pol", "source-layer": "buildings", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.9, 2, 1.15, 4, 1.6, 8, 2.6, 11, 3.8, 14, 5], "circle-color": P.sch[0], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 4, 0.7, 7, 0.85, 10, 0.95], "circle-pitch-alignment": "map" } });
       addL({ id: "fe", type: "circle", source: "fe", layout: { visibility: "none" },
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 3, 1.1, 5, 1.7, 7, 2.6, 10, 4.2], "circle-color": P.sch[1], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.35, 4, 0.45, 7, 0.7, 10, 0.9], "circle-pitch-alignment": "map" } });
@@ -201,7 +221,7 @@ function bHtml(kind, p) { return '<b>' + esc(p.name || kind + " (no name in the 
 """ + h[b:]
 sub("""function wireMap() {""", """function wireMap() {
   [["fe", feHtml], ["enf", enfHtml], ["schools", schoolHtml]].forEach(([id, fn]) => map.on("click", id, (e) => { const f = e.features && e.features[0]; if (f) setTimeout(() => tip(fn(f.properties), e.originalEvent.clientX, e.originalEvent.clientY), 30); }));""")
-sub("""const S = { flows: true, players: true, schools: true,""", """const S = { flows: true, players: true, schools: false, fe: false, enf: false, pol: false,""")
+sub("""const S = { flows: true, players: true, schools: true,""", """const S = { flows: true, players: true, schools: true, fe: true, enf: true, pol: true,""")
 sub("""vis("schools", S.schools);""", """vis("schools", S.schools || !!(STORY.f && hasPts("settle"))); visX();""")
 sub("""function enterSeg(k, ms) {
   TL.seg = k; const s = STORY.steps[k]; lastPaint = "";""", """let SHOWPTS = false;
@@ -250,7 +270,7 @@ sub("const D = window.RELIGION_DATA;", "const D = window.POLICE_DATA;")
 a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_IMG = "data:image/webp;base64,'); b = h.index('"', a)
 h = h[:a] + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + h[b:]
 sub("""/* The Business of Belief: who runs organised religion, who holds its money, what governments use it for.""", """/* Standard Procedure: police corruption behind the scenes, and how common each practice is.""")
-LINE = """It starts with what the police owe the public, then follows the money, the evidence, the violence and the wall of silence around them."""
+LINE = """It starts with how widespread police corruption is and what the police owe the public, then follows the money, the evidence, the violence and the wall of silence around them."""
 for old_ in ["""It starts with what every major religion has in common and how that was built, then works down: who commands, how governments enforce it, what they get back, where the money goes, and what happens to the member.""",
              """It starts with a short overview, then works down: how governments enforce belief and choose the leaders, what those in power get back, where the money goes, and what happens to the member."""]:
     if old_ in h: h = h.replace(old_, LINE)
@@ -272,6 +292,40 @@ sub("window.religionMap = {", "window.policeMap = {")
 # dead code from the template's own data layer is removed, so none of its wording stays in this file
 m = re.search(r"  if \(D\.ba && D\.ba\.n\) h \+= .*?</div>';\n", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
 m = re.search(r"(else )?if \(f\.layer\.id === \"ba\"\) tip\(.*?oe\.clientX, oe\.clientY\);\s*", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
+# ---------------------------------------------------------------- 26 December 2026: footnotes, category maps, stars, camera, panel width
+sub(r"""<div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>") + '</div>' +""",
+    r"""<div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>").replace(/\[(\d)\]/g, '<sup class="fnm">$1</sup>') + '</div>' +
+    (s.fn && s.fn.length ? '<div class="sl-fn">' + s.fn.map((x, i) => '<sup>' + (i + 1) + '</sup> ' + esc(x) + ' <a href="' + FNURL + '" target="_blank" rel="noopener">Library record</a>').join("<br>") + '</div>' : '') +""")
+sub("""function binOf(v, ser) { if (ser.cat) return v ? 3 : 0;""", """const FNURL = """ + json.dumps(S.ROMMEL) + """;
+function binOf(v, ser) { if (ser.mc) return Math.max(0, Math.min(3, v - 1)); if (ser.cat) return v ? 3 : 0;""")
+sub("""binCol(i ? 3 : 0, ser) + '"></i>' + esc(c) + '</span>').join("") +""", """binCol(ser.mc ? i : (i ? 3 : 0), ser) + '"></i>' + esc(c) + '</span>').join("") +""")
+sub("""(ser.cat ? ser.cats[v[0] ? 1 : 0] : esc(fmtv(v[0], ser)))""", """(ser.cat ? esc(ser.cats[ser.mc ? v[0] - 1 : (v[0] ? 1 : 0)]) : esc(fmtv(v[0], ser)))""")
+sub("""const world = s.w || (s.data && !s.data.only) ||""", """const world = s.w || (s.data && !s.data.only && s.z < 1.5) ||""")
+sub("""#map{position:absolute;inset:0;background:#040a12}""", """#stars{position:absolute;inset:0;width:100%;height:100%;background:#03040a;pointer-events:none}
+#map{position:absolute;inset:0;background:transparent}
+.sl-fn{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.45;color:var(--mute)}
+.sl-fn a{color:inherit}
+sup.fnm{font-size:.72em;line-height:0;margin-left:1px;opacity:.9}
+.dleg span{white-space:normal}
+#legBox.min{align-self:flex-end;width:auto;padding:6px 10px}
+#legBox.min .bh{gap:12px;margin:0}""")
+sub("""<div id="map"></div>""", """<canvas id="stars" aria-hidden="true"></canvas>
+<div id="map"></div>""")
+sub("""function wireMap() {""", """// Stars behind the map. Drawn once from a fixed seed, so they never jump.
+function drawStars() {
+  const el = document.getElementById("stars"); if (!el) return;
+  const W = innerWidth, H = innerHeight, R = Math.min(window.devicePixelRatio || 1, 2);
+  el.width = W * R; el.height = H * R; const g = el.getContext("2d"); g.scale(R, R);
+  let q = 20261226; const rnd = () => { q = (Math.imul(q, 1664525) + 1013904223) >>> 0; return q / 4294967296; };
+  for (let k = Math.round(W * H / 2100); k > 0; k--) {
+    const x = rnd() * W, y = rnd() * H, m = Math.pow(rnd(), 5), c = rnd();
+    g.globalAlpha = 0.22 + 0.4 * rnd() + 0.35 * m;
+    g.fillStyle = c < .7 ? "#e9e7e2" : c < .9 ? "#c3cedf" : "#dccfd2";
+    g.beginPath(); g.arc(x, y, 0.4 + 1.1 * m, 0, 7); g.fill();
+  }
+}
+drawStars(); addEventListener("resize", drawStars);
+function wireMap() {""")
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h), "bytes")
 js = h[h.index("const D = window.POLICE_DATA;"):]
