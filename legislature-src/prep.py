@@ -9,6 +9,7 @@ base = json.load(open(H + '/data/base_round2.json'))
 CTY = base['cty']; ISO = {v['iso']: k for k, v in CTY.items()}
 VSRC = 'https://www.v-dem.net/data/the-v-dem-dataset/'
 rows = {r['country_text_id']: r for r in csv.DictReader(open(H + '/data/vdem_2025.csv'))}
+for r in csv.DictReader(open(H + '/data/vdem_2025_round4.csv')): rows.setdefault(r['country_text_id'], {}).update(r)   # round 4 variables
 def vdem(var, label, labs, invert, fmt=None, breaks=None, note=None):
     v = {}
     for iso, r in rows.items():
@@ -93,5 +94,47 @@ S['dynasty'] = {'label': 'Share of members of the legislature who followed a rel
   'srcname': 'Daniel M. Smith, Dynasties and Democracy (Stanford University Press, 2018), chapter 1', 'v': {k: [x, 2016] for k, x in DYN.items()},
   'tip': {'PHL': 'A 2025 count by the Philippine Center for Investigative Journalism found 212 of 254 district seats held by political families', 'JPN': '26 per cent of the House of Representatives in 2014', 'ISL': '22 per cent of members elected in 2013', 'DEU': 'Under 2 per cent of the Bundestag', 'USA': '6 to 8 per cent of the House of Representatives'},
   'none': 'Not measured in this source', 'invert': False, 'labs': ['Under 5 per cent', '5 to 10 per cent', '10 to 15 per cent', 'The highest measured: about a fifth or more']}
+# ---------- round 4 ----------
+YN = ['No', 'Yes']
+S['treaty'] = vdem('v2lgtreaty', "By law, must the legislature approve a treaty before it is ratified?", YN, True)
+S['warlaw'] = vdem('v2lgwarlaw', "By law, must the lower or only chamber approve a declaration of war?", YN, True)
+S['dissolve'] = vdem('v2exdfdshs_ord', 'Could the head of state dissolve the legislature?', ['No', 'Only after set events, such as failed votes', 'At will, with restrictions', 'At will, without restrictions'], False)
+S['comm'] = vdem('v2lgcomslo_ord', 'Does the lower or only chamber have working committees?', ['No committees', 'Special committees only', 'Permanent committees with little influence on policy', 'Permanent committees with strong influence on policy'], True)
+S['court'] = vdem('v2juhcind_ord', 'How often does the highest court simply rule as the government wishes in cases that matter to it?', ['Always', 'Usually', 'About half the time', 'Seldom', 'Never'], True)
+S['audit'] = vdem('v2lgotovst_ord', 'How likely is an auditor, prosecutor or ombudsman to investigate wrongdoing by the executive and report against it?', ['Extremely unlikely', 'Unlikely', 'Very uncertain', 'Likely', 'Certain or nearly certain'], True)
+S['donate'] = vdem('v2eldonate_ord', 'Must donations to national election campaigns be disclosed, and is the rule enforced?', ['No disclosure rules', 'Rules exist but are mostly not enforced', 'Rules exist; enforcement unclear', 'Mostly observed and enforced', 'Comprehensive and enforced'], True)
+S['media'] = vdem('v2mecrit_ord', 'How many major print and broadcast outlets routinely criticise the government?', ['None', 'Only a few marginal outlets', 'Some major outlets, while others never do', 'All major outlets, at least occasionally'], True)
+S['direct'] = vdem('v2xdd_dd', 'Direct popular vote index, from 0 (never used) to 1', None, False, 'd2', [0.05, 0.15, 0.3])
+v = {}
+for iso, r in rows.items():
+    if iso in ('PSG', 'SML', 'ZZB') or r.get('v2lgbicam', '') in ('', 'NA', 'nan'): continue
+    b = int(float(r['v2lgbicam']))
+    if b < 2: v[iso] = [b, 2025]; continue
+    de, ie = float(r['v2lgelecup'] or 0), float(r['v2lginelup'] or 0)
+    v[iso] = [2 if de >= 50 else 3 if ie >= 50 else 4, 2025]
+S['upper'] = {'label': 'How many chambers, and how the second is filled', 'unit': '', 'breaks': [0.5], 'src': VSRC, 'srcname': 'V-Dem Institute, V-Dem Dataset version 16 (2026), figures for 2025: v2lgbicam, v2lgelecup and v2lginelup',
+  'v': v, 'tip': {}, 'none': 'No figure for 2025', 'invert': False, 'labs': ['No legislature', 'One chamber', 'Two chambers: the second mostly directly elected', 'Two chambers: the second mostly chosen by other bodies', 'Two chambers: the second mostly appointed, hereditary or mixed'],
+  'cols': ['#6b6f76', '#7fa8d9', '#4f86b8', '#b79a3c', '#c2553d']}
+v = {}
+for iso, r in rows.items():
+    if iso in ('PSG', 'SML', 'ZZB') or r.get('v2elreggov', '') in ('', 'NA', 'nan'): continue
+    if float(r['v2elreggov']) < 0.5: v[iso] = [0, 2025]; continue
+    e = r.get('v2elsrgel', '')
+    if e in ('', 'NA', 'nan'): continue
+    v[iso] = [{0: 1, 2: 2, 5: 3}.get(int(float(e)), 2), 2025]
+S['regional'] = {'label': 'Is there a regional level of government, and is it elected?', 'unit': '', 'breaks': [0.5], 'src': VSRC, 'srcname': 'V-Dem Institute, V-Dem Dataset version 16 (2026), figures for 2025: v2elreggov and v2elsrgel',
+  'v': v, 'tip': {}, 'none': 'No figure for 2025', 'invert': False, 'labs': ['No regional government', 'Regional offices not elected', 'Regional assembly elected, executive not', 'Regional assembly and executive both elected'],
+  'cols': ['#6b6f76', '#c2553d', '#b79a3c', '#4f86b8']}
+C4 = {}   # counts used in the round 4 text
+for var in ('v2exdfvths_ord', 'v2lgdomchm_ord', 'v2lglegpup_ord', 'v2jureview_ord', 'v2juhccomp_ord', 'v2jupoatck_ord', 'v2jupack_ord', 'v2lgfunds_ord', 'v2lgqstexp_ord', 'v2ellocelc', 'v2elpubfin_ord'):
+    c = {}
+    for iso, r in rows.items():
+        if iso in ('PSG', 'SML', 'ZZB') or r.get(var, '') in ('', 'NA', 'nan'): continue
+        k = str(int(float(r[var]))); c[k] = c.get(k, 0) + 1
+    C4[var] = c
+top = sorted(((float(r['v2xdd_dd']), r['country_name']) for iso, r in rows.items() if r.get('v2xdd_dd') not in ('', 'NA', 'nan', None) and iso not in ('PSG', 'SML', 'ZZB')), reverse=True)
+C4['direct_top'] = [n for x, n in top[:6]]; C4['direct_zero'] = sum(1 for x, n in top if x < 0.005); C4['direct_n'] = len(top)
+json.dump(C4, open(H + '/data/counts_round4.json', 'w'), indent=0)
+print(C4['direct_top'], C4['direct_zero'])
 json.dump(S, open(H + '/data/series_round3.json', 'w'), ensure_ascii=False, indent=0)
 for k, s in S.items(): print(k, len(s['v']))

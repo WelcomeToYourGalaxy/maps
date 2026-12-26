@@ -5,6 +5,7 @@ Source for round 3 (26 December 2026) of `legislature.html`. The scripts of roun
 - `prep.py` — turns the downloaded sources into `data/series_round3.json` (the world maps added this round)
 - `story3.py` — places, the slide helper, the paragraph merger, the new documented records and the conviction records
 - `build.py` — reorders the story, writes the new slides and chapters, derives each chapter's countries and records, patches the engine and writes `../legislature.html`
+- `round4.py` — the second pass of 26 December 2026, run by `build.py`: chambers that cannot refuse, the second chamber, obstruction, dissolution and war powers, the courts, auditors, disclosure rules and press, direct votes and the assemblies below the national level, plus more records and maps on earlier slides
 - `static3.py` — rewrites the About and Method text from the counts
 - `make_plate.py` — letters the Atlas plate's cartouche (THE VOTE / COMES LAST) into `data/plate.webp`
 
@@ -13,6 +14,7 @@ Run `python3 prep.py && python3 make_plate.py && python3 build.py`.
 Data, all read on 26 December 2026:
 
 - `data/vdem_2025.csv`, `data/vdem_elsys_latest.csv` — V-Dem Dataset version 16, from the `vdemdata` R package (github.com/vdeminstitute/vdemdata): the 2025 row for each country, and the latest coded election for `v2elparlel`
+- `data/vdem_2025_round4.csv` — 26 more V-Dem variables for 2025; category wording is from the codebook in the same package; `data/counts_round4.json` holds the counts quoted in the text
 - `data/factbook_gov.json` — the "Government type" field of every entry in the CIA World Factbook, from the open-data mirror github.com/factbook/factbook.json
 - `data/wikidata_convictions.json` — result of a Wikidata query: people born since 1925 who held a seat in a legislature (position held, any subclass of legislator), with the property "convicted of" and an English Wikipedia article. `story3.py` keeps the corruption and financial offences
 - OECD Trust Survey 2023 country figures (as tabulated by Ireland's Central Statistics Office), Janda (2009) table 2 and Smith (2018) chapter 1 are typed into `prep.py`
