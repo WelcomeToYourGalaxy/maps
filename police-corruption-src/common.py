@@ -14,8 +14,8 @@ AFRICA = [18, 4]; EUROPE = [8, 50]; SASIA = [84, 22]; SEASIA = [112, 8]; LATAM =
 
 FLOWS = []
 def flow(**k): FLOWS.append(k)
-def st(y, p, ll, z, cap, t, src, add=None, arcs=None, an=None, pins=None, pl=None, ex=None, reg=False, w=0, data=None, note=None, pts=0):
-    return dict(pts=pts, y=y, p=p, ll=ll, z=z, cap=cap, t=t, src=src, add=add or {}, arcs=arcs or [], an=an or [], pins=pins or [], pl=pl or [], ex=ex or [], reg=reg, w=w, data=data, note=note)
+def st(y, p, ll, z, cap, t, src, add=None, arcs=None, an=None, pins=None, pl=None, ex=None, reg=False, w=0, data=None, note=None, pts=0, fn=None):
+    return dict(fn=fn or [], pts=pts, y=y, p=p, ll=ll, z=z, cap=cap, t=t, src=src, add=add or {}, arcs=arcs or [], an=an or [], pins=pins or [], pl=pl or [], ex=ex or [], reg=reg, w=w, data=data, note=note)
 D = lambda k: {"k": k, "only": None}
 NAMED = ["Named in this slide"]
 
@@ -77,3 +77,23 @@ NIJ_CODE = "https://www.ojp.gov/txtfiles1/nij/181312.txt"; BJS_FORCE = "https://
 WAPO_FIRED = "https://www.adn.com/nation-world/2017/08/03/fired-and-rehired-hundreds-of-officers-fired-for-misconduct-returned-to-policing/"
 YALE_WANDER = "https://www.yalelawjournal.org/article/the-wandering-officer"; SCHWARTZ = "https://escholarship.org/uc/item/8t1934f6"
 WAPO_SETTLE = "https://awards.journalists.org/entries/police-misconduct/"; PS538 = "https://github.com/fivethirtyeight/police-settlements"
+
+# ---------------------------------------------------------------- added 26 December 2026
+MICHAEL = WP + "Michael_v_Chief_Constable_of_South_Wales_Police"; OSMAN = WP + "Osman_v_United_Kingdom"
+JANEDOE = "https://www.leaf.ca/case_summary/jane-doe-v-metropolitan-toronto-commissioners-of-police-1998/"
+CARMICHELE = WP + "Carmichele_v_Minister_of_Safety_and_Security"
+COTTON = "https://www.corteidh.or.cr/docs/casos/articulos/seriec_205_ing.pdf"; WP_IACHR = WP + "Inter-American_Court_of_Human_Rights"
+GSH = "https://www.unodc.org/unodc/en/data-and-analysis/global-study-on-homicide.html"
+EW_OUT = "https://www.gov.uk/government/statistics/crime-outcomes-in-england-and-wales-2022-to-2023/crime-outcomes-in-england-and-wales-2022-to-2023"
+ENVIPE = "https://www.inegi.org.mx/contenidos/programas/envipe/2025/doc/envipe2025_presentacion_nacional.pdf"
+JP_WP = "https://hakusyo1.moj.go.jp/en/60/nfm/n_60_2_1_4_2_0.html"
+GOVERNING = "https://www.governing.com/topics/finance/gov-addicted-to-fines.html"
+NRE_GROUP = "https://www.law.umich.edu/special/exoneration/Documents/Group_Exonerations_and_Race.pdf"
+NRE_RACE22 = "https://michigan.law.umich.edu/news/national-registry-exonerations-report-highlights-racial-disparity-wrongful-convictions"
+HRW_LICENSE = "https://www.hrw.org/report/2017/03/02/license-kill/philippine-police-killings-dutertes-war-drugs"
+WP_DANZIGER = WP + "Danziger_Bridge_shootings"
+
+# footnotes: n(1) is the marker in the text, notes(...) the lines at the foot of the slide
+HB = "Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993, a handbook written for police officers"
+def n(i): return "[" + str(i) + "]"
+HBSRC = {"t": "Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993", "u": ROMMEL}
