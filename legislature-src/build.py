@@ -244,6 +244,8 @@ whole['out'] = 'The story ends here. The map can be explored freely from here: e
 
 D['flows'] = [F[k] for k in ('begin', 'above', 'exec', 'enter', 'whip', 'agenda', 'market', 'shield', 'stage')] + [loyal, profit, hijack, voters, whole]
 
+exec(open(H + '/round4.py', encoding='utf8').read())
+
 # ---------- merge paragraphs; derive each chapter's countries, organisations, records and frame ----------
 PK = {p['k']: p for p in D['players']}
 REG = {r['k'] for r in D['regions']}
@@ -254,7 +256,7 @@ for f in D['flows']:
         s['t'] = one(s['t'])
         for c, r in s['add'].items(): assert c in CTY, c; cty[c] = r
         for i in s['ex']:
-            if i not in exs and i < CASE0: exs.append(i)
+            if i not in exs and D['ex'][i]['status'] != 'listed': exs.append(i)
         for k in s['pl']: assert k in PK, k; pls.append(k) if k not in pls else None
         if not s['w'] and not s['data']: xs += [s['ll'][0]] + [p[0] for p in s['pins']]; ys += [s['ll'][1]] + [p[1] for p in s['pins']]
         if s['data'] and s['m'].startswith('Every country and territory with a score is shaded') and (s['pins'] or s['arcs']) and 'labelled' not in s['m']: s['m'] += ' The labelled points are places the text names.'
