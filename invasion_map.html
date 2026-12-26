@@ -1584,7 +1584,11 @@ function placeCard(k) {
 function caption(k) {
   const steps = STORY.steps, s = steps[k], n = steps.length;
   document.querySelectorAll("#tl .dt").forEach((d) => d.classList.toggle("on", +d.dataset.step <= k));
-  const srcLine = s.src && s.src !== "text" ? `Source: <a href="${esc(s.src)}" target="_blank" rel="noopener">${esc(host(s.src))}</a>` : "From the account below.";
+  // a step can rest on more than one page, or on a page and the account below ("url ; url", "url ; text")
+  const srcParts = String(s.src || "text").split(/\s*;\s*/).filter(Boolean), srcUrls = srcParts.filter((u) => /^https?:\/\//.test(u));
+  const srcLine = srcUrls.length
+    ? `Source${srcUrls.length > 1 ? "s" : ""}: ` + srcUrls.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") + (srcParts.includes("text") ? ", and the account below." : "")
+    : "From the account below.";
   const box = $("tlNow"); box.classList.remove("in"); void box.offsetWidth;
   box.innerHTML = `<div class="tl-y">${esc(s.y)}</div><div class="tl-p">${esc(s.p)} · step ${k + 1} of ${n}</div><div class="tl-t">${esc(s.t)}</div><div class="tl-src">${srcLine}</div>`;
   box.classList.add("in");
