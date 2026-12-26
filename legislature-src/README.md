@@ -1,0 +1,21 @@
+# legislature.html — The Vote Comes Last
+
+Source for round 3 (26 December 2026) of `legislature.html`. The scripts of rounds 1 and 2 were not kept, so this round starts from the page as it stood: `data/base_round2.json` is its story data and `data/template_round2.html` is the page without its data and its Atlas plate.
+
+- `prep.py` — turns the downloaded sources into `data/series_round3.json` (the world maps added this round)
+- `story3.py` — places, the slide helper, the paragraph merger, the new documented records and the conviction records
+- `build.py` — reorders the story, writes the new slides and chapters, derives each chapter's countries and records, patches the engine and writes `../legislature.html`
+- `static3.py` — rewrites the About and Method text from the counts
+- `make_plate.py` — letters the Atlas plate's cartouche (THE VOTE / COMES LAST) into `data/plate.webp`
+
+Run `python3 prep.py && python3 make_plate.py && python3 build.py`.
+
+Data, all read on 26 December 2026:
+
+- `data/vdem_2025.csv`, `data/vdem_elsys_latest.csv` — V-Dem Dataset version 16, from the `vdemdata` R package (github.com/vdeminstitute/vdemdata): the 2025 row for each country, and the latest coded election for `v2elparlel`
+- `data/factbook_gov.json` — the "Government type" field of every entry in the CIA World Factbook, from the open-data mirror github.com/factbook/factbook.json
+- `data/wikidata_convictions.json` — result of a Wikidata query: people born since 1925 who held a seat in a legislature (position held, any subclass of legislator), with the property "convicted of" and an English Wikipedia article. `story3.py` keeps the corruption and financial offences
+- OECD Trust Survey 2023 country figures (as tabulated by Ireland's Central Statistics Office), Janda (2009) table 2 and Smith (2018) chapter 1 are typed into `prep.py`
+- `data/cinzel.ttf` — Cinzel, SIL Open Font License
+
+Engine changes made by `build.py`: a data series may carry its own class colours (`cols`); a slide that marks more than eight records shows a count in place of the list and brings the points in as the slide plays; records with status `listed` are labelled "Listed in Wikidata".
