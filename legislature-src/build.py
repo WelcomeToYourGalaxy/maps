@@ -245,6 +245,7 @@ whole['out'] = 'The story ends here. The map can be explored freely from here: e
 D['flows'] = [F[k] for k in ('begin', 'above', 'exec', 'enter', 'whip', 'agenda', 'market', 'shield', 'stage')] + [loyal, profit, hijack, voters, whole]
 
 exec(open(H + '/round4.py', encoding='utf8').read())
+exec(open(H + '/round5.py', encoding='utf8').read())
 
 # ---------- merge paragraphs; derive each chapter's countries, organisations, records and frame ----------
 PK = {p['k']: p for p in D['players']}
@@ -272,7 +273,7 @@ D['storyser'] = sorted({s['data']['k'] for f in D['flows'] for s in f['steps'] i
 for e in D['essays']:
     e['flows'] = [x for x in e['flows'] if any(f['id'] == x for f in D['flows'])]
     if e['id'] == 'pork': e['flows'] = ['market', 'hijack', 'loyal']
-D['meta']['built'] = '2026-12-26'
+D['meta']['built'] = '2026-12-28'
 
 # ---------- write into the page ----------
 html = open(H + '/data/template_round2.html', encoding='utf8').read()
@@ -297,8 +298,9 @@ sub("""  map.getSource("arcsPast").setData(FC(past)); map.getSource("arcsNow").s
     """  map.getSource("arcsPast").setData(FC(past)); map.getSource("arcsNow").setData(FC(now)); map.getSource("heads").setData(FC(heads));
   const sx = STORY.steps[k].ex; if (sx.length > 8 && map.getLayer("ex-story")) map.setFilter("ex-story", ["in", ["get", "i"], ["literal", sx.slice(0, Math.max(1, Math.ceil(sx.length * Math.min(1, f))))]]);""")
 sub('const STATUS = { ', 'const STATUS = { listed: "Listed in Wikidata", ')
+import engine5; html = engine5.apply(html)
 open(OUT + '.tmp', 'w', encoding='utf8').write(html)
-import static3; static3.apply(OUT + '.tmp', D, len(CASES), len(PER)); os.replace(OUT + '.tmp', OUT)
+import static3, static5; static3.apply(OUT + '.tmp', D, len(CASES), len(PER)); static5.apply(OUT + '.tmp', D, H); os.replace(OUT + '.tmp', OUT)
 ns_ = sum(len(f['steps']) for f in D['flows'])
 print(len(D['parts']), 'parts', len(D['flows']), 'chapters', ns_, 'slides', len(D['players']), 'organisations', len(D['ex']), 'records', len(CASES), 'cases in', len(PER), 'countries')
 print('data slides', sum(1 for f in D['flows'] for s in f['steps'] if s['data']), 'static slides (nothing drawn):', [s['cap'] for f in D['flows'] for s in f['steps'] if not (s['data'] or s['add'] or s['arcs'] or s['pins'])])
