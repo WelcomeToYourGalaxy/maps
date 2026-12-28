@@ -99,7 +99,7 @@ N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30
 N.update(wjp81_low=cnt("wjp81", lambda x: x < 50), wjp85_low=cnt("wjp85", lambda x: x < 50), vd_n=len(SER["tort"]["v"]), tort_hi=cnt("tort", lambda x: x >= 4), tort_sys=cnt("tort", lambda x: x == 5),
          tort_occ=cnt("tort", lambda x: x == 3), theft_hi=cnt("theft", lambda x: x >= 4), just_lo=cnt("just", lambda x: x >= 4), just_mid=cnt("just", lambda x: x == 3))
 N.update(cas_n=format(len(CASES), ","), cas_2000=format(sum(1 for c in CASES if c[3] >= 2000), ","), cas_old=format(sum(1 for c in CASES if 0 < c[3] < 2000), ","), cas_und=format(sum(1 for c in CASES if not c[3]), ","),
-         cas_c=len({c[4] for c in CASES if c[4]}), cas_art=format(CASF["n_articles"], ","), cas_en=format(CASF["n_en"], ","), cas_ol=CASF["n_ol"], cas_olonly=CASF["n_ol_only"], cas_olkept=sum(1 for c in CASES if len(c) > 7),
+         cas_c=len({c[4] for c in CASES if c[4]}), cas_art=format(CASF["n_articles"], ","), cas_en=format(CASF["n_en"], ","), cas_ol=CASF["n_ol"], cas_olonly=CASF["n_ol_only"], cas_olkept=sum(1 for c in CASES if len(c) > 7), cas_read=CASF["nread"],
          cas_prec=format(sum(c[6] for c in CASES), ","), cas_cen=sum(1 for c in CASES if not c[6]), cas_drop=sum(CASF["dropped"].values()), cas_dloose=CASF["dropped"]["loose"] + CASF["dropped"]["notcase"] + CASF["dropped"]["protest"] + CASF["dropped"]["person"] + CASF["dropped"]["list"], cas_dtopic=CASF["dropped"]["topic"], cas_dnoplace=CASF["dropped"]["noplace"])
 N["lginv_n"] = len(SER["lginv"]["v"])
 for kk in ["rspct", "trnslw", "excrpt", "jucomp", "harjrn", "acjstw", "csrep", "lginv", "exbribe"]: N[kk + "_hi"] = cnt(kk, lambda x: x >= 4)
