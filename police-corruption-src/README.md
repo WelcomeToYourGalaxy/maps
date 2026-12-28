@@ -13,3 +13,5 @@ Rebuild: `python3 prep.py` and `python3 prep2.py` (only if the data changes; the
 - `make_plate.py`, `plate.webp` — title plate for the Atlas basemap
 - `prep2.py`, `data/series2.json` — the three country maps added on 25 December 2026 (public view of police corruption, court rulings on a duty to protect, homicide convictions by region)
 - `export_text.py`, `Standard Procedure - story text.md` — the story text in one file
+- `prep3.py`, `data/series3.json`, `data/vdem_police_2025.csv` — World Justice Project and V-Dem country maps added on 27 December 2026
+- `prep4.py`, `data/cases.json` — the layer of police misconduct cases with a Wikipedia article (built from a category crawl through the Wikidata query service; the crawl scripts are described in prep4.py)
