@@ -8,7 +8,7 @@ import common as S, s1, s2, s3, orgs as OG, records as RC, pages as PG
 
 REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "religion.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "police_corruption.html"
-BUILT = "25 December 2026"
+BUILT = "27 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -42,6 +42,19 @@ SER["solved"] = {"label": "People convicted for every ten homicide victims, by r
                  "cats": ["Europe: about 8 convicted for every 10 victims", "Asia: about 6", "Americas: fewer than 2"], "none": "No regional figure published",
                  "srcname": "UNODC, Global Study on Homicide 2023 (regional figures for 2021)",
                  "v": {i: [v[0], v[1]] for i, v in raw2["solved"].items() if i in ISO2NAME}, "tip": {i: "regional figure for " + v[2] + ", not a figure for this country" for i, v in raw2["solved"].items() if i in ISO2NAME}}
+raw3 = json.load(open(DATA + "series3.json"))
+VDEM = "https://www.v-dem.net/data/the-v-dem-dataset/"
+def keep(d): return {i: [v[0], v[1]] for i, v in d.items() if i in ISO2NAME}
+SER["wjp81"] = {"label": "Criminal investigation system is effective, score out of 100 (lower is worse)", "unit": "", "fmt": "int", "breaks": [33, 50, 67], "invert": True, "src": S.WJP,
+                "srcname": "World Justice Project, Rule of Law Index 2025, sub-factor 8.1", "v": keep(raw3["wjp81"])}
+SER["wjp85"] = {"label": "Criminal justice system is free of corruption, score out of 100 (lower is more corrupt)", "unit": "", "fmt": "int", "breaks": [33, 50, 67], "invert": True, "src": S.WJP,
+                "srcname": "World Justice Project, Rule of Law Index 2025, sub-factor 8.5", "v": keep(raw3["wjp85"])}
+def vdem(key, label, cats, var):
+    return {"label": label, "unit": "", "fmt": "int", "breaks": [2, 3, 4, 5], "cat": True, "mc": True, "cats": cats, "none": "No score for 2025", "src": VDEM,
+            "srcname": "V-Dem Institute, V-Dem Dataset version 16, expert scores for 2025: " + var, "v": keep(raw3[key])}
+SER["tort"] = vdem("tort", "Torture by police and other state officials", ["Non-existent", "A few isolated cases", "Practised occasionally", "Practised frequently, and leaders are not working to prevent it", "Practised systematically, and approved by the leaders of government"], "v2cltort")
+SER["theft"] = vdem("theft", "How often public employees take public funds or resources for personal or family use", ["Never or hardly ever", "Occasionally", "About half the time", "Often", "Constantly"], "v2exthftps")
+SER["just"] = vdem("just", "Secure and effective access to justice (as scored for men)", ["Almost always observed", "Usually observed", "Inconsistently observed", "Usually not established or widely respected", "Non-existent"], "v2clacjstm")
 V = lambda k, i: SER[k]["v"][i][0]
 def cnt(k, f): return sum(1 for v in SER[k]["v"].values() if f(v[0]))
 # figures quoted in the text, checked against the data
@@ -60,7 +73,13 @@ assert [V("polcor", i) for i in ["SLE", "CMR", "NGA", "VEN", "MEX", "ARG", "IND"
 for i in ["USA", "CAN", "GBR", "RUS", "AUS"]: assert i not in SER["polcor"]["v"], i
 assert [V("duty", i) for i in ["USA", "GBR", "CAN", "ZAF", "FRA", "MEX", "TUR"]] == [4, 3, 1, 1, 2, 2, 2] and "RUS" not in SER["duty"]["v"]
 assert [V("solved", i) for i in ["FRA", "IND", "BRA", "USA", "JPN"]] == [1, 2, 3, 3, 2] and "NGA" not in SER["solved"]["v"] and "AUS" not in SER["solved"]["v"]
+assert [V("wjp81", i) for i in ["VEN", "SLV", "ECU", "MEX", "RUS", "IND", "NGA", "USA", "GBR", "SGP"]] == [9, 12, 18, 19, 19, 26, 40, 65, 67, 77]
+assert [V("wjp85", i) for i in ["KHM", "BOL", "MEX", "NGA", "IND", "RUS", "USA", "GBR"]] == [16, 18, 28, 37, 46, 46, 76, 86]
+assert [V("tort", i) for i in ["EGY", "VEN", "MEX", "RUS", "CHN", "PHL", "PAK", "THA", "NGA", "IND", "BGD", "USA", "GBR", "DEU"]] == [5, 5, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1]
+assert [V("theft", i) for i in ["VEN", "IND", "NGA", "ZAF", "RUS", "USA", "GBR"]] == [5, 4, 4, 4, 4, 1, 1] and [V("just", i) for i in ["RUS", "TUR", "VEN", "MEX", "IND", "USA", "DEU"]] == [4, 4, 4, 3, 3, 2, 1]
+del SER["solved"]
 SETTLE = LY["settle"]; ENF = LY["enf"]; FEP = LY["fe"]
+CASF = json.load(open(DATA + "cases.json")); CASES = CASF["cases"]
 st_tot = sum(s[3] for s in SETTLE); SM = {s[2]: s[3] for s in SETTLE}
 assert len(SETTLE) == 29 and round(st_tot / 1e9, 2) == 2.98 and round(SM["New York"] / 1e9, 1) == 1.7 and round(SM["Chicago"] / 1e6) == 468 and round(SM["Los Angeles"] / 1e6) == 304
 assert len(FEP) == 31496 and len(ENF) == 73
@@ -68,7 +87,11 @@ N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30
          pk_rows=raw["pkill_rows"], sea_n=len(SER["sea"]["v"]), sea_6=cnt("sea", lambda x: x >= 6), sea_8=cnt("sea", lambda x: x >= 8),
          fe_n=format(len(FEP), ","), enf_n=len(ENF), settle_n=len(SETTLE), settle_total="2.98 billion",
          polcor_n=len(SER["polcor"]["v"]), polcor_33=cnt("polcor", lambda x: x >= 33), polcor_50=cnt("polcor", lambda x: x >= 50), duty_n=len(SER["duty"]["v"]), enf_c=len({e[3] for e in ENF}))
-assert N["polcor_n"] == 96 and N["duty_n"] == 69, N
+N.update(wjp81_low=cnt("wjp81", lambda x: x < 50), wjp85_low=cnt("wjp85", lambda x: x < 50), vd_n=len(SER["tort"]["v"]), tort_hi=cnt("tort", lambda x: x >= 4), tort_sys=cnt("tort", lambda x: x == 5),
+         tort_occ=cnt("tort", lambda x: x == 3), theft_hi=cnt("theft", lambda x: x >= 4), just_lo=cnt("just", lambda x: x >= 4), just_mid=cnt("just", lambda x: x == 3))
+N.update(cas_n=format(len(CASES), ","), cas_2000=format(sum(1 for c in CASES if c[3] >= 2000), ","), cas_old=format(sum(1 for c in CASES if 0 < c[3] < 2000), ","), cas_und=format(sum(1 for c in CASES if not c[3]), ","),
+         cas_c=len({c[4] for c in CASES if c[4]}), cas_art=format(CASF["n_articles"], ","))
+assert N["polcor_n"] == 96 and N["duty_n"] == 69 and N["wjp81_low"] == 99, N
 assert N["bribe_n"] == 105 and N["bribe_30"] == 44 and N["wjp_n"] == 142 and N["wjp_low"] == 52 and N["pk_rows"] == 65 and N["sea_n"] == 193 and N["sea_6"] == 118 and N["sea_8"] == 61, N
 print("counts", N, "| over half in Africa:", over50)
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
@@ -158,7 +181,7 @@ ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
 mx = max(s[3] for s in SETTLE)
 PTS = [[s[0], s[1], s[2], "%d|%d" % (s[3], s[4]), round((s[3] / mx) ** 0.5, 3)] for s in SETTLE]
 DATA_OUT = {"meta": {"built": "2026-12-22", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": None, "flows": FLOWS, "players": PLAY, "ex": EX,
-            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "xl": {"fe": FEP, "enf": ENF}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
+            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "xl": {"fe": FEP, "enf": ENF, "cas": CASES}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 PARTS = [
  {"t": "What the Police Have Become", "d": "What the public says about its police, the largest proved cases in every region, what courts say the police owe a person in danger, and how much crime is solved."},
  {"t": "The Money", "d": "Bribes country by country, property taken without a charge, towns that live on fines, and officers who sell what they seize."},
@@ -297,7 +320,7 @@ sub(r"""<div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>") + '</div>' +
     r"""<div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>").replace(/\[(\d)\]/g, '<sup class="fnm">$1</sup>') + '</div>' +
     (s.fn && s.fn.length ? '<div class="sl-fn">' + s.fn.map((x, i) => '<sup>' + (i + 1) + '</sup> ' + esc(x) + ' <a href="' + FNURL + '" target="_blank" rel="noopener">Library record</a>').join("<br>") + '</div>' : '') +""")
 sub("""function binOf(v, ser) { if (ser.cat) return v ? 3 : 0;""", """const FNURL = """ + json.dumps(S.ROMMEL) + """;
-function binOf(v, ser) { if (ser.mc) return Math.max(0, Math.min(3, v - 1)); if (ser.cat) return v ? 3 : 0;""")
+function binOf(v, ser) { if (ser.mc) return Math.max(0, Math.min(4, v - 1)); if (ser.cat) return v ? 3 : 0;""")
 sub("""binCol(i ? 3 : 0, ser) + '"></i>' + esc(c) + '</span>').join("") +""", """binCol(ser.mc ? i : (i ? 3 : 0), ser) + '"></i>' + esc(c) + '</span>').join("") +""")
 sub("""(ser.cat ? ser.cats[v[0] ? 1 : 0] : esc(fmtv(v[0], ser)))""", """(ser.cat ? esc(ser.cats[ser.mc ? v[0] - 1 : (v[0] ? 1 : 0)]) : esc(fmtv(v[0], ser)))""")
 sub("""const world = s.w || (s.data && !s.data.only) ||""", """const world = s.w || (s.data && !s.data.only && s.z < 1.5) ||""")
@@ -326,6 +349,98 @@ function drawStars() {
 }
 drawStars(); addEventListener("resize", drawStars);
 function wireMap() {""")
+# ---------------------------------------------------------------- 27 December 2026: country cards, record cards, reading aloud
+sub("""    h += '<div class="hp-h">Chapters that reach here</div><div class="desc" style="margin-top:0">With the part this country plays in each. Click one to play the story from there.</div>';
+    h += c.flows.map(([id, role]) => flowChip(id, FBY[id].roles[role] || "")).join("");
+  } else h += '<div class="desc">No chapter of the story reaches here by name yet. That is a gap in the research, not a sign that nothing is happening.</div>';""", """  }""")
+sub("""(e.inside ? '<div class="imp-box">' + esc(e.inside) + '</div>' : '')""", """''""")
+sub("""<button id="playBig" type="button">""", """<div id="rd" class="card"><button type="button" id="rdBtn" title="Read the story aloud, one chapter and slide after another">&#128266;&nbsp; Read aloud</button><span class="seg"><button type="button" class="btn on" data-rd="f">Female</button><button type="button" class="btn" data-rd="m">Male</button></span></div>
+<button id="playBig" type="button">""")
+sub("""#stars{position:absolute;""", """#rd{position:fixed;z-index:880;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 8px}
+#rd #rdBtn{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+#rd #rdBtn.on{background:var(--accent);border-color:var(--accent-hi);color:#fff}
+#rd .seg{display:flex;gap:6px;margin:0}
+#rd .seg .btn{font-size:12px;padding:4px 9px}
+#rd.none{display:none}
+@media (max-width:1180px){#rd{top:58px}}
+@media (max-width:820px){#rd{top:auto;bottom:74px}}
+#stars{position:absolute;""")
+sub("""  chapBox("intro"); drawTL(); TL.free = false; fitFlow(f);""", """  chapBox("intro"); drawTL(); TL.free = false; fitFlow(f); if (RD.on) setTimeout(rdSpeak, 0);""")
+sub("""  TL.seg = k; const s = STORY.steps[k]; lastPaint = "";
+""", """  TL.seg = k; const s = STORY.steps[k]; lastPaint = ""; if (RD.on) setTimeout(rdSpeak, 0);
+""")
+sub("""function closeFlow() {
+  pauseTL();""", """function closeFlow() {
+  if (RD.on) rdStop(); pauseTL();""")
+sub("""drawStars(); addEventListener("resize", drawStars);""", r"""drawStars(); addEventListener("resize", drawStars);
+/* ---------- reading the story aloud, with the voices built into the reader's browser ---------- */
+const RD = { on: false, sex: "f", tok: 0 };
+const RD_F = /female|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|zira|jenny|aria|sonia|libby|serena|allison|ava\b|kate|catherine|emma|amy|joanna|salli|kendra|kimberly|ivy|google us english|google uk english female|michelle|natasha|clara|veena|sara/i;
+const RD_M = /\bmale\b|daniel|alex\b|fred|david|mark\b|george|guy\b|ryan|tom\b|oliver|aaron|arthur|james|brian|matthew|joey|justin|russell|thomas|google uk english male|gordon|rishi|lee\b|christopher|eric\b|roger|william/i;
+function rdVoice() {
+  const all = speechSynthesis.getVoices(), en = all.filter((v) => /^en/i.test(v.lang)), pool = en.length ? en : all;
+  const want = RD.sex === "f" ? RD_F : RD_M, not = RD.sex === "f" ? RD_M : RD_F;
+  return pool.find((v) => want.test(v.name) && !(RD.sex === "f" && /\bmale\b/i.test(v.name) && !/female/i.test(v.name))) || pool.find((v) => !not.test(v.name)) || pool[0] || null;
+}
+function rdPlain(h) { const t = document.createElement("div"); t.innerHTML = String(h || "").replace(/<br\s*\/?>/gi, " "); return t.textContent.replace(/\[\d\]/g, "").replace(/\s+/g, " ").trim(); }
+function rdText() {
+  const f = STORY.f; if (!f) return "";
+  if (TL.phase === "intro" || TL.seg < 0) return "Chapter " + (f.i + 1) + ". " + f.title + ". " + rdPlain(f.sum);
+  const s = STORY.steps[TL.seg]; return s ? rdPlain(esc(s.cap)) + ". " + rdPlain(esc(s.t)) : "";
+}
+function rdNext() {
+  const f = STORY.f; if (!RD.on || !f) return;
+  if (TL.phase === "intro" || TL.seg < 0) { if (f.steps.length) { hideChap(); showStep(0); return; } }
+  else if (TL.seg + 1 < STORY.steps.length) { showStep(TL.seg + 1); return; }
+  const nx = FLOWS[f.i + 1]; if (nx) openFlow(nx.id, true, false); else rdStop();
+}
+function rdSpeak() {
+  if (!RD.on) return; const txt = rdText(); if (!txt) return;
+  if (TL.playing) pauseTL();
+  const tok = ++RD.tok; speechSynthesis.cancel();
+  const parts = txt.replace(/([.!?:]["')\]]?)\s+(?=[A-Z"'(])/g, "$1\u0001").split("\u0001").filter((x) => x.trim()); const v = rdVoice(); let i = 0;
+  const say = () => {
+    if (tok !== RD.tok || !RD.on) return;
+    if (i >= parts.length) { setTimeout(() => { if (tok === RD.tok) rdNext(); }, 700); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++].trim()); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = Math.max(0.8, Math.min(1.4, 0.98 * (STORY.speed || 1)));
+    if (v && !(RD.sex === "f" ? RD_F : RD_M).test(v.name)) u.pitch = RD.sex === "f" ? 1.2 : 0.75;
+    u.onend = say; u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") say(); };
+    speechSynthesis.speak(u);
+  };
+  setTimeout(say, 350);
+}
+function rdStop() { RD.on = false; RD.tok++; try { speechSynthesis.cancel(); } catch (e) {} const b = $("#rdBtn"); if (b) { b.classList.remove("on"); b.innerHTML = "&#128266;&nbsp; Read aloud"; } }
+function wireRD() {
+  if (!("speechSynthesis" in window)) { $("#rd").classList.add("none"); return; }
+  try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+  $("#rdBtn").addEventListener("click", () => {
+    if (RD.on) { rdStop(); return; }
+    RD.on = true; $("#rdBtn").classList.add("on"); $("#rdBtn").innerHTML = "&#9632;&nbsp; Stop reading";
+    if (!STORY.f) openFlow(FLOWS[0].id, true, false); else rdSpeak();
+  });
+  $$("#rd [data-rd]").forEach((b) => b.addEventListener("click", () => { RD.sex = b.dataset.rd; $$("#rd [data-rd]").forEach((x) => x.classList.toggle("on", x === b)); if (RD.on) rdSpeak(); }));
+  window.addEventListener("beforeunload", () => { try { speechSynthesis.cancel(); } catch (e) {} });
+}
+wireRD();""")
+# ---------------------------------------------------------------- 27 December 2026: the layer of cases with a Wikipedia article
+sub("""      addL({ id: "enf", type: "circle", source: "enf", layout: { visibility: "none" },""", """      map.addSource("cas", { type: "geojson", data: { type: "FeatureCollection", features: D.xl.cas.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { i: i, y: p[3] } })) }, attribution: 'Cases: <a href="https://en.wikipedia.org/wiki/Category:Police_misconduct" target="_blank" rel="noopener">Wikipedia</a>' });
+      addL({ id: "cas", type: "circle", source: "cas", layout: { visibility: "none" },
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.9, 3, 2.6, 6, 4, 10, 5.6], "circle-color": P.sch[1], "circle-opacity": ["case", [">=", ["get", "y"], 2000], 0.95, ["==", ["get", "y"], 0], 0.7, 0.5], "circle-stroke-color": P.halo, "circle-stroke-width": 0.6, "circle-pitch-alignment": "map" } });
+      addL({ id: "enf", type: "circle", source: "enf", layout: { visibility: "none" },""")
+sub("""function visX() { ["fe", "enf", "pol"]""", """function visX() { ["fe", "enf", "pol", "cas"]""")
+sub("""schools: true, fe: true, enf: true, pol: true,""", """schools: true, fe: true, enf: true, pol: true, cas: true,""")
+sub("""[["fe", feHtml], ["enf", enfHtml], ["schools", schoolHtml]]""", """[["fe", feHtml], ["enf", enfHtml], ["cas", casHtml], ["schools", schoolHtml]]""")
+sub("""function bHtml(kind, p) {""", """function casHtml(p) { const e = D.xl.cas[p.i]; if (!e) return ""; return '<b>' + esc(e[2]) + '</b><br><span class="mute">' + (e[3] ? e[3] : "year not recorded") + (e[4] ? ' · ' + esc(e[4]) : '') + '</span>' + (e[5] ? '<br>' + esc(e[5]) : '') + (e[6] ? '' : '<br><span class="mute">No coordinates are recorded for this article, so the dot is placed at the centre of the country or American state.</span>') + '<br><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(e[2].replace(/ /g, "_")) + '" target="_blank" rel="noopener">Wikipedia article</a>'; }
+function bHtml(kind, p) {""")
+sub(""""dots", "ba", "schools", "enf", "fe", "pol"];""", """"dots", "ba", "schools", "enf", "cas", "fe", "pol"];""")
+sub("""    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "cas") tip(casHtml(p), oe.clientX, oe.clientY);""")
+sub("""map.setPaintProperty("enf", "circle-stroke-color", P.halo);""", """map.setPaintProperty("enf", "circle-stroke-color", P.halo); map.setPaintProperty("cas", "circle-color", P.sch[1]); map.setPaintProperty("cas", "circle-stroke-color", P.halo);""")
+sub("""({ players: 0, ex: 1, "ex-story": 1, enf: 2, schools: 2, fe: 3, pol: 4 }""", """({ players: 0, ex: 1, "ex-story": 1, enf: 2, cas: 2, schools: 2, fe: 3, pol: 4 }""")
+sub("""    '<label class="chk"><input type="checkbox" data-lay="fe"'""", """    '<label class="chk"><input type="checkbox" data-lay="cas"' + (S.cas ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Police misconduct cases with a Wikipedia article <span class="n" style="margin-left:auto">' + D.xl.cas.length.toLocaleString("en") + '</span></label>' +
+    '<div class="desc">Every article filed under the police misconduct category of Wikipedia and its sub-categories about police: killings, beatings, corruption cases, scandals and convicted officers, in every country and year the encyclopedia covers. Brighter dots are cases since 2000. Click a dot for the year, a one-line description and the article. It is a list of what has an article in English, so it is far from a full count.</div>' +
+    '<label class="chk"><input type="checkbox" data-lay="fe"'""")
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h), "bytes")
 js = h[h.index("const D = window.POLICE_DATA;"):]
