@@ -1,15 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Builds data/cases.json: one point for each English Wikipedia article filed under Category:Police misconduct or one of its
-sub-categories about police (27 December 2026). Inputs, made by the scripts in ../../work (crawl2.py, details.py):
-  crawl2.json  article titles with their Wikidata ids and the categories they were found in
-  det.json     Wikidata statements for each id: coordinates, country, location, dates, English description
+"""Builds data/cases.json: one point for each Wikipedia article filed under Category:Police misconduct or one of its
+sub-categories about police, in English (27 December 2026) and in the matching categories of 35 other language editions
+(28 December 2026). Inputs, made by the scripts in tools/ (crawl2.py, crawl_ol.py, details.py, details2.py, places.py):
+  crawl2.json    English article titles with their Wikidata ids and the categories they were found in
+  ol_arts.json   articles found only through another language's category, with the English name of that category
+  det*.json      Wikidata statements for each id: coordinates, country, location, dates, description, place of work
+  dbp2.json      DBpedia infobox fields for articles with an English title: date, place, death place
+  placefix.json  a town or city read from the description or infobox and looked up on Wikidata
 Rules, applied to every article with no selection by hand:
-  dropped: list articles, and articles with no year that are not about a person (these are general topics, not cases);
-  year: a year in the article title, else Wikidata's point in time or start time, else the first year in the Wikidata description,
-        else (for a person filed as a victim or as killed) the date of death; otherwise 'year not recorded';
-  place: the article's own coordinates, else those of its location, administrative area or place of death (precise);
-         else the country named in its Wikidata record or in its category, placed at that country's centre point, or at the
-         centre of the American state its category names (not precise; several at one centre are spread in a ring)."""
+  dropped as loosely related: list articles; articles whose only categories are about protests, activists, animals, wartime
+      crimes against humanity, treason, the Stasi or the Irish War of Independence; organisations, laws, treaties, books, films,
+      prisons and other things that are not a case; protests, riots and strikes; people filed only under a general heading
+      (kept: people filed as convicted, executed, victims, killed, or under a named scandal); people described on Wikidata
+      as a politician, drug lord, writer, journalist, footballer or performer who are not filed as a victim;
+  dropped as general topics: articles that are not about a person and have no year;
+  year: a year in the title; else Wikidata's point in time or start time; else the infobox date; else the first year in the
+      description; for a person, the year of conviction or arrest, else (for victims and the executed) the year of death;
+  place: the article's own coordinates, or those of its location, administrative area or place of death; else the officer's
+      place of work, employer or residence; else a town named in the description or infobox (all of these count as precise);
+      else the centre of the country or American state (not precise; several at one centre are spread in a ring).
+      A birthplace is never used, because it is not where the case happened."""
 import json, re, os, math, sys
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; W = os.environ.get("WORK", "/home/claude/work/")
 A = json.load(open(W + "crawl2.json"))["arts"]; DET = json.load(open(W + "det.json")); CC = json.load(open(W + "ctycen.json"))
@@ -39,20 +49,55 @@ def cty_of_cat(c):
     for dname, cn in DEM.items():
         if c.startswith(dname + " "): return cn, None
     return None, None
-VICT = re.compile(r"victim|killed|deaths|shot|murder", re.I)
-out = []; drop = {"list": 0, "topic": 0, "noplace": 0}; ring = {}
+A = dict(A)
+OL = json.load(open(W + "ol_arts.json"))["arts"]; LAB = json.load(open(W + "lab_ol.json")); DBP = json.load(open(W + "dbp2.json")); FIX = json.load(open(W + "placefix.json"))
+DET.update(json.load(open(W + "det_ol.json"))); DET2 = json.load(open(W + "det2.json")); DET2.update(json.load(open(W + "det2_ol.json")))
+LINK = {}; n_en = len(A); n_ol = 0; n_ol_only = 0
+for q, a in OL.items():
+    l = LAB.get(q, {}); en = l.get("en")
+    if en and en in A: continue
+    title = en or l.get("lab") or a["ol"][0][1]; key = en or ("#" + q)
+    if title in A: title = title + " (" + a["ol"][0][0] + ")"
+    A[title] = {"q": q, "cats": a["cats"], "fixkey": key, "anyd": l.get("anyd")}; n_ol += 1
+    if not en: LINK[title] = a["ol"][0]; n_ol_only += 1
+EXCL = re.compile(r"Protests against|activists|Animals shot|crimes against humanity|treason|Stasi|Irish War of Independence|^Lists? of", re.I)
+PERSONCAT = re.compile(r"convicted|executed|serial killers|Victims|People (murdered|shot dead|killed)|Deaths in police custody|Asphyxia|Murders by|scandal|corruption and misconduct|Police gangs", re.I)
+CASETITLE = re.compile(r"^(Killing|Death|Murder|Shooting|Lynching|Assassination|Disappearance|Assault|Torture|Arrest|Beating|Rape|Kidnapping)s? of |^(Asesinato|Muerte|Caso|Affaire|Mort|Meurtre|Todesfall|Fall|Caso|Morte) ", re.I)
+BADINST = {"Q13406463", "Q43229", "Q163740", "Q131569", "Q7725634", "Q571", "Q11424", "Q40357", "Q5398426", "Q482994", "Q4830453", "Q7278", "Q2659904", "Q327333", "Q732717", "Q4167836", "Q275186", "Q24634210",
+           "Q7397", "Q1002697", "Q820655", "Q49371", "Q15416", "Q21191270", "Q1110794", "Q17537576", "Q47461344", "Q8436", "Q35127", "Q79913", "Q4438121", "Q15265344", "Q7210356", "Q48204"}
+PROT = re.compile(r"\b(protests?|riots?|strikes?|rall(y|ies)|movement|uprising|unrest|demonstrations?|manifestations?|protestas?)\b", re.I); KEEPEV = re.compile(r"massacre|killing|shooting|firing|crackdown|masacre", re.I)
+VICT = re.compile(r"victim|killed|deaths|shot|murdered|executed", re.I)
+Y = r"\b(1[5-9]\d\d|20[0-2]\d)\b"
+def yof(s):
+    m = re.search(Y, s or ""); return m.group(1) if m else ""
+out = []; drop = {"list": 0, "loose": 0, "notcase": 0, "protest": 0, "person": 0, "topic": 0, "noplace": 0}; ring = {}; how = {}
 for title, a in sorted(A.items()):
-    d = DET.get(a.get("q") or "", {}) or {}
+    q = a.get("q") or ""; d = dict(DET.get(q, {}) or {}); d2 = DET2.get(q, {}) or {}; key = a.get("fixkey", title); db = DBP.get(key, [])
     for kk in ("t", "s", "dod"):
         if d.get(kk) and not re.fullmatch(r"\d{4}", d[kk]): d[kk] = ""
-    if title.startswith("List of") or title.startswith("Lists of") or title.startswith("Timeline of"): drop["list"] += 1; continue
-    desc = d.get("desc") or ""
-    m = re.search(r"\b(1[5-9]\d\d|20[0-2]\d)\b", title); yr = m.group(1) if m else (d.get("t") or d.get("s") or "")
-    if not yr:
-        m = re.search(r"\b(1[5-9]\d\d|20[0-2]\d)\b", desc)
-        if m and not re.search(r"born|\(\d{4}[–-]", desc): yr = m.group(1)
-    if not yr and d.get("dod") and any(VICT.search(c) for c in a["cats"]): yr = d["dod"]
-    pos = d.get("coord") or d.get("loc") or d.get("adm") or d.get("pod"); precise = 1 if pos else 0
+    desc = d.get("desc") or a.get("anyd") or ""; inst = d.get("inst") or ""; person = inst == "Q5"
+    if re.match(r"(Lists?|Timeline|Liste|Lista|Anexo) (of|de|der|des)\b|^Anexo:", title) or inst == "Q13406463": drop["list"] += 1; continue
+    if all(EXCL.search(c) for c in a["cats"]): drop["loose"] += 1; continue
+    if inst in BADINST: drop["notcase"] += 1; continue
+    if not person and (PROT.search(title) or PROT.search(desc[:60])) and not KEEPEV.search(title + " " + desc): drop["protest"] += 1; continue
+    if re.search(r"drug lord|politician|footballer|historian|journalist|writer|singer|actor|rapper", desc) and not (CASETITLE.search(title) or any(VICT.search(c) for c in a["cats"])): drop["person"] += 1; continue
+    if person and not (any(PERSONCAT.search(c) for c in a["cats"]) or CASETITLE.search(title)): drop["person"] += 1; continue
+    yr = yof(title) or d.get("t") or d.get("s") or ""
+    if not yr and not person:
+        for p, v, la, lo in db:
+            if p in ("date", "years", "year") and yof(v): yr = yof(v); break
+    if not yr and not re.search(r"born|\(\d{4}\s*[–-]", desc): yr = yof(desc)
+    if not yr and person:
+        yr = yof(d2.get("conv")) or yof(d2.get("evt")) or next((yof(v) for p, v, la, lo in db if p == "apprehended" and yof(v)), "")
+        if not yr and any(VICT.search(c) for c in a["cats"]):
+            yr = d.get("dod") or next((yof(v) for p, v, la, lo in db if p == "deathDate" and yof(v)), "")
+    if not yr and CASETITLE.search(title):
+        m = re.search(r"[–-]\s*(1[5-9]\d\d|20[0-2]\d)\)", desc); yr = m.group(1) if m else (d.get("dod") or next((yof(v) for p, v, la, lo in db if p in ("deathDate", "date") and yof(v)), ""))
+    if not yr and not person: drop["topic"] += 1; continue
+    pos = None
+    for tier, v in (("own", d.get("coord")), ("location", d.get("loc")), ("area", d.get("adm")), ("death", d.get("pod")), ("work", d2.get("work")), ("employer", d2.get("emp")), ("residence", d2.get("res")), ("named", (FIX.get(key) or [None, None])[:2] if FIX.get(key) else None)):
+        if v and v[0] is not None: pos = v; how[tier] = how.get(tier, 0) + 1; break
+    precise = 1 if pos else 0
     cn = ISO2N.get(d.get("iso") or "") or None; st = None
     if not cn or not pos:
         for c in a["cats"]:
@@ -60,21 +105,18 @@ for title, a in sorted(A.items()):
             if c1 and not cn: cn = c1
             if s1 and not st: st = s1
     if not cn: cn = ISO2N.get(d.get("cit") or "")
-    if not yr and not pos and not d.get("inst") and not cn: drop["topic"] += 1; continue
-    if not yr and re.match(r"(Killing|Death|Murder|Shooting|Lynching|Assassination|Disappearance)s? of ", title):
-        m = re.search(r"[–-]\s*(1[5-9]\d\d|20[0-2]\d)\)", desc) or re.search(r"\b(1[5-9]\d\d|20[0-2]\d)\b", desc)
-        if m: yr = m.group(1)
-    if not yr and d.get("inst") != "Q5": drop["topic"] += 1; continue
     if not pos:
         base = STATES.get(st) if st else ([114.17, 22.32] if cn == "HK" else CEN.get(CTY.get(cn or "", "")))
         if not base: drop["noplace"] += 1; continue
-        key = st or cn; k = ring.get(key, 0); ring[key] = k + 1
-        if k:  # spread in rings of 10, 0.5 degrees apart
+        k0 = st or cn; k = ring.get(k0, 0); ring[k0] = k + 1
+        if k:
             r_ = 0.5 * (1 + (k - 1) // 10); ang = 2 * math.pi * ((k - 1) % 10) / 10 + 0.3 * ((k - 1) // 10)
             base = [round(base[0] + r_ * math.cos(ang) / max(0.3, math.cos(math.radians(base[1]))), 3), round(base[1] + r_ * math.sin(ang), 3)]
         pos = base
     cname = "Hong Kong" if cn == "HK" else (cn or "")
-    out.append([pos[0], pos[1], title, int(yr) if yr else 0, cname, desc[:200], precise])
+    row = [pos[0], pos[1], title, int(yr) if yr else 0, cname, desc[:200], precise]
+    if title in LINK: row.append(LINK[title])
+    out.append(row)
 n = len(out); post = sum(1 for o in out if o[3] >= 2000); und = sum(1 for o in out if not o[3])
-print("articles", len(A), "kept", n, "since 2000", post, "undated", und, "precise", sum(o[6] for o in out), "dropped", drop, "countries", len({o[4] for o in out if o[4]}))
-json.dump({"cases": out, "n_articles": len(A), "dropped": drop}, open(HERE + "data/cases.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("english", n_en, "other-language additions", n_ol, "of which no English article", n_ol_only, "kept", n, "since 2000", post, "undated", und, "precise", sum(o[6] for o in out), "dropped", drop, "countries", len({o[4] for o in out if o[4]}), "place from", how, "kept non-English only", sum(1 for o in out if len(o) > 7))
+json.dump({"cases": out, "n_articles": n_en + n_ol, "n_en": n_en, "n_ol": n_ol, "n_ol_only": n_ol_only, "dropped": drop, "how": how}, open(HERE + "data/cases.json", "w"), ensure_ascii=False, separators=(",", ":"))
