@@ -19,6 +19,8 @@ Rules, applied to every article with no selection by hand:
   place: the article's own coordinates, or those of its location, administrative area or place of death; else the officer's
       place of work, employer or residence; else a town named in the description or infobox (all of these count as precise);
       else the centre of the country or American state (not precise; several at one centre are spread in a ring).
+  data/case_years.json: for articles still without a year after those rules, the opening section of each article was read on
+      28 December 2026 and the year entered where it plainly dates the offence, or failing that the arrest or conviction.
       A birthplace is never used, because it is not where the case happened."""
 import json, re, os, math, sys
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; W = os.environ.get("WORK", "/home/claude/work/")
@@ -70,6 +72,7 @@ VICT = re.compile(r"victim|killed|deaths|shot|murdered|executed", re.I)
 Y = r"\b(1[5-9]\d\d|20[0-2]\d)\b"
 def yof(s):
     m = re.search(Y, s or ""); return m.group(1) if m else ""
+READ = json.load(open(HERE + "data/case_years.json")); nread = 0
 out = []; drop = {"list": 0, "loose": 0, "notcase": 0, "protest": 0, "person": 0, "topic": 0, "noplace": 0}; ring = {}; how = {}
 for title, a in sorted(A.items()):
     q = a.get("q") or ""; d = dict(DET.get(q, {}) or {}); d2 = DET2.get(q, {}) or {}; key = a.get("fixkey", title); db = DBP.get(key, [])
@@ -93,6 +96,7 @@ for title, a in sorted(A.items()):
             yr = d.get("dod") or next((yof(v) for p, v, la, lo in db if p == "deathDate" and yof(v)), "")
     if not yr and CASETITLE.search(title):
         m = re.search(r"[–-]\s*(1[5-9]\d\d|20[0-2]\d)\)", desc); yr = m.group(1) if m else (d.get("dod") or next((yof(v) for p, v, la, lo in db if p in ("deathDate", "date") and yof(v)), ""))
+    if not yr and title in READ: yr = str(READ[title]); nread += 1
     if not yr and not person: drop["topic"] += 1; continue
     pos = None
     for tier, v in (("own", d.get("coord")), ("location", d.get("loc")), ("area", d.get("adm")), ("death", d.get("pod")), ("work", d2.get("work")), ("employer", d2.get("emp")), ("residence", d2.get("res")), ("named", (FIX.get(key) or [None, None])[:2] if FIX.get(key) else None)):
@@ -119,4 +123,4 @@ for title, a in sorted(A.items()):
     out.append(row)
 n = len(out); post = sum(1 for o in out if o[3] >= 2000); und = sum(1 for o in out if not o[3])
 print("english", n_en, "other-language additions", n_ol, "of which no English article", n_ol_only, "kept", n, "since 2000", post, "undated", und, "precise", sum(o[6] for o in out), "dropped", drop, "countries", len({o[4] for o in out if o[4]}), "place from", how, "kept non-English only", sum(1 for o in out if len(o) > 7))
-json.dump({"cases": out, "n_articles": n_en + n_ol, "n_en": n_en, "n_ol": n_ol, "n_ol_only": n_ol_only, "dropped": drop, "how": how}, open(HERE + "data/cases.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"cases": out, "n_articles": n_en + n_ol, "n_en": n_en, "n_ol": n_ol, "n_ol_only": n_ol_only, "dropped": drop, "how": how, "nread": nread}, open(HERE + "data/cases.json", "w"), ensure_ascii=False, separators=(",", ":"))
