@@ -97,3 +97,17 @@ WP_DANZIGER = WP + "Danziger_Bridge_shootings"
 HB = "Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993, a handbook written for police officers"
 def n(i): return "[" + str(i) + "]"
 HBSRC = {"t": "Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993", "u": ROMMEL}
+
+# round 4: books supplied by the author of the map, and the forfeiture case
+IJ_TAKEN = "https://ij.org/?p=37396"; US124 = "https://caselaw.findlaw.com/us-8th-circuit/1026030.html"; NPR_124 = "https://www.npr.org/2006/08/22/5691887/uncle-sam-keeps-grip-on-mans-seized-124k"
+NPR_ENTREKIN = "https://www.kpbs.org/news/2018/03/14/alabama-sheriff-legally-took-750000-meant-to-feed"; EJI_SHERIFF = "https://eji.org/news/outgoing-alabama-sheriffs-wasted-money-and-destroyed-public-property-to-hamper-successors/"
+BK_FRIEDMAN = "https://search.worldcat.org/search?q=ti%3AUnwarranted+au%3AFriedman"; BK_LIPPERT = "https://search.worldcat.org/search?q=ti%3APolice+Funding+Dark+Money+and+the+Greedy+Institution"
+BK_ECOCIDE = "https://search.worldcat.org/search?q=ti%3AEnforcing+Ecocide"; BK_ASWELL = "https://search.worldcat.org/search?q=ti%3AAmerica%27s+Rogue+Sheriffs"
+BK_KAPPELER = "https://search.worldcat.org/search?q=ti%3AForces+of+Deviance+au%3AKappeler"; BK_DENMOU = "https://search.worldcat.org/search?q=ti%3APolice+entre+Discipline+et+Dictature"
+BK_MCKETTA = "https://archive.org/details/policepoliticsco0000mcke"; BK_NEWTON = "https://search.worldcat.org/search?q=ti%3AKiller+Cops+au%3ANewton"
+FN_FRIEDMAN = "Barry Friedman, Unwarranted: Policing Without Permission, Farrar, Straus and Giroux, 2017"
+FN_LIPPERT = "Randy K. Lippert and Kevin Walby, Police Funding, Dark Money, and the Greedy Institution, Routledge, 2022"
+FN_ECOCIDE = "Alexander Dunlap and Andrea Brock (editors), Enforcing Ecocide: Power, Policing and Planetary Militarization, Palgrave Macmillan, 2022"
+FN_ASWELL = "Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023"
+FN_KAPPELER = "Victor E. Kappeler, Richard D. Sluder and Geoffrey P. Alpert, Forces of Deviance: Understanding the Dark Side of Policing, 2nd edition, Waveland Press, 1998, pages 163 to 164"
+FN_DENMOU = "D\u00e9-n'mou, Police: entre Discipline et Dictature, published by the author in C\u00f4te d'Ivoire, 2021"
