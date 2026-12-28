@@ -29,3 +29,10 @@ Engine changes made by `build.py`: a data series may carry its own class colours
 - `static5.py`: the About and Method text.
 - `tools/build_members.py WORKDIR vparty.RData data/vdem_2025_round5.csv` writes `../legislature-members/`. WORKDIR holds `qiso.json`, `posts.json`, `party.json` and `gap.json`, made by `tools/collect_posts.py` and the two `fetch_wikidata_*` scripts (run from WORKDIR). Members come from the repo's `holders/` files (OpenSanctions, CC BY-NC 4.0) with gaps filled from Wikidata; party positions come from V-Party (`vparty.RData` in the vdemdata package) and are matched to parties by name.
 - Lines are drawn only where the text describes a connection. Two countries that are both examples get labels and no line.
+
+## Round 6 (28 December 2026)
+
+The lists of members and the party ratings moved to the Global Legislative Accountability Map (repository
+`legislative-map`, folder `officials/`, built by its `tools/build_officials.py`). This map keeps the description of
+each country's legislature only. `tools/build_members.py` now takes a fourth argument, a folder for the full files
+that the other map's build reads; `legislature-members/` receives descriptions only.

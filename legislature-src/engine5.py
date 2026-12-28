@@ -2,7 +2,7 @@
 1. The On the map box narrows when it is folded away.
 2. The Reference Library folds up to sit under the title box (and the diagram box) when both are folded.
 3. A bird's-eye diagram of the whole story, drawn with Mermaid, with the chapter being read lit up.
-4. Selecting a country shows how its legislature is built and who sits in it, read from legislature-members/<ISO3>.json."""
+4. Selecting a country shows how its legislature is built and how it works, read from legislature-members/<ISO3>.json."""
 
 CSS = r'''
 <style id="round5-css">
@@ -132,7 +132,7 @@ window.BEV = (function () {
   return { start, light, place, code };
 })();
 
-/* ---------- round 5: how a country's legislature is built, and who sits in it ---------- */
+/* ---------- round 5: how a country's legislature is built and how it works ---------- */
 const LEGDIR = ["https://welcometoyourgalaxy.github.io/maps/legislature-members/", "legislature-members/"];
 const LEGC = {};
 function legGet(iso) {
@@ -148,19 +148,6 @@ function legHtml(d) {
     h += '<div class="hp-h">How its legislature is built and how it works</div>' + (d.leg ? '<div class="lg-note">' + esc(d.leg) + (d.ch && d.ch.length > 1 ? ': ' + d.ch.map(esc).join(" and ") : '') + '</div>' : '') + '<div class="lg-p">' + d.p.map((p) => '<p>' + esc(p) + '</p>').join("") + '</div>';
     if (d.s && d.s.length) h += '<div class="lg-note">Sources: ' + d.s.map((s) => '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.l) + '</a>').join("; ") + '.</div>';
   }
-  const tot = (d.posts || []).reduce((a, p) => a + p.m.length, 0);
-  if (!tot) return h + '<div class="hp-h">Members</div><div class="desc">No list of sitting members was found for this country in the sources used: OpenSanctions\' collection of office-holders, and Wikidata.</div>';
-  const cnt = {}; d.posts.forEach((p) => p.m.forEach((m) => { if (m.length > 1) cnt[m[1]] = (cnt[m[1]] || 0) + 1; }));
-  const ps = Object.keys(cnt).map(Number).sort((a, b) => cnt[b] - cnt[a]), rated = ps.filter((i) => d.parties[i].r);
-  h += '<div class="hp-h">Members and their parties &mdash; ' + tot.toLocaleString("en") + ' listed</div>';
-  if (rated.length) {
-    h += '<div class="lg-note">No worldwide rating of individual members exists. What exists is a rating of each <b>party</b> by country experts, from the V-Party dataset of the V-Dem Institute, for the latest election it covers (2019 at the latest). Each member below carries the rating of the party they sit for. Hover over a column heading for its scale.</div>' +
-      '<table class="lg-pt"><tr><th>Party</th><th>Seats listed</th>' + RATE.map((r) => '<th title="' + esc(r[2]) + '">' + esc(r[1]) + '</th>').join("") + '</tr>' +
-      ps.slice(0, 40).map((i) => { const p = d.parties[i], r = p.r; return '<tr><td' + (p.vp ? ' title="Rated in V-Party as: ' + esc(p.vp) + ', ' + p.y + '"' : '') + '>' + esc(p.n) + '</td><td>' + cnt[i] + '</td>' + RATE.map((x) => r && r[x[0]] !== undefined ? '<td title="' + esc(x[2]) + '">' + (x[0] === "env" ? Math.round(r.env * 100) + '%' : r[x[0]]) + '</td>' : '<td class="n">&ndash;</td>').join("") + '</tr>'; }).join("") + '</table>' +
-      '<div class="lg-note">Environment: the share of experts who named it among the party\'s main issues. LGBT equality and immigration: 0 (strongly opposes) to 4 (strongly supports). Welfare: 0 (opposes public welfare) to 5 (wants it for everyone). Left to right, on the economy: 0 to 6. Favours for votes: 0 (none) to 4 (its main effort). A dash means the party was not rated or could not be matched by name.</div>';
-  } else h += '<div class="lg-note">No party of these members could be matched to a rated party. Ratings of parties come from the V-Party dataset of the V-Dem Institute; no worldwide rating of individual members exists.</div>';
-  h += '<div class="lg-mem">' + d.posts.map((p) => '<details><summary>' + esc(p.l) + ' &mdash; ' + p.m.length + '</summary><div class="ml2">' + p.m.map((m) => '<div>' + esc(m[0]) + (m.length > 1 ? ' <i>&middot; ' + esc(d.parties[m[1]].n) + '</i>' : '') + '</div>').join("") + '</div></details>').join("") + '</div>' +
-    '<div class="lg-note">Names of sitting members: OpenSanctions, Politically Exposed Persons collection (CC BY-NC 4.0), read 24 December 2026, with gaps filled from Wikidata on 28 December 2026. Party of each member: Wikidata. Lists can be out of date or incomplete, and a member with no party shown may still belong to one.</div>';
   return h;
 }
 function legFill(iso) {
@@ -178,7 +165,7 @@ def apply(html):
     sub('<div id="rcol">', HTML)
     sub('let RESTORE = false;\n', JS + '\nlet RESTORE = false;\n')
     # the country panel: the legislature first, then the figures
-    sub("""  const rows = Object.keys(SER).map((k) => { const s = SER[k], v = s.v[c.iso];""", """  h += '<div id="legInfo" data-iso="' + c.iso + '"><div class="hp-h">How its legislature is built and how it works</div><div class="desc">Loading the description and the list of members…</div></div>';
+    sub("""  const rows = Object.keys(SER).map((k) => { const s = SER[k], v = s.v[c.iso];""", """  h += '<div id="legInfo" data-iso="' + c.iso + '"><div class="hp-h">How its legislature is built and how it works</div><div class="desc">Loading the description…</div></div>';
   const rows = Object.keys(SER).map((k) => { const s = SER[k], v = s.v[c.iso];""")
     sub("""  show('<div class="hp">' + h + '</div>', ["c", name]);
   map.getSource("plinks").setData(FC([]));""", """  show('<div class="hp">' + h + '</div>', ["c", name]); legFill(c.iso);

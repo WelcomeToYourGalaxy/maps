@@ -3,9 +3,14 @@
 with gaps filled from Wikidata) and, where a member's party could be matched, the party's positions as rated
 by V-Party (V-Dem Institute, 2022 release, latest election coded to 2019).
 Inputs are work files made by the fetch scripts beside this one; paths are given as arguments:
-  python3 -I build_members.py WORKDIR VPARTY.RData VDEM_ROUND5.csv"""
+  python3 -I build_members.py WORKDIR VPARTY.RData VDEM_ROUND5.csv [FULLDIR]
+Since round 6 the lists of members and the party ratings are shown on the Global Legislative Accountability Map
+(repository legislative-map), not on this map. With FULLDIR given, the full files are written there, for that
+map's tools/build_officials.py, and ../legislature-members/ receives the descriptions only."""
 import json, re, os, sys, glob, unicodedata, collections
 W, VP, V5 = sys.argv[1:4]
+FULL = sys.argv[4] if len(sys.argv) > 4 else None
+if FULL: os.makedirs(FULL, exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'legislature-members'); os.makedirs(OUT, exist_ok=True)
 QI = json.load(open(W + '/qiso.json')); PARTY = json.load(open(W + '/party.json')); GAP = json.load(open(W + '/gap.json'))
@@ -93,9 +98,15 @@ for iso in sorted(set(GOV) | set(posts)):
                 mem.append([name, pidx[party]])
             else: mem.append([name])
         d['posts'].append({'l': p['l'], 'src': p['src'], 'm': mem})
-    if d['p'] or d['posts']:
+    if FULL and (d['p'] or d['posts']): json.dump(d, open(f'{FULL}/{iso}.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    if FULL: d = {k: d[k] for k in ('iso', 'n', 'leg', 'ch', 'p', 's')}
+    if d['p'] or d.get('posts'):
         json.dump(d, open(f'{OUT}/{iso}.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); out_n += 1
-    if d['posts']: stat['countries_with_members'] += 1
+    elif FULL and os.path.exists(f'{OUT}/{iso}.json'): os.remove(f'{OUT}/{iso}.json')
+    if posts.get(iso): stat['countries_with_members'] += 1
 idx = {'built': '2026-12-28', 'files': out_n, **stat, 'c': {iso: sum(len(p['m']) for p in ps) for iso, ps in posts.items()}}
+if FULL:
+    json.dump(idx, open(FULL + '/index.json', 'w'), separators=(',', ':'))
+    idx = {'built': idx['built'], 'files': out_n, 'note': 'Descriptions only. Member lists are on the Global Legislative Accountability Map (repository legislative-map, officials/).'}
 json.dump(idx, open(OUT + '/index.json', 'w'), separators=(',', ':'))
-print({k: v for k, v in idx.items() if k != 'c'})
+print({k: v for k, v in idx.items() if k != 'c'}, dict(stat))
