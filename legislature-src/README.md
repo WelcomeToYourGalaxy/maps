@@ -21,3 +21,11 @@ Data, all read on 26 December 2026:
 - `data/cinzel.ttf` — Cinzel, SIL Open Font License
 
 Engine changes made by `build.py`: a data series may carry its own class colours (`cols`); a slide that marks more than eight records shows a count in place of the list and brings the points in as the slide plays; records with status `listed` are labelled "Listed in Wikidata".
+
+## Round 5 (28 December 2026)
+
+- `round5.py` (run by `build.py` after `round4.py`): legislature before executive, the outline chapter (people and offices, systems, the ten stages of a bill), a "Where we are" line on every chapter and an "In everyday terms" sentence on every slide, 17 more world measures (`data/vdem_2025_round5.csv`, made by `tools/extract_vdem_round5.py`), the supplied United States passages, the chapter on illegal corruption, and the data for the bird's-eye diagram (`D.bev`).
+- `engine5.py`: the diagram box (Mermaid, with a plain-list fallback), the folded widths and positions of the boxes, and the country panel that reads `../legislature-members/<ISO3>.json`.
+- `static5.py`: the About and Method text.
+- `tools/build_members.py WORKDIR vparty.RData data/vdem_2025_round5.csv` writes `../legislature-members/`. WORKDIR holds `qiso.json`, `posts.json`, `party.json` and `gap.json`, made by `tools/collect_posts.py` and the two `fetch_wikidata_*` scripts (run from WORKDIR). Members come from the repo's `holders/` files (OpenSanctions, CC BY-NC 4.0) with gaps filled from Wikidata; party positions come from V-Party (`vparty.RData` in the vdemdata package) and are matched to parties by name.
+- Lines are drawn only where the text describes a connection. Two countries that are both examples get labels and no line.
