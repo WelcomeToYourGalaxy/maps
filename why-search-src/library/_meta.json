@@ -601,6 +601,12 @@
    "date": "2026-12-19",
    "status": "Round 6 done: situations 54-69 (D. Jobs) built, 130 reasons and 197 cases, all five bands in each. Page changed on Commander's notes: answer box on the right with the globe on the left, Jurassic as default basemap, place names button, example box with a back-to-answer button, 'not proven' in place of 'suspected'. Five sources spot-checked against the live pages and matched.",
    "next": "Round 7: situations 71-88 (E. Companies; 70 is already built as a sample)."
+  },
+  {
+   "round": 7,
+   "date": "2026-12-29",
+   "status": "Round 7 done: situations 71-88 (E. Companies) built, 149 reasons and 212 cases, all five bands in each. Answer box shortened so it clears the map buttons. Sources spot-checked against the live pages and matched.",
+   "next": "Round 8: situations 89-103 (F. Banking, money and debt)."
   }
  ],
  "unverified": [
@@ -4665,6 +4671,942 @@
    "round": 6,
    "name": "Status of State Street claims in Piercy v. AT&T",
    "why": "The two articles opened differ: one says claims against State Street may proceed, the other says the claims were dismissed without saying what is pending."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Buybacks as a tax-cheaper payout than dividends",
+   "why": "No page opened states this motive; only the US 1% excise tax (IRS release) was verified, and it is recorded in legality_by_country."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Buybacks to offset new shares given to staff",
+   "why": "No page opened states this motive. The Apple release only mentions net-share-settling of vesting restricted stock units."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Buybacks to hit executive bonus targets tied to EPS",
+   "why": "The study summary opened covers meeting analyst EPS forecasts and notes the effect is weaker for firms that do not mention EPS in proxy statements; it does not mention executive pay directly."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "US buybacks treated as manipulation before SEC Rule 10b-18 (1982)",
+   "why": "The Jackson speech footnotes confirm the 1982 safe harbor and earlier concern about manipulation, but no page opened clearly says buybacks were classed as manipulation before 1982."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Wonderful Sky (Hong Kong) buy-back details and sanctions",
+   "why": "The SFC page gives no figures, motive or sanction details; the fuller statement could not be opened (link redirected). The 2022 dates and the 'accepted the disciplinary action' wording are from the SFC page."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Apollo Tyres buyback details",
+   "why": "The Business Standard article is partly paywalled; no share counts or regulation numbers were visible, and the SEBI order itself was not opened."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "SEBI order AO/SBM/EAD-1/346-347/2018 (SVC Resources)",
+   "why": "Opened by mistake; it concerns shareholding disclosure, not a buyback, so it is not used."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Airline bailout amount and buybacks before layoffs",
+   "why": "The Bloomberg page gives no dollar figure for the aid sought and does not cover layoffs."
+  },
+  {
+   "situation": "E071",
+   "round": 7,
+   "name": "Cases from South Korea and the UK",
+   "why": "No source found within the search budget."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Satyam founder Ramalinga Raju and four others (SEBI order, India, 2014)",
+   "why": "The Business Standard page opened confirms a 14-year market ban and an order to return Rs 1,849 crore of unlawful gains, but does not mention insider trading or share sales, so it could not be used as a case of executives selling ahead of bad news."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Joseph Nacchio (Qwest), Jeffrey Skilling (Enron), Samuel Waksal (ImClone)",
+   "why": "Not opened; page and search budget used up."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Share sales by executives in the early COVID period after private briefings",
+   "why": "Not searched or opened; budget used up."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Sales to buy a house, spread personal wealth or fund a charity",
+   "why": "No source opened states these as the reason for a specific executive's sale; the CNBC article on Musk says charity was unlikely in that case."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Cases from the UK, Japan, Germany and China",
+   "why": "Not searched or opened; budget used up."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Length of the 2022 SEC cooling-off periods",
+   "why": "The SEC press release as read did not state the number of days, so no figure is given."
+  },
+  {
+   "situation": "E072",
+   "round": 7,
+   "name": "Tesla share price in the CNBC article",
+   "why": "The page reader returned 'over $1,600 per share', which could not be checked, so the price is not used."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "STOCK Act 2012 (what it requires of US Congress members)",
+   "why": "No opened page described the law; the two news pages opened on the 2020 senators did not mention it, so it is not cited."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "SEC v. Panuwat penalty and later appeal",
+   "why": "The SEC litigation release opened gives only the jury verdict; penalty amount and appeal outcome were not on the page."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "Raj Rajaratnam conviction",
+   "why": "Not opened (page budget)."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "India SEBI, Hong Kong SFC and China insider trading cases",
+   "why": "Search results found candidate orders but none was opened (page budget), so no case is included."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "Masaaki Kimura case details (which shares, dates, profit)",
+   "why": "The Japan Times page opened gives only the sentence, the post and the link to the Elpida bailout; trade details were not on the page."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "How the Collins trades were first detected",
+   "why": "The DOJ release does not say how the trading was first spotted; it only describes the 2018 FBI interviews."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "Blind trust as the explanation for a specific official's trade",
+   "why": "The NPR page says 'family members or investment advisers'; no opened page documents a blind-trust case."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "Outcome of the senators' April 2025 request to the SEC",
+   "why": "The opened page is the senators' own press release; whether the SEC responded or reviewed anything was not checked."
+  },
+  {
+   "situation": "E073",
+   "round": 7,
+   "name": "Legal differences between countries",
+   "why": "No opened source compared countries' laws, so legality_by_country is empty for every reason."
+  },
+  {
+   "situation": "E074",
+   "round": 7,
+   "name": "Content of Italy's Article 36 interlocking ban (who it covers, thresholds, 2024 update)",
+   "why": "The CONSOB news page was blocked by a bot check, and the Bank of Italy page opened only says that four authorities signed a memorandum to apply the ban; it does not say what the ban forbids. The case is worded to say only that."
+  },
+  {
+   "situation": "E074",
+   "round": 7,
+   "name": "OECD background paper on common ownership (2017) - conclusions and mechanisms",
+   "why": "The OECD publication page opened gave only an abstract with no findings, so it is not used as a case; the US note to the same OECD meeting is used instead."
+  },
+  {
+   "situation": "E074",
+   "round": 7,
+   "name": "Ticket price figure in the Azar, Schmalz and Tecu airline study",
+   "why": "The abstract page opened gives no percentage. The 3-5% figure comes from BlackRock's letter describing the study, and is attributed that way."
+  },
+  {
+   "situation": "E074",
+   "round": 7,
+   "name": "Court, case number and current status of the Texas-led lawsuit",
+   "why": "Neither Texas Attorney General press release names the court or reports any ruling; no later status was checked."
+  },
+  {
+   "situation": "E074",
+   "round": 7,
+   "name": "DOJ Section 8 resignations of 2023, FTC TC Group case details, Germany and Japan cases",
+   "why": "Not opened within the page budget; left out or mentioned only as far as an opened source describes them."
+  },
+  {
+   "situation": "E074",
+   "round": 7,
+   "name": "Dow/DuPont and Bayer/Monsanto details",
+   "why": "Taken from a law firm author's blog summary (labeled as such), not from the Commission's decision text, which was not opened."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Short sellers who exposed Wirecard, Luckin Coffee and Nikola",
+   "why": "Page-open budget ran out before a source for these could be opened; only the Enron/Chanos case was verified."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Betting on a weak industry (band 2 lead)",
+   "why": "No source opened that documents a case."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "BaFin's 2019 criminal complaint against journalists over Wirecard",
+   "why": "The opened article does not mention the complaint, so it is left out."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "SEC civil case against Andrew Left / Citron (filed 2024)",
+   "why": "The SEC release was not opened; only the DOJ release on the June 2026 criminal jury verdict was. The sentence (hearing scheduled for August 31) was not verified."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Names of the banks fined in South Korea (reported in the press as BNP Paribas and HSBC) and the 2024 fines",
+   "why": "The opened FSC release calls them Company A and Company B; the news stories naming them were seen only in search results."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Sanctions against Andrew Left in Hong Kong (trading ban, repayment of profit)",
+   "why": "Both opened pages predate the tribunal's decision on sanctions."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Hindenburg's own short position in Adani, and SEBI's notice to Hindenburg",
+   "why": "The opened article calls Hindenburg a 'US short seller' but does not describe its position or any SEBI notice to it."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "EU-wide rules on naked short selling; Japan cases",
+   "why": "No opened page states them."
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Full text of Chanos's testimony in the official hearing record",
+   "why": "The govinfo page was cut off before his statement; the quotes come from a republished excerpt of his opening remarks. The govinfo page confirms only the hearing date, title and that he was a witness: https://www.govinfo.gov/content/pkg/CHRG-107hhrg77986/html/CHRG-107hhrg77986.htm"
+  },
+  {
+   "situation": "E075",
+   "round": 7,
+   "name": "Hong Kong tribunal finding as an SFC press release",
+   "why": "Read via a Mondo Visione republication (https://mondovisione.com/news/hong-kongs-securities-and-futures-commission-market-misconduct-tribunal-finds-1-2016826) and a Clifford Chance briefing, not on sfc.hk."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "ABC Learning (Australia) childcare collapse",
+   "why": "Not opened; also it was a stock-market-listed company, not private equity owned, so it does not fit this situation."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Southern Cross sale-and-leaseback details and Southwark Council scrutiny report",
+   "why": "The Southwark report could not be opened (robots disallowed). The LSE source opened confirms high rents to landlords and Blackstone's reported £1.1 billion gain but does not describe the sale-and-leaseback itself or give ownership years."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Steward / Medical Properties Trust $1.25 billion sale-leaseback and $484 million dividend",
+   "why": "These figures were not on the page opened (the Markey report text says only 'a multi-billion dollar series of deals'), so they are left out."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Toys R Us asset-stripping claims",
+   "why": "Not researched within the page budget."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "CMA action on CVS (2022) and Medivet (2023) vet acquisitions",
+   "why": "Only the IVC case pages were opened; the Medivet inquiry is mentioned on the IVC page only as due to start."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Nursing home study details (taxpayer spending, antipsychotic use, fees and rents)",
+   "why": "Only the NBER abstract page was opened; it gives the 11% mortality figure and staffing decline but not these details."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Growth capital motive (business needs money and management to grow)",
+   "why": "No source opened gave a concrete case, so it was not written as a reason."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Cases from Germany, Sweden and France (e.g. investor-owned medical centres, Carema, Orpea)",
+   "why": "Search budget was used up before sources could be found and opened."
+  },
+  {
+   "situation": "E076",
+   "round": 7,
+   "name": "Where H.I.G. Capital and Blackstone are based",
+   "why": "The pages opened do not state it, so no flows were drawn."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "Founders of the small firm wanting to sell (band 1 lead)",
+   "why": "No page opened states this motive for a specific case, so no reason was written for it."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "Acqui-hire as a separate band 2 reason",
+   "why": "The FTC study page says hiring events were excluded from its 616 deals; only Apple's 'talent and intellectual property' statement (r1) was sourced."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "Facebook internal emails cited by the FTC and the US House 2020 report",
+   "why": "The FTC press release opened quotes no email (only 'existential threat'); the House report was not opened."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "FTC v. Illumina (US case)",
+   "why": "Not opened, page budget."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "European Commission gun-jumping fine on Illumina as a band 4 case",
+   "why": "The Commission withdrew the fine decision on 6 September 2024 after the Court of Justice ruling, so it is not a standing finding; used in band 3 (r4) instead. The Commission press release page ip_23_3773 returned only metadata."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "Germany, Australia, India cases",
+   "why": "No source opened, search and page budget used up."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "Location of the 'Killer Acquisitions' study",
+   "why": "The abstract page names no place; mapped to the United States at country level as an approximation."
+  },
+  {
+   "situation": "E077",
+   "round": 7,
+   "name": "Price Meta paid for Giphy",
+   "why": "Not stated on the CMA page opened, so left out."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "T-Mobile/Sprint, US airline and hospital merger retrospective studies",
+   "why": "No page opened within the page-open limit; only the MillerCoors beer study was opened."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Ticketmaster/Live Nation",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Lobbying and political pressure to win approval (band 3 lead)",
+   "why": "No source opened that documents it; not included as a reason."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Merging mainly to lay off workers and close sites (band 5 lead)",
+   "why": "No source opened that documents this as a motive; not included."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "More bargaining power over suppliers (band 2 lead)",
+   "why": "The CMA page opened does not mention supplier savings; only the worker side is covered."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Mergers in a shrinking or loss-making industry (band 1 lead)",
+   "why": "No source opened that documents it; the Fortune JetBlue page gave no figures for Spirit's losses."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Cases from China, India, Brazil, South Africa",
+   "why": "Search budget used up before any could be searched or opened."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "European Commission's own press release pages for Siemens/Alstom and Altice",
+   "why": "The Commission's own URLs did not appear in search results. Siemens/Alstom relies on a republished copy of the Commission release; Altice relies on a law firm summary, which does not say where Altice is based."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Washington state court ruling against Kroger/Albertsons (Judge Ferguson, Seattle)",
+   "why": "Seen only in the Fortune/AP report; not used as a separate case."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "Outcome of Haggen's $1 billion lawsuit against Albertsons",
+   "why": "The 2016 report says only that the suits 'were settled early this year'; no terms seen."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "FCC as the approving agency and the later approval of Skydance/Paramount",
+   "why": "The senators' release opened does not name the agency or the final decision."
+  },
+  {
+   "situation": "E078",
+   "round": 7,
+   "name": "JetBlue's stated reason (grow to challenge four airlines with 80% of ticket revenue) and judge's quote",
+   "why": "Verified from the Fortune/Bloomberg report opened (https://fortune.com/2024/01/16/jetblue-airways-spirit-airlines-acquisition-blocked-antitrust/), used in how_it_works text but the case entry cites the Justice Department page, which does not carry those details or the city of Boston."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Toshiba split plan (2021-2022) as an activist-driven or share-price-driven split",
+   "why": "The two pages opened (Al Jazeera/Reuters and Japan Times, March 24, 2022) confirm shareholders voted down the plan to spin off the devices unit, and that an activist-backed buyout motion also failed, but neither page states Toshiba's motive for the split. Not used as a case."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Johnson & Johnson / Kenvue and Kellogg splits (company statements)",
+   "why": "No page opened within the page budget."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Conglomerate discount (studies showing the parts are valued higher than the whole)",
+   "why": "No study opened. The Honeywell report gives the share-price gap and analyst valuations but does not use the term."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Chemours v. DowDuPont dismissal by the Delaware Chancery Court in 2020",
+   "why": "The outcome of Chemours' own suit was not on any page opened; only the 2019 allegations, DuPont's reply, the 2021 dismissal of the separate shareholder suit and the 2021 cost-sharing deal were verified."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Second LTL Management bankruptcy and its dismissal",
+   "why": "Seen only in a search result title; page not opened."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Spin-offs done to avoid regulation or get round merger remedies",
+   "why": "No sourced case found within the search budget."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Illegal spin-off cases outside the United States (South Korea, Japan, UK)",
+   "why": "No court or regulator finding found within the search budget. The South Korean LG Chem case is a lawful, shareholder-approved split and is placed in bands 1 and 3."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Union claim that Patriot Coal was 'designed to fail'",
+   "why": "The ProPublica page does not attribute that phrase to the union; only the judge's 'created to fail? Maybe not. Maybe.' wording was verified and used."
+  },
+  {
+   "situation": "E079",
+   "round": 7,
+   "name": "Henderson, Nevada and company headquarters cities in the Tronox case",
+   "why": "The Justice Department release names Nevada and Lake Mead but not Henderson, and gives no headquarters cities, so the case is placed at the New York bankruptcy court."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "Okpabi v Royal Dutch Shell (UK Supreme Court 2021)",
+   "why": "No page opened within the page-open budget."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "BHS collapse and 'phoenix' company cases (UK)",
+   "why": "No page opened; search budget was used up before a source was found."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "Bhopal / Union Carbide (India)",
+   "why": "No page opened; search budget was used up before a source was found."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "James Hardie 2004 special commission of inquiry, the 'fully funded' wording, the funding shortfall and the penalties on directors",
+   "why": "The two pages opened (High Court summary, ASIC chairman's 2010 article) do not give these details; only the High Court's 2012 finding is used."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "LTL Management details: Texas divisional merger in 2021, about 38,000 talc suits, $61.5 billion funding agreement, later refiled cases",
+   "why": "The court PDF and Justia summary as returned did not show these figures, so they are not used. The Arnold & Porter advisory mentions later dismissals (New Jersey, and Southern District of Texas in March 2025) but was not used as a case source."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "Asbestos trusts since Johns-Manville",
+   "why": "No page opened."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "Court shopping for a friendly bankruptcy court",
+   "why": "Only the Bestwall dissent's argument about manufactured jurisdiction was seen; no source opened that documents court shopping as a motive, so no separate reason was written."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "Caesars: final settlement and the examiner's lower damages figure ($3.6 billion)",
+   "why": "The Fortune article opened gives only 'up to $5.1 billion' and no outcome after March 2016."
+  },
+  {
+   "situation": "E080",
+   "round": 7,
+   "name": "A German or Indian case",
+   "why": "None found within the 10-search limit."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Fiat Chrysler Finance Europe / Luxembourg (CJEU, C-885/19 P and C-898/19 P, 2022)",
+   "why": "Only mentioned inside the Apple law-firm summary, which says the Court overturned the General Court's judgment in Fiat but does not give the year or describe the result as an annulment of the Commission decision; no primary source opened, so not used as a case."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Apple subsidiaries' names (ASI, AOE) and place of incorporation or tax residence",
+   "why": "The CJEU press release (curia.europa.eu cp240133en.pdf) failed to open; the law-firm summary only says 'Irish-based subsidiaries'."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Shell shareholder vote result and the completed move (2021-22)",
+   "why": "The opened CNBC page covers only the proposal; Shell's own pages returned no content or redirected."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Unilever 2020 unification",
+   "why": "No page opened."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Moves from Delaware to Nevada or Texas by other companies (e.g. Dropbox) and the content of Delaware S.B. 21",
+   "why": "The Bloomberg Law article was paywalled; only the free excerpt was read, which does not describe what S.B. 21 changed or name other companies."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Medtronic to Ireland (2015) and Burger King/Tim Hortons to Canada (2014)",
+   "why": "The CBO report page names no companies or countries; no other page opened."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Dolce & Gabbana (Italy) tax residence case",
+   "why": "No page opened."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Final outcome of the Tesla pay ruling and later LTL/J&J bankruptcy filings",
+   "why": "Not on the pages opened; outcomes are stated as of each source's date."
+  },
+  {
+   "situation": "E081",
+   "round": 7,
+   "name": "Exact signing date of Delaware S.B. 21",
+   "why": "The excerpt says only that it was signed 'on Tuesday' in an article dated March 26, 2025."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "Andersen Consulting to Accenture (2001)",
+   "why": "No source page opened (search and page-open budget used up); not used."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "BP 'Beyond Petroleum' rebrand",
+   "why": "No source page opened; not used."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "Blackwater/Xe later renamed Academi",
+   "why": "Only the 2009 Xe rename was on the page opened; the later Academi rename was not verified."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "Wirecard and Danske Bank Estonia unit renames",
+   "why": "Not searched or opened within budget; not used."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "ASIC 18-246MR, two former directors convicted for illegal phoenix activity",
+   "why": "Page open refused twice for the shared rate limit; not used."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "FTC 2014 contempt ruling against telemarketers ($14.75 million judgment)",
+   "why": "Page open refused twice for the shared rate limit; could not check whether a rename was involved; not used."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "US Treasury/OFAC cases of sanctioned firms renaming to evade sanctions",
+   "why": "Search returned press release links but none was opened; not used."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "CBC 'Facebook is now Meta, but critics say same old problems remain' and NBC Blackwater report",
+   "why": "Pages could not be fetched (site error, robots disallowed); PBS/AP and CBS reports used instead."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "Purdue/Knoa bankruptcy court and headquarters city",
+   "why": "The New York attorney general page names neither; case placed at New York state, the announcing office."
+  },
+  {
+   "situation": "E082",
+   "round": 7,
+   "name": "Adelaide ASIC case as a 'rename'",
+   "why": "The ASIC release shows assets moved to a second company with a different name but does not say a company was renamed; the case text says so."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Interest is tax-deductible, so debt is cheaper than shareholders' money",
+   "why": "No opened page stated this motive; the two pages on financed payouts did not mention it."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Ofwat final decision document on Thames Water dividends (May 2025)",
+   "why": "Thames Water's own news page was refused four times by the page-open budget. The final penalty is taken from a news wire article, which does not list the dividend amounts; those come from a report of the December 2024 proposed decision."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Sequana: amount ordered repaid under section 423",
+   "why": "The law firm summary opened does not state the sum ordered, and the Supreme Court press summary does not mention the section 423 finding."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Sears Canada dividend litigation: later settlement",
+   "why": "Only the article on the lawsuits being allowed to proceed was opened; it has no date and no result. Any later settlement was not verified."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Toys R Us, Hertz, Simmons Bedding dividend recapitalisations",
+   "why": "No page on these was opened within the budget."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Nine West and Lyondell fraudulent transfer settlements",
+   "why": "Search results only; no page opened."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Steinhoff dividends from overstated profits; India and Australia cases",
+   "why": "No usable source found within the search budget; an Australian law firm link opened to an index page with no case text."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "S&P Global report on North American utilities' record capital spending",
+   "why": "Page opened but returned no text."
+  },
+  {
+   "situation": "E083",
+   "round": 7,
+   "name": "Costco's $3 billion borrowing for a special dividend",
+   "why": "Mentioned in the Chicago Booth article without a stated motive, so not used as a case."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Cheap money and investors' fear of missing out as a cause of high valuations",
+   "why": "No page opened within the budget stated this; not included as a reason."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "A high valuation helps hire staff and win customers",
+   "why": "The Stanford page opened does not state this motive; not included."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "SoftBank marking up its own earlier WeWork stake by leading later rounds",
+   "why": "The Reuters timeline shows SoftBank's investments and the valuations but does not state this motive; the reason is worded only as far as the source goes."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Growth bought with losses to drive out rivals",
+   "why": "No opened page stated this motive; not included."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Staff left holding options while founders cash out",
+   "why": "The CNBC page gives the founder's payouts but says nothing about staff options; that part was left out."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Nikola / Trevor Milton (convicted 2022, pardoned 2025)",
+   "why": "Not opened; page-open budget ran short."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Wirecard",
+   "why": "Not opened; also a listed company and not a startup."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Byju's",
+   "why": "Not opened."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Outcome Health",
+   "why": "Not opened."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "GoMechanic as a band 4 case",
+   "why": "The TechCrunch page shows a founder's public admission and investors' statement, not a court or regulator finding. It is kept under E084-r6 with that outcome wording; move or drop it if band 4 must be court or regulator findings only."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "Place for the Wealthfront, Quartz and Fortune cases",
+   "why": "The page summaries named no city; 'United States' (country centroid) was used. The Quartz page did not name the interview venue."
+  },
+  {
+   "situation": "E084",
+   "round": 7,
+   "name": "FTX valuation",
+   "why": "The Justice Department page does not give FTX's valuation or location; only the $1.7 billion investor fraud figure is used."
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "Lordstown Motors SEC case",
+   "why": "no page opened (search and page-open budget used up)"
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "Insider trading around SPAC deals (e.g. trading ahead of the Digital World / Trump Media announcement)",
+   "why": "no page opened (budget used up)"
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "MultiPlan settlement amount",
+   "why": "the page opened covers only the January 2022 ruling; the later settlement was not checked"
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "Hong Kong, Singapore and UK SPAC deals that ended in enforcement",
+   "why": "no source found within budget; only the listing rules were verified"
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "Columbia Law blog comparison of UK, Singapore and Hong Kong SPAC rules",
+   "why": "page redirected and could not be opened; A&O Shearman comparison used instead"
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "Deadline length and promote size outside the US",
+   "why": "only Hong Kong's figures (24/36 months, 30% cap) were in text opened; not used in a case"
+  },
+  {
+   "situation": "E085",
+   "round": 7,
+   "name": "Nikola's SPAC name (VectoIQ) and headquarters city",
+   "why": "not stated on the SEC or DOJ pages opened, so left out"
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "Toshiba final fine order by Japan's Financial Services Agency",
+   "why": "The Japan Times page on the fine could not be opened. Opened sources show only that a fine 'may' follow (Nippon.com) and that the watchdog recommended ¥7.37 billion (bit-tech); the final order was not confirmed on an opened page."
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "Tesco 2014 announcement of the overstatement and its amount",
+   "why": "The SFO page opened does not give the overstated amount or the date of Tesco's own announcement, so no amount is stated."
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "Americanas: value of shares sold and criminal charges by federal prosecutors",
+   "why": "Seen only in search results; pages not opened, so not used."
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "Satyam: chairman's confession letter and exact settlement wording",
+   "why": "The SEC release opened says the fraud 'came to light in January 2009' and lists a $10 million penalty; the confession and the 'without admitting or denying' wording were not confirmed on the page as read."
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "Number of SPAC restatements in 2021",
+   "why": "The CAQ page opened does not mention SPACs; only one SPAC filing was opened, so no count is given."
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "GE 2020 SEC settlement, WorldCom, Enron, Olympus, Kraft Heinz, Under Armour, Wirecard, Steinhoff, Carillion/KPMG",
+   "why": "Not opened because of the search and page-open limits; not used."
+  },
+  {
+   "situation": "E086",
+   "round": 7,
+   "name": "Study linking 'little r' revisions to avoided bonus clawbacks",
+   "why": "No study page opened; only the SEC staff statement is used, which names clawback as a possible effect of a restatement."
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "Steinhoff: Markus Jooste's December 2017 resignation and the FSCA's R475 million penalty (ZAF)",
+   "why": "Two opened pages (Daily Maverick, Reuters via Yahoo) confirm the FSCA found in March 2024 that Jooste made or published false, misleading or deceptive statements and imposed a R475 million penalty, but neither page states when or why he resigned or the auditors' role, so the resignation link is not sourced. URLs: https://www.dailymaverick.co.za/article/2024-03-20-fsca-slaps-steinhoffs-markus-jooste-with-r475-million-penalty-criminal-case-loading/ and https://ca.finance.yahoo.com/news/africa-regulator-fines-former-steinhoff-144115406.html"
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "UK rule: Companies Act 2006 section 519 auditor's statement on ceasing to hold office",
+   "why": "Page open refused for budget; rule not recorded."
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "SEC staff statement on what BF Borgers clients must disclose (Form 8-K Item 4.01)",
+   "why": "Page open refused for budget; the SEC press release opened only links to it."
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "Sports Direct/Frasers and Grant Thornton 2019; Wirecard/EY and APAS; Carillion/KPMG and FRC; Satyam/PwC; Toshiba directors",
+   "why": "Not opened within the page budget."
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "Adani Ports' reply to Deloitte and the name of the new auditor",
+   "why": "The page with these details (ThePrint) returned only a browser check; the case uses a Reuters report based on one unnamed source, published before the resignation was formally announced."
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "Location of Mazars and of BF Borgers",
+   "why": "Neither opened page names the firm's city, so country-level coordinates were used."
+  },
+  {
+   "situation": "E087",
+   "round": 7,
+   "name": "Ordinary reasons such as health, retirement, a new job or auditor rotation rules",
+   "why": "No case opened within the budget, so no reason was written for them."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "Lee Jae-yong bribery conviction (2017/2021) tied to the succession merger",
+   "why": "Not on any page opened; the one Samsung page opened covers only the July 2025 Supreme Court acquittal in the merger case. Not used."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "Conrad Black criminal conviction (2007)",
+   "why": "The SEC pages opened describe the civil complaint and the 2013 civil final judgment only; they do not mention the criminal conviction. Not used."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "Link between Hollinger case and super-voting shares",
+   "why": "SEC pages say Black controlled Hollinger Inc., the parent of Hollinger International, but do not mention share classes or voting percentages."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "S&P reversal of its multi-class exclusion (2023)",
+   "why": "Page not opened (budget); only the 2017 decision is recorded."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "Masulis, Wang and Xie study; chaebol/Italian pyramids; UK 2021/2024 and Singapore rule changes; Ford, Roche, Porsche-Piech, LVMH, India promoters, Brazil preferred shares; Parmalat; Satyam; CBS/Redstone 2018; Tesla/SolarCity; Scott Trust, New York Times, Bosch, Carlsberg; Snap and Facebook founders' letters",
+   "why": "Not opened: the shared page-open budget was exhausted for much of the run. Snap and the New York Times appear only as mentioned inside the Bebchuk-Kastiel and Google pages."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "Place for Google letter and Bebchuk-Kastiel study",
+   "why": "Neither page names a city, so both are placed at the United States country centroid."
+  },
+  {
+   "situation": "E088",
+   "round": 7,
+   "name": "aol.com copy of Reuters Samsung story",
+   "why": "Page failed to load; the same Reuters story was opened on thejakartapost.com instead."
   }
  ],
  "public_name": "Why Search"

@@ -106,3 +106,12 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Placement calls made by the research and kept: Tornetta v. Musk in band 3 (remedy reversed by the Delaware Supreme Court in December 2025); P&O Ferries in band 3 (chief executive's own statement, no court finding opened); proposed OSHA penalties (Bacardi, Amazon 2022) sit in band 4 with outcomes worded as proposed; EEOC consent decrees are worded as settlements.
 - The EU appears as "European Union" (code EUU) in one law note for D058.
 - Same case under two situations where it fits both: Walmart Jonquiere (D055, D059), Ikea France (D059, D064), the 2010 high-tech no-poach case (D058, D060), Consulting Association blacklist (D059, D066).
+
+## Round 7 (2026-12-29)
+- Situations 71-88 (E. Companies) built: 149 reasons, 212 cases. 156 leads left out as unverified (in _meta.json, round 7).
+- Answer box max height reduced (100vh - 164px) so it ends above the map buttons; measured 19px clear at 850px and 700px window heights.
+- Four legal-home search phrases moved from D056 to E081 (reincorporating, leaving Delaware, tax inversion, Ireland for tax), so the search sends them to the legal-home answer.
+- E087: the research first used a Wikipedia page for the two Olympus cases; both were replaced with opened news reports (CNN Money 2013, Channel 4 News 2011) and reworded to what those pages say.
+- Thin spots: E082 renaming (6 reasons, 8 cases, USA/GBR/AUS only); E083 dividends on debt (3 countries, one case in band 3); E079 spin-offs (USA and South Korea only); E085 SPACs mostly USA.
+- Placement calls kept from the research: Illumina/Grail in band 3 (EU decisions withdrawn 2024 after the Court of Justice ruling); J&J's LTL in band 3 in E079, band 4 "dismissed" reason in E080 and band 5 in E081; GoMechanic in band 4 on a co-founder's public admission, not a court finding; Google France 2019 in band 4 though the agreement "does not carry a conviction"; DOJ Section 8 resignations and ValueAct in band 4 with outcomes worded as no admission / proposed settlement; Samsung merger case in band 5 with the July 2025 not-guilty ruling.
+- Andrew Left (Citron) is recorded as found guilty by a jury in June 2026 per the DOJ release; sentence not checked.
