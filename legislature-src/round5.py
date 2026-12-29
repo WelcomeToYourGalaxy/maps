@@ -399,8 +399,34 @@ for f in D['flows']:
     for s in f['steps']:
         assert 'which is what the rest of the map examines' not in s['t']
         if 'In everyday terms:' not in s['t']: print('NO SO-WHAT:', f['id'], s['cap'])
-# the bird's-eye diagram: every chapter, in tiers, in reading order
-TIER = [('t0', 'Start: the outline'), ('t1', 'Level 1 · Above the country'), ('t2', 'Level 2 · The legislature itself'), ('t3', 'Level 3 · The government beside it'), ('t4', 'Level 4 · The member and the vote'),
-        ('t5', 'Level 5 · Who checks them'), ('t6', 'Level 6 · What the public sees'), ('t7', 'Level 7 · What insiders can take'), ('t8', 'The end')]
-EDGE = ['first, what binds a country from outside', 'then the body that passes the laws', 'then the government that leans on it', 'then what a vote can be traded for', 'then who polices all this', 'then what the public is shown', 'then what the people inside can take', 'and the summary']
-D['bev'] = {'tiers': TIER, 'nodes': [{'id': f['id'], 't': 't' + str(f['part']), 'n': f['title'], 's': f['kick']} for f in D['flows']], 'edges': [['t' + str(i), 't' + str(i + 1), EDGE[i]] for i in range(8)]}
+# the bird's-eye diagram: the architecture of legislative power across the world, from the top down (not the chapter list).
+# Each box names one part of that architecture and the chapter(s) that cover it; the page lights the boxes of the chapter being read.
+TIER = [('t1', 'Above the country'), ('t2', 'The top of the state'), ('t3', 'The national legislature'), ('t4', 'Who checks it'), ('t5', 'Below the national level'), ('t6', 'The public')]
+EDGE = ['bind the state from outside', 'sets up the legislature and leans on it', 'is watched and judged by', 'the same design repeats lower down', 'all of it answers, in the end, to']
+ARCH = [
+ ('t1', 'Treaties and world bodies', 'Governments write rules together at the United Nations, in trade bodies and in treaties. Legislatures are asked to approve the result, seldom to write it.', ['above']),
+ ('t1', 'Parliaments above the country', 'Some regions have an assembly that sits above their member states. A few can make binding law. Most can only advise.', ['above']),
+ ('t2', 'The constitution', 'Says what kind of legislature a country has, what it may decide, and who can overrule it.', ['begin']),
+ ('t2', 'The head of state', 'A president or monarch signs bills into law, and in many countries can refuse them or dissolve the chamber.', ['exec']),
+ ('t2', 'The government and its ministers', 'Runs the state from day to day, writes most of the bills, and hands out the posts members want.', ['exec', 'loyal']),
+ ('t3', 'The lower or only house', 'The chamber the public elects. In most countries it is the stronger house, and in many it is the only one.', ['enter']),
+ ('t3', 'The upper house', 'A second chamber where one exists. Many of its members are appointed or chosen by other bodies, not by voters.', ['second']),
+ ('t3', 'The speaker and the timetable', 'A presiding officer and the house leaders decide what is debated, when, and for how long.', ['agenda']),
+ ('t3', 'Committees', 'Small groups of members where a bill is read closely, changed, or left to die.', ['agenda']),
+ ('t3', 'Party groups and whips', 'Parties gather members into blocs. Whips tell them how to vote and report who does not.', ['whip']),
+ ('t3', 'The individual member', 'One seat and one vote, answering upward to party leaders and downward to voters.', ['market', 'profit', 'crime']),
+ ('t3', 'Chambers that cannot refuse', 'In some states the legislature has all of these parts and still cannot say no.', ['rubber']),
+ ('t4', 'Courts', 'Can strike down a law, and try a member accused of a crime where immunity allows it.', ['shield']),
+ ('t4', 'Ethics rules and immunity', 'The chamber\'s own rules on conduct, and the protection members have from arrest and trial.', ['shield']),
+ ('t4', 'Auditors and watchdogs', 'Audit offices, ombudsmen and anti-corruption bodies that report on how power and money were used.', ['watch']),
+ ('t4', 'The public record and the press', 'Broadcast sittings, published votes and reporters: what people outside are able to see.', ['stage']),
+ ('t5', 'State and provincial legislatures', 'In federal and regional systems, a legislature for each state or province, built like the national one.', ['below']),
+ ('t5', 'Local councils', 'The elected bodies of cities, counties and districts, where most elected officials in the world sit.', ['below']),
+ ('t6', 'Parties as gatekeepers', 'Before anyone votes, parties choose who may stand under their name.', ['enter']),
+ ('t6', 'Voters and their districts', 'The people who elect the members, and the district lines that decide how much each vote counts.', ['voters']),
+ ('t6', 'Donors, lobbyists and interest groups', 'People outside the chamber who pay for campaigns and press for wording in bills.', ['hijack']),
+]
+_fl = {f['id'] for f in D['flows']}
+for a in ARCH: assert all(x in _fl for x in a[3]), a
+D['bev'] = {'tiers': TIER, 'nodes': [{'id': 'a%d' % i, 't': a[0], 'n': a[1], 's': a[2], 'f': a[3]} for i, a in enumerate(ARCH)], 'edges': [['t%d' % (i + 1), 't%d' % (i + 2), EDGE[i]] for i in range(5)],
+            'titles': {f['id']: f['title'] for f in D['flows']}}
