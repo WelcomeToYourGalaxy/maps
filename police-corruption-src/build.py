@@ -8,7 +8,7 @@ import common as S, s1, s2, s3, orgs as OG, records as RC, pages as PG
 
 REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "religion.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "police_corruption.html"
-BUILT = "28 December 2026"
+BUILT = "29 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -64,6 +64,7 @@ SER["acjstw"] = vdem("acjstw", "Secure and effective access to justice for women
 SER["csrep"] = vdem("csrep", "Whether the government represses civil society organisations", ["No", "Weakly", "Moderately", "Substantially", "Severely"], "v2csreprss")
 SER["lginv"] = vdem("lginv", "How likely the legislature is to investigate illegal activity by the executive", ["Certain or nearly certain", "Likely", "As likely as not", "Unlikely", "Extremely unlikely"], "v2lginvstp")
 SER["exbribe"] = vdem("exbribe", "How routinely heads of state, ministers or their agents grant favours for bribes", ["It never, or hardly ever, happens", "Occasionally, but it is not expected", "It happens but is unpredictable", "More often than not", "It is routine and expected"], "v2exbribe")
+SER["juacc"] = vdem("juacc", "How often judges found responsible for serious misconduct are removed or disciplined", ["Always", "Usually", "About half of the time", "Seldom", "Never"], "v2juaccnt")
 V = lambda k, i: SER[k]["v"][i][0]
 def cnt(k, f): return sum(1 for v in SER[k]["v"].values() if f(v[0]))
 # figures quoted in the text, checked against the data
@@ -99,10 +100,10 @@ N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30
 N.update(wjp81_low=cnt("wjp81", lambda x: x < 50), wjp85_low=cnt("wjp85", lambda x: x < 50), vd_n=len(SER["tort"]["v"]), tort_hi=cnt("tort", lambda x: x >= 4), tort_sys=cnt("tort", lambda x: x == 5),
          tort_occ=cnt("tort", lambda x: x == 3), theft_hi=cnt("theft", lambda x: x >= 4), just_lo=cnt("just", lambda x: x >= 4), just_mid=cnt("just", lambda x: x == 3))
 N.update(cas_n=format(len(CASES), ","), cas_2000=format(sum(1 for c in CASES if c[3] >= 2000), ","), cas_old=format(sum(1 for c in CASES if 0 < c[3] < 2000), ","), cas_und=format(sum(1 for c in CASES if not c[3]), ","),
-         cas_c=len({c[4] for c in CASES if c[4]}), cas_art=format(CASF["n_articles"], ","), cas_en=format(CASF["n_en"], ","), cas_ol=CASF["n_ol"], cas_olonly=CASF["n_ol_only"], cas_olkept=sum(1 for c in CASES if len(c) > 7), cas_read=CASF["nread"],
+         cas_c=len({c[4] for c in CASES if c[4]}), cas_art=format(CASF["n_articles"], ","), cas_en=format(CASF["n_en"], ","), cas_ol=CASF["n_ol"], cas_olonly=CASF["n_ol_only"], cas_olkept=sum(1 for c in CASES if len(c) > 7 and c[7][0] != "book"), cas_plread=CASF["nplread"], cas_book=CASF["nbook"], cas_read=CASF["nread"],
          cas_prec=format(sum(c[6] for c in CASES), ","), cas_cen=sum(1 for c in CASES if not c[6]), cas_drop=sum(CASF["dropped"].values()), cas_dloose=CASF["dropped"]["loose"] + CASF["dropped"]["notcase"] + CASF["dropped"]["protest"] + CASF["dropped"]["person"] + CASF["dropped"]["list"], cas_dtopic=CASF["dropped"]["topic"], cas_dnoplace=CASF["dropped"]["noplace"])
 N["lginv_n"] = len(SER["lginv"]["v"])
-for kk in ["rspct", "trnslw", "excrpt", "jucomp", "harjrn", "acjstw", "csrep", "lginv", "exbribe"]: N[kk + "_hi"] = cnt(kk, lambda x: x >= 4)
+for kk in ["juacc", "rspct", "trnslw", "excrpt", "jucomp", "harjrn", "acjstw", "csrep", "lginv", "exbribe"]: N[kk + "_hi"] = cnt(kk, lambda x: x >= 4)
 assert N["polcor_n"] == 96 and N["duty_n"] == 69 and N["wjp81_low"] == 99, N
 assert N["bribe_n"] == 105 and N["bribe_30"] == 44 and N["wjp_n"] == 142 and N["wjp_low"] == 52 and N["pk_rows"] == 65 and N["sea_n"] == 193 and N["sea_6"] == 118 and N["sea_8"] == 61, N
 print("counts", N, "| over half in Africa:", over50)
@@ -443,7 +444,7 @@ sub("""      addL({ id: "enf", type: "circle", source: "enf", layout: { visibili
 sub("""function visX() { ["fe", "enf", "pol"]""", """function visX() { ["fe", "enf", "pol", "cas"]""")
 sub("""schools: true, fe: true, enf: true, pol: true,""", """schools: true, fe: true, enf: true, pol: true, cas: true,""")
 sub("""[["fe", feHtml], ["enf", enfHtml], ["schools", schoolHtml]]""", """[["fe", feHtml], ["enf", enfHtml], ["cas", casHtml], ["schools", schoolHtml]]""")
-sub("""function bHtml(kind, p) {""", """function casHtml(p) { const e = D.xl.cas[p.i]; if (!e) return ""; return '<b>' + esc(e[2]) + '</b><br><span class="mute">' + (e[3] ? e[3] : "year not recorded") + (e[4] ? ' · ' + esc(e[4]) : '') + '</span>' + (e[5] ? '<br>' + esc(e[5]) : '') + (e[6] ? '' : '<br><span class="mute">No town could be found for this article in its coordinates, its recorded location or its description, so the dot is placed at the centre of the country or American state.</span>') + '<br><a href="https://' + (e[7] ? e[7][0] : "en") + '.wikipedia.org/wiki/' + encodeURIComponent((e[7] ? e[7][1] : e[2]).replace(/ /g, "_")) + '" target="_blank" rel="noopener">Wikipedia article' + (e[7] ? ' (no English version; language code ' + esc(e[7][0]) + ')' : '') + '</a>'; }
+sub("""function bHtml(kind, p) {""", """function casHtml(p) { const e = D.xl.cas[p.i]; if (!e) return ""; return '<b>' + esc(e[2]) + '</b><br><span class="mute">' + (e[3] ? e[3] : "year not recorded") + (e[4] ? ' · ' + esc(e[4]) : '') + '</span>' + (e[5] ? '<br>' + esc(e[5]) : '') + (e[6] ? '' : '<br><span class="mute">No town could be found for this article in its coordinates, its recorded location or its description, so the dot is placed at the centre of the country or American state.</span>') + (e[7] && e[7][0] === "book" ? '<br>Source: Michael Newton, Killer Cops: An Encyclopedia of Lawless Lawmen (1997)' : '<br><a href="https://' + (e[7] ? e[7][0] : "en") + '.wikipedia.org/wiki/' + encodeURIComponent((e[7] ? e[7][1] : e[2]).replace(/ /g, "_")) + '" target="_blank" rel="noopener">Wikipedia article' + (e[7] ? ' (no English version; language code ' + esc(e[7][0]) + ')' : '') + '</a>'); }
 function bHtml(kind, p) {""")
 sub(""""dots", "ba", "schools", "enf", "fe", "pol"];""", """"dots", "ba", "schools", "enf", "cas", "fe", "pol"];""")
 sub("""    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);

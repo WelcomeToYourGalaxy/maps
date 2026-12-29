@@ -112,3 +112,4 @@ FN_ASWELL = "Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023
 FN_KAPPELER = "Victor E. Kappeler, Richard D. Sluder and Geoffrey P. Alpert, Forces of Deviance: Understanding the Dark Side of Policing, 2nd edition, Waveland Press, 1998, pages 163 to 164"
 FN_DENMOU = "D\u00e9-n'mou, Police: entre Discipline et Dictature, published by the author in C\u00f4te d'Ivoire, 2021"
 FBI_GUERRA = "https://www.fbi.gov/sanantonio/press-releases/2009/sa082709.htm/"; FOX_STARR = "https://www.foxnews.com/story/texas-sheriff-indicted-in-large-scale-cocaine-marijuana-operation"; TAMU_PARKER = "https://newspaper.library.tamu.edu/lccn/sn86088544/1983-04-11/ed-1/seq-6"
+EJI_BARTLETT = "https://eji.org/news/morgan-county-alabama-sheriff-jailed-for-starving-prisoners/"; DOJ_GREEN = "https://www.justice.gov/archives/opa/pr/former-sheriff-philadelphia-sentenced-prison"

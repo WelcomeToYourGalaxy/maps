@@ -11,7 +11,7 @@ x = json.load(open(HERE + "../death-investigation-src/data/extra2.json"))
 out = {"wjp81": {k: [round(v[0] * 100), v[1]] for k, v in x["wjp81"].items()}, "wjp85": {k: [round(v[0] * 100), v[1]] for k, v in x["wjp85"].items()}}
 rows = list(csv.DictReader(open(HERE + "data/vdem_police_2025.csv")))
 for key, var in [("tort", "v2cltort_ord"), ("theft", "v2exthftps_ord"), ("just", "v2clacjstm_ord"), ("rspct", "v2clrspct_ord"), ("trnslw", "v2cltrnslw_ord"), ("excrpt", "v2excrptps_ord"), ("jucomp", "v2jucomp_ord"),
-                 ("harjrn", "v2meharjrn_ord"), ("acjstw", "v2clacjstw_ord"), ("csrep", "v2csreprss_ord"), ("lginv", "v2lginvstp_ord"), ("exbribe", "v2exbribe_ord")]:
+                 ("harjrn", "v2meharjrn_ord"), ("acjstw", "v2clacjstw_ord"), ("csrep", "v2csreprss_ord"), ("lginv", "v2lginvstp_ord"), ("exbribe", "v2exbribe_ord"), ("juacc", "v2juaccnt_ord")]:
     out[key] = {r["country_text_id"]: [5 - int(float(r[var])), 2025] for r in rows if r[var] not in ("", "NA", "nan") and r["country_text_id"] not in ("PSG", "SML", "ZZB")}
 json.dump(out, open(HERE + "data/series3.json", "w"), separators=(",", ":"))
 print({k: len(v) for k, v in out.items()})
