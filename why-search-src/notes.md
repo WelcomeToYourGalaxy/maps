@@ -115,3 +115,10 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Thin spots: E082 renaming (6 reasons, 8 cases, USA/GBR/AUS only); E083 dividends on debt (3 countries, one case in band 3); E079 spin-offs (USA and South Korea only); E085 SPACs mostly USA.
 - Placement calls kept from the research: Illumina/Grail in band 3 (EU decisions withdrawn 2024 after the Court of Justice ruling); J&J's LTL in band 3 in E079, band 4 "dismissed" reason in E080 and band 5 in E081; GoMechanic in band 4 on a co-founder's public admission, not a court finding; Google France 2019 in band 4 though the agreement "does not carry a conviction"; DOJ Section 8 resignations and ValueAct in band 4 with outcomes worded as no admission / proposed settlement; Samsung merger case in band 5 with the July 2025 not-guilty ruling.
 - Andrew Left (Citron) is recorded as found guilty by a jury in June 2026 per the DOJ release; sentence not checked.
+
+## Round 8 (2026-12-29): situations 89-103, F. Banking, money and debt
+- 127 reasons, 195 cases, 143 unverified leads moved to _meta.json. 104 of 328 built.
+- Spot-checks that matched the live page: Finansinspektionen/Klarna SEK 500m, DOJ v. Rogers (38 months), CPS R v Ojiri, Washington AG v. Providence $157.8m, 2026 FCA 6 (Canada).
+- F093 BAE/Corner House outcome completed from part 2 of the Lords judgment.
+- Placement calls to confirm with Commander: F097 band 4 (forex cartel, Venezuela bribes) are weak whys for a fast fall; F098 band 4 is a leak case, not an illegal rate decision; F101 Klarna fine gives no motive and the Philippines case is an advisory; F102 Mpati is a commission finding; F095 Navient 2024 rests on a proposed order; F090 Obiang, F092 Cash Converters, F094 South Africa garnishee in band 4 on settlements or undertakings; F099 cases mostly do not say the buyer paid cash; F100 Nigeria case is bank accounts.
+- Thin: F089 (6 reasons), F102 (7 reasons, 10 cases), F095 (USA and GBR only), F097 (seven single-case reasons).
