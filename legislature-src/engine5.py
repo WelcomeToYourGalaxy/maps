@@ -1,7 +1,8 @@
 """Round 5 engine changes, applied by build.py to the page text.
 1. The On the map box narrows when it is folded away.
 2. The Reference Library folds up to sit under the title box (and the diagram box) when both are folded.
-3. A bird's-eye diagram of the whole story, drawn with Mermaid, with the chapter being read lit up.
+3. A bird's-eye diagram of how legislative power is arranged, drawn with Mermaid, with the parts the chapter covers lit up.
+   Round 7: it opens from a button in the top bar as its own panel, and no longer sits under the title box.
 4. Selecting a country shows how its legislature is built and how it works, read from legislature-members/<ISO3>.json."""
 
 CSS = r'''
@@ -10,15 +11,16 @@ body.story-on.leg-view #rcol:has(#legBox.min){width:min(310px,calc(100vw - 24px)
 #rcol #legBox.min{align-self:flex-end;width:178px;max-width:100%;padding:7px 10px 7px 12px}
 #rcol #legBox.min .bh{margin-bottom:0}
 #key{max-height:calc(100% - 46px - var(--libh, 0px) - var(--bevh, 0px))!important}
-#bev{position:fixed;z-index:789;left:12px;top:58px;width:346px;box-sizing:border-box;padding:8px 10px 8px;display:flex;flex-direction:column}
+#bev{position:fixed;z-index:1200;left:12px;top:58px;bottom:12px;width:372px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px 10px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.55)}
+#bev.min{display:none}
+#bevBtn.on{border-color:var(--accent-hi);color:#f0ece4}
+.btnrow .card{white-space:nowrap}
 #bev .bvh{display:flex;align-items:center;gap:6px}
 #bev .bvh .psec{margin:0;flex:1}
 #bev .bvnow{font-size:11.4px;color:var(--mute);line-height:1.4;margin-top:3px}
 #bev .bvnow b{font-weight:400;color:#f0ece4}
 #bev .bvd{font-size:11px;color:var(--mute);margin:4px 0 5px;line-height:1.4}
 #bevBody{flex:1;overflow:auto;min-height:0;overflow-anchor:none;padding-right:3px}
-#bev.min #bevBody,#bev.min .bvd{display:none}
-body:has(#key:not(.min)) #bev.min .bvnow{display:none}
 #bevBody svg{display:block;margin:0 auto}
 #bevBody .edgeLabel,#bevBody .edgeLabel p{font-size:10.5px;color:#9aa79a;background:#0b130d}
 .bvtt{font-size:10.3px;letter-spacing:1px;text-transform:uppercase;color:var(--accent-hi);margin:0 0 2px;text-align:center}
@@ -33,7 +35,6 @@ body:has(#key:not(.min)) #bev.min .bvnow{display:none}
 #bevBody .bvt .bve{width:auto}
 #bevBody .bva{text-align:center;color:var(--mute);font-size:10.6px;padding:1px 0}
 body:has(#key.min) #lib.min.up{bottom:auto;left:12px;width:346px;margin:0;transform:none}
-@media (max-width:820px){#bev{display:none!important}}
 .lg-p p{margin:0 0 7px;font-size:12.8px;line-height:1.55;color:#e6e1ea}
 .lg-note{font-size:11px;color:var(--mute);line-height:1.45;margin:4px 0 6px}
 .lg-pt{width:100%;border-collapse:collapse;font-size:11.4px;margin:4px 0 2px}
@@ -47,7 +48,7 @@ body:has(#key.min) #lib.min.up{bottom:auto;left:12px;width:346px;margin:0;transf
 .lg-mem .ml2 i{font-style:normal;color:var(--mute)}
 </style>'''
 
-HTML = '''<div id="bev" class="card min"><div class="bvh"><span class="psec">The whole picture</span><button id="bevMin" class="tog" type="button" title="Open or fold away the diagram of how legislative power is arranged">+</button></div>
+HTML = '''<div id="bev" class="card min"><div class="bvh"><span class="psec">The whole picture</span><button id="bevMin" class="tog" type="button" title="Close the diagram">&times;</button></div>
 <div class="bvnow" id="bevNow">How legislative power is arranged across the world, from the top down.</div>
 <div class="bvd">This is the architecture itself, not the list of chapters: every level at which law is made or checked, from above the country down to the voter. The parts covered by the chapter you are reading are lit. Click a box to read about that part.</div><div id="bevBody" class="scroll"></div></div>
 <div id="rcol">'''
@@ -110,30 +111,24 @@ window.BEV = (function () {
     $$("#bevBody .bve").forEach((g) => g.classList.toggle("cur", hit.indexOf(g.dataset.n) >= 0));
     const g = el.querySelector('.bve.cur'); if (g && !$("#bev").classList.contains("min")) { const r = g.getBoundingClientRect(), b = el.getBoundingClientRect(); el.scrollTop = Math.max(0, el.scrollTop + r.top - b.top - (el.clientHeight - r.height) / 2); }
   }
-  function place() {
-    const d = $("#bev"), k = $("#key"), l = $("#lib"); if (!d || !k) return;
-    const kmin = k.classList.contains("min");
-    if (!kmin && !d.classList.contains("min")) { d.classList.add("min"); $("#bevMin").innerHTML = "+"; }   // the title box and the diagram share the left column: one open at a time
-    document.documentElement.style.setProperty("--bevh", (!kmin && innerWidth > 820 ? Math.round(d.getBoundingClientRect().height) + 8 : 0) + "px");
-    const kr = k.getBoundingClientRect();
-    d.style.top = Math.round(kr.bottom + 8) + "px";
-    const up = kmin && l && l.classList.contains("min") && innerWidth > 820;
-    if (l) l.classList.toggle("up", up);
-    const room = innerHeight - (kr.bottom + 8) - (up ? 64 : (l ? l.getBoundingClientRect().height + 30 : 20));
-    d.style.maxHeight = Math.max(70, room) + "px";
-    if (l) l.style.top = up ? Math.round(d.getBoundingClientRect().bottom + 8) + "px" : "";
+  function place() {   // the diagram is its own panel now; this only tucks the folded Reference Library under the folded title box
+    const k = $("#key"), l = $("#lib"); if (!k) return;
+    document.documentElement.style.setProperty("--bevh", "0px");
+    const up = k.classList.contains("min") && l && l.classList.contains("min") && innerWidth > 820;
+    if (l) { l.classList.toggle("up", up); l.style.top = up ? Math.round(k.getBoundingClientRect().bottom + 8) + "px" : ""; }
   }
   function toggle(open) {
-    const d = $("#bev"), k = $("#key");
-    if (open && k && !k.classList.contains("min")) $("#toggleKey").click();   // opening the diagram folds the title box to make room
-    d.classList.toggle("min", !open); $("#bevMin").innerHTML = open ? "&minus;" : "+";
+    $("#bev").classList.toggle("min", !open); const b = $("#bevBtn"); if (b) b.classList.toggle("on", open);
     if (open) render();
-    place(); setTimeout(() => { place(); light(cur); }, 60);
+    setTimeout(() => light(cur), 60);
   }
   function start() {
-    $("#bevMin").addEventListener("click", () => toggle($("#bev").classList.contains("min")));
-    ["#toggleKey", "#libTog"].forEach((s) => { const b = $(s); if (b) b.addEventListener("click", () => setTimeout(place, 0)); });
-    if (window.ResizeObserver) { const ro = new ResizeObserver(place); ro.observe($("#key")); ro.observe($("#bev")); }
+    const b = $("#bevBtn"), isOpen = () => !$("#bev").classList.contains("min");
+    if (b) { b.addEventListener("click", () => toggle(!isOpen())); b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(!isOpen()); } }); }
+    $("#bevMin").addEventListener("click", () => toggle(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) toggle(false); });
+    ["#toggleKey", "#libTog"].forEach((q) => { const t = $(q); if (t) t.addEventListener("click", () => setTimeout(place, 0)); });
+    if (window.ResizeObserver) new ResizeObserver(place).observe($("#key"));
     window.addEventListener("resize", place);
     place();
   }
@@ -171,6 +166,7 @@ def apply(html):
         html = html.replace(a, b, 1)
     sub('</head>', CSS + '\n</head>')
     sub('<div id="rcol">', HTML)
+    sub('<div class="btnrow"><div id="storyBtn"', '<div class="btnrow"><div id="bevBtn" class="card" role="button" tabindex="0" title="Open the diagram of how legislative power is arranged, from the top down">The whole picture</div><div id="storyBtn"')
     sub('let RESTORE = false;\n', JS + '\nlet RESTORE = false;\n')
     # the country panel: the legislature first, then the figures
     sub("""  const rows = Object.keys(SER).map((k) => { const s = SER[k], v = s.v[c.iso];""", """  h += '<div id="legInfo" data-iso="' + c.iso + '"><div class="hp-h">How its legislature is built and how it works</div><div class="desc">Loading the description…</div></div>';
