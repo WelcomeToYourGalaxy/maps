@@ -1,4 +1,4 @@
-# Letters the Atlas plate's cartouche for Why Search. Same method as finance-src/make_plate.py.
+# Letters the Atlas plate's cartouche for The why search engine. Same method as finance-src/make_plate.py.
 # Run: python3 make_plate.py ../finance-src/plate.webp ../finance-src/cinzel.ttf ../atlas-plate-why-search.webp
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, sys
@@ -23,8 +23,9 @@ f1 = font(19); f2 = font(19); cx = (24 + 198) / 2
 def centred(text, f, y, sp):
     w = sum(d.textlength(c, font=f) for c in text) + sp * (len(text) - 1); x = cx - w / 2
     for c in text: d.text((x, y), c, font=f, fill=ink); x += d.textlength(c, font=f) + sp
-centred('WHY', font(24), 1012, 4)
-d.line([(cx - 52, 1052), (cx + 52, 1052)], fill=ink, width=2)
-centred('SEARCH', font(22), 1060, 3)
+centred('THE WHY', font(20), 1014, 3)
+d.line([(cx - 52, 1049), (cx + 52, 1049)], fill=ink, width=3)
+centred('SEARCH', font(17), 1057, 3)
+centred('ENGINE', font(17), 1082, 3)
 img.save(sys.argv[3], 'WEBP', quality=90, method=6)
 bg = Image.new('RGBA', img.size, (20, 30, 30, 255)); bg.alpha_composite(img); bg.convert('RGB').crop((0, 960, 260, 1140)).resize((520, 360)).save('/tmp/check_cart.png')

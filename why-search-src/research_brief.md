@@ -1,4 +1,4 @@
-You are researching ONE situation for "Why Search", a map-based tool for teen readers on welcometoyourgalaxy.com. A reader describes something they see; the tool shows the full range of documented reasons, from everyday to criminal, each backed by real past cases placed on a map with source links. Three finished samples set the standard; read /tmp/work/example_reason.json (two finished reasons) before you start.
+You are researching ONE situation for "The why search engine", a map-based tool for teen readers on welcometoyourgalaxy.com. A reader describes something they see; the tool shows the full range of documented reasons, from everyday to criminal, each backed by real past cases placed on a map with source links. Three finished samples set the standard; read /tmp/work/example_reason.json (two finished reasons) before you start.
 
 OUTPUT: write a single JSON object (the situation) to the file path given in your task, then reply with a short summary: reasons per band, case count, countries, and every URL you opened. Do not write anywhere else.
 
