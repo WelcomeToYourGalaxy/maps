@@ -113,3 +113,12 @@ FN_KAPPELER = "Victor E. Kappeler, Richard D. Sluder and Geoffrey P. Alpert, For
 FN_DENMOU = "D\u00e9-n'mou, Police: entre Discipline et Dictature, published by the author in C\u00f4te d'Ivoire, 2021"
 FBI_GUERRA = "https://www.fbi.gov/sanantonio/press-releases/2009/sa082709.htm/"; FOX_STARR = "https://www.foxnews.com/story/texas-sheriff-indicted-in-large-scale-cocaine-marijuana-operation"; TAMU_PARKER = "https://newspaper.library.tamu.edu/lccn/sn86088544/1983-04-11/ed-1/seq-6"
 EJI_BARTLETT = "https://eji.org/news/morgan-county-alabama-sheriff-jailed-for-starving-prisoners/"; DOJ_GREEN = "https://www.justice.gov/archives/opa/pr/former-sheriff-philadelphia-sentenced-prison"
+# round 5: structure part, custody fees, arrest-rate comparison
+INTERPOL_WHAT = "https://www.interpol.int/en/Who-we-are/What-is-INTERPOL"; INTERPOL_OVER = "https://www.interpol.int/About-INTERPOL/Overview"; FT_INTERPOL = "https://www.fairtrials.org/articles/information-and-toolkits/faqs-about-interpol/"
+WP_POLNUM = WP + "List_of_countries_and_dependencies_by_number_of_police_officers"; WP_RIC = WP + "Royal_Irish_Constabulary"; HI_RIC = "https://www.historyireland.com/?p=30059"
+IHS_RIC = "https://www.cambridge.org/core/journals/irish-historical-studies/article/irish-policeman-and-the-empire-influencing-the-policing-of-the-british-empirecommonwealth/1F8170224AAF21B3286FEF3684F4B46A"
+WP_PA1861 = WP + "Police_Act,_1861"; CHRI_1861 = "https://www.humanrightsinitiative.org/programs/aj/police/papers/advocacy_paper_police_act_1861.pdf"; WP_SLAVEPATROL = WP + "Slave_patrol"
+BJS_CSLLEA = "https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables"
+PULITZER_SEC = "https://pulitzercenter.org/stories/industry-inequality-why-world-obsessed-private-security"; SECTODAY = "https://securitytoday.com/Articles/2017/09/07/Private-Security.aspx"
+BRENNAN_PTS = "https://www.brennancenter.org/our-work/analysis-opinion/americas-dystopian-incarceration-system-pay-stay-behind-bars"; AXIOS_PTS = "https://www.axios.com/2025/07/12/exclusive-states-inmates-pay-own-incarceration"; NPR_PTS = "https://www.npr.org/transcripts/1084452251"
+PLN_STINSON = "https://prisonlegalnews.org/news/publications/police-integrity-lost-study-law-enforcement-officers-arrested-stinson-et-al-2016"; FBI_ARR18 = "https://ucr.fbi.gov/crime-in-the-u.s/2018/crime-in-the-u.s.-2018/topic-pages/persons-arrested.pdf/at_download/file"

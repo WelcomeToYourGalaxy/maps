@@ -4,7 +4,7 @@ Run:  python3 build.py [out.html]"""
 import json, re, sys, os, base64
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
 sys.path.insert(0, HERE)
-import common as S, s1, s2, s3, orgs as OG, records as RC, pages as PG
+import common as S, s0, s1, s2, s3, orgs as OG, records as RC, pages as PG
 
 REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "religion.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "police_corruption.html"
@@ -34,6 +34,10 @@ raw2 = json.load(open(DATA + "series2.json"))
 SER["polcor"] = {"label": "People who say most or all police are corrupt, per cent", "unit": "%", "fmt": "int", "breaks": [10, 33, 50], "src": S.AB112,
                  "srcname": "Afrobarometer 2024/2025 and Transparency International, Global Corruption Barometer country cards, 2019 to 2021",
                  "v": {i: [v[0], v[1]] for i, v in raw2["polcor"].items() if i in ISO2NAME}, "tip": {i: "source: " + v[2] for i, v in raw2["polcor"].items() if i in ISO2NAME}}
+raw5 = json.load(open(DATA + "series5.json"))
+SER["polrate"] = {"label": "Police officers per 100,000 people", "unit": "", "fmt": "int", "breaks": [150, 300, 450], "src": S.WP_POLNUM,
+                  "srcname": "List of countries and dependencies by number of police officers, citing national police bodies, Eurostat and the United Nations",
+                  "v": {i: [v[0], v[1]] for i, v in raw5["polrate"].items() if i in ISO2NAME}, "tip": {i: v[2] for i, v in raw5["polrate"].items() if i in ISO2NAME}}
 SER["duty"] = {"label": "Court rulings on a police duty to protect a person", "unit": "", "fmt": "int", "breaks": [2, 3, 4], "cat": True, "mc": True, "src": S.WP_CASTLE,
                "cats": ["A national court has held the police or the state liable", "Bound by an international human rights court to act on a known, immediate risk", "No duty of care in national law; a European human rights claim can be brought", "Highest court: no constitutional right to police protection"],
                "none": "Not examined for this map", "srcname": "the court rulings named on the slide",
@@ -97,6 +101,8 @@ N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30
          pk_rows=raw["pkill_rows"], sea_n=len(SER["sea"]["v"]), sea_6=cnt("sea", lambda x: x >= 6), sea_8=cnt("sea", lambda x: x >= 8),
          fe_n=format(len(FEP), ","), enf_n=len(ENF), settle_n=len(SETTLE), settle_total="2.98 billion",
          polcor_n=len(SER["polcor"]["v"]), polcor_33=cnt("polcor", lambda x: x >= 33), polcor_50=cnt("polcor", lambda x: x >= 50), duty_n=len(SER["duty"]["v"]), enf_c=len({e[3] for e in ENF}))
+N.update(polrate_n=len(SER["polrate"]["v"]), polrate_400=cnt("polrate", lambda x: x >= 400), polrate_100=cnt("polrate", lambda x: x < 100))
+assert [V("polrate", i) for i in ["RUS", "DEU", "CHN", "USA", "GBR", "IND", "MLI", "NER"]] == [525, 349, 258, 242, 238, 155, 38, 42]
 N.update(wjp81_low=cnt("wjp81", lambda x: x < 50), wjp85_low=cnt("wjp85", lambda x: x < 50), vd_n=len(SER["tort"]["v"]), tort_hi=cnt("tort", lambda x: x >= 4), tort_sys=cnt("tort", lambda x: x == 5),
          tort_occ=cnt("tort", lambda x: x == 3), theft_hi=cnt("theft", lambda x: x >= 4), just_lo=cnt("just", lambda x: x >= 4), just_mid=cnt("just", lambda x: x == 3))
 N.update(cas_n=format(len(CASES), ","), cas_2000=format(sum(1 for c in CASES if c[3] >= 2000), ","), cas_old=format(sum(1 for c in CASES if 0 < c[3] < 2000), ","), cas_und=format(sum(1 for c in CASES if not c[3]), ","),
@@ -196,6 +202,7 @@ PTS = [[s[0], s[1], s[2], "%d|%d" % (s[3], s[4]), round((s[3] / mx) ** 0.5, 3)] 
 DATA_OUT = {"meta": {"built": "2026-12-22", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": None, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "xl": {"fe": FEP, "enf": ENF, "cas": CASES}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 PARTS = [
+ {"t": "How Policing Is Organised", "d": "From the international bodies that cannot arrest anyone, down through the national level and the designs forces were built on, to the single force, the private guard and the officer on the street."},
  {"t": "What the Police Have Become", "d": "What the public says about its police, the largest proved cases in every region, what courts say the police owe a person in danger, and how much crime is solved."},
  {"t": "The Money", "d": "Bribes country by country, property taken without a charge, towns that live on fines, and officers who sell what they seize."},
  {"t": "The Evidence", "d": "Lying under oath, planted drugs and weapons, forced confessions, and records that were rewritten."},

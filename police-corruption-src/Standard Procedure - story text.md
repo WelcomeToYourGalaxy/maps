@@ -1,19 +1,145 @@
 # Standard Procedure
 
-Police corruption behind the scenes, and how much of ordinary policing it has become: the bribe at the roadside, the property taken without a charge, the evidence that was put there, the report that was rewritten, the killing nobody answers for, and the colleagues who say nothing. One story, told on the map.
+Police corruption behind the scenes, and how much of ordinary policing it has become: the bribe at the roadside, the property taken without a charge, the evidence that was put there, the report that was rewritten, the killing nobody answers for, and the colleagues who say nothing. It starts with how policing is organised, from the top down. One story, told on the map.
 
-Story text as built on 2026-12-22: 6 parts, 15 chapters, 43 slides.
+Story text as built on 2026-12-22: 7 parts, 17 chapters, 47 slides.
 
 
 ---
 
-# Part 1: What the Police Have Become
+# Part 1: How Policing Is Organised
+
+From the international bodies that cannot arrest anyone, down through the national level and the designs forces were built on, to the single force, the private guard and the officer on the street.
+
+## Chapter 1: Who the Police Answer To
+
+*There is no world police. Every officer works for a government, and almost all police power sits with the state.*
+
+Before looking at what police do out of public view, this first part sets out how policing is built, starting at the top and working down. This chapter begins above the nation, where bodies such as Interpol pass information between forces and have no officers who can arrest anyone. It then comes down to the national level, where nearly all police power sits: how many police each state keeps and who commands them. A third slide shows where the main designs for a police force came from. The next chapter goes down again, to the single force and the officer on the street, which is where the rest of the story takes place.
+
+### Slide 1 of 3: Above the Nation: Bodies That Cannot Arrest
+
+*1923-2026 · The whole world*
+
+No police force has power over the whole world. The body most people think of is Interpol, the International Criminal Police Organization, which has 196 member countries and a headquarters in Lyon, France. Interpol keeps shared databases of names, fingerprints and stolen passports, and passes wanted notices between its members. Each member country keeps a national bureau, staffed by its own police and usually placed inside the ministry in charge of policing. Interpol has no officers of its own who can arrest anyone. An arrest on an Interpol notice is made by the police of the country where the person is found, under that country's law. The European Union's agency, Europol, in The Hague, likewise supports national forces and makes no arrests of its own.
+
+Above the state, then, there is the sharing of information and nothing more. No international body hires, commands, disciplines or dismisses a police officer, so the only authority that can stop what a force does is the government it works for. The top post at Interpol is itself held by national police chiefs, and a later chapter shows that two of its recent presidents were convicted of corruption at home.
+
+**On the map.** This slide shows the whole world and shades no country. The labels mark Interpol's headquarters and its centre in Singapore, and Europol.
+
+**Labels on the map:** Interpol headquarters, Lyon: 196 member countries, no power of arrest; Europol, The Hague; Interpol's second centre, Singapore.
+
+Source: https://www.interpol.int/en/Who-we-are/What-is-INTERPOL
+
+### Slide 2 of 3: The National Level: How Many Police a State Keeps
+
+*2006-2025 · The whole world*
+
+Nearly all police power sits with the state. In most countries the police are a national body under one minister, usually the minister of the interior. In federal countries the power is divided: in India policing belongs to the states, and in the United States to thousands of local governments, as the next chapter shows.
+
+The map shades 127 countries by the number of police officers for every 100,000 people, from each country's most recent published figure. A United Nations review in 2006 put the middle of the range at about 300. Russia has 525, Germany 349, China 258, the United States 242, the United Kingdom 238 and India 155. Of the countries shaded, 42 keep 400 or more and 8 keep fewer than 100, among them Mali with 38 and Niger with 42. The figures come from different years and do not all count the same things, since some include border guards or military police and some do not, so a small gap between two countries means little.
+
+The number of police says nothing by itself about how they behave. India, with one of the lowest rates among large countries, and Russia, with one of the highest, both appear in the chapters on forced confessions and planted evidence.
+
+**On the map.** Every country with a published figure is shaded, in the four bands shown in the key. The figures are police officers per 100,000 people, recomputed from the active force and population given for each country in a published list that cites national police bodies, Eurostat and the United Nations. The years run from 2009 to 2025, so this is not a ranking for one year. Hover a country for its figure, its year and the size of its force.
+
+**Labels on the map:** Russia: 525 police per 100,000 people; Germany: 349; China: 258; United States: 242; India: 155; Mali: 38.
+
+Source: https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_number_of_police_officers
+
+### Slide 3 of 3: Where the Design Came From
+
+*1704-1861 · The whole world*
+
+Two designs for a police force were built in the British Isles in the nineteenth century, and much of the English-speaking world and the former British Empire inherited one or the other. The first was the Metropolitan Police of London, set up in 1829: civilian, in uniform, mostly unarmed, and answerable to a government minister. The second was the Irish Constabulary, established in 1836 and later called the Royal Irish Constabulary. It was a quasi-military force. Its constables were routinely armed, were housed in barracks, and came under the British administration in Dublin. Historians commonly describe this second design as the pattern for police across the colonies of the Empire. In India the Police Act of 1861 was passed four years after the rebellion of 1857. Most Indian states still run their police under that Act or under state laws closely based on it, although the Supreme Court of India has ordered it replaced.
+
+In the American South a third root was the slave patrol. Patrols began in South Carolina in 1704 and spread through the colonies. They checked passes, broke up gatherings, searched the quarters where enslaved people lived, and whipped those they caught. Slavery and the patrols ended in law in 1865, and in the years that followed Southern police officers enforced the old patrol methods.
+
+None of the three was created to protect each resident from crime. They were created to keep order for a government, a colonial administration or a class of owners. The court rulings in the chapter No Duty to Protect You say the same thing in modern legal language.
+
+**On the map.** This slide shades no country. The labels mark where each design began and where the Indian Police Act was applied.
+
+**Labels on the map:** London, 1829: the Metropolitan Police; Dublin, 1836: an armed constabulary housed in barracks; India: the Police Act of 1861 still governs most state forces; South Carolina, 1704: the first slave patrols.
+
+Source: https://en.wikipedia.org/wiki/Royal_Irish_Constabulary
+
+**Where this leaves us:** Nothing above the state can command or discipline a police officer, states keep anywhere from 38 to more than 500 officers for every 100,000 people, and the main designs for a force were built to keep order for a government. The next chapter goes down to the single force.
+
+**Sources for this chapter:**
+
+- INTERPOL, What is INTERPOL? — https://www.interpol.int/en/Who-we-are/What-is-INTERPOL
+- INTERPOL, Overview: General Secretariat and National Central Bureaus — https://www.interpol.int/About-INTERPOL/Overview
+- Fair Trials, FAQs about INTERPOL — https://www.fairtrials.org/articles/information-and-toolkits/faqs-about-interpol/
+- List of countries and dependencies by number of police officers, with each country's own source — https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_number_of_police_officers
+- Royal Irish Constabulary, summary and citations — https://en.wikipedia.org/wiki/Royal_Irish_Constabulary
+- History Ireland, on the Irish Constabulary of 1836 and its weapons — https://www.historyireland.com/?p=30059
+- Georgina Sinclair, The 'Irish' policeman and the Empire, Irish Historical Studies — https://www.cambridge.org/core/journals/irish-historical-studies/article/irish-policeman-and-the-empire-influencing-the-policing-of-the-british-empirecommonwealth/1F8170224AAF21B3286FEF3684F4B46A
+- Police Act, 1861, summary and citations — https://en.wikipedia.org/wiki/Police_Act,_1861
+- Commonwealth Human Rights Initiative, on the Police Act of 1861 — https://www.humanrightsinitiative.org/programs/aj/police/papers/advocacy_paper_police_act_1861.pdf
+- Slave patrol, summary and citations — https://en.wikipedia.org/wiki/Slave_patrol
+
+## Chapter 2: Down to the Officer
+
+*Below the minister are the forces, and one country has more than seventeen thousand of them. Beside them works a private guard industry larger than the police.*
+
+**So far:** No international body can arrest anyone or discipline an officer; police power sits with states, whose forces were designed to keep order for a government.
+
+This chapter finishes the descent. Below the national level is the single force: a body that hires, trains, disciplines and dismisses its own officers. The first slide takes the country where policing is split into the most pieces, the United States, where each town and county runs its own. The second looks at what stands beside the public police almost everywhere: private guards, who now outnumber police officers in more than 40 countries and who protect whoever pays them. At the bottom of the whole structure is one officer deciding, alone and on the spot, whom to stop, search, fine or arrest. Everything in the rest of this story happens at that level.
+
+### Slide 1 of 2: Regional Example: One Country, 17,541 Police Forces
+
+*2015-2018 · United States*
+
+Regional Example: The United States has no national police force for ordinary crime. On 30 June 2018 its state and local governments ran 17,541 separate law enforcement agencies, employing 1,214,000 people full time. Local police departments employed 59 per cent of the sworn officers and sheriffs' offices 24 per cent. Two agencies in five, 7,055 of them, had fewer than ten officers. A sheriff is the police chief of a county and usually runs its jail. There were 3,080 sheriffs in 2015, almost all of them elected, so no mayor or police chief stands over them.[1] Some forces also have money from outside the public budget: two researchers counted 399 private foundations that raise funds for particular American forces.[2]
+
+Each of these agencies hires, trains, disciplines and dismisses its own officers, and no national body does it for them. An officer dismissed by one can apply to the next, and the chapter Nobody Pays gives the figures for how often that happens. Anyone trying to act against a corrupt force is dealing with one of 17,541 employers, most of them small towns and counties, and the part of this story called The Money shows how far some of their budgets depend on what their officers collect.
+
+[1] Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023.
+
+[2] Randy K. Lippert and Kevin Walby, Police Funding, Dark Money, and the Greedy Institution, Routledge, 2022.
+
+**On the map.** The United States is highlighted. The labels are national counts placed in the middle of the country.
+
+**Labels on the map:** 17,541 state and local police agencies; 7,055 of them have fewer than ten officers; 3,080 sheriffs, almost all elected.
+
+Source: https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables
+
+### Slide 2 of 2: Guards for Those Who Can Pay
+
+*2015-2017 · The whole world*
+
+Beside the public police stands a private industry of guards. In 2017 the Guardian newspaper estimated that there were more than 20 million private security workers in the world, and found that they outnumber police officers in more than 40 countries, among them the United States, China, Canada, Australia and the United Kingdom. At least half the world's people live in a country with more private guards than police. India has about 7 million guards, 5.6 million more than it has police. The United States has more than 1.1 million guards against about 660,000 police officers, and Britain in 2015 had 232,000 guards against 151,000 police.
+
+A guard protects whoever pays for the guard: a shopping centre, a gated estate, a bank. A police officer, as a later chapter shows, has no legal duty to protect any one person. Protection as a service therefore goes largely to those who can buy it, and the public force is left with the other things police do, which are stopping, searching, fining and arresting. The rest of this story is about those, and it starts where this descent ends, with the officer at the roadside.
+
+**On the map.** Countries are shaded by police officers per 100,000 people, the same map as in the last chapter, so that the guard figures on the labels can be read against the size of each public force. No country-by-country count of private guards is published for the whole world.
+
+**Labels on the map:** India: about 7 million private guards, 5.6 million more than police; United States: 1.1 million guards, about 660,000 police; Britain, 2015: 232,000 guards, 151,000 police; China: about 5 million guards.
+
+Source: https://pulitzercenter.org/stories/industry-inequality-why-world-obsessed-private-security
+
+**Where this leaves us:** The United States alone has 17,541 separate forces, each its own employer, and private guards outnumber police in more than 40 countries. The next part asks what the public says about the officers at the bottom of this structure.
+
+**Sources for this chapter:**
+
+- Bureau of Justice Statistics, Census of State and Local Law Enforcement Agencies, 2018: Statistical Tables (2022) — https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables
+- Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023 — https://search.worldcat.org/search?q=ti%3AAmerica%27s+Rogue+Sheriffs
+- Randy K. Lippert and Kevin Walby, Police Funding, Dark Money, and the Greedy Institution, Routledge, 2022 — https://search.worldcat.org/search?q=ti%3APolice+Funding+Dark+Money+and+the+Greedy+Institution
+- Claire Provost, The Industry of Inequality: Why the World Is Obsessed with Private Security, The Guardian (12 May 2017), as republished by the Pulitzer Center — https://pulitzercenter.org/stories/industry-inequality-why-world-obsessed-private-security
+- Security Today, Private Security Outnumber Police Around the World (2017), reporting the Guardian's figures — https://securitytoday.com/Articles/2017/09/07/Private-Security.aspx
+
+
+---
+
+# Part 2: What the Police Have Become
 
 What the public says about its police, the largest proved cases in every region, what courts say the police owe a person in danger, and how much crime is solved.
 
-## Chapter 1: The Rule, Not the Exception
+## Chapter 3: The Rule, Not the Exception
 
 *In 52 of 96 countries surveyed, at least a third of the public says most or all police are corrupt, and the largest proved cases come from every region.*
+
+**So far:** Policing comes down to thousands of separate forces that discipline themselves, and to officers who decide alone whom to stop; paid protection is supplied by a larger private guard industry.
 
 A corrupt police officer is usually described as a bad apple: one person who broke the rules of an honest institution. The published record says something else. The bribe, the seized car, the false statement, the planted bag, the forced confession, the rewritten report and the silence of colleagues turn up in force after force and country after country. They produce the arrests, the revenue and the closed cases that a force is paid and praised for. This story does not claim that every officer does these things. It shows, with a figure for each practice, how far each one has become part of ordinary policing. This first chapter gives the widest view: what the public in 96 countries says about its police, and where the largest proved cases are.
 
@@ -25,7 +151,7 @@ Survey groups ask people a plain question: how many police officers do you think
 
 Across the 38 African countries that the research network Afrobarometer surveyed in 2024 and 2025, almost half of all respondents, 48 per cent, said that most or all police officers are corrupt. That was the worst result of the eleven institutions the survey asked about, ahead of tax officials, members of parliament and judges. In Sierra Leone the figure was 73 per cent, and in Cameroon and Nigeria 70 per cent. In Latin America, Transparency International found 82 per cent in Venezuela, 69 per cent in Mexico and 44 per cent in Argentina. In Asia it found 46 per cent in India and 37 per cent in Thailand.
 
-The low figures are in the European Union: 2 per cent in Finland and Sweden, and 3 per cent in Germany. Bribes at the roadside are rare in western Europe, as the next part shows. A question about corruption does not measure false evidence, forced confessions or unexplained killings. Later chapters cover those, and most of the evidence for them comes from the United States, Britain and Australia, which these surveys did not reach.
+The low figures are in the European Union: 2 per cent in Finland and Sweden, and 3 per cent in Germany, as bribes at the roadside are rare in western Europe. Note that these statistics don't measure false evidence, forced confessions or unexplained killings. Nor do they cover the United States, Britain and Australia. These will be covered in later chapters.
 
 **On the map.** Every country with a published figure is shaded, in the four bands shown in the key. The figures are the share of people who said most or all police are corrupt: Afrobarometer 2024/2025 for 38 African countries, and the country cards of Transparency International's Global Corruption Barometer for 16 countries in Asia (2020), 16 in Latin America and the Caribbean (2019) and 26 in the European Union (2021). The years differ, so this is not a ranking for one year. Hover a country for its figure, year and source. Countries left clear, among them the United States, Canada, the United Kingdom, Russia and Australia, have no figure in these reports.
 
@@ -39,9 +165,9 @@ Source: https://www.afrobarometer.org/wp-content/uploads/2026/12/PP112-PAP20-Cor
 
 The survey answers are opinions. The labels on this map are findings: cases proved in a court, a public inquiry or a force's own records, each of which is described later in the story. None of these was one officer acting alone. Each involved a squad, a station or a command, and each ran for years before anyone outside the force stopped it:
 
-In North America, Chicago detectives tortured at least 118 people into confessing, and courts there have cancelled more than 200 convictions built by one sergeant's team. In Los Angeles more than 70 officers of one station were implicated in framing suspects. In Philadelphia 812 convictions were thrown out after one drug squad was exposed. In Baltimore eight officers of one squad were convicted of racketeering. In Latin America, the police of two Mexican towns handed 43 students to a drug gang, the former head of Mexico's federal police is serving 38 years for taking a drug gang's money, and armed groups begun by off-duty police hold territory in Rio de Janeiro. In Europe, 164 police statements about the deaths of 97 football supporters in England were altered, more than 100 cases built by one detective squad in Birmingham collapsed, and five Moscow drug officers were convicted of planting drugs on a journalist. In Africa, a police colonel in Cape Town sold about two thousand police guns to gangs, a Nigerian police squad was dissolved after years of documented torture, and South Africa's police chief, who was also president of Interpol, was convicted of taking a trafficker's money. In Asia and the Pacific, 1,888 people died in police custody in India in twenty years, one Bangladeshi unit is estimated to have killed 1,062 people in four years, Philippine police reported killing 6,229 people in their own drug operations, a police general in Jakarta sold seized drugs, and the police commissioner of Queensland was jailed. The small dots are a wider list: every police misconduct case that has an article in the English Wikipedia, 1,199 of them in 82 countries, of which 562 are dated 2000 or later.
+In North America, Chicago detectives tortured at least 118 people into confessing, and in Philadelphia 812 convictions were thrown out after one drug squad was exposed. In Latin America, the police of two Mexican towns handed 43 students to a drug gang. In Europe, 164 police statements about the deaths of 97 football supporters in England were altered. In Africa, a police colonel in Cape Town sold about two thousand police guns to gangs. In Asia, Philippine police reported killing 6,229 people in their own drug operations. The map labels nine more. The small dots are a wider list: 1,199 police misconduct cases that have a Wikipedia article, in 82 countries, of which 562 are dated 2000 or later.
 
-**On the map.** This slide shows the whole world and shades no country. The labels mark fifteen of the cases named in the text, and the diamonds are the documented records behind them. Each small dot is one article filed under Wikipedia's police misconduct category or its sub-categories about police; brighter dots are dated 2000 or later. Where an article records no coordinates, its dot sits at the centre of the country or American state, and several at one centre are spread in a ring. The list covers what has an article in English, so the United States, Britain and India are far better covered than most countries.
+**On the map.** This slide shows the whole world and shades no country. The labels mark fifteen of the cases named in the text, and the diamonds are the documented records behind them. Each small dot is one article filed under Wikipedia's police misconduct category or its sub-categories about police; brighter dots are dated 2000 or later. Where an article records no coordinates, its dot sits at the centre of the country or American state, and several at one centre are spread in a ring. The list covers what has a Wikipedia article, so the United States, Britain and India are far better covered than most countries.
 
 **Labels on the map:** Chicago: 118 tortured, more than 200 convictions cancelled; Los Angeles: more than 70 officers implicated; Philadelphia: 812 convictions thrown out; Baltimore: 8 officers of one squad convicted; Iguala: police handed 43 students to a gang; Rio de Janeiro: police-founded militias hold territory; Hillsborough: 164 police statements altered; Moscow: 5 officers planted drugs on a journalist; Nigeria: squad dissolved after documented torture; Cape Town: about 2,000 police guns sold to gangs; India: 1,888 deaths in custody; Bangladesh: 1,062 killed by one unit; Philippines: 6,229 killed in police operations; Jakarta: police general sold seized drugs; Queensland: police commissioner jailed.
 
@@ -57,7 +183,7 @@ Source: https://www.law.umich.edu/special/exoneration/Documents/Group_Exoneratio
 - Transparency International, Global Corruption Barometer European Union 2021 — https://images.transparencycdn.org/images/TI_GCB_EU_2021_web_2021-06-14-151758.pdf
 - Sources for each case on the second slide are given on the slide where the case is described — https://www.law.umich.edu/special/exoneration/Documents/Group_Exonerations_and_Race.pdf
 
-## Chapter 2: No Duty to Protect You
+## Chapter 4: No Duty to Protect You
 
 *The highest courts of the United States and Britain have ruled that the police owe no individual protection, and most crime is never solved.*
 
@@ -71,11 +197,11 @@ Most people grow up believing two things about the police: that they exist to pr
 
 The map shades 69 countries by what courts have ruled about whether the police must protect a person they know to be in danger. The darkest is the United States.
 
-Example: Three women in Washington called the police during a break-in at their home. The intruders went on to hold them for about fourteen hours, and raped, robbed and beat them. In 1981 the highest court of the District of Columbia ruled that the police owe a duty to the public at large and no specific legal duty to any one person. In 2005 the Supreme Court reached the same result for a mother in Castle Rock, Colorado, who held a court order keeping her estranged husband away from her three daughters. He took the girls, she called the police repeatedly over several hours, they did nothing, and he killed all three. By seven votes to two the court ruled that she had no constitutional right to have the order enforced. In 2011 the human rights commission of the Americas found that the United States had failed to act with due diligence to protect her and her daughters. The ruling still stands.
+Example: Three women in Washington called the police during a break-in at their home. The intruders went on to hold them for about fourteen hours, and raped, robbed and beat them. In 1981 the highest court of the District of Columbia ruled that the police owe a duty to the public at large and no specific legal duty to any one person. In 2005 the Supreme Court reached the same result for a mother in Castle Rock, Colorado, who held a court order keeping her estranged husband away from her three daughters. He took the girls, she called the police repeatedly over several hours, they did nothing, and he killed all three. By seven votes to two the court ruled that she had no constitutional right to have the order enforced. The ruling still stands.
 
-Britain's highest court went the same way in 2015. Joanna Michael, of Cardiff, called the emergency number shortly before her former partner murdered her, and the police were slow to respond. By five votes to two the court held that the police owed her no duty of care. It let her family bring a separate claim under European human rights law. That claim exists because of a ruling of 1998 that binds 46 countries: the European Court of Human Rights said a state must act when its authorities know, or ought to know, of a real and immediate risk to a person's life. In the same judgment it found that the British police had not failed that test. The Inter-American court, whose rulings 20 countries accept, held Mexico responsible in 2009 for failing to act after two girls and a young woman were reported missing in Ciudad Juárez and later found dead in a cotton field.
+Britain's highest court went the same way in 2015. By five votes to two it held that the police owed no duty of care to Joanna Michael, of Cardiff, who had called the emergency number shortly before her former partner murdered her. Across most of Europe and Latin America a duty exists only because an international court placed one on the state, and it applies only when the authorities knew of a real and immediate risk to a person's life. In a few countries, Canada and South Africa among them, a national court has made the police or the state answer directly. The map labels each of these rulings.
 
-In only a few countries have national courts made the police answer directly. A Toronto court did so in 1998, after officers chose not to warn women about a rapist they knew was working one neighbourhood, and South Africa's Constitutional Court ruled in 2001 that the state can be made to pay for failing to protect. In the two countries that supply most of the evidence in this story, a person the police fail has no ordinary claim against them. Elsewhere the duty belongs to the state, is tested years later in an international court, and is met only when the danger was known and immediate. In law, the police answer to the government that employs them.
+In the two countries that supply most of the evidence in this story, a person the police fail has no ordinary claim against them. In law, the police answer to the government that employs them.
 
 **On the map.** Countries are shaded in four groups, shown in the key: the United States, where the highest court has ruled there is no constitutional right to police protection; the United Kingdom, where the highest court has ruled out a duty of care in negligence but a human rights claim can be brought; the 45 other countries bound by the European Court of Human Rights together with the 20 that accept the Inter-American Court of Human Rights; and Canada and South Africa, where a national court has held the police or the state liable. Hover a country for the ruling. Countries left clear were not examined for this map, so a clear country may have a duty in its own law. The groups describe leading rulings and are not a full account of any country's law.
 
@@ -118,11 +244,11 @@ Source: https://worldjusticeproject.org/rule-of-law-index/
 
 ---
 
-# Part 2: The Money
+# Part 3: The Money
 
 Bribes country by country, property taken without a charge, towns that live on fines, and officers who sell what they seize.
 
-## Chapter 3: The Bribe at the Roadside
+## Chapter 5: The Bribe at the Roadside
 
 *Worldwide the police take more bribes than any other public service, and in dozens of countries a third or more of the people who meet an officer pay one.*
 
@@ -154,7 +280,7 @@ Regional Example: Afrobarometer interviewed people in 38 African countries in 20
 
 The share is rising. In the 29 countries surveyed both times, it went from 27 per cent in 2016 to 2018 to 37 per cent in 2024 and 2025. The cost falls hardest on the poor: across all the services asked about, people living in deep poverty paid more than twice as often as the well-off, 44 per cent against 20 per cent. The report puts the number of Africans who paid a bribe for a public service in one year at about 130 million. A practice that touches more than a third of everyone who meets an officer, and is growing, is the ordinary way the service runs in these countries.
 
-A 2021 essay published in Côte d'Ivoire gives one writer's account of how this is organised inside a force. It alleges an entrance examination in which the question that counts is which network the candidate belongs to, allowances for missions that are skimmed as they pass down the ranks, and an anti-racket unit, set up after the crisis of 2010, that works the roadblocks and leaves the offices alone. These are the author's allegations and no court has ruled on them.[1]
+A 2021 essay published in Côte d'Ivoire gives one writer's account of how this is organised inside a force. It alleges an entrance examination in which the question that counts is which network the candidate belongs to, allowances for missions that are skimmed as they pass down the ranks, and an anti-racket unit, set up after the crisis of 2010, that works the roadblocks and leaves the offices alone. These are the author's allegations.[1]
 
 [1] Dé-n'mou, Police: entre Discipline et Dictature, published by the author in Côte d'Ivoire, 2021.
 
@@ -189,29 +315,25 @@ Source: https://worldjusticeproject.org/rule-of-law-index/
 - Transparency International, People and Corruption: Europe and Central Asia 2016 — https://images.transparencycdn.org/images/2016_GCB_ECA_EN.pdf
 - World Justice Project, Rule of Law Index 2025 — https://worldjusticeproject.org/rule-of-law-index/
 
-## Chapter 4: Policing for Profit
+## Chapter 6: Policing for Profit
 
-*Some of the money police take is taken lawfully: property seized from people never charged with a crime, and fines written to fill a town budget.*
+*Some of the money police take is taken lawfully: property seized from people never charged with a crime, fines written to fill a town budget, and fees charged to people in the cells.*
 
 **So far:** Worldwide the police are the public service that most often takes bribes, and in much of the world a third or more of the people who deal with them pay.
 
-A bribe is a crime. The practices covered in this chapter, on the other hand, are legal, which is one reason they have grown so large. The first is called civil forfeiture: American police can take cash, a car or a house that they say is connected to a crime, without convicting or even charging the owner, and in most states the agency that takes the property keeps some or all of what it is worth. The second is the use of traffic tickets and court fines as income for the town that employs the officers. Both give a police force a direct financial interest in whom it stops, and both have turned part of police work into collecting money. The sums run to tens of billions of dollars, and hundreds of American towns now depend on them.
+A bribe is a crime. The practices covered in this chapter, on the other hand, are legal, which is one reason they have grown so large. The first is called civil forfeiture: American police can take cash, a car or a house that they say is connected to a crime, without convicting or even charging the owner, and in most states the agency that takes the property keeps some or all of what it is worth. The second is the use of traffic tickets and court fines as income for the town that employs the officers. The third is charging people for their own time in a cell. All three give the body that takes the money a direct interest in whom it stops and holds, and they have turned part of police work into collecting money. The sums run to tens of billions of dollars, and hundreds of American towns now depend on them.
 
 "It cannot even be said that the State has ever shown any disposition to suppress crime, but only to safeguard its own monopoly of crime." Albert Jay Nock, Our Enemy, the State (1935), where Nock gives the observation as Sigmund Freud's.
 
-### Slide 1 of 6: The Money Itself on Trial
+### Slide 1 of 5: The Money Itself on Trial
 
 *2003-2015 · The whole world*
 
-Some court cases have no person as the defendant. One real case is called United States v. $124,700 in U.S. Currency. The money itself was on trial. Police can seize cash, cars and homes on mere suspicion of a link to crime, with no charge or conviction required. In that case a Nebraska state trooper stopped Emiliano Gonzolez for speeding in 2003 and found 124,700 dollars in a cooler on the back seat of the rented car. No drugs were found, and he was not convicted of any crime. He and two others said the money was their pooled savings, meant to buy a refrigerated truck for a produce business. A federal appeals court ruled in 2006, by two judges to one, that the government could keep all of it.
+Some court cases have no person as the defendant. One is called United States v. $124,700 in U.S. Currency: the money itself was on trial. A Nebraska state trooper stopped Emiliano Gonzolez for speeding in 2003 and found 124,700 dollars in a cooler on the back seat of the rented car. No drugs were found, and he was not convicted of any crime. He and two others said the money was their pooled savings, meant to buy a refrigerated truck for a produce business. In 2006 a federal appeals court ruled, by two judges to one, that the government could keep all of it.
 
-So what: Carrying cash on a highway or through an airport can cost you all of it. To get it back you must go to court yourself, and a lawyer often costs more than what was taken.
+The case was possible because American police can seize cash, cars and homes on mere suspicion of a link to crime, with no charge or conviction required. Governments defend the power by saying that taking the profit out of crime hurts criminals. But nobody has to be proven a criminal, and the seized money mostly ends up in law enforcement budgets, not with crime victims, so the people deciding what to seize are the ones who get to keep it. The Institute for Justice found that the federal justice department used this civil procedure, the kind that needs no conviction, in 87 per cent of its forfeiture cases from 1997 to 2013.
 
-The government's reason: Taking the profit out of crime hurts criminals.
-
-Where it breaks: Nobody has to be proven a criminal. The seized money mostly ends up in law enforcement budgets, not with crime victims. So the people deciding what to seize are the ones who get to keep it. The Institute for Justice found that the federal justice department used the civil kind of procedure, the kind that needs no conviction, in 87 per cent of its forfeiture cases from 1997 to 2013.
-
-Getting property back depends on a court the owner can reach and afford. The shading shows how common that is: V-Dem's country experts judged for 2025 that secure and effective access to justice is usually not established, or absent, in 26 of 174 countries.
+For an ordinary person this means that carrying cash on a highway or through an airport can cost all of it. To get it back the owner must go to court, and a lawyer often costs more than what was taken. The shading shows how many countries offer even that much: V-Dem's country experts judged for 2025 that secure and effective access to justice is usually not established, or absent, in 26 of 174 countries.
 
 **On the map.** Countries are shaded by V-Dem's 2025 answers on access to justice, in the bands shown in the key; it is a wider measure than forfeiture. The two labels mark where the money was taken and the seat of the court that ruled on it.
 
@@ -219,7 +341,7 @@ Getting property back depends on a court the owner can reach and afford. The sha
 
 Source: https://ij.org/?p=37396
 
-### Slide 2 of 6: Taking Property From People Never Charged
+### Slide 2 of 5: Taking Property From People Never Charged
 
 *2000-2026 · The whole world*
 
@@ -227,9 +349,9 @@ Forfeiture means the government keeping someone's property for good. In the crim
 
 The Institute for Justice, a law firm in Virginia that sues over property rights, collected forfeiture records from the federal government and the states. In 2026 it reported that governments in the United States had taken at least 82 billion dollars this way since 2000, more than 57 billion of it by the federal government and almost 25 billion by state and local bodies. Several states gave incomplete records, so the true figure is higher. Most of it never came before a judge: in the federal justice department's cases, 71 per cent of forfeitures were completed by the agency itself, on paper. An earlier edition found that in 21 states half of all cash forfeitures were for less than 1,300 dollars, which is less than it costs to hire a lawyer to get the money back. In 2014 the federal forfeiture accounts took in more than 5 billion dollars, while official figures put everything stolen by burglars in the United States that year at 3.5 billion.
 
-An example from the book Dirty Tricks Cops Use, by Bart Rommel, who wrote it in 1993 for "the new police officer, who won't find this knowledge in any academy class", and who defends the methods he describes: where the law lets an agency keep a car in which drugs are found, officers have a reason to plant the drugs, and the seized car can be repainted and used by the squad.[1] When the agency that takes the property is the one that keeps it, taking property becomes part of what the agency is for.
+An example from the book Dirty Tricks Cops Use, by Bart Rommel: where the law lets an agency keep a car in which drugs are found, officers have a reason to plant the drugs, and the seized car can be repainted and used by the squad.[1] When the agency that takes the property is the one that keeps it, taking property becomes part of what the agency is for.
 
-The shading sets this in a world frame. V-Dem's country experts judged for 2025 that the law is made or enforced arbitrarily, more often than not, in 43 of 174 countries. They place the United States in the second-best group, where law is usually enforced in a non-arbitrary way, which is the setting in which all of the above takes place.
+The shading sets this in a world frame. V-Dem's country experts judged for 2025 that the law is made or enforced arbitrarily, more often than not, in 43 of 174 countries. They place the United States in the second-best group, where law is usually enforced in a non-arbitrary way, which is the setting in which all of the above is more likely to take place.
 
 [1] Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993.
 
@@ -239,7 +361,27 @@ The shading sets this in a world frame. V-Dem's country experts judged for 2025 
 
 Source: https://ij.org/press-release/civil-forfeiture-keeps-raking-in-billions-of-dollars-with-few-property-owners-getting-their-day-in-court/
 
-### Slide 3 of 6: Regional Example: Towns That Run on Tickets
+### Slide 3 of 5: How a Speed Trap Is Built
+
+*1993-2019 · The whole world*
+
+Police chiefs usually deny that officers are given numbers of tickets to write. An arbitrator found quotas in use in Brooklyn in 2006, a Los Angeles jury in 2011 awarded two million dollars to officers who had complained about them, and Rommel reports officers in Green Bay, Wisconsin, protesting a rule that punished those who missed a monthly quota.[1] According to Rommel there are two kinds of speed enforcement. One stops the driver who weaves through traffic or speeds past a school. The other raises money for the town, county or state. Rommel calls this second kind an abuse of police power that cities, states and courts condone and encourage.[1]
+
+A speed trap, Rommel says, is designed to catch safe drivers. It is put on a quiet, straight road where driving is easy and attention drops, and not where the accidents happen. Limit signs may be hidden by bushes, or the limit may change from block to block so that missing one sign is an offence. The radar is set just past the top of a hill, because a car gains speed on the way down and a radar detector gives no warning until it is too late. Where possible the trap sits where the posted limit is lower than the speed most people drive, and the town's traffic engineer will sometimes post an artificially low limit to help. The officer's opening question, whether the driver knows how fast the car was going, is asked to get an admission that can be used in court.[1]
+
+Rommel adds that the practice began in small Southern towns that lived off passing tourists and had since been taken up by large cities across the country. A count made by the magazine Governing a quarter of a century later, set out on the next slide, found nearly 600 places that depend on fines, which is what that spread looks like in the accounts. None of this is hidden from the officers who do it or from the governments that order it. Road safety law is being used to raise money, and Rommel treats that as common knowledge inside the job.
+
+The shading repeats the bribery map from the last chapter: the share of people who paid a police officer a bribe in the past year. The United States is not on it, and western Europe is at its low end. In such countries the ticket is the lawful form of the same transaction, in which money passes at the roadside from a driver to the body that employs the officer.
+
+[1] Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993, chapter 2, Speed Traps.
+
+**On the map.** Countries are shaded by the share of people who paid a bribe to the police in the past year, the same map as in the chapter on bribes, in the bands shown in the key. Countries left clear, among them the United States, have no figure. The labels mark the places named in the text.
+
+**Labels on the map:** Brooklyn: an arbitrator found ticket quotas, 2006; Los Angeles: jury awarded 2 million dollars to officers who objected to quotas, 2011; Green Bay: officers protested punishment for missing a quota; Georgia: 52 places take over 20 per cent of their budget from fines; Louisiana: 49.
+
+Source: https://search.worldcat.org/search?q=bn%3A1559501014
+
+### Slide 4 of 5: Regional Example: Towns That Run on Tickets
 
 *2010-2022 · United States*
 
@@ -255,67 +397,25 @@ In these towns the officers on the road are raising the money that pays the town
 
 Source: https://www.justice.gov/sites/default/files/opa/press-releases/attachments/2015/03/04/ferguson_police_department_report.pdf
 
-### Slide 4 of 6: How a Speed Trap Is Built
+### Slide 5 of 5: Charging the People in the Cells
 
-*1993-2019 · The whole world*
+*1939-2024 · United States*
 
-Police chiefs usually deny that officers are given numbers of tickets to write. An arbitrator found quotas in use in Brooklyn in 2006, a Los Angeles jury in 2011 awarded two million dollars to officers who had complained about them, and Rommel reports officers in Green Bay, Wisconsin, protesting a rule that punished those who missed a monthly quota.[1] According to Rommel there are two kinds of speed enforcement. One stops the driver who weaves through traffic or speeds past a school. The other raises money for the town, county or state. Rommel calls this second kind an abuse of police power that cities, states and courts condone and encourage.[1]
+The third lawful source of money is the person in the cell. The Brennan Center for Justice, a law institute in New York, counted in 2014 at least 43 American states that authorise prisons and jails to bill people for their own imprisonment. A count by the group Campaign Zero found that by December 2024, 48 states allowed at least one kind of such fee. In Michigan a county jail can bill up to 60 dollars a day. Most county jails are run by the sheriff, the same official whose deputies make the arrests.
 
-A speed trap, Rommel says, is designed to catch safe drivers. It is put on a quiet, straight road where driving is easy and attention drops, and not where the accidents happen. Limit signs may be hidden by bushes, or the limit may change from block to block so that missing one sign is an offence. The radar is set just past the top of a hill, because a car gains speed on the way down and a radar detector gives no warning until it is too late. Where possible the trap sits where the posted limit is lower than the speed most people drive, and the town's traffic engineer will sometimes post an artificially low limit to help. The officer's opening question, whether the driver knows how fast the car was going, is asked to get an admission that can be used in court.[1]
+Regional Example: In Alabama a law passed in 1939 went further and let a sheriff keep, as personal income, whatever was left of the money provided to feed the people in the jail. The state paid 1.75 dollars a day for each person. Todd Entrekin, the sheriff of Etowah County, was paid about 93,000 dollars a year, reported more than 750,000 dollars of food money as extra income over three years, and in 2017 bought a house on the coast for 740,000 dollars. In 2009 a federal judge had the sheriff of Morgan County locked up overnight after he testified to keeping 212,000 dollars in three years, while prisoners said they were fed corn dogs twice a day for weeks. The judge called the law "almost an invitation to criminality". Two civil rights groups sued 49 Alabama sheriffs for their records, and the state changed the law in 2019.[1]
 
-Rommel adds that the practice began in small Southern towns that lived off passing tourists and had since been taken up by large cities across the country. Governing's count of nearly 600 places that depend on fines, a quarter of a century later, is what that spread looks like in the accounts. None of this is hidden from the officers who do it or from the governments that order it. Road safety law is being used to raise money, and Rommel treats that as common knowledge inside the job.
+The arrangement is the one on the earlier slides. The body that decides how much to take from a person is the body that keeps it.
 
-The shading sets this in a world frame. V-Dem's country experts judged for 2025 that public officials apply the law in an arbitrary or biased way, widely or rampantly, in 54 of 174 countries.
+[1] Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023, chapter on Alabama.
 
-[1] Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993, chapter 2, Speed Traps.
+**On the map.** The United States is highlighted. The labels mark Michigan, the two Alabama county jails, the Alabama state capital where the law was changed, and a national count placed in the middle of the country.
 
-**On the map.** Countries are shaded by a worldwide measure named in the last paragraph of the text, in the answers or bands shown in the key; it is a wider measure than the subject of the slide. The United States is highlighted. The labels mark the places named in the text. The Green Bay protest is reported by Rommel and was not checked against another source.
+**Labels on the map:** Michigan: jails can bill up to 60 dollars a day; Etowah County jail: more than 750,000 dollars of food money kept; Morgan County: sheriff jailed by a federal judge, 2009; Alabama: 49 sheriffs sued; law changed in 2019; At least 43 states allow charging people for their own imprisonment.
 
-**Labels on the map:** Brooklyn: an arbitrator found ticket quotas, 2006; Los Angeles: jury awarded 2 million dollars to officers who objected to quotas, 2011; Green Bay: officers protested punishment for missing a quota; Georgia: 52 places take over 20 per cent of their budget from fines; Louisiana: 49.
+Source: https://www.brennancenter.org/our-work/analysis-opinion/americas-dystopian-incarceration-system-pay-stay-behind-bars
 
-Source: https://search.worldcat.org/search?q=bn%3A1559501014
-
-### Slide 5 of 6: Regional Example: The Sheriff Who Kept the Jail's Food Money
-
-*1939-2019 · United States*
-
-Regional Example: The United States had 3,080 sheriffs in 2015, and almost all of them are elected. A sheriff runs the county's police and usually its jail as well, and answers to no police chief or mayor.[1]
-
-In Alabama a law passed in 1939 let a sheriff keep, as personal income, whatever was left of the money provided to feed the people held in the jail. The state paid 1.75 dollars a day for each person, so every meal made cheaper was money in the sheriff's pocket. Todd Entrekin, the sheriff of Etowah County, was paid about 93,000 dollars a year. On state ethics forms he reported more than 250,000 dollars a year in extra income from "food provisions" for three years running, over 750,000 dollars in all. In September 2017 he and his wife bought a four-bedroom house on the Gulf coast for 740,000 dollars. When a newspaper reported this in 2018 he said the law made the money his, and local officials agreed that it did. Two civil rights groups had by then sued 49 Alabama sheriffs for records of how much each had kept. He was not the first. In January 2009 a federal judge had the sheriff of Morgan County, Greg Bartlett, locked in his own jail overnight. Bartlett had testified that he kept 212,000 dollars of food money in three years, on top of a salary of about 64,000 dollars, and that he and a neighbouring sheriff had split a lorry-load of corn dogs for 1,000 dollars; prisoners testified that they were fed corn dogs twice a day for weeks. The judge called the law "almost an invitation to criminality".[1]
-
-The book goes state by state, and the same office goes wrong in the same ways. In Starr County, Texas, on the Mexican border, two sheriffs in a row went to federal prison: Eugenio Falcon pleaded guilty in 1998 after taking 11,050 dollars in bribes for steering prisoners to a bail bondsman, and his successor Reymundo Guerra was sentenced in 2009 to 64 months for passing police information to a drug trafficking group. The sheriff of neighbouring Hidalgo County was convicted in 1994 of taking bribes from drug dealers, and a former sheriff of Cameron County was given more than 24 years in 2005 for extorting money from them. In San Jacinto County, north of Houston, James Parker had been sheriff since 1969 when he was sentenced in 1983 to ten years, the maximum, for torturing prisoners with water to get confessions. Prosecutors counted at least 15 prisoners. In Philadelphia, John Green, sheriff for 22 years, was sentenced in 2019 to five years for taking more than 675,000 dollars in bribes from a businessman to whom his office gave 35 million dollars of work without public contracts.[1]
-
-Entrekin lost his next election, and Alabama changed the law in 2019. For eighty years before that, the person who decided how well prisoners ate was the person who kept what was saved by feeding them badly, the same arrangement as forfeiture, in which the body that takes the property keeps it.
-
-[1] Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023, chapters on Alabama, Texas and Pennsylvania.
-
-**On the map.** The United States is highlighted. The labels mark the county jail, the house on the coast, the state capital where the law was changed, and two of the Texas counties named.
-
-**Labels on the map:** Etowah County jail: more than 750,000 dollars of food money kept in three years; Orange Beach: house bought for 740,000 dollars; Alabama: 49 sheriffs sued for their records; law changed in 2019; Starr County, Texas: two sheriffs in a row imprisoned, 1998 and 2009; San Jacinto County, Texas: sheriff given ten years for water torture, 1983; Morgan County jail: 212,000 dollars kept; sheriff jailed by a federal judge, 2009.
-
-Source: https://www.kpbs.org/news/2018/03/14/alabama-sheriff-legally-took-750000-meant-to-feed
-
-### Slide 6 of 6: Regional Example: Private Donors Who Buy Police Equipment
-
-*2007-2019 · North America*
-
-Regional Example: A police budget is voted in public. A police foundation is a charity that raises private money for a force, and what it buys does not go through that vote. Two Canadian researchers, Randy Lippert and Kevin Walby, counted 399 of them in the United States, in every state but four. Most are small. Thirteen reported more than a million dollars in a year by 2018 and 2019, led by Atlanta with 10.8 million, New York City with 9.7 million and Los Angeles with 5.5 million.[1]
-
-The money can carry purchases past the rules. In 2007 the Los Angeles police wanted software made by a company called Palantir. Their foundation asked the retailer Target for 200,000 dollars to pay for it, which kept the purchase out of the city's public bidding process. Palantir then gave 10,000 dollars to the foundation. In Baltimore a couple gave 120,000 dollars through a community foundation in 2015 to pay for a plane that flew over the city five or six hours a day and took more than a million photographs for the police. The city council and the public learned of it from a magazine in August 2016.[1]
-
-A donor to a police foundation is giving money to a body with the power to investigate that donor. In the Los Angeles case the company whose product was bought became one. In Canada the arrangement has been made part of the force: in 2017 the federal police in British Columbia set up a unit, the Community-Industry Response Group, to police protest against energy and logging projects. A 2022 study counted 480 arrests by it at one logging blockade, Fairy Creek, at the time of writing.[2]
-
-[1] Randy K. Lippert and Kevin Walby, Police Funding, Dark Money, and the Greedy Institution, Routledge, 2022.
-
-[2] Alexander Dunlap and Andrea Brock (editors), Enforcing Ecocide: Power, Policing and Planetary Militarization, Palgrave Macmillan, 2022.
-
-**On the map.** The United States and Canada are highlighted. The labels give the three largest foundation incomes in the researchers' count and the three cases described.
-
-**Labels on the map:** Atlanta police foundation: 10.8 million dollars in a year; New York City: 9.7 million; Los Angeles: 5.5 million; software bought with 200,000 dollars from Target; Baltimore: 120,000 dollars for a surveillance plane, 2015; Fairy Creek, British Columbia: 480 arrests counted.
-
-Source: https://search.worldcat.org/search?q=ti%3APolice+Funding+Dark+Money+and+the+Greedy+Institution
-
-**Where this leaves us:** American police have taken at least 82 billion dollars in property since 2000, mostly without a judge, and nearly 600 towns and counties draw more than a tenth of their budget from fines. The next chapter counts the officers arrested for crimes of their own.
+**Where this leaves us:** American police have taken at least 82 billion dollars in property since 2000, mostly without a judge, nearly 600 towns and counties draw more than a tenth of their budget from fines, and at least 43 states let jails bill the people they hold. The next chapter counts the officers arrested for crimes of their own.
 
 **Sources for this chapter:**
 
@@ -334,20 +434,17 @@ Source: https://search.worldcat.org/search?q=ti%3APolice+Funding+Dark+Money+and+
 - Equal Justice Initiative, on the 2019 change in the Alabama law — https://eji.org/news/outgoing-alabama-sheriffs-wasted-money-and-destroyed-public-property-to-hamper-successors/
 - Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023 — https://search.worldcat.org/search?q=ti%3AAmerica%27s+Rogue+Sheriffs
 - Equal Justice Initiative, Morgan County Sheriff Spends Night in Jail After Denying Adequate Food to Prisoners (2009) — https://eji.org/news/morgan-county-alabama-sheriff-jailed-for-starving-prisoners/
-- US Department of Justice, Former Sheriff of Philadelphia Sentenced to Prison (1 August 2019) — https://www.justice.gov/archives/opa/pr/former-sheriff-philadelphia-sentenced-prison
-- US Attorney, Former Sheriff Sentenced to Prison for Providing Protection to Drug Traffickers (27 August 2009) — https://www.fbi.gov/sanantonio/press-releases/2009/sa082709.htm/
-- Associated Press, Texas Sheriff Indicted in Large-Scale Cocaine, Marijuana Operation (2008), with the earlier Rio Grande Valley cases — https://www.foxnews.com/story/texas-sheriff-indicted-in-large-scale-cocaine-marijuana-operation
-- United Press International, Plea bargain denied for former sheriff (11 April 1983) — https://newspaper.library.tamu.edu/lccn/sn86088544/1983-04-11/ed-1/seq-6
-- Randy K. Lippert and Kevin Walby, Police Funding, Dark Money, and the Greedy Institution, Routledge, 2022 — https://search.worldcat.org/search?q=ti%3APolice+Funding+Dark+Money+and+the+Greedy+Institution
-- Alexander Dunlap and Andrea Brock (editors), Enforcing Ecocide: Power, Policing and Planetary Militarization, Palgrave Macmillan, 2022 — https://search.worldcat.org/search?q=ti%3AEnforcing+Ecocide
+- Brennan Center for Justice, America's Dystopian Incarceration System of Pay to Stay Behind Bars — https://www.brennancenter.org/our-work/analysis-opinion/americas-dystopian-incarceration-system-pay-stay-behind-bars
+- Axios, Most states OK charging inmates for own incarceration (12 July 2025), reporting Campaign Zero's count — https://www.axios.com/2025/07/12/exclusive-states-inmates-pay-own-incarceration
+- NPR, The vast majority of states allow people to be charged for time behind bars (2022) — https://www.npr.org/transcripts/1084452251
 
-## Chapter 5: Officers Under Arrest
+## Chapter 7: Officers Under Arrest
 
 *In the United States a police officer is arrested for a crime more than three times a day, and around the world officers have been convicted of selling what they seized.*
 
 **So far:** Police in the United States lawfully take billions of dollars a year in property from people who are never convicted, and hundreds of towns depend on the fines their officers write.
 
-No government in the United States counts the crimes its police officers commit. One university research group does it by reading news reports and court records, and its count is the nearest thing to a national figure: more than 18,000 arrests of officers in fifteen years, from more than 5,000 police agencies in all fifty states. It covers only officers who were caught and arrested, in a job where the people who decide whether to make an arrest are usually colleagues. The second slide looks at one kind of police crime that has been proved in court in the Americas, Africa and Asia: officers who steal the drugs, cash and guns they are paid to take off the street, and sell them. Taken together, the two slides show crime by police as a steady, daily occurrence spread across thousands of forces, where the public is usually shown a string of separate scandals.
+No government in the United States counts the crimes its police officers commit. One university research group does it by reading news reports and court records, and its count is the nearest thing to a national figure: more than 18,000 arrests of officers in fifteen years, from more than 5,000 police agencies in all fifty states. The group put the rate for 2005 to 2011 at 0.72 officers arrested for every 1,000 officers. The public as a whole was arrested about 32 times for every 1,000 residents in 2018, on the FBI's figures, so on paper an officer is arrested far less often than anyone else. The two figures are not measuring the same thing, though. The count of officers covers only arrests that reached the news, in a job where the people who decide whether to make an arrest are usually colleagues. The second slide looks at one kind of police crime that has been proved in court in the Americas, Africa and Asia: officers who steal the drugs, cash and guns they are paid to take off the street, and sell them. Taken together, the two slides show crime by police as a steady, daily occurrence spread across thousands of forces, where the public is usually shown a string of separate scandals.
 
 ### Slide 1 of 2: An Officer Arrested More Than Three Times a Day
 
@@ -359,7 +456,7 @@ The group's study of the first seven years, 6,724 cases, sorted them by type. Th
 
 The group built the record from news reports and court files because, as it notes, no government agency in the United States collects figures on crimes by police. The count therefore leaves out every arrest that was never reported in the press, and every crime for which no officer was arrested. Three arrests a day is therefore a minimum.
 
-No country publishes a count of crimes by its police. The nearest worldwide measure is V-Dem's, shown in the shading: its country experts judged for 2025 that a majority of public employees of every kind regularly trade favours for bribes in 81 of 174 countries.
+The nearest worldwide measure is V-Dem's, shown in the shading: its country experts judged for 2025 that a majority of public employees of every kind regularly trade favours for bribes in 81 of 174 countries.
 
 **On the map.** Countries are shaded by a worldwide measure named in the last paragraph of the text, in the answers or bands shown in the key; it is a wider measure than the subject of the slide. The United States is highlighted. The first label is at the university that keeps the record; the other two are national figures placed in the middle of the country.
 
@@ -371,9 +468,9 @@ Source: https://www.bgsu.edu/health-and-human-services/programs/department-of-hu
 
 *1987-2026 · The whole world*
 
-Police take drugs, cash and guns off the street every day, and they are the ones who count what was taken. On the American count in the last slide, 739 arrest cases in seven years involved drugs and 1,592 were crimes committed for profit. That works out at about two officers a week arrested in drug cases and more than four a week for profit, in one country, counting only those who were caught. The shading is a wider measure from the V-Dem Institute, a research body in Sweden whose country experts score how often public employees of every kind take public money or property for their own use. For 2025 they answered often or constantly for 56 of 174 countries. The dots on this map are 73 documented cases against police and other enforcement officials tied to the drug trade, from 52 countries. Click one for the court record.
+Police take drugs, cash and guns off the street every day, and they are the ones who count what was taken. On the American count in the last slide, 739 arrest cases in seven years involved drugs and 1,592 were crimes committed for profit. That works out at about two officers a week arrested in drug cases and more than four a week for profit, in one country, counting only those who were caught. The shading is a wider measure from the V-Dem Institute, a research body in Sweden whose country experts score how often public employees of every kind take public money or property for their own use. For 2025 they answered often or constantly for 56 of 174 countries. Besides the markers for the bodies and records named in this story, the map carries a separate layer of round dots, listed in the key as Documented cases against police in the drug trade. It holds 73 cases against police and other enforcement officials tied to the drug trade, from 52 countries. Click one for the court record.
 
-The size of single cases is a second measure. In Baltimore, eight officers of a plainclothes squad called the Gun Trace Task Force were convicted of racketeering after 2017. They robbed residents of sums from 200 to 200,000 dollars, resold seized drugs and claimed pay for hours they had not worked. In New York in 1994, 33 officers of one Harlem station were arrested for robbing dealers and reselling cocaine. In Miami, 19 officers were convicted in the 1980s of stealing cocaine shipments. In Puerto Rico in 2010, 89 officers were charged with guarding cocaine deals for 500 to 4,500 dollars each. In Cape Town, a police colonel sold about two thousand guns from police stores to gangs, and they have been linked to more than a thousand shootings. In Jakarta, a police general about to take command of the capital's force was convicted in 2023 of having seized methamphetamine swapped for another powder and sold. In the Philippines, the national police chief resigned in 2019 during a Senate inquiry into officers who reported part of a seizure and resold the rest.
+The size of single cases is a second measure. In Baltimore, eight officers of a plainclothes squad called the Gun Trace Task Force were convicted of racketeering after 2017. They robbed residents of sums from 200 to 200,000 dollars, resold seized drugs and claimed pay for hours they had not worked. In Cape Town, a police colonel sold about two thousand guns from police stores to gangs, and they have been linked to more than a thousand shootings. In Jakarta, a police general about to take command of the capital's force was convicted in 2023 of having seized methamphetamine swapped for another powder and sold. Cases in New York, Miami, Puerto Rico and the Philippines are marked on the map.
 
 These are only the cases that reached a court or a public inquiry. They involve whole squads and stations, colonels and generals, on three continents, which is what a trade looks like when it is run from inside the body that is meant to stop it.
 
@@ -390,16 +487,18 @@ Source: https://www.bgsu.edu/health-and-human-services/programs/department-of-hu
 - Bowling Green State University, Police Integrity Research Group — https://www.bgsu.edu/health-and-human-services/programs/department-of-human-services/criminal-justice/police-integrity-lost.html
 - Stinson and Liederbach, Police Integrity Lost, research brief no. 7 (2016) — https://www.bgsu.edu/health-and-human-services/programs/department-of-human-services/criminal-justice/police-integrity-lost/1-sheet-research-briefs/police-integrity-lost--introducing-a-study-of-law-enforcement-of.html
 - Henry A. Wallace Police Crime Database, methods — https://policecrime.bgsu.edu/Home/Methods
+- Stinson and others, Police Integrity Lost: A Study of Law Enforcement Officers Arrested (2016), final report, for the rate per 1,000 officers — https://prisonlegalnews.org/news/publications/police-integrity-lost-study-law-enforcement-officers-arrested-stinson-et-al-2016
+- FBI, Crime in the United States 2018, Persons Arrested, for the public arrest rate — https://ucr.fbi.gov/crime-in-the-u.s/2018/crime-in-the-u.s.-2018/topic-pages/persons-arrested.pdf/at_download/file
 - Court records cited on each documented case (see the list of documented cases) — https://www.bgsu.edu/health-and-human-services/programs/department-of-human-services/criminal-justice/police-integrity-lost.html
 
 
 ---
 
-# Part 3: The Evidence
+# Part 4: The Evidence
 
 Lying under oath, planted drugs and weapons, forced confessions, and records that were rewritten.
 
-## Chapter 6: Lying Under Oath
+## Chapter 8: Lying Under Oath
 
 *In more than a third of the cases where an innocent American was later cleared, police misconduct helped convict them.*
 
@@ -506,7 +605,7 @@ Source: https://en.wikipedia.org/wiki/Parallel_construction
 - Parallel construction, summary and citations — https://en.wikipedia.org/wiki/Parallel_construction
 - Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993 — https://search.worldcat.org/search?q=bn%3A1559501014
 
-## Chapter 7: Planted
+## Chapter 9: Planted
 
 *Courts have thrown out hundreds of convictions at a time after finding that officers put the evidence there.*
 
@@ -542,7 +641,7 @@ In North Charleston, South Carolina, in 2015, an officer shot Walter Scott in th
 
 In each of these cases the police account was the official account until a recording or an inquiry contradicted it. Where there was no camera, the account with the weapon in it is the one on file.
 
-**On the map.** Countries are shaded by the rate of killings by police, the same map as in chapter 10, because a planted weapon matters where police kill. The labels mark the six places described, and the dashed line joins them to show the same practice in each; it does not show anything moving between them. The dots across the United States are the deaths in police encounters recorded by Fatal Encounters, shown on every slide; they are not a count of planted weapons.
+**On the map.** Countries are shaded by the rate of killings by police, the same map as in chapter 12, because a planted weapon matters where police kill. The labels mark the six places described, and the dashed line joins them to show the same practice in each; it does not show anything moving between them. The dots across the United States are the deaths in police encounters recorded by Fatal Encounters, shown on every slide; they are not a count of planted weapons.
 
 **Labels on the map:** North Charleston, 2015: object dropped beside the body, on video; New Orleans, 2005: five officers convicted over the cover-up; Los Angeles: guns planted on unarmed people officers had shot; Marikana, 2012: weapons placed on at least six bodies; Caloocan, 2017: a pistol reported on a 17-year-old; Manila: 24 police shootings examined, self-defence claimed in every report.
 
@@ -564,7 +663,7 @@ Source: https://en.wikipedia.org/wiki/Killing_of_Walter_Scott
 - Death of Kian delos Santos, summary and citations — https://en.wikipedia.org/wiki/Death_of_Kian_delos_Santos
 - Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993 — https://search.worldcat.org/search?q=bn%3A1559501014
 
-## Chapter 8: Confessions
+## Chapter 10: Confessions
 
 *Police forces on four continents have been found torturing suspects until they confessed.*
 
@@ -620,7 +719,7 @@ Source: https://www.amnesty.org/en/latest/news/2020/06/nigeria-horrific-reign-of
 - Thitisan Utthanaphon, summary and citations — https://en.wikipedia.org/wiki/Thitisan_Utthanaphon
 - Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993 — https://search.worldcat.org/search?q=bn%3A1559501014
 
-## Chapter 9: Rewriting the Record
+## Chapter 11: Rewriting the Record
 
 *Police in England and Wales left 800,000 reported crimes a year off the books, and American death records miss more than half of the people police kill.*
 
@@ -681,11 +780,11 @@ Source: https://en.wikipedia.org/wiki/Hillsborough_disaster
 
 ---
 
-# Part 4: The Violence
+# Part 5: The Violence
 
 Killings by police, officers who use the job to rape, stalk and spy, and police units that work as organised crime.
 
-## Chapter 10: Killings Nobody Answers For
+## Chapter 12: Killings Nobody Answers For
 
 *Police kill thousands of people a year, and almost none of the officers involved are convicted.*
 
@@ -752,7 +851,7 @@ Source: https://en.wikipedia.org/wiki/Encounter_killings_by_police
 - Death of Kian delos Santos, summary and citations — https://en.wikipedia.org/wiki/Death_of_Kian_delos_Santos
 - Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993 — https://search.worldcat.org/search?q=bn%3A1559501014
 
-## Chapter 11: The Badge as a Weapon
+## Chapter 13: The Badge as a Weapon
 
 *Officers use police powers to rape, to stalk, to spy and to let chosen criminals work.*
 
@@ -834,7 +933,7 @@ Source: https://en.wikipedia.org/wiki/John_Connolly_(FBI)
 - Human Rights Watch, Illusion of Justice (2014) — https://www.hrw.org/report/2014/07/21/illusion-justice/human-rights-abuses-us-terrorism-prosecutions
 - Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993 — https://search.worldcat.org/search?q=bn%3A1559501014
 
-## Chapter 12: When the Police Are the Gang
+## Chapter 14: When the Police Are the Gang
 
 *In most of the world's countries, people inside the state are among the main organised criminals, and police chiefs on five continents have been convicted.*
 
@@ -878,15 +977,19 @@ Source: https://en.wikipedia.org/wiki/Iguala_mass_kidnapping
 
 Interpol is the body through which the world's police forces share wanted notices. Two of its recent presidents were later convicted of corruption at home. Jackie Selebi, head of the South African police and president of Interpol from 2004 to 2008, was convicted in 2010 of taking payments from a drug trafficker and sentenced to 15 years. Meng Hongwei, a Chinese vice-minister of public security and president of Interpol from 2016 to 2018, was sentenced in 2020 to thirteen and a half years for taking bribes of more than 14.5 million yuan. Two of the four people who held the post in those fourteen years were criminals by the verdict of their own countries' courts.
 
-They are part of a longer list. Genaro García Luna ran Mexico's federal police during its war on the drug gangs, and was convicted in New York in 2023 of taking payments from one of them. He was sentenced to 38 years. Juan Carlos Bonilla, chief of the Honduran national police, was sentenced to 19 years in 2024 after pleading guilty to a cocaine trafficking conspiracy. The heads of the anti-drug police of Bolivia and of Guatemala both pleaded guilty in American courts to cocaine conspiracies. The head of Algeria's national police was convicted of corruption in 2020. In China, another vice-minister of public security, Sun Lijun, was given a suspended death sentence in 2022 for bribes of more than 646 million yuan. In Australia, the commissioner of the Queensland police, Terry Lewis, was jailed for corruption and forgery after a public inquiry. In the United States, a former commissioner of the New York police, Bernard Kerik, pleaded guilty in 2009 to eight federal crimes, and the sheriff of Los Angeles County, Lee Baca, was convicted in 2017 of obstructing justice and lying to federal agents.
+They are part of a longer list, marked on the map: nine more police chiefs, heads of anti-drug police and security ministers on five continents. One of them, Genaro García Luna, ran Mexico's federal police during its war on the drug gangs and was sentenced in New York to 38 years for taking payments from one of those gangs.
 
-When the person at the top of a force is taking money, every officer below knows who cannot discipline them for doing the same. Eleven chiefs and ministers on five continents are named on this slide, and those are only the ones a court convicted.
+The same happens at the bottom of the structure. American county sheriffs are elected and have no superior. Two sheriffs of Starr County, Texas, in a row went to federal prison, the first in 1998 for taking bribes and the second in 2009 for passing police information to drug traffickers. The sheriff of San Jacinto County, Texas, was given ten years in 1983 for torturing prisoners with water to get confessions. John Green, sheriff of Philadelphia for 22 years, was sentenced in 2019 for taking more than 675,000 dollars in bribes.[1]
+
+When the person at the top of a force is taking money, every officer below knows who cannot discipline them for doing the same. Eleven chiefs and ministers on five continents are marked on this map, and those are only the ones a court convicted.
 
 The shading sets this in a world frame. V-Dem's country experts judged for 2025 that bribes to heads of state, ministers or their agents are routine, or happen more often than not, in 71 of 174 countries.
 
+[1] Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023, chapters on Texas and Pennsylvania.
+
 **On the map.** Countries are shaded by a worldwide measure named in the last paragraph of the text, in the answers or bands shown in the key; it is a wider measure than the subject of the slide. This slide shows the whole world and shades no country. The labels mark the eleven chiefs and ministers described. The two dashed lines run from South Africa and China to Interpol's headquarters in Lyon, for the two national officials who became its president. The diamonds are the documented records behind the slide, each placed at the force concerned. Two of four presidents counts the holders of the post from 2004 to 2018.
 
-**Labels on the map:** Interpol, Lyon: two recent presidents convicted; South Africa: police commissioner, 15 years; China: two vice-ministers of public security; Mexico: head of the federal police, 38 years; Honduras: police chief, 19 years; Queensland: police commissioner jailed; New York: former police commissioner; Algeria: head of national police; Los Angeles County: sheriff convicted; Bolivia: head of anti-drug police; Guatemala: head of anti-drug police.
+**Labels on the map:** Interpol, Lyon: two recent presidents convicted; South Africa: police commissioner, 15 years; China: two vice-ministers of public security; Mexico: head of the federal police, 38 years; Honduras: police chief, 19 years; Queensland: police commissioner jailed; New York: former police commissioner; Algeria: head of national police; Los Angeles County: sheriff convicted; Bolivia: head of anti-drug police; Guatemala: head of anti-drug police; Starr County, Texas: two sheriffs in a row imprisoned; San Jacinto County, Texas: sheriff, ten years for torture; Philadelphia: sheriff, five years for bribes.
 
 Source: https://en.wikipedia.org/wiki/Jackie_Selebi
 
@@ -894,6 +997,11 @@ Source: https://en.wikipedia.org/wiki/Jackie_Selebi
 
 **Sources for this chapter:**
 
+- Tom Aswell, America's Rogue Sheriffs: A Culture of Corruption, 2023 — https://search.worldcat.org/search?q=ti%3AAmerica%27s+Rogue+Sheriffs
+- US Attorney, Former Sheriff Sentenced to Prison for Providing Protection to Drug Traffickers (27 August 2009) — https://www.fbi.gov/sanantonio/press-releases/2009/sa082709.htm/
+- Associated Press, Texas Sheriff Indicted in Large-Scale Cocaine, Marijuana Operation (2008), with the earlier Rio Grande Valley cases — https://www.foxnews.com/story/texas-sheriff-indicted-in-large-scale-cocaine-marijuana-operation
+- United Press International, Plea bargain denied for former sheriff (11 April 1983) — https://newspaper.library.tamu.edu/lccn/sn86088544/1983-04-11/ed-1/seq-6
+- US Department of Justice, Former Sheriff of Philadelphia Sentenced to Prison (1 August 2019) — https://www.justice.gov/archives/opa/pr/former-sheriff-philadelphia-sentenced-prison
 - Global Initiative Against Transnational Organized Crime, Global Organized Crime Index 2025 — https://ocindex.net/
 - Iguala mass kidnapping, summary and citations — https://en.wikipedia.org/wiki/Iguala_mass_kidnapping
 - RAND Corporation, Understanding Subgroups Within the Los Angeles County Sheriff's Department (2021) — https://www.rand.org/pubs/research_reports/RRA616-1.html
@@ -909,11 +1017,11 @@ Source: https://en.wikipedia.org/wiki/Jackie_Selebi
 
 ---
 
-# Part 5: The Wall
+# Part 6: The Wall
 
 The code of silence, and who pays when wrongdoing is proved.
 
-## Chapter 13: The Code of Silence
+## Chapter 15: The Code of Silence
 
 *Six American officers in ten told a federal survey that police do not always report even serious crimes by other police.*
 
@@ -973,7 +1081,7 @@ Source: https://en.wikipedia.org/wiki/Mollen_Commission
 - Murder of Daniel Morgan, summary and citations — https://en.wikipedia.org/wiki/Murder_of_Daniel_Morgan
 - Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993 — https://search.worldcat.org/search?q=bn%3A1559501014
 
-## Chapter 14: Nobody Pays
+## Chapter 16: Nobody Pays
 
 *Complaints are rarely upheld, dismissed officers are given their jobs back, and when a court awards damages the public pays them.*
 
@@ -1037,27 +1145,27 @@ Source: https://www.deccanherald.com/amp/story/india/1888-custodial-deaths-in-20
 
 ---
 
-# Part 6: The Whole Chain
+# Part 7: The Whole Chain
 
 Everything in the story, in one view.
 
-## Chapter 15: The Whole Chain
+## Chapter 17: The Whole Chain
 
 *Everything in the story, in one view.*
 
 **So far:** Complaints against police are seldom upheld, dismissed officers return to work, the public pays the damages, and officers in even the gravest proved cases have rarely been convicted.
 
-The story went one subject at a time. This last chapter puts the figures side by side on three maps you have already seen: who pays the police, how many people the police kill, and where the criminals are inside the state. Read together, they describe one institution. It takes money from the public directly, it makes its cases with statements and evidence it controls, it uses force with almost no review, and it protects its members from all three kinds of accountability. The honest officer exists, and on the officers' own account stays quiet.
+The story went one subject at a time. This last chapter puts the figures side by side on three maps you have already seen, after the first part's account of how policing is organised: who pays the police, how many people the police kill, and where the criminals are inside the state. Read together, they describe one institution. It takes money from the public directly, it makes its cases with statements and evidence it controls, it uses force with almost no review, and it protects its members from all three kinds of accountability. The honest officer exists, and on the officers' own account stays quiet.
 
 ### Slide 1 of 3: The Money, in One View
 
 *2000-2025 · The whole world*
 
-Courts in the United States and Britain have ruled that the police owe no single person protection, and the American police close about 15 of every 100 violent crimes. In 52 of 96 countries, at least a third of the public says most or all police are corrupt. Worldwide, the police take more bribes than any other public service. In 44 of the 105 countries with a figure, at least three in ten of the people who meet an officer pay one, and in Africa alone about 130 million people paid a bribe for a public service in one year.
+Policing is organised state by state, down to 17,541 separate forces in the United States alone, and nothing above the state can arrest anyone or discipline an officer. Courts in the United States and Britain have ruled that the police owe no single person protection, and the American police close about 15 of every 100 violent crimes. In 52 of 96 countries, at least a third of the public says most or all police are corrupt. Worldwide, the police take more bribes than any other public service. In 44 of the 105 countries with a figure, at least three in ten of the people who meet an officer pay one, and in Africa alone about 130 million people paid a bribe for a public service in one year.
 
 Where the roadside bribe is rare, the money is taken lawfully. At least 82 billion dollars in property has been seized in the United States since 2000, mostly without a judge, and nearly 600 towns and counties draw more than a tenth of their budget from fines. American officers are arrested for crimes of their own more than three times a day. Officers from Baltimore to Cape Town and Jakarta have been convicted of selling the drugs and guns they seized. In each of these the police are collecting money from the public, by bribe, by seizure, by fine or by theft, as a regular part of the work.
 
-**On the map.** This is the bribery map from chapter 3. Every figure on this slide appeared earlier in the story, with its source on the slide where it first appears.
+**On the map.** This is the bribery map from chapter 5. Every figure on this slide appeared earlier in the story, with its source on the slide where it first appears.
 
 Source: https://www.afrobarometer.org/wp-content/uploads/2026/12/PP112-PAP20-Corruption-and-its-implications-in-Africa-Afrobarometer-2dec26.pdf
 
@@ -1069,7 +1177,7 @@ In court, the officer's word decides the case. Police misconduct helped convict 
 
 Police kill thousands of people a year in single countries, report many of the deaths as shootouts, and are almost never convicted. Officers use the powers of the job to rape, to stalk and to spy, and protect the criminals who inform for them. None of these needed a rogue officer. Each was done by squads and stations over years, with the statements, the evidence and the report of the death all in police hands.
 
-**On the map.** This is the map of killings by police from chapter 10. Every figure on this slide appeared earlier in the story, with its source on the slide where it first appears.
+**On the map.** This is the map of killings by police from chapter 12. Every figure on this slide appeared earlier in the story, with its source on the slide where it first appears.
 
 Source: https://en.wikipedia.org/wiki/List_of_countries_with_annual_rates_and_counts_for_killings_by_law_enforcement_officers
 
@@ -1081,7 +1189,7 @@ In 118 of 193 countries, people inside the state are scored among the major orga
 
 Each of these figures was published by a government, a court, a university or a news organisation that examined the police from outside. Very little of it was first made public by a police force. Put together, the figures do not describe a sound institution with some corrupt members. They describe an institution in which taking money, shaping evidence, using force freely and protecting colleagues are established ways of working, and in which the officer who objects is the one at risk. That is what the police have become, to a greater or lesser degree, in every country this story has been able to examine.
 
-**On the map.** This is the map of criminals inside the state from chapter 12. Every figure on this slide appeared earlier in the story, with its source on the slide where it first appears.
+**On the map.** This is the map of criminals inside the state from chapter 14. Every figure on this slide appeared earlier in the story, with its source on the slide where it first appears.
 
 Source: https://ocindex.net/
 

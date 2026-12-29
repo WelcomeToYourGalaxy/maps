@@ -40,12 +40,6 @@ r("us124700", "A court case in which the defendant was 124,700 dollars", "United
 r("entrekin", "A sheriff lawfully kept more than 750,000 dollars meant to feed prisoners", "United States", 34.0143, -86.0066, 2018, "reported",
   "Under an Alabama law of 1939 a sheriff could keep unspent jail food money. The sheriff of Etowah County, Todd Entrekin, reported more than 250,000 dollars a year from it for three years on state ethics forms, and bought a house for 740,000 dollars in September 2017. Alabama changed the law in 2019.",
   "", "NPR, 14 March 2018, reporting the Birmingham News; Tom Aswell, America's Rogue Sheriffs (2023)", NPR_ENTREKIN)
-r("foundations", "399 private foundations raise money for American police forces", "United States", 34.0522, -118.2437, 2022, "study",
-  "Randy Lippert and Kevin Walby identified 399 police foundations in the United States. Thirteen reported more than a million dollars of income in a year by 2018 and 2019. In 2007 the Los Angeles police foundation obtained 200,000 dollars from Target to buy Palantir software outside the city's public bidding process, and Palantir then gave the foundation 10,000 dollars.",
-  "", "Lippert and Walby, Police Funding, Dark Money, and the Greedy Institution (Routledge, 2022)", BK_LIPPERT)
-r("cirg", "A police unit created to police protest against industry projects", "Canada", 48.63, -124.55, 2017, "study",
-  "The Royal Canadian Mounted Police created the Community-Industry Response Group in British Columbia in 2017 for policing related to the energy industry. A 2022 study counted 480 arrests by the unit at the Fairy Creek logging blockades at the time it was written.",
-  "", "Dunlap and Brock (editors), Enforcing Ecocide (Palgrave Macmillan, 2022)", BK_ECOCIDE)
 r("stops", "2.8 million street stops in six years, almost nine in ten with nothing found", "United States", 40.7128, -74.0060, 2013, "study",
   "New York City police recorded 2.8 million stops from 2004 to 2009; in almost 90 per cent the person was released without a summons and about 5 per cent were arrested. Philadelphia police made 215,000 stops in the first half of 2012 and found contraband in 1.57 per cent.",
   "", "Barry Friedman, Unwarranted: Policing Without Permission (2017), citing court filings in Floyd v. City of New York and Bailey v. City of Philadelphia", BK_FRIEDMAN)

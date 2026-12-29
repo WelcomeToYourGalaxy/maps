@@ -5,7 +5,7 @@ from common import *
 HB1 = "Bart Rommel, Dirty Tricks Cops Use (And Why They Use Them), Loompanics Unlimited, 1993"
 
 # ================================================================== PART 3 · THE EVIDENCE
-flow(id="oath", part=2, scope="world",
+flow(id="oath", part=3, scope="world",
  title="Lying Under Oath",
  kick="In more than a third of the cases where an innocent American was later cleared, police misconduct helped convict them.",
  sum="A criminal case usually rests on what a police officer says happened. The officer writes the report, swears to the reasons for a search and gives evidence in court, and judges and juries tend to believe an officer over a defendant. That gives officers a power no other witness has, and this chapter is about how routinely it is used to say things that are not true. Lying in court by police is common enough that officers gave it a nickname, testilying. The one large study of American convictions later proved wrong found police misconduct in 35 per cent of them. The chapter then looks at search warrants obtained with invented facts, at a two-dollar chemical test that sends people to prison, and at a federal practice of hiding from the courts where a case really began. In each of these the false statement was the way the case was made.",
@@ -46,7 +46,7 @@ flow(id="oath", part=2, scope="world",
    note="Countries are shaded by a worldwide measure named in the last paragraph of the text, in the answers or bands shown in the key; it is a wider measure than the subject of the slide. The United States is highlighted. The label marks the agency described."),
  ])
 
-flow(id="planted", part=2, scope="world",
+flow(id="planted", part=3, scope="world",
  title="Planted",
  kick="Courts have thrown out hundreds of convictions at a time after finding that officers put the evidence there.",
  sum="The plainest way to make a case against someone is to supply the evidence. The practice is old enough to have station-house names, farming in Philadelphia and flaking in New York, and recruits have been told in print how to slip a small bag of marijuana through the gap of a car window, and how a team should enter a locked home, leave drugs and relock the door without a mark. The National Registry of Exonerations keeps a separate list for it: groups of people cleared together because one officer or one squad had been framing suspects. By 2017 the list held 15 groups in 13 American cities and counties and at least 1,840 people, most of them framed for drug crimes that never happened. A later count had 17 groups. This chapter maps that list, then turns to weapons placed beside people the police have shot. One squad accounts for dozens or hundreds of convictions, and each of them ran for years on the officers' word alone.",
@@ -72,10 +72,10 @@ flow(id="planted", part=2, scope="world",
    pins=[[-79.9748, 32.8546, "North Charleston, 2015: object dropped beside the body, on video"], [-90.0715, 29.9511, "New Orleans, 2005: five officers convicted over the cover-up"], [-118.2437, 34.0522, "Los Angeles: guns planted on unarmed people officers had shot"], [27.4795, -25.6996, "Marikana, 2012: weapons placed on at least six bodies"], [120.9668, 14.6507, "Caloocan, 2017: a pistol reported on a 17-year-old"], [121.03, 14.48, "Manila: 24 police shootings examined, self-defence claimed in every report"]],
    arcs=[[[-118.2437, 34.0522], [-90.0715, 29.9511]], [[-90.0715, 29.9511], [-79.9748, 32.8546]], [[-79.9748, 32.8546], [27.4795, -25.6996]], [[27.4795, -25.6996], [120.9668, 14.6507]]],
    pl=["loompanics", "hrw", "lapd", "pnp", "saps"], ex=["scott", "danziger", "marikana", "kian", "hrw_license", "rampart", "rommel"],
-   note="Countries are shaded by the rate of killings by police, the same map as in chapter 10, because a planted weapon matters where police kill. The labels mark the six places described, and the dashed line joins them to show the same practice in each; it does not show anything moving between them. The dots across the United States are the deaths in police encounters recorded by Fatal Encounters, shown on every slide; they are not a count of planted weapons."),
+   note="Countries are shaded by the rate of killings by police, the same map as in chapter 12, because a planted weapon matters where police kill. The labels mark the six places described, and the dashed line joins them to show the same practice in each; it does not show anything moving between them. The dots across the United States are the deaths in police encounters recorded by Fatal Encounters, shown on every slide; they are not a count of planted weapons."),
  ])
 
-flow(id="confess", part=2, scope="world",
+flow(id="confess", part=3, scope="world",
  title="Confessions",
  kick="Police forces on four continents have been found torturing suspects until they confessed.",
  sum="A confession ends most cases. Once a suspect has signed one, there is usually no trial of the facts at all, which makes the interview room the place where a weak case can most easily be turned into a conviction. Getting confessions is taught as a skill, and advice printed for recruits includes lying to the suspect about the evidence. This chapter shows what the same pressure produces when nobody is watching. The first slide is about one American city, where the record shows more than a hundred people tortured by one group of detectives over nineteen years, and a police building where thousands were held out of reach of lawyers. The second puts beside it findings from Britain, Thailand, Nigeria and India. The methods are the same in forces that have never had any contact with one another, because the incentive is the same.",
@@ -102,7 +102,7 @@ flow(id="confess", part=2, scope="world",
    note="Countries are shaded by V-Dem's expert score for 2025 on torture by state officials, including the police, in the five answers shown in the key. It is a judgement by country experts and not a count of cases. The dashed line joins the five places to show the same methods in each; nothing moved between them. The figures are counts published for each country and are not comparable with one another. About 94 a year and one conviction for every 73 deaths are this map's own divisions of the Indian figures."),
  ])
 
-flow(id="record", part=2, scope="world",
+flow(id="record", part=3, scope="world",
  title="Rewriting the Record",
  kick="Police in England and Wales left 800,000 reported crimes a year off the books, and American death records miss more than half of the people police kill.",
  sum="Police write the first record of almost everything they do. They write the crime report that becomes the crime statistic, the account of an arrest, and the account of a death at their own hands. A government, a newspaper and a court all begin from what the police wrote, and a force's budget and its chief's career depend on what the figures say. This chapter shows two things done with that power. The first is leaving crimes out of the figures, which makes a force look more successful than it is: in England and Wales an official audit found one reported crime in five missing. The second is changing the account of an event after it has gone wrong: more than half of the people killed by American police over four decades were entered in the death records as something else. When the same body does the work and keeps the score, the score is part of the work.",
