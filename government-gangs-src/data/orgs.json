@@ -1,0 +1,634 @@
+{
+ "orgs": [
+  {
+   "k": "crystal_ventures",
+   "n": "Crystal Ventures",
+   "ty": "holding",
+   "hq": "Kigali",
+   "c": "Rwanda",
+   "lat": -1.9536,
+   "lng": 30.0935,
+   "founded": 1995,
+   "inf": "party",
+   "d": "The holding company of the Rwandan Patriotic Front, founded as Tri-Star Investments in 1995. Its firms build roads, process milk, quarry stone and supply security guards, and by 2017 it was reported to be the country's largest employer after the state.",
+   "case": "Rwanda's ruling party owns",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "effort",
+   "n": "EFFORT (Endowment Fund for the Rehabilitation of Tigray)",
+   "ty": "holding",
+   "hq": "Mekelle",
+   "c": "Ethiopia",
+   "lat": 13.49,
+   "lng": 39.47,
+   "founded": 1995,
+   "inf": "party",
+   "d": "An endowment of 17 or more companies set up in 1995 by the Tigray People's Liberation Front, the party that led Ethiopia's government until 2018. The federal government froze it in November 2020.",
+   "case": "Ethiopia's former ruling party",
+   "active": false,
+   "wide": 2
+  },
+  {
+   "k": "gaesa",
+   "n": "GAESA",
+   "ty": "holding",
+   "hq": "Havana",
+   "c": "Cuba",
+   "lat": 23.133,
+   "lng": -82.383,
+   "founded": "",
+   "inf": "security",
+   "d": "The holding company of Cuba's armed forces. It controls the main hotel chains, the dollar shops, the port of Mariel and the bank that handles foreign trade, and the state comptroller does not audit it.",
+   "case": "Cuba's armed forces own",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "khatam",
+   "n": "Khatam al-Anbiya",
+   "ty": "holding",
+   "hq": "Tehran",
+   "c": "Iran",
+   "lat": 35.7,
+   "lng": 51.42,
+   "founded": "",
+   "inf": "security",
+   "d": "The engineering arm of Iran's Revolutionary Guards, turned into a construction company after 1988. It became the largest contractor in the country, awarded dams, pipelines and gas-field phases, often without tender.",
+   "case": "Iran's Revolutionary Guards own",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "mehl",
+   "n": "Myanmar Economic Holdings and Myanmar Economic Corporation",
+   "ty": "holding",
+   "hq": "Yangon",
+   "c": "Myanmar",
+   "lat": 16.8409,
+   "lng": 96.1735,
+   "founded": "",
+   "inf": "security",
+   "d": "Two conglomerates owned by Myanmar's armed forces, with interests in beer, tobacco, banking, ports, jade and rubies. A UN mission reported in 2019 that the holding company's shares belong to serving and retired officers and their units.",
+   "case": "Myanmar's generals own",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "fauji",
+   "n": "Fauji Foundation and the Army Welfare Trust",
+   "ty": "holding",
+   "hq": "Rawalpindi",
+   "c": "Pakistan",
+   "lat": 33.597,
+   "lng": 73.048,
+   "founded": 1954,
+   "inf": "security",
+   "d": "Conglomerates owned by Pakistan's armed forces and set up as welfare funds for former soldiers. They make fertiliser, cement and cereals, run a bank and an insurer, and with the Defence Housing Authorities develop valuable urban land.",
+   "case": "Pakistan's army runs",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "nspo",
+   "n": "National Service Projects Organization",
+   "ty": "holding",
+   "hq": "Cairo",
+   "c": "Egypt",
+   "lat": 30.07,
+   "lng": 31.33,
+   "founded": 1979,
+   "inf": "security",
+   "d": "A body of Egypt's defence ministry, set up in 1979, whose companies make cement, pasta, bottled water and appliances and build roads and housing. Its accounts are not published.",
+   "case": "Egypt's armed forces run",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "al_mada",
+   "n": "Al Mada",
+   "ty": "holding",
+   "hq": "Casablanca",
+   "c": "Morocco",
+   "lat": 33.59,
+   "lng": -7.62,
+   "founded": "",
+   "inf": "family",
+   "d": "The holding company controlled by Morocco's royal family, formerly SNI and ONA, with major stakes in the country's biggest bank and in mining, retail, cement and energy.",
+   "case": "Morocco's king owns",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "pif",
+   "n": "Public Investment Fund",
+   "ty": "fund",
+   "hq": "Riyadh",
+   "c": "Saudi Arabia",
+   "lat": 24.76,
+   "lng": 46.64,
+   "founded": "",
+   "inf": "family",
+   "d": "Saudi Arabia's sovereign wealth fund. Its chairman is the crown prince, who is also prime minister.",
+   "case": "Mohammed bin Salman gathered",
+   "active": true,
+   "wide": 4
+  },
+  {
+   "k": "bank_rossiya",
+   "n": "Bank Rossiya",
+   "ty": "fund",
+   "hq": "Saint Petersburg",
+   "c": "Russia",
+   "lat": 59.939,
+   "lng": 30.316,
+   "founded": "",
+   "inf": "crony",
+   "d": "A St Petersburg bank built up by Yury Kovalchuk, a member of the Ozero cooperative. The US Treasury called it the personal bank of senior Russian officials when it sanctioned it in March 2014.",
+   "case": "Putin's friends from a lakeside",
+   "active": true,
+   "wide": 4
+  },
+  {
+   "k": "ozero",
+   "n": "Ozero dacha cooperative",
+   "ty": "circle",
+   "hq": "Solovyovka, north of Saint Petersburg",
+   "c": "Russia",
+   "lat": 60.57,
+   "lng": 30.19,
+   "founded": 1996,
+   "inf": "crony",
+   "d": "A cooperative of holiday houses on a lake, set up in 1996 by Vladimir Putin and seven acquaintances. After 2000 its members and their friends came to hold banks, the state railways, pipeline contracts and oil trading.",
+   "case": "Putin's friends from a lakeside",
+   "active": true,
+   "wide": 4
+  },
+  {
+   "k": "kvartal95",
+   "n": "Kvartal 95",
+   "ty": "circle",
+   "hq": "Kyiv",
+   "c": "Ukraine",
+   "lat": 50.465,
+   "lng": 30.515,
+   "founded": "",
+   "inf": "circle",
+   "d": "The television production company Volodymyr Zelensky ran before he was elected president in 2019. Its managers and co-founders went on to head the Security Service and work in the presidential office.",
+   "case": "Zelensky filled Ukraine's",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "sns",
+   "n": "Serbian Progressive Party",
+   "ty": "party",
+   "hq": "Belgrade",
+   "c": "Serbia",
+   "lat": 44.805,
+   "lng": 20.475,
+   "founded": 2008,
+   "inf": "party",
+   "d": "Serbia's governing party from 2012 to 2026, with more than 700,000 members in a country of under seven million. Researchers describe it as clientelist.",
+   "case": "Serbia's ruling party",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "colorado",
+   "n": "Colorado Party",
+   "ty": "party",
+   "hq": "Asunción",
+   "c": "Paraguay",
+   "lat": -25.282,
+   "lng": -57.635,
+   "founded": "",
+   "inf": "party",
+   "d": "Paraguay's governing party since 1947 except for 2008 to 2013. More than two million Paraguayans are registered members, and membership still counts in public hiring.",
+   "case": "Paraguay's ruling party",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "anc_deploy",
+   "n": "ANC deployment committee",
+   "ty": "party",
+   "hq": "Luthuli House, Johannesburg",
+   "c": "South Africa",
+   "lat": -26.205,
+   "lng": 28.038,
+   "founded": "",
+   "inf": "party",
+   "d": "The committee at the African National Congress's headquarters that has recommended party loyalists for senior posts in the civil service and state companies. A judicial inquiry found the practice unlawful in 2022.",
+   "case": "An inquiry ruled the ANC",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "cook_dems",
+   "n": "Democratic Organization of Cook County",
+   "ty": "party",
+   "hq": "Chicago",
+   "c": "United States",
+   "lat": 41.884,
+   "lng": -87.63,
+   "founded": "",
+   "inf": "party",
+   "d": "The Chicago party organisation whose ward committeemen decided who was hired for tens of thousands of city and county jobs, until court decrees of 1972 and 1983 barred hiring and firing for political reasons.",
+   "case": "Chicago's Democratic organisation",
+   "active": false,
+   "wide": 2
+  },
+  {
+   "k": "bhumjaithai",
+   "n": "Bhumjaithai Party",
+   "ty": "party",
+   "hq": "Buriram",
+   "c": "Thailand",
+   "lat": 14.993,
+   "lng": 103.11,
+   "founded": 2008,
+   "inf": "family",
+   "d": "The party founded in 2008 by Newin Chidchob from his family's following in Buriram. It sat in almost every coalition since, and won 192 of 500 seats in 2026.",
+   "case": "A family party from one Thai",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "dmk",
+   "n": "Dravida Munnetra Kazhagam (DMK)",
+   "ty": "party",
+   "hq": "Chennai",
+   "c": "India",
+   "lat": 13.05,
+   "lng": 80.25,
+   "founded": "",
+   "inf": "family",
+   "d": "The Tamil Nadu party led by M. Karunanidhi from 1969, then by his son, with his grandson as deputy chief minister until the party lost the 2026 state election.",
+   "case": "Three generations of one family",
+   "active": true,
+   "wide": 2
+  },
+  {
+   "k": "samajwadi",
+   "n": "Samajwadi Party",
+   "ty": "party",
+   "hq": "Lucknow",
+   "c": "India",
+   "lat": 26.85,
+   "lng": 80.95,
+   "founded": 1992,
+   "inf": "family",
+   "d": "The Uttar Pradesh party founded in 1992 by Mulayam Singh Yadav and now led by his son, with a brother, a cousin and a daughter-in-law in its seats.",
+   "case": "A father, son, brother, cousin",
+   "active": true,
+   "wide": 2
+  },
+  {
+   "k": "pkr",
+   "n": "People's Justice Party (PKR)",
+   "ty": "party",
+   "hq": "Petaling Jaya",
+   "c": "Malaysia",
+   "lat": 3.107,
+   "lng": 101.607,
+   "founded": 1999,
+   "inf": "family",
+   "d": "The party founded in 1999 by Wan Azizah Wan Ismail while her husband Anwar Ibrahim was in prison. He is its president and prime minister, and their daughter was elected its deputy president in 2025.",
+   "case": "Malaysia's prime minister, his wife",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "agrofert",
+   "n": "Agrofert",
+   "ty": "holding",
+   "hq": "Prague",
+   "c": "Czech Republic",
+   "lat": 50.03,
+   "lng": 14.49,
+   "founded": "",
+   "inf": "crony",
+   "d": "The Czech Republic's largest farming, food and chemicals group and one of its biggest recipients of public subsidies. It belonged to Andrej Babiš while he was finance minister and prime minister, and a European Commission audit found a conflict of interest.",
+   "case": "The Czech prime minister owned",
+   "active": true,
+   "wide": 3
+  },
+  {
+   "k": "mirante",
+   "n": "Mirante Group",
+   "ty": "holding",
+   "hq": "São Luís",
+   "c": "Brazil",
+   "lat": -2.52,
+   "lng": -44.29,
+   "founded": "",
+   "inf": "family",
+   "d": "The Sarney family's media company in Maranhão, which owns the state's TV Globo affiliate, a newspaper and radio stations.",
+   "case": "The Sarney family governed",
+   "active": true,
+   "wide": 2
+  },
+  {
+   "k": "syriatel",
+   "n": "Syriatel",
+   "ty": "holding",
+   "hq": "Damascus",
+   "c": "Syria",
+   "lat": 33.5,
+   "lng": 36.29,
+   "founded": "",
+   "inf": "family",
+   "d": "Syria's largest mobile network, owned by Rami Makhlouf, a cousin of Bashar al-Assad, until the state seized his assets in 2020.",
+   "case": "Assad's cousin Rami Makhlouf",
+   "active": false,
+   "wide": 3
+  },
+  {
+   "k": "nbmg",
+   "n": "New Bulgarian Media Group",
+   "ty": "holding",
+   "hq": "Sofia",
+   "c": "Bulgaria",
+   "lat": 42.69,
+   "lng": 23.33,
+   "founded": "",
+   "inf": "crony",
+   "d": "A media company founded by Delyan Peevski's mother that owned six of Bulgaria's twelve largest newspapers by 2013 and more than twenty titles by 2016. He sold his media in 2021.",
+   "case": "Bulgaria's parliament made",
+   "active": false,
+   "wide": 3
+  }
+ ],
+ "channels": [
+  {
+   "n": "Atlacomulco → Toluca → Mexico City",
+   "p": [
+    [
+     19.7975,
+     -99.8767
+    ],
+    [
+     19.2926,
+     -99.6557
+    ],
+    [
+     19.4326,
+     -99.1332
+    ]
+   ],
+   "inf": "clan",
+   "d": "Families tied to the town of Atlacomulco supplied governors of the State of Mexico, whose capital is Toluca, for most of a century, and in 2012 one of them, Enrique Peña Nieto, became president of Mexico.",
+   "case": "One town's political families"
+  },
+  {
+   "n": "Stepanakert → Yerevan",
+   "p": [
+    [
+     39.8177,
+     46.7528
+    ],
+    [
+     40.1792,
+     44.4991
+    ]
+   ],
+   "inf": "clan",
+   "d": "Robert Kocharyan led Nagorno-Karabakh from Stepanakert before he became Armenia's prime minister and president. His successor Serzh Sargsyan came from the same town.",
+   "case": "Two men from Nagorno-Karabakh"
+  },
+  {
+   "n": "Buriram → Bangkok",
+   "p": [
+    [
+     14.993,
+     103.1029
+    ],
+    [
+     13.7563,
+     100.5018
+    ]
+   ],
+   "inf": "family",
+   "d": "The Chidchob family's following in Buriram became the Bhumjaithai Party, which now leads Thailand's government.",
+   "case": "A family party from one Thai"
+  },
+  {
+   "n": "Misrata → Tripoli",
+   "p": [
+    [
+     32.3754,
+     15.0925
+    ],
+    [
+     32.8872,
+     13.1913
+    ]
+   ],
+   "inf": "family",
+   "d": "The Dbeibah family is from Misrata, where Ali Dbeibah was mayor under Gaddafi. His cousin has been prime minister in Tripoli since 2021.",
+   "case": "Libya's Tripoli prime minister"
+  },
+  {
+   "n": "Lagos → Abuja",
+   "p": [
+    [
+     6.5244,
+     3.3792
+    ],
+    [
+     9.0765,
+     7.3986
+    ]
+   ],
+   "inf": "party",
+   "d": "Bola Tinubu governed Lagos from 1999 to 2007 and chose its governors afterwards. He took the federal presidency in Abuja in 2023.",
+   "case": "Nigeria's president chose"
+  },
+  {
+   "n": "Fuzhou → Hangzhou → Shanghai → Beijing",
+   "p": [
+    [
+     26.0745,
+     119.2965
+    ],
+    [
+     30.2741,
+     120.1551
+    ],
+    [
+     31.2304,
+     121.4737
+    ],
+    [
+     39.911,
+     116.39
+    ]
+   ],
+   "inf": "circle",
+   "d": "Xi Jinping governed Fujian and Zhejiang provinces and briefly Shanghai before 2007. Men who served under him there now hold the premiership, the party secretariat and the economic portfolio in Beijing.",
+   "case": "Nearly all of China's Politburo"
+  },
+  {
+   "n": "Saint Petersburg → Moscow",
+   "p": [
+    [
+     59.9343,
+     30.3351
+    ],
+    [
+     55.7558,
+     37.6173
+    ]
+   ],
+   "inf": "crony",
+   "d": "Putin's friends from St Petersburg in the 1990s, among them members of the Ozero cooperative, rose with him after he became president in 2000.",
+   "case": "Putin's friends from a lakeside"
+  },
+  {
+   "n": "Ahmedabad → New Delhi",
+   "p": [
+    [
+     23.0225,
+     72.5714
+    ],
+    [
+     28.6139,
+     77.209
+    ]
+   ],
+   "inf": "crony",
+   "d": "Narendra Modi was chief minister of Gujarat from 2001 to 2014, when Gautam Adani built his port and trading business there, and has been prime minister in New Delhi since. Both deny any favouritism.",
+   "case": "A businessman close to India's"
+  },
+  {
+   "n": "Davao → Manila",
+   "p": [
+    [
+     7.1907,
+     125.4553
+    ],
+    [
+     14.5995,
+     120.9842
+    ]
+   ],
+   "inf": "family",
+   "d": "Rodrigo Duterte held Davao City hall for more than two decades before becoming president in 2016, and his daughter Sara went from the same city hall to the vice-presidency in 2022.",
+   "case": "The Duterte family has held"
+  },
+  {
+   "n": "Ilocos Norte → Manila",
+   "p": [
+    [
+     18.1978,
+     120.5936
+    ],
+    [
+     14.5995,
+     120.9842
+    ]
+   ],
+   "inf": "family",
+   "d": "Ilocos Norte is the Marcos family's home province, where the president's son holds the family's congressional seat.",
+   "case": "The Marcos family returned"
+  },
+  {
+   "n": "Surakarta → Jakarta",
+   "p": [
+    [
+     -7.5755,
+     110.8243
+    ],
+    [
+     -6.1754,
+     106.8272
+    ]
+   ],
+   "inf": "family",
+   "d": "Gibran Rakabuming Raka was mayor of Surakarta, the post his father Joko Widodo had held, when a court ruling opened his way to the vice-presidency.",
+   "case": "A court led by Jokowi's"
+  },
+  {
+   "n": "Felcsút → Budapest",
+   "p": [
+    [
+     47.455,
+     18.5856
+    ],
+    [
+     47.4979,
+     19.0402
+    ]
+   ],
+   "inf": "crony",
+   "d": "Felcsút is Viktor Orbán's home village. Lőrinc Mészáros, a gas fitter and friend from there, became Hungary's richest man on public tenders.",
+   "case": "Orbán's childhood friend"
+  },
+  {
+   "n": "Río Gallegos → Buenos Aires",
+   "p": [
+    [
+     -51.623,
+     -69.2168
+    ],
+    [
+     -34.6037,
+     -58.3816
+    ]
+   ],
+   "inf": "crony",
+   "d": "Néstor Kirchner governed Santa Cruz province from Río Gallegos before he became president in 2003. A friend from there, Lázaro Báez, then won about four-fifths of the province's road contracts.",
+   "case": "A bank clerk who befriended"
+  },
+  {
+   "n": "Alexandria (Teleorman) → Bucharest",
+   "p": [
+    [
+     43.9686,
+     25.3333
+    ],
+    [
+     44.4268,
+     26.1025
+    ]
+   ],
+   "inf": "party",
+   "d": "Liviu Dragnea rose from head of Teleorman county council to leader of Romania's largest party in 2015.",
+   "case": "Romania's most powerful politician"
+  },
+  {
+   "n": "São Luís → Brasília",
+   "p": [
+    [
+     -2.5307,
+     -44.3068
+    ],
+    [
+     -15.7939,
+     -47.8828
+    ]
+   ],
+   "inf": "family",
+   "d": "José Sarney went from governor of Maranhão to the presidency of Brazil and decades in the Senate, while his daughter governed the state.",
+   "case": "The Sarney family governed"
+  },
+  {
+   "n": "Mekelle → Addis Ababa",
+   "p": [
+    [
+     13.4967,
+     39.4753
+    ],
+    [
+     9.0054,
+     38.7636
+    ]
+   ],
+   "inf": "party",
+   "d": "The Tigray People's Liberation Front, based in Mekelle, led the coalition that governed Ethiopia from Addis Ababa from 1991 to 2018.",
+   "case": "Ethiopia's former ruling party"
+  }
+ ]
+}

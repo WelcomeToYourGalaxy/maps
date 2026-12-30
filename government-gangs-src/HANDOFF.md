@@ -39,8 +39,7 @@ Infiltration Map's shell therefore carry over here on the next `make_template.py
   `inside` the "Put simply" line, `undone` the "Where it stands" note.
 - `patterns.json`: each pattern lists `tags`; a group is in a pattern if it carries one of them.
   `root: true` puts a pattern under "Past".
-- `bts.json`: country accounts. 25 written so far, for the countries with several groups or one
-  very large one. The other countries show their scores and groups only.
+- `bts.json`: country accounts, one for every country with a group.
 - `global_summary.json`: the top-centre writeup. `{braces}` are filled in `build.py`.
 - `hypotheses.json`: the "Potential" list. Forecasts, not records.
 - `vdem.json`: the shading. V-Dem v16, values for 2025, rescaled 0-10 with 10 worst:
@@ -63,18 +62,44 @@ Events after mid-2026 were checked where they decide a record's status: Orbán's
 resignation as Indonesia's vice-president (November 2026), Sonexay's move to the National
 Assembly (October 2026), Le Pen's appeal, Kim Keon-hee's sentence, Porras leaving office.
 
-## Not done in the first round
-- No live wire. The shell's wire box is hidden; `harvest_wire.py` on the Infiltration Map is
-  the model if one is wanted.
-- No organisations layer, backers or channels. The diamonds are the groups themselves.
-- No worldwide-share percentages on the filter chips: nobody has measured the field by type,
-  and the owner's rule is that such figures never come from the map's own sample.
-- Coverage is the large national groups. Candidates held back for want of a checked source:
-  Cameroon, Tanzania, Nigeria, Kenya, Ghana, Rwanda (Crystal Ventures), Ethiopia (EFFORT/METEC),
-  Djibouti, Senegal, Serbia, Bosnia, Bulgaria, Romania, Czech Republic (Agrofert), Germany
-  (Bavaria's 2013 relatives affair), Singapore, Vietnam, Mongolia, Kyrgyzstan, Israel, Jordan,
-  Oman, Palestine, Canada, Peru, Dominican Republic, Jamaica, Fiji, and the western Libyan
-  (Dbeibah) government, which the Libya account mentions without a record of its own.
+## Scope, as the owner restated it (30 December 2026)
+Not a map of corruption cases. It is about nesting inside government that is not infiltration from
+outside: cronyism, nepotism, clientelism, patronage and the like, lawful or not. A case may also be
+a corruption case, but that is never why it is here. The map is to hold 100% of the major examples
+worldwide and to say so.
+
+## Second round (30 December 2026)
+- 55 records added (157 in 113 countries). They are in `research/c2_*.py`. The build machine could
+  not reach Wikipedia, so they were not regex-checked: each was read against the page in its `url`
+  on the date in its `vr` field, and `check_status.json` lists them under `read`. Jordan rests on
+  its constitution only and sits under `unchecked` with the 37 from round one.
+- `data/coverage.json`: nine published lists (Wikipedia's Nepotism, Family dictatorship, Political
+  machine, Patronage, Crony capitalism, Spoils system, Neopatrimonialism, Cronyism, Clientelism),
+  each item tied to a record by country and a piece of its title. `build.py` fails loudly on stderr
+  if an item's record goes missing. `new: 1` marks items added after the list was first checked, so
+  the page can give both the share now (70 of 70) and the share at first check (44 of 70). To claim
+  more, add more lists here; never raise the figure any other way.
+- `data/orgs.json`: organisations (circles) and lines. Each names the record it belongs to by the
+  start of its title and may say nothing that record does not. Cite and link are taken from the record.
+- `data/field_estimate.json`: the percentages on the filter chips. An estimate with ranges, not
+  from the map's sample; the reasoning is in `about.py`.
+- `harvest_wire.py` and `.github/workflows/government-gangs-wire.yml`: the live wire, every six
+  hours, writing `government_gangs_wire.json` at the repo root through `tools/live.py` like the
+  other wires. The gate could not be run against live feeds from the build machine.
+- `data/bts.json` now has an account for every country with a group.
+
+## Still to do
+- Check the 38 `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
+- Candidates not yet written for want of a checked source: Tanzania (relatives in the November 2025
+  cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Afghanistan
+  (the Taliban's Kandahar and Haqqani circles), Jamaica (garrison constituencies), Dominican
+  Republic, Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Iran's officials'
+  children, Eritrea's party companies, Burundi, Spain (the prime minister's brother's trial),
+  France (grands corps), Hong Kong, the US Schedule F reclassification as a record, not a forecast.
+- More lists for `coverage.json`: country chapters of the Bertelsmann Transformation Index and
+  Freedom House 'Nations in Transit', and Wikipedia's national lists of political families.
+- The browser test here ran every card and filter with no script error, but map tiles were blocked,
+  so the circles and lines have not been seen drawn on the globe.
 
 ## Owner's standing preferences (same as the Infiltration Map)
 Strict no fabrication with sources; plain prose for novices, no purple prose or punchline

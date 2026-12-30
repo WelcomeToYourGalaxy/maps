@@ -27,9 +27,23 @@ def page_text(spec):
 
 
 out, status = [], {}
+# Without the article cache a check cannot be re-run; the earlier result then stands.
+try:
+    PREV = set(json.load(open(os.path.join(HERE, 'check_status.json'))).get('checked', []))
+except Exception:
+    PREV = set()
 rep = {'miss': [], 'unf': [], 'nopage': []}
-for mod in ['c_africa', 'c_mena', 'c_europe', 'c_asia', 'c_americas', 'c_oceania']:
+MODS = ['c_africa', 'c_mena', 'c_europe', 'c_asia', 'c_americas', 'c_oceania',
+        'c2_africa', 'c2_mena', 'c2_europe', 'c2_asia', 'c2_americas', 'c2_oceania', 'c2_more']
+read = {}
+for mod in MODS:
     for c in importlib.import_module(mod).CASES:
+        if c.get('vr'):
+            read[c['n']] = c['vr']; status[c['n']] = True
+            x = {k: v for k, v in c.items() if k not in ('v', 'v2', 'page', 'vr')}
+            if not x.get('url'):
+                x['url'] = 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(c['page'].split('|')[0].replace(' ', '_'), safe="_(),'")
+            out.append(x); continue
         t, tx, st = page_text(c['page']); good = True
         if not t:
             (rep['unf'] if st == 'UNFETCHED' else rep['nopage']).append((c['c'], c['page'])); good = False
@@ -43,7 +57,8 @@ for mod in ['c_africa', 'c_mena', 'c_europe', 'c_asia', 'c_americas', 'c_oceania
                 (rep['unf'] if st2 == 'UNFETCHED' else rep['nopage']).append((c['c'], pg)); good = False
             elif not re.search(rx, tx2, re.I):
                 rep['miss'].append((c['c'], pg, rx)); good = False
-        status[c['n']] = good
+        unf_here = any(r[0] == c['c'] and r[1] in ([c['page']] + [pg for pg, _ in c.get('v2', [])]) for r in rep['unf'])
+        status[c['n']] = True if (not good and unf_here and c['n'] in PREV and not any(m[0] == c['c'] and m[1] in c['page'] for m in rep['miss'])) else good
         x = {k: v for k, v in c.items() if k not in ('v', 'v2', 'page')}
         if not x.get('url'):
             title = t or c['page'].split('|')[0]
@@ -55,5 +70,5 @@ for k, label in (('miss', 'check did not match'), ('nopage', 'no such article'),
     for r in rep[k]:
         print('   ', r)
 json.dump(out, open(os.path.join(HERE, '..', 'data', 'cases.json'), 'w'), ensure_ascii=False, indent=1)
-json.dump({'checked': sorted(n for n, g in status.items() if g), 'unchecked': sorted(n for n, g in status.items() if not g)},
+json.dump({'checked': sorted(n for n, g in status.items() if g and n not in read), 'read': read, 'unchecked': sorted(n for n, g in status.items() if not g)},
           open(os.path.join(HERE, 'check_status.json'), 'w'), ensure_ascii=False, indent=1)

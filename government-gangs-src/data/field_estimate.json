@@ -1,0 +1,86 @@
+{
+ "inf": {
+  "party": {
+   "mid": 40,
+   "lo": 30,
+   "hi": 55
+  },
+  "clan": {
+   "mid": 20,
+   "lo": 10,
+   "hi": 30
+  },
+  "family": {
+   "mid": 15,
+   "lo": 8,
+   "hi": 25
+  },
+  "crony": {
+   "mid": 10,
+   "lo": 5,
+   "hi": 18
+  },
+  "circle": {
+   "mid": 6,
+   "lo": 3,
+   "hi": 12
+  },
+  "security": {
+   "mid": 5,
+   "lo": 2,
+   "hi": 8
+  },
+  "sect": {
+   "mid": 3,
+   "lo": 1,
+   "hi": 6
+  }
+ },
+ "bk": {
+  "local": {
+   "mid": 35,
+   "lo": 25,
+   "hi": 50
+  },
+  "cabinet": {
+   "mid": 30,
+   "lo": 20,
+   "hi": 40
+  },
+  "company": {
+   "mid": 15,
+   "lo": 8,
+   "hi": 25
+  },
+  "security": {
+   "mid": 8,
+   "lo": 4,
+   "hi": 15
+  },
+  "legis": {
+   "mid": 5,
+   "lo": 2,
+   "hi": 8
+  },
+  "court": {
+   "mid": 3,
+   "lo": 1,
+   "hi": 6
+  },
+  "finance": {
+   "mid": 2,
+   "lo": 1,
+   "hi": 4
+  },
+  "exec": {
+   "mid": 1,
+   "lo": 0.2,
+   "hi": 2
+  },
+  "intl": {
+   "mid": 0.3,
+   "lo": 0.1,
+   "hi": 1
+  }
+ }
+}

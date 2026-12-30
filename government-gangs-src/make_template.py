@@ -33,8 +33,10 @@ sub('<p class="lede">Who has infiltrated governments, international bodies and c
 sub('<span>How outside interests get inside the world\'s institutions</span>', '<span>How governments come to be held by groups of relatives, friends and party men</span>')
 sub('<span class="psec">Patterns behind the scenes</span>', '<span class="psec">Patterns behind the scenes</span>')
 # ---- no live wire on this map
-sub('</style>\n</head>', '#wire{display:none!important}\n.kv .ns{color:var(--mute)}\n</style>\n</head>')
-sub('for (const u of ["infiltration_wire.json", "https://welcometoyourgalaxy.github.io/maps/infiltration_wire.json"]) {', 'for (const u of []) {')
+sub('</style>\n</head>', '.kv .ns{color:var(--mute)}\n</style>\n</head>')
+sub('for (const u of ["infiltration_wire.json", "https://welcometoyourgalaxy.github.io/maps/infiltration_wire.json"]) {', 'for (const u of ["government_gangs_wire.json", "https://welcometoyourgalaxy.github.io/maps/government_gangs_wire.json"]) {')
+sub("Headlines from Google News in eleven languages, collected every six hours and kept only when they name a tracked organisation, a public office and an act tying the two. They are leads, not findings: nothing here enters the scores or cases.",
+    "Headlines from Google News in eleven languages, collected every six hours and kept only when they carry a word for the subject, such as nepotism, cronyism, patronage or dynasty, together with a public office. They are leads, not findings: nothing here enters the scores or the records.")
 # ---- vocabulary
 sub('const INF_I = { crime: 0, state: 1, lodge: 2, money: 3, corp: 4, movement: 5, faith: 6, elite: 7 };',
     'const INF_I = { family: 0, crony: 1, party: 2, clan: 3, sect: 4, security: 5, circle: 7 };')
@@ -51,10 +53,19 @@ sub('Object.keys(RF).forEach((k) => counts[bandOf(lensVal(RF[k]))]++);', 'Object
 sub('lensLabel() + " " + lensVal(r).toFixed(2) + (r.est ? " · estimate" : ""))', '(r.ns ? "not scored by V-Dem" : lensLabel() + " " + lensVal(r).toFixed(1) + " of 10"))')
 # ---- the key
 sub('esc(CASES.length + " cases · " + ORGS.length + " organisations and networks · " + PATS.length + " patterns · " + nk + " countries") + covLine();',
-    'esc(CASES.length + " groups · " + new Set(CASES.map((c) => c.c)).size + " countries · " + PATS.length + " patterns");')
+    'esc(CASES.length + " groups · " + new Set(CASES.map((c) => c.c)).size + " countries · " + ORGS.length + " organisations · " + PATS.length + " patterns") + covLine();')
+rsub(r'function covLine\(\) \{.*?\n\}\n', '''function covLine() {
+  if (!COV.tested) return "";
+  let t = "The map sets out to hold every major group of this kind in the world: any that holds national office, a large region or a major city, is on the public record, and is in place today or still felt. That cannot be proved from the map itself, so it is checked against lists other people have published. " + COV.n + " such lists name cases one by one. Between them they name " + COV.tested + " that meet the test, and the map holds " + COV.on + " (" + COV.pct + "%). When the lists were first set against the map it held " + COV.first + " (" + COV.pct_first + "%); the rest were then added. The figure describes those lists. A major group that no list names and that has not yet been found is not counted in it, and smaller local groups, in town halls, hospitals and police stations, are far more numerous than any map could hold. Method and sources names every list and what each leaves out.";
+  return '<br><span class="cov">Holds ' + COV.on + ' of the ' + COV.tested + ' major cases named on ' + COV.n + ' published lists (' + COV.pct + '%)</span>' + QM(t);
+}
+''')
 sub('placeholder="A country, organisation, person or place"', 'placeholder="A country, family, party, person or place"')
-sub("'<div class=\"flab\">Who is infiltrating' + fieldTip(\"inf\", INF.map((x) => [x.k, x.label])) + '</div>' + fieldNote +", "'<div class=\"flab\">What holds the group together</div>' +")
-sub("'<div class=\"flab\">Who is being infiltrated' + fieldTip(\"bk\", BUCKETS.map((b) => [b[0], b[1]])) + '</div>' +", "'<div class=\"flab\">Where it sits in the state</div>' +")
+sub("'<div class=\"flab\">Who is infiltrating' + fieldTip(", "'<div class=\"flab\">What holds the group together' + fieldTip(")
+sub("'<div class=\"flab\">Who is being infiltrated' + fieldTip(", "'<div class=\"flab\">Where it sits in the state' + fieldTip(")
+sub("Number: cases on this map. Percentage: estimated share of all infiltration worldwide today, whether or not it is on this map.",
+    "Number: groups on this map. Percentage: estimated share of all such posts and favours worldwide today, whether or not they are on this map.")
+rsub(r'function fieldTip\(g, items\) \{.*?\n', 'function fieldTip(g, items) { const r = fieldOrder(g, items); return r.length ? QM("No one has counted this, so these percentages are an estimate, not a measurement. They count each public job, contract or benefit that is held through a tie once, down to a clerk hired for his party card, and do not use this map\'s groups. Counted by power, the order changes: " + (g === "inf" ? "families and inner circles come first, because they hold the top offices." : "heads of state and their offices come first.") + " Likely ranges: " + r.map(([k, l]) => l + " " + (FIELD[g][k].hi <= 1 ? "under 1" : fieldR(FIELD[g][k].lo) + "–" + fieldR(FIELD[g][k].hi)) + "%").join("; ") + ". Method and sources gives the reasoning.") : \'\'; }\n')
 sub('sel("fRel", "Does it still matter today?"', 'sel("fRel", "Is it in place today?"')
 sub('[["now,legacy,past", "Any time"], ["now", "Happening now"], ["now,legacy", "Now, or over but still felt"], ["legacy", "Over but still felt"], ["past", "Historical"]]',
     '[["now,legacy,past", "Any time"], ["now", "In place now"], ["now,legacy", "In place, or gone but still felt"], ["legacy", "Gone but still felt"], ["past", "Historical"]]')
@@ -82,8 +93,16 @@ sub("'<div class=\"sub\">' + y.held + (y.held === 1 ? ' case' : ' cases') + ' al
 # ---- legend
 sub("Cases' + QM(\"Each diamond is one documented case of an outside party getting its people, money or control inside a government, an international body or a company. Bigger diamonds are more severe cases. Faded ones are suspected or disputed, not proven.\")",
     "Groups' + QM(\"Each diamond is one group nested inside a government: relatives, friends, party men, clansmen or officers who hold public posts together and use them for one another. It sits at the seat of the office it holds. Bigger diamonds hold more of the state. Faded ones are suspected or disputed.\")")
-rsub(r"  h \+= row\(\"orgs\", S\.orgs,.*?\n  if \(S\.open\.orgs\).*?\n", "")
-sub("h += row(\"routes\", S.routes, '<span class=\"sw bar\" style=\"background:' + P.ln + ';margin-left:12px\"></span>Documented channels between places', ROUTES.filter(routeOK).length);", "")
+sub("Organisations and networks' + QM(\"Each circle is an organisation or network that reaches inside institutions, placed at its headquarters.\")",
+    "Organisations' + QM(\"Each circle is a body a group works through: a party, a holding company owned by a party, an army or a ruling family, a fund its members run, or the club they came from. It sits at its headquarters, and opens to the group it belongs to.\")")
+sub("Documented channels between places'", "Where a group came from' + QM(\"A line from the home town, province or city where a group formed to the capital where it holds office.\")")
+sub('" · headquarters" + (o.active ? "" : " · no longer active")', '(o.active ? "" : " · no longer active")')
+sub("'<table class=\"kv\"><tr><th>Documented presence</th><td>' + o.nr + ' countries</td></tr>' + (o.ne ? '<tr><th>Likely, undocumented</th><td>' + o.ne + ' more</td></tr>' : '') + '<tr><th>Documented cases</th><td>' + cs.length + (cc.length ? ' in ' + cc.length + ' countries' : '') + '</td></tr></table>' +",
+    "'<table class=\"kv\"><tr><th>Groups on this map</th><td>' + cs.length + '</td></tr></table>' +")
+sub("'<div class=\"hp-k\">Documented channel</div><h3>'", "'<div class=\"hp-k\">Where a group came from</div><h3>'")
+sub("<div class=\"sub\">The line joins the places named in the record. It shows that people, money or orders moved between them, not the route they took.</div>'",
+    "<div class=\"sub\">The line joins the place a group came from to the seat of the office it holds.</div>' + (CASES[r.ci] ? '<div class=\"hp-h\">The group</div><div class=\"chips\"><span data-casei=\"' + r.ci + '\">' + esc(CASES[r.ci].n) + '</span></div>' : '')")
+sub('$("#detBody").querySelectorAll("[data-pat]").forEach(', '$("#detBody").querySelectorAll("[data-casei]").forEach((d) => d.addEventListener("click", (e) => { e.stopPropagation(); openCase(+d.dataset.casei); }));\n  $("#detBody").querySelectorAll("[data-pat]").forEach(', 1)
 sub("'<div class=\"sub\">Click ▸ to open a breakdown of the cases (by who is infiltrating, or by who is being infiltrated, as set in the key) or of the organisations by type.</div>'",
     "'<div class=\"sub\">Click ▸ to open a breakdown of the groups, by what holds them together or by where they sit in the state, as set in the key.</div>'")
 sub('out.push([\'c\', k, k, "country · " + (RF[k].n || "no") + " cases"]);', 'out.push([\'c\', k, k, "country · " + (RF[k].n || "no") + " groups"]);')

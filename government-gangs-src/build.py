@@ -60,7 +60,7 @@ LENSES = [
    'desc': 'The shading. V-Dem\'s Clientelism Index for 2025: how common it is to buy votes, to spend public money on narrow groups of supporters instead of on everyone, and for parties to hold their voters with jobs and gifts instead of policies.'},
   {'k': 'jobs', 'label': 'State jobs given by connection, not merit', 'accent': '#7a6b4a',
    'desc': 'The shading. V-Dem asks its experts whether appointments in the state administration are based on personal and political connections or on skills and merit. The answer for 2025 is turned round here so that 10 means all jobs go by connection.'},
-  {'k': 'corr', 'label': 'Office used for private gain', 'accent': '#8e4a5b',
+  {'k': 'corr', 'label': 'For comparison: office used for private gain', 'accent': '#8e4a5b',
    'desc': 'The shading. V-Dem\'s Regime Corruption Index for 2025: how far politicians and officials use their posts for private or political gain, through bribes, theft and embezzlement, in the executive, the legislature and the courts.'},
 ]
 STATUS_W = {'open': 0.8, 'investigation': 0.55, 'alleged': 0.3, 'convicted': 1.0, 'inquiry': 0.9, 'acknowledged': 0.9, 'designated': 0.8,
@@ -128,6 +128,59 @@ def build_patterns(pats, cases):
     return out
 
 
+SECTORS = [
+  {'k': 'statenet', 'label': 'Party organisation', 'd': 'A party, or the committee inside one, through which public jobs and posts are handed out.'},
+  {'k': 'biz', 'label': 'Party, army or family holding company', 'd': 'A company or group of companies owned by a ruling party, an officer corps or a ruling family, or built on the state\'s business.'},
+  {'k': 'bank', 'label': 'State fund or bank held by the group', 'd': 'A sovereign fund, state agency or bank that the group\'s own members run.'},
+  {'k': 'forum', 'label': 'Circle or association', 'd': 'A club, studio, cooperative or similar body whose members moved into office together.'},
+]
+ORG_TY = {'party': 'statenet', 'holding': 'biz', 'fund': 'bank', 'circle': 'forum'}
+REL_ORDER = ['now', 'legacy', 'past']
+
+
+def build_orgs(case_out):
+    """Organisations (the bodies a group works through) and lines (where a group came from).
+    Every one is tied to a record already on the map and says nothing the record does not."""
+    od = load('orgs.json', {'orgs': [], 'channels': []})
+    find = lambda pre: [c for c in case_out if c['n'].startswith(pre)]
+    ent, routes = [], []
+    for o in od['orgs']:
+        m = find(o['case']); assert len(m) == 1, 'orgs.json: no single record for ' + o['case']
+        c = m[0]; c['org'] = o['k']
+        ent.append({'s': ORG_TY[o['ty']], 'k': o['k'], 'n': o['n'], 'c': o['c'], 'lat': o['lat'], 'lng': o['lng'], 'y': o.get('founded', ''),
+                    'ended': None, 'status': '', 'role': o['hq'], 'd': o['d'], 'cite': c.get('cite', ''), 'url': c.get('url', ''),
+                    'nr': 1, 'ne': 0, 'rsrc': '', 'reach_list': [], 'inf': o['inf'], 'active': bool(o.get('active', True)),
+                    'wide': int(o.get('wide') or 3), 'int': c['int'], 'rel': c['rel']})
+    for ch in od['channels']:
+        m = find(ch['case']); assert len(m) == 1, 'orgs.json: no single record for ' + ch['case']
+        c = m[0]
+        routes.append({'n': ch['n'], 'p': ch['p'], 'e': None, 'inf': ch.get('inf', ''), 'org': '', 'ci': c['i'],
+                       'note': {'d': ch['d'], 'cite': c.get('cite', '') + ((' — <a href="' + c['url'] + '" target="_blank" rel="noopener" style="color:var(--accent-hi);">source</a>') if c.get('url') else '')}})
+    return ent, routes
+
+
+def build_coverage(cases):
+    """Set the published lists against the map. A list's item counts as held only if exactly the
+    named record is on the map; `new` marks records added after the list was first checked."""
+    cv = load('coverage.json', {})
+    if not cv.get('lists'):
+        return {}
+    out, tested, on, first = [], 0, 0, 0
+    for L in cv['lists']:
+        n_on = n_first = 0
+        for it in L['items']:
+            hit = [c for c in cases if c['c'] == it['c'] and it['m'] in c['n']]
+            if hit:
+                n_on += 1; n_first += 0 if it['new'] else 1
+            else:
+                print('coverage: not on the map:', L['name'], '|', it['label'], file=sys.stderr)
+        out.append({'name': L['name'], 'url': L['url'], 'tested': len(L['items']), 'on': n_on, 'first': n_first, 'out': L['out'],
+                    'items': [it['label'] for it in L['items']]})
+        tested += len(L['items']); on += n_on; first += n_first
+    return {'asof': cv.get('asof', ''), 'lists': out, 'n': len(out), 'tested': tested, 'on': on, 'first': first,
+            'pct': int(100.0 * on / tested) if tested else 0, 'pct_first': int(round(100.0 * first / tested)) if tested else 0}
+
+
 def global_summary(cases, rows, pats):
     g = load('global_summary.json', {})
     if not g.get('sections'):
@@ -144,6 +197,8 @@ def global_summary(cases, rows, pats):
          'scored': len(sc), 'severe': sum(1 for r in sc if r['neo'] >= 7.5), 'high': sum(1 for r in sc if r['neo'] >= 6),
          'jobs_bad': sum(1 for r in sc if r['jobs'] >= 5),
          'dyn': sum(1 for c in cases if 'dynasty' in c.get('tags', []))}
+    cv = build_coverage(cases)
+    v.update({'cov_n': cv.get('n', 0), 'cov_tested': cv.get('tested', 0), 'cov_on': cv.get('on', 0), 'cov_first': cv.get('first', 0)})
     fill = lambda t: re.sub(r'\{(\w+)\}', lambda m: str(v[m.group(1)]), t)
     titles = {p['id']: p['title'] for p in pats}
     return {'title': g['title'], 'sub': fill(g.get('sub', '')), 'foot': fill(g.get('foot', '')),
@@ -177,7 +232,8 @@ def main():
         x['int'] = int(c.get('int') or 3); x['wide'] = int(c.get('wide') or 3)
         x['w'] = round(STATUS_W[c['status']] * (0.6 + 0.1 * x['int']), 3)
         case_out.append(x)
-    spread(case_out)
+    ent, routes = build_orgs(case_out)
+    spread(case_out); spread(ent)
     pats = build_patterns(load('patterns.json', []), case_out)
     seen = {i for p in pats for i in p['cids']}
     orph = [c['n'] for c in case_out if c['i'] not in seen]
@@ -195,9 +251,9 @@ def main():
     for it in hyp_out['items']:
         for x in it['countries']:
             assert x in iso, 'hypotheses: unknown country ' + x
-    data = {'rows': rows, 'alias': {}, 'cases': case_out, 'lenses': LENSES, 'bands': BANDS, 'sectors': [], 'entities': [],
-            'casebuckets': CASE_BUCKETS, 'groups': [], 'routes': [], 'patterns': pats, 'bts': bts, 'orgnames': {}, 'orgtypes': {},
-            'field': {}, 'coverage': {}, 'inf': INF, 'tgt': [], 'rel': REL, 'lik': LIK, 'intl': INTL, 'widel': WIDEL,
+    data = {'rows': rows, 'alias': {}, 'cases': case_out, 'lenses': LENSES, 'bands': BANDS, 'sectors': SECTORS, 'entities': ent,
+            'casebuckets': CASE_BUCKETS, 'groups': [], 'routes': routes, 'patterns': pats, 'bts': bts, 'orgnames': {e['k']: e['n'] for e in ent}, 'orgtypes': {e['k']: e['s'] for e in ent},
+            'field': load('field_estimate.json', {}), 'coverage': build_coverage(case_out), 'inf': INF, 'tgt': [], 'rel': REL, 'lik': LIK, 'intl': INTL, 'widel': WIDEL,
             'meta': {'dcap': 6.0, 'n_cases': len(case_out)}, 'backers': [], 'hyp': hyp_out, 'iso': iso, 'lists': [],
             'gsum': global_summary(case_out, rows, pats), 'gloss': load('glossary.json', {})}
     import about, story
@@ -210,7 +266,8 @@ def main():
     html = html.replace('var DATA = __DATA__;', 'var DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + ';')
     open(OUT, 'w').write(html)
     print('wrote', os.path.relpath(OUT), round(os.path.getsize(OUT) / 1e6, 2), 'MB;', len(case_out), 'groups in',
-          len({c['c'] for c in case_out}), 'countries,', len(pats), 'patterns,', len(bts), 'country accounts')
+          len({c['c'] for c in case_out}), 'countries,', len(pats), 'patterns,', len(bts), 'country accounts,', len(ent), 'organisations,', len(routes), 'lines; lists:',
+          data['coverage'].get('on'), 'of', data['coverage'].get('tested'), '(first', data['coverage'].get('first'), ')')
 
 
 if __name__ == '__main__':
