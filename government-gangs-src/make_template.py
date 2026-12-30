@@ -35,6 +35,7 @@ sub('<span class="psec">Patterns behind the scenes</span>', '<span class="psec">
 # ---- no live wire on this map
 sub('</style>\n</head>', '.kv .ns{color:var(--mute)}\n'
     '#legBox.min{width:auto;padding:6px 10px}#legBox.min .bh{margin-bottom:0;gap:10px}\n'
+    '#wire.min{align-self:flex-end;padding:6px 10px}#wire.min .wh{gap:12px}\n'
     '#intlBtn{left:50%;transform:translateX(-50%);z-index:819;padding:4px 12px 5px;cursor:pointer;text-align:center;white-space:nowrap;font:400 10.5px/1.3 \'Marcellus\',Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-hi)}\n'
     '#intlBtn:hover{border-color:var(--accent-hi)}#intlBtn .n{color:var(--mute);letter-spacing:0;margin-left:6px}body.detopen #intlBtn{opacity:.55}\n'
     '@media (max-width:820px){#intlBtn{z-index:959}}\n'
@@ -156,7 +157,7 @@ sub("<b>What happened next:</b>", "<b>Where it stands:</b>")
 sub("(c.who || infLabel(c.inf)) + ' → ' + esc(c.rank)", "(c.who || infLabel(c.inf)) + ' · ' + esc(c.rank)")
 sub("'<div class=\"hp-h\">Documented cases per decade — ' + p.ncases + '</div>'", "'<div class=\"hp-h\">Groups by the decade they took hold — ' + p.ncases + '</div>'")
 sub("' countries · ' + p.ncases + ' cases</div>'", "' countries · ' + p.ncases + ' groups</div>'")
-sub("<span class=\"n\">' + c.y + ' · ' + esc(lab(LIK, c.lik)) + '</span></div>'", "<span class=\"n\">since ' + c.y + ' · ' + esc(lab(LIK, c.lik)) + '</span></div>'")
+sub("<span class=\"n\">' + c.y + ' · ' + esc(lab(LIK, c.lik)) + '</span></div>'", "<span class=\"n\">since ' + c.y + (c.tier === 2 ? ' · second tier' : '') + ' · ' + esc(lab(LIK, c.lik)) + '</span></div>'")
 sub('esc(c.c) + " · " + c.y + " · " + esc(lab(LIK, c.lik))', 'esc(c.c) + " · since " + c.y + " · " + esc(lab(LIK, c.lik))')
 sub('const S = { lens: "meta",', 'const S = { lens: "neo",')
 # ---- role help for this map's patterns

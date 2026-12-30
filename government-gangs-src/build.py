@@ -225,7 +225,7 @@ def main():
     case_out = []
     for c in sorted(cases, key=lambda z: (z['c'], z['y'], z['n'])):
         x = {k: c[k] for k in ('n', 'c', 'lat', 'lng', 'y', 'bk', 'status', 'rank', 'd', 'cite', 'inf', 'who', 'rel', 'lik', 'inside', 'tags') if k in c}
-        for k in ('url', 'undone', 'city'):
+        for k in ('url', 'undone', 'city', 'tier'):
             if c.get(k):
                 x[k] = c[k]
         x['org'] = ''; x['on'] = ''; x['i'] = len(case_out)

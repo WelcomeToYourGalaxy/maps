@@ -237,6 +237,7 @@ body.detopen #gsum{opacity:.55}
 .cov{color:var(--mute)}
 .kv .ns{color:var(--mute)}
 #legBox.min{width:auto;padding:6px 10px}#legBox.min .bh{margin-bottom:0;gap:10px}
+#wire.min{align-self:flex-end;padding:6px 10px}#wire.min .wh{gap:12px}
 #intlBtn{left:50%;transform:translateX(-50%);z-index:819;padding:4px 12px 5px;cursor:pointer;text-align:center;white-space:nowrap;font:400 10.5px/1.3 'Marcellus',Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-hi)}
 #intlBtn:hover{border-color:var(--accent-hi)}#intlBtn .n{color:var(--mute);letter-spacing:0;margin-left:6px}body.detopen #intlBtn{opacity:.55}
 @media (max-width:820px){#intlBtn{z-index:959}}
@@ -934,7 +935,7 @@ const srcLink = (x) => x.url ? ' — <a href="' + esc(x.url) + '" target="_blank
 function stCol(s) { return { investigation: P.p[3], alleged: "var(--mute)",  convicted: P.r[0], inquiry: P.p[1], acknowledged: P.p[1], settled: P.p[4], designated: P.p[2], open: P.p[4], indicted: P.p[3], reported: "var(--mute)", annulled: "var(--mute)", acquitted: "var(--mute)" }[s] || "var(--mute)"; }
 function caseCol(c) { return S.colBy === "inf" ? infCol(c.inf) : bcol(BUCKETS.findIndex((b) => b[0] === c.bk)); }
 function recCase(c) {
-  return '<div class="rec"><div class="rh"><span class="sw dia" style="background:' + caseCol(c) + (c.lik === "possible" || c.lik === "contested" ? ';opacity:.55' : '') + '"></span><b>' + esc(c.n) + '</b><span class="n">since ' + c.y + ' · ' + esc(lab(LIK, c.lik)) + '</span></div>' +
+  return '<div class="rec"><div class="rh"><span class="sw dia" style="background:' + caseCol(c) + (c.lik === "possible" || c.lik === "contested" ? ';opacity:.55' : '') + '"></span><b>' + esc(c.n) + '</b><span class="n">since ' + c.y + (c.tier === 2 ? ' · second tier' : '') + ' · ' + esc(lab(LIK, c.lik)) + '</span></div>' +
     '<div class="rb"><span class="st" style="color:' + stCol(c.status) + '">' + esc(STATUS[c.status] || c.status) + '</span> · ' + esc(c.who || infLabel(c.inf)) + ' · ' + esc(c.rank) + (c.on && c.org ? ' · <a href="#" data-org="' + esc(c.org) + '">' + esc(c.on) + '</a>' : "") + ' · ' + esc(lab(REL, c.rel).toLowerCase()) + '<br>' + c.d + (c.inside ? ' <b class="whyc">Put simply:</b> ' + esc(c.inside) : '') +
     (c.undone ? '<div class="note"><b>Where it stands:</b> ' + c.undone + '</div>' : "") +
     '<div class="hp-src">' + c.cite + srcLink(c) + (c.src === "drug map" ? '<br>From the companion drug-capture dataset.' : '') + (c.arch ? '<br>Also in the conspiracy archive: “' + esc(c.arch.t) + '” — archive trust rating ' + c.arch.s + '/10' : "") + '</div></div></div>';

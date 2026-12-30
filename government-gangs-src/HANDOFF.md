@@ -136,6 +136,17 @@ worldwide and to say so.
 - Read but not written because the family tie was not on the page: Mexico's Monreal brothers
   (Zacatecas) and Moreira brothers (Coahuila), Suriname (the president's wife on state boards).
 
+## Round 8 (30 December 2026): second tier begins
+- Owner asked for a second tier beyond the 201 first-tier groups. Second-tier records carry
+  `tier=2` (file `research/c8_tier2.py` onward) and their cards say 'second tier'. They are single
+  appointments, ministers' and aides' circles, state- and province-level families, and past cases
+  whose effect is still felt. First batch: 12 records (213 in 129 countries).
+- The live wire box narrows to its heading when minimised (`#wire.min`).
+- Second-tier candidates not yet written: Mexico's Moreira brothers (Coahuila), Chile (Caval),
+  Germany (Graichen), Colombia (the president's son), Austria (Casinos/Sidlo), Italy (Rome's
+  transport-company hiring), Suriname, plus state-level families in the US, Brazil, Mexico,
+  Indonesia, Nigeria, India and the Philippines.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
