@@ -103,12 +103,19 @@ worldwide and to say so.
   of 2018 on appointments, the custom that gives each permanent member of the Security Council a
   UN under-secretary post, FIFA and the Olympic movement, Interpol's presidency.
 
+## Round 4 (30 December 2026)
+- 11 records added in `research/c4_round.py` (182 in 126 countries): FIFA (international, Zurich),
+  the US Schedule Policy/Career reclassification, Moldova, Panama, Iran's officials' children,
+  Latvia, Ireland, Eritrea, Botswana, Israel, Gambia.
+- Looked for and still not confirmed: Tanzania (the president's daughter is an MP; her husband's
+  cabinet post was not on a page that could be read), Kosovo 'Pronto', Croatia, the African
+  Development Bank complaint (not on the president's page).
+
 ## Still to do
 - Check the 38 `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Tanzania (relatives in the November 2025
-  cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Iran's officials'
-  children, Eritrea's party companies, Burundi, Spain (the prime minister's brother's trial),
-  France (grands corps), Hong Kong, the US Schedule F reclassification as a record, not a forecast.
+  cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
+  France (grands corps), Hong Kong.
 - More lists for `coverage.json`: country chapters of the Bertelsmann Transformation Index and
   Freedom House 'Nations in Transit', and Wikipedia's national lists of political families.
 - The browser test here ran every card and filter with no script error, but map tiles were blocked,
