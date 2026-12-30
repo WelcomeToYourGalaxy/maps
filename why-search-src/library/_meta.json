@@ -613,6 +613,12 @@
    "date": "2026-12-29",
    "status": "Round 8 done: situations 89-103 (F. Banking, money and debt) built, 127 reasons and 195 cases, all five bands in each. 104 of 328 built. Sources spot-checked against the live pages and matched.",
    "next": "Round 9: situations 104-117 (G. Technology, data and media)."
+  },
+  {
+   "round": 9,
+   "date": "2026-12-30",
+   "status": "Round 9 done: situations 104-117 (G. Technology, data and media) built, 115 reasons and 166 cases, all five bands in each. 118 of 328 built. Tool renamed The why search engine. Sources spot-checked against the live pages and matched.",
+   "next": "Round 10: situations 118-131 (H. Health, food and drug industries)."
   }
  ],
  "unverified": [
@@ -6471,6 +6477,948 @@
    "round": 8,
    "name": "Publication date of the Moscow Times Raiffeisen article and of the Senate report chapter",
    "why": "Neither page shows a date. The year 2024 is taken from the article URL and its January-June 2024 figures, and from the Senate chapter's latest references (hearings to March 2024, a page accessed 21 May 2024)."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Facebook's purchase of Onavo and its use to watch rivals such as WhatsApp",
+   "why": "The FTC's 2020 press release that was opened does not mention Onavo; no other source for it was opened within the page budget."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Amazon / iRobot (abandoned January 2024)",
+   "why": "The FTC statement that was opened (https://www.ftc.gov/news-events/news/press-releases/2024/01/statement-regarding-termination-amazons-proposed-acquisition-irobot) names concerns about Amazon favoring its own products, innovation, entry barriers and consumer privacy, but it does not say data was the motive, so it was not used as a case."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Amazon / One Medical (2023)",
+   "why": "No source opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Google / DoubleClick (2007)",
+   "why": "No source opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Google's own stated reason for buying Fitbit ('devices, not data')",
+   "why": "The article opened contains no Google statement on its motives."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "European Commission's own press release on Google/Fitbit",
+   "why": "The Commission page redirected to an error page; the conditions are taken from a TechCrunch news report instead."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Facebook's 2014 public promise that WhatsApp data would stay separate",
+   "why": "Only Facebook's 2014 statements to the European Commission about account matching were verified (Commission press release); the public promise and the FTC's 2014 letter were not opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Outcome of the 23andMe sale and the named bidders",
+   "why": "The New York attorney general's release reports no ruling and names no bidders or court; no later source was opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "CCI's five-year ban and exact date and city of the NCLAT ruling",
+   "why": "The Bar and Bench article is dated 4 November 2025 and says the tribunal ruled 'on Tuesday'; it does not mention a five-year length, a city, or any later clarification."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "CMA fine on Meta for breaching the Giphy enforcement order, and the deal value",
+   "why": "Not stated on the CMA page that was opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Details of the Grindr concern (location or health data, access by the Chinese government) and the later sale",
+   "why": "The law firm summary opened does not state them; it relies on a Reuters report that was not opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "FTC's reaction or appeal after the November 2025 ruling in FTC v. Meta",
+   "why": "Not stated in the AP report that was opened."
+  },
+  {
+   "situation": "G104",
+   "round": 9,
+   "name": "Health, period-tracking and location apps acquired for their user data; South Korea penalties; Australia's review of Google/Fitbit; EU Digital Markets Act and GDPR rules on combining data",
+   "why": "No source opened within the search and page budget."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "CNIL fines on Google and Facebook over cookie refusal (2022)",
+   "why": "No source page was opened within the page budget."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "WhatsApp 2021 policy and users moving to Signal",
+   "why": "No source page on the user move was opened; only the Indian regulator's 2024 order on the policy was used."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "FTC 2019 $5 billion Facebook penalty; FTC v. Twitter 2022 ($150 million); FTC v. Zoom",
+   "why": "Not opened within the page budget."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "Irish DPC fine on WhatsApp 2021 (225 million euros); Italy cases on TikTok and ChatGPT; South Korea and Brazil cases",
+   "why": "Not opened within the page budget."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "X/Twitter, LinkedIn, Adobe and Slack AI terms changes; Disney+ arbitration argument",
+   "why": "Not opened within the page budget."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "Terms changed to hand data to a government or to prepare a company for sale",
+   "why": "No documented allegation was opened, so no reason was written for this lead."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "Competition Commission of India press release page",
+   "why": "Opened, but the page shows only the date, penalty and address; the findings are in a linked PDF that was not opened, so details come from a legal news summary (SCC Online). A second summary (Bar and Bench) was opened and confirmed the penalty and the 'take-it-or-leave-it' finding."
+  },
+  {
+   "situation": "G105",
+   "round": 9,
+   "name": "Year Meta's terms change took effect before the GDPR",
+   "why": "The source says 'ahead of the introduction of GDPR in 2018' and gives no exact date."
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "US intelligence director's declassified report on commercially available information (2022, released 2023)",
+   "why": "not opened; page-open budget used on other sources"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "X-Mode / Muslim Pro data to US military contractors (Vice 2020)",
+   "why": "not opened; the FTC X-Mode release that was opened says only that data went to private government contractors"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "Catholic publication identifying a priest from Grindr data (2021)",
+   "why": "no source opened"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "Duke University 2023 study on sale of mental health data",
+   "why": "search returned no Duke page for it; not opened"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "FTC v. Kochava, FTC v. InMarket and FTC v. Mobilewalla",
+   "why": "only mentioned in passing on the FTC Gravy Analytics page; their own pages were not opened"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "California Privacy Protection Agency fines on unregistered brokers; California Delete Act; Vermont broker registry",
+   "why": "search returned no usable page; nothing opened, so not used in legality_by_country"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "UK ICO fine on Clearview AI; France's CNIL and Netherlands cases",
+   "why": "not opened; budget"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "Grindr fine later appeals (Norwegian Privacy Appeals Board, district court)",
+   "why": "search result titles suggest the fine was later set at about 5.8 million euros and upheld, but those pages were not opened; the case states the December 2021 decision only"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "Hedge funds and retailers buying foot-traffic data; app makers paid for location data (as legal practice)",
+   "why": "no opened source documents it as a lawful band 2 case; payment to app makers appears only as an allegation in Texas v. Allstate and Arity"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "Stalking or blackmail of named individuals using broker data",
+   "why": "no opened source documents a named case"
+  },
+  {
+   "situation": "G106",
+   "round": 9,
+   "name": "Venntel as Fog Data Science's data supplier",
+   "why": "EFF says Venntel is 'likely' the source based on documents; not stated as confirmed, so left out of the cases"
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Donations or public funding as the reason a service is free (Wikipedia/Wikimedia Foundation, Signal, public broadcasters, open-source software)",
+   "why": "The only candidate source found (Wikimedia Foundation fundraising reports on meta.wikimedia.org) could not be opened in two attempts; no other source was opened within the budget, so no reason was written."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Growing fast first and charging later with investor money; network effects",
+   "why": "No source opened; Meta's filing extract did not use the term network effects."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Collecting user data to train AI",
+   "why": "No source opened within the search and page budget."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "FTC v. Flo Health (2021) and the 2025 jury verdict against Meta in the Flo case",
+   "why": "Not opened; the search returned no Flo page and the search budget ran out."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "FTC v. GoodRx and FTC v. BetterHelp (2023)",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Google and YouTube $170 million children's privacy settlement (2019)",
+   "why": "The search did not return the press release and no page was opened."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Los Angeles v. The Weather Channel app (location data)",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "German Bundeskartellamt order limiting Meta's data gathering",
+   "why": "Only mentioned in passing in the TechCrunch article opened for the Korea case ('remains under legal challenge'); the regulator's own page was not opened, so it was not used as a case."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "France's CNIL fines on Google",
+   "why": "Only mentioned in passing in the TechCrunch article (a 2019 GDPR fine of $57 million); the CNIL page was not opened, so it was not used as a case."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Internal Meta research disclosed by Frances Haugen (2021)",
+   "why": "Not opened."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Free pricing used to drive paying rivals out",
+   "why": "No source opened that states this motive; the Google ruling opened concerns default-placement payments, not free pricing as such."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "FTC final order against Avast (June 2024)",
+   "why": "Seen only as a search result title; the case uses the February 2024 release that was opened."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Spotify figures on users, subscribers and revenue split",
+   "why": "The filing page was cut off before those sections; only the risk-factor sentence on conversion from the free tier was read."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Meta total and advertising revenue figures for 2024",
+   "why": "The filing page was cut off before the financial sections; only the 'substantially all of our revenue' statements were read."
+  },
+  {
+   "situation": "G107",
+   "round": 9,
+   "name": "Coordinates for the European Union",
+   "why": "Nominatim returned errors for 'Europe' and no usable result for 'European Union', so the pay-or-consent case is placed at Meta's headquarters in Menlo Park, which the filing names."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "European Commission 120 million euro fine on X under the Digital Services Act (5 December 2025)",
+   "why": "Opened (https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act). The decision covered three transparency breaches: the deceptive design of the paid blue checkmark, an ads repository that was not transparent, and failure to give researchers access to public data. The page says nothing about hiding or boosting posts or about recommender systems, so it was not used as a case for this situation."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Costs figure in X Corp v. Union of India",
+   "why": "Bar and Bench reports costs of ₹50 lakh; the Scroll page as read gave Rs 50,000. The Bar and Bench figure was used; the judgment itself was not opened."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Wall Street Journal Facebook Files on the 2018 'meaningful social interactions' change and ad revenue motive",
+   "why": "Not opened (paywall and budget). The CBS report opened does not state that the change was made to sell more ads, so the reason is worded around reactions, comments and shares only."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Germany's NetzDG and EU Digital Services Act duty to remove content and to explain restrictions",
+   "why": "No source stating these duties was opened within the page budget, so no case or legality_by_country entry was written."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Turkey restrictions on Twitter before the 2023 election",
+   "why": "Not opened within the search and page budget."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Twitter Files",
+   "why": "Not opened within the budget."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "BSR 2022 report commissioned by Meta (primary document)",
+   "why": "Not opened; cited only as Human Rights Watch describes it."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "The Intercept report on TikTok rules about 'ugly' or poor users",
+   "why": "Not opened; only the Netzpolitik report was used, which covers disabled, fat and queer users."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Amazon Buy Box cases (EU commitments, Italy fine)",
+   "why": "Not opened within the budget."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "German court rulings that an account ban or shadowban was unlawful",
+   "why": "No source found or opened within the budget."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Studies of YouTube recommendations",
+   "why": "Not opened within the budget."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "US Section 230",
+   "why": "The Moody v. NetChoice page opened does not mention Section 230, so nothing was recorded about it."
+  },
+  {
+   "situation": "G108",
+   "round": 9,
+   "name": "Place for the Oversight Board, X policy, CBS, PNAS and Supreme Court cases",
+   "why": "The sources name no city for these; they are placed at the United States country centroid as the home country of the companies and court involved."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Real supporters using shared templates and hashtags (form-letter campaigns, fan communities)",
+   "why": "No page opened documented a specific case; only mentioned as a point to check in rules_out."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Disclosed industry-funded coalition groups and paid brand ambassadors run by PR firms",
+   "why": "No source opened within the page budget."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Oil and gas industry-funded 'citizens' groups; tobacco industry front groups",
+   "why": "No source opened within the page budget."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "India's party IT cells and Philippines troll operations",
+   "why": "The Oxford 2020 report as read only rates both countries as 'high capacity' and mentions Philippine police use of Facebook; it gave no detail on IT cells or paid trolls, so no case was written."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Russia's Internet Research Agency (2018 US indictment, Senate Intelligence Committee report)",
+   "why": "Search budget used up before a primary source URL was found; an indictment alone is also a charge, not a finding."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Team Jorge (Forbidden Stories 2023)",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Archimedes Group removal by Facebook (2019)",
+   "why": "Facebook's own announcement was not opened; the firm appears only as a one-line mention from the Oxford report."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Conviction of Ahmad Abouammo (Saudi agents inside Twitter, 2022)",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "South Korea's National Intelligence Service 2012 election posts and Won Sei-hoon's conviction",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "California's 2019 bot disclosure law and other country-by-country legal differences",
+   "why": "No opened source stated them, so legality_by_country is empty."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Druking case details (number of comments, name of software, how it was discovered)",
+   "why": "The Korea Times page opened did not give these."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Entergy case details (number of actors, pay per actor, who first reported it)",
+   "why": "The three pages opened did not give these."
+  },
+  {
+   "situation": "G109",
+   "round": 9,
+   "name": "Amount the broadband industry spent on the comment campaign",
+   "why": "The Attorney General press release as read gave no dollar figure."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "Berlusconi final Court of Cassation ruling (August 2013)",
+   "why": "The UPI page on the final ruling failed to load; the case is cited from a CBS report on the May 2013 appeals ruling, which says the conviction was not yet final."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "Elon Musk's stated reasons for buying Twitter (2022) and later changes",
+   "why": "No page stating his reasons was opened within the search and page budget; only the SEC release on stake disclosure was opened."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "Review-Journal reporters uncovering Adelson as buyer",
+   "why": "Opened sources say the paper ran a front-page story on the listed manager's ties to Adelson and that staff did not know the owner; neither says the paper's reporters were first to name him."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "Bezos ending all Washington Post presidential endorsements (2024)",
+   "why": "The NPR page opened says only that he killed the endorsement of Kamala Harris."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "John Henry and the Boston Globe; Patrick Soon-Shiong and the Los Angeles Times (2018 purchase, 2024 endorsement); Philadelphia Inquirer nonprofit",
+   "why": "Not searched or opened; budget used up."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "Vincent Bolloré and the Journal du Dimanche strike 2023; Rupert Murdoch; Gautam Adani and NDTV 2022; Andrej Babis; Ukraine oligarch media",
+   "why": "Not searched or opened; budget used up."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "Jimmy Lai / Apple Daily; Ofcom findings; Arnon Mozes outcome",
+   "why": "Not opened. Mozes appears only as part of the Case 2000 description in the Ynetnews page."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "UK ban linked to the Telegraph bid",
+   "why": "The gov.uk page opened describes the 2024 Act's foreign state rules and does not mention the Telegraph or the date the rules took effect."
+  },
+  {
+   "situation": "G110",
+   "round": 9,
+   "name": "A purchase made on behalf of a government",
+   "why": "No case was opened; only the UK rule against foreign state ownership is recorded."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "Washington Post 2019 report on Alden Global Capital selling newspaper buildings",
+   "why": "The page (a republished copy) could not be opened (blocked to automated readers), so building sales and where the money went are not used."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "NPR report on the Marion County Record settlement",
+   "why": "Page could not be opened; the Associated Press report was used instead. That report shows no court finding that the raid was illegal, so the case is not placed in band 4."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "France's 250 million euro fine on Google in 2024",
+   "why": "Not opened within the page budget; only the 2021 decision is used."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "Canada's Online News Act 2023 and Meta's news block",
+   "why": "Not searched or opened within the budget."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "ACCC Digital Platforms Inquiry 2019 final report and the Atlantic's 2021 Alden investigation",
+   "why": "Not opened within the page budget."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "Pension or severance violations at newspaper chains",
+   "why": "No source opened."
+  },
+  {
+   "situation": "G111",
+   "round": 9,
+   "name": "Remedies in United States v. Google (ad tech)",
+   "why": "The Justice Department page opened does not mention remedies."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "FCC proposed $13.4 million fine against Sinclair (2017) and the 'lack of candor' wording in the Sinclair/Tribune matter",
+   "why": "Only the NPR report on the 2020 consent decree was opened; it gives no earlier fine amount and does not use that wording. FCC primary documents were not opened (page budget)."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "FCC fine of Comcast (2007) for video news releases",
+   "why": "Not opened."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Whether the 2011 Fox and Access.1 $4,000 fines became final",
+   "why": "The Wiley page opened describes only Notices of Apparent Liability (proposed penalties). Search results listed a later 'FCC confirms $4,000 fine' item that was not opened."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Center for Media and Democracy 2006 report on video news releases",
+   "why": "Not opened."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Reach plc shared pages in UK local papers; Ofcom findings on sponsored news or RT/CGTN; UK impartiality rules",
+   "why": "No search budget left; no UK source opened, so no GBR case or legality entry."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Russia, Australia and India cases",
+   "why": "No search budget left; nothing opened."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "NPR 2018 report on the Sinclair script",
+   "why": "Page refused (robots); the CBS Colorado/CNN Money report was used instead."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Martin and McCrain journal details (American Political Science Review, 2019)",
+   "why": "The Stanford article opened does not name the journal; the Cambridge page was not opened. Year 2019 is the Stanford article's date."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Named cities for KMSP-TV and WMGM-TV",
+   "why": "The Wiley page gives no station cities, so the cases are placed at country and state level."
+  },
+  {
+   "situation": "G112",
+   "round": 9,
+   "name": "Count of Sinclair ABC stations that dropped Kimmel and the value of the Nexstar-Tegna deal",
+   "why": "Not stated on the Variety page opened."
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "French fraud agency DGCCRF control results for influencers (2022-2023)",
+   "why": "the two economie.gouv.fr pages failed to load (client error); not used"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "FTC v. Lord & Taylor 2016; FTC v. Teami 2020; UK CMA Instagram hidden ads; UK ASA non-compliant influencer listings; Fyre Festival promoters",
+   "why": "not opened within the page budget; not used"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "Outcome of Chiara Ferragni's criminal trial and her appeal against the AGCM fine",
+   "why": "not opened; the AGCM release of 15 December 2023 is the only source used, so later court outcomes are not stated"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "Bloomberg 2020 memes; paid political influencers in India, Kenya, Philippines; India 'paid news' (Press Council, Cobrapost 2018)",
+   "why": "no search or page budget left; not used"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "Government-paid influencers for vaccine or tourism campaigns; White House creator briefings; New York Times T Brand Studio",
+   "why": "no search or page budget left; not used"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "Juul social media marketing; Norway retouched-photo label law; India 2022-2023 endorsement rules; UK ASA rules; FTC Endorsement Guides text",
+   "why": "not opened; not used in legality_by_country"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "Survey evidence that people trust creators' recommendations more than ads",
+   "why": "no opened source gave a trust figure, so no separate 'trust' reason in band 1"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "EU sweep headcount",
+   "why": "the page headline says 567 influencers and the body says 576; the body figure is used"
+  },
+  {
+   "situation": "G113",
+   "round": 9,
+   "name": "Tenet Media name",
+   "why": "the DOJ release calls the firm only 'U.S. Company-1', a Tennessee-based company; the name is not used"
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "New York Times March 2024 report on carmakers sharing driving data with insurers through LexisNexis",
+   "why": "Not opened (budget); the FTC's GM/OnStar release was used instead and it does not name LexisNexis or insurers."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Training AI and voice assistants as a separate legal motive; 2019 reports of human reviewers listening to recordings (Amazon, Apple, Google)",
+   "why": "No source opened that states it as a company's own purpose. The FTC blog says children's recordings were 'a valuable data set for training the Alexa algorithm' as FTC commentary only."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "FTC v. Ring ($5.8 million)",
+   "why": "Not opened (budget)."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Texas settlements with Meta (2024) and Google (2025), $1.4 billion each",
+   "why": "Not searched or opened (search budget used up)."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Apple $95 million Siri settlement (2025)",
+   "why": "Not searched or opened."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "France CNIL fines, South Korea fines, Italy/Germany actions on Tesla sentry cameras",
+   "why": "Not searched or opened; only the Dutch Tesla investigation was opened."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Reuters 2023 report on Tesla staff sharing customer car videos",
+   "why": "Not searched or opened."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "FTC v. Flo Health, GoodRx, BetterHelp, Premom (health apps sharing data with advertisers)",
+   "why": "Not searched or opened; no health-app case is included."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "School laptops, children's apps and employer wellness apps",
+   "why": "Not searched or opened."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "China's car data rules and other country-by-country law differences",
+   "why": "No source opened that states them."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "US Commerce Department press release on the connected vehicle rule",
+   "why": "Page failed to load (server error); the Federal Register text of the rule was opened instead. Only the first 100,000 of 120,000 characters were read, so the final model-year cut-offs were not confirmed and are left out."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Maine Attorney General release on the 40-state Google settlement",
+   "why": "Page failed to load; the AP report on PBS was used instead, so the case is sourced to a news report rather than a primary source."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Vizio Device segment gross profit, active accounts and revenue per user",
+   "why": "Not in the part of the 10-K that was read; the claim that TVs are sold cheaply because of ad income is therefore not stated as a figure."
+  },
+  {
+   "situation": "G114",
+   "round": 9,
+   "name": "Publication year of the Mozilla car review",
+   "why": "The page shows no date, so year is null (search result URLs of other outlets suggest September 2023)."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Law enforcement asking a company to delay notice",
+   "why": "No page opened states a case or the legal wording; page-open budget ran out."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "India CERT-In 6-hour reporting rule",
+   "why": "The one page tried (PortSwigger) returned the site homepage, not the article; the CSIS list has no India section."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Uber $148 million settlement with US states (2018)",
+   "why": "Not stated on the page opened about the Sullivan appeal; no primary source opened."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Yahoo/Verizon price cut of $350 million",
+   "why": "Not stated in the SEC press release opened."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Final outcome of the SEC's SolarWinds case after June 2024",
+   "why": "The Debevoise page (October 2024) only reports that nearly all claims were dismissed in June 2024; later status not verified."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Sudhakar Bonthu insider trading sentence",
+   "why": "The DOJ page only says he pleaded guilty on July 23, 2018; sentence not opened."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Reason for Twitter's late notice (handoff between Twitter Inc. and its Irish company)",
+   "why": "The Goodwin/Columbia page could not be opened (budget); the DPC release gives no reason."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "UK ICO fines for late or no notification; Medibank and Optus cases; South Korea and Singapore penalties; IBM Cost of a Data Breach figures",
+   "why": "Not searched or opened within the search and page-open limits."
+  },
+  {
+   "situation": "G115",
+   "round": 9,
+   "name": "Hunton page says Booking.com reported 'some 22 days later'",
+   "why": "January 13 to February 7, 2019 is 25 days; 22 days appears to count from the end of the 72-hour limit. The regulator's own release was not opened (the EDPB link returned an index page)."
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "FTC 2024 rule banning fake reviews and its first actions",
+   "why": "search budget ran out before a source could be found and opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "FTC v. Roomster (2022)",
+   "why": "not searched or opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "New York Attorney General 'Operation Clean Turf' (2013)",
+   "why": "not searched or opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "UK CMA action on hotel booking sites (2019)",
+   "why": "the web search for it was refused; no source opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "Amazon Vine and paid search ads as band 2 cases",
+   "why": "no source opened; band 2 rests on the CMA guidance only"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "ACCC v. Meriton (2018)",
+   "why": "not searched or opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "India's 2022 standard on online reviews",
+   "why": "not searched or opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "Wall Street Journal 2019 report on fake Google Maps listings",
+   "why": "not opened; the 2025 Google lawsuit reported by CBS News was used instead, as an allegation"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "Eliminalia / Forbidden Stories 'Story Killers' (2023)",
+   "why": "not searched or opened; no reason on reputation firms was written"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "EU Omnibus Directive and US rule in legality_by_country",
+   "why": "no opened source states them; only GBR and ITA are recorded"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "Amazon lawsuits against review brokers; AI-written reviews",
+   "why": "not searched or opened; not used"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "Google undertakings to the CMA (January 2025)",
+   "why": "only mentioned in the Amazon release; the Google release itself was not opened"
+  },
+  {
+   "situation": "G116",
+   "round": 9,
+   "name": "Levitt v. Yelp plaintiffs' details",
+   "why": "taken from a tool summary of the opinion PDF; quotes should be re-checked against the PDF before publishing"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "FTC v. Epic Games 2022 ($245 million, dark patterns and unwanted purchases)",
+   "why": "search budget used up before a source URL was found; not opened"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Austrian court rulings ordering refunds for FIFA packs (2023) and later higher-court result",
+   "why": "not searched or opened; budget"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Japan's 2012 ban on 'kompu gacha'",
+   "why": "not searched or opened; budget"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "China's 2017 odds-disclosure rule",
+   "why": "not searched or opened; the UK government page did not mention China in the part read"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Brazil's 2025 ban on loot boxes for minors",
+   "why": "not searched or opened; budget"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Zendle and Cairns 2018 study; UK Gambling Commission young people survey; Norwegian Consumer Council 'Insert Coin' 2022; House of Commons 2019 report on immersive and addictive technologies",
+   "why": "not opened; the UK government response that was opened cites other studies, which are used instead"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "GambleAware 2021 'Gaming and Gambling' report (top 5% of spenders)",
+   "why": "linked from the UK government page but the PDF failed to load; figures are given only as the UK government response reports them"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Skin betting sites around Counter-Strike",
+   "why": "not searched or opened; budget"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Electronic Arts matchmaking/difficulty patent and its statement",
+   "why": "not opened; only the Activision patent report was opened"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Netherlands: the often-quoted EUR 10 million fine figure",
+   "why": "the law firm summary opened says a penalty payment of up to EUR 5 million; the Council of State page gives no amount; the EUR 10 million figure seen in search result titles was not verified"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Robinhood 'without admitting or denying' wording and the 2023 Supreme Judicial Court ruling date",
+   "why": "the article opened does not say whether Robinhood admitted or denied the allegations and gives no year for the court ruling"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "Final court approval of the $155 million Big Fish settlement",
+   "why": "the source opened (June 2020) says only that it remained subject to court approval"
+  },
+  {
+   "situation": "G117",
+   "round": 9,
+   "name": "South Korea's odds-disclosure law",
+   "why": "not opened; the Korea Times article only reports Nexon's argument that disclosure was not required at the time"
   }
  ],
  "public_name": "The why search engine"

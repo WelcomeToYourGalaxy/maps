@@ -122,3 +122,11 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - F093 BAE/Corner House outcome completed from part 2 of the Lords judgment.
 - Placement calls to confirm with Commander: F097 band 4 (forex cartel, Venezuela bribes) are weak whys for a fast fall; F098 band 4 is a leak case, not an illegal rate decision; F101 Klarna fine gives no motive and the Philippines case is an advisory; F102 Mpati is a commission finding; F095 Navient 2024 rests on a proposed order; F090 Obiang, F092 Cash Converters, F094 South Africa garnishee in band 4 on settlements or undertakings; F099 cases mostly do not say the buyer paid cash; F100 Nigeria case is bank accounts.
 - Thin: F089 (6 reasons), F102 (7 reasons, 10 cases), F095 (USA and GBR only), F097 (seven single-case reasons).
+
+## Round 9 (2026-12-30): situations 104-117, G. Technology, data and media
+- Tool renamed "The why search engine" (public_name in _meta.json; Atlas cartouche relettered by make_plate.py).
+- 115 reasons, 166 cases, 157 unverified leads moved to _meta.json. 118 of 328 built.
+- Spot-checks that matched the live page: FTC v. Fashion Nova $4.2m, Irish DPC v. Twitter EUR 450,000, CMA orders Meta to sell Giphy, Competition Bureau on Postmedia/Torstar (41 swapped, 36 closed), Levitt v. Yelp (9th Cir. 2014).
+- Fixes after research: EU-wide cases use country EUU; the Northeastern phone-listening study moved from Barcelona to the university (Nominatim); G107 "keeping young users on longer" kept in band 3 with the "(alleged)" tag removed from its label (text still says these are allegations).
+- Placement calls for Commander: G104 Bundeskartellamt 2019 in band 3 and Giphy in band 4; G105 FTC 2011 Facebook settlement in band 4; G109 Entergy paid actors in band 3 despite a $5m council fine; G110 Berlusconi tax fraud weak as a why for buying; G111 Marion raid in band 3; G112 2011 FCC notices are proposed fines; G113 SEBI case is a loose fit; G115 band 5 motive (UK Afghan leak) is our framing; G116 CMA guidance used as a case.
+- Thin: G113, G114, G115 (10 cases each), band 2 has a single reason in most situations.
