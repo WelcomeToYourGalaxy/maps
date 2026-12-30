@@ -105,20 +105,28 @@ def records(base_n):
 
 KEEP = re.compile(r'corrupt|fraud|brib|embezzl|launder|misappropriat|\btax|abuse of (power|office|authority)|illegal advantage|influence peddling|campaign finance|breach of trust|misuse of corporate|racketeer|insider trading|expenses|malfeasance|extortion|illegal interest|conflict of interest|kickback|vote buying|escroquerie|favou?ritism|graft|misconduct in public office', re.I)
 def cases(base_n, ISO):
-    """Legislators whose Wikidata entry records a conviction for a corruption or financial offence (read 26 December 2026)."""
-    raw = json.load(open(H + '/data/wikidata_convictions.json'))
+    """Legislators with a conviction for a corruption or financial offence on the public record (round 8: read 30 December 2026).
+    data/convictions_r8.json is made by tools/fetch_convictions.py and tools/place_convictions.py: Wikidata entries, plus members of the
+    United States Congress from GovTrack's misconduct database, each at a place tied to the person."""
+    raw = json.load(open(H + '/data/convictions_r8.json', encoding='utf8'))
     out = []; per = {}
-    for d in sorted(raw, key=lambda d: d['n']):
-        crimes = [c for c in d['cr'] if KEEP.search(c)]
-        if not crimes or re.match(r'^Q\d+$', d['n']): continue
-        iso = next((i for i in d['iso'] if i in ISO and i in d['cap']), None)
-        if not iso: continue
-        lng, lat = map(float, re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', d['cap'][iso]).groups())
-        k = per.get(iso, 0); per[iso] = k + 1
-        r, a = 0.42 * math.sqrt(k), k * 2.39996   # a sunflower spiral around the capital, so the points do not sit on top of each other
-        lat2 = max(-80, min(80, lat + r * math.sin(a))); lng2 = lng + r * math.cos(a) / max(0.3, math.cos(math.radians(lat)))
-        desc = d['d'].strip(); desc = (' (' + desc + ')') if desc and len(desc) < 90 else ''
-        out.append({'id': 'wd_' + d['q'], 'n': d['n'] + ': ' + ', '.join(crimes[:3]), 'c': ISO[iso], 'lat': round(lat2, 3), 'lng': round(lng2, 3), 'y': 2026, 'status': 'listed',
-            'd': d['n'] + desc + ' has held a seat in a legislature. Wikidata, read on 26 December 2026, lists a conviction for: ' + ', '.join(crimes) + '. The entry does not give the date, and a conviction can be overturned on appeal, so the linked article is the place to check the case and how it ended. The point is drawn near the capital, not at a place connected to the case.',
-            'inside': 'One of the legislators whose public record lists a conviction for a corruption or financial offence.', 'cite': 'Wikidata (property: convicted of), read 26 December 2026; English Wikipedia article', 'url': d['art'], 'org': '', 'who': ''})
+    WHERE = {'seat': 'The point is drawn at {pl}, the constituency named on the seat.', 'region': 'The point is drawn in {pl}, the state or region the seat belongs to.',
+             'birth': 'The point is drawn at {pl}, where the member was born, because the record names no constituency.',
+             'capital': 'The point is drawn at the capital, because the record gives no nearer place.', 'statecap': 'The point is drawn at {pl}, the capital of the state the member represented.'}
+    for d in raw:
+        iso = d['iso']
+        if iso not in ISO: continue
+        per[iso] = per.get(iso, 0) + 1
+        desc = (' (' + d['desc'] + ')') if d['desc'] else ''; seat = (', as ' + d['seatof']) if d['seatof'] and d['src'] == 'wd' else ''
+        if d['src'] == 'gt':
+            body = (d['n'] + ' sat in the United States Congress as ' + d['seatof'] + '. GovTrack\'s Congressional Misconduct Database records a conviction or guilty plea in ' + str(d['yr']) + '. Its entry reads: ' + d['text']
+                    + ('' if d['text'].endswith('.') else '.') + ' ')
+            cite = "GovTrack, Congressional Misconduct Database, read 30 December 2026"
+        else:
+            body = (d['n'] + desc + ' has held a seat in a legislature' + seat + '. Wikidata, read on 30 December 2026, lists a conviction for: ' + ', '.join(d['cr'])
+                    + '. The entry does not give the date, and a conviction can be overturned on appeal, so the linked ' + ('article' if d['art'] else 'Wikidata entry') + ' is the place to check the case and how it ended. ')
+            cite = 'Wikidata (property: convicted of), read 30 December 2026' + ('; English Wikipedia article' if d['art'] else '')
+        out.append({'id': d['id'], 'n': d['n'] + ': ' + ', '.join(d['cr'][:3]), 'c': ISO[iso], 'lat': d['lat'], 'lng': d['lng'], 'y': d.get('yr', 2026), 'status': 'listed',
+            'd': body + WHERE[d['kind']].format(pl=d['pl']),
+            'inside': 'One of the legislators whose public record lists a conviction for a corruption or financial offence.', 'cite': cite, 'url': d['url'], 'org': '', 'who': ''})
     return out, per
