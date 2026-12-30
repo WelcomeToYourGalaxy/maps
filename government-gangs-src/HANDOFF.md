@@ -147,6 +147,14 @@ worldwide and to say so.
   transport-company hiring), Suriname, plus state-level families in the US, Brazil, Mexico,
   Indonesia, Nigeria, India and the Philippines.
 
+## Round 9 (30 December 2026)
+- Second-tier batch two, `research/c9_tier2.py`: 17 records (230 in 131 countries; 28 second tier).
+  The Nehru–Gandhi family went in as first tier. Read and not written: Senegal (the president's
+  brother; no page), West Bengal (page was a disambiguation), New Jersey's Menendez family (the
+  son's seat is not the father's).
+- The global summary was rewritten as a plain talk by pattern, with no counts or method notes; keep
+  it that way. Pattern membership was audited record by record (40 tag changes).
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
