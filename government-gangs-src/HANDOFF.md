@@ -180,6 +180,12 @@ worldwide and to say so.
   Félix Tshisekedi, Silvio Berlusconi, Álvaro Uribe's sons.
 - The first-tier Bangladesh record was checked and already has Tarique Rahman's premiership.
 
+## Round 14 (30 December 2026)
+- Second-tier batch seven, `research/c14_tier2.py`: 13 records. Chile is a new country.
+  Read and not written (the page did not carry the family or patronage claim): Jean-Noël Guérini,
+  Mintimer Shaimiev, Murtaza Rakhimov, Syahrul Yasin Limpo, Abbas El Fassi, Alberto João Jardim, Cid Gomes.
+  Page not found: 'Carlos Fabra'. Already on the map: Karamanlis, Nguyễn Tấn Dũng's son, Azeb Mesfin.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
