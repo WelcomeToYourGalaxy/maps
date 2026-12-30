@@ -1,0 +1,66 @@
+{
+ "_what": "The top-centre summary: one writeup of the whole map. Figures in {braces} are filled in at build time from the case file and the V-Dem scores.",
+ "title": "How governments come to be held by groups of relatives, friends and party men",
+ "sub": "{groups} groups in {countries} countries, and what they have in common",
+ "sections": [
+  {
+   "h": "What a government gang is",
+   "p": [
+    "A government is supposed to belong to everyone it governs. The groups on this map are cases where a part of it has come to belong to a few people who are tied to each other by something other than their jobs: a family, a friendship, a party card, a clan, a regiment, a school.",
+    "Once inside, they do what any gang does with territory. They hold it together, they share what it yields among themselves, they keep others out, and they protect their own from the law. The yield here is public: salaries, contracts, licences, land, loans, and the power to decide who is prosecuted.",
+    "Words for the methods are old. Nepotism is giving posts to relatives. Cronyism is giving contracts and favours to friends. Patronage is paying supporters with jobs. Clientelism is trading jobs and benefits for votes. Much of it is legal, and the map makes no distinction on that point, because a contract handed to a brother-in-law costs the public the same whether or not a statute forbids it."
+   ],
+   "pats": [
+    "kin",
+    "crony",
+    "machine"
+   ]
+  },
+  {
+   "h": "How widespread it is",
+   "p": [
+    "Nobody can count these groups directly. What can be measured is the ground they grow in. The V-Dem project asks country experts the same questions about every country each year. For 2025, of {scored} countries scored, {severe} fall in the worst band for rule through personal ties and {high} in the two worst. In {jobs_bad} countries the experts judge that state jobs go more by connection than by merit. That is the country shading on the map.",
+    "The diamonds are a different thing: {groups} named groups that courts, inquiries, sanctions authorities or the press have described, {now} of them in place today and {legacy} gone but still felt. They are the visible ones. A country with a free press and independent courts will show more of them than a country where nobody may ask, so a blank country is not a clean one."
+   ],
+   "pats": []
+  },
+  {
+   "h": "The main forms",
+   "p": [
+    "Family is the most common tie on the map, with {family} groups. In {dyn} of them the office itself has been handed to a son, daughter, wife or brother, or is being prepared for one. A handful of states are ruling families by law. In many others the relatives sit beside the leader, over the army, the treasury and the door to his office.",
+    "Party machines, {party} groups, work at a larger scale: thousands of jobs given to members, or budgets shared out for votes. Friends who win the contracts account for {crony}. In {security} cases the group is the officer corps, which owns companies the civilian state cannot audit. The rest are shared-out states, where each sect or clan gets its portion, and circles of classmates and aides."
+   ],
+   "pats": [
+    "dynasty",
+    "crown",
+    "barracks",
+    "carveup",
+    "circle"
+   ]
+  },
+  {
+   "h": "What it does to the people who live there",
+   "p": [
+    "The first cost is competence. A minister chosen because he is a nephew, or an engineer hired for his party card, holds a job that someone better was refused. Power cuts, failed banks and unfinished roads on this map trace back to appointments.",
+    "The second is money. Work awarded to a friend without competition costs more, and the difference is paid in taxes and prices. In Tunisia the ruling family's firms took 21 per cent of private-sector profits with 1 per cent of the jobs.",
+    "The third is the law. A group that holds the prosecutor's office or the court does not get prosecuted, and people who complain do. The fourth is quieter: where jobs come through a patron, people learn to seek a patron, and stop expecting anything from the state as of right."
+   ],
+   "pats": [
+    "payroll",
+    "democracy"
+   ]
+  },
+  {
+   "h": "Where it stands today",
+   "p": [
+    "Several of the largest groups fell in the last few years: in Sri Lanka in 2022, Gabon in 2023, Bangladesh and Syria in 2024, Hungary and Honduras in 2026. In most of those places the fortunes were kept and the next government began appointing its own people, sometimes its own relatives, within months.",
+    "Others are being renewed. Sons have taken over in Chad, Turkmenistan and Cambodia since 2021, and are being readied elsewhere. In Russia the children of the ruling circle are moving into ministries. The 'Potential' list under the patterns sets out the handovers that public facts point to next.",
+    "About {open_pc} per cent of the groups here operate entirely in the open, through lawful appointments. About {court_pc} per cent have been before a court, an inquiry or a sanctions authority. The map is meant to let a reader see both kinds side by side and judge them by their effects."
+   ],
+   "pats": [
+    "fallen"
+   ]
+  }
+ ],
+ "foot": "Shading: V-Dem v16, values for 2025. Groups: this map's records, each with its source."
+}
