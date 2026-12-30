@@ -186,6 +186,11 @@ worldwide and to say so.
   Mintimer Shaimiev, Murtaza Rakhimov, Syahrul Yasin Limpo, Abbas El Fassi, Alberto João Jardim, Cid Gomes.
   Page not found: 'Carlos Fabra'. Already on the map: Karamanlis, Nguyễn Tấn Dũng's son, Azeb Mesfin.
 
+## Round 15 (30 December 2026)
+- Second-tier batch eight, `research/c15_tier2.py`: 16 records. Taiwan and Guinea are new countries.
+  Not written: Tasila Lungu (page shows only her seats), Kim Hyun-chul (page is a disambiguation list),
+  TAIF (page not found). Already on the map: Kaczyński, Papandreou, Guebuza, Cilia Flores, Bahrain's prime minister.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
