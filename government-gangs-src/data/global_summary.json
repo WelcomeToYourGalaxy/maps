@@ -1,15 +1,14 @@
 {
- "_what": "The top-centre summary: one writeup of the whole map. Figures in {braces} are filled in at build time from the case file and the V-Dem scores.",
- "title": "How governments come to be held by groups of relatives, friends and party men",
- "sub": "{groups} groups in {countries} countries, and what they have in common",
+ "_what": "The top-centre summary: a plain talk about what the whole map shows, by pattern. No method notes and no counts; those live in 'Method and sources'.",
+ "title": "How a government ends up belonging to a few people",
+ "sub": "What the groups on this map have in common",
  "sections": [
   {
-   "h": "What a government gang is",
+   "h": "The same story, told many times",
    "p": [
-    "A government is supposed to belong to everyone it governs. The groups on this map are cases where a part of it has come to belong to a few people who are tied to each other by something other than their jobs: a family, a friendship, a party card, a clan, a regiment, a school.",
-    "Once inside, they do what any gang does with territory. They hold it together, they share what it yields among themselves, they keep others out, and they protect their own from the law. The yield here is public: salaries, contracts, licences, land, loans, and the power to decide who is prosecuted.",
-    "Words for the methods are old. Nepotism is giving posts to relatives. Cronyism is giving contracts and favours to friends. Patronage is paying supporters with jobs. Clientelism is trading jobs and benefits for votes. Much of it is legal, and the map makes no distinction on that point, because a contract handed to a brother-in-law costs the public the same whether or not a statute forbids it.",
-    "This is not a map of corruption cases. A bribe, a theft or a kickback is here only when it was the work of such a group, and many of the groups have broken no law. Nor is it about outsiders getting in: a company, a foreign state or a criminal organisation that plants its people in a government belongs on the Infiltration Map. The groups here grew inside."
+    "Look at enough of the groups on this map and one story keeps repeating. Someone reaches an office that controls jobs, money or force. He does not trust the people he finds there, so he brings in people who cannot easily turn on him: a brother, a son-in-law, an old classmate, a party comrade, men from his home town. They bring their own people in turn. After a few years a part of the government answers to the group before it answers to anyone else.",
+    "What ties the group together differs from place to place. What it does with the office hardly differs at all. The members share out what the office yields, keep outsiders away from it, and shield one another from the law.",
+    "Much of this is legal. A president may usually appoint his daughter, and a party that wins an election may usually replace the board of the state railway. This is not a map about outsiders getting in: a company, a foreign state or a criminal organisation that plants its people in a government belongs on the Infiltration Map. The groups here grew inside."
    ],
    "pats": [
     "kin",
@@ -18,50 +17,62 @@
    ]
   },
   {
-   "h": "How widespread it is",
+   "h": "Three ways in: family, friends and party",
    "p": [
-    "Nobody can count these groups directly. What can be measured is the ground they grow in. The V-Dem project asks country experts the same questions about every country each year. For 2025, of {scored} countries scored, {severe} fall in the worst band for rule through personal ties and {high} in the two worst. In {jobs_bad} countries the experts judge that state jobs go more by connection than by merit. That is the country shading on the map.",
-    "The diamonds are a different thing: {groups} named groups that courts, inquiries, sanctions authorities or the press have described, {now} of them in place today and {legacy} gone but still felt. The map sets out to hold every major one: any that holds national office, a large region or a major city. As a check, {cov_n} lists published by others were gone through case by case. They name {cov_tested} major groups that are in place or still felt, and the map holds {cov_on} of them; it held {cov_first} when the lists were first set against it. Smaller local groups, in town halls, hospitals and police stations, are far more numerous than any map could hold, and a country with a free press will show more than one where nobody may ask, so a blank country is not a clean one."
-   ],
-   "pats": []
-  },
-  {
-   "h": "The main forms",
-   "p": [
-    "Family is the most common tie on the map, with {family} groups. In {dyn} of them the office itself has been handed to a son, daughter, wife or brother, or is being prepared for one. A handful of states are ruling families by law. In many others the relatives sit beside the leader, over the army, the treasury and the door to his office.",
-    "Party machines, {party} groups, work at a larger scale: thousands of jobs given to members, or budgets shared out for votes. Friends who win the contracts account for {crony}. In {security} cases the group is the officer corps, which owns companies the civilian state cannot audit. The rest are shared-out states, where each sect or clan gets its portion, and circles of classmates and aides."
+    "Family is the oldest way. The posts a leader gives his relatives show what he is afraid of. He gives them the army, because armies remove presidents. He gives them the treasury, because money buys everyone else. He gives them the door to his own office, because whoever keeps it decides who is heard. Where the family can manage it, the office itself is passed to a son or daughter, and the careful ones change the age limit or the constitution beforehand.",
+    "Friends are used differently. A friend is rarely given a ministry. He is given the contracts: the roads, the pipelines, the import licences. His fortune then serves as the leader's reserve, because it can pay for newspapers and campaigns without passing through any budget.",
+    "Parties do the same thing wholesale. A party in power has thousands of posts to fill, and it fills them with members, who then owe the party their living and work for it at election time. Where no single party is strong enough, several share the posts by formula. The same share-out appears above the level of countries: by an unwritten deal the World Bank is led by an American and the International Monetary Fund by a European."
    ],
    "pats": [
     "dynasty",
-    "crown",
+    "payroll",
+    "carveup"
+   ]
+  },
+  {
+   "h": "The forms that are harder to see",
+   "p": [
+    "In some countries the group wears a uniform. The army owns factories, banks and land, publishes no accounts and answers to no civilian auditor. An army with its own income does not need the budget that parliament votes, and so it does not need parliament.",
+    "In a few countries there is no line to cross, because a ruling family and the state are one thing by law. The change in those countries is that power within each family has narrowed to one branch.",
+    "The form that is hardest to see involves no relatives and no payments. A leader brings in the people he went to school with or worked beside, and what they receive is access and the benefit of the doubt. International bodies show this form more than any other."
+   ],
+   "pats": [
     "barracks",
-    "carveup",
+    "crown",
     "circle"
    ]
   },
   {
-   "h": "What it does to the people who live there",
+   "h": "Elections do not prevent it",
    "p": [
-    "The first cost is competence. A minister chosen because he is a nephew, or an engineer hired for his party card, holds a job that someone better was refused. Power cuts, failed banks and unfinished roads on this map trace back to appointments.",
-    "The second is money. Work awarded to a friend without competition costs more, and the difference is paid in taxes and prices. In Tunisia the ruling family's firms took 21 per cent of private-sector profits with 1 per cent of the jobs.",
-    "The third is the law. A group that holds the prosecutor's office or the court does not get prosecuted, and people who complain do. The fourth is quieter: where jobs come through a patron, people learn to seek a patron, and stop expecting anything from the state as of right."
+    "These groups are found in democracies as well as dictatorships. A family or a machine wins elections because it controls what a candidate needs: the party's nomination, the local organisers, the donors and the name. A newcomer has to build all of that, and an heir is handed it.",
+    "It is most common where fewer people are looking. In the Philippines, India, Brazil, Argentina and Mexico, a province or a state can stay with one family for decades while national governments come and go.",
+    "What elections and a free press do provide is a way to find out. Most of what is known about these groups comes from courts, audits and newspapers in the countries concerned. That is why an open country can look worse on this map than a closed one, and why a country with no group marked is not necessarily free of them."
    ],
    "pats": [
-    "payroll",
     "democracy"
    ]
   },
   {
-   "h": "Where it stands today",
+   "h": "What it costs the people who live there",
    "p": [
-    "Several of the largest groups fell in the last few years: in Sri Lanka in 2022, Gabon in 2023, Bangladesh and Syria in 2024, Hungary, Honduras and Serbia in 2026. In most of those places the fortunes were kept and the next government began appointing its own people, sometimes its own relatives, within months.",
-    "Others are being renewed. Sons have taken over in Chad, Turkmenistan and Cambodia since 2021, and are being readied elsewhere. In Russia the children of the ruling circle are moving into ministries. The 'Potential' list under the patterns sets out the handovers that public facts point to next.",
-    "About {open_pc} per cent of the groups here operate entirely in the open, through lawful appointments. About {court_pc} per cent have been before a court, an inquiry or a sanctions authority. The map is meant to let a reader see both kinds side by side and judge them by their effects."
+    "The first cost is competence. A minister chosen because he is a nephew, or an engineer hired for his party card, holds a job that someone better was refused. Power cuts, failed banks and unfinished roads on this map trace back to appointments.",
+    "The second is money. Work awarded to a friend without competition costs more, and the difference is paid in taxes and prices. In Tunisia the ruling family's firms took 21 per cent of private-sector profits while providing 1 per cent of the jobs.",
+    "The third is the law. A group that holds the prosecutor's office or the court is not prosecuted, and people who complain are. The fourth takes longer to show. Where jobs come through a patron, people learn to look for a patron, and they stop expecting anything from the state as a right."
+   ],
+   "pats": []
+  },
+  {
+   "h": "What happens when a group falls",
+   "p": [
+    "Many of the groups here have lost office, through a coup, a crowd, a court or a vote. Three things tend to outlast them. The money mostly stays in the family's hands. The people they appointed stay in the courts, the state companies and the regulators for years. And the habit stays, so that the government that follows often begins placing its own people, sometimes its own relatives, within months.",
+    "Other groups are being renewed. Sons have taken over from fathers in several countries since 2021, and in others the heir is being moved through a series of posts so that he arrives with a record. The list headed Potential, under the patterns, sets out the handovers that public facts point to next.",
+    "A change of government changes who holds the posts. It does not by itself change how posts are handed out, and that is the thing to watch in any new government."
    ],
    "pats": [
     "fallen"
    ]
   }
  ],
- "foot": "Shading: V-Dem v16, values for 2025. Groups: this map's records, each with its source."
+ "foot": ""
 }
