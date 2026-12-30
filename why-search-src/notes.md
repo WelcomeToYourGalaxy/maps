@@ -165,3 +165,9 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Leads that changed on opening the source: Le Pen's conviction was upheld on appeal with the ban cut so she can run in 2027; Callais is decided; FairVote now counts 37 recounts and 3 reversals; Franken margin 225 per FairVote; Milwaukee had 182 sites.
 - Placement calls for Commander: band 4 cases resting on preliminary injunctions (K170 Sanchez, K171 Common Cause Indiana, K176 Yang); K171 New York purge admission is from a news report; K178 Romania annulment read through AP only; K181 Inter-American Court opinion is advisory; K182 Brazil fine moved to band 4; K180 Le Pen appears in bands 1 and 5.
 - Thin: K174 (6 reasons), K178 (7 reasons, 10 pages opened), K171 and K172 have no legality_by_country.
+
+## Round 14 (2026-12-30): situations 183-196, L. Legislatures
+- 112 reasons, 176 cases, 139 unverified leads moved to _meta.json. 196 of 328 built. Page fixes in the same round (open on search bar, title case, example zoom, map buttons top right).
+- Spot-checks that matched the live page: Hawaii senator English plea, Illinois airport tax break ruling (6-1), Tax Practitioners Board ban on the former PwC partner, Kenya house allowance ruling, GAO B-337375.
+- Placement calls for Commander: L183 German heating-law case in band 4 rests on a preliminary order (court did not rule on rights), Kenya Finance Act 2023 in band 5 since the Supreme Court later upheld it; L187 Scott Benton in band 4 on a Commons rules breach, mensalao from a mid-trial report; L188 Sita Soren and Chaytor are immunity rulings; L189 Ley Televisa in band 3; L191 Palestine Action ruling in band 4 though under appeal; L192 Texas HB 2127 in band 3; L194 SEC v. New Jersey in band 5; L195 Chaytor expenses plea is a loose fit; L196 Public Citizen report labelled investigative report.
+- Thin: L187 (9 cases), L184 and L194 (three countries), L196 (9 of 12 cases US national), L195 (four countries).
