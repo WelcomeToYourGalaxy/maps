@@ -138,3 +138,11 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Search tests: the baby formula question now belongs to H126; phrases adjusted on A003, H128 and F103 so older questions still land.
 - Placement calls for Commander: band 4 cases resting on settlements with no admission (H123 Centene, H126 Abbott consent decree and EU Aspen commitments, H128 Juul agreement, H130 both cases, H124 Dannon); H121 Sutter in band 3; H123 FTC insulin consent orders in band 3; H125 Sudan I is a recall not a court finding; H131 Coca-Cola La Ronde and Bauducco rest on advocacy-group reports.
 - Thin: H119 (6 reasons), H121 and H124 (10 cases), H128 and H130 lack cases outside USA/GBR/AUS/CAN.
+
+## Round 11 (2026-12-30): situations 132-149, I. Energy, environment and resources
+- 159 reasons, 246 cases, 197 unverified leads moved to _meta.json. 150 of 328 built.
+- Spot-checks that matched the live page: Rondonia slaughterhouse ruling (AP), Reporter Brasil "Fire Day", Mongabay Indonesia fire fines, DOJ DC Solar sentence, Southern Water 90 million pound fine. Three more checks were refused when the hourly page-open budget ran out.
+- Leads that changed on opening the source: Eni's 2020 green diesel fine was overturned in 2024 and Santos won in 2026 (both now "not proven" examples in I135); REDcycle charges were withdrawn (I146, band 3); Kilmore East settled without admission (I139, band 5).
+- Placement calls for Commander: I136 Redwater ruling in band 4 with nobody fined; I145 merger divestitures in band 4 though the deals went ahead lawfully; I148 band 4 cases (Philip Morris v. Australia, World Duty Free v. Kenya) are not environmental; I149 Thames Water dividend penalty is a weak fit for tap water; I137 Chicago in band 4 on a noncompliance letter; I140 US sanctions in band 4.
+- I148 leans on one UN report read through an automated summary (nine cases); worth a manual check.
+- Thin: I147 (10 cases, USA/DEU/CHN only), I136 one case per reason.
