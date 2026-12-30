@@ -2,7 +2,7 @@
 """Sort the downloads into the map's data.
     python3 -I assemble.py RAW_DIR OFFICIALS_DIR
 RAW_DIR        what tools/fetch_parline.py, tools/fetch_wikidata.py and tools/fetch_wikidata_extra.py wrote
-OFFICIALS_DIR  the officials/ folder of the legislative-map repository (sitting members and their parties)
+OFFICIALS_DIR  the officials/ folder beside this script (sitting members and their parties)
 Writes data/world.json (read by build.py), ../legislative-bodies/<ISO3>.json (one file per country, read by the
 page when a country is opened), ../legislative-bodies/councils.json and ../legislative-bodies/people.json."""
 import json, os, sys, re, glob, math, collections, unicodedata

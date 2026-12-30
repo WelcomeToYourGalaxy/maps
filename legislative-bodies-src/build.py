@@ -34,7 +34,7 @@ KINDS = [
  ('research', 'Libraries, research and budget offices', 'Library, research or budget office', 'check', 'tri', 3, 0.95, 4, 'Staff bodies that give members their own facts and costings, so they do not depend on the government\'s.', 'Serves', 'Head', 1),
  ('ethics', 'Ethics and lobbying offices', 'Ethics or lobbying office', 'check', 'tri', 1, 0.95, 4, 'Offices and committees that police members\' conduct or register lobbyists. Few are on record.', 'Serves', 'Head', 1),
  ('state', 'State, provincial and regional legislatures', 'State, provincial or regional legislature', 'below', 'dot', 3, 1.0, 2, 'The legislature of a state, province, region or canton, built like the national one.', 'Serves', 'Presides', 1),
- ('council', 'Local councils', 'Local council', 'below', 'dot', 7, 0.5, 9, 'The elected bodies of cities, towns, districts and counties. Read from a separate file when this is switched on. Wikidata holds them for some countries and not for others.', 'Serves', '', 0),
+ ('council', 'Local councils', 'Local council', 'below', 'dot', 7, 0.5, 9, 'The elected bodies of cities, towns, districts and counties. Wikidata holds them for some countries and not for others.', 'Serves', '', 1),
 ]
 kinds = [{'k': k[0], 'label': k[1], 'one': k[2], 'tier': k[3], 'shape': k[4], 'ci': k[5], 'size': k[6], 'ord': k[7], 'd': k[8], 'subl': k[9], 'headl': k[10], 'on': k[11]} for k in KINDS]
 KI = {k['k']: i for i, k in enumerate(kinds)}
@@ -118,7 +118,7 @@ STORY = (
  '<h3>How to read it</h3>'
  '<p>Each point is a body. A round point is a legislature, a diamond is a committee, a square is a party group, a triangle is a body that checks the legislature from outside, and a ring is an assembly that sits above countries. Bodies that share a building are fanned out round it. Zoom in on a capital to separate them.</p>'
  '<p>People are not drawn as points. Click a country and its card lists the head of state and government, each house with its presiding officer and clerk, the other officers, the committees and party groups, every sitting member with a party, the checking bodies, and the legislatures below the national level. The search box finds any body or person by name.</p>'
- '<p>Local councils are switched off at the start. There are %s of them and they are read from a separate file when the box is ticked.</p>'
+ '<p>There are %s local councils, drawn as the smallest points. Untick them in the key to see the other bodies more clearly.</p>'
  '<h3>What it holds</h3>'
  '<p>%s bodies and %s named people in %s countries and territories, read on %s. The World summary button at the top gives the count for each kind.</p>'
  '<h3>What it does not hold</h3>'
@@ -146,7 +146,7 @@ ABOUT = (
  '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Local councils</td><td>Wikidata</td><td>%s</td></tr></table>'
  '<h3>How it stays current</h3>'
- '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The members and the officeholders are rebuilt weekly by their own scripts and picked up here.</p>'
+ '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The officeholders are rebuilt weekly by their own script and picked up here. The lists of members are the exception: they were last read in late December 2026 and are not yet refreshed by a script.</p>'
  '<p>Two things are read at the moment a card is opened, not weekly: the head of state and government of a country, and whether Wikidata now records a body as dissolved. Both come straight from Wikidata\'s query service.</p>'
  '<h3>Sources</h3><ul>'
  '<li><a href="https://data.ipu.org/" target="_blank" rel="noopener">IPU Parline</a>, Inter-Parliamentary Union, read through its public interface on ' + BUILT + '. Licence CC BY-NC-SA 4.0. Each parliament reports its own figures to the Union.</li>'

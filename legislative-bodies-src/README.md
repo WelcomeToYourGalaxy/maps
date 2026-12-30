@@ -11,7 +11,7 @@ who heads them. The lists of lawmakers used to sit on the Global Legislative Acc
 - Points: houses of national legislatures, legislatures of territories, committees, party groups and caucuses,
   audit offices, ombudsmen, election commissions, anti-corruption agencies, constitutional and supreme courts,
   libraries and research or budget offices, ethics offices, assemblies above the country, state and provincial
-  legislatures, and (switched off at the start, read from a separate file) local councils.
+  legislatures, and local councils (on at the start, read from a separate file).
 - People, listed in each country's card and found by the search box, not drawn: heads of state and government,
   presiding officers, clerks, deputies, floor leaders, whips, committee officers, and every sitting member with a party.
 - Shading: one house or two, people per seat, seats, staff per seat, standing committees, share of seats with a name.

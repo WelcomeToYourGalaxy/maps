@@ -56,6 +56,12 @@ __SHELL_CSS__
 .big3 b{display:block;font:400 20px/1.1 'Marcellus',Georgia,serif;color:#f0ece4}
 .big3 span{font-size:11.3px;color:var(--mute)}
 #gsum{max-width:320px}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.6px;margin-top:8px;cursor:pointer}
+/* with the On the map box pulled down, the zoom buttons and Whole world move into the corner above its tab */
+@media (min-width:821px){
+  body.legmin .maplibregl-ctrl-bottom-right{right:2px!important;bottom:calc(var(--legH,32px) + 36px)!important}
+  body.legmin #worldBtn{right:52px!important;bottom:calc(var(--legH,32px) + 46px)!important}
+}
 #info table.cov td:nth-child(2),#info table.cov th:nth-child(2){text-align:left;white-space:normal}
 #info table.cov td:first-child{width:38%}
 #info code{font-size:12.5px;color:var(--accent-hi)}
@@ -119,7 +125,7 @@ let P = PAL.satellite, curBase = "satellite";
 const kcol = (ki) => P.p[KINDS[ki].ci % P.p.length];
 
 /* ---------- state ---------- */
-const S = { on: {}, lens: "", sel: null, councils: null, people: null };
+const S = { on: {}, names: true, lens: "", sel: null, councils: null, people: null };
 KINDS.forEach((k) => { S.on[k.k] = k.on !== 0; });
 
 /* ---------- map ---------- */
@@ -144,7 +150,7 @@ function freeFlat() {
   } catch (e) {}
 }
 const BM = CulpritsBasemaps.create("map", { initial: "satellite", projection: "globe", plate: window.PLATE_IMG, center: [12, 30], zoom: 1.4,
-  onApply: (k) => { P = PAL[k] || PAL.night; curBase = k; const u = P.ui, rs = document.documentElement.style; rs.setProperty("--accent", u[0]); rs.setProperty("--accent-hi", u[1]); rs.setProperty("--bg", u[2]); rs.setProperty("--card", P.card); rs.setProperty("--line", P.edge); if (ready) { order(); paint(); buildKey(); buildLegend(); } },
+  onApply: (k) => { P = PAL[k] || PAL.night; curBase = k; const u = P.ui, rs = document.documentElement.style; rs.setProperty("--accent", u[0]); rs.setProperty("--accent-hi", u[1]); rs.setProperty("--bg", u[2]); rs.setProperty("--card", P.card); rs.setProperty("--line", P.edge); if (ready) { order(); if (!S.names) hideNames(); paint(); buildKey(); buildLegend(); } },
   onReady: () => init() });
 map = window.legMap = BM.maplibre;
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
@@ -156,6 +162,10 @@ function wholeWorld() {
 }
 const IDS = [];
 function order() { const st = map.getStyle(); if (!st) return; const mine = new Set(IDS); const first = st.layers.find((l) => !mine.has(l.id) && (l.type === "symbol" || l.id === "labels")); IDS.forEach((id) => { if (map.getLayer(id)) map.moveLayer(id, first ? first.id : undefined); }); }
+
+/* ---------- place names on or off: the basemap's own names, not the names of the bodies ---------- */
+function hideNames() { const st = map.getStyle(); if (!st) return; const mine = new Set(IDS); st.layers.forEach((l) => { if (!mine.has(l.id) && (l.type === "symbol" || l.id === "labels" || l.id.startsWith("outline-places-"))) map.setLayoutProperty(l.id, "visibility", "none"); }); }
+function setNames(on) { S.names = on; if (!on) { hideNames(); return; } ["outline-places-dot", "outline-places-name"].forEach((id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible"); }); BM.set(BM.current()); }
 
 /* ---------- tooltip ---------- */
 const tt = $("#ttip");
@@ -286,7 +296,7 @@ function buildKey() {
   $("#keyBody").innerHTML = h;
   $("#lede2").textContent = num(E.length + D.local) + " bodies and " + num(D.people) + " named people in " + num(Object.keys(C).length) + " countries and territories. Rebuilt from its sources every week, last on " + D.built + ".";
   $("#keyBody").querySelectorAll("input[data-kind]").forEach((b) => b.addEventListener("change", () => { S.on[b.dataset.kind] = b.checked; b.closest(".krow").classList.toggle("off", !b.checked); if (b.dataset.kind === "council" && b.checked) loadCouncils(); paint(); buildLegend(); }));
-  $("#allOn").addEventListener("click", () => { KINDS.forEach((k) => { if (k.k !== "council") S.on[k.k] = true; }); buildKey(); paint(); buildLegend(); });
+  $("#allOn").addEventListener("click", () => { KINDS.forEach((k) => { S.on[k.k] = true; }); loadCouncils(); buildKey(); paint(); buildLegend(); });
   $("#allOff").addEventListener("click", () => { KINDS.forEach((k) => { S.on[k.k] = false; }); buildKey(); paint(); buildLegend(); });
   $("#lensSel").addEventListener("change", (e) => { S.lens = e.target.value; lensNote(); paint(); buildLegend(); });
   const f = $("#find"); f.value = fv; f.addEventListener("input", () => find(f.value)); f.addEventListener("focus", loadPeople); if (fv) find(fv);
@@ -319,7 +329,7 @@ function find(qs) {
   let p = 0; if (S.people) { for (let i = 0; i < S.people.length && p < 60; i++) if (hit(S.pfold[i])) { const x = S.people[i]; h += '<div class="fi" data-p="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">' + esc(x[2]) + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; p++; } }
   else h += '<div class="desc">Loading the list of people…</div>';
   if (S.councils) { let c = 0; for (let i = 0; i < S.councils.length && c < 15; i++) if (hit(fold(S.councils[i][0]))) { const x = S.councils[i]; h += '<div class="fi" data-l="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">Local council' + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; c++; } }
-  if (!n && !m && !p) h += '<div class="desc">Nothing on the map matches. Local councils are searched once their layer is switched on.</div>';
+  if (!n && !m && !p) h += '<div class="desc">Nothing on the map matches.' + (S.councils ? "" : " Local councils are searched once their layer has loaded.") + '</div>';
   else if (m >= 40 || p >= 60) h += '<div class="desc">More matches than are shown. Add a word to narrow it.</div>';
   box.innerHTML = h;
   box.querySelectorAll(".fi").forEach((el) => el.addEventListener("click", () => {
@@ -329,7 +339,7 @@ function find(qs) {
   }));
 }
 
-/* ---------- local councils: a separate file, read when the layer is first switched on ---------- */
+/* ---------- local councils: a separate file, read when the layer is on, as it is at the start ---------- */
 function loadCouncils() {
   if (S.councils || S.councilsP) return;
   S.councilsP = fetch(DIR + "councils.json").then((r) => r.json()).then((rows) => { S.councils = rows;
@@ -524,11 +534,13 @@ function openSummary() {
 /* ---------- the right column and the boxes ---------- */
 function buildTr() {
   $("#trBody").innerHTML = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="basemap" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + '> ' + esc(b[1]) + '</label>').join("") + '</div>' +
+    '<label class="chk"><input type="checkbox" id="names"' + (S.names ? " checked" : "") + '> Place names</label>' +
     '<div class="psec">View</div><div class="seg"><button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button></div>';
   $("#trBody").querySelectorAll("input[name=basemap]").forEach((r) => r.addEventListener("change", () => BM.set(r.value)));
+  $("#names").addEventListener("change", (e) => setNames(e.target.checked));
   $("#trBody").querySelectorAll("[data-proj]").forEach((b) => b.addEventListener("click", () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); $("#trBody").querySelectorAll("[data-proj]").forEach((x) => x.classList.toggle("on", x === b)); }));
 }
-function sizeBoxes() { const rs = document.documentElement.style, lb = $("#legBox"); rs.setProperty("--patH", "0px"); if (lb) rs.setProperty("--legH", lb.getBoundingClientRect().height + "px"); }
+function sizeBoxes() { const rs = document.documentElement.style, lb = $("#legBox"); rs.setProperty("--patH", "0px"); document.body.classList.toggle("legmin", !!lb && lb.classList.contains("min")); if (lb) rs.setProperty("--legH", lb.getBoundingClientRect().height + "px"); }
 
 /* ---------- the sky behind the globe and the flat map ---------- */
 function stars() {
@@ -569,7 +581,7 @@ function init() {
   addEventListener("resize", sizeBoxes);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (info.classList.contains("open")) openInfo(false); else if (story.classList.contains("open")) openStory(false); else deselect(); } });
   if (innerWidth <= 820) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; $("#tr").classList.add("min"); $("#toggleTr").textContent = "Basemap +"; $("#legBox").classList.add("min"); $("#toggleLeg").textContent = "+"; }
-  ready = true; order(); paint(); buildLegend();
+  ready = true; order(); paint(); buildLegend(); if (S.on.council) loadCouncils();
   map.jumpTo({ center: [12, 25], zoom: startZoom(), padding: { left: freeBox().L, right: freeBox().R, top: 0, bottom: 0 } });
 }
 window.legislativeBodies = { openCountry, openEnt, S, E, find };
