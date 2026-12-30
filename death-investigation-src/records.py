@@ -284,6 +284,15 @@ r("wjp85", "67 countries score below half marks on a corruption-free criminal sy
   "The offices that certify deaths are not measured by any corruption index.",
   "World Justice Project, Rule of Law Index 2025, historical data file", WJP)
 
+r("mec68k", "The median American death examination office runs on 68,000 dollars a year", "United States", 35.90, -78.87, 2018, "official",
+  "The Bureau of Justice Statistics census of medical examiner and coroner offices, a survey carried out by RTI International, found that the median annual budget of an office was 68,000 dollars in 2018. An earlier Institute of Medicine workshop reported county systems funded at 0.62 to 5.54 dollars per resident a year and statewide systems at a mean of 1.41 dollars.",
+  "Half of the offices that rule on deaths have less than this to spend in a year.",
+  "RTI International, on the 2018 Census of Medical Examiner and Coroner Offices", RTI_MEC)
+r("idaho_cor", "A coroner's budget smaller than the one for grooming snowmobile trails", "United States", 43.83, -111.79, 2024, "reported",
+  "ProPublica reported that Idaho counties budget for their coroner on an estimate of the autopsies the year will need, that an autopsy in most of the state costs at least 2,300 dollars, and that coroners must choose between forgoing autopsies and exceeding the budget. The Madison County coroner said that in 2019 the county's budget for grooming snowmobile trails was larger than the coroner's, which county budget records confirmed.",
+  "Whether a death is examined depends on what is left in a county budget.",
+  "ProPublica, on Idaho's coroner system", PP_IDAHO)
+
 GLOSS = {
  "autopsy": "An examination of a dead body by a doctor, who opens it and inspects the organs to find the cause of death.",
  "autopsies": "Examinations of dead bodies by a doctor, who opens them and inspects the organs to find the cause of death.",
