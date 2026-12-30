@@ -191,6 +191,11 @@ worldwide and to say so.
   Not written: Tasila Lungu (page shows only her seats), Kim Hyun-chul (page is a disambiguation list),
   TAIF (page not found). Already on the map: Kaczyński, Papandreou, Guebuza, Cilia Flores, Bahrain's prime minister.
 
+## Round 16 (30 December 2026)
+- Second-tier batch nine, `research/c16_tier2.py`: 21 records. Namibia and Bolivia are new countries.
+  Pages not found: 'Kim Hong-gul', 'Preecha Chan-o-cha'. Already on the map: Rafsanjani, Gemayel.
+- Puerto Rico is filed under United States (no separate country key).
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
