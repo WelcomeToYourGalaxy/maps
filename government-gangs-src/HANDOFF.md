@@ -129,10 +129,16 @@ worldwide and to say so.
   (bank), Honduras (family posts), Iraq (party shares), Italy (broadcaster), Jordan, Montenegro,
   Mozambique (hidden loans), Papua New Guinea (wantok).
 
+## Round 7 (30 December 2026)
+- 8 records added in `research/c7_round.py` (201 in 129 countries): Antigua (Bird), Tanzania
+  (president's son-in-law and daughter), the Philippines (Ampatuan, Singson), Brazil (Barbalho in
+  Pará, Magalhães in Bahia), Malaysia (Mahathir's son in Kedah), Lebanon (Hariri).
+- Read but not written because the family tie was not on the page: Mexico's Monreal brothers
+  (Zacatecas) and Moreira brothers (Coahuila), Suriname (the president's wife on state boards).
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
-- Candidates not yet written for want of a checked source: Tanzania (relatives in the November 2025
-  cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
+- Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
   France (grands corps), Hong Kong.
 - More lists for `coverage.json`: country chapters of the Bertelsmann Transformation Index and
   Freedom House 'Nations in Transit', and Wikipedia's national lists of political families.

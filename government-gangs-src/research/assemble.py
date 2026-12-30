@@ -34,7 +34,7 @@ except Exception:
     PREV = set()
 rep = {'miss': [], 'unf': [], 'nopage': []}
 MODS = ['c_africa', 'c_mena', 'c_europe', 'c_asia', 'c_americas', 'c_oceania',
-        'c2_africa', 'c2_mena', 'c2_europe', 'c2_asia', 'c2_americas', 'c2_oceania', 'c2_more', 'c3_round', 'c4_round', 'c5_round']
+        'c2_africa', 'c2_mena', 'c2_europe', 'c2_asia', 'c2_americas', 'c2_oceania', 'c2_more', 'c3_round', 'c4_round', 'c5_round', 'c7_round']
 read = {}
 for mod in MODS:
     for c in importlib.import_module(mod).CASES:
