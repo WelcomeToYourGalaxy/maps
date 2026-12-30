@@ -397,6 +397,7 @@ stats = collections.Counter()
 by_iso = collections.defaultdict(list)
 for i, e in enumerate(E): by_iso[e['iso']].append(e)
 allmembers = 0
+weekly = 0       # members on lists that refresh_members.py brings up to date
 offc = {}
 for iso in sorted(C):
     c = C[iso]
@@ -409,6 +410,7 @@ for iso in sorted(C):
         cnt = collections.Counter()
         for g in o.get('cur', []):
             mem.append({'l': g['l'], 'src': g.get('src', ''), 'm': g['m']}); nmem += len(g['m'])
+            if g.get('src') == 'os': weekly += len(g['m'])
             for m in g['m']:
                 people.append([m[0], iso, g['l']]); cnt[m[1]] += 1
         parties = [[n, cnt.get(i, 0)] for i, n in enumerate(parties)]
@@ -456,7 +458,7 @@ placed = [e for e in E if e['ll']]
 unplaced = [e for e in E if not e['ll']]
 kc = collections.Counter(e['k'] for e in E)
 world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
-         'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL), 'members': allmembers, 'people': len(people),
+         'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL), 'members': allmembers, 'weekly': weekly, 'people': len(people),
          'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),
          'official': OFFICIAL, 'replaced': replaced, 'posts': sum(len(v) for v in POSTS.values()), 'posts_held': sum(1 for v in POSTS.values() for p in v if p[2]), 'locallaw': len(LOCALLAW),
          'left_out': {'nolevel': len(nolevel), 'nocountry': dict(collections.Counter(e['k'] for e in nocountry)), 'dup_national': len(dup_nat)},

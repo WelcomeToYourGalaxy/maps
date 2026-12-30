@@ -33,7 +33,9 @@ who heads them. The lists of lawmakers used to sit on the Global Legislative Acc
 - In the browser, two things are read from Wikidata's query service when a card opens: a country's head of state and
   government, and whether a body is now recorded as dissolved or replaced. IPU Parline cannot be read from a browser
   (it sends no cross-origin header), so it is weekly.
-- Members come from `officials/` in this folder; officeholders from
+- Members come from `officials/` in this folder. `refresh_members.py` first brings the lists that OpenSanctions carries
+  (source `os`, 186 lists) up to date from `../holders/`; lists read from Wikidata, Wikipedia or a parliament's own page
+  (`wd`, `wp`, `wl`, `of`) stay as read in December 2026. Officeholders come from
   `../holders/` and the government charts from `../govtree/`, both rebuilt on Sundays by their own jobs.
 
 ## Pulled from How To Make A Law (how_to_reach_them.html)
@@ -87,7 +89,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Layer | On the map | Measured against | Next step |
 | --- | --- | --- | --- |
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
-| Sitting members | 38,451 | 48,903 seats (79%) | kept in officials/ here |
+| Sitting members | about 39,400 | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
 | Committees | 2,219; complete for 10 parliaments | 4,246 standing committees reported to Parline, about 190 parliaments | one adapter per parliament in `fetch_official.py` |
 | Party groups | 854 | Parline's per-house counts | same adapters |
 | Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |

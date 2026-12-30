@@ -52,19 +52,22 @@ def lens_vals(fn):
         v = fn(c)
         if v is not None: out[iso] = v
     return out
-def seats(c): return sum((ch.get('seats') or 0) for ch in c['ch']) or None
+def sitting(c):     # Parline keeps a dissolved house beside the one that replaced it: count the dissolved one only if nothing else sits
+    return [ch for ch in c['ch'] if not ch.get('suspended')] or c['ch']
+def seats(c): return sum((ch.get('seats') or 0) for ch in sitting(c)) or None
 def houses(c):
     if not c['ch']: return None
     if (c.get('par') or {}).get('suspended') or all(ch.get('suspended') for ch in c['ch']): return 2
-    return 0 if len(c['ch']) == 1 else 1
+    return 0 if len(sitting(c)) == 1 else 1
 def per_seat(c): s = seats(c); return round(c['pop'] / s) if s and c.get('pop') else None
 def staff(c):
-    s = seats(c); st = (c.get('par') or {}).get('staff') or sum((ch.get('staff') or 0) for ch in c['ch'])
+    s = seats(c); st = (c.get('par') or {}).get('staff') or sum((ch.get('staff') or 0) for ch in sitting(c))
     return round(st / s, 1) if s and st else None
 def committees(c):
     v = [ch.get('committees') for ch in c['ch'] if ch.get('committees')]
     return v[0] if v else None
-def named(c): s = seats(c); return min(100, round(100 * c['sum']['mem'] / s)) if s else None
+def shut(c): return bool(c['ch']) and ((c.get('par') or {}).get('suspended') or all(ch.get('suspended') for ch in c['ch']))
+def named(c): s = None if shut(c) else seats(c); return min(100, round(100 * c['sum']['mem'] / s)) if s else None
 LENSES = [
  {'k': 'houses', 'label': 'One house or two', 'short': 'Houses', 'cats': ['One house', 'Two houses', 'Suspended'], 'vals': lens_vals(houses),
   'desc': 'Whether the national legislature has one house or two, from IPU Parline. A second house is another place where a bill can be stopped. "Suspended" means Parline records the parliament as not sitting, usually after a coup.'},
@@ -89,10 +92,11 @@ OFFNAMES = ', '.join(sorted(C[i]['n'] for i in W['official'] if i in C))
 kc = collections.Counter(e[0] for e in E)
 n = lambda k: kc.get(KI[k], 0)
 nch = n('chamber'); cwith = [c for c in C.values() if c['ch']]
-uni = sum(1 for c in cwith if len(c['ch']) == 1); bi = sum(1 for c in cwith if len(c['ch']) == 2)
+uni = sum(1 for c in cwith if houses(c) == 0); bi = sum(1 for c in cwith if houses(c) == 1)
+open_seats = sum(seats(c) or 0 for c in cwith if not shut(c)); named_seats = sum(min(c['sum']['mem'], seats(c) or 0) for c in cwith if not shut(c))
 tot_seats = sum(seats(c) or 0 for c in cwith)
 rep_comm = sum((ch.get('committees') or 0) for c in cwith for ch in c['ch'])
-rep_staff = sum(((c.get('par') or {}).get('staff') or sum((ch.get('staff') or 0) for ch in c['ch'])) for c in cwith)
+rep_staff = sum(((c.get('par') or {}).get('staff') or sum((ch.get('staff') or 0) for ch in sitting(c))) for c in cwith)
 officers = sum(c['sum']['off'] for c in C.values())
 cur_countries = sum(1 for c in C.values() if c['sum']['mem'])
 susp = sum(1 for c in cwith if houses(c) == 2)
@@ -102,7 +106,7 @@ watch_n = sum(n(k) for k in ('audit', 'ombudsman', 'election', 'anticorruption',
 
 SUMMARY = (
  '<div class="bts"><p>A legislature is more than the people who vote in it. Read from the top down, the same parts turn up almost everywhere, and this map draws each one that a public source names.</p>'
- '<p><b>The houses.</b> The Inter-Parliamentary Union lists %s houses in %s countries: %s countries have one house and %s have two. The law provides %s seats between them. %s of those parliaments are recorded as suspended.</p>'
+ '<p><b>The houses.</b> The Inter-Parliamentary Union lists %s houses in %s countries: %s countries have one house sitting and %s have two. The law provides %s seats between them. In %s more countries the parliament is recorded as suspended.</p>'
  '<p><b>The people who run a house.</b> Each house has a presiding officer, who decides who speaks and what is voted on, and a clerk or secretary general, who runs the staff. Under them come deputy speakers, floor leaders, whips and committee chairs. %s of these officers are named here. The houses report %s permanent staff between them.</p>'
  '<p><b>Committees and party groups.</b> The houses report %s standing committees. This map can name %s committees and %s party groups and caucuses, because only some parliaments have theirs written into an open source.</p>'
  '<p><b>The members.</b> %s sitting members are named, in %s countries and territories. They are listed inside each country, not drawn as points, because no source gives a location for most of them.</p>'
@@ -146,7 +150,7 @@ ABOUT = (
  '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Local councils</td><td>Wikidata</td><td>%s</td></tr></table>'
  '<h3>How it stays current</h3>'
- '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The officeholders are rebuilt weekly by their own script and picked up here. The lists of members are the exception: they were last read in late December 2026 and are not yet refreshed by a script.</p>'
+ '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The officeholders are rebuilt weekly by their own script and picked up here. So are %s of the %s members, whose lists come from the same source. The other members are on lists read once, in December 2026, from Wikidata, Wikipedia or a parliament\'s own site, and those are not yet read again by a script.</p>'
  '<p>Two things are read at the moment a card is opened, not weekly: the head of state and government of a country, and whether Wikidata now records a body as dissolved. Both come straight from Wikidata\'s query service.</p>'
  '<h3>Sources</h3><ul>'
  '<li><a href="https://data.ipu.org/" target="_blank" rel="noopener">IPU Parline</a>, Inter-Parliamentary Union, read through its public interface on ' + BUILT + '. Licence CC BY-NC-SA 4.0. Each parliament reports its own figures to the Union.</li>'
@@ -165,17 +169,18 @@ ABOUT = (
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
  '<li><b>Officers below the presiding officer are thin.</b> Apart from the presiding officers and clerks that Parline gives for every house, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full.</li>'
  '<li><b>Names from Parline have lost their accents and capitals.</b> Parline publishes an officer\'s name only inside a web address, so "McDonald" arrives as "Mcdonald".</li>'
- '<li><b>Members are matched by spelling.</b> A sitting list exists for %s countries and territories. Lists can be out of date or incomplete.</li>'
+ '<li><b>Members are matched by spelling.</b> A sitting list exists for %s countries and territories. Lists can be out of date or incomplete. They name %s of the %s seats in the parliaments that are sitting. A house that Parline records as dissolved or replaced is not counted among the seats.</li>'
  '<li><b>The checking bodies were not read one by one.</b> They are what Wikidata classes or names as such. A few items may be regional offices or bodies with a narrower job than the heading suggests. The link on each card shows the record.</li>'
  '<li><b>Left out.</b> %s legislatures in Wikidata with nothing recording whether they are national, regional or local; %s committees and %s party groups with no country recorded; items with no name in English, French, Spanish, German, Portuguese, Russian, Arabic, Chinese or Japanese; and %s bodies with no location, which are listed in their country\'s card without a point.</li></ul>'
  '<p class="mute">Built %s.</p>'
 ) % (num(nch), num(n('committee')), OFFNAMES, num(n('group')), num(W['members']), num(officers), num(n('service')), num(W['posts']), num(W['locallaw']), num(watch_n), num(n('intl')), num(n('natwd') + n('state')), num(W['local']),
+     num(W['weekly']), num(W['members']),
      num(sum(1 for e in W['E'] if e['k'] == 'chamber' and e['how'] != 'capital')), num(nch), num(sum(1 for e in W['E'] if e['k'] == 'chamber' and e['how'] == 'capital')),
      OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
-     num(local_top[0][1] + local_top[1][1]), num(W['local']), C[local_top[0][0]]['n'] + ' and ' + C[local_top[1][0]]['n'], num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries),
+     num(local_top[0][1] + local_top[1][1]), num(W['local']), C[local_top[0][0]]['n'] + ' and ' + C[local_top[1][0]]['n'], num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
 
-DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in c['ch']]} for iso, c in C.items()},
+DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in sitting(c)]} for iso, c in C.items()},
         'lenses': LENSES, 'local': W['local'], 'members': W['members'], 'officers': officers, 'people': W['people'], 'built': BUILT, 'summary': SUMMARY}
 
 tpl = open(os.path.join(HERE, 'app_template.html')).read()
@@ -187,4 +192,5 @@ out = tpl.replace('__SHELL_CSS__', css).replace('"__PLATE__"', '"data:image/webp
 out = out.replace('__BASEMAPS__', bm).replace('__ABOUT__', json.dumps(ABOUT).replace('</', '<\\/')).replace('__STORY__', json.dumps(STORY).replace('</', '<\\/'))
 assert '__' not in re.sub(r'__proto__|__esModule', '', out[:out.index('<script src=')]), 'placeholder left in the head'
 open(os.path.join(HERE, '..', 'legislative_bodies.html'), 'w').write(out)
+print('named', named_seats, 'of', open_seats, 'seats in sitting parliaments')
 print('legislative_bodies.html', round(len(out.encode()) / 1e6, 2), 'MB;', len(E), 'bodies drawn or listed;', officers, 'officers;', W['members'], 'members')
