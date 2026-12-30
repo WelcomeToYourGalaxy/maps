@@ -111,6 +111,13 @@ worldwide and to say so.
   cabinet post was not on a page that could be read), Kosovo 'Pronto', Croatia, the African
   Development Bank complaint (not on the president's page).
 
+## Round 5 (30 December 2026)
+- 11 records added in `research/c5_round.py` (193 in 127 countries), all regional or family groups:
+  Greece (Mitsotakis), Kenya (Kenyatta), Colombia (Char), Argentina (Kirchners in Santa Cruz), Nigeria
+  (Saraki in Kwara), St Vincent (Gonsalves), and five Indian states (Punjab, Telangana, Karnataka,
+  Jammu and Kashmir, Maharashtra).
+- Not found on a readable page: Antigua's Bird family (three prime ministers), which belongs here.
+
 ## Still to do
 - Check the 38 `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Tanzania (relatives in the November 2025
