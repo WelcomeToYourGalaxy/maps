@@ -167,6 +167,13 @@ worldwide and to say so.
   Nabih Berri, Jyotiraditya Scindia, Min Aung Hlaing's children.
 - Nóos record: the start year 2004 is not on the page read; check it.
 
+## Round 12 (30 December 2026)
+- Second-tier batch five, `research/c12_tier2.py`: 14 records.
+  Read and not written: Simón Gaviria (page gave no party post), Daley family (the Chicago record covers it),
+  Tarique Rahman, Mutharika, Jugnauth, Gayoom, Sirleaf, Michel (first-tier records already cover them).
+  Pages not found: 'Papandreou family', 'Caso Caval'.
+- The first-tier Bangladesh record should be checked against Tarique Rahman becoming prime minister on 17 February 2026.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
