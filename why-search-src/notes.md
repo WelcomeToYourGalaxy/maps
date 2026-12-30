@@ -158,3 +158,10 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Settlements, consent orders and undertakings with no admission and no finding: 77 cases moved out of band 4 into band 5 twins of their reason, labelled "(alleged)". Kept in band 4: pleas, convictions, deferred prosecution agreements, court or regulator findings (e.g. ComEd, Airbus, Tronox, Baltimore police findings, CMA hydrocortisone).
 - Crime topics: reasons describing illegal conduct sit in band 4. Applied to J167. E076 and H130 now have no band 4 reason.
 - The rule is appended to research_brief.md for later rounds.
+
+## Round 13 (2026-12-30): situations 169-182, K. Elections and parties
+- 113 reasons, 195 cases, 154 unverified leads moved to _meta.json. 182 of 328 built.
+- Spot-checks that matched the live page: Le Pen appeal ruling (July 2026), Louisiana v. Callais (6-3, 2026), Senegal Constitutional Council (15 Feb 2024), Artiles ghost candidate sentence, Brazil TSE fine on the Liberal Party, Nigeria Supreme Court on Zamfara.
+- Leads that changed on opening the source: Le Pen's conviction was upheld on appeal with the ban cut so she can run in 2027; Callais is decided; FairVote now counts 37 recounts and 3 reversals; Franken margin 225 per FairVote; Milwaukee had 182 sites.
+- Placement calls for Commander: band 4 cases resting on preliminary injunctions (K170 Sanchez, K171 Common Cause Indiana, K176 Yang); K171 New York purge admission is from a news report; K178 Romania annulment read through AP only; K181 Inter-American Court opinion is advisory; K182 Brazil fine moved to band 4; K180 Le Pen appears in bands 1 and 5.
+- Thin: K174 (6 reasons), K178 (7 reasons, 10 pages opened), K171 and K172 have no legality_by_country.
