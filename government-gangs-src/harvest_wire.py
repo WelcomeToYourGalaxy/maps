@@ -55,6 +55,9 @@ EDITIONS = [
     ('ar', 'ar', 'EG', 'EG:ar', 'Egypt'), ('ar', 'ar', 'LB', 'LB:ar', 'Lebanon'), ('ar', 'ar', 'SA', 'SA:ar', 'Saudi Arabia'),
     ('id', 'id', 'ID', 'ID:id', 'Indonesia'), ('tr', 'tr', 'TR', 'TR:tr', 'Turkiye'), ('ja', 'ja', 'JP', 'JP:ja', 'Japan'),
 ]
+# An edition's own country is a safe default only where the language belongs to one country:
+# the English, Spanish, French and Arabic editions carry each other's stories.
+ONE_COUNTRY = {'id', 'tr', 'ja', 'it'}
 TIE = re.compile(r"nepotis|cronyis|\bcron(?:y|ies)\b|patronage|clientelis|jobs for (?:the boys|mates)|dynast|family rule|godfather|cadre deployment|"
                  r"\b(?:son|daughter|brother|sister|father|mother)-in-law\b|\bappoint\w* (?:his|her|own)? ?(?:son|daughter|brother|sister|wife|husband|nephew|niece|cousin)\b|"
                  r"amiguismo|enchufismo|clientelismo|apadrinhamento|cabide de emprego|népotisme|clientélisme|copinage|favoritisme|"
@@ -122,7 +125,7 @@ def main():
             continue
         t = e.get('published_parsed') or e.get('updated_parsed')
         date = datetime(*t[:6], tzinfo=timezone.utc) if t else now
-        country = next((b for rx, b in pats if rx.search(title)), None) or next((b for rx, b in pats if rx.search(snippet)), None) or home
+        country = next((b for rx, b in pats if rx.search(title)), None) or next((b for rx, b in pats if rx.search(snippet)), None) or (home if lang in ONE_COUNTRY else '')
         new.append({'title': title, 'link': e['link'], 'date': date.strftime('%Y-%m-%dT%H:%M:%SZ'), 'source': src, 'iso': iso.get(country, ''),
                     'country': country, 'lang': lang, 'snippet': snippet, 'v': 2})
     try:
