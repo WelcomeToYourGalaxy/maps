@@ -27,8 +27,8 @@ source.
     python3 build.py           # writes ../government_gangs.html
 
 `make_template.py` derives `app_template.html` from the Infiltration Map's shell by exact
-replacements, and stops if any one of them no longer matches. `basemaps.js` and `plate.webp`
-are read from `../secret-society-src`, so there is one copy of each. Design changes made to the
+replacements, and stops if any one of them no longer matches. `basemaps.js`
+is read from `../secret-society-src`, so there is one copy; the Atlas plate is this map's own. Design changes made to the
 Infiltration Map's shell therefore carry over here on the next `make_template.py` run.
 
 ## Data (data/)
@@ -88,12 +88,25 @@ worldwide and to say so.
   other wires. The gate could not be run against live feeds from the build machine.
 - `data/bts.json` now has an account for every country with a group.
 
+## Round 3 (30 December 2026)
+- 14 records added in `research/c3_round.py` (171 in 117 countries), each read against its source.
+- International level: records with `bk="intl"` are drawn at the seat of the body (Washington,
+  Brussels, Strasbourg, London, Copenhagen). The 'International level' button sits under the global
+  summary; its text and the body names for the chips are in `data/intl.json`. The button's card can
+  filter the map to those groups alone.
+- The Atlas plate is now this map's own: `make_plate.py` repaints the cartouche of the Infiltration
+  Map's plate and letters it 'Government Gangs', writing `plate.webp` here, which `build.py` reads.
+  Re-run it if the Infiltration Map's plate changes.
+- The 'On the map' box narrows to its heading when minimised (`#legBox.min`).
+- International candidates looked for and not confirmed from a source that could be read: the African
+  Development Bank president's 2020 whistleblower complaint, the African Union Commission staff memo
+  of 2018 on appointments, the custom that gives each permanent member of the Security Council a
+  UN under-secretary post, FIFA and the Olympic movement, Interpol's presidency.
+
 ## Still to do
 - Check the 38 `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Tanzania (relatives in the November 2025
-  cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Afghanistan
-  (the Taliban's Kandahar and Haqqani circles), Jamaica (garrison constituencies), Dominican
-  Republic, Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Iran's officials'
+  cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Iran's officials'
   children, Eritrea's party companies, Burundi, Spain (the prime minister's brother's trial),
   France (grands corps), Hong Kong, the US Schedule F reclassification as a record, not a forecast.
 - More lists for `coverage.json`: country chapters of the Bertelsmann Transformation Index and

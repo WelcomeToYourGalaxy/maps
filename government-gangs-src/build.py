@@ -255,10 +255,10 @@ def main():
             'casebuckets': CASE_BUCKETS, 'groups': [], 'routes': routes, 'patterns': pats, 'bts': bts, 'orgnames': {e['k']: e['n'] for e in ent}, 'orgtypes': {e['k']: e['s'] for e in ent},
             'field': load('field_estimate.json', {}), 'coverage': build_coverage(case_out), 'inf': INF, 'tgt': [], 'rel': REL, 'lik': LIK, 'intl': INTL, 'widel': WIDEL,
             'meta': {'dcap': 6.0, 'n_cases': len(case_out)}, 'backers': [], 'hyp': hyp_out, 'iso': iso, 'lists': [],
-            'gsum': global_summary(case_out, rows, pats), 'gloss': load('glossary.json', {})}
+            'gsum': global_summary(case_out, rows, pats), 'intlnote': dict(load('intl.json', {}), d=para(load('intl.json', {}).get('d', ''))), 'gloss': load('glossary.json', {})}
     import about, story
     html = open(os.path.join(HERE, 'app_template.html')).read()
-    plate = base64.b64encode(open(os.path.join(SHARED, 'plate.webp'), 'rb').read()).decode()
+    plate = base64.b64encode(open(os.path.join(HERE, 'plate.webp'), 'rb').read()).decode()
     html = html.replace('"__PLATE__"', '"data:image/webp;base64,' + plate + '"')
     html = html.replace('__BASEMAPS__', open(os.path.join(SHARED, 'basemaps.js')).read())
     html = html.replace('__STORY__', json.dumps(story.story(data), ensure_ascii=False))

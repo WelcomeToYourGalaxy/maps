@@ -33,7 +33,32 @@ sub('<p class="lede">Who has infiltrated governments, international bodies and c
 sub('<span>How outside interests get inside the world\'s institutions</span>', '<span>How governments come to be held by groups of relatives, friends and party men</span>')
 sub('<span class="psec">Patterns behind the scenes</span>', '<span class="psec">Patterns behind the scenes</span>')
 # ---- no live wire on this map
-sub('</style>\n</head>', '.kv .ns{color:var(--mute)}\n</style>\n</head>')
+sub('</style>\n</head>', '.kv .ns{color:var(--mute)}\n'
+    '#legBox.min{width:auto;padding:6px 10px}#legBox.min .bh{margin-bottom:0;gap:10px}\n'
+    '#intlBtn{left:50%;transform:translateX(-50%);z-index:819;padding:4px 12px 5px;cursor:pointer;text-align:center;white-space:nowrap;font:400 10.5px/1.3 \'Marcellus\',Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-hi)}\n'
+    '#intlBtn:hover{border-color:var(--accent-hi)}#intlBtn .n{color:var(--mute);letter-spacing:0;margin-left:6px}body.detopen #intlBtn{opacity:.55}\n'
+    '@media (max-width:820px){#intlBtn{z-index:959}}\n'
+    '.ibtn{display:inline-block;cursor:pointer;font:inherit;font-size:12.5px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:4px 10px;margin:8px 6px 4px 0}.ibtn:hover{border-color:var(--accent-hi)}\n'
+    '</style>\n</head>')
+# international level: a second button under the global summary
+sub('<div id="legBox" class="card">', '<div id="intlBtn" class="card" role="button" tabindex="0" title="Groups inside international bodies, drawn at each body\'s seat">International level</div>\n<div id="legBox" class="card">')
+sub('$("#storyBtn").addEventListener("click", () => openStory(true));', r"""const INTLG = CASES.filter((c) => c.bk === "intl");
+function intlBox() {
+  const g = D.intlnote || {}; const on = BUCKETS.every((b) => (S.f.bk[b[0]] !== false) === (b[0] === "intl"));
+  let h = '<div class="hp-k">International level</div><h3>' + esc(g.title || "The international level") + '</h3><div class="hp-sub">' + INTLG.length + ' groups inside bodies that sit above any one country</div>' + (g.d || "");
+  h += '<div><button class="ibtn" id="intlOnly" type="button">' + (on ? "Show every level again" : "Show only these on the map") + '</button></div>';
+  h += '<div class="hp-h">Where each one is drawn — ' + INTLG.length + '</div><div class="chips">' + INTLG.map((c) => '<span data-casei="' + c.i + '" title="' + esc(c.n) + '">' + esc((((g.bodies || []).find((x) => c.n.indexOf(x[0]) === 0) || [])[1] || c.c) + (c.city ? " · " + c.city : "")) + '</span>').join("") + '</div>';
+  h += '<div class="hp-h">The groups</div>' + INTLG.slice().sort((a, b) => b.y - a.y).map(recCase).join("");
+  show(h, ["g", 1]);
+  $("#intlOnly").addEventListener("click", () => { BUCKETS.forEach((b) => { S.f.bk[b[0]] = on ? true : b[0] === "intl"; }); refilter(); if (!on) map.flyTo({ center: [-25, 47], zoom: Math.min(map.getZoom(), 2.4), padding: pad(), duration: 900 }); intlBox(); });
+}
+(function () { const b = $("#intlBtn"); if (!b) return; if (!INTLG.length) { b.remove(); return; }
+  b.insertAdjacentHTML("beforeend", '<span class="n">' + INTLG.length + '</span>');
+  const place = () => { const gs = $("#gsum"); if (!gs) { b.style.top = "12px"; return; } const r = gs.getBoundingClientRect();
+    if (r.top > innerHeight / 2) { b.style.top = "auto"; b.style.bottom = (innerHeight - r.top + 6) + "px"; } else { b.style.bottom = "auto"; b.style.top = (r.bottom + 6) + "px"; } };
+  place(); addEventListener("resize", place); setTimeout(place, 600);
+  b.addEventListener("click", intlBox); b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); intlBox(); } }); })();
+$("#storyBtn").addEventListener("click", () => openStory(true));""")
 sub('for (const u of ["infiltration_wire.json", "https://welcometoyourgalaxy.github.io/maps/infiltration_wire.json"]) {', 'for (const u of ["government_gangs_wire.json", "https://welcometoyourgalaxy.github.io/maps/government_gangs_wire.json"]) {')
 sub("Headlines from Google News in eleven languages, collected every six hours and kept only when they name a tracked organisation, a public office and an act tying the two. They are leads, not findings: nothing here enters the scores or cases.",
     "Headlines from Google News in eleven languages, collected every six hours and kept only when they carry a word for the subject, such as nepotism, cronyism, patronage or dynasty, together with a public office. They are leads, not findings: nothing here enters the scores or the records.")
