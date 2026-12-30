@@ -201,6 +201,20 @@ worldwide and to say so.
   Not written: Jeff Radebe and Beppe Fenech Adami (pages too thin). Page not found: 'Jimmy Akena'.
   Already on the map: Haughey, Fukuda, Bobby Nasution, Dushyant Singh, Frangieh, Arévalo, Maia.
 
+## Audit of 30 December 2026 (after round 17)
+- The owner said many groups were incidental and that the map should hold the big nests. They also said
+  many 'Put simply' lines lacked a so-what.
+- `research/audit.py` now holds both fixes. `DROP` lists 71 titles left off the map (single appointments,
+  one-off contracts, a seat or office inherited once with nothing else attached). `INSIDE` holds 50 rewritten
+  'Put simply' lines. `assemble.py` applies both, so the source modules are unchanged and a dropped group can
+  be restored by deleting its title from `DROP`.
+- Bar for new groups from now on: a family, circle or party that holds several posts at once, or controls an
+  institution, a region or a sector, or kept power through a conviction or a term limit. A lone inherited seat
+  or a single favour is not enough.
+- Every 'Put simply' line must say what the arrangement let the group do or what it cost the public. A line
+  that only restates the title is not acceptable.
+- Country accounts for Uruguay, Costa Rica, Namibia, Bolivia and Cyprus were removed with their only groups.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),

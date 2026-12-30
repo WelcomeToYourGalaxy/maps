@@ -36,8 +36,14 @@ rep = {'miss': [], 'unf': [], 'nopage': []}
 MODS = ['c_africa', 'c_mena', 'c_europe', 'c_asia', 'c_americas', 'c_oceania',
         'c2_africa', 'c2_mena', 'c2_europe', 'c2_asia', 'c2_americas', 'c2_oceania', 'c2_more', 'c3_round', 'c4_round', 'c5_round', 'c7_round', 'c8_tier2', 'c9_tier2', 'c10_tier2', 'c11_tier2', 'c12_tier2', 'c13_tier2', 'c14_tier2', 'c15_tier2', 'c16_tier2', 'c17_tier2']
 read = {}
+import audit
+_drop = set(audit.DROP)
 for mod in MODS:
     for c in importlib.import_module(mod).CASES:
+        if c['n'] in _drop:
+            continue
+        if c['n'] in audit.INSIDE:
+            c = dict(c, inside=audit.INSIDE[c['n']])
         if c.get('vr'):
             read[c['n']] = c['vr']; status[c['n']] = True
             x = {k: v for k, v in c.items() if k not in ('v', 'v2', 'page', 'vr')}
