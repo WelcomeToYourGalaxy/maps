@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Sort the downloads into the map's data.
+    python3 -I assemble.py RAW_DIR OFFICIALS_DIR
+RAW_DIR        what tools/fetch_parline.py, tools/fetch_wikidata.py and tools/fetch_wikidata_extra.py wrote
+OFFICIALS_DIR  the officials/ folder of the legislative-map repository (sitting members and their parties)
+Writes data/world.json (read by build.py), ../legislative-bodies/<ISO3>.json (one file per country, read by the
+page when a country is opened), ../legislative-bodies/councils.json and ../legislative-bodies/people.json."""
+import json, os, sys, re, glob, math, collections, unicodedata
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW, OFFDIR = sys.argv[1], sys.argv[2]
+OUTDIR = os.path.join(HERE, '..', 'legislative-bodies')
+os.makedirs(OUTDIR, exist_ok=True)
+J = lambda p: json.load(open(p))
+ISO = J(os.path.join(HERE, 'data', 'iso.json'))
+FIX3 = {'XKS': 'XKX'}
+OFFNAME = {'XKX': 'XKS'}
+ISO2 = {k: FIX3.get(v, v) for k, v in ISO['iso2'].items()}
+QISO = {k: FIX3.get(v, v) for k, v in ISO['q'].items()}
+def pt(w):
+    m = re.match(r'Point\(([-\d.eE]+) ([-\d.eE]+)\)', w or '')
+    return [round(float(m.group(2)), 4), round(float(m.group(1)), 4)] if m else None
+def norm(s):
+    s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+def islabel(s): return bool(s) and not re.fullmatch(r'Q\d+', s)
+
+# ---------------- countries ----------------
+C = {}
+for r in J(RAW + '/wd_countries.json'):
+    iso = FIX3.get(r['iso'], r['iso'])
+    c = C.setdefault(iso, {'q': r['c'], 'n': r.get('cLabel', iso), 'cap': '', 'll': None, 'hos': set(), 'hog': set(), 'hosoff': set(), 'hogoff': set(), 'leg': set(), 'pop': 0})
+    if r.get('capll') and not c['ll']: c['ll'] = pt(r['capll']); c['cap'] = r.get('capLabel', '')
+    for k in ('hos', 'hog', 'hosoff', 'hogoff'):
+        if islabel(r.get(k + 'Label')): c[k].add(r[k + 'Label'])
+    if r.get('leg'): c['leg'].add(r['leg'])
+    try: c['pop'] = max(c['pop'], int(float(r.get('pop', 0))))
+    except Exception: pass
+NAMEFIX = {"People's Republic of China": 'China', 'Kingdom of the Netherlands': 'Netherlands', 'Kingdom of Denmark': 'Denmark', 'United States of America': 'United States', 'The Gambia': 'Gambia', 'The Bahamas': 'Bahamas', 'State of Palestine': 'Palestine', 'Federated States of Micronesia': 'Micronesia', 'Democratic Republic of the Congo': 'DR Congo', 'Republic of the Congo': 'Congo', 'Republic of Ireland': 'Ireland'}
+for c in C.values(): c['n'] = NAMEFIX.get(c['n'], c['n'])
+
+# ---------------- places a body names ----------------
+PL = {}
+for r in J(RAW + '/wd_places.json'):
+    p = PL.setdefault(r['x'], {'n': r.get('xLabel', ''), 'll': None, 'iso': '', 'ciso': '', 'sub': '', 'capll': None})
+    p['ll'] = p['ll'] or pt(r.get('ll')); p['capll'] = p['capll'] or pt(r.get('capll')) or pt(r.get('hqll'))
+    if r.get('iso'): p['iso'] = FIX3.get(r['iso'], r['iso'])
+    if r.get('ciso') and not p['ciso']: p['ciso'] = FIX3.get(r['ciso'], r['ciso'])
+    if r.get('sub'): p['sub'] = r['sub']
+
+EXC = J(RAW + '/wd_classes_excluded.json')
+BADCLS = set(EXC['term']) | set(EXC['former']) | set(EXC['hist']) | set(EXC['election']) | set(EXC['event'])
+BADNAME = re.compile(r'(?i)\b(legislative term|\d+(st|nd|rd|th) (parliament|congress|legislature|dail|knesset|bundestag|session|assembly|national assembly)|legislature of the|convocation|weimar|kingdom of (castile|aragon|valencia|england)|\(\d{4}[–-]\d{2,4}\)|\d{4}[–-]\d{4})\b')
+
+def load(kind, search=False):
+    f = RAW + ('/wd_search_%s.json' if search else '/wd_%s.json') % kind
+    if not os.path.exists(f): return {}
+    B = {}
+    for r in J(f):
+        if search and r.get('gone'): continue
+        b = B.setdefault(r['x'], {'q': r['x'], 'n': '', 'local': '', 'iso': set(), 'll': None, 'hq': None, 'web': '', 'part': {}, 'jur': {}, 'adm': {}, 'chair': set(), 'seats': None, 'cls': set(), 'clsn': set(), 'inc': '', 'desc': r.get('xDescription', '')})
+        if islabel(r.get('xLabel')): b['n'] = r['xLabel']
+        if r.get('any'): b['local'] = r['any']
+        if r.get('iso'): b['iso'].add(FIX3.get(r['iso'], r['iso']))
+        b['ll'] = b['ll'] or pt(r.get('ll')); b['hq'] = b['hq'] or pt(r.get('hqll'))
+        if r.get('web') and not b['web']: b['web'] = r['web']
+        for k in ('part', 'jur', 'adm'):
+            if r.get(k, '').startswith('Q'): b[k][r[k]] = r.get(k + 'Label', '') if islabel(r.get(k + 'Label')) else ''
+        if islabel(r.get('chairLabel')): b['chair'].add(r['chairLabel'])
+        if r.get('seats'):
+            try: b['seats'] = int(float(r['seats']))
+            except Exception: pass
+        if r.get('cls'): b['cls'].add(r['cls'])
+        if islabel(r.get('clsLabel')): b['clsn'].add(r['clsLabel'])
+        if r.get('inc'): b['inc'] = r['inc'][:4]
+    return {x: b for x, b in B.items() if b['n'] and not (b['cls'] & BADCLS) and not BADNAME.search(b['n'])}
+
+def country_of(b, ALL):
+    """ISO3 of a body: its own country, else the country of what it is part of or has jurisdiction over."""
+    for x in b['jur']:
+        p = PL.get(x)
+        if p and p['iso'] in C: return p['iso']
+    if b['iso']: return sorted(b['iso'])[0] if len(b['iso']) == 1 else sorted(b['iso'], key=lambda i: (i not in C, i))[0]
+    for k in ('jur', 'adm', 'part'):
+        for x in b[k]:
+            p = PL.get(x)
+            if p and (p['iso'] or p['ciso']): return p['iso'] or p['ciso']
+            if x in ALL and ALL[x]['iso']: return sorted(ALL[x]['iso'])[0]
+    return ''
+def where(b, iso, ALL, national=False):
+    """[lat, lng] of a body and how it was placed."""
+    if b['ll']: return b['ll'], 'own'
+    if b['hq']: return b['hq'], 'seat'
+    for x in b['part']:
+        o = ALL.get(x)
+        if o and (o['ll'] or o['hq']): return o['ll'] or o['hq'], 'parent'
+    for k in ('jur', 'adm'):
+        for x in b[k]:
+            p = PL.get(x)
+            if p and p['iso'] and C.get(p['iso'], {}).get('ll'): return C[p['iso']]['ll'], 'capital'
+            if p and (p['capll'] or p['ll']): return p['capll'] or p['ll'], 'place'
+    if national and C.get(iso, {}).get('ll'): return C[iso]['ll'], 'capital'
+    return None, ''
+
+W = {k: load(k) for k in ['legislature', 'committee', 'group', 'intl', 'audit', 'ombudsman', 'election', 'anticorruption', 'concourt', 'supcourt', 'library', 'council']}
+S = {k: load(k, True) for k in ['audit', 'budget', 'ombudsman', 'ethics']}
+ALL = {}
+for d in list(W.values()) + list(S.values()): 
+    for x, b in d.items(): ALL.setdefault(x, b)
+
+E = []          # every body on the map
+seen = set()
+def add(kind, b, iso, ll, how, sub='', head='', extra=None):
+    if b['q'] in seen: return
+    if ', ' in head: head = ''      # several names with no end date: a list of past holders, not a head
+    seen.add(b['q'])
+    e = {'k': kind, 'n': b['n'], 'iso': iso, 'll': ll, 'how': how, 'sub': sub, 'head': head, 'seats': b['seats'], 'web': b['web'], 'q': b['q'], 'local': b['local'] if b['local'] != b['n'] else '', 'inc': b['inc']}
+    if extra: e.update(extra)
+    E.append(e)
+def jurname(b): 
+    for k in ('jur', 'adm'):
+        for x, n in b[k].items():
+            if n: return n
+    return ''
+def partname(b):
+    for x, n in b['part'].items():
+        if n: return n
+    return ''
+
+# ---------------- above the country ----------------
+INTL_NAME = re.compile(r'(?i)(parliament|parliamentary assembly|inter-?parliamentary|interparliamentary|assembly)')
+for x, b in W['intl'].items():
+    ll, how = where(b, '', ALL)
+    add('intl', b, country_of(b, ALL), ll, how, head=', '.join(sorted(b['chair'])))
+for x, b in W['legislature'].items():
+    if any(re.search(r'(?i)international parliament', c) for c in b['clsn']):
+        ll, how = where(b, '', ALL); add('intl', b, country_of(b, ALL), ll, how, head=', '.join(sorted(b['chair'])))
+
+# ---------------- legislatures: national, state or provincial, local ----------------
+NATQ = set()
+for iso, c in C.items(): NATQ |= c['leg']
+SUBCLS = re.compile(r'(?i)(u\.s\. state|mexican state|brazilian states|landtag|cantonal|regional parliament|provincial|province|voivodeship|oblast|constituent state|state legislative|states-provincial|regional council|autonomous|legislature of a|prefectural|departmental council|federal subject|regional people)')
+LOCCLS = re.compile(r"(?i)(municipal|city|town|raion|district council|local|sangguniang|board of supervisors|mayor|regency|village|rural|settlement|urban|community council|ayuntamiento|county|borough|commune)")
+nat_wd = collections.defaultdict(list)     # iso -> Wikidata items that are a national legislature or one of its houses
+subn, local, nolevel = [], [], []
+LOCNAME = re.compile(r'(?i)\b(borough|city council|town council|district council|county council|municipal|municipality|parish council|village|rural district|community council|city duma|commune|regency|city)\b|^council of .* council$')
+SUBNAME = re.compile(r'(?i)\b(state|region|regional|province|provincial|oblast|prefectur\w*|canton\w*|autonomous|territory|territorial|departmental)\b')
+for x, b in W['legislature'].items():
+    if x in seen: continue
+    iso = country_of(b, ALL)
+    if not iso or iso not in C: continue
+    jur = [PL[j] for j in b['jur'] if j in PL]
+    is_nat = x in NATQ or any(p in NATQ for p in b['part']) or any(p['iso'] for p in jur)
+    cl = ' | '.join(sorted(b['clsn']))
+    adm = [PL[j] for j in b['adm'] if j in PL]
+    if x in NATQ or any(p in NATQ for p in b['part']) or (is_nat and not any(p['sub'] for p in jur)): nat_wd[iso].append(b); continue
+    if LOCNAME.search(b['n']) or (LOCCLS.search(cl) and not SUBCLS.search(cl)): local.append((b, iso)); continue
+    if any(p['sub'] for p in jur) or SUBCLS.search(cl) or SUBNAME.search(b['n']): subn.append((b, iso)); continue
+    if jur or adm: local.append((b, iso)); continue
+    nolevel.append((b, iso))    # a legislature with a country and nothing recording whether it is national, regional or local: left out
+
+# ---------------- national chambers: IPU Parline, placed with Wikidata where the names match ----------------
+PAR = J(os.path.join(HERE, 'data', 'parline.json'))
+CH = collections.defaultdict(list)       # iso3 -> chambers
+used_nat = set()
+for iso2, pc in sorted(PAR.items()):
+    iso = ISO2.get(iso2)
+    if not iso: print('no ISO3 for', iso2); continue
+    for ch in pc['chambers']:
+        cand = nat_wd.get(iso, [])
+        names = {norm(ch['n']), norm(ch.get('local', ''))} - {''}
+        hit = [b for b in cand if norm(b['n']) in names or norm(b['local']) in names]
+        if not hit: hit = [b for b in cand if any(n and (n in norm(b['n']) or norm(b['n']) in n) for n in names) and (b['ll'] or b['hq'])]
+        b = hit[0] if hit else None
+        ll, how = (where(b, iso, ALL, True) if b else (None, ''))
+        if not ll or how == 'capital':
+            seat = [o for o in cand if o['q'] in NATQ and (o['ll'] or o['hq'])]
+            ll, how = ((seat[0]['ll'] or seat[0]['hq'], 'parliament') if seat else (C.get(iso, {}).get('ll'), 'capital'))
+        if b: used_nat.add(b['q']); seen.add(b['q'])
+        rec = dict(ch); rec.update({'iso': iso, 'll': ll, 'how': how, 'q': b['q'] if b else '', 'joint': []})
+        CH[iso].append(rec)
+        E.append({'k': 'chamber', 'n': ch['n'], 'iso': iso, 'll': ll, 'how': how, 'sub': ch['kind'], 'head': '; '.join((p['t'] + ': ' + p['n']) if p['n'] else p['t'] for p in ch['speakers']), 'seats': ch['seats'], 'web': (ch['web'] or [''])[0], 'q': b['q'] if b else '', 'pl': ch['code'], 'local': ch.get('local', ''), 'inc': ''})
+    if CH[iso]: CH[iso][0]['joint'] = pc.get('joint', [])
+    C.setdefault(iso, {'n': iso, 'll': None})['par'] = {k: pc.get(k) for k in ('parl', 'staff', 'bicameral', 'suspended', 'lobby', 'budget_unit')}
+# national-level legislatures Wikidata has and Parline does not (territories, unrecognised states, parent bodies of two houses)
+dup_nat = []
+for iso, lst in nat_wd.items():
+    for b in lst:
+        if b['q'] in seen: continue
+        if CH.get(iso): seen.add(b['q']); dup_nat.append(b['n']); continue
+        ll, how = where(b, iso, ALL, True)
+        add('natwd', b, iso, ll, how, sub=', '.join(sorted(b['clsn']))[:80], head=', '.join(sorted(b['chair'])))
+for b, iso in subn:
+    ll, how = where(b, iso, ALL); add('state', b, iso, ll, how, sub=jurname(b), head=', '.join(sorted(b['chair'])))
+LOCAL = []
+def addlocal(b, iso):
+    if b['q'] in seen: return
+    seen.add(b['q']); ll, how = where(b, iso, ALL)
+    if ll: LOCAL.append([b['n'], iso, ll[0], ll[1], jurname(b), b['web'], b['q'], b['seats'] or 0])
+for b, iso in local: addlocal(b, iso)
+for x, b in W['council'].items():
+    iso = country_of(b, ALL)
+    if iso in C: addlocal(b, iso)
+
+# ---------------- committees and party groups ----------------
+def parent_chamber(b):
+    for p in b['part']:
+        for iso, lst in CH.items():
+            for ch in lst:
+                if ch['q'] == p: return ch
+    return None
+for kind in ('committee', 'group'):
+    for x, b in W[kind].items():
+        if x in seen: continue
+        if kind == 'group' and any(re.search(r'(?i)election|political party|alliance', c) for c in b['clsn']) and not any(re.search(r'(?i)group|caucus|faction|klub|fractie', c) for c in b['clsn']): continue
+        iso = country_of(b, ALL); ch = parent_chamber(b)
+        if ch: iso = ch['iso']
+        ll, how = (ch['ll'], 'parent') if ch and ch['ll'] else where(b, iso, ALL, True)
+        add(kind, b, iso if iso in C else '', ll, how, sub=partname(b) or (ch['n'] if ch else ''), head=', '.join(sorted(b['chair'])))
+# Parline's specialised bodies (committees and caucuses on human rights, gender equality, youth, defence, finance, foreign affairs)
+for iso, lst in CH.items():
+    for ch in lst:
+        for sb, joint in [(s, False) for s in ch['bodies']] + [(s, True) for s in ch.get('joint', [])]:
+            key = (iso, norm(sb['n']))
+            if any(e['iso'] == iso and e['k'] == 'committee' and norm(e['n']) == key[1] for e in E): continue
+            E.append({'k': 'committee', 'n': sb['n'], 'iso': iso, 'll': ch['ll'], 'how': 'parent', 'sub': (C[iso].get('par', {}).get('parl') or ch['n']) if joint else ch['n'], 'head': ', '.join(sb['chair']), 'seats': sb['members'], 'web': (sb['web'] or [''])[0], 'q': '', 'pl': sb['code'], 'local': '', 'inc': '', 'themes': sb['themes']})
+
+# ---------------- the bodies that check a legislature ----------------
+WATCH = [('audit', 'audit'), ('ombudsman', 'ombudsman'), ('election', 'election'), ('anticorruption', 'anticorruption'), ('concourt', 'court'), ('supcourt', 'court'), ('library', 'research')]
+NOTBODY = re.compile(r'(?i)(building|portal|position|public office|profession|election$|television|award|\blist\b|street|station|statutory instrument|legal case|court decision|\b(act|law|order|statute|bill|treaty|decree)\b|non-?governmental|non-?profit|advocacy|case law|scholarly|periodical|book|report)')
+BADWATCH = re.compile(r'(?i)(\bv\.? |\border \d{4}|\bact \d{4}|internal audit|\bnav(y|al)\b|ancienne|comt[eé] de|association|\bformer\b|\barmy\b|\bpolice\b|defen[cs]e|^chair(man|person)? |salaries|sport|athletic|business integrity|sub-?committee|joint committee)')
+def watch(kind, b, strict=None):
+    if b['q'] in seen: return
+    cl = ' | '.join(sorted(b['clsn']))
+    if NOTBODY.search(cl) or BADWATCH.search(b['n']) or 'human' in b['clsn']: return
+    if strict and not strict.search(b['n'] + ' ' + (b['local'] or '')): return
+    iso = country_of(b, ALL)
+    if iso not in C: return
+    jur = [PL[j] for j in list(b['jur']) + list(b['adm']) if j in PL]
+    national = not any(p['sub'] or (not p['iso'] and p['ll']) for p in jur)
+    ll, how = where(b, iso, ALL, national)
+    add(kind, b, iso, ll, how, sub='' if national else jurname(b), head=', '.join(sorted(b['chair'])), extra={'lvl': 'n' if national else 's'})
+LIBNAME = re.compile(r"(?i)(parliament|legislat|congress|assembl|senate|house of|diet|knesset|bundestag|landtag|b.rgerschaft|sejm|duma|riksdag|storting|folketing|cortes|national council)")
+for src, kind in WATCH:
+    for x, b in W[src].items(): watch(kind, b, LIBNAME if src == 'library' else None)
+STRICT = {'audit': re.compile(r"(?i)(audit|accounts|comptroller|contralor|cuentas|comptes|rechnungshof|rekenkamer|contas|conti|auditor)"),
+          'budget': re.compile(r"(?i)(budget office|budget officer|fiscal council|research service|budget responsibility|fiscal advisory)"),
+          'ombudsman': re.compile(r"(?i)(ombuds|defensor|defender|public protector|mediator|médiateur|human rights commission|parliamentary commissioner|provedor)"),
+          'ethics': re.compile(r"(?i)(ethic|standards|integrity|conflict of interest|lobby)")}
+ORGCLS = re.compile(r'(?i)(organi[sz]ation|agency|institution|court|office|commission|committee|ombudsman|authority|body|council|tribunal|department|service|government)')
+for src, kind in [('audit', 'audit'), ('budget', 'research'), ('ombudsman', 'ombudsman'), ('ethics', 'ethics')]:
+    for x, b in S[src].items():
+        if not ORGCLS.search(' | '.join(sorted(b['clsn']))): continue
+        watch(kind, b, STRICT[src])
+
+# ---------------- heads Wikidata records for a body (no end date on the statement) ----------------
+if os.path.exists(RAW + '/wd_heads.json'):
+    H = collections.defaultdict(dict)
+    for r in J(RAW + '/wd_heads.json'):
+        if not islabel(r.get('hLabel')): continue
+        H[r['x']].setdefault(r.get('posLabel', ''), set()).add(r['hLabel'])
+    H = {x: {t: (sorted(v)[0], '') for t, v in d.items() if len(v) == 1} for x, d in H.items()}
+    for e in E:
+        if e.get('q') in H and not e['head'] and e['k'] != 'chamber':
+            e['head'] = '; '.join((t + ': ' if islabel(t) else '') + v[0] for t, v in sorted(H[e['q']].items()))
+
+# Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
+# reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.
+for e in E:
+    if not e.get('pl'): e['head'] = ''
+
+# ---------------- people ----------------
+LEGBODY = r"(parliament|senate|assembl|congress|house of (representatives|commons|lords|councillors|councilors|peoples|the people|elders|federation|assembly|delegates|keys|chiefs)|chamber of (deputies|representatives|senators|counsellors|councillors|nationalities)|legislat|council of (states|representatives|the federation|the republic|the nation)|federal council|state duma|\bduma\b|majlis|majilis|mazhilis|knesset|sejm|riksdag|storting|folketing|bundestag|bundesrat|\bdiet\b|cortes|d[aá]il|seanad|shura council|jogorku|khural|eduskunta|althing|saeima|seimas|riigikogu|sabor|skup[sš]tina|verkhovna|\brada\b|oireachtas|lok sabha|rajya sabha|people's council|supreme council|states general|supreme people's assembly)"
+LEGWORD = LEGBODY[:-1] + r"|committee|caucus|parliamentary group)"
+OFF = [
+ ('Committee chairs and officers', re.compile(r"(?i)(chair(man|woman|person)?|vice[- ]chair(man|woman|person)?|president|vice[- ]president|rapporteur|convener|convenor|first secretary|second secretary|spokesperson)\b.*\b(committee|commission)\b|\bcommittee (chair|chairman|chairwoman|chairperson)\b")),
+ ('Presiding officers and their deputies', re.compile(r"(?i)^(first |second |third |fourth |deputy |vice[- ]|acting )*(speaker|president|chair(man|woman|person)?|presiding officer|marshal)\b.*" + LEGBODY)),
+ ('Floor leaders and whips', re.compile(r"(?i)(\bwhip\b|leader of the (house|senate|opposition|majority|minority|official opposition)|(majority|minority|floor|house|opposition) leader|leader of government business|parliamentary (group )?leader|caucus chair)")),
+ ('Clerks and secretaries general', re.compile(r"(?i)(secretary[- ]general|clerk|sergeant[- ]at[- ]arms|quaestor)\b.*" + LEGBODY)),
+]
+NOTLEG = re.compile(r"(?i)(minist|university|provost|\bbank\b|court|tribunal|prosecutor|army|police|embassy|ambassador|central committee|party congress|municipal|city council|county|commissioner of|commission on elections|chamber of commerce|chamber of accounts|judicial|olympic|federation of|trade union|church|social service|national committee|standing committee of the (political|central)|politburo|military|director|executive|parliamentary affairs|sovereign council|national group|state commission|procurement|\bboard\b|authority|agency|institute|corporation|company|\(.*\b(moh|moe|mnd|mot|mas|pmo|mha|mti|mccy|mddi|mse|minlaw)\b)")
+def officers(iso):
+    q = C[iso].get('q'); f = os.path.join(HERE, '..', 'holders', '%s.json' % q)
+    out = collections.OrderedDict((k, []) for k in ('Presiding officers and their deputies', 'Floor leaders and whips', 'Committee chairs and officers', 'Clerks and secretaries general'))
+    if not q or not os.path.exists(f): return out, 0
+    n = 0
+    for p in J(f)['p']:
+        l = p.get('l', ''); hs = p.get('h') or []
+        if not hs or len(hs) > 30 or NOTLEG.search(l): continue
+        for k, rx in OFF:
+            if rx.search(l) and (p.get('b') == 'leg' or re.search(LEGBODY, l, re.I)):
+                names = sorted({h[0] for h in hs if h and h[0]})
+                out[k].append([l, names]); n += len(names); break
+    return out, n
+
+KIND_ORDER = ['intl', 'chamber', 'natwd', 'committee', 'group', 'state', 'audit', 'ombudsman', 'election', 'anticorruption', 'court', 'research', 'ethics']
+people = []      # [name, iso, role] for the search box
+stats = collections.Counter()
+by_iso = collections.defaultdict(list)
+for i, e in enumerate(E): by_iso[e['iso']].append(e)
+allmembers = 0
+offc = {}
+for iso in sorted(C):
+    c = C[iso]
+    es = by_iso.get(iso, [])
+    off, noff = officers(iso)
+    mem, parties, nmem = [], [], 0
+    f = os.path.join(OFFDIR, OFFNAME.get(iso, iso) + '.json')
+    if os.path.exists(f):
+        o = J(f); parties = [p.get('n', '') for p in o.get('parties', [])]
+        cnt = collections.Counter()
+        for g in o.get('cur', []):
+            mem.append({'l': g['l'], 'src': g.get('src', ''), 'm': g['m']}); nmem += len(g['m'])
+            for m in g['m']:
+                people.append([m[0], iso, g['l']]); cnt[m[1]] += 1
+        parties = [[n, cnt.get(i, 0)] for i, n in enumerate(parties)]
+    if not (es or CH.get(iso) or nmem or noff): continue
+    allmembers += nmem
+    for k, lst in off.items():
+        for l, names in lst:
+            for n in names: people.append([n, iso, l])
+    for ch in CH.get(iso, []):
+        for p in ch['speakers'] + ch['sg']:
+            if p['n']: people.append([p['n'], iso, p['t'] + ', ' + ch['n']])
+    for e in es:
+        if e['head'] and e['k'] != 'chamber':
+            for h in re.split(r';\s*', e['head']):
+                nm = h.split(': ')[-1]
+                if nm: people.append([nm, iso, ('Head of ' if ': ' not in h else h.split(': ')[0] + ', ') + e['n']])
+    top = {'hos': sorted(c.get('hos', [])), 'hog': sorted(c.get('hog', [])), 'hosoff': sorted(c.get('hosoff', []))[:1], 'hogoff': sorted(c.get('hogoff', []))[:1]}
+    for t, k in (('hosoff', 'hos'), ('hogoff', 'hog')):
+        for n in top[k]: people.append([n, iso, (top[t][0] if top[t] else ('Head of state' if k == 'hos' else 'Head of government'))])
+    nloc = sum(1 for l in LOCAL if l[1] == iso)
+    shard = {'iso': iso, 'n': c['n'], 'top': top, 'chambers': CH.get(iso, []), 'officers': [[k, v] for k, v in off.items() if v], 'members': mem, 'parties': parties,
+             'local': nloc}
+    json.dump(shard, open(os.path.join(OUTDIR, iso + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    offc[iso] = noff
+    c['sum'] = {'mem': nmem, 'off': noff + sum(len(ch['speakers']) + len(ch['sg']) for ch in CH.get(iso, [])), 'loc': nloc, 'par': len([p for p in parties if p[1]])}
+    stats['countries'] += 1
+
+# co-located bodies are fanned out round their shared point so each can be clicked
+groups = collections.defaultdict(list)
+for e in E:
+    if e['ll']: groups[(round(e['ll'][0], 3), round(e['ll'][1], 3))].append(e)
+for key, lst in groups.items():
+    if len(lst) < 2: continue
+    lst.sort(key=lambda e: (KIND_ORDER.index(e['k']), e['n']))
+    for k, e in enumerate(lst):
+        if k == 0: continue
+        r = 0.0032 * math.sqrt(k); a = k * 2.399963
+        e['ll'] = [round(e['ll'][0] + r * math.sin(a), 5), round(e['ll'][1] + r * math.cos(a) / max(0.2, math.cos(math.radians(e['ll'][0]))), 5)]
+        e['fan'] = 1
+nocountry = [e for e in E if not e['iso'] and e['k'] != 'intl']
+E = [e for e in E if e['iso'] or e['k'] == 'intl']
+placed = [e for e in E if e['ll']]
+unplaced = [e for e in E if not e['ll']]
+kc = collections.Counter(e['k'] for e in E)
+world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
+         'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL), 'members': allmembers, 'people': len(people),
+         'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),
+         'left_out': {'nolevel': len(nolevel), 'nocountry': dict(collections.Counter(e['k'] for e in nocountry)), 'dup_national': len(dup_nat)},
+         'local_by': dict(collections.Counter(l[1] for l in LOCAL).most_common())}
+json.dump(world, open(os.path.join(HERE, 'data', 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(LOCAL, open(os.path.join(OUTDIR, 'councils.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+people.sort(key=lambda p: (norm(p[0]), p[1]))
+json.dump(people, open(os.path.join(OUTDIR, 'people.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('bodies', len(E), dict(kc)); print('placed', len(placed), 'unplaced', len(unplaced), 'local councils', len(LOCAL), 'members', allmembers, 'people index', len(people), 'countries', stats['countries'])
+print('chambers placed by', collections.Counter(e['how'] for e in E if e['k'] == 'chamber'))

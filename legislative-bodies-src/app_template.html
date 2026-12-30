@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Seat, Every Office</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Uncial+Antiqua&display=swap">
+<style>
+__SHELL_CSS__
+/* this map */
+#find{width:100%;padding:5px 8px;margin:2px 0 0}
+#flist{max-height:300px}
+.fi b{font-weight:400;color:#f0ece4}
+.tier{margin:10px 0 2px;font-size:12.6px;color:#f0ece4;display:flex;align-items:center;gap:6px}
+.tier .n{margin-left:auto}
+.tierd{font-size:11.3px;color:var(--mute);line-height:1.4;margin:0 0 3px}
+.krow{display:flex;align-items:center;gap:7px;font-size:12.6px;padding:2px 0 2px 4px;cursor:pointer}
+.krow.off{opacity:.4}
+.krow .n{margin-left:auto}
+.krow canvas{flex:none}
+.cham{margin:8px 0;padding:9px 11px;border-left:3px solid var(--accent);background:rgba(255,255,255,.035);border-radius:0 5px 5px 0}
+.cham h4{margin:0 0 2px;font:400 15px/1.3 'Marcellus',Georgia,serif;color:#f0ece4}
+.cham .k{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--accent-hi)}
+.cham p{margin:4px 0;font-size:13px;color:#e2dfe8;line-height:1.5}
+.cham .lk{font-size:12px}
+.cham .lk a{margin-right:10px}
+.sec{border-top:1px solid var(--line2);padding:6px 0}
+.sec .sh{display:flex;gap:7px;align-items:baseline;cursor:pointer;font-size:13.2px;color:#f0ece4}
+.sec .sh .n{margin-left:auto;white-space:nowrap}
+.sec .sb{display:none;margin:5px 0 2px 18px}
+.sec.open .sb{display:block}
+.sec.open>.sh .car{transform:rotate(90deg)}
+.car{transition:transform .12s}
+.li2{font-size:12.6px;color:#d8d5e0;padding:2px 0;line-height:1.4;border-top:1px solid rgba(255,255,255,.04)}
+.li2.go{cursor:pointer}.li2.go:hover{color:#fff}
+.li2 .n{margin-left:6px}
+.pos{font-size:12.3px;color:var(--accent-hi);margin:7px 0 1px}
+.names{font-size:12.6px;color:#d8d5e0;line-height:1.5}
+.mfil{width:100%;margin:2px 0 6px;padding:3px 7px}
+.mem{columns:2;column-gap:16px;font-size:12.3px;color:#d8d5e0;line-height:1.45}
+.mem div{break-inside:avoid;padding:1px 0}
+.mem .n{font-size:10.8px}
+@media (max-width:640px){.mem{columns:1}}
+.ramp{display:flex;height:10px;border-radius:2px;overflow:hidden;margin:6px 0 2px;border:1px solid var(--line2)}
+.ramp span{flex:1}
+.rlab{display:flex;font-size:10.6px;color:var(--mute)}.rlab span{flex:1;text-align:center}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.big3 div{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:5px;padding:8px 10px}
+.big3 b{display:block;font:400 20px/1.1 'Marcellus',Georgia,serif;color:#f0ece4}
+.big3 span{font-size:11.3px;color:var(--mute)}
+#gsum{max-width:320px}
+#info table.cov td:nth-child(2),#info table.cov th:nth-child(2){text-align:left;white-space:normal}
+#info table.cov td:first-child{width:38%}
+#info code{font-size:12.5px;color:var(--accent-hi)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="key" class="card scroll">
+  <button id="toggleKey" class="tog" type="button" title="Pull the key up or down">−</button>
+  <h1>Every Seat, Every Office</h1>
+  <p class="lede">The houses, committees, party groups, officers, members and watchdogs of the world's legislatures, from the assemblies that sit above countries down to local councils.</p>
+  <p class="lede2" id="lede2"></p>
+  <div class="body" id="keyBody"></div>
+</div>
+
+<div id="rcol">
+  <div class="btnrow"><div id="storyBtn" class="card" role="button" tabindex="0">About this map</div><div id="infoBtn" class="card" role="button" tabindex="0">Method and sources</div></div>
+  <div id="tr" class="card"><button id="toggleTr" class="tog" type="button" title="Pull the basemap box up or down">−</button><div class="body" id="trBody"></div></div>
+</div>
+<div id="gsum" class="card" role="button" tabindex="0" title="The whole map in one view"><b>World summary</b><span>What a legislature is made of, and how much of it is on this map</span></div>
+<div id="det" class="card scroll hp"><div id="detGrip" title="Drag to move"></div><button id="detX" type="button" title="Close">×</button><div id="detBody"></div></div>
+<div id="legBox" class="card"><div class="bh"><span class="psec">On the map</span><button id="toggleLeg" class="tog" type="button">−</button></div><div id="legBody" class="scroll"></div></div>
+<div id="story" class="card scroll"></div>
+<button id="storyClose" class="btn" type="button">Close</button>
+<button id="worldBtn" type="button" title="Zoom back out to the whole world">Whole world</button>
+<div id="info" class="card scroll"></div>
+<button id="infoClose" class="btn" type="button">Close</button>
+<div id="ttip"></div>
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>window.PLATE_IMG = "__PLATE__";</script>
+<script>
+var DATA = __DATA__;
+</script>
+<script>
+__BASEMAPS__
+</script>
+<script>
+(function () {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (n) => (n == null || n === "") ? "" : Number(n).toLocaleString("en-US");
+const D = DATA, KINDS = D.kinds, TIERS = D.tiers, C = D.C, LENSES = D.lenses;
+const KI = {}; KINDS.forEach((k, i) => { KI[k.k] = i; });
+// a body: [kind, name, iso3, lat, lng, part of / jurisdiction, head, seats, website, Wikidata id, Parline code, name in its own language, year founded, how it was placed, themes]
+const E = D.E.map((a, i) => ({ i, k: a[0], n: a[1], iso: a[2], lat: a[3], lng: a[4], sub: a[5], head: a[6], seats: a[7], web: a[8], q: a[9], pl: a[10], local: a[11], inc: a[12], how: a[13], themes: a[14] }));
+const BY = {}; E.forEach((e) => { (BY[e.iso] = BY[e.iso] || []).push(e); });
+const DIR = "legislative-bodies/";
+const HOW = { capital: "Drawn at the capital: no location is recorded for it.", parliament: "Drawn at the seat of the country's parliament.", parent: "Drawn at the seat of the body it belongs to.", place: "Drawn at the centre of the place it serves: no building is recorded for it.", seat: "", own: "" };
+
+/* ---------- colours: each basemap has its own set, drawn from its own tones ---------- */
+const PAL = {
+  night:     { p: ["#6e8fc0", "#d6dfe8", "#9493c4", "#8fb9b3", "#5b8fa6", "#bfb0cf", "#b4d4e4", "#7c8ea3", "#c9d3d9"], r: ["#233142", "#31435d", "#42597c", "#56719b", "#6d8bb8"], ln: "#a9bdd0", halo: "#06101c", card: "rgba(8,16,26,.94)", edge: "#1d3147", ui: ["#326c9f", "#95c6e4", "#06101c"] },
+  outlines:  { p: ["#d0605e", "#6a9fd4", "#a07cc4", "#4fb0a8", "#a8806a", "#b5577f", "#e09ab8", "#7fae6a", "#9aa3ad"], r: ["#5b7fa6", "#7ea3c9", "#b9a6c2", "#d98482", "#c8464f"], ln: "#e2e5e8", halo: "#0c1012", card: "rgba(14,18,20,.94)", edge: "#2c3640", ui: ["#4f6f8f", "#a9c4dc", "#0c1012"] },
+  satellite: { p: ["#6f9a4a", "#eef3e2", "#3f8f7a", "#a9c3a0", "#9cc46a", "#d9e6b8", "#5fb08f", "#7fbfae", "#8fa88a"], r: ["#e6efcf", "#b8d18e", "#7aa85a", "#3f7a3c", "#1e4a2a"], ln: "#e3ecd8", halo: "#0a120c", card: "rgba(10,18,12,.94)", edge: "#2a3d2c", ui: ["#4f7a52", "#b3d39a", "#0a120c"] },
+  atlas:     { p: ["#3a6b3a", "#1f3526", "#2c4d3e", "#5c7a52", "#1f5a4a", "#4f6a3c", "#4f8a6a", "#24361f", "#6f8a72"], r: ["#a2b694", "#7e9a6a", "#5c7d4c", "#3f6338", "#2c4a2a"], ln: "#24361f", halo: "#efe6cf", light: true, card: "rgba(12,20,14,.94)", edge: "#2f4632", ui: ["#3f6b45", "#a9c79a", "#0c140e"] },
+  hell:      { p: ["#d9827a", "#f7e1dc", "#a63a3c", "#c99a94", "#d0565e", "#f0c7bf", "#e8a89e", "#b26a68", "#d4b0aa"], r: ["#efc4bd", "#dc928c", "#c4615f", "#a3393c", "#7a1f26"], ln: "#f2dcd6", halo: "#14080a", card: "rgba(22,9,11,.94)", edge: "#4a2226", ui: ["#8e3a3e", "#e8aaa4", "#14080a"] },
+};
+let P = PAL.satellite, curBase = "satellite";
+const kcol = (ki) => P.p[KINDS[ki].ci % P.p.length];
+
+/* ---------- state ---------- */
+const S = { on: {}, lens: "", sel: null, councils: null, people: null };
+KINDS.forEach((k) => { S.on[k.k] = k.on !== 0; });
+
+/* ---------- map ---------- */
+function panelRight() { try { const r = $("#key").getBoundingClientRect(), w = map.getContainer().clientWidth; if (r.width && r.right < w * 0.6) return r.right + 10; } catch (e) {} return 0; }
+function rightBox() { try { const r = $("#rcol").getBoundingClientRect(), w = map.getContainer().clientWidth; if (r.width && r.left > w * 0.5) return w - r.left + 10; } catch (e) {} return 0; }
+function freeBox() {
+  const el = map ? map.getContainer() : $("#map"), W = el.clientWidth || 1200, H = el.clientHeight || 800;
+  let L = 0, R = 0;
+  try { L = panelRight(); R = rightBox(); } catch (e) {}
+  if (W - L - R < 240) { L = 0; R = 0; }
+  return { W, H, L, R, fw: W - L - R };
+}
+function startZoom() {
+  let fb; try { fb = freeBox(); } catch (e) { const el = $("#map"); fb = { fw: (el.clientWidth || 1200) - 720, H: el.clientHeight || 800 }; }
+  return Math.max(0.2, Math.log2(0.86 * Math.max(220, Math.min(fb.H - 40, fb.fw - 20)) * Math.PI / 512));
+}
+let proj = "globe", ready = false, map = null;
+function freeFlat() {
+  try {
+    if (proj === "mercator") map.setTransformConstrain((ll, z) => ({ center: new maplibregl.LngLat(Math.max(-360, Math.min(360, ll.lng)), Math.max(-84, Math.min(84, ll.lat))), zoom: Math.max(0, z) }));
+    else map.setTransformConstrain(null);
+  } catch (e) {}
+}
+const BM = CulpritsBasemaps.create("map", { initial: "satellite", projection: "globe", plate: window.PLATE_IMG, center: [12, 30], zoom: 1.4,
+  onApply: (k) => { P = PAL[k] || PAL.night; curBase = k; const u = P.ui, rs = document.documentElement.style; rs.setProperty("--accent", u[0]); rs.setProperty("--accent-hi", u[1]); rs.setProperty("--bg", u[2]); rs.setProperty("--card", P.card); rs.setProperty("--line", P.edge); if (ready) { order(); paint(); buildKey(); buildLegend(); } },
+  onReady: () => init() });
+map = window.legMap = BM.maplibre;
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+map.once("idle", () => { const a = map.getContainer().querySelector(".maplibregl-ctrl-attrib"); if (a) { a.classList.remove("maplibregl-compact-show"); a.removeAttribute("open"); } });
+function wholeWorld() {
+  const fb = freeBox(), padding = { left: fb.L, right: fb.R, top: 0, bottom: 0 };
+  if (proj === "globe") map.flyTo({ center: [12, 25], zoom: startZoom(), padding, duration: 1200 });
+  else { const z = Math.max(0, Math.log2(Math.min(fb.fw - 20, (fb.H - 40) * 1.55) / 512)); map.flyTo({ center: [10, 22], zoom: z, padding, duration: 1200 }); }
+}
+const IDS = [];
+function order() { const st = map.getStyle(); if (!st) return; const mine = new Set(IDS); const first = st.layers.find((l) => !mine.has(l.id) && (l.type === "symbol" || l.id === "labels")); IDS.forEach((id) => { if (map.getLayer(id)) map.moveLayer(id, first ? first.id : undefined); }); }
+
+/* ---------- tooltip ---------- */
+const tt = $("#ttip");
+const QM = (txt) => txt ? '<span class="qm" data-tip="' + esc(txt) + '">?</span>' : '';
+document.addEventListener("mouseover", (e) => { const q = e.target.closest && e.target.closest(".qm"); if (q) tip('<span class=mute>' + esc(q.dataset.tip) + '</span>', e.clientX, e.clientY); });
+document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".qm")) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.closest(".qm")) tip(null); });
+function tip(html, x, y) { if (!html) { tt.style.display = "none"; return; } tt.innerHTML = html; tt.style.display = "block"; const r = tt.getBoundingClientRect(); let L = x + 14, T = y + 12; if (L + r.width > innerWidth - 6) L = x - r.width - 12; if (T + r.height > innerHeight - 6) T = y - r.height - 10; tt.style.left = L + "px"; tt.style.top = T + "px"; }
+
+/* ---------- markers: four plain shapes, drawn so their colour can follow the basemap ---------- */
+function shapePath(g, kind, s) {
+  const c = s / 2, r = s * 0.36; g.beginPath();
+  if (kind === "dia") { g.moveTo(c, c - r * 1.15); g.lineTo(c + r * 1.15, c); g.lineTo(c, c + r * 1.15); g.lineTo(c - r * 1.15, c); g.closePath(); }
+  else if (kind === "sq") { g.rect(c - r * 0.86, c - r * 0.86, r * 1.72, r * 1.72); }
+  else if (kind === "tri") { g.moveTo(c, c - r * 1.12); g.lineTo(c + r * 1.08, c + r * 0.82); g.lineTo(c - r * 1.08, c + r * 0.82); g.closePath(); }
+  else if (kind === "ring") { g.arc(c, c, r, 0, 7); g.arc(c, c, r * 0.52, 0, 7, true); }
+  else g.arc(c, c, r, 0, 7);
+}
+function sdfIcon(kind) {
+  const s = 64, pad = 8, c = document.createElement("canvas"); c.width = c.height = s; const g = c.getContext("2d");
+  g.fillStyle = "#fff"; shapePath(g, kind, s); g.fill(kind === "ring" ? "evenodd" : "nonzero");
+  // distance field by brute force over a small window; enough for a crisp edge and a halo
+  const src = g.getImageData(0, 0, s, s).data, out = new Uint8ClampedArray(s * s * 4), R = pad;
+  const inside = (x, y) => x >= 0 && y >= 0 && x < s && y < s && src[(y * s + x) * 4 + 3] > 127;
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+    const me = inside(x, y); let best = R;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { if (inside(x + dx, y + dy) !== me) { const d = Math.hypot(dx, dy); if (d < best) best = d; } }
+    const sd = me ? best - 0.5 : -(best - 0.5);
+    out[(y * s + x) * 4 + 3] = Math.max(0, Math.min(255, Math.round(191 + sd * (64 / R))));
+  }
+  return { width: s, height: s, data: out };
+}
+function swatch(ki, px) {
+  const k = KINDS[ki], s = (px || 14) * 2, c = document.createElement("canvas"); c.width = c.height = s; c.style.width = c.style.height = (px || 14) + "px";
+  const g = c.getContext("2d"); g.fillStyle = kcol(ki); shapePath(g, k.shape, s); g.fill(k.shape === "ring" ? "evenodd" : "nonzero");
+  g.lineWidth = 1.3; g.strokeStyle = "rgba(240,236,228,.6)"; if (k.shape !== "ring") g.stroke();
+  return c.toDataURL();
+}
+
+/* ---------- layers ---------- */
+const BOUND_URL = "https://welcometoyourgalaxy.github.io/culprits/data/boundaries.geojson";
+const FC = (f) => ({ type: "FeatureCollection", features: f });
+function entFeatures() {
+  return E.filter((e) => e.lat != null && S.on[KINDS[e.k].k]).map((e) => ({ type: "Feature", properties: { i: e.i, k: e.k, s: KINDS[e.k].shape, z: KINDS[e.k].size, n: e.n, o: KINDS[e.k].ord }, geometry: { type: "Point", coordinates: [e.lng, e.lat] } }));
+}
+function addLayers() {
+  const T = (spec) => { map.addLayer(spec); IDS.push(spec.id); };
+  ["dot", "dia", "sq", "tri", "ring"].forEach((k) => map.addImage(k, sdfIcon(k), { sdf: true, pixelRatio: 2 }));
+  map.addSource("bounds", { type: "geojson", data: BOUND_URL });
+  T({ id: "cty-fill", type: "fill", source: "bounds", paint: { "fill-color": "rgba(0,0,0,0)", "fill-opacity": 0.6 } });
+  T({ id: "cty-line", type: "line", source: "bounds", paint: { "line-color": "rgba(240,236,228,0.35)", "line-width": 0.5 } });
+  T({ id: "cty-sel", type: "line", source: "bounds", filter: ["==", ["get", "iso3"], ""], paint: { "line-color": "#f0ece4", "line-width": 1.6 } });
+  map.addSource("councils", { type: "geojson", data: FC([]) });
+  T({ id: "councils", type: "circle", source: "councils", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.1, 5, 2.2, 9, 4.2], "circle-color": "#888", "circle-opacity": 0.85, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0, 7, 0.8], "circle-stroke-color": "#000" } });
+  map.addSource("ents", { type: "geojson", data: FC([]) });
+  T({ id: "ents", type: "symbol", source: "ents", layout: { "icon-image": ["get", "s"], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["get", "o"],
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 1, ["*", ["case", [">=", ["get", "o"], 5], 0.13, 0.25], ["get", "z"]], 4, ["*", ["case", [">=", ["get", "o"], 5], 0.26, 0.4], ["get", "z"]], 8, ["*", 0.62, ["get", "z"]], 12, ["*", 0.8, ["get", "z"]]] },
+    paint: { "icon-color": "#888", "icon-halo-color": "#000", "icon-halo-width": ["interpolate", ["linear"], ["zoom"], 1, 0.25, 6, 0.9], "icon-opacity": 0.96 } });
+  map.addSource("sel", { type: "geojson", data: FC([]) });
+  T({ id: "sel-ring", type: "circle", source: "sel", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 7, 8, 13], "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 2, "circle-stroke-color": "#fff" } });
+  T({ id: "ent-names", type: "symbol", source: "ents", minzoom: 4.5, filter: ["<=", ["get", "o"], 2],
+      layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-SemiBold"], "text-size": ["interpolate", ["linear"], ["zoom"], 4.5, 10.5, 9, 13], "text-offset": [0, 0.9], "text-anchor": "top", "text-max-width": 9, "text-optional": true, "symbol-sort-key": ["get", "o"] },
+      paint: { "text-color": "#f0ece4", "text-halo-color": "rgba(0,0,0,.75)", "text-halo-width": 1.2 } });
+  T({ id: "ent-names2", type: "symbol", source: "ents", minzoom: 9.5, filter: [">", ["get", "o"], 2],
+      layout: { "text-field": ["get", "n"], "text-font": ["EBGaramond-Regular"], "text-size": 11.5, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 9, "text-optional": true },
+      paint: { "text-color": "#f0ece4", "text-halo-color": "rgba(0,0,0,.75)", "text-halo-width": 1.1 } });
+  const hov = (lay, fn) => { map.on("mousemove", lay, (e) => { map.getCanvas().style.cursor = "pointer"; tip(fn(e.features[0]), e.originalEvent.clientX, e.originalEvent.clientY); }); map.on("mouseleave", lay, () => { map.getCanvas().style.cursor = ""; tip(null); }); };
+  hov("ents", (f) => { const e = E[f.properties.i]; return "<b>" + esc(e.n) + "</b><br><span class=mute>" + esc(KINDS[e.k].one) + (e.iso && C[e.iso] ? " · " + esc(C[e.iso].n) : "") + "</span>"; });
+  hov("councils", (f) => "<b>" + esc(f.properties.n) + "</b><br><span class=mute>Local council" + (C[f.properties.iso] ? " · " + esc(C[f.properties.iso].n) : "") + "</span>");
+  map.on("mousemove", "cty-fill", (e) => { if (map.queryRenderedFeatures(e.point, { layers: ["ents", "councils"] }).length) return; const iso = e.features[0].properties.iso3, c = C[iso]; if (!c) { tip(null); return; } map.getCanvas().style.cursor = "pointer";
+    tip("<b>" + esc(c.n) + "</b><br><span class=mute>" + esc(countryLine(iso)) + "</span>" + (S.lens ? "<br>" + esc(lensText(iso)) : ""), e.originalEvent.clientX, e.originalEvent.clientY); });
+  map.on("mouseleave", "cty-fill", () => { map.getCanvas().style.cursor = ""; tip(null); });
+  map.on("click", (e) => {
+    const f = map.queryRenderedFeatures(e.point, { layers: ["ents"] });
+    if (f.length) { openEnt(f[0].properties.i, false); return; }
+    const l = map.queryRenderedFeatures(e.point, { layers: ["councils"] });
+    if (l.length) { openCouncil(l[0].properties); return; }
+    const c = map.queryRenderedFeatures(e.point, { layers: ["cty-fill"] });
+    if (c.length && C[c[0].properties.iso3]) openCountry(c[0].properties.iso3, false);
+  });
+}
+function lens() { return LENSES.find((l) => l.k === S.lens); }
+function lensBand(L, v) { let b = 0; for (let i = 0; i < L.breaks.length; i++) if (v >= L.breaks[i]) b = i + 1; return b; }
+function lensText(iso) { const L = lens(); if (!L) return ""; const v = L.vals[iso]; return v == null ? "No figure" : (L.cats ? L.cats[v] : L.short + ": " + num(v)); }
+function paint() {
+  if (!ready) return;
+  map.getSource("ents").setData(FC(entFeatures()));
+  const col = ["match", ["get", "k"]]; KINDS.forEach((k, i) => { col.push(i, kcol(i)); }); col.push("#888");
+  map.setPaintProperty("ents", "icon-color", col);
+  map.setPaintProperty("ents", "icon-halo-color", P.light ? "rgba(239,230,207,.95)" : "rgba(0,0,0,.7)");
+  ["ent-names", "ent-names2"].forEach((id) => { map.setPaintProperty(id, "text-color", P.light ? "#1d2a1c" : "#f0ece4"); map.setPaintProperty(id, "text-halo-color", P.light ? "rgba(239,230,207,.9)" : "rgba(0,0,0,.75)"); });
+  map.setPaintProperty("councils", "circle-color", P.p[7]); map.setPaintProperty("councils", "circle-stroke-color", P.light ? "rgba(239,230,207,.9)" : "rgba(0,0,0,.6)");
+  map.setLayoutProperty("councils", "visibility", S.on.council ? "visible" : "none");
+  map.setPaintProperty("cty-line", "line-color", P.light ? "rgba(36,54,31,.45)" : "rgba(240,236,228,0.35)");
+  map.setPaintProperty("cty-sel", "line-color", P.light ? "#1d2a1c" : "#f0ece4");
+  map.setPaintProperty("sel-ring", "circle-stroke-color", P.light ? "#1d2a1c" : "#fff");
+  const L = lens();
+  if (!L) map.setPaintProperty("cty-fill", "fill-color", "rgba(0,0,0,0)");
+  else { const ex = ["match", ["get", "iso3"]]; let any = false; Object.keys(L.vals).forEach((iso) => { const v = L.vals[iso]; if (v == null) return; ex.push(iso, L.cats ? P.r[[0, 2, 4][v] != null ? [1, 3, 4][v] : 2] : P.r[lensBand(L, v)]); any = true; }); ex.push("rgba(0,0,0,0)"); map.setPaintProperty("cty-fill", "fill-color", any ? ex : "rgba(0,0,0,0)"); }
+  const sel = S.sel && S.sel[0] === "e" ? E[S.sel[1]] : null;
+  map.getSource("sel").setData(FC(sel && sel.lat != null ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [sel.lng, sel.lat] } }] : (S.sel && S.sel[0] === "l" ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: S.sel[1] } }] : [])));
+  map.setFilter("cty-sel", ["==", ["get", "iso3"], S.sel && S.sel[0] === "c" ? S.sel[1] : ""]);
+}
+
+/* ---------- the key ---------- */
+function countryLine(iso) {
+  const c = C[iso], ch = c.ch || [], parts = [];
+  if (ch.length) parts.push(ch.length === 1 ? "one house" : ch.length + " houses");
+  const seats = ch.reduce((a, x) => a + (x.seats || 0), 0); if (seats) parts.push(num(seats) + " seats");
+  if (c.sum.mem) parts.push(num(c.sum.mem) + " sitting members named");
+  const nb = (BY[iso] || []).filter((e) => KINDS[e.k].k !== "chamber").length; if (nb) parts.push(num(nb) + " other bodies");
+  return parts.join(" · ") || "No national chamber on record";
+}
+function buildKey() {
+  const cnt = {}; E.forEach((e) => { cnt[e.k] = (cnt[e.k] || 0) + 1; });
+  let h = '<div class="psec" style="margin-top:6px">Find a body or a person</div><input id="find" class="inp" type="search" placeholder="A parliament, a committee, a speaker, a member…" autocomplete="off"><div id="flist" class="scroll"></div>';
+  h += '<div class="psec">Show on the map</div>';
+  TIERS.forEach((t) => {
+    const ks = KINDS.map((k, i) => [k, i]).filter((x) => x[0].tier === t.k); if (!ks.length) return;
+    h += '<div class="tier">' + esc(t.label) + '</div><div class="tierd">' + esc(t.d) + '</div>';
+    ks.forEach(([k, i]) => { const n = k.k === "council" ? D.local : (cnt[i] || 0);
+      h += '<label class="krow' + (S.on[k.k] ? "" : " off") + '"><input type="checkbox" data-kind="' + k.k + '"' + (S.on[k.k] ? " checked" : "") + '><img src="' + swatch(i, 14) + '" width="14" height="14" alt=""> ' + esc(k.label) + QM(k.d) + '<span class="n">' + num(n) + '</span></label>'; });
+  });
+  h += '<div class="frow" style="margin-top:8px"><button class="btn" type="button" id="allOn">All on</button><button class="btn" type="button" id="allOff">All off</button></div>';
+  h += '<div class="psec">Shade the countries by</div><select id="lensSel"><option value="">Nothing</option>' + LENSES.map((l) => '<option value="' + l.k + '"' + (S.lens === l.k ? " selected" : "") + '>' + esc(l.label) + '</option>').join("") + '</select><div class="desc" id="lensDesc"></div>';
+  h += '<div class="psec">People, who are not drawn as points</div><div class="desc">' + num(D.members) + ' sitting members and ' + num(D.officers) + ' presiding officers, clerks, floor leaders, whips and committee officers are listed inside each country. Click a country to open its list, or type a name above.</div>';
+  const fv = $("#find") ? $("#find").value : "";
+  $("#keyBody").innerHTML = h;
+  $("#lede2").textContent = num(E.length + D.local) + " bodies and " + num(D.people) + " named people in " + num(Object.keys(C).length) + " countries and territories. Read " + D.built + ".";
+  $("#keyBody").querySelectorAll("input[data-kind]").forEach((b) => b.addEventListener("change", () => { S.on[b.dataset.kind] = b.checked; b.closest(".krow").classList.toggle("off", !b.checked); if (b.dataset.kind === "council" && b.checked) loadCouncils(); paint(); buildLegend(); }));
+  $("#allOn").addEventListener("click", () => { KINDS.forEach((k) => { if (k.k !== "council") S.on[k.k] = true; }); buildKey(); paint(); buildLegend(); });
+  $("#allOff").addEventListener("click", () => { KINDS.forEach((k) => { S.on[k.k] = false; }); buildKey(); paint(); buildLegend(); });
+  $("#lensSel").addEventListener("change", (e) => { S.lens = e.target.value; lensNote(); paint(); buildLegend(); });
+  const f = $("#find"); f.value = fv; f.addEventListener("input", () => find(f.value)); f.addEventListener("focus", loadPeople); if (fv) find(fv);
+  lensNote();
+}
+function lensNote() { const L = lens(); $("#lensDesc").textContent = L ? L.desc : "Countries are left unshaded. Click any country to open everything on record for its legislature."; }
+function buildLegend() {
+  let h = "";
+  KINDS.forEach((k, i) => { if (!S.on[k.k]) return; h += '<div class="krow" style="cursor:default"><img src="' + swatch(i, 14) + '" width="14" height="14" alt=""> ' + esc(k.label) + '</div>'; });
+  if (!h) h = '<div class="desc">Every kind of body is switched off.</div>';
+  const L = lens();
+  if (L) { h += '<div class="psec" style="margin:10px 0 2px">' + esc(L.label) + '</div>';
+    if (L.cats) h += L.cats.map((c, i) => '<div class="krow" style="cursor:default"><span class="sw sq" style="background:' + P.r[[1, 3, 4][i]] + '"></span>' + esc(c) + '</div>').join("");
+    else h += '<div class="ramp">' + P.r.map((c) => '<span style="background:' + c + '"></span>').join("") + '</div><div class="rlab">' + L.labs.map((l) => '<span>' + esc(l) + '</span>').join("") + '</div>'; }
+  h += '<div class="desc" style="margin-top:8px">Bodies that share a building are fanned out round it, so each can be clicked. Zoom in on a capital to separate them.</div>';
+  $("#legBody").innerHTML = h; sizeBoxes();
+}
+
+/* ---------- find ---------- */
+const fold = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let EFOLD = null;
+function loadPeople() { if (S.people || S.peopleP) return; S.peopleP = fetch(DIR + "people.json").then((r) => r.json()).then((p) => { S.people = p; S.pfold = p.map((x) => fold(x[0])); const f = $("#find"); if (f && f.value) find(f.value); }).catch(() => { S.peopleP = null; }); }
+function find(qs) {
+  const box = $("#flist"), q = fold(qs).trim(); if (q.length < 2) { box.innerHTML = ""; return; }
+  EFOLD = EFOLD || E.map((e) => fold(e.n + " " + (e.local || "")));
+  const words = q.split(/\s+/), hit = (s) => words.every((w) => s.indexOf(w) >= 0);
+  let h = "", n = 0;
+  Object.keys(C).forEach((iso) => { if (n < 6 && hit(fold(C[iso].n))) { h += '<div class="fi" data-c="' + iso + '"><span><b>' + esc(C[iso].n) + '</b><span class="n">Country · ' + esc(countryLine(iso)) + '</span></span></div>'; n++; } });
+  let m = 0; for (let i = 0; i < E.length && m < 40; i++) if (hit(EFOLD[i])) { const e = E[i]; h += '<div class="fi" data-e="' + i + '"><span><b>' + esc(e.n) + '</b><span class="n">' + esc(KINDS[e.k].one) + (C[e.iso] ? " · " + esc(C[e.iso].n) : "") + '</span></span></div>'; m++; }
+  let p = 0; if (S.people) { for (let i = 0; i < S.people.length && p < 60; i++) if (hit(S.pfold[i])) { const x = S.people[i]; h += '<div class="fi" data-p="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">' + esc(x[2]) + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; p++; } }
+  else h += '<div class="desc">Loading the list of people…</div>';
+  if (S.councils) { let c = 0; for (let i = 0; i < S.councils.length && c < 15; i++) if (hit(fold(S.councils[i][0]))) { const x = S.councils[i]; h += '<div class="fi" data-l="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">Local council' + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; c++; } }
+  if (!n && !m && !p) h += '<div class="desc">Nothing on the map matches. Local councils are searched once their layer is switched on.</div>';
+  else if (m >= 40 || p >= 60) h += '<div class="desc">More matches than are shown. Add a word to narrow it.</div>';
+  box.innerHTML = h;
+  box.querySelectorAll(".fi").forEach((el) => el.addEventListener("click", () => {
+    if (el.dataset.c) openCountry(el.dataset.c, true); else if (el.dataset.e) openEnt(+el.dataset.e, true);
+    else if (el.dataset.p) { const x = S.people[+el.dataset.p]; openCountry(x[1], true, x[0]); }
+    else if (el.dataset.l) { const x = S.councils[+el.dataset.l]; openCouncil({ n: x[0], iso: x[1], j: x[4], w: x[5], q: x[6], s: x[7], lat: x[2], lng: x[3] }, true); }
+  }));
+}
+
+/* ---------- local councils: a separate file, read when the layer is first switched on ---------- */
+function loadCouncils() {
+  if (S.councils || S.councilsP) return;
+  S.councilsP = fetch(DIR + "councils.json").then((r) => r.json()).then((rows) => { S.councils = rows;
+    map.getSource("councils").setData(FC(rows.map((x) => ({ type: "Feature", properties: { n: x[0], iso: x[1], j: x[4], w: x[5], q: x[6], s: x[7], lat: x[2], lng: x[3] }, geometry: { type: "Point", coordinates: [x[3], x[2]] } })))); }).catch(() => { S.councilsP = null; });
+}
+
+/* ---------- cards ---------- */
+(function () {
+  const box = document.getElementById("det"); let d = null;
+  const start = (e) => { const t = e.target; if (!(t.id === "detGrip" || (t.closest && t.closest("#det .hp-k, #det h3")))) return; if (t.closest && t.closest("a,button,input,select")) return;
+    const r = box.getBoundingClientRect(); box.style.transform = "none"; box.style.left = r.left + "px"; box.style.top = r.top + "px"; d = { x: e.clientX - r.left, y: e.clientY - r.top }; box.classList.add("dragging"); e.preventDefault(); };
+  const move = (e) => { if (!d) return; const r = box.getBoundingClientRect(); box.style.left = Math.min(window.innerWidth - 60, Math.max(60 - r.width, e.clientX - d.x)) + "px"; box.style.top = Math.min(window.innerHeight - 40, Math.max(0, e.clientY - d.y)) + "px"; };
+  const end = () => { if (d) { d = null; box.classList.remove("dragging"); } };
+  box.addEventListener("pointerdown", start); window.addEventListener("pointermove", move); window.addEventListener("pointerup", end);
+  window.addEventListener("resize", () => { box.style.transform = ""; box.style.left = ""; box.style.top = ""; });
+})();
+function show(html, sel) { S.sel = sel; $("#detBody").innerHTML = html; $("#det").classList.add("open"); document.body.classList.add("detopen"); $("#det").scrollTop = 0; paint(); wireCard(); }
+function deselect() { S.sel = null; $("#det").classList.remove("open"); document.body.classList.remove("detopen"); paint(); }
+function flyTo(lat, lng, z) { const fb = freeBox(); map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), z), padding: { left: fb.L, right: fb.R, top: 0, bottom: 0 }, duration: 1100 }); }
+const link = (u, t) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : "";
+const kv = (rows) => '<table class="kv">' + rows.filter((r) => r[1] !== "" && r[1] != null).map((r) => "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>").join("") + "</table>";
+function entSources(e) {
+  const out = [];
+  if (e.pl) out.push(link("https://data.ipu.org/parliament/" + e.pl.slice(0, 2) + "/", "IPU Parline"));
+  if (e.q) out.push(link("https://www.wikidata.org/wiki/" + e.q, "Wikidata " + e.q));
+  return out.join(" · ");
+}
+function openEnt(i, fly) {
+  const e = E[i], k = KINDS[e.k], c = C[e.iso];
+  if (!S.on[k.k]) { S.on[k.k] = true; buildKey(); buildLegend(); }
+  let h = '<div class="hp-k">' + esc(k.one) + '</div><h3>' + esc(e.n) + '</h3>';
+  if (e.local) h += '<div class="hp-sub">' + esc(e.local) + '</div>';
+  h += '<div class="hp-desc">' + esc(k.d) + '</div>';
+  h += kv([[e.iso && c ? "Country or territory" : "", c ? '<a href="#" data-c="' + e.iso + '">' + esc(c.n) + '</a>' : ""], [k.subl || "Part of", esc(e.sub)], [k.headl || "Head", esc(e.head)], [k.k === "committee" || k.k === "group" ? "Members" : "Seats", num(e.seats)],
+    ["Subjects", esc((e.themes || []).join(", "))], ["Founded", esc(e.inc)], ["Website", link(e.web, (e.web || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 46))]]);
+  if (e.lat == null) h += '<div class="note">No location is recorded for this body, so it has no point on the map.</div>';
+  else if (HOW[e.how]) h += '<div class="note">' + HOW[e.how] + '</div>';
+  h += '<div class="hp-src">Record: ' + entSources(e) + '</div>';
+  show(h, ["e", i]); if (fly && e.lat != null) flyTo(e.lat, e.lng, k.tier === "below" ? 6 : 9);
+}
+function openCouncil(p, fly) {
+  const c = C[p.iso];
+  let h = '<div class="hp-k">Local council</div><h3>' + esc(p.n) + '</h3><div class="hp-desc">The elected body of a city, town, district or county. Most elected officials in the world sit on bodies like this one.</div>';
+  h += kv([["Country", c ? '<a href="#" data-c="' + p.iso + '">' + esc(c.n) + '</a>' : ""], ["Serves", esc(p.j)], ["Seats", p.s ? num(p.s) : ""], ["Website", link(p.w, (p.w || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 46))]]);
+  h += '<div class="hp-src">Record: ' + link("https://www.wikidata.org/wiki/" + p.q, "Wikidata " + p.q) + '</div>';
+  show(h, ["l", [+p.lng, +p.lat]]); if (fly) { if (!S.on.council) { S.on.council = true; loadCouncils(); buildKey(); buildLegend(); } flyTo(+p.lat, +p.lng, 8); }
+}
+const sec = (title, n, body, open) => body ? '<div class="sec' + (open ? " open" : "") + '"><div class="sh"><span class="car">▸</span>' + esc(title) + '<span class="n">' + (n === "" ? "" : num(n)) + '</span></div><div class="sb">' + body + '</div></div>' : "";
+const entLine = (e) => '<div class="li2 go" data-e="' + e.i + '">' + esc(e.n) + (e.sub ? '<span class="n">' + esc(e.sub) + '</span>' : "") + (e.head ? '<span class="n">· ' + esc(e.head) + '</span>' : "") + '</div>';
+const SHARDS = {};
+function shard(iso) { return SHARDS[iso] || (SHARDS[iso] = fetch(DIR + iso + ".json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })); }
+function chamberBlock(ch) {
+  let h = '<div class="cham"><div class="k">' + esc(ch.kind || "House") + (ch.suspended ? " · suspended" : "") + (ch.transitional ? " · transitional" : "") + '</div><h4>' + esc(ch.n) + (ch.local ? ' <span class="n">' + esc(ch.local) + '</span>' : "") + '</h4>';
+  const f = []; if (ch.seats) f.push(num(ch.seats) + " seats" + (ch.sitting && ch.sitting !== ch.seats ? ", " + num(ch.sitting) + " filled" : ""));
+  if (ch.committees) f.push(num(ch.committees) + " standing committees"); if (ch.groups) f.push(num(ch.groups) + " party groups"); if (ch.staff) f.push(num(ch.staff) + " permanent staff");
+  if (f.length) h += '<p>' + f.join(" · ") + '</p>';
+  const ppl = (lst) => lst.map((p) => esc(p.t || "") + (p.n ? ": <b style=\"font-weight:400;color:#f0ece4\">" + esc(p.n) + "</b>" : "") + (p.acting ? " (acting)" : "")).join("<br>");
+  if (ch.speakers && ch.speakers.length) h += '<p><span class="mute">Presides</span><br>' + ppl(ch.speakers) + '</p>';
+  if (ch.sg && ch.sg.length) h += '<p><span class="mute">Runs the staff</span><br>' + ppl(ch.sg) + '</p>';
+  const lk = [link((ch.web || [])[0], "Website"), link((ch.members_url || [])[0], "Its own list of members"), link((ch.rules_url || [])[0], "Rules of procedure")].filter(Boolean).join("");
+  if (lk) h += '<div class="lk">' + lk + '</div>';
+  const ct = [ch.addr, (ch.phone || [])[0], (ch.email || [])[0]].filter(Boolean).map(esc).join(" · "); if (ct) h += '<p class="mute" style="font-size:12px">' + ct + '</p>';
+  if (ch.how === "capital") h += '<p class="mute" style="font-size:11.5px">Drawn at the capital.</p>';
+  return h + '</div>';
+}
+function openCountry(iso, fly, person) {
+  const c = C[iso]; if (!c) return;
+  const es = BY[iso] || [], of = (k) => es.filter((e) => KINDS[e.k].k === k);
+  let h = '<div class="hp-k">The legislative branch</div><h3>' + esc(c.n) + '</h3><div class="hp-sub">' + esc(countryLine(iso)) + (c.par && c.par.suspended ? " · parliament suspended" : "") + '</div><div id="ctyBody"><div class="desc">Loading the houses, officers and members…</div></div>';
+  show(h, ["c", iso]);
+  if (fly && c.ll) flyTo(c.ll[0], c.ll[1], 4);
+  shard(iso).then((s) => {
+    if (!S.sel || S.sel[0] !== "c" || S.sel[1] !== iso) return;
+    let b = "";
+    const top = s.top || {}, tl = [];
+    (top.hos || []).forEach((n) => tl.push('<div class="li2">' + esc((top.hosoff || [])[0] || "Head of state") + ': <b style="font-weight:400;color:#f0ece4">' + esc(n) + '</b></div>'));
+    (top.hog || []).forEach((n) => { if ((top.hos || []).indexOf(n) < 0 || (top.hogoff || [])[0]) tl.push('<div class="li2">' + esc((top.hogoff || [])[0] || "Head of government") + ': <b style="font-weight:400;color:#f0ece4">' + esc(n) + '</b></div>'); });
+    if (tl.length) b += '<div class="hp-h">The top of the state' + QM("The head of state signs bills into law and in many countries can refuse them or dissolve the chamber. The government writes most of the bills. Names are from Wikidata.") + '</div>' + tl.join("");
+    b += '<div class="hp-h">The national legislature</div>';
+    if (s.chambers.length) b += s.chambers.map(chamberBlock).join(""); else { const nw = of("natwd"); b += nw.length ? nw.map(entLine).join("") : '<div class="desc">No national chamber is on record for this place.</div>'; }
+    let offN = 0; const offB = (s.officers || []).map((g) => { const body = g[1].map((p) => { offN += p[1].length; return '<div class="pos">' + esc(p[0]) + '</div><div class="names">' + p[1].map(esc).join(", ") + '</div>'; }).join(""); return '<div class="hp-h" style="margin-top:8px">' + esc(g[0]) + '</div>' + body; }).join("");
+    b += sec("Officers: deputies, floor leaders, whips, committee officers, clerks", offN, offB);
+    const com = of("committee"); b += sec("Committees on record", com.length, com.map(entLine).join(""));
+    const grp = of("group"), par = (s.parties || []).filter((p) => p[1]).sort((a, z) => z[1] - a[1]);
+    b += sec("Party groups and caucuses on record", grp.length, grp.map(entLine).join(""));
+    b += sec("Parties of the sitting members", par.length, par.map((p) => '<div class="li2">' + esc(p[0]) + '<span class="n">' + num(p[1]) + '</span></div>').join(""));
+    const mN = (s.members || []).reduce((a, g) => a + g.m.length, 0);
+    const pn = (i) => (i >= 0 && s.parties[i]) ? s.parties[i][0] : "";
+    const memB = (s.members || []).map((g) => '<div class="pos">' + esc(g.l) + ' <span class="n">' + num(g.m.length) + '</span></div><div class="mem">' + g.m.map((m) => '<div>' + esc(m[0]) + (pn(m[1]) ? ' <span class="n">' + esc(pn(m[1])) + '</span>' : "") + '</div>').join("") + '</div>').join("");
+    b += sec("Sitting members", mN, mN ? '<input class="inp mfil" type="search" placeholder="Filter by name or party">' + memB : "", !!person);
+    const wk = ["audit", "ombudsman", "election", "anticorruption", "court", "research", "ethics"];
+    const wb = wk.map((k) => { const l = of(k); return l.length ? '<div class="pos">' + esc(KINDS[KI[k]].label) + '</div>' + l.map(entLine).join("") : ""; }).join("");
+    b += '<div class="hp-h">Who checks it</div>' + (wb ? sec("Auditors, ombudsmen, election bodies, courts and research offices on record", wk.reduce((a, k) => a + of(k).length, 0), wb, true) : '<div class="desc">None is on record in the sources this map reads. That is a gap in the sources, not proof that none exists.</div>');
+    const st = of("state");
+    b += '<div class="hp-h">Below the national level</div>' + (sec("State, provincial and regional legislatures on record", st.length, st.map(entLine).join("")) || '<div class="desc">No state or provincial legislature is on record.</div>');
+    if (s.local) b += '<div class="li2 go" id="showLocal">' + num(s.local) + ' local councils on record. Show them on the map.</div>';
+    b += '<div class="hp-src">Houses, presiding officers, clerks, staff and committee counts: ' + link("https://data.ipu.org/", "IPU Parline") + '. Sitting members and other officers: OpenSanctions, Wikidata and Wikipedia member lists, as gathered for the Global Legislative Accountability Map. Other bodies: Wikidata. A count of zero means the sources hold none, not that none exists.</div>';
+    $("#ctyBody").innerHTML = b; wireCard();
+    if (person) { const fi = $("#ctyBody .mfil"); if (fi) { fi.value = person; fi.dispatchEvent(new Event("input")); } const ps = fold(person); let hitEl = null; $("#ctyBody").querySelectorAll(".names, .cham p, .li2").forEach((el) => { if (!hitEl && fold(el.textContent).indexOf(ps) >= 0) hitEl = el; });
+      if (hitEl) { const sc = hitEl.closest(".sec"); if (sc) sc.classList.add("open"); hitEl.style.outline = "1px solid var(--accent-hi)"; hitEl.style.outlineOffset = "2px"; setTimeout(() => hitEl.scrollIntoView({ block: "center" }), 50); } }
+  }).catch(() => { const el = $("#ctyBody"); if (el) el.innerHTML = '<div class="desc">The list for this country could not be loaded. Check the connection and click the country again.</div>'; delete SHARDS[iso]; });
+}
+function wireCard() {
+  const d = $("#detBody");
+  d.querySelectorAll(".sec > .sh").forEach((x) => { if (x.dataset.w) return; x.dataset.w = 1; x.addEventListener("click", () => x.parentNode.classList.toggle("open")); });
+  d.querySelectorAll("[data-e]").forEach((x) => { if (x.dataset.w) return; x.dataset.w = 1; x.addEventListener("click", () => openEnt(+x.dataset.e, true)); });
+  d.querySelectorAll("a[data-c]").forEach((x) => { if (x.dataset.w) return; x.dataset.w = 1; x.addEventListener("click", (ev) => { ev.preventDefault(); openCountry(x.dataset.c, true); }); });
+  d.querySelectorAll(".mfil").forEach((x) => { if (x.dataset.w) return; x.dataset.w = 1; x.addEventListener("input", () => { const q = fold(x.value).trim(); x.parentNode.querySelectorAll(".mem > div").forEach((m) => { m.style.display = !q || fold(m.textContent).indexOf(q) >= 0 ? "" : "none"; }); }); });
+  const sl = $("#showLocal"); if (sl && !sl.dataset.w) { sl.dataset.w = 1; sl.addEventListener("click", () => { S.on.council = true; loadCouncils(); buildKey(); buildLegend(); paint(); const iso = S.sel && S.sel[1], c = C[iso]; deselect(); if (c && c.ll) flyTo(c.ll[0], c.ll[1], 5); }); }
+}
+function openSummary() {
+  const cnt = {}; E.forEach((e) => { cnt[e.k] = (cnt[e.k] || 0) + 1; });
+  let h = '<div class="hp-k">World summary</div><h3>What a legislature is made of</h3>';
+  h += '<div class="big3"><div><b>' + num(E.length + D.local) + '</b><span>bodies on the map</span></div><div><b>' + num(D.members) + '</b><span>sitting members named</span></div><div><b>' + num(D.officers) + '</b><span>officers named</span></div></div>';
+  h += D.summary;
+  TIERS.forEach((t) => { const ks = KINDS.map((k, i) => [k, i]).filter((x) => x[0].tier === t.k); if (!ks.length) return;
+    h += '<div class="hp-h">' + esc(t.label) + '</div><div class="desc">' + esc(t.d) + '</div>' + kv(ks.map(([k, i]) => [k.label, num(k.k === "council" ? D.local : (cnt[i] || 0))])); });
+  const intl = E.filter((e) => KINDS[e.k].k === "intl");
+  h += sec("The assemblies above the country, by name", intl.length, intl.map(entLine).join(""));
+  show(h, ["s"]);
+}
+
+/* ---------- the right column and the boxes ---------- */
+function buildTr() {
+  $("#trBody").innerHTML = '<div class="psec" style="margin-top:0">Basemap</div><div class="bases">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="basemap" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + '> ' + esc(b[1]) + '</label>').join("") + '</div>' +
+    '<div class="psec">View</div><div class="seg"><button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button></div>';
+  $("#trBody").querySelectorAll("input[name=basemap]").forEach((r) => r.addEventListener("change", () => BM.set(r.value)));
+  $("#trBody").querySelectorAll("[data-proj]").forEach((b) => b.addEventListener("click", () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); $("#trBody").querySelectorAll("[data-proj]").forEach((x) => x.classList.toggle("on", x === b)); }));
+}
+function sizeBoxes() { const rs = document.documentElement.style, lb = $("#legBox"); rs.setProperty("--patH", "0px"); if (lb) rs.setProperty("--legH", lb.getBoundingClientRect().height + "px"); }
+
+/* ---------- the sky behind the globe and the flat map ---------- */
+function stars() {
+  let seed = 1977; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const Wd = 1400, H = 1000, c = document.createElement("canvas"); c.width = Wd; c.height = H;
+  const g = c.getContext("2d");
+  g.fillStyle = "#03040a"; g.fillRect(0, 0, Wd, H);
+  [[.22, .30, 520, "48,58,92", .10], [.78, .68, 600, "70,52,86", .08], [.58, .14, 420, "42,74,84", .06], [.10, .86, 380, "56,60,80", .07]].forEach(([x, y, r, rgb, a]) => {
+    for (let k = 0; k < 2; k++) for (let dx = -Wd; dx <= Wd; dx += Wd) for (let dy = -H; dy <= H; dy += H) {
+      const gr = g.createRadialGradient(x * Wd + dx, y * H + dy, 0, x * Wd + dx, y * H + dy, r);
+      gr.addColorStop(0, "rgba(" + rgb + "," + a + ")"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
+      g.fillStyle = gr; g.fillRect(0, 0, Wd, H);
+    }
+  });
+  const tints = ["255,255,255", "214,224,255", "236,232,246", "224,236,240"];
+  const dot = (x, y, r, a, t) => { for (const dx of [0, -Wd, Wd]) for (const dy of [0, -H, H]) { g.beginPath(); g.arc(x + dx, y + dy, r, 0, 7); g.fillStyle = "rgba(" + t + "," + a + ")"; g.fill(); } };
+  for (let i = 0; i < 2600; i++) dot(rnd() * Wd, rnd() * H, .25 + rnd() * .55, .15 + rnd() * .55, tints[(rnd() * 4) | 0]);
+  for (let i = 0; i < 90; i++) {
+    const x = rnd() * Wd, y = rnd() * H, r = .8 + rnd() * .9, t = tints[(rnd() * 4) | 0];
+    for (const dx of [0, -Wd, Wd]) for (const dy of [0, -H, H]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r * 4); gr.addColorStop(0, "rgba(" + t + ",.35)"); gr.addColorStop(1, "rgba(" + t + ",0)"); g.fillStyle = gr; g.fillRect(x + dx - r * 4, y + dy - r * 4, r * 8, r * 8); }
+    dot(x, y, r, .9, t);
+  }
+  const el = $("#map");
+  el.style.background = '#03040a url(' + c.toDataURL("image/jpeg", .9) + ') repeat';
+  el.style.backgroundSize = Wd + "px " + H + "px";
+  const drift = () => { const ct = map.getCenter(), z = map.getZoom(); el.style.backgroundPosition = Math.round(-ct.lng * 3) + "px " + Math.round(ct.lat * 3 + z * 6) + "px"; };
+  map.on("move", drift); drift();
+}
+
+function init() {
+  addLayers(); buildKey(); buildTr(); stars();
+  $("#detX").addEventListener("click", deselect);
+  $("#worldBtn").addEventListener("click", wholeWorld);
+  $("#gsum").addEventListener("click", openSummary);
+  $("#toggleKey").addEventListener("click", () => { const p = $("#key"); p.classList.toggle("min"); $("#toggleKey").textContent = p.classList.contains("min") ? "+" : "−"; });
+  $("#toggleTr").addEventListener("click", () => { const p = $("#tr"); p.classList.toggle("min"); $("#toggleTr").textContent = p.classList.contains("min") ? "Basemap +" : "−"; });
+  $("#toggleLeg").addEventListener("click", () => { const p = $("#legBox"); p.classList.toggle("min"); $("#toggleLeg").textContent = p.classList.contains("min") ? "+" : "−"; sizeBoxes(); });
+  addEventListener("resize", sizeBoxes);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (info.classList.contains("open")) openInfo(false); else if (story.classList.contains("open")) openStory(false); else deselect(); } });
+  if (innerWidth <= 820) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; $("#tr").classList.add("min"); $("#toggleTr").textContent = "Basemap +"; $("#legBox").classList.add("min"); $("#toggleLeg").textContent = "+"; }
+  ready = true; order(); paint(); buildLegend();
+  map.jumpTo({ center: [12, 25], zoom: startZoom(), padding: { left: freeBox().L, right: freeBox().R, top: 0, bottom: 0 } });
+}
+window.legislativeBodies = { openCountry, openEnt, S, E, find };
+
+/* ---------- about and sources ---------- */
+const info = $("#info"), story = $("#story");
+info.innerHTML = __ABOUT__;
+story.innerHTML = __STORY__;
+function openInfo(on) { info.classList.toggle("open", on); }
+function openStory(on) { story.classList.toggle("open", on); }
+$("#infoBtn").addEventListener("click", () => openInfo(true)); $("#infoClose").addEventListener("click", () => openInfo(false));
+$("#storyBtn").addEventListener("click", () => openStory(true)); $("#storyClose").addEventListener("click", () => openStory(false));
+})();
+</script>
+</body>
+</html>
