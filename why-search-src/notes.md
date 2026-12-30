@@ -130,3 +130,11 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Fixes after research: EU-wide cases use country EUU; the Northeastern phone-listening study moved from Barcelona to the university (Nominatim); G107 "keeping young users on longer" kept in band 3 with the "(alleged)" tag removed from its label (text still says these are allegations).
 - Placement calls for Commander: G104 Bundeskartellamt 2019 in band 3 and Giphy in band 4; G105 FTC 2011 Facebook settlement in band 4; G109 Entergy paid actors in band 3 despite a $5m council fine; G110 Berlusconi tax fraud weak as a why for buying; G111 Marion raid in band 3; G112 2011 FCC notices are proposed fines; G113 SEBI case is a loose fit; G115 band 5 motive (UK Afghan leak) is our framing; G116 CMA guidance used as a case.
 - Thin: G113, G114, G115 (10 cases each), band 2 has a single reason in most situations.
+
+## Round 10 (2026-12-30): situations 118-131, H. Health, food and drug industries
+- Commander decided to delete the hidden `effects` entries: 28 removed from the library; the research brief no longer asks for them.
+- 112 reasons, 185 cases, 124 unverified leads moved to _meta.json. 132 of 328 built.
+- Spot-checks that matched the live page: ANSM fines on 11 drug companies, CMA hydrocortisone fines, TGA v. Mundipharma, Kenya High Court Pumwani ruling, US v. Kapoor (Insys).
+- Search tests: the baby formula question now belongs to H126; phrases adjusted on A003, H128 and F103 so older questions still land.
+- Placement calls for Commander: band 4 cases resting on settlements with no admission (H123 Centene, H126 Abbott consent decree and EU Aspen commitments, H128 Juul agreement, H130 both cases, H124 Dannon); H121 Sutter in band 3; H123 FTC insulin consent orders in band 3; H125 Sudan I is a recall not a court finding; H131 Coca-Cola La Ronde and Bauducco rest on advocacy-group reports.
+- Thin: H119 (6 reasons), H121 and H124 (10 cases), H128 and H130 lack cases outside USA/GBR/AUS/CAN.

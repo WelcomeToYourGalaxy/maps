@@ -619,6 +619,12 @@
    "date": "2026-12-30",
    "status": "Round 9 done: situations 104-117 (G. Technology, data and media) built, 115 reasons and 166 cases, all five bands in each. 118 of 328 built. Tool renamed The why search engine. Sources spot-checked against the live pages and matched.",
    "next": "Round 10: situations 118-131 (H. Health, food and drug industries)."
+  },
+  {
+   "round": 10,
+   "date": "2026-12-30",
+   "status": "Round 10 done: situations 118-131 (H. Health, food and drug industries) built, 112 reasons and 185 cases, all five bands in each. 132 of 328 built. Hidden effects entries deleted at Commander's request. Sources spot-checked against the live pages and matched.",
+   "next": "Round 11: situations 132-149 (I. Energy, environment and resources)."
   }
  ],
  "unverified": [
@@ -7419,6 +7425,750 @@
    "round": 9,
    "name": "South Korea's odds-disclosure law",
    "why": "not opened; the Korea Times article only reports Nexon's argument that disclosure was not required at the time"
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "US and European drug trial rules (FDA, European Medicines Agency) requiring the maker to pay for trials",
+   "why": "No page on this was opened within the budget; band 1 uses EU chemicals and pesticide sources instead."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "Nutrition funding studies (Bes-Rastrollo 2013, Lesser 2007)",
+   "why": "Not opened within the search and page budget."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "Ghostwritten papers (Monsanto glyphosate reviews, Wyeth hormone therapy articles)",
+   "why": "Not searched or opened within the budget."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "GlaxoSmithKline Paxil Study 329 and Tamiflu data as separate band 3 cases",
+   "why": "Only the Justice Department release was opened; it describes the Paxil article as a government allegation inside the 2012 plea deal. No Tamiflu source was opened."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "Merck/Vioxx, Purdue, Volkswagen diesel tests on monkeys, Industrial Bio-Test Laboratories, Johnson & Johnson talc, Syngenta paraquat, 3M 2006 EPA penalty",
+   "why": "Not searched or opened within the budget."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "US and EU clinical trial registration and results-reporting duties",
+   "why": "No source stating these was opened, so they are not in legality_by_country."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "United States v. Philip Morris: exact liability wording",
+   "why": "The Justice Department case page opened gives the date, judge, court and appeal history but not the wording of the liability finding; the findings quoted come from a legal centre's compilation of the court's numbered paragraphs, not from the court's own file."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "Year the EU Transparency Regulation became applicable (2021)",
+   "why": "The Commission page opened says '27 March' without the year; 2021 appeared only in a search result title."
+  },
+  {
+   "situation": "H118",
+   "round": 10,
+   "name": "What happened to the Global Energy Balance Network after 2015",
+   "why": "Neither page opened states it."
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "ProPublica 'Dollars for Docs' 2016 analysis",
+   "why": "not opened; search and page budget used on other sources"
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "Biogen $900 million settlement (2022) and Pfizer $2.3 billion settlement (2009)",
+   "why": "not searched or opened within budget"
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "South Korea 'rebate' prosecutions; Germany 2016 anti-corruption law; India 2024 marketing code (UCPMP); UK PMCPA rulings",
+   "why": "not searched or opened within budget; Germany appears only as voluntary disclosure in the 2018 Europe study"
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "Japan Supreme Court 2021 ruling upholding the Novartis Diovan not-guilty verdict",
+   "why": "search results pointed to it but no page was opened; the case entry uses only the 2017 first ruling"
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "Insys founder's 66-month sentence",
+   "why": "a Justice Department page title in search results states it, but the page was not opened"
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "Guideline authors with industry ties; funding of patient groups and medical societies",
+   "why": "no source opened within budget"
+  },
+  {
+   "situation": "H119",
+   "round": 10,
+   "name": "Countries where direct-to-consumer drug adverts are legal",
+   "why": "no source opened states this"
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "European Commission fine on Teva and Cephalon 2020 (60.5 million euros)",
+   "why": "No page opened within the budget; not used."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "European Commission fine on Johnson & Johnson and Novartis 2013 (fentanyl, Netherlands)",
+   "why": "No page opened within the budget; not used."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "Lundbeck fine of 93.8 million euros",
+   "why": "The Court of Justice press release opened gives 93.7 million euros; the case uses the court's figure. The Commission's own 2013 release was not opened."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "Servier as a French company / France as a country",
+   "why": "The page summary of the Court of Justice release did not state Servier's country, so the case is coded EUU at Luxembourg."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "California AB 824 presumption that payments are anticompetitive",
+   "why": "The California release opened only says the Attorney General sponsors AB 824 to curb pay-for-delay; it does not state the presumption, so no legality entry was made."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "US House Oversight Committee 2021 Humira report and I-MAK reports",
+   "why": "Not opened; the Humira patent figures come from the Seventh Circuit opinion instead."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "Suboxone product hopping; citizen petitions",
+   "why": "Not opened within the budget; not used."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "India (Competition Commission), Canada, Israel cases",
+   "why": "No source opened; not used."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "KFTC v. GSK and Dong-A: later court result",
+   "why": "Only a 2011 news report was opened; it says GSK signalled an appeal. The appeal result was not checked."
+  },
+  {
+   "situation": "H120",
+   "round": 10,
+   "name": "Namenda: later outcome after the Second Circuit ruling",
+   "why": "The NAAG page gives the injunction and its affirmance only and no reasoning; the complaint's claims are allegations."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "FTC v. Advocate Health Care (2017), FTC v. ProMedica, FTC v. Hackensack Meridian (2022)",
+   "why": "No page opened for these within the page budget; Hackensack/Englewood is only named in the FTC COPA release as a merger the FTC acted against."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "Atrium Health 2018 settlement with the US Justice Department over anti-steering clauses",
+   "why": "Not searched or opened within the budget."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "Reasons for the 2013 UK Competition Commission prohibition (which services, loss of patient choice)",
+   "why": "The case page opened gives only the outcome and dates; the final report PDF was not opened."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "How United States v. Geisinger Health ended",
+   "why": "Only the 2020 complaint press release was opened."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "Sutter Health admission or denial of wrongdoing",
+   "why": "The attorney general's release opened does not say; reported in the case as the release words it."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "Cooper et al. monopoly price figure",
+   "why": "The NBER page abstract gives 12 percent while its non-technical summary gives 15.3 percent; the abstract figure is used."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "North Carolina Attorney General v. HCA Healthcare (Mission Health, 2023)",
+   "why": "Opened (ncdoj.gov) but left out: it alleges broken promises on emergency and cancer services after the 2019 purchase, which is an alleged effect, not a motive for merging."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "Catholic system mergers changing reproductive services in Wisconsin (Wisconsin Watch 2019)",
+   "why": "Opened but left out as a reason: the service changes (for example tubal ligations 'virtually ceased' at St. Joseph Hospital, Milwaukee, after Ascension's 2016 purchase) are an effect; the page gives cost pressure as the cause of such mergers."
+  },
+  {
+   "situation": "H121",
+   "round": 10,
+   "name": "Netherlands (ACM), South Africa health market inquiry, Australia, Denmark and Norway hospital reforms, facility fees, cross-market mergers, executive pay motive",
+   "why": "Not researched within the search and page budget."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "UnitedHealth nH Predict algorithm (STAT 2023 and the lawsuits)",
+   "why": "No page naming nH Predict was opened; the Senate press release opened does not mention it."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "Wit v. United Behavioral Health (2019 findings and later appeals)",
+   "why": "Not searched or opened within the search and page limits."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "McKinsey advice to Allstate and 'delay, deny, defend'; home insurers delaying after hurricanes and wildfires",
+   "why": "Not searched or opened within the limits, so no delay reason was written."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "Australia's Hayne Royal Commission 2019 and CommInsure 2016",
+   "why": "Only the ASIC release on TAL (a Royal Commission referral) was opened; the Commission report and CommInsure were not."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "Aetna 2018 California investigation; Anthem and Health Net rescission fines; mental health parity fines",
+   "why": "Not searched or opened within the limits."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "Insurers paying staff bonuses for denials",
+   "why": "No source opened states this; the band 5 reason covers company-wide payout targets only."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "FCA and Financial Ombudsman joint report on claims handling (November 2026)",
+   "why": "Page opened but it gave no motive or case facts usable as a reason (it reports 79% of claimants satisfied and 3 open investigations)."
+  },
+  {
+   "situation": "H122",
+   "round": 10,
+   "name": "Cases from Canada and Germany; US state bad-faith laws and external review rights",
+   "why": "No source opened covers them."
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "US Senate Finance Committee 2021 insulin report",
+   "why": "not opened; page-open budget ran out"
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "Express Scripts 2008 multi-state settlement over drug switching; Medco 2006 $155 million settlement",
+   "why": "not searched or opened within the search and page-open limits"
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "Rutledge v. PCMA (US Supreme Court 2020) and US state bans on spread pricing",
+   "why": "not opened, so no legality_by_country entries were recorded"
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "Ohio v. Express Scripts / OptumRx results; other Centene state settlements",
+   "why": "not opened"
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "Clawbacks and gag clauses on pharmacists; independent pharmacy closures",
+   "why": "no source opened that documents a specific case; the Ohio auditor release only raises closures as a question"
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "Pfizer/Flynn (UK), South Africa, Germany and Australia cases or price-setting rules",
+   "why": "not searched or opened within the limits"
+  },
+  {
+   "situation": "H123",
+   "round": 10,
+   "name": "Final status of the FTC insulin case against Optum Rx after July 2026, and whether the Express Scripts and Caremark consent orders were made final",
+   "why": "the FTC case page could not be opened; status given is as of the February and July 2026 releases"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "UK Natasha's Law 2021 and other allergen labelling rules outside the USA",
+   "why": "No page opened within the search and page-open budget"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "Mexico 2020 front-of-pack warning labels",
+   "why": "No page opened within the budget"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "Cheaper ingredient swaps such as palm oil for cocoa butter and 'chocolatey' coatings 2024-2025",
+   "why": "No page opened within the budget"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "China 2008 melamine milk convictions; US 'Honeygate'; Peanut Corporation of America sentences 2015; POM Wonderful and Kellogg's Frosted Mini-Wheats FTC cases; India FSSAI actions; French, Dutch and Italian adulteration cases",
+   "why": "Not searched or opened within the budget of 10 searches and about 14 page opens"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "Second FDA revocation order for Red No. 3 dated August 5, 2026",
+   "why": "The page summary of the FDA page mentioned this date next to January 16, 2025; not checked against the Federal Register, so left out of the case"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "Whether the three UK horsemeat defendants were convicted at trial or pleaded guilty",
+   "why": "The Food Safety News article opened says only that they were sentenced; outcome is worded as 'sentenced'"
+  },
+  {
+   "situation": "H124",
+   "round": 10,
+   "name": "Companies reformulating because shoppers asked for less sugar or no artificial colours (band 1)",
+   "why": "No source opened for a specific case"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Pew summary of the Neltner 2013 study (451 notices, share of panels chosen by makers)",
+   "why": "Page open refused four times for the shared fetch budget; the study is cited through a Nature news blog instead, with only the figures that page gives"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Lobbying behind the removal of titanium dioxide from California's AB 418",
+   "why": "The page opened says only that it was removed from the final version and gives no reason; no source on lobbying was opened"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "FDA ban on brominated vegetable oil (2024) and US status of potassium bromate",
+   "why": "Not opened; fetch budget ran out"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "UK, Canada decisions to keep titanium dioxide",
+   "why": "Only reported second-hand on the FSANZ page; the UK and Canadian reports were not opened, so no legality entry was recorded for GBR or CAN"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "WTO arbitration amount and US retaliation tariffs in the hormone beef dispute",
+   "why": "Not stated on the WTO page opened"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Shuanghui's role, court name and city in the 2011 clenbuterol case",
+   "why": "The article says only 'a Chinese court' and that Shuanghui was 'implicated'; case placed at country level"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Prosecutions after the 2005 Sudan I recall",
+   "why": "The parliamentary statement mentions possible enforcement action but no prosecution"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Ethylene oxide in sesame seeds recalls 2020-2021; fines on Syngenta or others; India or Brazil penalties for banned pesticide sales; US smuggling or mislabeling conviction",
+   "why": "Not searched or opened within the search and page budget"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Chlorine-washed chicken; China's and Russia's ractopamine bans as separate cases",
+   "why": "Not opened; China and Russia bans recorded only as stated in the Al Jazeera article"
+  },
+  {
+   "situation": "H125",
+   "round": 10,
+   "name": "Date of the FSANZ titanium dioxide review",
+   "why": "The page shows only 'last updated 26 November 2025'; year left null"
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Hurricane Maria and saline bags from Puerto Rico (2017)",
+   "why": "No page opened; page-open budget was used on other sources."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "ADHD medicine and children's fever medicine demand spikes (2022-23, USA)",
+   "why": "No page opened; demand reason rests on the EMA amoxicillin statement only."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Share of drug ingredients made in India and China",
+   "why": "The EU auditors' report gives figures for Asia as a whole only; the European Parliament page could not be opened (budget)."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Tariffs and import rules keeping foreign formula out of the USA",
+   "why": "The FTC report only records commenters' views and says tariffs are outside its focus; no finding."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Group purchasing organisations pushing prices so low that makers leave",
+   "why": "The FDA web page opened does not cover it; the full PDF report was not opened."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "UK fludrocortisone case (2020), generic price-fixing prosecutions (Teva, Sandoz, Glenmark)",
+   "why": "Not opened; the price-fixing cases concern prices more than supply."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "COVID hoarding convictions in India or South Africa; China's 2008 melamine scandal",
+   "why": "Not searched or opened within the search and page budget."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Germany's stock rules and exact wording of France's 2-month law",
+   "why": "France's rule is taken from the ANSM page; the EU auditors' figure on national stockpiles could not be read reliably."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Whether a criminal case followed the Abbott Sturgis events",
+   "why": "Neither Justice Department page opened mentions criminal charges; both describe civil matters. Absence on these pages is not proof that no criminal inquiry existed."
+  },
+  {
+   "situation": "H126",
+   "round": 10,
+   "name": "Baxter plant's share of US IV fluid supply (about 60% in news reports) and its town (Marion)",
+   "why": "The CDC page opened gives no share and does not name the town."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "'Pain as the fifth vital sign' (American Pain Society 1996) and 2001 hospital pain standards",
+   "why": "No page opened stated this; the journal article opened only refers to a trend of liberalizing opioid use. Search and page budget ran out."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Insys founder convicted 2019",
+   "why": "Not opened; search budget used up."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "2021 distributors and Johnson & Johnson $26 billion settlements",
+   "why": "Not opened; search budget used up."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Oklahoma v. Johnson & Johnson 2019 verdict and 2021 reversal",
+   "why": "Not opened; search budget used up."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Indivior 2020 guilty plea over Suboxone marketing",
+   "why": "Not opened; search budget used up."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Canada Purdue class settlement",
+   "why": "Not opened; search budget used up."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Walgreens, CVS and Walmart Ohio 2021 verdict and later appeal",
+   "why": "Not opened; search budget used up."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Direct-to-consumer drug adverts legal only in USA and New Zealand",
+   "why": "No page opened stated this comparison; only Australia's ban on consumer advertising of prescription medicines was confirmed."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Purdue sales or revenue by dose strength; patent window as a motive",
+   "why": "The journal article opened does not discuss doses or patents."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Claim that a company set out to create addiction on purpose",
+   "why": "No source opened makes or tests this claim, so no reason was written for it."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Gambling firms relying on heaviest users",
+   "why": "Not opened; only the alcohol study for England was verified."
+  },
+  {
+   "situation": "H127",
+   "round": 10,
+   "name": "Mundipharma patient discount program in Brazil",
+   "why": "The page reader gave an impossible date (2024) for a 2016 article, so the Brazil detail was left out."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "United States v. Philip Morris (2006) finding that cigarette companies marketed to youth",
+   "why": "The Justice Department page opened (https://www.justice.gov/civil/case-4) confirms the 1999 racketeering suit, a 2004 order denying the companies' motion on the claim that they 'Advertised, Marketed, and Promoted Cigarettes to Youth', and a Final Opinion of August 17, 2006 affirmed in part in 2009, but it does not state the youth-marketing finding. A summary of the opinion could not be opened."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "R.J. Reynolds internal memos, Joe Camel and the 1998 Master Settlement Agreement",
+   "why": "No source page with these documents was opened; the excerpt of the court opinion that was opened covered only 'light' cigarettes."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "'Tiny Targets' monitoring near schools in 42 countries (Tobacco Control, 2023)",
+   "why": "The abstract was opened (https://pubmed.ncbi.nlm.nih.gov/35641117/) and reports cigarettes displayed near sweets, ads at children's eye level, flavoured cigarettes and single-stick sales near schools and playgrounds in 42 mostly low- and middle-income countries, but it names no country or place, so the case could not be put on the map."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "Juul $462 million settlement with six states and DC (2023)",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "FDA warning letters and fines over Elf Bar; Elf Bar on TikTok",
+   "why": "No source page opened (page-open budget ran out)."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "India 2019 e-cigarette ban, Brazil sale ban, New Zealand repealed generational ban, France and Belgium disposable bans, UK generational sales law text",
+   "why": "No source page opened, so these are not recorded in legality_by_country."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "Start date of the UK disposable vape ban (June 2025)",
+   "why": "The UK government release opened is the January 2024 announcement and gives no start date."
+  },
+  {
+   "situation": "H128",
+   "round": 10,
+   "name": "British American Tobacco influencer campaigns outside the UK; Zyn nicotine pouch marketing; tobacco growth in Africa and Asia",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "Johns Hopkins Hospital, 2,400 lawsuits (National Nurses United / AFL-CIO report, 2019)",
+   "why": "report not opened; the only figure seen was a comparison inside the KHN article on UVA"
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "Methodist Le Bonheur erasing debts and UVA / VCU Health policy changes",
+   "why": "follow-up articles were found in search but not opened (page-open budget ran out)"
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "Mary Washington Hospital and JAMA study of Virginia hospital lawsuits",
+   "why": "only mentioned in passing in pages opened; original sources not opened"
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "India court orders against detaining patients; Uganda law",
+   "why": "the Chatham House paper mentions no Indian ruling and names no Ugandan law; no other source opened"
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "Detention of bodies until bills are paid",
+   "why": "the Chatham House paper does not cover bodies; no other source opened"
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "IRS 501(r) rules and a hospital losing tax-exempt status; North Carolina and New York Attorney General actions",
+   "why": "not searched or opened within the budget"
+  },
+  {
+   "situation": "H129",
+   "round": 10,
+   "name": "Suing mainly to push patients into payment plans or to cover billing errors",
+   "why": "no source opened documents this suspicion"
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "United States v. ProMedica Health System and HCR ManorCare (2025 False Claims Act complaint)",
+   "why": "Page opened (justice.gov). It alleges grossly substandard care at four homes in 2017-2023 but does not mention understaffing or a staffing motive, and states the claims are allegations only. Not used."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "CQC prosecution of Lister House Limited (Sherrington House Nursing Home, Bradford, 2019)",
+   "why": "Page opened (cqc.org.uk). Provider pleaded guilty to failing to provide safe care, but the page says nothing about staff numbers. Not used."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Southern Cross sale-and-leaseback rents as the cause of its 2011 collapse; Four Seasons",
+   "why": "The Southwark council scrutiny report could not be opened (robots disallowed). The Channel 4 page used gives the 3,000 job cuts but no rent figures and does not mention Blackstone."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "HCR ManorCare under Carlyle (Washington Post 2018)",
+   "why": "Not searched or opened within the budget."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Australia Royal Commission into Aged Care Quality and Safety 2021 findings on understaffing",
+   "why": "Only the health department's care minutes page was opened. It links the mandatory minutes to the Royal Commission but gives no findings or start dates."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Canadian military 2020 report on Ontario long-term care homes",
+   "why": "Not opened. The Ontario pages opened do not mention the military."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Minimum staffing laws in US states (California, New York), Germany, and none in England",
+   "why": "No opened page states them, so they are not in legality_by_country."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Detail of Gupta et al. (lives lost, size of staffing decline, rise in fees and lease payments) and of the tunneling paper (state and years of the data)",
+   "why": "Only the NBER abstract pages were opened; they give the 11% mortality figure and the 68% and 4.83% to 13.11% figures only. The tunneling page does not name the country of the data; the case is placed in the United States as an NBER study of nursing homes."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Name of the July 2025 budget law and the effective date of the CMS repeal",
+   "why": "The AHA page mentions a budget reconciliation bill enacted in July with a 10-year moratorium but does not name it or give the repeal's effective date."
+  },
+  {
+   "situation": "H130",
+   "round": 10,
+   "name": "Falsified staffing reports; fewer residents so fewer staff needed; counting managers or agency staff toward ratios; Brius, Golden Living, Cold Spring Hills, Villages of Orleans; Spain, Italy and Japan cases",
+   "why": "Not searched or opened within the budget (10 searches, 14 page opens)."
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Saputo (Igor muffins, 2009) and Maple Leaf fines under Quebec's Consumer Protection Act",
+   "why": "The Quebec consumer office page opened did not list convictions; no page with these cases was opened within the budget"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Fine amount in the Coca-Cola / La Ronde case",
+   "why": "The press release opened does not state the fine or the court"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Irwin Toy v. Quebec (Supreme Court of Canada, 1989) and the 1980 start date of Quebec's ban",
+   "why": "Not stated on the pages opened (the press release only says the ban is over 30 years old)"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "FTC 1978 'kidvid' proposal and the 1980 Act of Congress, with exact years",
+   "why": "The APA page confirms the events but gives no years; FTC page not opened"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Children's Food and Beverage Advertising Initiative and EU Pledge self-regulation standards",
+   "why": "No source opened within the page budget, so no reason on loose industry pledges was written"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Studies showing very young children recognise fast-food logos; high profit margins on snacks",
+   "why": "No source opened that states these"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Chile fines against Kellogg's, Nestle, Masterfoods or over Happy Meal and Kinder Surprise toys",
+   "why": "The study opened mentions ministry reprimands and sales prohibitions but names no company and no fine"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "San Francisco 2010 toy ordinance, Santa Clara County, Mexico, Norway 2023 law, Sweden, FTC v. YouTube 2019 ($170 million), other 2018 ASA rulings (Chewits, Swizzels), Kellogg's ASA rulings",
+   "why": "Not opened within the search and page budget"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "Details of the Bauducco case (five packs plus R$5 for a watch; fine amount; São Paulo prosecutor as plaintiff)",
+   "why": "Not stated on the page opened"
+  },
+  {
+   "situation": "H131",
+   "round": 10,
+   "name": "UK voluntary compliance start date of 1 October 2025",
+   "why": "The government press release says only 'since October' without the year or day"
   }
  ],
  "public_name": "The why search engine"
