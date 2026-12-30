@@ -14,6 +14,7 @@ on:
     - cron: "23 7 * * 1"        # Mondays, after Sunday's government charts and officeholders
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "legislative-bodies-src/**"
       - "!legislative-bodies-src/data/**"
