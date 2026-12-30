@@ -631,6 +631,12 @@
    "date": "2026-12-30",
    "status": "Round 11 done: situations 132-149 (I. Energy, environment and resources) built, 159 reasons and 246 cases, all five bands in each. 150 of 328 built. Sources spot-checked against the live pages and matched.",
    "next": "Round 12: situations 150-165 and 167-168 (J. Political money and influence; 166 is a sample)."
+  },
+  {
+   "round": 12,
+   "date": "2026-12-30",
+   "status": "Round 12 done: situations 150-165 and 167-168 (J. Political money and influence) built, 140 reasons and 230 cases, all five bands in each. 168 of 328 built. Six sources spot-checked against the live pages and matched.",
+   "next": "Round 13: situations 169-182 (K. Elections and parties)."
   }
  ],
  "unverified": [
@@ -9357,6 +9363,948 @@
    "round": 11,
    "name": "Canada First Nations settlement as proof of underfunding",
    "why": "The government release states no cause or fault; the case is described only by its terms."
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "Grattan Institute 'Who's in the room?' (2018) on donors giving to both major parties",
+   "why": "Report PDF opened but the fetched text did not show the donor-breakdown pages; a 2024 Grattan article on AEC data was used instead"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "US companies giving to lawmakers who represent their plants and workers",
+   "why": "Opened Public Affairs Council and Bloomberg Government pages; neither states this criterion"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "Named OpenSecrets totals for AT&T, Comcast, Lockheed, Honeywell",
+   "why": "No OpenSecrets page opened within the page budget"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "UK firms giving to Conservatives and Labour before 2024; Canada before 2006; Japan's Keidanren; South Africa; South Korea; Flick affair; Recruit scandal",
+   "why": "Not searched or opened within the search and page budget"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "FirstEnergy 2021 deferred prosecution agreement; ComEd 2020; NSW ICAC Operation Spicer",
+   "why": "DOJ FirstEnergy URL found by search but not opened; others not searched; left out"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "BMW and Daimler 660,000 euro donations (abgeordnetenwatch)",
+   "why": "Page failed to load (client error)"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "Axios 'Corporate America plays it safe in midterms' (2022)",
+   "why": "Opened, but the fetched text gave no party-split figures or dates, so no case was built on it"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "Corporate donation bans in Canada, France and Brazil",
+   "why": "No opened source states them, so they are not in legality_by_country"
+  },
+  {
+   "situation": "J150",
+   "round": 12,
+   "name": "Exact date of India's Supreme Court ruling on electoral bonds",
+   "why": "The opened Al Jazeera report says only 'last month' (written April 2024); the file says 2024 without a month"
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "OpenSecrets dark money totals; Arabella Advisors / Sixteen Thirty Fund",
+   "why": "No page opened within the open budget; left out."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "Chevron shareholder backlash",
+   "why": "No source opened; left out."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "Canada third-party groups; 'pop-up' groups that vanish after the vote",
+   "why": "No source opened; left out."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "Bygmalion case / Sarkozy 2021 conviction",
+   "why": "No source opened; left out."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "Arizona Public Service; American Tradition Partnership (Montana); FEC conduit-contribution fines; SEC rule cases; UK Electoral Commission fines",
+   "why": "No source opened; left out."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "Named UK unincorporated associations and their registration thresholds",
+   "why": "The openDemocracy article was paywalled past its opening, and the Transparency International UK page gave no threshold figures."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "FirstEnergy as direct payer of the $60 million to Generation Now",
+   "why": "The DOJ sentencing release opened says 'energy companies' paid and mentions FirstEnergy only for its deferred prosecution agreement and $230 million penalty."
+  },
+  {
+   "situation": "J151",
+   "round": 12,
+   "name": "Disclosure thresholds for Canada and exact UK reporting thresholds",
+   "why": "No opened source stated them."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Citizens United v. FEC (2010) and Buckley v. Valeo (1976)",
+   "why": "Only mentioned inside the FEC SpeechNow summary; no page for the rulings themselves was opened, so not used as cases."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Bowman v. United Kingdom (1998)",
+   "why": "No source opened."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Sheldon Adelson 2012, Tom Steyer, OpenSecrets figure for top donors' share",
+   "why": "No source opened that states these figures."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Fairshake (crypto) and AIPAC's United Democracy Project, 2024",
+   "why": "No source opened; search budget used up."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Australian mining industry's 2010 advert campaign against the mining tax; Advance",
+   "why": "The Australian pages opened did not mention them."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Clive Palmer's spending",
+   "why": "Sources opened show his company Mineralogy gave $54.3 million to the Trumpet of Patriots party in 2024-25 and $117 million to the United Australia Party at the previous election; this is funding of his own party, not third-party spending, so it was left out as a case."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "'Redboxing', Never Back Down (DeSantis 2023), former staff running super PACs, family-funded single-candidate super PACs, attack adverts a candidate avoids blame for",
+   "why": "No opened page covered these; left out of band 3."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Scott Mackenzie scam PAC case",
+   "why": "No source opened; the Tunstall/Reyes/Davies DOJ release was used instead."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Fines on Darren Grimes (BeLeave) and Veterans for Britain",
+   "why": "The RTÉ page opened gives only Vote Leave's £61,000 fine and the police referrals; later appeal outcomes were not checked."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Commissioner of Canada Elections penalties on third parties",
+   "why": "No source opened."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "France's ban on paid political TV adverts",
+   "why": "No source opened, so no FRA entry in legality_by_country."
+  },
+  {
+   "situation": "J152",
+   "round": 12,
+   "name": "Later outcome of the Rick Scott / New Republican PAC lawsuit against the FEC",
+   "why": "The page opened is dated August 9, 2021 and gives no outcome."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "New York Times / NPR reports that Citigroup drafted 70 of 85 lines of the 2013 derivatives bill",
+   "why": "The NPR page refused the fetch (robots_disallowed) and the New York Times page was not opened; the figure is used only as Mother Jones quotes it."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "2023 'ComEd Four' convictions and 2025 Michael Madigan conviction",
+   "why": "Not opened within the page budget; the opened 2020 Justice Department release does not name the official or the later trials."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "FirstEnergy as the payer in the Ohio House Bill 6 case",
+   "why": "The opened release says payments came from 'the related-energy companies' and mentions a separate FirstEnergy deferred prosecution settlement with a $230 million penalty, but does not directly name FirstEnergy as the payer, so the case text does not either."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "Owen Paterson sanction (30-day suspension) and the phrase 'egregious case of paid advocacy'",
+   "why": "The part of the Committee report holding the conclusions and sanction was beyond the portion read."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "Jack Abramoff and Bob Ney pleas (2006); Ernst Strasser conviction; 2014 'cromnibus' swaps push-out repeal; carried interest 2022; Australian and UK gambling lobbying; Canadian, Irish or French unregistered-lobbying fines; Culpepper 'Quiet Politics'; state payday-loan, sugar and ag-gag bills",
+   "why": "Leads not searched or opened because of the 10-search and page-open budget."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "Australia lobbying register",
+   "why": "The comparative table opened (HATVP 2023) does not cover Australia."
+  },
+  {
+   "situation": "J153",
+   "round": 12,
+   "name": "'Lawmakers need facts from the people a rule affects' as a band 1 reason",
+   "why": "No opened source stated this, so it was left out."
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "'Stand Your Ground' spread after Florida 2005 and companies (Coca-Cola, Kraft) leaving ALEC in 2012",
+   "why": "NPR pages refused by robots rules and the Pew Stateline page could not be opened (page budget); only the AP line that Coca-Cola and McDonald's left ALEC was verified"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "ALEC 'scholarships' and paid trips for lawmakers; state ethics fines for undisclosed ALEC trips",
+   "why": "no page opened states this; the opened investigation only mentions meals and drinks paid by corporate sponsors at ALEC conferences"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "ALEC and the Minnesota campaign finance board (2015)",
+   "why": "not searched or opened within the budget"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Uber/Lyft rideshare state laws and Proposition 22; ag-gag bills; right-to-work; 5G pre-emption",
+   "why": "not in any page opened"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Zoran Thaler's Slovenian conviction",
+   "why": "the opened page names him as targeted by the sting but reports no outcome"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Illinois ComEd case",
+   "why": "not opened within the budget"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Jansa, Hansen and Gray study; Hertel-Fernandez 'State Capture' (2019 book)",
+   "why": "not opened; only Hertel-Fernandez's 2014 article summary was opened"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Bills with a lobbyist's name left in the file",
+   "why": "no page opened documents a specific case"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Australia and Canada cases",
+   "why": "no relevant source found in the search results"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Ohio HB 6 text drafted with FirstEnergy help",
+   "why": "the Justice Department release opened does not say who drafted the bill, so the case is described only as bribes paid to pass it"
+  },
+  {
+   "situation": "J154",
+   "round": 12,
+   "name": "Date of the Strasser Supreme Court ruling",
+   "why": "the Reuters copy opened shows no publication date, so year is null"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Year of Druyun's sentencing (2004) and court city",
+   "why": "the Air Force page opened gives 'Oct. 1' with no year and no city; year left null"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Michael Sears sentence",
+   "why": "DOJ page says he pleaded guilty but gives no sentence; no other page opened"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "deHaan et al. 2015 study of SEC lawyers",
+   "why": "not opened (page budget)"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Cornaggia et al. study of credit rating analysts",
+   "why": "not opened"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Authors and year of NBER Working Paper 24638 (Tabakovic and Wollmann, 2018)",
+   "why": "the NBER page as fetched showed no author or date fields; case left without names and with year null"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Barroso cleared by the Commission's Ethics Committee; 2016 start date; cooling-off of 18 months/2 years for commissioners",
+   "why": "the Ombudsman press release opened says only that the committee's first assessment relied on his promise not to lobby; it gives no start date or cooling-off length"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Name of the EBA Executive Director (Adam Farkas)",
+   "why": "the press release as fetched refers to him by title only, so the name is left out"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Pérol acquittal upheld on appeal; France's three-year rule",
+   "why": "appeal article refused by the page budget; the Reuters page opened states only the 2015 acquittal"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Wording of the Japanese penalties",
+   "why": "the fetched summary lists 'two-month pay cuts and a three-month suspension' for seven officials without saying who got which; nine of the 37 cases were described as 'suspected' law violations"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Number of messages Cameron sent; ACOBA two-year rule",
+   "why": "not on the report's conclusions page that was opened"
+  },
+  {
+   "situation": "J155",
+   "round": 12,
+   "name": "Scott Gottlieb to Pfizer; Neelie Kroes to Uber; Gerhard Schröder to Nord Stream; Christopher Pyne to EY and Grattan counts; Curtis Wright and Purdue; Meredith Attwell Baker to Comcast; Public Citizen/OpenSecrets counts; Canada five-year lobbying ban; South Korea; UK lobbying registrar fines",
+   "why": "not searched or opened: limit of 10 searches and shared page budget"
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "Michael Madigan conviction (2025)",
+   "why": "No page opened that states it; the ComEd release opened refers only to 'Public Official A' and does not name him."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "Fillon 2020 first conviction and the date of the Cour de cassation ruling",
+   "why": "The page opened gives only the 2022 appeal, an undated Cour de cassation ruling and the June 2025 sentence."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "Hunter Biden board dates 2014-2019 and pay",
+   "why": "Not stated on the page opened."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "Credit Suisse 2018 ($77 million), Deutsche Bank 2019 ($16 million), Qualcomm 2016 hiring cases",
+   "why": "Not opened; page-open budget."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "UK ban on MPs employing relatives (IPSA, 2017)",
+   "why": "Not searched or opened; budget."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "Iñaki Urdangarin (Spain), Kangwon Land (South Korea), Isabel dos Santos (Angola), Malaysia, Kenya, Brazil, Philippines leads",
+   "why": "Not searched or opened; budget."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "UK Bribery Act and anti-nepotism laws for legality_by_country",
+   "why": "No source opened states them."
+  },
+  {
+   "situation": "J156",
+   "round": 12,
+   "name": "Named US examples of senators' sons hired as lobbyists",
+   "why": "The Washington Post analysis as opened names no lawmakers or relatives."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Chris Collins guilty plea (2019) and presidential pardon (2020)",
+   "why": "The Justice Department sentencing release I opened does not mention the plea or a pardon; no other source was opened for them, so the case states only the sentence and the 'criminal conviction' wording."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Stephen Buyer trades made after leaving Congress",
+   "why": "The Justice Department release calls him a former congressman and consultant but does not give the year he left office."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Ziobrowski et al. 2004 study of senators' returns",
+   "why": "Not opened; only a 2011 article quoting 'earlier university studies' (6 to 12 percent) was opened, and it does not name the authors."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Belmont et al. 2022 study",
+   "why": "Not searched or opened within the budget."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Paul Pelosi's sale of Nvidia shares before the CHIPS vote",
+   "why": "The page opened covers only the purchase and the Speaker's office statement; the later sale was seen only in search result titles."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Senate briefing date of 24 January 2020 and each senator's trade amounts",
+   "why": "The NPR page gives no briefing date and no per-senator amounts except Burr's."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "UK ministerial code and MPs' register, Australia, Japan, India, EU, Israel cases",
+   "why": "No source opened within the search and page budget."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "South Korea LH employees acquitted by the Supreme Court (November 2023)",
+   "why": "Seen in search results; the page open was refused for budget."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "Campaign Legal Center reports, Sludge and Quincy Institute originals, the original New York Times and Business Insider pages",
+   "why": "Not opened; the figures come from news reports that summarise them (Common Dreams, Responsible Statecraft, Yahoo Finance republication of Insider)."
+  },
+  {
+   "situation": "J157",
+   "round": 12,
+   "name": "US state lawmakers",
+   "why": "No source found within the budget."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "CNN analysis: Clintons' $153 million in speech fees 2001-2015 and Hillary Clinton's $675,000 from Goldman Sachs",
+   "why": "The CNN page could not be opened (page-open budget refused four times). An AP analysis on PBS was used instead; it gives $35 million from financial firms and no Goldman fee."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "US ban on honoraria for sitting members of Congress since 1991",
+   "why": "The House Ethics Manual page opened covers the outside earned income cap and royalties but does not mention honoraria. Not included."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "Boris Johnson's total of about £5 million in speech fees",
+   "why": "Pages opened show £1,030,780 by December 2022 and a further £2,488,387.53 advance in February 2023; no page opened gives a £5 million total."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "FEC and Senate Ethics outcome of the Ted Cruz book complaints (MUR 7897)",
+   "why": "FEC documents were not opened; the outcome is unknown here. TheWrap also reports the watchdog's figure of $154,000 spent by the campaign on copies of the book, which the CLC page opened did not state."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "Newt Gingrich's $4.5 million advance; Theresa May, Tony Blair, Gordon Brown, Gerhard Schroeder, Ben Bernanke and Janet Yellen speech fees; Owen Paterson; Ehud Olmert; UK Committee on Standards 2021-2022; South Korea, Japan and Australia cases",
+   "why": "Not searched or opened within the search and page budget."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "Year of the New York appeals court ruling on the ethics commission",
+   "why": "The ABC/AP page opened shows no date; year left null."
+  },
+  {
+   "situation": "J158",
+   "round": 12,
+   "name": "Publication date of the AP Sotomayor investigation",
+   "why": "The NBC copy opened shows no date; cases are dated by the events (2018, 2019)."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "UK register threshold of £300 for MPs' gifts",
+   "why": "The ITV page opened does not state the threshold; left out of legality_by_country."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "South Korea Kim Young-ran law (30,000 won meal limit) and the Dior bag case",
+   "why": "No source opened within the search and page budget."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "Singapore section 165 of the Penal Code as the charge against S. Iswaran",
+   "why": "The Al Jazeera page opened names no statute; the case is worded as 'improperly receiving gifts' only."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "Sky News / Tortoise Westminster Accounts, AIPAC-sponsored congressional trips, UK all-party group trips",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "McDonnell v. United States, Alito fishing trip, Supreme Court code of conduct 2023, Senate Judiciary report 2024",
+   "why": "Not opened within budget."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "Jack Abramoff / Bob Ney, Duke Cunningham, Ian Paisley Jr, Qatargate, China eight-point rules, Netanyahu Case 1000, Christian Wulff",
+   "why": "Not searched or opened within budget."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "Number of Navy officers convicted in the Fat Leonard case",
+   "why": "The Justice Department release opened does not give a number."
+  },
+  {
+   "situation": "J159",
+   "round": 12,
+   "name": "Publication date of the ABC/RNZ Chairman's Lounge article",
+   "why": "The page showed no date, so the case year is null."
+  },
+  {
+   "situation": "J160",
+   "round": 12,
+   "name": "Trump 2017 inaugural committee total ($107 million) and 2025 total of $239 million",
+   "why": "The NBC News page with these figures could not be opened (page-open budget refused); the Brennan Center page opened gives more than $245 million for 2025, which is used instead. The 2017 total is left out."
+  },
+  {
+   "situation": "J160",
+   "round": 12,
+   "name": "DC Attorney General v. 58th Presidential Inaugural Committee and Trump Organization (settled 2022, $750,000)",
+   "why": "Opened and verified on oag.dc.gov, but it concerns how the committee spent the money, not why donors give, so it is not used as a case. The release does not say whether there was an admission."
+  },
+  {
+   "situation": "J160",
+   "round": 12,
+   "name": "Germany 'Rent-a-Sozi' affair (2016) and any Bundestag administration ruling",
+   "why": "The abgeordnetenwatch page failed to load and the opened Verfassungsblog article does not mention it."
+  },
+  {
+   "situation": "J160",
+   "round": 12,
+   "name": "Labour 2024 business day 'sold out'",
+   "why": "The opened page gives the £3,000 price and 500+ attendance but does not say sold out, and shows no date or city."
+  },
+  {
+   "situation": "J160",
+   "round": 12,
+   "name": "UK Electoral Commission fines for undeclared conference sponsorship; Philadelphia 2016 host committee bonuses; Elliott Broidy; Obama 2013 corporate gifts detail; US $200 donor disclosure rule",
+   "why": "No source opened within the search and page-open budget."
+  },
+  {
+   "situation": "J160",
+   "round": 12,
+   "name": "Australian party conference 'business observer' programmes",
+   "why": "The opened Guardian Australia page (via inkl, first paragraphs only) covers party business forum memberships, not conference observer programmes specifically."
+  },
+  {
+   "situation": "J161",
+   "round": 12,
+   "name": "United States v. Philip Morris (2006), findings on the Council for Tobacco Research and Tobacco Institute",
+   "why": "The Justice Department case page I opened confirms the case, Judge Kessler and the August 17, 2006 opinion, but does not state the findings on the two organizations or the remedies; a county page I opened was a press release copy and did not mention them. Left out as a case."
+  },
+  {
+   "situation": "J161",
+   "round": 12,
+   "name": "openDemocracy article on the IEA (original)",
+   "why": "The openDemocracy page failed to load; the same article republished by The Ferret was opened and used instead."
+  },
+  {
+   "situation": "J161",
+   "round": 12,
+   "name": "Coca-Cola Global Energy Balance Network; ExxonMobil climate groups; Google/New America; Uber Files academics; payday lender research; drug company copay charities (United Therapeutics, Pfizer); Australia's Institute of Public Affairs",
+   "why": "Not opened: the search and page-open budgets ran out before a source could be opened."
+  },
+  {
+   "situation": "J161",
+   "round": 12,
+   "name": "Tax deduction as a motive for corporate giving",
+   "why": "No opened source stated it, so it is not included in any reason."
+  },
+  {
+   "situation": "J161",
+   "round": 12,
+   "name": "UK and EU donor disclosure rules",
+   "why": "No opened source stated the law; only the US position is recorded."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Bell Pottinger expelled from the PRCA (2017)",
+   "why": "Page opened (Press Gazette): the client was Oakbay Capital, linked to the Gupta family, not a foreign government, so it was left out as a case. Earlier work for Bahrain is mentioned only in passing in the Bureau of Investigative Journalism page; Belarus work not seen."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Paul Manafort 2018 guilty plea",
+   "why": "Not opened; only mentioned in the Skadden release as having helped Ukraine hire the firm."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Elliott Broidy plea and pardon; Imaad Zuberi sentence; Bijan Rafiekian case",
+   "why": "Not opened; page-open budget ran out."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Qatargate in the European Parliament; Luca Volonte conviction in Italy; Axel Fischer case",
+   "why": "Not opened. The OCCRP page names Volonte only as breaching the code of conduct; Transparency International's page says Fischer's proceedings were separated because of illness."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Di Sanh Duong (Australia); Christine Lee MI5 alert (UK)",
+   "why": "Not opened; budget."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Greg Craig acquittal; John Allen not charged; Mercury / Podesta",
+   "why": "Not opened; budget."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "UAE and Qatar rival lobbying in the 2017 Gulf blockade; firms dropping Saudi Arabia after the Khashoggi killing; Liberia shipping registry; small states (Marshall Islands, Kosovo, Somaliland)",
+   "why": "No source opened."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Embassies hire guides because they are small and do not know the host's lawmaking",
+   "why": "No opened source states this motive, so it was not used as a reason."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Law dates: FARA 1938, Australia FITS 2018, UK FIRS start July 2025, Canada 2024, EU 2023 proposal, Georgia and Hungary laws",
+   "why": "The opened pages (Law Gazette, ICNL) did not state these years or cover these countries; only the UK/US differences and Russia 2012 / Nicaragua 2022 were stated."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "Eduard Lintner verdict details",
+   "why": "Transparency International's release names the Higher Regional Court of Munich and 30 July 2025; the sentence comes from OC Media, which says it may still be appealed."
+  },
+  {
+   "situation": "J162",
+   "round": 12,
+   "name": "WTOP article date",
+   "why": "The page showed no publication date; figures are for 2017 and credited to OpenSecrets' analysis of FARA filings."
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "'Cornhusker Kickback' (2009 Medicaid deal for Nebraska) and projects traded for votes on big bills",
+   "why": "Source found by search (NBC News) but the page could not be opened (budget refusals, then blocked by the site's robots rules); left out"
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "Janet Lim-Napoles plunder conviction (Philippines)",
+   "why": "The page opened only says she faced a plunder complaint in 2013; no conviction source was opened"
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "Cunningham link to earmarks specifically, and the $2.4 million figure",
+   "why": "The page opened says 'nearly $2.5 million in bribes from defense contractors' and does not use the word earmark; the case is worded as the source words it"
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "PMA Group clients receiving earmarks from Reps. Murtha and Visclosky",
+   "why": "The ethics committee statement opened refers to PMA and 'appropriations requests' but gives no earmark or donation figures"
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "Bridget McKenzie's resignation",
+   "why": "The audit report opened does not name the minister or report a resignation"
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "Australia commuter car park fund, Canada G8 Legacy Fund, Kenya CDF rulings and convictions, India MPLADS sting, Nigeria constituency projects, Brazil 'budget dwarves', Japan public works, Senators Byrd and Shelby, Washington Post 2012 property story, Pig Book counts, studies on earmarks and re-election or the 2011 ban",
+   "why": "Not searched or opened within the limit of 10 searches and about 14 page opens"
+  },
+  {
+   "situation": "J163",
+   "round": 12,
+   "name": "Earmarks as a share of the whole US budget, and the 2021 return date",
+   "why": "The GAO pages opened give the 1 percent cap and the 2011 start of the moratorium, but no actual share and no 2021 date"
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Federal Reserve officials Robert Kaplan and Eric Rosengren (2021 resignations, Inspector General review)",
+   "why": "No source page opened; search and page-open budget used up."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Babiš Stork's Nest court acquittals",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Silvio Berlusconi media holdings; Thaksin Shinawatra",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "New York Times 2019 on EU farm payments to agriculture-committee MEPs; US Congress members receiving farm subsidies",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "France 'prise illégale d'intérêts' convictions of mayors",
+   "why": "Not searched; search budget used up."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "California FPPC / Government Code 1090 cases and 18 U.S.C. 208 convictions",
+   "why": "Not searched; search budget used up."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Canada Ethics Commissioner Trudeau II/III and Morneau WE Charity report",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "South Korea 2021 LH purchases at Gwangmyeong-Siheung new town",
+   "why": "Only search-result titles seen; the opened LH conviction concerns Wanju, and the opened acquittal concerns Seongnam."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Trump keeping ownership of businesses in 2025",
+   "why": "No source page opened for 2025."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Wall Street Journal figure of exactly 131 judges",
+   "why": "The opened Senate press release says 'more than 130'; the WSJ article itself was not opened."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Role of NSW ICAC in uncovering the Obeid matters",
+   "why": "The two opened SBS articles do not mention ICAC."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Emoluments cases dismissed 'as moot'",
+   "why": "The opened CNBC page does not use the word 'moot' or state the Court's reasoning, so the file says only that the cases were dismissed."
+  },
+  {
+   "situation": "J164",
+   "round": 12,
+   "name": "Israel, South Africa, India and Kenya cases",
+   "why": "Not searched; search budget used up."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Fedderke and Jett estimate of the donation 'price' of ambassador posts",
+   "why": "Only the Penn State news item opened; it gives no dollar figures. The RePEc page had no abstract."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "AFSA tracker figures (31.9% political average since Ford; Trump first term 43.5%; Biden 40.8%; second Trump term 91.1%)",
+   "why": "Seen only on a Ballotpedia News page, which was not cited because Ballotpedia is an encyclopedia; AFSA's own tracker was not opened."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Gordon Sondland ($1 million inauguration gift, EU ambassador, Ukraine affair)",
+   "why": "No source page opened within the page budget."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Colleen Bell and George Tsunis 2013-2014 nominations",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Louis DeJoy as Postmaster General and straw-donor claims",
+   "why": "No source page opened."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Peter Cruddas peerage details (date, donation after peerage)",
+   "why": "openDemocracy page was cut off by a sign-in wall; only the overrule of the Lords Appointments Commission was visible."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Blagojevich commutation in 2020",
+   "why": "Not on the 2011 FBI release that was opened."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Maundy Gregory's sentence",
+   "why": "The parliamentary report page does not state it."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "India CBI 2022 arrests over fake promises of Rajya Sabha seats for Rs 100 crore",
+   "why": "Found in search results only; not opened, and arrests alone would not meet band 4."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "US Foreign Service Act 1980 wording on campaign contributions and 18 U.S.C. 600",
+   "why": "The Campaign Legal Center page opened was only a summary and did not carry the wording."
+  },
+  {
+   "situation": "J165",
+   "round": 12,
+   "name": "Kenya, Nigeria, Japan cases; AAT abolition in 2024; Labour donors made peers",
+   "why": "Not researched within the search and page budget."
+  },
+  {
+   "situation": "J167",
+   "round": 12,
+   "name": "Tower Hamlets 2015 election court (Lutfur Rahman), bribery of voters by grants",
+   "why": "Opened a Local Government Lawyer report confirming the election was voided for corrupt and illegal practices (including under s.113), but the page did not use the words bribery or grants, so the vote-buying link could not be stated from an opened page."
+  },
+  {
+   "situation": "J167",
+   "round": 12,
+   "name": "Moldova 2024: Shor network payments to voters; Evghenia Gutul sentenced to 7 years",
+   "why": "Opened a Moldpres report: the 2025 sentence was for illegal financing of the Shor party (money brought from Russia, used for party financing and protests), not final. The page does not say money went to voters, so it was not used as a vote-buying case."
+  },
+  {
+   "situation": "J167",
+   "round": 12,
+   "name": "Clay County 2010 jury convictions and $3.4 million liability",
+   "why": "An opened 2011 FBI release states them, but the opened 2013 Justice Department release shows the same defendants later pleading guilty, and no opened page explains what happened to the 2010 verdict. Only the 2013 guilty pleas were used."
+  },
+  {
+   "situation": "J167",
+   "round": 12,
+   "name": "Stokes et al. 2013; LAPOP; Philippines Comelec disqualifications; Brazil Law 9840 removals; Thailand red cards; Nigeria EFCC convictions; Bulgaria; Romania; Vellore 2019 cancellation; Mexico Soriana/Monex 2012; Argentina; Kenya; West Virginia and Louisiana DOJ cases; Japan's ban on small gifts",
+   "why": "Not opened: the shared page-open budget was exhausted repeatedly and the search limit was reached."
+  },
+  {
+   "situation": "J167",
+   "round": 12,
+   "name": "UNU-WIDER working paper 'Do gifts buy votes? Evidence from sub-Saharan Africa'",
+   "why": "Page open refused for budget; not used."
+  },
+  {
+   "situation": "J167",
+   "round": 12,
+   "name": "Year of the two Thai Election Commission cases",
+   "why": "Neither opened page shows a publication date, so year is null."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "UK 'moat' expense claim and the statement that most 2009 claims were within the rules as written",
+   "why": "No page I opened states this; the opened pages mention only the duck house, repayments and appeals."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "Najib Razak: 2022 upholding of first conviction and the sentence in the December 2025 trial",
+   "why": "The opened Al Jazeera page was published before sentencing and does not mention the 2022 appeal."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "Marine Le Pen: conviction of the National Rally party itself and later appeal outcome",
+   "why": "The opened NPR page reports only her conviction with 24 co-defendants and her plan to appeal."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "Manuel Chang: exact sentencing date",
+   "why": "The opened Jurist page says only 'this Friday'; the year 2025 is taken from the page's URL date."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "US Department of Defense audit: GAO's own product page (GAO-25-108052)",
+   "why": "Could not be opened (fetch limit on gao.gov); the USNI News reprint of the GAO report was used instead."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "ACFE Report to the Nations government-sector figures",
+   "why": "Only a state accounting office summary of the 2024 report was opened; it gives no government-specific figures."
+  },
+  {
+   "situation": "J168",
+   "round": 12,
+   "name": "Leads not researched: Abacha, Isabel dos Santos, Marcos, Fujimori/Montesinos, Yanukovych, Zondo Commission, VBS Mutual Bank, Kenya NYS, Fillon, Chirac, Spain ERE case, Park Geun-hye, Sara Netanyahu, Robert Rizzo, Kwame Kilpatrick, Maureen O'Connor, Zuma arms deal, Cristina Fernández de Kirchner, COVID relief thefts",
+   "why": "Search and page-open budget ran out before sources could be opened."
   }
  ],
  "public_name": "The why search engine"

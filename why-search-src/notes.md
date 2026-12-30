@@ -146,3 +146,10 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Placement calls for Commander: I136 Redwater ruling in band 4 with nobody fined; I145 merger divestitures in band 4 though the deals went ahead lawfully; I148 band 4 cases (Philip Morris v. Australia, World Duty Free v. Kenya) are not environmental; I149 Thames Water dividend penalty is a weak fit for tap water; I137 Chicago in band 4 on a noncompliance letter; I140 US sanctions in band 4.
 - I148 leans on one UN report read through an automated summary (nine cases); worth a manual check.
 - Thin: I147 (10 cases, USA/DEU/CHN only), I136 one case per reason.
+
+## Round 12 (2026-12-30): situations 150-165 and 167-168, J. Political money and influence
+- 140 reasons, 230 cases, 157 unverified leads moved to _meta.json. 168 of 328 built.
+- Spot-checks that matched the live page: KT / Kim Sung-tae Supreme Court ruling, Philippine PDAF ruling (14-0), Obiang conviction upheld, Berlin court on AfD sanction, Kawai sentence, Skelos sentences.
+- Leads that changed on opening the source: Jim Wright (charges, resigned before a hearing) and Cuomo book order (struck down on other grounds) sit in band 5; Householder release names "energy companies", FirstEnergy only for its agreement; Bridge to Nowhere figure is $231 million per the source; Clay County uses the 2013 pleas only.
+- Placement calls for Commander: J167 (vote buying) bands 2 and 3 hold reasons whose conduct is illegal everywhere, since the bands sort motives; J153 Owen Paterson in band 4 on a code-of-conduct breach; J155 Japan amakudari in band 4 on ministry discipline; J162 Lintner verdict not final; J168 Kosovo coded XKX; J156 Fillon is an official paying his own wife, not a company hire; J164 LH land case and J157 LH case are land dealing by a state company's staff.
+- Thin: J153 (6 reasons), J157 (USA and KOR only), J161 (9 cases), J165 (6 reasons), J167 (10 cases).
