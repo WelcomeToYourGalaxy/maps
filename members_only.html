@@ -19,7 +19,7 @@
   --can:#4FA896; --osm:#C9A2AE; --club:#B583CC; --hq:#E3B7C0; --leg:#EDE4D8; --conf:#7FA3B8; --hang:#E2A85A;
   --serif:'Playfair Display','Libre Baskerville',Georgia,serif;
   --sans:'Jost','Avenir Next','Century Gothic',system-ui,sans-serif;
-  --pad:16px;
+  --pad:16px; --h:316px; --tabh:calc(var(--h) + 47px);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -39,9 +39,12 @@ body.globe #map{visibility:hidden}
 body.globe #haze{display:none}
 .maplibregl-ctrl-attrib{background:rgba(18,12,18,.72)!important;color:#8C7C80!important;font-size:10px!important}
 .maplibregl-ctrl-attrib a{color:#B9AAA8!important}
-.maplibregl-ctrl-bottom-right{bottom:44px}
-body.tab-open .maplibregl-ctrl-bottom-right{bottom:calc(var(--tabh) + 4px)}
-#viewctl{position:absolute;z-index:600;top:var(--pad);left:calc(min(352px,100vw - 2*var(--pad)) + var(--pad) + 16px);display:flex;flex-direction:row;gap:8px;align-items:flex-start}
+.maplibregl-ctrl-bottom-right{bottom:calc(47px + var(--pad) + 2px)}
+body.tab-open .maplibregl-ctrl-bottom-right{bottom:calc(var(--tabh) + var(--pad) + 2px)}
+#viewctl{position:absolute;z-index:600;top:var(--pad);left:calc(min(352px,100vw - 2*var(--pad)) + var(--pad) + 16px);display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-start;max-width:calc(100vw - 352px - 286px - 4*var(--pad) - 16px)}
+#viewctl .lead button{background:var(--rope);color:var(--linen);padding:0 14px;letter-spacing:.14em}
+#viewctl .lead button:hover{background:var(--rope-lit);color:var(--night)}
+#open-story2{display:none;position:absolute;right:40px;top:9px;z-index:3;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:20px;background:var(--rope);color:var(--linen)}
 #viewctl .stack{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #viewctl .grp{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--velvet);box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #viewctl .grp.col{flex-direction:column}
@@ -59,8 +62,8 @@ body.tab-open .maplibregl-ctrl-bottom-right{bottom:calc(var(--tabh) + 4px)}
 .leaflet-control-attribution{background:rgba(18,12,18,.72)!important;color:var(--linen-mute)!important;font-size:10px!important}
 .leaflet-control-attribution a{color:var(--linen-dim)!important}
 .leaflet-top.leaflet-left{left:calc(min(352px,100vw - 2*var(--pad)) + var(--pad) + 6px);top:calc(var(--pad) - 10px)}
-.leaflet-bottom.leaflet-right{bottom:44px;transition:bottom .3s}
-body.tab-open .leaflet-bottom.leaflet-right{bottom:calc(var(--tabh) + 44px)}
+.leaflet-bottom.leaflet-right{bottom:calc(47px + var(--pad) + 2px);transition:bottom .3s}
+body.tab-open .leaflet-bottom.leaflet-right{bottom:calc(var(--tabh) + var(--pad) + 2px)}
 
 .tip{background:var(--velvet);color:var(--linen);border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-size:12.5px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .tip b{font-weight:500}.tip span{color:var(--linen-dim);display:block;font-size:11.5px}
@@ -70,8 +73,8 @@ body.tab-open .leaflet-bottom.leaflet-right{bottom:calc(var(--tabh) + 44px)}
 #plaque{position:absolute;left:var(--pad);top:var(--pad);z-index:600;width:min(352px,calc(100vw - 2*var(--pad)));
   background:linear-gradient(180deg,rgba(42,24,34,.96),rgba(29,18,25,.96));backdrop-filter:blur(8px);
   border:1px solid var(--line);border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-#plaque{bottom:calc(44px + 8px);display:flex;flex-direction:column;transition:bottom .3s}
-body.tab-open #plaque{bottom:calc(var(--tabh) + 2px)}
+#plaque{bottom:calc(47px + var(--pad) + 8px);display:flex;flex-direction:column;transition:bottom .3s}
+body.tab-open #plaque{bottom:calc(var(--tabh) + var(--pad) + 8px)}
 #plaque:before{content:"";position:absolute;inset:5px;border:1px solid var(--line-soft);pointer-events:none}
 .plq-in{position:relative;padding:18px 20px 14px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
 .plq-foot{margin-top:auto;padding-top:14px;font-size:11px;color:var(--linen-mute);line-height:1.5}
@@ -104,8 +107,8 @@ h1 i{font-style:italic;color:var(--hq)}
 /* ---------- the door (layers + key) ---------- */
 #door{position:absolute;right:var(--pad);top:var(--pad);z-index:600;width:286px;
   background:rgba(29,18,25,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-#door{bottom:calc(44px + 8px);overflow-y:auto;transition:bottom .3s}
-body.tab-open #door{bottom:calc(var(--tabh) + 2px)}
+#door{bottom:calc(47px + var(--pad) + 8px);overflow-y:auto;transition:bottom .3s}
+body.tab-open #door{bottom:calc(var(--tabh) + var(--pad) + 8px)}
 #door.shut,body.tab-open #door.shut{bottom:auto}
 #door h2{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rope-lit);margin:0;padding:12px 14px 9px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 #door h2 span{color:var(--linen-mute);letter-spacing:0;font-size:14px}
@@ -125,10 +128,10 @@ body.tab-open #door{bottom:calc(var(--tabh) + 2px)}
 .door-foot{padding:9px 14px 12px;border-top:1px solid var(--line-soft);display:flex;gap:6px;flex-wrap:wrap}
 
 /* ---------- invitation card (selected place) ---------- */
-#invite{position:absolute;right:var(--pad);top:var(--pad);bottom:calc(44px + 8px);width:min(388px,calc(100vw - 2*var(--pad)));z-index:700;
+#invite{position:absolute;right:var(--pad);top:var(--pad);bottom:calc(47px + var(--pad) + 8px);width:min(388px,calc(100vw - 2*var(--pad)));z-index:700;
   background:var(--card);color:var(--card-ink);border-radius:2px;box-shadow:0 22px 60px rgba(0,0,0,.65);
   display:none;flex-direction:column;overflow:hidden}
-body.tab-open #invite{bottom:calc(var(--tabh) + 8px)}
+body.tab-open #invite{bottom:calc(var(--tabh) + var(--pad) + 8px)}
 #invite.on{display:flex}
 #invite:before{content:"";position:absolute;inset:6px;border:1px solid var(--card-rule);pointer-events:none;z-index:2}
 #inv-x{position:absolute;right:14px;top:12px;z-index:3;width:28px;height:28px;font-size:20px;color:var(--card-dim);line-height:1}
@@ -161,17 +164,19 @@ body.tab-open #invite{bottom:calc(var(--tabh) + 8px)}
 .ev span{color:var(--card-dim);display:block}
 
 /* ---------- the tab (charts tray) ---------- */
-#tab{position:absolute;left:0;right:0;bottom:0;z-index:650;--h:316px;
-  background:rgba(24,14,20,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
-  transform:translateY(calc(100% - 44px));transition:transform .3s}
-body.tab-open #tab{transform:none}
-#tab-bar{height:44px;display:flex;align-items:center;gap:14px;padding:0 var(--pad);cursor:pointer;border-bottom:1px solid var(--line-soft)}
+#tab{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);z-index:650;overflow:hidden;
+  background:rgba(24,14,20,.97);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#tab-bar{position:relative;height:45px;display:flex;align-items:center;gap:14px;padding:0 var(--pad);cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--line-soft)}
+#tab-bar .grip{position:absolute;left:50%;top:5px;width:44px;height:3px;margin-left:-22px;border-radius:2px;background:var(--line)}
+#tab-bar:hover .grip,body.tab-drag #tab-bar .grip{background:var(--rope-lit)}
+body.tab-drag,body.tab-drag *{cursor:ns-resize!important;transition:none!important;user-select:none!important;-webkit-user-select:none!important}
 #tab-bar h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:19px;margin:0}
 #tab-bar .hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--linen-mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tab-bar .chev{font-size:13px;color:var(--rope-lit);transition:transform .3s}
 body.tab-open #tab-bar .chev{transform:rotate(180deg)}
-#shelf{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;height:var(--h);scroll-snap-type:x proximity}
-.bill{flex:none;width:372px;padding:14px 20px 12px;border-right:1px solid var(--line-soft);scroll-snap-align:start;display:flex;flex-direction:column;min-height:0}
+#shelf{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;height:0;transition:height .3s;scroll-snap-type:x proximity}
+body.tab-open #shelf{height:var(--h)}
+.bill{flex:none;width:372px;padding:14px 20px 12px;border-right:1px solid var(--line-soft);scroll-snap-align:start;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
 .bill.wide{width:470px}
 .bill h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 2px;line-height:1.15}
 .bill .dek{font-size:11.5px;color:var(--linen-dim);margin:0 0 8px;line-height:1.4}
@@ -206,40 +211,74 @@ body.tab-open #tab-bar .chev{transform:rotate(180deg)}
 #rules a{color:var(--rope)}
 #rules .x{position:absolute;right:16px;top:12px;font-size:24px;color:var(--card-dim)}
 
+/* ---------- the writeup ---------- */
+#story{position:absolute;inset:0;z-index:960;background:rgba(10,5,9,.78);display:none;justify-content:center;overflow-y:auto;padding:28px 18px}
+#story.on{display:flex}
+#story .page{background:var(--card);color:var(--card-ink);max-width:760px;width:100%;height:max-content;padding:44px 56px 40px;border-radius:2px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#story .x{position:sticky;top:0;float:right;margin:-26px -36px 0 0;width:34px;height:34px;font-size:24px;line-height:1;color:var(--card-dim);background:var(--card);border-radius:50%}
+#story .x:hover{color:var(--rope)}
+#story .s-kick{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rope);margin:0 0 10px}
+#story h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;margin:0 0 12px}
+#story .s-dek{font-size:15px;line-height:1.5;color:var(--card-dim);margin:0 0 22px}
+#story h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:30px 0 8px;padding-top:16px;border-top:1px solid var(--card-rule)}
+#story p,#story li{font-size:15px;line-height:1.62;margin:0 0 11px}
+#story ul{padding-left:20px;margin:0}
+#story li b{font-weight:600}
+#story a{color:var(--rope);text-underline-offset:2px}
+#story a.fn{font-size:10.5px;vertical-align:super;line-height:0;text-decoration:none;margin-left:2px;padding:0 2px}
+#story a.fn:hover{text-decoration:underline}
+#story .s-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px 0 4px;border-top:1px solid var(--card-rule)}
+#story .s-figs b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--rope)}
+#story .s-figs span{display:block;font-size:12px;line-height:1.4;color:var(--card-dim);margin-top:6px}
+#story .s-note{font-size:13px;color:var(--card-dim)}
+#story .s-src{padding-left:22px;margin:0}
+#story .s-src li{font-size:12.5px;line-height:1.5;margin-bottom:6px;color:var(--card-dim);overflow-wrap:anywhere}
+#story .s-src li:target{background:rgba(122,46,66,.12)}
+
 @media (max-width:820px){
   :root{--pad:10px}
+  #viewctl{max-width:none}
+  #viewctl .lead{display:none}
+  #open-story2{display:block}
+  #story{padding:10px}
+  #story .page{padding:30px 22px 26px}
+  #story .x{margin:-18px -10px 0 0}
+  #story h2{font-size:27px}
+  #story .s-figs{grid-template-columns:1fr 1fr}
   #plaque,body.tab-open #plaque{bottom:auto;display:block}
   .plq-in{display:block;overflow:visible}
   .tally,.plq-foot{display:none}
-  #door,body.tab-open #door{top:auto;bottom:54px;right:var(--pad);width:230px;max-height:70vh}
+  #door,body.tab-open #door{top:auto;bottom:calc(47px + var(--pad) + 8px);right:var(--pad);width:230px;max-height:70vh}
   body.tab-open #door{display:none}
   #door:not(.open-m) .door-in{display:none}
   h1{font-size:25px}
   #plaque.min p.sub,#plaque.min .jumps,#plaque.min #q{display:none}
   #plq-toggle{display:block;position:absolute;right:10px;top:8px;z-index:3;font-size:12px;color:var(--linen-mute);padding:6px}
-  #invite{left:var(--pad);right:var(--pad);width:auto;top:auto;max-height:62vh;bottom:54px}
-  body.tab-open #invite{bottom:54px;z-index:800}
+  #invite{left:var(--pad);right:var(--pad);width:auto;top:auto;max-height:62vh;bottom:calc(47px + var(--pad) + 8px)}
+  body.tab-open #invite{bottom:calc(47px + var(--pad) + 8px);z-index:800}
   .bill,.bill.wide{width:86vw}
-  #viewctl{top:auto;left:var(--pad);bottom:54px;flex-direction:row}
+  #viewctl{top:auto;left:var(--pad);bottom:calc(47px + var(--pad) + 8px);flex-direction:row}
   #viewctl .grp.col{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="globe">
 <div id="map" aria-label="World map of political venues"></div>
 <div id="globe" aria-label="Globe view"></div>
 <div id="haze"></div>
 <div id="viewctl">
   <div class="grp col"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button></div>
   <div class="stack">
-    <div class="grp"><button id="v-flat" aria-pressed="true">Flat</button><button id="v-globe" aria-pressed="false">Globe</button></div>
+    <div class="grp"><button id="v-flat" aria-pressed="false">Flat</button><button id="v-globe" aria-pressed="true">Globe</button></div>
     <div class="grp"><button id="z-world" title="Zoom out to the whole world">Whole world</button></div>
   </div>
+  <div class="grp lead"><button id="open-story" title="Read the writeup on political parties and fundraisers">The writeup</button></div>
 </div>
 
 <section id="plaque">
   <button id="plq-toggle" aria-label="Collapse or expand the title card">▾</button>
+  <button id="open-story2">Writeup</button>
   <div class="plq-in">
     <p class="kick">Private functions · worldwide</p>
     <h1>Members Only</h1>
@@ -248,7 +287,7 @@ body.tab-open #tab-bar .chev{transform:rotate(180deg)}
     <div id="hits" role="listbox"></div>
     <div class="jumps" id="jumps"></div>
     <div class="tally" id="tally"></div>
-    <div class="plq-foot">Every marker is a published record. <a href="#" id="open-rules2">Sources and method</a></div>
+    <div class="plq-foot">Every marker is a published record. <a href="#" id="open-story3">Read the writeup</a> · <a href="#" id="open-rules2">Sources and method</a></div>
   </div>
 </section>
 
@@ -273,14 +312,93 @@ body.tab-open #tab-bar .chev{transform:rotate(180deg)}
 </article>
 
 <section id="tab">
-  <div id="tab-bar" role="button" tabindex="0" aria-expanded="false">
+  <div id="tab-bar" role="button" tabindex="0" aria-expanded="false" title="Click to open or close. Drag up or down to resize.">
+    <span class="grip" aria-hidden="true"></span>
     <h2>The tab</h2>
-    <span class="hint">Party Time's charts redrawn from the recovered data, plus 2023–24 and Canada · scroll sideways</span>
+    <span class="hint">Party Time's charts redrawn from the recovered data, plus 2023–24 and Canada · drag this bar to resize · scroll sideways</span>
     <span class="chev">▲</span>
   </div>
   <div id="shelf"></div>
 </section>
 <div id="ctip" class="tip"></div>
+
+<div id="story" role="dialog" aria-modal="true" aria-label="Writeup: how much of politics happens at parties">
+  <article class="page"><button class="x" id="story-x" aria-label="Close">×</button>
+<p class="s-kick">The writeup</p>
+<h2>How much of politics happens at parties</h2>
+<p class="s-dek">What the invitations, payment records and registers on this map show about how often officials go to parties, where, and who else is in the room. Underlined place names jump to the marker.</p>
+
+<div class="s-figs">
+  <div><b>10 a day</b><span>invitations dated 2009 in the recovered file (3,830), a year with no federal election</span></div>
+  <div><b>89%</b><span>of Washington invitations fall on a Tuesday, Wednesday or Thursday</span></div>
+  <div><b>79%</b><span>of located Washington invitations are within 1 km of the Capitol dome</span></div>
+  <div><b>4 hours</b><span>of a new member's day set aside for phoning donors in the party's own model schedule</span></div>
+</div>
+
+<h3>How often</h3>
+<p>The Party Time file recovered for this map holds 16,888 invitations, nearly all from 2008 to 2012. In 2009 it holds 3,830, which is more than ten a day. Sunlight only had the invitations that lobbyists and reporters passed along, so the true count was higher. In one week of September 2010 it knew of at least 70 fundraisers in Washington alone, and 364 across the country that month.<a class="fn" href="#s7">7</a> NPR counted more than 20 lobbyist fundraisers a day in Washington in peak months.<a class="fn" href="#s8">8</a></p>
+<p>One building shows the pace. The file has 708 invitations for 2010 at the <a href="#" data-go="0">Capitol Hill Club</a>, a private Republican club beside the House office buildings. That is about two events a day, every day of the year, in one clubhouse.</p>
+<p>The parties also organise the working day around this. In 2013 the House Democrats' campaign committee gave incoming members a model schedule for a nine or ten hour day in Washington: four hours of "call time" phoning donors, one hour of "strategic outreach" that includes fundraisers, and three to four hours for hearings, votes and meetings with constituents.<a class="fn" href="#s1">1</a> Rep. David Jolly told 60 Minutes that new members are handed a target of $18,000 a day, and that committees do not sit through lunch because lunch is a fundraising slot.<a class="fn" href="#s2">2</a> In 2022 a member told the House that representatives seeking re-election had raised $207 million in three months, about $3,400 per member per day.<a class="fn" href="#s3">3</a></p>
+
+<h3>When</h3>
+<p>The fundraisers follow the congressional week. Of 13,056 dated Washington invitations in the file, 11,636 fall on Tuesday, Wednesday or Thursday, the days Congress is normally in town. Wednesday alone has 36%. Saturday and Sunday together have 187, or 1.4%.</p>
+<p>They also follow the working day. A quarter of invitations with a start time begin between 8 and 9 in the morning, and "Breakfast" is the most common word on the billing (2,752 invitations). Another 37% begin between 5 and 7 in the evening. Sunlight found the same thing: events cluster around the hours and days the House and Senate are sitting.<a class="fn" href="#s4">4</a> The busiest dates of the year are the last days of March, June and September, when quarterly fundraising reports close. The single busiest is 23 September.</p>
+<p>Sunlight put the average price of attending at $655 a person, or $5.77 a minute.<a class="fn" href="#s5">5</a></p>
+
+<h3>Where</h3>
+<p>Sunlight found that 76% of Washington fundraisers took place within three blocks of the Capitol.<a class="fn" href="#s4">4</a> Measured here as distance from the dome, 9,722 of 12,340 located Washington invitations are within one kilometre. Members may not make fundraising calls from their offices, so both parties keep call centres a few blocks away.<a class="fn" href="#s2">2</a></p>
+<p>A small set of rooms does most of the work. In 2008 the 20 busiest venues held more than half of the 2,117 events Sunlight logged.<a class="fn" href="#s6">6</a> The busiest in the recovered file are the <a href="#" data-go="0">Capitol Hill Club</a> (1,955 invitations, 1,900 of them for Republicans), <a href="#" data-go="1">Johnny's Half Shell</a> (836), <a href="#" data-go="2">Charlie Palmer Steak</a> (545) and the <a href="#" data-go="3">National Democratic Club</a> (515). Ten years later the two party clubs still lead. In 2023–24 federal committees made 655 payments totalling $670,484 to the Capitol Hill Club and 301 payments totalling $155,145 to the National Democratic Club.</p>
+<p>Many of the rooms belong to the people asking for something. Sunlight counted 36 townhouses owned by companies and trade associations. They were 2.5% of venues and held 15% of the parties, about 58 each, and 14 of the 50 busiest venues were townhouses of this kind.<a class="fn" href="#s4">4</a> One example is the <a href="#" data-go="13">townhouse of the Associated General Contractors</a>, a construction industry association, with 187 invitations.</p>
+<p>Outside Washington the file is thinner, and the convention cities lead: North Carolina (472 invitations), Colorado (465) and Florida (420), where the 2012 and 2008 party conventions were held. Nineteen invitations are for events abroad, six of them in the United Kingdom, four in France and three in Switzerland.</p>
+
+<h3>Who is in the room</h3>
+<p>Both parties do it at the same rate. The file has 7,224 invitations for Democrats and 6,717 for Republicans.</p>
+<p>A typical Washington fundraiser, as lobbyists described it to NPR, is one member of Congress at a table with 10 to 20 people, most of them lobbyists. One former lobbyist gave his own week as Monday to Friday, "Breakfast, lunch, and at least two at dinner."<a class="fn" href="#s8">8</a> The same lobbyist said the member's staff collects the cheques in the room, around $35,000 at a sitting, while the guests raise the policy they came about.<a class="fn" href="#s9">9</a> Sunlight identified 52 venues as law or lobbying firm offices, holding 503 parties.<a class="fn" href="#s4">4</a></p>
+
+<h3>Things that are easy to miss</h3>
+<ul>
+  <li><b>Concert tickets count as fundraisers.</b> The file has 194 invitations at the <a href="#" data-go="11">Verizon Center</a>, Washington's sports arena. Sixteen are for a Bruce Springsteen concert and eight for Taylor Swift. The file also has 233 golf events. Sunlight's listings for one week in 2010 included a baseball game and a risotto cooking lesson.<a class="fn" href="#s7">7</a></li>
+  <li><b>Fundraisers sit next to votes, and no rule stops it.</b> The Office of Congressional Ethics examined eight House members who held fundraisers or took finance industry donations within 48 hours of the December 2009 House vote on Wall Street regulation. Six sat on the Financial Services Committee. The House Ethics Committee closed the cases in January 2011 without action. No House rule limits donations by their timing around a vote.<a class="fn" href="#s10">10</a></li>
+  <li><b>A second account pays for the social life.</b> Many members of Congress run a "leadership PAC" meant for supporting other candidates. In 2019–20 the PACs of 120 members spent less than half their money on politics. Those PACs spent about $2 million at hotels and resorts, $220,000 at sporting events and concerts, $150,000 at steakhouses and $130,000 at golf courses and country clubs.<a class="fn" href="#s11">11</a> One member's PAC spent $157,000 at a single hotel in Jackson Hole, Wyoming. Others paid for ski trips to Vail and Park City and fishing and rafting in Montana.<a class="fn" href="#s12">12</a></li>
+</ul>
+
+<h3>Other countries</h3>
+<ul>
+  <li><b>Japan.</b> The fundraising party is the main way factions of the ruling Liberal Democratic Party raise money. Factions sell tickets to yearly banquets in Tokyo hotels and give each lawmaker a sales quota. According to the indictments, between 2018 and 2022 the Abe and Nikai factions left about ¥670 million and ¥265 million of that income off their reports, and passed sales above quota back to the lawmakers who made them.<a class="fn" href="#s13">13</a></li>
+  <li><b>United Kingdom.</b> Membership of the Conservative Party's Leader's Group costs £50,000 a year and comes with dinners, lunches and drinks receptions with the prime minister. Party records showed 81 donors paid £7.4 million for this after July 2017.<a class="fn" href="#s14">14</a> At the party's 2022 summer party a donor bid £120,000 for a dinner with three prime ministers.<a class="fn" href="#s15">15</a></li>
+  <li><b>Germany.</b> In 2016 the broadcaster ZDF showed that an agency owned by the Social Democrats sold companies meetings with ministers for €3,000 to €7,000. The party's own review found 35 of 64 such meetings between 2010 and 2016 were sponsored. The programme ended the day after the broadcast.<a class="fn" href="#s16">16</a></li>
+  <li><b>Canada.</b> In 2016 donors paid up to C$1,550 to meet the prime minister at fundraisers in private homes.<a class="fn" href="#s17">17</a> The law that followed created the federal register on this map. It holds 642 reports. In 73 the venue is a private home, and in 64 the venue is blacked out or unreadable.</li>
+  <li><b>Australia.</b> Both main parties run "business forums" that sell seats with ministers. Top memberships cost A$110,000 to A$121,000 a year.<a class="fn" href="#s18">18</a> Labor's forum charged A$10,000 a head for a dinner with the prime minister and treasurer.<a class="fn" href="#s19">19</a></li>
+</ul>
+
+<h3>What the records leave out</h3>
+<p>US federal law makes campaigns report money received and money spent. It does not make them report the events. Party Time existed because people forwarded invitations, and it stopped in 2013. The 2023–24 layer shows who was paid for catering and rooms, without saying who attended. Of the sources on this map, only Canada's registers require the event itself to be reported.</p>
+
+<h3>Sources</h3>
+<p class="s-note">Figures without a number come from the data on this map: the recovered Party Time file, FEC operating expenditures for 2023–24, and the Elections Canada register. The method is under "Sources &amp; method".</p>
+<ol class="s-src">
+  <li id="s1">Ryan Grim and Sabrina Siddiqui, HuffPost, January 2013, on the Democratic Congressional Campaign Committee's model schedule. <a href="https://www.huffpost.com/entry/congress-fundraising_n_2442418" target="_blank" rel="noopener">huffpost.com</a></li>
+  <li id="s2">CBS News, 60 Minutes, "Are members of Congress becoming telemarketers?", 2016. <a href="https://www.cbsnews.com/news/60-minutes-are-members-of-congress-becoming-telemarketers/" target="_blank" rel="noopener">cbsnews.com</a></li>
+  <li id="s3">Congressional Record, House, 21 July 2022, page H6926. <a href="https://www.govinfo.gov/content/pkg/CREC-2022-07-21/html/CREC-2022-07-21-pt1-PgH6926-4.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+  <li id="s4">Sunlight Foundation, "Partying for dollars: Mapping five years of political fundraisers", 16 September 2013. <a href="https://sunlightfoundation.com/2013/09/16/partying-for-dollars-mapping-five-years-of-political-fundraisers/" target="_blank" rel="noopener">sunlightfoundation.com</a></li>
+  <li id="s5">Sunlight Foundation, "Five years of Political Party Time", 17 September 2013. <a href="https://sunlightfoundation.com/2013/09/17/five-years-of-political-party-time/" target="_blank" rel="noopener">sunlightfoundation.com</a></li>
+  <li id="s6">Harper's, "Fundraising Hot Spots, From Washington to Vail", December 2008, reporting Sunlight's 2008 count. <a href="https://harpers.org/2008/12/fundraising-hot-spots-from-washington-to-vail" target="_blank" rel="noopener">harpers.org</a></li>
+  <li id="s7">Brian Montopoli, CBS News, "Party Politics: One Week, 70 Fundraisers", 27 September 2010. <a href="https://www.cbsnews.com/news/party-politics-one-week-70-fundraisers/" target="_blank" rel="noopener">cbsnews.com</a></li>
+  <li id="s8">NPR Planet Money, "Why Lobbyists Dodge Calls From Congressmen", 19 April 2012. <a href="https://www.npr.org/transcripts/150904641" target="_blank" rel="noopener">npr.org</a></li>
+  <li id="s9">NPR Planet Money, "When Lobbyists Pay To Meet With Congressmen", 20 April 2012. <a href="https://www.npr.org/sections/money/2012/04/20/150984304/when-lobbyists-pay-to-meet-with-congressmen" target="_blank" rel="noopener">npr.org</a></li>
+  <li id="s10">Washington Post report carried by NBC News, "House members investigated over fundraisers", June 2010 <a href="https://www.nbcnews.com/id/wbna37736297" target="_blank" rel="noopener">nbcnews.com</a>; Washington Times, 15 June 2010 <a href="https://m.washingtontimes.com/news/2010/jun/15/ethics-office-checks-lobbying-influence/" target="_blank" rel="noopener">washingtontimes.com</a>; Roll Call, "Are Contributions Allowed With a Bill Pending?", 26 July 2010 <a href="https://rollcall.com/2010/07/26/are-contributions-allowed-with-a-bill-pending/" target="_blank" rel="noopener">rollcall.com</a>; Wiley, on the Ethics Committee closing the inquiries, 2011 <a href="https://wiley.law/newsletter-3703" target="_blank" rel="noopener">wiley.law</a></li>
+  <li id="s11">Issue One and Campaign Legal Center, "All Expenses Paid: Another Look at Congressional Leadership PACs' Outlandish Spending", October 2021. <a href="https://issueone.org/articles/all-expenses-paid-another-look-at-congressional-leadership-pacs-outlandish-spending/" target="_blank" rel="noopener">issueone.org</a></li>
+  <li id="s12">Chris Marquette, Roll Call, "Trips to ski slopes, beaches and golf courses popular with House leadership PACs", 20 April 2020. <a href="https://rollcall.com/2020/04/20/trips-to-ski-slopes-beaches-and-golf-courses-popular-with-house-leadership-pacs/" target="_blank" rel="noopener">rollcall.com</a></li>
+  <li id="s13">Nippon.com, on the indictments in the Liberal Democratic Party funds case <a href="https://nippon.com/en/in-depth/d00973" target="_blank" rel="noopener">nippon.com</a>, and on how faction fundraising parties work <a href="https://www.nippon.com/en/articles/-/14998" target="_blank" rel="noopener">nippon.com</a></li>
+  <li id="s14">The Guardian, carried by Yahoo News, "Revealed: Tory donors who paid £7m to socialise with May". <a href="https://uk.news.yahoo.com/revealed-tory-donors-paid-7m-153102420.html" target="_blank" rel="noopener">uk.news.yahoo.com</a></li>
+  <li id="s15">The Daily Telegraph, "'Dinner from hell' has Tory donors salivating", 22 June 2022. <a href="https://www.pressreader.com/uk/the-daily-telegraph/20220622/281496459958742" target="_blank" rel="noopener">pressreader.com</a></li>
+  <li id="s16">ZDF, Frontal 21, on the sponsored "vorwärts" meetings with Social Democrat politicians. <a href="https://www.zdfheute.de/video/frontal/frontal-21-rent-a-sozi-affaere-gesponsorte-treffen-mit-spd-politikern-100.html" target="_blank" rel="noopener">zdfheute.de</a></li>
+  <li id="s17">Canada's National Observer, "Feds introduce legislation banning private cash-for-access fundraisers", 31 May 2017. <a href="https://nationalobserver.com/2017/05/31/news/feds-introduce-legislation-banning-private-cash-access-fundraisers" target="_blank" rel="noopener">nationalobserver.com</a></li>
+  <li id="s18">Kate Chaney MP, reprinting "Forget donations, this is where the major parties make millions", 3 February 2025. <a href="https://www.katechaney.com.au/forget-donations-this-is-where-the-major-parties-make-millions-3-feb-2025" target="_blank" rel="noopener">katechaney.com.au</a></li>
+  <li id="s19">Zacharias Szumer, Michael West Media, "Who's at the party? The thriving business of corporate access to politicians". <a href="https://michaelwest.com.au/whos-at-the-party-the-thriving-business-of-corporate-access-to-politicians/" target="_blank" rel="noopener">michaelwest.com.au</a></li>
+</ol>
+  </article>
+</div>
 
 <div id="rules" role="dialog" aria-modal="true" aria-label="Sources and method">
   <div class="sheet"><button class="x" id="rules-x" aria-label="Close">×</button><div id="rules-body"></div></div>
@@ -319,7 +437,7 @@ const BASES={
    T(ESRI+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{pane:'base',maxNativeZoom:16,attribution:'Basemap: Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}),
    T('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png',{pane:'lights',maxNativeZoom:8,attribution:'Night lights: NASA Black Marble (VIIRS, 2016)'}),
    T(ESRI+'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{pane:'labels',maxNativeZoom:16,opacity:.9})]}};
-let baseKey=null,mode='flat',gl=null;
+let baseKey=null,mode='flat',want='flat',gl=null;
 /* night lights are city-scale data: past zoom 8 they fade into the dark street map beneath */
 function fadeLights(){const z=map.getZoom();map.getPane('lights').style.opacity=Math.max(0,Math.min(1,1-(z-8)/3))}
 map.on('zoomend',fadeLights);fadeLights();
@@ -639,10 +757,26 @@ bill(`<h3>What was on the invitations</h3><p class="dek">Sunlight's figures at t
   <p class="src">Elections Canada registry, read ${S.caRead}. British Columbia's register adds ${S.bcN} functions since November 2024, not charted here. Canadian party colours.</p>`)})();
 
 const tabBar=document.getElementById('tab-bar');
-function setTab(on){document.body.classList.toggle('tab-open',on);tabBar.setAttribute('aria-expanded',String(on))}
-tabBar.onclick=()=>setTab(!document.body.classList.contains('tab-open'));
-tabBar.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tabBar.onclick()}};
-document.documentElement.style.setProperty('--tabh','361px');
+const rootEl=document.documentElement;let tabH=316,drag=null;
+const tabOpen=()=>document.body.classList.contains('tab-open');
+function setTab(on){document.body.classList.toggle('tab-open',on);tabBar.setAttribute('aria-expanded',String(on));glPad()}
+/* tallest the tray may get: leaves about 110px of the side panels showing */
+function tabMax(){const pad=parseFloat(getComputedStyle(rootEl).getPropertyValue('--pad'))||16;return Math.max(150,innerHeight-2*pad-47-8-110)}
+function setTabH(h){tabH=Math.round(Math.max(110,Math.min(tabMax(),h)));rootEl.style.setProperty('--h',tabH+'px');glPad()}
+/* keep the globe centred in the space above the tray */
+function glPadB(){return tabOpen()&&!matchMedia('(max-width:820px)').matches?tabH+47:0}
+function glPad(){if(gl&&mode==='globe')gl.easeTo({padding:{top:0,left:0,right:0,bottom:glPadB()},duration:300})}
+tabBar.addEventListener('pointerdown',e=>{if(e.button)return;drag={id:e.pointerId,y:e.clientY,h:tabOpen()?tabH:0,cur:0,moved:false};try{tabBar.setPointerCapture(e.pointerId)}catch(_){}});
+tabBar.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dy=drag.y-e.clientY;
+  if(!drag.moved){if(Math.abs(dy)<5)return;drag.moved=true;document.body.classList.add('tab-drag')}
+  drag.cur=Math.max(0,Math.min(tabMax(),drag.h+dy));rootEl.style.setProperty('--h',drag.cur+'px');if(!tabOpen())setTab(true)});
+function endDrag(e,cancel){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;document.body.classList.remove('tab-drag');
+  if(!d.moved){if(!cancel)setTab(!tabOpen());return}
+  if(d.cur<70){setTab(false);rootEl.style.setProperty('--h',tabH+'px')}else setTabH(d.cur)}
+tabBar.addEventListener('pointerup',e=>endDrag(e,false));tabBar.addEventListener('pointercancel',e=>endDrag(e,true));
+tabBar.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setTab(!tabOpen())}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();if(!tabOpen())setTab(true);setTabH(tabH+(e.key==='ArrowUp'?40:-40))}};
+addEventListener('resize',()=>setTabH(tabH));setTabH(tabH);
 shelf.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.target.closest('.scrolly')){shelf.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 
 /* ---------------- globe view (MapLibre, loaded on first use) ---------------- */
@@ -658,11 +792,12 @@ function glBase(){if(!gl||!gl._ready)return;
   gl.addSource('glabels',{type:'raster',tiles:[l[0]],tileSize:256,maxzoom:l[1]});
   gl.addLayer({id:'glabels',type:'raster',source:'glabels',paint:{'raster-opacity':.85}},first);
   const dk=BASES[baseKey].dark;['pt','ca'].forEach(k=>gl.getLayer(k)&&gl.setPaintProperty(k,'circle-stroke-color',dk?'#F3EAE0':'#140B10'))}
-function buildGlobe(){
-  const c=map.getCenter();
-  gl=new maplibregl.Map({container:'globe',center:[c.lng,c.lat],zoom:Math.max(.8,map.getZoom()-1),minZoom:.6,maxZoom:18,attributionControl:{compact:true},
+function buildGlobe(first){
+  const c=first?{lng:-42,lat:28}:map.getCenter();
+  gl=new maplibregl.Map({container:'globe',center:[c.lng,c.lat],zoom:first?Math.max(.6,Math.log2(Math.min(innerWidth,innerHeight-(matchMedia('(max-width:820px)').matches?0:tabH+47))*.86*Math.PI/512)):Math.max(.8,map.getZoom()-1),minZoom:.6,maxZoom:18,attributionControl:{compact:true},
     style:{version:8,projection:{type:'globe'},sources:{},layers:[{id:'space',type:'background',paint:{'background-color':'rgba(0,0,0,0)'}}],
       sky:{'atmosphere-blend':['interpolate',['linear'],['zoom'],0,.9,5,.5,7,0]}}});
+  gl.setPadding({top:0,left:0,right:0,bottom:glPadB()});
   gl.on('load',()=>{gl._ready=true;
     const by={};GORDER.forEach(k=>by[k]=[]);
     items.forEach(it=>{const ll=it.layer.getLatLng(),o=it.layer.options;
@@ -684,12 +819,17 @@ function buildGlobe(){
 function loadGL(cb){if(window.maplibregl)return cb();
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css';document.head.appendChild(l);
   const s=document.createElement('script');s.src='https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js';s.onload=cb;
-  s.onerror=()=>{document.getElementById('v-globe').textContent='Globe unavailable';setMode('flat')};document.head.appendChild(s)}
-function setMode(m){if(m===mode)return;
-  document.getElementById('v-flat').setAttribute('aria-pressed',String(m==='flat'));document.getElementById('v-globe').setAttribute('aria-pressed',String(m==='globe'));
-  if(m==='globe'){const go=()=>{mode='globe';document.body.classList.add('globe');const c=map.getCenter();
-      if(!gl)buildGlobe();else{gl.resize();gl.jumpTo({center:[c.lng,c.lat],zoom:Math.max(.8,map.getZoom()-1)})}};loadGL(go)}
-  else{mode='flat';document.body.classList.remove('globe');if(gl){const c=gl.getCenter();map.setView([Math.max(-80,Math.min(80,c.lat)),c.lng],Math.max(2,Math.round(gl.getZoom()+1)),{animate:false})}map.invalidateSize()}}
+  s.onerror=globeFail;document.head.appendChild(s)}
+function modeBtns(m){document.getElementById('v-flat').setAttribute('aria-pressed',String(m==='flat'));document.getElementById('v-globe').setAttribute('aria-pressed',String(m==='globe'))}
+/* the globe needs MapLibre and WebGL; without either the page falls back to the flat map */
+function globeFail(){const b=document.getElementById('v-globe');b.textContent='Globe unavailable';b.disabled=true;want=mode='flat';modeBtns('flat');document.body.classList.remove('globe');
+  if(gl){try{gl.remove()}catch(_){}gl=null}map.invalidateSize()}
+function setMode(m,first){if(m===want)return;want=m;modeBtns(m);
+  if(m==='globe'){document.body.classList.add('globe');
+    loadGL(()=>{if(want!=='globe'||mode==='globe')return;
+      try{const c=map.getCenter();if(!gl)buildGlobe(first);else{gl.resize();gl.jumpTo({center:[c.lng,c.lat],zoom:Math.max(.8,map.getZoom()-1)})}mode='globe'}catch(err){globeFail()}})}
+  else{document.body.classList.remove('globe');
+    if(mode==='globe'){mode='flat';const c=gl.getCenter();map.setView([Math.max(-80,Math.min(80,c.lat)),c.lng],Math.max(2,Math.round(gl.getZoom()+1)),{animate:false})}map.invalidateSize()}}
 document.getElementById('v-flat').onclick=()=>setMode('flat');
 document.getElementById('v-globe').onclick=()=>setMode('globe');
 document.getElementById('z-in').onclick=()=>mode==='globe'?gl.zoomIn():map.zoomIn();
@@ -704,9 +844,19 @@ document.getElementById('open-rules2').onclick=e=>{e.preventDefault();rules.clas
 document.getElementById('tally').innerHTML=[[fmt(S.n),'fundraiser invitations, 2005–13'],[fmt(S.fecN),'event and catering payments, 2023–24'],[fmt(S.ca.n+S.bcN),'registered fundraising events, Canada'],[fmt(D.osm.length),'party and politicians\u2019 offices'],[fmt(D.club.length+D.hq.length),'clubs and party headquarters'],[fmt(S.wdn.confe),'party congresses and conventions']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 document.getElementById('rules-x').onclick=()=>rules.classList.remove('on');
 rules.onclick=e=>{if(e.target===rules)rules.classList.remove('on')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){rules.classList.remove('on');closeCard()}});
+/* ---------------- the writeup ---------------- */
+const story=document.getElementById('story');
+function openStory(e){if(e)e.preventDefault();story.classList.add('on');story.scrollTop=0}
+['open-story','open-story2','open-story3'].forEach(id=>document.getElementById(id).onclick=openStory);
+document.getElementById('story-x').onclick=()=>story.classList.remove('on');
+story.addEventListener('click',e=>{if(e.target===story){story.classList.remove('on');return}
+  const fn=e.target.closest('a.fn');if(fn){e.preventDefault();const li=story.querySelector(fn.getAttribute('href'));if(li)li.scrollIntoView({block:'center',behavior:'smooth'});return}
+  const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();
+  const it=items.find(x=>x.kind==='pt'&&x.rec.id===+a.dataset.go);if(it){story.classList.remove('on');goTo(it)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(story.classList.contains('on')){story.classList.remove('on');return}rules.classList.remove('on');closeCard()}});
 const plq=document.getElementById('plaque');document.getElementById('plq-toggle').onclick=()=>plq.classList.toggle('min');
 if(matchMedia('(max-width:820px)').matches){plq.classList.add('min')}else{setTimeout(()=>setTab(true),900)}
+setMode('globe',true);
 
 </script>
 </body>
