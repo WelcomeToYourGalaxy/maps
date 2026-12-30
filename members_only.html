@@ -208,26 +208,6 @@ body.tab-open #shelf{height:var(--h)}
 #rules a{color:var(--rope)}
 #rules .x{position:absolute;right:16px;top:12px;font-size:24px;color:var(--card-dim)}
 
-/* ---------- the guest list (essay) ---------- */
-#read{position:absolute;inset:0;z-index:960;background:rgba(10,5,9,.78);display:none;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto}
-#read.on{display:flex}
-#read .sheet{background:var(--card);color:var(--card-ink);max-width:700px;width:100%;margin:auto;padding:40px 46px 34px;border-radius:2px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.7)}
-#read .sheet:before{content:"";position:absolute;inset:7px;border:1px solid var(--card-rule);pointer-events:none}
-#read .x{position:absolute;right:18px;top:14px;font-size:26px;color:var(--card-dim);z-index:2}
-#read .x:hover{color:var(--rope)}
-#read .rk{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rope);margin:0 0 8px}
-#read h2{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.15;margin:0 0 6px}
-#read .rd{font-size:15px;color:var(--card-dim);margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--card-rule)}
-#read h3{font-family:var(--disp);font-weight:400;font-size:18px;color:var(--rope);margin:28px 0 8px}
-#read p{font-size:16.5px;line-height:1.62;margin:0 0 14px}
-#read .srcs{margin-top:30px;padding-top:14px;border-top:1px solid var(--card-rule)}
-#read .srcs h4{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--card-dim);font-weight:500;margin:0 0 8px}
-#read .srcs p{font-size:12.5px;line-height:1.5;color:var(--card-dim);margin:0 0 5px}
-#read a{color:var(--rope);text-underline-offset:2px}
-#viewctl #open-read{background:var(--rope);color:var(--linen);padding:0 14px;letter-spacing:.14em}
-#viewctl #open-read:hover{background:var(--rope-lit)}
-@media (max-width:820px){#read{padding:8px}#read .sheet{padding:30px 22px 24px}#read h2{font-size:24px}#read p{font-size:15.5px}}
-
 @media (max-width:820px){
   :root{--pad:10px}
   #viewctl{max-width:none}
@@ -259,7 +239,6 @@ body.tab-open #shelf{height:var(--h)}
     <div class="grp"><button id="v-flat" aria-pressed="false">Flat</button><button id="v-globe" aria-pressed="true">Globe</button></div>
     <div class="grp"><button id="z-world" title="Zoom out to the whole world">Whole world</button></div>
   </div>
-  <div class="grp"><button id="open-read" title="A short read on how much of politics is a social life">Read: The Guest List</button></div>
 </div>
 
 <section id="plaque">
@@ -272,7 +251,7 @@ body.tab-open #shelf{height:var(--h)}
     <div id="hits" role="listbox"></div>
     <div class="jumps" id="jumps"></div>
     <div class="tally" id="tally"></div>
-    <div class="plq-foot">Every marker is a published record. <a href="#" id="open-rules2">Sources and method</a> · <a href="#" id="open-read2">Read: The Guest List</a></div>
+    <div class="plq-foot">Every marker is a published record. <a href="#" id="open-rules2">Sources and method</a></div>
   </div>
 </section>
 
@@ -309,53 +288,6 @@ body.tab-open #shelf{height:var(--h)}
 
 <div id="rules" role="dialog" aria-modal="true" aria-label="Sources and method">
   <div class="sheet"><button class="x" id="rules-x" aria-label="Close">×</button><div id="rules-body"></div></div>
-</div>
-
-<div id="read" role="dialog" aria-modal="true" aria-label="The Guest List">
-  <div class="sheet"><button class="x" id="read-x" aria-label="Close">×</button>
-<p class="rk">A short read</p>
-<h2>The Guest List</h2>
-<p class="rd">How much of politics is a social life.</p>
-
-<p>In November 2012 the Democratic Party's campaign office sat its newly elected members of Congress down and showed them a slide of what a working day in Washington should look like. Four hours on the phone asking strangers for money. One hour of "strategic outreach", which covers fundraisers. Three or four hours for everything a voter would call the job: hearings, votes, meeting the people who elected them. The slide leaked two months later. A former congressman said the four hours looked like an understatement, chosen so the newcomers would not be scared off.</p>
-<p>That schedule is a social calendar. The phone hours exist to fill rooms: the breakfasts, lunches, receptions and dinners where the money is handed over. A member in a tight seat can go to one before work, one at midday and two after dark, most weeks Congress sits. Every marker on this map is one of those rooms, or its cousin in another country.</p>
-
-<h3>What the ticket buys</h3>
-<p>Buying a vote is a crime almost everywhere. Buying a seat at a small table with a lawmaker is legal, and that seat is the product on sale. Two political scientists tested what it is worth. An advocacy group was asking 191 congressional offices for a meeting, and the request was identical except for one phrase. Some offices were told the people coming were local voters. Others were told they were local donors. The donors got a senior person in the room more than three times as often.</p>
-<p>Lobbyists live on the same thing. Economists tracked former Senate staff who had become lobbyists and watched what happened when their old boss left office. Their income fell by about a quarter, at once, and stayed down. They knew as much about policy as they had the week before. What they had lost was a friend inside.</p>
-
-<h3>Where it happens</h3>
-<p>Almost always a short walk from the chamber, close enough to get back for a vote. In Washington it is the clubs and townhouses behind the Capitol. In Brussels it is the square outside the European Parliament, which staff call Plux. On Thursday evenings, by one bartender's count, as many as 3,000 assistants, interns and lobbyists fill its bars, hunting for contacts. In London the bars are inside Parliament itself. The building has 26 bars and restaurants, every one of them ran at a loss over a recent three-year stretch, and the public covered the gap. A pint in Strangers' Bar cost well under the London average.</p>
-<p>Then there are the rooms far from any chamber. US politicians keep a second pot of donor money called a leadership PAC, meant for helping allies win elections. Two watchdog groups went through the receipts for 2019 and 2020 and found 120 members of Congress whose PACs spent less than half the money on politics. A large share of the rest paid for the next fundraiser, at hotels, resorts and expensive restaurants.</p>
-
-<h3>Who is in the room, and what they paid</h3>
-<p>The cast is small and it repeats: politicians, their staff, lobbyists, executives, big donors. In some countries the price list is public. Australia's two main parties each run a business club. Top membership has cost about $110,000 a year at either one, the two have charged matching fees tier by tier, and plenty of companies join both. A seat at a boardroom dinner with the prime minister can cost $10,000.</p>
-<p>In Germany a television crew found in 2016 that an agency owned by the Social Democratic Party was offering companies a meal with a minister for 3,000 to 7,000 euros. In Britain the Conservative Party auctions time with its leaders at its fundraising balls. In 2014 a tennis match with the prime minister and the mayor of London sold for £160,000 to the wife of a former Russian deputy finance minister. The auctioneer was a serving Foreign Office minister, and he offered the party chairman and its election strategist as ball boys.</p>
-
-<h3>When the party is the scandal</h3>
-<p>Japan's ruling party raised money by selling tickets to fundraising parties. Each lawmaker in a faction had a quota of tickets to sell. Sell more than the quota and the extra came back as money that appeared in no report. The hidden total for the largest faction was put at around 500 million yen over five years. After it came out in late 2023, four cabinet ministers were replaced.</p>
-<p>Britain's version needed no money at all. During the Covid lockdowns, with the public barred by law from gathering, staff in and around the prime minister's office held drinks and leaving parties on at least eight dates. Police issued 126 fines, one of them to the prime minister.</p>
-
-<h3>The countries that tried to stop it</h3>
-<p>China's leadership issued rules in December 2012 against lavish banquets and other perks for officials. Within ten years the party had logged more than 761,000 cases of breaking them. South Korea took a narrower route in 2016 and capped the meal an official may accept at 30,000 won, roughly $22. Restaurants in Seoul answered with a set menu priced at exactly 30,000 won and named after the official who pushed the law. In 2024, after pressure from restaurant owners, the cap rose to 50,000.</p>
-<p>A government only writes a law about dinner when dinner is where decisions get made.</p>
-
-<h3>Does the company change the vote</h3>
-<p>Iceland's parliament has assigned seats by lottery since 1916, which makes it a natural test. Members of rival parties who land next to each other end up voting slightly more alike. Researchers found the same pull in early Washington, where congressmen who shared a boarding house tended to vote together. Those are neighbours picked by chance. The hosts on this map pick their neighbours on purpose, pay for the evening, and come back the following week.</p>
-<p>So when you click a marker, you are looking at a room where someone who wanted something from government and someone who could give it spent an hour together over food. Ordinary voters were mostly not there. Two things are worth asking about any of these rooms: who paid for it, and who was on the list.</p>
-
-<div class="srcs">
-<h4>Where the facts come from</h4>
-<p>The daily schedule: <a href="https://www.huffingtonpost.ca/2013/01/08/call-time-congressional-fundraising_n_2427291.html" target="_blank" rel="noopener">HuffPost, 8 January 2013</a>.</p>
-<p>Donors and meetings: Kalla and Broockman, <a href="https://escholarship.org/uc/item/8wm3k5g4" target="_blank" rel="noopener">American Journal of Political Science, 2016</a>. Lobbyists' income: Blanes i Vidal, Draca and Fons-Rosen, <a href="https://doi.org/10.1257/aer.102.7.3731" target="_blank" rel="noopener">American Economic Review, 2012</a>.</p>
-<p>Brussels: <a href="https://cafebabel.com/en/article/brussels-coffee-instead-of-a-career-5ae00946f723b35a145e4cc8" target="_blank" rel="noopener">Cafébabel</a>. Parliament's bars: <a href="https://www.opendemocracy.net/en/taxpayers-fork-out-8m-house-of-lords-meal-subsidies-cost-of-living-crisis/" target="_blank" rel="noopener">openDemocracy</a>. Leadership PACs: <a href="https://campaignlegal.org/press-releases/scores-lawmakers-leadership-pacs-spent-vast-sums-luxurious-dining-lodging-and-travel" target="_blank" rel="noopener">Issue One and Campaign Legal Center</a>.</p>
-<p>Australia: <a href="https://michaelwest.com.au/whos-at-the-party-the-thriving-business-of-corporate-access-to-politicians/" target="_blank" rel="noopener">Michael West Media</a>. Germany: <a href="https://taz.de/Debatte-rentasozi/!5356608/" target="_blank" rel="noopener">taz on the ZDF Frontal21 report</a>. The tennis match: <a href="https://thebureauinvestigates.com/stories/2014-07-03/exclusive-russian-banker-pays-160-000-to-play-tennis-with-david-cameron-and-boris-johnson" target="_blank" rel="noopener">Bureau of Investigative Journalism</a>.</p>
-<p>Japan: <a href="https://japantimes.co.jp/news/2023/12/19/japan/politics/prosecutors-search-ldp-factions" target="_blank" rel="noopener">Japan Times</a> and <a href="https://www.nippon.com/en/in-depth/d00973/" target="_blank" rel="noopener">Nippon.com</a>. Lockdown fines: <a href="https://www.cbc.ca/1.6459815" target="_blank" rel="noopener">CBC, 19 May 2022</a>.</p>
-<p>China: <a href="https://www.globalsecurity.org/wmd/library/news/china/2022/12/china-221204-globaltimes02.htm" target="_blank" rel="noopener">Global Times, December 2022</a>. South Korea: <a href="https://www.koreatimes.co.kr/southkorea/law-crime/20240722/govt-to-raise-ceiling-for-meals-for-public-servants" target="_blank" rel="noopener">Korea Times</a>.</p>
-<p>Iceland's seating lottery: <a href="https://mattjlowe.github.io/files/LoweJo2024_JOP_merged.pdf" target="_blank" rel="noopener">Lowe and Jo, 2024</a>, and <a href="https://econpapers.repec.org/RePEc:eee:pubeco:v:164:y:2018:i:c:p:225-240" target="_blank" rel="noopener">Saia, 2018</a>; the lottery's history is in <a href="https://doi.org/10.1017/psrm.2023.43" target="_blank" rel="noopener">Darmofal, Finocchiaro and Indridason, 2023</a>. Boarding houses: <a href="https://doi.org/10.1017/S0003055421000630" target="_blank" rel="noopener">Minozzi and Caldeira, 2021</a>.</p>
-</div>
-
-  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -798,12 +730,7 @@ document.getElementById('open-rules2').onclick=e=>{e.preventDefault();rules.clas
 document.getElementById('tally').innerHTML=[[fmt(S.n),'fundraiser invitations, 2005–13'],[fmt(S.fecN),'event and catering payments, 2023–24'],[fmt(S.ca.n+S.bcN),'registered fundraising events, Canada'],[fmt(D.osm.length),'party and politicians\u2019 offices'],[fmt(D.club.length+D.hq.length),'clubs and party headquarters'],[fmt(S.wdn.confe),'party congresses and conventions']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 document.getElementById('rules-x').onclick=()=>rules.classList.remove('on');
 rules.onclick=e=>{if(e.target===rules)rules.classList.remove('on')};
-const readEl=document.getElementById('read');
-function openRead(e){if(e)e.preventDefault();readEl.classList.add('on');readEl.scrollTop=0}
-document.getElementById('open-read').onclick=openRead;document.getElementById('open-read2').onclick=openRead;
-document.getElementById('read-x').onclick=()=>readEl.classList.remove('on');
-readEl.onclick=e=>{if(e.target===readEl)readEl.classList.remove('on')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(readEl.classList.contains('on')){readEl.classList.remove('on');return}rules.classList.remove('on');closeCard()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){rules.classList.remove('on');closeCard()}});
 const plq=document.getElementById('plaque');document.getElementById('plq-toggle').onclick=()=>plq.classList.toggle('min');
 if(matchMedia('(max-width:820px)').matches){plq.classList.add('min')}else{setTimeout(()=>setTab(true),900)}
 setMode('globe',true);
