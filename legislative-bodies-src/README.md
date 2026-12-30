@@ -25,12 +25,42 @@ who heads them. The lawmakers alone are also on the Global Legislative Accountab
   officers, members, parties.
 - `legislative-bodies/councils.json`: the local councils. `legislative-bodies/people.json`: the name index for search.
 
+## How it stays current
+- `.github/workflows/legislative-bodies-refresh.yml` rebuilds everything every Monday (and on any push to this
+  folder): Parline, Wikidata, each parliament's own committee list, then `assemble.py` and `build.py`. It follows the
+  same `tools/live.py` routine as the other weekly jobs. A run whose members, placed bodies or councils fall by more
+  than 15% is refused and last week's map stays.
+- In the browser, two things are read from Wikidata's query service when a card opens: a country's head of state and
+  government, and whether a body is now recorded as dissolved or replaced. IPU Parline cannot be read from a browser
+  (it sends no cross-origin header), so it is weekly.
+- Members come from the `legislative-map` repository's `officials/`, cloned at build time; officeholders from
+  `../holders/` and the government charts from `../govtree/`, both rebuilt on Sundays by their own jobs.
+
+## Pulled from How To Make A Law (how_to_reach_them.html)
+- `../govtree/Q*.json`: every body Wikidata places under a country's or a first-level division's legislature. Houses
+  of regional legislatures, committees, party groups and staff offices (kind `service`) are taken; anything else is
+  left. Coordinates the charts lack are read by `fetch_wikidata_extra.py` (`wd_gt_coords.json`).
+- The offices that direct those bodies (`a` / `al` in the charts) become "Posts that exist inside the legislature",
+  with the holder from `../holders/` where there is one. Posts that are plain membership are left out.
+- `../tools/local_bodies.json`: the council and head the law gives every local unit, shown in the country card.
+
+## Committees from the parliaments themselves
+`tools/fetch_official.py` has one function per parliament that publishes its committees as open data. Its list
+replaces Wikidata's for that parliament's national houses, and a chair is shown where the data names the current one.
+Read so far: United Kingdom (and the Scottish Parliament), United States, Poland (with chairs), Norway, Netherlands,
+Iceland, Israel, Brazil (Chamber), Chile (Chamber). The last good copy is `data/official_committees.json`.
+Tried and not usable yet: Denmark (no end dates, so past and current committees cannot be told apart), Ireland (the
+committee filter returns houses), Brazil's Senate (empty reply), Canada via openparliament.ca (no current flag),
+EU Parliament and Italy's Camera (503 on the day), Switzerland, Spain, Australia, Argentina (403 from this sandbox;
+try from GitHub Actions or the MacBook).
+Reachable and not yet written: Finland (avoindata.eduskunta.fi), Åland, France (Assemblée open data zip, Sénat
+pages), Germany (bundestag.de/ausschuesse), Canada (ourcommons.ca), New Zealand, Taiwan (ly.govapi.tw, rate limited).
+
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
     python3 tools/fetch_wikidata.py RAW              # Wikidata: one file per kind of body
-    python3 tools/fetch_wikidata_extra.py RAW        # countries, places, bodies found by name
-    (RAW/wd_classes_excluded.json: the classes under legislative term, former entity, historical, event and
-     election; the query is at the top of the notes below)
+    python3 tools/fetch_wikidata_extra.py RAW        # countries, places, bodies found by name, chart coordinates, excluded classes
+    cp data/official_committees.json RAW/ ; python3 tools/fetch_official.py RAW ; cp RAW/official_committees.json data/
     python3 -I prep_parline.py RAW                   # -> data/parline.json
     python3 -I assemble.py RAW OFFICIALS_DIR         # -> data/world.json and ../legislative-bodies/
     python3 make_plate.py                            # only when the Infiltration Map's plate changes
@@ -38,12 +68,7 @@ who heads them. The lawmakers alone are also on the Global Legislative Accountab
 
 `OFFICIALS_DIR` is the `officials/` folder of the `legislative-map` repository. RAW is about 80 MB and is not kept
 in the repository. Wikidata's query service times out on the class search if several classes are asked for at once,
-so `fetch_wikidata.py` asks for one class at a time and then reads properties 250 items at a time. The QLever mirror
-is faster but allows ten minutes of query time an hour.
-
-`wd_classes_excluded.json` is `{"term": [...], "former": [...], "hist": [...], "event": [...], "election": [...]}`,
-each the result of `SELECT DISTINCT ?c WHERE { ?c wdt:P279* wd:<root> }` for Q15238777, Q15893266, Q3024240,
-Q1656682 and Q40231.
+so `fetch_wikidata.py` asks for one class at a time and then reads properties 250 items at a time.
 
 ## Rules the data follows
 - Nothing typed in by hand. Every body links to its Wikidata item or its Parline code.
@@ -58,15 +83,20 @@ Q1656682 and Q40231.
 - Left out and counted on the Method page: legislatures with no level recorded, committees and groups with no
   country, items with no name in nine languages, bodies with no location (listed, no point).
 
-## Not done
-- Committees for most parliaments. Parline gives a count (4,246 standing committees) and names only those on seven
-  subjects. A per-parliament harvest of committee pages would close this.
-- Local councils outside the countries Wikidata volunteers covered. `../muni/` and `../world_lowest.topojson`
-  (How To Reach Them) hold far more local bodies and could feed this layer.
-- Subnational members and officers.
-- The tests here ran the page in headless Chrome on all five basemaps, globe and flat, with country cards, search,
-  the council layer and the shading.
+## Where each layer stands (round two, 30 December 2026)
+| Layer | On the map | Measured against | Next step |
+| --- | --- | --- | --- |
+| Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
+| Sitting members | 38,451 | 48,903 seats (79%) | belongs to the legislative-map repository |
+| Committees | 2,219; complete for 10 parliaments | 4,246 standing committees reported to Parline, about 190 parliaments | one adapter per parliament in `fetch_official.py` |
+| Party groups | 854 | Parline's per-house counts | same adapters |
+| Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
+| Staff offices | 107 | unknown | Wikidata only |
+| State and provincial legislatures | 1,034 | 813 first-level divisions with a lawmaking body on Wikidata, plus second houses | measure against How To Make A Law's first-level list |
+| Local councils | 17,177 | 191,524 municipalities on Wikidata | derive a council for every municipality where `local_bodies.json` says the law gives one |
+| Audit offices, ombudsmen, election bodies | 93 / 150 / 257 | INTOSAI, IOI and ACE member lists (about 195 each) | read the member lists |
+| Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
 
 ## Commit routine
-Add `legislative-bodies-src`, `legislative-bodies` and `legislative_bodies.html`, commit as
+Add `legislative-bodies-src`, `legislative-bodies`, `legislative_bodies.html` and the workflow, commit as
 Claude <noreply@anthropic.com>, and push to main.

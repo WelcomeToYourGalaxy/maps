@@ -8,7 +8,8 @@ The page shell's stylesheet is read from ../government-gangs-src/app_template.ht
 import json, os, re, base64, collections, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = json.load(open(os.path.join(HERE, 'data', 'world.json')))
-BUILT = '30 December 2026'
+_t = datetime.datetime.now(datetime.timezone.utc)
+BUILT = '%d %s %d' % (_t.day, _t.strftime('%B'), _t.year)
 num = lambda n: format(int(n), ',')
 
 TIERS = [
@@ -24,6 +25,7 @@ KINDS = [
  ('natwd', 'Legislatures of territories and unlisted states', 'Legislature of a territory or unlisted state', 'nat', 'dot', 6, 1.2, 2, 'The legislature of a territory, a dependency or a state that the Inter-Parliamentary Union does not list, as recorded in Wikidata.', 'Kind', 'Presides', 1),
  ('committee', 'Committees', 'Committee', 'nat', 'dia', 0, 0.82, 5, 'A small group of members where a bill is read closely, changed, or left to die, or where ministers and officials are questioned.', 'Belongs to', 'Chair', 1),
  ('group', 'Party groups and caucuses', 'Party group or caucus', 'nat', 'sq', 2, 0.78, 6, 'Members of one party, or of several, who sit and vote as a bloc. Whips tell them how to vote and report who does not.', 'Belongs to', 'Leader', 1),
+ ('service', 'Offices and services of the legislature', 'Office or service of a legislature', 'nat', 'sq', 4, 0.78, 6, 'A staff body that belongs to the legislature itself: the secretariat, the library, the research service, the bureau that sets the agenda, the broadcaster, the police.', 'Belongs to', 'Head', 1),
  ('audit', 'Audit offices', 'Audit office', 'check', 'tri', 4, 1.0, 3, 'Checks how public money was spent and reports to the legislature. Many countries call it a court of audit or an auditor general.', 'Serves', 'Head', 1),
  ('ombudsman', 'Ombudsmen and rights commissions', 'Ombudsman or rights commission', 'check', 'tri', 6, 1.0, 3, 'Takes complaints from the public about how officials treated them. Usually appointed by the legislature and reporting to it.', 'Serves', 'Head', 1),
  ('election', 'Election commissions', 'Election commission', 'check', 'tri', 8, 1.0, 3, 'Runs the elections that fill the seats, or supervises those who do.', 'Serves', 'Head', 1),
@@ -40,7 +42,7 @@ KI = {k['k']: i for i, k in enumerate(kinds)}
 E = []
 for e in W['E']:
     ll = e.get('ll') or [None, None]
-    E.append([KI[e['k']], e['n'], e['iso'], ll[0], ll[1], e.get('sub', ''), e.get('head', ''), e.get('seats') or '', e.get('web', ''), e.get('q', ''), e.get('pl', ''), e.get('local', ''), e.get('inc', ''), e.get('how', ''), e.get('themes') or 0])
+    E.append([KI[e['k']], e['n'], e['iso'], ll[0], ll[1], e.get('sub', ''), e.get('head', ''), e.get('seats') or '', e.get('web', ''), e.get('q', ''), e.get('pl', ''), e.get('local', ''), e.get('inc', ''), e.get('how', ''), e.get('themes') or 0, e.get('so', ''), e.get('su', ''), e.get('kw', ''), e.get('email', '')])
 C = W['C']
 
 # ---------- shading ----------
@@ -79,6 +81,11 @@ LENSES = [
 ]
 
 # ---------- figures for the text ----------
+_srcs = {}
+for e in W['E']:
+    if e.get('so'): _srcs.setdefault(e['so'], [e['su'], e.get('read', ''), 0])[2] += 1
+OFFLINKS = '; '.join('<a href="%s" target="_blank" rel="noopener">%s</a> (%s committees, %s)' % (v[0], k, num(v[2]), v[1]) for k, v in sorted(_srcs.items()))
+OFFNAMES = ', '.join(sorted(C[i]['n'] for i in W['official'] if i in C))
 kc = collections.Counter(e[0] for e in E)
 n = lambda k: kc.get(KI[k], 0)
 nch = n('chamber'); cwith = [c for c in C.values() if c['ch']]
@@ -124,27 +131,36 @@ ABOUT = (
  '<h3>Where each kind of record comes from</h3>'
  '<table class="cov"><tr><th>What</th><th>Source</th><th>On the map</th></tr>'
  '<tr><td>Houses of national legislatures, with seats, presiding officer, clerk or secretary general, staff, committee and party-group counts, website and address</td><td>IPU Parline</td><td>%s</td></tr>'
- '<tr><td>Committees and caucuses on human rights, gender equality, youth, defence, finance and foreign affairs, with chair</td><td>IPU Parline</td><td rowspan="2">%s</td></tr>'
- '<tr><td>Other committees</td><td>Wikidata</td></tr>'
+ '<tr><td>Committees and caucuses on human rights, gender equality, youth, defence, finance and foreign affairs, with chair</td><td>IPU Parline</td><td rowspan="3">%s</td></tr>'
+ '<tr><td>Committees of %s</td><td>Each parliament\'s own open data, which replaces Wikidata\'s list for that parliament</td></tr>'
+ '<tr><td>Other committees</td><td>Wikidata, directly and through the government charts of How To Make A Law</td></tr>'
  '<tr><td>Party groups and caucuses</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Sitting members and their parties</td><td>OpenSanctions, Wikidata and Wikipedia member lists, as gathered for the Global Legislative Accountability Map</td><td>%s</td></tr>'
  '<tr><td>Deputy speakers, floor leaders, whips, committee officers and clerks</td><td>OpenSanctions and the CIA list of chiefs of state, filtered by the title of the post; presiding officers and clerks from IPU Parline</td><td>%s</td></tr>'
- '<tr><td>Heads of state and government</td><td>Wikidata</td><td></td></tr>'
+ '<tr><td>Offices and services of a legislature (secretariats, libraries, bureaus)</td><td>Wikidata, through the government charts of How To Make A Law</td><td>%s</td></tr>'
+ '<tr><td>Posts inside a legislature, with the holder where one is on record</td><td>Wikidata for the post, OpenSanctions for the holder</td><td>%s</td></tr>'
+ '<tr><td>The council and head the law gives every local unit</td><td>Each country\'s constitution or local government act, as read for How To Make A Law</td><td>%s countries</td></tr>'
+ '<tr><td>Heads of state and government</td><td>Wikidata, read again each time a country is opened</td><td></td></tr>'
  '<tr><td>Audit offices, ombudsmen, election commissions, anti-corruption agencies, courts, libraries, research, budget and ethics offices</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Assemblies above the country</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Local councils</td><td>Wikidata</td><td>%s</td></tr></table>'
+ '<h3>How it stays current</h3>'
+ '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The members and the officeholders are rebuilt weekly by their own scripts and picked up here.</p>'
+ '<p>Two things are read at the moment a card is opened, not weekly: the head of state and government of a country, and whether Wikidata now records a body as dissolved. Both come straight from Wikidata\'s query service.</p>'
  '<h3>Sources</h3><ul>'
- '<li><a href="https://data.ipu.org/" target="_blank" rel="noopener">IPU Parline</a>, Inter-Parliamentary Union, read through its public interface on 30 December 2026. Licence CC BY-NC-SA 4.0. Each parliament reports its own figures to the Union.</li>'
- '<li><a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read through its query service on 30 December 2026. Public domain (CC0). Every body from Wikidata carries its item number, which opens the record.</li>'
+ '<li><a href="https://data.ipu.org/" target="_blank" rel="noopener">IPU Parline</a>, Inter-Parliamentary Union, read through its public interface on ' + BUILT + '. Licence CC BY-NC-SA 4.0. Each parliament reports its own figures to the Union.</li>'
+ '<li><a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read through its query service on ' + BUILT + '. Public domain (CC0). Every body from Wikidata carries its item number, which opens the record.</li>'
  '<li><a href="https://www.opensanctions.org/datasets/peps/" target="_blank" rel="noopener">OpenSanctions</a>, politically exposed persons. Licence CC BY-NC 4.0.</li>'
- '<li>The <a href="https://github.com/WelcomeToYourGalaxy/legislative-map" target="_blank" rel="noopener">Global Legislative Accountability Map</a>\'s member files, built 28 December 2026, for the sitting members and their parties.</li></ul>'
+ '<li>Parliaments\' own open data, read on the dates shown: %s.</li>'
+ '<li><a href="how_to_reach_them.html">How To Make A Law</a>: its government charts (built from Wikidata by <code>tools/build_govtree.py</code>), its officeholders (OpenSanctions) and its table of what each country\'s law gives every local unit.</li>'
+ '<li>The <a href="https://github.com/WelcomeToYourGalaxy/legislative-map" target="_blank" rel="noopener">Global Legislative Accountability Map</a>\'s member files, rebuilt weekly, for the sitting members and their parties.</li></ul>'
  '<h3>How a body was sorted and placed</h3>'
  '<p>A Wikidata item was taken if it is an instance of the class for that kind of body, or of any class beneath it, and is not recorded as dissolved, abolished, replaced or ended. Legislative terms and sessions, elections and items classed as historical were removed. Audit, ombudsman, budget and ethics offices have no dependable class in Wikidata, so they were also searched for by name and kept only where the item is an organisation with a country and a matching name.</p>'
  '<p>A legislature counts as national if Wikidata names it as its country\'s legislative body, or as part of one, or gives a country or territory as its jurisdiction. It counts as state or provincial if its jurisdiction has a regional code, or its class or name says so. Otherwise, if it names a place it serves, it counts as local.</p>'
  '<p>A body is drawn at its own recorded location or its seat. Failing that it is drawn at the seat of the body it belongs to, then at the centre of the place it serves, then, for national bodies, at the capital. Its card says which. %s of the %s houses are drawn at a recorded parliament seat and %s at the capital. Bodies at the same point are moved onto a small spiral round it, a few hundred metres to a few kilometres, so that each can be clicked.</p>'
  '<h3>Limits</h3><ul>'
- '<li><b>Committees and party groups are a sample.</b> The houses themselves report %s standing committees to Parline. This map names %s committees in all, standing or not. %s of the Wikidata committees are in the United States.</li>'
+ '<li><b>Committees are complete for %s parliaments and a sample for the rest.</b> Where a parliament publishes its own list, every committee it lists as current is here. Elsewhere the committees are whatever Wikidata holds, which can include one that was wound up and never given an end date. The houses themselves report %s standing committees to Parline; this map names %s committees in all, standing or not.</li>'
  '<li><b>Local councils follow where volunteers worked.</b> %s of the %s are in %s. Most countries have none on record. The <a href="how_to_reach_them.html">How To Reach Them</a> map covers local government far more fully.</li>'
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
  '<li><b>Officers below the presiding officer are thin.</b> Apart from the presiding officers and clerks that Parline gives for every house, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full.</li>'
@@ -153,13 +169,13 @@ ABOUT = (
  '<li><b>The checking bodies were not read one by one.</b> They are what Wikidata classes or names as such. A few items may be regional offices or bodies with a narrower job than the heading suggests. The link on each card shows the record.</li>'
  '<li><b>Left out.</b> %s legislatures in Wikidata with nothing recording whether they are national, regional or local; %s committees and %s party groups with no country recorded; items with no name in English, French, Spanish, German, Portuguese, Russian, Arabic, Chinese or Japanese; and %s bodies with no location, which are listed in their country\'s card without a point.</li></ul>'
  '<p class="mute">Built %s.</p>'
-) % (num(nch), num(n('committee')), num(n('group')), num(W['members']), num(officers), num(watch_n), num(n('intl')), num(n('natwd') + n('state')), num(W['local']),
+) % (num(nch), num(n('committee')), OFFNAMES, num(n('group')), num(W['members']), num(officers), num(n('service')), num(W['posts']), num(W['locallaw']), num(watch_n), num(n('intl')), num(n('natwd') + n('state')), num(W['local']),
      num(sum(1 for e in W['E'] if e['k'] == 'chamber' and e['how'] != 'capital')), num(nch), num(sum(1 for e in W['E'] if e['k'] == 'chamber' and e['how'] == 'capital')),
-     num(rep_comm), num(n('committee')), num(sum(1 for e in W['E'] if e['k'] == 'committee' and e['iso'] == 'USA')),
+     OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
      num(local_top[0][1] + local_top[1][1]), num(W['local']), C[local_top[0][0]]['n'] + ' and ' + C[local_top[1][0]]['n'], num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
 
-DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in c['ch']]} for iso, c in C.items()},
+DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in c['ch']]} for iso, c in C.items()},
         'lenses': LENSES, 'local': W['local'], 'members': W['members'], 'officers': officers, 'people': W['people'], 'built': BUILT, 'summary': SUMMARY}
 
 tpl = open(os.path.join(HERE, 'app_template.html')).read()

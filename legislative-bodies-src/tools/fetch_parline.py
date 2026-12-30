@@ -9,10 +9,12 @@ def get(url):
 for kind in ['chambers', 'specialized_bodies', 'parliaments']:
     out, off = [], 1
     while True:
-        try:
-            d = get('https://api.data.ipu.org/v1/%s?page%%5Bsize%%5D=100&page%%5Bnumber%%5D=%d' % (kind, off))
-        except Exception as e:
-            print(kind, 'stopped', e); break
+        for attempt in range(4):
+            try:
+                d = get('https://api.data.ipu.org/v1/%s?page%%5Bsize%%5D=100&page%%5Bnumber%%5D=%d' % (kind, off)); break
+            except Exception as e:
+                if attempt == 3: raise      # a half-read list must not be built into a map
+                time.sleep(10 * (attempt + 1))
         out += d['data']; off += 1
         print(kind, len(out), d.get('meta', {}).get('total'))
         if not d['data'] or len(out) >= d['meta'].get('total', 0): break

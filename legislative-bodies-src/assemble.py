@@ -49,7 +49,7 @@ for r in J(RAW + '/wd_places.json'):
 
 EXC = J(RAW + '/wd_classes_excluded.json')
 BADCLS = set(EXC['term']) | set(EXC['former']) | set(EXC['hist']) | set(EXC['election']) | set(EXC['event'])
-BADNAME = re.compile(r'(?i)\b(legislative term|\d+(st|nd|rd|th) (parliament|congress|legislature|dail|knesset|bundestag|session|assembly|national assembly)|legislature of the|convocation|weimar|kingdom of (castile|aragon|valencia|england)|\(\d{4}[–-]\d{2,4}\)|\d{4}[–-]\d{4})\b')
+BADNAME = re.compile(r'(?i)\b(legislative term|\d+(st|nd|rd|th) (parliament|congress|legislature|dail|knesset|bundestag|session|assembly|national assembly)|legislature of the|convocation|weimar|grand duchy|duchy of|kingdom of (castile|aragon|valencia|england)|\(\d{4}[–-]\d{2,4}\)|\d{4}[–-]\d{4})\b')
 
 def load(kind, search=False):
     f = RAW + ('/wd_search_%s.json' if search else '/wd_%s.json') % kind
@@ -108,6 +108,7 @@ for d in list(W.values()) + list(S.values()):
     for x, b in d.items(): ALL.setdefault(x, b)
 
 E = []          # every body on the map
+replaced = {}
 seen = set()
 def add(kind, b, iso, ll, how, sub='', head='', extra=None):
     if b['q'] in seen: return
@@ -208,6 +209,12 @@ def parent_chamber(b):
             for ch in lst:
                 if ch['q'] == p: return ch
     return None
+def is_national(b, depth=0):
+    """True if a committee or group hangs, directly or through its parent committee, on a national legislature."""
+    for p in b['part']:
+        if p in NATQ or p in used_nat or any(o['q'] == p for lst in nat_wd.values() for o in lst): return True
+        if depth < 3 and p in ALL and p != b['q'] and is_national(ALL[p], depth + 1): return True
+    return False
 for kind in ('committee', 'group'):
     for x, b in W[kind].items():
         if x in seen: continue
@@ -215,7 +222,7 @@ for kind in ('committee', 'group'):
         iso = country_of(b, ALL); ch = parent_chamber(b)
         if ch: iso = ch['iso']
         ll, how = (ch['ll'], 'parent') if ch and ch['ll'] else where(b, iso, ALL, True)
-        add(kind, b, iso if iso in C else '', ll, how, sub=partname(b) or (ch['n'] if ch else ''), head=', '.join(sorted(b['chair'])))
+        add(kind, b, iso if iso in C else '', ll, how, sub=partname(b) or (ch['n'] if ch else ''), head=', '.join(sorted(b['chair'])), extra={'nat': 1 if is_national(b) else 0, 'pq': sorted(b['part'])})
 # Parline's specialised bodies (committees and caucuses on human rights, gender equality, youth, defence, finance, foreign affairs)
 for iso, lst in CH.items():
     for ch in lst:
@@ -263,10 +270,102 @@ if os.path.exists(RAW + '/wd_heads.json'):
         if e.get('q') in H and not e['head'] and e['k'] != 'chamber':
             e['head'] = '; '.join((t + ': ' if islabel(t) else '') + v[0] for t, v in sorted(H[e['q']].items()))
 
+# ---------------- committees each parliament publishes itself ----------------
+# Where a parliament's own list was read, it replaces Wikidata's committees for that parliament's national houses:
+# Wikidata keeps committees that were wound up years ago with no end date.
+OFFICIAL = {}
+if os.path.exists(RAW + '/official_committees.json'):
+    for key, rec in J(RAW + '/official_committees.json').items():
+        rows = rec['rows']; iso = rows[0]['iso']
+        if any(not r.get('body') for r in rows):
+            OFFICIAL[iso] = rec['read']
+            stq = {e['q'] for e in E if e['iso'] == iso and e['k'] in ('state', 'natwd') and e.get('q')}
+            stn = [norm(e['n']) for e in E if e['iso'] == iso and e['k'] == 'state'] + [norm(PL[j]['n']) for j in PL if PL[j]['sub'] and PL[j]['ciso'] == iso and PL[j]['n']]
+            stn = [n for n in stn if len(n) > 3]
+            def below(e):
+                t = norm(e['n'] + ' ' + e.get('sub', ''))
+                return bool(set(e.get('pq') or []) & stq) or any(n in t for n in stn)
+            gone = [e for e in E if e['iso'] == iso and e['k'] == 'committee' and e.get('q') and (e.get('nat') or not below(e))]
+            for e in gone: E.remove(e)
+            replaced[iso] = len(gone)
+        for r in rows:
+            if r.get('body'):
+                host = [e for e in E if e['iso'] == iso and e['k'] in ('state', 'natwd') and norm(e['n']) == norm(r['body'])]
+                ll, sub = (host[0]['ll'], host[0]['n']) if host else (None, r['body'])
+            else:
+                hs = [c for c in CH.get(iso, []) if r.get('house') and (norm(r['house']) in norm(c['n']) or norm(c['n']) in norm(r['house']) or norm(r['house']) in norm(c.get('local', '')))]
+                ch = hs[0] if hs else (CH.get(iso) or [None])[0]
+                ll = ch['ll'] if ch else C[iso].get('ll')
+                sub = (hs[0]['n'] if hs else (C[iso].get('par', {}).get('parl') or 'Both houses'))
+            if r.get('parent'): sub += ' · ' + r['parent']
+            E.append({'k': 'committee', 'n': r.get('en') or r['n'], 'local': r['n'] if r.get('en') else '', 'iso': iso, 'll': ll, 'how': 'parent', 'sub': sub, 'head': r.get('chair', ''), 'seats': r.get('members'),
+                      'web': r.get('web', ''), 'q': '', 'inc': '', 'so': r['src'], 'su': r['srcu'], 'kw': r.get('kind', ''), 'email': r.get('email', ''), 'read': rec['read']})
+
+# ---------------- bodies and posts of the legislature on How To Make A Law's government charts ----------------
+# ../govtree/ holds, for every country and first-level division, the bodies Wikidata places under its legislature
+# (tools/build_govtree.py, rebuilt weekly), and the offices that direct each one.
+GT = os.path.join(HERE, '..', 'govtree')
+GENERIC = re.compile(r'(?i)^(committees?|parliamentary groups?|groups?|factions?|commissions?) (of|in) |^committee of the verkhovna rada$|frakcijas$|^list of ')
+COMM = re.compile(r"(?i)(committee|commission|comisi[oó]n|commissione|ausschuss|komitet|комитет|комітет|комиссия|utskott|udvalg|komite|委員会|委员会|comissão|commissie|valiokunta|nefnd|bizottság|výbor|odbor|komisja|комисия)")
+GRP = re.compile(r"(?i)(parliamentary group|caucus|faction|fraktion|fractie|frakcij|фракц|groupe |grupo parlamentar|political group|club$|klub)")
+HOUSE = re.compile(r"(?i)(assembly|senate|house of|legislature|parliament|council|landtag|congress|cortes|duma|sobranie|khural|chamber|diet|legislative|rada|sejmik|parlamento|asamblea|assembleia|assemblée|consiglio|conseil|maslikhat|hluttaw|sabha|parishad)")
+SVC = re.compile(r"(?i)(secretariat|secretar[ií]a|\boffice\b|\bservices?\b|library|research|budget|archive|sergeant|clerk|\bbureau\b|pr[aä]sidium|presidium|\bmesa\b|administration|television|\btv\b|broadcast|press gallery|police|historian|architect|publishing|accountability office|council of (seniors|elders)|conference of presidents|verwaltung|wissenschaftliche)")
+NOTSVC = re.compile(r"(?i)(^shadow |\bminister\b|^ruler of|meeting|\bfund\b|\b\d+\. |\b\d+(st|nd|rd|th)\b|youth parliament|museum|alliance)")
+MEMBERPOST = re.compile(r"(?i)^(extra |deputy |substitute |alternate )*(member|councillor|councilor|deputy|senator|representative|delegate|assembly ?member|mp|mla|mlc)\b(?! (speaker|chair|president|leader))")
+POSTS = collections.defaultdict(list)
+GTC = {}
+if os.path.exists(RAW + '/wd_gt_coords.json'):
+    for r in J(RAW + '/wd_gt_coords.json'):
+        p = pt(r.get('ll')) or pt(r.get('hqll')) or pt(r.get('capll')) or pt(r.get('jll'))
+        if p and r['x'] not in GTC: GTC[r['x']] = p
+gt_added = collections.Counter()
+for f in sorted(glob.glob(GT + '/Q*.json')):
+    g = J(f)
+    region = not g.get('iso3')
+    iso = FIX3.get(g.get('iso3'), g.get('iso3')) if not region else QISO.get(g.get('in'))
+    if iso not in C or not isinstance(g.get('n'), dict): continue
+    N = g['n']
+    hp = {}
+    hf = os.path.join(HERE, '..', 'holders', os.path.basename(f))
+    if os.path.exists(hf):
+        for p in J(hf)['p']:
+            if p.get('q') and p.get('h'): hp[p['q']] = sorted({h[0] for h in p['h'] if h and h[0]})
+    for q, n in N.items():
+        if n.get('b') != 'leg': continue
+        lab = n.get('l', '')
+        for a in n.get('a') or []:
+            al = (g.get('al') or {}).get(a)
+            if islabel(al) and not MEMBERPOST.search(al): POSTS[iso].append([al, lab, hp.get(a, [])[:6] if len(hp.get(a, [])) <= 6 else []])
+        if q in seen or not islabel(lab) or BADNAME.search(lab) or GENERIC.search(lab): continue
+        par = N.get(n.get('p') or '', {})
+        txt = lab + ' | ' + (n.get('d') or '')
+        if NOTSVC.search(lab): continue
+        if COMM.search(lab): kind = 'committee'
+        elif SVC.search(lab) and n.get('p'): kind = 'service'
+        elif COMM.search(txt): kind = 'committee'
+        elif GRP.search(txt): kind = 'group'
+        elif not n.get('p') or (HOUSE.search(lab) and par.get('b') == 'leg' and not par.get('p')):
+            kind = 'state' if region else ('' if CH.get(iso) else 'natwd')
+        else: continue      # something Wikidata hangs on the legislature that is not plainly a house, a committee, a group or a staff office
+        if not kind: continue
+        if kind == 'committee' and not region and iso in OFFICIAL: continue
+        c = n.get('c') or par.get('c')
+        ll = [round(c[1], 4), round(c[0], 4)] if c else None
+        how = 'own' if n.get('c') else ('parent' if c else '')
+        if not ll and (q in GTC or n.get('p') in GTC): ll, how = (GTC[q], 'place') if q in GTC else (GTC[n['p']], 'parent')
+        if not ll and not region:
+            ch = (CH.get(iso) or [None])[0]
+            ll, how = ((ch['ll'], 'parent') if ch and ch['ll'] else (C[iso].get('ll'), 'capital'))
+        seen.add(q); gt_added[kind] += 1
+        E.append({'k': kind, 'n': lab, 'iso': iso, 'll': ll, 'how': how if ll else '', 'sub': par.get('l', '') if islabel(par.get('l', '')) else '', 'head': '', 'seats': None, 'web': n.get('w', ''), 'q': q, 'local': '', 'inc': '', 'nat': 0 if region else 1})
+print('from the government charts:', dict(gt_added), '; posts:', sum(len(v) for v in POSTS.values()), 'with a holder:', sum(1 for v in POSTS.values() for p in v if p[2]))
+
+LOCALLAW = J(os.path.join(HERE, '..', 'tools', 'local_bodies.json')).get('c', {})
+
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
 # reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.
 for e in E:
-    if not e.get('pl'): e['head'] = ''
+    if not e.get('pl') and not e.get('so'): e['head'] = ''
 
 # ---------------- people ----------------
 LEGBODY = r"(parliament|senate|assembl|congress|house of (representatives|commons|lords|councillors|councilors|peoples|the people|elders|federation|assembly|delegates|keys|chiefs)|chamber of (deputies|representatives|senators|counsellors|councillors|nationalities)|legislat|council of (states|representatives|the federation|the republic|the nation)|federal council|state duma|\bduma\b|majlis|majilis|mazhilis|knesset|sejm|riksdag|storting|folketing|bundestag|bundesrat|\bdiet\b|cortes|d[aá]il|seanad|shura council|jogorku|khural|eduskunta|althing|saeima|seimas|riigikogu|sabor|skup[sš]tina|verkhovna|\brada\b|oireachtas|lok sabha|rajya sabha|people's council|supreme council|states general|supreme people's assembly)"
@@ -292,7 +391,7 @@ def officers(iso):
                 out[k].append([l, names]); n += len(names); break
     return out, n
 
-KIND_ORDER = ['intl', 'chamber', 'natwd', 'committee', 'group', 'state', 'audit', 'ombudsman', 'election', 'anticorruption', 'court', 'research', 'ethics']
+KIND_ORDER = ['intl', 'chamber', 'natwd', 'committee', 'group', 'service', 'state', 'audit', 'ombudsman', 'election', 'anticorruption', 'court', 'research', 'ethics']
 people = []      # [name, iso, role] for the search box
 stats = collections.Counter()
 by_iso = collections.defaultdict(list)
@@ -313,11 +412,13 @@ for iso in sorted(C):
             for m in g['m']:
                 people.append([m[0], iso, g['l']]); cnt[m[1]] += 1
         parties = [[n, cnt.get(i, 0)] for i, n in enumerate(parties)]
-    if not (es or CH.get(iso) or nmem or noff): continue
+    if not (es or CH.get(iso) or nmem or noff or POSTS.get(iso)): continue
     allmembers += nmem
     for k, lst in off.items():
         for l, names in lst:
             for n in names: people.append([n, iso, l])
+    for p in POSTS.get(iso, []):
+        for n in p[2]: people.append([n, iso, p[0]])
     for ch in CH.get(iso, []):
         for p in ch['speakers'] + ch['sg']:
             if p['n']: people.append([p['n'], iso, p['t'] + ', ' + ch['n']])
@@ -331,7 +432,7 @@ for iso in sorted(C):
         for n in top[k]: people.append([n, iso, (top[t][0] if top[t] else ('Head of state' if k == 'hos' else 'Head of government'))])
     nloc = sum(1 for l in LOCAL if l[1] == iso)
     shard = {'iso': iso, 'n': c['n'], 'top': top, 'chambers': CH.get(iso, []), 'officers': [[k, v] for k, v in off.items() if v], 'members': mem, 'parties': parties,
-             'local': nloc}
+             'local': nloc, 'posts': sorted(POSTS.get(iso, []), key=lambda p: (p[1], p[0])), 'locallaw': (LOCALLAW.get(iso) or {}).get('levels', [])}
     json.dump(shard, open(os.path.join(OUTDIR, iso + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     offc[iso] = noff
     c['sum'] = {'mem': nmem, 'off': noff + sum(len(ch['speakers']) + len(ch['sg']) for ch in CH.get(iso, [])), 'loc': nloc, 'par': len([p for p in parties if p[1]])}
@@ -357,6 +458,7 @@ kc = collections.Counter(e['k'] for e in E)
 world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
          'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL), 'members': allmembers, 'people': len(people),
          'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),
+         'official': OFFICIAL, 'replaced': replaced, 'posts': sum(len(v) for v in POSTS.values()), 'posts_held': sum(1 for v in POSTS.values() for p in v if p[2]), 'locallaw': len(LOCALLAW),
          'left_out': {'nolevel': len(nolevel), 'nocountry': dict(collections.Counter(e['k'] for e in nocountry)), 'dup_national': len(dup_nat)},
          'local_by': dict(collections.Counter(l[1] for l in LOCAL).most_common())}
 json.dump(world, open(os.path.join(HERE, 'data', 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

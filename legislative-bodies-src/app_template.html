@@ -98,7 +98,7 @@ const num = (n) => (n == null || n === "") ? "" : Number(n).toLocaleString("en-U
 const D = DATA, KINDS = D.kinds, TIERS = D.tiers, C = D.C, LENSES = D.lenses;
 const KI = {}; KINDS.forEach((k, i) => { KI[k.k] = i; });
 // a body: [kind, name, iso3, lat, lng, part of / jurisdiction, head, seats, website, Wikidata id, Parline code, name in its own language, year founded, how it was placed, themes]
-const E = D.E.map((a, i) => ({ i, k: a[0], n: a[1], iso: a[2], lat: a[3], lng: a[4], sub: a[5], head: a[6], seats: a[7], web: a[8], q: a[9], pl: a[10], local: a[11], inc: a[12], how: a[13], themes: a[14] }));
+const E = D.E.map((a, i) => ({ i, k: a[0], n: a[1], iso: a[2], lat: a[3], lng: a[4], sub: a[5], head: a[6], seats: a[7], web: a[8], q: a[9], pl: a[10], local: a[11], inc: a[12], how: a[13], themes: a[14], so: a[15], su: a[16], kw: a[17], email: a[18] }));
 const BY = {}; E.forEach((e) => { (BY[e.iso] = BY[e.iso] || []).push(e); });
 const DIR = "legislative-bodies/";
 const HOW = { capital: "Drawn at the capital: no location is recorded for it.", parliament: "Drawn at the seat of the country's parliament.", parent: "Drawn at the seat of the body it belongs to.", place: "Drawn at the centre of the place it serves: no building is recorded for it.", seat: "", own: "" };
@@ -280,7 +280,7 @@ function buildKey() {
   h += '<div class="psec">People, who are not drawn as points</div><div class="desc">' + num(D.members) + ' sitting members and ' + num(D.officers) + ' presiding officers, clerks, floor leaders, whips and committee officers are listed inside each country. Click a country to open its list, or type a name above.</div>';
   const fv = $("#find") ? $("#find").value : "";
   $("#keyBody").innerHTML = h;
-  $("#lede2").textContent = num(E.length + D.local) + " bodies and " + num(D.people) + " named people in " + num(Object.keys(C).length) + " countries and territories. Read " + D.built + ".";
+  $("#lede2").textContent = num(E.length + D.local) + " bodies and " + num(D.people) + " named people in " + num(Object.keys(C).length) + " countries and territories. Rebuilt from its sources every week, last on " + D.built + ".";
   $("#keyBody").querySelectorAll("input[data-kind]").forEach((b) => b.addEventListener("change", () => { S.on[b.dataset.kind] = b.checked; b.closest(".krow").classList.toggle("off", !b.checked); if (b.dataset.kind === "council" && b.checked) loadCouncils(); paint(); buildLegend(); }));
   $("#allOn").addEventListener("click", () => { KINDS.forEach((k) => { if (k.k !== "council") S.on[k.k] = true; }); buildKey(); paint(); buildLegend(); });
   $("#allOff").addEventListener("click", () => { KINDS.forEach((k) => { S.on[k.k] = false; }); buildKey(); paint(); buildLegend(); });
@@ -350,6 +350,7 @@ const kv = (rows) => '<table class="kv">' + rows.filter((r) => r[1] !== "" && r[
 function entSources(e) {
   const out = [];
   if (e.pl) out.push(link("https://data.ipu.org/parliament/" + e.pl.slice(0, 2) + "/", "IPU Parline"));
+  if (e.so) out.push(link(e.su, e.so));
   if (e.q) out.push(link("https://www.wikidata.org/wiki/" + e.q, "Wikidata " + e.q));
   return out.join(" · ");
 }
@@ -360,11 +361,18 @@ function openEnt(i, fly) {
   if (e.local) h += '<div class="hp-sub">' + esc(e.local) + '</div>';
   h += '<div class="hp-desc">' + esc(k.d) + '</div>';
   h += kv([[e.iso && c ? "Country or territory" : "", c ? '<a href="#" data-c="' + e.iso + '">' + esc(c.n) + '</a>' : ""], [k.subl || "Part of", esc(e.sub)], [k.headl || "Head", esc(e.head)], [k.k === "committee" || k.k === "group" ? "Members" : "Seats", num(e.seats)],
-    ["Subjects", esc((e.themes || []).join(", "))], ["Founded", esc(e.inc)], ["Website", link(e.web, (e.web || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 46))]]);
+    ["Type", esc(e.kw)], ["Email", esc(e.email)], ["Subjects", esc((e.themes || []).join(", "))], ["Founded", esc(e.inc)], ["Website", link(e.web, (e.web || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 46))]]);
   if (e.lat == null) h += '<div class="note">No location is recorded for this body, so it has no point on the map.</div>';
   else if (HOW[e.how]) h += '<div class="note">' + HOW[e.how] + '</div>';
+  if (e.q) h += '<div class="note" id="liveEnt">Checking Wikidata for changes…</div>';
   h += '<div class="hp-src">Record: ' + entSources(e) + '</div>';
   show(h, ["e", i]); if (fly && e.lat != null) flyTo(e.lat, e.lng, k.tier === "below" ? 6 : 9);
+  if (e.q) wd('SELECT ?end ?repl ?replLabel ?web WHERE { OPTIONAL { wd:' + e.q + ' wdt:P576 ?end } OPTIONAL { wd:' + e.q + ' wdt:P1366 ?repl } OPTIONAL { wd:' + e.q + ' wdt:P856 ?web } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul" } } LIMIT 5', "ent:" + e.q).then((rows) => {
+    const el = $("#liveEnt"); if (!el || !S.sel || S.sel[0] !== "e" || S.sel[1] !== i) return;
+    const r = rows[0] || {}, end = r.end && r.end.value, repl = r.replLabel && r.replLabel.value;
+    if (end || repl) el.innerHTML = "<b>Changed since the last rebuild.</b> Wikidata now records this body as " + (end ? "dissolved on " + esc(end.slice(0, 10)) : "replaced") + (repl ? ", replaced by " + esc(repl) : "") + ". It will leave the map at the next weekly rebuild.";
+    else el.textContent = "Checked against Wikidata just now: still recorded as active.";
+  }).catch(() => { const el = $("#liveEnt"); if (el) el.remove(); });
 }
 function openCouncil(p, fly) {
   const c = C[p.iso];
@@ -375,6 +383,21 @@ function openCouncil(p, fly) {
 }
 const sec = (title, n, body, open) => body ? '<div class="sec' + (open ? " open" : "") + '"><div class="sh"><span class="car">▸</span>' + esc(title) + '<span class="n">' + (n === "" ? "" : num(n)) + '</span></div><div class="sb">' + body + '</div></div>' : "";
 const entLine = (e) => '<div class="li2 go" data-e="' + e.i + '">' + esc(e.n) + (e.sub ? '<span class="n">' + esc(e.sub) + '</span>' : "") + (e.head ? '<span class="n">· ' + esc(e.head) + '</span>' : "") + '</div>';
+/* ---------- live reads from Wikidata, kept for the visit so a card opened twice asks once ---------- */
+const WDQS = "https://query.wikidata.org/sparql", WDC = {};
+function wd(query, key) {
+  if (WDC[key]) return WDC[key];
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  return (WDC[key] = fetch(WDQS + "?format=json&query=" + encodeURIComponent(query), { headers: { Accept: "application/sparql-results+json" }, signal: ctl.signal })
+    .then((r) => { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => d.results.bindings).catch((e) => { delete WDC[key]; throw e; }));
+}
+function topBlock(top, live) {
+  const tl = [];
+  (top.hos || []).forEach((n) => tl.push('<div class="li2">' + esc((top.hosoff || [])[0] || "Head of state") + ': <b style="font-weight:400;color:#f0ece4">' + esc(n) + '</b></div>'));
+  (top.hog || []).forEach((n) => { if ((top.hos || []).indexOf(n) < 0 || (top.hogoff || [])[0]) tl.push('<div class="li2">' + esc((top.hogoff || [])[0] || "Head of government") + ': <b style="font-weight:400;color:#f0ece4">' + esc(n) + '</b></div>'); });
+  if (!tl.length) return "";
+  return tl.join("") + '<div class="mute" style="font-size:11.3px;margin-top:2px">' + (live ? "Read from Wikidata just now." : "From the last weekly rebuild. Checking Wikidata…") + '</div>';
+}
 const SHARDS = {};
 function shard(iso) { return SHARDS[iso] || (SHARDS[iso] = fetch(DIR + iso + ".json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })); }
 function chamberBlock(ch) {
@@ -400,14 +423,15 @@ function openCountry(iso, fly, person) {
   shard(iso).then((s) => {
     if (!S.sel || S.sel[0] !== "c" || S.sel[1] !== iso) return;
     let b = "";
-    const top = s.top || {}, tl = [];
-    (top.hos || []).forEach((n) => tl.push('<div class="li2">' + esc((top.hosoff || [])[0] || "Head of state") + ': <b style="font-weight:400;color:#f0ece4">' + esc(n) + '</b></div>'));
-    (top.hog || []).forEach((n) => { if ((top.hos || []).indexOf(n) < 0 || (top.hogoff || [])[0]) tl.push('<div class="li2">' + esc((top.hogoff || [])[0] || "Head of government") + ': <b style="font-weight:400;color:#f0ece4">' + esc(n) + '</b></div>'); });
-    if (tl.length) b += '<div class="hp-h">The top of the state' + QM("The head of state signs bills into law and in many countries can refuse them or dissolve the chamber. The government writes most of the bills. Names are from Wikidata.") + '</div>' + tl.join("");
+    const tb = topBlock(s.top || {}, false);
+    if (tb || c.q) b += '<div class="hp-h">The top of the state' + QM("The head of state signs bills into law and in many countries can refuse them or dissolve the chamber. The government writes most of the bills. Names are read from Wikidata each time this card opens.") + '</div><div id="topLive">' + tb + '</div>';
     b += '<div class="hp-h">The national legislature</div>';
     if (s.chambers.length) b += s.chambers.map(chamberBlock).join(""); else { const nw = of("natwd"); b += nw.length ? nw.map(entLine).join("") : '<div class="desc">No national chamber is on record for this place.</div>'; }
     let offN = 0; const offB = (s.officers || []).map((g) => { const body = g[1].map((p) => { offN += p[1].length; return '<div class="pos">' + esc(p[0]) + '</div><div class="names">' + p[1].map(esc).join(", ") + '</div>'; }).join(""); return '<div class="hp-h" style="margin-top:8px">' + esc(g[0]) + '</div>' + body; }).join("");
     b += sec("Officers: deputies, floor leaders, whips, committee officers, clerks", offN, offB);
+    const posts = s.posts || [];
+    b += sec("Posts that exist inside the legislature", posts.length, posts.map((p) => '<div class="li2">' + esc(p[0].charAt(0).toUpperCase() + p[0].slice(1)) + '<span class="n">' + esc(p[1]) + '</span>' + (p[2].length ? '<br><b style="font-weight:400;color:#f0ece4">' + p[2].map(esc).join(", ") + '</b>' : "") + '</div>').join(""));
+    const svc = of("service"); b += sec("Offices and services of the legislature", svc.length, svc.map(entLine).join(""));
     const com = of("committee"); b += sec("Committees on record", com.length, com.map(entLine).join(""));
     const grp = of("group"), par = (s.parties || []).filter((p) => p[1]).sort((a, z) => z[1] - a[1]);
     b += sec("Party groups and caucuses on record", grp.length, grp.map(entLine).join(""));
@@ -421,9 +445,17 @@ function openCountry(iso, fly, person) {
     b += '<div class="hp-h">Who checks it</div>' + (wb ? sec("Auditors, ombudsmen, election bodies, courts and research offices on record", wk.reduce((a, k) => a + of(k).length, 0), wb, true) : '<div class="desc">None is on record in the sources this map reads. That is a gap in the sources, not proof that none exists.</div>');
     const st = of("state");
     b += '<div class="hp-h">Below the national level</div>' + (sec("State, provincial and regional legislatures on record", st.length, st.map(entLine).join("")) || '<div class="desc">No state or provincial legislature is on record.</div>');
+    const ll = s.locallaw || [];
+    if (ll.length) b += sec("What the law gives every local unit", ll.length, ll.map((L) => '<div class="li2"><b style="font-weight:400;color:#f0ece4">Every ' + esc(L.unit) + '</b>' + (L.c ? ' has a ' + esc(L.c.en.toLowerCase()) + (L.c.loc ? ' <span class="n">' + esc(L.c.loc) + '</span>' : "") : "") + (L.h ? (L.c ? " and a " : " has a ") + esc(L.h.en.toLowerCase()) + (L.h.loc ? ' <span class="n">' + esc(L.h.loc) + '</span>' : "") + (L.hs ? ", " + esc(L.hs) : "") : "") + '.' + (L.law || []).map((w) => ' ' + link(w.u, w.l)).join(";") + '</div>').join("") + '<div class="desc" style="margin-top:6px">To find and reach one particular council, use ' + link("how_to_reach_them.html", "How To Make A Law") + '.</div>', true);
     if (s.local) b += '<div class="li2 go" id="showLocal">' + num(s.local) + ' local councils on record. Show them on the map.</div>';
     b += '<div class="hp-src">Houses, presiding officers, clerks, staff and committee counts: ' + link("https://data.ipu.org/", "IPU Parline") + '. Sitting members and other officers: OpenSanctions, Wikidata and Wikipedia member lists, as gathered for the Global Legislative Accountability Map. Other bodies: Wikidata. A count of zero means the sources hold none, not that none exists.</div>';
     $("#ctyBody").innerHTML = b; wireCard();
+    if (c.q) wd('SELECT ?r ?pLabel ?oLabel WHERE { { wd:' + c.q + ' wdt:P35 ?p . BIND("hos" AS ?r) OPTIONAL { wd:' + c.q + ' wdt:P1906 ?o } } UNION { wd:' + c.q + ' wdt:P6 ?p . BIND("hog" AS ?r) OPTIONAL { wd:' + c.q + ' wdt:P1313 ?o } } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul" } }', "top:" + iso).then((rows) => {
+      const el = $("#topLive"); if (!el || !S.sel || S.sel[1] !== iso || !rows.length) return;
+      const top = { hos: [], hog: [], hosoff: [], hogoff: [] }, ok = (v) => v && !/^Q\d+$/.test(v.value);
+      rows.forEach((r) => { const k = r.r.value; if (ok(r.pLabel) && top[k].indexOf(r.pLabel.value) < 0) top[k].push(r.pLabel.value); if (ok(r.oLabel) && !top[k + "off"].length) top[k + "off"].push(r.oLabel.value); });
+      const hb = topBlock(top, true); if (hb) el.innerHTML = hb;
+    }).catch(() => { const el = $("#topLive .mute"); if (el) el.textContent = "From the last weekly rebuild. Wikidata could not be reached just now."; });
     if (person) { const fi = $("#ctyBody .mfil"); if (fi) { fi.value = person; fi.dispatchEvent(new Event("input")); } const ps = fold(person); let hitEl = null; $("#ctyBody").querySelectorAll(".names, .cham p, .li2").forEach((el) => { if (!hitEl && fold(el.textContent).indexOf(ps) >= 0) hitEl = el; });
       if (hitEl) { const sc = hitEl.closest(".sec"); if (sc) sc.classList.add("open"); hitEl.style.outline = "1px solid var(--accent-hi)"; hitEl.style.outlineOffset = "2px"; setTimeout(() => hitEl.scrollIntoView({ block: "center" }), 50); } }
   }).catch(() => { const el = $("#ctyBody"); if (el) el.innerHTML = '<div class="desc">The list for this country could not be loaded. Check the connection and click the country again.</div>'; delete SHARDS[iso]; });

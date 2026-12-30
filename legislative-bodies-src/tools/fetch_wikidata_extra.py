@@ -27,7 +27,7 @@ if not have('wd_countries'):
 bodies = {}
 for f in glob.glob(RAW + '/wd_*.json'):
     k = os.path.basename(f)[3:-5]
-    if k in ('countries', 'places', 'heads') or k.startswith('search_'): continue
+    if k in ('countries', 'places', 'heads', 'classes_excluded', 'gt_coords') or k.startswith('search_'): continue
     for r in json.load(open(f)): bodies.setdefault(r['x'], []).append(r)
 
 if not have('wd_places'):
@@ -74,3 +74,26 @@ for kind, terms in SEARCH.items():
     for b in batches({x for x in found if x.startswith('Q')}):
         rows += q.run(fb.BODY2 % b, 'wdqs', timeout=120); time.sleep(1.2)
     save('wd_search_' + kind, rows)
+
+# Coordinates for the bodies ../govtree/ places under a legislature and gives no location: the body's own, its seat,
+# or the capital or centre of the place it legislates for.
+if not have('wd_gt_coords'):
+    need = set()
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'govtree', 'Q*.json')):
+        g = json.load(open(f))
+        if not isinstance(g.get('n'), dict): continue
+        for x, n in g['n'].items():
+            if n.get('b') == 'leg' and not n.get('c'): need.add(x)
+    rows = []
+    for b in batches(need):
+        rows += q.run("""SELECT ?x ?ll ?hqll ?capll ?jll WHERE { VALUES ?x { %s }
+          OPTIONAL { ?x wdt:P625 ?ll } OPTIONAL { ?x wdt:P159 ?hq . ?hq wdt:P625 ?hqll }
+          OPTIONAL { ?x wdt:P1001 ?j . OPTIONAL { ?j wdt:P36 ?cap . ?cap wdt:P625 ?capll } OPTIONAL { ?j wdt:P625 ?jll } } }""" % b, 'wdqs', timeout=120); time.sleep(1.2)
+    save('wd_gt_coords', rows)
+
+# The classes whose instances are not standing bodies: legislative terms, former entities, historical items, events, elections.
+if not have('wd_classes_excluded'):
+    out = {}
+    for name, root in [('term', 'Q15238777'), ('former', 'Q15893266'), ('hist', 'Q3024240'), ('event', 'Q1656682'), ('election', 'Q40231')]:
+        out[name] = sorted(r['c'] for r in q.run('SELECT DISTINCT ?c WHERE { ?c wdt:P279* wd:%s }' % root, 'wdqs', timeout=120)); time.sleep(2)
+    json.dump(out, open(RAW + '/wd_classes_excluded.json', 'w')); print('wd_classes_excluded', {k: len(v) for k, v in out.items()})
