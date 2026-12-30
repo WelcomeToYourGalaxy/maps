@@ -49,8 +49,6 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml
-      - name: sitting members, from the legislative accountability map
-        run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/legislative-map" "$RUNNER_TEMP/legislative-map"
       - name: IPU Parline
         run: |
           mkdir -p "$RUNNER_TEMP/raw"
@@ -67,7 +65,8 @@ jobs:
       - name: build the map
         run: |
           python3 -I legislative-bodies-src/prep_parline.py "$RUNNER_TEMP/raw"
-          python3 -I legislative-bodies-src/assemble.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/legislative-map/officials"
+          python3 -I legislative-bodies-src/assemble.py "$RUNNER_TEMP/raw" legislative-bodies-src/officials
+          python3 -I legislative-bodies-src/more.py legislative-bodies-src/officials
           python3 legislative-bodies-src/build.py
       # A run that lost a large part of the map is a broken source, not news.
       - name: refuse a map that shrank

@@ -4,8 +4,8 @@ Live page: https://welcometoyourgalaxy.github.io/maps/legislative_bodies.html
 
 A directory map to go with the story map `legislature.html` (The Vote Comes Last). The story map explains how the
 parts of a legislature work on one another; this map shows which bodies exist in each country, who sits in them and
-who heads them. The lawmakers alone are also on the Global Legislative Accountability Map (repository
-`legislative-map`); this map takes its member files and adds everything else.
+who heads them. The lists of lawmakers used to sit on the Global Legislative Accountability Map (repository
+`legislative-map`) and now live here.
 
 ## What is on it
 - Points: houses of national legislatures, legislatures of territories, committees, party groups and caucuses,
@@ -33,7 +33,7 @@ who heads them. The lawmakers alone are also on the Global Legislative Accountab
 - In the browser, two things are read from Wikidata's query service when a card opens: a country's head of state and
   government, and whether a body is now recorded as dissolved or replaced. IPU Parline cannot be read from a browser
   (it sends no cross-origin header), so it is weekly.
-- Members come from the `legislative-map` repository's `officials/`, cloned at build time; officeholders from
+- Members come from `officials/` in this folder; officeholders from
   `../holders/` and the government charts from `../govtree/`, both rebuilt on Sundays by their own jobs.
 
 ## Pulled from How To Make A Law (how_to_reach_them.html)
@@ -66,7 +66,7 @@ pages), Germany (bundestag.de/ausschuesse), Canada (ourcommons.ca), New Zealand,
     python3 make_plate.py                            # only when the Infiltration Map's plate changes
     python3 build.py                                 # -> ../legislative_bodies.html
 
-`OFFICIALS_DIR` is the `officials/` folder of the `legislative-map` repository. RAW is about 80 MB and is not kept
+`OFFICIALS_DIR` is `officials/` in this folder. It moved here from the `legislative-map` repository on 30 December 2026, with the scripts that build it (`officials-tools/`, see its README). After `assemble.py`, run `python3 -I more.py` to write `../legislative-bodies/more/<ISO3>.json`: earlier members, candidates, party ratings and members scored on their own votes, which the country card reads when it opens. RAW is about 80 MB and is not kept
 in the repository. Wikidata's query service times out on the class search if several classes are asked for at once,
 so `fetch_wikidata.py` asks for one class at a time and then reads properties 250 items at a time.
 
@@ -87,7 +87,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Layer | On the map | Measured against | Next step |
 | --- | --- | --- | --- |
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
-| Sitting members | 38,451 | 48,903 seats (79%) | belongs to the legislative-map repository |
+| Sitting members | 38,451 | 48,903 seats (79%) | kept in officials/ here |
 | Committees | 2,219; complete for 10 parliaments | 4,246 standing committees reported to Parline, about 190 parliaments | one adapter per parliament in `fetch_official.py` |
 | Party groups | 854 | Parline's per-house counts | same adapters |
 | Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
