@@ -3504,33 +3504,6 @@
     "G112",
     "G108",
     "E070"
-   ],
-   "effects": [
-    {
-     "effect": "A buyer may be accused of reporting a growing stake late",
-     "how_it_works": "US law says an investor who passes 5% of a public company's shares must report it within a set time. This is something that can happen during a purchase; it is not a reason for buying.",
-     "cases": [
-      {
-       "name": "SEC v. Elon Musk, et al. (Twitter stake disclosure)",
-       "year": 2026,
-       "country": "USA",
-       "place": "Washington, DC (US District Court for the District of Columbia)",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "billionaire buyer of a social media company and his trust",
-       "what_happened": "The SEC sued in January 2025, alleging the defendants failed to timely file a beneficial ownership report after the Elon Musk Revocable Trust acquired more than 5% of Twitter's stock. In May 2026 the SEC added the trust as a defendant and asked the court to enter a consent judgment with a $1.5 million civil penalty.",
-       "outcome": "the trust consented to a final judgment \"without admitting or denying\" the allegations, subject to court approval; if entered, the SEC will file a stipulated dismissal of Musk in his personal capacity",
-       "source_title": "Elon Musk and Elon Musk Revocable Trust Dated July 22, 2003 (SEC Litigation Release No. 26548)",
-       "source_url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26548",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -3997,33 +3970,6 @@
     "G110",
     "G112",
     "E076"
-   ],
-   "effects": [
-    {
-     "effect": "Areas left with no local news source",
-     "how_it_works": "When the only paper in a county closes, nobody may be left to report on the council, courts or schools there. US researchers counted 213 'news desert' counties in 2025, up from 206 a year before and about 150 twenty years ago, and said newspaper jobs have fallen by more than three-quarters since 2005.",
-     "cases": [
-      {
-       "name": "Medill State of Local News report 2025",
-       "year": 2025,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "not government",
-       "branch": "not government",
-       "actor_type": "university researchers",
-       "what_happened": "Northwestern University researchers counted 136 US newspaper closures in a year, a rate of more than two per week. Most were smaller, independently owned papers, which the report reads as long-time family publishers 'surrendering to economic pressures'. More than 200 papers changed owners in the year, and web traffic to the 100 largest papers fell more than 45% over four years.",
-       "outcome": "annual report published (count of closures, no legal action)",
-       "source_title": "News deserts hit new high and 50 million have limited access to local news, study finds",
-       "source_url": "https://www.medill.northwestern.edu/news/2025/news-deserts-hit-new-high-and-50-million-have-limited-access-to-local-news-study-finds.html",
-       "source_type": "study",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -4499,33 +4445,6 @@
     "G110",
     "G111",
     "G113"
-   ],
-   "effects": [
-    {
-     "effect": "Local coverage shrinks and viewers leave after a takeover",
-     "how_it_works": "The same study that found more national politics on stations bought by Sinclair also found less local political news, more right-leaning phrases and fewer viewers. A researcher said there was no clear business explanation for the change in slant.",
-     "cases": [
-      {
-       "name": "Martin and McCrain study: viewer loss after Sinclair purchases",
-       "year": 2019,
-       "place": "United States (743 stations studied)",
-       "country": "USA",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "not government",
-       "branch": "not government",
-       "actor_type": "university researchers studying a TV station group",
-       "what_happened": "Newly acquired stations lost an average of 600 viewers in the months after the purchase, and Sinclair local news shows averaged 7,000 fewer households than rivals in the same markets. The stations also used more right-leaning phrases than before.",
-       "outcome": "study published (observational study, no legal action)",
-       "source_title": "Media Consolidation Means Less Local News, More Right Wing Slant (Stanford Graduate School of Business)",
-       "source_url": "https://gsb.stanford.edu/insights/media-consolidation-means-less-local-news-more-right-wing-slant",
-       "source_type": "study",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -5849,33 +5768,6 @@
     "E086",
     "F093",
     "D066"
-   ],
-   "effects": [
-    {
-     "effect": "Insiders can sell shares in the gap between discovery and announcement",
-     "how_it_works": "While a breach is known inside a company but not outside, staff who know can trade before the share price falls. This is a result of the gap, not a shown reason for it. Prosecutors caught it by matching the timing of trades to internal messages and web searches.",
-     "cases": [
-      {
-       "name": "United States v. Jun Ying (former Equifax executive)",
-       "year": 2019,
-       "country": "USA",
-       "place": "Atlanta, Georgia",
-       "lat": 33.7545,
-       "lon": -84.3898,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "company executive",
-       "what_happened": "On August 25, 2017 an Equifax executive texted a co-worker that the breach 'sounds bad. We may be the one breached.' The next Monday he exercised all his stock options and sold the shares for over $950,000, avoiding a loss of over $117,000. Equifax announced the breach on September 7, 2017 and its share price fell.",
-       "outcome": "convicted after pleading guilty; sentenced to four months in prison, one year of supervised release, restitution of $117,117.61 and a $55,000 fine",
-       "flows": [],
-       "source_title": "Former Equifax employee sentenced for insider trading",
-       "source_url": "https://www.justice.gov/usao-ndga/pr/former-equifax-employee-sentenced-insider-trading",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -6935,33 +6827,6 @@
     "C053",
     "G107",
     "C046"
-   ],
-   "effects": [
-    {
-     "effect": "Loot box spending is linked with problem gambling",
-     "how_it_works": "This is a measured association, not a motive. A review cited by the UK government found 15 studies showing a \"stable and consistent association\" between loot box spending and problem gambling, but no established causal link. A 2021 study of over 7,000 purchasers found a third of the top 5% of spenders (over £70 a month) were in the problem gambler category.",
-     "cases": [
-      {
-       "name": "UK call for evidence: research on loot boxes and problem gambling",
-       "year": 2022,
-       "country": "GBR",
-       "place": "Great Britain",
-       "lat": 54.3152,
-       "lon": -1.9182,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "executive",
-       "actor_type": "government department",
-       "what_happened": "The UK government's response cited a rapid evidence review that found 15 studies showing a \"stable and consistent association\" between loot box spending and problem gambling, with no established causal link. It also cited a 2021 study of over 7,000 purchasers in which a third of the top 5% of spenders were classed as problem gamblers.",
-       "outcome": "government response published 17 July 2022; no change to gambling law",
-       "flows": [],
-       "source_title": "Government response to the call for evidence on loot boxes in video games (GOV.UK)",
-       "source_url": "https://www.gov.uk/government/consultations/loot-boxes-in-video-games-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-loot-boxes-in-video-games",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   }
  ]

@@ -18,7 +18,7 @@ BANDS
 3 Legal but harmful: allowed by law, with costs falling on others, including grey-zone corruption
 4 Illegal: found by a court, regulator or prosecutor (conviction, plea, fine, order, or a settlement naming the violation). A mere charge or allegation is NOT band 4.
 5 Speculative: suspected, not proven, incl. the paranoid end. Still needs a documented basis: a case where such a suspicion was later proven, or a credible documented allegation labeled as an allegation. Must have rules_out.
-EVERY REASON MUST BE A WHY. It answers "why would they do this?" with a motive or cause for the thing the reader sees. Do NOT include effects, consequences or associations of the situation (e.g. "big landlords file more evictions" is an effect, not a why). Test each reason: "They are doing this because ___." If research finds a well-sourced effect that is not a motive, put it in a top-level "effects": [{ "effect", "how_it_works", "cases": [...] }] list instead (optional).
+EVERY REASON MUST BE A WHY. It answers "why would they do this?" with a motive or cause for the thing the reader sees. Do NOT include effects, consequences or associations of the situation (e.g. "big landlords file more evictions" is an effect, not a why). Test each reason: "They are doing this because ___." If research finds an effect that is not a motive, leave it out and mention it in your final report only; do not add an "effects" list.
 Aim for 6-8 reasons with 1-2 cases each (about 10-14 cases in total), each band where a real case exists, cases from several countries and government levels where real ones exist. Each reason should have 1-3 cases. Do not pad a band that has no real case.
 
 SOURCING (strict no-fabrication standard)

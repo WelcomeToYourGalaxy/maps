@@ -69,7 +69,7 @@ A result opens as one slide. `why_search.html#s=B019` links straight to a situat
 ## Reasons are whys
 
 Every reason answers "why would they do this?". Each has a `short` label (under 80 characters) that feeds the "All the possibilities" list on top of the answer.
-A documented effect that is not a motive (for example, more eviction filings) does not go in `reasons`. Where research found one, it is kept under the situation's `effects` list, which the page does not show.
+A documented effect that is not a motive (for example, more eviction filings) does not go in `reasons` and is not kept anywhere (the hidden `effects` lists were deleted in round 10 at Commander's request).
 
 ## Tests
 

@@ -3031,13 +3031,6 @@
     "F095",
     "F092",
     "F101"
-   ],
-   "effects": [
-    {
-     "effect": "Debt cases crowd out other work in civil courts",
-     "how_it_works": "Pew found debt collection suits became the single most common type of civil case in the US by 2013, about 1 in 4 civil cases.",
-     "cases": []
-    }
    ]
   },
   {
@@ -5067,33 +5060,6 @@
     "F097",
     "C037",
     "S299"
-   ],
-   "effects": [
-    {
-     "effect": "Secret details of policy discussions sometimes leak to market analysts before they are announced.",
-     "how_it_works": "Central bank plans move markets, so analysts press officials for hints. In October 2012 the head of the Richmond Federal Reserve Bank took a phone call from an analyst at Medley Global Advisors who already had confidential details of the policy options under discussion, and he did not end the call or refuse to comment. He resigned in April 2017 and said he should have declined to comment.",
-     "cases": [
-      {
-       "name": "Richmond Fed president Jeffrey Lacker resigns over 2012 leak",
-       "year": 2017,
-       "country": "USA",
-       "place": "Richmond, Virginia (Federal Reserve Bank of Richmond)",
-       "lat": 37.5385,
-       "lon": -77.4343,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "regional central bank president",
-       "what_happened": "Lacker said that in an October 2012 call with an analyst from Medley Global Advisors he confirmed confidential information about the Fed's policy options, did not report it, and did not give a full account in a December 2012 internal inquiry. The analyst's report hinted at possible $45 billion in Treasury bond purchases.",
-       "outcome": "resigned; the report says, citing his lawyers, that no charges will be brought",
-       "source_title": "Richmond Fed president resigns over role in leak of secret information (Tribune News Service, on inkl)",
-       "source_url": "https://www.inkl.com/news/richmond-fed-president-resigns-over-role-in-leak-of-secret-information",
-       "source_type": "news report",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -6803,33 +6769,6 @@
     "F094",
     "C051",
     "F100"
-   ],
-   "effects": [
-    {
-     "effect": "Users of these loans tend to carry more debt and miss more payments than non-users.",
-     "how_it_works": "The Bank for International Settlements reports that most app users are under 35 and that, compared with users of traditional consumer credit, they have more debt, lower credit scores and higher delinquency rates. This is a pattern in who uses the loans, not a motive for offering them.",
-     "cases": [
-      {
-       "name": "BIS findings on who uses buy-now-pay-later",
-       "year": 2023,
-       "country": "SWE",
-       "place": "Australia and Sweden (highest adoption in the study)",
-       "lat": 59.675,
-       "lon": 14.5209,
-       "place_precision": "country",
-       "level": "international",
-       "branch": "agency-regulator",
-       "actor_type": "international central bank body researchers",
-       "what_happened": "Researchers reported that most app users are under 35, and that US users are more indebted and have lower credit scores than non-users. After pandemic support ended in 2021, failed pay-later payments rose to almost four times the rate of failed credit card loan payments, citing the CFPB.",
-       "outcome": "article published in BIS Quarterly Review (no legal action)",
-       "flows": [],
-       "source_title": "Buy now, pay later: a cross-country analysis (BIS Quarterly Review, December 2023)",
-       "source_url": "https://www.bis.org/publ/qtrpdf/r_qt2312e.htm",
-       "source_type": "study",
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -7229,33 +7168,6 @@
     "E076",
     "S296",
     "J166"
-   ],
-   "effects": [
-    {
-     "effect": "Higher investment fees",
-     "how_it_works": "As US state funds moved into alternatives, Pew found fees rose from about 0.26% of assets in 2006 to about 0.33% in 2016, an increase equal to more than $2 billion a year for the 73 plans studied. State funds paid more than $9.2 billion in fees and investment expenses in 2016.",
-     "cases": [
-      {
-       "name": "Pew study of 73 large US state pension funds (fees)",
-       "year": 2018,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "state-province",
-       "branch": "executive",
-       "actor_type": "state pension funds",
-       "what_happened": "Pew found investment fees at 73 large state pension funds rose from about 0.26% of assets in 2006 to about 0.33% in 2016, and that state funds paid more than $9.2 billion in fees and investment expenses in 2016.",
-       "outcome": "issue brief published (no legal action)",
-       "source_title": "State Public Pension Funds' Investment Practices and Performance: 2016 Data Update",
-       "source_url": "https://www.pew.org/en/research-and-analysis/issue-briefs/2018/09/state-public-pension-funds--investment-practices-and--performance-2016-data-update",
-       "source_type": "study",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -7787,58 +7699,6 @@
     "F091",
     "C051",
     "S298"
-   ],
-   "effects": [
-    {
-     "effect": "Some poorer and minority areas lose branches slightly faster, but most new banking deserts are in better-off suburbs",
-     "how_it_works": "The Philadelphia Fed found US branches fell 5.9% in low- and moderate-income areas against 5.4% in other areas between 2019 and 2023, and 6.6% in majority-Black areas against 5.6% nationally. Banking deserts in majority-Black areas grew 10.1% against 6.4% nationally. But the report also says 'most branch losses and desert growth happened in higher-income, suburban, and predominantly White communities'. In majority American Indian and Alaska Native areas, 46.4% of residents lived in a banking desert. This is a pattern in the data, not a stated motive.",
-     "cases": [
-      {
-       "name": "Philadelphia Fed report on US branch closures and banking deserts",
-       "year": 2024,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "central bank research team",
-       "what_happened": "The report compared branch losses by neighbourhood income and race from 2019 to 2023. Rural deserts were the farthest from a branch, at 19.5 miles on average. The states with the largest rise in deserts were Delaware (57.1%), Pennsylvania (44.2%) and New Jersey (42.9%).",
-       "outcome": "report published (descriptive study, no legal action)",
-       "flows": [],
-       "source_title": "U.S. Bank Branch Closures and Banking Deserts (Federal Reserve Bank of Philadelphia, February 2024)",
-       "source_url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Community-Development/Reports/Banking-Deserts-Report-Feb-2024.pdf",
-       "source_type": "study",
-       "accessed": "2026-12-29"
-      }
-     ]
-    },
-    {
-     "effect": "Money transfer firms lose their bank accounts and move to other channels",
-     "how_it_works": "In the World Bank's 2015 survey, 28% of money transfer firms and 45% of their agents said they could no longer access banking services. Of the firms cut off, 75% kept operating through other channels.",
-     "cases": [
-      {
-       "name": "World Bank surveys on de-risking and money transfer operators",
-       "year": 2015,
-       "country": "USA",
-       "place": "Washington, DC (World Bank Group, worldwide survey)",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "international",
-       "branch": "agency-regulator",
-       "actor_type": "international development bank surveying banks and money transfer firms",
-       "what_happened": "Banks and money transfer firms both reported more closed or restricted accounts between 2010 and 2014. Closures were reported in Australia, Canada, France, Germany, Italy, Mexico, the UK and the US.",
-       "outcome": "survey findings published (no legal action)",
-       "flows": [],
-       "source_title": "World Bank Group Surveys Probe Derisking Practices",
-       "source_url": "https://www.worldbank.org/en/topic/financialsector/publication/world-bank-group-surveys-probe-derisking-practices",
-       "source_type": "study",
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   }
  ]

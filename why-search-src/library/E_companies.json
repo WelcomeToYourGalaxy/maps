@@ -3682,28 +3682,6 @@
     "E083",
     "E080",
     "E077"
-   ],
-   "effects": [
-    {
-     "effect": "Doctors are more likely to leave a practice after a private equity firm sells it on",
-     "how_it_works": "A study of 52 sales from 2016 to 2018 found that two years after a private equity firm sold a physician practice, 44% of its doctors were still there, against 60% at comparable practices.",
-     "cases": [
-      {
-       "name": "Harvard study of private equity firms reselling physician practices",
-       "source_url": "https://www.library.hbs.edu/working-knowledge/what-happens-when-private-equity-firms-sell-medical-practices"
-      }
-     ]
-    },
-    {
-     "effect": "Vet prices are higher at large groups than at independents",
-     "how_it_works": "The UK competition regulator found that from January 2023 to July 2024 average prices at Medivet, IVC, CVS, VetPartners and Linnaeus were together 18.3% higher than at independents, and that vet prices across the sector rose 63% from 2016 to 2023 against 32% general inflation.",
-     "cases": [
-      {
-       "name": "UK competition regulator's review of vet practice ownership",
-       "source_url": "https://www.gov.uk/government/publications/veterinary-services-for-household-pets-final-decision-report/summary-of-the-final-report-html"
-      }
-     ]
-    }
    ]
   },
   {
@@ -5538,33 +5516,6 @@
     "E079",
     "E083",
     "E076"
-   ],
-   "effects": [
-    {
-     "effect": "People harmed by a unit may still be allowed to sue the parent",
-     "how_it_works": "Keeping a business in a separate company does not always keep claims away from the parent. The UK Supreme Court let about 1,826 Zambian villagers continue a negligence claim in England against the UK parent of a Zambian mining company, saying a parent's liability for a subsidiary's activities is not a special category of negligence. This ruling was about where the case could be heard, not about whether the parent was at fault.",
-     "cases": [
-      {
-       "name": "Vedanta Resources PLC v Lungowe",
-       "year": 2019,
-       "country": "ZMB",
-       "place": "Chingola District, Zambia (Nchanga Copper Mine)",
-       "lat": -12.5475,
-       "lon": 27.86,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "judicial",
-       "actor_type": "mining parent company and its foreign subsidiary",
-       "what_happened": "About 1,826 Zambian citizens from farming communities in the Chingola District sued UK-incorporated Vedanta and its Zambian subsidiary Konkola Copper Mines over the Nchanga Copper Mine. The companies argued the English courts should not hear the case. The court said the villagers could not get the funding and experienced legal teams needed for a case of this size in Zambia.",
-       "outcome": "\"The Supreme Court dismisses the appeal\" (the claim against the parent could go ahead in England; no ruling on fault)",
-       "source_title": "Vedanta Resources PLC and another v Lungowe and others [2019] UKSC 20, press summary",
-       "source_url": "https://caselaw.nationalarchives.gov.uk/uksc/2019/20/press-summary/1",
-       "source_type": "court",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   },
   {
@@ -9150,33 +9101,6 @@
     "E081",
     "E084",
     "E070"
-   ],
-   "effects": [
-    {
-     "effect": "Some stock index providers stopped adding companies with several share classes.",
-     "how_it_works": "This is a reaction to special shares, not a reason for them. On 31 July 2017 S&P Dow Jones Indices made companies with multiple share class structures ineligible to join the S&P Composite 1500, which includes the S&P 500. Companies already in the index were not affected. Its broader S&P Global BMI and Total Market indices kept such companies.",
-     "cases": [
-      {
-       "name": "S&P Dow Jones Indices decision on multi-class shares",
-       "year": 2017,
-       "country": "USA",
-       "place": "New York, USA",
-       "lat": 40.7127,
-       "lon": -74.006,
-       "place_precision": "city",
-       "level": "not government",
-       "branch": "not government",
-       "actor_type": "index provider",
-       "what_happened": "After a consultation opened on 3 April 2017, S&P Dow Jones Indices said the S&P Composite 1500 and its parts (S&P 500, MidCap 400, SmallCap 600) would no longer add companies with multiple share class structures. Existing members were grandfathered in.",
-       "outcome": "methodology change took effect immediately on 31 July 2017",
-       "flows": [],
-       "source_title": "S&P Dow Jones Indices Announces Decision on Multi-Class Shares and Voting Rules",
-       "source_url": "https://press.spglobal.com/2017-07-31-S-P-Dow-Jones-Indices-Announces-Decision-on-Multi-Class-Shares-and-Voting-Rules",
-       "source_type": "company filing",
-       "accessed": "2026-12-29"
-      }
-     ]
-    }
    ]
   }
  ]
