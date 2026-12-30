@@ -403,25 +403,6 @@
        "accessed": "2026-12-18"
       },
       {
-       "name": "SEC charges HG Vora over late disclosure before Ryder bid",
-       "year": 2024,
-       "country": "USA",
-       "place": "Washington, D.C.",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "investment fund or holding company",
-       "what_happened": "HG Vora reported a 5.6% passive stake in trucking company Ryder, then built it to 9.9% and decided by April 26, 2022 to seek control, which it had to report by May 6. It also bought swaps on about 450,000 more shares, and filed only on May 13, the day it offered $86 a share; Ryder's price then rose significantly.",
-       "outcome": "settled charges; agreed to cease and desist and pay a $950,000 civil penalty without admitting or denying the findings",
-       "flows": [],
-       "source_title": "SEC Charges Advisory Firm HG Vora for Disclosure Failures Ahead of Ryder Acquisition Bid (SEC press release 2024-30)",
-       "source_url": "https://www.sec.gov/news/press-release/2024-30",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "Takeover Panel finds hidden concert party took control of MWB Group",
        "year": 2024,
        "country": "GBR",
@@ -669,6 +650,48 @@
       "Board minutes or filings showing the takeover decision came after the public denials would support it; showing it came later would rule it out"
      ],
      "short": "A secret plan for a full takeover (not proven)"
+    },
+    {
+     "id": "E070-r11",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The buyer wants to build the stake cheaply, or gain control quietly, and hid it or disclosed it late, breaking rules meant to warn the market.",
+     "how_it_works": "Most markets require buyers to announce stakes at set levels (5% in the US, 3% or 5% in much of Europe) and to say if they plan to seek control. Staying quiet lets a buyer keep buying at lower prices before the news lifts the share price. Hermès shares rose 15.12% on the first trading day after LVMH revealed its stake; regulators caught these cases by tracing swaps, filing dates and who really funded the purchases.",
+     "cases": [
+      {
+       "name": "SEC charges HG Vora over late disclosure before Ryder bid",
+       "year": 2024,
+       "country": "USA",
+       "place": "Washington, D.C.",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "investment fund or holding company",
+       "what_happened": "HG Vora reported a 5.6% passive stake in trucking company Ryder, then built it to 9.9% and decided by April 26, 2022 to seek control, which it had to report by May 6. It also bought swaps on about 450,000 more shares, and filed only on May 13, the day it offered $86 a share; Ryder's price then rose significantly.",
+       "outcome": "settled charges; agreed to cease and desist and pay a $950,000 civil penalty without admitting or denying the findings",
+       "flows": [],
+       "source_title": "SEC Charges Advisory Firm HG Vora for Disclosure Failures Ahead of Ryder Acquisition Bid (SEC press release 2024-30)",
+       "source_url": "https://www.sec.gov/news/press-release/2024-30",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "A stake appears suddenly at a much higher level than any earlier filing",
+      "Filings mention swaps or derivatives that were later converted into shares",
+      "A takeover offer is announced on the same day the stake is first reported",
+      "The share price jumps sharply when the stake becomes public",
+      "Several 'unrelated' buyers turn out to share funding or advisers"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ],
+     "short": "Buying quietly before the price jumps (alleged)"
     }
    ],
    "related": [
@@ -996,25 +1019,6 @@
      "how_it_works": "Rules on buybacks protect the shareholders on the other side of the trade. In the USA, Andeavor's chief executive ordered a $250 million buyback two days before secret takeover talks were due to restart. The company bought 2.6 million shares at an average of $97, and a month later a deal valued at over $150 a share was announced. The SEC found the company's checks were 'abbreviated and informal' and fined it $20 million. In India, SEBI fined Apollo Tyres Rs 6.5 million over a 2003 buyback of a controlling block of shares. Regulators found these through reviews of company records and trading around announcements.",
      "cases": [
       {
-       "name": "SEC order against Andeavor over a buyback before a takeover announcement",
-       "year": 2020,
-       "country": "USA",
-       "place": "San Antonio, Texas",
-       "lat": 29.4246,
-       "lon": -98.4951,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "listed energy company",
-       "what_happened": "Andeavor bought back 2.6 million of its shares at an average of $97 in February and March 2018 while it was in confidential takeover talks with Marathon Petroleum. About a month later the deal was announced at over $150 a share. The SEC found the company's controls did not give reasonable assurance that the buyback followed its own policy against buying while holding material non-public information.",
-       "outcome": "settled 'without admitting the findings in the order'; agreed to a cease-and-desist order and a $20 million civil penalty for violating the internal accounting controls provision",
-       "flows": [],
-       "source_title": "SEC Charges Andeavor for Inadequate Controls Around Authorization of Stock Buyback Plan",
-       "source_url": "https://www.sec.gov/news/press-release/2020-258",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "SEBI penalty on Apollo Tyres over a 2003 buyback",
        "year": 2018,
        "country": "IND",
@@ -1105,6 +1109,63 @@
       "A good business reason for stopping, such as a sudden loss of cash, points away from it",
       "A regulator or court finding that the announcement was false or misleading would confirm it",
       "A pattern of announcing and not buying, alone, is not proof of intent"
+     ]
+    },
+    {
+     "id": "E071-r9",
+     "short": "Buying shares in ways the rules forbid (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "Illegal as found: the SEC found a breach of the internal accounting controls rule (Exchange Act Section 13(b)(2)(B)) when a buyback went ahead without proper checks on whether the company held secret important news.",
+       "source_url": "https://www.sec.gov/news/press-release/2020-258"
+      },
+      {
+       "country": "IND",
+       "status": "Illegal as found: the market regulator SEBI levied a penalty for violation of India's buy-back regulations.",
+       "source_url": "https://business-standard.com/amp/article/markets/sebi-slaps-rs-6-5-mn-penalty-on-apollo-tyres-for-violating-buy-back-norms-118112201297_1.html"
+      },
+      {
+       "country": "HKG",
+       "status": "Breach of code: Hong Kong has a Code on Share Buy-backs, and the SFC can take disciplinary action over breaches.",
+       "source_url": "https://sfc.hk/en/Regulatory-functions/Corporates/Takeovers-and-mergers/Past-disciplinary-proceedings-before-the-Takeovers-Panel/Disciplinary-proceedings-in-relation-to-Wonderful-Sky-Financial-Group-Holdings-Limited"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The company wants shares on terms the rules do not allow, such as buying while it holds important news that sellers do not know.",
+     "how_it_works": "Rules on buybacks protect the shareholders on the other side of the trade. In the USA, Andeavor's chief executive ordered a $250 million buyback two days before secret takeover talks were due to restart. The company bought 2.6 million shares at an average of $97, and a month later a deal valued at over $150 a share was announced. The SEC found the company's checks were 'abbreviated and informal' and fined it $20 million. In India, SEBI fined Apollo Tyres Rs 6.5 million over a 2003 buyback of a controlling block of shares. Regulators found these through reviews of company records and trading around announcements.",
+     "cases": [
+      {
+       "name": "SEC order against Andeavor over a buyback before a takeover announcement",
+       "year": 2020,
+       "country": "USA",
+       "place": "San Antonio, Texas",
+       "lat": 29.4246,
+       "lon": -98.4951,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "listed energy company",
+       "what_happened": "Andeavor bought back 2.6 million of its shares at an average of $97 in February and March 2018 while it was in confidential takeover talks with Marathon Petroleum. About a month later the deal was announced at over $150 a share. The SEC found the company's controls did not give reasonable assurance that the buyback followed its own policy against buying while holding material non-public information.",
+       "outcome": "settled 'without admitting the findings in the order'; agreed to a cease-and-desist order and a $20 million civil penalty for violating the internal accounting controls provision",
+       "flows": [],
+       "source_title": "SEC Charges Andeavor for Inadequate Controls Around Authorization of Stock Buyback Plan",
+       "source_url": "https://www.sec.gov/news/press-release/2020-258",
+       "source_type": "regulator",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "A big buyback starts shortly before major news such as a takeover",
+      "The price the company paid is far below the price after the news",
+      "A regulator opens an inquiry or publishes an order naming the buyback",
+      "The company cannot show a careful check before the buyback began"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -2443,25 +2504,6 @@
      "how_it_works": "Section 8 of the US Clayton Act bars the same directors or officers from serving at competing companies, with limited exceptions. The Justice Department says shared leadership concentrates power and can open the door to swapping sensitive information. In October 2022 seven directors resigned from five company boards after the department raised concerns; investment firm Thoma Bravo had three directors on SolarWinds' board, one of whom also sat on the board of Dynatrace. These overlaps were found by the department reviewing who sits on public company boards. Italy has its own 'interlocking' ban, which four authorities agreed in 2012 to apply together.",
      "cases": [
       {
-       "name": "Seven directors resign from five boards after Justice Department concerns",
-       "year": 2022,
-       "country": "USA",
-       "place": "Washington, DC (Department of Justice Antitrust Division)",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "company directors and investment firms",
-       "what_happened": "The Justice Department said seven directors left the boards of five companies over overlaps between competitors: Definitive Healthcare and ZoomInfo, Maxar and Redwire, Littelfuse and CTS, Skillsoft and Udemy, and SolarWinds and Dynatrace. Investment firm Prosus had one director on both Skillsoft and Udemy, and Thoma Bravo had three directors on SolarWinds' board, one of whom also sat on Dynatrace's board.",
-       "outcome": "directors resigned in response to concerns about 'potentially illegal interlocking directorates'; the companies and directors unwound the interlocks 'without admitting to liability' (no court finding)",
-       "flows": [],
-       "source_title": "Directors Resign from the Boards of Five Companies in Response to Justice Department Concerns about Potentially Illegal Interlocking Directorates",
-       "source_url": "https://www.justice.gov/archives/opa/pr/directors-resign-boards-five-companies-response-justice-department-concerns-about-potentially",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "Italian authorities' agreement on applying the 'interlocking' ban",
        "year": 2012,
        "country": "ITA",
@@ -2624,6 +2666,47 @@
       "If the companies' output fell for other measurable reasons, such as lower demand, costs or regulation, this reason is less likely",
       "If the companies raised output or ignored the managers' votes, that points away from it",
       "A lawsuit being filed, or a government agency supporting it, is not proof"
+     ]
+    },
+    {
+     "id": "E074-r10",
+     "short": "Sharing directors between rival companies (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. An investor with stakes in two competitors puts the same person on both boards to watch over both investments, which US law bans because that person can pass information or coordinate between the rivals.",
+     "how_it_works": "Section 8 of the US Clayton Act bars the same directors or officers from serving at competing companies, with limited exceptions. The Justice Department says shared leadership concentrates power and can open the door to swapping sensitive information. In October 2022 seven directors resigned from five company boards after the department raised concerns; investment firm Thoma Bravo had three directors on SolarWinds' board, one of whom also sat on the board of Dynatrace. These overlaps were found by the department reviewing who sits on public company boards. Italy has its own 'interlocking' ban, which four authorities agreed in 2012 to apply together.",
+     "cases": [
+      {
+       "name": "Seven directors resign from five boards after Justice Department concerns",
+       "year": 2022,
+       "country": "USA",
+       "place": "Washington, DC (Department of Justice Antitrust Division)",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "company directors and investment firms",
+       "what_happened": "The Justice Department said seven directors left the boards of five companies over overlaps between competitors: Definitive Healthcare and ZoomInfo, Maxar and Redwire, Littelfuse and CTS, Skillsoft and Udemy, and SolarWinds and Dynatrace. Investment firm Prosus had one director on both Skillsoft and Udemy, and Thoma Bravo had three directors on SolarWinds' board, one of whom also sat on Dynatrace's board.",
+       "outcome": "directors resigned in response to concerns about 'potentially illegal interlocking directorates'; the companies and directors unwound the interlocks 'without admitting to liability' (no court finding)",
+       "flows": [],
+       "source_title": "Directors Resign from the Boards of Five Companies in Response to Justice Department Concerns about Potentially Illegal Interlocking Directorates",
+       "source_url": "https://www.justice.gov/archives/opa/pr/directors-resign-boards-five-companies-response-justice-department-concerns-about-potentially",
+       "source_type": "government",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The same person's name appears in the board lists of two companies that sell competing products",
+      "Both directors were chosen by the same investment firm",
+      "A director resigns suddenly from one of two boards soon after a competition authority announcement",
+      "A company filing says a director stepped down 'to address' an overlap with a competitor"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -3564,12 +3647,12 @@
     },
     {
      "id": "E076-r7",
-     "short": "Extra fees taken from owned companies without telling investors",
-     "band": 4,
+     "short": "Extra fees taken from owned companies without telling investors (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "The firm earns fees from the companies it owns, and some firms took extra fees without properly telling the investors in their funds.",
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The firm earns fees from the companies it owns, and some firms took extra fees without properly telling the investors in their funds.",
      "how_it_works": "Private equity firms charge the companies they own yearly 'monitoring' fees. Charging them is legal, but the firm must tell its fund investors about them. The US Securities and Exchange Commission found that three Blackstone advisers did not adequately disclose that they sped up years of future monitoring fees when companies were sold or listed, or that Blackstone got a bigger law-firm discount than its funds did. Blackstone paid nearly $39 million, most of it returned to fund investors.",
      "cases": [
       {
@@ -3596,16 +3679,20 @@
       "The company pays its owner a yearly 'management' or 'monitoring' fee",
       "A large one-off fee is paid to the owner when the company is sold",
       "A securities regulator announces an order about the firm's fee disclosures"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
      "id": "E076-r8",
-     "short": "Billing public health programmes for cheaper unqualified care",
-     "band": 4,
+     "short": "Billing public health programmes for cheaper unqualified care (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Some owners kept costs low by using unlicensed or unsupervised staff while billing a public health programme as if the care met the rules.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some owners kept costs low by using unlicensed or unsupervised staff while billing a public health programme as if the care met the rules.",
      "how_it_works": "Public programmes pay only for care given by qualified, supervised staff. Massachusetts said South Bay Mental Health Center billed the state Medicaid programme for services by unlicensed, unqualified and improperly supervised staff, and that its private equity owner H.I.G. and two executives knew and did not fix it. It came to light through a False Claims Act case; a court refused to dismiss the claims in May 2021, and in October 2021 the three agreed to pay $25 million, of which H.I.G. paid $19.95 million.",
      "cases": [
       {
@@ -3632,6 +3719,10 @@
       "Staff giving treatment are trainees or unlicensed, with no supervisor present",
       "Staff turnover is high and qualified supervisors are hard to find",
       "A state attorney general or health agency announces a billing investigation"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -3958,12 +4049,12 @@
     },
     {
      "id": "E077-r6",
-     "short": "Buying a rival product to protect a monopoly price",
-     "band": 4,
+     "short": "Buying a rival product to protect a monopoly price (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "A company with the only product of its kind buys the rights to a competing product so that nobody else can sell a cheaper version.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A company with the only product of its kind buys the rights to a competing product so that nobody else can sell a cheaper version.",
      "how_it_works": "Questcor sold Acthar, the only drug of its type in the US. The FTC said its price rose from about $40 a vial in 2001 to over $34,000, and that treating one infant could cost over $100,000. In 2013 Questcor bought the US rights to Synacthen, a similar drug, outbidding companies that planned to sell it at a steep discount. The FTC and five states brought charges, and the company had to license Synacthen to another firm approved by the FTC.",
      "cases": [
       {
@@ -3991,6 +4082,10 @@
       "The buyer's price has risen many times over",
       "Other bidders wanted to sell the bought product for much less",
       "After the deal, the bought product is not brought to market"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -7057,25 +7152,6 @@
        "accessed": "2026-12-29"
       },
       {
-       "name": "SEC v. Luckin Coffee",
-       "year": 2020,
-       "country": "CHN",
-       "place": "China (company described as China-based; case filed in US District Court, Southern District of New York)",
-       "lat": 34.5412,
-       "lon": 108.9237,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "fast-growing coffee chain",
-       "what_happened": "The US Securities and Exchange Commission said Luckin made up more than $300 million in retail sales from about April 2019 to January 2020 using related parties, overstating revenue by about 28% and then 45% in two periods. It raised more than $864 million from investors during that time. The misconduct came to light during the yearly outside audit.",
-       "outcome": "agreed to pay a $180 million penalty to settle, without admitting or denying the allegations; subject to court approval",
-       "source_title": "Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges",
-       "source_url": "https://www.sec.gov/news/press-release/2020-319",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "United States v. Charlie Javice (Frank)",
        "year": 2025,
        "country": "USA",
@@ -7219,6 +7295,48 @@
       "Would rule it out: accounts showing the startup's income from unrelated paying customers is large enough to cover what it buys from its investor",
       "Would rule it out: independent investors with no supply deal paying a similar price for shares",
       "A supplier investing in a customer is legal and common; the deal alone does not show anyone was misled"
+     ]
+    },
+    {
+     "id": "E084-r9",
+     "short": "Faked sales or user numbers to win a high price (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Founders or managers lie about revenue or user numbers because investors and buyers pay more for a company that looks like it is growing fast.",
+     "how_it_works": "Private startups are valued mostly on numbers the company itself supplies. HeadSpin's founder told investors yearly recurring revenue was $54 million when he knew it was much lower, and the company reached a valuation of about $1.1 billion. Luckin Coffee made up more than $300 million in sales while raising more than $864 million. Frank's founder told JPMorgan Chase the company had 4.25 million users when it had about 300,000. These were caught when outside parties checked the numbers: Luckin's during its yearly outside audit, and Frank's after the buyer asked for the user data.",
+     "cases": [
+      {
+       "name": "SEC v. Luckin Coffee",
+       "year": 2020,
+       "country": "CHN",
+       "place": "China (company described as China-based; case filed in US District Court, Southern District of New York)",
+       "lat": 34.5412,
+       "lon": 108.9237,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "fast-growing coffee chain",
+       "what_happened": "The US Securities and Exchange Commission said Luckin made up more than $300 million in retail sales from about April 2019 to January 2020 using related parties, overstating revenue by about 28% and then 45% in two periods. It raised more than $864 million from investors during that time. The misconduct came to light during the yearly outside audit.",
+       "outcome": "agreed to pay a $180 million penalty to settle, without admitting or denying the allegations; subject to court approval",
+       "source_title": "Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges",
+       "source_url": "https://www.sec.gov/news/press-release/2020-319",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Revenue or user figures are much higher than customers, staff or app data suggest",
+      "The company changes or delays its outside audit",
+      "Buyers or investors ask for raw customer data and the company stalls",
+      "Sales come through companies linked to the managers",
+      "Senior finance staff leave suddenly before a funding round"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -7578,25 +7696,6 @@
      "how_it_works": "Nikola listed through a SPAC before it had sold a commercial product. Prosecutors said its founder told the public a prototype truck was 'fully functioning' when it was never completed, to get retail investors to buy the stock. He was convicted and sentenced to four years in prison, and the company agreed to pay a $125 million penalty. In another case a space company said it had 'successfully tested' an engine whose only space test had failed, and the SPAC repeated the claim without reviewing the test results. These cases came out through regulators and prosecutors comparing public claims with company records.",
      "cases": [
       {
-       "name": "SEC order against Nikola Corporation",
-       "year": 2021,
-       "country": "USA",
-       "place": "Washington, D.C. (Securities and Exchange Commission)",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "truck maker that listed through a SPAC",
-       "what_happened": "The SEC said Nikola, a company created through a SPAC deal, misled investors about its products, technical progress and business prospects before it had made a commercial product. The order covered claims about refueling time, a hydrogen station, and truck orders.",
-       "outcome": "the order finds Nikola violated antifraud and disclosure control provisions; Nikola agreed to pay a $125 million penalty without admitting or denying the Commission's findings",
-       "source_title": "Nikola Corporation to Pay $125 Million to Resolve Fraud Charges (press release 2021-267)",
-       "source_url": "https://www.sec.gov/news/press-release/2021-267",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "United States v. Trevor Milton (Nikola founder)",
        "year": 2023,
        "country": "USA",
@@ -7612,25 +7711,6 @@
        "source_title": "Trevor Milton Sentenced To Four Years In Prison For Securities Fraud Scheme",
        "source_url": "https://www.justice.gov/usao-sdny/pr/trevor-milton-sentenced-four-years-prison-securities-fraud-scheme",
        "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
-       "name": "SEC order against Stable Road Acquisition, its sponsor, its CEO and Momentus",
-       "year": 2021,
-       "country": "USA",
-       "place": "Washington, D.C. (Securities and Exchange Commission)",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "SPAC, SPAC sponsor, SPAC chief executive and space company target",
-       "what_happened": "Momentus told investors it had 'successfully tested' its space engine, but its only test in space had failed to meet its main goals. The SPAC said it had done extensive checks, yet it never reviewed the test results, and it repeated the claims in its merger filings. The SEC chair said people who stand to profit a lot from a SPAC merger may do weak checks and mislead investors.",
-       "outcome": "settled without admitting or denying the findings: Momentus to pay $7 million, Stable Road $1 million, its CEO $40,000; the sponsor forfeits 250,000 founder shares. The SEC's separate case against the Momentus founder was ongoing when the release was published.",
-       "source_title": "SEC Charges SPAC, Sponsor, Merger Target, and CEOs for Misleading Disclosures Ahead of Proposed Business Combination (press release 2021-124)",
-       "source_url": "https://www.sec.gov/news/press-release/2021-124",
-       "source_type": "regulator",
        "flows": [],
        "accessed": "2026-12-29"
       }
@@ -7722,6 +7802,67 @@
       "Weakened if the merger papers did disclose the risk in plain terms",
       "Weakened if the sponsor got an independent valuation and kept its own money in the company after the merger",
       "A lawsuit being allowed to continue, or being settled, does not prove the claim"
+     ]
+    },
+    {
+     "id": "E085-r10",
+     "short": "False claims to push the share price up (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Some companies and founders made false or misleading claims to draw in small investors and raise the share price around a SPAC deal.",
+     "how_it_works": "Nikola listed through a SPAC before it had sold a commercial product. Prosecutors said its founder told the public a prototype truck was 'fully functioning' when it was never completed, to get retail investors to buy the stock. He was convicted and sentenced to four years in prison, and the company agreed to pay a $125 million penalty. In another case a space company said it had 'successfully tested' an engine whose only space test had failed, and the SPAC repeated the claim without reviewing the test results. These cases came out through regulators and prosecutors comparing public claims with company records.",
+     "cases": [
+      {
+       "name": "SEC order against Nikola Corporation",
+       "year": 2021,
+       "country": "USA",
+       "place": "Washington, D.C. (Securities and Exchange Commission)",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "truck maker that listed through a SPAC",
+       "what_happened": "The SEC said Nikola, a company created through a SPAC deal, misled investors about its products, technical progress and business prospects before it had made a commercial product. The order covered claims about refueling time, a hydrogen station, and truck orders.",
+       "outcome": "the order finds Nikola violated antifraud and disclosure control provisions; Nikola agreed to pay a $125 million penalty without admitting or denying the Commission's findings",
+       "source_title": "Nikola Corporation to Pay $125 Million to Resolve Fraud Charges (press release 2021-267)",
+       "source_url": "https://www.sec.gov/news/press-release/2021-267",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      },
+      {
+       "name": "SEC order against Stable Road Acquisition, its sponsor, its CEO and Momentus",
+       "year": 2021,
+       "country": "USA",
+       "place": "Washington, D.C. (Securities and Exchange Commission)",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "SPAC, SPAC sponsor, SPAC chief executive and space company target",
+       "what_happened": "Momentus told investors it had 'successfully tested' its space engine, but its only test in space had failed to meet its main goals. The SPAC said it had done extensive checks, yet it never reviewed the test results, and it repeated the claims in its merger filings. The SEC chair said people who stand to profit a lot from a SPAC merger may do weak checks and mislead investors.",
+       "outcome": "settled without admitting or denying the findings: Momentus to pay $7 million, Stable Road $1 million, its CEO $40,000; the sponsor forfeits 250,000 founder shares. The SEC's separate case against the Momentus founder was ongoing when the release was published.",
+       "source_title": "SEC Charges SPAC, Sponsor, Merger Target, and CEOs for Misleading Disclosures Ahead of Proposed Business Combination (press release 2021-124)",
+       "source_url": "https://www.sec.gov/news/press-release/2021-124",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Big claims about technology that no outside party has tested",
+      "A founder who promotes the stock heavily on social media, TV and podcasts",
+      "'Orders' or 'reservations' that customers can cancel at any time",
+      "A research firm or regulator publicly questions the company's claims",
+      "The SPAC says it checked the company carefully but gives few details"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -7983,25 +8124,6 @@
      "how_it_works": "Share prices often fall when a company misses a forecast, and managers can be pressed hard to reach a target. The SEC said General Electric brought forward more than $370 million of locomotive sales and avoided missing analysts' expectations in one instance. In the UK, the Serious Fraud Office said Tesco Stores Ltd overstated profit from February to September 2014 by 'pulling forward' income from later periods. At Toshiba, a panel found earnings were overstated by ¥156.2 billion over nearly seven years, with divisions urged to meet goals called a 'challenge'. These came out through a regulator's investigation or a panel of outside experts.",
      "cases": [
       {
-       "name": "SEC v. General Electric Company",
-       "year": 2009,
-       "country": "USA",
-       "place": "Connecticut (US District Court for the District of Connecticut)",
-       "lat": 41.65,
-       "lon": -72.7342,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "industrial conglomerate",
-       "what_happened": "The SEC said GE used improper accounting on four occasions in 2002 and 2003 to raise reported earnings or revenue or avoid reporting negative results. In one instance this let GE avoid missing analysts' expectations. The items covered a commercial paper funding programme, interest-rate swaps, year-end locomotive sales and aircraft engine spare parts.",
-       "outcome": "agreed to pay a $50 million penalty without admitting or denying the allegations, and consented to a permanent injunction",
-       "source_title": "SEC Charges General Electric With Accounting Fraud (SEC press release 2009-178)",
-       "source_url": "https://www.sec.gov/news/press/2009/2009-178.htm",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "Serious Fraud Office deferred prosecution agreement with Tesco Stores Ltd",
        "year": 2017,
        "country": "GBR",
@@ -8078,25 +8200,6 @@
      "how_it_works": "Fast growth attracts investor money. The SEC said Luckin Coffee fabricated more than $300 million of retail sales from April 2019 to January 2020, overstating revenue by about 28% and 45% in two periods, while it raised more than $864 million from investors. It was found during the yearly outside audit. At Satyam in India, the SEC said more than 6,000 phony invoices and forged bank statements created more than $1 billion of fictitious cash, half the company's total assets. That came to light in January 2009.",
      "cases": [
       {
-       "name": "SEC v. Luckin Coffee Inc.",
-       "year": 2020,
-       "country": "CHN",
-       "place": "China (the SEC release calls the company China-based)",
-       "lat": 34.5412,
-       "lon": 108.9237,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "listed coffee chain",
-       "what_happened": "The SEC said Luckin intentionally fabricated more than $300 million in retail sales through related parties, inflated expenses by more than $190 million, and altered accounting and bank records. The SEC said this was done to falsely appear to achieve rapid growth and to meet the company's earnings estimates.",
-       "outcome": "agreed to settle without admitting or denying the allegations, with a $180 million penalty, subject to court approval",
-       "source_title": "Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges (SEC press release 2020-319)",
-       "source_url": "https://www.sec.gov/news/press-release/2020-319",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "SEC action against Satyam Computer Services",
        "year": 2011,
        "country": "IND",
@@ -8164,6 +8267,89 @@
       "Share sale filings show timing: sales made under a plan fixed long before, or of the usual yearly size, point away from it",
       "Ruled out if the inquiry shows the sellers did not know about the errors, or if the case is dismissed",
       "An accusation or charge on its own does not prove it"
+     ]
+    },
+    {
+     "id": "E086-r9",
+     "short": "Booking income early to hit profit targets (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Managers under pressure to hit a profit target or analysts' forecast counted income too early or pushed losses later, and the figures were corrected once this was found.",
+     "how_it_works": "Share prices often fall when a company misses a forecast, and managers can be pressed hard to reach a target. The SEC said General Electric brought forward more than $370 million of locomotive sales and avoided missing analysts' expectations in one instance. In the UK, the Serious Fraud Office said Tesco Stores Ltd overstated profit from February to September 2014 by 'pulling forward' income from later periods. At Toshiba, a panel found earnings were overstated by ¥156.2 billion over nearly seven years, with divisions urged to meet goals called a 'challenge'. These came out through a regulator's investigation or a panel of outside experts.",
+     "cases": [
+      {
+       "name": "SEC v. General Electric Company",
+       "year": 2009,
+       "country": "USA",
+       "place": "Connecticut (US District Court for the District of Connecticut)",
+       "lat": 41.65,
+       "lon": -72.7342,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "industrial conglomerate",
+       "what_happened": "The SEC said GE used improper accounting on four occasions in 2002 and 2003 to raise reported earnings or revenue or avoid reporting negative results. In one instance this let GE avoid missing analysts' expectations. The items covered a commercial paper funding programme, interest-rate swaps, year-end locomotive sales and aircraft engine spare parts.",
+       "outcome": "agreed to pay a $50 million penalty without admitting or denying the allegations, and consented to a permanent injunction",
+       "source_title": "SEC Charges General Electric With Accounting Fraud (SEC press release 2009-178)",
+       "source_url": "https://www.sec.gov/news/press/2009/2009-178.htm",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Before the correction, the company matched or just beat forecasts quarter after quarter",
+      "The corrected items are sales or supplier income counted before they were earned",
+      "The errors all pushed profit up, never down",
+      "A regulator investigation or a panel of outside experts is announced with the correction",
+      "Senior managers resign soon after"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
+     "id": "E086-r10",
+     "short": "Invented sales to look fast-growing (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. People inside the company made up sales or cash to look more profitable and faster-growing to investors, and the true numbers came out when the scheme was found.",
+     "how_it_works": "Fast growth attracts investor money. The SEC said Luckin Coffee fabricated more than $300 million of retail sales from April 2019 to January 2020, overstating revenue by about 28% and 45% in two periods, while it raised more than $864 million from investors. It was found during the yearly outside audit. At Satyam in India, the SEC said more than 6,000 phony invoices and forged bank statements created more than $1 billion of fictitious cash, half the company's total assets. That came to light in January 2009.",
+     "cases": [
+      {
+       "name": "SEC v. Luckin Coffee Inc.",
+       "year": 2020,
+       "country": "CHN",
+       "place": "China (the SEC release calls the company China-based)",
+       "lat": 34.5412,
+       "lon": 108.9237,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "listed coffee chain",
+       "what_happened": "The SEC said Luckin intentionally fabricated more than $300 million in retail sales through related parties, inflated expenses by more than $190 million, and altered accounting and bank records. The SEC said this was done to falsely appear to achieve rapid growth and to meet the company's earnings estimates.",
+       "outcome": "agreed to settle without admitting or denying the allegations, with a $180 million penalty, subject to court approval",
+       "source_title": "Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges (SEC press release 2020-319)",
+       "source_url": "https://www.sec.gov/news/press-release/2020-319",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The correction removes sales or cash that never existed, not just timing",
+      "The auditor refuses to sign or resigns",
+      "Top managers are suspended, dismissed or arrested",
+      "Bank balances turn out lower than reported"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -8963,25 +9149,6 @@
      "how_it_works": "When one person controls the board, deals that pay that person can pass without a real check. In the Hollinger International case, the US securities regulator said the chief executive diverted money from the company to himself and other insiders, labelled as payments for agreeing not to compete when newspapers were sold. It said the payments were wrongly described in the company's official filings. The case came out through the company's own filings and the regulator's lawsuit. A court ordered $2,546,586.99 paid back plus $1,547,557.37 in interest.",
      "cases": [
       {
-       "name": "SEC v. Conrad M. Black (Hollinger International)",
-       "year": 2013,
-       "country": "USA",
-       "place": "Illinois (US District Court, Northern District of Illinois)",
-       "lat": 40.0797,
-       "lon": -89.4337,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "judicial",
-       "actor_type": "former chief executive and chairman of a newspaper company",
-       "what_happened": "The SEC's complaint said Black diverted money from Hollinger International to himself and other insiders as supposed non-competition payments in two newspaper sales, and misled investors in filings and a 2003 press release. The court had granted summary judgment against him in October 2012. The final judgment ordered him to pay $4,094,144.36 in total and barred him from being an officer or director of a public company.",
-       "outcome": "final judgment entered on 13 August 2013; Black 'consented to the entry of the final judgment without denying the allegations'",
-       "source_title": "SEC Litigation Release No. 22781: SEC v. Conrad M. Black",
-       "source_url": "https://www.sec.gov/litigation/litreleases/2013/lr22781.htm",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "SEC complaint against Black, Radler and Hollinger Inc.",
        "year": 2004,
        "country": "USA",
@@ -9094,6 +9261,47 @@
       "A court ruling or independent medical finding on the controller's capacity would settle it either way; in the Viacom case there was none",
       "The controller answering questions in public, at a shareholder meeting or in court, points away from it",
       "A share structure that ends on the founder's death or incapacity removes the worry"
+     ]
+    },
+    {
+     "id": "E088-r9",
+     "short": "Move company money to insiders (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A person who runs a company and cannot be outvoted may use that position to send company money to themselves.",
+     "how_it_works": "When one person controls the board, deals that pay that person can pass without a real check. In the Hollinger International case, the US securities regulator said the chief executive diverted money from the company to himself and other insiders, labelled as payments for agreeing not to compete when newspapers were sold. It said the payments were wrongly described in the company's official filings. The case came out through the company's own filings and the regulator's lawsuit. A court ordered $2,546,586.99 paid back plus $1,547,557.37 in interest.",
+     "cases": [
+      {
+       "name": "SEC v. Conrad M. Black (Hollinger International)",
+       "year": 2013,
+       "country": "USA",
+       "place": "Illinois (US District Court, Northern District of Illinois)",
+       "lat": 40.0797,
+       "lon": -89.4337,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "former chief executive and chairman of a newspaper company",
+       "what_happened": "The SEC's complaint said Black diverted money from Hollinger International to himself and other insiders as supposed non-competition payments in two newspaper sales, and misled investors in filings and a 2003 press release. The court had granted summary judgment against him in October 2012. The final judgment ordered him to pay $4,094,144.36 in total and barred him from being an officer or director of a public company.",
+       "outcome": "final judgment entered on 13 August 2013; Black 'consented to the entry of the final judgment without denying the allegations'",
+       "source_title": "SEC Litigation Release No. 22781: SEC v. Conrad M. Black",
+       "source_url": "https://www.sec.gov/litigation/litreleases/2013/lr22781.htm",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Large payments to the controller or the controller's own companies appear in the accounts",
+      "The payments have labels such as 'non-compete' or 'management fee' and were not approved by independent directors",
+      "A special committee of the board or a regulator opens an investigation",
+      "Company filings are corrected after the payments come to light"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

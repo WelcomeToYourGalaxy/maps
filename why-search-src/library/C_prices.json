@@ -722,44 +722,6 @@
      "how_it_works": "Electricity is sold through bidding systems run by grid operators, and prices jump when supply looks tight. US regulators said a JPMorgan unit used 'manipulative bidding strategies' in California and the Midwest from September 2010 to November 2012, in one case bidding about $30 per megawatt-hour and then changing the offer to about $999 so the power would not be bought while it still collected payments. The bank agreed to pay $410 million. In the California energy crisis, the head of Enron's western trading desk was charged with a conspiracy that used false schedules to make parts of the grid look congested. The California grid operator's own market monitors spotted the JPMorgan bidding in January 2011.",
      "cases": [
       {
-       "name": "JPMorgan power-market bidding settlement with FERC",
-       "year": 2013,
-       "country": "USA",
-       "place": "Folsom, California (California Independent System Operator)",
-       "lat": 38.678,
-       "lon": -121.1761,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "bank's energy trading unit",
-       "what_happened": "The Federal Energy Regulatory Commission said JP Morgan Venture Energy Corporation used 'manipulative bidding strategies' between September 2010 and November 2012 to get paid at rates far above market prices in California and the Midwest. Of the $410 million, $124 million went to California electricity customers, $1 million to Midwest customers and the rest to the US Treasury.",
-       "outcome": "agreed to pay $410 million; 'The bank neither admitted nor denied the violations'",
-       "source_title": "CNN Money report on JPMorgan's $410 million electricity market settlement, 30 July 2013",
-       "source_url": "https://money.cnn.com/2013/07/30/investing/jp-morgan-electricity-fines/",
-       "source_type": "news report",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
-       "name": "California grid operator's statement on the JPMorgan settlement",
-       "year": 2013,
-       "country": "USA",
-       "place": "Folsom, California",
-       "lat": 38.678,
-       "lon": -121.1761,
-       "place_precision": "city",
-       "level": "state-province",
-       "branch": "agency-regulator",
-       "actor_type": "electricity grid operator",
-       "what_happened": "The California ISO said it first identified the 'suspicious bidding behavior' in January 2011. It described 'market manipulation in the California and Michigan markets' and said $124 million would be returned to California ratepayers.",
-       "outcome": "'FERC-ordered settlement' of $410 million; JPMorgan waived further legal challenges",
-       "flows": [],
-       "source_title": "ISO declares FERC-ordered settlement with JPMorgan a vindication for California ratepayers",
-       "source_url": "https://www.caiso.com/documents/isodeclaresferc-orderedsettlement_jpmorganvindication_californiaratepayers.pdf",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "United States v. Timothy Belden (Enron West Power Trading)",
        "year": 2002,
        "country": "USA",
@@ -933,6 +895,66 @@
       "Points away from it: a regulator drops or sets aside the claim, as the FTC did in 2025",
       "Points away from it: a physical cause is documented, such as a factory fire, drought, closed plant or recall",
       "An allegation in a complaint or a consent order is not a finding that the conduct happened"
+     ]
+    },
+    {
+     "id": "C038-r10",
+     "short": "Traders gaming a market to get paid more (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Traders offer supply in misleading ways so that market rules pay them far more than a normal sale would.",
+     "how_it_works": "Electricity is sold through bidding systems run by grid operators, and prices jump when supply looks tight. US regulators said a JPMorgan unit used 'manipulative bidding strategies' in California and the Midwest from September 2010 to November 2012, in one case bidding about $30 per megawatt-hour and then changing the offer to about $999 so the power would not be bought while it still collected payments. The bank agreed to pay $410 million. In the California energy crisis, the head of Enron's western trading desk was charged with a conspiracy that used false schedules to make parts of the grid look congested. The California grid operator's own market monitors spotted the JPMorgan bidding in January 2011.",
+     "cases": [
+      {
+       "name": "JPMorgan power-market bidding settlement with FERC",
+       "year": 2013,
+       "country": "USA",
+       "place": "Folsom, California (California Independent System Operator)",
+       "lat": 38.678,
+       "lon": -121.1761,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "bank's energy trading unit",
+       "what_happened": "The Federal Energy Regulatory Commission said JP Morgan Venture Energy Corporation used 'manipulative bidding strategies' between September 2010 and November 2012 to get paid at rates far above market prices in California and the Midwest. Of the $410 million, $124 million went to California electricity customers, $1 million to Midwest customers and the rest to the US Treasury.",
+       "outcome": "agreed to pay $410 million; 'The bank neither admitted nor denied the violations'",
+       "source_title": "CNN Money report on JPMorgan's $410 million electricity market settlement, 30 July 2013",
+       "source_url": "https://money.cnn.com/2013/07/30/investing/jp-morgan-electricity-fines/",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2026-12-18"
+      },
+      {
+       "name": "California grid operator's statement on the JPMorgan settlement",
+       "year": 2013,
+       "country": "USA",
+       "place": "Folsom, California",
+       "lat": 38.678,
+       "lon": -121.1761,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "agency-regulator",
+       "actor_type": "electricity grid operator",
+       "what_happened": "The California ISO said it first identified the 'suspicious bidding behavior' in January 2011. It described 'market manipulation in the California and Michigan markets' and said $124 million would be returned to California ratepayers.",
+       "outcome": "'FERC-ordered settlement' of $410 million; JPMorgan waived further legal challenges",
+       "flows": [],
+       "source_title": "ISO declares FERC-ordered settlement with JPMorgan a vindication for California ratepayers",
+       "source_url": "https://www.caiso.com/documents/isodeclaresferc-orderedsettlement_jpmorganvindication_californiaratepayers.pdf",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "The shortage is in a product sold through a bidding market, like electricity",
+      "Prices spike although plants or suppliers are able to run",
+      "A market monitor or regulator opens an investigation into bidding",
+      "Later refunds or penalties are ordered for customers"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -1300,25 +1322,6 @@
        "source_url": "https://www.verbraucherzentrale.de/urteilsdatenbank/vertraege-reklamation/mogelpackungen-sind-auch-im-onlinevertrieb-irrefuehrend-96191",
        "source_type": "court",
        "accessed": "2026-12-18"
-      },
-      {
-       "name": "California district attorneys' slack-fill case against Procter & Gamble",
-       "year": 2015,
-       "country": "USA",
-       "place": "Yolo County, California",
-       "lat": 38.7185,
-       "lon": -121.9059,
-       "place_precision": "region",
-       "level": "county-district",
-       "branch": "police-prosecution",
-       "actor_type": "household goods manufacturer",
-       "what_happened": "The district attorneys of Yolo, Fresno, Shasta and Riverside counties said packages of Olay products had excessive non-functional 'slack fill' in violation of California law, making them look like they held more product than they did. The company said it would change the packaging of the whole Olay line.",
-       "outcome": "agreed to pay $850,000 in civil penalties and costs without admitting wrongdoing",
-       "flows": [],
-       "source_title": "The Procter and Gamble Company to Pay $850,000 in Consumer Protection Settlement (Yolo County District Attorney)",
-       "source_url": "https://yoloda.org/the-proctor-and-gamble-company-to-pay-850000-in-consumer-protection-settlement/",
-       "source_type": "government",
-       "accessed": "2026-12-18"
       }
      ],
      "signs": [
@@ -1392,6 +1395,47 @@
       "Check whether the size or price went back after ingredient costs fell; the sources opened here did not show whether sizes are restored",
       "A regulator or court finding would confirm wrongdoing; the Casey report is a political document and the US audit office found that federal law does not expressly prohibit downsizing",
       "The US audit office found downsizing added about 0.06 of a percentage point to overall price rises from 2019 to 2024, which suggests it is a small part of rising prices overall"
+     ]
+    },
+    {
+     "id": "C039-r8",
+     "short": "Oversized packs that make less look like more (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The company keeps a big pack around a smaller amount so the product looks like more than it is, and courts and prosecutors have treated this as deceptive packaging.",
+     "how_it_works": "Empty space that has no purpose is called 'slack fill' in the US and a 'Mogelpackung' in Germany. Germany's Federal Court of Justice ruled in 2024 that a wash-gel tube filled only two-thirds full was misleading, including when sold online. In California, four county prosecutors said Olay packages had too much non-functional slack fill, and Procter & Gamble agreed to pay $850,000 and change the packaging. These cases were caught by consumer groups and weights-and-measures checks comparing the pack to what was inside.",
+     "cases": [
+      {
+       "name": "California district attorneys' slack-fill case against Procter & Gamble",
+       "year": 2015,
+       "country": "USA",
+       "place": "Yolo County, California",
+       "lat": 38.7185,
+       "lon": -121.9059,
+       "place_precision": "region",
+       "level": "county-district",
+       "branch": "police-prosecution",
+       "actor_type": "household goods manufacturer",
+       "what_happened": "The district attorneys of Yolo, Fresno, Shasta and Riverside counties said packages of Olay products had excessive non-functional 'slack fill' in violation of California law, making them look like they held more product than they did. The company said it would change the packaging of the whole Olay line.",
+       "outcome": "agreed to pay $850,000 in civil penalties and costs without admitting wrongdoing",
+       "flows": [],
+       "source_title": "The Procter and Gamble Company to Pay $850,000 in Consumer Protection Settlement (Yolo County District Attorney)",
+       "source_url": "https://yoloda.org/the-proctor-and-gamble-company-to-pay-850000-in-consumer-protection-settlement/",
+       "source_type": "government",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "The box, tube or jar feels much lighter or emptier than it looks",
+      "You cannot see inside the pack, and the contents fill only part of it",
+      "The pack has thick walls, a raised bottom or a large empty area with no clear purpose",
+      "The pack stayed the same size after the contents went down"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -2196,25 +2240,6 @@
        "source_url": "https://www.whitecase.com/insight-alert/hidden-fees-real-consequences-cma-issues-its-first-infringement-decision-under-uks",
        "source_type": "law firm summary",
        "accessed": "2026-12-18"
-      },
-      {
-       "name": "FTC v. Invitation Homes",
-       "year": 2024,
-       "country": "USA",
-       "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
-       "lat": 33.7545,
-       "lon": -84.3898,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "single-family rental company",
-       "what_happened": "The FTC said the landlord's advertised rents left out mandatory fees that could total more than $1,700 a year, for things like 'smart home' technology, 'utility management' and air filter delivery. The FTC said a 2019 email from the chief executive urged a senior manager to 'juice this hog' by making the smart home fee mandatory. The company would pay $48 million for refunds.",
-       "outcome": "agreed to a proposed settlement order",
-       "flows": [],
-       "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
       }
      ],
      "signs": [
@@ -2304,6 +2329,48 @@
       "Ruled out if the tax law clearly lists that kind of charge as non-taxable and the fee really is optional",
       "Ruled out if the company charges the same tax on the fee as on the base price",
       "A staff report or an allegation alone does not prove a company broke tax law"
+     ]
+    },
+    {
+     "id": "C041-r9",
+     "short": "Hiding mandatory fees to mislead buyers (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company hides fees everyone must pay until late in the purchase so the advertised price looks lower than the real one, and courts and regulators have found this against the law.",
+     "how_it_works": "The advertised price leaves out a charge that no buyer can avoid. An Australian court fined ticket reseller viagogo 7 million Australian dollars after it showed a 27.6 per cent booking fee late in the booking. A Canadian tribunal ordered cinema chain Cineplex to pay over 38.9 million Canadian dollars, the amount it collected from a $1.50 online booking fee. In both cases the regulator took the company to a court or tribunal and compared the advertised price with the final price.",
+     "cases": [
+      {
+       "name": "FTC v. Invitation Homes",
+       "year": 2024,
+       "country": "USA",
+       "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
+       "lat": 33.7545,
+       "lon": -84.3898,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "single-family rental company",
+       "what_happened": "The FTC said the landlord's advertised rents left out mandatory fees that could total more than $1,700 a year, for things like 'smart home' technology, 'utility management' and air filter delivery. The FTC said a 2019 email from the chief executive urged a senior manager to 'juice this hog' by making the smart home fee mandatory. The company would pay $48 million for refunds.",
+       "outcome": "agreed to a proposed settlement order",
+       "flows": [],
+       "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "The advertised price cannot actually be paid by anyone, because a fee is always added",
+      "The fee shows up only after you have chosen seats or times and typed in your details",
+      "A countdown timer or 'only a few left' message pushes you to pay before you check the total",
+      "The rent or price in the ad is lower than the amount on the lease or receipt",
+      "You cannot opt out of a fee for a service you did not ask for"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -2638,25 +2705,6 @@
        "accessed": "2026-12-19"
       },
       {
-       "name": "United States and NAACP v. American Family Mutual Insurance",
-       "year": 1995,
-       "country": "USA",
-       "place": "Milwaukee, Wisconsin",
-       "lat": 43.0386,
-       "lon": -87.9091,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "judicial",
-       "actor_type": "home insurer",
-       "what_happened": "The United States and private plaintiffs alleged the insurer did not offer homeowners insurance in Milwaukee's predominantly African American community on the same terms as in majority-white areas. The consent decree set out $9.5 million in community programmes and $5 million in compensation for affected people.",
-       "outcome": "consent decree with no factual finding or adjudication; 'American Family neither admits nor denies the claims of the United States or the private plaintiffs'",
-       "flows": [],
-       "source_title": "Consent Decree, United States v. American Family Mutual Insurance Co. (E.D. Wis.)",
-       "source_url": "https://www.justice.gov/crt/about/hce/documents/amfamsettle.php",
-       "source_type": "court",
-       "accessed": "2026-12-19"
-      },
-      {
        "name": "California Department of Insurance action on Nationwide and USAA car insurance rates",
        "year": 2017,
        "country": "USA",
@@ -2769,6 +2817,47 @@
       "It would be confirmed by a regulator, auditor or court finding that affiliate fees were set above fair value",
       "It is ruled out if the insurer's filings show affiliate fees matched the real cost of the services and the whole company group lost money",
       "Payments to affiliates are legal in themselves, so they do not prove anything without that comparison"
+     ]
+    },
+    {
+     "id": "C042-r9",
+     "short": "Avoiding or overcharging minority neighbourhoods (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. An insurer avoids selling in minority neighbourhoods, or charges them more, in ways that fair housing or rate laws do not allow.",
+     "how_it_works": "This is often called redlining. In 1997 the US Justice Department said Nationwide's rules on a home's age and value were not supported by economic considerations and made insurance less available in minority neighbourhoods; Nationwide settled and agreed to invest more than $13 million in communities. In 1995 American Family agreed to pay $14.5 million over claims about Milwaukee's mostly African American community, without admitting or denying them. In 2017 California's insurance regulator found Nationwide and USAA had calculated car premiums improperly, which raised rates in minority communities, and required new rate plans. These cases came to light through fair housing complaints, government lawsuits and a regulator's check of rate filings after press reporting.",
+     "cases": [
+      {
+       "name": "United States and NAACP v. American Family Mutual Insurance",
+       "year": 1995,
+       "country": "USA",
+       "place": "Milwaukee, Wisconsin",
+       "lat": 43.0386,
+       "lon": -87.9091,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "home insurer",
+       "what_happened": "The United States and private plaintiffs alleged the insurer did not offer homeowners insurance in Milwaukee's predominantly African American community on the same terms as in majority-white areas. The consent decree set out $9.5 million in community programmes and $5 million in compensation for affected people.",
+       "outcome": "consent decree with no factual finding or adjudication; 'American Family neither admits nor denies the claims of the United States or the private plaintiffs'",
+       "flows": [],
+       "source_title": "Consent Decree, United States v. American Family Mutual Insurance Co. (E.D. Wis.)",
+       "source_url": "https://www.justice.gov/crt/about/hce/documents/amfamsettle.php",
+       "source_type": "court",
+       "accessed": "2026-12-19"
+      }
+     ],
+     "signs": [
+      "Agents or offices are missing from minority neighbourhoods but common in nearby white ones",
+      "Older or lower-value homes are refused cover whatever their condition",
+      "Two neighbourhoods with similar claims records get very different prices or terms",
+      "A fair housing group, justice department or insurance regulator opens a case"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5805,25 +5894,6 @@
        "source_type": "regulator",
        "flows": [],
        "accessed": "2026-12-18"
-      },
-      {
-       "name": "FTC action against Harley-Davidson and Westinghouse generator maker MWE Investments",
-       "year": 2022,
-       "country": "USA",
-       "place": "Wisconsin (Harley-Davidson) and Ohio (MWE Investments)",
-       "lat": 44.4309,
-       "lon": -89.6885,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "motorcycle maker and generator maker",
-       "what_happened": "The FTC said both companies' warranties stated that using independent dealers or non-branded parts would void the warranty, in violation of the Magnuson-Moss Warranty Act. The orders make them stop, add wording that outside repair and third-party parts do not void the warranty, and tell customers.",
-       "outcome": "the Commission voted 5-0 to accept the consent agreement, open to public comment before being made final",
-       "source_title": "FTC Takes Action Against Harley-Davidson and Westinghouse for Illegally Restricting Customers' Right to Repair",
-       "source_url": "https://www.ftc.gov/node/79269",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-18"
       }
      ],
      "signs": [
@@ -5879,6 +5949,48 @@
       "Ruled out or weakened by: independent teardowns that trace the failure to ordinary wear, such as battery aging",
       "Ruled out or weakened by: the same failure rate across many brands at that price, which points to cost limits, not a secret plan",
       "One early failure, or stories from friends, cannot show intent either way"
+     ]
+    },
+    {
+     "id": "C049-r8",
+     "short": "Forcing owners to buy the maker's own parts (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Blocking other brands' ink or parts, or saying outside repair cancels the warranty, makes owners buy supplies and service from the maker.",
+     "how_it_works": "Regulators acted where the block was hidden from buyers or tied to the warranty. Italy fined HP 10 million euros over 'Dynamic Security' firmware that let printers reject non-original cartridges without telling buyers at the point of sale, and over refusing service to printers that had used them. In Australia, HP sold about 220,000 printers; ten models carried the feature, and HP agreed to pay $50 each to affected customers. In the US, the FTC said Harley-Davidson and the maker of Westinghouse generators wrote warranties that were void if owners used independent dealers or other brands' parts, which a US warranty law bans. These came to light through customer complaints and regulators reading firmware behaviour and warranty terms.",
+     "cases": [
+      {
+       "name": "FTC action against Harley-Davidson and Westinghouse generator maker MWE Investments",
+       "year": 2022,
+       "country": "USA",
+       "place": "Wisconsin (Harley-Davidson) and Ohio (MWE Investments)",
+       "lat": 44.4309,
+       "lon": -89.6885,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "motorcycle maker and generator maker",
+       "what_happened": "The FTC said both companies' warranties stated that using independent dealers or non-branded parts would void the warranty, in violation of the Magnuson-Moss Warranty Act. The orders make them stop, add wording that outside repair and third-party parts do not void the warranty, and tell customers.",
+       "outcome": "the Commission voted 5-0 to accept the consent agreement, open to public comment before being made final",
+       "source_title": "FTC Takes Action Against Harley-Davidson and Westinghouse for Illegally Restricting Customers' Right to Repair",
+       "source_url": "https://www.ftc.gov/node/79269",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "A printer suddenly rejects a cartridge that worked before a firmware update",
+      "An error says a cartridge is 'damaged' when it is new",
+      "The warranty booklet says repairs elsewhere or other brands' parts cancel the warranty",
+      "The box or shop listing never mentioned that only the maker's supplies work",
+      "Service is refused after you used another brand's part"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -6150,25 +6262,6 @@
      "how_it_works": "Purchase limits are meant to spread tickets among fans. In the first US cases under the BOTS Act, three New York ticket brokers were said to have used automated software, hidden IP addresses and hundreds of fictitious accounts to buy more than 150,000 tickets. In England, two resellers spent about £4 million on tickets and took in over £10.8 million between June 2015 and December 2017. The US case was brought by the FTC and the Justice Department, and the English case ended in a jury conviction. Fewer face-value tickets reach fans, and the rest reappear at higher resale prices.",
      "cases": [
       {
-       "name": "FTC's first BOTS Act cases against three ticket brokers",
-       "year": 2021,
-       "country": "USA",
-       "place": "New York (US District Court, Eastern District of New York)",
-       "lat": 43.1562,
-       "lon": -75.845,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "ticket brokers",
-       "what_happened": "The FTC said three New York-based ticket brokers used automated software, concealed IP addresses and hundreds of fictitious Ticketmaster accounts and credit cards to get around ticket limits. They bought more than 150,000 tickets for popular events. Judgments totalled more than $31 million, partly suspended, with over $3.7 million to be paid.",
-       "outcome": "proposed settlement; proposed consent decrees filed for court approval",
-       "flows": [],
-       "source_title": "FTC Brings First-Ever Cases Under the BOTS Act",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2021/01/ftc-brings-first-ever-cases-under-bots-act",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "R v Peter Hunter and David Smith",
        "year": 2021,
        "country": "GBR",
@@ -6205,25 +6298,6 @@
      "reason": "Some ticket sellers advertise a lower price than the buyer can actually pay, or make tickets look scarcer or more official than they are, so people commit before seeing the full cost.",
      "how_it_works": "In Canada, the Competition Bureau concluded that Ticketmaster's advertised prices could not be had because mandatory fees added late often raised the price by more than 20%, and in some cases by more than 65%. In Australia, the Federal Court found resale site viagogo claimed to be an 'official' seller, suggested tickets were scarce, and left out fees including a 27.6% booking fee shown late in the purchase. In both cases the regulator compared the advertised price with the amount charged at the end.",
      "cases": [
-      {
-       "name": "Competition Bureau v. Ticketmaster (misleading pricing)",
-       "year": 2019,
-       "country": "CAN",
-       "place": "Ottawa, Ontario",
-       "lat": 45.4209,
-       "lon": -75.6901,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "ticketing company",
-       "what_happened": "Canada's Competition Bureau concluded that Ticketmaster's advertised ticket prices were not attainable because mandatory fees were added later in the purchase. The fees often added more than 20%, and in some cases over 65%, to the advertised price. Ticketmaster agreed to pay a $4 million penalty and $500,000 in costs.",
-       "outcome": "consent agreement registered with the Competition Tribunal; $4.5 million to settle the case",
-       "flows": [],
-       "source_title": "Ticketmaster to pay $4.5 million to settle misleading pricing case",
-       "source_url": "https://www.canada.ca/en/competition-bureau/news/2019/06/ticketmaster-to-pay-45-million-to-settle-misleading-pricing-case.html",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
       {
        "name": "ACCC v viagogo AG",
        "year": 2020,
@@ -6349,6 +6423,89 @@
       "Ruled out for an event if the seller cancels over-limit orders and bans resale above face value, and that can be checked",
       "A high resale price alone does not show this: ordinary demand and bot-using resellers acting without the company's help produce the same pattern",
       "Check the court docket for the outcome of the FTC case before treating the allegations as fact"
+     ]
+    },
+    {
+     "id": "C050-r9",
+     "short": "Resellers grabbing tickets with bots (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Professional resellers buy up large numbers of tickets the moment they go on sale so they can sell them on at a markup, and some break the law to get past purchase limits.",
+     "how_it_works": "Purchase limits are meant to spread tickets among fans. In the first US cases under the BOTS Act, three New York ticket brokers were said to have used automated software, hidden IP addresses and hundreds of fictitious accounts to buy more than 150,000 tickets. In England, two resellers spent about £4 million on tickets and took in over £10.8 million between June 2015 and December 2017. The US case was brought by the FTC and the Justice Department, and the English case ended in a jury conviction. Fewer face-value tickets reach fans, and the rest reappear at higher resale prices.",
+     "cases": [
+      {
+       "name": "FTC's first BOTS Act cases against three ticket brokers",
+       "year": 2021,
+       "country": "USA",
+       "place": "New York (US District Court, Eastern District of New York)",
+       "lat": 43.1562,
+       "lon": -75.845,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "ticket brokers",
+       "what_happened": "The FTC said three New York-based ticket brokers used automated software, concealed IP addresses and hundreds of fictitious Ticketmaster accounts and credit cards to get around ticket limits. They bought more than 150,000 tickets for popular events. Judgments totalled more than $31 million, partly suspended, with over $3.7 million to be paid.",
+       "outcome": "proposed settlement; proposed consent decrees filed for court approval",
+       "flows": [],
+       "source_title": "FTC Brings First-Ever Cases Under the BOTS Act",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2021/01/ftc-brings-first-ever-cases-under-bots-act",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Tickets sell out in seconds, then hundreds appear on resale sites within minutes",
+      "One resale seller lists many seats in the same block",
+      "Resale listings appear before the general sale has even opened",
+      "The event had a ticket limit per buyer, yet sellers offer far more than that"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
+     "id": "C050-r10",
+     "short": "Hiding the real price until checkout (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some ticket sellers advertise a lower price than the buyer can actually pay, or make tickets look scarcer or more official than they are, so people commit before seeing the full cost.",
+     "how_it_works": "In Canada, the Competition Bureau concluded that Ticketmaster's advertised prices could not be had because mandatory fees added late often raised the price by more than 20%, and in some cases by more than 65%. In Australia, the Federal Court found resale site viagogo claimed to be an 'official' seller, suggested tickets were scarce, and left out fees including a 27.6% booking fee shown late in the purchase. In both cases the regulator compared the advertised price with the amount charged at the end.",
+     "cases": [
+      {
+       "name": "Competition Bureau v. Ticketmaster (misleading pricing)",
+       "year": 2019,
+       "country": "CAN",
+       "place": "Ottawa, Ontario",
+       "lat": 45.4209,
+       "lon": -75.6901,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "ticketing company",
+       "what_happened": "Canada's Competition Bureau concluded that Ticketmaster's advertised ticket prices were not attainable because mandatory fees were added later in the purchase. The fees often added more than 20%, and in some cases over 65%, to the advertised price. Ticketmaster agreed to pay a $4 million penalty and $500,000 in costs.",
+       "outcome": "consent agreement registered with the Competition Tribunal; $4.5 million to settle the case",
+       "flows": [],
+       "source_title": "Ticketmaster to pay $4.5 million to settle misleading pricing case",
+       "source_url": "https://www.canada.ca/en/competition-bureau/news/2019/06/ticketmaster-to-pay-45-million-to-settle-misleading-pricing-case.html",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "The price jumps on the last screen before you pay",
+      "A resale site appears at the top of search results and calls itself 'official'",
+      "Pop-ups say only a few tickets are left or that many people are looking right now",
+      "The full fee is shown only after you have entered your details",
+      "A countdown clock pushes you to finish the purchase quickly"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -7570,25 +7727,6 @@
      "how_it_works": "New customers are worth the most right after a market opens, so companies push out ads and bonuses fast. Ohio's regulator approved a $500,000 settlement with DraftKings weeks after betting began there: mailed ads were addressed to people under 21, and promotions were called 'free' or 'risk-free' though players had to risk real money. Barstool Sportsbook agreed to $250,000 after promoting its sportsbook at a show on a university campus. In the Netherlands, Toto Online was fined 400,000 euros for sending ads with bonuses to its whole customer list without filtering out 18 to 23 year-olds, in the first four months of the new online market. The cases came from regulators checking ads and mailing lists.",
      "cases": [
       {
-       "name": "Ohio Casino Control Commission settlements with DraftKings and Barstool Sportsbook",
-       "year": 2023,
-       "country": "USA",
-       "place": "Ohio",
-       "lat": 40.2254,
-       "lon": -82.6881,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "agency-regulator",
-       "actor_type": "online sportsbook operators",
-       "what_happened": "The commission said DraftKings mailed ads addressed to people under 21, described promotions as 'free' or 'risk-free' when real money had to be risked, and left out clear problem-gambling help messages; the amount was $500,000. Barstool Sportsbook (PENN Entertainment) agreed to $250,000 over a college football show on the University of Toledo campus that promoted the sportsbook.",
-       "outcome": "settlement agreements approved by the Ohio Casino Control Commission",
-       "source_title": "Ohio Regulators Approve Sports Betting-Related Fines for Barstool and DraftKings (Covers)",
-       "source_url": "https://www.covers.com/industry/ohio-draftkings-barstool-fines-sports-betting-advertising-february-2023",
-       "source_type": "news report",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "Kansspelautoriteit fine against Toto Online for ads to young adults",
        "year": 2022,
        "country": "NLD",
@@ -7626,25 +7764,6 @@
      "reason": "Some betting companies kept taking money from heavy-spending customers without the safety and source-of-money checks the law requires, because those customers were profitable.",
      "how_it_works": "Licensed operators must step in when a customer shows signs of harm and must check where large sums come from. In Britain, Entain agreed to pay 17 million pounds after the regulator found, for example, one online customer who deposited 230,845 pounds over 18 months with only one chat interaction, and another who deposited 742,000 pounds in 14 months without enough checks. Betway was to pay 11.6 million pounds after a 'VIP' customer deposited over 8 million pounds and lost more than 4 million with no source-of-funds checks. The regulator found these through investigations of the companies' own customer records, and told operators they 'must never place commercial considerations over compliance'.",
      "cases": [
-      {
-       "name": "Gambling Commission v. Entain (Ladbrokes and Coral)",
-       "year": 2022,
-       "country": "GBR",
-       "place": "Great Britain",
-       "lat": 54.7024,
-       "lon": -3.2766,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "betting group with online sites and betting shops",
-       "what_happened": "The regulator found social responsibility and anti-money laundering failures at two Entain businesses: 14 million pounds for the online arm and 3 million pounds for the arm running 2,746 betting premises. Examples included a shop customer who staked 168,000 pounds over eight months before checks, and customers blocked by Coral who could open a Ladbrokes account and deposit 30,000 pounds in one day.",
-       "outcome": "to pay 17 million pounds in a regulatory settlement, all going to socially responsible purposes, with extra licence conditions",
-       "source_title": "Entain to pay £17 million for regulatory failures",
-       "source_url": "https://www.gamblingcommission.gov.uk/news/article/entain-to-pay-gbp17-million-for-regulatory-failures",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
       {
        "name": "Gambling Commission v. Betway over 'VIP' customers",
        "year": null,
@@ -7714,6 +7833,89 @@
       "If people with no sign of a problem get the same offers at the same times, the offers are more likely general marketing",
       "A dismissal of the lawsuit, or a finding that the companies followed the rules, would weaken the suspicion",
       "Regulators have proven related conduct in other cases (ads to young adults, missing safety checks), but that is not proof of deliberate targeting of problem gamblers"
+     ]
+    },
+    {
+     "id": "C053-r9",
+     "short": "Ads broke rules on young people and 'free' bets (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. In the rush to sign up customers, some betting companies sent ads to people too young to be targeted and called offers 'free' when they were not, and regulators fined them.",
+     "how_it_works": "New customers are worth the most right after a market opens, so companies push out ads and bonuses fast. Ohio's regulator approved a $500,000 settlement with DraftKings weeks after betting began there: mailed ads were addressed to people under 21, and promotions were called 'free' or 'risk-free' though players had to risk real money. Barstool Sportsbook agreed to $250,000 after promoting its sportsbook at a show on a university campus. In the Netherlands, Toto Online was fined 400,000 euros for sending ads with bonuses to its whole customer list without filtering out 18 to 23 year-olds, in the first four months of the new online market. The cases came from regulators checking ads and mailing lists.",
+     "cases": [
+      {
+       "name": "Ohio Casino Control Commission settlements with DraftKings and Barstool Sportsbook",
+       "year": 2023,
+       "country": "USA",
+       "place": "Ohio",
+       "lat": 40.2254,
+       "lon": -82.6881,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "agency-regulator",
+       "actor_type": "online sportsbook operators",
+       "what_happened": "The commission said DraftKings mailed ads addressed to people under 21, described promotions as 'free' or 'risk-free' when real money had to be risked, and left out clear problem-gambling help messages; the amount was $500,000. Barstool Sportsbook (PENN Entertainment) agreed to $250,000 over a college football show on the University of Toledo campus that promoted the sportsbook.",
+       "outcome": "settlement agreements approved by the Ohio Casino Control Commission",
+       "source_title": "Ohio Regulators Approve Sports Betting-Related Fines for Barstool and DraftKings (Covers)",
+       "source_url": "https://www.covers.com/industry/ohio-draftkings-barstool-fines-sports-betting-advertising-february-2023",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Betting mail, emails or texts reach someone under the legal age",
+      "An offer says 'free' or 'risk-free' but you must deposit or bet your own money first",
+      "Betting promotions happen on or near a school or university campus",
+      "Ads have no clear message about where to get help",
+      "The ads come in a flood in the first weeks after betting becomes legal"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
+     "id": "C053-r10",
+     "short": "Putting profit ahead of safety and money checks (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some betting companies kept taking money from heavy-spending customers without the safety and source-of-money checks the law requires, because those customers were profitable.",
+     "how_it_works": "Licensed operators must step in when a customer shows signs of harm and must check where large sums come from. In Britain, Entain agreed to pay 17 million pounds after the regulator found, for example, one online customer who deposited 230,845 pounds over 18 months with only one chat interaction, and another who deposited 742,000 pounds in 14 months without enough checks. Betway was to pay 11.6 million pounds after a 'VIP' customer deposited over 8 million pounds and lost more than 4 million with no source-of-funds checks. The regulator found these through investigations of the companies' own customer records, and told operators they 'must never place commercial considerations over compliance'.",
+     "cases": [
+      {
+       "name": "Gambling Commission v. Entain (Ladbrokes and Coral)",
+       "year": 2022,
+       "country": "GBR",
+       "place": "Great Britain",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "betting group with online sites and betting shops",
+       "what_happened": "The regulator found social responsibility and anti-money laundering failures at two Entain businesses: 14 million pounds for the online arm and 3 million pounds for the arm running 2,746 betting premises. Examples included a shop customer who staked 168,000 pounds over eight months before checks, and customers blocked by Coral who could open a Ladbrokes account and deposit 30,000 pounds in one day.",
+       "outcome": "to pay 17 million pounds in a regulatory settlement, all going to socially responsible purposes, with extra licence conditions",
+       "source_title": "Entain to pay £17 million for regulatory failures",
+       "source_url": "https://www.gamblingcommission.gov.uk/news/article/entain-to-pay-gbp17-million-for-regulatory-failures",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Someone loses far more than their job could pay for and the app never checks in",
+      "A person blocked on one betting brand can open an account on a sister brand",
+      "Big depositors get perks instead of questions",
+      "A regulator's notice names the company for 'social responsibility' or 'anti-money laundering' failures"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

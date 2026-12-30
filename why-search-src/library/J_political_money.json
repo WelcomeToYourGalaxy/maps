@@ -883,37 +883,6 @@
      "how_it_works": "In California's 2012 election, $11 million reached a ballot campaign committee through an Arizona nonprofit, and $4.08 million reached another committee through a second group. It was caught when the state's political watchdog and Attorney General sued for records before the vote and then traced the real source. In Germany, about 132,000 euros in 17 payments from two Swiss companies reached an AfD district branch before the 2017 election; a court found the companies were not the real donors and upheld a penalty of three times the amount.",
      "cases": [
       {
-       "name": "California settlement over an $11 million Arizona contribution",
-       "year": 2013,
-       "country": "USA",
-       "place": "California (state ballot measures; Americans for Responsible Leadership is an Arizona nonprofit)",
-       "lat": 36.7015,
-       "lon": -118.756,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "agency-regulator",
-       "actor_type": "nonprofit advocacy groups acting as intermediaries",
-       "what_happened": "California's Fair Political Practices Commission and Attorney General found that the Center to Protect Patient Rights gave $11 million through Americans for Responsible Leadership to a California committee, and $4.08 million through another group, without disclosing itself as the source. The money was for 2012 campaigns on Propositions 30 and 32.",
-       "outcome": "record civil settlement that 'requires CPPR and ARL to pay $1 million to the State General Fund' for failure to disclose two contributions; the state also sought disgorgement of the $11 million and $4.08 million from the recipient committees",
-       "flows": [
-        {
-         "from_place": "Arizona",
-         "from_lat": 34.3953,
-         "from_lon": -111.7633,
-         "to_place": "California",
-         "to_lat": 36.7015,
-         "to_lon": -118.756,
-         "what_moved": "money",
-         "amount": "$11 million",
-         "source_url": "https://www.fppc.ca.gov/news-releases/2013/fppc-announces-record-settlement-in-$11-million-arizona-contribution-case"
-        }
-       ],
-       "source_title": "FPPC Announces Record Settlement in $11 Million Arizona Contribution Case",
-       "source_url": "https://www.fppc.ca.gov/news-releases/2013/fppc-announces-record-settlement-in-$11-million-arizona-contribution-case",
-       "source_type": "regulator",
-       "accessed": "2026-12-30"
-      },
-      {
        "name": "AfD v. Bundestag administration over Swiss campaign donations (VG 2 K 209/20)",
        "year": 2021,
        "country": "DEU",
@@ -1086,6 +1055,59 @@
       "Ruled out if the group names its funders and a regulator confirms they were permitted donors acting on their own",
       "A fine for late or missing paperwork does not by itself show the donors were foreign",
       "A secrecy rule that applies to every party in the region, as in Northern Ireland before 2017, explains hidden names without any wrongdoing"
+     ]
+    },
+    {
+     "id": "J151-r10",
+     "short": "Hiding the true source from regulators (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Money is passed through middle groups so that reports to the election regulator name the wrong source, or no real source at all.",
+     "how_it_works": "In California's 2012 election, $11 million reached a ballot campaign committee through an Arizona nonprofit, and $4.08 million reached another committee through a second group. It was caught when the state's political watchdog and Attorney General sued for records before the vote and then traced the real source. In Germany, about 132,000 euros in 17 payments from two Swiss companies reached an AfD district branch before the 2017 election; a court found the companies were not the real donors and upheld a penalty of three times the amount.",
+     "cases": [
+      {
+       "name": "California settlement over an $11 million Arizona contribution",
+       "year": 2013,
+       "country": "USA",
+       "place": "California (state ballot measures; Americans for Responsible Leadership is an Arizona nonprofit)",
+       "lat": 36.7015,
+       "lon": -118.756,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "agency-regulator",
+       "actor_type": "nonprofit advocacy groups acting as intermediaries",
+       "what_happened": "California's Fair Political Practices Commission and Attorney General found that the Center to Protect Patient Rights gave $11 million through Americans for Responsible Leadership to a California committee, and $4.08 million through another group, without disclosing itself as the source. The money was for 2012 campaigns on Propositions 30 and 32.",
+       "outcome": "record civil settlement that 'requires CPPR and ARL to pay $1 million to the State General Fund' for failure to disclose two contributions; the state also sought disgorgement of the $11 million and $4.08 million from the recipient committees",
+       "flows": [
+        {
+         "from_place": "Arizona",
+         "from_lat": 34.3953,
+         "from_lon": -111.7633,
+         "to_place": "California",
+         "to_lat": 36.7015,
+         "to_lon": -118.756,
+         "what_moved": "money",
+         "amount": "$11 million",
+         "source_url": "https://www.fppc.ca.gov/news-releases/2013/fppc-announces-record-settlement-in-$11-million-arizona-contribution-case"
+        }
+       ],
+       "source_title": "FPPC Announces Record Settlement in $11 Million Arizona Contribution Case",
+       "source_url": "https://www.fppc.ca.gov/news-releases/2013/fppc-announces-record-settlement-in-$11-million-arizona-contribution-case",
+       "source_type": "regulator",
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "A large sum arrives days or weeks before a vote from an out-of-state or foreign group",
+      "The named donor is a group or company with no known activity of its own",
+      "Money is sent in many smaller transfers with the same payment note",
+      "The regulator sues or asks for records and the named source changes"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -3287,25 +3309,6 @@
        "source_type": "government",
        "flows": [],
        "accessed": "2026-12-30"
-      },
-      {
-       "name": "SEC v. BNY Mellon (internships for relatives of sovereign wealth fund officials)",
-       "year": 2015,
-       "country": "USA",
-       "place": "Boston, Massachusetts (SEC Boston Regional Office, which investigated)",
-       "lat": 42.3588,
-       "lon": -71.0578,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "bank",
-       "what_happened": "The SEC said the bank gave student internships to relatives of foreign officials tied to a Middle Eastern sovereign wealth fund 'in order to corruptly influence foreign officials and win or retain contracts' to manage the fund's assets. The relatives were not hired through the regular programme, which needs a minimum grade average and several interviews. The bank paid $14.8 million.",
-       "outcome": "settled without admitting or denying the findings",
-       "source_title": "SEC Charges BNY Mellon With FCPA Violations (press release 2015-170)",
-       "source_url": "https://www.sec.gov/news/press-release/2015-170",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-30"
       }
      ],
      "signs": [
@@ -3498,6 +3501,53 @@
       "Ruled out, or left unproven, if investigators find the policy was set by others, was the same before and after the job, or find no link; the 2020 Senate report itself said the effect on policy 'is not clear'",
       "Weakened if the investor or employer shows normal business reasons and returns, and if the relative stayed away from the official's decisions",
       "A report by one political party is not a neutral finding; look for a court ruling or a report agreed by both sides"
+     ]
+    },
+    {
+     "id": "J156-r8",
+     "short": "Jobs for relatives to win the official's business (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "illegal: the SEC said the Foreign Corrupt Practices Act bars improperly influencing foreign officials with 'anything of value', and listed internships alongside cash payments and gifts",
+       "source_url": "https://www.sec.gov/news/press-release/2015-170"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. A company hires the children or relatives of officials who decide where state money or state deals go, so that those officials send business to the company.",
+     "how_it_works": "JPMorgan's Hong Kong investment bank ran a 'Sons and Daughters Program' in which hires needed a 'directly attributable linkage to business opportunity'. US authorities said it netted at least $35 million in profits from deals with Chinese state-owned companies, and the bank paid about $264.4 million in total. BNY Mellon gave internships to relatives of officials tied to a Middle Eastern sovereign wealth fund, and the SEC said the interns 'did not meet the rigorous criteria' of its normal programme. Both cases were found through company records showing hires made outside the normal hiring process and linked to deals.",
+     "cases": [
+      {
+       "name": "SEC v. BNY Mellon (internships for relatives of sovereign wealth fund officials)",
+       "year": 2015,
+       "country": "USA",
+       "place": "Boston, Massachusetts (SEC Boston Regional Office, which investigated)",
+       "lat": 42.3588,
+       "lon": -71.0578,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "bank",
+       "what_happened": "The SEC said the bank gave student internships to relatives of foreign officials tied to a Middle Eastern sovereign wealth fund 'in order to corruptly influence foreign officials and win or retain contracts' to manage the fund's assets. The relatives were not hired through the regular programme, which needs a minimum grade average and several interviews. The bank paid $14.8 million.",
+       "outcome": "settled without admitting or denying the findings",
+       "source_title": "SEC Charges BNY Mellon With FCPA Violations (press release 2015-170)",
+       "source_url": "https://www.sec.gov/news/press-release/2015-170",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "The relative is hired outside the normal application process",
+      "The relative does not meet the grades or interview steps other applicants need",
+      "Emails or records link the hire to a specific deal or client",
+      "The relative's parent or family member decides which firm gets state contracts"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5846,12 +5896,12 @@
     },
     {
      "id": "J161-r6",
-     "short": "Donating to an official's charity to win sales",
-     "band": 4,
+     "short": "Donating to an official's charity to win sales (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "A company can give to a charity run by an official in the hope that the official will steer purchases to the company.",
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. A company can give to a charity run by an official in the hope that the official will steer purchases to the company.",
      "how_it_works": "The gift looks like charity on paper, so it can sit in the company's books as a donation. The US Securities and Exchange Commission said Schering-Plough's Polish unit paid about $76,000 to a castle restoration charity headed by the director of a regional health fund, to influence the fund's purchases of the company's medicines. The SEC acted under the record-keeping and internal controls parts of the Foreign Corrupt Practices Act.",
      "cases": [
       {
@@ -5879,6 +5929,10 @@
       "The charity's cause has nothing to do with the company's field",
       "Gifts are made in many small payments over several years",
       "Sales to the official's agency rise around the time of the gifts"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -8670,7 +8724,7 @@
     {
      "id": "J167-r2",
      "short": "A handout today beats a promise later",
-     "band": 2,
+     "band": 4,
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [],
@@ -8726,7 +8780,7 @@
     {
      "id": "J167-r3",
      "short": "Rivals pay, and a few votes can decide",
-     "band": 3,
+     "band": 4,
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [],
@@ -8764,7 +8818,7 @@
     {
      "id": "J167-r4",
      "short": "Using money power to win and keep office",
-     "band": 3,
+     "band": 4,
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [],

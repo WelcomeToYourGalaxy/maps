@@ -2276,25 +2276,6 @@
      "how_it_works": "Here the deal is between employers, and the workers usually never see it. In the US case, companies kept each other on internal lists such as Apple's 'Do Not Call List' and the Justice Department said this deprived employees of 'access to better job opportunities'. In Europe, Delivery Hero and Glovo began with no-hire clauses for key staff in a shareholders' agreement in July 2018 and widened them to a general no-poach. These cases came to light through government investigations, including surprise inspections of company offices, and the companies' own records.",
      "cases": [
       {
-       "name": "United States v. Adobe, Apple, Google, Intel, Intuit and Pixar",
-       "year": 2010,
-       "country": "USA",
-       "place": "Cupertino, California (Apple, named in three of the five agreements)",
-       "lat": 37.3229,
-       "lon": -122.0323,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "technology companies",
-       "what_happened": "The Justice Department said six technology companies made five two-way agreements not to 'cold call' each other's employees, managed by senior executives. It said the agreements restrained competition for workers 'without any procompetitive justification'.",
-       "outcome": "civil antitrust complaint filed along with a proposed settlement; if approved by the court, the settlement bars such agreements for five years",
-       "source_title": "Justice Department Requires Six High Tech Companies to Stop Entering into Anticompetitive Employee Solicitation Agreements",
-       "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-requires-six-high-tech-companies-stop-entering-anticompetitive-employee",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "European Commission v. Delivery Hero and Glovo (Case AT.40795)",
        "year": 2025,
        "country": "DEU",
@@ -2323,12 +2304,12 @@
     },
     {
      "id": "D058-r8",
-     "short": "Non-competes used to block moves to rivals, ordered dropped",
-     "band": 4,
+     "short": "Non-competes used to block moves to rivals, ordered dropped (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "The employer uses non-competes to stop workers taking better-paid jobs and to keep rivals from hiring experienced staff, in a way a regulator acted against.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The employer uses non-competes to stop workers taking better-paid jobs and to keep rivals from hiring experienced staff, in a way a regulator acted against.",
      "how_it_works": "The US Federal Trade Commission brought three cases in January 2023. Prudential Security made guards paid at or near minimum wage sign a clause barring work for a competitor within 100 miles for two years, with a $100,000 penalty, and sued workers and competitors. Two glass container makers bound more than 1,000 and more than 700 salaried staff, and the FTC said this was 'likely to impede the entry and expansion of rivals' in a highly concentrated industry. The FTC's complaints called the restrictions an unfair method of competition, and the orders bar the companies from enforcing them.",
      "cases": [
       {
@@ -2375,6 +2356,10 @@
       "The employer has sued former workers or the firms that hired them",
       "A court already called the clause unenforceable but it is still in the paperwork",
       "Only a few companies make the product, and all of them bind their skilled staff"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -2426,6 +2411,58 @@
       "Points away from it if people do regularly move between the two employers",
       "Points away from it if the refusal is explained by your own contract, such as a written non-compete or notice period",
       "Not settled by a payout alone: a settlement that describes the conduct as 'alleged' is not a finding"
+     ]
+    },
+    {
+     "id": "D058-r10",
+     "short": "Rival employers agreeing not to hire each other's staff (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "The Justice Department treated agreements between competing employers not to solicit each other's staff as an antitrust violation and filed a civil complaint in 2010.",
+       "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-requires-six-high-tech-companies-stop-entering-anticompetitive-employee"
+      },
+      {
+       "country": "EUU",
+       "status": "The European Commission fined two companies in 2025 for a no-poach agreement as a breach of EU competition rules; the EU's first fine of this kind for a labour-market cartel.",
+       "source_url": "https://apps.eurofound.europa.eu/platformeconomydb/eu-fines-delivery-hero-and-glovo-329-million-for-breaching-eu-competition-rules-110268"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Competing employers agree not to recruit each other's workers so they do not have to bid against each other on pay.",
+     "how_it_works": "Here the deal is between employers, and the workers usually never see it. In the US case, companies kept each other on internal lists such as Apple's 'Do Not Call List' and the Justice Department said this deprived employees of 'access to better job opportunities'. In Europe, Delivery Hero and Glovo began with no-hire clauses for key staff in a shareholders' agreement in July 2018 and widened them to a general no-poach. These cases came to light through government investigations, including surprise inspections of company offices, and the companies' own records.",
+     "cases": [
+      {
+       "name": "United States v. Adobe, Apple, Google, Intel, Intuit and Pixar",
+       "year": 2010,
+       "country": "USA",
+       "place": "Cupertino, California (Apple, named in three of the five agreements)",
+       "lat": 37.3229,
+       "lon": -122.0323,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "technology companies",
+       "what_happened": "The Justice Department said six technology companies made five two-way agreements not to 'cold call' each other's employees, managed by senior executives. It said the agreements restrained competition for workers 'without any procompetitive justification'.",
+       "outcome": "civil antitrust complaint filed along with a proposed settlement; if approved by the court, the settlement bars such agreements for five years",
+       "source_title": "Justice Department Requires Six High Tech Companies to Stop Entering into Anticompetitive Employee Solicitation Agreements",
+       "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-requires-six-high-tech-companies-stop-entering-anticompetitive-employee",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Recruiters from one company never contact staff at a particular competitor",
+      "A job application stalls once the hiring firm learns your current employer",
+      "The two employers are partners, or one owns a share of the other",
+      "Nothing about a hiring limit appears in your own contract"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -3063,25 +3100,6 @@
      "how_it_works": "Listed companies must report what they pay top executives, including perks. The US regulator found Hilton left out about $1.7 million in travel perks from 2015 to 2018, including the CEO's personal use of company aircraft. In Japan, prosecutors alleged Nissan filings under-reported its chairman's pay by 9 billion yen over eight years; Nissan pleaded guilty and paid a 200 million yen fine. These were caught by regulators and prosecutors checking company filings against internal records.",
      "cases": [
       {
-       "name": "SEC order against Hilton Worldwide Holdings over undisclosed perks",
-       "year": 2020,
-       "country": "USA",
-       "place": "Virginia (Virginia-based company)",
-       "lat": 37.1232,
-       "lon": -78.4928,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "hotel company",
-       "what_happened": "The SEC found Hilton did not disclose about $1.7 million in travel-related perks given to executive officers from 2015 through 2018. These included the CEO's personal use of corporate aircraft and executives' hotel stays.",
-       "outcome": "without admitting or denying the SEC's findings, Hilton consented to a cease-and-desist order and a $600,000 civil penalty",
-       "source_title": "SEC Charges Hospitality Company for Failing to Disclose Executive Perks",
-       "source_url": "https://www.sec.gov/newsroom/press-releases/2020-242",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "Tokyo trial over under-reported Nissan chairman pay",
        "year": 2022,
        "country": "JPN",
@@ -3187,6 +3205,47 @@
       "Points away from it: workers regularly move between the firms and get pay rises when they do",
       "Points away from it: similar pay is explained by a public union agreement, a legal pay scale, or firms each following published salary surveys",
       "Flat wages across a whole country, in many unrelated industries, are more likely to have the ordinary causes in the other reasons than a secret deal"
+     ]
+    },
+    {
+     "id": "D060-r8",
+     "short": "Hiding the true size of executive pay (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Some companies or executives leave part of executive pay out of public reports, which avoids criticism from shareholders, staff and the public.",
+     "how_it_works": "Listed companies must report what they pay top executives, including perks. The US regulator found Hilton left out about $1.7 million in travel perks from 2015 to 2018, including the CEO's personal use of company aircraft. In Japan, prosecutors alleged Nissan filings under-reported its chairman's pay by 9 billion yen over eight years; Nissan pleaded guilty and paid a 200 million yen fine. These were caught by regulators and prosecutors checking company filings against internal records.",
+     "cases": [
+      {
+       "name": "SEC order against Hilton Worldwide Holdings over undisclosed perks",
+       "year": 2020,
+       "country": "USA",
+       "place": "Virginia (Virginia-based company)",
+       "lat": 37.1232,
+       "lon": -78.4928,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "hotel company",
+       "what_happened": "The SEC found Hilton did not disclose about $1.7 million in travel-related perks given to executive officers from 2015 through 2018. These included the CEO's personal use of corporate aircraft and executives' hotel stays.",
+       "outcome": "without admitting or denying the SEC's findings, Hilton consented to a cease-and-desist order and a $600,000 civil penalty",
+       "source_title": "SEC Charges Hospitality Company for Failing to Disclose Executive Perks",
+       "source_url": "https://www.sec.gov/newsroom/press-releases/2020-242",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "A regulator or stock exchange announces an inquiry into the company's pay reports",
+      "The company corrects past pay figures in a later filing",
+      "Executives use company jets, homes or hotels for private trips",
+      "Pay is promised for 'after retirement' and does not appear in yearly totals"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -4117,25 +4176,6 @@
        "source_url": "https://www.justice.gov/usao-sdga/pr/three-men-sentenced-federal-prison-charges-related-human-trafficking",
        "source_type": "government",
        "accessed": "2026-12-18"
-      },
-      {
-       "name": "EEOC v. Signal International",
-       "year": 2015,
-       "country": "USA",
-       "place": "Mobile, Alabama (company base; work sites in Texas and Mississippi)",
-       "lat": 30.6913,
-       "lon": -88.0438,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "shipbuilding and repair company",
-       "what_happened": "The EEOC said the company recruited 476 Indian guest workers on H-2B visas after hurricanes Katrina and Rita and charged them $1,050 a month to live in 'overcrowded, unsanitary, guarded camps', with up to 24 men in one container. Non-Indian workers did not have to live there. The company's chief executive issued a statement acknowledging wrongdoing and apologising.",
-       "outcome": "will pay an estimated $5 million to settle the EEOC's race and national origin discrimination lawsuit; the settlement needed bankruptcy court approval",
-       "flows": [],
-       "source_title": "Signal International, LLC to Pay $5 Million to Settle EEOC Race, National Origin Lawsuit",
-       "source_url": "https://www.eeoc.gov/newsroom/signal-international-llc-pay-5-million-settle-eeoc-race-national-origin-lawsuit",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
       }
      ],
      "signs": [
@@ -4245,6 +4285,48 @@
       "It is weakened where workers in the programme earn extra time off, as California fire crews do with 2-for-1 credits, because that shortens their stay",
       "It is weakened where prison numbers and prison work both fall while release rules stay the same",
       "One filing in one case does not show a general policy; sentencing laws, crime rates and politics also set prison numbers"
+     ]
+    },
+    {
+     "id": "D062-r10",
+     "short": "Forced labour of visa workers for profit (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some recruiters and employers want to take fees from workers and pay them little or nothing, and use the visa system to control them.",
+     "how_it_works": "In Georgia, USA, a federal investigation called Operation Blooming Onion found men who charged workers for farm visas, kept their identity papers and threatened them and their families. It was uncovered by a task force of agencies including Homeland Security Investigations, the Labor Department's inspector general and the FBI. In a separate case, the US equal employment agency sued a shipbuilder over its treatment of 476 Indian guest workers, who were charged $1,050 a month to live in guarded camps. The company agreed to pay about $5 million.",
+     "cases": [
+      {
+       "name": "EEOC v. Signal International",
+       "year": 2015,
+       "country": "USA",
+       "place": "Mobile, Alabama (company base; work sites in Texas and Mississippi)",
+       "lat": 30.6913,
+       "lon": -88.0438,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "shipbuilding and repair company",
+       "what_happened": "The EEOC said the company recruited 476 Indian guest workers on H-2B visas after hurricanes Katrina and Rita and charged them $1,050 a month to live in 'overcrowded, unsanitary, guarded camps', with up to 24 men in one container. Non-Indian workers did not have to live there. The company's chief executive issued a statement acknowledging wrongdoing and apologising.",
+       "outcome": "will pay an estimated $5 million to settle the EEOC's race and national origin discrimination lawsuit; the settlement needed bankruptcy court approval",
+       "flows": [],
+       "source_title": "Signal International, LLC to Pay $5 Million to Settle EEOC Race, National Origin Lawsuit",
+       "source_url": "https://www.eeoc.gov/newsroom/signal-international-llc-pay-5-million-settle-eeoc-race-national-origin-lawsuit",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Someone else holds the workers' passports or identity papers",
+      "Workers paid large fees for the visa and are told they still owe money",
+      "Workers are kept in guarded or locked housing and driven to and from work",
+      "Workers or their families have been threatened",
+      "Pay is far below what was promised, or there is no pay at all"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -6084,25 +6166,6 @@
      "how_it_works": "Some firms make staff sign papers that threaten discipline for talking to outsiders. The SEC said KBR's witness statements warned workers they could be fired for discussing internal investigations without the legal department's approval, and KBR paid $130,000. The SEC found no case where a worker was actually stopped, but said the blanket rule could have a chilling effect. In the UK, regulators fined the Barclays chief executive 642,430 pounds for trying to identify the author of an anonymous letter that made allegations, some about him.",
      "cases": [
       {
-       "name": "SEC v. KBR Inc. (confidentiality statements)",
-       "year": 2015,
-       "country": "USA",
-       "place": "Houston, Texas",
-       "lat": 29.7589,
-       "lon": -95.3677,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "engineering and construction company",
-       "what_happened": "KBR required witnesses in some internal investigation interviews to sign statements warning they could be disciplined or fired for discussing the matters with outside parties without approval from KBR's legal department. The SEC said this violated whistleblower protection Rule 21F-17. KBR changed the statement to say employees can report to the SEC and other federal agencies without approval.",
-       "outcome": "agreed to pay a $130,000 penalty to settle the SEC's charges, without admitting or denying the charges, and agreed to cease and desist from future violations",
-       "flows": [],
-       "source_title": "SEC: Companies Cannot Stifle Whistleblowers in Confidentiality Agreements (press release 2015-54)",
-       "source_url": "https://www.sec.gov/news/press-release/2015-54",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "FCA and PRA fine of the Barclays chief executive",
        "year": 2018,
        "country": "GBR",
@@ -6233,6 +6296,58 @@
       "Confirmed if a regulator or court finds a shared list or database with the person's name on it",
       "Ruled out if hiring records show ordinary reasons, such as no vacancies or better-qualified candidates",
       "A data access request that returns no file on the person makes a list less likely, though it does not disprove one"
+     ]
+    },
+    {
+     "id": "D066-r8",
+     "short": "Stopping reports and finding out who made them (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "SEC Rule 21F-17 bars companies from impeding reports to the SEC, including through confidentiality agreements",
+       "source_url": "https://www.sec.gov/news/press-release/2015-54"
+      },
+      {
+       "country": "GBR",
+       "status": "financial regulators fined a bank chief executive for trying to identify an anonymous letter writer, as a breach of the duty to act with due skill, care and diligence",
+       "source_url": "https://fca.org.uk/news/press-releases/fca-and-pra-jointly-fine-mr-james-staley-announce-special-requirements"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The company or its bosses want to keep complaints inside the firm, so they use secrecy rules to block outside reports or try to unmask the person who complained.",
+     "how_it_works": "Some firms make staff sign papers that threaten discipline for talking to outsiders. The SEC said KBR's witness statements warned workers they could be fired for discussing internal investigations without the legal department's approval, and KBR paid $130,000. The SEC found no case where a worker was actually stopped, but said the blanket rule could have a chilling effect. In the UK, regulators fined the Barclays chief executive 642,430 pounds for trying to identify the author of an anonymous letter that made allegations, some about him.",
+     "cases": [
+      {
+       "name": "SEC v. KBR Inc. (confidentiality statements)",
+       "year": 2015,
+       "country": "USA",
+       "place": "Houston, Texas",
+       "lat": 29.7589,
+       "lon": -95.3677,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "engineering and construction company",
+       "what_happened": "KBR required witnesses in some internal investigation interviews to sign statements warning they could be disciplined or fired for discussing the matters with outside parties without approval from KBR's legal department. The SEC said this violated whistleblower protection Rule 21F-17. KBR changed the statement to say employees can report to the SEC and other federal agencies without approval.",
+       "outcome": "agreed to pay a $130,000 penalty to settle the SEC's charges, without admitting or denying the charges, and agreed to cease and desist from future violations",
+       "flows": [],
+       "source_title": "SEC: Companies Cannot Stifle Whistleblowers in Confidentiality Agreements (press release 2015-54)",
+       "source_url": "https://www.sec.gov/news/press-release/2015-54",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Staff are asked to sign papers saying they need permission before talking to anyone outside the company",
+      "Contracts or exit deals do not say that reports to regulators are still allowed",
+      "Managers ask who wrote an anonymous complaint instead of looking into what it says",
+      "The person named in a complaint takes part in handling it"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

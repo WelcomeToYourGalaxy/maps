@@ -153,3 +153,8 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Leads that changed on opening the source: Jim Wright (charges, resigned before a hearing) and Cuomo book order (struck down on other grounds) sit in band 5; Householder release names "energy companies", FirstEnergy only for its agreement; Bridge to Nowhere figure is $231 million per the source; Clay County uses the 2013 pleas only.
 - Placement calls for Commander: J167 (vote buying) bands 2 and 3 hold reasons whose conduct is illegal everywhere, since the bands sort motives; J153 Owen Paterson in band 4 on a code-of-conduct breach; J155 Japan amakudari in band 4 on ministry discipline; J162 Lintner verdict not final; J168 Kosovo coded XKX; J156 Fillon is an official paying his own wife, not a company hire; J164 LH land case and J157 LH case are land dealing by a state company's staff.
 - Thin: J153 (6 reasons), J157 (USA and KOR only), J161 (9 cases), J165 (6 reasons), J167 (10 cases).
+
+## Banding fix (2026-12-30, Commander: "whatever's most accurate")
+- Settlements, consent orders and undertakings with no admission and no finding: 77 cases moved out of band 4 into band 5 twins of their reason, labelled "(alleged)". Kept in band 4: pleas, convictions, deferred prosecution agreements, court or regulator findings (e.g. ComEd, Airbus, Tronox, Baltimore police findings, CMA hydrocortisone).
+- Crime topics: reasons describing illegal conduct sit in band 4. Applied to J167. E076 and H130 now have no band 4 reason.
+- The rule is appended to research_brief.md for later rounds.

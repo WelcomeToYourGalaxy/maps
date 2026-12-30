@@ -371,25 +371,6 @@
      "how_it_works": "The money goes to a consultant or agent, and part of it is meant for officials. The US Securities and Exchange Commission said Rio Tinto paid a consultant $10.5 million in 2011 to help it keep its Simandou mining rights in Guinea, and that the consultant tried to pay at least $822,000 to an official. Glencore admitted paying about $27.5 million to third parties in the Democratic Republic of the Congo, intending part of it for officials. The Glencore case was investigated by the FBI with help from authorities in five other countries, and the Rio Tinto case turned on payments the company never verified.",
      "cases": [
       {
-       "name": "SEC order against Rio Tinto over Simandou consultant",
-       "year": 2023,
-       "country": "GIN",
-       "place": "Simandou region, Guinea",
-       "lat": 10.7226,
-       "lon": -10.7084,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "global mining company",
-       "what_happened": "The SEC said Rio Tinto hired a French investment banker in July 2011, a close friend of a former senior Guinean official, to help it retain mining rights in the Simandou region. He was paid $10.5 million for work the company never verified, and he offered and tried to make an improper payment of at least $822,000 to a Guinean official. The findings concern the books and records and internal accounting controls rules.",
-       "outcome": "consented to the SEC's order without admitting or denying the findings and agreed to pay a $15 million civil penalty",
-       "source_title": "SEC Charges Rio Tinto plc with Bribery Controls Failures (press release 2023-46)",
-       "source_url": "https://www.sec.gov/news/press-release/2023-46",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-30"
-      },
-      {
        "name": "United States v. Glencore International A.G.",
        "year": 2022,
        "country": "USA",
@@ -406,37 +387,6 @@
        "source_url": "https://www.justice.gov/archives/opa/pr/glencore-entered-guilty-pleas-foreign-bribery-and-market-manipulation-schemes",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-30"
-      },
-      {
-       "name": "Glencore agreement with the Democratic Republic of the Congo",
-       "year": 2022,
-       "country": "COD",
-       "place": "Democratic Republic of the Congo",
-       "lat": -2.9814,
-       "lon": 23.8223,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "executive",
-       "actor_type": "commodity trading and mining company",
-       "what_happened": "Glencore agreed to pay the country $180 million over alleged corruption between 2007 and 2018. US prosecutors had said the company got at least $43 million in benefits from the corrupt arrangements there. Glencore's only admissions were for conduct it had already acknowledged in its US case.",
-       "outcome": "agreed to pay US$180 million to the Democratic Republic of the Congo",
-       "flows": [
-        {
-         "from_place": "Switzerland",
-         "from_lat": 46.7986,
-         "from_lon": 8.232,
-         "to_place": "Democratic Republic of the Congo",
-         "to_lat": -2.9814,
-         "to_lon": 23.8223,
-         "what_moved": "money",
-         "amount": "US$180 million",
-         "source_url": "https://occrp.org/en/news/glencore-agrees-to-pay-congo-180m-over-corruption-accusations"
-        }
-       ],
-       "source_title": "Glencore Agrees to Pay Congo $180M Over Corruption Accusations",
-       "source_url": "https://occrp.org/en/news/glencore-agrees-to-pay-congo-180m-over-corruption-accusations",
-       "source_type": "investigative report",
        "accessed": "2026-12-30"
       }
      ],
@@ -488,6 +438,78 @@
       "Confirm: the new government quickly hands mineral rights to the accused company",
       "Rule out: the accused company has no contracts, rights or supply from that country, before or after",
       "Rule out: independent accounts explain the change of government by other causes, such as a disputed election"
+     ]
+    },
+    {
+     "id": "I132-r9",
+     "short": "Paying fixers to keep rights and win favours (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Companies that already mine in a country pay middlemen with ties to officials to keep their rights or get better treatment.",
+     "how_it_works": "The money goes to a consultant or agent, and part of it is meant for officials. The US Securities and Exchange Commission said Rio Tinto paid a consultant $10.5 million in 2011 to help it keep its Simandou mining rights in Guinea, and that the consultant tried to pay at least $822,000 to an official. Glencore admitted paying about $27.5 million to third parties in the Democratic Republic of the Congo, intending part of it for officials. The Glencore case was investigated by the FBI with help from authorities in five other countries, and the Rio Tinto case turned on payments the company never verified.",
+     "cases": [
+      {
+       "name": "SEC order against Rio Tinto over Simandou consultant",
+       "year": 2023,
+       "country": "GIN",
+       "place": "Simandou region, Guinea",
+       "lat": 10.7226,
+       "lon": -10.7084,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "global mining company",
+       "what_happened": "The SEC said Rio Tinto hired a French investment banker in July 2011, a close friend of a former senior Guinean official, to help it retain mining rights in the Simandou region. He was paid $10.5 million for work the company never verified, and he offered and tried to make an improper payment of at least $822,000 to a Guinean official. The findings concern the books and records and internal accounting controls rules.",
+       "outcome": "consented to the SEC's order without admitting or denying the findings and agreed to pay a $15 million civil penalty",
+       "source_title": "SEC Charges Rio Tinto plc with Bribery Controls Failures (press release 2023-46)",
+       "source_url": "https://www.sec.gov/news/press-release/2023-46",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-30"
+      },
+      {
+       "name": "Glencore agreement with the Democratic Republic of the Congo",
+       "year": 2022,
+       "country": "COD",
+       "place": "Democratic Republic of the Congo",
+       "lat": -2.9814,
+       "lon": 23.8223,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "commodity trading and mining company",
+       "what_happened": "Glencore agreed to pay the country $180 million over alleged corruption between 2007 and 2018. US prosecutors had said the company got at least $43 million in benefits from the corrupt arrangements there. Glencore's only admissions were for conduct it had already acknowledged in its US case.",
+       "outcome": "agreed to pay US$180 million to the Democratic Republic of the Congo",
+       "flows": [
+        {
+         "from_place": "Switzerland",
+         "from_lat": 46.7986,
+         "from_lon": 8.232,
+         "to_place": "Democratic Republic of the Congo",
+         "to_lat": -2.9814,
+         "to_lon": 23.8223,
+         "what_moved": "money",
+         "amount": "US$180 million",
+         "source_url": "https://occrp.org/en/news/glencore-agrees-to-pay-congo-180m-over-corruption-accusations"
+        }
+       ],
+       "source_title": "Glencore Agrees to Pay Congo $180M Over Corruption Accusations",
+       "source_url": "https://occrp.org/en/news/glencore-agrees-to-pay-congo-180m-over-corruption-accusations",
+       "source_type": "investigative report",
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "Large fees go to a 'consultant' whose main skill is knowing officials",
+      "The company cannot show what work the consultant did",
+      "A government was reviewing or threatening to cancel the company's rights",
+      "Regulators in the US, UK or Switzerland announce an investigation"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -2856,25 +2878,6 @@
        "source_type": "regulator",
        "flows": [],
        "accessed": "2026-12-30"
-      },
-      {
-       "name": "HUD and Chicago agreement after the finding",
-       "year": 2023,
-       "country": "USA",
-       "place": "Chicago, Illinois",
-       "lat": 41.8756,
-       "lon": -87.6244,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "city government",
-       "what_happened": "On May 12, 2023, HUD announced an agreement with the city and three community groups. The city must study environmental burdens, health and social stress across the city and use the study to change its land use, permitting and enforcement rules.",
-       "outcome": "signed a 'Voluntary Compliance/Conciliation Agreement'; HUD issued no final letter of determination before it was signed",
-       "source_title": "HUD No. 23-095 news release (May 12, 2023)",
-       "source_url": "https://archives.hud.gov/news/2023/pr23-095.cfm",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-30"
       }
      ],
      "signs": [
@@ -3053,6 +3056,47 @@
       "Emails or minutes that mention who lives nearby would support it; records showing the same standards applied in white areas would weaken it",
       "A formal finding by a court or a civil rights office would move it from suspicion to proven; so far the EPA case ended without one and the appeals court upheld the permits",
       "Statistics showing unequal harm do not by themselves prove intent"
+     ]
+    },
+    {
+     "id": "I137-r9",
+     "short": "City moved a polluter out of a white area (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Officials help a polluting business leave a richer, whiter area that wants it gone and reopen in a Black or Latino area.",
+     "how_it_works": "In Chicago, the US housing department found the city caused and helped the move of the General Iron metal recycler from Lincoln Park, about 80% white, to the Southeast Side, about 83% Black or Hispanic. City officials met often with the companies from about 2016 to 2018, a zoning permit was granted in 2019 after one hearing with limited notice, and the city signed a deal setting a closing date for the old site. A 2016 city plan named 23 industrial corridors to receive industry; those were about 20% white, while the three other corridors were about 68% white. It came to light through a complaint by three community groups.",
+     "cases": [
+      {
+       "name": "HUD and Chicago agreement after the finding",
+       "year": 2023,
+       "country": "USA",
+       "place": "Chicago, Illinois",
+       "lat": 41.8756,
+       "lon": -87.6244,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "city government",
+       "what_happened": "On May 12, 2023, HUD announced an agreement with the city and three community groups. The city must study environmental burdens, health and social stress across the city and use the study to change its land use, permitting and enforcement rules.",
+       "outcome": "signed a 'Voluntary Compliance/Conciliation Agreement'; HUD issued no final letter of determination before it was signed",
+       "source_title": "HUD No. 23-095 news release (May 12, 2023)",
+       "source_url": "https://archives.hud.gov/news/2023/pr23-095.cfm",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "The same plant used to operate in a richer part of the city",
+      "New housing or offices are planned on the plant's old site",
+      "City plans mark your area as a place to 'receive' industry",
+      "Officials met the company many times before residents were told"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -7559,25 +7603,6 @@
      "how_it_works": "A 'recyclable' label helps sell a product. Canada's Competition Bureau concluded that Keurig Canada's claims were false or misleading in areas where its coffee pods were not accepted, which was most places outside British Columbia and Quebec; Keurig agreed to a $3 million penalty. In Minnesota, Walmart and Reynolds sold 'recycling' bags that the attorney general said were not recyclable in the state and made everything inside them unrecyclable. Regulators caught these by checking the claims against what local recycling plants accept.",
      "cases": [
       {
-       "name": "Competition Bureau and Keurig Canada coffee pod claims",
-       "year": 2022,
-       "country": "CAN",
-       "place": "Gatineau, Quebec (Competition Bureau)",
-       "lat": 45.4278,
-       "lon": -75.711,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "coffee pod maker",
-       "what_happened": "The Bureau concluded Keurig Canada's claims that its single-use K-Cup pods can be recycled were false or misleading where the pods are not accepted. It found the pods were not widely accepted in municipal recycling programs outside British Columbia and Quebec. Keurig agreed to a $3 million penalty, an $800,000 donation to an environmental charity and $85,000 toward the Bureau's costs.",
-       "outcome": "reached an agreement with the Competition Bureau to resolve concerns; the agreement is registered with the Competition Tribunal and has the force of a court order",
-       "flows": [],
-       "source_title": "Keurig Canada to pay $3 million penalty to settle Competition Bureau's concerns over coffee pod recycling claims",
-       "source_url": "https://www.canada.ca/en/competition-bureau/news/2022/01/keurig-canada-to-pay-3-million-penalty-to-settle-competition-bureaus-concerns-over-coffee-pod-recycling-claims.html",
-       "source_type": "regulator",
-       "accessed": "2026-12-30"
-      },
-      {
        "name": "Minnesota v. Walmart and Reynolds Consumer Products ('recycling' bags)",
        "year": 2024,
        "country": "USA",
@@ -7724,6 +7749,47 @@
       "A court dismissing the case or finding for the company would count against it",
       "Internal documents showing the company expected recycling to work would point away from deliberate deception",
       "Low recycling rates on their own do not prove it; high costs, contamination and lost buyers also explain them (see the other reasons)"
+     ]
+    },
+    {
+     "id": "I146-r10",
+     "short": "'Recyclable' labels used to sell products (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A company labels a product as recyclable to win shoppers, although most local programs do not accept it.",
+     "how_it_works": "A 'recyclable' label helps sell a product. Canada's Competition Bureau concluded that Keurig Canada's claims were false or misleading in areas where its coffee pods were not accepted, which was most places outside British Columbia and Quebec; Keurig agreed to a $3 million penalty. In Minnesota, Walmart and Reynolds sold 'recycling' bags that the attorney general said were not recyclable in the state and made everything inside them unrecyclable. Regulators caught these by checking the claims against what local recycling plants accept.",
+     "cases": [
+      {
+       "name": "Competition Bureau and Keurig Canada coffee pod claims",
+       "year": 2022,
+       "country": "CAN",
+       "place": "Gatineau, Quebec (Competition Bureau)",
+       "lat": 45.4278,
+       "lon": -75.711,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "coffee pod maker",
+       "what_happened": "The Bureau concluded Keurig Canada's claims that its single-use K-Cup pods can be recycled were false or misleading where the pods are not accepted. It found the pods were not widely accepted in municipal recycling programs outside British Columbia and Quebec. Keurig agreed to a $3 million penalty, an $800,000 donation to an environmental charity and $85,000 toward the Bureau's costs.",
+       "outcome": "reached an agreement with the Competition Bureau to resolve concerns; the agreement is registered with the Competition Tribunal and has the force of a court order",
+       "flows": [],
+       "source_title": "Keurig Canada to pay $3 million penalty to settle Competition Bureau's concerns over coffee pod recycling claims",
+       "source_url": "https://www.canada.ca/en/competition-bureau/news/2022/01/keurig-canada-to-pay-3-million-penalty-to-settle-competition-bureaus-concerns-over-coffee-pod-recycling-claims.html",
+       "source_type": "regulator",
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "The pack says 'recyclable' but your local program's list does not include it",
+      "Small print says 'check locally' or 'not recycled in all communities'",
+      "Recycling needs extra steps the label does not mention",
+      "A regulator has ordered the company to change its label"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

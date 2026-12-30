@@ -827,25 +827,6 @@
        "source_url": "https://www.justice.gov/opa/pr/teva-pharmaceutical-industries-ltd-agrees-pay-more-283-million-resolve-foreign-corrupt",
        "source_type": "government",
        "accessed": "2026-12-30"
-      },
-      {
-       "name": "SEC v. Novartis AG (Greece, South Korea, Vietnam)",
-       "year": 2020,
-       "country": "GRC",
-       "place": "Greece (also South Korea and Vietnam)",
-       "lat": 38.9954,
-       "lon": 21.9877,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "drug company and local subsidiaries",
-       "what_happened": "The US securities regulator said local Novartis and Alcon units in Greece, South Korea and Vietnam made improper payments or gave benefits to public and private healthcare providers in exchange for prescribing or using their products, from 2012 to 2016. Novartis paid $92.3 million in disgorgement and $20.5 million in interest. Subsidiaries also agreed to pay more than $233 million in criminal fines.",
-       "outcome": "agreed to pay over $112 million to settle charges; consented to a cease-and-desist order",
-       "flows": [],
-       "source_title": "SEC Charges Novartis AG with FCPA Violations (press release 2020-144)",
-       "source_url": "https://www.sec.gov/news/press-release/2020-144",
-       "source_type": "regulator",
-       "accessed": "2026-12-30"
       }
      ],
      "signs": [
@@ -897,6 +878,47 @@
       "A university or journal investigation that finds the data sound rules it out; a retraction for fabricated data supports it",
       "A court ruling settles whether a law was broken; in the Japan case the court found the company not guilty",
       "A payment alone does not prove a doctor's advice or a study was bought"
+     ]
+    },
+    {
+     "id": "H119-r7",
+     "short": "Bribing doctors abroad to win drug sales (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company's local branch wants to grow sales in a country and pays doctors there to prescribe or use its products.",
+     "how_it_works": "Local managers pay doctors or hospital staff and record the money as something else. A court in Changsha, China, fined GSK's China unit 3 billion yuan in 2014. Teva admitted that its Mexican branch bribed government-employed doctors to prescribe a multiple sclerosis drug. US regulators said Novartis units in Greece, South Korea and Vietnam gave improper payments or benefits to healthcare providers from 2012 to 2016. US cases were built on the companies' own books, because a company listed in the US must keep honest records worldwide.",
+     "cases": [
+      {
+       "name": "SEC v. Novartis AG (Greece, South Korea, Vietnam)",
+       "year": 2020,
+       "country": "GRC",
+       "place": "Greece (also South Korea and Vietnam)",
+       "lat": 38.9954,
+       "lon": 21.9877,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "drug company and local subsidiaries",
+       "what_happened": "The US securities regulator said local Novartis and Alcon units in Greece, South Korea and Vietnam made improper payments or gave benefits to public and private healthcare providers in exchange for prescribing or using their products, from 2012 to 2016. Novartis paid $92.3 million in disgorgement and $20.5 million in interest. Subsidiaries also agreed to pay more than $233 million in criminal fines.",
+       "outcome": "agreed to pay over $112 million to settle charges; consented to a cease-and-desist order",
+       "flows": [],
+       "source_title": "SEC Charges Novartis AG with FCPA Violations (press release 2020-144)",
+       "source_url": "https://www.sec.gov/news/press-release/2020-144",
+       "source_type": "regulator",
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "Doctors at public hospitals get cash, trips or gifts from one company's sales staff",
+      "Payments are booked through middlemen such as distributors or consultants",
+      "One brand suddenly dominates prescriptions at a hospital",
+      "News reports say a regulator or prosecutor is looking at the company's local branch"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -1191,10 +1213,10 @@
     },
     {
      "id": "H120-r6",
-     "short": "Keeping a top-selling drug's sales longer",
-     "band": 4,
+     "short": "Keeping a top-selling drug's sales longer (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [
       {
        "country": "USA",
@@ -1212,7 +1234,7 @@
        "source_url": "https://www.gov.uk/government/news/cat-upholds-infringement-decision-for-pay-for-delay-pharma-deals"
       }
      ],
-     "reason": "The brand pays generic makers to drop their patent challenges so its best-selling drug keeps its high price for more years, and regulators have acted against this.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The brand pays generic makers to drop their patent challenges so its best-selling drug keeps its high price for more years, and regulators have acted against this.",
      "how_it_works": "The FTC said Cephalon paid four generic makers over $300 million in total in 2005 and 2006 to drop their challenges and hold off selling generic Provigil for six years, until April 2012. In the year before generics arrived, US Provigil sales were over $1 billion. The deals were caught through FTC lawsuits and settlement terms. Teva, which bought Cephalon, agreed to make $1.2 billion available to buyers who overpaid, and California secured a further $69 million.",
      "cases": [
       {
@@ -1259,6 +1281,10 @@
       "Each of them gets a payment or business deal from the brand at about the same time",
       "No generic appears for years although companies had applied to sell one",
       "A regulator or attorney general sues over the settlement terms"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -2680,12 +2706,12 @@
     },
     {
      "id": "H123-r6",
-     "short": "Billing public health plans more than the true cost",
-     "band": 4,
+     "short": "Billing public health plans more than the true cost (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "A company running the drug benefit for a public health plan can gain by reporting higher costs than it really had, and a state has recovered money over this.",
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. A company running the drug benefit for a public health plan can gain by reporting higher costs than it really had, and a state has recovered money over this.",
      "how_it_works": "Ohio's attorney general sued Centene and its Buckeye Health Plan, saying they misrepresented pharmacy costs to the state's Medicaid program. The listed breaches were asking for repayment of amounts already paid by others, not disclosing the true cost of pharmacy services including discounts received, and inflating dispensing fees. Centene agreed to pay $88.3 million to settle; the state's release does not say Centene admitted anything, and no court ruled on the claims. The case followed a state audit in which Buckeye had the largest spread, 11.0%.",
      "cases": [
       {
@@ -2715,8 +2741,8 @@
       "A state auditor or attorney general demands the underlying contracts"
      ],
      "rules_out": [
-      "A settlement is not a court finding; a judgment or an admission would confirm the conduct",
-      "An independent audit matching each bill to what pharmacies were paid would rule it in or out"
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -4166,12 +4192,12 @@
     },
     {
      "id": "H126-r6",
-     "short": "Factory stopped for breaking safety rules",
-     "band": 4,
+     "short": "Factory stopped for breaking safety rules (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "The maker ran a plant in ways that did not meet safety law, and the authorities stopped production until it was fixed.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The maker ran a plant in ways that did not meet safety law, and the authorities stopped production until it was fixed.",
      "how_it_works": "Food and medicine plants must follow manufacturing rules that keep germs out. In May 2022 the US Justice Department filed a complaint saying Abbott made powdered formula at Sturgis under conditions that failed to comply with those rules; FDA tests had found Cronobacter sakazakii in the plant. Abbott agreed to a court-supervised decree that set the conditions for restarting. It was caught through FDA inspection and environmental samples. The page describes a civil case and mentions no criminal charges.",
      "cases": [
       {
@@ -4199,6 +4225,10 @@
       "Inspection reports or a court filing list problems found inside the plant",
       "The restart date depends on a regulator or a judge signing off",
       "A recall notice names a germ or contaminant"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -5422,25 +5452,6 @@
        "accessed": "2026-12-30"
       },
       {
-       "name": "Juul Labs agreement with 34 states and territories",
-       "year": 2022,
-       "country": "USA",
-       "place": "Connecticut",
-       "lat": 41.65,
-       "lon": -72.7342,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "e-cigarette maker",
-       "what_happened": "Attorneys general led by Connecticut, Texas and Oregon said their investigation showed Juul appealed to youth with launch parties, ads using 'young and trendy-looking models', social media posts, free samples and flavours, and 'relied on age verification techniques that it knew were ineffective'. Juul agreed to pay $438.5 million over six to ten years and to stop youth marketing, paid influencers, most social media ads and showing anyone under 35 in marketing. Connecticut's share is at least $16.2 million.",
-       "outcome": "'agreement in principle'; the states were 'in the process of finalizing and executing the settlement documents' (the release does not mention any admission of wrongdoing)",
-       "flows": [],
-       "source_title": "Attorney General Tong Leads Multistate Agreement With JUUL Labs (Connecticut Attorney General, September 6, 2022)",
-       "source_url": "https://portal.ct.gov/AG/Press-Releases/2022-Press-Releases/AG-Tong-Leads-Multistate-Agreement-With-JUUL-Labs",
-       "source_type": "government",
-       "accessed": "2026-12-30"
-      },
-      {
        "name": "Vapor Kings Pty Ltd and its director penalised for advertising nicotine vapes",
        "year": null,
        "country": "AUS",
@@ -5517,6 +5528,64 @@
       "Would point away from it: ad buying records showing audiences that were almost all adult, and working age checks",
       "Would point away from it: the company dropping flavours, packaging or channels once it learned teenagers were using them",
       "A lawsuit being filed does not prove it; check whether the court has ruled"
+     ]
+    },
+    {
+     "id": "H128-r8",
+     "short": "Breaking ad and sales rules to reach young buyers (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "GBR",
+       "status": "Promoting unlicensed nicotine e-cigarettes on a public Instagram page breaches the UK advertising code (rule 22.12); showing a person who seems under 25 using one breaches rule 22.10",
+       "source_url": "https://asa.org.uk/rulings/british-american-tobacco-uk-ltd-G19-1018310.html"
+      },
+      {
+       "country": "USA",
+       "status": "State consumer protection investigations led to an agreement in principle under which Juul must refrain from youth marketing, paid influencers, most social media ads and free samples, and must verify age on all sales",
+       "source_url": "https://portal.ct.gov/AG/Press-Releases/2022-Press-Releases/AG-Tong-Leads-Multistate-Agreement-With-JUUL-Labs"
+      },
+      {
+       "country": "AUS",
+       "status": "Nicotine vaping products are prescription-only medicines and it is generally unlawful to advertise them to the public",
+       "source_url": "https://tga.gov.au/news/media-releases/vapor-kings-pty-ltd-and-director-penalised-total-5-million-advertising-nicotine-vaping-products"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some companies went past the rules, because reaching young audiences online and through weak age checks brought in buyers faster than staying inside the rules would.",
+     "how_it_works": "Rules limit where nicotine products can be advertised and who can buy them. In 2019 the UK advertising regulator ruled that seven Instagram posts for a tobacco company's e-cigarette brand broke the code, and that one showed a model who seemed under 25. In the US, a two-year investigation by state attorneys general said Juul used launch parties, young models, free samples and age checks 'that it knew were ineffective'; the company reached a $438.5 million agreement in principle with 34 states and territories. These cases were caught through complaints from health groups and through state investigators reading company records. In Australia, where nicotine vapes are prescription-only, the Federal Court ordered a seller to pay $4.9 million for advertising them to the public.",
+     "cases": [
+      {
+       "name": "Juul Labs agreement with 34 states and territories",
+       "year": 2022,
+       "country": "USA",
+       "place": "Connecticut",
+       "lat": 41.65,
+       "lon": -72.7342,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "e-cigarette maker",
+       "what_happened": "Attorneys general led by Connecticut, Texas and Oregon said their investigation showed Juul appealed to youth with launch parties, ads using 'young and trendy-looking models', social media posts, free samples and flavours, and 'relied on age verification techniques that it knew were ineffective'. Juul agreed to pay $438.5 million over six to ten years and to stop youth marketing, paid influencers, most social media ads and showing anyone under 35 in marketing. Connecticut's share is at least $16.2 million.",
+       "outcome": "'agreement in principle'; the states were 'in the process of finalizing and executing the settlement documents' (the release does not mention any admission of wrongdoing)",
+       "flows": [],
+       "source_title": "Attorney General Tong Leads Multistate Agreement With JUUL Labs (Connecticut Attorney General, September 6, 2022)",
+       "source_url": "https://portal.ct.gov/AG/Press-Releases/2022-Press-Releases/AG-Tong-Leads-Multistate-Agreement-With-JUUL-Labs",
+       "source_type": "government",
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "Nicotine ads appear on public social media pages in a country that bans them there",
+      "The people shown using the product look under 25",
+      "Online shops sell without a real age check",
+      "Free samples are handed out at events",
+      "A regulator or state lawyer has already published a ruling or settlement about the brand"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5949,25 +6018,6 @@
      "how_it_works": "Washington's attorney general said Providence trained staff to 'aggressively ask for payment' with scripts such as 'Don't accept the first no', and sent patients it knew likely qualified for aid to debt collectors. A 2024 consent decree gave $157.8 million in refunds and debt relief to 99,446 people. In Minnesota, the attorney general accused a hospital contractor, Accretive Health, of abusive tactics such as approaching patients in emergency rooms for payment. These cases came to light through patient complaints, staff emails and state investigations.",
      "cases": [
       {
-       "name": "State of Washington v. Providence",
-       "year": 2024,
-       "country": "USA",
-       "place": "Seattle, Washington (King County Superior Court)",
-       "lat": 47.6038,
-       "lon": -122.3301,
-       "place_precision": "city",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "non-profit hospital system",
-       "what_happened": "The attorney general's lawsuit said Providence billed low-income patients without checking if they qualified for aid and sent 'presumptively' qualified patients, and later Medicaid enrollees, to debt collectors. Providence agreed to forgive $137.2 million for 65,217 patients and refund $20.6 million to 34,229 patients.",
-       "outcome": "a 'legally enforceable agreement', a consent decree, was filed February 1, 2024, resolving the lawsuit under the state Consumer Protection Act and charity care law",
-       "flows": [],
-       "source_title": "AG Ferguson: Providence must provide $157.8 million in refunds and debt relief",
-       "source_url": "https://www.atg.wa.gov/news/news-releases/ag-ferguson-providence-must-provide-1578-million-refunds-and-debt-relief",
-       "source_type": "government",
-       "accessed": "2026-12-30"
-      },
-      {
        "name": "Minnesota Attorney General v. Accretive Health",
        "year": 2012,
        "country": "USA",
@@ -6116,6 +6166,47 @@
       "Confirmed if a court finds the hospital had to bill the health plan first under state law",
       "Ruled out if the patient gave no proof of coverage or the insurer refused the claim",
       "Ruled out if the lien is only for the deductible or co-pay the patient really owes"
+     ]
+    },
+    {
+     "id": "H129-r11",
+     "short": "Billing patients the law says should get free care (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The hospital or its collector pushes for payment from patients who qualify for free or cheaper care, or uses collection methods the law bans, because those patients may still pay.",
+     "how_it_works": "Washington's attorney general said Providence trained staff to 'aggressively ask for payment' with scripts such as 'Don't accept the first no', and sent patients it knew likely qualified for aid to debt collectors. A 2024 consent decree gave $157.8 million in refunds and debt relief to 99,446 people. In Minnesota, the attorney general accused a hospital contractor, Accretive Health, of abusive tactics such as approaching patients in emergency rooms for payment. These cases came to light through patient complaints, staff emails and state investigations.",
+     "cases": [
+      {
+       "name": "State of Washington v. Providence",
+       "year": 2024,
+       "country": "USA",
+       "place": "Seattle, Washington (King County Superior Court)",
+       "lat": 47.6038,
+       "lon": -122.3301,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "non-profit hospital system",
+       "what_happened": "The attorney general's lawsuit said Providence billed low-income patients without checking if they qualified for aid and sent 'presumptively' qualified patients, and later Medicaid enrollees, to debt collectors. Providence agreed to forgive $137.2 million for 65,217 patients and refund $20.6 million to 34,229 patients.",
+       "outcome": "a 'legally enforceable agreement', a consent decree, was filed February 1, 2024, resolving the lawsuit under the state Consumer Protection Act and charity care law",
+       "flows": [],
+       "source_title": "AG Ferguson: Providence must provide $157.8 million in refunds and debt relief",
+       "source_url": "https://www.atg.wa.gov/news/news-releases/ag-ferguson-providence-must-provide-1578-million-refunds-and-debt-relief",
+       "source_type": "government",
+       "accessed": "2026-12-30"
+      }
+     ],
+     "signs": [
+      "Staff ask for payment in the emergency room or at the bedside before care is finished",
+      "Nobody mentions financial aid or charity care, even when the patient is on a low income",
+      "A patient on Medicaid or with a very low income still gets collection letters",
+      "The state attorney general has opened a case against the hospital or its collector"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -6470,12 +6561,12 @@
     },
     {
      "id": "H130-r6",
-     "short": "Billing for care that too few staff could give",
-     "band": 4,
+     "short": "Billing for care that too few staff could give (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "The operators kept staffing too low to give the care they billed public programs for, and prosecutors acted.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The operators kept staffing too low to give the care they billed public programs for, and prosecutors acted.",
      "how_it_works": "Homes are paid by Medicaid and Medicare to provide proper care. Prosecutors treat bills for care that was missing or worthless as false claims. In New York, the former operators and landlord of the Saratoga Center agreed to pay $7,168,000 after the government said they failed to adequately staff the home. Centers Health Care and its owners agreed to pay $45 million after the state said overburdened staff left call bells unanswered. These cases came to light through inspections, state investigations and financial records.",
      "cases": [
       {
@@ -6522,6 +6613,10 @@
       "Residents have repeated falls, bed sores or missed medicines",
       "Inspection reports list the home as a problem or special-focus facility",
       "A court or the state has put an outside monitor in the home"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {

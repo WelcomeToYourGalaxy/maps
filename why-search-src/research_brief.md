@@ -39,3 +39,7 @@ PACING: WebFetch shares a budget of about 100 page opens per hour across several
 Do not use subagents. Do not write memory.
 
 BUDGETS (shared with other agents, hard limits): use at most 10 web searches and about 14 page opens in total. Pick the best primary source per case from the search results before opening anything. If a search is refused for budget, stop searching and work only from URLs you already have. A case may have "year": null if the source page shows no date.
+
+## Banding rules decided by Commander (2026-12-30)
+- Band 4 ("illegal") is only for a conviction, guilty plea, deferred prosecution agreement, admission, or a finding by a court, regulator or official inquiry. A case that ended in a settlement, consent order or undertaking with no admission and no finding goes in band 5: give it its own reason with a label ending "(alleged)", legality "unproven", and a rules_out line saying it was settled and never ruled on.
+- On crime topics (the conduct itself is illegal everywhere, such as vote buying or embezzlement), a reason that describes the illegal conduct goes in band 4 whatever the motive. Use bands 1 to 3 only for lawful or grey look-alikes. Such a situation may end with no band 2 or band 3 reason; do not force one.

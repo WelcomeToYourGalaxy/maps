@@ -776,37 +776,6 @@
        "accessed": "2026-12-29"
       },
       {
-       "name": "US forfeiture case against assets of Teodoro Nguema Obiang Mangue",
-       "year": 2014,
-       "country": "USA",
-       "place": "Malibu, California",
-       "lat": 34.0356,
-       "lon": -118.6894,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "government minister and son of a president",
-       "what_happened": "The US Justice Department said the then minister from Equatorial Guinea, whose official salary was less than $100,000, used his position to amass more than $300 million through corruption and money laundering. It said he acquired assets in the US 'through intermediaries and corporate entities,' including a $30 million Malibu mansion. He had to sell the mansion and a Ferrari, with $20 million going to a charity for the people of Equatorial Guinea and $10.3 million forfeited.",
-       "outcome": "the Department of Justice 'reached a settlement of its civil forfeiture cases'; he agreed to relinquish assets worth an estimated $30 million",
-       "flows": [
-        {
-         "from_place": "Equatorial Guinea",
-         "from_lat": 1.6132,
-         "from_lon": 10.517,
-         "to_place": "Malibu, California",
-         "to_lat": 34.0356,
-         "to_lon": -118.6894,
-         "what_moved": "money",
-         "amount": "a $30 million mansion, among assets worth an estimated $30 million relinquished in the settlement",
-         "source_url": "https://www.justice.gov/opa/pr/second-vice-president-equatorial-guinea-agrees-relinquish-more-30-million-assets-purchased"
-        }
-       ],
-       "source_title": "Second Vice President of Equatorial Guinea Agrees to Relinquish More Than $30 Million of Assets Purchased with Corruption Proceeds",
-       "source_url": "https://www.justice.gov/opa/pr/second-vice-president-equatorial-guinea-agrees-relinquish-more-30-million-assets-purchased",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "National Crime Agency v. Zamira Hajiyeva (UK's first unexplained wealth order)",
        "year": 2024,
        "country": "GBR",
@@ -975,6 +944,60 @@
       "Land registry and company registry records in each country in the chain show who owned and managed each company",
       "Tax filings would show whether tax was paid on the money and the property",
       "A tax or prosecution finding would settle it; using offshore companies to buy a home is legal in many countries"
+     ]
+    },
+    {
+     "id": "F090-r9",
+     "short": "Hiding where stolen or corrupt money came from (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Someone wants to move or spend money from crime or corruption without it being traced back to them.",
+     "how_it_works": "Banks and sellers are supposed to ask whose money it is, and a shell company gives them a different name. Danske Bank's Estonian branch processed about $160 billion through US banks from 2008 to 2016 for customers from outside Estonia, some using shell companies that hid who owned the funds. It was caught through internal audits, regulators and a whistleblower inside the bank. In other cases, investigators compared what a person officially earned with what they owned: a minister paid less than $100,000 a year had a $30 million mansion, and a banker's wife could not explain how two UK properties were paid for.",
+     "cases": [
+      {
+       "name": "US forfeiture case against assets of Teodoro Nguema Obiang Mangue",
+       "year": 2014,
+       "country": "USA",
+       "place": "Malibu, California",
+       "lat": 34.0356,
+       "lon": -118.6894,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "government minister and son of a president",
+       "what_happened": "The US Justice Department said the then minister from Equatorial Guinea, whose official salary was less than $100,000, used his position to amass more than $300 million through corruption and money laundering. It said he acquired assets in the US 'through intermediaries and corporate entities,' including a $30 million Malibu mansion. He had to sell the mansion and a Ferrari, with $20 million going to a charity for the people of Equatorial Guinea and $10.3 million forfeited.",
+       "outcome": "the Department of Justice 'reached a settlement of its civil forfeiture cases'; he agreed to relinquish assets worth an estimated $30 million",
+       "flows": [
+        {
+         "from_place": "Equatorial Guinea",
+         "from_lat": 1.6132,
+         "from_lon": 10.517,
+         "to_place": "Malibu, California",
+         "to_lat": 34.0356,
+         "to_lon": -118.6894,
+         "what_moved": "money",
+         "amount": "a $30 million mansion, among assets worth an estimated $30 million relinquished in the settlement",
+         "source_url": "https://www.justice.gov/opa/pr/second-vice-president-equatorial-guinea-agrees-relinquish-more-30-million-assets-purchased"
+        }
+       ],
+       "source_title": "Second Vice President of Equatorial Guinea Agrees to Relinquish More Than $30 Million of Assets Purchased with Corruption Proceeds",
+       "source_url": "https://www.justice.gov/opa/pr/second-vice-president-equatorial-guinea-agrees-relinquish-more-30-million-assets-purchased",
+       "source_type": "government",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The owner's known salary is far too small for what the company has bought",
+      "Money passes through several companies in different countries before reaching the purchase",
+      "A bank or regulator announces an investigation into accounts held by foreign shell companies",
+      "A court freezes a property and asks the owner to explain the source of the money",
+      "The companies involved are registered in places with weak money-laundering checks"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -1766,25 +1789,6 @@
        "source_url": "https://www.fca.org.uk/news/press-releases/wonga-redress-unfair-debt-collection-practices",
        "source_type": "regulator",
        "accessed": "2026-12-29"
-      },
-      {
-       "name": "ASIC and Cash Converters",
-       "year": 2016,
-       "country": "AUS",
-       "place": "Australia",
-       "lat": -24.7761,
-       "lon": 134.755,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "payday lender and pawnbroker chain",
-       "what_happened": "ASIC said Cash Converters failed to make reasonable inquiries into borrowers' income and expenses on about 118,000 small loans made through its website, using an internal assumed benchmark instead. Refunds went to people who already had two or more small loans in the previous 90 days.",
-       "outcome": "ASIC accepted an enforceable undertaking; the company paid $1.35 million for 30 infringement notices (not an admission of contravention) and must refund $10.8 million in fees",
-       "flows": [],
-       "source_title": "16-380MR Cash Converters to pay over $12m following ASIC probe",
-       "source_url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2016-releases/16-380mr-cash-converters-to-pay-over-12m-following-asic-probe/",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
       }
      ],
      "signs": [
@@ -1899,6 +1903,54 @@
       "Ruled out for a given shop if it is an independent shop funded by its owner with no bank credit line",
       "Even where bank funding is confirmed, it shows who pays for expansion, not why this neighbourhood was chosen",
       "No court or regulator finding of wrongdoing by the banks appears in the source we opened"
+     ]
+    },
+    {
+     "id": "F092-r8",
+     "short": "Breaking lending or debt-collection rules (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "AUS",
+       "status": "small loans legal, but a loan is presumed unsuitable if the borrower is in default on another small loan or had two or more in the previous 90 days",
+       "source_url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2016-releases/16-380mr-cash-converters-to-pay-over-12m-following-asic-probe/"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some lenders made extra money by breaking the rules, using false threats to push late borrowers into new loans or lending without checking whether people could repay.",
+     "how_it_works": "The US regulator found ACE Cash Express threatened lawsuits or prosecution it did not pursue, to pressure overdue borrowers into new loans. A 2011 ACE training manual showed the loop as a diagram. In the UK, Wonga sent about 45,000 customers letters from two law firms that did not exist. In Australia, Cash Converters used an assumed expense figure instead of each borrower's real bank statements on about 118,000 small loans. These were caught through regulator investigations of company records, letters and training material.",
+     "cases": [
+      {
+       "name": "ASIC and Cash Converters",
+       "year": 2016,
+       "country": "AUS",
+       "place": "Australia",
+       "lat": -24.7761,
+       "lon": 134.755,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "payday lender and pawnbroker chain",
+       "what_happened": "ASIC said Cash Converters failed to make reasonable inquiries into borrowers' income and expenses on about 118,000 small loans made through its website, using an internal assumed benchmark instead. Refunds went to people who already had two or more small loans in the previous 90 days.",
+       "outcome": "ASIC accepted an enforceable undertaking; the company paid $1.35 million for 30 infringement notices (not an admission of contravention) and must refund $10.8 million in fees",
+       "flows": [],
+       "source_title": "16-380MR Cash Converters to pay over $12m following ASIC probe",
+       "source_url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2016-releases/16-380mr-cash-converters-to-pay-over-12m-following-asic-probe/",
+       "source_type": "regulator",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Letters or calls threaten court or police over a small debt",
+      "A letter comes from a law firm you cannot find anywhere else",
+      "Staff offer a new loan to pay off the one that is overdue",
+      "Nobody asks for real details of income and spending before lending",
+      "Unexplained 'administration' fees appear on the account"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -2797,25 +2849,6 @@
        "accessed": "2026-12-29"
       },
       {
-       "name": "CFPB order against Portfolio Recovery Associates",
-       "year": 2015,
-       "country": "USA",
-       "place": "Norfolk, Virginia (company headquarters)",
-       "lat": 36.8494,
-       "lon": -76.29,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "debt buyer",
-       "what_happened": "The CFPB found that the company bought debts that were potentially inaccurate, undocumented or unenforceable and used false statements and robo-signed court documents to collect them. The order required $19 million in consumer relief, an $8 million civil penalty and an end to collection on about $3 million in judgments.",
-       "outcome": "administrative consent order (docket 2015-CFPB-0023); status listed as expired/terminated/dismissed",
-       "flows": [],
-       "source_title": "Portfolio Recovery Associates, LLC (CFPB enforcement action page)",
-       "source_url": "https://www.consumerfinance.gov/enforcement/actions/portfolio-recovery-associates/",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "New York agreement with Encore over time-barred judgments",
        "year": 2015,
        "country": "USA",
@@ -2855,25 +2888,6 @@
      "reason": "A lender or collector uses fake legal letters, empty threats of court or harassment because frightened people pay sooner.",
      "how_it_works": "The UK regulator said Wonga sent letters under the names of two law firms that did not exist to about 45,000 customers, to maximise collections by putting more pressure on them. In Australia a court found a debt collector gave false information and made empty threats of court action over phone debts. India's central bank fined a bank whose recovery agents were not kept from intimidating or harassing borrowers. These came to light through regulators examining complaints and company records.",
      "cases": [
-      {
-       "name": "FCA and Wonga: letters from law firms that did not exist",
-       "year": 2014,
-       "country": "GBR",
-       "place": "London, United Kingdom (Financial Conduct Authority)",
-       "lat": 51.5074,
-       "lon": -0.1278,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "payday lender",
-       "what_happened": "Between October 2008 and November 2010 Wonga sent letters to customers behind on payments under the names of two law firms that did not exist, threatening legal action. About 45,000 customers were affected, and some were charged administration fees for the letters.",
-       "outcome": "agreed to pay redress of over £2.6m for unfair and misleading debt collection practices",
-       "flows": [],
-       "source_title": "Wonga to pay redress for unfair debt collection practices",
-       "source_url": "https://www.fca.org.uk/news/press-releases/wonga-pay-redress-unfair-debt-collection-practices",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
       {
        "name": "ACCC v ACM Group",
        "year": 2018,
@@ -3024,6 +3038,95 @@
       "It is ruled out for a given case if the court file shows papers were properly delivered and the collector produces the original contract and payment history",
       "A settlement with no admission, like the New York one, does not prove intent",
       "Mistakes in sold account data can produce wrong lawsuits without anyone intending it"
+     ]
+    },
+    {
+     "id": "F094-r10",
+     "short": "Suing on debts they could not prove (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "time limits for suing on a debt run from three years (Mississippi) to 10 (Rhode Island); Oregon bars knowingly suing on time-barred debt; North Carolina bars default judgments without authenticated business records; California requires debt buyers to show ownership",
+       "source_url": "https://www.pew.org/en/research-and-analysis/reports/2020/05/how-debt-collectors-are-transforming-the-business-of-state-courts"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A debt buyer sues without checking the debt, or on a debt too old to sue on, because it expects the person not to contest it.",
+     "how_it_works": "In 2015 the US Consumer Financial Protection Bureau found that the two largest debt buyers bought debts that were potentially inaccurate, undocumented or unenforceable and collected on them without verifying them. It found they sued people without intending to prove the debts, won most suits by default, and used robo-signed affidavits that claimed document reviews that never happened. It was caught through the regulator's review of the companies' practices; Human Rights Watch also reported sworn testimony from an Encore employee who said he signed 200 to 400 affidavits a day.",
+     "cases": [
+      {
+       "name": "CFPB order against Portfolio Recovery Associates",
+       "year": 2015,
+       "country": "USA",
+       "place": "Norfolk, Virginia (company headquarters)",
+       "lat": 36.8494,
+       "lon": -76.29,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "debt buyer",
+       "what_happened": "The CFPB found that the company bought debts that were potentially inaccurate, undocumented or unenforceable and used false statements and robo-signed court documents to collect them. The order required $19 million in consumer relief, an $8 million civil penalty and an end to collection on about $3 million in judgments.",
+       "outcome": "administrative consent order (docket 2015-CFPB-0023); status listed as expired/terminated/dismissed",
+       "flows": [],
+       "source_title": "Portfolio Recovery Associates, LLC (CFPB enforcement action page)",
+       "source_url": "https://www.consumerfinance.gov/enforcement/actions/portfolio-recovery-associates/",
+       "source_type": "regulator",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The court papers include a sworn statement but no contract or account statements",
+      "The balance, interest rate or dates do not match the family's records",
+      "The last payment on the debt was many years ago",
+      "The company drops the case when asked to prove the debt"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
+     "id": "F094-r11",
+     "short": "Scaring people into paying with false threats (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A lender or collector uses fake legal letters, empty threats of court or harassment because frightened people pay sooner.",
+     "how_it_works": "The UK regulator said Wonga sent letters under the names of two law firms that did not exist to about 45,000 customers, to maximise collections by putting more pressure on them. In Australia a court found a debt collector gave false information and made empty threats of court action over phone debts. India's central bank fined a bank whose recovery agents were not kept from intimidating or harassing borrowers. These came to light through regulators examining complaints and company records.",
+     "cases": [
+      {
+       "name": "FCA and Wonga: letters from law firms that did not exist",
+       "year": 2014,
+       "country": "GBR",
+       "place": "London, United Kingdom (Financial Conduct Authority)",
+       "lat": 51.5074,
+       "lon": -0.1278,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "payday lender",
+       "what_happened": "Between October 2008 and November 2010 Wonga sent letters to customers behind on payments under the names of two law firms that did not exist, threatening legal action. About 45,000 customers were affected, and some were charged administration fees for the letters.",
+       "outcome": "agreed to pay redress of over £2.6m for unfair and misleading debt collection practices",
+       "flows": [],
+       "source_title": "Wonga to pay redress for unfair debt collection practices",
+       "source_url": "https://www.fca.org.uk/news/press-releases/wonga-pay-redress-unfair-debt-collection-practices",
+       "source_type": "regulator",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "A letter looks like it is from a law firm that cannot be found in any official register",
+      "Calls come very early, very late or many times a day",
+      "The collector threatens court or arrest but never files anything",
+      "Agents will not say which company sent them or show identification",
+      "Extra fees are added for letters or visits"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5462,37 +5565,6 @@
        "source_type": "news report",
        "flows": [],
        "accessed": "2026-12-29"
-      },
-      {
-       "name": "Geneva inquiry into Teodorin Obiang and 25 seized cars",
-       "year": 2019,
-       "country": "CHE",
-       "place": "Geneva, Switzerland",
-       "lat": 46.2018,
-       "lon": 6.1466,
-       "place_precision": "city",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "vice-president and son of a head of state",
-       "what_happened": "Geneva prosecutors opened an inquiry in October 2016 into money laundering and mismanagement of public assets and seized 25 luxury vehicles. On 7 February 2019 the prosecutor closed the investigation. Equatorial Guinea agreed to pay CHF1.3 million in procedural costs, and the cars were to be sold with the proceeds going to a social programme in Equatorial Guinea.",
-       "outcome": "investigation closed; all 25 cars to be sold and the proceeds given to a social programme (no conviction in Switzerland)",
-       "flows": [
-        {
-         "from_place": "Geneva, Switzerland",
-         "from_lat": 46.2018,
-         "from_lon": 6.1466,
-         "to_place": "Equatorial Guinea",
-         "to_lat": 1.6132,
-         "to_lon": 10.517,
-         "what_moved": "money",
-         "amount": "proceeds from the sale of 25 seized cars (amount not given in the source)",
-         "source_url": "https://www.swissinfo.ch/eng/politics/equatorial-guinea_geneva-prosecutor-closes-obiang-case-sells-off-luxury-cars/44740962"
-        }
-       ],
-       "source_title": "Geneva prosecutor closes Obiang case, sells off luxury cars",
-       "source_url": "https://www.swissinfo.ch/eng/politics/equatorial-guinea_geneva-prosecutor-closes-obiang-case-sells-off-luxury-cars/44740962",
-       "source_type": "news report",
-       "accessed": "2026-12-29"
       }
      ],
      "signs": [
@@ -5611,6 +5683,59 @@
       "Ruled out if the buyer can show the money came from taxed income, a loan or a documented sale",
       "Ruled out if the seller checked ID, recorded the sale and reported it where the law requires",
       "A charge or a forfeiture complaint alone does not confirm it; check how the case ended"
+     ]
+    },
+    {
+     "id": "F099-r10",
+     "short": "Spending stolen public money on luxuries (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some officials who took public money spent it on cars, jewellery and art, because these can be enjoyed at once and kept far from home.",
+     "how_it_works": "In 2017 a French court gave Teodorin Obiang, vice-president of Equatorial Guinea, three years' probation for embezzlement and corruption. French authorities seized assets worth CHF200 million, including clothes, jewellery, art, real estate and cars. It was caught through cooperation between countries: at France's request, Geneva prosecutors opened their own inquiry in October 2016 and seized 25 luxury cars. The Geneva case was closed in 2019 without a trial, and the cars were to be sold to pay for a social programme in Equatorial Guinea.",
+     "cases": [
+      {
+       "name": "Geneva inquiry into Teodorin Obiang and 25 seized cars",
+       "year": 2019,
+       "country": "CHE",
+       "place": "Geneva, Switzerland",
+       "lat": 46.2018,
+       "lon": 6.1466,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "vice-president and son of a head of state",
+       "what_happened": "Geneva prosecutors opened an inquiry in October 2016 into money laundering and mismanagement of public assets and seized 25 luxury vehicles. On 7 February 2019 the prosecutor closed the investigation. Equatorial Guinea agreed to pay CHF1.3 million in procedural costs, and the cars were to be sold with the proceeds going to a social programme in Equatorial Guinea.",
+       "outcome": "investigation closed; all 25 cars to be sold and the proceeds given to a social programme (no conviction in Switzerland)",
+       "flows": [
+        {
+         "from_place": "Geneva, Switzerland",
+         "from_lat": 46.2018,
+         "from_lon": 6.1466,
+         "to_place": "Equatorial Guinea",
+         "to_lat": 1.6132,
+         "to_lon": 10.517,
+         "what_moved": "money",
+         "amount": "proceeds from the sale of 25 seized cars (amount not given in the source)",
+         "source_url": "https://www.swissinfo.ch/eng/politics/equatorial-guinea_geneva-prosecutor-closes-obiang-case-sells-off-luxury-cars/44740962"
+        }
+       ],
+       "source_title": "Geneva prosecutor closes Obiang case, sells off luxury cars",
+       "source_url": "https://www.swissinfo.ch/eng/politics/equatorial-guinea_geneva-prosecutor-closes-obiang-case-sells-off-luxury-cars/44740962",
+       "source_type": "news report",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The buyer is a public official, or a relative of one, whose salary could not pay for the purchases",
+      "Many very expensive objects are bought in a short time",
+      "The objects are kept abroad, far from the buyer's home country",
+      "Courts or prosecutors in more than one country are asking about the same person"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -6542,12 +6667,12 @@
     },
     {
      "id": "F101-r6",
-     "short": "Cash advance apps misled users to sell subscriptions",
-     "band": 4,
+     "short": "Cash advance apps misled users to sell subscriptions (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Some cash advance apps advertised fast, large, free advances to sign people up for monthly subscriptions, and a regulator took them to court for deceiving users.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some cash advance apps advertised fast, large, free advances to sign people up for monthly subscriptions, and a regulator took them to court for deceiving users.",
      "how_it_works": "The US Federal Trade Commission said Brigit advertised 'instant' advances of up to $250, but only people paying $9.99 a month could get one, few received $250, and instant delivery cost another 99 cents. Users with an open advance could not cancel the subscription. Cleo AI's ads promised hundreds of dollars, but the regulator said almost no one got close to that. These were caught through the regulator's review of the ads, the app's cancellation screens and consumer complaints. Brigit agreed to pay $18 million and Cleo $17 million for refunds.",
      "cases": [
       {
@@ -6596,8 +6721,8 @@
       "The cancel button is hard to find or blocked while you owe money"
      ],
      "rules_out": [
-      "A court order or settlement naming the deceptive claims confirms it",
-      "If the app shows the real advance amount and all fees before you subscribe, and lets you cancel at any time, this reason does not fit"
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -7602,25 +7727,6 @@
      "how_it_works": "US fair lending laws bar a bank from avoiding an area because of the race of the people who live there. Investigators compare where a bank opens branches and how many loan applications it takes with what other banks do in the same neighbourhoods. The Justice Department said City National Bank opened or bought 11 branches in 20 years but only one in a majority-Black and Hispanic neighbourhood of Los Angeles County, and that other banks got more than six times as many applications there. The bank agreed to a proposed consent order worth over $31 million. Such orders can also end early: a 2021 judgment against Trustmark National Bank was vacated in 2025.",
      "cases": [
       {
-       "name": "United States v. City National Bank",
-       "year": 2023,
-       "country": "USA",
-       "place": "Los Angeles County, California",
-       "lat": 34.3155,
-       "lon": -118.2097,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "regional bank",
-       "what_happened": "The Justice Department alleged that from 2017 through at least 2020 the bank avoided mortgage lending in majority-Black and Hispanic neighbourhoods of Los Angeles County. Of 11 branches opened or acquired in 20 years, one was in such a neighbourhood, and it had no employee assigned to bring in mortgage applications. The bank agreed to put at least $29.5 million into a loan subsidy fund and to open a new branch in a majority-Black and Hispanic neighbourhood. The release does not say whether the bank admitted the allegations.",
-       "outcome": "agreed to a proposed consent order, subject to court approval, with over $31 million in relief",
-       "flows": [],
-       "source_title": "Justice Department Secures Over $31 Million from City National Bank to Address Lending Discrimination Allegations",
-       "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-over-31-million-city-national-bank-address-lending-discrimination",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "CFPB, DOJ and OCC action against Trustmark National Bank",
        "year": 2021,
        "country": "USA",
@@ -7693,6 +7799,47 @@
       "The bank's internal review papers would show whether risk and cost, or something else, drove the decision",
       "If the bank dropped every business of that type in every country on the same test, and regulators had warned it about that type of business, a risk reason is more likely",
       "Evidence that banks agreed with each other to leave, such as messages or meeting notes, would be needed to show a joint plan; the sources opened here contain no such claim"
+     ]
+    },
+    {
+     "id": "F103-r9",
+     "short": "Avoiding minority neighbourhoods (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The bank avoids putting branches and loan staff in neighbourhoods where most residents are Black or Hispanic, which US law treats as lending discrimination.",
+     "how_it_works": "US fair lending laws bar a bank from avoiding an area because of the race of the people who live there. Investigators compare where a bank opens branches and how many loan applications it takes with what other banks do in the same neighbourhoods. The Justice Department said City National Bank opened or bought 11 branches in 20 years but only one in a majority-Black and Hispanic neighbourhood of Los Angeles County, and that other banks got more than six times as many applications there. The bank agreed to a proposed consent order worth over $31 million. Such orders can also end early: a 2021 judgment against Trustmark National Bank was vacated in 2025.",
+     "cases": [
+      {
+       "name": "United States v. City National Bank",
+       "year": 2023,
+       "country": "USA",
+       "place": "Los Angeles County, California",
+       "lat": 34.3155,
+       "lon": -118.2097,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "regional bank",
+       "what_happened": "The Justice Department alleged that from 2017 through at least 2020 the bank avoided mortgage lending in majority-Black and Hispanic neighbourhoods of Los Angeles County. Of 11 branches opened or acquired in 20 years, one was in such a neighbourhood, and it had no employee assigned to bring in mortgage applications. The bank agreed to put at least $29.5 million into a loan subsidy fund and to open a new branch in a majority-Black and Hispanic neighbourhood. The release does not say whether the bank admitted the allegations.",
+       "outcome": "agreed to a proposed consent order, subject to court approval, with over $31 million in relief",
+       "flows": [],
+       "source_title": "Justice Department Secures Over $31 Million from City National Bank to Address Lending Discrimination Allegations",
+       "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-over-31-million-city-national-bank-address-lending-discrimination",
+       "source_type": "government",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "A bank has many branches in mostly white areas of a city and almost none in mostly Black or Hispanic areas",
+      "Branches in some neighbourhoods have no staff who handle home loans",
+      "The bank does not advertise in certain neighbourhoods",
+      "Other banks make far more loans in the same neighbourhoods"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

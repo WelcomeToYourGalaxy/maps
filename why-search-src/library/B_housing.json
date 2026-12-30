@@ -303,44 +303,6 @@
      "how_it_works": "With thousands of homes, small extra charges add up. The FTC said Invitation Homes left out fees that could reach more than $1,700 a year and returned 39.2% of deposit dollars between 2020 and 2022, against a 63.9% national average. Progress Residential and its owner Pretium agreed to pay $49.75 million over false prices, hidden fees and deposit deductions. These were caught through tenant complaints, company records and regulators comparing the company's numbers to normal rates. In Minnesota, the attorney general said a Pretium-linked landlord under-maintained more than 600 homes, with lost heat, leaks and mold.",
      "cases": [
       {
-       "name": "FTC v. Invitation Homes",
-       "year": 2024,
-       "country": "USA",
-       "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
-       "lat": 33.7545,
-       "lon": -84.3898,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "single-family rental company",
-       "what_happened": "The FTC said the largest US single-family landlord hid mandatory fees, kept security deposits for normal wear and tear, and filed evictions against some tenants who had already moved out. It agreed to pay $48 million for refunds and to show full prices.",
-       "outcome": "agreed to a proposed settlement order",
-       "flows": [],
-       "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
-       "name": "FTC and four states v. Progress Residential and Pretium Partners",
-       "year": 2026,
-       "country": "USA",
-       "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
-       "lat": 33.7545,
-       "lon": -84.3898,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "single-family rental company and private equity owner",
-       "what_happened": "The FTC, Arizona, Colorado, Indiana and Utah said the nation's largest manager of single-family rentals advertised false prices, charged hidden fees, did not inspect homes before move-in, and made improper deposit deductions.",
-       "outcome": "will pay $49.75 million to settle charges brought by the Commission and four states",
-       "flows": [],
-       "source_title": "Progress Residential, LLC (FTC case page)",
-       "source_url": "https://www.ftc.gov/node/338879",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "Berlin tenant v. GSW Immobilien (Vonovia group) over insurance costs",
        "year": 2026,
        "country": "DEU",
@@ -592,6 +554,67 @@
       "In the Madrid case, the final courts found no gross negligence, so the suspicion was not proven"
      ],
      "short": "A cheap deal on public homes (not proven)"
+    },
+    {
+     "id": "B019-r8",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The buyer plans to make more money from each home through added fees, kept deposits and lower upkeep costs, and regulators or courts have acted against some companies for it.",
+     "how_it_works": "With thousands of homes, small extra charges add up. The FTC said Invitation Homes left out fees that could reach more than $1,700 a year and returned 39.2% of deposit dollars between 2020 and 2022, against a 63.9% national average. Progress Residential and its owner Pretium agreed to pay $49.75 million over false prices, hidden fees and deposit deductions. These were caught through tenant complaints, company records and regulators comparing the company's numbers to normal rates. In Minnesota, the attorney general said a Pretium-linked landlord under-maintained more than 600 homes, with lost heat, leaks and mold.",
+     "cases": [
+      {
+       "name": "FTC v. Invitation Homes",
+       "year": 2024,
+       "country": "USA",
+       "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
+       "lat": 33.7545,
+       "lon": -84.3898,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "single-family rental company",
+       "what_happened": "The FTC said the largest US single-family landlord hid mandatory fees, kept security deposits for normal wear and tear, and filed evictions against some tenants who had already moved out. It agreed to pay $48 million for refunds and to show full prices.",
+       "outcome": "agreed to a proposed settlement order",
+       "flows": [],
+       "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      },
+      {
+       "name": "FTC and four states v. Progress Residential and Pretium Partners",
+       "year": 2026,
+       "country": "USA",
+       "place": "Atlanta, Georgia (US District Court, Northern District of Georgia)",
+       "lat": 33.7545,
+       "lon": -84.3898,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "single-family rental company and private equity owner",
+       "what_happened": "The FTC, Arizona, Colorado, Indiana and Utah said the nation's largest manager of single-family rentals advertised false prices, charged hidden fees, did not inspect homes before move-in, and made improper deposit deductions.",
+       "outcome": "will pay $49.75 million to settle charges brought by the Commission and four states",
+       "flows": [],
+       "source_title": "Progress Residential, LLC (FTC case page)",
+       "source_url": "https://www.ftc.gov/node/338879",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "The rent in the ad is lower than what you end up paying once fees are added",
+      "Most of the security deposit is kept for normal wear and tear",
+      "Monthly bills include fees for things like 'smart home' or filters you did not ask for",
+      "Service charges are much higher than the local average",
+      "Repair requests stay open for weeks, especially for heat or water"
+     ],
+     "short": "Extra profit per home from fees, deposits and cut costs (alleged)",
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
     }
    ],
    "related": [
@@ -1021,25 +1044,6 @@
        "accessed": "2026-12-18"
       },
       {
-       "name": "United States v. Greystar (proposed consent decree)",
-       "year": 2025,
-       "country": "USA",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "property management company",
-       "what_happened": "On August 8, 2025 the Justice Department filed a proposed settlement with Greystar, which manages almost 950,000 rental units. Greystar would stop using pricing algorithms that rely on competitors' sensitive data, stop sharing such data with competitors, and stop attending RealPage-hosted meetings of competing landlords.",
-       "outcome": "proposed settlement (proposed consent decree) filed to resolve the United States' claims; needs court approval",
-       "source_title": "Justice Department Reaches Proposed Settlement with Greystar, the Largest U.S. Landlord, to End Its Participation in Algorithmic Pricing Scheme",
-       "source_url": "https://www.justice.gov/opa/pr/justice-department-reaches-proposed-settlement-greystar-largest-us-landlord-end-its",
-       "source_type": "government",
-       "place": "North Carolina (US District Court, Middle District of North Carolina)",
-       "lat": 35.673,
-       "lon": -79.0393,
-       "place_precision": "region",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "District of Columbia settlements with JBG Smith and MAA",
        "year": 2026,
        "country": "USA",
@@ -1146,6 +1150,47 @@
       "Confirming it needs evidence of contact between landlords, such as emails, meeting notes or a public call from an association, which usually only a regulator or court can obtain",
       "A regulator closing its investigation with no finding, as Canada's did for pricing software in 2025, counts against the suspicion for that place and time",
       "Similar prices alone do not prove an agreement; courts and regulators ask for proof that competitors agreed or shared private information"
+     ]
+    },
+    {
+     "id": "B020-r9",
+     "short": "Lining up prices by sharing private rent data (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Competing landlords fed their private rent data into the same software so their prices would line up, and prosecutors acted to stop it.",
+     "how_it_works": "Competitors are supposed to set prices on their own. The US Justice Department said RealPage's software 'relied on nonpublic, competitively sensitive information shared by landlords to set rental prices' and had features that limited price cuts and aligned prices. These cases ended in settlements, not court rulings: RealPage and Greystar, which manages almost 950,000 units, agreed to proposed consent decrees. Greystar agreed to pay $7 million to nine states, and two Washington, DC landlords agreed to pay $9.3 million. The conduct came to light through news reports, renters' lawsuits and government investigators reading company records.",
+     "cases": [
+      {
+       "name": "United States v. Greystar (proposed consent decree)",
+       "year": 2025,
+       "country": "USA",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "property management company",
+       "what_happened": "On August 8, 2025 the Justice Department filed a proposed settlement with Greystar, which manages almost 950,000 rental units. Greystar would stop using pricing algorithms that rely on competitors' sensitive data, stop sharing such data with competitors, and stop attending RealPage-hosted meetings of competing landlords.",
+       "outcome": "proposed settlement (proposed consent decree) filed to resolve the United States' claims; needs court approval",
+       "source_title": "Justice Department Reaches Proposed Settlement with Greystar, the Largest U.S. Landlord, to End Its Participation in Algorithmic Pricing Scheme",
+       "source_url": "https://www.justice.gov/opa/pr/justice-department-reaches-proposed-settlement-greystar-largest-us-landlord-end-its",
+       "source_type": "government",
+       "place": "North Carolina (US District Court, Middle District of North Carolina)",
+       "lat": 35.673,
+       "lon": -79.0393,
+       "place_precision": "region",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Your landlord or its software company is named in a government lawsuit or settlement",
+      "Renters in your building get notices about a class action or refunds",
+      "The company announces it has stopped using a certain pricing tool",
+      "Rents at buildings using the same tool rose together even when flats sat empty"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -4212,25 +4257,6 @@
      "how_it_works": "An official or banker with a modest salary cannot explain buying a mansion, so the home is bought in a company's name. Investigators caught these cases by comparing spending with income and following bank transfers. The US said Equatorial Guinea's vice president, on a salary under $100,000, gathered more than $300 million in assets and bought a $30 million Malibu mansion 'through intermediaries and corporate entities'. France's top court upheld his conviction in 2021. In London, a UK court found a house worth about £14 million, bought by a British Virgin Islands company, was paid for with proceeds of crime.",
      "cases": [
       {
-       "name": "United States settlement with Teodoro Nguema Obiang Mangue",
-       "year": 2014,
-       "country": "USA",
-       "place": "Malibu, California",
-       "lat": 34.0356,
-       "lon": -118.6894,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "senior foreign official",
-       "what_happened": "The US Justice Department said the Second Vice President of Equatorial Guinea, whose official salary was under $100,000, amassed more than $300 million through corruption and money laundering. It said he acquired US assets 'through intermediaries and corporate entities', including a Malibu mansion valued at $30 million. He had to sell the mansion; $20 million goes to a charity for the people of Equatorial Guinea and $10.3 million is forfeited to the US.",
-       "outcome": "settlement that 'forces Nguema Obiang to relinquish assets worth an estimated $30 million'",
-       "source_title": "Second Vice President of Equatorial Guinea Agrees to Relinquish More Than $30 Million of Assets Purchased with Corruption Proceeds (US Department of Justice, 10 October 2014)",
-       "source_url": "https://www.justice.gov/opa/pr/second-vice-president-equatorial-guinea-agrees-relinquish-more-30-million-assets-purchased",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "France: conviction of Teodorin Nguema Obiang Mangue upheld",
        "year": 2021,
        "country": "FRA",
@@ -4456,6 +4482,47 @@
       "Remember that an empty home is not evidence of crime; many are second homes or investments (see the reasons above).",
       "A share of buyers from 'high-risk' countries measures risk only; most such buyers have not been accused of anything.",
       "Check who is making the claim and whether a court, regulator or public inquiry has examined it; the British Columbia inquiry found no proof that money laundering was a main cause of high prices."
+     ]
+    },
+    {
+     "id": "B026-r9",
+     "short": "Hiding money taken through corruption or theft (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The buyer is hiding money that was stolen or taken through corruption, and a company name keeps the home from being traced back to them.",
+     "how_it_works": "An official or banker with a modest salary cannot explain buying a mansion, so the home is bought in a company's name. Investigators caught these cases by comparing spending with income and following bank transfers. The US said Equatorial Guinea's vice president, on a salary under $100,000, gathered more than $300 million in assets and bought a $30 million Malibu mansion 'through intermediaries and corporate entities'. France's top court upheld his conviction in 2021. In London, a UK court found a house worth about £14 million, bought by a British Virgin Islands company, was paid for with proceeds of crime.",
+     "cases": [
+      {
+       "name": "United States settlement with Teodoro Nguema Obiang Mangue",
+       "year": 2014,
+       "country": "USA",
+       "place": "Malibu, California",
+       "lat": 34.0356,
+       "lon": -118.6894,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "senior foreign official",
+       "what_happened": "The US Justice Department said the Second Vice President of Equatorial Guinea, whose official salary was under $100,000, amassed more than $300 million through corruption and money laundering. It said he acquired US assets 'through intermediaries and corporate entities', including a Malibu mansion valued at $30 million. He had to sell the mansion; $20 million goes to a charity for the people of Equatorial Guinea and $10.3 million is forfeited to the US.",
+       "outcome": "settlement that 'forces Nguema Obiang to relinquish assets worth an estimated $30 million'",
+       "source_title": "Second Vice President of Equatorial Guinea Agrees to Relinquish More Than $30 Million of Assets Purchased with Corruption Proceeds (US Department of Justice, 10 October 2014)",
+       "source_url": "https://www.justice.gov/opa/pr/second-vice-president-equatorial-guinea-agrees-relinquish-more-30-million-assets-purchased",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "The person linked to the home is a public official, or a relative of one, whose salary could not pay for it",
+      "The home is held through several layers of companies in different countries",
+      "A court or agency has frozen the property or asked the owner to explain the money",
+      "The owner's home country has charged or jailed them for theft or corruption"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -4855,25 +4922,6 @@
        "source_url": "https://techxplore.com/news/2021-07-paris-court-fines-airbnb-mn.amp",
        "source_type": "news report",
        "accessed": "2026-12-18"
-      },
-      {
-       "name": "Airbnb agreement with Italy's tax agency over rental tax",
-       "year": 2023,
-       "country": "ITA",
-       "place": "Italy",
-       "lat": 42.6384,
-       "lon": 12.6743,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "short-term rental platform",
-       "what_happened": "Airbnb reached an agreement with Italy's tax agency over a 21% flat tax on rental income that a 2017 law told platforms to hold back from hosts' payments. It will pay 576 million euros in tax and penalties for 2017 to 2021. Earlier that year, 779 million euros had been seized in an investigation by the finance police.",
-       "outcome": "reached an agreement with the tax agency to pay 576 million euros; Airbnb said it would not try to recover the money from hosts",
-       "flows": [],
-       "source_title": "Il Post report on Airbnb's agreement with the Agenzia delle Entrate over the cedolare secca (13 December 2023)",
-       "source_url": "https://www.ilpost.it/2023/12/13/airbnb-accordo-cedolare-secca/",
-       "source_type": "news report",
-       "accessed": "2026-12-18"
       }
      ],
      "signs": [
@@ -4885,12 +4933,12 @@
     },
     {
      "id": "B027-r9",
-     "short": "Tenants pushed out to run illegal lets",
-     "band": 4,
+     "short": "Tenants pushed out to run illegal lets (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Some landlords push tenants out so the homes can be used as illegal holiday lets that bring in more money.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some landlords push tenants out so the homes can be used as illegal holiday lets that bring in more money.",
      "how_it_works": "A rent-controlled tenant pays a fixed, lower rent, so an empty flat rented by the night can earn more. In Brooklyn, New York, the state attorney general said two landlords forced out at least four tenants in July 2020 and ran 83 Airbnb listings across nine buildings that brought in $1.4 million. It came to light when the eviction was shared on social media and the city and state investigated. The landlords agreed to a $2.25 million settlement that included giving up the building.",
      "cases": [
       {
@@ -4918,6 +4966,10 @@
       "Flats that emptied quickly show up on booking sites soon after",
       "One landlord has many listings across several buildings",
       "Tenants' groups or the city have opened a complaint or lawsuit"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -4962,6 +5014,47 @@
       "Rules out: the flats are re-let to long-term tenants, sold to people who move in, or the building is being rebuilt under a permit",
       "Rules out: the city's licence register shows no holiday-let licence or application for the building and no listings can be found",
       "Check: local eviction filings, planning or licence registers, and whether the law bars re-renting after this kind of eviction"
+     ]
+    },
+    {
+     "id": "B027-r11",
+     "short": "Unlicensed listings that break local rules (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some homes are let to tourists without the licence or registration the law requires, because skipping the rules lets more homes be listed for more nights.",
+     "how_it_works": "Many cities require a licence or registration number so they can cap nights and check that tax is paid. Authorities caught the cases below by comparing listings against official registers. A Paris court fined Airbnb 8 million euros in 2021 for 1,010 listings without registration numbers. Spain's consumer ministry fined Airbnb about 64 million euros in 2025 over 65,122 listings. In Italy, Airbnb agreed in 2023 to pay 576 million euros for rental tax it should have held back from hosts' payments in 2017 to 2021.",
+     "cases": [
+      {
+       "name": "Airbnb agreement with Italy's tax agency over rental tax",
+       "year": 2023,
+       "country": "ITA",
+       "place": "Italy",
+       "lat": 42.6384,
+       "lon": 12.6743,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "short-term rental platform",
+       "what_happened": "Airbnb reached an agreement with Italy's tax agency over a 21% flat tax on rental income that a 2017 law told platforms to hold back from hosts' payments. It will pay 576 million euros in tax and penalties for 2017 to 2021. Earlier that year, 779 million euros had been seized in an investigation by the finance police.",
+       "outcome": "reached an agreement with the tax agency to pay 576 million euros; Airbnb said it would not try to recover the money from hosts",
+       "flows": [],
+       "source_title": "Il Post report on Airbnb's agreement with the Agenzia delle Entrate over the cedolare secca (13 December 2023)",
+       "source_url": "https://www.ilpost.it/2023/12/13/airbnb-accordo-cedolare-secca/",
+       "source_type": "news report",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Listings show no licence or registration number where the city requires one",
+      "The same home is booked for more nights a year than local rules allow",
+      "The number shown on a listing does not appear in the city's public register",
+      "The council has sent warning letters or put notices on the building"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -7344,12 +7437,12 @@
     },
     {
      "id": "B032-r6",
-     "short": "Repossessions rushed with unchecked paperwork",
-     "band": 4,
+     "short": "Repossessions rushed with unchecked paperwork (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Companies handling very large numbers of overdue loans pushed repossessions through quickly, signing court papers without checking them and skipping other options for the owner.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Companies handling very large numbers of overdue loans pushed repossessions through quickly, signing court papers without checking them and skipping other options for the owner.",
      "how_it_works": "In 2012 the US government and 49 state attorneys general reached a $25 billion agreement with the five largest mortgage servicers. The Justice Department listed 'robo-signed' sworn statements in foreclosure cases, deceptive practices in offering loan changes, and failing to offer alternatives before foreclosing on federally insured loans. The servicers had to put $20 billion toward relief for borrowers and pay $5 billion in cash to governments. A monitor could impose penalties of up to $1 million per violation. Areas with many overdue loans handled by these servicers saw many such cases.",
      "cases": [
       {
@@ -7377,6 +7470,10 @@
       "Owners were told a loan change was under review while the repossession went ahead",
       "Paperwork has wrong amounts, dates or lender names",
       "Owners with government-insured loans were never offered another option"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -7981,37 +8078,6 @@
        "accessed": "2026-12-18"
       },
       {
-       "name": "Massachusetts Attorney General v. MV Realty",
-       "year": 2026,
-       "country": "USA",
-       "place": "Massachusetts",
-       "lat": 42.3789,
-       "lon": -72.0324,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "real estate brokerage",
-       "what_happened": "The attorney general said the Florida-based company used ads implying a government programme and repeated calls, texts and emails to reach 'hundreds of cash-strapped homeowners', paying typically less than $1,500 for a 40-year exclusive right to be their broker. The agreement is expected to save residents at least $7 million by releasing the mortgages.",
-       "outcome": "settlement agreement that resolves allegations, subject to court approval; $2.25 million, with $1.85 million suspended",
-       "flows": [
-        {
-         "from_place": "Florida",
-         "from_lat": 27.7568,
-         "from_lon": -81.464,
-         "to_place": "Massachusetts",
-         "to_lat": 42.3789,
-         "to_lon": -72.0324,
-         "what_moved": "money",
-         "amount": "$2.25 million settlement, with $1.85 million suspended",
-         "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements"
-        }
-       ],
-       "source_title": "AG Campbell Reaches $2.25 Million Settlement With MV Realty Over Deceptive Business Practices And Predatory Mortgage Agreements",
-       "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements",
-       "source_type": "government",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "Pennsylvania Attorney General v. MV Realty",
        "year": 2026,
        "country": "USA",
@@ -8026,25 +8092,6 @@
        "outcome": "settlement announced April 16, 2026 as a Consent Petition for Final Judgment, 'pending approval of the Court': all agreements null and void, $645,595 in partial restitution, a $1,663,000 civil penalty, and a permanent bar on buying or selling Pennsylvania residential real estate",
        "source_title": "Attorney General Sunday Secures Settlement with MV Realty Over Misleading Homeowner Benefit Program; Company to Terminate All Pennsylvania Mortgages",
        "source_url": "https://www.attorneygeneral.gov/taking-action/attorney-general-sunday-secures-settlement-with-mv-realty-over-misleading-homeowner-benefit-program-company-to-terminate-all-pennsylvania-mortgages/",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
-       "name": "Minnesota Attorney General v. MV Realty",
-       "year": 2025,
-       "country": "USA",
-       "place": "Minnesota (consent judgment filed in Ramsey County)",
-       "lat": 45.9897,
-       "lon": -94.6113,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "real estate brokerage",
-       "what_happened": "The attorney general said owners took cash up front and signed 40-year agreements, binding on heirs, with a fee of 3% of the home's value for using another agent. The office said the pitch was verbal and owners first saw the dense contract when a notary arrived for signing. The company then recorded notices on property titles.",
-       "outcome": "consent judgment filed March 25, 2025: the company must rescind agreements still in effect and have them declared null and void, is permanently banned from doing business in Minnesota, and must pay restitution to eligible people; one officer must pay $10,000",
-       "source_title": "Attorney General Ellison wins relief for Minnesotans deceived by MV Realty",
-       "source_url": "https://www.ag.state.mn.us/Office/Communications/2025/03/25_MVRealty.asp",
        "source_type": "government",
        "flows": [],
        "accessed": "2026-12-18"
@@ -8286,6 +8333,79 @@
       "Contact comes several ways at once: post, texts, calls and visits",
       "Many neighbours, especially older ones, report the same thing",
       "Your area has a do-not-solicit or cease-and-desist list that owners can join"
+     ]
+    },
+    {
+     "id": "B033-r12",
+     "short": "Small cash payment used to tie up the home (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company wants a long-lasting legal claim on the home, and a small cash payment is the bait that gets the owner to sign it.",
+     "how_it_works": "MV Realty offered homeowners a small payment, typically less than $1,500 in Massachusetts, said to need no repayment. In return the owner signed a 40-year agreement to use the firm as their broker. Florida's attorney general said the paperwork hid a 40-year lien requiring at least 3% of the home's value, owed even on refinancing, inheritance or foreclosure. A Florida court found this unconscionable and ordered the liens removed from more than 9,000 homes. Attorneys general in Florida and Massachusetts took the company to court.",
+     "cases": [
+      {
+       "name": "Massachusetts Attorney General v. MV Realty",
+       "year": 2026,
+       "country": "USA",
+       "place": "Massachusetts",
+       "lat": 42.3789,
+       "lon": -72.0324,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "real estate brokerage",
+       "what_happened": "The attorney general said the Florida-based company used ads implying a government programme and repeated calls, texts and emails to reach 'hundreds of cash-strapped homeowners', paying typically less than $1,500 for a 40-year exclusive right to be their broker. The agreement is expected to save residents at least $7 million by releasing the mortgages.",
+       "outcome": "settlement agreement that resolves allegations, subject to court approval; $2.25 million, with $1.85 million suspended",
+       "flows": [
+        {
+         "from_place": "Florida",
+         "from_lat": 27.7568,
+         "from_lon": -81.464,
+         "to_place": "Massachusetts",
+         "to_lat": 42.3789,
+         "to_lon": -72.0324,
+         "what_moved": "money",
+         "amount": "$2.25 million settlement, with $1.85 million suspended",
+         "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements"
+        }
+       ],
+       "source_title": "AG Campbell Reaches $2.25 Million Settlement With MV Realty Over Deceptive Business Practices And Predatory Mortgage Agreements",
+       "source_url": "https://www.mass.gov/news/ag-campbell-reaches-225-million-settlement-with-mv-realty-over-deceptive-business-practices-and-predatory-mortgage-agreements",
+       "source_type": "government",
+       "accessed": "2026-12-18"
+      },
+      {
+       "name": "Minnesota Attorney General v. MV Realty",
+       "year": 2025,
+       "country": "USA",
+       "place": "Minnesota (consent judgment filed in Ramsey County)",
+       "lat": 45.9897,
+       "lon": -94.6113,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "real estate brokerage",
+       "what_happened": "The attorney general said owners took cash up front and signed 40-year agreements, binding on heirs, with a fee of 3% of the home's value for using another agent. The office said the pitch was verbal and owners first saw the dense contract when a notary arrived for signing. The company then recorded notices on property titles.",
+       "outcome": "consent judgment filed March 25, 2025: the company must rescind agreements still in effect and have them declared null and void, is permanently banned from doing business in Minnesota, and must pay restitution to eligible people; one officer must pay $10,000",
+       "source_title": "Attorney General Ellison wins relief for Minnesotans deceived by MV Realty",
+       "source_url": "https://www.ag.state.mn.us/Office/Communications/2025/03/25_MVRealty.asp",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "You are offered a few hundred or a thousand dollars now for a promise about a future sale",
+      "The ad says it is 'not a loan' and never needs repaying",
+      "The agreement lasts decades and passes to heirs",
+      "A notary arrives for a rushed signing and no copy is left behind",
+      "A lien or memorandum from the company appears in the property records"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

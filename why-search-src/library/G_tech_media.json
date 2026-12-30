@@ -1262,12 +1262,12 @@
     },
     {
      "id": "G106-r5",
-     "short": "Location data sold without real consent",
-     "band": 4,
+     "short": "Location data sold without real consent (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Location brokers sold precise data about people's movements because it earned money from many buyers, and the regulator said they did it without people's informed consent.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Location brokers sold precise data about people's movements because it earned money from many buyers, and the regulator said they did it without people's informed consent.",
      "how_it_works": "Brokers collect location from apps and from other brokers, then sell it to businesses and government contractors. The FTC said Gravy Analytics and Venntel claimed to handle more than 17 billion signals from about a billion devices a day, and sold lists of people who went to medical events or places of worship. It said X-Mode sold data that could track visits to clinics, places of worship and domestic abuse shelters, and had no policy to remove such places until May 2023. These were caught through FTC investigations, and the orders ban the sale of sensitive location data.",
      "cases": [
       {
@@ -1314,6 +1314,10 @@
       "The app's privacy policy mentions an 'SDK', 'partners' or 'aggregated location' in vague terms",
       "A regulator has opened a case or published a consent order against the company",
       "The broker offers lists of visitors to clinics, places of worship or shelters"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -1773,25 +1777,6 @@
      "how_it_works": "Data about what people search for and look at is valuable to advertisers. The FTC said Avast collected browsing data through its antivirus software and browser extensions, and its subsidiary Jumpshot sold it to more than 100 third parties from 2014 to 2020. Ireland's regulator fined Meta 390 million euros over the legal basis for behavioural ads. South Korea's regulator fined Google 69.2 billion won and Meta 30.8 billion won over consent. These were found by regulators checking what users were told against what the companies did with the data.",
      "cases": [
       {
-       "name": "FTC v. Avast (Jumpshot browsing data sales)",
-       "year": 2024,
-       "country": "GBR",
-       "place": "United Kingdom (where the FTC says Avast Limited is based)",
-       "lat": 54.7024,
-       "lon": -3.2766,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "antivirus software company",
-       "what_happened": "The US Federal Trade Commission said Avast 'unfairly collected consumers' browsing information through the company's browser extensions and antivirus software' and sold it 'without adequate notice and without consumer consent'. From 2014 to 2020 its subsidiary Jumpshot sold the data to more than 100 third parties. The data included web searches and pages visited.",
-       "outcome": "FTC order 'will require software provider Avast to pay $16.5 million' and bans it from selling browsing data for advertising; the settlement resolves the FTC's charges",
-       "source_title": "FTC Order Will Ban Avast from Selling Browsing Data for Advertising Purposes, Require It to Pay $16.5 Million",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "Irish Data Protection Commission fines Meta Ireland 390 million euros",
        "year": 2023,
        "country": "IRL",
@@ -2007,6 +1992,63 @@
       "TikTok's side argued in the case that being forced to hand over user data was 'unlikely'",
       "Confirmation would need a court or regulator finding, with evidence, that user data was actually handed to a government",
       "An independent technical audit of where the app sends data could support or weaken the suspicion"
+     ]
+    },
+    {
+     "id": "G107-r10",
+     "short": "Collecting or selling personal data without real consent (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "illegal when the company deceives users or sells data without adequate notice and consent (FTC charges settled by Avast, 2024)",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over"
+      },
+      {
+       "country": "IRL",
+       "status": "illegal under the EU's GDPR to use the terms of service 'contract' as the legal basis for behavioural advertising (Irish regulator, 2023)",
+       "source_url": "https://www.lawsociety.ie/gazette/top-stories/2023/january/meta-fined-390-million-over-gdpr-breaches/"
+      },
+      {
+       "country": "KOR",
+       "status": "illegal to collect and use behavioural data for customised ads without legitimate consent (privacy regulator, 2022)",
+       "source_url": "https://techcrunch.com/2022/09/14/google-meta-fined-71-8m-for-violating-privacy-law-in-south-korea"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company earns money from data about its users, and some companies were found to have taken or sold that data without properly asking.",
+     "how_it_works": "Data about what people search for and look at is valuable to advertisers. The FTC said Avast collected browsing data through its antivirus software and browser extensions, and its subsidiary Jumpshot sold it to more than 100 third parties from 2014 to 2020. Ireland's regulator fined Meta 390 million euros over the legal basis for behavioural ads. South Korea's regulator fined Google 69.2 billion won and Meta 30.8 billion won over consent. These were found by regulators checking what users were told against what the companies did with the data.",
+     "cases": [
+      {
+       "name": "FTC v. Avast (Jumpshot browsing data sales)",
+       "year": 2024,
+       "country": "GBR",
+       "place": "United Kingdom (where the FTC says Avast Limited is based)",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "antivirus software company",
+       "what_happened": "The US Federal Trade Commission said Avast 'unfairly collected consumers' browsing information through the company's browser extensions and antivirus software' and sold it 'without adequate notice and without consumer consent'. From 2014 to 2020 its subsidiary Jumpshot sold the data to more than 100 third parties. The data included web searches and pages visited.",
+       "outcome": "FTC order 'will require software provider Avast to pay $16.5 million' and bans it from selling browsing data for advertising; the settlement resolves the FTC's charges",
+       "source_title": "FTC Order Will Ban Avast from Selling Browsing Data for Advertising Purposes, Require It to Pay $16.5 Million",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The app asks for access to things it does not need for its job",
+      "The 'agree' option is already ticked or other choices are hidden in settings",
+      "The privacy policy mentions sharing data with 'partners' or 'third parties'",
+      "A regulator has fined or made an order against the company over user data"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -2876,25 +2918,6 @@
        "source_url": "https://ag.ny.gov/press-release/2019/attorney-general-james-announces-groundbreaking-settlement-sellers-fake-followers",
        "source_type": "government",
        "accessed": "2026-12-29"
-      },
-      {
-       "name": "Florida Attorney General settlement with Devumi",
-       "year": 2019,
-       "country": "USA",
-       "place": "Florida",
-       "lat": 27.7568,
-       "lon": -81.464,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "seller of fake followers and likes",
-       "what_happened": "Florida's Attorney General investigated Devumi under the state's law against deceptive and unfair trade practices. The settlement bars it from using people's personal information to create account activity without written consent, and from paid endorsements that do not disclose the payment. A law firm summary says the New York settlement cited state laws on fraud, deceptive practices, false advertising and impersonation.",
-       "outcome": "settled; paid $50,000 in investigative fees in Florida and a $50,000 fine in New York, and in New York 'did not admit or deny wrongdoing'",
-       "flows": [],
-       "source_title": "In Groundbreaking Settlements, Attorneys General Find Fake Social Media Engagement Illegal",
-       "source_url": "https://privacylaw.proskauer.com/2019/04/articles/social-media/in-groundbreaking-settlements-attorneys-general-find-fake-social-media-engagement-illegal/",
-       "source_type": "law firm summary",
-       "accessed": "2026-12-29"
       }
      ],
      "signs": [
@@ -3009,6 +3032,47 @@
       "Would rule it out: the supposed proof is traced to something unrelated, as with the Los Angeles ad that two podcasters said was a prank",
       "Would rule it out: independent counts come out close to the official figure, as one of the two analyses in the Twitter dispute did (5.3% against under 5%)",
       "Keep in mind: bot-detection tools make mistakes both ways; the Pew study warned some humans are labelled as bots and some bots as humans"
+     ]
+    },
+    {
+     "id": "G109-r9",
+     "short": "Buying fake followers to look popular (alleged)",
+     "band": 5,
+     "tone": "neutral",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. A person, brand or cause wants to look more popular and trusted than it is, and a seller makes money by supplying fake followers, likes and endorsements.",
+     "how_it_works": "A company called Devumi sold followers, likes and views made by bot accounts and 'sock-puppet' accounts, some copying real people's profiles without consent. A law firm summary says it took in $15 million from 2015 to 2017. The New York Attorney General said some customers thought they were buying real endorsements while many knew the activity was fake. The settlement was described as the first finding by a law enforcement agency that selling fake engagement with stolen identities is illegal. The settlements did not decide whether buying fake engagement is legal for the customer.",
+     "cases": [
+      {
+       "name": "Florida Attorney General settlement with Devumi",
+       "year": 2019,
+       "country": "USA",
+       "place": "Florida",
+       "lat": 27.7568,
+       "lon": -81.464,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "seller of fake followers and likes",
+       "what_happened": "Florida's Attorney General investigated Devumi under the state's law against deceptive and unfair trade practices. The settlement bars it from using people's personal information to create account activity without written consent, and from paid endorsements that do not disclose the payment. A law firm summary says the New York settlement cited state laws on fraud, deceptive practices, false advertising and impersonation.",
+       "outcome": "settled; paid $50,000 in investigative fees in Florida and a $50,000 fine in New York, and in New York 'did not admit or deny wrongdoing'",
+       "flows": [],
+       "source_title": "In Groundbreaking Settlements, Attorneys General Find Fake Social Media Engagement Illegal",
+       "source_url": "https://privacylaw.proskauer.com/2019/04/articles/social-media/in-groundbreaking-settlements-attorneys-general-find-fake-social-media-engagement-illegal/",
+       "source_type": "law firm summary",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "An account's follower count jumps by thousands overnight",
+      "Followers have no posts, odd names or photos copied from other people",
+      "A post has many likes but almost no real replies",
+      "Someone finds a copy of their own profile following accounts they never chose"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -4329,25 +4393,6 @@
      "how_it_works": "A message looks more believable as news than as an advert, so a sponsor gains when the label is left off. The US regulator, the FCC, found that 64 Sinclair stations aired segments about a cancer institute more than 1,400 times as news or programmes although a foundation had sponsored them, and 13 other stations aired them 280 times. Sinclair agreed to a $48 million fine in a consent decree closing three investigations. Earlier cases began with a complaint about company-made video news releases and ended in proposed fines of $4,000 per station.",
      "cases": [
       {
-       "name": "FCC consent decree with Sinclair Broadcast Group",
-       "year": 2020,
-       "country": "USA",
-       "place": "suburban Baltimore, Maryland (Sinclair's base)",
-       "lat": 39.2909,
-       "lon": -76.6108,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "TV station group owner",
-       "what_happened": "The FCC found that 64 Sinclair stations aired paid segments about the Utah-based Huntsman Cancer Institute as news more than 1,400 times, and that Sinclair gave them to 13 other stations that aired them 280 times without being told of the sponsorship. The consent decree also closed investigations tied to Sinclair's failed bid for Tribune's stations.",
-       "outcome": "agreed to a $48 million fine and entered a consent decree to close three FCC investigations",
-       "source_title": "FCC Fines Sinclair Record $48 Million For Deceptive Bid For Tribune Stations (NPR)",
-       "source_url": "https://www.npr.org/2020/05/07/851783937/fcc-fines-sinclair-record-48-million-for-deceptive-bid-for-tribune-stations",
-       "source_type": "news report",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "FCC notice to Fox Television Stations over KMSP-TV car segment",
        "year": 2011,
        "place": "United States (station KMSP-TV)",
@@ -4438,6 +4483,53 @@
       "Confirmed by: a court, inspector general or congressional finding that approval was linked to the programming decision",
       "Ruled out by: dated internal records showing the decision was made for audience or advertiser reasons before any official spoke",
       "Nexstar's stated position is that it had no contact with any government agency before deciding"
+     ]
+    },
+    {
+     "id": "G112-r9",
+     "short": "Paid segments aired as news without naming the sponsor (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "Illegal. Section 317 of the Communications Act requires stations to disclose matter aired in exchange for money, services or other valuable consideration.",
+       "source_url": "https://wiley.law/alert-1827"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A sponsor pays for or supplies a segment, and the stations run it looking like their own news without telling viewers who is behind it.",
+     "how_it_works": "A message looks more believable as news than as an advert, so a sponsor gains when the label is left off. The US regulator, the FCC, found that 64 Sinclair stations aired segments about a cancer institute more than 1,400 times as news or programmes although a foundation had sponsored them, and 13 other stations aired them 280 times. Sinclair agreed to a $48 million fine in a consent decree closing three investigations. Earlier cases began with a complaint about company-made video news releases and ended in proposed fines of $4,000 per station.",
+     "cases": [
+      {
+       "name": "FCC consent decree with Sinclair Broadcast Group",
+       "year": 2020,
+       "country": "USA",
+       "place": "suburban Baltimore, Maryland (Sinclair's base)",
+       "lat": 39.2909,
+       "lon": -76.6108,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "TV station group owner",
+       "what_happened": "The FCC found that 64 Sinclair stations aired paid segments about the Utah-based Huntsman Cancer Institute as news more than 1,400 times, and that Sinclair gave them to 13 other stations that aired them 280 times without being told of the sponsorship. The consent decree also closed investigations tied to Sinclair's failed bid for Tribune's stations.",
+       "outcome": "agreed to a $48 million fine and entered a consent decree to close three FCC investigations",
+       "source_title": "FCC Fines Sinclair Record $48 Million For Deceptive Bid For Tribune Stations (NPR)",
+       "source_url": "https://www.npr.org/2020/05/07/851783937/fcc-fines-sinclair-record-48-million-for-deceptive-bid-for-tribune-stations",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "A 'news' segment keeps showing one brand, product or organisation",
+      "An expert recommends a product by name",
+      "No 'sponsored by' or 'paid for by' line appears",
+      "The same segment runs many times, or on several stations, unchanged"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -4706,62 +4798,6 @@
      ]
     },
     {
-     "id": "G113-r6",
-     "short": "Passing off a paid ad as independent opinion",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [],
-     "reason": "Some sponsors and promoters hide the payment so that followers treat a bought message as an honest, independent view.",
-     "how_it_works": "The sponsor pays for the post and controls what is said, while viewers are not clearly told. Warner Bros. paid YouTubers from hundreds to tens of thousands of dollars each for videos of a new game, required positive coverage and told them not to show bugs; the videos got more than 5.5 million views. The disclosures were placed in the description box where most were hidden behind 'Show More'. Kim Kardashian was paid $250,000 for one Instagram post about a crypto token and did not say she was paid. Regulators found these by comparing the posts with the payment records.",
-     "cases": [
-      {
-       "name": "FTC v. Warner Bros. Home Entertainment (paid YouTube gameplay videos)",
-       "year": 2016,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "video game publisher and paid YouTubers",
-       "what_happened": "The FTC said Warner Bros., through an ad agency, paid online influencers including PewDiePie to post positive gameplay videos of 'Middle Earth: Shadow of Mordor' without adequately disclosing the payment. PewDiePie's video alone was viewed more than 3.7 million times.",
-       "outcome": "settled FTC charges under a proposed order that requires clear disclosure of any material connection to influencers",
-       "source_title": "Warner Bros. Settles FTC Charges It Failed to Adequately Disclose It Paid Online Influencers to Post Gameplay Videos",
-       "source_url": "https://ftc.gov/news-events/press-releases/2016/07/warner-bros-settles-ftc-charges-it-failed-adequately-disclose-it",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
-       "name": "SEC order against Kim Kardashian (EthereumMax post)",
-       "year": 2022,
-       "country": "USA",
-       "place": "Washington, D.C.",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "celebrity influencer",
-       "what_happened": "The SEC found that Kim Kardashian promoted EMAX tokens on Instagram without disclosing that she was paid $250,000 for the post. She agreed to pay $1.26 million, including a $1,000,000 penalty, and not to promote crypto asset securities for three years.",
-       "outcome": "settled without admitting or denying the SEC's findings; the order found she violated the anti-touting provision of the federal securities laws",
-       "source_title": "SEC Charges Kim Kardashian for Unlawfully Touting Crypto Security",
-       "source_url": "https://www.sec.gov/news/press-release/2022-183",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "A creator praises a product with no label, and later a regulator or news report shows there was a payment",
-      "The only notice is hidden behind 'Show more' or far down the description",
-      "Every paid video about the product is positive and none mentions faults",
-      "A celebrity posts a link to buy an investment and does not say whether they were paid"
-     ]
-    },
-    {
      "id": "G113-r7",
      "short": "Using fans' trust to sell with false claims",
      "band": 4,
@@ -4871,6 +4907,66 @@
       "Ruled out or weakened by: published funding sources and ad-disclosure labels that match what the creator says",
       "Ruled out or weakened by: the creator holding the same views long before any alleged payment, or criticising the supposed payer",
       "A charge or indictment alone does not confirm it; only a plea, verdict or regulator finding does"
+     ]
+    },
+    {
+     "id": "G113-r9",
+     "short": "Passing off a paid ad as independent opinion (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. Some sponsors and promoters hide the payment so that followers treat a bought message as an honest, independent view.",
+     "how_it_works": "The sponsor pays for the post and controls what is said, while viewers are not clearly told. Warner Bros. paid YouTubers from hundreds to tens of thousands of dollars each for videos of a new game, required positive coverage and told them not to show bugs; the videos got more than 5.5 million views. The disclosures were placed in the description box where most were hidden behind 'Show More'. Kim Kardashian was paid $250,000 for one Instagram post about a crypto token and did not say she was paid. Regulators found these by comparing the posts with the payment records.",
+     "cases": [
+      {
+       "name": "SEC order against Kim Kardashian (EthereumMax post)",
+       "year": 2022,
+       "country": "USA",
+       "place": "Washington, D.C.",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "celebrity influencer",
+       "what_happened": "The SEC found that Kim Kardashian promoted EMAX tokens on Instagram without disclosing that she was paid $250,000 for the post. She agreed to pay $1.26 million, including a $1,000,000 penalty, and not to promote crypto asset securities for three years.",
+       "outcome": "settled without admitting or denying the SEC's findings; the order found she violated the anti-touting provision of the federal securities laws",
+       "source_title": "SEC Charges Kim Kardashian for Unlawfully Touting Crypto Security",
+       "source_url": "https://www.sec.gov/news/press-release/2022-183",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      },
+      {
+       "name": "FTC v. Warner Bros. Home Entertainment (paid YouTube gameplay videos)",
+       "year": 2016,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "video game publisher and paid YouTubers",
+       "what_happened": "The FTC said Warner Bros., through an ad agency, paid online influencers including PewDiePie to post positive gameplay videos of 'Middle Earth: Shadow of Mordor' without adequately disclosing the payment. PewDiePie's video alone was viewed more than 3.7 million times.",
+       "outcome": "settled FTC charges under a proposed order that requires clear disclosure of any material connection to influencers",
+       "source_title": "Warner Bros. Settles FTC Charges It Failed to Adequately Disclose It Paid Online Influencers to Post Gameplay Videos",
+       "source_url": "https://ftc.gov/news-events/press-releases/2016/07/warner-bros-settles-ftc-charges-it-failed-adequately-disclose-it",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "A creator praises a product with no label, and later a regulator or news report shows there was a payment",
+      "The only notice is hidden behind 'Show more' or far down the description",
+      "Every paid video about the product is positive and none mentions faults",
+      "A celebrity posts a link to buy an investment and does not say whether they were paid"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5132,25 +5228,6 @@
      "how_it_works": "The US Federal Trade Commission (FTC) said Vizio's TVs captured second-by-second information about what was on screen on 11 million TVs, starting in February 2014, and sold it to other companies that used it to target ads across devices. The setting was presented as 'Smart Interactivity' without saying it switched on viewing data collection. The FTC also said General Motors and OnStar used a misleading sign-up process, collected precise location and driving behaviour from millions of vehicles, and sold it, including sharing with consumer reporting agencies. Both companies settled; the cases began from regulators' investigations.",
      "cases": [
       {
-       "name": "FTC and New Jersey v. Vizio",
-       "year": 2017,
-       "country": "USA",
-       "place": "New Jersey (US District Court for the District of New Jersey)",
-       "lat": 40.0757,
-       "lon": -74.4042,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "smart TV maker",
-       "what_happened": "The FTC and the New Jersey Attorney General said Vizio's smart TVs captured second-by-second information about video shown on 11 million TVs without owners' knowledge or consent. Vizio added details such as age, sex and income and sold the data to third parties, who used it for purposes including targeting ads across devices. The court order requires clear disclosure and express consent, and deletion of data collected before March 1, 2016.",
-       "outcome": "\"agreed to pay $2.2 million to settle charges\" (the release lists $1.5 million to the FTC and $1 million to New Jersey, with $300,000 of that suspended)",
-       "flows": [],
-       "source_title": "VIZIO to Pay $2.2 Million to FTC, State of New Jersey to Settle Charges It Collected Viewing Histories on 11 Million Smart Televisions without Users' Consent",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
-      {
        "name": "FTC order against General Motors and OnStar",
        "year": 2026,
        "country": "USA",
@@ -5189,25 +5266,6 @@
      "reason": "They are doing this because the data is valuable for advertising or for building products, so some companies kept collecting or storing it after users switched it off or asked for deletion.",
      "how_it_works": "Forty US states said Google kept tracking location after users opted out and misled users about its location practices since at least 2014. The states said location data is a key part of Google's advertising business. The investigation started after a 2018 Associated Press story. Separately, the US Justice Department and the FTC said Amazon kept children's Alexa voice recordings indefinitely by default and sometimes failed to delete recordings and location data when asked. The FTC wrote that more than 800,000 children had their own Alexa profiles and that transcripts were kept in a form usable for product development.",
      "cases": [
-      {
-       "name": "40 US states' settlement with Google over location tracking",
-       "year": 2022,
-       "country": "USA",
-       "place": "Hartford, Connecticut",
-       "lat": 41.7662,
-       "lon": -72.6733,
-       "place_precision": "city",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "phone software and advertising company",
-       "what_happened": "Attorneys general of 40 states said Google continued to track users' location after they opted out and had misled users about location tracking since at least 2014. They said location data is a key part of Google's digital advertising business. Google agreed to show users more information when they turn location settings on or off.",
-       "outcome": "Google agreed to a $391.5 million settlement with 40 states",
-       "flows": [],
-       "source_title": "Google settles charges of user location tracking for $391.5 million (AP via PBS NewsHour)",
-       "source_url": "https://www.pbs.org/newshour/amp/politics/google-settles-charges-of-user-location-tracking-charges-for-391-5-million",
-       "source_type": "news report",
-       "accessed": "2026-12-29"
-      },
       {
        "name": "United States v. Amazon (Alexa children's voice recordings)",
        "year": 2023,
@@ -5321,6 +5379,90 @@
       "Ruled out for an app if it has no microphone permission, or the phone's microphone indicator never comes on",
       "Check other explanations first: your searches, location, shopping history and what people near you looked up can all lead to the same ad",
       "The 2018 test covered only Android apps at that time, so it does not rule out every app or device"
+     ]
+    },
+    {
+     "id": "G114-r9",
+     "short": "Selling your data without clearly asking you (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. They are doing this because the data can be sold to other companies for money, and regulators have acted against makers that did it without telling people clearly or getting consent.",
+     "how_it_works": "The US Federal Trade Commission (FTC) said Vizio's TVs captured second-by-second information about what was on screen on 11 million TVs, starting in February 2014, and sold it to other companies that used it to target ads across devices. The setting was presented as 'Smart Interactivity' without saying it switched on viewing data collection. The FTC also said General Motors and OnStar used a misleading sign-up process, collected precise location and driving behaviour from millions of vehicles, and sold it, including sharing with consumer reporting agencies. Both companies settled; the cases began from regulators' investigations.",
+     "cases": [
+      {
+       "name": "FTC and New Jersey v. Vizio",
+       "year": 2017,
+       "country": "USA",
+       "place": "New Jersey (US District Court for the District of New Jersey)",
+       "lat": 40.0757,
+       "lon": -74.4042,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "smart TV maker",
+       "what_happened": "The FTC and the New Jersey Attorney General said Vizio's smart TVs captured second-by-second information about video shown on 11 million TVs without owners' knowledge or consent. Vizio added details such as age, sex and income and sold the data to third parties, who used it for purposes including targeting ads across devices. The court order requires clear disclosure and express consent, and deletion of data collected before March 1, 2016.",
+       "outcome": "\"agreed to pay $2.2 million to settle charges\" (the release lists $1.5 million to the FTC and $1 million to New Jersey, with $300,000 of that suspended)",
+       "flows": [],
+       "source_title": "VIZIO to Pay $2.2 Million to FTC, State of New Jersey to Settle Charges It Collected Viewing Histories on 11 Million Smart Televisions without Users' Consent",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it",
+       "source_type": "regulator",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "A setting with a friendly name is switched on by default",
+      "You were signed up to a 'driving score' or similar feature at the dealer or during setup",
+      "A company you never dealt with holds a report about you",
+      "The sign-up screens did not say who the data would be sold to",
+      "A regulator has opened a case against the maker"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
+     "id": "G114-r10",
+     "short": "Keeping data after you said no or asked to delete (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. They are doing this because the data is valuable for advertising or for building products, so some companies kept collecting or storing it after users switched it off or asked for deletion.",
+     "how_it_works": "Forty US states said Google kept tracking location after users opted out and misled users about its location practices since at least 2014. The states said location data is a key part of Google's advertising business. The investigation started after a 2018 Associated Press story. Separately, the US Justice Department and the FTC said Amazon kept children's Alexa voice recordings indefinitely by default and sometimes failed to delete recordings and location data when asked. The FTC wrote that more than 800,000 children had their own Alexa profiles and that transcripts were kept in a form usable for product development.",
+     "cases": [
+      {
+       "name": "40 US states' settlement with Google over location tracking",
+       "year": 2022,
+       "country": "USA",
+       "place": "Hartford, Connecticut",
+       "lat": 41.7662,
+       "lon": -72.6733,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "phone software and advertising company",
+       "what_happened": "Attorneys general of 40 states said Google continued to track users' location after they opted out and had misled users about location tracking since at least 2014. They said location data is a key part of Google's digital advertising business. Google agreed to show users more information when they turn location settings on or off.",
+       "outcome": "Google agreed to a $391.5 million settlement with 40 states",
+       "flows": [],
+       "source_title": "Google settles charges of user location tracking for $391.5 million (AP via PBS NewsHour)",
+       "source_url": "https://www.pbs.org/newshour/amp/politics/google-settles-charges-of-user-location-tracking-charges-for-391-5-million",
+       "source_type": "news report",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Ads or maps still show places you went after you turned location off",
+      "There are two or more settings that seem to control the same thing",
+      "Deleted recordings or history show up again or still shape what you see",
+      "A child's profile keeps old voice recordings with no end date",
+      "News reports or researchers find the setting does not do what it says"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5537,12 +5679,12 @@
     },
     {
      "id": "G115-r4",
-     "short": "Keeping bad news from investors and buyers",
-     "band": 4,
+     "short": "Keeping bad news from investors and buyers (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "The company keeps the breach quiet, or plays it down, so that investors and buyers do not mark down its value.",
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The company keeps the breach quiet, or plays it down, so that investors and buyers do not mark down its value.",
      "how_it_works": "News of a big breach can lower a share price or the price of a company sale. The SEC found that Yahoo's security team learned within days of a December 2014 theft of data on hundreds of millions of accounts, but the company did not disclose it until 2016, while it was closing the sale of its business to Verizon. In 2024 the SEC fined four companies for reports that made breaches look smaller than they knew them to be. These cases were caught when regulators compared internal records with what the companies told investors.",
      "cases": [
       {
@@ -5589,6 +5731,10 @@
       "The breach comes out only after a buyer or auditor starts asking questions",
       "Earlier reports to investors spoke of breach risk only as a possibility",
       "A regulator later says senior managers knew much earlier"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -6048,25 +6194,6 @@
        "source_type": "news report",
        "flows": [],
        "accessed": "2026-12-29"
-      },
-      {
-       "name": "FTC v. Devumi (fake followers and likes)",
-       "year": 2019,
-       "country": "USA",
-       "place": "Florida (US District Court, Southern District of Florida)",
-       "lat": 27.7568,
-       "lon": -81.464,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "seller of fake social media followers",
-       "what_happened": "The FTC said the now-defunct company sold fake followers, subscribers, views and likes to actors, athletes, musicians, law firm partners and others, filling more than 58,000 orders for fake Twitter followers.",
-       "outcome": "settled FTC charges; stipulated final order with a $2.5 million monetary judgment against the owner, the remainder suspended once he pays $250,000",
-       "source_title": "Devumi, Owner and CEO Settle FTC Charges They Sold Fake Indicators of Social Media Influence; Cosmetics Firm Sunday Riley, CEO Settle FTC Charges That Employees Posted Fake Online Reviews",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2019/10/devumi-owner-ceo-settle-ftc-charges-they-sold-fake-indicators-social-media-influence-cosmetics-firm?ref=devilslane.com",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
       }
      ],
      "signs": [
@@ -6079,12 +6206,12 @@
     },
     {
      "id": "G116-r5",
-     "short": "Hiding bad reviews so ratings look better",
-     "band": 4,
+     "short": "Hiding bad reviews so ratings look better (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "A seller blocks low-star reviews because a page showing only happy customers sells more.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A seller blocks low-star reviews because a page showing only happy customers sells more.",
      "how_it_works": "The FTC said Fashion Nova used a review tool that posted 4 and 5 star reviews automatically and held lower ones for approval, then never approved them from late 2015 to November 2019. Hundreds of thousands of lower-starred reviews were withheld. The FTC also sent letters to 10 companies that offer review management services, warning that avoiding collecting or publishing negative reviews violates the FTC Act. UK guidance treats inviting only satisfied customers to review as misleading.",
      "cases": [
       {
@@ -6113,6 +6240,10 @@
       "Your own low-star review never appears",
       "Only customers who said they were happy get asked for a public review",
       "Thousands of reviews but none mention late delivery or returns"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -6259,6 +6390,48 @@
       "Rules it out: businesses that never advertised show the same pattern of filtered reviews",
       "Rules it out: the timing of rating changes does not match the dates of the sales calls",
       "Note: the 2014 ruling neither confirmed nor ruled out the claim; it only said the facts alleged were not extortion"
+     ]
+    },
+    {
+     "id": "G116-r9",
+     "short": "Faking reviews or followers to win sales (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A company writes its own reviews, or buys fake ones, because higher ratings and bigger follower counts bring in sales.",
+     "how_it_works": "In the Sunday Riley case, the FTC quoted a 2016 email from the chief executive telling staff to always leave 5 stars and to dislike negative reviews, because getting them removed 'directly translates into sales'. In Italy, a business sold packages of fake TripAdvisor reviews to hospitality businesses. In the US, Devumi filled more than 58,000 orders for fake Twitter followers. These were caught by the platforms themselves: Sephora removed the reviews, and TripAdvisor gave the court evidence from its own fraud investigations.",
+     "cases": [
+      {
+       "name": "FTC v. Devumi (fake followers and likes)",
+       "year": 2019,
+       "country": "USA",
+       "place": "Florida (US District Court, Southern District of Florida)",
+       "lat": 27.7568,
+       "lon": -81.464,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "seller of fake social media followers",
+       "what_happened": "The FTC said the now-defunct company sold fake followers, subscribers, views and likes to actors, athletes, musicians, law firm partners and others, filling more than 58,000 orders for fake Twitter followers.",
+       "outcome": "settled FTC charges; stipulated final order with a $2.5 million monetary judgment against the owner, the remainder suspended once he pays $250,000",
+       "source_title": "Devumi, Owner and CEO Settle FTC Charges They Sold Fake Indicators of Social Media Influence; Cosmetics Firm Sunday Riley, CEO Settle FTC Charges That Employees Posted Fake Online Reviews",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2019/10/devumi-owner-ceo-settle-ftc-charges-they-sold-fake-indicators-social-media-influence-cosmetics-firm?ref=devilslane.com",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "Reviewer accounts are new and have reviewed only one brand",
+      "Glowing reviews answer the exact complaints made in earlier bad reviews",
+      "Negative reviews get many 'not helpful' votes very fast",
+      "A small account has a huge follower count but almost no comments or likes",
+      "Reviews use marketing phrases from the brand's own adverts"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -6749,25 +6922,6 @@
        "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca9/16-35010/16-35010-2018-03-28.html",
        "source_type": "court",
        "accessed": "2026-12-29"
-      },
-      {
-       "name": "$155 million settlement over Big Fish social casino apps",
-       "year": 2020,
-       "country": "USA",
-       "place": "Washington State (US District Court, Western District of Washington)",
-       "lat": 47.2868,
-       "lon": -120.2126,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "judicial",
-       "actor_type": "social casino app owners",
-       "what_happened": "Players alleged that the apps Big Fish Casino, Jackpot Magic Slots and Epic Diamond Slots offered gambling games prohibited under Washington state law. Churchill Downs agreed to pay $124 million and Aristocrat Leisure the remaining $31 million.",
-       "outcome": "the companies agreed to offer the $155 million settlement, which remains subject to approval by the court",
-       "flows": [],
-       "source_title": "$155 Million Offered to Settle Two Big Fish Games Class Action Lawsuits (Womble Bond Dickinson)",
-       "source_url": "https://www.womblebonddickinson.com/us/node/13825",
-       "source_type": "law firm summary",
-       "accessed": "2026-12-29"
       }
      ],
      "signs": [
@@ -6820,6 +6974,74 @@
       "Made less likely by published matchmaking rules and published odds that outside testers can check against large samples of real results",
       "A patent alone does not confirm it: companies patent many ideas they never use, and the companies named said it was not in their games",
       "Ruled out for a specific game if an independent audit of its matchmaking finds no link to purchase history"
+     ]
+    },
+    {
+     "id": "G117-r9",
+     "short": "Running gambling without a gambling licence (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [
+      {
+       "country": "BEL",
+       "status": "Belgium's Gaming Commission found in 2018 that paid loot boxes in three of four games it tested broke gambling rules and must be removed",
+       "source_url": "https://www.pcgamer.com/belgiums-gambling-commission-rules-against-loot-boxes-in-overwatch-fifa-18-and-csgo/"
+      },
+      {
+       "country": "NLD",
+       "status": "The Council of State ruled in 2022 that the packs in one football game were not a game of chance needing a licence, and revoked the gambling regulator's penalty",
+       "source_url": "https://www.raadvanstate.nl/actueel/nieuws/@130206/dwangsom-onterecht-opgelegd-loot-boxes/"
+      },
+      {
+       "country": "GBR",
+       "status": "Most loot boxes are unlikely to meet the legal definition of gambling because the prize stays inside the game; the government said in 2022 it would not extend gambling regulation to them",
+       "source_url": "https://www.gov.uk/government/consultations/loot-boxes-in-video-games-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-loot-boxes-in-video-games"
+      },
+      {
+       "country": "AUS",
+       "status": "Legal, but from 22 September 2024 games with paid chance-based purchases get at least an M rating and games with simulated gambling are rated R 18+",
+       "source_url": "https://www.classification.gov.au/about-us/media-and-news/news/new-classifications-for-gambling-content-video-games"
+      },
+      {
+       "country": "USA",
+       "status": "No general ban; a federal appeals court held in 2018 that one casino app was illegal gambling under Washington State law, and a 2025 proposed FTC order bars one company from selling loot boxes to under-16s without a parent's consent",
+       "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca9/16-35010/16-35010-2018-03-28.html"
+      }
+     ],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Calling a product a game lets a company take money for games of chance without the licence, age checks and limits that gambling businesses must follow, and some authorities have ruled that this breaks gambling law.",
+     "how_it_works": "Belgium's Gaming Commission found in 2018 that paid loot boxes in Overwatch, FIFA 18 and CS:GO broke gambling rules, with penalties of up to five years in prison and an €800,000 fine, doubled where minors are involved. In the United States, a federal appeals court held that the Big Fish Casino app \"constituted illegal gambling under Washington law\" because its virtual chips were a \"thing of value\"; one player said she lost over $1,000 of chips. Two companies later agreed to pay $155 million to settle. The outcome depends on each place's law: the Dutch Council of State reached the opposite result for FIFA's packs in 2022.",
+     "cases": [
+      {
+       "name": "$155 million settlement over Big Fish social casino apps",
+       "year": 2020,
+       "country": "USA",
+       "place": "Washington State (US District Court, Western District of Washington)",
+       "lat": 47.2868,
+       "lon": -120.2126,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "social casino app owners",
+       "what_happened": "Players alleged that the apps Big Fish Casino, Jackpot Magic Slots and Epic Diamond Slots offered gambling games prohibited under Washington state law. Churchill Downs agreed to pay $124 million and Aristocrat Leisure the remaining $31 million.",
+       "outcome": "the companies agreed to offer the $155 million settlement, which remains subject to approval by the court",
+       "flows": [],
+       "source_title": "$155 Million Offered to Settle Two Big Fish Games Class Action Lawsuits (Womble Bond Dickinson)",
+       "source_url": "https://www.womblebonddickinson.com/us/node/13825",
+       "source_type": "law firm summary",
+       "accessed": "2026-12-29"
+      }
+     ],
+     "signs": [
+      "The app looks like a casino, with slots, chips and jackpots, but says it is 'just for fun'",
+      "You can buy more chips or spins with real money when you run out",
+      "Items or chips can be passed to other players or sold for money outside the game",
+      "A feature is switched off or the game is unavailable in certain countries",
+      "There is no age check even though the app sells games of chance"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],

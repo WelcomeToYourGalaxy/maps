@@ -873,56 +873,6 @@
      "how_it_works": "With few workers, shelf tags do not get changed and boxes pile up. Wisconsin inspectors checked 7,344 products in 238 Dollar General stores and found 662 that scanned higher than the shelf price, by 17% on average. Ohio's consent judgment makes the company staff its stores enough to keep shelf tags up to date. The US workplace safety agency OSHA cited alleged blocked emergency exits and unsafe storage, and the company agreed to pay $12 million in penalties. These cases were caught by routine price inspections by county auditors and state inspectors, and by OSHA store inspections.",
      "cases": [
       {
-       "name": "Ohio Attorney General v. Dollar General (price accuracy)",
-       "year": 2023,
-       "country": "USA",
-       "place": "Butler County, Ohio (where the case originated)",
-       "lat": 39.4233,
-       "lon": -84.5937,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "discount store chain",
-       "what_happened": "A Butler County auditor's price inspection found items rang up for more than the shelf price, and other county auditors found similar errors. Under a consent judgment, the company must staff stores enough to keep shelf tags updated, match the shelf price when a customer points out a higher one, and run random price checks every 45 days.",
-       "outcome": "$1 million settlement under a consent judgment; $750,000 went to food banks and hunger-relief groups in Ohio's 88 counties",
-       "flows": [
-        {
-         "from_place": "Tennessee (where the company is based)",
-         "from_lat": 35.773,
-         "from_lon": -86.282,
-         "to_place": "Ohio",
-         "to_lat": 40.2254,
-         "to_lon": -82.6881,
-         "what_moved": "money",
-         "amount": "$1 million settlement",
-         "source_url": "https://ohioattorneygeneral.gov/Media/Newsletters/Consumer-Advocate/February-2024/Dollar-General-settlement-brings-help-to-Ohioans"
-        }
-       ],
-       "source_title": "Dollar General settlement brings help to Ohioans (Ohio Attorney General, Consumer Advocate, February 2024)",
-       "source_url": "https://ohioattorneygeneral.gov/Media/Newsletters/Consumer-Advocate/February-2024/Dollar-General-settlement-brings-help-to-Ohioans",
-       "source_type": "government",
-       "accessed": "2026-12-18"
-      },
-      {
-       "name": "Wisconsin DATCP settlement with Dollar General (price accuracy)",
-       "year": 2023,
-       "country": "USA",
-       "place": "Wisconsin",
-       "lat": 44.4309,
-       "lon": -89.6885,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "agency-regulator",
-       "actor_type": "discount store chain",
-       "what_happened": "State inspectors checked 7,344 products at 238 Dollar General stores between January 30 and February 10, 2023. They alleged 662 price accuracy violations: about 9% of products scanned higher than the shelf price, by an average of 17%. A 2018 settlement over similar alleged violations had cost $10,586.50.",
-       "outcome": "settled without admitting any violation of Wisconsin law; will pay $850,006.11 in civil forfeitures, surcharges and fees",
-       "flows": [],
-       "source_title": "DATCP Announces Settlement with Dollar General for Price Accuracy Violations",
-       "source_url": "https://datcp.wi.gov/Pages/News_Media/20231120DollarGeneralSettlement.aspx",
-       "source_type": "regulator",
-       "accessed": "2026-12-18"
-      },
-      {
        "name": "OSHA corporate-wide settlement with Dollar General",
        "year": 2024,
        "country": "USA",
@@ -992,6 +942,79 @@
       "Researchers quoted by public radio said the evidence was still limited and that city supermarkets mostly absorb dollar store competition",
       "A grocer can close for other reasons, such as an owner retiring or a larger supermarket opening within driving distance",
       "The USDA study measures what happened to grocers after a dollar store opened; it does not show what the chain intended"
+     ]
+    },
+    {
+     "id": "A002-r9",
+     "short": "Very lean staffing that broke rules in some stores (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The store can pay its way in a small place partly because it runs with very few workers, and regulators have acted where that lean running led to wrong prices and unsafe stores.",
+     "how_it_works": "With few workers, shelf tags do not get changed and boxes pile up. Wisconsin inspectors checked 7,344 products in 238 Dollar General stores and found 662 that scanned higher than the shelf price, by 17% on average. Ohio's consent judgment makes the company staff its stores enough to keep shelf tags up to date. The US workplace safety agency OSHA cited alleged blocked emergency exits and unsafe storage, and the company agreed to pay $12 million in penalties. These cases were caught by routine price inspections by county auditors and state inspectors, and by OSHA store inspections.",
+     "cases": [
+      {
+       "name": "Wisconsin DATCP settlement with Dollar General (price accuracy)",
+       "year": 2023,
+       "country": "USA",
+       "place": "Wisconsin",
+       "lat": 44.4309,
+       "lon": -89.6885,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "agency-regulator",
+       "actor_type": "discount store chain",
+       "what_happened": "State inspectors checked 7,344 products at 238 Dollar General stores between January 30 and February 10, 2023. They alleged 662 price accuracy violations: about 9% of products scanned higher than the shelf price, by an average of 17%. A 2018 settlement over similar alleged violations had cost $10,586.50.",
+       "outcome": "settled without admitting any violation of Wisconsin law; will pay $850,006.11 in civil forfeitures, surcharges and fees",
+       "flows": [],
+       "source_title": "DATCP Announces Settlement with Dollar General for Price Accuracy Violations",
+       "source_url": "https://datcp.wi.gov/Pages/News_Media/20231120DollarGeneralSettlement.aspx",
+       "source_type": "regulator",
+       "accessed": "2026-12-18"
+      },
+      {
+       "name": "Ohio Attorney General v. Dollar General (price accuracy)",
+       "year": 2023,
+       "country": "USA",
+       "place": "Butler County, Ohio (where the case originated)",
+       "lat": 39.4233,
+       "lon": -84.5937,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "discount store chain",
+       "what_happened": "A Butler County auditor's price inspection found items rang up for more than the shelf price, and other county auditors found similar errors. Under a consent judgment, the company must staff stores enough to keep shelf tags updated, match the shelf price when a customer points out a higher one, and run random price checks every 45 days.",
+       "outcome": "$1 million settlement under a consent judgment; $750,000 went to food banks and hunger-relief groups in Ohio's 88 counties",
+       "flows": [
+        {
+         "from_place": "Tennessee (where the company is based)",
+         "from_lat": 35.773,
+         "from_lon": -86.282,
+         "to_place": "Ohio",
+         "to_lat": 40.2254,
+         "to_lon": -82.6881,
+         "what_moved": "money",
+         "amount": "$1 million settlement",
+         "source_url": "https://ohioattorneygeneral.gov/Media/Newsletters/Consumer-Advocate/February-2024/Dollar-General-settlement-brings-help-to-Ohioans"
+        }
+       ],
+       "source_title": "Dollar General settlement brings help to Ohioans (Ohio Attorney General, Consumer Advocate, February 2024)",
+       "source_url": "https://ohioattorneygeneral.gov/Media/Newsletters/Consumer-Advocate/February-2024/Dollar-General-settlement-brings-help-to-Ohioans",
+       "source_type": "government",
+       "accessed": "2026-12-18"
+      }
+     ],
+     "signs": [
+      "Only one or two workers are in the store, even at busy times",
+      "Boxes and carts block aisles or doors",
+      "The price at the register is higher than the price on the shelf tag",
+      "Shelf tags are missing or out of date",
+      "A government inspection notice is posted in the store"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
