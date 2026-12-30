@@ -196,6 +196,11 @@ worldwide and to say so.
   Pages not found: 'Kim Hong-gul', 'Preecha Chan-o-cha'. Already on the map: Rafsanjani, Gemayel.
 - Puerto Rico is filed under United States (no separate country key).
 
+## Round 17 (30 December 2026)
+- Second-tier batch ten, `research/c17_tier2.py`: 18 records. Cyprus, Benin and Mauritania are new countries.
+  Not written: Jeff Radebe and Beppe Fenech Adami (pages too thin). Page not found: 'Jimmy Akena'.
+  Already on the map: Haughey, Fukuda, Bobby Nasution, Dushyant Singh, Frangieh, Arévalo, Maia.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
