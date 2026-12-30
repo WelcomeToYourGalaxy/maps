@@ -118,8 +118,19 @@ worldwide and to say so.
   Jammu and Kashmir, Maharashtra).
 - Not found on a readable page: Antigua's Bird family (three prime ministers), which belongs here.
 
+## Round 6 (30 December 2026)
+- 26 of the 38 unchecked first-round records were read against a page and are now `read`
+  (`vr` added in the `c_*.py` files). 'Read' here means the record's main claims were confirmed on
+  the page; finer details rest on the cited primary source. Four were corrected: the Marcos record
+  (Romualdez arrested September 2026), the Yoon record (his wife's later sentences), Suharto
+  (never stood criminal trial), the Biden pardons (final hours, not minutes).
+- 12 remain unchecked because no page for them could be reached: Colombia (Merlano testimony),
+  Spain (Andalusia job-loss aid), Austria (state holding job), Brazil (secret budget), DR Congo
+  (bank), Honduras (family posts), Iraq (party shares), Italy (broadcaster), Jordan, Montenegro,
+  Mozambique (hidden loans), Papua New Guinea (wantok).
+
 ## Still to do
-- Check the 38 `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
+- Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Tanzania (relatives in the November 2025
   cabinet), Israel (party central-committee appointments), Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
   France (grands corps), Hong Kong.
