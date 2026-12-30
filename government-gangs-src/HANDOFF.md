@@ -161,6 +161,12 @@ worldwide and to say so.
   (the president's brother), Cuba (Raúl Castro's son), Rwanda (Kagame's children), UK (Dido Harding;
   the court rejected the connections claim).
 
+## Round 11 (30 December 2026)
+- Second-tier batch four, `research/c11_tier2.py`: 20 records (Mojtaba Khamenei is first tier).
+  Read and not written (page did not support the tie, or the first tier already covers it): Franck Biya,
+  Nabih Berri, Jyotiraditya Scindia, Min Aung Hlaing's children.
+- Nóos record: the start year 2004 is not on the page read; check it.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
