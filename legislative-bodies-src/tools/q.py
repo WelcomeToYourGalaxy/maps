@@ -15,7 +15,7 @@ def run(q, ep='qlever', timeout=300):
     data = urllib.parse.urlencode({'query': PFX + q}).encode()
     for k in range(4):
         try:
-            r = urllib.request.Request(url, data=data, headers={'Accept': 'application/sparql-results+json', 'User-Agent': 'WelcomeToYourGalaxy-maps/1.0 (civic education map build)'})
+            r = urllib.request.Request(url, data=data, headers={'Accept': 'application/sparql-results+json', 'User-Agent': 'legislature-list-reader/1.0 (civic education map build)'})
             d = json.load(urllib.request.urlopen(r, timeout=timeout))
             out = []
             for b in d['results']['bindings']:

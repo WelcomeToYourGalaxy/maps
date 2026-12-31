@@ -4,7 +4,7 @@ Licence of the data: CC BY-NC-SA 4.0, Inter-Parliamentary Union."""
 import json, sys, time, urllib.request
 RAW = sys.argv[1]
 def get(url):
-    r = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'WelcomeToYourGalaxy-maps/1.0'})
+    r = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'legislature-list-reader/1.0'})
     return json.load(urllib.request.urlopen(r, timeout=240))
 for kind in ['chambers', 'specialized_bodies', 'parliaments']:
     out, off = [], 1

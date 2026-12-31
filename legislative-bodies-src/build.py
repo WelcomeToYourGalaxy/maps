@@ -86,8 +86,10 @@ LENSES = [
 # ---------- figures for the text ----------
 _srcs = {}
 for e in W['E']:
-    if e.get('so'): _srcs.setdefault(e['so'], [e['su'], e.get('read', ''), 0])[2] += 1
-OFFLINKS = '; '.join('<a href="%s" target="_blank" rel="noopener">%s</a> (%s committees, %s)' % (v[0], k, num(v[2]), v[1]) for k, v in sorted(_srcs.items()))
+    if e.get('so'):
+        own = e['so'].startswith('The '); lab = C[e['iso']]['n'] + ': ' + e['so'][0].lower() + e['so'][1:] if own else e['so']
+        _srcs.setdefault((lab, e['su'] if own else ''), [e['su'], e.get('read', ''), 0])[2] += 1
+OFFLINKS = '; '.join('<a href="%s" target="_blank" rel="noopener">%s</a> (%s committees%s)' % (v[0], k[0], num(v[2]), ', ' + v[1] if v[1] else '') for k, v in sorted(_srcs.items()))
 OFFNAMES = ', '.join(sorted(C[i]['n'] for i in W['official'] if i in C))
 kc = collections.Counter(e[0] for e in E)
 n = lambda k: kc.get(KI[k], 0)
@@ -136,7 +138,7 @@ ABOUT = (
  '<table class="cov"><tr><th>What</th><th>Source</th><th>On the map</th></tr>'
  '<tr><td>Houses of national legislatures, with seats, presiding officer, clerk or secretary general, staff, committee and party-group counts, website and address</td><td>IPU Parline</td><td>%s</td></tr>'
  '<tr><td>Committees and caucuses on human rights, gender equality, youth, defence, finance and foreign affairs, with chair</td><td>IPU Parline</td><td rowspan="3">%s</td></tr>'
- '<tr><td>Committees of %s</td><td>Each parliament\'s own open data, which replaces Wikidata\'s list for that parliament</td></tr>'
+ '<tr><td>Committees of %s</td><td>Each parliament\'s own open data or website, or its current list on Wikipedia, read again every week. It replaces Wikidata\'s list for the houses it covers</td></tr>'
  '<tr><td>Other committees</td><td>Wikidata, directly and through the government charts of How To Make A Law</td></tr>'
  '<tr><td>Party groups and caucuses</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Sitting members and their parties</td><td>OpenSanctions, Wikidata, Wikipedia member lists and parliaments\' own websites (the files in legislative-bodies-src/officials)</td><td>%s</td></tr>'
@@ -164,7 +166,7 @@ ABOUT = (
  '<p>A legislature counts as national if Wikidata names it as its country\'s legislative body, or as part of one, or gives a country or territory as its jurisdiction. It counts as state or provincial if its jurisdiction has a regional code, or its class or name says so. Otherwise, if it names a place it serves, it counts as local.</p>'
  '<p>A body is drawn at its own recorded location or its seat. Failing that it is drawn at the seat of the body it belongs to, then at the centre of the place it serves, then, for national bodies, at the capital. Its card says which. %s of the %s houses are drawn at a recorded parliament seat and %s at the capital. Bodies at the same point are moved onto a small spiral round it, a few hundred metres to a few kilometres, so that each can be clicked.</p>'
  '<h3>Limits</h3><ul>'
- '<li><b>Committees are complete for %s parliaments and a sample for the rest.</b> Where a parliament publishes its own list, every committee it lists as current is here. Elsewhere the committees are whatever Wikidata holds, which can include one that was wound up and never given an end date. The houses themselves report %s standing committees to Parline; this map names %s committees in all, standing or not.</li>'
+ '<li><b>Committees are read from a full list for %s parliaments and are a sample for the rest.</b> For those parliaments the list comes from the parliament itself or from Wikipedia, and for some of them only one of the two houses has a list that could be read. Elsewhere the committees are whatever Wikidata holds, which can include one that was wound up and never given an end date. The houses themselves report %s standing committees to Parline; this map names %s committees in all, standing or not.</li>'
  '<li><b>Local councils follow where volunteers worked.</b> %s of the %s are in %s. Most countries have none on record. The <a href="how_to_reach_them.html">How To Reach Them</a> map covers local government far more fully.</li>'
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
  '<li><b>Officers below the presiding officer are thin.</b> Apart from the presiding officers and clerks that Parline gives for every house, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full.</li>'
