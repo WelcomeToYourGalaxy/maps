@@ -281,6 +281,15 @@ worldwide and to say so.
 - Read and not written: the El Fassi family again (Nizar Baraka's page gives only his grandfather);
   'Adeleke family' page not found.
 
+## Round 24 (31 December 2026)
+- Three nests in international sports bodies (bk='intl', added to `intl.json`): the Diacks at world
+  athletics (tier 1, Monaco), Havelange and Teixeira (Rio de Janeiro), Jack Warner and family (Port of Spain).
+  One province: the Zamora couple, Santiago del Estero. 317 groups in 143 countries; six international cases.
+- Read and not written: the Samaranch father and son at the IOC (two people, no group around them on the
+  page), Yury Chaika's sons (the page gives no detail of the 2015 allegations).
+- That the athletics federation sits in Monaco is from general knowledge, not from the page read.
+- Havelange's own dates as FIFA president were not on the page read and are not stated.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
