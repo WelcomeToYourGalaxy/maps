@@ -124,7 +124,7 @@ Launch sites are built in remote places for safety. Remote places are rarely emp
 
 The pattern on the ground matches the pattern in the sky. Those who decide gain from the site, and the people living beside it bear the cost.
 """,
- "The first slide shows the sites. The second lists the communities moved to make room for four of them. The third is a court ruling on one. The fourth is a town founded by a rocket company on a public beach. The fifth is what falls on villages downrange. The sixth is what happens to the people who build the rockets.",
+ "The first slide shows the sites that have reached orbit. The second shows every other spaceport in the world, open, closed or planned. The third lists the communities moved to make room for four of them. The fourth is a court ruling on one. The fifth is a town founded by a rocket company on a public beach. The sixth is what the public paid for spaceports that rockets do not use. The seventh is what falls on villages downrange. The eighth is what happens to the people who build the rockets.",
  "The race to claim places has shrunk the margin for error in low orbit from months to days.",
  [
   S("Thirty-Eight Places", """
@@ -136,6 +136,19 @@ A site near the equator gives a rocket a free push from the Earth's spin, and a 
 
 Each site closes sea, air and often land around it on launch days. As launches go from a few a year to one a day, the closures stop being occasional.
 """, y="1957 to 2026", rings=1, src=CELES, pl=["ussf", "cnes", "roscosmos", "casc", "isro"]),
+  S("Every Spaceport in the World", """
+The map now shows every launch site on the public record, open, closed or planned. Five public lists were merged to make it. They come to 229 sites in 58 countries and territories.
+
+<b>Working.</b> Only 31 of them have been used to reach orbit since 2020.
+
+<b>Open.</b> Another 45 are open and have sent nothing to orbit in that time. They are missile ranges, stations that fire small science rockets, and runways with a spaceport licence.
+
+<b>Waiting.</b> 23 are planned, or built and not yet used.
+
+<b>Closed.</b> The other 130 are closed, or have no launch on record today. Many were on other people's land. France launched from the Algerian desert, Italy from a platform off Kenya, a German company from Zaire and then Libya, and the United States from the Pacific atolls where it tested nuclear bombs.
+
+The traffic is narrower than the map. Since 2020, 1,499 launches have reached orbit, and 1,058 of them left from five places: Cape Canaveral, Vandenberg, Jiuquan, Xichang and Taiyuan. That is 71 per cent, from two countries.
+""", y="1914 to 2026", ports=1, cam=(75, 32), src=SITESWP, pl=["ussf", "casc", "cnes", "faa"]),
   S("Cleared for the Launch Pad", """
 Four sites on four continents were founded the same way.
 
@@ -168,6 +181,15 @@ Texas law says its beaches belong to the public. The company's licence already l
 
 A company founded a town, staffed its government and gained the power to shut a public beach for its own operations. Each step was lawful.
 """, y="2025", p="Boca Chica, Texas", at="Starbase", z=4.6, reg=True, pins=[("Starbase", "Starbase and Boca Chica Beach, Texas")], add=["United States"], ex=["r_starbase"], src=STARBASE, pl=["spacex", "faa"]),
+  S("Regional Example: Spaceports Without Rockets", """
+Regional Example: the United States. The aviation regulator's list of American spaceports has 18 names on it. Seven of them have sent something to orbit. Another seven are airports: Huntsville, Midland, Houston, Titusville, Jacksonville, Burns Flat in Oklahoma, and Watkins outside Denver. The launch records used for this map show no flight to space from any of the seven.
+
+New Mexico built its spaceport in the desert with about 220 million dollars of public money. Its main tenant, the space tourism company Virgin Galactic, stopped flying there in 2024 to build a new craft. It then used a clause in its agreement to cut what it pays the state agency by 1.66 million dollars a year.
+
+Camden County in Georgia has about 55,000 people. It spent some 12 million dollars trying to open a spaceport, and won a federal licence in 2021. In March 2022 about seven in ten voters rejected it. The county went to court to have the vote thrown out, and lost at the state's highest court in February 2023. Nothing was built.
+
+The licence covers whether a launch would be safe. Whether any rocket company has agreed to use the site is not part of the test.
+""", y="2006 to 2026", p="United States", at=(-93, 33), z=3.4, cam=(-93, 34), camz=3.05, reg=True, pins=[("Upham", "Spaceport America: about 220 million dollars"), ("Camden County", "Camden County: 12 million dollars, nothing built"), "Huntsville", "Midland", "Houston", "Titusville", "Jacksonville", "Burns Flat", "Watkins"], add=["United States"], ex=["r_camden"], src=FAASPT, pl=["faa"]),
   S("Regional Example: Boosters Over Villages", """
 Regional Example: China. Three of China's four main launch sites are far inland, placed there in the 1960s and 1970s to be out of reach of attack. A rocket leaving them drops its used first stage on Chinese territory.
 
@@ -191,7 +213,9 @@ The pattern from the earlier chapters holds inside the factory. The rules exist,
  ],
  src=[{"t": "Room: The Space Journal, Space architecture on Earth", "u": DISPLACE},
       {"t": "Inter-American Court of Human Rights, press release on Quilombola Communities of Alcântara v. Brazil (13 March 2025)", "u": ALCANCT},
-      {"t": "Texas Tribune, Texas gives Starbase authority over beach closures (June 2025)", "u": STARBEACH}]))
+      {"t": "Texas Tribune, Texas gives Starbase authority over beach closures (June 2025)", "u": STARBEACH},
+      {"t": "Albuquerque Journal, Spaceport America says Virgin Galactic has slashed payments for services (2026)", "u": SPAMER},
+      {"t": "Georgia Public Broadcasting, 5 things in Spaceport Camden spending (August 2023)", "u": CAMDENCOST}]))
 
 # =====================================================================================  PART 6
 FLOWS.append(F("junk", 5, "The Junk",
@@ -377,7 +401,7 @@ The story began with a promise made in 1967: that space belongs to no one and is
 
 Nothing on the way was a secret or, for the most part, against the law. Each level did what the level above allowed. The treaties appointed nobody to share out the places. The registry gave them to whoever filed first. Governments paid for the rockets and licensed their own companies. The companies moved first.
 
-The following slides put the chain in order and then turn the map from the organisations used as examples to the bodies with the most weight in the system.
+The following slides put the chain in order, look at what is already booked to launch, and then turn the map from the organisations used as examples to the bodies with the most weight in the system.
 """,
  "",
  "On the Moon, two blocs are heading for the same few craters, and a resource has been sold before any rule exists.",
@@ -397,6 +421,21 @@ The following slides put the chain in order and then turn the map from the organ
 
 <b>Left behind</b> are 14,838 large pieces of junk, metal in the ozone layer and streaks across the stars. Almost nobody on Earth was asked about any of it.
 """, w=1),
+  S("495 Launches on the Calendar", """
+The public launch calendar is kept by volunteers from what companies and agencies announce. On 30 December 2026 it held 495 launches still to come.
+
+<b>What they carry.</b> One in three puts up communications satellites, 165 in all. Ninety of those are for a single customer, Amazon's network. Another 68, or 14 per cent, are listed as government or top secret.
+
+<b>What the public hears about.</b> Crews, Moon landers, planet missions, telescopes and first flights of large rockets come to 74, or 15 per cent.
+
+<b>Who launches them.</b> Five companies have 72 per cent of the bookings. SpaceX has the most, with 138.
+
+<b>Where from.</b> 293 leave from the United States, or 59 per cent. The labels give the count for the five busiest places.
+
+The calendar is short in two places. China announces most launches a few days ahead, so only 10 from its sites are listed. SpaceX lists its own Starlink flights close to the day, so the largest single stream of launches is mostly missing.
+
+The box headed Upcoming launches lists every one, with the headliners highlighted.
+""", y="As listed on 30 December 2026", ports=1, cam=(-75, 12), p="The five busiest places", pins=[("Cape Canaveral", "Cape Canaveral and Kennedy: 211"), ("Kourou", "Kourou: 78"), ("Vandenberg", "Vandenberg: 62"), ("Mahia", "Mahia: 49"), ("Sriharikota", "Sriharikota: 21")], src=LL2, pl=["spacex", "faa", "ussf"]),
   S("The Bodies With the Most Weight", """
 The map now shows only the bodies that carry the most weight in the system, whether or not the story used them as examples.
 

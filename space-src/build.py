@@ -76,18 +76,41 @@ WD = json.load(open(DATA + "entities.json"))
 WDKIND = dict(WD["kinds"])
 PTK = [WDKIND[k] for k in ["agency", "launch", "spaceco", "industry", "maker", "aero", "operator", "port"]]
 KI = {k: i for i, k in enumerate(["agency", "launch", "spaceco", "industry", "maker", "aero", "operator", "port"])}
-GROUP = {"port": 1, "agency": 2}          # 0 companies, 1 sites, 2 government bodies
-GROUPNAME = ["Companies", "Launch sites and spaceports", "Government agencies and public bodies"]
+GROUP = {"agency": 1}          # 0 companies, 1 government bodies; the spaceports are in the layer of their own below
+GROUPNAME = ["Companies", "Government agencies and public bodies"]
 PTS = []
-for o in WD["rows"]:
+WDORG = [o for o in WD["rows"] if o["k"] != "port"]
+for o in WDORG:
     PTS.append([round(o["lng"], 4), round(o["lat"], 4), o["n"], KI[o["k"]], o["d"], o["c"], GROUP.get(o["k"], 0), o["y"] or 0])
-WDN = collections.Counter(o["k"] for o in WD["rows"])
-WDC = collections.Counter(o["c"] for o in WD["rows"] if o["c"])
-WDG = collections.Counter(GROUP.get(o["k"], 0) for o in WD["rows"])
-assert len(PTS) == len(WD["rows"]) and len(PTS) > 700
+WDN = collections.Counter(o["k"] for o in WDORG)
+WDC = collections.Counter(o["c"] for o in WDORG if o["c"])
+WDG = collections.Counter(GROUP.get(o["k"], 0) for o in WDORG)
+assert len(PTS) > 600
 print("entities", len(PTS), dict(WDN), "groups", dict(WDG))
-WDRAW = 769   # organisations that met a rule before those without an English name were left out
+WDNONAME = 16   # items that met a rule and have no English name
+assert WDNONAME + len(WD["rows"]) == 769
 POW = {"total": len(PTS)}
+
+# ---------------------------------------------------------------- every spaceport, and the launch calendar
+SP = json.load(open(DATA + "spaceports.json"))["rows"]
+PORTS = [[o["lng"], o["lat"], o["n"], o["c"], o["st"], o.get("tot") or 0, o.get("s20") or 0, o["dates"], o.get("note", ""), o.get("ids", []), [k for k in ("CT", "LL", "FAA", "WP", "WD") if k in o["src"]]] for o in SP]
+SPN = collections.Counter(o["st"] for o in SP)
+import headliners as HL
+LA = json.load(open(DATA + "launches.json"))
+LIB = [r for r in LA["rows"] if not r.get("x")]
+LTY = collections.Counter(LA["types"][r["ty"]] for r in LIB); LPR = collections.Counter(LA["prov"][r["pr"]] for r in LIB); LLO = collections.Counter(r["lo"] for r in LIB)
+NHL = sum("h" in r for r in LA["rows"]); NAMZ = sum("Amazon Leo" in r["n"] for r in LIB)
+LAU = {"asof": LA["asof"], "types": LA["types"], "prov": LA["prov"], "loc": LA["loc"], "hl": [list(x) for x in HL.H],
+       "rows": [({k: v for k, v in r.items() if k not in ("h", "u")} if not r.get("x") else r) for r in LA["rows"]]}
+top5 = sorted((r[4].split()[0] and int(r[4].split()[0]) for r in D["rings"]), reverse=True)[:5]
+USLOC = {12, 27, 11, 21}
+print("spaceports", len(SP), dict(SPN), "places", len({o["c"] for o in SP}), "launches", len(LIB), len(LA["rows"]), "highlighted", NHL)
+checks2 = [(len(SP), 229), (len({o["c"] for o in SP}), 58), (SPN[0], 31), (SPN[1], 45), (SPN[2], 23), (SPN[3], 130), (sum(top5), 1058), (len(LIB), 495), (len(LA["rows"]), 501), (NHL, 80), (sum("h" in r for r in LIB), 74),
+           (LTY["Communications"], 165), (LTY["Government/Top Secret"], 68), (NAMZ, 90), (LPR["SpaceX"], 138), (sum(v for k, v in LPR.most_common(5)), 355), (LLO[12] + LLO[27], 211), (LLO[13], 78), (LLO[11], 62), (LLO[10], 49), (LLO[14], 21), (sum(LLO[i] for i in USLOC), 293),
+           (sum(LLO[i] for i in (8, 17, 185)), 10)]
+for got, want in checks2: assert got == want, (got, want)
+assert [k for k, v in LPR.most_common(5)] == ["SpaceX", "United Launch Alliance", "Rocket Lab", "Arianespace", "Blue Origin"]
+assert round(100 * 1058 / 1499) == 71 and round(100 * 165 / 495) == 33 and round(100 * 68 / 495) == 14 and round(100 * 74 / 495) == 15 and round(100 * 355 / 495) == 72 and round(100 * 293 / 495) == 59
 
 # ---------------------------------------------------------------- the rings: launch sites
 RINGS = [[r[0], r[1], r[2], r[3], r[4]] for r in D["rings"]]
@@ -135,6 +158,7 @@ PARTS = [
 FLOWS = story_a.FLOWS + story_b.FLOWS
 NOTE_W = "This slide shades no country, because it explains something that applies everywhere."
 RING_NOTE = " The rings are the 38 sites from which satellites have reached orbit, sized by the number of launches since 1957; hover over a ring for the count."
+PORT_NOTE = " The markers are the %d launch sites on the public record: %d that have been used to reach orbit since 2020, %d open sites that have not, %d planned or waiting (outlined) and %d that are closed or have no launch on record today. Hover over one for its record, or click it for more." % (len(SP), SPN[0], SPN[1], SPN[2], SPN[3])
 nslides = nreg = nwork = ndata = 0
 used_ser, used_ex, used_pl = set(), set(), set()
 for f in FLOWS:
@@ -168,6 +192,7 @@ for f in FLOWS:
             st["m"] = (NOTE_W + " " if st["w"] and not st["add"] else "") + ("On this slide " + "; ".join(bits) + "." if bits else "")
             st["m"] = st["m"].strip() or "Nothing is drawn on this slide."
         if st["rings"]: st["m"] += RING_NOTE
+        if st.get("ports"): st["m"] += PORT_NOTE
         if not st["data"] and not st["w"]:
             for p in st["pins"]: lngs.append(p[0]); lats.append(p[1])
     f["ex"] = exs
@@ -187,7 +212,7 @@ for e in ES.ESSAYS:
 
 # words that must not appear
 ALLTEXT = " ".join([f["sum"] + " " + f["bridge"] + " " + f["rec"] + " " + f["kick"] + " " + f["title"] + " " + " ".join(s["t"] + " " + s["cap"] for s in f["steps"]) for f in FLOWS] + [e["html"] + " " + e["kick"] + " " + e["title"] for e in ES.ESSAYS]
-                   + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX] + [p["d"] for p in PLAYERS] + list(RC.GLOSS.values()))
+                   + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX] + [p["d"] for p in PLAYERS] + list(RC.GLOSS.values()) + [x[1] for x in HL.H] + [x[5] for x in HL.X] + [o.get("note", "") for o in SP])
 PLAIN = re.sub(r"<[^>]+>", " ", ALLTEXT)
 for bad in ["middlem", " dearer", " dear ", "spiral", " I ", " my ", " our ", " we ", " We ", " Our ", "\u2014", "Welcome to Your Galaxy", "genuinely", "straightforward", "delve", "tapestry", "landscape", "crucial", "testament", "It's worth noting",
             "not just", "Not just", "isn't just", "more than just", " realm", "navigate", "underscore", "pivotal", "investigat" + "ive", " his own ", "mankind's", "manned"]:
@@ -238,17 +263,24 @@ ABOUT = """
 <p>Every slide has a note headed <i>On the map</i>. It says which countries, organisations, lines and points are drawn and why. A slide draws only what its own text or source names. Where a source gives a figure for every country it covers, every one of them is shaded. Where a slide explains a general rule, nothing is shaded and the note says so. The organisations a slide names are ringed.</p>
 
 
-<h3>The Points: Four Layers</h3>
+<h3>The Points: Five Layers</h3>
 
 <p><b>The directory</b> has %(npl)d organisations with descriptions. It holds the United Nations bodies that keep the treaties and the radio registry, the national regulators that grant licences, the main space agencies and military space forces, the launch companies, the largest satellite operators and contractors, firms selling services on the Moon, and the auditors, researchers, courts and communities whose findings the story uses. Being in the directory means an organisation is a significant part of the system or of the record about it. The Method box says how much of the system the directory covers.</p>
 
 <p><b>The rings</b> are the %(nrings)d sites from which satellites have reached orbit, each sized by the number of launches it has made since 1957. They are drawn on the slides that discuss launch sites and can be switched on at any time in the key.</p>
 
-<p><b>The small dots</b> are every space organisation on the public record: %(nwd)d of them, taken from Wikidata rather than chosen for this map. They are shaded in three colours for companies, launch sites and government bodies, and show their names when you zoom in. Hovering gives what each one is, its country and a line of description. This layer is the industry at large; the directory above is the smaller set of bodies the story itself uses.</p>
+<p><b>The upward markers</b> are every spaceport in the world: %(nsp)d launch sites, whether open, closed or planned. Their colour says which, a planned site is drawn in outline, and a larger marker means more launches. Hovering gives a site's record. Clicking opens a card with the launches booked from it. <i>Show only the spaceports</i> in the key hides everything else.</p>
+
+<p><b>The small dots</b> are every space organisation on the public record: %(nwd)d of them, taken from Wikidata rather than chosen for this map. They are shaded in two colours, for companies and for government bodies, and show their names when you zoom in. Hovering gives what each one is, its country and a line of description. This layer is the industry at large; the directory above is the smaller set of bodies the story itself uses.</p>
 
 <p><b>The diamonds</b> are the %(nex)d documented records, each at the place it concerns.</p>
 
 <p>The key can switch each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves the %(ntop)d bodies of the closing slide. Place names are switched on and off in the basemap box on the right, below the choice of basemap and of globe or flat map.</p>
+
+
+<h3>The Launch Box</h3>
+
+<p>The box on the right headed <i>Upcoming launches</i> lists every flight on the public launch calendar, soonest first: %(nlau)d when this map was built. The %(nhl)d headliners are highlighted, each with a line on what it is. Clicking a launch turns the globe to its spaceport. The buttons show all of them, the headliners alone, or the military and secret ones. The list renews itself when the page is opened. While the story is playing, the <i>Launches</i> button above the slide brings the box back.</p>
 
 
 <h3>The Index, the Story and the Reference Library</h3>
@@ -263,7 +295,7 @@ ABOUT = """
 <p>The %(nex)d documented records inside the chapters are the evidence for the claims. Each opens with one line on what it shows, then the detail, then a link to the source so that a reader can check the original.</p>
 
 <p class="mute">The Method section explains what counts as a chapter, how slides are sourced, where the data comes from, how much of the system is mapped and what is not covered.</p>
-""" % {"nparts": len(PARTS), "nch": len(FLOWS), "nsl": nslides, "parts": " ".join(PARTDESC), "nreg": nreg, "npl": len(PLAYERS), "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": len(PTS)}
+""" % {"nparts": len(PARTS), "nch": len(FLOWS), "nsl": nslides, "parts": " ".join(PARTDESC), "nreg": nreg, "npl": len(PLAYERS), "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": len(PTS), "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL}
 
 rows_type = "".join("<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (H.escape(t[1]), bytype[t[0]], toptype[t[0]]) for t in TYPES)
 rows_reg = "".join("<tr><td>%s</td><td>%d (%s)</td></tr>" % (REGNAME[k], v, pct(v, len(PLAYERS))) for k, v in byreg.most_common())
@@ -275,7 +307,7 @@ un_list = "; ".join("%s %d" % (H.escape(k), v) for k, v in sorted(D["pay_un"].it
 METHOD = """
 <h2>What the Map Shows</h2>
 
-<p>The map has five layers: the story, the directory of organisations, every space organisation Wikidata holds a position for, the rings marking launch sites, and the documented records, which appear inside the story as evidence and can be opened on their own. The map was built on %(built)s.</p>
+<p>The map has six layers: the story, the directory of organisations, every space organisation Wikidata holds a position for, every spaceport in the world, the rings marking the sites that have reached orbit, and the documented records, which appear inside the story as evidence and can be opened on their own. Beside it is a calendar of upcoming launches. The map was built on %(built)s.</p>
 
 
 <h2>What Counts as a Chapter</h2>
@@ -305,11 +337,25 @@ METHOD = """
 
 <h2>Every Space Organisation on the Record</h2>
 
-<p>The layer of small dots holds %(nwd)d organisations and sites, read from Wikidata on %(wdasof)s through its public query service. Wikidata's own data is released into the public domain under the Creative Commons CC0 dedication.</p>
+<p>The layer of small dots holds %(nwd)d organisations, read from Wikidata on %(wdasof)s through its public query service. Wikidata's own data is released into the public domain under the Creative Commons CC0 dedication.</p>
 
-<p>Nothing was chosen by hand. An entry is on the map if Wikidata records it as any of the following and gives a position, either its own or its headquarters': a space agency; a launch service provider; a space company; an organisation whose industry is the space industry; a maker whose products include a launch vehicle; an aerospace manufacturer whose industry is the space industry; or the operator of at least one satellite. Every spaceport is included as well. The counts by kind are: %(wdkinds)s. Where an organisation meets more than one rule it is drawn once, under the first of those kinds. %(wdnolabel)d items that met a rule were left out because Wikidata holds no English name for them, and nothing else was dropped.</p>
+<p>Nothing was chosen by hand. An entry is on the map if Wikidata records it as any of the following and gives a position, either its own or its headquarters': a space agency; a launch service provider; a space company; an organisation whose industry is the space industry; a maker whose products include a launch vehicle; an aerospace manufacturer whose industry is the space industry; or the operator of at least one satellite. The spaceports Wikidata records are in the spaceport layer instead. The counts by kind are: %(wdkinds)s. Where an organisation meets more than one rule it is drawn once, under the first of those kinds. %(wdnolabel)d items that met a rule were left out because Wikidata holds no English name for them, and nothing else was dropped.</p>
 
 <p>This is a record made by volunteers, so it is uneven. It holds %(wdus)d entries for the United States and a handful for most countries, it is fuller for organisations with a Wikipedia article, and an organisation missing from it is not necessarily missing from the industry. Its descriptions, countries and founding years are Wikidata's, not this map's, and are not checked here. It is drawn as a separate layer for that reason: the directory of %(npl2)d bodies is the set the story uses and states its sources for.</p>
+
+
+<h2>Every Spaceport</h2>
+
+<p>The layer holds %(nsp)d launch sites. It merges five public lists: the list of rocket launch sites kept by Wikipedia; the launch locations in Launch Library 2; every item Wikidata records as a spaceport; the launch sites in the CelesTrak satellite catalogue; and the American aviation regulator's list of spaceports. Entries within 25 kilometres of each other were treated as one site unless the lists clearly name two. Nothing in the five lists was left out for being small, old or doubtful. The card for each site names the lists it came from.</p>
+
+<p>The sites are put in four classes. <i>Launches to orbit since 2020</i> (%(s0)d) follows the satellite catalogue, and includes three places counted with a neighbour: the Kennedy Space Center, the commercial pads at Wenchang and the port of Haiyang. <i>Open</i> (%(s1)d) means a source gives the site as active or it holds a current American licence. <i>Planned</i> (%(s2)d) covers sites announced, under construction, or finished with no launch. <i>Closed</i> (%(s3)d) covers the rest, including places for which no source gives a date, so a few of them may still be used for small rockets. Sites on the Moon are not included. Fifteen planned sites are listed by their source without a position and are placed at the town, airport, island or region named.</p>
+
+
+<h2>The Launch Calendar</h2>
+
+<p>The calendar is Launch Library 2, a public database kept by The Space Devs, a group of volunteers. A copy of its %(nlib)d upcoming launches from 30 December 2026 is stored in this page. When the page is opened, the reader's browser asks Launch Library 2 for the current list and shows that instead, and keeps it for six hours. If the request fails, the stored copy is shown with flights that should have left taken out. Next Spaceflight, another public calendar, does not offer its list for reuse, so it is linked and not copied. All 18 launches on its first page on 30 December 2026 are in the list here.</p>
+
+<p>The %(nhl)d headliners were picked for this map. A launch is highlighted if it carries people or a craft built for them, goes to the Moon, a planet, an asteroid or a comet, carries a major telescope, is the first flight of a large new rocket, or is a first of its kind in business. The list takes in every future mission on the site When Rockets Fly. %(nx)d of those have no entry in Launch Library 2 yet and were added by hand, with a source for each. Dates given only as a year or a quarter are targets, and most will slip. The label <i>Military or secret</i> follows the database's own category, which leaves out some launches with a military customer.</p>
 
 
 <h2>The Rings</h2>
@@ -342,7 +388,7 @@ METHOD = """
 <tr><td><b>Who writes the rules</b><div class="mute">The five treaties, the United Nations committee, the radio registry, the American licensing agencies, national resource laws, the Artemis Accords and the rival lunar project. Missing: export controls, remote-sensing licences, and the licensing systems of China, Russia, India and Europe in detail.</div></td><td>Moderate; mostly United States below treaty level</td></tr>
 <tr><td><b>Who pays</b><div class="mute">World government budgets, the military share, cost-plus contracting, public support for one company, launch indemnity. Missing: country-by-country budgets on the map, European and Chinese contracting, and private venture investment.</div></td><td>Moderate</td></tr>
 <tr><td><b>Military use</b><div class="mute">The Space Force budget, a spy-satellite contract, weapons tests, control of navigation signals. Missing: jamming and cyber attacks on satellites, nuclear weapons in space, and the military programmes of China and Russia in detail.</div></td><td>Partial</td></tr>
-<tr><td><b>Ownership</b><div class="mute">Launch and satellite shares, the 2026 share sale, the five largest fleets. Missing: the Earth-imaging business and who buys the pictures, satellite television, and space tourism.</div></td><td>Moderate</td></tr>
+<tr><td><b>Ownership</b><div class="mute">Launch and satellite shares, the 2026 share sale, the five largest fleets. Missing: the Earth-imaging business and who buys the pictures, satellite television, and most of the space tourism business.</div></td><td>Moderate</td></tr>
 <tr><td><b>Launch sites and workers</b><div class="mute">Four displacements, one court ruling, one company town, one booster fall, one company's injury record. Missing: Kwajalein, Baikonur's fuel contamination, Kodiak, the Mahia Peninsula, and working conditions at other firms.</div></td><td>Partial</td></tr>
 <tr><td><b>Waste</b><div class="mute">Tracked junk by owner, the collision cascade, falls onto land, airspace closures, metals and soot in the upper air, satellite trails. Missing: radio interference with astronomy, effects on wildlife, the carbon cost of launches, and the plans to remove debris.</div></td><td>Moderate</td></tr>
 <tr><td><b>The Moon and beyond</b><div class="mute">The south pole, safety zones, one resource contract, one objection. Missing: Mars, asteroid mining ventures, private space stations and contamination of other worlds by Earth life.</div></td><td>Partial</td></tr>
@@ -353,8 +399,9 @@ METHOD = """
        "fleet": format(sum(D["names"][k] for k in ("STARLINK", "ONEWEB", "KUIPER", "HULIANWANG", "QIANFAN")), ","), "active": format(D["active"], ","),
        "fleetpct": pct(sum(D["names"][k] for k in ("STARLINK", "ONEWEB", "KUIPER", "HULIANWANG", "QIANFAN")), D["active"]),
        "lpct": pct(sum(L_[c] for c in ("United States", "China", "Russia", "Kazakhstan", "France", "India", "Japan", "New Zealand")), 1499),
-       "nwd": len(PTS), "wdasof": WD["asof"], "npl2": len(PLAYERS), "wdus": WDC["United States"], "wdnolabel": WDRAW - len(PTS),
-       "wdkinds": "; ".join("%s %d" % (H.escape(WDKIND[k].lower()), WDN[k]) for k in ["agency", "launch", "spaceco", "industry", "maker", "aero", "operator", "port"] if WDN[k])}
+       "nwd": len(PTS), "wdasof": WD["asof"], "npl2": len(PLAYERS), "wdus": WDC["United States"], "wdnolabel": WDNONAME,
+       "wdkinds": "; ".join("%s %d" % (H.escape(WDKIND[k].lower()), WDN[k]) for k in ["agency", "launch", "spaceco", "industry", "maker", "aero", "operator"] if WDN[k]),
+       "nsp": len(SP), "s0": SPN[0], "s1": SPN[1], "s2": SPN[2], "s3": SPN[3], "nlib": len(LIB), "nx": len(LA["rows"]) - len(LIB), "nhl": NHL}
 
 # ---------------------------------------------------------------- the atlas plate, lettered for this map
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -392,7 +439,7 @@ h = h[:pa] + base64.b64encode(buf.getvalue()).decode() + h[pb:]
 
 # ---------------------------------------------------------------- assemble
 DATA_OUT = {"meta": {"built": BUILT_ISO, "title": TITLE}, "types": TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAYERS, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
-            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "ptk": PTK, "pow": POW, "ptg": GROUPNAME, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": []}
+            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "ptk": PTK, "pow": POW, "ptg": GROUPNAME, "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": []}
 a = h.index(TV); b = h.index("</script>", a)
 h = h[:a] + "window.SPACE_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, separators=(",", ":")) + ";\n" + h[b:]
 
@@ -412,9 +459,9 @@ resub(r'(?<=<div id="story" class="card scroll">).*?(?=</div>\s*<button id="stor
 resub(r'(?<=<div id="info" class="card scroll">).*?(?=</div>\s*<button id="infoClose")', METHOD)
 resub(r"/\* Legally Elsewhere:.*?\*/", "/* Free for All: who owns the space industry, who pays for it, who writes its rules and what it leaves behind.\n   Built on the shared story-map engine. The map is organised by flows: chapters that play as a story on the map.\n   Players (the major bodies, and the bodies whose findings the story rests on) sit at their head-office cities; the records are evidence inside the flows. */")
 rep("const D = window.OFFSHORE_DATA;", "const D = window.SPACE_DATA;")
-rep("schools: true, ba: true, ex: false", "schools: true, ba: false, ex: false")
+rep("schools: true, ba: true, ex: false", "schools: true, ports: true, portOnly: false, ba: false, ex: false")
 # a slide may name the point the globe should face (cam), so that places on several continents are all in view; the flat map shows the whole world for such a slide
-rep("const s = STORY.steps[k];\n  if (s.data || s.net || s.w) { const world", "const s = STORY.steps[k];\n  if (s.cam) { const g = proj !== \"mercator\"; if (g) moveCam({ center: s.cam, zoom: startZoom() + Math.log2(Math.cos(s.cam[1] * Math.PI / 180)), padding: pad(), duration: ms }); else moveCam({ center: [10, 28], zoom: Math.log2(Math.max(500, window.innerWidth) / 512) - 0.12, duration: ms }); return; }\n  if (s.data || s.net || s.w) { const world")
+rep("const s = STORY.steps[k];\n  if (s.data || s.net || s.w) { const world", "const s = STORY.steps[k];\n  if (s.cam) { const g = proj !== \"mercator\"; if (g) moveCam({ center: s.cam, zoom: s.camz || startZoom() + Math.log2(Math.cos(s.cam[1] * Math.PI / 180)), padding: pad(), duration: ms }); else if (s.camz) moveCam({ center: s.cam, zoom: s.camz, padding: pad(), duration: ms }); else moveCam({ center: [10, 28], zoom: Math.log2(Math.max(500, window.innerWidth) / 512) - 0.12, duration: ms }); return; }\n  if (s.data || s.net || s.w) { const world")
 rep("if (s.p && !s.w && !s.data && !s.net && !s.pins.length", "if (s.p && s.p !== \"The whole world\" && !s.w && !s.data && !s.net && !s.pins.length")
 rep("FC(s.data || s.net || s.w || !atPlace ? [] : [ptF(s.ll)])", "FC(s.data || s.net || s.w || !atPlace || s.cam || s.p === \"The whole world\" ? [] : [ptF(s.ll)])")
 rep("</i>No figure published</span></div>'", "</i>' + esc(ser.none || \"No figure published\") + '</span></div>'")
@@ -434,7 +481,7 @@ resub(r"  if \(GIGA && window\.pmtiles\) \{.*?console\.warn\(\"schools layer una
         paint: { "text-color": P.ink, "text-halo-color": P.halo, "text-halo-width": 1.3 } });
     } catch (e) { console.warn("entity layer unavailable", e); }
   }""")
-rep("function schoolHtml(p) {", "function schCol() { return [\"match\", [\"get\", \"g\"], 1, P.sch[1], 2, P.sch[2], P.sch[0]]; }\nfunction schoolHtml(p) {")
+rep("function schoolHtml(p) {", "function schCol() { return [\"match\", [\"get\", \"g\"], 1, P.sch[2], P.sch[0]]; }\nfunction schoolHtml(p) {")
 resub(r"  const cap = \(x\) => String\(x\)\.replace\(/_/g, \" \"\)\.replace\(/\^\./, \(c\) => c\.toUpperCase\(\)\);\n  const bits = \[p\.r \? cap\(p\.r\) : \"\", p\.d \? cap\(p\.d\) : \"\"\]\.filter\(Boolean\)\.join\(\" \· \"\);\n  return '<b>' \+ esc\(p\.n \|\| \"Unnamed\"\) \+ '</b><br><span class=\"mute\">' \+ \(bits \? esc\(bits\) \+ '<br>' : ''\) \+ '</span>';",
       """  const head = [p.r || "", p.c || "", p.y ? "founded " + p.y : ""].filter(Boolean).join(" \u00b7 ");
   return '<b>' + esc(p.n || "Unnamed") + '</b><br><span class="mute">' + (head ? esc(head) + '<br>' : '') + (p.d ? esc(p.d) + '<br>' : '') + 'Source: Wikidata</span>';""")
@@ -442,10 +489,10 @@ rep('if (map.getLayer("schools")) map.setPaintProperty("schools", "circle-color"
     'if (map.getLayer("schools")) { map.setPaintProperty("schools", "circle-color", schCol()); map.setPaintProperty("schools", "circle-stroke-color", P.halo); }\n  if (map.getLayer("school-lab")) { map.setPaintProperty("school-lab", "text-color", P.ink); map.setPaintProperty("school-lab", "text-halo-color", P.halo); }')
 resub(r"  if \(GIGA\) h \+= '<label class=\"chk\"><input type=\"checkbox\" data-lay=\"schools\"' \+ \(S\.schools \? \" checked\" : \"\"\) \+ '><span class=\"sw dot\" style=\"background:' \+ P\.sch\[0\] \+ '\"></span>Points <span class=\"n\" style=\"margin-left:auto\">' \+ GIGA\.total\.toLocaleString\(\"en\"\) \+ '</span></label>' \+\n    '<div class=\"desc\"></div>';",
       """  if (GIGA) h += '<label class="chk"><input type="checkbox" data-lay="schools"' + (S.schools ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[0] + '"></span>Every space organisation on the record <span class="n" style="margin-left:auto">' + GIGA.total.toLocaleString("en") + '</span></label>' +
-    '<div class="desc">' + (D.ptg || []).map((g, i) => '<span style="white-space:nowrap"><i class="sw dot" style="background:' + P.sch[i] + '"></i>' + esc(g) + '</span>').join(" ") +
-    '<br>Every organisation Wikidata records as a space agency, a launch provider, a space company, a firm whose industry is the space industry, a maker of launch vehicles or the operator of a satellite, and every spaceport, wherever it gives a position. These are not the map\\'s own selection and are not the directory above: they are the whole of the public record. Hover a point for what it is. Source: Wikidata (CC0).</div>';""")
+    '<div class="desc">' + (D.ptg || []).map((g, i) => '<span style="white-space:nowrap"><i class="sw dot" style="background:' + P.sch[i * 2] + '"></i>' + esc(g) + '</span>').join(" ") +
+    '<br>Every organisation Wikidata records as a space agency, a launch provider, a space company, a firm whose industry is the space industry, a maker of launch vehicles or the operator of a satellite, wherever it gives a position. These are not the map\\'s own selection and are not the directory above: they are the whole of the public record. Hover a point for what it is. Source: Wikidata (CC0).</div>';""")
 rep("""(GIGA ? '<br>' + esc(GIGA.total.toLocaleString("en") + " " + D.ba.total.toLocaleString("en") + "") : "")""",
-    """(GIGA ? '<br>' + esc(GIGA.total.toLocaleString("en") + " space organisations on the public record \u00b7 " + D.ba.total + " launch sites") : "")""")
+    """(GIGA ? '<br>' + esc(GIGA.total.toLocaleString("en") + " space organisations on the public record \u00b7 " + PORTS.length + " spaceports \u00b7 " + D.lau.rows.length + " upcoming launches") : "")""")
 rep("Where leaked offshore entities were registered <span", "Where rockets leave from <span")
 resub(r"Each ring is a country, territory or American state named as the place of registration in the public database of offshore leaks, sized by the number of companies, trusts and foundations registered there\. They appear on their own in Chapter 2\. Hover for the count\.",
       "Each ring is a site from which satellites have reached orbit, sized by the number of launches since 1957. Hover for the count.")
@@ -458,6 +505,38 @@ rep("Ticked, the map hides the smaller bodies, such as a promotional body, a mid
 rep("Each essay takes one of the main criticisms made of the offshore system", "Each essay takes one of the main criticisms made of the space industry")
 rep("""One story in ' + PARTS.length + ' parts. It starts with what offshore is and how it is built, then follows the companies, the fortunes and the criminals that use it, the other trades that moved there, and who pays for it. Click a chapter to start there.""",
     """One story in ' + PARTS.length + ' parts. It starts with what the space industry is, then works from the treaties at the top down through the governments that pay and the companies that own to the launch pad, and ends with what is left behind. Click a chapter to start there.""")
+# ---- the spaceport layer and the launch box (add.js, add.css)
+rep("</style>\n</head>", open(HERE + "add.css", encoding="utf-8").read() + "</style>\n</head>") if "</style>\n</head>" in h else resub(r"</style>", open(HERE + "add.css", encoding="utf-8").read() + "</style>")
+rep("/* ---------- tooltip and glossary ---------- */", open(HERE + "add.js", encoding="utf-8").read() + "\n/* ---------- tooltip and glossary ---------- */")
+rep('<div id="legBox" class="card">', """<div id="ovSw" class="card"><button type="button" data-ov="lau" title="Every launch on the public calendar">Upcoming launches</button><button type="button" data-ov="leg" title="The map's layers and toggles">On the map</button></div>
+  <div id="lauBox" class="card"><div class="bh"><span class="psec">Upcoming launches</span><span id="lauUp"></span></div><div id="lauNext"></div><div id="lauCtl" class="lz-ctl"></div><input class="inp" id="lauQ" type="search" placeholder="Search a mission, rocket, company or site" autocomplete="off"><div id="lauList" class="scroll"></div>
+    <div id="lauFoot">Click a launch to see its spaceport. Times are your own. From <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a>; see also <a href="https://nextspaceflight.com/launches/" target="_blank" rel="noopener">Next Spaceflight</a>, <a href="https://whenrocketsfly.com/" target="_blank" rel="noopener">When Rockets Fly</a>.</div></div>
+  <div id="legBox" class="card">""")
+rep('title="Show the On the map box, with the map\'s toggles">On the map</button></div>', 'title="Show the On the map box, with the map\'s toggles">On the map</button><button type="button" data-view="lau" title="Show the calendar of upcoming launches">Launches</button></div>')
+rep('document.body.classList.toggle("leg-view", v === "leg");', 'document.body.classList.toggle("leg-view", v === "leg"); document.body.classList.toggle("lau-story", v === "lau");')
+rep('  addL({ id: "ba", type: "circle"', '  addPorts();\n  addL({ id: "ba", type: "circle"')
+rep('["ba", "arcs-all-case"', '["ports", "ports-lab", "ba", "arcs-all-case"')
+rep('  setPlayers(); paintOverview();\n}\nfunction vis(', '  restylePorts(); setPlayers(); paintOverview();\n}\nfunction vis(')
+rep('vis("ex", S.ex); vis("schools", S.schools);', 'vis("ex", S.ex); vis("schools", S.schools); visPorts();')
+rep('  vis("ba", !!S.ba || !!s.rings); if (map.getLayer("ba")', '  vis("schools", S.schools); visPorts(); vis("ba", !!S.ba || !!s.rings); if (map.getLayer("ba")')
+rep('"arcs-now", "dots", "ba", "schools"];', '"arcs-now", "dots", "ports", "ba", "schools"];')
+rep('    else if (f.layer.id === "schools") tip(schoolHtml(p)', '    else if (f.layer.id === "ports") tip(portHtml(p), oe.clientX, oe.clientY);\n    else if (f.layer.id === "schools") tip(schoolHtml(p)')
+rep('{ layers: ["players", "ex-story", "ex", "arcs-hit"].filter(', '{ layers: ["players", "ex-story", "ex", "ports", "arcs-hit"].filter(')
+rep('const pl = fs.filter((f) => f.layer.id === "players"); if (!pl.length) return fs;', 'const near1 = (f) => f.layer.id === "players" || f.layer.id === "ports", pl = fs.filter(near1); if (!pl.length) return fs;')
+rep('return pl.concat(fs.filter((f) => f.layer.id !== "players")); };', 'return pl.concat(fs.filter((f) => !near1(f))); };')
+rep('      const f = fs[0], p = f.properties;\n      const its = [];', '      const f = fs[0], p = f.properties;\n      if (f.layer.id === "ports") return openPort(p.i, false);\n      const its = [];')
+rep('else if (s[0] === "m") openEssay(s[1]);', 'else if (s[0] === "s") openPort(s[1], false); else if (s[0] === "m") openEssay(s[1]);')
+rep('  ESSAYS.forEach((m) => { if ((m.title', '  PORTS.forEach((p) => { if ((p.n + " " + p.c).toLowerCase().includes(q)) out.push(["s", p.i, p.n, "spaceport \u00b7 " + p.c]); });\n  LZ.rows.forEach((r) => { if ((r.n + " " + r.r).toLowerCase().includes(q)) out.push(["z", r.id, r.n, "launch \u00b7 " + lzDate(r, true)]); });\n  ESSAYS.forEach((m) => { if ((m.title')
+rep('else if (k === "m") openEssay(v); else openExample(+v, true);', 'else if (k === "m") openEssay(v); else if (k === "s") openPort(+v, true); else if (k === "z") lzGo(v); else openExample(+v, true);')
+rep('placeholder="Find a chapter, an organisation, a country, a record or an essay"', 'placeholder="Find a chapter, organisation, country, spaceport or launch"')
+rep("  h += '<label class=\"chk\"><input type=\"checkbox\" data-lay=\"ba\"'", """  { const pc = [0, 0, 0, 0]; PORTS.forEach((p) => pc[p.st]++);
+    h = '<label class="chk"><input type="checkbox" data-lay="ports"' + (S.ports ? " checked" : "") + '><span class="sw pad" style="background:' + portSw(0) + '"></span>Every spaceport in the world <span class="n" style="margin-left:auto">' + PORTS.length + '</span></label>' +
+    '<div class="desc">' + PST.map((g, i) => '<span style="display:flex;align-items:center"><i class="sw pad' + (i === 2 ? ' o' : '') + '" style="background:' + (i === 2 ? 'var(--accent-hi)' : portSw(i)) + '"></i>' + esc(g) + '<span class="n" style="margin-left:auto">' + pc[i] + '</span></span>').join("") + 'A larger marker means more launches. Sites that are planned are drawn in outline. Hover for the record, click for the launches booked from there.</div>' +
+    '<label class="chk sub2"><input type="checkbox" id="portOnly"' + (S.portOnly ? " checked" : "") + '>Show only the spaceports</label><div class="desc ind">Hides every other point and line.</div>' + h; }
+  h += '<label class="chk"><input type="checkbox" data-lay="ba"'""")
+rep('  $("#legBody").innerHTML = h;\n', '  $("#legBody").innerHTML = h; $("#portOnly").addEventListener("change", (e) => { setPortOnly(e.target.checked); if (e.target.checked && !STORY.f) wholeWorld(); });\n')
+rep("  buildLib(); wireRD();\n", "  buildLib(); wireRD(); wireLau();\n")
+rep("openExample, navGo, showStep,", "openExample, openPort, lzGo, setPortOnly, LZ, PORTS, navGo, showStep,")
 left = collections.Counter(re.findall(r"[Oo]ffshore|leaked|Legally|Elsewhere|ICIJ|OFFSHORE|tax haven", h[:h.index("window.SPACE_DATA")] + h[h.index("</script>", h.index("window.SPACE_DATA")):].split('window.PLATE_IMG')[0]))
 print("left-over template words outside the data:", left)
 open(OUT, "w", encoding="utf-8").write(h)

@@ -25,7 +25,7 @@ def para(t):
 
 
 def S(cap, t, p="The whole world", y="Today", at=None, z=None, w=0, reg=False, add=None, arcs=None, pins=None,
-      pl=None, ex=None, src="", data=None, net=None, rings=0, top=0, m=None, cam=None):
+      pl=None, ex=None, src="", data=None, net=None, rings=0, top=0, m=None, cam=None, camz=None, ports=0):
     """One slide. `at` is a place name in P or a (lng, lat) pair; arcs are pairs of place names; pins are place names
     or (name, label) pairs."""
     if at is None:
@@ -47,7 +47,7 @@ def S(cap, t, p="The whole world", y="Today", at=None, z=None, w=0, reg=False, a
     return {"y": y, "p": p, "ll": list(ll), "z": zz, "cap": cap, "t": para(t), "w": 1 if w else 0, "nosrc": False,
             "reg": bool(reg), "m": m, "plt": None, "add": dict((k, 0) for k in (add or [])), "arcs": A, "an": AN, "pins": PN,
             "pl": list(pl or []), "ex": list(ex or []), "src": src, "net": net, "data": ({"k": data} if isinstance(data, str) else data),
-            "rings": 1 if rings else 0, **({"top": 1} if top else {}), **({"cam": list(cam)} if cam else {})}
+            "rings": 1 if rings else 0, **({"top": 1} if top else {}), **({"cam": list(cam)} if cam else {}), **({"ports": 1} if ports else {}), **({"camz": camz} if camz else {})}
 
 
 def F(id, part, title, kick, sum, bridge, rec, steps, src=None, dg=None):
@@ -142,3 +142,10 @@ GPSGOV = "https://www.gps.gov/systems/gps/"
 ITUABOUT = "https://www.itu.int/en/ITU-R/space/Pages/default.aspx"
 KESSLER = "https://en.wikipedia.org/wiki/Kessler_syndrome"
 FCC5 = "https://www.fcc.gov/document/fcc-adopts-new-5-year-rule-deorbiting-satellites"
+SITESWP = "https://en.wikipedia.org/wiki/List_of_rocket_launch_sites"
+FAASPT = "https://www.faa.gov/space/spaceports_by_state"
+SPAMER = "https://www.abqjournal.com/business/spaceport-america-says-virgin-galactic-has-slashed-payments-for-services-hurting-budget/3099677"
+CAMDEN = "https://www.gpb.org/news/2023/02/07/georgia-supreme-court-upholds-local-referendum-opposing-spaceport-camden"
+CAMDENCOST = "https://www.gpb.org/news/2023/08/23/5-things-spaceport-camden-spending-0"
+LL2 = "https://thespacedevs.com/llapi"
+P["Upham"] = (-106.97, 32.99); P["Camden County"] = (-81.51, 30.93); P["Jacksonville"] = (-81.88, 30.22); P["Titusville"] = (-80.80, 28.51); P["Houston"] = (-95.16, 29.61); P["Midland"] = (-102.20, 31.94); P["Burns Flat"] = (-99.20, 35.34); P["Watkins"] = (-104.54, 39.79)
