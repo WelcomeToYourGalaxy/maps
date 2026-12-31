@@ -67,6 +67,11 @@ jobs:
           cp legislative-bodies-src/data/first_level.json "$RUNNER_TEMP/raw/" || true
           python3 legislative-bodies-src/tools/first_level.py "$RUNNER_TEMP/raw"
           cp "$RUNNER_TEMP/raw/first_level.json" legislative-bodies-src/data/
+      - name: places whose law gives them a council
+        run: |
+          cp legislative-bodies-src/data/local_units.json "$RUNNER_TEMP/raw/" || true
+          python3 legislative-bodies-src/tools/local_units.py "$RUNNER_TEMP/raw"
+          cp "$RUNNER_TEMP/raw/local_units.json" legislative-bodies-src/data/
       # A house that cannot be read, or comes back too short, keeps its last good list (data/members_read.json).
       - name: member lists from Wikipedia and parliaments' own pages
         run: python3 legislative-bodies-src/tools/fetch_members.py

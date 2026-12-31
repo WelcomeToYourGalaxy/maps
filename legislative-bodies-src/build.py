@@ -34,7 +34,7 @@ KINDS = [
  ('research', 'Libraries, research and budget offices', 'Library, research or budget office', 'check', 'tri', 3, 0.95, 4, 'Staff bodies that give members their own facts and costings, so they do not depend on the government\'s.', 'Serves', 'Head', 1),
  ('ethics', 'Ethics and lobbying offices', 'Ethics or lobbying office', 'check', 'tri', 1, 0.95, 4, 'Offices and committees that police members\' conduct or register lobbyists. Few are on record.', 'Serves', 'Head', 1),
  ('state', 'State, provincial and regional legislatures', 'State, provincial or regional legislature', 'below', 'dot', 3, 1.0, 2, 'The legislature of a state, province, region or canton, built like the national one.', 'Serves', 'Presides', 1),
- ('council', 'Local councils', 'Local council', 'below', 'dot', 7, 0.5, 9, 'The elected bodies of cities, towns, districts and counties. Wikidata holds them for some countries and not for others.', 'Serves', '', 1),
+ ('council', 'Local councils', 'Local council', 'below', 'dot', 7, 0.5, 9, 'The elected bodies of cities, towns, districts and counties. In some countries every one is here; in others only a few are on record.', 'Serves', '', 1),
 ]
 kinds = [{'k': k[0], 'label': k[1], 'one': k[2], 'tier': k[3], 'shape': k[4], 'ci': k[5], 'size': k[6], 'ord': k[7], 'd': k[8], 'subl': k[9], 'headl': k[10], 'on': k[11]} for k in KINDS]
 KI = {k['k']: i for i, k in enumerate(kinds)}
@@ -115,9 +115,9 @@ SUMMARY = (
  '<p><b>Committees and party groups.</b> The houses report %s standing committees. This map can name %s committees and %s party groups and caucuses, because only some parliaments have theirs written into an open source.</p>'
  '<p><b>The members.</b> %s sitting members are named, in %s countries and territories. They are listed inside each country, not drawn as points, because no source gives a location for most of them.</p>'
  '<p><b>The bodies that check it.</b> %s audit offices, ombudsmen, election commissions, anti-corruption agencies, courts and research offices are on the map.</p>'
- '<p><b>Above and below.</b> %s assemblies sit above countries. Below the national level the map holds %s state, provincial and regional legislatures and %s local councils. The local figure is a small part of the real total: %s of those councils are in %s and %s in %s, because that is where volunteers entered them.</p></div>'
+ '<p><b>Above and below.</b> %s assemblies sit above countries. Below the national level the map holds %s state, provincial and regional legislatures and %s local councils. The most are in %s (%s) and %s (%s). In %s countries they are drawn from the law and the full list of municipalities, districts or counties; elsewhere the map has only the councils Wikidata records.</p></div>'
 ) % (num(nch), num(len(cwith)), num(uni), num(bi), num(tot_seats), num(susp), num(officers), num(rep_staff), num(rep_comm), num(n('committee')), num(n('group')), num(W['members']), num(cur_countries),
-     num(watch_n), num(n('intl')), num(n('state')), num(W['local']), num(local_top[0][1]), C[local_top[0][0]]['n'], num(local_top[1][1]), C[local_top[1][0]]['n'])
+     num(watch_n), num(n('intl')), num(n('state')), num(W['local']), C[local_top[0][0]]['n'], num(local_top[0][1]), C[local_top[1][0]]['n'], num(local_top[1][1]), num(W.get('local_iso', 0)))
 
 STORY = (
  '<h2>Every Seat, Every Office</h2>'
@@ -152,7 +152,7 @@ ABOUT = (
  '<tr><td>Audit offices, ombudsmen, election commissions, anti-corruption agencies, courts, libraries, research, budget and ethics offices</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Assemblies above the country</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata; the constitutions and local government laws of the countries concerned (Constitute Project, Wikipedia and the law links in How To Make A Law)</td><td>%s</td></tr>'
- '<tr><td>Local councils</td><td>Wikidata</td><td>%s</td></tr></table>'
+ '<tr><td>Local councils</td><td>Wikidata; the local government laws read for How To Make A Law, with every municipality, district and county Wikidata lists for those countries</td><td>%s</td></tr></table>'
  '<h3>How it stays current</h3>'
  '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The officeholders are rebuilt weekly by their own script and picked up here. So are the member lists: %s of the %s members are on lists read again every week, from OpenSanctions, from Wikipedia\'s member lists or from a parliament\'s own site. A weekly list that comes back much too short, or cannot be read, is not used and the last good one stays. The other members are on lists read once, in December 2026, from Wikidata, Wikipedia or a parliament\'s own site. Some names are in the script of the source, such as Arabic or Cyrillic.</p>'
  '<p>Two things are read at the moment a card is opened, not weekly: the head of state and government of a country, and whether Wikidata now records a body as dissolved. Both come straight from Wikidata\'s query service.</p>'
@@ -169,7 +169,7 @@ ABOUT = (
  '<p>A body is drawn at its own recorded location or its seat. Failing that it is drawn at the seat of the body it belongs to, then at the centre of the place it serves, then, for national bodies, at the capital. Its card says which. %s of the %s houses are drawn at a recorded parliament seat and %s at the capital. Bodies at the same point are moved onto a small spiral round it, a few hundred metres to a few kilometres, so that each can be clicked.</p>'
  '<h3>Limits</h3><ul>'
  '<li><b>Committees are read from a full list for %s parliaments and are a sample for the rest.</b> For those parliaments the list comes from the parliament itself or from Wikipedia, and for some of them only one of the two houses has a list that could be read. Elsewhere the committees are whatever Wikidata holds, which can include one that was wound up and never given an end date. The houses themselves report %s standing committees to Parline; this map names %s committees in all, standing or not.</li>'
- '<li><b>Local councils follow where volunteers worked.</b> %s of the %s are in %s. Most countries have none on record. The <a href="how_to_reach_them.html">How To Reach Them</a> map covers local government far more fully.</li>'
+ '<li><b>Local councils come in two kinds.</b> Of the %s here, %s are shown because the law of their country gives every such place a council. Their cards name the law and the place; the point marks the place, and the seats, website and members of the council are not known here. The others have a Wikidata record of their own. Countries whose law has not been read yet have few or none. The <a href="how_to_reach_them.html">How To Make A Law</a> map has contact details for many of them.</li>'
  '@@FNOTE@@'
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
  '<li><b>Officers below the presiding officer are thin.</b> Apart from the presiding officers and clerks that Parline gives for every house, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full.</li>'
@@ -182,7 +182,7 @@ ABOUT = (
      num(W['weekly']), num(W['members']),
      num(sum(1 for e in W['E'] if e['k'] == 'chamber' and e['how'] != 'capital')), num(nch), num(sum(1 for e in W['E'] if e['k'] == 'chamber' and e['how'] == 'capital')),
      OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
-     num(local_top[0][1] + local_top[1][1]), num(W['local']), C[local_top[0][0]]['n'] + ' and ' + C[local_top[1][0]]['n'], num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
+     num(W['local']), num(W.get('local_law', 0)), num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
 ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE)
 

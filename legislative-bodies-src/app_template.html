@@ -234,7 +234,7 @@ function addLayers() {
       paint: { "text-color": "#f0ece4", "text-halo-color": "rgba(0,0,0,.75)", "text-halo-width": 1.1 } });
   const hov = (lay, fn) => { map.on("mousemove", lay, (e) => { map.getCanvas().style.cursor = "pointer"; tip(fn(e.features[0]), e.originalEvent.clientX, e.originalEvent.clientY); }); map.on("mouseleave", lay, () => { map.getCanvas().style.cursor = ""; tip(null); }); };
   hov("ents", (f) => { const e = E[f.properties.i]; return "<b>" + esc(e.n) + "</b><br><span class=mute>" + esc(KINDS[e.k].one) + (e.iso && C[e.iso] ? " · " + esc(C[e.iso].n) : "") + "</span>"; });
-  hov("councils", (f) => "<b>" + esc(f.properties.n) + "</b><br><span class=mute>Local council" + (C[f.properties.iso] ? " · " + esc(C[f.properties.iso].n) : "") + "</span>");
+  hov("councils", (f) => { const x = S.councils[f.properties.i]; return "<b>" + esc(cname(x)) + "</b><br><span class=mute>Local council" + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + "</span>"; });
   map.on("mousemove", "cty-fill", (e) => { if (map.queryRenderedFeatures(e.point, { layers: ["ents", "councils"] }).length) return; const iso = e.features[0].properties.iso3, c = C[iso]; if (!c) { tip(null); return; } map.getCanvas().style.cursor = "pointer";
     tip("<b>" + esc(c.n) + "</b><br><span class=mute>" + esc(countryLine(iso)) + "</span>" + (S.lens ? "<br>" + esc(lensText(iso)) : ""), e.originalEvent.clientX, e.originalEvent.clientY); });
   map.on("mouseleave", "cty-fill", () => { map.getCanvas().style.cursor = ""; tip(null); });
@@ -242,7 +242,7 @@ function addLayers() {
     const f = map.queryRenderedFeatures(e.point, { layers: ["ents"] });
     if (f.length) { openEnt(f[0].properties.i, false); return; }
     const l = map.queryRenderedFeatures(e.point, { layers: ["councils"] });
-    if (l.length) { openCouncil(l[0].properties); return; }
+    if (l.length) { openCouncil(cobj(l[0].properties.i)); return; }
     const c = map.queryRenderedFeatures(e.point, { layers: ["cty-fill"] });
     if (c.length && C[c[0].properties.iso3]) openCountry(c[0].properties.iso3, false);
   });
@@ -328,23 +328,29 @@ function find(qs) {
   let m = 0; for (let i = 0; i < E.length && m < 40; i++) if (hit(EFOLD[i])) { const e = E[i]; h += '<div class="fi" data-e="' + i + '"><span><b>' + esc(e.n) + '</b><span class="n">' + esc(KINDS[e.k].one) + (C[e.iso] ? " · " + esc(C[e.iso].n) : "") + '</span></span></div>'; m++; }
   let p = 0; if (S.people) { for (let i = 0; i < S.people.length && p < 60; i++) if (hit(S.pfold[i])) { const x = S.people[i]; h += '<div class="fi" data-p="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">' + esc(x[2]) + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; p++; } }
   else h += '<div class="desc">Loading the list of people…</div>';
-  if (S.councils) { let c = 0; for (let i = 0; i < S.councils.length && c < 15; i++) if (hit(fold(S.councils[i][0]))) { const x = S.councils[i]; h += '<div class="fi" data-l="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">Local council' + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; c++; } }
-  if (!n && !m && !p) h += '<div class="desc">Nothing on the map matches.' + (S.councils ? "" : " Local councils are searched once their layer has loaded.") + '</div>';
+  let c = 0; if (S.councils) { if (!S.cfold || S.cfold.length !== S.councils.length) S.cfold = S.councils.map((x) => fold(cname(x))); for (let i = 0; i < S.councils.length && c < 15; i++) if (hit(S.cfold[i])) { const x = S.councils[i]; h += '<div class="fi" data-l="' + i + '"><span><b>' + esc(cname(x)) + '</b><span class="n">Local council' + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; c++; } }
+  if (!n && !m && !p && !c) h += '<div class="desc">Nothing on the map matches.' + (S.councils ? "" : " Local councils are searched once their layer has loaded.") + '</div>';
   else if (m >= 40 || p >= 60) h += '<div class="desc">More matches than are shown. Add a word to narrow it.</div>';
   box.innerHTML = h;
   box.querySelectorAll(".fi").forEach((el) => el.addEventListener("click", () => {
     if (el.dataset.c) openCountry(el.dataset.c, true); else if (el.dataset.e) openEnt(+el.dataset.e, true);
     else if (el.dataset.p) { const x = S.people[+el.dataset.p]; openCountry(x[1], true, x[0]); }
-    else if (el.dataset.l) { const x = S.councils[+el.dataset.l]; openCouncil({ n: x[0], iso: x[1], j: x[4], w: x[5], q: x[6], s: x[7], lat: x[2], lng: x[3] }, true); }
+    else if (el.dataset.l) openCouncil(cobj(+el.dataset.l), true);
   }));
 }
 
 /* ---------- local councils: a separate file, read when the layer is on, as it is at the start ---------- */
 function loadCouncils() {
   if (S.councils || S.councilsP) return;
-  S.councilsP = fetch(DIR + "councils.json").then((r) => r.json()).then((rows) => { S.councils = rows;
-    map.getSource("councils").setData(FC(rows.map((x) => ({ type: "Feature", properties: { n: x[0], iso: x[1], j: x[4], w: x[5], q: x[6], s: x[7], lat: x[2], lng: x[3] }, geometry: { type: "Point", coordinates: [x[3], x[2]] } })))); }).catch(() => { S.councilsP = null; });
+  const draw = () => map.getSource("councils").setData(FC(S.councils.map((x, i) => ({ type: "Feature", properties: { i }, geometry: { type: "Point", coordinates: [x[3], x[2]] } }))));
+  S.councilsP = fetch(DIR + "councils.json").then((r) => r.json()).then((rows) => { S.councils = rows; draw();
+    /* the councils known from the law and the list of places: a larger file, read once the map has settled */
+    const more = () => fetch(DIR + "councils_law.json").then((r) => r.json()).then((d) => { S.claw = d.l;
+      d.u.forEach((u, k) => { let q = 0; const L = d.l[k]; for (let i = 0; i < u[0].length; i++) { q += u[3][i]; S.councils.push([u[0][i], L[0], u[1][i] / 1000, u[2][i] / 1000, u[0][i], "", "Q" + q, 0, k + 1]); } }); draw(); }).catch(() => {});
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(more, { timeout: 4000 }); }).catch(() => { S.councilsP = null; });
 }
+const cname = (x) => x[8] ? S.claw[x[8] - 1][1] + " of " + x[0].replace(/^(Province|Metropolitan City|Municipality|County|City) of (the )?/, "") : x[0];
+const cobj = (i) => { const x = S.councils[i]; return { n: cname(x), iso: x[1], j: x[4], w: x[5], q: x[6], s: x[7], lat: x[2], lng: x[3], law: x[8] ? S.claw[x[8] - 1] : null }; };
 
 /* ---------- cards ---------- */
 (function () {
@@ -392,7 +398,8 @@ function openCouncil(p, fly) {
   const c = C[p.iso];
   let h = '<div class="hp-k">Local council</div><h3>' + esc(p.n) + '</h3><div class="hp-desc">The elected body of a city, town, district or county. Most elected officials in the world sit on bodies like this one.</div>';
   h += kv([["Country", c ? '<a href="#" data-c="' + p.iso + '">' + esc(c.n) + '</a>' : ""], ["Serves", esc(p.j)], ["Seats", p.s ? num(p.s) : ""], ["Website", link(p.w, (p.w || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 46))]]);
-  h += '<div class="hp-src">Record: ' + link("https://www.wikidata.org/wiki/" + p.q, "Wikidata " + p.q) + '</div>';
+  if (p.law) h += '<div class="note">Every ' + esc(p.law[3]) + " has this council by law" + (p.law[2] ? " (" + esc(p.law[2]) + ")" : "") + ". The point marks the place, not a building.</div>";
+  h += '<div class="hp-src">' + (p.law ? "Law: " + link(p.law[5], p.law[4]) + ". The place: " : "Record: ") + link("https://www.wikidata.org/wiki/" + p.q, "Wikidata " + p.q) + '</div>';
   show(h, ["l", [+p.lng, +p.lat]]); if (fly) { if (!S.on.council) { S.on.council = true; loadCouncils(); buildKey(); buildLegend(); } flyTo(+p.lat, +p.lng, 8); }
 }
 const sec = (title, n, body, open) => body ? '<div class="sec' + (open ? " open" : "") + '"><div class="sh"><span class="car">▸</span>' + esc(title) + '<span class="n">' + (n === "" ? "" : num(n)) + '</span></div><div class="sb">' + body + '</div></div>' : "";

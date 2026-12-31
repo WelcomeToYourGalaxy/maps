@@ -76,12 +76,21 @@ counties (no usable class), Congo, Djibouti, Somalia, Tajikistan, the Maldives, 
 Burkina Faso, Mali, Niger, Madagascar, Nouakchott, and South Jeolla with Gwangju. Taiwan's and Ireland's county councils
 are on the map as local councils.
 
+## Local councils from the law
+`tools/local_units.py` reads every municipality, district and county that `../tools/local_bodies.json` says has a council,
+from Wikidata (QLever, one question every ten seconds, for 25 minutes at most; the oldest lists first, so what is not reached
+one week is read the next). Last good copy: `data/local_units.json`. `assemble.py` leaves out a place whose council has its
+own Wikidata item, writes the rest to `../legislative-bodies/councils_law.json` (columns: name, latitude and longitude times
+1,000, steps between item numbers), and drops Ukraine's councils from before the hromada reform. To add a country, add its
+law to `local_bodies.json`; both maps then use it. Cards name the law, not seats or members, which are not known here.
+
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
     python3 tools/fetch_wikidata.py RAW              # Wikidata: one file per kind of body
     python3 tools/fetch_wikidata_extra.py RAW        # countries, places, bodies found by name, chart coordinates, excluded classes
     cp data/official_committees.json RAW/ ; python3 tools/fetch_official.py RAW ; cp RAW/official_committees.json data/
     cp data/first_level.json RAW/ ; python3 tools/first_level.py RAW ; cp RAW/first_level.json data/
+    cp data/local_units.json RAW/ ; python3 tools/local_units.py RAW ; cp RAW/local_units.json data/
     python3 -I prep_parline.py RAW                   # -> data/parline.json
     python3 -I assemble.py RAW OFFICIALS_DIR         # -> data/world.json and ../legislative-bodies/
     python3 make_plate.py                            # only when the Infiltration Map's plate changes
@@ -114,7 +123,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
-| Local councils | 17,177 | 191,524 municipalities on Wikidata | derive a council for every municipality where `local_bodies.json` says the law gives one |
+| Local councils | about 117,000, and Russia's 2,400 okrugs and districts at the next read | 191,524 municipalities on Wikidata | laws not read yet: China, Turkey, Iran, Iraq, Vietnam, Thailand, Switzerland, Austria, Belgium, Denmark, Greece, the rest of Africa and Asia; United States cities and towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
 | Audit offices, ombudsmen, election bodies | 93 / 150 / 257 | INTOSAI, IOI and ACE member lists (about 195 each) | read the member lists |
 | Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
 
