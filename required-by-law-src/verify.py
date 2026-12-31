@@ -4,7 +4,7 @@ coordinates in Wikidata, and for United States Supreme Court rulings the year, c
 from the article's information box. Writes data/wiki.json."""
 import json, re, sys, os, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; sys.path.insert(0, HERE)
-import wp, menu, inst_a, inst_b, inst_c, inst_d
+import wp, menu, inst_a, inst_b, inst_c, inst_d, inst_e
 M = menu.M
 arts = sorted({m["wp"] for m in M if m["wp"]}); places = sorted({m["wpp"] for m in M if m["wpp"]})
 def sparql(q):

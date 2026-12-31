@@ -1,6 +1,6 @@
 # required_by_law.html — Required by Law
 
-Source for round 2 (30 December 2026). The page is built on the shared story-map engine as it stands in `stock_market.html`.
+Source for round 3 (30 December 2026). The page is built on the shared story-map engine as it stands in `stock_market.html`.
 
 Run from this folder:
 
@@ -9,7 +9,9 @@ Run from this folder:
     python3 build.py ../ ../required_by_law.html
 
 - `menu.py` — the twelve families of law, the kinds of instrument, the four tests, and the entry helper
-- `inst_a.py` to `inst_d.py` — the menu: 208 legal instruments, each with what it does, the reason its makers gave and, for the 97 in red, the test that reason fails and the evidence
+- `inst_a.py` to `inst_e.py` — the menu: 292 legal instruments, each with what it does, the reason its makers gave and, for the 154 in red, the test that reason fails and the evidence. `inst_e.py` is round 3: entries added by the reach of their consequences worldwide
+- `grey.py` — which of four kinds of grey each grey entry of rounds 1 and 2 is (a check on the red rules, a building block, a reason that stands, disputed)
+- `who.py` — a short account of each named person, shown on that person's page
 - `people.py` — more people tied to red entries (signers, sponsors, heads of government)
 - `story.py` — parts, chapters, slides and the connecting line shown beside the story
 - `orgs.py`, `records.py` — the bodies drawn as ringed circles and the documented records
@@ -39,3 +41,6 @@ Data read on 30 December 2026
 - UNCTAD investment treaty and dispute files kept from the first build (`data/iia.json`, `data/isds.json`)
 - Wikipedia: the vote on the UN Declaration on the Rights of Indigenous Peoples (`data/wikipedia_undrip.json`) and the table of laws on board seats for workers (`data/wikipedia_board_representation.json`)
 - `data/cinzel.ttf` — Cinzel, SIL Open Font License
+
+
+Round 3: the whole picture and the people open in one box in the middle of the map, with a page for each rule and each person and back and forward buttons; 84 entries added; grey entries say why they are grey; 194 people, each with an account of who they are.

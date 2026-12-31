@@ -4,7 +4,7 @@ Run:  python3 prep.py <repo dir>/ ; python3 verify.py ; python3 build.py <repo d
 import json, re, sys, os, base64, collections, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 sys.path.insert(0, HERE)
-import menu as MN, inst_a, inst_b, inst_c, inst_d, story as S, orgs as OG, records as RC, pages as PG, engine as EN
+import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
 OUT = sys.argv[2] if len(sys.argv) > 2 else REPO + "required_by_law.html"
@@ -27,8 +27,10 @@ M = MN.M
 # places whose Wikipedia article has no coordinates in Wikidata: typed from the address of the building or site
 MANUAL = {"International Union for the Protection of New Varieties of Plants": [6.1388, 46.2232], "Standard Oil Company Building (Cleveland)": [-81.6944, 41.4993], "Bisha mine": [37.47, 15.47],
           "Supreme Court of the Netherlands": [4.3165, 52.0835], "Des Moines Water Works": [-93.6510, 41.5720], "Siemens": [11.5770, 48.1437], "World Bank Group headquarters": [-77.0425, 38.8990],
-          "Food and Agriculture Organization": [12.4886, 41.8826]}
+          "Food and Agriculture Organization": [12.4886, 41.8826],
+          "International Monetary Fund": [-77.0441, 38.8989], "U.S. Securities and Exchange Commission": [-77.0063, 38.8983], "Xolobeni": [30.08, -31.17]}
 for m in M:
+    if not m["flag"]: m["g"] = m["g"] or GY.GREY[m["n"]]; assert m["g"] in MN.GREYS, m["n"]
     assert m["c"] in CTY, m["c"]
     if m["ll"]: pass
     else:
@@ -37,6 +39,8 @@ for m in M:
     assert m["wp"] or m["url"], ("no link", m["n"])
     m["ref"] = m["url"] or ("https://en.wikipedia.org/wiki/" + m["wp"].replace(" ", "_"))
     m["ref2"] = ("https://en.wikipedia.org/wiki/" + m["wp"].replace(" ", "_")) if (m["url"] and m["wp"]) else ""
+import inspect
+inst_e_names = [m["n"] for m in M if m["n"] in open(HERE + "inst_e.py", encoding="utf-8").read()]
 IDX = {m["n"]: i for i, m in enumerate(M)}; assert len(IDX) == len(M)
 FAMN = {f[0]: f[1] for f in MN.FAM}
 CHT = {fl["id"]: fl["title"] for fl in S.FLOWS}
@@ -82,7 +86,10 @@ for i, m in enumerate(M):
     for n, r in m["ppl"]: m["people"].append((n, r))
     assert len({n for n, _ in m["people"]}) == len(m["people"]), m["n"]
     for n, r in m["people"]: addp(n, i, r)
-PL = [{"n": n, "r": r} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
+import who as WH
+miss = [n for n in PEOPLE if n not in WH.WHO]; assert not miss, ("no rundown for", miss)
+extra = [n for n in WH.WHO if n not in PEOPLE]; assert not extra, ("rundown for nobody", extra)
+PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
 PORDER = sorted(range(len(PL)), key=lambda i: (-len(PL[i]["r"]), PL[i]["n"].split()[-1]))
 sc_red = [m["n"] for m in M if m["sc"]]
 jc = collections.Counter(); wc = collections.Counter()
@@ -99,14 +106,19 @@ sites = collections.OrderedDict()
 for i, m in enumerate(M): sites.setdefault((round(m["ll"][0], 3), round(m["ll"][1], 3)), []).append(i)
 def host(u): return re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u))
 def yr(m): return ("about " if m["n"] in ("Sovereign immunity", "The kafala sponsorship system") else "") + str(m["y"])
+GSHORT = {"P": "check", "H": "reason stands", "Q": "disputed", "N": "building block"}
+def tests(m): return " and ".join(MN.TESTS[x][0].lower() for x in m["test"])
+def tag(m): return ("Fails the test: " + tests(m)) if m["flag"] else MN.GREYS[m["g"]][0]
+def tagtip(m): return " ".join(MN.TESTS[x][0] + ": " + MN.TESTS[x][1] for x in m["test"]) if m["flag"] else MN.GREYS[m["g"]][1]
 def block(i):
     m = M[i]; red = m["flag"]
-    t = ('<div class="lw' + (" red" if red else "") + '" id="in-%d">' % i + '<span class="lt">' + ("In red: the reason does not hold" if red else "Listed, not judged") + '</span><h4>' + e(m["n"]) + '</h4>' +
-         '<div class="lsub">' + e(MN.KINDS[m["kind"]] + " · " + yr(m) + " · " + m["place"] + ", " + m["c"] + " · " + FAMN[m["fam"]]) + '</div>' +
+    t = ('<div class="lw' + (" red" if red else "") + '" id="in-%d">' % i + '<span class="lt" title="' + e(tagtip(m)) + '">' + e(tag(m)) + '</span><h4>' + e(m["n"]) + '</h4>' +
+         '<div class="lsub">' + e(MN.KINDS[m["kind"]] + " · " + yr(m) + " · " + (m["place"] if m["place"] == m["c"] else m["place"] + ", " + m["c"]) + " · " + FAMN[m["fam"]]) + '</div>' +
          '<div class="lh">What it does</div><div class="lb">' + e(m["what"]) + '</div><div class="lh">The reason given</div><div class="lb">' + e(m["why"]) + '</div>')
     if red:
-        t += '<div class="lh">Why the reason does not hold: ' + e(" and ".join(MN.TESTS[x][0].lower() for x in m["test"])) + '</div><div class="lb">' + e(m["fail"]) + '</div>'
+        t += '<div class="lh">Where the reason fails: ' + e(tests(m)) + '</div><div class="lb">' + e(m["fail"]) + '</div>'
         if m["people"]: t += '<div class="lh">The people</div><ul class="lp">' + "".join('<li><a href="#" data-person="%d">' % PIDX[n] + e(n) + '</a>. ' + e(r) + '</li>' for n, r in m["people"]) + '</ul>'
+    else: t += '<div class="lh">Why it is grey: ' + e(MN.GREYS[m["g"]][0].lower()) + '</div><div class="lb">' + e(MN.GREYS[m["g"]][1]) + '</div>'
     t += '<div class="lr">' + ('In the story: <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a><br>' if m["ch"] else "") + 'Reference: <a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + \
          (' · <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "") + '</div></div>'
     return t
@@ -120,15 +132,14 @@ for si, (key, idxs) in enumerate(sites.items()):
           "".join('<span style="color:' + ("#f0b8b4" if M[i]["flag"] else "#c9cfc9") + '">' + ("● " if M[i]["flag"] else "○ ") + e(M[i]["n"]) + ' <span class="mute">' + str(M[i]["y"]) + '</span></span><br>' for i in idxs[:6]) + \
           ('<span class="mute">and ' + str(n - 6) + ' more</span><br>' if n > 6 else "")
     if n == 1: hov = "<b>" + e(label) + "</b><br><span class=\"mute\">" + e(MN.KINDS[M[idxs[0]]["kind"]] + " · " + yr(M[idxs[0]]) + " · " + M[idxs[0]]["place"] + ", " + M[idxs[0]]["c"]) + "</span><br>" + e(M[idxs[0]]["what"]) + "<br>" + \
-        ('<span style="color:#f0b8b4">In red: the reason given does not hold</span>' if nred else '<span class="mute">Listed, not judged</span>')
-    card = '<div class="hp"><h3 style="margin:0 0 2px">' + e(places + ", " + M[idxs[0]]["c"]) + '</h3><div class="hp-sub">' + (str(n) + " entries of the menu at this place, " + str(nred) + " in red" if n > 1 else "One entry of the menu at this place") + '</div>' + "".join(block(i) for i in idxs) + '</div>'
+        ('<span style="color:#f0b8b4">' + e(tag(M[idxs[0]])) + '</span>' if nred else '<span class="mute">' + e(tag(M[idxs[0]])) + '</span>')
     s = min(1.0, 0.22 + 0.11 * (n - 1) + (0.3 if any(M[i]["big"] for i in idxs) else 0))
-    PTS.append([M[idxs[0]]["ll"][0], M[idxs[0]]["ll"][1], label, hov, round(s, 2), card, 1 if nred else 0])
+    PTS.append([M[idxs[0]]["ll"][0], M[idxs[0]]["ll"][1], label if n == 1 else places + ", " + M[idxs[0]]["c"], hov, round(s, 2), idxs, 1 if nred else 0])
 FAMCH = collections.defaultdict(set)
 for m in M:
     if m["ch"]: FAMCH[m["fam"]].add(m["ch"])
 MENU = {"fams": [{"k": f[0], "n": f[1], "d": f[2], "ch": sorted(FAMCH[f[0]]), "items": sorted([i for i, m in enumerate(M) if m["fam"] == f[0]], key=lambda i: (-M[i]["flag"], M[i]["y"]))} for f in MN.FAM],
-        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"]} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
+        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "t": tests(m) if m["flag"] else GSHORT[m["g"]], "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
 
 # ---------------------------------------------------------------- counts used in the text
 kc = collections.Counter(m["kind"] for m in M); tc = collections.Counter(t for m in M for t in m["test"]); fc = collections.Counter(m["fam"] for m in M); fr = collections.Counter(m["fam"] for m in M if m["flag"])
@@ -146,7 +157,8 @@ W2 = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eigh
 def words(n): return W2.get(n, str(n))
 second = [n for n, c in topw[1:] if c == topw[1][1]]; assert topw[0][1] > topw[1][1]
 wr_rest = (", ".join(second[:-1]) + " and " + second[-1] if len(second) > 1 else second[0]) + " " + words(topw[1][1]) + (" each" if len(second) > 1 else "")
-N = dict(inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
+gcn = collections.Counter(m["g"] for m in M if not m["flag"])
+N = dict(g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(inst_e_names), nopeople=sum(1 for m in M if m["flag"] and not m["people"]), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
          n_R=kc["R"], n_S=kc["S"], n_T=kc["T"], n_D=kc["D"], n_C=words(kc["C"]), t_A=tc["A"], t_B=tc["B"], t_C=tc["C"], t_D=tc["D"],
          legal_civ=lc[0] + lc[1], legal_com=lc[2] + lc[3], legal_mix=W2.get(lc[4], str(lc[4])).capitalize(),
          suits_usa=sv("suits", "USA"), suits_gbr=sv("suits", "GBR"), suits_deu=sv("suits", "DEU"), suits_bra=sv("suits", "BRA"), dl_usa=sv("dirliab", "USA"), dl_fra=sv("dirliab", "FRA"),
@@ -246,8 +258,8 @@ print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY
 menulist = ""
 for fm in MENU["fams"]:
     menulist += "<details><summary>" + e(fm["n"]) + " (" + str(len(fm["items"])) + ", " + str(fr[fm["k"]]) + " in red)</summary><p style=\"margin:4px 0 6px 14px\" class=\"mute\">" + e(fm["d"]) + "</p>" + "".join(
-        "<p style=\"margin:6px 0 6px 14px\">" + ("<b style=\"color:#f0b8b4\">In red.</b> " if M[i]["flag"] else "") + "<b><a href=\"" + e(M[i]["ref"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(M[i]["n"]) + "</a></b> <span class=\"mute\">" + e(MN.KINDS[M[i]["kind"]] + ", " + yr(M[i]) + ", " + M[i]["place"] + ", " + M[i]["c"]) + "</span><br>" + e(M[i]["what"]) +
-        " <i>The reason given:</i> " + e(M[i]["why"]) + (" <i>Why it does not hold (" + e(" and ".join(MN.TESTS[x][0].lower() for x in M[i]["test"])) + "):</i> " + e(M[i]["fail"]) if M[i]["flag"] else "") + "</p>" for i in fm["items"]) + "</details>"
+        "<p style=\"margin:6px 0 6px 14px\">" + ("<b style=\"color:#f0b8b4\">Red.</b> " if M[i]["flag"] else "") + "<b><a href=\"" + e(M[i]["ref"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(M[i]["n"]) + "</a></b> <span class=\"mute\">" + e(MN.KINDS[M[i]["kind"]] + ", " + yr(M[i]) + ", " + M[i]["place"] + ", " + M[i]["c"]) + "</span><br>" + e(M[i]["what"]) +
+        " <i>The reason given:</i> " + e(M[i]["why"]) + (" <i>Where the reason fails (" + e(tests(M[i])) + "):</i> " + e(M[i]["fail"]) if M[i]["flag"] else " <i>Grey: " + e(MN.GREYS[M[i]["g"]][0].lower()) + ".</i>") + "</p>" for i in fm["items"]) + "</details>"
 testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + " entries.</p>" for k, v in MN.TESTS.items())
 serlist = "".join("<tr><td>" + e(s["label"]) + "</td><td><a href=\"" + e(s["src"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(s["srcname"]) + "</a></td><td>" + str(len(s["v"])) + "</td></tr>" for k, s in SEROUT.items())
 PN = dict(N); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, menulist=menulist, testlist=testlist, serlist=serlist, nser=len(SEROUT),
@@ -271,7 +283,7 @@ def subre(pat, b):
 h = EN.apply(h)
 subre(r"attribution: 'Exchanges: .*?UN SSE</a>' \}\);", "attribution: 'Laws and rulings: compiled for this map, each with its reference' });")
 sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal instruments in the menu, at the places they were made")""")
-subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every entry of the menu, at the place it was made or where its dispute arose. Red dots hold at least one rule whose stated reason does not hold. Grey dots hold rules that are listed and not judged. Larger dots hold more entries. Click a dot to read each rule and the reason given for it.")
+subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every entry of the menu, at the place it was made or where its dispute arose. A red dot holds at least one rule whose stated reason fails a test. A grey dot holds only rules whose reasons passed. Larger dots hold more entries. Click a dot to read its rules.")
 sub("<title>The Going Price</title>", "<title>" + PG.TITLE + "</title>")
 sub("<h1>The Going Price</h1>", "<h1>" + PG.TITLE + "</h1>")
 a = h.index('  <p class="lede">'); b = h.index("</p>", a) + 4
@@ -300,7 +312,7 @@ sub("""Show only the bodies at the centre <span""", """Show only the bodies that
 sub("""<div class="hp-h">Regulates or acts on</div>""", """<div class="hp-h">Acts on</div>""")
 sub("""<div class="hp-h">Regulated or acted on by</div>""", """<div class="hp-h">Acted on by</div>""")
 sub("map = window.stockMapGL = BM.maplibre;", "map = window.lawMapGL = BM.maplibre;")
-sub("window.stockMap = {", "window.lawMap = { lawCard, lawOpen, personCard, PIC,")
+sub("window.stockMap = {", "window.lawMap = { PIC, lawHi,")
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h), "bytes")

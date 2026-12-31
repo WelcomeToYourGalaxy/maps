@@ -2,7 +2,7 @@
 """The menu: every legal instrument on the map, in twelve families of law.
 
 flag 1 = shown in red: the reason its makers gave does not hold, on one of the four tests below.
-flag 0 = listed so the whole field is in view; its reason is given and it is not judged or discussed.
+flag 0 = shown in grey: its reason was put to the same four tests and none is clearly met. "g" says which of four kinds of grey it is.
 
 Each entry: what it does, the reason its makers gave (why), and for a red entry which test it fails and on what evidence (fail).
 "wp" is the English Wikipedia article used to check the entry's name, date and, for United States Supreme Court rulings,
@@ -31,8 +31,14 @@ TESTS = {
  "D": ("One-sided", "The reason counts the gain to the rule's maker or to one named group and leaves out a documented, larger cost to people who had no say."),
 }
 M = []
-def I(fam, flag, kind, y, n, place, c, wpp, what, why, fail="", test="", wp="", url="", ppl=None, big=0, ll=None, sc=False, ch=""):
+GREYS = {
+ "P": ("A check on the rules in red", "This rule limits what the rules in red allow. Its reason stands."),
+ "H": ("Its reason stands", "The reason given was put to the four tests and holds on the evidence I know."),
+ "Q": ("Disputed", "People who have studied this rule disagree about its effects, and no test is clearly met either way."),
+ "N": ("A building block", "A basic tool of the law that the rules in red and the checks on them both rest on. Its reason stands."),
+}
+def I(fam, flag, kind, y, n, place, c, wpp, what, why, fail="", test="", wp="", url="", ppl=None, big=0, ll=None, sc=False, ch="", g=""):
     assert fam in FAMK and kind in KINDS and flag in (0, 1), n
     assert (flag == 1) == bool(fail and test), n
     assert all(t in TESTS for t in test), n
-    M.append(dict(fam=fam, flag=flag, kind=kind, y=y, n=n, place=place, c=c, wpp=wpp, what=what, why=why, fail=fail, test=test, wp=wp, url=url, ppl=list(ppl or []), big=big, ll=ll, sc=sc, ch=ch))
+    M.append(dict(fam=fam, flag=flag, kind=kind, y=y, n=n, place=place, c=c, wpp=wpp, what=what, why=why, fail=fail, test=test, wp=wp, url=url, ppl=list(ppl or []), big=big, ll=ll, sc=sc, ch=ch, g=g))
