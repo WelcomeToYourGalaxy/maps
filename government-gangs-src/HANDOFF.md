@@ -255,6 +255,15 @@ worldwide and to say so.
 - The Juárez record rests on a short passage; his intermediate terms and the reasons for the 2004 removal
   were not on the page read and are not stated.
 
+## Round 20 (31 December 2026)
+- Three nests: Montesinos's network (Peru), the Scindia family (India), Jardim's Madeira (Portugal).
+  301 groups in 139 countries.
+- Read and not written: Mufti family of Jammu and Kashmir (father and daughter only), Syahrul Yasin Limpo
+  (page names no relatives in office), Abbas El Fassi (page names no relatives). The Limpo and El Fassi
+  families need a source that lists the relatives.
+- Owner asked how many rounds are left. Answer given: about six to eight more at this size, roughly 30 to 40
+  nests, most of them regional families that need better sources than the English Wikipedia page of one member.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
