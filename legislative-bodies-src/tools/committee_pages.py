@@ -64,31 +64,67 @@ def aus_senate(url):
     x = wikitext(url); x = x[x.index('==List of committees=='):]; x = x[x.index('Standing committees'):]
     m = re.search(r'\n! *colspan=6', x); x = x[:m.start()] if m else x
     return [(WT.clean(n).strip(), url) for n in re.findall(r'\n! *colspan=2 *\|(.+)', x)]
+def text(url): return [x for x in (flat(x) for x in re.sub(r'(?i)<(?!/?(b|strong|em|i|span|br|font)\b)[^>]+>', '\n', re.sub(r'\s+', ' ', page(url))).split('\n')) if x]
+def pages(fn, n, more='?page=%d'):      # the same reader over the numbered pages of a list
+    def go(url):
+        out = {}
+        for k in range(1, n + 1):
+            got = fn(url if k == 1 else url + more % k); new = [x for x in got if x[0].lower() not in out]
+            if not new: break
+            for x in new: out[x[0].lower()] = x
+        return list(out.values())
+    return go
+def first(fn, n): return lambda url: fn(url)[:n]
+def pak_senate(url):
+    rows = [[flat(c) for c in re.findall(r'(?is)<td[^>]*>(.*?)</td>', t)] for t in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', page(url))]
+    return [(c[1] if 'ommittee' in c[1] else c[1] + ' (' + c[2] + ')', url, c[3]) for c in rows if len(c) > 4 and re.fullmatch(r'\d+', c[0])]
+def can_house(url):      # a code such as FINA, then the name
+    L = [m for m in (re.match(r'([A-Z]{4}) +([A-Z].{3,120})$', x) for x in text(url)) if m]
+    return [(m[2] if 'ommittee' in m[2] else 'Standing Committee on ' + m[2], url) for m in L if 'Subcommittee' not in m[2]]
+def dom_senate(url):     # the name, a line on what it does, then the members with their offices
+    L = text(url); out = []
+    for i, x in enumerate(L):
+        if not re.match(r'La [Cc]omisión .{40,}', x) or i == 0 or len(L[i - 1]) > 120: continue
+        ch = re.match(r'1\. *(.+?), *president[ea]', L[i + 1] if i + 1 < len(L) else '', re.I)
+        out.append(('Comisión de ' + L[i - 1], url, ch[1].title() if ch else ''))
+    return out
+def bih(n, u):
+    k = int(re.search(r'read/(\d+)', u)[1]); return 'House of Peoples' if k in (34, 25, 17) else '' if n.startswith('Joint') else 'House of Representatives'
+def lka(url):       # the list goes back several parliaments: keep those under the same parliament as the first row
+    out = {}; now = None
+    for k in range(1, 8):
+        L = text(url + '?page=%d' % k); n0 = len(out)
+        for a, b in zip(L, L[1:]):
+            m = re.match(r'(\w+) Parliament of the D\.S\.R', b)
+            if m: now = now or m[1]
+            if m and m[1] == now: out.setdefault(a.lower(), (a, url))
+        if len(out) == n0: break
+    return list(out.values())
 ZA = {'Portfolio': 'National Assembly', 'Select': 'National Council of Provinces'}
 WP = 'https://%s.wikipedia.org/wiki/%s'
 PAGES = [
- ('ARG', 'Senate', 'https://www.senado.gob.ar/parlamentario/comisiones/?active=permanente', links(r'/comisiones/info/\d+', skip=r'^(Administradora|Comité Nacional|Consejo|Jurado)'), 25),
+ ('ARG', 'Senate', 'https://www.senado.gob.ar/parlamentario/comisiones/?lista=comision', links(r'/comisiones/info/\d+', skip=r'^(Administradora|Comité Nacional|Consejo|Jurado)'), 25),
  ('ARG', 'Chamber of Deputies', 'https://www.hcdn.gob.ar/comisiones/permanentes/', links(r'/comisiones/permanentes/c\w+', skip=r'(?i)^(permanentes|especiales|buscador|agenda)'), 30),
  ('AZE', '', 'https://meclis.gov.az/cat-comit.php?cat=55&lang=az', links(r'news-comit\.php\?id=\d+', want='komitəsi'), 10),
- ('BLR', 'Council', 'https://www.sovrep.gov.by/ru/senators-ru/viewCommittee/', links(r'viewCommittee/pk-', cut=r'^Деятельность |Подробнее.*$', want='омисси'), 4),
+ ('BLR', 'Council', 'https://www.sovrep.gov.by/ru/senators-ru/viewCommittee/', links(r'viewCommittee/pk-', want='^Постоянная комиссия', cut=r' Совета Республики Национального собрания Республики Беларусь'), 4),
  ('BOL', 'Chamber of Deputies', 'https://diputados.gob.bo/comisiones-y-comites/', links(r'diputados\.gob\.bo/', want=r'^Comisión (de|en) '), 9),
  ('CUB', '', 'https://www.parlamentocubano.gob.cu/en/commissions', links(r'/en/', want='Commission', skip='^Commissions$'), 7),
  ('CYP', '', 'https://www.parliament.cy/el/general-information/composition/parliamentary-committees-', links(r'parliamentary-committees-/', want='Επιτροπή', skip='Έγγραφα'), 12),
  ('EST', '', 'https://www.riigikogu.ee/riigikogu/komisjonid/', links(r'/komisjonid/[^/]+/?$', cut=r'^(.+?) \1.*$', sub=r'\1', want=r'^[A-ZÕÄÖÜ].*(komisjon|eritkomisjon)$'), 9),
  ('GHA', '', 'https://www.parliament.gh/committees', links(r'committees\?com=\d+', cut=r' \d+ Members.*$', skip='Committee of the Whole'), 25),
- ('GMB', '', 'https://assembly.gm/members/committees', links(r'/members/committees/', cut=r' (Standing|Select|Total|Sessional|Joint|Special|Ad ?hoc|Monitoring)? ?\d* ?(Total )?Members.*$', want='.', skip=r'Parliament|ECOWAS|Union|Assembly \(|Delegation|^View'), 12),
+ ('GMB', '', 'https://assembly.gm/members/committees', links(r'/members/committees/', cut=r' (To [a-z]|Is mandated|Mandated|Shall |With |The committee|A Standing).*$', skip=r'Parliament|ECOWAS|Union|Assembly \(|Delegation|^View|West African'), 12),
  ('GRC', '', 'https://www.hellenicparliament.gr/en/Koinovouleftikes-Epitropes/Katigories/', links(r'CommiteeDetailView\?CommitteeId='), 12),
  ('GTM', '', 'https://www.congreso.gob.gt/comisiones_ordinarias', links(r'gob\.gt/', cut=r'(?i)^ver más$', want=r'(?i)^(comisión )?(de|del|para) |^Comisión '), 20),
  ('GUY', '', 'https://parliament.gov.gy/committee-business/committees', lines(r'^((Parliamentary|Public|Statutory|Assembly|Standing) .*Committee( |$)|Committee (on Appoint|of Sel|of Priv))', skip=r' (has|considers|is|shall|nominates|have) |^Parliamentary (Committees|Standing Committees)$'), 8),
- ('HRV', '', 'https://www.sabor.hr/hr/radna-tijela/odbori-i-povjerenstva', links(r'/radna-tijela/', want=r'^(Odbor|Mandatno|Povjerenstvo|Nacionalno|Vijeće)', skip=r'^Odbori'), 20),
- ('IRL', '', 'https://www.oireachtas.ie/en/committees/', links(r'/en/committees/34/[^/]+/?$', cut=r' \(Cathaoirleach.*$', want='Committee|Group'), 25),
+ ('HRV', '', 'https://www.sabor.hr/hr/radna-tijela/odbori-i-povjerenstva', lines(r'^(Odbor |Mandatno|Povjerenstvo|Nacionalno|Istražno)'), 20),
+ ('IRL', '', 'https://www.oireachtas.ie/en/committees/', links(r'/en/committees/34/[^/]+/?$', cut=r' \((Leas-)?Cha?thaoirleach.*$| \((Leas-)?Cathaoirleach.*$', want='Committee|Group'), 25),
  ('JPN', 'House of Representatives', 'http://www.shugiin.go.jp/internet/itdb_iinkai.nsf/html/iinkai/list.htm', links(r'html/iinkai/', want='(委員会|審査会|審議会)$'), 12),
- ('KEN', 'National Assembly', 'https://www.parliament.go.ke/index.php/the-national-assembly/committees/departmental-committees', links(r'(national-assembly/committees?/|/committees/tourism)', skip=r'(?i)^(committees|departmental committees|other committees|select committees|house keeping.*|audit.*committees|report.*|.*members)$'), 15),
- ('LBN', '', 'https://www.lp.gov.lb/Committees', links(r'ViewContentRecords\.aspx\?id=', want='^(ال)?لجنة'), 10),
+ ('KEN', 'National Assembly', 'https://www.parliament.go.ke/index.php/the-national-assembly/committees/departmental-committees', links(r'(national-assembly/committees?/|/committees/tourism)', skip=r'(?i)^(skip to.*|public participation|order papers|hansard|committee|research|.*virtual tour|committees|departmental committees|other committees|select committees|house keeping.*|audit.*committees|report.*|.*members)$'), 15),
+ ('LBN', '', 'https://www.lp.gov.lb/Committees', first(links(r'ViewContentRecords\.aspx\?id=', want='^(ال)?لجنة'), 16), 10),
  ('LBY', 'House of Representatives', 'https://parliament.ly/اللجان-الدائمة-بمجلس-النواب/', lines(r'^(لجنة|اللجنة) .{5,}', skip='اللجنة$'), 15),
- ('LUX', '', 'https://www.chd.lu/fr/commissions', links(r'/fr/commission/', skip='Toutes les'), 15),
+ ('LUX', '', 'https://www.chd.lu/fr/commissions', links(r'/fr/commission/', skip='Toutes les|^Groupe'), 15),
  ('MAR', 'House of Councillors', 'https://www.chambredesconseillers.ma/ar/تركيبة-و-أشغال-اللجان', links(r'/ar/', want='^لجنة '), 5),
- ('MDG', 'National Assembly', 'https://www.assemblee-nationale.mg/commissions/', lines(r'^Commission (d|É|É|J)', skip=r'parlementaire'), 25),
+ ('MDG', 'National Assembly', 'https://www.assemblee-nationale.mg/commissions/', lines(r'^Commission (d|É|É|J)', skip=r'parlementaire|Agriculture et de l.Élevage$'), 25),
  ('MEX', 'Chamber of Deputies', 'http://sitl.diputados.gob.mx/LXVI_leg/listado_de_comisioneslxvi.php?tct=1', links(r'integrantes_de_comision'), 35),
  ('MUS', '', 'https://mauritiusassembly.govmu.org/mauritiusassembly/index.php/committees-2024/', lines(r'^(The .* Committee|The Committee of Selection|Select Committee .*)$', skip='^Select Committees|to consider|Composition'), 5),
  ('NLD', 'Senate', 'https://www.eerstekamer.nl/commissies', links(r'/commissies/\w', cut=r' \([A-Z&/\- ]+\)$', skip='Commissies|commissies'), 10),
@@ -97,14 +133,28 @@ PAGES = [
  ('OMN', 'State', 'https://www.statecouncil.om/Committee', links(r'CommitteeDetails\?id=', cut=r' نوع اللجنة.*$', want='لجنة|اللجنة'), 4),
  ('PER', 'Chamber of Deputies', 'https://diputados.congreso.gob.pe/comisiones/', links(r'/comisiones/\d{4}', cut=r' \d+ integrantes.*$', skip='^Ver'), 12),
  ('PER', 'Senate', 'https://senado.congreso.gob.pe/comisiones/', links(r'/comisiones/\d{4}/[^/]+/?$', cut=r' \d+ integrantes.*$', skip='^Ver'), 7),
- ('PRY', 'Chamber of Deputies', 'https://diputados.gov.py/comisiones/comisiones-permanentes', links(r'silpy\.congreso\.gov\.py/', cut=r'^\d+\. *', want=r'^[A-ZÁÉÍÓÚ]'), 25),
- ('SOM', 'House of the People', 'https://parliament.gov.so/committees/', links(r'parliament\.gov\.so/', want=r'(?i)committee|commission|affairs|rights|sites|social', skip=r'^(Committees|Follow)$'), 10),
+ ('PRY', 'Chamber of Deputies', 'https://diputados.gov.py/comisiones/comisiones-permanentes', links(r'silpy\.congreso\.gov\.py/', cut=r'^\d+\. *', want=r'^[A-ZÁÉÍÓÚ]', skip=r'^(Audiencias|Orden del|COMISION|Comisión Nacional|Comisión Bicameral - Inf)|PERMANENTE DEL CONGRESO'), 25),
+ ('SOM', 'House of the People', 'https://parliament.gov.so/committees/', links(r'parliament\.gov\.so/', want=r'(?i)committee|commission|affairs|rights|sites|social', skip=r'^(Committees|Follow|Standing Committee of the House.*)$'), 10),
  ('SUR', '', 'https://www.dna.sr/politiek-college/commissies/', links(r'/vaste-commissies/'), 10),
- ('TTO', '', 'https://www.ttparliament.org/committees/find-committees/', links(r'/committees/show/', cut=r'^\d+\. *'), 8),
+ ('TTO', '', 'https://www.ttparliament.org/committees/find-committees/', pages(links(r'/committees/show/', cut=r'^\d+\. *| *(Sessional|Joint|Special|Other) Select Committee .*$'), 5, 'page/%d/'), 12),
  ('TUN', 'Assembly', 'https://www.arp.tn/commissions/fixe', links(r'/commissions', want='^لجنة '), 9),
  ('TZA', '', 'https://www.parliament.go.tz/committee-composition-list', links(r'bunge\.go\.tz/committees/', want='^Kamati'), 12),
  ('VUT', '', 'https://parliament.gov.vu/parliamentary-committees/public-accounts', links(r'/parliamentary-committees/[^/]+$', skip='^Committee'), 4),
  ('ZAF', ZA, 'https://www.parliament.gov.za/committee-chairpersons', links(r'/committee-details/'), 30),
+ ('BIH', bih, 'https://www.parlament.ba/committee/read/34?lang=en', first(links(r'/committee/read/\d+', want='Commi(tt)?ee|Commission', skip='(?i)ad-?hoc|Delegation'), 17), 12),
+ ('CAN', 'House of Commons', 'https://www.ourcommons.ca/Committees/en/List', can_house, 20),
+ ('COL', 'Senate', 'https://www.senado.gov.co/index.php/comisiones', links(r'/comisiones/(constitucionales|comisiones-legales)/[^/]+$'), 10),
+ ('COL', 'House of Representatives', 'https://www.camara.gov.co/', links(r'integrantes-comision'), 10),
+ ('DOM', 'Senate', 'https://www.senadord.gob.do/comisiones/lista-de-comisiones/', dom_senate, 18),
+ ('DOM', 'Chamber of Deputies', 'https://camaradediputados.gob.do/organizacion/comisiones-permanentes/', lines(r'^Comisión (Permanente )?(de|del|para) ', skip='Coordinadora'), 25),
+ ('KEN', 'Senate', 'https://www.parliament.go.ke/the-senate/committees/senate-committees', links(r'/the-senate/committees/[^/]+(/[^/]+)?$', skip=r'(?i)^(committees|senate committees|skip.*|committee reports)$'), 8),
+ ('LKA', '', 'https://www.parliament.lk/en/business-of-parliament/committees-type/ministerial-consultative-committees', lka, 12),
+ ('LKA', '#2', 'https://www.parliament.lk/en/business-of-parliament/committees-type/sectoral-oversight-committees', lka, 4),
+ ('LKA', '#3', 'https://www.parliament.lk/en/business-of-parliament/committees-type/committees-for-special-purposes', lka, 5),
+ ('PAK', 'Senate', 'https://senate.gov.pk/en/all_committees.php?id=-1&catid=90&subcatid=85&cattitle=Committees', pak_senate, 25),
+ ('RUS', 'Council of the Federation', 'http://council.gov.ru/structure/committees/', links(r'council\.gov\.ru', want='^Комитет Совета Федерации'), 7),
+ ('SRB', '', 'https://www.parlament.gov.rs/narodna-skupstina-/sastav/radna-tela/odbori.895.html', links(r'/radna-tela/', want=r'^(Odbor|Одбор) '), 15),
+ ('TUR', '', 'https://www.tbmm.gov.tr/ihtisas-komisyonlari/liste', links(r'komisyon', want='KOMİSYONU$'), 14),
  ('AUS', '', WP % ('en', 'Australian_House_of_Representatives_committees'), wtable('List of House', '^Committee', skip='Federation Chamber|Committees'), 15),
  ('AUS', 'Senate', WP % ('en', 'Australian_Senate_committees'), aus_senate, 6),
  ('BGR', '', WP % ('en', '52nd_National_Assembly_of_Bulgaria'), wtable('Permanent Committees', '^Committee'), 12),
@@ -118,6 +168,8 @@ PAGES = [
  ('THA', 'House of Representatives', WP % ('en', 'Parliamentary_committees_of_Thailand'), wlist(r'== *House of Representatives *==', r'== *Senate'), 25),
  ('VEN', '', WP % ('es', 'Comisiones_de_la_Asamblea_Nacional_de_Venezuela'), wtable('2024-2025', '^Comisión'), 10),
 ]
+HAS = re.compile(r"committee|commit|commission|comisi|comit|commissie|commission|werkgroep|комит|комисси|επιτροπ|لجنة|委員会|審査会|審議会|komit|komis|kamati|odbor|одбор|povjerenstvo|panel|group|jurado", re.I)
+WORD = {**dict.fromkeys(('ARG', 'BOL', 'COL', 'DOM', 'ESP', 'MEX', 'PER', 'PRY', 'GTM', 'VEN'), 'comisión'), 'NLD': 'commissie', 'SUR': 'commissie', 'LUX': 'commission', 'MDG': 'commission'}
 def reader(rows):
     def go():
         out = []
@@ -125,9 +177,12 @@ def reader(rows):
             got = fn(url)
             if len(got) < least: raise ValueError('%d committees at %s, expected %d or more' % (len(got), url[:70], least))
             wiki = 'wikipedia.org' in url
-            for n, u in got:
-                h = next((v for k, v in house.items() if n.startswith(k)), '') if isinstance(house, dict) else house
-                out.append({'iso': iso, 'house': h, 'n': n, 'web': '' if wiki else u, 'src': 'Wikipedia, ' + up.unquote(url.split('/wiki/')[1]).replace('_', ' ') if wiki else "The parliament's own website", 'srcu': url})
+            for x in got:
+                n, u = x[:2]; h = house(n, u) if callable(house) else next((v for k, v in house.items() if n.startswith(k)), '') if isinstance(house, dict) else '' if house.startswith('#') else house
+                if n.isupper(): n = (n.replace('İ', 'i').replace('I', 'ı') if iso == 'TUR' else n).capitalize()
+                n = ('İ' if iso == 'TUR' and n[0] == 'i' else n[0].upper()) + n[1:]
+                if not HAS.search(n): n += ' (%s)' % WORD.get(iso, 'committee')      # a page of committees often gives the subject alone
+                out.append({'iso': iso, 'house': h, 'n': n, 'chair': x[2] if len(x) > 2 else '', 'web': '' if wiki else u, 'src': 'Wikipedia, ' + up.unquote(url.split('/wiki/')[1]).replace('_', ' ') if wiki else "The parliament's own website", 'srcu': url})
         return out
     return go
 ADAPTERS = {'%s-%s' % (r[0], (r[1] if isinstance(r[1], str) else '') or 'pages'): reader([r]) for r in PAGES}

@@ -275,7 +275,15 @@ if os.path.exists(RAW + '/wd_heads.json'):
 # Wikidata keeps committees that were wound up years ago with no end date.
 OFFICIAL = {}
 if os.path.exists(RAW + '/official_committees.json'):
-    for key, rec in J(RAW + '/official_committees.json').items():
+    ownlists = J(RAW + '/official_committees.json')
+    READH = collections.defaultdict(set)      # the houses read, by country; a list for the whole parliament counts for all
+    for rec in ownlists.values():
+        for r in rec['rows']:
+            if not r.get('body'): READH[r['iso']].add(norm(r.get('house') or ''))
+    def unread(e):      # the committee is of a house whose own list was not read: Wikidata's record of it stays
+        hs = [norm(c['n']) for c in CH.get(e['iso'], []) if norm(c['n']) and norm(c['n']) in norm(e['n'] + ' ' + e.get('sub', ''))]
+        return bool(hs) and '' not in READH[e['iso']] and not any(a in h or h in a for h in hs for a in READH[e['iso']])
+    for key, rec in ownlists.items():
         rows = rec['rows']; iso = rows[0]['iso']
         if any(not r.get('body') for r in rows):
             OFFICIAL[iso] = rec['read']
@@ -285,7 +293,7 @@ if os.path.exists(RAW + '/official_committees.json'):
             def below(e):
                 t = norm(e['n'] + ' ' + e.get('sub', ''))
                 return bool(set(e.get('pq') or []) & stq) or any(n in t for n in stn)
-            gone = [e for e in E if e['iso'] == iso and e['k'] == 'committee' and e.get('q') and (e.get('nat') or not below(e))]
+            gone = [e for e in E if e['iso'] == iso and e['k'] == 'committee' and e.get('q') and (e.get('nat') or not below(e)) and not unread(e)]
             for e in gone: E.remove(e)
             replaced[iso] = len(gone)
         for r in rows:
@@ -300,6 +308,30 @@ if os.path.exists(RAW + '/official_committees.json'):
             if r.get('parent'): sub += ' · ' + r['parent']
             E.append({'k': 'committee', 'n': r.get('en') or r['n'], 'local': r['n'] if r.get('en') else '', 'iso': iso, 'll': ll, 'how': 'parent', 'sub': sub, 'head': r.get('chair', ''), 'seats': r.get('members'),
                       'web': r.get('web', ''), 'q': '', 'inc': '', 'so': r['src'], 'su': r['srcu'], 'kw': r.get('kind', ''), 'email': r.get('email', ''), 'read': rec['read']})
+
+# Parline reports a handful of committees per house, in English, by subject. Where the parliament's own list has the same
+# committee, the two become one: the parliament's name, with Parline's subjects, chair and English name.
+SUBJ = [re.compile(x, re.I) for x in (
+    r"foreign|exterior|extérieur|étrang|buitenland|auswärtig|иностран|международн|vanjsk|خارجية|外務|εξωτερικ|väliskom|beynəlxalq|mambo ya nje",
+    r"defen[cs]|defensa|defesa|défense|оборон|obran|دفاع|安全保障|άμυν|riigikaitse|müdafiə|ulinzi",
+    r"financ|finanz|hacienda|finans|бюджет|финанс|المال|財務|οικονομικ|rahandus|bajeti",
+    r"human rights|derechos humanos|droits (de l.homme|humains)|прав[а]? человек|ljudsk|حقوق الإنسان|δικαιωμάτων|insan hüquq",
+    r"gender|equality|igualdad|wom[ae]n|mujer|femme|женщ|ravnopravn|المرأة|qadın|género",
+    r"youth|juventud|jeunesse|молод|mlad|الشباب|gənclər|jóven")]
+merged = 0
+for e in [e for e in E if e['k'] == 'committee' and e.get('pl') and e['iso'] in OFFICIAL]:
+    own = [o for o in E if o['iso'] == e['iso'] and o['k'] == 'committee' and o.get('so') and not o.get('pl') and not o.get('themes') and (o['sub'].split(' · ')[0] == e['sub'] or len(CH.get(e['iso'], [])) == 1)]
+    topic = lambda n: set(norm(n).split()) - {'committee', 'standing', 'select', 'portfolio', 'permanent', 'commission', 'on', 'of', 'the', 'and', 'for', 'affairs', 'house', 'senate'}
+    hit = [o for o in own if topic(o['n']) and topic(o['n']) == topic(e['n'])]
+    if not hit:
+        k = [i for i, x in enumerate(SUBJ) if x.search(e['n'])]
+        hit = [o for o in own if k and [i for i, x in enumerate(SUBJ) if x.search(o['n'])] == k]
+    if len(hit) < 1: continue
+    o = min(hit, key=lambda o: len(o['n'])); merged += 1; E.remove(e)
+    o['themes'] = e.get('themes', []); o['head'] = o['head'] or e['head']; o['seats'] = o['seats'] or e['seats']; o['web'] = o['web'] or e['web']
+    if e.get('fan'): o['fan'] = e['fan']
+    if not o['local'] and norm(o['n']) != norm(e['n']) and not topic(o['n']) & topic(e['n']): o['local'] = o['n']; o['n'] = e['n']
+print('committees on both the parliament\'s own list and Parline, made one:', merged)
 
 # ---------------- bodies and posts of the legislature on How To Make A Law's government charts ----------------
 # ../govtree/ holds, for every country and first-level division, the bodies Wikidata places under its legislature

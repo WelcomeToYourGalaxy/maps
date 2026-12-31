@@ -12,7 +12,9 @@ A parliament whose data cannot be read on the day keeps the records from the las
 import json, os, sys, re, time, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 RAW = sys.argv[1]
-UA = {'User-Agent': 'Mozilla/5.0 (WelcomeToYourGalaxy maps build)', 'Accept': 'application/json'}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import committee_pages
+UA = {'User-Agent': 'legislature-list-reader/1.0 (weekly public map build)', 'Accept': 'application/json'}
 def get(url, accept=None, tries=3):
     h = dict(UA)
     if accept: h['Accept'] = accept
@@ -100,6 +102,8 @@ def usa():
 
 # dnk() is not run: Folketinget's data gives a committee no end date, so a current one cannot be told from a past one.
 ADAPTERS = {'GBR': gbr, 'GBR-SCT': sco, 'NOR': nor, 'BRA': bra, 'POL': pol, 'ISR': isr, 'CHL': chl, 'NLD': nld, 'ISL': isl, 'USA': usa}
+committee_pages.get = get
+ADAPTERS.update(committee_pages.ADAPTERS)
 def main():
     path = RAW + '/official_committees.json'
     old = json.load(open(path)) if os.path.exists(path) else {}
