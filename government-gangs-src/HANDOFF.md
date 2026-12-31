@@ -215,6 +215,19 @@ worldwide and to say so.
   that only restates the title is not acceptable.
 - Country accounts for Uruguay, Costa Rica, Namibia, Bolivia and Cyprus were removed with their only groups.
 
+## Second audit, 31 December 2026: consequences
+- The owner said cases that are objected to mainly as a precaution, with few real consequences, detract from
+  the map. A further 47 groups went into `DROP` in `research/audit.py` (118 in all; 245 remain in 128 countries).
+  These were families and appointments where the record showed posts held and nothing lost: no conviction,
+  no money gone, no institution bent, no protest or fall of a government.
+- Bar from now on, in addition to the first audit: the source must record a concrete consequence, such as
+  public money lost, people harmed, a court or regulator captured, a conviction, sanctions, or a government
+  brought down. A conflict of interest or a rule against relatives is not enough by itself.
+- Knock-on edits: nine country accounts removed (Belgium, Portugal, Vietnam, Ireland, Botswana, St Vincent,
+  Tanzania, Ecuador, Benin); the PKR organisation removed; the international section lost the two European
+  Commission cases and the Commonwealth case; four items taken out of the published-list comparison, each
+  named in that list's 'left out' note.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
