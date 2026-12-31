@@ -80,3 +80,8 @@ X = [
  ("Tianwen-4", "Long March 5", "2030-12-31", "Year", 8, "China's mission to Jupiter and its moon Callisto.", "https://en.wikipedia.org/wiki/Tianwen-4", "China National Space Administration"),
  ("VERITAS", "Rocket not chosen", "2031-12-31", "Year", None, "NASA orbiter to map Venus by radar, no earlier than 2031. The White House proposed cancelling it, and Congress kept it funded.", "https://science.nasa.gov/mission/veritas/", "NASA"),
 ]
+
+# A launch is counted as leaving Earth orbit for the Moon, a planet, an asteroid or a comet if its name matches this pattern.
+# Telescopes and crewed flights that stay in Earth orbit (Artemis III among them) are not counted. The page applies the same pattern to the live list.
+BY = r"Artemis (IV|V|VI|VII)$|Lunar|Moon|Luna 2|Chang'e|Chandrayaan|Nova-C|Griffin|Blue Ghost|ispace|Astrobotic|LUPEX|PROMISE| LTV|Gateway|Argonaut|\bMars\b|Tianwen|Venus|DAVINCI|EnVision|VERITAS|Dragonfly|Comet|DESTINY|MBR Explorer|Rosalind"
+MOON = r"Artemis|Lunar|Moon|Luna 2|Chang'e|Chandrayaan|Nova-C|Griffin|Blue Ghost|ispace|Astrobotic|LUPEX|PROMISE| LTV|Gateway|Argonaut"

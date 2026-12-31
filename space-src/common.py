@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared helpers, places and source links for the story files of first_come_first_served.html."""
+"""Shared helpers, places and source links for the story of space_industry.html (Free for All)."""
 import re
 
 # ---- places used for the camera, pins and lines (longitude, latitude)
@@ -149,3 +149,17 @@ CAMDEN = "https://www.gpb.org/news/2023/02/07/georgia-supreme-court-upholds-loca
 CAMDENCOST = "https://www.gpb.org/news/2023/08/23/5-things-spaceport-camden-spending-0"
 LL2 = "https://thespacedevs.com/llapi"
 P["Upham"] = (-106.97, 32.99); P["Camden County"] = (-81.51, 30.93); P["Jacksonville"] = (-81.88, 30.22); P["Titusville"] = (-80.80, 28.51); P["Houston"] = (-95.16, 29.61); P["Midland"] = (-102.20, 31.94); P["Burns Flat"] = (-99.20, 35.34); P["Watkins"] = (-104.54, 39.79)
+
+# ---- added for the exploration story
+P.update({"Goldstone": (-116.89, 35.43), "Madrid": (-4.25, 40.43), "Pasadena": (-118.17, 34.20), "Kent WA": (-122.24, 47.41), "Tanegashima": (130.97, 30.40), "Vostochny": (128.33, 51.88)})
+NOVAEXP = "https://nova.space/press-release/novaspace-forecasts-global-space-exploration-investment-to-reach-31-billion-by-2034/"
+MOONLIST = "https://en.wikipedia.org/wiki/List_of_missions_to_the_Moon"
+HLSOIG = "https://oig.nasa.gov/news/artemis-lander-program-faces-schedule-delays-and-unmitigated-crew-safety-risks"
+HLSREP = "https://oig.nasa.gov/wp-content/uploads/2026/03/final-report-ig-26-004-nasas-management-of-the-human-landing-system-contracts.pdf"
+HLSBLUE = "https://techcrunch.com/2023/05/19/nasa-picks-blue-origin-led-team-to-build-second-human-landing-system-on-the-moon-joining-spacex"
+CLPSOIG = "https://oig.nasa.gov/news/examining-the-commercial-lander-services-powering-nasas-return-to-the-moon/"
+ARTPLAN = "https://www.nasa.gov/missions/artemis/nasa-strengthens-artemis-adds-mission-refines-overall-architecture/"
+MSR = "https://www.theregister.com/2026/01/16/nasa_science_budget/"
+MSRSPACE = "https://www.space.com/astronomy/mars/experts-push-back-against-cancellation-of-nasas-mars-sample-return-project"
+MARSFREE = "https://spacenews.com/op-ed-no-mars-is-not-a-free-planet-no-matter-what-spacex-says/"
+MARSUT = "https://www.universetoday.com/articles/one-of-the-terms-of-service-for-starlink-is-that-you-recognize-mars-as-a-free-planet"

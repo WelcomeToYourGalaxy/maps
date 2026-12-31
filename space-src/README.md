@@ -2,9 +2,9 @@
 
 Source for `space_industry.html`, a story map of the space industry built on the shared story-map engine (taken from `offshore.html`, so it carries the read-aloud control, the reference library box, the place-names switch in the basemap box, the starfield and the switch between slide text and the "On the map" note).
 
-- `story_a.py`, `story_b.py` — parts, chapters and slides (parts 1–3 and 4–7); every slide that states a fact carries its source link in `src`
+- `story.py` — parts, chapters and slides (five parts, eight chapters, 25 slides); every slide that states a fact carries its source link in `src`
 - `common.py` — the slide and chapter helpers, the places used for the camera, pins and lines, and the shared source links
-- `essays.py` — the reference library: eight essays, each with its sources and the chapters it draws on
+- `essays.py` — the reference library: four essays, each with its sources and the chapters it draws on
 - `orgs.py` — the directory of bodies, each at its head-office city
 - `records.py` — the documented records and the hover glossary
 - `prep.py` — turns the downloaded files into `data/series.json` (the raw files are not kept here; pass the folder holding them as the first argument, or put them in `raw/`)
@@ -26,3 +26,9 @@ The story runs top-down: the working parts, the treaties, the radio registry, na
 Engine changes made in `build.py`: a slide may carry `cam`, the point the globe should face, so that places on several continents are all in view (the flat map shows the whole world for such a slide); a slide whose place is "The whole world" gets no place label; the legend of a counted series uses the series' own wording for countries with no figure; the template's point layer, which was tied to a tile source this map does not use, is rebuilt for the entity layer with its own colours, labels and hover card; all template wording is replaced.
 
 The two slides that quote the launch calendar and the spaceport counts are checked against the data files on every build, so after a new `prep3.py` or `prep4.py` run the figures in `story_b.py` and `checks2` in `build.py` have to be updated together. Next Spaceflight does not offer its list for reuse and is linked, not copied.
+
+## Scope, from 31 December 2026
+
+The map covers space exploration beyond Earth orbit only. Satellites in Earth orbit are out of scope, so the satellite chapters, records, essays and directory entries were removed, and the 349 bodies Wikidata records only as satellite operators are left off the dot layer (`build.py` filters them; `data/entities.json` still holds them). The launch calendar still lists every launch. `headliners.py` holds `BY`, the pattern that marks a launch as bound for the Moon, a planet, an asteroid or a comet; the page applies it to the live list, and `build.py` checks the figures the closing slide quotes from it.
+
+Layout changes made in `build.py`, `add.js` and `add.css`: the title box and the library box are one width and the library sits directly under the title box (`libSize`); the place-names switch sits beside the Flat map button; the launch box has a pull-up button, and a pulled-up box and the bar of buttons above it shrink to the same narrow width; every launch tab carries a day (`lzTab`), marked "no day set" where the calendar knows only a month, quarter or year; the rings ("Where rockets leave from") are on when the map opens and the spaceport layer is off.

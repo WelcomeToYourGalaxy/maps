@@ -62,9 +62,11 @@ function openPort(i, fly) {
 
 /* the calendar: a copy is stored in this file, and a newer one is read from Launch Library 2 when the page opens */
 const LZ = { rows: [], at: "", live: false, f: "all", q: "" };
+let BA_SET = false;   // true once the reader has ticked or unticked the rings themselves
+const LZB = new RegExp((D.lau && D.lau.by) || "$^");   // launches that leave Earth orbit for the Moon, a planet, an asteroid or a comet
 const LZH = ((D.lau && D.lau.hl) || []).map((x) => [new RegExp(x[0]), x[1], x[2]]);
 const LZMON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-function lzMark(r) { if (r.x) return r; const m = LZH.find((x) => x[0].test(r.r + " | " + r.n)); if (m) { r.h = m[1]; r.u = m[2]; } return r; }
+function lzMark(r) { r.b = LZB.test(r.n); if (r.x) return r; const m = LZH.find((x) => x[0].test(r.r + " | " + r.n)); if (m) { r.h = m[1]; r.u = m[2]; } return r; }
 function lzOld(r) { const t = Date.parse(r.t + "Z"), day = 864e5; return /Minute|Hour/.test(r.p) ? t < Date.now() - day : t < Date.now() - 40 * day; }
 function lzSet(rows, at, live) { LZ.rows = rows.filter((r) => !lzOld(r)).map(lzMark).sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)); LZ.at = at; LZ.live = live; }
 function lzDate(r, long) {
@@ -72,6 +74,14 @@ function lzDate(r, long) {
   if (/Minute|Hour/.test(r.p)) return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + (long ? " " + d.getFullYear() : "") + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   if (r.p === "Day") return d.getUTCDate() + " " + m.slice(0, 3) + (long ? " " + y : "");
   return long ? lzGroup(r) : "";
+}
+// the date on a launch's tab: always a day. Where the calendar knows only a month, quarter or year it stores the last day of that period, and the tab says no day is set
+function lzTab(r) {
+  const d = new Date(r.t + "Z"), f = (x, utc) => x.toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric" }, utc ? { timeZone: "UTC" } : {}));
+  if (/Minute|Hour/.test(r.p)) return esc(f(d) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
+  if (r.p === "Day") return esc(f(d, true));
+  if (/Decade/.test(r.p) || isNaN(d)) return 'No date set';
+  return esc(f(d, true)) + '<i>no day set</i>';
 }
 function lzGroup(r) {
   const d = new Date(r.t + "Z"), y = d.getUTCFullYear(), m = d.getUTCMonth();
@@ -87,10 +97,10 @@ const LZP = { "China Aerospace Science and Technology Corporation": "CASC", "Ind
 const lzMil = (r) => r.ty >= 0 && D.lau.types[r.ty] === "Government/Top Secret";
 function lzHtml(r, long) {
   const w0 = r.pr >= 0 ? D.lau.prov[r.pr] : "", who = w0 in LZP ? LZP[w0] : w0;
-  return '<button type="button" class="lz' + (r.h ? " hl" : "") + (lzMil(r) ? " mil" : "") + '" data-lz="' + esc(r.id) + '">' + (r.h ? '<span class="lz-k">Headliner</span>' : '') + '<span class="lz-t"><span class="lz-n">' + esc(r.n) + '</span><span class="lz-d">' + esc(lzDate(r, long === true)) + '</span></span>' +
+  return '<button type="button" class="lz' + (r.h ? " hl" : "") + (lzMil(r) ? " mil" : "") + '" data-lz="' + esc(r.id) + '">' + (r.h ? '<span class="lz-k">Headliner</span>' : '') + '<span class="lz-t"><span class="lz-n">' + esc(r.n) + '</span><span class="lz-d">' + lzTab(r) + '</span></span>' +
     (r.h ? '<span class="lz-h" style="display:block">' + esc(r.h) + '</span>' : '') + '<span class="lz-m" style="display:block">' + esc([r.r === "Unknown" ? "" : r.r.replace(/ Block 5$/, ""), lzSite(r), who && !r.r.startsWith(who.split(" ")[0]) ? who : ""].filter(Boolean).join(" \u00b7 ")) + '</span></button>';
 }
-const LZF = { all: () => true, hl: (r) => !!r.h, mil: lzMil };
+const LZF = { all: () => true, hl: (r) => !!r.h, by: (r) => !!r.b, mil: lzMil };
 function lzNext() {
   const r = LZ.rows.find((x) => /Minute|Hour/.test(x.p) && Date.parse(x.t + "Z") > Date.now()); if (!r) { $("#lauNext").innerHTML = ""; return; }
   const s = Math.floor((Date.parse(r.t + "Z") - Date.now()) / 60000), d = Math.floor(s / 1440), h = Math.floor(s / 60) % 24, m = s % 60, w = (n, u) => n + " " + u + (n === 1 ? "" : "s");
@@ -107,7 +117,7 @@ function lzList() {
 }
 function buildLau() {
   const n = (f) => LZ.rows.filter(LZF[f]).length;
-  $("#lauCtl").innerHTML = [["all", "All"], ["hl", "Headliners"], ["mil", "Military or secret"]].map((x) => '<span class="fc" role="button" tabindex="0" data-f="' + x[0] + '">' + x[1] + '<span class="n">' + n(x[0]) + '</span></span>').join("");
+  $("#lauCtl").innerHTML = [["all", "All"], ["by", "Moon and planets"], ["hl", "Headliners"], ["mil", "Military or secret"]].map((x) => '<span class="fc" role="button" tabindex="0" data-f="' + x[0] + '">' + x[1] + '<span class="n">' + n(x[0]) + '</span></span>').join("");
   $("#lauUp").textContent = (LZ.live ? "live, " : "as of ") + new Date(LZ.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   lzNext(); lzList();
 }
@@ -141,6 +151,8 @@ function wireLau() {
   $$("#ovSw button").forEach((b) => b.addEventListener("click", () => setOv(b.dataset.ov)));
   $("#lauCtl").addEventListener("click", (e) => { const c = e.target.closest(".fc"); if (c) { LZ.f = c.dataset.f; lzList(); } });
   $("#lauCtl").addEventListener("keydown", (e) => { const c = e.target.closest(".fc"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); LZ.f = c.dataset.f; lzList(); } });
+  $("#toggleLau").addEventListener("click", () => { const k = $("#lauBox"); k.classList.toggle("min"); $("#toggleLau").textContent = k.classList.contains("min") ? "+" : "\u2212"; });
+  document.addEventListener("change", (e) => { if (e.target && e.target.dataset && e.target.dataset.lay === "ba") BA_SET = true; }, true);
   $("#lauQ").addEventListener("input", (e) => { LZ.q = e.target.value.trim(); lzList(); });
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-lz]"); if (!b) return; if (b.tagName === "A") e.preventDefault(); if (b.closest("#det")) closeDet(); lzGo(b.dataset.lz); });
   setInterval(lzNext, 60000); lzLive();
