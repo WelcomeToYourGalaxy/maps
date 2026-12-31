@@ -727,6 +727,47 @@
           ]
         },
         {
+          "id": "M198-r10",
+          "short": "Splitting a purchase to stay under the bidding limit",
+          "band": 3,
+          "tone": "negative",
+          "legality": "grey",
+          "legality_by_country": [],
+          "reason": "They are cutting one purchase into several small orders so each one stays under the amount where quotes or bids are required, often because setting up a proper contract is slow.",
+          "how_it_works": "Buying rules usually get stricter as the price goes up. In Richmond, Virginia, a purchase up to $5,000 needed one quote, $5,001 to $50,000 needed three quotes, and anything over $50,000 needed a formal competition. The city auditor found at least 140 split purchase orders worth about $536,000 in one year. Staff said 83 of them came from delays in setting up or renewing contracts, and 9 were split to stay under the one-quote limit. At least 11 vendors each got more than $50,000 in small orders, about $1.4 million in all, with no competition.",
+          "cases": [
+            {
+              "name": "Richmond City Auditor split-purchases audit (Report 2019-13)",
+              "year": 2019,
+              "country": "USA",
+              "place": "Richmond, Virginia",
+              "lat": 37.5385,
+              "lon": -77.4343,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "city departments and procurement office",
+              "what_happened": "The auditor flagged 1,913 small purchase orders from fiscal year 2018 as possible splits: same vendor, same requester, within 30 days, adding up to more than $5,000. Testing confirmed at least 140 split orders worth about $536,000, and it stopped after 51 sets, so more may exist. Examples included neon rope lights ($9,120), painting ($15,000) and signs ($6,571). The procurement office's own monitoring procedure from 2015 was not being carried out, largely because of staff turnover.",
+              "outcome": "the auditor concluded the purchases circumvented the competitive procurement policy; management concurred with all four recommendations, including defining split purchases, training staff and starting monitoring by 31 December 2019",
+              "flows": [],
+              "source_title": "Department of Procurement Services Split-Purchases Audit, Report 2019-13 (Office of the City Auditor, City of Richmond)",
+              "source_url": "https://www.rva.gov/sites/default/files/2019-09/2019-13_SplitPurchasesAudit.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-31"
+            }
+          ],
+          "signs": [
+            "The same supplier gets several orders within a few weeks, each just under a round limit",
+            "The orders are for the same kind of goods or work and come from the same office",
+            "A supplier's total for the year is far above the bidding limit, but no single order is",
+            "Staff say a proper contract had run out or was taking too long to set up"
+          ],
+          "rules_out": [
+            "Points toward this reason: the orders add up to more than the limit and nobody collected the quotes the higher tier requires",
+            "Points away: the orders were for separate, unrelated needs, or were made under an existing contract that was already competed"
+          ]
+        },
+        {
           "id": "M198-r5",
           "short": "A fast lane for suppliers with political contacts",
           "band": 4,
@@ -791,6 +832,25 @@
               "source_url": "https://www.justice.gov/usao-sdca/pr/leonard-glenn-francis-sentenced-15-years-prison-massive-bribery-fraud-and",
               "source_type": "government",
               "accessed": "2026-12-31"
+            },
+            {
+              "name": "United States v. Odebrecht S.A. and Braskem S.A.",
+              "year": 2016,
+              "country": "BRA",
+              "place": "Brazil (pleas entered in US District Court, Eastern District of New York)",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "construction conglomerate and petrochemical company",
+              "what_happened": "Odebrecht, a construction conglomerate based in Brazil, paid about $788 million in bribes to officials in countries on three continents in order to win business there, in a scheme that began as early as 2001. By 2006 a unit called the Division of Structured Operations worked as a stand-alone bribe department, with its own off-book communications system. Money went through offshore entities and reached recipients by wire transfer and by cash in packages or suitcases.",
+              "outcome": "on 21 December 2016 Odebrecht and Braskem pleaded guilty to conspiracy to violate the anti-bribery provisions of the Foreign Corrupt Practices Act and agreed to pay at least $3.5 billion in combined penalties to the United States, Brazil and Switzerland",
+              "flows": [],
+              "source_title": "Odebrecht and Braskem Plead Guilty and Agree to Pay at Least $3.5 Billion in Global Penalties to Resolve Largest Foreign Bribery Case in History (US Department of Justice)",
+              "source_url": "https://www.justice.gov/archives/opa/pr/odebrecht-and-braskem-plead-guilty-and-agree-pay-least-35-billion-global-penalties-resolve",
+              "source_type": "government",
+              "accessed": "2026-12-31"
             }
           ],
           "signs": [
@@ -838,6 +898,86 @@
           ]
         },
         {
+          "id": "M198-r11",
+          "short": "A mayor forcing contractors to cut in a friend",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "They are using the power of office to push public work toward a friend's company, and the friend shares the money with them.",
+          "how_it_works": "Here the official is the one who starts it. In Detroit, prosecutors said Mayor Kwame Kilpatrick used his power to make city contractors include his friend Bobby Ferguson's company in public contracts and to rig awards. Ferguson got at least $73 million in revenue from city contracts, shared part of it with co-conspirators, and paid Kilpatrick cash and other benefits. It was uncovered by an investigation by the FBI, tax investigators and the environmental agency's criminal division, which also led to convictions of 32 other people.",
+          "cases": [
+            {
+              "name": "United States v. Kwame Kilpatrick, Bobby Ferguson and Bernard Kilpatrick",
+              "year": 2013,
+              "country": "USA",
+              "place": "Detroit, Michigan (US District Court, Eastern District of Michigan)",
+              "lat": 42.3316,
+              "lon": -83.0466,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "executive",
+              "actor_type": "mayor and city contractor",
+              "what_happened": "Prosecutors said the mayor of Detroit used his office to force municipal contractors to include contractor Bobby Ferguson in public contracts and to rig contract awards. Ferguson obtained at least $73 million in revenue from city contracts and paid Kilpatrick cash and other benefits from the proceeds.",
+              "outcome": "Kilpatrick was convicted in March 2013 on 24 counts of extortion, mail fraud, tax violations and racketeering and sentenced to 28 years; Ferguson was sentenced to 21 years; Bernard Kilpatrick was sentenced to 15 months for false tax returns, and the jury could not reach a unanimous verdict on his racketeering conspiracy charge",
+              "flows": [],
+              "source_title": "Former Detroit Mayor Kwame Kilpatrick, Contractor Bobby Ferguson And Bernard Kilpatrick Sentenced On Racketeering, Extortion, Bribery, Fraud And Tax Charges (US Attorney's Office, Eastern District of Michigan)",
+              "source_url": "https://www.justice.gov/usao-edmi/pr/former-detroit-mayor-kwame-kilpatrick-contractor-bobby-ferguson-and-bernard-kilpatrick",
+              "source_type": "government",
+              "accessed": "2026-12-31"
+            }
+          ],
+          "signs": [
+            "One local firm turns up as a partner or subcontractor on many city jobs",
+            "Winning bidders add that firm after meeting the mayor's office",
+            "Contracts are cancelled or held up until a certain firm is included",
+            "The firm's owner is a close friend of the official and the official's spending outruns the salary"
+          ]
+        },
+        {
+          "id": "M198-r12",
+          "short": "An official favouring a firm that offers them a job",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [
+            {
+              "country": "USA",
+              "status": "illegal: federal law (18 U.S.C. 208(a)) bars an official from taking part in a matter affecting a company while negotiating employment with it",
+              "source_url": "https://media.defense.gov/2004/Oct/01/2001711461/-1/-1/1/Druyun100104.pdf"
+            }
+          ],
+          "reason": "They are favouring a contractor because the official handling the deal is arranging a job with that company.",
+          "how_it_works": "An official who buys from a company may later go to work for it. If job talks start while the official is still deciding on that company's contracts, the official has a personal stake. Darleen Druyun, a senior US Air Force buying official, admitted she favoured Boeing in certain negotiations because of her job talks and other favours from the company. In talks over 100 KC-767A tanker aircraft she agreed to a higher price than she thought right and called it a 'parting gift to Boeing', according to the Air Force. Defence investigators interviewed her twice, and she admitted giving them false information.",
+          "cases": [
+            {
+              "name": "United States v. Darleen A. Druyun",
+              "year": 2004,
+              "country": "USA",
+              "place": "Alexandria, Virginia (US District Court, Eastern District of Virginia)",
+              "lat": 38.8051,
+              "lon": -77.047,
+              "place_precision": "city",
+              "level": "national",
+              "branch": "military-intelligence",
+              "actor_type": "senior air force acquisition official",
+              "what_happened": "Druyun was the Principal Deputy Assistant Secretary of the Air Force for Acquisition and Management and was later employed at Boeing. She admitted she favoured Boeing in certain negotiations because of her employment talks and 'other favors provided to her by Boeing', and that she gave false and misleading information to investigators.",
+              "outcome": "pleaded guilty in April 2004 to one count of conspiracy involving negotiating employment; sentenced on 1 October 2004 to nine months confinement, seven months community confinement, three years supervised release and a $5,000 fine",
+              "flows": [],
+              "source_title": "Former US Air Force Official Sentenced After Pleading Guilty to Conspiring to Violate Conflict of Interest Law (Department of Defense Office of the Inspector General)",
+              "source_url": "https://media.defense.gov/2004/Oct/01/2001711461/-1/-1/1/Druyun100104.pdf",
+              "source_type": "government",
+              "accessed": "2026-12-31"
+            }
+          ],
+          "signs": [
+            "The official who ran the deal joins the winning company soon after leaving government",
+            "Relatives of the official work at the company",
+            "The agreed price is higher than the buyer's own staff thought fair",
+            "The company seems to have a rival's pricing information"
+          ]
+        },
+        {
           "id": "M198-r8",
           "short": "A favour for a senior official's acquaintance (not proven)",
           "band": 5,
@@ -863,6 +1003,25 @@
               "flows": [],
               "source_title": "FEMA disavows Puerto Rico power contract amid investigations (PBS NewsHour / Associated Press)",
               "source_url": "https://www.pbs.org/newshour/politics/fema-disavows-puerto-rico-power-contract-amid-investigations",
+              "source_type": "news report",
+              "accessed": "2026-12-31"
+            },
+            {
+              "name": "Elios street lighting projects in Hungarian towns",
+              "year": 2026,
+              "country": "HUN",
+              "place": "Hungary",
+              "lat": 47.1818,
+              "lon": 19.5061,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "police-prosecution",
+              "actor_type": "street lighting company, town governments and prosecutors",
+              "what_happened": "Elios modernised street lamps in Hungarian towns from 2011 to 2015 in projects paid for by the EU and Hungary. Istvan Tiborcz, who married the prime minister's daughter, was on its board from 2009 to 2014 and sold his stake in 2015. The EU anti-fraud office reported 'serious irregularities and a conflict of interest' in several projects. An inquiry opened in early 2018, and police closed it that November, saying 'there was no crime'.",
+              "outcome": "in December 2026 the Prosecutor General's Office ordered the 2018 inquiry reopened, saying the case 'had not been sufficiently investigated'; Tiborcz's representative said the Elios cases were twice 'closed without establishing any criminal wrongdoing'",
+              "flows": [],
+              "source_title": "Hungarian prosecutors reopen EU funds case linked to Orban's son-in-law (Reuters, republished by ThePrint)",
+              "source_url": "https://theprint.in/world/hungarian-prosecutors-reopen-eu-funds-case-linked-to-orbans-son-in-law/3116909/",
               "source_type": "news report",
               "accessed": "2026-12-31"
             }
@@ -1544,6 +1703,25 @@
               "source_url": "https://www.npr.org/sections/health-shots/2009/09/fda_concedes_politics_led_to_e.html",
               "source_type": "news report",
               "accessed": "2026-12-31"
+            },
+            {
+              "name": "Toondah Harbour: minister lets wetland development proceed against department advice",
+              "year": 2017,
+              "country": "AUS",
+              "place": "Toondah Harbour, Cleveland, Queensland",
+              "lat": -27.5275,
+              "lon": 153.2847,
+              "place_precision": "address",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "environment minister and property developer",
+              "what_happened": "Australia's environment department said twice, in April 2016 and June 2017, that Walker Corporation's plan to build on part of the protected Moreton Bay wetland was 'clearly unacceptable' and would cause 'permanent and irreversible damage'. In June 2017 the environment minister, Josh Frydenberg, rejected that advice and sent the project on to a full environmental assessment instead of stopping it. ABC Investigations reported that the company gave $225,000 to the federal Liberal Party in the year the project went to the federal government, met the minister, and got the decision delayed six times in 12 months.",
+              "outcome": "the project was not approved but cleared the referral stage; the minister said the company's donation history had nothing to do with his decision, and a company designer said donations did not influence the process",
+              "flows": [],
+              "source_title": "The developer, the whistleblower and the minister: how a protected wetland came under threat (ABC Investigations, republished on inkl)",
+              "source_url": "https://www.inkl.com/news/the-developer-the-whistleblower-and-the-minister-how-a-protected-wetland-came-under-threat",
+              "source_type": "investigative report",
+              "accessed": "2026-12-31"
             }
           ],
           "signs": [
@@ -1580,6 +1758,44 @@
               "source_title": "EPA Scientists Faced Retaliation After Finding Harm From Chemicals (ProPublica)",
               "source_url": "https://www.propublica.org/article/epa-scientists-faced-retaliation-after-finding-harm-from-chemicals",
               "source_type": "investigative report",
+              "accessed": "2026-12-31"
+            },
+            {
+              "name": "Head of Brazil's environment agency resigns over the Belo Monte dam licence",
+              "year": 2011,
+              "country": "BRA",
+              "place": "Brazil (Belo Monte dam, Xingu River)",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "environment agency head and energy ministry",
+              "what_happened": "Abelardo Bayma Azevedo, head of Brazil's environmental agency IBAMA, resigned in January 2011. Mongabay, citing the newspaper O Globo, said he was 'under pressure from the country's Ministry of Mines and Energy to approve the license' for the $17 billion Belo Monte dam and 'reportedly refused to grant the license due to environmental concerns'. The dam was planned to flood 500 square miles of rainforest and displace at least 12,000 people.",
+              "outcome": "the agency head resigned; this source does not say what happened to the licence afterwards",
+              "flows": [],
+              "source_title": "Brazil's environment chief resigns over controversial Amazon dam (Mongabay)",
+              "source_url": "https://news.mongabay.com/2011/01/brazils-environment-chief-resigns-over-controversial-amazon-dam/",
+              "source_type": "news report",
+              "accessed": "2026-12-31"
+            },
+            {
+              "name": "IBAMA issues the full installation licence for the Belo Monte dam",
+              "year": 2011,
+              "country": "BRA",
+              "place": "Brazil (Belo Monte dam, Xingu River)",
+              "lat": -10.3333,
+              "lon": -53.2,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "agency-regulator",
+              "actor_type": "environment agency",
+              "what_happened": "Months after its president left, IBAMA granted the full installation licence for the Belo Monte Dam Complex on the Xingu River. Campaign groups said the building consortium had failed to meet 'dozens' of social and environmental conditions. They said the former agency head had allegedly resigned under political pressure from the Ministry of Mines and Energy and President Dilma Rousseff.",
+              "outcome": "full installation licence granted; campaign groups called it an 'egregious disregard for human rights and environmental legislation'; no court ruling is reported in this source",
+              "flows": [],
+              "source_title": "Brazil green lights controversial Amazon dam (BankTrack news item, 1 June 2011)",
+              "source_url": "https://www.banktrack.org/show/news/brazil_green_lights_controversial_amazon_dam",
+              "source_type": "news report",
               "accessed": "2026-12-31"
             }
           ],
@@ -1637,6 +1853,25 @@
               "source_url": "https://www.calt.iastate.edu/post/ninth-circuit-vacates-epas-approval-three-dicamba-based-herbicides",
               "source_type": "law firm summary",
               "accessed": "2026-12-31"
+            },
+            {
+              "name": "Tsleil-Waututh Nation v. Attorney General of Canada (Trans Mountain pipeline expansion)",
+              "year": 2018,
+              "country": "CAN",
+              "place": "Canada",
+              "lat": 61.0667,
+              "lon": -107.9917,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "executive",
+              "actor_type": "federal cabinet and energy regulator",
+              "what_happened": "Canada's National Energy Board recommended approving the Trans Mountain pipeline expansion in May 2016, and the federal cabinet then ordered the approval. On 30 August 2018 the Federal Court of Appeal held that the board's report was 'unacceptably flawed' because it left the project's oil tanker traffic out of the environmental assessment. The court also held that the government had only listened to and recorded First Nations' concerns instead of holding 'a meaningful and reciprocal dialogue'. The source does not say whether government staff had objected.",
+              "outcome": "the court quashed the Order in Council and sent the approval back to cabinet for redetermination, with the last phase of consultation to be redone",
+              "flows": [],
+              "source_title": "Federal Court of Appeal Quashes Cabinet Approval of Trans Mountain Pipeline Expansion (Aird & Berlis LLP)",
+              "source_url": "https://www.airdberlis.com/insights/publications/publication/federal-court-of-appeal-quashes-cabinet-approval-of-trans-mountain-pipeline-expansion",
+              "source_type": "law firm summary",
+              "accessed": "2026-12-31"
             }
           ],
           "signs": [
@@ -1676,6 +1911,25 @@
               "source_title": "When Drug Reviewers Leave The FDA, They Often Work For Pharma (KFF Health News)",
               "source_url": "https://kffhealthnews.org/news/when-drug-reviewers-leave-the-fda-they-often-work-for-pharma/",
               "source_type": "news report",
+              "accessed": "2026-12-31"
+            },
+            {
+              "name": "European Ombudsman inquiry into the EU banking regulator letting its director join a finance lobby group",
+              "year": 2020,
+              "country": "EUU",
+              "place": "European Union (European Banking Authority)",
+              "lat": 51.0,
+              "lon": 10.0,
+              "place_precision": "region",
+              "level": "international",
+              "branch": "agency-regulator",
+              "actor_type": "banking regulator and its executive director",
+              "what_happened": "The European Banking Authority (EBA) approved, with restrictions, its Executive Director's move to become chief executive of the Association for Financial Markets in Europe, a financial lobby association. The EBA was told of the move on 1 August 2019, and the director kept access to confidential information until 23 September 2019. The European Ombudsman, Emily O'Reilly, found the EBA could not effectively monitor the restrictions it had set.",
+              "outcome": "the Ombudsman found two instances of maladministration and said the EBA 'should not have allowed its former Executive Director to become CEO of a financial lobby association'; the finding is about the job move and does not say any regulatory decision was influenced",
+              "flows": [],
+              "source_title": "Ombudsman inquiry finds the EBA should have forbidden Executive Director's move to finance lobby group (European Ombudsman press release, 11 May 2020)",
+              "source_url": "https://www.ombudsman.europa.eu/press-release/127679",
+              "source_type": "government",
               "accessed": "2026-12-31"
             }
           ],
@@ -3986,6 +4240,43 @@
           ]
         },
         {
+          "id": "M205-r11",
+          "short": "A city pays for a tool hoping it cuts gun crime",
+          "band": 3,
+          "tone": "negative",
+          "legality": "legal",
+          "legality_by_country": [],
+          "reason": "A city buys a detection system because it expects the system to help police fight violent crime, and keeps paying before anyone has checked whether it does.",
+          "how_it_works": "Chicago signed a contract with ShotSpotter worth $33 million over three years from August 2018, for sound sensors that identify and locate suspected gunshots, and extended it in December 2020. The city's inspector general then looked at 50,176 confirmed alerts from January 2020 to May 2021. Police found evidence of a gun-related offence in 4,556 responses, or 9.1%. The review also found some officers used how often alerts came from an area as part of the reason to stop or pat down people there. The review was done by matching alert records against police records of what each response found.",
+          "cases": [
+            {
+              "name": "Chicago inspector general review of police use of ShotSpotter",
+              "year": 2021,
+              "country": "USA",
+              "place": "Chicago, Illinois",
+              "lat": 41.8756,
+              "lon": -87.6244,
+              "place_precision": "city",
+              "level": "city-municipal",
+              "branch": "agency-regulator",
+              "actor_type": "city police department",
+              "what_happened": "Chicago's Office of Inspector General studied police responses to 50,176 confirmed ShotSpotter alerts between 1 January 2020 and 31 May 2021. It found evidence of a gun-related criminal offence in 4,556 responses (9.1%), and 1,056 alerts (2.1%) matched an investigatory stop report. The deputy inspector general said 'the very presence of this technology is changing the way CPD members interact with members of Chicago's communities'.",
+              "outcome": "the inspector general concluded the data 'does not support a conclusion that ShotSpotter is an effective tool in developing evidence of gun-related crime' and recommended better outcome data to inform whether the city should extend, amend or end the contract; the study was about 'operational value', not the technology's accuracy",
+              "flows": [],
+              "source_title": "OIG Finds That ShotSpotter Alerts Rarely Lead to Evidence of a Gun-Related Crime and That Presence of the Technology Changes Police Behavior",
+              "source_url": "https://igchicago.org/2021/08/24/oig-finds-that-shotspotter-alerts-rarely-lead-to-evidence-of-a-gun-related-crime-and-that-presence-of-the-technology-changes-police-behavior/",
+              "source_type": "government",
+              "accessed": "2026-12-31"
+            }
+          ],
+          "signs": [
+            "The contract is renewed or extended before any public review of results",
+            "The police department cannot show how often the tool led to evidence or arrests",
+            "An auditor or inspector general says records are too poor to judge the tool",
+            "Police name alerts from the tool as a reason for stopping people in an area"
+          ]
+        },
+        {
           "id": "M205-r5",
           "short": "Collecting in bulk, beyond what the law allowed",
           "band": 4,
@@ -4041,6 +4332,44 @@
               "flows": [],
               "source_title": "ECHR press release 165 (2021): Big Brother Watch and Others v. the United Kingdom, Grand Chamber judgment (copy hosted by Statewatch)",
               "source_url": "https://www.statewatch.org/media/2443/echr-bulk-surveillance-uk-bbw-judgment-pr-25-5-21.pdf",
+              "source_type": "court",
+              "accessed": "2026-12-31"
+            },
+            {
+              "name": "amaBhungane Centre for Investigative Journalism and Sam Sole v. Minister of Justice (South Africa's interception law, RICA)",
+              "year": 2021,
+              "country": "ZAF",
+              "place": "South Africa",
+              "lat": -28.8166,
+              "lon": 24.9916,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "state signals intelligence centre and justice ministry",
+              "what_happened": "An investigative journalism centre and its managing partner, Sam Sole, went to court after evidence came to light that Sole had been a target of government surveillance under the interception law, RICA. Privacy International reported that the Constitutional Court found five gaps in the law, including that people were never told afterwards that they had been watched and that there were no special steps when the target was a lawyer or journalist. The court also held that the broad wording of an intelligence law did not justify the bulk interception run by the National Communications Centre.",
+              "outcome": "the court held that 'bulk interception by the South African National Communications Centre is unlawful and invalid' and gave Parliament three years to cure the defects in RICA; interim rules on telling people after surveillance and on lawyers and journalists apply until then",
+              "flows": [],
+              "source_title": "Q&A: South African Constitutional Court amaBhungane case (Privacy International)",
+              "source_url": "https://privacyinternational.org/long-read/4417/qa-south-african-constitutional-court-amabhungane-case",
+              "source_type": "news report",
+              "accessed": "2026-12-31"
+            },
+            {
+              "name": "German Federal Constitutional Court ruling on the foreign intelligence service's surveillance of foreigners abroad (1 BvR 2835/17)",
+              "year": 2020,
+              "country": "DEU",
+              "place": "Germany",
+              "lat": 51.1638,
+              "lon": 10.4478,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "judicial",
+              "actor_type": "foreign intelligence service and national parliament",
+              "what_happened": "A 2016 law gave Germany's foreign intelligence service, the BND, its first legal basis for strategic surveillance of the telecommunications of foreigners in other countries. The complainants were mostly journalists who report on human rights violations in conflict zones and authoritarian states. The court said lawmakers had assumed fundamental rights did not apply to this surveillance; it found the purposes were not specific enough, protections for journalists and lawyers were missing, and oversight was not comprehensive or independent.",
+              "outcome": "judgment of 19 May 2020: 'the statutory bases in their current design violate the fundamental right to the privacy of telecommunications', and also press freedom; the court said such surveillance 'would, in principle, be compatible with the fundamental rights' if designed proportionately, and let the provisions apply until 31 December 2021 at the latest",
+              "flows": [],
+              "source_title": "In their current form, the Federal Intelligence Service's powers to conduct surveillance of foreign telecommunications violate fundamental rights of the Basic Law (Press Release No. 37/2020)",
+              "source_url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2020/bvg20-037.html",
               "source_type": "court",
               "accessed": "2026-12-31"
             }
@@ -4117,6 +4446,25 @@
               "source_url": "https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/",
               "source_type": "investigative report",
               "accessed": "2026-12-31"
+            },
+            {
+              "name": "Poland: Pegasus spyware used on 578 people, 2017-2022",
+              "year": 2024,
+              "country": "POL",
+              "place": "Poland",
+              "lat": 52.2159,
+              "lon": 19.1344,
+              "place_precision": "country",
+              "level": "national",
+              "branch": "military-intelligence",
+              "actor_type": "security services under the former government",
+              "what_happened": "Poland's government bought Pegasus spyware in 2017. On 15 April 2024 Justice Minister Adam Bodnar gave parliament a document saying the security services had put 578 people under phone surveillance between 2017 and 2022, and a prosecutors' spokeswoman confirmed Pegasus was the tool. One known target was Krzysztof Brejza, who ran the main opposition party's 2019 election campaign. The minister for the special services said some cases were legitimate, such as suspected terrorism, but 'the temptation for politicians to use it against inconvenient politicians, lawyers, judges, prosecutors was too great'.",
+              "outcome": "a Senate commission found in 2023 that the purchase of Pegasus was illegal and that its use against opposition figures made the 2019 elections unfair; prosecutors gave 31 people witness status in an abuse-of-power case and are examining whether court authorisations 'were extorted'; the article mentions no charges, and senior figures of the former ruling party 'have always insisted' the spyware was used legally",
+              "flows": [],
+              "source_title": "Almost 600 people targeted with Pegasus spyware under former Polish government (Notes from Poland)",
+              "source_url": "https://notesfrompoland.com/2024/04/16/almost-600-people-targeted-with-pegasus-spyware-under-former-polish-government/",
+              "source_type": "news report",
+              "accessed": "2026-12-31"
             }
           ],
           "signs": [
@@ -4124,6 +4472,46 @@
             "The spyware was bought through a private firm instead of openly by an agency",
             "Senior officials resign soon after the targeting becomes public",
             "Prosecutors or a court open a case over breaches of phone secrecy"
+          ]
+        },
+        {
+          "id": "M205-r10",
+          "short": "Police start using a new tool before rules exist",
+          "band": 4,
+          "tone": "negative",
+          "legality": "illegal",
+          "legality_by_country": [],
+          "reason": "A police force wants to pick wanted people out of a crowd, so it starts using a new tool such as live facial recognition before there are clear rules on where it may be used and who may be searched for.",
+          "how_it_works": "South Wales Police used a system called AFR Locate about 50 times between May 2017 and April 2019 at public events. It compared faces from a live camera with a watchlist of 400 to 800 people and deleted faces that did not match; around 500,000 faces may have been scanned in the 2017 and 2018 uses. A campaigner who had been near two uses in Cardiff took the force to court. The Court of Appeal said there was 'no clear guidance on where AFR Locate could be used and who could be put on a watchlist', and that the force had not checked the software for racial or sex bias.",
+          "cases": [
+            {
+              "name": "R (Bridges) v. Chief Constable of South Wales Police",
+              "year": 2020,
+              "country": "GBR",
+              "place": "Cardiff, Wales",
+              "lat": 51.4817,
+              "lon": -3.1792,
+              "place_precision": "city",
+              "level": "county-district",
+              "branch": "police-prosecution",
+              "actor_type": "regional police force",
+              "what_happened": "Edward Bridges, a civil liberties campaigner from Cardiff, was near two police uses of live facial recognition: on Queen Street on 21 December 2017 and at an exhibition at the Motorpoint Arena on 27 March 2018. He was not on a watchlist, and the force did not contest that his image was likely captured before deletion. The Court of Appeal found the rules left 'too broad a discretion' to police officers, that the force's data protection impact assessment was deficient, and that the force had not taken reasonable steps to check the software for bias.",
+              "outcome": "the appeal succeeded on three of five grounds and the court granted a declaration; it also held the use was proportionate ('The benefits were potentially great, and the impact on Mr Bridges was minor') and noted there was no clear evidence the software was in fact biased; the force confirmed it would not appeal",
+              "flows": [],
+              "source_title": "R (Bridges) v Chief Constable of South Wales Police [2020] EWCA Civ 1058: Court of Appeal press summary, 11 August 2020",
+              "source_url": "https://www.judiciary.uk/wp-content/uploads/2022/07/R-Bridges-v-CC-South-Wales-ors-Press-Summary-1.pdf",
+              "source_type": "court",
+              "accessed": "2026-12-31"
+            }
+          ],
+          "signs": [
+            "Cameras with face-matching software appear at events before any law or public policy about them is passed",
+            "No published rule says who can be put on the watchlist",
+            "No published rule says where the cameras may be set up",
+            "The force cannot show it tested the software for bias by race or sex"
+          ],
+          "rules_out": [
+            "A law or published policy that sets out where the tool may be used and who may be on a watchlist, written before the tool was used, points away from this reason"
           ]
         },
         {
