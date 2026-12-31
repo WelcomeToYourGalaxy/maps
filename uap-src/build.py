@@ -9,7 +9,7 @@ import common as S, story_a, story_b, orgs as OG, records as RC, pages as PG
 
 REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "intellectual_property.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "uap.html"
-BUILT = "30 December 2026"
+BUILT = "31 December 2026"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.IP_DATA = ") + len("window.IP_DATA = "); b = h.index("\n", a)
@@ -41,11 +41,11 @@ RUNBY = {"USA": 0, "CHL": 0, "URY": 0, "ARG": 0, "PER": 0, "CHN": 0, "JPN": 0, "
 for i in list(OFFICE) + list(RUNBY): assert i in ISO2NAME, i
 assert set(RUNBY) == {i for i, v in OFFICE.items() if v[0] < 3}
 SER = {
- "office": {"label": "Government office for reports of unidentified objects", "cat": True, "noyr": True, "cb": [4, 2, 1, 0],
-            "cats": ["An office takes reports and studies them today", "Armed forces or aviation bodies accept reports; no office publishes findings", "Had a programme; closed", "Officials say there is no government body"],
+ "office": {"label": "Government office for reports of unidentified objects", "cat": True, "noyr": True, "cb": [0, 1, 2, 4],
+            "cats": ["Office studying reports today", "Reports accepted, no office publishing findings", "Programme closed", "No official body, by an official account"],
             "none": "Not found in the sources used", "src": S.SKY, "srcname": "compiled from the Sky Canada Project report (2025) and the other sources listed in Method",
             "v": {i: [v[0], ""] for i, v in OFFICE.items()}, "tip": {i: v[1] for i, v in OFFICE.items()}},
- "runby": {"label": "Who runs, or ran, the official work", "cat": True, "noyr": True, "cb": [4, 1, 2],
+ "runby": {"label": "Who runs, or ran, the official work", "cat": True, "noyr": True, "cb": [0, 3, 2],
            "cats": ["Armed forces or defence ministry", "Civilian science or space agency", "Aviation authority and defence force together"],
            "none": "No official body found in the sources used", "src": S.SKY, "srcname": "compiled from the Sky Canada Project report (2025) and the other sources listed in Method",
            "v": {i: [v, ""] for i, v in RUNBY.items()}, "tip": {i: OFFICE[i][1] for i in RUNBY}},
@@ -56,7 +56,7 @@ N = dict(rep_total=format(REP["total"], ","), rep_places=format(REP["places"], "
          run_n=len(RUNBY), run_mil=cnt(RUNBY, lambda v: v == 0), run_civ=cnt(RUNBY, lambda v: v == 1))
 assert (N["office_active"], N["office_part"], N["office_closed"], N["run_mil"], N["run_civ"], N["run_n"]) == (7, 3, 6, 13, 2, 16), N
 WORDS = {2: "two", 3: "three", 6: "six", 7: "seven", 13: "13", 16: "16"}
-NT = dict(N); NT.update(office_active="Seven", office_part="three", office_closed="Six", run_mil="13", run_civ="two", run_n="16")
+NT = dict(N); NT.update(office_active="Seven", office_part="three", office_closed="Six", run_mil="13", run_civ="two", run_n="16", top_n=str(sum(1 for o in OG.B if o["top"])))
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
 def f(x): return x % NT if "%(" in x else x
 
@@ -84,7 +84,7 @@ for k in EXK:
 EXI = {k: i for i, k in enumerate(EXK)}
 
 # ---------------------------------------------------------------- the diagram
-DG = {"a": {"title": "From a Sighting to What the Public Is Told", "sub": "The whole chain: where a report can go, what an office does with it, and what stands between the file and the public.",
+DG = {"a": {"title": "From a Sighting to What the Public Is Told", "sub": "Where a report can go, what an office does with it, and what the public hears.",
  "nodes": [
   ["a_see", "A sighting", "Something a person could not identify", 1.5, 0],
   ["a_civ", "Volunteer centre", "Takes the report; cannot check radar", 0, 1], ["a_mil", "Military channel", "Sensors and files held by armed forces", 1.5, 1], ["a_none", "No channel", "Most countries; most witnesses", 3, 1],
@@ -144,15 +144,15 @@ for p in PLAY: CTY[p["c"]]["players"].append(p["k"])
 for i, r_ in enumerate(EX): CTY[r_["c"]]["ex"].append(i)
 
 PARTS = [
- {"t": "The Sky and the Desk", "d": "What people report, which governments look, and how small the offices are next to the sky, the sea and space."},
- {"t": "How the Offices Were Built", "d": "Seven programmes opened and closed, a policy to debunk, a rule that made talking a crime, and a late restart."},
- {"t": "The Secrecy", "d": "Why the best evidence is classified, the reports that arrive late, the law that lost its review board, and who chooses the files released in 2026."},
- {"t": "The False Stories", "d": "Stories planted by armed forces, stories sold by promoters, and what they cost a witness."},
- {"t": "The Money", "d": "A contract to a senator's friend, officials turned entertainers, contractors in the law, and a department that examines itself."},
- {"t": "The Whole Apparatus", "d": "Everything in the story, in one view, and the bodies that carry the most weight."},
+ {"t": "The Sky and the Desk", "d": "What people report, which governments study the reports, and how small their offices are."},
+ {"t": "How the Offices Were Built", "d": "The seven programmes that closed, the American policy of debunking, and the offices started since."},
+ {"t": "The Secrecy", "d": "What is classified, the reports that came late, the 2023 disclosure act and the files released in 2026."},
+ {"t": "The False Stories", "d": "Stories planted by the armed forces, stories sold by promoters, and why most witnesses say nothing."},
+ {"t": "The Money", "d": "The 2007 contract, the officials who moved into television and publishing, and the office that examines its own department."},
+ {"t": "The Whole Apparatus", "d": "The system in one view, and the bodies with the most influence over it."},
 ]
 assert max(x["part"] for x in FLOWS) == len(PARTS) - 1
-DATA_OUT = {"meta": {"built": "2026-12-30", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAY, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
+DATA_OUT = {"meta": {"built": "2026-12-31", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAY, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
             "series": SER, "pts": PTS, "ptk": [], "pow": {"total": REP["total"], "file": ""}, "essays": [], "dg": DG}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
@@ -207,6 +207,14 @@ sub("""function enterSeg(k, ms) {
   TL.seg = k; const s = STORY.steps[k]; lastPaint = "";""", """let SHOWPTS = 0;
 function enterSeg(k, ms) {
   TL.seg = k; const s = STORY.steps[k]; lastPaint = ""; SHOWPTS = s.pts || 0; vis("schools", !!SHOWPTS);""")
+# labels are set again once the camera has settled, because a quick step forward could leave the last slide's labels drawn
+sub("""  map.getSource("pins").setData(FC(pins));""", """  const setPins = () => map.getSource("pins").setData(FC(pins)); setPins();
+  clearTimeout(TL.pinT); const again = () => { if (STORY.f && STORY.steps[TL.seg] === s && TL.phase !== "intro") { if (map.isMoving()) { TL.pinT = setTimeout(again, 300); return; } setPins(); } }; TL.pinT = setTimeout(again, 700);""")
+# the "On the map" box: narrow when opened during the story, and only as wide as its title when folded
+sub("body.story-on.leg-view #legBox{display:flex}", """body.story-on.leg-view #legBox{display:flex}
+body.story-on.leg-view #rcol:has(#slide){width:min(356px,calc(100vw - 24px))}
+#legBox.min{align-self:flex-end;width:auto!important;padding:6px 10px}
+#legBox.min .bh{gap:12px;margin:0}""")
 # wording
 sub("""'<br>' + esc(ESSAYS.length + " long essays" + (GIGA ? " · " + GIGA.total.toLocaleString("en") + " bodies from Wikidata" : ""));""",
     """'<br>' + esc(GIGA.total.toLocaleString("en") + " public sighting reports from " + D.pts.length.toLocaleString("en") + " places");""")
