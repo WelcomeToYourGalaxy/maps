@@ -34,8 +34,10 @@ who heads them. The lists of lawmakers used to sit on the Global Legislative Acc
   government, and whether a body is now recorded as dissolved or replaced. IPU Parline cannot be read from a browser
   (it sends no cross-origin header), so it is weekly.
 - Members come from `officials/` in this folder. `refresh_members.py` first brings the lists that OpenSanctions carries
-  (source `os`, 186 lists) up to date from `../holders/`; lists read from Wikidata, Wikipedia or a parliament's own page
-  (`wd`, `wp`, `wl`, `of`) stay as read in December 2026. Officeholders come from
+  (source `os`, 186 lists) up to date from `../holders/`, then puts in the lists of `data/members_read.json`, which
+  `tools/fetch_members.py` reads every week from Wikipedia's member lists and parliaments' own pages for houses
+  OpenSanctions lacks. Add a house, or a new term's page after an election, in its `SOURCES`. Any other list
+  (`wd`, `wp`, `wl`, `of`, without a `read` date) stays as read in December 2026. Officeholders come from
   `../holders/` and the government charts from `../govtree/`, both rebuilt on Sundays by their own jobs.
 
 ## Pulled from How To Make A Law (how_to_reach_them.html)

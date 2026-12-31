@@ -196,6 +196,57 @@ worldwide and to say so.
   Pages not found: 'Kim Hong-gul', 'Preecha Chan-o-cha'. Already on the map: Rafsanjani, Gemayel.
 - Puerto Rico is filed under United States (no separate country key).
 
+## Round 17 (30 December 2026)
+- Second-tier batch ten, `research/c17_tier2.py`: 18 records. Cyprus, Benin and Mauritania are new countries.
+  Not written: Jeff Radebe and Beppe Fenech Adami (pages too thin). Page not found: 'Jimmy Akena'.
+  Already on the map: Haughey, Fukuda, Bobby Nasution, Dushyant Singh, Frangieh, Arévalo, Maia.
+
+## Audit of 30 December 2026 (after round 17)
+- The owner said many groups were incidental and that the map should hold the big nests. They also said
+  many 'Put simply' lines lacked a so-what.
+- `research/audit.py` now holds both fixes. `DROP` lists 71 titles left off the map (single appointments,
+  one-off contracts, a seat or office inherited once with nothing else attached). `INSIDE` holds 50 rewritten
+  'Put simply' lines. `assemble.py` applies both, so the source modules are unchanged and a dropped group can
+  be restored by deleting its title from `DROP`.
+- Bar for new groups from now on: a family, circle or party that holds several posts at once, or controls an
+  institution, a region or a sector, or kept power through a conviction or a term limit. A lone inherited seat
+  or a single favour is not enough.
+- Every 'Put simply' line must say what the arrangement let the group do or what it cost the public. A line
+  that only restates the title is not acceptable.
+- Country accounts for Uruguay, Costa Rica, Namibia, Bolivia and Cyprus were removed with their only groups.
+
+## Second audit, 31 December 2026: consequences
+- The owner said cases that are objected to mainly as a precaution, with few real consequences, detract from
+  the map. A further 47 groups went into `DROP` in `research/audit.py` (118 in all; 245 remain in 128 countries).
+  These were families and appointments where the record showed posts held and nothing lost: no conviction,
+  no money gone, no institution bent, no protest or fall of a government.
+- Bar from now on, in addition to the first audit: the source must record a concrete consequence, such as
+  public money lost, people harmed, a court or regulator captured, a conviction, sanctions, or a government
+  brought down. A conflict of interest or a rule against relatives is not enough by itself.
+- Knock-on edits: nine country accounts removed (Belgium, Portugal, Vietnam, Ireland, Botswana, St Vincent,
+  Tanzania, Ecuador, Benin); the PKR organisation removed; the international section lost the two European
+  Commission cases and the Commonwealth case; four items taken out of the published-list comparison, each
+  named in that list's 'left out' note.
+
+## Round 18 (31 December 2026)
+- Four groups, each with a recorded consequence: the Gupta family and the Zumas (tier 1), Ravalomanana and
+  Tiko, Sasikala and her relatives, Janardhana Reddy of Ballari (tier 2). 249 groups in 129 countries.
+- Checked and already on the map under other spellings: Saleh (Yemen), Bakiyev (Kyrgyzstan), Jammeh (Gambia).
+- Not taken: Bo Xilai, Montesinos (not read this round).
+
+## Third audit, 31 December 2026: nests, not incidents
+- The owner corrected the test used in the second audit. The question is not whether a case had a consequence.
+  It is whether the record describes a nest (a family, circle or party that sits inside government over time)
+  or a one-time incident (a narrow occurrence with no momentum or lasting effect). 'This map is a map of the
+  nests, not incidents.' An incident may be mentioned inside the record of the nest it belongs to, never alone.
+- All 367 records were re-judged. 53 nests removed earlier were restored (the lasting families and party
+  dynasties). 8 incidents still on the map were removed: the Sri Lanka bond sale, the Moritomo land sale,
+  presidential pardons of relatives, the UN agency loans, the Polish oil company chief, the Malaysian schools
+  contract, the Spanish king's son-in-law, and the South Sudan vice-presidency. `DROP` now lists 73 titles.
+- Round 18's four groups stay. Totals: 294 groups in 139 countries. The international section has three cases.
+- Still out as single acts: both European Commission appointments, the Commonwealth contract, the Indonesian
+  president's nephew, the Mexican president's son, and the first audit's lone successions and one-off deals.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),

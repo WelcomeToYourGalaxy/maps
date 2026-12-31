@@ -25,7 +25,13 @@ ABOUT = """
 <p>Words with a dotted underline are defined when you hover over them. Slides marked <i>Regional Example</i> show a general failure at work in one country or one office. Slides that compare countries shade every country the source reports on, in the bands shown in the key. On those slides a country left clear has no published figure, and in this subject the absence of a figure is itself a finding.</p>
 
 
+<h3>Reading Aloud</h3>
+
+<p>The Read aloud button at the top reads the story from the chapter or slide on screen and moves on by itself. It uses the voices built into the browser, so the female and male voices differ from one device to another.</p>
+
 <h3>The Layers in the List on the Left</h3>
+
+<p>Five layers are on when the map opens: funeral directors, funeral halls and crematoria; police stations; prisons; forensic laboratories; and deaths in police encounters in the United States. While a slide is showing, only the layers that slide uses are drawn.</p>
 
 <p>The small dots are %(mm_n)s incidents in which people died or went missing on a migration route, recorded by the Missing Migrants Project of the International Organization for Migration since 2014. Together they account for %(mm_tot)s people. A larger dot is a larger number of people. Hover or click on a dot for the date, the place, the number of people and how the project records that they died. The layer is switched off at the start, comes on for the slide on unidentified bodies, and can be switched on and off in the list on the left.</p>
 
@@ -139,7 +145,7 @@ METHOD = """
 <tr><th>Subject and what the story currently covers</th><th>Depth</th></tr>
 <tr><td><b>Registration of deaths</b><div class="mute">World and regional completeness; birth registration; ill-defined entries; unidentified bodies on migration routes, in Mexico and in the United States; the Red Cross and UN registers of the missing. Missing: unidentified bodies in every other country; mass graves; how registration works country by country; verbal autopsy; deaths in war.</div></td><td>Moderate</td></tr>
 <tr><td><b>Outcomes of recorded killings</b><div class="mute">Convictions by region. Missing: the share of murders solved, country by country; conviction figures by country; killings recorded as suicide or accident outside the cases shown; femicide; deaths of children.</div></td><td>Thin</td></tr>
-<tr><td><b>The examining workforce</b><div class="mute">Pathologists by continent; sub-Saharan Africa; the American autopsy rate; cremation rates. Missing: cremation rates for most countries, including India and China; any count of forensic pathologists by country, because none is published; autopsy rates for most of the world.</div></td><td>Thin</td></tr>
+<tr><td><b>The examining workforce</b><div class="mute">Pathologists by continent; sub-Saharan Africa; the American autopsy rate; cremation rates. budgets of American coroner and medical examiner offices. Missing: what any other country spends on examining its dead; cremation rates for most countries, including India and China; any count of forensic pathologists by country, because none is published; autopsy rates for most of the world.</div></td><td>Thin</td></tr>
 <tr><td><b>Independence from police</b><div class="mute">The UN finding; the Philippines; American police killings; Maryland; California. Killings by police for 65 countries from a volunteer-kept list; uncounted deaths in American prisons and jails; police custody deaths in India; Indigenous deaths in custody in Australia; American immigration detention. Missing: deaths in custody in Brazil, Russia, China and most other countries; any worldwide count of deaths in prison.</div></td><td>Moderate for the United States, thin elsewhere</td></tr>
 <tr><td><b>Coroners and certifying doctors</b><div class="mute">The American coroner; funeral directors; the Shipman case; the body parts trade. Missing: coroner systems in the rest of the Commonwealth; hospital deaths; care home deaths.</div></td><td>Moderate</td></tr>
 <tr><td><b>Forensic laboratories</b><div class="mute">American scientific reviews; hair comparison; cases in four countries; the South African backlog; exonerations; one accrediting body's laboratories and the European network's members; untested evidence in four countries. Missing: other accrediting bodies; untested evidence by state or district; fingerprint and DNA mixture errors; laboratories in Asia, Latin America and most of Europe; any worldwide count of analysts, which does not exist.</div></td><td>Moderate</td></tr>

@@ -1,53 +1,46 @@
-"""Second look: houses still without a usable list."""
-import json, os, re, sys, time, urllib.request, urllib.parse
-HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
-sys.path.insert(0, ROOT+'/legislative-bodies-src/tools'); import fetch_members as F
-def api(lang,**k):
-    k.update(format='json',formatversion='2'); return json.loads(F.get('https://%s.wikipedia.org/w/api.php?'%lang+urllib.parse.urlencode(k)))
-T={
-'CAF':[('fr','Élections législatives centrafricaines de 2025'),('en','2025 Central African general election National Assembly elected')],
-'MOZ':[('en','List of members Assembly of the Republic Mozambique'),('pt','deputados Assembleia da República Moçambique 2025 lista')],
-'GNB':[('pt','Conselho Nacional de Transição Guiné-Bissau 2025 membros')],
-'NAM':[('en','List of members of the 8th National Assembly of Namibia'),('en','National Council (Namibia) members')],
-'DEU':[('de','Liste der Mitglieder des deutschen Bundesrates')],'KHM':[('en','List of members Senate of Cambodia 5th legislature')],
-'LBR':[('en','Senate of Liberia members 55th Legislature')],'MYS':[('en','Members of the Dewan Negara, 15th Malaysian Parliament')],
-'BDI':[('fr','Sénat du Burundi sénateurs')],'MMR':[('en','List of members Pyithu Hluttaw third 2026')],
-'TGO':[('en','2024 Togolese parliamentary election'),('fr','Élections législatives togolaises de 2024')],
-'NGA':[('en','10th Senate of Nigeria list of senators'),('en','List of members of the Senate of Nigeria, 2023–2027')],
-'SLE':[('en','2023 Sierra Leonean general election parliament members elected'),('en','Sixth Parliament of the Second Republic of Sierra Leone')],
-'JAM':[('en','2025 Jamaican general election'),('en','List of members of the House of Representatives of Jamaica')],
-'MWI':[('en','Members of the National Assembly of Malawi 2025–2030')],
-'MDV':[('en','2024 Maldivian parliamentary election'),('en','20th People\'s Majlis')],'SYC':[('en','2025 Seychellois general election')],
-'COG':[('en','2022 Republic of the Congo parliamentary election')],'DJI':[('fr','Élections législatives djiboutiennes de 2023')],
-'ETH':[('en','House of the Federation (Ethiopia)')],'EGY':[('ar','مجلس الشيوخ المصري 2025 قائمة الأعضاء')],
-'LCA':[('en','Senate of Saint Lucia')],'VCT':[('en','2025 Vincentian general election'),('en','House of Assembly of Saint Vincent and the Grenadines')],
-'GIN':[('fr','Élections législatives guinéennes de 2026')],'TCD':[('fr','Élections législatives tchadiennes de 2024')],
-'LBY':[('ar','أعضاء مجلس النواب الليبي 2014')],'GBR':[],'BLR':[('ru','Палата представителей Национального собрания Беларуси VIII созыва')],
-'GEO':[('en','11th Parliament of Georgia')],'CYP':[('en','List of members of the parliament of Cyprus, 2026–2031')],
-}
-os.makedirs(HERE+'/out2',exist_ok=True); os.makedirs(HERE+'/wt2',exist_ok=True); os.makedirs(HERE+'/web2',exist_ok=True)
-t0=time.time()
-for iso,qs in T.items():
-    out=[]
-    for lang,s in qs:
-        if time.time()-t0>1500: print('time is up at',iso); break
-        try:
-            ts=[x['title'] for x in api(lang,action='query',list='search',srsearch=s,srlimit='6')['query']['search']]
-            pages=api(lang,action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts))['query']['pages'] if ts else []
-        except Exception as e: print(iso,lang,s,e,flush=True); continue
-        for p in pages:
-            if 'revisions' not in p: continue
-            x=p['revisions'][0]['slots']['main']['content']; tb=[]
-            try: tb=[{'sec':t['sec'],'heads':t['heads'][:9],'n':len(t['body']),'ex':[[c['t'][:40] for c in r[:8]] for r in t['body'][3:5]]} for t in F.WT.tables(x) if len(t['body'])>=8]
-            except Exception as e: pass
-            fn='%s_%s_%03d'%(iso,lang,len(out)); out.append({'lang':lang,'t':p['title'],'ts':p['revisions'][0]['timestamp'][:10],'li':len(re.findall(r'^[*#]+\s*.*\[\[',x,re.M)),'tables':tb,'f':fn})
-            if len(x)<600000: open(HERE+'/wt2/'+fn+'.txt','w').write(x)
-    json.dump(out,open(HERE+'/out2/%s.json'%iso,'w'),ensure_ascii=False,indent=0); print(iso,len(out),flush=True)
-WEB={'YEM':['https://parliament-ye.com/index.php/category/members-of-parliament/','https://parliament-ye.com/index.php/category/members-of-parliament/page/2/'],
-'BRN':['https://www.majlis-mesyuarat.gov.bn/keahlian-mmn/'],'MOZ':['https://www.parlamento.mz/?page_id=13574'],'NGA':['https://nass.gov.ng/mps/members','https://nass.gov.ng/mps/senators'],
-'CUB':['https://www.parlamentocubano.gob.cu/diputados'],'TCD':['https://data.ipu.org/app/uploads/Chad_List-of-Deputies-2025-2029.pdf'],'WSM':['https://palemene.ws/members-of-parliament/'],'GIN':['https://assembleenationale.gov.gn/deputes/']}
-for iso,us in WEB.items():
-    for k,u in enumerate(us):
-        try: b=F.get(u); open(HERE+'/web2/%s_%d%s'%(iso,k,'.pdf' if b[:4]==b'%PDF' else '.html'),'wb').write(b[:2500000]); print(iso,u,len(b),flush=True)
-        except Exception as e: print(iso,u,e,flush=True)
-# run 3
+"""Find each house's committee pages, starting from the address the house itself gives, and keep the links on them."""
+import concurrent.futures as cf, html, json, os, re, sys, time, urllib.parse as up, urllib.request, urllib.robotparser as rp
+HERE=os.path.dirname(os.path.abspath(__file__)); UA='legislature-list-reader/1.0'
+W=re.compile(r"committee|commission|comit[eé]|comisi[oó]n|comiss[aã]o|comiss[oõ]es|commissie|ausschu|ausschü|utskott|udvalg|valiokun|bizotts|komisj|komise|komisij|komisja|výbor|odbor|одбор|комите|комисси|комісі|комиси|επιτροπ|لجان|لجنة|اللجان|ועד|komisyon|komit|komite|komisi|panitia|委員|위원|กรรมาธิการ|комитет|хороо|կոմիտե|կոմիս|კომიტეტ|समिति|কমিটি|կանձնա|guddi|kamati|pwyllgor|comitat|nefnd|komisjon",re.I)
+NO=re.compile(r'\.(pdf|docx?|jpg|png|zip|mp4|xlsx?)(\?|$)|facebook|twitter|youtube|instagram|mailto:|javascript:|/news/|election-?commission',re.I)
+def get(u):
+    r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA,'Accept':'text/html,*/*'}),timeout=25); b=r.read(4000000); cs=r.headers.get_content_charset() or (re.search(rb'charset=["\']?([\w-]+)',b[:3000]) or [0,b'utf8'])[1]
+    return r.geturl(), b.decode(cs if isinstance(cs,str) else cs.decode(),'replace')
+def links(base,b):
+    b=re.sub(r'(?is)<(script|style|svg)[^>]*>.*?</\1>','',b); out=[]
+    for m in re.finditer(r'(?is)<a\b[^>]*?href\s*=\s*["\']?([^"\'\s>]+)[^>]*>(.*?)</a>',b):
+        t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',m[2]))).strip()
+        try: out.append([t[:160],up.urljoin(base,html.unescape(m[1])).split('#')[0]])
+        except ValueError: pass
+    return out,b
+def house(h):
+    iso,n,web=h; r={'iso':iso,'n':n,'web':web,'pages':[]}; t0=time.time()
+    try:
+        host=up.urlsplit(web); bot=rp.RobotFileParser()
+        try: bot.parse(get('%s://%s/robots.txt'%(host.scheme,host.netloc))[1].splitlines())
+        except Exception: bot=None
+        todo=[(0,web)]; seen=set()
+        while todo and len(r['pages'])<9 and time.time()-t0<240:
+            todo.sort(key=lambda x:x[0]); d,u=todo.pop(0)
+            if u in seen: continue
+            seen.add(u)
+            if bot and not bot.can_fetch(UA,u): r['pages'].append({'u':u,'err':'robots'}); continue
+            time.sleep(1)
+            try: base,b=get(u)
+            except Exception as e: r['pages'].append({'u':u,'err':str(e)[:150]}); continue
+            L,clean=links(base,b); c=[l for l in L if (W.search(l[0]) or W.search(up.unquote(l[1])))]
+            text=[x.strip() for x in html.unescape(re.sub(r'<[^>]+>','\n',clean)).split('\n')]; tx=list(dict.fromkeys(x[:200] for x in text if 6<len(x)<220 and W.search(x)))
+            r['pages'].append({'u':base,'d':d,'n':len(L),'c':list(map(list,dict.fromkeys(map(tuple,c))))[:260],'tx':tx[:260]})
+            if d<2:
+                for t,v in c:
+                    if up.urlsplit(v).netloc.split('.')[-2:]==up.urlsplit(base).netloc.split('.')[-2:] and not NO.search(v) and v not in seen: todo.append((d+1+(0 if len(t)<34 else .5),v))
+                if d==0 and not c:
+                    for t,v in L:
+                        if re.search(r'^(en|english|eng)$|english',t,re.I): todo.append((.5,v))
+    except Exception as e: r['err']=str(e)[:200]
+    return r
+H=json.load(open(HERE+'/houses.json')); out={}
+with cf.ThreadPoolExecutor(24) as ex:
+    for r in ex.map(house,H):
+        k=r['iso']+'_'+re.sub(r'\W+','_',r['n'])[:30]; json.dump(r,open(HERE+'/out/%s.json'%k,'w'),ensure_ascii=False,indent=0)
+        print(k,r.get('err',''),[(p.get('err','')[:40] or len(p['c'])) for p in r['pages']],flush=True)

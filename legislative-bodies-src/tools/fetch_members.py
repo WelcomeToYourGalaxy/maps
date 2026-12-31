@@ -162,7 +162,6 @@ SOURCES = [
  ('CUB', "Deputy to the National Assembly of People's Power", 470, O('https://www.parlamentocubano.gob.cu/diputados', lambda u: before(u, r'Cargo:')), ''),
  ('BFA', "Member of the People's Legislative Assembly of Burkina Faso", 71, O('https://www.assembleenationale.bf/depute/depute', lambda u: surname_first(between(u, r'^Liste des deput', r'Nous Contacter|^←', want=r'[A-Z]{2}', skip=r'^Pr[ée]sident|peuple'))), ''),
  ('COD', 'Member of the Senate of the Democratic Republic of the Congo', 109, O('https://www.senat.cd/vos-senateurs/les-109-senateurs/', lambda u: surname_first(before(u, r'Sénat(eur|rice)$'))), 'Senate'),
- ('LSO', 'Member of the Senate of Lesotho', 33, O('https://senate.parliament.ls/members/', lambda u: [[name(x.split(' Principal Chief')[0]), ''] for x in lines(u) if re.match(r'Hon\.? ', x)]), 'Senate'),
  ('DEU', 'Member of the Bundesrat', 69, (WIKI('de', 'Liste der Mitglieder des Bundesrates (Deutschland)'), bundesrat), 'Bundesrat'),
  ('LBR', 'Senator in the Legislature of Liberia', 30, (WIKI('en', 'Senate of Liberia'), senators_by_county), 'Senat'),
  ('NAM', 'Member of the National Assembly of Namibia', 104, (WIKI('en', 'List of members of the 8th National Assembly of Namibia'), lambda: sections('en', 'List of members of the 8th National Assembly of Namibia', 'References')), 'National Assembly'),

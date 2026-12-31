@@ -166,7 +166,7 @@ ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
 
 DATA_OUT = {"meta": {"built": "2026-12-05", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER,
-            "xl": {"fe": XT["fe"], "labs": LABS_ALL, "fun": FUN, "off": X2["off"]}, "xk": {"fun": X2["fun_kinds"], "off": ["Mortuary (OpenStreetMap)", "Coroner, medical examiner, forensic medicine institute or morgue (Wikidata)"]}, "usmdi": XT["usmdi"],
+            "xl": {"fe": XT["fe"], "labs": LABS_ALL, "fun": FUN, "mort": X2["off"]}, "xk": {"fun": X2["fun_kinds"], "mort": ["Mortuary (OpenStreetMap)", "Coroner, medical examiner, forensic medicine institute or morgue (Wikidata)"]}, "usmdi": XT["usmdi"],
             "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
@@ -260,7 +260,7 @@ sub("""    (ser ? legendHtml(ser) : '') + roles +""", """    (ser ? legendHtml(s
 sub("""      addL({ id: "usmdi", type: "fill", source: "usmdi",""", """      const xfk = (a) => ({ type: "FeatureCollection", features: a.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], k: p[3] } })) });
       map.addSource("hom", { type: "geojson", data: { type: "FeatureCollection", features: [] }, attribution: 'Homicide by area: the sources listed on <a href="homicide.html" target="_blank" rel="noopener">Homicide Worldwide</a>' });
       map.addSource("fun", { type: "geojson", data: xfk(D.xl.fun), attribution: 'Funeral trade and mortuaries © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });
-      map.addSource("off", { type: "geojson", data: xfk(D.xl.off) });
+      map.addSource("mort", { type: "geojson", data: xfk(D.xl.mort) });
       const BT = "https://welcometoyourgalaxy.github.io/culprits-buildings/tiles/buildings/";
       map.addSource("pol", { type: "vector", url: "pmtiles://" + BT + "police_stations.pmtiles", attribution: "Police stations and prisons: the culprits atlas's buildings files" });
       map.addSource("pris", { type: "vector", url: "pmtiles://" + BT + "prisons.pmtiles" });
@@ -270,7 +270,7 @@ sub("""      addL({ id: "usmdi", type: "fill", source: "usmdi",""", """      con
       addL({ id: "pol", type: "circle", source: "pol", "source-layer": "buildings", layout: { visibility: "none" }, paint: { "circle-radius": dotR, "circle-color": P.role[1], "circle-opacity": dotO, "circle-pitch-alignment": "map" } });
       addL({ id: "pris", type: "circle", source: "pris", "source-layer": "buildings", layout: { visibility: "none" }, paint: { "circle-radius": dotR, "circle-color": P.ln, "circle-opacity": dotO, "circle-stroke-color": P.halo, "circle-stroke-width": 0.5, "circle-pitch-alignment": "map" } });
       addL({ id: "fun", type: "circle", source: "fun", layout: { visibility: "none" }, paint: { "circle-radius": dotR, "circle-color": funCol(), "circle-opacity": dotO, "circle-pitch-alignment": "map" } });
-      addL({ id: "off", type: "circle", source: "off", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.4, 3, 1.9, 6, 3.2, 10, 5], "circle-color": P.role[0], "circle-opacity": 0.9, "circle-stroke-color": P.halo, "circle-stroke-width": 0.6, "circle-pitch-alignment": "map" } });
+      addL({ id: "mort", type: "circle", source: "mort", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.4, 3, 1.9, 6, 3.2, 10, 5], "circle-color": P.role[0], "circle-opacity": 0.9, "circle-stroke-color": P.halo, "circle-stroke-width": 0.6, "circle-pitch-alignment": "map" } });
       addL({ id: "usmdi", type: "fill", source: "usmdi",""")
 sub("""function visX() { const on = (k) => !!S[k] || !!(STORY.f && SHOWPTS === k); vis("fe", on("fe")); vis("labs", on("labs")); vis("usmdi", on("usmdi")); vis("usmdi-ln", on("usmdi")); }""",
     """function funCol() { return ["match", ["get", "k"], 0, P.sch[2], 1, P.role[2], 2, P.sch[1], P.sch[2]]; }
@@ -286,11 +286,11 @@ function homHtml(p) { const m = (HOM || {})[p.k] || {}; return '<b>' + esc(p.n) 
 function kHtml(id, p) { const ks = D.xk[id] || []; return '<b>' + esc(p.n || "No name in the file") + '</b><br><span class="mute">' + esc(ks[p.k] || "") + '</span>'; }
 function bHtml(kind, p) { return '<b>' + esc(p.name || kind + " (no name in the file)") + '</b><br><span class="mute">' + kind + '</span>'; }
 function visX() { const sp = String(SHOWPTS || "").split(","), on = (k) => !!S[k] || !!(STORY.f && sp.indexOf(k) >= 0); vis("fe", on("fe")); vis("labs", on("labs")); vis("usmdi", on("usmdi")); vis("usmdi-ln", on("usmdi"));
-  ["fun", "off", "pol", "pris"].forEach((k) => vis(k, on(k))); vis("hom", on("hom")); vis("hom-ln", on("hom")); if (on("hom")) loadHom(); }""")
-sub("""  if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]);""", """  if (map.getLayer("fun")) { map.setPaintProperty("fun", "circle-color", funCol()); map.setPaintProperty("off", "circle-color", P.role[0]); map.setPaintProperty("off", "circle-stroke-color", P.halo); map.setPaintProperty("pol", "circle-color", P.role[1]);
+  ["fun", "mort", "pol", "pris"].forEach((k) => vis(k, on(k))); vis("hom", on("hom")); vis("hom-ln", on("hom")); if (on("hom")) loadHom(); }""")
+sub("""  if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]);""", """  if (map.getLayer("fun")) { map.setPaintProperty("fun", "circle-color", funCol()); map.setPaintProperty("mort", "circle-color", P.role[0]); map.setPaintProperty("mort", "circle-stroke-color", P.halo); map.setPaintProperty("pol", "circle-color", P.role[1]);
     map.setPaintProperty("pris", "circle-color", P.ln); map.setPaintProperty("pris", "circle-stroke-color", P.halo); map.setPaintProperty("hom", "fill-color", homCol()); map.setPaintProperty("hom-ln", "line-color", P.halo); }
   if (map.getLayer("fe")) { map.setPaintProperty("fe", "circle-color", P.sch[1]);""")
-sub("""const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false,""", """const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false, fun: false, off: false, pol: false, pris: false, hom: false,""")
+sub("""const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false,""", """const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false, fun: false, mort: false, pol: false, pris: false, hom: false,""")
 sub("""Accredited forensic laboratories <span class="n" style="margin-left:auto">""", """Forensic laboratories <span class="n" style="margin-left:auto">""")
 sub("""Every forensic laboratory and crime scene unit accredited by one body, the ANSI National Accreditation Board. Other countries\\' accrediting bodies are not included. Hover or click for the name and the kinds of work covered.</div>';""",
     """Three lists: every forensic laboratory and crime scene unit accredited by the ANSI National Accreditation Board, every member of the European Network of Forensic Science Institutes, and the forensic laboratories in Wikidata. Other accrediting bodies are not included. Hover or click for the name and the list it comes from.</div>' +
@@ -303,11 +303,11 @@ sub("""Every forensic laboratory and crime scene unit accredited by one body, th
     '<div class="desc">Every prison in the same building files.</div>' +
     '<label class="chk"><input type="checkbox" data-lay="fun"' + (S.fun ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[2] + '"></span>Funeral directors, funeral halls and crematoria <span class="n" style="margin-left:auto">' + D.xl.fun.length.toLocaleString("en") + '</span></label>' +
     '<div class="desc">Everything OpenStreetMap volunteers have mapped under those three headings. <span class="dleg" style="display:inline-flex"><span><i class="sw" style="background:' + P.sch[2] + '"></i>Funeral director</span><span><i class="sw" style="background:' + P.role[2] + '"></i>Funeral hall</span><span><i class="sw" style="background:' + P.sch[1] + '"></i>Crematorium</span></span></div>' +
-    '<label class="chk"><input type="checkbox" data-lay="off"' + (S.off ? " checked" : "") + '><span class="sw dot" style="background:' + P.role[0] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Mortuaries and death examination offices <span class="n" style="margin-left:auto">' + D.xl.off.length.toLocaleString("en") + '</span></label>' +
+    '<label class="chk"><input type="checkbox" data-lay="mort"' + (S.mort ? " checked" : "") + '><span class="sw dot" style="background:' + P.role[0] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Mortuaries and death examination offices <span class="n" style="margin-left:auto">' + D.xl.mort.length.toLocaleString("en") + '</span></label>' +
     '<div class="desc">Every mortuary in OpenStreetMap, and the coroners, medical examiners, forensic medicine institutes and morgues in Wikidata. No complete list exists for any country.</div>';""")
-sub("""const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi"];""", """const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi", "off", "fun", "pris", "pol", "hom"];""")
+sub("""const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi"];""", """const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools", "labs", "fe", "usmdi", "mort", "fun", "pris", "pol", "hom"];""")
 sub("""    else if (f.layer.id === "fe") tip(feHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "fe") tip(feHtml(p), oe.clientX, oe.clientY);
-    else if (f.layer.id === "fun" || f.layer.id === "off") tip(kHtml(f.layer.id, p), oe.clientX, oe.clientY);
+    else if (f.layer.id === "fun" || f.layer.id === "mort") tip(kHtml(f.layer.id, p), oe.clientX, oe.clientY);
     else if (f.layer.id === "pol") tip(bHtml("Police station", p), oe.clientX, oe.clientY);
     else if (f.layer.id === "pris") tip(bHtml("Prison", p), oe.clientX, oe.clientY);
     else if (f.layer.id === "hom") tip(homHtml(p), oe.clientX, oe.clientY);""")
@@ -385,7 +385,7 @@ sub("""Bodies that direct a very large membership from one centre, hold a govern
     """The United Nations agencies that count deaths and set the standard for examining them, and the national police forces, coroners and laboratories with the widest reach.""")
 sub("""The Story, From the Top of the System Down</div>""", """The Story, Link by Link</div>""")
 sub("""<span class="sw dot" style="background:' + P.sch[0] + '"></span>Deaths on migration routes <span""", """<span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Deaths on migration routes <span""")
-sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, schools: 2, labs: 2, fe: 2, off: 2, fun: 2, pris: 2, pol: 2, usmdi: 9, hom: 9 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
+sub("""    map.getCanvas().style.cursor = fs.length ? "pointer" : "";""", """    const rk = (x) => ({ players: 0, ex: 1, "ex-story": 1, schools: 2, labs: 2, fe: 2, mort: 2, fun: 2, pris: 2, pol: 2, usmdi: 9, hom: 9 }[x.layer.id] ?? 3); fs.sort((x, y) => rk(x) - rk(y));
     map.getCanvas().style.cursor = fs.length ? "pointer" : "";""")
 sub("""<div class="hp-h">Owns, controls or funds</div>""", """<div class="hp-h">Reviewed, ruled on or runs</div>""")
 sub("""<div class="hp-h">Owned, controlled or funded by</div>""", """<div class="hp-h">Reviewed, ruled on or run by</div>""")
@@ -397,6 +397,37 @@ sub("""  while (x2 - x1 > 180) x2 -= 360; while (x2 - x1 < -180) x2 += 360;
 m = re.search(r"  if \(D\.ba && D\.ba\.n\) h \+= .*?</div>';\n", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
 m = re.search(r"(else )?if \(f\.layer\.id === \"ba\"\) tip\(.*?oe\.clientX, oe\.clientY\);\s*", h, flags=re.S); assert m; h = h[:m.start()] + h[m.end():]
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
+# ---------------------------------------------------------------- round 6: layers on from the start, flat map first, boxes that shrink when closed, reading aloud
+sub("""const S = { flows: true, players: true, schools: false, fe: false, labs: false, usmdi: false, fun: false, mort: false, pol: false, pris: false, hom: false,""",
+    """const S = { flows: true, players: true, schools: false, fe: true, labs: true, usmdi: false, fun: true, mort: false, pol: true, pris: true, hom: false,""")
+sub("""on = (k) => !!S[k] || !!(STORY.f && sp.indexOf(k) >= 0);""", """on = (k) => STORY.f ? sp.indexOf(k) >= 0 : !!S[k];""")
+sub("""let map = null, ready = false, proj = "globe";""", """let map = null, ready = false, proj = "mercator";""")
+sub("""{ initial: "hell", projection: "globe", plate""", """{ initial: "hell", projection: "mercator", plate""")
+sub("""<button type="button" class="btn on" data-proj="globe">Globe</button><button type="button" class="btn" data-proj="mercator">Flat map</button>""",
+    """<button type="button" class="btn" data-proj="globe">Globe</button><button type="button" class="btn on" data-proj="mercator">Flat map</button>""")
+sub("""#pos.min .body{display:none}""", """#pos.min .body{display:none}
+#pos.min{align-self:flex-end;width:auto;max-width:100%;padding:6px 10px;overflow:visible}
+#pos.min .pos-h{padding-right:34px;white-space:nowrap}
+#legBox.min{align-self:flex-end;width:auto;padding:6px 10px}
+#legBox.min .bh{gap:12px;margin:0}
+#rd{position:fixed;z-index:880;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 8px}
+#rd #rdBtn{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+#rd #rdBtn.on{background:var(--accent);border-color:var(--accent-hi);color:#fff}
+#rd .seg{display:flex;gap:6px;margin:0}
+#rd .seg .btn{font-size:12px;padding:4px 9px}
+#rd.none{display:none}
+@media (max-width:1180px){#rd{top:58px}}
+@media (max-width:820px){#rd{top:auto;bottom:74px}}""")
+sub("""<div id="rcol">""", """<div id="rd" class="card"><button type="button" id="rdBtn" title="Read the story aloud, one chapter and slide after another">&#128266;&nbsp; Read aloud</button><span class="seg"><button type="button" class="btn on" data-rd="f">Female</button><button type="button" class="btn" data-rd="m">Male</button></span></div>
+<div id="rcol">""")
+sub("""  chapBox("intro"); drawTL(); TL.free = false; fitFlow(f);""", """  chapBox("intro"); drawTL(); TL.free = false; fitFlow(f); if (RD.on) setTimeout(rdSpeak, 0);""")
+sub("""  TL.seg = k; const s = STORY.steps[k]; lastPaint = "";""", """  TL.seg = k; const s = STORY.steps[k]; lastPaint = ""; if (RD.on) setTimeout(rdSpeak, 0);""")
+sub("""  pauseTL(); clearTimeout(STORY.timer); try { map.stop(); } catch (e) {}""", """  if (RD.on) rdStop(); pauseTL(); clearTimeout(STORY.timer); try { map.stop(); } catch (e) {}""")
+sub("""function init() {
+  addLayers();""", open(os.path.join(HERE, "readaloud.js"), encoding="utf-8").read() + """
+function init() {
+  setTimeout(() => { try { freeFlat(); } catch (e) {} }, 400);
+  addLayers();""")
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h), "bytes")
 js = h[h.index("const D = window.DEATH_DATA;"):]

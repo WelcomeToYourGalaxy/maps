@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pyyaml
+      - run: pip install pyyaml pypdf
       - name: IPU Parline
         run: |
           mkdir -p "$RUNNER_TEMP/raw"
@@ -63,6 +63,9 @@ jobs:
           cp legislative-bodies-src/data/official_committees.json "$RUNNER_TEMP/raw/" || true
           python3 legislative-bodies-src/tools/fetch_official.py "$RUNNER_TEMP/raw"
           cp "$RUNNER_TEMP/raw/official_committees.json" legislative-bodies-src/data/
+      # A house that cannot be read, or comes back too short, keeps its last good list (data/members_read.json).
+      - name: member lists from Wikipedia and parliaments' own pages
+        run: python3 legislative-bodies-src/tools/fetch_members.py
       - name: build the map
         run: |
           python3 -I legislative-bodies-src/prep_parline.py "$RUNNER_TEMP/raw"
