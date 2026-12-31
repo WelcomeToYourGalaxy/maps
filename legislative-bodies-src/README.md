@@ -66,6 +66,25 @@ page as sent: Austria, Hungary, Slovakia, Montenegro, Albania, Guatemala, Tunisi
 Senate, Kenya's Senate. Wikipedia's lists for Bangladesh and for Nigeria are out of date and not used.
 Not tried or not written: Denmark (no end dates in its data), Finland, France, Germany, Italy, Switzerland, Brazil's Senate, Taiwan.
 
+### Who chairs each committee
+`tools/committee_chairs.py` opens the page each committee has on its parliament's site and takes the chair's name: one row
+per list in `RULES` (the words that mark the chair, and how many lines from them the name stands), `SHARED` for
+parliaments that put every committee on one page, `PAGE` where the names are on a sub-page. Sites are read side by side, one
+page every 1.5 seconds each, robots.txt obeyed. The open-data adapters in `fetch_official.py` give the chair themselves
+(UK, Scotland, US, Poland, Brazil, Netherlands, Iceland, Lithuania). In `committee_pages.py`, `chair=True` marks a Wikipedia
+table that is of the sitting term (Bulgaria, Spain, Philippines, Russia's Duma); **after an election check the term before leaving it on**.
+Not used because the table is of an older term: Australia, India, New Zealand, Venezuela, Thailand. A chair not read this week stays 35 days.
+No chair to be had: pages of Trinidad, Vanuatu, Lebanon, Cuba, Oman, Bosnia, Peru's Senate, Colombia's House and Turkey name none;
+Paraguay's robots.txt says no; Iceland's and Chile's sites answer 403 (Iceland's open data has it); Tanzania's certificate fails.
+Not written yet: Norway, Croatia, Israel, Chile (Chamber).
+
+## Audit offices, ombudsmen and election bodies
+`tools/office_lists.py` reads lists that name one office per country into `data/office_lists.json`: the International Ombudsman
+Institute's directory (a PDF, with incumbents and addresses), GANHRI's members, Wikipedia's list of supreme audit institutions,
+and International IDEA's 215 country pages (every 28 days). INTOSAI's own list is closed to automated readers. `assemble.py` adds an
+office only where the country has none at that level, and gives an office already on the map the head the directory names.
+`tidy()` in the same file drops private groups and closed offices Wikidata has in these classes and corrects national/regional.
+
 ## State and provincial assemblies from the law
 `tools/first_level.py` has one row per country whose law gives every province, region or county an assembly (`LAWS`: the
 Wikidata class of the unit, the body's name, units expected, the article or page that says so, units to leave out). It
@@ -113,7 +132,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 
 ## Rules the data follows
 - Nothing typed in by hand, except the Nigerian Senate's committees (a scanned list). Every body links to its Wikidata item or its Parline code.
-- A head is shown only where Parline names one. Wikidata's chair and office-holder statements seldom carry an end
+- A head is shown only where Parline, the parliament or the ombudsman directory names one. Wikidata's chair and office-holder statements seldom carry an end
   date (the Senate Energy Committee still listed a senator who left in 2025), so `assemble.py` blanks them.
 - Officers from `../holders/` are kept only if the post's title names a legislature, a committee of one, a whip or a
   floor leader. Of the 752 kept, 668 are in Spain's parliament; the source carries no other parliament's committee
@@ -131,11 +150,11 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
 | Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
 | Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
-| Officers below the speaker | about 2,500 from the fact boxes, 1,009 committee chairs, 752 others (668 of them Spain) | every committee chair, whip and deputy | committee chairs from the parliaments' own pages |
+| Officers below the speaker | about 2,500 from the fact boxes, about 1,900 committee chairs, 752 others (668 of them Spain) | every committee chair, whip and deputy | chairs for the lists named above as not written; deputy chairs |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
 | Local councils | about 137,800 in 84 countries by law, plus Wikidata's own | 191,524 municipalities on Wikidata | laws not read yet: China, Iraq, Vietnam, Switzerland, much of Africa and Asia; United States cities and towns; Thailand (1,868 of 7,850), Senegal, Malta and Mozambique are part-read; Turkey's 388 small towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
-| Audit offices, ombudsmen, election bodies | 93 / 150 / 257 | INTOSAI, IOI and ACE member lists (about 195 each) | read the member lists |
+| Audit offices, ombudsmen, election bodies | a national audit office in 185 countries, an election body in 202, an ombudsman or rights commission in 163 | about 195 countries each | anti-corruption agencies, courts, parliamentary libraries and budget offices are still only what Wikidata has |
 | Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
 
 ## Commit routine

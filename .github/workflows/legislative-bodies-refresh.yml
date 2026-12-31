@@ -77,6 +77,10 @@ jobs:
           cp legislative-bodies-src/data/house_boxes.json "$RUNNER_TEMP/raw/" || true
           python3 legislative-bodies-src/tools/house_boxes.py "$RUNNER_TEMP/raw"
           cp "$RUNNER_TEMP/raw/house_boxes.json" legislative-bodies-src/data/
+      - name: audit offices, ombudsmen and election bodies from the lists that name one for each country
+        run: |
+          python3 legislative-bodies-src/tools/office_lists.py legislative-bodies-src/data/office_lists.json
+          cp legislative-bodies-src/data/office_lists.json "$RUNNER_TEMP/raw/"
       # A house that cannot be read, or comes back too short, keeps its last good list (data/members_read.json).
       - name: member lists from Wikipedia and parliaments' own pages
         run: python3 legislative-bodies-src/tools/fetch_members.py

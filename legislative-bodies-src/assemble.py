@@ -494,6 +494,64 @@ if os.path.exists(RAW + '/local_units.json'):
             LAWC['u'].append([cols[0], cols[1], cols[2], [b - a for a, b in zip([0] + cols[3], cols[3])]])
     print('councils from the law:', sum(LAWBY.values()), 'in', len(LAWBY), 'countries; Wikidata councils:', len(LOCAL))
 
+# ---------------- audit offices, ombudsmen and election bodies from the lists that name one for each country ----------------
+# tools/office_lists.py reads them. An office already on the map takes the list's name of who heads it; a country without one gets it.
+sys.path.insert(0, os.path.join(HERE, 'tools')); import office_lists
+E[:] = office_lists.tidy(E)
+OFFICES = collections.Counter()
+if os.path.exists(RAW + '/office_lists.json'):
+    OL = J(RAW + '/office_lists.json')
+    host = lambda u: re.sub(r'^www\d?\.', '', re.sub(r'^https?://', '', u or '').split('/')[0].lower())
+    words = lambda n: set(norm(n).split()) - {'of', 'the', 'de', 'la', 'del', 'and', 'for', 'office', 'republic', 'republica', 'republique', 'national', 'commission', 'institution'}
+    places = collections.defaultdict(dict)       # names of places in each country, to put a regional office at its own address
+    for l, u in zip(LAWC['l'], LAWC['u']):
+        for n, a, b in zip(u[0], u[1], u[2]): places[l[0]].setdefault(re.sub(r' (municipality|city|town|county|district)$', '', norm(n)), [a / 1000, b / 1000])
+    for l in LOCAL:
+        for n in (l[4], re.sub(r'(?i) (city|town|municipal) council$|^city council of |^municipal council of ', '', l[0])):
+            if n: places[l[1]].setdefault(norm(n), [l[2], l[3]])
+    for i, d in office_lists.TOWNS.items(): places[i].update(d)
+    for i, c in C.items():
+        if c.get('cap') and c.get('ll'): places[i][norm(c['cap'])] = c['ll']
+    states = collections.defaultdict(list); house = {}
+    for e in E:
+        if e['k'] == 'state' and e['ll'] and e.get('sub'): states[e['iso']].append((norm(e['sub']).replace(' ', ''), e))
+        if e['k'] in ('chamber', 'natwd') and e['ll']: house.setdefault(e['iso'], e['ll'])
+    def town(iso, adr):
+        for line in reversed(adr):
+            w = norm(re.sub(r'\d+', ' ', line)).split()
+            for size in (4, 3, 2, 1):
+                for i in range(len(w) - size + 1):
+                    n = ' '.join(w[i:i + size])
+                    if len(n) > 3 and n in places[iso]: return places[iso][n]
+        return None
+    # the independent body before the ministry; a ministry is added only where nothing else runs elections
+    for o in sorted(OL['rows'], key=lambda o: bool(o.get('gov'))):
+        iso = o['iso']
+        if iso not in C: continue
+        same = [e for e in E if e['k'] == o['k'] and e['iso'] == iso]
+        a = words(o['n']) - words(C[iso]['n'])
+        hit = [e for e in same if host(o['web']) and host(e['web']) == host(o['web'])] or [e for e in same if a and len(a & (words(e['n']) - words(C[iso]['n']))) >= .7 * len(a | (words(e['n']) - words(C[iso]['n'])))]
+        nat = [e for e in same if e.get('lvl') == 'n']
+        if not hit and o['k'] != 'ombudsman' and nat and (o['k'] == 'audit' or o.get('gov') or any(e.get('q') for e in nat)): continue
+        if not hit and o['k'] == 'ombudsman' and o['lvl'] == 'n':      # the same office under another name: one general ombudsman, one rights commission
+            t = office_lists.sort_of(o['n'])
+            hit = [e for e in nat if t and office_lists.sort_of(e['n']) == t and (o['list'] == 'ganhri' or not e.get('so'))]
+        if hit:
+            e = hit[0]; OFFICES['matched'] += 1
+            if o.get('head') and not e.get('pl'): e['head'] = o['head']; e['so'] = o['src']; e['su'] = o['srcu']; e['read'] = o['read']
+            e['web'] = e['web'] or o['web']
+            if o['lvl'] == 'n' and e.get('lvl') == 's' and o['k'] == 'ombudsman': e['lvl'] = 'n'; e['sub'] = ''
+            continue
+        ll, how, sub = (C[iso].get('ll') or house.get(iso), 'capital', '')
+        if o['lvl'] == 's':
+            st = max((s for s in states[iso] if len(s[0]) > 3 and s[0] in norm(o['n']).replace(' ', '')), key=lambda s: len(s[0]), default=None)
+            t = town(iso, o.get('adr') or []) or town(iso, [o['n']])
+            if st and t and max(abs(t[0] - st[1]['ll'][0]), abs(t[1] - st[1]['ll'][1])) > 4: t = None      # a town of the same name in another state
+            ll, how, sub = (t or (st and st[1]['ll']) or None, 'place', st[1]['sub'] if st else '')
+        E.append({'k': o['k'], 'n': o['n'] + (' (runs the elections)' if o.get('gov') else ''), 'iso': iso, 'll': list(ll) if ll else None, 'how': how, 'sub': sub, 'head': o.get('head', ''), 'seats': None, 'web': o['web'], 'q': '', 'local': o.get('local', ''), 'inc': '', 'lvl': o['lvl'], 'so': o['src'], 'su': o['srcu'], 'read': o['read']})
+        OFFICES[o['k'] + ' ' + o['lvl']] += 1
+print('offices added from lists:', dict(OFFICES), {k: len({e['iso'] for e in E if e['k'] == k and e.get('lvl') == 'n'}) for k in ('audit', 'ombudsman', 'election')}, 'countries with a national one')
+
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
 # reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.
 for e in E:

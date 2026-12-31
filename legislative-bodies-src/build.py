@@ -28,7 +28,7 @@ KINDS = [
  ('service', 'Offices and services of the legislature', 'Office or service of a legislature', 'nat', 'sq', 4, 0.78, 6, 'A staff body that belongs to the legislature itself: the secretariat, the library, the research service, the bureau that sets the agenda, the broadcaster, the police.', 'Belongs to', 'Head', 1),
  ('audit', 'Audit offices', 'Audit office', 'check', 'tri', 4, 1.0, 3, 'Checks how public money was spent and reports to the legislature. Many countries call it a court of audit or an auditor general.', 'Serves', 'Head', 1),
  ('ombudsman', 'Ombudsmen and rights commissions', 'Ombudsman or rights commission', 'check', 'tri', 6, 1.0, 3, 'Takes complaints from the public about how officials treated them. Usually appointed by the legislature and reporting to it.', 'Serves', 'Head', 1),
- ('election', 'Election commissions', 'Election commission', 'check', 'tri', 8, 1.0, 3, 'Runs the elections that fill the seats, or supervises those who do.', 'Serves', 'Head', 1),
+ ('election', 'Election bodies', 'Election body', 'check', 'tri', 8, 1.0, 3, 'Runs the elections that fill the seats, or supervises those who do.', 'Serves', 'Head', 1),
  ('anticorruption', 'Anti-corruption agencies', 'Anti-corruption agency', 'check', 'tri', 0, 1.0, 3, 'Investigates bribery and abuse of office by officials, members of the legislature included where the law allows it.', 'Serves', 'Head', 1),
  ('court', 'Constitutional and supreme courts', 'Constitutional or supreme court', 'check', 'tri', 2, 1.0, 3, 'The court that can strike down a law, or the highest court of appeal.', 'Serves', 'Head', 1),
  ('research', 'Libraries, research and budget offices', 'Library, research or budget office', 'check', 'tri', 3, 0.95, 4, 'Staff bodies that give members their own facts and costings, so they do not depend on the government\'s.', 'Serves', 'Head', 1),
@@ -116,7 +116,7 @@ SUMMARY = (
  '<p><b>The people who run a house.</b> Each house has a presiding officer, who decides who speaks and what is voted on, and a clerk or secretary general, who runs the staff. Under them come deputy speakers, floor leaders, whips and committee chairs. %s of these officers are named here. The houses report %s permanent staff between them.</p>'
  '<p><b>Committees and party groups.</b> The houses report %s standing committees. This map can name %s committees, and the card of each house lists its party groups with their seats: %s groups in %s legislatures. Another %s groups and caucuses have a record of their own and a point on the map.</p>'
  '<p><b>The members.</b> %s sitting members are named, in %s countries and territories. They are listed inside each country, not drawn as points, because no source gives a location for most of them.</p>'
- '<p><b>The bodies that check it.</b> %s audit offices, ombudsmen, election commissions, anti-corruption agencies, courts and research offices are on the map.</p>'
+ '<p><b>The bodies that check it.</b> %s audit offices, ombudsmen, rights commissions, election bodies, anti-corruption agencies, courts and research offices are on the map.</p>'
  '<p><b>Above and below.</b> %s assemblies sit above countries. Below the national level the map holds %s state, provincial and regional legislatures and %s local councils. The most are in %s (%s) and %s (%s). In %s countries they are drawn from the law and the full list of municipalities, districts or counties; elsewhere the map has only the councils Wikidata records.</p></div>'
 ) % (num(nch), num(len(cwith)), num(uni), num(bi), num(tot_seats), num(susp), num(officers), num(rep_staff), num(rep_comm), num(n('committee')), num(pgroups), num(BXC['with_groups']), num(n('group')), num(W['members']), num(cur_countries),
      num(watch_n), num(n('intl')), num(n('state')), num(W['local']), C[local_top[0][0]]['n'], num(local_top[0][1]), C[local_top[1][0]]['n'], num(local_top[1][1]), num(W.get('local_iso', 0)))
@@ -141,8 +141,9 @@ ABOUT = (
  '<h3>Where each kind of record comes from</h3>'
  '<table class="cov"><tr><th>What</th><th>Source</th><th>On the map</th></tr>'
  '<tr><td>Houses of national legislatures, with seats, presiding officer, clerk or secretary general, staff, committee and party-group counts, website and address</td><td>IPU Parline</td><td>%s</td></tr>'
- '<tr><td>Committees and caucuses on human rights, gender equality, youth, defence, finance and foreign affairs, with chair</td><td>IPU Parline</td><td rowspan="3">%s</td></tr>'
+ '<tr><td>Committees and caucuses on human rights, gender equality, youth, defence, finance and foreign affairs, with chair</td><td>IPU Parline</td><td rowspan="4">%s</td></tr>'
  '<tr><td>Committees of %s</td><td>Each parliament\'s own open data or website, or its current list on Wikipedia, read again every week. It replaces Wikidata\'s list for the houses it covers</td></tr>'
+ '<tr><td>Who chairs each of those committees</td><td>The committee\'s own page, the parliament\'s open data, or a Wikipedia table of the present term. @@CHN@@ committees have a chair named; for the rest the source names nobody</td></tr>'
  '<tr><td>Other committees</td><td>Wikidata, directly and through the government charts of How To Make A Law</td></tr>'
  '<tr><td>Party groups and caucuses with a point</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Party groups with their seats, in the card of each house</td><td>The fact boxes of legislatures on the English Wikipedia, read every week</td><td>@@BXG@@</td></tr>'
@@ -152,7 +153,7 @@ ABOUT = (
  '<tr><td>Posts inside a legislature, with the holder where one is on record</td><td>Wikidata for the post, OpenSanctions for the holder</td><td>%s</td></tr>'
  '<tr><td>The council and head the law gives every local unit</td><td>Each country\'s constitution or local government act, as read for How To Make A Law</td><td>%s countries</td></tr>'
  '<tr><td>Heads of state and government</td><td>Wikidata, read again each time a country is opened</td><td></td></tr>'
- '<tr><td>Audit offices, ombudsmen, election commissions, anti-corruption agencies, courts, libraries, research, budget and ethics offices</td><td>Wikidata</td><td>%s</td></tr>'
+ '<tr><td>Audit offices, ombudsmen, rights commissions, election bodies, anti-corruption agencies, courts, libraries, research, budget and ethics offices</td><td>Wikidata; the directory of the <a href="https://www.theioi.org/ioi-members" target="_blank" rel="noopener">International Ombudsman Institute</a>, with who holds each office; the members of the <a href="https://ganhri.org/membership/" target="_blank" rel="noopener">Global Alliance of National Human Rights Institutions</a>; the <a href="https://www.idea.int/data-tools/data/electoral-management-design" target="_blank" rel="noopener">Electoral Management Design Database</a> of International IDEA; Wikipedia\'s list of supreme audit institutions</td><td>%s</td></tr>'
  '<tr><td>Assemblies above the country</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata; the constitutions and local government laws of the countries concerned (Constitute Project, Wikipedia and the law links in How To Make A Law)</td><td>%s</td></tr>'
  '<tr><td>Local councils</td><td>Wikidata; the local government laws read for How To Make A Law, with every municipality, district and county Wikidata lists for those countries</td><td>%s</td></tr></table>'
@@ -172,6 +173,7 @@ ABOUT = (
  '<p>A body is drawn at its own recorded location or its seat. Failing that it is drawn at the seat of the body it belongs to, then at the centre of the place it serves, then, for national bodies, at the capital. Its card says which. %s of the %s houses are drawn at a recorded parliament seat and %s at the capital. Bodies at the same point are moved onto a small spiral round it, a few hundred metres to a few kilometres, so that each can be clicked.</p>'
  '<h3>Limits</h3><ul>'
  '<li><b>Committees are read from a full list for %s parliaments and are a sample for the rest.</b> For those parliaments the list comes from the parliament itself or from Wikipedia, and for some of them only one of the two houses has a list that could be read. Elsewhere the committees are whatever Wikidata holds, which can include one that was wound up and never given an end date. The houses themselves report %s standing committees to Parline; this map names %s committees in all, standing or not.</li>'
+ '<li><b>A national audit office, ombudsman or election body is drawn at the capital</b> unless its own location is recorded, and carries the name its list gives it, which may be a translation. Where no separate body runs the elections, the ministry that does is shown.</li>'
  '<li><b>Local councils come in two kinds.</b> Of the %s here, %s are shown because the law of their country gives every such place a council. Their cards name the law and the place; the point marks the place, and the seats, website and members of the council are not known here. The others have a Wikidata record of their own. Countries whose law has not been read yet have few or none. The <a href="how_to_reach_them.html">How To Make A Law</a> map has contact details for many of them.</li>'
  '@@FNOTE@@'
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
@@ -187,7 +189,7 @@ ABOUT = (
      OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
      num(W['local']), num(W.get('local_law', 0)), num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
-ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE).replace('@@BXG@@', '%s in %s legislatures' % (num(pgroups), num(BXC['with_groups'])))
+ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE).replace('@@CHN@@', num(chairs)).replace('@@BXG@@', '%s in %s legislatures' % (num(pgroups), num(BXC['with_groups'])))
 
 DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in sitting(c)]} for iso, c in C.items()},
         'lenses': LENSES, 'local': W['local'], 'members': W['members'], 'officers': officers, 'people': W['people'], 'built': BUILT, 'summary': SUMMARY}
