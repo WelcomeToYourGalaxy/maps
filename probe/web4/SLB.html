@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Committees | National Parliament of Solomon Islands</title>
+    
+    <!-- CSS and JavaScript with cache busting -->
+    <link rel="stylesheet" href="../../css/style.home.index.design2.css?1747761565">
+    <link href="../../css/bootstrap.min.css?1747761565" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../css/font-awesome.min.css?1747761565">
+    <link rel="stylesheet" href="../../css/font/bootstrap-icons.css?1747761565">
+    <link rel="stylesheet" href="../../css/style.footer.design2.css?v=1798683659">
+   
+    
+</head>
+<body>
+    <header>
+        <div class="sticky-banner">
+            <a href="../../"><img src="../../img/banner/BannerXLong.jpg" alt="Banner Image" /></a>
+        </div>
+        <nav>
+	<div class="hamburger" onclick="toggleMenu()">&#9776;</div> <!-- Hamburger icon -->
+	<ul class="menu" id="menuList">
+		<li class="dropdown">
+			<a href="#" onclick="toggleDropdown(event)">ABOUT <span class="arrow">&#9662;</span></a>
+			<ul class="submenu">
+				<li><a href="../../about/parliament/">ABOUT PARLIAMENT</a></li>
+				<li><a href="../../about/standing_orders/">STANDING ORDERS</a></li>
+				<li><a href="../../about/speakersoffice/">SPEAKERS OFFICE</a></li>
+				<li><a href="../../about/corporate/">CORPORATE SERVICES</a></li>
+				<li><a href="../../about/departments/">DEPARTMENTS</a></li>
+				<li><a href="../../about/vacancies/">VACANCIES</a></li>
+				<li><a href="../../about/contact_us/">CONTACT US</a></li>
+			</ul>
+		</li>
+		<li class="dropdown">
+			<a href="#" onclick="toggleDropdown(event)">MEMBERS <span class="arrow">&#9662;</span></a>
+			<ul class="submenu">
+				<li><a href="../../members/themembers/">CURRENT MEMBERS</a></li>
+				<li><a href="../../members/overview/">PAST MEMBERS</a></li>
+			</ul>
+		</li>
+		<li class="dropdown">
+			<a href="#" onclick="toggleDropdown(event)">COMMITTEES <span class="arrow">&#9662;</span></a>
+			<ul class="submenu">
+				<li><a href="../../committees/overview/">COMMITTEES OVERVIEW</a></li>
+				<li><a href="../../committees/chairpersons/">COMMITTEES CHAIRPERSONS</a></li>
+				<li><a href="../../committees/reports/">COMMITTEES Reports</a></li>
+			</ul>
+		</li>
+		<li class="dropdown">
+			<a href="#" onclick="toggleDropdown(event)">PARLIAMENT BUSINESS <span class="arrow">&#9662;</span></a>
+			<ul class="submenu">
+				<li><a href="../../business/overview/">OVERVIEW</a></li>
+				<li><a href="../../business/acts/">ACTS OF PARLIAMENT</a></li>
+				<li><a href="../../business/bills/">BILLS BEFORE PARLIAMENT</a></li>
+				<li><a href="../../business/overview/">BUSINESS PAPERS</a></li>
+				<li><a href="../../business/hansard/">HANSARD</a></li>
+				<li><a href="../../business/overview/">MINUTES</a></li>
+				<li><a href="../../business/overview/">ORDER PAPERS</a></li>
+			</ul>
+		</li>
+		<li class="dropdown">
+			<a href="#" onclick="toggleDropdown(event)">MEDIA <span class="arrow">&#9662;</span></a>
+			<ul class="submenu">
+				<li><a href="../../media/pressrelease/">PRESS RELEASES</a></li>
+				<li><a href="../../media/photogallery/">PHOTO GALLERY</a></li>
+				<li><a href="../../media/videogallery/">VIDEO GALLERY</a></li>
+			</ul>
+		</li>
+		<li>
+		    <!--
+            <a href="../../" style="
+                display: inline-flex; 
+                align-items: center; 
+                padding: 2px 10px; 
+                background-color: light-white; 
+                border-radius: 5px; 
+                text-decoration: none; 
+                color: white;">HOME&nbsp; 
+                <i class="bi bi-house"></i>
+            </a>
+            -->
+            <a href="https://parliament.gov.sb/search/" style="
+                display: inline-flex; 
+                align-items: center; 
+                padding: 2px 10px; 
+                background-color: light-white; 
+                border-radius: 5px; 
+                text-decoration: none; 
+                color: white;">ASSISTANCE&nbsp; 
+                <i class="bi bi-chat-dots"></i>
+            </a>
+        </li>
+	</ul>
+</nav>    </header>
+    
+    
+    
+    <!-- Committee Slide in Left Menu Starts -->
+    <button class="left-menu-btn" onclick="openLeftMenu()"> &gt;</button>
+    <div class="overlay" id="overlay" onclick="closeMenus()"></div>
+    
+    <div class="left-side-menu" id="leftSideMenu">
+        <button class="close-btn" onclick="closeLeftMenu()">X</button>
+        <ul class="menu-items" id="committee-menu">
+            <h4>Committee Menu</h4>
+            <li><a href="../overview/">Overview</a></li>
+            <li><a href="../chairpersons/">Chairpersons</a></li>
+            <li><a href="../reports/">Reports</a></li>
+            <li><a href="../select_committees/" target="_self">Select Committees</a></li>
+            <h4>Select Committees</h4>
+            <li><a href="#blc">Bills and Legislation Committee</a></li>
+            <li><a href="#crc">Constitution Review Committee</a></li>
+            <li><a href="#ehrtc">Education & Human Resources Training Committee</a></li>
+            <li><a href="#ecc">Environmental & Conservation Committee</a></li>
+            <li><a href="#frc">Foreign Relations Committee</a></li> 
+            <li><a href="#hmsc">Health & Medical Services Committee</a></li>
+            <li><a href="#phc">Parliamentary House Committee</a></li>
+            <li><a href="#pnscsc">Police,National Security & Correctional Services Committee</a></li>
+            <li><a href="#pac">Public Accounts Committee</a></li>
+            <li><a href="#pec">Public Expenditure Committee</a></li>
+        </ul>
+    </div>
+    
+    <!--Main content-->
+    <div class="main-content">
+        
+        <div class="container">
+            <!-- Left Menu -->
+            <div class="side-links" id="sideLinks">
+                <h4>Committee Menu</h4>
+                <ul id="committee-menu">
+                    <li><a href="../overview/">Overview</a></li>
+                    <li><a href="../chairpersons/" target="_self">Chairpersons</a></li>
+                    <li><a href="../reports/" target="_self">Reports</a></li>
+                    <li><a href="../select_committees/" target="_self">Select Committees</a></li>
+                </ul>
+                <h4>Select Committees</h4>
+                <ul>
+                    <li><a href="#blc">Bills and Legislation Committee</a></li>
+                    <li><a href="#crc">Constitution Review Committee</a></li>
+                    <li><a href="#ehrtc">Education & Human Resources Training Committee</a></li>
+                    <li><a href="#ecc">Environmental & Conservation Committee</a></li>
+                    <li><a href="#frc">Foreign Relations Committee</a></li> 
+                    <li><a href="#hmsc">Health & Medical Services Committee</a></li>
+                    <li><a href="#phc">Parliamentary House Committee</a></li>
+                    <li><a href="#pnscsc">Police, National Security & Correctional Services Committee</a></li>
+                    <li><a href="#pac">Public Accounts Committee</a></li>
+                    <li><a href="#pec">Public Expenditure Committee</a></li>
+                </ul>
+            </div>
+            
+            <div class="content">
+                <div class="cards-container" id="cardsContainer">
+                    <!-- Bills and Legislation Committee -->
+                    <div class="committee-card" id="blc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">BLC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Bills and Legislation Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>The Parliament refers most bills (proposed law) to the Bills and Legislation Committee. This Committee is responsible for reviewing all the draft legislation before they are introduced into Parliament and makes a written report to each meeting of Parliament containing the observations and recommendations arising from the Committee's deliberations. It also examines subsidiary legislation to ensure that it is compliant with the Act under which it is made. The functions of the Committee are specified under Standing Order 71.</p>
+                            <p>After a bill has been referred to it by Parliament, this committee then calls for public submissions mainly through newspaper advertisements and by contacting organizations and individuals with a known interest in the legislation. People can be asked to give an oral presentation to the committee, in addition to providing written submissions. This makes the legislative process very accessible and can result in significant changes.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Constitution Review Committee -->
+                    <div class="committee-card" id="crc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">CRC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Constitution Review Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>This committee is basically responsible for reviewing the Constitution regularly. Once they have done their review, they usually advise the government on the changes that they see as necessary. They also request written submissions from members of the public, whether it be individuals or groups that have an interest in the proposed changes.</p>
+                            <p>This committee not only reviews the Constitution, but they also deal with the issues arising from the use, abuse or misuse of constitutional powers, rights and responsibilities.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Education & Human Resources Training Committee -->
+                    <div class="committee-card" id="ehrtc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">EHRTC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Education & Human Resources Training Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>This committee is responsible to examines and reports on matters refers to it by Parliament or Government on issues relating to education and human resources development in the Solomon Islands.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Environmental & Conservation Committee -->
+                    <div class="committee-card" id="ecc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">ECC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Environmental & Conservation Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>This Committee examines and monitors environmental issues that are pertinent to Solomon Islands' situation. It ensures the government adopts appropriate measures to sufficiently cater for emerging challenges posed by environmental changes. The Committee is also responsible to examine and monitor the measures taken by the government to implement national and provincial environmental legislation and such other matters relevant to satisfying Solomon Islands' international obligations.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Foreign Relations Committee -->
+                    <div class="committee-card" id="frc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">FRC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Foreign Relations Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>The Foreign Relations Committee handles matters that are to do with the foreign relations of Solomon Islands. Its primary purpose is to make observations and recommendations to Parliament and to the relevant government department(s). First of all, this committee is responsible for recommending the establishment of new diplomatic and consular relations. It also nominates persons to be appointed as Ambassadors and High Commissioners to represent Solomon Islands in any other country or international organization. Standing Order 71B</p>
+                            <p>Another key area of responsibility of the Foreign Relations Committee is to make recommendations to the government concerning the accession to, signing, and ratification of international treaties and conventions. This committee also looks into the receiving of foreign assistance and how it is administered. An example in the Solomon Islands would be RAMSI. Overall, this committee acts as a watchdog on how the government conducts its foreign policy.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Health & Medical Services Committee -->
+                    <div class="committee-card" id="hmsc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">HMSC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Health & Medical Services Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>The functions of the Health and Medical Services Committee are to examine, scrutinize, and make recommendations on matters referred to it by Parliament or Government regarding health and medical services.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Parliamentary House Committee -->
+                    <div class="committee-card" id="phc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">PHC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Parliamentary House Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>This is the committee that looks after the general welfare of both the Members of Parliament and the staff. It deals with issues such as the terms and conditions of service for members, management and administration of facilities and properties of Parliament, and all other matters connected with parliamentary business for its meetings and sittings.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Police, National Security & Correctional Services Committee -->
+                    <div class="committee-card" id="pnscsc">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">PNSCSC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Police, National Security & Correctional Services Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>The Police and National Security Committee is established to enquire into, make observation and recommendations on matters referred to it by Parliament or Government on issues relating to correctional services, police and national security.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Public Accounts Committee -->
+                    <div class="committee-card" id="pac">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">PAC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Public Accounts Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>One of the key responsibilities of the Public Accounts Committee is to examine the public accounts prescribed by Section 38 of the Finance and Audit Act 1978, together with the report of the Auditor General. The PAC can also summon any public officer to give information, provide an explanation, or produce any records or documents requested by the committee.</p>
+                            <p>Another main area of responsibility of the PAC is to consider the Draft Estimates prepared by the Government in support of the Annual Appropriation Bill. The committee can also summon the Accounting Officers and technical staff of Ministries and Departments to provide background information and explanations in relation to the Draft Estimates. Standing Order 69</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Public Expenditure Committee -->
+                    <div class="committee-card" id="pec">
+                        <div class="card-header">
+                            <div class="initials-container">
+                                <h2 class="initials-heading">PEC</h2>
+                            </div>
+                            <div class="card-content">
+                                <h4>Public Expenditure Committee</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>The Public Expenditure Committee is responsible for examining and monitoring government spending to ensure that public funds are utilized effectively, efficiently, and transparently in accordance with approved budgets and financial regulations. This committee reviews expenditure reports, investigates cases of financial mismanagement, and provides recommendations to Parliament for improving financial oversight and accountability. It has the authority to summon government officials, scrutinize financial records, and assess the implementation of government programs to ensure value for money. The committee plays a critical role in safeguarding public funds and maintaining public confidence in government spending practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button id="backToTop" class="back-to-top">Back to Top</button>
+    
+    
+    
+    <!--Footer-->
+    <!-- Footer -->
+<footer>
+    <div class="footer-section">
+        <div class="footer-links">
+            <h4>About</h4>
+            <ul>
+                <li><a href="../../about/parliament/">About Parliament</a></li>
+                <li><a href="../../about/standing_orders/">Standing Orders</a></li>
+                <li><a href="../../about/speakersoffice/">Speaker's Office</a></li>
+                <li><a href="../../about/corporate">Corporate Services</a></li>
+                <li><a href="../../about/departments/">Departments</a></li>
+                <li><a href="../../about/vacancies/">Vacancies</a></li>
+                <li><a href="../../about/contact_us/">Contact Us</a></li>
+                
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Members</h4>
+            <ul>
+                <li><a href="../../members/overview/">Overview</a></li>
+                <li><a href="../../members/themembers/">Members of Parliament</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Committees</h4>
+            <ul>
+                <li><a href="../../committees/overview/">Committees Overview</a></li>
+                <li><a href="../../committees/chairpersons/">Chairpersons</a></li>
+                <li><a href="../../committees/reports/">Reports</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Parliament Business</h4>
+            <ul>
+                <li><a href="../../business/overview/">Overview</a></li>
+                <li><a href="../../business/acts/">Acts</a></li>
+                <li><a href="../../business/bills/">Bills</a></li>
+                <li><a href="../../business/overview/">Business Papers</a></li>
+                <li><a href="../../business/hansard/">Hansard</a></li>
+                <li><a href="../../business/overview/">Minutes</a></li>
+                <li><a href="../../business/overview/">Order Papers</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Media</h4>
+            <ul>
+                <li><a href="../../media/pressrelease/">Press Releases</a></li>
+                <li><a href="../../media/photogallery/">Photo Gallery</a></li>
+                <li><a href="../../media/videogallery/">Video Gallery</a></li>
+            </ul>
+        </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="footer-copyright">© 2026 National Parliament of Solomon Islands</p>
+</footer>    <!-- Bootstrap JS via CDN -->
+    
+</body>
+</html>
