@@ -208,6 +208,16 @@ body.tab-open #shelf{height:var(--h)}
 #rules a{color:var(--rope)}
 #rules .x{position:absolute;right:16px;top:12px;font-size:24px;color:var(--card-dim)}
 
+/* ---------- about box ---------- */
+#about{position:absolute;inset:0;z-index:950;background:rgba(10,5,9,.6);display:none;align-items:center;justify-content:center;padding:18px}
+#about.on{display:flex}
+#about .sheet{background:var(--card);color:var(--card-ink);max-width:540px;width:100%;max-height:88vh;overflow:auto;padding:30px 36px 24px;border-radius:2px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#about h2{font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.2;margin:0 0 14px;padding-right:24px}
+#about p{font-size:16px;line-height:1.6;margin:0 0 13px}
+#about .x{position:absolute;right:16px;top:12px;font-size:24px;color:var(--card-dim)}
+#viewctl #open-about{background:var(--rope);color:var(--linen);padding:0 14px}
+#viewctl #open-about:hover{background:var(--velvet-3)}
+
 @media (max-width:820px){
   :root{--pad:10px}
   #viewctl{max-width:none}
@@ -225,6 +235,9 @@ body.tab-open #shelf{height:var(--h)}
   .bill,.bill.wide{width:86vw}
   #viewctl{top:auto;left:var(--pad);bottom:calc(47px + var(--pad) + 8px);flex-direction:row}
   #viewctl .grp.col{display:none}
+  #viewctl .stack{gap:14px}
+  #about .sheet{padding:26px 22px 16px}
+  #about p{font-size:15px;line-height:1.5}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -239,6 +252,7 @@ body.tab-open #shelf{height:var(--h)}
     <div class="grp"><button id="v-flat" aria-pressed="false">Flat</button><button id="v-globe" aria-pressed="true">Globe</button></div>
     <div class="grp"><button id="z-world" title="Zoom out to the whole world">Whole world</button></div>
   </div>
+  <div class="grp"><button id="open-about" aria-haspopup="dialog">About</button></div>
 </div>
 
 <section id="plaque">
@@ -285,6 +299,14 @@ body.tab-open #shelf{height:var(--h)}
   <div id="shelf"></div>
 </section>
 <div id="ctip" class="tip"></div>
+
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="about-h">
+  <div class="sheet"><button class="x" id="about-x" aria-label="Close">×</button>
+    <h2 id="about-h">About this map</h2>
+    <p>Running for office costs money, and a good deal of it is raised over meals. A lobbyist books the private room of a steakhouse near the legislature, the guests pay for their seats, and the politician works the tables between votes. Paying a lawmaker for a vote is a crime. Paying for breakfast beside one is legal, and people who do it often end up on first-name terms with the lawmaker and with the staff who answer the phone.</p>
+    <p>This map shows where that social life happens: the restaurants, hotels and private homes that host the fundraisers, and the clubs, party offices and parliaments around them. Democrats and Republicans who attack each other on television book many of the same rooms in Washington. Both have raised money in a townhouse near the Capitol that carries the name of UPS, the delivery company. After years of these breakfasts and receptions, politicians, lobbyists and donors know each other well, and a company worried about a bill can bring it up over lunch. A nurse or a farm worker worried about the same bill has to write to the office and wait for a reply.</p>
+  </div>
+</div>
 
 <div id="rules" role="dialog" aria-modal="true" aria-label="Sources and method">
   <div class="sheet"><button class="x" id="rules-x" aria-label="Close">×</button><div id="rules-body"></div></div>
@@ -730,7 +752,12 @@ document.getElementById('open-rules2').onclick=e=>{e.preventDefault();rules.clas
 document.getElementById('tally').innerHTML=[[fmt(S.n),'fundraiser invitations, 2005–13'],[fmt(S.fecN),'event and catering payments, 2023–24'],[fmt(S.ca.n+S.bcN),'registered fundraising events, Canada'],[fmt(D.osm.length),'party and politicians\u2019 offices'],[fmt(D.club.length+D.hq.length),'clubs and party headquarters'],[fmt(S.wdn.confe),'party congresses and conventions']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 document.getElementById('rules-x').onclick=()=>rules.classList.remove('on');
 rules.onclick=e=>{if(e.target===rules)rules.classList.remove('on')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){rules.classList.remove('on');closeCard()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(about.classList.contains('on')){showAbout(false);return}rules.classList.remove('on');closeCard()}});
+const about=document.getElementById('about');
+function showAbout(on){about.classList.toggle('on',on);document.getElementById(on?'about-x':'open-about').focus({preventScroll:true})}
+document.getElementById('open-about').onclick=()=>showAbout(true);
+document.getElementById('about-x').onclick=()=>showAbout(false);
+about.onclick=e=>{if(e.target===about)showAbout(false)};
 const plq=document.getElementById('plaque');document.getElementById('plq-toggle').onclick=()=>plq.classList.toggle('min');
 if(matchMedia('(max-width:820px)').matches){plq.classList.add('min')}else{setTimeout(()=>setTab(true),900)}
 setMode('globe',true);
