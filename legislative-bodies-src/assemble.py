@@ -443,6 +443,41 @@ if os.path.exists(RAW + '/first_level.json'):
     for t in FIRST.values(): ft.update(t)
     print('first-level assemblies:', dict(ft), 'in', len(FIRST), 'countries')
 
+# ---------------- the council of every municipality, district or county whose law gives it one ----------------
+# tools/local_units.py reads the units; a unit whose council has its own item is already in LOCAL. Kept as columns, a file of their own.
+LAWC = {'l': [], 'u': []}
+LAWBY = collections.Counter()
+if os.path.exists(RAW + '/local_units.json'):
+    legs = {l[6] for l in LOCAL} | {e['q'] for e in E if e.get('q')}
+    taken = set()
+    core = lambda n: re.sub(r'^(municipality|city|town|county|district) of | (municipality|city|town|county|district|regency|raion|hromada|urban hromada)$', '', norm(n))
+    ends = collections.defaultdict(list)
+    for l in LOCAL: ends[l[1]].append((core(l[4]) if l[4] else '', norm(l[0]), l))
+    KNOWN = {i: collections.defaultdict(list) for i in ends}
+    for i, v in ends.items():
+        for j, n, l in v:
+            if j: KNOWN[i][j].append(l)
+            else:
+                m = re.search(r'(?:council|assembly|board|chamber|corporation|rada|commission) of (?:the )?(.+)$', n) or re.match(r'(.+?) (?:city |town |county |district |borough |municipal |regency |village )*(?:council|assembly|board|corporation|commission|regional house)', n)
+                if m: KNOWN[i][core(m[1])].append(l)
+    UN = J(RAW + '/local_units.json')
+    for iso, c in LOCALLAW.items():
+        if iso not in C: continue
+        for lv in c['levels']:
+            d = UN.get(iso + ' ' + lv['unit'])
+            if not d or not lv.get('c'): continue
+            cols = [[], [], [], []]
+            for q, n, la, ln, lg in d['units']:
+                if q in taken or la is None or any(x in legs for x in lg): continue
+                if any(abs(l[2] - la) < .25 and abs(l[3] - ln) < .4 for l in KNOWN.get(iso, {}).get(core(n), [])): continue
+                taken.add(q)
+                for col, v in zip(cols, (n, round(la * 1000), round(ln * 1000), q)): col.append(v)
+            if not cols[0]: continue
+            w = (lv.get('law') or [{}])[0]; LAWBY[iso] += len(cols[0])
+            LAWC['l'].append([iso, re.sub(r' \(.*', '', lv['c']['en']), lv['c'].get('loc', ''), lv['unit'], w.get('l', ''), w.get('u', '')])
+            LAWC['u'].append([cols[0], cols[1], cols[2], [b - a for a, b in zip([0] + cols[3], cols[3])]])
+    print('councils from the law:', sum(LAWBY.values()), 'in', len(LAWBY), 'countries; Wikidata councils:', len(LOCAL))
+
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
 # reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.
 for e in E:
@@ -513,7 +548,7 @@ for iso in sorted(C):
     top = {'hos': sorted(c.get('hos', [])), 'hog': sorted(c.get('hog', [])), 'hosoff': sorted(c.get('hosoff', []))[:1], 'hogoff': sorted(c.get('hogoff', []))[:1]}
     for t, k in (('hosoff', 'hos'), ('hogoff', 'hog')):
         for n in top[k]: people.append([n, iso, (top[t][0] if top[t] else ('Head of state' if k == 'hos' else 'Head of government'))])
-    nloc = sum(1 for l in LOCAL if l[1] == iso)
+    nloc = sum(1 for l in LOCAL if l[1] == iso) + LAWBY[iso]
     shard = {'iso': iso, 'n': c['n'], 'top': top, 'chambers': CH.get(iso, []), 'officers': [[k, v] for k, v in off.items() if v], 'members': mem, 'parties': parties,
              'local': nloc, 'posts': sorted(POSTS.get(iso, []), key=lambda p: (p[1], p[0])), 'locallaw': (LOCALLAW.get(iso) or {}).get('levels', [])}
     json.dump(shard, open(os.path.join(OUTDIR, iso + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -539,14 +574,15 @@ placed = [e for e in E if e['ll']]
 unplaced = [e for e in E if not e['ll']]
 kc = collections.Counter(e['k'] for e in E)
 world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
-         'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL), 'members': allmembers, 'weekly': weekly, 'people': len(people),
+         'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL) + sum(LAWBY.values()), 'local_law': sum(LAWBY.values()), 'local_iso': len(LAWBY), 'members': allmembers, 'weekly': weekly, 'people': len(people),
          'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),
          'first': FIRST,
          'official': OFFICIAL, 'replaced': replaced, 'posts': sum(len(v) for v in POSTS.values()), 'posts_held': sum(1 for v in POSTS.values() for p in v if p[2]), 'locallaw': len(LOCALLAW),
          'left_out': {'nolevel': len(nolevel), 'nocountry': dict(collections.Counter(e['k'] for e in nocountry)), 'dup_national': len(dup_nat)},
-         'local_by': dict(collections.Counter(l[1] for l in LOCAL).most_common())}
+         'local_by': dict((collections.Counter(l[1] for l in LOCAL) + LAWBY).most_common())}
 json.dump(world, open(os.path.join(HERE, 'data', 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(LOCAL, open(os.path.join(OUTDIR, 'councils.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(LAWC, open(os.path.join(OUTDIR, 'councils_law.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 people.sort(key=lambda p: (norm(p[0]), p[1]))
 json.dump(people, open(os.path.join(OUTDIR, 'people.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('bodies', len(E), dict(kc)); print('placed', len(placed), 'unplaced', len(unplaced), 'local councils', len(LOCAL), 'members', allmembers, 'people index', len(people), 'countries', stats['countries'])
