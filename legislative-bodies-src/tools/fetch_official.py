@@ -21,7 +21,7 @@ def get(url, accept=None, tries=3):
     for k in range(tries):
         try: return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60).read()
         except Exception as e:
-            err = e; time.sleep(2 + 3 * k)
+            err = e; time.sleep(min(60, int(e.headers.get('Retry-After') or 20)) if getattr(e, 'code', 0) == 429 else 2 + 3 * k)
     raise err
 J = lambda url: json.loads(get(url))
 
