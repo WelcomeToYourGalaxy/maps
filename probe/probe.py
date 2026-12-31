@@ -22,15 +22,27 @@ def one(n,u,pdf=False):
         print(n,len(D[n]),flush=True)
     except Exception as e: print(n,str(e)[:150],flush=True)
     time.sleep(2)
-W='https://%s.wikipedia.org/w/index.php?title=%s&action=raw'
-for l,t in [('en','Australian_House_of_Representatives_committees'),('en','Australian_Senate_committees'),('en','52nd_National_Assembly_of_Bulgaria'),('es','Comisiones_de_las_Cortes_Generales'),('en','List_of_committees_of_the_Parliament_of_India'),('en','New_Zealand_House_of_Representatives_committees'),('en','List_of_Philippine_House_of_Representatives_committees'),('en','List_of_Philippine_Senate_committees'),('ru','Комитеты_Государственной_думы_IX_созыва'),('en','Parliamentary_committees_of_Thailand'),('es','Comisiones_de_la_Asamblea_Nacional_de_Venezuela')]: one('wp_'+t,W%(l,up.quote(t)))
-one('arg','https://www.hcdn.gob.ar/comisiones/permanentes/cpyhacienda/integrantes.html'); one('arg0','https://www.hcdn.gob.ar/comisiones/permanentes/cpyhacienda')
-one('irl','https://www.oireachtas.ie/en/committees/34/justice-home-affairs-and-migration/membership/')
-one('can','https://www.ourcommons.ca/Committees/en/FINA/Members'); one('can0','https://www.ourcommons.ca/Committees/en/FINA')
-one('isl','https://www.althingi.is/altext/xml/nefndir/nefndarmenn/?lthing=157'); one('isl0','https://www.althingi.is/altext/xml/nefndir/')
-one('isr','https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_PersonToPosition?$format=json&$filter=IsCurrent%20eq%20true%20and%20PositionID%20eq%2041&$top=100&$expand=KNS_Person'); one('isr2','https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_PersonToPosition?$format=json&$orderby=PersonToPositionID%20desc&$top=100')
-one('chl','https://opendata.camara.cl/camaradiputados/WServices/WSComision.asmx/retornarComision?prmComisionId=4900')
-one('nor','https://data.stortinget.no/eksport/komiteer?format=json'); one('nor2','https://www.stortinget.no/no/Representanter-og-komiteer/Komiteene/Finanskomiteen/')
-one('hrv','https://www.sabor.hr/hr/radna-tijela/odbori-i-povjerenstva'); one('gbr_sct','https://data.parliament.scot/api/personcommitteeroles'); one('gbr_sct2','https://data.parliament.scot/api/committeeroles'); one('gbr_sct3','https://data.parliament.scot/api/committees')
-one('bih','https://www.parlament.ba/committee/read/24?lang=en'); one('ltu','https://apps.lrs.lt/sip/p2b.ad_seimo_komitetai')
-gzip.open('probe/chairs2.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+def wp(l,t):
+    try:
+        q={'action':'query','prop':'revisions','rvprop':'content','rvslots':'main','titles':t,'redirects':1,'format':'json','formatversion':2}
+        x=json.loads(raw('https://%s.wikipedia.org/w/api.php?%s'%(l,up.urlencode(q))))['query']['pages'][0]
+        D['wp|%s|%s'%(l,t)]=x['revisions'][0]['slots']['main']['content']; print(t,len(D['wp|%s|%s'%(l,t)]),flush=True)
+    except Exception as e: print(t,str(e)[:120],flush=True)
+    time.sleep(2)
+for l,t in [('en','Australian House of Representatives committees'),('en','Australian Senate committees'),('en','52nd National Assembly of Bulgaria'),('es','Comisiones de las Cortes Generales'),('en','List of committees of the Parliament of India'),('en','New Zealand House of Representatives committees'),('en','List of Philippine House of Representatives committees'),('en','List of Philippine Senate committees'),('ru','Комитеты Государственной думы IX созыва'),('ru','Комитеты Государственной думы VIII созыва'),('en','Parliamentary committees of Thailand'),('es','Comisiones de la Asamblea Nacional de Venezuela'),('en','Supreme audit institution'),('en','Election commission'),('en','Ombudsman'),('en','Ombudsmen by country'),('en','International Ombudsman Institute'),('en','International Organization of Supreme Audit Institutions'),('en','Association of World Election Bodies'),('en','African Organisation of Supreme Audit Institutions'),('fr','Commission électorale'),('fr','Médiateur (institution)'),('fr','Cour des comptes'),('es','Defensor del Pueblo'),('es','Entidad fiscalizadora superior')]: wp(l,t)
+OI=json.load(gzip.open('probe/offices.json.gz','rt'))['idea']
+ids=sorted(set(re.findall(r'country\?country=(\d+)[^"]*"[^>]*>\s*([^<]+)',OI)),key=lambda x:x[1])
+base='https://www.idea.int/data-tools/data/country?country=%s&database_theme=308'
+if ok(base%ids[0][0]):
+    bad=0
+    for i,(c,n) in enumerate(ids):
+        try: h=raw(base%c).decode('utf8','replace')
+        except Exception as e:
+            print(n,str(e)[:80],flush=True); bad+=1
+            if bad>5: break
+            continue
+        t=re.sub(r'(?s)<(script|style|header|nav|footer).*?</\1>','',h); D['idea|%s|%s'%(c,n.strip())]=re.sub(r'\s*\n\s*','\n',re.sub(r'<[^>]+>','\n',t))
+        if i==2 and not any('ommission' in v or 'inistry' in v for k,v in D.items() if k.startswith('idea|')): print('no names there'); break
+        time.sleep(3)
+else: print('idea: robots say no')
+print(len(D)); gzip.open('probe/offices2.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
