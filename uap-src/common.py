@@ -19,7 +19,7 @@ NAMED = ["Named in this slide"]
 WP = "https://en.wikipedia.org/wiki/"
 SKY = "https://ised-isde.canada.ca/site/science/en/office-chief-science-advisor/sky-canada-project/management-public-reporting-unidentified-aerial-phenomena-canada"
 CTV_SKY = "https://www.ctvnews.ca/canada/article/canadas-top-scientist-releases-new-ufo-report-heres-what-you-need-to-know/"
-NUFORC_GH = "https://github.com/planetsig/ufo-reports"; WP_NUFORC = WP + "National_UFO_Reporting_Center"; WP_MUFON = WP + "Mutual_UFO_Network"
+UFOSINT = "https://ufosint.com/"; WP_NUFORC = WP + "National_UFO_Reporting_Center"; WP_MUFON = WP + "Mutual_UFO_Network"
 WP_IDENT = WP + "Identification_studies_of_UFOs"; WP_UFO = WP + "Unidentified_flying_object"; WP_BB = WP + "Project_Blue_Book"; WP_ROB = WP + "Robertson_Panel"
 WP_I22 = WP + "Institute_22"; WP_GEIPAN = WP + "GEIPAN"; CNES = "https://cnes.fr/en/projects/geipan"; WP_CONDIGN = WP + "Project_Condign"
 UK_BLOG = "https://blog.nationalarchives.gov.uk/guest-blog-ufo-desk-closed/"; UK_SKY = "https://uk.news.yahoo.com/ufo-desk-why-mod-shut-real-life-x-022221740.html"

@@ -11,7 +11,7 @@ ABOUT = """
 
 <h3>One Story in %(parts)s Parts</h3>
 
-<p>The story has %(chapters)s chapters and %(slides)s slides. Part 1 covers how common sightings are, the %(rep_total)s public reports held by one volunteer centre, the share that official programmes could not explain, the %(office_active)s countries with an office today and the size of those offices. Part 2 goes back to the seven programmes that closed and follows the American restart from 2007 to 2022. Part 3 is about secrecy, from classified recordings and late reports to the 2023 disclosure act and the files released in 2026. Part 4 covers false stories, both those planted by the armed forces and those sold by promoters, and why most witnesses stay silent. Part 5 follows the money and the conflicts of interest. Part 6 puts the system in one view and shows the bodies with the most influence over it.</p>
+<p>The story has %(chapters)s chapters and %(slides)s slides. Part 1 covers how common sightings are, a public database of %(uf_n)s sighting reports, the share that official programmes could not explain, the %(office_active)s countries with an office today, where reports come from, and the size of the offices. Part 2 goes back to the seven programmes that closed and follows the American restart from 2007 to 2022. Part 3 is about secrecy, from classified recordings and late reports to the 2023 disclosure act and the files released in 2026. Part 4 covers false stories, both those planted by the armed forces and those sold by promoters, and why most witnesses stay silent. Part 5 follows the money and the conflicts of interest. Part 6 puts the system in one view and shows the bodies with the most influence over it.</p>
 
 <h3>How to Move Through It</h3>
 
@@ -21,7 +21,9 @@ ABOUT = """
 
 <p><b>The directory</b> has %(orgs)s bodies, each a ringed circle in its home city: government offices, closed programmes, defence and intelligence bodies, legislatures and advisers, science and aviation bodies, civilian report centres, companies and advocacy groups. Being on the map says only that a body is part of the subject or of the record about it.</p>
 
-<p><b>The circles</b> are %(rep_total)s sightings reported by the public to the National UFO Reporting Center up to May 2014, grouped into %(rep_places)s places and sized by the number of reports. They are what people said they saw and have not been verified for this map.</p>
+<p><b>The circles</b> are %(uf_map)s sighting reports from UFOSINT, a public database that merges several catalogues. Wide views add up the reports in each small square. Zoom in to separate them, then click a circle to read its reports. They are what people said they saw and have not been verified for this map.</p>
+
+<p><b>Accounts from before 1900</b> are a separate set of %(pre_n)s historical entries, from about 8000 BCE to 1897. The set is off when the map opens and can be ticked in the On the map box. Each entry gives a possible ordinary explanation and a rating of its source.</p>
 
 <p><b>The shaded countries</b> show where a government office exists, where one was closed, and who runs or ran the work.</p>
 
@@ -49,7 +51,7 @@ METHOD = """
 
 <p><b>The Wall Street Journal article of June 2025</b> on stories planted by the armed forces could not be opened. The slides rest on summaries of it by Semafor, Futurism and Fox television stations. The findings they describe had not been published by the Pentagon office, so this part of the story is press reporting about an unpublished official finding.</p>
 
-<p><b>Facts cited to Wikipedia articles</b>, which in turn cite the original documents: Project Blue Book and its counts and regulations; the Robertson Panel; the 2007 programme and its funding; the Pentagon office's history and directors; the 2023 records law; the Navy videos; the Roswell reports of 1994 and 1997; the U-2 figure, which Wikipedia attributes to the Central Intelligence Agency's history of the aircraft; Institute 22; Project Condign; the events of February 2023; the drone figures for 2024; Jaime Maussan and the Nazca figures; Luis Elizondo; To The Stars; Skinwalker Ranch; David Grusch's claims; the National UFO Reporting Center; the Mutual UFO Network; and the address to the United Nations in 1978, which the article on Eric Gairy marks as needing a citation.</p>
+<p><b>Facts cited to Wikipedia articles</b>, which in turn cite the original documents: Project Blue Book and its counts and regulations; the Robertson Panel; the 2007 programme and its funding; the Pentagon office's history and directors; the 2023 records law; the Navy videos; the Roswell reports of 1994 and 1997; the U-2 figure, which Wikipedia attributes to the Central Intelligence Agency's history of the aircraft; Institute 22; Project Condign; the events of February 2023; the drone figures for 2024; Jaime Maussan and the Nazca figures; Luis Elizondo; To The Stars; Skinwalker Ranch; David Grusch's claims; the cost and size of the National UFO Reporting Center; the Mutual UFO Network; and the address to the United Nations in 1978, which the article on Eric Gairy marks as needing a citation.</p>
 
 <p><b>Statements from general knowledge</b>, with no separate link: that the United Nations has 193 member states, and agencies for aviation, shipping and weather; the populations of Canada and France; that the General Assembly's decision of December 1978 invited states to coordinate research; that the 2023 bill was modelled on the law that opened the Kennedy assassination records; that the Navy videos were filmed off California and off the Atlantic coast; and that most advanced military work in the United States is done by private contractors.</p>
 
@@ -66,9 +68,17 @@ METHOD = """
 
 <h2>The Circles</h2>
 
-<p>The circles come from a public copy of the National UFO Reporting Center's report list, with coordinates added by its compiler, published on GitHub (planetsig/ufo-reports) and covering reports posted up to May 2014. All %(rep_total)s rows with coordinates are used; one row without usable coordinates was left out. Rows were grouped by coordinates rounded to two decimal places, giving %(rep_places)s places, and each place carries the name given in the first report from it. The yearly counts quoted in the story (259 for 1990, 7,357 for 2012, 7,037 for 2013) are counts of the sighting dates in this file.</p>
+<p>The circles are the public database of UFOSINT, release 0.17, which merges four compilations: UFOCAT (320,412 entries), UPDB (296,956), UFO-search (54,751) and Capella (30,453). Those in turn carry reports from the National UFO Reporting Center, the Mutual UFO Network, Project Blue Book, other civilian groups, and files released by the British, Canadian and Brazilian governments. The database has %(uf_n)s entries dated from the year 19 to 2023, and %(uf_map)s have a position. The other 208,727 are counted in the total and cannot be drawn. About 200,000 of the mapped entries were placed by UFOSINT from the name of the town, so they mark the town and not the spot. No entry was left out, except that the names of witnesses are not carried.</p>
 
-<p>The reports are the public's own accounts and were not verified for this map. The centre works in English, so the list says little about most of the world. A circle shows only that people in a place sent reports.</p>
+<p><b>Repeats.</b> The same report can be listed by several compilations, and UFOSINT does not merge them. Reports from the National UFO Reporting Center, for example, appear under both UFOCAT and UPDB. The story therefore also gives a second count that allows one report for each day and each square of a tenth of a degree. That leaves about 323,000. It removes most repeats, and also some genuine separate reports from large cities on the same day. About 23,000 mapped entries without a full date are outside this count.</p>
+
+<p><b>Countries.</b> UFOSINT leaves the country blank for about half of its entries, so each mapped entry was given a country here from its coordinates. About 7,300 fall at sea or outside the outlines used and are in no country's total. The share of entries from government files counts those labelled as Blue Book or as released British, Canadian or Brazilian files, 23,895 in all. Entries from UFOCAT often carry no such label, so the true share may be higher.</p>
+
+<p>The reports are unverified, and the catalogues cover the English-speaking world far better than the rest. A circle shows only that a report exists.</p>
+
+<h2>Accounts From Before 1900</h2>
+
+<p>These %(pre_n)s entries were compiled from chronicles, newspapers and later retellings. Many are religious or legendary texts read afterwards as sightings. Each one has a possible ordinary explanation, a rating of how likely that explanation is, and a rating of how well the account is documented. The ratings are judgements. The story does not rely on these entries.</p>
 
 <h2>The Directory and the Bodies With the Most Weight</h2>
 
@@ -79,7 +89,7 @@ METHOD = """
 <h2>What Is Covered and What Is Missing</h2>
 
 <table>
-<tr><td><b>Reports and counts</b><div class="mute">One Canadian survey, one volunteer centre's list, and the official counts of the United States, France, Uruguay and the Soviet Union. Missing: counts for China, Chile, Argentina and Peru; the Mutual UFO Network's database, which is not public; any list of reports from Africa, the Middle East or most of Asia.</div></td></tr>
+<tr><td><b>Reports and counts</b><div class="mute">One Canadian survey, one merged database of reports, and the official counts of the United States, France, Uruguay and the Soviet Union. Missing: counts for China, Chile, Argentina and Peru; the Mutual UFO Network's full database, which is not public; sightings after 2023; systematic collection of reports in Africa, the Middle East and most of Asia.</div></td></tr>
 <tr><td><b>Offices</b><div class="mute">%(office_n)s countries. Missing: a full survey of every government; the present state of Peru's office; file releases by Spain, Denmark, Ireland, New Zealand and others, which are widely reported and were not checked here.</div></td></tr>
 <tr><td><b>Secrecy and law</b><div class="mute">United States law and practice, and one British study. Missing: the secrecy rules of other countries, and the contents of the 2026 file releases, which are described here from press reports.</div></td></tr>
 <tr><td><b>False stories</b><div class="mute">Cases from the United States armed forces and from promoters in Mexico and the United States. Missing: Soviet and other state uses of the subject as cover; a count of how many well-known cases have been traced to secret aircraft.</div></td></tr>

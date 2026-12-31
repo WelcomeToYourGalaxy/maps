@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Builds uap.html (Nothing to See Here) on the shared story-map engine, taken from intellectual_property.html.
-Run:  python3 prep.py   (only if data/nuforc_raw.csv changes)
-      python3 build.py [out.html]"""
+Run:  python3 build.py [out.html]      (prep.py remakes data/ufosint_counts.json when UFOSINT publishes a new release)"""
 import json, re, sys, os, base64, math
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; DATA = HERE + "data/"
 sys.path.insert(0, HERE)
@@ -18,12 +17,14 @@ CTY = {n: {"iso": v["iso"], "r": v["r"], "flows": [], "players": [], "ex": []} f
 ISO2NAME = {v["iso"]: n for n, v in CTY.items()}
 REG = old["regions"]; CEN = old["cen"]
 
-# ---------------------------------------------------------------- the public reports
-REP = json.load(open(DATA + "reports.json"))
-mx = max(p[3] for p in REP["pts"])
-PTS = [[p[0], p[1], p[2], p[3]] for p in REP["pts"]]
-assert REP["total"] == 80331 and REP["places"] == 19462 and REP["years"]["1990"] == 259 and REP["years"]["2012"] == 7357 and REP["years"]["2013"] == 7037
-assert round(REP["years"]["2012"] / REP["years"]["1990"]) == 28
+# ---------------------------------------------------------------- the sighting reports (UFOSINT; the circles are tiles in the culprits-tiles-more repo)
+UF = json.load(open(DATA + "ufosint_counts.json")); PRE = json.load(open(DATA + "pre1900.json"))
+RAW = UF["raw"]; ACTIVE = ["USA", "FRA", "CHL", "URY", "ARG", "PER", "CHN"]
+assert UF["entries"] == 702572 and UF["mapped"] == 493845 and round(UF["placedays"], -3) == 323000 and sum(UF["government_files"].values()) == 23895
+assert sorted(RAW, key=lambda k: -RAW[k])[:4] == ["USA", "CAN", "GBR", "FRA"] and len(PRE) == 106
+UF_ABROAD = 1 - sum(RAW[i] for i in ACTIVE if i != "USA") / sum(v for k, v in RAW.items() if k != "USA"); assert round(UF_ABROAD * 100) == 86
+UF_NOOFF = sum(1 for k, v in RAW.items() if v >= 100 and k not in ACTIVE); assert UF_NOOFF == 58
+assert UF["placedays_by_year"]["2012"] == 14644 and UF["placedays_by_year"]["1990"] == 1488
 
 # ---------------------------------------------------------------- country series (compiled from the sources named in Method)
 OFFICE = {  # iso: [category, short note]
@@ -45,13 +46,15 @@ SER = {
             "cats": ["Office studying reports today", "Reports accepted, no office publishing findings", "Programme closed", "No official body, by an official account"],
             "none": "Not found in the sources used", "src": S.SKY, "srcname": "compiled from the Sky Canada Project report (2025) and the other sources listed in Method",
             "v": {i: [v[0], ""] for i, v in OFFICE.items()}, "tip": {i: v[1] for i, v in OFFICE.items()}},
+ "reps": {"label": "Entries in the UFOSINT database placed in the country", "unit": "", "fmt": "num", "noyr": True, "breaks": [100, 1000, 10000, 100000], "none": "No entry placed here", "src": S.UFOSINT, "srcname": "UFOSINT public database, release 0.17, placed by coordinates",
+           "v": {i: [v, ""] for i, v in RAW.items() if i in ISO2NAME}, "tip": {i: format(UF["placedays_by_country"].get(i, 0), ",") + " separate places and days" for i in RAW if i in ISO2NAME}},
  "runby": {"label": "Who runs, or ran, the official work", "cat": True, "noyr": True, "cb": [0, 3, 2],
            "cats": ["Armed forces or defence ministry", "Civilian science or space agency", "Aviation authority and defence force together"],
            "none": "No official body found in the sources used", "src": S.SKY, "srcname": "compiled from the Sky Canada Project report (2025) and the other sources listed in Method",
            "v": {i: [v, ""] for i, v in RUNBY.items()}, "tip": {i: OFFICE[i][1] for i in RUNBY}},
 }
 cnt = lambda d, f: sum(1 for v in d.values() if f(v))
-N = dict(rep_total=format(REP["total"], ","), rep_places=format(REP["places"], ","),
+N = dict(uf_n=format(UF["entries"], ","), uf_map=format(UF["mapped"], ","), uf_can=format(RAW["CAN"], ","), uf_gbr=format(RAW["GBR"], ","), uf_c=len(RAW), uf_nooff=UF_NOOFF, pre_n=len(PRE),
          office_n=len(OFFICE), office_active=cnt(OFFICE, lambda v: v[0] == 0), office_part=cnt(OFFICE, lambda v: v[0] == 1), office_closed=cnt(OFFICE, lambda v: v[0] == 2),
          run_n=len(RUNBY), run_mil=cnt(RUNBY, lambda v: v == 0), run_civ=cnt(RUNBY, lambda v: v == 1))
 assert (N["office_active"], N["office_part"], N["office_closed"], N["run_mil"], N["run_civ"], N["run_n"]) == (7, 3, 6, 13, 2, 16), N
@@ -153,7 +156,7 @@ PARTS = [
 ]
 assert max(x["part"] for x in FLOWS) == len(PARTS) - 1
 DATA_OUT = {"meta": {"built": "2026-12-31", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAY, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
-            "series": SER, "pts": PTS, "ptk": [], "pow": {"total": REP["total"], "file": ""}, "essays": [], "dg": DG}
+            "series": SER, "pts": [], "ptk": [], "pow": {"total": UF["mapped"], "file": "x"}, "pre": PRE, "essays": [], "dg": DG}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 words = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", words, "story words")
@@ -186,30 +189,91 @@ sub("const D = window.IP_DATA;", "const D = window.UAP_DATA;")
 a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_IMG = "data:image/webp;base64,'); b = h.index('"', a)
 h = h[:a] + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + h[b:]
 sub("/* The Right to Exclude: how intellectual property works, who writes the rules, who collects and who is kept out.", "/* Nothing to See Here: the offices, laws, contractors and stories built around unidentified objects.")
-# the dot layer becomes the public sighting reports, one circle per place, sized by its number of reports
-sub("""properties: { n: p[2], r: D.ptk[p[3]], d: p[4] } })) }, attribution: 'Intellectual property bodies: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0)' });""",
-    """properties: { n: p[2], c: p[3] } })) }, attribution: 'Public sighting reports: <a href="https://nuforc.org/" target="_blank" rel="noopener">National UFO Reporting Center</a>, geocoded copy to 2014' });""")
-sub("""paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.3, 4, 2.0, 7, 2.8, 9, 3.6, 13, 5.5],
-                 "circle-color": P.sch[0],
-                 "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.4, 4, 0.5, 7, 0.7, 10, 0.9], "circle-pitch-alignment": "map" } });""",
-    """paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["+", 1.1, ["*", 0.22, ["sqrt", ["get", "c"]]]], 4, ["+", 1.6, ["*", 0.42, ["sqrt", ["get", "c"]]]], 7, ["+", 2.4, ["*", 0.85, ["sqrt", ["get", "c"]]]], 10, ["+", 3.6, ["*", 1.4, ["sqrt", ["get", "c"]]]]],
-                 "circle-color": P.sch[1],
-                 "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.55, 4, 0.62, 7, 0.7, 10, 0.8], "circle-pitch-alignment": "map" } });""")
-sub("""if (map.getLayer("schools")) map.setPaintProperty("schools", "circle-color", P.sch[0]);""", """if (map.getLayer("schools")) map.setPaintProperty("schools", "circle-color", P.sch[1]);""")
+# the dot layer becomes the sighting reports: UFOSINT's entries as vector tiles, summed by square and year in the wide views and single spots from zoom 6
+i = h.index("      map.addSource(\"schools\", {"); j = h.index("    } catch (e) { console.warn(\"schools layer unavailable\"", i)
+h = h[:i] + """      UFO.forEach(([id, file, z0, z1]) => {
+        map.addSource(id, { type: "vector", url: "pmtiles://" + UFO_AT + "tiles/" + file + ".pmtiles", attribution: 'Sightings: <a href="https://ufosint.com/" target="_blank" rel="noopener">UFOSINT</a>, from UFOCAT, UPDB, UFO-search and Capella' });
+        addL({ id: id, type: "circle", source: id, "source-layer": "ufo_sightings", minzoom: z0, maxzoom: z1,
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, ["+", 0.7, ["*", 0.5, ["log10", UFN]]], 3, ["+", 1.0, ["*", 0.8, ["log10", UFN]]], 6, ["+", 1.6, ["*", 1.2, ["log10", UFN]]], 10, ["+", 2.8, ["*", 1.8, ["log10", UFN]]]],
+                   "circle-color": P.sch[1], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.5, 4, 0.55, 7, 0.7, 10, 0.8], "circle-pitch-alignment": "map" } });
+      });
+""" + h[j:]
+sub("""  if (map.getLayer("schools")) map.setPaintProperty("schools", "circle-color", P.sch[0]);""", """  UFO.forEach(([id]) => { if (map.getLayer(id)) map.setPaintProperty(id, "circle-color", P.sch[1]); });
+  if (map.getLayer("pre")) { map.setPaintProperty("pre", "circle-color", P.sch[2]); map.setPaintProperty("pre", "circle-stroke-color", P.halo); }""")
+sub("""function vis(id, on) { if""", """const UFO = [["schools", "ufo_sightings", 0, 2], ["schools2", "ufo_sightings_z2", 2, 4], ["schools4", "ufo_sightings_z4", 4, 6], ["schools6", "ufo_sightings_z6", 6, 24]];
+const UFO_AT = "https://welcometoyourgalaxy.github.io/culprits-tiles-more/", UFN = ["coalesce", ["get", "n"], 1], PRE = D.pre || [];
+const isUfo = (id) => UFO.some((u) => u[0] === id);
+function vis(id, on) { if (id === "schools") { UFO.forEach((u) => { if (map.getLayer(u[0])) map.setLayoutProperty(u[0], "visibility", on ? "visible" : "none"); }); return; } if""")
+sub("""  addL({ id: "ba", type: "circle", source: "ba",""", """  map.addSource("pre", { type: "geojson", data: { type: "FeatureCollection", features: PRE.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { i: i } })) } });
+  addL({ id: "pre", type: "circle", source: "pre", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 3, 4, 4.4, 8, 6], "circle-color": P.sch[2], "circle-opacity": 0.92, "circle-stroke-color": P.halo, "circle-stroke-width": 1, "circle-pitch-alignment": "map" } });
+  addL({ id: "ba", type: "circle", source: "ba",""")
 a = h.index("function schoolHtml(p) {"); b = h.index("\n}\n", a) + 3
-h = h[:a] + """function schoolHtml(p) {
-  const c = +p.c || 0;
-  return '<b>' + esc(p.n || "Place not named") + '</b><br>' + c.toLocaleString("en") + (c === 1 ? ' report' : ' reports') + ' from the public, to May 2014<br><span class="mute">Unverified. Source: National UFO Reporting Center</span>';
+h = h[:a] + """function ufoSum(fs) {
+  const seen = new Set(); let n = 0, lo = 9999, hi = 0; const ids = [];
+  fs.filter((f) => isUfo(f.layer.id)).forEach((f) => { const p = f.properties, k = f.layer.id + "|" + p.y + "|" + (p.ids || f.geometry.coordinates.map((c) => c.toFixed(2)).join()); if (seen.has(k)) return; seen.add(k);
+    n += +p.n || 1; if (+p.y > 0) { lo = Math.min(lo, +p.y); hi = Math.max(hi, +p.y); } if (p.ids) ids.push(...String(p.ids).split(",").filter(Boolean)); });
+  return { n: n, yr: hi ? (lo === hi ? String(lo) : lo + " to " + hi) : "undated", ids: Array.from(new Set(ids)) };
+}
+function ufoHtml(fs) {
+  const u = ufoSum(fs);
+  return '<b>' + u.n.toLocaleString("en") + (u.n === 1 ? ' sighting report' : ' sighting reports') + ' here</b><br>' + esc(u.yr) + '<br><span class="mute">Source: UFOSINT. ' + (u.ids.length ? 'Click to read them.' : 'Zoom in to separate them.') + '</span>';
+}
+const yearOf = (y) => y < 0 ? "about " + (-y).toLocaleString("en") + " BCE" : "year " + y;
+const PRE_ALT = ["", "ordinary explanation very unlikely", "ordinary explanation unlikely", "ordinary explanation possible", "ordinary explanation likely", "ordinary explanation very likely"];
+const PRE_TR = ["", "highly dubious", "questionable", "uncertain", "credible", "well documented"];
+function preHtml(i) { const p = PRE[i]; return '<b>' + esc(p[3]) + '</b><br>' + esc(yearOf(p[2])) + '<br><span class="mute">Account from before 1900. Click to read it.</span>'; }
+function showPlain(html) { S.sel = null; $("#detBody").innerHTML = '<div class="hp">' + html + '</div>'; $("#det").classList.add("open"); $("#det").scrollTop = 0; navDraw(); }
+function openPre(i) {
+  const p = PRE[i]; if (!p) return;
+  showPlain('<div class="hp-k">Account from before 1900</div><h3>' + esc(p[3]) + '</h3><div class="hp-sub">' + esc(yearOf(p[2])) + ' · ' + (p[8] ? 'first-hand account' : 'later retelling or interpretation') + '</div><div class="hp-desc">' + esc(p[4]) + '</div>' +
+    '<div class="hp-h">Possible ordinary explanation</div><div class="hp-desc">' + esc(p[5]) + '</div><div class="hp-desc"><span class="mute">Rated in the archive: source ' + PRE_TR[p[7]] + '; ' + PRE_ALT[p[6]] + '.</span></div>' +
+    '<div class="hp-src">' + p[9].map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host(u)) + '</a>').join(" · ") + '</div>');
+}
+const UFO_PC = {};
+function ufoPiece(id) {
+  let x = 0x811C9DC5; for (const c of new TextEncoder().encode(String(id))) x = Math.imul(x ^ c, 0x01000193) >>> 0;
+  const hh = (x % 256).toString(16).padStart(2, "0");
+  if (!UFO_PC[hh]) UFO_PC[hh] = fetch(UFO_AT + "ufosint/pieces/" + hh + ".json.gz").then((r) => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json(); }).catch((e) => { delete UFO_PC[hh]; throw e; });
+  return UFO_PC[hh].then((o) => (o[id] || {}).properties);
+}
+let UFO_T = 0;
+function openUfo(ids, from) {
+  const t = ++UFO_T, STEP = 5, end = Math.min(ids.length, from + STEP);
+  const head = '<div class="hp-k">Sighting reports · UFOSINT</div><h3>' + ids.length.toLocaleString("en") + (ids.length === 1 ? ' report' : ' reports') + ' at this spot</h3>';
+  showPlain(head + '<div class="desc">Reading the records.</div>');
+  Promise.all(ids.slice(from, end).map((id) => ufoPiece(id).catch(() => null))).then((rs) => {
+    if (t !== UFO_T || !$("#det").classList.contains("open")) return;
+    const ok = rs.filter(Boolean);
+    let b = '<div class="desc">What people reported, as the source catalogues give it. The same event can be listed more than once.</div>';
+    if (!ok.length) b += '<div class="hp-desc">The records could not be read just now.</div>';
+    ok.forEach((r) => { const f = [["Shape", r.standardized_shape || r.shape], ["Colour", r.color], ["Duration", r.duration_seconds ? (r.duration_seconds >= 120 ? Math.round(r.duration_seconds / 60) + " minutes" : r.duration_seconds + " seconds") : ""], ["Listed by", [r.source_database, r.upstream_source].filter(Boolean).join(", from ")]].filter((x) => x[1]);
+      b += '<div class="hp-h">' + esc(String(r.date_event || r.date_event_raw || "No date").replace("T", ", ")) + ' · ' + esc(r.location_raw_text || r.location_city || "place not named") + '</div><div class="hp-desc">' + f.map((x) => esc(x[0]) + ': ' + esc(x[1])).join("<br>") + (r.location_geocode_src ? '<br><span class="mute">Placed at the town, not the exact spot.</span>' : '') + '</div>'; });
+    if (ids.length > STEP) b += '<div class="desc">Reports ' + (from + 1) + ' to ' + end + ' of ' + ids.length.toLocaleString("en") + '</div><div class="btnrow">' + (from ? '<button type="button" class="btn" id="ufoP">Previous</button> ' : '') + (end < ids.length ? '<button type="button" class="btn" id="ufoN">Next</button>' : '') + '</div>';
+    showPlain(head + b);
+    if ($("#ufoP")) $("#ufoP").addEventListener("click", () => openUfo(ids, Math.max(0, from - STEP))); if ($("#ufoN")) $("#ufoN").addEventListener("click", () => openUfo(ids, end));
+  });
 }
 """ + h[b:]
-sub("""vis("ex", S.ex); vis("schools", S.schools);""", """vis("ex", S.ex); vis("schools", STORY.f ? !!SHOWPTS : S.schools);""")
+sub("""vis("ex", S.ex); vis("schools", S.schools);""", """vis("ex", S.ex); vis("schools", STORY.f ? !!SHOWPTS : S.schools); vis("pre", !!S.pre);""")
 sub("""function enterSeg(k, ms) {
   TL.seg = k; const s = STORY.steps[k]; lastPaint = "";""", """let SHOWPTS = 0;
 function enterSeg(k, ms) {
   TL.seg = k; const s = STORY.steps[k]; lastPaint = ""; SHOWPTS = s.pts || 0; vis("schools", !!SHOWPTS);""")
-# labels are set again once the camera has settled, because a quick step forward could leave the last slide's labels drawn
-sub("""  map.getSource("pins").setData(FC(pins));""", """  const setPins = () => map.getSource("pins").setData(FC(pins)); setPins();
-  clearTimeout(TL.pinT); const again = () => { if (STORY.f && STORY.steps[TL.seg] === s && TL.phase !== "intro") { if (map.isMoving()) { TL.pinT = setTimeout(again, 300); return; } setPins(); } }; TL.pinT = setTimeout(again, 700);""")
+sub(""""arcs-now", "dots", "ba", "schools"];""", """"arcs-now", "dots", "ba", "pre", "schools", "schools2", "schools4", "schools6"];""")
+sub("""else if (f.layer.id === "schools") tip(schoolHtml(p), oe.clientX, oe.clientY);""", """else if (isUfo(f.layer.id)) tip(ufoHtml(fs), oe.clientX, oe.clientY);
+    else if (f.layer.id === "pre") tip(preHtml(p.i), oe.clientX, oe.clientY);""")
+sub("""    const c = map.queryRenderedFeatures(e.point, { layers: ["cty-fill"] });
+    if (c.length) { const nm""", """    const us = map.queryRenderedFeatures(e.point, { layers: ["pre"].concat(UFO.map((u) => u[0])).filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none") });
+    if (us.length) { if (us[0].layer.id === "pre") return openPre(us[0].properties.i); const u = ufoSum(us); if (u.ids.length) return openUfo(u.ids, 0); }
+    const c = map.queryRenderedFeatures(e.point, { layers: ["cty-fill"] });
+    if (c.length) { const nm""")
+# labels are set again once the camera has settled, until no label from an earlier slide is left in the tiles
+sub("""  map.getSource("pins").setData(FC(pins));""", """  const setPins = () => map.getSource("pins").setData(FC(pins)), names = new Set(pins.map((f) => f.properties.n)); setPins();
+  let tries = 0; clearTimeout(TL.pinT);
+  const again = () => { if (!STORY.f || STORY.steps[TL.seg] !== s || TL.phase === "intro") return;
+    if (!map.isMoving()) { const old = map.querySourceFeatures("pins").some((f) => !names.has(f.properties.n)); if (old || !tries) { setPins(); tries++; } else return; }
+    if (tries < 12) TL.pinT = setTimeout(again, 600); };
+  TL.pinT = setTimeout(again, 600);""")
 # the "On the map" box: narrow when opened during the story, and only as wide as its title when folded
 sub("body.story-on.leg-view #legBox{display:flex}", """body.story-on.leg-view #legBox{display:flex}
 body.story-on.leg-view #rcol:has(#slide){width:min(356px,calc(100vw - 24px))}
@@ -217,7 +281,7 @@ body.story-on.leg-view #rcol:has(#slide){width:min(356px,calc(100vw - 24px))}
 #legBox.min .bh{gap:12px;margin:0}""")
 # wording
 sub("""'<br>' + esc(ESSAYS.length + " long essays" + (GIGA ? " · " + GIGA.total.toLocaleString("en") + " bodies from Wikidata" : ""));""",
-    """'<br>' + esc(GIGA.total.toLocaleString("en") + " public sighting reports from " + D.pts.length.toLocaleString("en") + " places");""")
+    """'<br>' + esc(GIGA.total.toLocaleString("en") + " mapped sighting reports, year 19 to 2023");""")
 sub("Find a chapter, an essay, an organisation, a country or a record", "Find a chapter, an organisation, a country or a record")
 rsub(r"It starts with the working parts of intellectual property.*?Click a chapter to start there\.", PG.STORYDESC + " Click a chapter to start there.")
 ls = h.split("\n"); n0 = len(ls)
@@ -227,8 +291,8 @@ rsub(r"The largest and most central bodies in intellectual property, and the pub
      "The government offices, closed programmes, defence bodies, legislatures, science bodies, civilian centres, companies and advocacy groups in the story, each in its home city.")
 rsub(r"The treaty bodies, the trade office behind the yearly watch list.*?patent applications\.</div>'", "The active offices, the bodies that hold the sensors and the files, the legislature and adviser with the largest role, the largest closed programmes and civilian centres, and the two companies through which public money and former officials passed.</div>'")
 sub("Ticked, the map hides the smaller bodies, such as a regional office, a single collecting society or a campaign group, and leaves every large one.", "Ticked, the map hides the smaller bodies, such as a single committee, a regional group or one company, and leaves every large one.")
-sub("""style="background:' + P.sch[0] + '"></span>Offices, societies and other bodies, from Wikidata <span""", """style="background:' + P.sch[1] + '"></span>Public sighting reports to one volunteer centre, to 2014 <span""")
-rsub(r"Patent offices, intellectual property organisations, copyright collecting societies.*?in far more detail than others\.", "Sightings reported by the public to the National UFO Reporting Center, one circle for each place, sized by the number of reports. Hover for the place and the count. The reports are unverified, and nearly all come from English-speaking countries.")
+sub("""style="background:' + P.sch[0] + '"></span>Offices, societies and other bodies, from Wikidata <span""", """style="background:' + P.sch[1] + '"></span>Sighting reports worldwide, from UFOSINT <span""")
+rsub(r"Patent offices, intellectual property organisations, copyright collecting societies.*?in far more detail than others\.</div>';", "Every sighting in the public UFOSINT database that has a position, up to 2023. Wide views add up the reports in each square. Zoom in to separate them, then click a circle to read its reports. The same event can appear more than once, because UFOSINT combines several catalogues.</div>' +\n    '<label class=\"chk\"><input type=\"checkbox\" data-lay=\"pre\"' + (S.pre ? ' checked' : '') + '><span class=\"sw dot\" style=\"background:' + P.sch[2] + '\"></span>Accounts from before 1900 <span class=\"n\" style=\"margin-left:auto\">' + PRE.length + '</span></label>' +\n    '<div class=\"desc\">Historical accounts from about 8000 BCE to 1897, each with a possible ordinary explanation and a rating of its source. Click a point to read it.</div>';")
 sub("Being on this map says only that this body is a significant part of the intellectual property system, or of the record about it.", "Being on this map says only that this body is part of the subject, or of the record about it.")
 for bad in ["patent", "Patent", "intellectual property", "Wikidata", "royalt", "essay", "IP_DATA"]:
     for m in re.finditer(bad, h):
