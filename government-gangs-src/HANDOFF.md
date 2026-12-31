@@ -264,6 +264,11 @@ worldwide and to say so.
 - Owner asked how many rounds are left. Answer given: about six to eight more at this size, roughly 30 to 40
   nests, most of them regional families that need better sources than the English Wikipedia page of one member.
 
+## Round 21 (31 December 2026)
+- Four nests: Berlusconi (Italy), the Mara family (Fiji, a new country), the Daley family (Chicago; the
+  machine itself was already mapped), the Gemayel family (Lebanon). 305 groups in 140 countries.
+- Read and not written: Félix Tshisekedi (page names no relatives in posts). Shaimiev family pages not found.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
